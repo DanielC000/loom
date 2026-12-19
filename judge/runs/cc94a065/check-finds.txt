@@ -1,0 +1,40 @@
+RAM-GATE FreePhysicalMemory=2791872KB min=2621440KB waited=0s at 2026-12-10T04:13:45.412Z
+NON-UNIQUE FIND m87-claude-code-env-reaches-engine: 0 match(es) in pty/host.js, need exactly 1
+NON-UNIQUE FIND m94-graceful-stop-never-escalates: 0 match(es) in pty/host.js, need exactly 1
+NON-UNIQUE FIND m189-worker-gate-result-drops-duration: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m207-connection-secret-stored-in-plaintext: 0 match(es) in keys/envelope.js, need exactly 1
+NON-UNIQUE FIND m213-project-config-validator-accepts-unknown-keys: 0 match(es) in mcp/platform.js, need exactly 1
+NON-UNIQUE FIND m504-seq-live-worker-claim-ignored: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m765-minted-token-not-assigned-to-the-engine-env: 0 match(es) in pty/host.js, need exactly 1
+NON-UNIQUE FIND m766-daemon-env-token-not-scrubbed: 0 match(es) in pty/host.js, need exactly 1
+NON-UNIQUE FIND m1942-exited-worker-is-never-archived-on-exit: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m1190-hard-stop-never-kills-the-engine: 0 match(es) in pty/host.js, need exactly 1
+NON-UNIQUE FIND m1191-hard-stop-kills-only-the-root-pid (edit 0): 0 match(es) in pty/host.js, need exactly 1
+NON-UNIQUE FIND m1646-an-exited-manager-is-never-archived: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2093-the-emergency-kill-does-not-retire-the-workers-it-stops: 2 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2095-a-crashed-worker-loses-its-wakes: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2101-a-resume-of-a-worker-without-a-project-lifts-the-retirement: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2300-a-gate-notice-cancels-every-wake-of-the-worker: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2301-a-gate-notice-cancels-only-the-wakes-set-before-the-gate: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m3173-the-settle-wake-reap-takes-every-wake-of-the-session: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2026-done-card-never-backfills: 0 match(es) in gateway/server.js, need exactly 1
+NON-UNIQUE FIND m3029-retained-nothing-protects-a-live-workers-worktree: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m1455-checkout-dedupe-ignores-the-owners-reset: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m1495-a-card-with-a-live-worker-is-claimed-again-by-an-id-prefix: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m6063-a-kept-file-with-no-graduated-claimant-gets-the-shared-file-wording: 0 match(es) in git/merge-quarantine.js, need exactly 1
+NON-UNIQUE FIND m5821-a-shared-file-marks-only-the-first-kept-claimant: 2 match(es) in git/merge-quarantine.js, need exactly 1
+NON-UNIQUE FIND m6223-the-by-project-kept-text-at-the-reporting-call-site-is-replaced: 0 match(es) in git/merge-quarantine.js, need exactly 1
+NON-UNIQUE FIND m6224-the-pending-branch-kept-text-is-replaced: 0 match(es) in git/merge-quarantine.js, need exactly 1
+NON-UNIQUE FIND m1803-spawn-env-session-env-never-wins-over-the-pager: 0 match(es) in pty/host.js, need exactly 1
+NON-UNIQUE FIND m1806-spawn-env-forwards-claudecode: 0 match(es) in pty/host.js, need exactly 1
+NON-UNIQUE FIND m1979-a-role-less-session-no-longer-has-its-busy-flag-written: 2 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m1884-exited-worker-note-is-sent-twice: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2235-gate-child-gets-no-project-work-dir: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2237-gate-stamp-drops-the-callers-own-env-override: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m2238-gate-child-env-override-clobbers-the-git-prompt-guard: 0 match(es) in orchestration/gate-runner.js, need exactly 1
+NON-UNIQUE FIND m2345-gate-child-work-dir-is-the-project-worktree-root: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m3217-a-redirect-to-an-idle-worker-interrupts-the-turn-it-just-started: 0 match(es) in sessions/service.js, need exactly 1
+NON-UNIQUE FIND m3232-the-claude-engine-is-handed-a-work-directory-that-was-never-made: 0 match(es) in pty/host.js, need exactly 1
+NON-UNIQUE FIND m3233-the-claude-engine-is-handed-no-work-directory: 0 match(es) in pty/host.js, need exactly 1
+refusing to run: a find that is not unique mutates the wrong site
+EXIT=2

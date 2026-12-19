@@ -1,0 +1,33 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-mcp", "loom-gateway", "loom-store", "loom"],
+  "testFilter": [
+    "question_ask::",
+    "question_insert::",
+    "orchestration_mount::",
+    "lineage::tests::",
+    "a_deferred_successor",
+    "shared::tests::"
+  ],
+  "expectTests": [
+    "question_ask::tests::a_recycle_that_commits_between_the_early_read_and_the_insert_still_refuses_the_ask",
+    "question_ask::tests::a_successor_that_reaches_ready_between_the_early_read_and_the_insert_closes_the_carve_out",
+    "question_ask::tests::a_notice_that_commits_between_the_early_cap_read_and_the_insert_holds_the_cap",
+    "question_ask::tests::the_seventh_notice_in_an_hour_is_refused_and_the_sixth_is_not",
+    "question_ask::tests::each_type_files_its_whole_row_with_the_project_the_filer_and_the_payload_that_belongs_to_it",
+    "question_ask::tests::a_new_ask_that_cannot_be_filed_leaves_the_ask_it_would_replace_pending",
+    "question_ask::tests::the_carve_out_closes_for_a_halted_alert_a_ready_successor_and_another_successors_alert",
+    "question_ask::tests::a_predecessor_whose_successor_never_confirmed_start_may_ask_and_is_told_what_to_ask_for",
+    "question_insert::tests::a_superseded_asker_is_refused_inside_the_filing_and_nothing_is_filed",
+    "question_insert::tests::a_caller_in_the_unresolved_settle_window_is_admitted_with_its_successor_named_until_that_successor_is_ready",
+    "question_insert::tests::a_notice_is_refused_in_the_filing_once_the_cap_is_reached_and_not_before",
+    "lineage::tests::the_event_only_half_matches_the_latest_timeout_alert_naming_the_successor_whatever_its_readiness",
+    "a_deferred_successor_files_no_resolution_for_a_halted_alert_or_another_successors_alert",
+    "a_deferred_successor_that_resumes_stays_the_owner_and_a_genuine_alert_is_resolved_with_only_the_later_questions_cancelled",
+    "orchestration_mount::tests::a_manager_files_a_request_through_the_mount_and_a_worker_cannot_call_the_tool",
+    "question_insert::tests::the_notice_count_is_per_agent_lineage_notices_at_or_after_the_cutoff_in_any_state"
+  ],
+  "tag": "01f6bce7-cargo-4",
+  "retention_days": 7
+}

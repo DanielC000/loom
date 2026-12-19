@@ -1,0 +1,3 @@
+OK   m2595-a-wake-aimed-at-the-oldest-manager-leaves-its-trigger-there  exit=1  killed (rule-3 confirmed) by db-resume-a-wake-aimed-at-the-oldest-of-two-recycled-managers-lands-on-the-newest-live-one-and-resumes-neither-stale-row: x it fired into the newest manager, is pointed at it, and neither stale manager was resumed -- expected ["a27d3075-440b-4990-84d4-75600cda5d81","a27d3  308s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,92 @@
+RAM-GATE FreePhysicalMemory=2281852KB min=524288KB waited=0s at 2026-12-17T18:16:15.618Z
+judgebox run, commit 972ee574e340a0f80c3b1f84bc1556bd6bf68595 tree f9177f54bb91d403ae47248cc7ac939852eaed49 (card a2a7ad2a, leg fmt, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 141742688
+MEM MemAvailable: 10852684 kB
+Diff in <home>/loom-judge/a2a7ad2a-fmt-2945/crates/loom/src/backup.rs:28:
+ ///
+ /// `guard` runs inside the snapshot job before its first write and again right after the source is opened, where `opened` first checks the file the
+ /// source really holds (see `take_backup_guarded`); only a refusal is an `Err`.
+-#[allow(clippy::disallowed_methods, reason = "the boot snapshot holds the boot's own lock and stages: the one caller of take_backup_guarded")]
++#[allow(
++    clippy::disallowed_methods,
++    reason = "the boot snapshot holds the boot's own lock and stages: the one caller of take_backup_guarded"
++)]
+ pub async fn before_migration(env: &Env, held: HomeLock, guard: Arc<BootGuard>, opened: Arc<OpenedCheck>) -> Result<(), GuardRefused> {
+     let config = resolve_config(None, None, &env.layer).backup;
+     if config.enabled {
+Diff in <home>/loom-judge/a2a7ad2a-fmt-2945/crates/loom/src/boot/pin_tests/backup_guard.rs:147:
+         aba.away.load(Ordering::SeqCst) && aba.back.load(Ordering::SeqCst),
+         "the home path did not go away and back: this test proved nothing"
+     );
+-    let Err(HomeJobError::Refused(refused)) = refused else { unreachable!("a pre-purge backup of a handle opened in the other home was accepted") };
++    let Err(HomeJobError::Refused(refused)) = refused else {
++        unreachable!("a pre-purge backup of a handle opened in the other home was accepted")
++    };
+     assert_runtime_refusal(&refused, RefusalKind::HomeMoved, AT_OPEN.0);
+     assert_eq!(log.text().matches("snapshot refused").count(), 1, "a refusal is logged once: {}", log.text());
+     assert!(walk_files(&physical).is_empty(), "a refused pre-purge backup wrote a file");
+Diff in <home>/loom-judge/a2a7ad2a-fmt-2945/crates/loom/src/boot/pin_tests/backup_guard.rs:180:
+     let plain: Arc<dyn HomeAssert> = Arc::new(prepared.home_guard.clone());
+     let before = two_snapshots(&scene, &plain).await;
+     assert!(swap_now(&scene, &scene.scratch.0.join("t2")), "the link does not reach the other home: this test proved nothing");
+-    let Err(HomeJobError::Refused(refused)) = tick(periodic(&scene, plain, 1)).await else { unreachable!("a tick of a swapped home passed") };
++    let Err(HomeJobError::Refused(refused)) = tick(periodic(&scene, plain, 1)).await else {
++        unreachable!("a tick of a swapped home passed")
++    };
+     assert_runtime_refusal(&refused, RefusalKind::HomeMoved, AFTER_ASSERT);
+     assert_eq!(sorted_files(&scene.claimed.join("backups").join("auto")), before);
+     assert!(!scene.t2_home.join("backups").exists(), "the first assertion came after a write into the other home");
+Diff in <home>/loom-judge/a2a7ad2a-fmt-2945/crates/loom/src/real_home.rs:125:
+     fn clause(self) -> Option<String> {
+         match self {
+             Self::HomeMoved => Some("is not the directory the home claim was pinned to".to_owned()),
+-            Self::DatabaseIsLink => {
+-                Some("has a loom.db that is a link, and SQLite would open its target through a path the home claim does not guard".to_owned())
+-            }
++            Self::DatabaseIsLink => Some(
++                "has a loom.db that is a link, and SQLite would open its target through a path the home claim does not guard".to_owned(),
++            ),
+             Self::LockNotAtHome(problem) => Some(format!("is not safe to claim: {}", problem.why())),
+-            Self::PinReleased => Some("has had its home pin released when the store closed, so nothing may be written under it any more".to_owned()),
++            Self::PinReleased => {
++                Some("has had its home pin released when the store closed, so nothing may be written under it any more".to_owned())
++            }
+             Self::RealHome | Self::Ambiguous(_) => None,
+         }
+     }
+Diff in <home>/loom-judge/a2a7ad2a-fmt-2945/crates/loom/tests/boot_order.rs:1903:
+ /// A permanent delete after the home path was retargeted: the route's backup asserts the boot's REAL pin through the state the daemon serves, so it
+ /// answers 500 with the refusal, keeps the project and writes no pre-purge file. With the path restored the same request deletes (the control).
+ #[tokio::test]
+-async fn a_permanent_delete_over_a_swapped_home_is_refused_by_the_boots_pin_and_deletes_nothing() -> Result<(), Box<dyn std::error::Error>> {
++async fn a_permanent_delete_over_a_swapped_home_is_refused_by_the_boots_pin_and_deletes_nothing() -> Result<(), Box<dyn std::error::Error>>
++{
+     use loom_contract::test_support::{link_dir, unlink_dir};
+ 
+     const ID: &str = "0f8fad5b-d9cb-469f-a165-70867728950e";
+Diff in <home>/loom-judge/a2a7ad2a-fmt-2945/crates/loom-store/src/backup.rs:81:
+     let iso = iso_now();
+     let job = run_in_home(home, FIRST_STAGE, move |home| {
+         let _hold = hold;
+-        snapshot_asserted(&src, &dest_dir, keep, reason, &iso, &|stage| home.assert(stage), &|stage, opened| home.assert_opened(stage, opened))
++        snapshot_asserted(&src, &dest_dir, keep, reason, &iso, &|stage| home.assert(stage), &|stage, opened| {
++            home.assert_opened(stage, opened)
++        })
+     });
+     let taken = match tokio::time::timeout(limit, job).await {
+         Ok(Ok(taken)) => taken.map_err(HomeJobError::Refused),
+Diff in <home>/loom-judge/a2a7ad2a-fmt-2945/crates/loom-store/src/db_thread.rs:113:
+     /// exists, under a claim the caller already holds. The claim moves into the blocking closure with no `.await` before that closure is
+     /// spawned, and is returned with the connection into the DB thread, so a cancelled `boot_locked` or a dropped last handle never frees it
+     /// while SQLite can still write. An error drops this share; other shares (a job still running) keep the home claimed until they drop.
+-    #[allow(clippy::disallowed_methods, reason = "the unguarded boot entry: its callers hold the home and have no pin to compare the opened file with")]
++    #[allow(
++        clippy::disallowed_methods,
++        reason = "the unguarded boot entry: its callers hold the home and have no pin to compare the opened file with"
++    )]
+     pub async fn boot_locked(lock: HomeLock) -> Result<Self, StoreError> {
+         Self::boot_locked_guarded(lock, Arc::new(|_: &'static str| Ok(())), Arc::new(|| true), no_opened_check()).await
+     }
+EXIT-fmt=1
+EXIT-leg-fmt=1
+EXIT=1

@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  contract-responses-auditor  the auditor's session, request, repo and transcript reads answer with their full pinned response shapes  (7 checks, 11575ms)
+        x golden repo-read-file-escape -- contract-responses-auditor.repo-read-file-escape.json
+golden 7 lines, actual 7 lines; first difference at line 4
+      "isError": false,
+      "data": {
+  -     "error": "path escapes the repo root"
+  +     "error": "path leaves the repo root"
+      }
+    }
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:18700) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

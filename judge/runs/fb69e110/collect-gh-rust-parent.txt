@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=5144600KB min=2621440KB waited=1s at 2026-12-13T10:55:13.508Z
+collected 16 files into judge/runs/fb69e110/gh-rust-parent
+linux-scenarios	EXIT=1	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=8c064d6c4478f5a167f93e2b70a581df51fddce0	run=49098542164.1
+windows-scenarios	EXIT=1	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=8c064d6c4478f5a167f93e2b70a581df51fddce0	run=49098542164.1
+EXIT=0

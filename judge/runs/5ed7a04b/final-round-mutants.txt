@@ -1,0 +1,33 @@
+RED M1 no whole-token lookahead on the fn name: 1 failing case(s) e.g. rust: the prefix trap — naming `foo_ba` when only `foo_bar` exists is refused 
+RED M2a the test attribute is not required: 2 failing case(s) e.g. rust: a fn with no #[test] above it is refused 
+RED M2b a file-level #![cfg(test)] counts as a gate: 6 failing case(s) e.g. rust: #[cfg(test)] is accepted Rust clause: crates/x/src/gated.rs::test_gated: `fn t
+RED M3 #[ignore] accepted: 1 failing case(s) e.g. rust: an #[ignore]d test is refused 
+RED M4 fn existence not checked: 1 failing case(s) e.g. rust: a nonexistent test fn is refused, and the error names the missing fn 
+RED M5 cfg_attr accepted: 1 failing case(s) e.g. rust: a #[cfg_attr(..)] test is refused 
+RED M6a crate roots dropped: 21 failing case(s) e.g. rust: a valid clause naming a real test accounts for its lines (positive control) Ru
+RED M6b the module tree never walked: 18 failing case(s) e.g. rust: a file its parent declares under #[cfg(windows)] mod is refused 
+RED M7 cfg(any(test, ..)) refused: 2 failing case(s) e.g. rust: cfg(any(test, ..)) is accepted; cfg(all(test, ..)) and cfg(not(test)) are refu
+RED M7b any(..) reads only its first argument: 1 failing case(s) e.g. rust: cfg(any(feature, test)) with test last is accepted Rust clause: crates/x/src/a
+RED M8 a gate is not found above a comment line (comments not blanked): 3 failing case(s) e.g. rust: async fn, #[tokio::test(args)] and attributes and doc comments between are acc
+RED M9 raw identifiers not read in a mod declaration: 1 failing case(s) e.g. rust: mod r#type; reaches type.rs (accepted) Rust clause: crates/x/src/type.rs::t: t
+RED M10 a declaration at any brace depth counts: 2 failing case(s) e.g. rust: a `mod x;` indented inside an inline mod does not declare src/x.rs 
+RED M11 greedy test-attribute args: 1 failing case(s) e.g. rust: a one-line #[tokio::test(..)] #[cfg(windows)] is refused 
+RED M12 tests/ at any depth is a root: 2 failing case(s) e.g. rust: a tests/ directory under src/ is an ordinary module dir: an orphan there is re
+RED M13 a gated `mod x;` in the parent is not seen: 5 failing case(s) e.g. rust: a file its parent declares under #[cfg(windows)] mod is refused 
+RED N1 an ancestor file's #![cfg] is not read: 3 failing case(s) e.g. rust: a #![cfg(windows)] PARENT file refuses a test in its child 
+RED N2a block comments are not blanked: 2 failing case(s) e.g. rust: a /* */ line between a cfg attribute and the item does not hide the gate 
+RED N2b multi-line attributes are not joined: 2 failing case(s) e.g. rust: a multi-line #[cfg(\n windows \n)] is read as a gate 
+RED N2c an unparseable cfg line is no gate: 1 failing case(s) e.g. rust: a cfg attribute the tool cannot parse is a gate 
+RED N3a multi-line strings are not blanked: 1 failing case(s) e.g. rust: a column-0 `mod o;` inside a multi-line string is no declaration 
+RED N3a2 raw strings are not blanked: 1 failing case(s) e.g. rust: a column-0 `mod o;` inside a multi-line raw string is no declaration 
+RED N3b a lint-only cfg_attr is a gate: 1 failing case(s) e.g. rust: a lint-only #![cfg_attr(test, allow(..))] is no gate Rust clause: crates/x/src
+RED N3c a #[path] module is accepted: 1 failing case(s) e.g. rust: a #[path] module is refused 
+RED N3d a main.rs is not a parent of its submodules: 1 failing case(s) e.g. rust: a submodule of src/bin/<n>/main.rs is reached through main.rs Rust clause: cra
+RED N4a benches and examples are roots: 3 failing case(s) e.g. rust: a top-level integration test crates/x/tests/a.rs is accepted Rust clause: crat
+RED N4b any Cargo.toml is a crate top: 1 failing case(s) e.g. rust: a fixture crate nested under tests/ is not a crate top 
+RED R10 only the innermost inline mod's gate is read: 1 failing case(s) e.g. rust: a gate on an OUTER inline mod around an ungated inner mod is refused 
+RED M14 a covered-by-crate row needs no clause: 2 failing case(s) e.g. rust: a covered-by-crate row with no Rust clause is refused 
+RED M15 a Rust error is hard only in a strict round: 3 failing case(s) e.g. rust: a bad Rust clause fails the run (exit 1) in a NON-strict round too 0 row notes
+RED M16 a non-pinned row's Rust refs are not checked: 1 failing case(s) e.g. rust: a NON-pinned row with a bogus Rust clause is refused 
+RED M17 a Rust range endpoint error is not hard: 1 failing case(s) e.g. rust: a Rust range endpoint that is no assertion site fails the run in a NON-strict 
+restored: selftest exit 0

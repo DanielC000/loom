@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m1508-single-star-crosses-directories/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss  worker_merge's review scoped by a bare leading-star pathGlob matches a nested file and its patch, a zero-match glob answers with a hint naming the pattern and every changed file, a slash-containing glob stays literal, a double-star glob matches, and a files miss carries no hint  (14 checks, 25395ms)
+        x (C) a glob with a slash and no double star does not cross into sessions/ -- {"filesChanged":1,"insertions":1,"deletions":0,"files":[{"file":"packages/daemon/src/sessions/service.ts","insertions":1,"deletions":0,"binary":false,"status":"A"}],"patch":"diff --git a/packages/daemon/src/sessions/service.ts b/packages/daemon/src/sessions/service.ts\nnew file mode 100644\nindex 00
+        x (C) and its zero-match still carries a hint
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3655) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss: kept <home>/work/loom/loom/out-kept-failures-linux-m1508-single-star-crosses-directories/mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-mis-1797653574235.log
+
+EXIT=1

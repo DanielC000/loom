@@ -1,0 +1,20 @@
+{
+  "mode": "mutants",
+  "oses": ["windows", "linux"],
+  "mutants": [
+    "m7721-a-manager-idle-nudge-takes-the-lead-branch-of-the-nudge-text",
+    "m7722-the-linked-fixes-line-reaches-a-managers-idle-nudge-through-both-gates",
+    "m7723-the-leads-linked-fixes-scan-reads-escalations-of-every-board",
+    "m7727-a-message-sent-to-a-parked-idle-session-is-typed-at-once",
+    "m7729-refresh-also-clears-the-conversation",
+    "m7730-the-persona-reinject-reports-success-and-types-nothing",
+    "m7731-new-types-no-clear",
+    "m7732-new-types-the-persona-before-the-clear",
+    "m7733-the-persona-reinject-is-stored-as-an-owner-message",
+    "m7890-the-persona-reinject-is-typed-twice-after-a-refresh",
+    "m7891-the-persona-reinject-is-typed-twice-after-a-new",
+    "m7892-the-persona-reinject-reports-success-and-types-nothing-on-new-alone"
+  ],
+  "tag": "ec1fe86d-r12b-mut",
+  "retention_days": 7
+}

@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys  permanently deleting a project that has landed commits succeeds and removes its ledger rows and every mainline app_meta key it owns (watermark, trust, branch-gone boundary), while a sibling project's rows and a project that never landed are untouched  (6 checks, 3639ms)
+        x the sibling project's ledger row and keys are untouched -- expected [1,3,"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"] got [0,3,null]
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped
+
+--- stderr ---
+(node:15936) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

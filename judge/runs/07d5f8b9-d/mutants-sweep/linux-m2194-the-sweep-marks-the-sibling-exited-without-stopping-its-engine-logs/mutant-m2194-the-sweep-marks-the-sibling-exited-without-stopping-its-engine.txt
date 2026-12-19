@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  db-a-recycle-retires-a-second-live-session-bound-to-the-same-task  with two live worker sessions on one task and worktree (PLANTED: a role-less sibling row of the task, resumed through the resume route with a real engine) a worker recycle leaves exactly one live session for the task, the successor, and the sibling exited  (9 checks, 48541ms)
+        x the sibling's engine process has ended, not only its row -- pid 1114834
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1111628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-recycle-retires-a-second-live-session-bound-to-the-same-task: kept <home>/loom-judge/r-d3b99ffde65c7a592835b5ec278b1aa42e367d36-925fa655/t/judge-failures/db-a-recycle-retires-a-second-live-session-bound-to-the-same-task-1796408124146.log
+
+EXIT=1

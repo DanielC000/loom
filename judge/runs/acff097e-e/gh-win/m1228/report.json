@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1228-forged-base-unvalidated-but-fenced",
+  "firstPass": "killed",
+  "scenario": "merge-forged-worker-base-trailer-never-reaches-git-as-an-option",
+  "check": "(3) a base given as the ref expression HEAD~1 is not an object id and the card reads as not merged -- [\"008fa75\",\"pathset\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) a base given as the ref expression HEAD~1 is not an object id and the card reads as not merged -- [\"aea4baf\",\"pathset\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) a base given as the ref expression HEAD~1 is not an object id and the card reads as not merged -- [\"84c3c7b\",\"pathset\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6442b2dbf1572ea0992b7d5bb5107cb5f3c5d43c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T17:50:37.106Z"
+ }
+]

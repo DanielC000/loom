@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-5b8149f9eec81bf393470d687b95a2406684de4e-c4f5c47d/packages/daemon/.judge-mutant-m7017-every-telegram-chat-id-counts-as-group-shaped/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-companion-a-dm-binding-of-a-group-shaped-chat-id-is-flagged-on-every-write-and-a-real-fix-clears-it  a telegram dm binding with a negative chat id is flagged by its shape on a fresh bind and on a re-bind over a clean one, stays flagged on a same-route re-bind, and only the group scope or a positive chat id clears it, while group-scope and positive-id re-binds never flag  (8 checks, 1146ms)
+        x (A3 setup) a dm re-bind to a positive chat id is unflagged -- expected [201,"111222333","dm",false,false] got [201,"111222333","dm",true,true]
+        x (A3) a dm re-bind to another positive chat id stays unflagged -- expected [201,"444555666","dm",false,false] got [201,"444555666","dm",true,true]
+        x (A6) re-binding the flagged binding to a positive chat id clears the flag -- expected [201,"777888999","dm",false,false] got [201,"777888999","dm",true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:638878) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-companion-a-dm-binding-of-a-group-shaped-chat-id-is-flagged-on-every-write-and-a-real-fix-clears-it: kept <home>/loom-judge/r-5b8149f9eec81bf393470d687b95a2406684de4e-c4f5c47d/t/judge-failures/db-companion-a-dm-binding-of-a-group-shaped-chat-id-is-flagged-on-every-write-an-1797032205437.log
+
+EXIT=1

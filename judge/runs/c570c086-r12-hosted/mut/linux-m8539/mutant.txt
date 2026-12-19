@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m8539-boot-escalation-without-dedupe/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice  a large kickoff parked inside its window when the daemon stops draws, at the next boot, one kickoff_confirm_escalated event with source boot and one broken-spawn notice to its manager, and a further boot sends nothing more  (12 checks, 93796ms)
+        x (4) a further boot appended no second escalation event -- expected 1 got 2
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 94 s wall
+
+--- stderr ---
+(node:3602) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice: kept <home>/work/loom/loom/out-kept-failures-linux-m8539-boot-escalation-without-dedupe/mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice-1797679840906.log
+
+EXIT=1

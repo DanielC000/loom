@@ -1,0 +1,13 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-39611d4e/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one  an idle vault with an old index lock gets one stale-lock event from the ticker, a fresh lock none, a lock that is still there no cleared event, and a removed lock one cleared event after which a new old lock files a second stale event  (15 checks, 4406ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1699136) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

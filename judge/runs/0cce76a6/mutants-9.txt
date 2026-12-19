@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=2580216KB min=524288KB waited=0s at 2026-12-16T14:52:41.080Z
+judgebox run, commit f9d15417b010ae3ffbfd1e26cc4628a4537baa78 tree f17412e77a7623412e3046c03c9298cfde4614d4 (card 0cce76a6, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 9610724 kB
+== control (unmutated): loom lib a_park_wake_that_lost_the_resume_lock  ran=1 failed=0
+== w19 a-park-wake-that-lost-the-lock-still-queues-the-plan  file=crates/loom/src/wake/park.rs  filter=a_park_wake_that_lost_the_resume_lock
+-  Ok(Resumed::AlreadyLive(_)) => Ok(WakeResume::Superseded),
++  Ok(Resumed::AlreadyLive(_)) => { self.queue_plan(session, project.as_ref()).await; Ok(WakeResume::Superseded) }
+w19 KILLED ran=1 failed=1
+test resume::tests::park_wake::a_park_wake_that_lost_the_resume_lock_to_another_start_queues_no_plan_and_is_superseded ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1097 filtered out; finished in 0.65s
+thread 'resume::tests::park_wake::a_park_wake_that_lost_the_resume_lock_to_another_start_queues_no_plan_and_is_superseded' (1615554) panicked at crates/loom/src/resume/tests/park_wake.rs:132:5:
+  left: 1
+ right: 0
+== control (unmutated): loom lib a_park_wake_whose_session_another_path_brought_back  ran=1 failed=0
+== w20 a-superseded-park-wake-still-sends-its-note  file=crates/loom/src/wake.rs  filter=a_park_wake_whose_session_another_path_brought_back
+-                              return Outcome::Superseded;
++                              drop(self.host.nudge(Nudge { session_id: wake.session_id.clone(), role: None, text: framed_note(wake), task_id: None, kind: NudgeKind::Agent })); return Outcome::Superseded;
+w20 KILLED ran=1 failed=1
+test wake::tests::a_park_wake_whose_session_another_path_brought_back_is_spent_and_sends_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1097 filtered out; finished in 0.48s
+thread 'wake::tests::a_park_wake_whose_session_another_path_brought_back_is_spent_and_sends_nothing' (1616659) panicked at crates/loom/src/wake/tests.rs:231:5:
+EXIT-mutants=0
+EXIT=0

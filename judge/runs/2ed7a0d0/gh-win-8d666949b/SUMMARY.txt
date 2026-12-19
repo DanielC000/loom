@@ -1,0 +1,18 @@
+sourceTree=810eedbd942ca2e46631c09d41ace4926105840b
+snapshotTree=09435bf57dc481b4792c392120f9f560d952d8d9
+jobsPlanned=2
+mode=cargo
+tag=2ed7a0d0-cargo
+oses=windows,linux
+packages=loom-store,loom
+locked=true
+testFilter=crash_recovery::tests::,session_exit::tests::an_intended_stop,resume::tests::crash_episode::,resume::tests::kill_in_flight::
+expectTests=crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing,crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one,crash_recovery::tests::an_intended_stop_clears_a_crash_loop_banner_and_only_that,crash_recovery::tests::an_intended_stop_counts_only_the_attempts_after_the_last_recovery,crash_recovery::tests::an_intended_stop_of_a_role_the_watcher_does_not_recover_files_nothing,crash_recovery::tests::a_genuine_crash_after_the_marker_is_a_new_episode_counted_from_the_marker,crash_recovery::tests::the_open_episode_test_reads_position_when_every_event_has_the_same_ts,crash_recovery::tests::closing_the_episode_of_a_stopped_dead_manager_files_one_marker_under_itself_and_clears_the_banner,crash_recovery::tests::retiring_a_dead_worker_with_no_open_episode_files_only_the_retirement,crash_recovery::tests::retiring_a_killed_worker_files_the_retirement_and_closes_its_open_episode_once,session_exit::tests::an_intended_stop_closes_the_open_episode_in_the_transaction_of_the_exit_row,resume::tests::crash_episode::stopping_a_dead_worker_closes_its_episode_so_the_watcher_neither_resumes_it_nor_pages_the_manager,resume::tests::crash_episode::stopping_a_dead_manager_closes_its_episode_so_the_watcher_does_not_resume_it,resume::tests::crash_episode::stopping_a_session_with_no_open_episode_files_no_marker,resume::tests::crash_episode::a_stop_the_human_asked_for_ends_the_episode_so_the_watcher_does_not_resume_it_and_a_new_crash_starts_a_fresh_cap
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=47 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=8d666949b84dcf4a096bef2ae555506f2240f95f	run=50471835688.1
+windows-cargo	EXIT=0	tests=47 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=8d666949b84dcf4a096bef2ae555506f2240f95f	run=50471835688.1

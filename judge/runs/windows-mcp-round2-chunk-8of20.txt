@@ -1,0 +1,57 @@
+chunk 8/20: 19 of 382 scenarios
+platform-housekeeping-routes
+companion-auto-recycle-flag-rules
+db-legacy-capability-rows-are-rewritten-only-when-pristine
+mcp-tasks-relations-parents-blocks-related-and-discovered-from
+mcp-lead-sets-and-clears-the-hold-flag-on-another-projects-card
+batch-merge-red-gate-conflict-drop-order-and-authorship
+requests-amend-successor-lineage-and-empty-patch
+tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap
+contract-internal-routes
+contract-tools-list-worker
+e2e-connections-edit-and-oauth-scopes
+e2e-terminal-shell-echo
+mcp-memory-roundtrip
+orch-events-search-and-idle-report
+orch-manager-end-and-recycle
+platform-lead-own-lifecycle
+rest-schedules-crud
+session-start-ready
+tasks-memory-curation-and-wakes
+
+(node:2368) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 1783ms)
+PASS  companion-auto-recycle-flag-rules  the auto-recycle flag defaults off, persists both ways, refuses non-booleans, unknown, non-companion and unconfigured targets, and the ordinary config PUT can neither set nor clear it  (18 checks, 5656ms)
+PASS  db-legacy-capability-rows-are-rewritten-only-when-pristine  at boot a github capability row still on the old npx shape moves to the managed binary, an image-gen row on the old npx shape moves to the pinned npm install, a hand-customised or differently-kinded row is left byte for byte as it was, and a second boot changes nothing  (7 checks, 6752ms)
+PASS  mcp-tasks-relations-parents-blocks-related-and-discovered-from  tasks_update refuses a parent that is too deep, cyclic, self, in another project or that carries too tall a subtree, and rejects a whole patch with an unresolvable relation; blocks refuse 2- and 3-node cycles and self-blocks, resolve when the blocker is done and re-open when it moves back; related is symmetric and discoveredFrom lists its discoveries  (29 checks, 5686ms)
+PASS  mcp-lead-sets-and-clears-the-hold-flag-on-another-projects-card  the Lead's project_task_update sets held true, sets it false, and leaves it alone when the patch omits it, on a card of another project  (4 checks, 5142ms)
+PASS  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 131487ms)
+PASS  requests-amend-successor-lineage-and-empty-patch  a second session of the same agent can amend the ask the first filed, and an amend naming no field is refused  (4 checks, 11987ms)
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/adr/aadd1122-adr.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/02c88e51-real.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/55554444-mid.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/99998888-huge.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/deadc0de-fake.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/investigations/bbcc3344-incident/findings.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/bar.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/huge.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/mid.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/s.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/z.txt', LF will be replaced by CRLF the next time Git touches it
+PASS  tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap  decisions_for verifies sha: anchors against real history, refuses a path escape, reads the adr and investigations stores, resolves a symbol to its file, and names a file too large to scan  (15 checks, 6869ms)
+PASS  contract-internal-routes  the loopback internal routes answer with their full pinned status and body (update refusal, quarantine list/clear, shutdown without credentials, hook refusals)  (10 checks, 6489ms)
+PASS  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 6486ms)
+PASS  e2e-connections-edit-and-oauth-scopes  a bearer edit moving the host persists without leaking the secret; an oauth2 google connection stores exactly the ticked scopes; an ssh edit of only the user keeps the pin while a host move needs a new one  (18 checks, 88ms)
+PASS  e2e-terminal-shell-echo  a plain shell spawned over REST streams a typed command's real output to a loopback viewer, and is listed until deleted  (9 checks, 941ms)
+PASS  mcp-memory-roundtrip  project memory write/read is visible over REST and updates are version-gated  (5 checks, 5052ms)
+PASS  orch-events-search-and-idle-report  events_search filters by kind and session, validates kinds, and idle_report records a snooze  (8 checks, 6180ms)
+PASS  orch-manager-end-and-recycle  end_me refuses while the manager has live workers and stops it otherwise; recycle_me hands the seat to a successor and closes the old session  (6 checks, 59199ms)
+PASS  platform-lead-own-lifecycle  idle_report snoozes, resume_doc_check contains its paths, recycle_me hands the seat to a successor and end_me stops the Lead  (14 checks, 19703ms)
+PASS  rest-schedules-crud  schedule create/list/delete and unknown-delete is idempotent  (9 checks, 182ms)
+PASS  session-start-ready  a session boots the external engine, captures its engine id via the hook and reaches ready  (5 checks, 4956ms)
+PASS  tasks-memory-curation-and-wakes  memory_list shows every note with its live annotations, memory_history keeps the prior texts of an edit, memory_forget is idempotent and takes the history with it, and wake_cancel cancels one pending wake  (22 checks, 5213ms)
+
+19/19 scenarios green, 209 checks, 0 skipped
+CHUNK 8/20 EXIT=0

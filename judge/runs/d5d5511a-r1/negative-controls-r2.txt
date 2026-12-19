@@ -1,0 +1,2 @@
+r2 negative control: win32 mapping reverted (classify ignores platform)
+AssertionError [ERR_ASSERTION]: win32: a PowerShell run that exits non-zero is a failed query, not a gone pid

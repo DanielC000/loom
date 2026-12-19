@@ -1,0 +1,17 @@
+sourceTree=b759038bfbb22205145ec6e2c1f064a8538498d7
+snapshotTree=4a36b942b2b9b9dd995e5f560c008f6409efc1f3
+jobsPlanned=1
+mode=cargo
+tag=real-home-round4
+oses=windows
+packages=loom,loom-pty
+locked=true
+testFilter=real_home::tests,account_home::tests
+expectTests=real_home::tests::a_trailing_separator_spelling_of_the_real_home_is_the_real_home,real_home::tests::a_relative_spelling_of_the_real_home_is_the_real_home,real_home::tests::check_is_the_refusal_with_the_real_canonicaliser,account_home::tests::the_account_home_is_an_absolute_existing_directory,account_home::tests::the_account_home_is_the_directory_the_environment_names,real_home::tests::an_8_3_short_name_of_the_real_home_is_the_real_home,real_home::tests::case_does_not_hide_the_real_home_on_windows,real_home::tests::a_marker_name_in_any_case_counts_on_windows,real_home::tests::a_lower_case_opt_in_name_opts_in_on_windows,real_home::tests::the_account_home_is_protected_when_home_is_overridden_and_the_stamp_names_another_home,real_home::tests::the_env_derived_home_is_not_protected_when_the_account_home_is_known,real_home::tests::a_failed_account_lookup_keeps_protecting_the_env_derived_home,real_home::tests::the_whole_message_is_the_ts_template,real_home::tests::an_empty_stamp_is_no_stamp,real_home::tests::a_link_to_the_real_home_is_the_real_home,real_home::tests::a_home_that_does_not_exist_yet_under_a_linked_ancestor_is_still_the_real_home
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=22 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9112e98fc49dda908e78b56fcbbb40032aa8a240	run=49496689814.1

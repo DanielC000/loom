@@ -1,0 +1,15 @@
+diff --git a/crates/loom-session/src/actor.rs b/crates/loom-session/src/actor.rs
+index 5a77a6d76..25a6882d3 100644
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -499,9 +499,9 @@ impl Actor {
+ 
+     fn set_busy(&mut self, busy: bool) {
+         let now = self.clock.now_ms();
++        self.recorder.record_busy(&self.id, busy);
+         match &mut self.phase {
+             Phase::Ready { turn, .. } | Phase::Stopping { turn, .. } => {
+-                self.recorder.record_busy(&self.id, busy);
+                 *turn = if busy { Turn::Busy } else { Turn::Idle };
+                 if busy {
+                     self.busy_since_ms.get_or_insert(now);

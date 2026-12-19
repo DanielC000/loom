@@ -1,0 +1,36 @@
+{
+  "isError": false,
+  "data": {
+    "error": "this task's title/body changed since baseVersion 0 was read (current version is 2) — re-read it (tasks_get) and retry with the current version as baseVersion, merging your change into the current body. If `current` below is byte-identical to what you already read, nobody actually wrote it in between — you likely retried with a stale baseVersion rather than a freshly re-read one.",
+    "conflict": true,
+    "current": {
+      "id": "<id:1>",
+      "projectId": "<id:2>",
+      "title": "feat(judge): contract card",
+      "body": "Card body.\nSecond line.\n\n## Triage note — <ts>\nMore.",
+      "columnKey": "in_progress",
+      "position": "<epoch>",
+      "priority": "p2",
+      "held": false,
+      "deferred": false,
+      "deferredUntilTaskId": null,
+      "parentId": null,
+      "deferredStuck": false,
+      "deferredAt": null,
+      "deferredReason": null,
+      "deferredItems": [],
+      "deferredUntilEvent": null,
+      "heldBy": null,
+      "heldRequestId": null,
+      "repoKey": null,
+      "mergedSha": null,
+      "mergedRepoKey": null,
+      "mergedDate": null,
+      "mergedVerification": null,
+      "mergedStampSource": null,
+      "createdAt": "<ts>",
+      "updatedAt": "<ts>",
+      "version": 2
+    }
+  }
+}

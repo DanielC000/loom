@@ -1,0 +1,7 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": ["m5821-a-shared-file-marks-only-the-first-kept-claimant", "m87-claude-code-env-reaches-engine", "m94-graceful-stop-never-escalates"],
+  "tag": "finds-repin-3",
+  "retention_days": 7
+}

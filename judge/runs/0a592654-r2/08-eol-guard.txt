@@ -1,0 +1,2 @@
+PASS  every tracked text file's WORKING-TREE bytes on disk, AND every untracked-but-present text file's (never added to git — see this file's header for why those are scanned too), match the line-ending policy .gitattr
+✅ ALL PASS — the guard fires on a simulated flip in a real fixture repo, and every tracked AND untracked text file in this repo currently matches its implied line-ending policy.

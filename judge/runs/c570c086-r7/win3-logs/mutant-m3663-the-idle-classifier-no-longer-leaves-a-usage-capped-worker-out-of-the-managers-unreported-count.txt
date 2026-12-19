@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absent  an idle manager whose one live worker never reported and is parked by its own usage cap (planted in its row, no daemon-wide latch armed) is sent the idle message for a live worker that is not stranded: it neither calls the worker unreported nor says nobody else watches it nor says there are no live workers, while an idle manager whose one live worker never reported and is not capped is told it is ALSO idle and unreported  (0 checks, 87549ms)
+        ! Error: timed out waiting for session d23e5ab1-3a28-4750-9fde-f4be0acf5386 calm |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/039f51dfe346/judge/lib/client.mjs:30:9) |     at async calm (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/039f51dfe346/judge/lib/idle.mjs:10:3) |     at async holdManager (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/039f51dfe346/judge/lib/idle.mjs:13:3)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 0 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:47992) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absent: kept <home>\AppData\Local\Temp\judge-failures\manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absen-1796099374077.log
+
+EXIT=1

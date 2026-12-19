@@ -1,0 +1,136 @@
+chunk 7/8: 31 of 255 scenarios
+schedule-cron-preview
+mainline-watermark-reset-and-commondir-repin
+audit-requests-list
+companion-session-state-scope-and-order
+session-kickoff-once-never-on-resume-and-handoff-on-recycle
+orch-worker-message-idle-delivers-and-busy-queues-at-position-one
+companion-config-create-needs-a-token-and-a-chat
+connections-are-not-a-project-config-field
+setup-templates-bind-bundled-profiles-and-gate-collisions
+task-blockers-resolve-when-done
+companion-bindings-senders-home-pairing
+contract-internal-routes
+contract-responses-orchestration-fleet-and-landing
+contract-platform-handoff-text
+contract-tools-list-assistant
+presets-crud-and-validation
+mcp-project-scoping
+merge-confirm-behind-main-needs-a-git-identity
+orch-deploy-runs-the-human-set-command
+merge-gate-interval-and-ungated-landing-check
+worker-worktree-is-provisioned-per-worktree-without-secrets
+persist-crash-recovers-in-flight-worker
+platform-cross-project-reads
+rest-unknown-route-404
+rest-profiles-seeded
+rest-orchestration-status
+queue-human-entries-edit-reorder-delete
+session-spawn-env-scrub-and-disallowed-tools
+ws-fleet-deltas
+tasks-update-guards-and-versioning
+internal-routes-need-loopback-secret
+
+PASS  schedule-cron-preview  preview answers valid with a summary and the next three fire times for a good cron, and valid:false (not an error) for an empty or bad one  (7 checks, 876ms)
+PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 50ms)
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (14 checks, 13896ms)
+PASS  companion-session-state-scope-and-order  sessions_status state live equals the default, exited and all stay inside the granted project, and an exited page is capped newest first with a true total  (15 checks, 26751ms)
+PASS  session-kickoff-once-never-on-resume-and-handoff-on-recycle  a worker's kickoff reaches its engine exactly once, a resume delivers nothing new, and a recycled manager's successor receives its continuation exactly once  (8 checks, 44778ms)
+PASS  orch-worker-message-idle-delivers-and-busy-queues-at-position-one  a message to an idle worker is delivered at once, a message to a busy worker is queued at position 1  (2 checks, 23041ms)
+PASS  companion-config-create-needs-a-token-and-a-chat  creating a companion config without a bot token or without an allowed chat id is refused with a 400 naming the missing field, and nothing is stored  (9 checks, 67ms)
+PASS  connections-are-not-a-project-config-field  a project config PATCH carrying a connections key is refused with a 400 and stores nothing  (3 checks, 32ms)
+PASS  setup-templates-bind-bundled-profiles-and-gate-collisions  applied template agents are bound to the existing bundled profiles with their roles, a human apply is allowed a field-carrying profile collision but never an elevated role, and a refused apply writes nothing  (13 checks, 1027ms)
+PASS  task-blockers-resolve-when-done  a blocker is reported unresolved until its card reaches the terminal column, identically over REST and MCP  (7 checks, 4567ms)
+PASS  companion-bindings-senders-home-pairing  a chat binding needs a companion, a channel, a numeric DM chat id and a scope, a route binds once, allowed senders and pairing codes validate, and a home needs a live binding  (33 checks, 4615ms)
+PASS  contract-internal-routes  the loopback internal routes answer with their full pinned status and body (update refusal, quarantine list/clear, shutdown without credentials, hook refusals)  (10 checks, 4536ms)
+FAIL  contract-responses-orchestration-fleet-and-landing  worker_spawn, worker_list, worker_status, the merge review, worker_merge_confirm and the worker's own run_gate, gate_status, worker_report and directive_status answer with their full pinned response shapes  (11 checks, 24760ms)
+        x golden worker-list -- contract-responses-orchestration-fleet-and-landing.worker-list.json
+golden 64 lines, actual 60 lines; first difference at line 33
+          "lastEngineOutputAt": "<epoch>",
+          "lastFlushAttribution": null,
+  -       "lastMismatch": {
+  -         "at": "<epoch>",
+  -         "gen": 1,
+  -         "kind": "unmatched"
+  -       },
+  +       "lastMismatch": null,
+          "lastMismatchFusion": null,
+          "lastMismatchNoticeSuppressed": null,
+        x golden worker-status -- contract-responses-orchestration-fleet-and-landing.worker-status.json
+golden 86 lines, actual 82 lines; first difference at line 41
+        "lastError": null,
+        "lastFlushAttribution": null,
+  -     "lastMismatch": {
+  -       "at": "<epoch>",
+  -       "gen": 1,
+  -       "kind": "unmatched"
+  -     },
+  -     "lastMismatchFusion": null,
+  -     "lastMismatchNoticeSuppressed": null,
+  -     "lastMismatchPastedContentWrapReplay": null,
+  -     "lastMismatchReplay": null,
+  -     "lastPasteTripwireGiveUp": null,
+  -     "midSessionModalSince": null,
+  -     "model": null,
+  - ... 25 more golden line(s)
+  +     "lastMismatch": null,
+  +     "lastMismatchFusion": null,
+  +     "lastMismatchNoticeSuppressed": null,
+  +     "lastMismatchPastedContentWrapReplay": null,
+  +     "lastMismatchReplay": null,
+  +     "lastPasteTripwireGiveUp": null,
+  +     "midSessionModalSince": null,
+  +     "model": null,
+  +     "neverCompletedTurn": false,
+  +     "noCommit": false,
+  +     "parentSessionId": "<id:5>",
+  +     "parkedDirective": null,
+  + ... 21 more actual line(s)
+        "unconfirmedDeliveryMs": null,
+        "unresolvedCascade": null,
+        x golden worker-directive-status -- contract-responses-orchestration-fleet-and-landing.worker-directive-status.json
+golden 10 lines, actual 10 lines; first difference at line 3
+    {
+      "data": {
+  -     "currentTurnSeq": 2,
+  +     "currentTurnSeq": 1,
+        "deliveries": [],
+        "deliveryCount": 0,
+FAIL  contract-platform-handoff-text  the continuation a recycled platform lead's successor receives is pinned in full  (2 checks, 13919ms)
+        x golden handoff -- contract-platform-handoff-text.handoff.txt
+golden 2 lines, actual 25 lines; first difference at line 1
+  - ## Where things live (your resume doc)- **Resume doc:** `<home>/PLATFORM-LEAD-RESUME.md`- **Your home project's work dir (also `...
+  + ## Where things live (your resume doc)
+  + - **Resume doc:** `<home>/PLATFORM-LEAD-RESUME.md`
+  + - **Your home project's work dir (also `$LOOM_PROJECT_WORK_DIR`):** `<home>-projects/<id:1>`
+  + 
+  + Read + rewrite your living resume doc at the exact absolute path above, verbatim — do not reconstruct it, and never Glob for it ...
+  + 
+  + Load your **/platform-lead** doctrine skill first — it is your operating manual (identity, the full platform tool surface, the s...
+  + 
+  + You are your workspace's **Platform** — a warm operator with full, human-equivalent capability across every project you manage. ...
+  + 
+  + Your standing responsibilities:
+  + - Create and maintain the user's Projects, Agents, Profiles and Sessions so the orchestration queue always has well-formed work ...
+  + ... 12 more actual line(s)
+    
+PASS  contract-tools-list-assistant  an assistant session's mounts are pinned in full  (3 checks, 4560ms)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 12ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 8863ms)
+PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 25145ms)
+PASS  orch-deploy-runs-the-human-set-command  deploy exists only while a human has set orchestration.deployCommand, runs it, reports success or the failing exit code with its output tail, is rate limited per manager and settles in gate_status  (12 checks, 5579ms)
+PASS  merge-gate-interval-and-ungated-landing-check  with a merge-gate interval N the first N landings skip the gate and the next runs it; the ungated-landing safety net can refuse an ungated landing without spending its turn  (9 checks, 63833ms)
+PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 11613ms)
+PASS  persist-crash-recovers-in-flight-worker  after a daemon crash the manager and its in-flight worker are resumed by boot reconcile and the worker is back in worker_list  (5 checks, 25988ms)
+PASS  platform-cross-project-reads  list_all_schedules, events_search, agent_prompt_search, project_memory_search and gate_queue read across projects with their filters and refusals  (22 checks, 10097ms)
+PASS  rest-unknown-route-404  unknown route returns 404 JSON error  (2 checks, 7ms)
+PASS  rest-profiles-seeded  bundled profiles are seeded with stable names and roles  (2 checks, 7ms)
+PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 7ms)
+PASS  queue-human-entries-edit-reorder-delete  the human's queued composer messages can be edited, reordered and deleted while the session is busy, and edits of missing things say so  (19 checks, 44575ms)
+PASS  session-spawn-env-scrub-and-disallowed-tools  the engine's env drops the daemon's inherited Claude and Anthropic variables, and each role gets its own --disallowedTools set  (12 checks, 10025ms)
+PASS  ws-fleet-deltas  /ws/fleet says hello then pushes session upserts as sessions start  (3 checks, 437ms)
+PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 4753ms)
+PASS  internal-routes-need-loopback-secret  every /internal route except the hook relay refuses a caller without the loopback secret, reads included, and the secret opens the read-only quarantine list  (13 checks, 13ms)
+
+29/31 scenarios green, 326 checks, 0 skipped
+CHUNK 7/8 EXIT=1

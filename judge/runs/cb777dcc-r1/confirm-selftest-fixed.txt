@@ -1,0 +1,37 @@
+PASS  a genuine kill (red 2/2 on the same label, green 2/2 unmutated) is confirmed
+PASS  a flaky kill (passes alone against the mutant) is NOT confirmed: order-dependent, never survived
+PASS  a kill that reproduces 1 of 2 is unconfirmed
+PASS  a label mismatch is unconfirmed
+PASS  the label ignores the ` -- ` detail, so a changed value does not mismatch
+PASS  a non-assertion red alone (boot failure) is unconfirmed
+PASS  an unmutated red is unmutated-red even when the mutated runs reproduce
+PASS  an unmutated red wins over order-dependent
+PASS  all four runs always happen, serially, and are recorded
+PASS  decide with missing runs is unconfirmed, not confirmed
+PASS  the long label is 202 characters
+PASS  classify keeps a 202-char label whole and cuts only its detail
+PASS  a 202-char label killed by the same check every run confirms
+PASS  the label-length guard finds a literal label over the cap and its line, and passes one at the cap
+PASS  a NEW over-cap label is red, naming file, line and label
+PASS  an allowlisted over-cap label is green
+PASS  a STALE allowlist entry (label edited, or now within the cap) is red
+PASS  decideFromRuns confirms a linux-wsl red with linux-wsl controls
+PASS  decideFromRuns confirms runs with no host field (win32)
+PASS  a win32 green never validates a linux-wsl red
+PASS  a win32 control that is red does not condemn a linux-wsl kill
+PASS  --confirm defaults on, =off turns it off, anything else is an error
+PASS  the corpus has an id that is a substring of another (so the substring filter can over-select)
+PASS  negative control: --filter over-selects on that id
+PASS  --scenario-id selects exactly that scenario
+PASS  --scenario-id with an unknown id exits 2
+PASS  --scenario-id and --filter together exit 2
+PASS  a trailing --scenario-id with no value exits 2 (never selects everything)
+PASS  run-independent: --scenario-groups with --scenario-id exits 2
+PASS  run-independent: --scenario-id with --scenarios exits 2, and a trailing --scenario-id exits 2
+PASS  run-mutants.mjs: the baseline copy is removed at start, before it is first copied
+PASS  run-mutants.mjs: negative control: the same scan fails once the start-up removal is gone
+PASS  run-independent.mjs: the baseline copy is removed at start, before it is first copied
+PASS  run-independent.mjs: negative control: the same scan fails once the start-up removal is gone
+PASS  git ignores the baseline copy path
+
+confirm selftest green

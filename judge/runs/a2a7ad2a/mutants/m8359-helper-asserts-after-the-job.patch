@@ -1,0 +1,15 @@
+diff --git a/crates/loom-store/src/home_job.rs b/crates/loom-store/src/home_job.rs
+index ed4753a87..28a0621b9 100644
+--- a/crates/loom-store/src/home_job.rs
++++ b/crates/loom-store/src/home_job.rs
+@@ -42,8 +42,9 @@ pub async fn run_in_home<T: Send + 'static>(
+     let share = home.claim();
+     let run = move || {
+         let _share = share;
++        let done = job(home.clone());
+         home.assert(stage).map_err(HomeJobError::Refused)?;
+-        Ok(job(home))
++        Ok(done)
+     };
+     match tokio::task::spawn_blocking(run).await {
+         Ok(done) => done,

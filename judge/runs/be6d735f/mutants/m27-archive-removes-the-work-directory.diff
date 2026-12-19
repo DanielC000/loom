@@ -1,0 +1,13 @@
+# test: -p loom-gateway --lib project_routes::
+diff --git a/a/crates/loom-gateway/src/project_routes.rs b/b/crates/loom-gateway/src/project_routes.rs
+index 81faea8..813e50b 100644
+--- a/a/crates/loom-gateway/src/project_routes.rs
++++ b/b/crates/loom-gateway/src/project_routes.rs
+@@ -85,6 +85,7 @@ pub async fn archive(State(state): State<AppState>, Path(id): Path<String>) -> R
+     match state.store.project_act(id.clone(), guard(&state, &id, action, Confirm::NotAsked)).await.map_err(|e| failed(&e))? {
+         Acted::Refused(r) => Err(refusal_error(action, &r)),
+         Acted::Archived | Acted::Deleted(_) => {
++            remove_project_dir(&state.projects.dirs.work, &id).await;
+             let usage = measure_dir(state.projects.dirs.work.join(&id), MEASURE_MAX_ENTRIES, MEASURE_MAX_TIME).await;
+             Ok(Json(json!({ "ok": true, "workDir": { "bytes": usage.bytes, "truncated": usage.truncated } })).into_response())
+         }

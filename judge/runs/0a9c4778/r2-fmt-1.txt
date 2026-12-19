@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=5667556KB min=524288KB waited=0s at 2026-12-10T06:23:18.862Z
+judgebox run, commit dfc8d2f7735c225e2f60e63a52ab0521507dedc7 tree a286d7cce14b7ec17d98f7eba2789ac6c0021e71 (card 0a9c4778, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10647612 kB
+Diff in <home>/loom-judge/0a9c4778-fmt-2845/crates/loom/src/resume/tests/fleet.rs:22:
+ 
+ impl Scripted {
+     fn new(answers: Vec<Result<(), ResumeError>>, stuck: bool) -> Self {
+-        Self { answers: Mutex::new(answers.into()), calls: AtomicUsize::new(0), waits: AtomicUsize::new(0), stuck, stops_during_attempt: None }
++        Self {
++            answers: Mutex::new(answers.into()),
++            calls: AtomicUsize::new(0),
++            waits: AtomicUsize::new(0),
++            stuck,
++            stops_during_attempt: None,
++        }
+     }
+ 
+     fn stopped_by_its_first_attempt(mut self, stop: &CancellationToken) -> Self {
+EXIT-fmt=1
+EXIT=1

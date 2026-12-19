@@ -1,0 +1,158 @@
+RAM-GATE FreePhysicalMemory=1783908KB min=524288KB waited=1s at 2026-12-17T18:48:44.311Z
+judgebox run, commit 27f1c98407bbed03601d36971040e31bad45959a tree da57fd8ae27dc4d045f4f5e64f70895574bc02f6 (card a2a7ad2a, leg mutant-store-m8354-always-ok-guard-restored, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 168848704
+MEM MemAvailable: 11168112 kB
+patching file crates/loom-store/src/backup.rs
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling libc v0.2.191
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling foldhash v0.2.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling smallvec v1.16.5
+   Compiling hashbrown v0.17.1
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.10
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling zmij v1.0.23
+   Compiling itoa v1.0.19
+   Compiling percent-encoding v2.3.2
+   Compiling unicode-general-category v1.1.0
+   Compiling libsqlite3-sys v0.40.0
+   Compiling getrandom v0.4.3
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling synstructure v0.14.0
+   Compiling errno v0.3.15
+   Compiling hashlink v0.12.2
+   Compiling syn v2.0.119
+   Compiling once_cell v1.21.4
+   Compiling memchr v2.8.3
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_provider v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling tinyvec v1.13.3
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling thiserror v2.0.21
+   Compiling iana-time-zone v0.1.65
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling pin-project-lite v0.2.17
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling chrono v0.4.45
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling rusqlite v0.43.0
+   Compiling url v2.5.8
+   Compiling unicode-normalization v0.1.24
+   Compiling tracing-attributes v0.1.31
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling tracing-core v0.1.36
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling bytes v1.12.1
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-store-m8354-always-ok-guard-restored-5006/crates/loom-fspath)
+   Compiling tracing v0.1.44
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-store-m8354-always-ok-guard-restored-5006/crates/loom-contract)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-store-m8354-always-ok-guard-restored-5006/crates/loom-sqlite-handle)
+   Compiling uuid v1.29.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling tokio v1.54.1
+   Compiling loom-store v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-store-m8354-always-ok-guard-restored-5006/crates/loom-store)
+warning: unused variable: `guard_at`
+  --> crates/loom-store/src/backup.rs:85:13
+   |
+85 |         let guard_at = move |stage: &'static str| guard.assert(stage);
+   |             ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_guard_at`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `opened_at`
+  --> crates/loom-store/src/backup.rs:86:13
+   |
+86 |         let opened_at = move |stage: &'static str, db: &OpenedDb<'_>| opened.assert_opened(stage, db);
+   |             ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_opened_at`
+
+warning: `loom-store` (lib test) generated 2 warnings (run `cargo fix --lib -p loom-store --tests` to apply 2 suggestions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 34.18s
+     Running unittests src/lib.rs (<home>/loom-judge/a2a7ad2a-mutant-target/debug/deps/loom_store-25acac64cb096a49)
+
+running 26 tests
+test backup::tests::a_fresh_install_has_nothing_to_back_up_and_makes_no_directory ... ok
+test backup::tests::a_keep_of_zero_or_less_retains_everything ... ok
+test backup::tests::a_partial_file_never_counts_toward_keep ... ok
+test backup::tests::equal_modified_times_keep_the_larger_names ... ok
+test backup::tests::only_an_abandoned_partial_is_swept ... ok
+test backup::tests::rotation_keeps_the_newest_by_modified_time_and_touches_nothing_else ... ok
+test backup::tests::the_auto_directory_sits_under_the_backups_directory_of_the_home ... ok
+test backup::tests::the_file_name_has_no_colon ... ok
+test backup::tests::a_failed_copy_leaves_no_partial_and_no_snapshot ... ok
+test backup::tests::the_planted_name_that_sorts_last_but_is_oldest_is_pruned_first ... ok
+test home_job::tests::a_cancelled_task_is_its_own_error_and_never_a_refusal ... ok
+test home_job::tests::a_panicking_job_fails_closed_and_releases_the_claim ... ok
+test home_job::tests::a_refused_assertion_returns_the_refusal_and_the_job_never_runs ... ok
+test home_job::tests::an_asserted_job_runs_and_returns_its_value ... ok
+test home_job::tests::the_job_holds_the_home_claim_until_it_returns ... ok
+test backup::tests::a_refused_pre_purge_backup_writes_nothing_and_is_an_error ... ok
+test backup::tests::a_destination_that_cannot_be_made_does_not_fail_and_leaves_the_source_intact ... ok
+test backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing ... FAILED
+test backup::tests::the_pre_purge_snapshot_prunes_nothing_and_a_missing_database_is_none ... ok
+test backup::tests::a_snapshot_completes_while_a_writer_holds_a_transaction_open ... ok
+test backup::tests::the_async_entry_takes_a_snapshot_and_rotates ... ok
+test backup::tests::a_backup_job_that_does_not_return_is_abandoned_at_the_limit ... ok
+test backup::tests::an_abandoned_snapshot_keeps_the_ticker_busy_until_its_job_returns ... ok
+test backup::tests::a_crash_image_with_data_only_in_the_log_is_snapshotted_whole ... ok
+test backup::tests::an_abandoned_backup_job_keeps_the_home_claimed_until_it_returns ... ok
+test backup::tests::a_snapshot_is_never_visible_under_its_final_name_before_it_is_complete ... ok
+
+failures:
+
+---- backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing stdout ----
+
+thread 'backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing' (2115436) panicked at crates/loom-store/src/backup.rs:537:13:
+assertion `left == right` failed
+  left: Ok(Some("<home>/loom-judge/a2a7ad2a-tmp/loom-store-backup-refused-2115428-4eb3a386-0e4f-405e-912e-01cb9c841b77/backups/loom-2026-12-17T18-50-24.592Z.db"))
+ right: Err("refused at the backup source opened")
+
+
+failures:
+    backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing
+
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 1203 filtered out; finished in 0.34s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+    `-p loom-store --lib`
+EXIT-mutant-store-m8354-always-ok-guard-restored=101
+EXIT-leg-mutant-store-m8354-always-ok-guard-restored=101
+EXIT=101

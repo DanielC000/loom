@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4304-quarantine-raiser-verdict-is-served-to-any-batch",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "a batch of a different candidate set is refused with the standing reason -- expected {\"error\":\"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-0tvdnJ', latch id 'e32f7a0c",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a batch of a different candidate set is refused with the standing reason -- expected {\"error\":\"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-4jbEsr', latch id 'b5291bb6",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a batch of a different candidate set is refused with the standing reason -- expected {\"error\":\"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-4Ilck0', latch id 'c276453c",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6442b2dbf1572ea0992b7d5bb5107cb5f3c5d43c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T17:50:53.183Z"
+ }
+]

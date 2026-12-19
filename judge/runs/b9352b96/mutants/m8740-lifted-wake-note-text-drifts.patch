@@ -1,0 +1,13 @@
+diff --git a/crates/loom-session/src/actor.rs b/crates/loom-session/src/actor.rs
+index c65b2e151..f5157a5b5 100644
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -35,7 +35,7 @@ pub const RATE_LIMIT_NO_REPLAY_NOTE: &str = "[loom:rate-limit-resumed] The accou
+ 
+ /// What a lifted session is told when the cap killed no turn and nothing waits in its queue: the park promised an auto-wake, and replaying a
+ /// finished turn is not one. Fixed text, never interpolated with content (@decision 4ffe9724).
+-pub const RATE_LIMIT_LIFTED_WAKE_NOTE: &str = "[loom:rate-limit-resumed] The account usage limit has reset and this session is no longer on hold. Nothing was cut off, so nothing is replayed. If you were waiting on the limit (for example a worker_spawn that was deferred), retry it now and continue; if your work is already complete, report as your role normally would.";
++pub const RATE_LIMIT_LIFTED_WAKE_NOTE: &str = "[loom:rate-limit-resumed] The account usage limit has reset and this session is off hold. Nothing was cut off, so nothing is replayed. If you were waiting on the limit (for example a worker_spawn that was deferred), retry it now and continue; if your work is already complete, report as your role normally would.";
+ 
+ const BRACKET_PASTE_START: &[u8] = b"\x1b[200~";
+ const BRACKET_PASTE_END: &[u8] = b"\x1b[201~";

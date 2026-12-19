@@ -1,0 +1,1 @@
+SUPERSEDED for the codex scenario and m8213 (its row-read check passed immediately after the kill, before the exit propagated; box7 fixes that). Still counts for m8214-m8219 and the m8210 control of the usage legs.

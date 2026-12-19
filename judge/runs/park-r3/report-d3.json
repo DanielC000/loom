@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4863-a-repeated-park-is-not-flagged-already-parked",
+  "firstPass": "killed",
+  "scenario": "worker-park-stops-the-process-keeps-the-session-unretired-with-its-wake-and-a-second-park-is-idempotent-while-stop-retires",
+  "check": "a second park answers alreadyParked with the first wake, and files no second wake and no second event -- expected [{\"parked\":true,\"alreadyParked\":true,\"workerSessionId\":\"dfa10953-8c22-4f58-9ef1-cd6461ae2e13\",\"wakeId\":\"3b826388-e64b-467c-8da1-ed738825b14c\",\"wakeAt\":\"2026-12-06T08:47:38.532Z\"},1,1] got [{\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a second park answers alreadyParked with the first wake, and files no second wake and no second event -- expected [{\"parked\":true,\"alreadyParked\":true,\"workerSessionId\":\"f73ede37-28a7-4fc0-af84-ec05a178fc37\",\"wakeId\":\"a8ffe253-cd42-4a7a-8bcd-e6357200fd93\",\"wakeAt\":\"2026-12-06T08:48:32.332Z\"},1,1] got [{\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a second park answers alreadyParked with the first wake, and files no second wake and no second event -- expected [{\"parked\":true,\"alreadyParked\":true,\"workerSessionId\":\"b8408ca1-fc7c-4da3-bcf7-588b81ee8320\",\"wakeId\":\"866be2cf-cff1-470f-bbce-ae0a9b008756\",\"wakeAt\":\"2026-12-06T08:49:25.838Z\"},1,1] got [{\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ }
+]

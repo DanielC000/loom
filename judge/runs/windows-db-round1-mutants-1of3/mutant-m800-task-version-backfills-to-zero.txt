@@ -1,0 +1,20 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  db-legacy-tasks-deferral-columns-keep-their-rows  a tasks table without deferred_items and deferred_until_event opens in place: every populated column survives, the new ones read [] and null, appended hand-offs and a set trigger persist, and a corrupt stored trigger reads as null  (14 checks, 9907ms)
+FAIL  db-legacy-tasks-oldest-shape-backfills-and-keeps-cas  a tasks table with none of the migrated columns opens in place: version backfills to 1 and gates edits by compare-and-set, merge and deferral provenance read null and are never invented, a hold gains a human holder, and deferred defaults off and survives omitted patches  (19 checks, 8722ms)
+        x version backfills to 1 -- expected 1 got 0
+        x a card whose deferral columns were dropped is not deferred and carries no invented reason, stamp or ship-state -- expected [false,null,null,null,1] got [false,null,null,null,0]
+        x the list read surfaces the version too -- expected 1 got 0
+        x a body edit based on version 1 lands and moves the version to 2 -- expected ["post-migration edit",2,2] got [null,null,0]
+        x a field-only edit persists and does not bump the version -- expected ["review",2] got ["review",0]
+        x a stale base is refused naming the current version -- {"error":"this task's title/body changed since baseVersion 1 was read (current version is 0) — re-read it (tasks_get) and retry with the current version as baseVersion, merging your change into the current body. If `current` below is byte-identical to what you already read, nobody actually wrote it 
+        x and the stored body and version are untouched -- expected ["post-migration edit",2] got ["original pre-migration body",0]
+        x and the stored body is unchanged -- expected "post-migration edit" got "original pre-migration body"
+        x the current base lands and the version reaches 3 -- expected [3,3,3] got [null,0,0]
+
+1/2 scenarios green (stopped at first red: --bail), 33 checks, 0 skipped
+
+--- stderr ---
+(node:22436) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

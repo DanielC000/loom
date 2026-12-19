@@ -1,0 +1,8 @@
+{
+  "mode": "full",
+  "target": "rust",
+  "oses": ["linux", "windows"],
+  "shards": 10,
+  "tag": "ffe7c998-rust",
+  "retention_days": 7
+}

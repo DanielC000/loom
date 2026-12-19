@@ -1,0 +1,47 @@
+chunk 3/16: 21 of 336 scenarios
+setup-home-templates-and-init
+session-adopt-orphaned-workers-refusals
+connections-create-name-collisions-across-kinds
+mcp-operators-refuse-the-human-only-merge-gate-keys
+orch-worker-set-mode-validation-and-audit
+requests-amend-lead-surface-and-foreign-refusal
+setup-templates-roster-board-seed-and-apply-effects
+companion-capability-grants
+contract-rest-project-reads
+contract-tools-list-setup
+e2e-fleet-event-push-and-resync
+e2e-project-lifecycle-vault-move-and-repo-entries
+mcp-conformance-suite
+merge-quarantine-latch-survives-a-restart
+orch-escalation-and-refusals
+worker-spawn-report-merge
+platform-agent-clone-and-profile-assign
+rest-task-relations
+session-diff-of-worker-branch
+session-hook-token-required
+tasks-requests-reads-and-decision-index
+
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 1750ms)
+PASS  session-adopt-orphaned-workers-refusals  the human adopt route needs a newManagerId and refuses unknown sessions and the same session  (4 checks, 5043ms)
+PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 86ms)
+PASS  mcp-operators-refuse-the-human-only-merge-gate-keys  the Lead and the Setup Assistant refuse orchestration.mergeGate and keep a stored one through unset and replace, the Setup Assistant also refuses ungatedLandingCheckCommand, and the Lead may set but never clear that command  (26 checks, 11663ms)
+PASS  orch-worker-set-mode-validation-and-audit  worker_set_mode refuses bypassPermissions, unknown modes, plan for a worker and a worker that is not the caller's, and every accepted call files a set_worker_mode event under the manager  (11 checks, 19895ms)
+PASS  requests-amend-lead-surface-and-foreign-refusal  the Platform Lead amends its own ask and a project manager cannot amend the Lead's  (5 checks, 12303ms)
+PASS  setup-templates-roster-board-seed-and-apply-effects  the bundled presets have exactly their documented names, rosters and starter card, apply creates those agents and that card, and a refused apply writes nothing  (13 checks, 158ms)
+PASS  companion-capability-grants  grants are per capability and project, validate the capability, mode and project, warn when co-granted risky levers, update only what exists, and delete by capability  (17 checks, 5231ms)
+PASS  contract-rest-project-reads  one project's REST reads (board, tasks, a task, agents, memory, config history, merge gate, git log, an agent's sessions, a session transcript) answer with their full pinned shapes  (10 checks, 5137ms)
+PASS  contract-tools-list-setup  a setup operator's loom-tasks and loom-setup tools/list are pinned in full  (7 checks, 4983ms)
+PASS  e2e-fleet-event-push-and-resync  /ws/fleet pushes each orchestration event as it is appended, the frame equals the REST row, and a reconnect resyncs missed events from REST  (15 checks, 6192ms)
+PASS  e2e-project-lifecycle-vault-move-and-repo-entries  moving the vault round-trips and reports agents whose startup prompt names the old path; a vault inside the repo and bad repo entries are refused with named causes  (17 checks, 1000ms)
+PASS  mcp-conformance-suite  the pinned MCP conformance suite's per-check results against each router mount match the recorded baseline  (9 checks, 28146ms)
+PASS  merge-quarantine-latch-survives-a-restart  a latch outlives a daemon restart with the same fields and is cleared only by a human  (7 checks, 74988ms)
+PASS  orch-escalation-and-refusals  platform_escalate files a card on the Platform board and escalation_status tracks it; inbox_pull, resume_doc_check and recycle_reattempt answer or refuse as documented  (9 checks, 5957ms)
+PASS  worker-spawn-report-merge  a manager spawns a worker on a card; its done report moves the card to review; the confirmed merge lands one conventional commit and retires the worker  (18 checks, 29185ms)
+PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 6829ms)
+PASS  rest-task-relations  task parent/blockedBy relations are validated and reported  (3 checks, 184ms)
+PASS  session-diff-of-worker-branch  a worker's diff shows its committed change as a patch, a session with no branch is 404, and an unknown session is 404  (7 checks, 6619ms)
+PASS  session-hook-token-required  POST /internal/hook refuses a missing or wrong per-session token  (3 checks, 5025ms)
+PASS  tasks-requests-reads-and-decision-index  task_requests_list and task_request_get read a card's Requests without consuming them and scope by task and project, and decisions_for indexes the anchors and records in the project's own repo  (19 checks, 11356ms)
+
+21/21 scenarios green, 260 checks, 0 skipped
+CHUNK 3/16 EXIT=0

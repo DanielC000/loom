@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8704-platform-escalation-card-is-deleted-after-filing",
+  "firstPass": "killed",
+  "scenario": "lead-parked-by-idle-report-is-woken",
+  "check": "(L125) the escalation's board card is readable by its id -> HTTP 200 -- got 404: {\"error\":\"task not found\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(L125) the escalation's board card is readable by its id -> HTTP 200 -- got 404: {\"error\":\"task not found\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(L125) the escalation's board card is readable by its id -> HTTP 200 -- got 404: {\"error\":\"task not found\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a4a3ef072d7d188746d13d11abf0120e7b8fd14c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T09:07:36.548Z"
+ }
+]

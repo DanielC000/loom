@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=3457292KB min=2621440KB waited=64s at 2026-12-05T10:57:17.079Z
+SCRUB-REFUSED: ssh's known-hosts warning survived scrubbing; 237 bytes withheld
+EXIT=0

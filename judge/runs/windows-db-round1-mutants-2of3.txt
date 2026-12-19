@@ -1,0 +1,12 @@
+OK   m812-old-connections-allow-plain-http  exit=1  killed by db-legacy-connections-columns-migrate-in-place: x a non-oauth, non-ssh row carries no oauth, ssh or header keys -- id,name,host,authScheme,projectId,createdAt,allowPlainHttp,autoProvisioned  7s
+OK   m813-old-connections-lose-ssh-read-only  exit=1  killed by db-legacy-connections-columns-migrate-in-place: x the raw backfills of the ssh and oauth columns on the old row are read-only on, shell syntax off, empty allow and risky lists, no reauth -- expected  7s
+OK   m814-old-schedules-are-authored-by-a-human  exit=1  killed by db-legacy-schedules-created-by-reads-null-not-human: x its author reads null, never an invented human or agent -- expected null got "human"  5s
+OK   m815-legacy-gate-ops-read-unsurfaced  exit=1  killed by db-legacy-pending-gate-ops-table-and-columns: x the legacy row is kept and reads pending and surfaced, with no project and no verdict -- expected ["pending",1,null,null,null] got ["orphaned-by-res  13s
+OK   m816-vault-only-backfill-skipped  exit=1  killed by db-legacy-projects-columns-migrate-in-place: x a row whose repo and vault paths are the same folder is vaultOnly -- expected true got false  6s
+OK   m817-deny-globs-backfill-empty  exit=1  killed by db-legacy-projects-columns-migrate-in-place: x the dropped flag and lists read their defaults, not the values they held -- expected [false,["mockups/**"],[],[]] got [false,[],[],[]]  6s
+OK   m818-human-hold-migration-repeats-every-boot  exit=1  killed by db-legacy-human-hold-column-migrates-to-held-once: x a later boot with the marker present moves nothing: the card put back on blocked stays there -- expected ["blocked",false] got ["todo",true]  6s
+OK   m819-promoted-hold-is-agent-clearable  exit=1  killed by db-legacy-human-hold-column-migrates-to-held-once: x a card on a humanHold column is held by a human and moved to the ready lane -- expected [true,"human","todo"] got [true,"agent","todo"]  6s
+OK   m820-sticky-policy-matches-not-carried  exit=1  killed by db-legacy-card-policy-sticky-matches-and-waivers-carry-over: x a card retitled before the upgrade keeps its sticky policy, unmet -- expected [["p1","approved-request","unmet"]] got []  5s
+OK   m821-memory-version-gate-off  exit=1  killed by db-project-memory-version-gate-ignores-an-updated-at-collision: x the stale writer is refused although its stamp matches -- {"id":"a7e5f8e8-1e4f-43c5-8524-eacb64089f34","projectId":"d4a0c2b8-25c6-4869-8b82-5971dc18  13s
+
+10/10 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

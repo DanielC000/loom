@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15010624KB min=2621440KB waited=0s at 2026-12-19T04:10:17.343Z
+OK   m1936-merge-review-files-filter-ignores-the-file-names  exit=1  killed (rule-3 confirmed) by mcp-worker-merge-review-scopes-the-diff-to-a-file-or-glob-and-spills-an-oversized-patch-to-a-readable-file: x (3) a files filter matches exactly one file, the right one -- {"filesChanged":0,"insertions":0,"deletions":0,"files":[],"patch":"","rawTitle":"feat(  43s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

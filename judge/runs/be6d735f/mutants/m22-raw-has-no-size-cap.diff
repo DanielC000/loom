@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib vault_routes::
+diff --git a/a/crates/loom-gateway/src/vault_routes.rs b/b/crates/loom-gateway/src/vault_routes.rs
+index 0ac4292..3745552 100644
+--- a/a/crates/loom-gateway/src/vault_routes.rs
++++ b/b/crates/loom-gateway/src/vault_routes.rs
+@@ -121,7 +121,7 @@ pub async fn raw(
+     }
+     let wanted = rel.clone();
+     let stat = blocking(move || vault_guard::stat(&vault, &wanted)).await?.ok_or_else(|| ApiError::not_found("file not found"))?;
+-    if stat.size > RAW_MAX_BYTES {
++    if false {
+         return Ok((StatusCode::PAYLOAD_TOO_LARGE, Json(json!({ "error": "file too large" }))).into_response());
+     }
+     let content_type = vault_guard::content_type(&rel);

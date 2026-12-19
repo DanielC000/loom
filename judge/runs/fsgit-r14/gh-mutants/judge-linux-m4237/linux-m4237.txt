@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15037220KB min=2621440KB waited=0s at 2026-12-03T05:45:16.082Z
+OK   m4237-the-snapshot-copies-the-main-file-and-leaves-the-write-ahead-log-behind  exit=1  killed (rule-3 confirmed) by db-backup-a-boot-snapshots-an-existing-database-with-the-data-a-crash-left-in-the-write-ahead-log-and-a-fresh-install-writes-none: x (boot) the snapshot opens as a database with the rows the crashed daemon had committed -- expected [2,8] got ["unreadable","unreadable"]  20s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

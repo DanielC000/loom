@@ -1,0 +1,530 @@
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+FAIL [STRICT] b1-mcp-round2.tsv project-mcp-read-sessionenv-masking.mjs: 0/40 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L127 "(platform list_all_projects) found the fixture project"
+      unaccounted L128 "(platform list_all_projects)"
+      unaccounted L129 "(platform list_all_projects)"
+      unaccounted L130 "(platform list_all_projects) ★ sibling config value round-trips verbatim"
+      unaccounted L134 "(setup list_all_projects) found the fixture project"
+      unaccounted L135 "(setup list_all_projects)"
+      unaccounted L136 "(setup list_all_projects)"
+      unaccounted L137 "(setup list_all_projects) ★ sibling config value round-trips verbatim"
+      ... and 32 more
+FAIL [STRICT] b1-mcp-round2.tsv project-mcp-read-alertwebhook-masking.mjs: 0/58 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L135 "(platform list_all_projects) found the fixture project"
+      unaccounted L136 "(platform list_all_projects)"
+      unaccounted L137 "(platform list_all_projects) ★ sibling events array round-trips verbatim"
+      unaccounted L138 "(platform list_all_projects) ★ sibling config value round-trips verbatim"
+      unaccounted L142 "(setup list_all_projects) found the fixture project"
+      unaccounted L143 "(setup list_all_projects)"
+      unaccounted L145 "★ the STORED alertWebhook.url is untouched after both list_all_projects reads"
+      unaccounted L149 "(platform project_get)"
+      ... and 50 more
+FAIL [STRICT] b1-mcp-round2.tsv project-mcp-sessionenv-redaction.mjs: 0/20 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L119 "(platform project_configure) accepted"
+      unaccounted L120 "(platform project_configure)"
+      unaccounted L121 "(platform project_configure)"
+      unaccounted L122 "(platform project_configure) ★ the unrelated write landed (sibling confirmation preserved)"
+      unaccounted L123 "(platform project_configure) ★ the STORED sessionEnv is untouched (real value, not the mas"
+      unaccounted L128 "(setup project_configure) accepted"
+      unaccounted L129 "(setup project_configure)"
+      unaccounted L130 "(setup project_configure)"
+      ... and 12 more
+FAIL [STRICT] b1-mcp-round2.tsv platform-gatecommand-non-clearable.mjs: 0/19 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L61 "set gateCommand ${label} is REFUSED"
+      unaccounted L63 "blank/whitespace set: stored config unchanged"
+      unaccounted L66 "non-string gateCommand ${label} is rejected by the validator, NOT with the blank wording"
+      unaccounted L68 "non-string sets: stored config unchanged"
+      unaccounted L71 "unset orchestration.gateCommand is REFUSED"
+      unaccounted L73 "unset of the PREFIX \\\"orchestration\\\" is REFUSED"
+      unaccounted L76 "unset spelled ${JSON.stringify(shape)} is REFUSED"
+      unaccounted L79 "replace:true omitting gateCommand is REFUSED"
+      ... and 11 more
+FAIL [STRICT] b1-mcp-round2.tsv merge-gate-off-config.mjs: 0/23 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L38 "(1) PLATFORM_DEFAULTS.orchestration.mergeGate is \\\"on\\\""
+      unaccounted L39 "(1) resolveConfig(undefined) ⇒ \\\"on\\\""
+      unaccounted L40 "(1) resolveConfig({}) ⇒ \\\"on\\\""
+      unaccounted L41 "(1) a project override \\\"off\\\" resolves to \\\"off\\\""
+      unaccounted L42 "(1) a project override \\\"on\\\" stays \\\"on\\\""
+      unaccounted L46 "(2) human project validator ACCEPTS mergeGate:\\\"off\\\""
+      unaccounted L47 "(2) human project validator REJECTS a bad value"
+      unaccounted L49 "(2) AGENT project-config shape REJECTS orchestration.mergeGate"
+      ... and 15 more
+FAIL [STRICT] b1-mcp-round2.tsv ungated-landing-check-config.mjs: 0/19 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L37 "(1) PLATFORM_DEFAULTS has an EMPTY ungatedLandingCheckCommand (no check by default)"
+      unaccounted L38 "(1) PLATFORM_DEFAULTS ungatedLandingCheckTimeoutMs is 600000"
+      unaccounted L39 "(1) resolveConfig({}) leaves the command empty and the timeout at the default"
+      unaccounted L40 "(1) a project override pairs the SAME way gateCommand/gateCommandTimeoutMs do"
+      unaccounted L44 "(1) ORCHESTRATION_TIMEOUT_MS_BOUNDS carries ungatedLandingCheckTimeoutMs {min:1000,max:180"
+      unaccounted L49 "(2) human validator ACCEPTS a real command"
+      unaccounted L50 "(2) human validator ACCEPTS an empty string (disables the check)"
+      unaccounted L51 "(2) human validator REJECTS a whitespace/\\\"&&\\\"-only command (same gateCommandSchema refin"
+      ... and 11 more
+FAIL [STRICT] b1-mcp-round2.tsv commit-trailers-config.mjs: 0/26 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L35 "(1) PLATFORM_DEFAULTS.orchestration.commitTrailers is \\\"on\\\""
+      unaccounted L36 "(1) PLATFORM_DEFAULTS.orchestration.commitLogBody is \\\"on\\\""
+      unaccounted L37 "(1) resolveConfig({}) defaults both to \\\"on\\\""
+      unaccounted L38 "(1) resolveConfig({}) leaves a pre-existing sibling field untouched (no regression)"
+      unaccounted L40 "(1) an override on BOTH keys resolves verbatim"
+      unaccounted L42 "(1) the two keys resolve INDEPENDENTLY — overriding one leaves the other at its default"
+      unaccounted L52 "(1) primary ResolvedRepo carries the project-level resolved commitTrailers"
+      unaccounted L53 "(1) primary ResolvedRepo carries the project-level resolved commitLogBody"
+      ... and 18 more
+FAIL [STRICT] b1-mcp-round2.tsv reserved-home-manager-agent-guard.mjs: 0/8 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L69 "(a) createAgentCore REJECTS a manager-role profile into a reserved project"
+      unaccounted L71 "(a) the rejected manager-into-reserved call created NO agent row"
+      unaccounted L75 "(b) createAgentCore SUCCEEDS for a worker-role profile into a reserved project (not a blan"
+      unaccounted L80 "(c) createAgentCore SUCCEEDS for a profile-less agent into a reserved project"
+      unaccounted L85 "(d) createAgentCore SUCCEEDS for a manager-role profile into a non-reserved project"
+      unaccounted L92 "(e) cloneAgentCore REJECTS cloning a manager-role source into a reserved target project"
+      unaccounted L94 "(e) the rejected manager-role clone-into-reserved created NO agent row"
+      unaccounted L99 "(f) cloneAgentCore SUCCEEDS cloning a worker-role source into a reserved target project (c"
+FAIL [STRICT] b1-mcp-round2.tsv reserved-home-manager-agent-reassign-guard.mjs: 0/17 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L132 "(A1) agent_update REJECTS reassigning a manager-role profile onto an agent in a reserved p"
+      unaccounted L134 "(A1) the rejected agent_update made NO write"
+      unaccounted L137 "(A2) agent_update SUCCEEDS reassigning a worker-role profile into the SAME reserved projec"
+      unaccounted L141 "(A3) agent_update SUCCEEDS reassigning a manager-role profile into a NON-reserved project "
+      unaccounted L146 "(B1) profile_assign REJECTS assigning a manager-role profile onto an agent in a reserved p"
+      unaccounted L148 "(B1) the rejected profile_assign made NO write"
+      unaccounted L151 "(B2) profile_assign SUCCEEDS assigning a worker-role profile into the SAME reserved projec"
+      unaccounted L155 "(B3) profile_assign SUCCEEDS assigning a manager-role profile into a NON-reserved project "
+      ... and 9 more
+FAIL [STRICT] b1-mcp-round2.tsv platform-project-update-reserved-rename.mjs: 0/6 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L99 "(1) renaming a reserved project is refused (error present)"
+      unaccounted L100 "(1) stored name is unchanged after the refused rename"
+      unaccounted L104 "(2) a same-name patch on a reserved project succeeds (no-op, not refused)"
+      unaccounted L110 "(3) a vaultPath-only edit to a reserved project still succeeds"
+      unaccounted L111 "(3) the reserved project's name is still unchanged after the vaultPath edit"
+      unaccounted L115 "(4) renaming a non-reserved project still succeeds"
+FAIL [STRICT] b1-mcp-round2.tsv worker-spawn-agent-gate.mjs: 0/13 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L101 "(c) absent agentId rejected (no silent self-bind to the manager's agent)"
+      unaccounted L104 "(c') unknown agentId rejected"
+      unaccounted L108 "(b) spawning under a manager-role agent is rejected (names the agent + role)"
+      unaccounted L110 "(b') spawning under a platform-role agent is rejected"
+      unaccounted L116 "(a) Dev-agent spawn succeeds, role=worker"
+      unaccounted L117 "(a) worker BINDS to the nominated Dev agent (NOT the manager's agentMgr)"
+      unaccounted L118 "(a) DB row persists agent_id = the nominated worker agent"
+      unaccounted L119 "(a) DB row persists role=worker"
+      ... and 5 more
+FAIL [STRICT] b1-mcp-round2.tsv worker-spawn-task-gate.mjs: 13/13 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+FAIL [STRICT] b1-mcp-round2.tsv worker-spawn-held-guard.mjs: 6/6 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+FAIL [STRICT] b1-mcp-round2.tsv worker-spawn-deferred-guard.mjs: 0/4 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L88 "(1) a spawn onto a deferred (not held) card succeeds — deferred is not a brake"
+      unaccounted L92 "(2) a spawn onto a held (not deferred) card is still rejected"
+      unaccounted L94 "(2) no worktree/worker side effect from the rejected spawn"
+      unaccounted L98 "(3) a card that is BOTH held and deferred is rejected — held wins regardless of deferred"
+FAIL [STRICT] b1-mcp-round2.tsv worker-spawn-agent-name.mjs: 7/7 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+FAIL [STRICT] b1-mcp-round2.tsv worker-spawn-task-prefix.mjs: 0/5 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L102 "(1) 8-char taskId prefix resolves and spawns a worker on the right task"
+      unaccounted L103 "(1) the task moved to in_progress"
+      unaccounted L106 "(2) ambiguous taskId prefix rejected, naming both candidate ids"
+      unaccounted L109 "(2) neither ambiguous-prefix task moved off backlog (nothing spawned)"
+      unaccounted L115 "(3) a full taskId still resolves (historical contract preserved)"
+FAIL [STRICT] b1-mcp-round2.tsv task-column-guard.mjs: 0/16 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L80 "(1) create with a VALID columnKey returns a Task on that column"
+      unaccounted L81 "(1) the card was inserted"
+      unaccounted L84 "(2) create with an OMITTED columnKey lands in defaultLanding (backlog)"
+      unaccounted L88 "(3) ★ create with an UNKNOWN columnKey is REJECTED (returns {error})"
+      unaccounted L89 "(3) ★ the rejected create inserted NO card (not orphaned off-board)"
+      unaccounted L90 "(3) the error names the bad key + the valid columns"
+      unaccounted L97 "(4) create accepts a column that exists on the CUSTOM board"
+      unaccounted L99 "(4) ★ a DEFAULT-board key ('review') is rejected on the custom board (resolved, not hardco"
+      ... and 8 more
+FAIL [STRICT] b1-mcp-round2.tsv task-title-no-html-escape.mjs: 0/8 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L32 "(a) createProjectTask returns the title unescaped"
+      unaccounted L33 "(a) createProjectTask returns the body unescaped"
+      unaccounted L35 "(a) stored title reads back byte-identical (no &lt;/&gt;/&amp;)"
+      unaccounted L36 "(a) stored body reads back byte-identical"
+      unaccounted L37 "(a) stored title contains a literal '<', never '&lt;'"
+      unaccounted L43 "(b) updateProjectTask returns the patched title unescaped"
+      unaccounted L45 "(b) stored title after update reads back byte-identical"
+      unaccounted L46 "(b) stored body after update reads back byte-identical"
+FAIL [STRICT] b1-mcp-round2.tsv tasks-priority.mjs: 0/16 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L42 "legacy table has NO priority column before migration"
+      unaccounted L49 "migration added the priority column (toTask reads it)"
+      unaccounted L52 "legacy rows backfill to 'p2'"
+      unaccounted L53 "migration leaves other fields intact (title/body/columnKey/position)"
+      unaccounted L59 "createProjectTask defaults to p2"
+      unaccounted L61 "createProjectTask honors explicit priority"
+      unaccounted L65 "updateProjectTask returns the patched priority"
+      unaccounted L66 "updateProjectTask persists priority"
+      ... and 8 more
+FAIL [STRICT] b1-mcp-round2.tsv task-deferred-until-event-guard.mjs: 0/20 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L35 "setup: card created"
+      unaccounted L39 "(1) no error"
+      unaccounted L40 "(1) ack carries the value"
+      unaccounted L41 "(1) persisted — getTask round-trips it"
+      unaccounted L46 "(2) an unrecognized kind is refused with {error}"
+      unaccounted L47 "(2) nothing written — deferredUntilEvent unchanged"
+      unaccounted L48 "(2) the companion columnKey change in the SAME patch was ALSO rejected (whole-patch-reject"
+      unaccounted L52 "(3) a whitespace-only key is refused with {error}"
+      ... and 12 more
+FAIL [STRICT] b1-mcp-round2.tsv task-deferred-reason-truncation-guard.mjs: 0/26 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L53 "(setup) the fixture reason is genuinely substantial"
+      unaccounted L65 "destructive case"
+      unaccounted L67 "(1) placeholder is under the 25% floor of the fixture reason"
+      unaccounted L69 "(1) THE FIX: a destructive deferredReason write is REFUSED"
+      unaccounted L70 "(1) the error names the CURRENT length"
+      unaccounted L71 "(1) the error names the PROPOSED length"
+      unaccounted L72 "(1) currentLength/proposedLength are also broken out structurally"
+      unaccounted L73 "(1) the refusal returns the CURRENT (untouched) deferredReason to reconcile against"
+      ... and 18 more
+FAIL [STRICT] b1-mcp-round2.tsv tasks-get-taskid-alias.mjs: 0/5 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L56 "(1) tasks_get({id}) still resolves the card (regression)"
+      unaccounted L60 "(2) tasks_get({taskId}) resolves the SAME card via the alias"
+      unaccounted L65 "(3) tasks_get({taskId, projectId}) — projectId tolerated + ignored, still resolves"
+      unaccounted L69 "(4) tasks_get({}) — neither id nor taskId → explicit error naming both params"
+      unaccounted L73 "(5) tasks_get({id, taskId}) — id (canonical) wins when both are given"
+FAIL [STRICT] b1-mcp-round2.tsv tasks-get-body-excerpt.mjs: 0/22 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L99 "(setup) positive control: default read's body is the full, unexcerpted body"
+      unaccounted L100 "(setup) positive control: default read carries no bodyExcerpt/bodyCharsFull keys at all"
+      unaccounted L104 "(A) bodyGrep: bodyExcerpt:true is stamped"
+      unaccounted L105 "(A) bodyGrep: bodyCharsFull equals the ORIGINAL body's length"
+      unaccounted L106 "(A) bodyGrep: case-insensitive match — both the ALL-CAPS and mixed-case STATUS lines match"
+      unaccounted L107 "(A) bodyGrep: body contains ONLY the matching lines, newline-joined, in original order"
+      unaccounted L109 "(A) bodyGrep: every NON-matching line is genuinely ABSENT from the response body (not just"
+      unaccounted L114 "(A) bodyGrep 0-match: not an error"
+      ... and 14 more
+FAIL [STRICT] b1-mcp-round2.tsv tasks-get-fields-projection.mjs: 0/13 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L85 "(A) setup: default read resolves the right task"
+      unaccounted L86 "(A) positive control: default read carries columnKey/priority/held (fields we'll later dro"
+      unaccounted L88 "(A) positive control: default read also carries the requests/merged/deferredItems enrichme"
+      unaccounted L94 "(B) fields projection: response key set is EXACTLY {id,title} — no columnKey/priority/held"
+      unaccounted L96 "(B) fields projection: values are correct (projection didn't corrupt content)"
+      unaccounted L102 "(C) unknown field name: call succeeds (not an error) and the real field (id) still resolve"
+      unaccounted L104 "(C) unknown field name: the bogus name never appears as a key, and no other field leaks in"
+      unaccounted L109 "(D) fields:[\\\"title\\\"] alone omits id — not auto-added"
+      ... and 5 more
+FAIL [STRICT] b1-mcp-round2.tsv tasks-list-fields-projection.mjs: 0/13 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L99 "(A) setup: default (unprojected) read returned both seeded cards"
+      unaccounted L100 "(A) positive control: default read carries deferredReason with its real content"
+      unaccounted L102 "(A) positive control: default read also carries columnKey/priority/held (the fields we'll "
+      unaccounted L108 "(A) fields projection: still returns both cards"
+      unaccounted L109 "(A) fields projection: response stayed inline (small enough not to need spill)"
+      unaccounted L114 "(A) fields projection: every row's key set is EXACTLY {id,title} — no columnKey/priority/h"
+      unaccounted L116 "(A) fields projection: id/title VALUES still correct (projection didn't corrupt content)"
+      unaccounted L121 "(B) unknown field name: call succeeds (not an error) and still returns both cards"
+      ... and 5 more
+FAIL [STRICT] b1-mcp-round2.tsv tasks-list-ndjson-filter.mjs: 0/16 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L71 "(3) listProjectTasks idPrefix narrows to matching ids"
+      unaccounted L73 "(4) listProjectTasks titleContains narrows by case-insensitive substring"
+      unaccounted L75 "(4) titleContains is case-insensitive"
+      unaccounted L77 "(3) an idPrefix matching nothing is an empty list, not an error"
+      unaccounted L98 "(1) tasks_list's raw text is NOT itself valid JSON (it's NDJSON, not a JSON array)"
+      unaccounted L99 "(1) tasks_list's raw text has one line per task"
+      unaccounted L102 "(1) each NDJSON line parses to a task summary with the expected fields"
+      unaccounted L104 "(1) all three seeded tasks are present"
+      ... and 8 more
+FAIL [STRICT] b1-mcp-round2.tsv tasks-list-parentid-prefix-resolve.mjs: 0/15 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L103 "(R) an EXACT full id always resolves, any length"
+      unaccounted L106 "(R) an unambiguous 8-char prefix resolves to the full parent id"
+      unaccounted L109 "(R) an ambiguous 8-char prefix returns {error}, never a silent pick"
+      unaccounted L110 "(R) the ambiguous error names BOTH candidate parent ids"
+      unaccounted L113 "(R) a too-short (<8 char) ref resolves to {parentId:null}, not an error"
+      unaccounted L116 "(R) a well-formed but non-existent id resolves to {parentId:null}, not an error"
+      unaccounted L120
+      unaccounted L128 "(C) a full parent id returns EXACTLY that parent's own children"
+      ... and 7 more
+FAIL [STRICT] b1-mcp-round2.tsv tasks-filter.mjs: 0/14 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L43 "default drops the terminal/done card (a-done absent)"
+      unaccounted L44 "default keeps non-terminal cards (a-backlog, a-review)"
+      unaccounted L45 "default is a SUMMARY — no body field"
+      unaccounted L46 "summary rows carry {id,title,columnKey,position,updatedAt}"
+      unaccounted L52 "config-derived terminal: projB drops b-archived (its last column), keeps b-todo"
+      unaccounted L57 "excludeDone:false includes a-done"
+      unaccounted L61 "columns:['review'] returns only a-review"
+      unaccounted L63 "columns:['done'] with default excludeDone yields nothing"
+      ... and 6 more
+FAIL [STRICT] b1-mcp-round2.tsv events-search-manager-surface.mjs: 0/26 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L92 "(1) events_search IS registered on the manager's own MCP surface"
+      unaccounted L96 "(1) no-filter read returns an envelope, ALWAYS {events,total,returned,offset,nextOffset}"
+      unaccounted L97 "(1) total reflects ONLY P1's 2 rows (never P2's 2)"
+      unaccounted L98 "(1) the foreign project's id/name/task title never appear anywhere in the response"
+      unaccounted L102 "(2a) `projectId` is HARD-REJECTED by the strict schema (isError) — there is no argument ch"
+      unaccounted L103 "(2a) the rejection names the unrecognized param"
+      unaccounted L106 "(2b) kind-filtered read still returns ONLY P1's row (1), never P2's build_gate row"
+      unaccounted L109 "(2c) filtering by the FOREIGN project's own session id returns EMPTY, not that session's P"
+      ... and 18 more
+FAIL [STRICT] b1-mcp-round2.tsv manager-requests-list.mjs: 0/43 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L117 "requests_list is registered on the loom-orchestration surface"
+      unaccounted L121 "(D) default read excludes consumed by default (see (B)) but never leaks pOther's row"
+      unaccounted L126 "(D) no combination of filters surfaces another project's request"
+      unaccounted L138 "(D) requests_list has NO projectId param to widen the read"
+      unaccounted L140 "(D) requests_list exposes exactly state/type/includeConsumed/mine/limit/offset/fields"
+      unaccounted L146 "(A) state:pending returns only pending rows"
+      unaccounted L148 "(A) type:permission returns only the permission row"
+      unaccounted L150 "(A) state+type AND together"
+      ... and 35 more
+FAIL [STRICT] b1-mcp-round2.tsv question-ask-notice-advisory.mjs: 0/15 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L64 "(1) notice + action: advisory returned"
+      unaccounted L65 "(1) the notice is STILL filed (non-blocking), in its own 'notice' state"
+      unaccounted L69 "(2) notice + fulfillmentTarget: advisory returned"
+      unaccounted L72 "(3) bare notice: NO advisory"
+      unaccounted L75 "(4) prose-only owner action on a notice: NO advisory (structural trigger only, by design)"
+      unaccounted L78 "(5) permission + action: NO advisory"
+      unaccounted L81 "(6) notice with attachments field only: NO advisory"
+      unaccounted L85 "(8) the advisory does not tell the agent to pass `supersedes`"
+      ... and 7 more
+FAIL [STRICT] b1-mcp-round2.tsv question-pull-bounded.mjs: 0/23 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L91 "(A) fixture sanity: total answered rows exceed a single pull's budget"
+      unaccounted L92 "(A) the first pull did NOT return every row"
+      unaccounted L93 "(A) remaining > 0 on the first pull"
+      unaccounted L94 "(A) a note is present when remaining > 0"
+      unaccounted L95 "(A) the returned entries' total serialized size stays within the budget"
+      unaccounted L100 "(A) leftover rows are still 'answered' in the DB (not consumed)"
+      unaccounted L101 "(A) the purge call only named the CONSUMED ids, never a leftover/remaining id"
+      unaccounted L105 "(B) the second pull returns exactly the leftover rows"
+      ... and 15 more
+FAIL [STRICT] b1-mcp-round2.tsv held-request-link.mjs: 0/21 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L95 "setup: the decision request is filed with no taskId"
+      unaccounted L99 "(A) an unresolvable heldRequestId is REJECTED"
+      unaccounted L100 "(A) nothing was written on rejection"
+      unaccounted L112 "(A) a request from ANOTHER project cannot be linked (cross-project scoping)"
+      unaccounted L116 "(F) the trimmed ack echoes heldRequestId"
+      unaccounted L120 "(B) heldRequestId round-trips"
+      unaccounted L121 "(B) heldRequestState resolves LIVE, state:pending"
+      unaccounted L122 "(B) heldRequestState carries the request's title"
+      ... and 13 more
+FAIL [STRICT] b1-mcp-round2.tsv held-in-task-summary.mjs: 0/11 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L103 "(1) setup: tasks_list returned all four seeded cards"
+      unaccounted L105 "(1) tasks_list: human-held card projects held:true, heldBy:\\\"human\\\""
+      unaccounted L107 "(1) tasks_list: agent-held card projects held:true, heldBy:\\\"agent\\\""
+      unaccounted L109 "(1) tasks_list: a NON-held card reads held:false, heldBy:null (no false positive)"
+      unaccounted L111 "(1) tasks_list: the deferred (not held) card reads held:false, heldBy:null"
+      unaccounted L115 "(3) tasks_list: deferred still projects and VARIES (true on t-deferred, false on the rest)"
+      unaccounted L133 "(2) setup: list_all_tasks returned all four seeded cards"
+      unaccounted L135 "(2) list_all_tasks: human-held card projects held:true, heldBy:\\\"human\\\" — the extension n"
+      ... and 3 more
+FAIL [STRICT] b1-mcp-round2.tsv task-terminal-lane-request-warning.mjs: 0/29 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L70 "(1) terminal move: no error"
+      unaccounted L71 "(1) pendingRequestWarning is present"
+      unaccounted L72 "(1) pendingRequestWarning names exactly the one pending request"
+      unaccounted L73 "(1) pendingRequestWarning carries the request id"
+      unaccounted L74 "(1) pendingRequestWarning carries the ACTUAL question title, not a generic label"
+      unaccounted L76 "(6) NEVER BLOCKS: the move actually landed despite the pending Request"
+      unaccounted L81 "(2) terminal move with nothing pending: no error"
+      unaccounted L82 "(2) pendingRequestWarning key is ABSENT (not an empty array)"
+      ... and 21 more
+FAIL [STRICT] b1-mcp-round2.tsv skill-write-permission-refusal.mjs: 0/19 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L95 "(a) skill_write [${vector}]: refused"
+      unaccounted L96 "(a) skill_write [${vector}]: error names the vector id"
+      unaccounted L97 "(a) skill_write [${vector}]: wrote NOTHING to the store"
+      unaccounted L117 "(a') skill_write [${label}]: refused"
+      unaccounted L118 "(a') skill_write [${label}]: error names the vector id (${vectorId})"
+      unaccounted L120 "(a') skill_write [${label}]: wrote NOTHING to the store"
+      unaccounted L134 "(b) skill_edit: a confirmed edit that introduces shell-inline is REFUSED"
+      unaccounted L136 "(b) skill_edit: the original content is UNCHANGED (edit wrote nothing)"
+      ... and 11 more
+FAIL [STRICT] b1-mcp-round2.tsv agent-assignable-profile-guard.mjs: 0/16 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L109 "assignAgentProfile REJECTS a \"${label}\"-role profile"
+      unaccounted L111 "assignAgentProfile left aMine's profileId UNCHANGED after the \"${label}\" rejection"
+      unaccounted L115 "assignAgentProfile REJECTS a profile carrying vaultWrite:true"
+      unaccounted L117 "assignAgentProfile left aMine's profileId UNCHANGED after the vaultWrite rejection"
+      unaccounted L123 "assignAgentProfile REJECTS a profile carrying documentConversion:true"
+      unaccounted L125 "assignAgentProfile left aMine's profileId UNCHANGED after the documentConversion rejection"
+      unaccounted L126 "assignAgentProfile REJECTS a profile carrying harness \\\"codex\\\""
+      unaccounted L128 "assignAgentProfile left aMine's profileId UNCHANGED after the harness rejection"
+      ... and 8 more
+FAIL [STRICT] b1-mcp-round2.tsv platform-ungated-minting.mjs: 0/44 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L104 "(precondition) isLoomDev() is FALSE (LOOM_DEV unset)"
+      unaccounted L167 "(1) validateProfile CREATE accepts role:'platform' (a legal profile ROW)"
+      unaccounted L169 "(1) validateProfile UPDATE allows REASSIGNING an existing profile's role TO 'platform' (un"
+      unaccounted L176 "(1) startNew on a role:'platform'-profile agent (no explicit role) resolves role to null ("
+      unaccounted L177 "(1) the DB row persists role=null too"
+      unaccounted L188 "(2) a role:'platform' session DOES reach /mcp-platform with LOOM_DEV unset (resolveRole tr"
+      unaccounted L199 "(2) session_spawn(role:'platform') is REJECTED on the platform surface"
+      unaccounted L200 "(2) the rejected self-elevation attempt created NO session"
+      ... and 36 more
+FAIL [STRICT] b1-mcp-round2.tsv gate-status-cross-project-redaction.mjs: 0/54 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unparseable range text "a passed op" in "Not asserted:"
+      unparseable range text "cancelled and error ops" in "Not asserted:"
+      unparseable range text "retry and batch retry" in "Not asserted:"
+      unparseable range text "notApplicable" in "Not asserted:"
+      unparseable range text "a legacy op with a null projectId" in "Not asserted:"
+      unaccounted L112 "(precondition) gate_status IS registered on BOTH managers' surfaces"
+      unaccounted L143 "(same-project, fail) state is settled and passed:false"
+      unaccounted L144 "(same-project, fail) steps is the REAL array — no redaction for the owning project"
+      unaccounted L146 "(same-project, fail) outputTail is the REAL tail"
+      unaccounted L148 "(same-project, fail) gateDetail.failingTest/stderrTail are REAL"
+      unaccounted L150 "(same-project, fail) reason is the REAL raw error text (round 2)"
+      unaccounted L152 "(same-project, fail) emitCompareTestFiles/emitCompareNotHermeticExcluded are REAL (round 2"
+      unaccounted L155 "(same-project, fail) validatedHead/headWarning are REAL (round 2)"
+      ... and 46 more
+FAIL [STRICT] b1-mcp-round2.tsv gate-status-outputfile-redaction.mjs: 0/17 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L84 "(precondition) deploy IS registered on mgrA's surface"
+      unaccounted L85 "(precondition) gate_status IS registered on BOTH managers' surfaces"
+      unaccounted L92 "(precondition) mgrA's deploy succeeds and returns a real opId"
+      unaccounted L96 "(same-project) state is settled"
+      unaccounted L97 "(same-project) outputFile is the REAL path — no redaction for the owning project"
+      unaccounted L100 "(same-project) outputTail is present too (both fields visible to the owner)"
+      unaccounted L105 "(foreign — precondition) the op is STILL resolvable at all (this tool is genuinely unscope"
+      unaccounted L107 "(foreign — THE FIX) outputFile is REDACTED (absent) for a manager on a DIFFERENT project"
+      ... and 9 more
+FAIL [STRICT] b1-mcp-round2.tsv merge-confirm-ownership-refusal-not-cached.mjs: 0/11 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L91 "(op1, wrong manager) settled"
+      unaccounted L92 "(op1, wrong manager) refused with a genuine ownership error, not some other failure"
+      unaccounted L98 "(op1, wrong manager) the refusal fires before any pendingOps mint/attach — no freshMint on"
+      unaccounted L99 "(op1, wrong manager) nothing was cached in the registry under this worker's merge key"
+      unaccounted L100 "(op1, wrong manager) no gate ever ran — the refusal fires before any git/gate work"
+      unaccounted L108 "(op2, rightful parent) settled"
+      unaccounted L112 "(op2, rightful parent) NOT refused as \\\"not your worker\\\" — this caller genuinely owns the"
+      unaccounted L113 "(op2, rightful parent) a real merge actually ran and succeeded"
+      ... and 3 more
+FAIL [STRICT] b1-mcp-round2.tsv merge-batch-foreign-candidate-refused-before-attach.mjs: 0/7 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L141 "(1) scenario A (unrelated manager) is refused as 'not your worker'"
+      unaccounted L142 "(1) scenario A: pendingOps.attach was NEVER called"
+      unaccounted L146 "(1) scenario B (recycled successor, not reparented) is refused as 'not your worker'"
+      unaccounted L147 "(1) scenario B: pendingOps.attach was NEVER called"
+      unaccounted L152 "(2) buildBatchDedupeKey DIFFERS between the foreign manager and the true owner for the SAM"
+      unaccounted L157 "(4) [spy sanity / negative control] the TRUE owner's batch call DOES reach attach()"
+      unaccounted L158 "(4) [sanity] the true owner's own batch was not itself refused as 'not your worker'"
+FAIL [STRICT] b1-mcp-round2.tsv vault-path-repo-containment.mjs: 0/30 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L120 "(A1) manager project_update rebinding vaultPath to a SUBFOLDER of repoPath → rejected"
+      unaccounted L121 "(A1) rejected subdir rebind left vaultPath UNCHANGED"
+      unaccounted L127 "(A2) manager project_update rebinding vaultPath to the PARENT of repoPath → rejected"
+      unaccounted L128 "(A2) rejected parent-containment rebind left vaultPath UNCHANGED"
+      unaccounted L134 "(A3) manager project_update rebinding vaultPath to a SUBFOLDER of a registered repo → reje"
+      unaccounted L135 "(A3) rejected registry-subdir rebind left vaultPath UNCHANGED"
+      unaccounted L140 "(A4) manager project_update rebinding vaultPath to a DISTINCT unrelated path → succeeds"
+      unaccounted L169 "(B1) setup project_update rebinding vaultPath to a SUBFOLDER of repoPath → rejected"
+      ... and 22 more
+FAIL [STRICT] b1-mcp-round2.tsv task-relations.mjs: 0/118 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unparseable range text "blocker merged" in "Not asserted:"
+      unparseable range text "deleted blocker" in "Not asserted:"
+      unparseable range text "the ready filter" in "Not asserted:"
+      unparseable range text "the deferral alias and roll-ups" in "Not asserted:"
+      unaccounted L68 "(P) parentId set on a child succeeds"
+      unaccounted L69 "(P) the child row carries parentId"
+      unaccounted L70 "(P) a grandchild (2 levels below the top card) is allowed"
+      unaccounted L72 "(P) a 3rd level below the top card is REFUSED"
+      unaccounted L73 "(P) ...and the error says what WOULD work (attach to its own parent / make top-level)"
+      unaccounted L74 "(P) ...and nothing was written by the refused call"
+      unaccounted L76 "(P) parenting an ancestor under its own descendant is REFUSED as a cycle"
+      unaccounted L78 "(P) a card cannot be its own parent"
+      ... and 110 more
+FAIL [STRICT] b1-mcp-round2.tsv connections-plain-http.mjs: 0/89 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L54 "A: classifyAddress(${JSON.stringify(addr)}) === ${cls}"
+      unaccounted L69 "B: default is OFF (metadata has no allowPlainHttp key)"
+      unaccounted L71 "B: opt-in with a private literal + port is stored and reads back true"
+      unaccounted L72 "B: the host is stored as host:port, scheme never in it"
+      unaccounted L73 "B: a public IP literal is refused at save even with the opt-in"
+      unaccounted L74 "B: ':80' is refused for plain http (URL drops the default port)"
+      unaccounted L75 "B: ':443' stays refused for https but is a plain port for http"
+      unaccounted L76 "B: a scheme in the host is refused even with the opt-in"
+      ... and 81 more
+FAIL [STRICT] b1-mcp-round2.tsv entity-row-fields-guard.mjs: 0/16 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L77
+      unaccounted L78
+      unaccounted L79
+      unaccounted L84 "projectFields drops an unnamed input field (real fixture, real function)"
+      unaccounted L85 "agentFields drops an unnamed input field (real fixture, real function)"
+      unaccounted L86 "profileFields drops an unnamed input field (real fixture, real function)"
+      unaccounted L89 "projectFields preserves values"
+      unaccounted L90 "agentFields preserves values"
+      ... and 8 more
+FAIL [STRICT] b1-mcp-round2.tsv profile-harness-read.mjs: 0/12 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L52 "(1 repro) positive control: a SET harness survives the raw wire round-trip"
+      unaccounted L53 "(1 repro) THE DEFECT: an UNSET harness's key is entirely ABSENT from the raw wire round-tr"
+      unaccounted L59 "(2 fix) profileFields(): a SET harness still reads through unchanged"
+      unaccounted L60 "(2 fix) profileFields(): an UNSET harness now reads back explicitly as `null`, no longer a"
+      unaccounted L62 "(2 fix) profileFields(): the harness key is present on the wire in BOTH cases now"
+      unaccounted L64 "(2 fix) profileFields(): UNSET (null) and explicitly-SET-to-a-value remain DISTINGUISHABLE"
+      unaccounted L66 "(2 fix) profileFields(undefined) still passes undefined straight through (unchanged degene"
+      unaccounted L72 "(3 scope) db.getProfile() raw output for the UNSET profile is untouched: harness is still "
+      ... and 4 more
+FAIL [STRICT] b1-mcp-round2.tsv surface-subset.mjs: 0/7 accounted
+      STALE: no anchor recorded; re-check the line numbers against the current reference, then run: node judge/tools/check-row-notes.mjs --anchor b1-mcp-round2.tsv
+      unaccounted L70 "both surfaces registered tools"
+      unaccounted L74 "loom-setup (${setupTools.length} tools) is a STRICT SUBSET of loom-platform (${platformToo"
+      unaccounted L78 "loom-platform includes skill_list (the closed gap)"
+      unaccounted L79 "loom-platform includes skill_write (the closed gap)"
+      unaccounted L85 "invariant is one-directional (platform has ${platformOnly.length} tools setup lacks, e.g. "
+      unaccounted L87 "the elevated tools stay platform-ONLY (never on the operator surface)"
+      unaccounted L95 "negative control: a setup tool ABSENT from platform WOULD fail the gate (proves teeth)"
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 151 pinned rows checked, 148 incomplete (48 in strict rounds)

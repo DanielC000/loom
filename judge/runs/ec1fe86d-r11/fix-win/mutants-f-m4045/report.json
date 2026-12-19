@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4045-the-companions-dropped-answer-also-claims-routing-to-the-successor",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "the companion's message to a live-but-recycled session is dropped, names the successor and carries nothing but a note -- expected [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"e67a7714-07c6-48f7-8466-58ff14d0a4a8\"},\"string\"] got [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"e67a7714-07c6-48f7-8466-58ff14d0a4a8\",\"routedTo\":\"e6",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the companion's message to a live-but-recycled session is dropped, names the successor and carries nothing but a note -- expected [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"92c70724-2fd5-47c8-b5ae-2797443ac7d1\"},\"string\"] got [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"92c70724-2fd5-47c8-b5ae-2797443ac7d1\",\"routedTo\":\"92",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the companion's message to a live-but-recycled session is dropped, names the successor and carries nothing but a note -- expected [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"556d9faf-d5fc-4443-a325-40f9ec05d610\"},\"string\"] got [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"556d9faf-d5fc-4443-a325-40f9ec05d610\",\"routedTo\":\"55",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0f0a0fb869a275a433be28cd57561d01dfe01d7c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ }
+]

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block  agent_create and agent_update on the Setup assistant and the Lead answer the saved agent with an exact promptWarning naming each tool the prompt names that the resolved role cannot call (the bare name and the mcp__ form, an off-surface manager tool in a worker prompt, an unconditional connection tool without a connection), and no promptWarning key for an on-surface tool, plain prose, an unknown snake_case word, a companion tool, an empty prompt or a profile-less agent naming only a task tool; a patch that touches only the name or only the profile re-reads the stored prompt against the resolved profile  (14 checks, 11504ms)
+        x lead agent_update: switching back to the worker profile warns about the same stored prompt -- expected [null,"startupPrompt names tool(s) not on this agent's resolved role surface: worker_spawn. Double-check the role/profile actually has access, or the agent will burn failed lookups at runtime."] got [null,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:38640) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block: kept <home>\AppData\Local\Temp\judge-failures\mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-a-1796116943844.log
+
+EXIT=1

@@ -1,0 +1,17 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-stops-the-process-keeps-the-session-unretired-with-its-wake-and-a-second-park-is-idempotent-while-stop-retires  a manager's worker_park of an idle worker answers parked with the wake it filed, the worker's process exits, the worker_list row reads parked with that wake time, no worker_retired event is filed, the session is not archived and its wake is kept; a second park answers alreadyParked with the same wake and files nothing, while worker_stop of another worker retires it, cancels its wake and archives it  (9 checks, 81664ms)
+        x the worker_list row reads exited and parked, with the park wake's time -- expected ["exited",true,"2026-12-06T07:19:05.645Z"] got ["dangling",null,null]
+        x the park is not a retirement: no worker_retired event, one worker_parked event naming the manager as the source, the wake and its time -- expected [0,[{"source":"manager","wakeId":"5c2f75c0-09ff-4ad2-87f3-4ca01172c10e","wakeAt":"2026-12-06T07:19:05.645Z"}]] got [0,[]]
+        x the parked worker is not archived, keeps its one wake and keeps its engine session id -- expected [false,1,"201c288b-70b4-4ef2-a74f-12a1d35dc793"] got [true,1,null]
+        x a second park answers alreadyParked with the first wake, and files no second wake and no second event -- expected [{"parked":true,"alreadyParked":true,"workerSessionId":"036011d0-1fe7-4654-82dd-20a81ae1111e","wakeId":"5c2f75c0-09ff-4ad2-87f3-4ca01172c10e","wakeAt":"2026-12-06T07:19:05.645Z"},1,1] got [{"parked":false,"refused":true,"reason":"not-live","message":"this worker has no live process to park"},1,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:27000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-stops-the-process-keeps-the-session-unretired-with-its-wake-and-a-second-park-is-idempotent-while-stop-retires: kept <home>\AppData\Local\Temp\judge-failures\worker-park-stops-the-process-keeps-the-session-unretired-with-its-wake-and-a-se-1796481597098.log
+
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2596-a-wake-aimed-at-a-retired-successor-is-not-redirected",
+  "firstPass": "killed",
+  "scenario": "db-resume-a-wake-aimed-at-a-retired-recycle-successor-is-redirected-to-its-live-predecessor-and-an-ordinary-archived-manager-is-resumed",
+  "check": "with its predecessor live the wake is redirected there and filed under the predecessor -- expected [\"3df85a2e-d9b8-4418-9418-d129d9badc5f\",\"event-trigger\"] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "with its predecessor live the wake is redirected there and filed under the predecessor -- expected [\"324f63b0-01a6-4f72-aa7d-1c429f622818\",\"event-trigger\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "with its predecessor live the wake is redirected there and filed under the predecessor -- expected [\"e209eccd-a8e1-4e82-9835-23481e0b010e\",\"event-trigger\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78a533a316e6a1a5e45262192734d325c9fff511",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ }
+]

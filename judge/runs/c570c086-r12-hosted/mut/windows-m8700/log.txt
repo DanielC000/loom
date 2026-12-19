@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13506224KB min=2621440KB waited=3s at 2026-12-19T11:24:41.613Z
+OK   m8700-restart-intent-boot-escalates-again-without-dedupe  exit=1  killed (rule-3 confirmed) by mcp-parked-large-kickoff-is-escalated-once-at-a-restart-intent-boot-and-nudged-only-at-the-next: x (6) (positive anchor) the second intent boot, which declines the escalation, nudges the parked worker instead -- null  822s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

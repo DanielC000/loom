@@ -1,0 +1,263 @@
+RAM-GATE FreePhysicalMemory=30991456KB min=524288KB waited=0s at 2026-12-19T07:24:03.576Z
+judgebox run, commit c67cb96ef75bf9881c72295428a1c00ad37d643a tree c6fc964178b61ec2786f283e0e2f6a55179a1e90 (card b9352b96, leg test-session, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 92485856
+MEM MemAvailable: 11136108 kB
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/b9352b96-test-session-43310/crates/loom-pty)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/b9352b96-test-session-43310/crates/loom-session)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.90s
+     Running unittests src/lib.rs (<home>/loom-judge/b9352b96-target/debug/deps/loom_session-96551da4167747c0)
+
+running 212 tests
+test actor::tests::a_command_left_in_the_channel_at_the_end_gets_the_dead_session_answer ... ok
+test actor::tests::a_dead_session_drops_what_it_is_given ... ok
+test actor::tests::a_draft_typed_while_booting_is_still_in_force_once_ready ... ok
+test actor::tests::a_context_exhausted_block_is_published_with_the_composers_give_up_deadline ... ok
+test actor::tests::a_drain_hold_set_while_booting_is_still_in_force_once_ready ... ok
+test actor::tests::a_carried_report_never_overtakes_the_handoff_of_a_held_successor ... ok
+test actor::tests::a_busy_session_queues_and_the_turn_end_drains_in_order ... ok
+test actor::tests::a_flush_takes_the_whole_queue_once_oldest_first ... ok
+test actor::tests::a_head_insert_goes_first_without_a_leapfrog ... ok
+test actor::tests::a_human_message_is_refused_by_a_modal_hold_set_while_booting ... ok
+test actor::tests::a_held_entry_waits_while_a_later_arrival_goes_out ... ok
+test actor::tests::a_handed_off_arrival_never_runs_its_delivery_marker_and_the_drain_tail_does ... ok
+test actor::tests::a_human_message_is_refused_while_a_modal_holds_the_screen_and_an_agent_one_queues ... ok
+test actor::tests::a_human_submit_hold_queues_an_arrival_until_it_passes ... ok
+test actor::tests::a_lift_after_a_finished_turn_replays_nothing_and_wakes_an_empty_queue_with_the_fixed_note_once ... ok
+test actor::tests::a_lift_after_a_finished_turn_drains_what_queued_and_adds_no_note ... ok
+test actor::tests::a_lift_after_the_handoff_is_queued_sends_the_handoff_once_and_no_note ... ok
+test actor::tests::a_lift_of_a_session_that_is_not_held_answers_false_and_drains_nothing ... ok
+test actor::tests::a_lift_without_the_note_frees_the_session_and_sends_nothing ... ok
+test actor::tests::a_note_that_a_drain_hold_would_race_is_queued_not_written ... ok
+test actor::tests::a_parked_session_with_no_turn_to_replay_is_told_so_with_the_ts_text ... ok
+test actor::tests::a_rate_limited_stop_failure_ends_the_turn_and_holds_the_queue_undrained ... ok
+test actor::tests::a_replay_on_a_stopping_session_is_queued_not_written ... ok
+test actor::tests::a_replay_that_a_drain_hold_would_race_is_queued_with_its_sender_and_route_not_written ... ok
+test actor::tests::a_requeued_arrival_is_framed_as_a_possible_duplicate_and_drains_alone ... ok
+test actor::tests::a_resume_lifts_the_hold_and_replays_the_killed_turn_ahead_of_the_held_queue ... ok
+test actor::tests::a_resume_on_a_busy_session_replays_nothing ... ok
+test actor::tests::a_resume_on_an_ended_session_is_false_and_writes_nothing ... ok
+test actor::tests::a_resume_with_no_turn_to_replay_drains_what_was_held_and_queues_the_note_behind_it ... ok
+test actor::tests::a_retry_wait_is_published_with_the_earliest_give_up_deadline ... ok
+test actor::tests::a_same_sender_arrival_is_spliced_next_to_its_sender_and_the_run_drains_as_one_turn ... ok
+test actor::tests::a_session_stopped_while_booting_stays_not_ready_until_it_is ... ok
+test actor::tests::a_second_resume_never_sends_a_finished_turn_again ... ok
+test actor::tests::a_session_that_has_a_turn_to_replay_is_never_sent_the_note ... ok
+test actor::tests::a_stop_bumps_the_submit_generation_each_time_it_is_asked ... ok
+test actor::tests::a_stop_clears_the_queue_and_holds_every_later_drain ... ok
+test actor::tests::a_stop_failure_that_is_not_a_cap_ends_the_turn_and_drains_without_holding ... ok
+test actor::tests::an_arrival_drained_through_the_queue_behind_a_held_entry_runs_its_delivery_marker ... ok
+test actor::tests::an_actor_started_with_the_hold_queues_every_input_until_the_resume ... ok
+test actor::tests::an_enqueue_on_a_stopping_session_is_queued_and_never_dropped ... ok
+test actor::tests::an_exhausted_session_lets_only_the_composer_through ... ok
+test actor::tests::an_idle_ready_session_hands_a_message_over_at_once_as_one_bracketed_paste ... ok
+test actor::tests::every_command_left_at_the_end_gets_the_answer_an_exited_actor_gives ... ok
+test actor::tests::the_byte_bound_is_measured_at_plan_time_not_at_enqueue ... ok
+test actor::tests::every_drained_member_is_marked_delivered_even_when_a_marker_fails ... ok
+test actor::tests::the_exited_phase_carries_the_same_code_as_the_exit_record ... ok
+test actor::tests::the_handoff_latch_holds_the_queue_even_with_no_usage_hold ... ok
+test actor::tests::identical_output_chunks_wake_no_snapshot_watcher_and_a_real_change_does ... ok
+test actor::tests::the_drain_clears_an_expired_human_submit_deadline_and_the_viewers_read_does_not ... ok
+test actor::tests::the_killed_turn_flag_is_cleared_by_the_lift_that_replays_it ... ok
+test actor::tests::the_lift_that_abandons_a_resume_sends_no_wake_note ... ok
+test actor::tests::the_note_is_not_sent_to_a_busy_session_nor_when_there_was_no_hold_nor_twice ... ok
+test actor::tests::the_plan_and_the_write_use_the_generation_before_the_submit_increments_it ... ok
+test claim::tests::a_recycle_claim_cannot_carry_a_cap - should panic ... ok
+test actor::tests::two_system_messages_never_share_a_turn ... ok
+test claim::tests::a_resume_refused_for_a_live_holder_says_what_both_judge_scenarios_assert ... ok
+test actor::tests::updating_a_queued_messages_hold_is_honoured_by_the_planner ... ok
+test claim::tests::an_unreadable_fact_refuses_the_start_without_passing_for_a_resume_refusal_or_a_skip ... ok
+test claim::tests::a_start_held_by_the_pause_or_a_kill_all_is_a_halt_that_no_text_check_reads_as_a_task_claim ... ok
+test claim::tests::every_refusal_carries_the_reference_wording_for_its_path ... ok
+test claim::tests::only_a_claim_that_clears_on_its_own_is_transient ... ok
+test claim::tests::the_409_mapping_and_the_boot_skip_read_the_prefix_and_nothing_looser ... ok
+test claim::tests::the_skip_log_lines_name_eight_characters_of_the_session ... ok
+test clock::tests::the_system_clock_reads_wall_time_in_epoch_milliseconds ... ok
+test entry::tests::a_new_entry_maps_the_system_sender_to_no_identity ... ok
+test clock::tests::the_tokio_clock_moves_only_when_the_paused_clock_advances ... ok
+test entry::tests::a_route_key_joins_channel_and_chat_with_a_nul_and_no_route_is_empty ... ok
+test entry::tests::only_the_human_composer_escapes_the_exhaustion_hold ... ok
+test entry::tests::only_the_literal_system_sender_loses_its_identity ... ok
+test entry::tests::the_length_is_counted_in_utf16_code_units ... ok
+test entry::tests::the_separator_length_is_its_utf16_length ... ok
+test phase::tests::a_session_stopped_before_it_was_ready_is_still_starting ... ok
+test phase::tests::an_exhausted_session_is_blocked_unless_the_composer_has_an_entry ... ok
+test phase::tests::an_expired_human_submit_deadline_is_cleared_by_the_clear_and_not_by_the_read ... ok
+test phase::tests::each_hold_is_named_alone ... ok
+test phase::tests::nothing_blocks_an_empty_queue_or_a_dead_session ... ok
+test phase::tests::every_queued_entry_inside_its_hold_is_a_retry_wait ... ok
+test phase::tests::the_drain_block_names_are_the_reference_names ... ok
+test phase::tests::the_immediate_gate_refuses_what_the_drain_refuses ... ok
+test phase::tests::the_immediate_gate_exempts_the_composer_from_exhaustion_and_honours_the_arrivals_own_hold ... ok
+test phase::tests::the_phase_maps_to_the_planners_gates ... ok
+test phase::tests::the_viewer_names_the_first_gate_in_its_own_order ... ok
+test plan_drain::tests::a_different_route_breaks_a_same_route_run ... ok
+test plan_drain::tests::a_different_route_breaks_an_agent_run ... ok
+test plan_drain::tests::a_different_sender_breaks_the_run ... ok
+test plan_drain::tests::a_differing_proactive_flag_breaks_a_same_route_run ... ok
+test plan_drain::tests::a_differing_proactive_flag_breaks_an_agent_run ... ok
+test plan_drain::tests::a_gate_holds_even_for_a_composer_entry_when_exhausted ... ok
+test plan_drain::tests::a_held_entry_ends_a_same_route_run_but_a_requeued_one_joins ... ok
+test plan_drain::tests::a_held_entry_ends_an_agent_run ... ok
+test plan_drain::tests::a_held_head_is_skipped_for_the_first_free_entry ... ok
+test plan_drain::tests::a_hold_ends_at_its_deadline_and_a_fully_held_queue_is_a_hold ... ok
+test plan_drain::tests::a_requeued_head_drains_alone ... ok
+test plan_drain::tests::a_requeued_entry_never_extends_a_run ... ok
+test plan_drain::tests::a_run_never_mixes_kinds ... ok
+test plan_drain::tests::a_run_that_exactly_fills_the_byte_bound_is_admitted ... ok
+test plan_drain::tests::a_same_sender_run_drains_as_one_turn ... ok
+test plan_drain::tests::a_session_that_is_not_exhausted_drains_the_head ... ok
+test plan_drain::tests::a_warning_from_the_same_sender_does_not_join_an_agent_run ... ok
+test plan_drain::tests::an_exhausted_session_drains_one_composer_entry_wherever_it_sits ... ok
+test plan_drain::tests::an_exhausted_session_with_no_free_composer_entry_holds ... ok
+test plan_drain::tests::composer_entries_coalesce_and_a_senderless_entry_ends_the_run ... ok
+test plan_drain::tests::distinct_agent_senders_drain_one_per_turn ... ok
+test plan_drain::tests::each_gate_holds_alone ... ok
+test plan_drain::tests::several_gates_at_once_are_still_a_hold ... ok
+test plan_drain::tests::the_byte_bound_counts_the_separators ... ok
+test plan_drain::tests::the_byte_bound_is_measured_in_utf16_units ... ok
+test plan_drain::tests::the_byte_bound_keeps_two_large_messages_apart ... ok
+test plan_drain::tests::the_count_bound_stops_a_run ... ok
+test plan_drain::tests::the_human_submit_hold_ends_at_its_deadline ... ok
+test plan_drain::tests::the_legacy_toggle_coalesces_every_sender ... ok
+test plan_drain::tests::the_legacy_toggle_ignores_kind ... ok
+test plan_drain::tests::two_null_senders_never_coalesce ... ok
+test plan_drain::tests::two_system_nudges_never_coalesce_but_two_real_senders_do ... ok
+test plan_drain::tests::warnings_coalesce_without_a_bound ... ok
+test plan_insert::tests::a_different_route_or_proactive_flag_is_not_an_anchor ... ok
+test plan_insert::tests::a_fractional_count_scans_floor_of_it_and_bounds_the_rest_by_ceil ... ok
+test plan_insert::tests::a_frozen_entry_still_anchors_its_own_sender ... ok
+test plan_insert::tests::a_head_insert_goes_first_without_reorder_or_leapfrog ... ok
+test plan_insert::tests::a_null_sender_never_reorders ... ok
+test plan_insert::tests::a_same_sender_arrival_moves_up_next_to_its_senders_last_entry ... ok
+test plan_insert::tests::a_quiet_entry_is_leapfrogged_at_most_max_count_times ... ok
+test plan_insert::tests::a_warning_from_the_same_sender_is_not_an_anchor ... ok
+test plan_insert::tests::a_warning_never_reorders ... ok
+test plan_insert::tests::only_the_displaced_entries_count_a_leapfrog ... ok
+test plan_insert::tests::an_empty_queue_takes_the_arrival_at_zero ... ok
+test plan_insert::tests::the_scan_looks_back_only_max_count_entries ... ok
+test plan_insert::tests::the_scan_stops_at_a_held_entry ... ok
+test plan_insert::tests::the_scan_stops_at_a_requeued_entry ... ok
+test plan_insert::tests::with_nothing_to_anchor_on_an_arrival_goes_to_the_tail ... ok
+test spawn_failure::tests::the_connect_timeout_hint_has_exact_edges_and_is_windows_only ... ok
+test spawn_failure::tests::the_description_and_last_error_carry_the_reference_wording ... ok
+test tests::a_hook_is_applied_in_arrival_order_with_the_commands_around_it ... ok
+test tests::a_deadline_is_compared_against_wall_time ... ok
+test tests::a_failed_start_discards_the_hooks_it_kept ... ok
+test tests::a_message_reaches_the_pty_and_the_snapshot_shows_it_without_a_message_to_the_actor ... ok
+test tests::a_kill_that_fails_is_an_error_and_not_an_already_exited_answer ... ok
+test tests::a_panic_in_one_actor_ends_that_session_and_nothing_else ... ok
+test tests::a_resume_dropped_after_its_send_still_replays_the_killed_turn_exactly_once ... ok
+test tests::a_hook_sent_while_the_start_is_spawning_reaches_the_session_in_order ... ok
+test tests::a_second_actor_for_one_id_is_refused_and_its_child_is_released ... ok
+test tests::a_session_that_is_not_ready_queues_until_it_is ... ok
+test registry::tests::a_later_session_of_the_same_id_neither_inherits_nor_loses_census_rows ... ok
+test tests::a_resume_dropped_before_its_send_changes_nothing ... ok
+test tests::a_call_whose_actor_dies_before_it_answers_gets_the_exited_answer_per_method ... ok
+test tests::a_session_whose_process_exited_is_not_reachable ... ok
+test tests::a_failed_or_abandoned_start_gives_its_id_back ... ok
+test tests::a_panicked_session_is_dead_and_gone_before_its_tree_kill_finishes ... ok
+test tests::a_recorder_that_panics_settles_the_row_as_failed_and_keeps_the_exit ... ok
+test tests::a_panicked_session_settles_its_exit_after_its_row_in_both_outcomes ... ok
+test tests::an_enqueue_whose_actor_ends_before_it_answers_is_a_dead_session_drop ... ok
+test tests::a_ticket_of_an_earlier_session_of_the_id_is_never_applied_by_the_next_one ... ok
+test tests::a_tree_is_killed_without_the_actor_and_only_the_captured_one ... ok
+test tests::an_exit_is_dead_at_once_and_settles_only_after_its_row_commits ... ok
+test tests::a_watched_tool_hook_is_never_refused_by_a_full_command_queue ... ok
+test tests::a_stop_clears_the_queue_kills_the_tree_and_ends_the_session ... ok
+test tests::every_handle_call_answers_a_gone_session_as_an_exited_actor_does ... ok
+test tests::an_exit_whose_row_never_commits_settles_as_failed_after_the_bound ... ok
+test tests::an_id_mid_spawn_is_live_or_starting_and_a_failed_spawn_is_not ... ok
+test tests::an_id_whose_exit_row_is_pending_refuses_a_restart_as_exit_pending_on_both_paths ... ok
+test tests::the_bounds_come_from_the_javascript_numbers_the_knobs_hold ... ok
+test tests::inbound_mcp_requests_are_counted_per_router_for_live_sessions_only ... ok
+test tests::an_exit_whose_row_fails_still_settles_as_failed ... ok
+test tests::the_barrier_answers_gone_for_a_hook_a_session_ended_without_applying ... ok
+test tests::the_drain_block_and_its_deadline_are_published_in_the_snapshot ... ok
+test tests::the_reconcile_tick_drains_a_queue_whose_hold_expired_by_the_clock ... ok
+test tests::the_barrier_answers_applied_once_the_hook_is_applied_and_timed_out_while_it_is_not ... ok
+test tests::resuming_a_session_that_is_gone_answers_false ... ok
+test tests::the_command_channel_holds_exactly_its_bound_and_a_caller_waits_for_room ... ok
+test tests::the_start_buffer_is_bounded_and_never_discards_a_hook_that_must_be_kept ... ok
+test tests::start_spawns_through_the_backend_on_a_blocking_thread ... ok
+test tests::wait_ready_resolves_true_only_once_the_session_is_ready ... ok
+test tests::the_exit_row_records_the_exit_code_of_the_process ... ok
+test tests::two_concurrent_starts_for_one_id_spawn_exactly_one_engine ... ok
+test tests::wait_mcp_seen_resolves_on_the_request_and_ends_on_exit_or_bound ... ok
+test tests_busy_edge::a_delivery_and_a_stop_report_the_rising_and_the_falling_edge_in_that_order ... ok
+test tests_busy_edge::a_stop_before_the_session_is_ready_reports_no_edge ... ok
+test tests_exit_write::an_exited_session_is_live_while_its_exit_row_is_pending ... ok
+test tests_exit_write::a_session_whose_exit_row_has_been_written_is_not_live ... ok
+test tests::wait_ready_resolves_false_when_the_session_ends_first ... ok
+test tests_exit_write::a_writer_that_is_gone_ends_the_write_and_frees_the_id ... ok
+test tests_exit_write::a_runtime_dropped_with_an_exit_write_pending_does_not_wait_for_it ... ok
+test tests_exit_write::a_panic_after_the_actors_exit_write_started_holds_the_id_until_that_write_has_ended ... ok
+test actor::tests::an_exit_ready_with_an_enqueue_ends_the_session_before_the_write ... ok
+test tests_exit_write::a_recorder_that_panics_when_called_settles_the_row_as_failed_and_frees_the_id ... ok
+test tests_intended::only_a_refusal_that_passes_is_transient ... ok
+test tests_exit_write::an_unrequested_exit_with_no_pid_is_reported_after_the_exit_row ... ok
+test tests_exit_write::an_exit_with_a_pid_or_after_a_stop_is_no_spawn_failure ... ok
+test text::tests::a_given_up_message_is_framed_at_write_time_only ... ok
+test text::tests::a_failing_or_empty_tail_adds_nothing_and_is_still_resolved_once ... ok
+test text::tests::a_message_that_is_not_a_paste_recovery_notice_has_no_age_note ... ok
+test tests_exit_write::wait_released_returns_when_the_exit_write_has_ended_and_not_before ... ok
+test tests_intended::an_exit_nobody_asked_for_is_not_intended ... ok
+test tests_intended::an_exit_after_kill_tree_is_intended ... ok
+test tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended ... ok
+test text::tests::a_wall_clock_stamp_without_a_generation_stamps_at_once ... ok
+test text::tests::a_stale_paste_recovery_notice_discloses_its_age ... ok
+test text::tests::a_possible_duplicate_frame_is_idempotent_and_strippable ... ok
+test text::tests::a_root_id_that_is_not_hex_falls_back_to_a_hash ... ok
+test text::tests::a_plain_message_writes_its_own_text ... ok
+test tests_exit_write::the_panic_row_is_written_after_the_actors_own_write_has_ended ... ok
+test text::tests::the_delivery_tail_resolves_once ... ok
+test text::tests::the_hash_is_fnv1a_over_utf16_units ... ok
+test text::tests::the_join_puts_the_drain_separator_between_members_only ... ok
+test text::tests::the_iso_form_matches_javascript ... ok
+test tests_intended::a_kill_tree_of_a_root_with_no_pid_files_no_spawn_failure ... ok
+test tests_intended::a_live_session_is_a_duplicate_and_never_retried ... ok
+test text::tests::the_mint_stamp_appears_only_once_the_generation_has_advanced ... ok
+test text::tests::the_mint_stamp_never_rides_a_redelivery ... ok
+test text::tests::the_paste_recovery_age_is_found_behind_a_possible_duplicate_frame ... ok
+test text::tests::trim_start_follows_javascript_whitespace ... ok
+test tests::a_stalled_actor_refuses_droppable_hooks_at_the_soft_cap_and_never_drops_the_rest ... ok
+
+test result: ok. 212 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/start_with.rs (<home>/loom-judge/b9352b96-target/debug/deps/start_with-99c12d65182e45a4)
+
+running 23 tests
+test a_managers_resume_refused_for_a_merge_says_what_the_reference_says ... ok
+test a_cap_set_on_a_recycle_by_any_route_is_never_judged ... ok
+test a_recycle_is_refused_while_its_predecessor_is_being_resumed ... ok
+test a_recycle_naming_its_own_id_holds_a_cap_seat_of_its_own ... ok
+test a_full_cap_gives_way_to_a_refusal_of_the_claims_facts ... ok
+test a_hard_stop_during_a_start_kills_the_engine_once_it_is_up ... ok
+test a_panicking_facts_closure_frees_the_id_and_the_prepare_step_never_runs ... ok
+test a_resume_is_refused_for_a_spawn_in_flight_and_then_for_the_live_holder ... ok
+test a_resume_in_prepare_holds_its_own_cap_seat ... ok
+test a_start_that_fails_after_a_pending_stop_ends_clean_and_leaves_no_stop_behind ... ok
+test a_recycle_with_a_start_in_flight_and_another_live_holder_names_the_live_holder ... ok
+test a_recycles_starting_successor_and_its_live_predecessor_are_one_cap_seat ... ok
+test a_hard_stop_outranks_a_graceful_one_recorded_for_the_same_start ... ok
+test concurrent_starts_cannot_overshoot_the_cap ... ok
+test each_resume_path_judges_the_cap_and_the_claim_as_the_reference_does ... ok
+test facts_run_after_the_slot_is_visible_and_a_refusal_there_frees_it ... ok
+test the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them ... ok
+test the_checks_run_in_the_order_the_reference_runs_them_for_each_path ... ok
+test an_abandoned_successful_start_releases_its_child_on_a_blocking_thread ... ok
+test an_ended_session_with_its_row_pending_holds_neither_its_task_nor_a_cap_slot ... ok
+test a_second_start_of_an_id_is_refused_before_any_write ... ok
+test every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id ... ok
+test a_graceful_stop_during_a_start_reaches_the_engine_once_it_is_up ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+   Doc-tests loom_session
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+EXIT-test-session=0
+EXIT-leg-test-session=0
+EXIT=0

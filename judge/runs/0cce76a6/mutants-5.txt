@@ -1,0 +1,35 @@
+RAM-GATE FreePhysicalMemory=4779912KB min=524288KB waited=0s at 2026-12-16T10:05:15.106Z
+judgebox run, commit d77467a462b6aedbeedeebe752c38ec5f53777f2 tree 46885dc8b8f240f23f49faa9a69acea048fb32f6 (card 0cce76a6, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11143292 kB
+== control (unmutated): loom-store lib wakes::tests::a_parks_own_wake_is_not_resurrected  ran=1 failed=0
+== w15 the-store-put-back-ignores-an-ended-park  file=crates/loom-store/src/wakes.rs  filter=wakes::tests::a_parks_own_wake_is_not_resurrected
+-          if own_park_wake && !is_worker_parked(tx, &wake.session_id)? {
+            return Ok(false);
+        }
+
++          let _ = own_park_wake;
+
+w15 KILLED ran=1 failed=1
+test wakes::tests::a_parks_own_wake_is_not_resurrected_once_a_resume_has_ended_the_park ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1207 filtered out; finished in 0.07s
+thread 'wakes::tests::a_parks_own_wake_is_not_resurrected_once_a_resume_has_ended_the_park' (870438) panicked at crates/loom-store/src/wakes/tests.rs:287:5:
+== control (unmutated): loom lib wake::tests::a_deferred_park_wake_is_not_resurrected  ran=1 failed=0
+== w16 the-scheduler-put-back-is-the-plain-insert  file=crates/loom/src/wake.rs  filter=wake::tests::a_deferred_park_wake_is_not_resurrected
+-  match self.store.wake_put_back(wake.clone()).await {
++  match self.store.wake_insert(wake.clone()).await.map(|()| true) {
+w16 KILLED ran=1 failed=1
+test wake::tests::a_deferred_park_wake_is_not_resurrected_when_a_resume_ended_the_park_after_the_claim ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 2.59s
+thread 'wake::tests::a_deferred_park_wake_is_not_resurrected_when_a_resume_ended_the_park_after_the_claim' (877325) panicked at crates/loom/src/wake/tests.rs:210:5:
+  left: Some(WakeRow { id: "w1", session_id: "s1", wake_at: "2026-12-02T11:00:00.000Z", note: "note w1", created_at: "2026-12-01T00:00:00.000Z", route: None })
+ right: None
+== control (unmutated): loom-session lib an_id_whose_exit_row_is_pending  ran=1 failed=0
+== w17 the-registry-never-reports-an-exiting-session  file=crates/loom-session/src/registry.rs  filter=an_id_whose_exit_row_is_pending
+-  matches!(sessions.get(session_id), Some(Slot::Live(registered)) if !registered.handle.snapshot().alive)
++  { let _ = (sessions, session_id); false }
+w17 KILLED ran=1 failed=1
+test tests::an_id_whose_exit_row_is_pending_refuses_a_restart_as_exit_pending_on_both_paths ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 182 filtered out; finished in 0.00s
+thread 'tests::an_id_whose_exit_row_is_pending_refuses_a_restart_as_exit_pending_on_both_paths' (878337) panicked at crates/loom-session/src/tests.rs:913:9:
+EXIT-mutants=0
+EXIT=0

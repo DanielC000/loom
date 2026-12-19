@@ -1,0 +1,322 @@
+# card 025abafa round 1 judgebox run, commit f27f5908d7dee5428fe7fa5b0b880a73eafe8d58
+# box MemAvailable: 10922028 kB
+## cargo test --locked --workspace -j 4 -- --test-threads=4
+   Compiling cfg-if v1.0.5
+   Compiling libc v0.2.191
+   Compiling pin-project-lite v0.2.17
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling zerofrom v0.1.8
+   Compiling serde_core v1.0.229
+   Compiling stable_deref_trait v1.2.1
+   Compiling yoke v0.8.4
+   Compiling bytes v1.12.1
+   Compiling zerovec v0.11.9
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling tinystr v0.8.5
+   Compiling hashbrown v0.17.1
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling litemap v0.8.3
+   Compiling once_cell v1.21.4
+   Compiling tokio v1.54.1
+   Compiling tracing-core v0.1.36
+   Compiling icu_locale_core v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling typenum v1.20.1
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling icu_provider v2.4.0
+   Compiling serde v1.0.229
+   Compiling icu_collections v2.4.0
+   Compiling zmij v1.0.23
+   Compiling tracing v0.1.44
+   Compiling serde_json v1.0.154
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling percent-encoding v2.3.2
+   Compiling icu_properties v2.4.0
+   Compiling form_urlencoded v1.2.2
+   Compiling thiserror v2.0.21
+   Compiling icu_normalizer v2.4.0
+   Compiling bitflags v2.13.2
+   Compiling futures-core v0.3.34
+   Compiling rand_core v0.10.1
+   Compiling futures-sink v0.3.34
+   Compiling getrandom v0.4.3
+   Compiling hybrid-array v0.4.15
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling uuid v1.29.2
+   Compiling url v2.5.8
+   Compiling http v1.5.0
+   Compiling futures-channel v0.3.34
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/r-025abafa-r2/crates/loom-contract)
+   Compiling futures-io v0.3.34
+   Compiling http-body v1.1.0
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling cpufeatures v0.3.1
+   Compiling subtle v2.6.1
+   Compiling futures-util v0.3.34
+   Compiling libsqlite3-sys v0.40.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling serde_path_to_error v0.1.20
+   Compiling hashlink v0.12.2
+   Compiling fallible-iterator v0.3.0
+   Compiling const-oid v0.10.3
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling digest v0.11.3
+   Compiling rusqlite v0.43.0
+   Compiling unicode-general-category v1.1.0
+   Compiling tower-service v0.3.3
+   Compiling sha2 v0.11.1
+   Compiling http-body-util v0.1.5
+   Compiling base64 v0.23.1
+   Compiling log v0.4.35
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-025abafa-r2/crates/loom-store)
+   Compiling num-traits v0.2.19
+   Compiling ref-cast v1.0.27
+   Compiling anyhow v1.0.104
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling dyn-clone v1.0.20
+   Compiling futures v0.3.34
+   Compiling rand v0.10.4
+   Compiling sse-stream v0.2.6
+   Compiling chrono v0.4.45
+   Compiling tokio-stream v0.1.19
+   Compiling tokio-util v0.7.20
+   Compiling getrandom v0.3.4
+   Compiling httparse v1.10.1
+   Compiling schemars v1.2.3
+   Compiling httpdate v1.0.3
+   Compiling tower-layer v0.3.3
+   Compiling atomic-waker v1.1.2
+   Compiling sync_wrapper v1.0.2
+   Compiling hyper v1.12.0
+   Compiling mime v0.3.18
+   Compiling ryu v1.0.23
+   Compiling serde_urlencoded v0.7.1
+   Compiling rmcp v3.10.0
+   Compiling hyper-util v0.1.21
+   Compiling axum-core v0.5.6
+   Compiling generic-array v0.14.7
+   Compiling tower v0.5.3
+   Compiling matchit v0.8.4
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/r-025abafa-r2/crates/loom-authz)
+   Compiling axum v0.8.9
+   Compiling crypto-common v0.1.7
+   Compiling regex-syntax v0.8.11
+   Compiling regex-automata v0.4.18
+   Compiling thiserror v1.0.69
+   Compiling lazy_static v1.5.1
+   Compiling sharded-slab v0.1.7
+   Compiling nix v0.28.0
+   Compiling filedescriptor v0.8.3
+   Compiling tracing-log v0.2.0
+   Compiling serial2 v0.2.39
+   Compiling matchers v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling shell-words v1.1.1
+   Compiling downcast-rs v1.2.1
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling portable-pty v0.9.0
+   Compiling inout v0.1.4
+   Compiling sysinfo v0.40.5
+   Compiling cpufeatures v0.2.17
+   Compiling cipher v0.4.4
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/r-025abafa-r2/crates/loom-pty)
+   Compiling universal-hash v0.5.1
+   Compiling opaque-debug v0.3.1
+   Compiling polyval v0.6.2
+   Compiling zeroize v1.9.2
+   Compiling aes v0.8.4
+   Compiling ghash v0.5.1
+   Compiling ctr v0.9.2
+   Compiling aead v0.5.2
+   Compiling winnow v1.0.5
+   Compiling serde_spanned v1.1.3
+   Compiling aes-gcm v0.10.3
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/r-025abafa-r2/crates/loom-keys)
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling xtask v0.0.0 (<home>/loom-judge/r-025abafa-r2/xtask)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-025abafa-r2/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-025abafa-r2/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-025abafa-r2/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 30.70s
+     Running unittests src/lib.rs (target/debug/deps/loom-573470c11cb8452d)
+
+running 26 tests
+test env::tests::a_loom_value_that_is_not_unicode_is_an_error_and_other_names_are_skipped ... ok
+test env::tests::a_numeric_knob_replaces_zero_blank_and_nan_and_keeps_a_real_value ... ok
+test env::tests::an_empty_env_has_the_ts_defaults_for_the_paths ... ok
+test env::tests::an_infinite_ms_value_is_the_longest_timer_and_an_infinite_count_stays_infinite ... ok
+test env::tests::an_optional_interval_is_none_unless_it_is_a_nonzero_number ... ok
+test discover::tests::the_walk_finds_the_nearest_umbrella_package_and_skips_others ... ok
+test env::tests::a_text_override_is_none_when_empty_or_unset ... ok
+test env::tests::infinity_stays_for_a_tolerance_or_rate_and_clamps_for_a_timer_delay ... ok
+test discover::tests::a_bundled_web_dir_beats_the_umbrella_checkout_and_the_checkout_beats_nothing ... ok
+test env::tests::finite_positive_reads_fall_back_on_zero_negative_and_infinity ... ok
+test env::tests::packaged_is_a_three_state ... ok
+test env::tests::the_debug_output_names_inherited_variables_but_never_their_values ... ok
+test env::tests::port_zero_is_a_port_and_blank_is_the_default ... ok
+test env::tests::the_home_falls_back_to_the_user_home_then_the_os_and_errors_without_either ... ok
+test env::tests::the_inherited_snapshot_keeps_every_variable_including_non_loom_ones ... ok
+test env::tests::the_npm_registry_defaults_and_loses_trailing_slashes ... ok
+test env::tests::the_prompt_mismatch_window_is_a_positive_timer_length ... ok
+test env::tests::unix_names_are_case_sensitive ... ok
+test env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds ... ok
+test gitignore::tests::a_fresh_file_gets_every_entry ... ok
+test gitignore::tests::bytes_that_are_not_utf8_do_not_hide_an_entry_or_a_line_end ... ok
+test gitignore::tests::crlf_lines_and_padding_count_as_present ... ok
+test gitignore::tests::only_missing_entries_are_added_and_a_missing_final_newline_is_supplied ... ok
+test env::tests::the_integer_clamps_follow_their_ts_helpers ... ok
+test env::tests::version_and_supervisor_iteration_follow_their_ts_reads ... ok
+test env::tests::flags_accept_only_the_literal_one ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/deps/loom-1a2ee0e2f40423de)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-2b0653600a690d0b)
+
+running 4 tests
+test every_step_is_listed_once ... ok
+test the_home_gitignore_is_written_before_the_key_so_a_failure_to_write_it_leaves_no_key ... ok
+test a_second_boot_on_the_same_home_is_refused_and_writes_no_key ... ok
+test the_ported_steps_run_in_the_documented_order ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-a06b18b4956a06dd)
+
+running 5 tests
+test a_later_or_dropped_row_cites_its_scope_row_or_porting_step ... ok
+test the_scanner_finds_names_and_skips_prefix_fragments ... ok
+test every_row_has_a_known_status_and_a_reason_and_names_are_unique ... ok
+test the_read_rows_are_exactly_the_variables_env_consults ... ok
+test the_manifest_names_exactly_the_loom_variables_in_the_ts_reference ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-aa76034f914f8e69)
+
+running 3 tests
+test a_gitignore_that_cannot_be_read_counts_as_empty_but_one_that_cannot_be_appended_to_fails ... ok
+test a_missing_file_is_created_with_every_entry ... ok
+test a_file_that_is_not_utf8_keeps_its_bytes_and_gets_the_entries_appended ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_authz-185255d569f3ed7d)
+
+running 1 test
+test tests::a_stronger_witness_satisfies_a_weaker_requirement ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-55be4b8e81ab199b)
+
+running 67 tests
+test config::host::tests::absolute_paths_follow_the_host_platform ... ok
+test config::host::tests::bind_host_shapes ... ok
+test config::host::tests::claude_config_dir_key_case_follows_the_platform ... ok
+test config::host::tests::ip_kinds_follow_node ... ok
+test config::host::tests::canonical_host_reads_ambiguous_names_as_none ... ok
+test config::host::tests::tilde_expands_only_for_the_current_user ... ok
+test config::host::tests::tilde_join_matches_node_path_join ... FAILED
+test config::host::tests::forbidden_allowed_hosts_cover_every_loopback_spelling ... ok
+test config::host::tests::trusted_proxy_origins_are_canonical_exact_origins ... ok
+test config::kanban::tests::an_override_that_does_not_parse_is_refused_not_replaced_by_the_default ... ok
+test config::kanban::tests::an_override_is_returned_verbatim_with_every_stored_key ... ok
+test config::kanban::tests::terminal_falls_back_to_the_last_column_and_a_role_less_column_is_fine ... ok
+test config::kanban::tests::terminal_is_the_role_column_when_present ... ok
+test config::lead_guard::tests::a_written_permission_mode_outside_the_allowlist_is_refused ... ok
+test config::lead_guard::tests::a_human_set_permission_mode_cannot_be_touched_in_either_direction ... ok
+test config::lead_guard::tests::every_human_only_key_is_refused_on_a_write ... ok
+test config::lead_guard::tests::the_keys_the_lead_may_set_pass_through ... ok
+test config::patch::tests::a_merge_recurses_into_objects_and_replaces_arrays_and_scalars ... ok
+test config::lead_guard::tests::gate_commands_may_be_changed_but_never_blanked_or_dropped ... ok
+test config::patch::tests::an_absent_path_changes_nothing_and_prunes_nothing ... ok
+test config::patch::tests::collisions_name_every_unset_path_the_patch_also_writes ... ok
+test config::patch::tests::the_deny_guard_only_adds ... ok
+test config::patch::tests::the_rotation_guard_only_lets_markers_grow_and_the_floor_rise ... ok
+test config::patch::tests::unset_removes_the_leaf_and_prunes_only_emptied_parents ... ok
+test config::policies::tests::gate_steps_split_on_top_level_joins_only ... ok
+test config::policies::tests::card_policies_reject_what_can_never_match ... ok
+test config::policies::tests::taskless_paths_must_be_repo_relative_globs ... ok
+test config::schema::tests::a_non_integer_stops_the_number_checks_and_an_unsafe_one_reports_the_int_bound_first ... ok
+test config::schema::tests::a_proto_key_is_skipped_by_a_strict_object_and_keys_follow_js_order ... ok
+test config::schema::tests::an_array_extra_check_waits_for_clean_items ... ok
+test config::schema::tests::array_length_issues_follow_the_items_and_survive_an_aborting_item ... ok
+test config::lead_guard::tests::every_human_only_key_is_refused_on_unset_ancestor_unset_and_replace_only_while_stored ... ok
+test config::schema::tests::issues_come_in_shape_order_then_the_unknown_keys ... ok
+test config::schema::tests::null_is_a_type_error_unless_the_field_is_nullable ... ok
+test config::schema::tests::output_follows_the_schema_key_order_and_trims ... ok
+test config::schema::tests::the_root_is_named_and_a_record_refuses_a_raw_proto_key ... ok
+test config::schema::tests::url_is_trimmed_before_parsing_and_stored_trimmed ... ok
+test config::types::tests::debug_output_masks_session_env_values_and_the_webhook_url ... ok
+test control_chars::tests::stripping_removes_every_class_and_keeps_whitespace_and_del ... ok
+test control_chars::tests::the_index_counts_utf16_units_not_chars ... ok
+test control_chars::tests::whitespace_and_del_are_clean_and_each_class_is_named ... ok
+test enums::tests::a_non_string_is_refused ... ok
+test enums::tests::an_unknown_literal_is_kept_verbatim_and_never_a_known_variant ... ok
+test enums::tests::the_loom_driven_roles_are_the_ts_list ... ok
+test enums::tests::every_variant_serializes_to_its_ts_literal_and_reads_back ... ok
+test error::tests::a_refusal_keeps_its_code_and_differs_from_a_fault_and_from_another_code ... ok
+test ids::tests::a_non_string_is_not_an_id ... ok
+test ids::tests::an_id_is_a_bare_string_on_the_wire ... ok
+test maybe::tests::map_keeps_the_state_and_changes_only_a_value ... ok
+test maybe::tests::null_and_absent_both_collapse_to_no_value ... ok
+test maybe::tests::the_three_states_read_apart ... ok
+test maybe::tests::the_three_states_write_apart ... ok
+test number::tests::a_non_finite_value_is_not_an_integer ... ok
+test number::tests::every_json_number_reads_back_and_a_string_does_not ... ok
+test number::tests::fractional_values_keep_their_fraction ... ok
+test number::tests::integral_values_have_no_fraction ... ok
+test number::tests::js_trim_follows_ecmascript_whitespace ... ok
+test number::tests::number_of_text_follows_javascript ... ok
+test number::tests::values_at_and_past_two_to_the_53_stay_floats ... ok
+test secret::tests::debug_never_shows_the_value_even_nested_in_a_derived_debug ... ok
+test task::tests::a_done_card_keeps_has_body_but_drops_its_body ... ok
+test task::tests::an_id_resolves_exactly_or_by_an_unambiguous_prefix_of_eight_or_more ... ok
+test task::tests::a_blocker_stops_blocking_once_in_the_terminal_lane ... ok
+test task::tests::a_released_edge_is_history_not_a_dependency ... ok
+test task::tests::ready_requires_the_lane_no_hold_and_no_open_blocker ... ok
+test config::patch::tests::the_union_of_markers_is_capped ... ok
+test task::tests::children_count_toward_the_parent_roll_up ... ok
+
+failures:
+
+---- config::host::tests::tilde_join_matches_node_path_join stdout ----
+
+thread 'config::host::tests::tilde_join_matches_node_path_join' (4033036) panicked at crates/loom-contract/src/config/host.rs:296:9:
+assertion `left == right` failed
+  left: "/home/u"
+ right: "/home/u/"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    config::host::tests::tilde_join_matches_node_path_join
+
+test result: FAILED. 66 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-contract --lib`
+EXIT=101

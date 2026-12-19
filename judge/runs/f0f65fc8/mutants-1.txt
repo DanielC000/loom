@@ -1,0 +1,71 @@
+RAM-GATE FreePhysicalMemory=4509536KB min=524288KB waited=0s at 2026-12-06T17:19:07.531Z
+# MemAvailable=10645412kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): f49e7fd752f4012f0b143870945b5ba9ddf1927c
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 305ad7f21fe1b8ed9dbfe5e3be9d0a763d1f098f
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): b1295d796b5e6f01460bb443a9410449169d7e09ae204205cfba5258d90c555b
+== control (unmutated): loom-skills agent_guard::  ran=11 failed=0
+== m5721 the-guard-compares-names-exactly  file=crates/loom-skills/src/agent_guard.rs  filter=agent_guard::
+-  bundled.iter().find(|b| b.eq_ignore_ascii_case(name))
++  bundled.iter().find(|b| b.as_str() == name)
+m5721 KILLED ran=11 failed=2
+test agent_guard::tests::a_case_variant_of_a_bundled_name_is_refused ... FAILED
+test agent_guard::tests::on_a_case_sensitive_filesystem_the_case_variant_is_still_refused ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 256 filtered out; finished in 0.00s
+thread 'agent_guard::tests::a_case_variant_of_a_bundled_name_is_refused' (2798648) panicked at crates/loom-skills/src/agent_guard/tests.rs:60:5:
+  left: Ok(())
+ right: Err(Bundled("Worker"))
+thread 'agent_guard::tests::on_a_case_sensitive_filesystem_the_case_variant_is_still_refused' (2798656) panicked at crates/loom-skills/src/agent_guard/tests.rs:94:5:
+  left: Ok(())
+ right: Err(Bundled("Worker"))
+== m5722 only-the-requested-name-is-lowercased  file=crates/loom-skills/src/agent_guard.rs  filter=agent_guard::
+-  bundled.iter().find(|b| b.eq_ignore_ascii_case(name))
++  bundled.iter().find(|b| b.as_str() == name.to_ascii_lowercase())
+m5722 KILLED ran=11 failed=2
+test agent_guard::tests::a_case_variant_of_a_bundled_name_is_refused ... FAILED
+test agent_guard::tests::on_a_case_sensitive_filesystem_the_case_variant_is_still_refused ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 256 filtered out; finished in 0.00s
+thread 'agent_guard::tests::a_case_variant_of_a_bundled_name_is_refused' (2798956) panicked at crates/loom-skills/src/agent_guard/tests.rs:60:5:
+  left: Ok(())
+ right: Err(Bundled("Worker"))
+thread 'agent_guard::tests::on_a_case_sensitive_filesystem_the_case_variant_is_still_refused' (2798964) panicked at crates/loom-skills/src/agent_guard/tests.rs:94:5:
+  left: Ok(())
+ right: Err(Bundled("Worker"))
+== m5723 only-the-bundled-name-is-lowercased  file=crates/loom-skills/src/agent_guard.rs  filter=agent_guard::
+-  bundled.iter().find(|b| b.eq_ignore_ascii_case(name))
++  bundled.iter().find(|b| b.to_ascii_lowercase() == name)
+m5723 KILLED ran=11 failed=1
+test agent_guard::tests::a_case_variant_of_a_bundled_name_is_refused ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 256 filtered out; finished in 0.00s
+thread 'agent_guard::tests::a_case_variant_of_a_bundled_name_is_refused' (2799276) panicked at crates/loom-skills/src/agent_guard/tests.rs:61:5:
+  left: Ok(())
+ right: Err(Bundled("Worker"))
+== m5724 the-case-insensitive-match-is-a-prefix-match  file=crates/loom-skills/src/agent_guard.rs  filter=agent_guard::
+-  bundled.iter().find(|b| b.eq_ignore_ascii_case(name))
++  bundled.iter().find(|b| b.to_ascii_lowercase().starts_with(&name.to_ascii_lowercase()))
+m5724 KILLED ran=11 failed=1
+test agent_guard::tests::a_valid_lowercase_bundled_set_refuses_exactly_its_own_names ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 256 filtered out; finished in 0.00s
+thread 'agent_guard::tests::a_valid_lowercase_bundled_set_refuses_exactly_its_own_names' (2799583) panicked at crates/loom-skills/src/agent_guard/tests.rs:72:9:
+  left: Err(Bundled("worker"))
+ right: Ok(())
+== m5725 a-case-variant-passes-the-guard  file=crates/loom-skills/src/agent_guard.rs  filter=agent_guard::
+-  Some(found) => Err(AgentWriteRefusal::Bundled(found.clone())),
++  Some(found) if found == name => Err(AgentWriteRefusal::Bundled(found.clone())),
+                Some(_) => Ok(()),
+m5725 KILLED ran=11 failed=2
+test agent_guard::tests::a_case_variant_of_a_bundled_name_is_refused ... FAILED
+test agent_guard::tests::on_a_case_sensitive_filesystem_the_case_variant_is_still_refused ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 256 filtered out; finished in 0.02s
+thread 'agent_guard::tests::a_case_variant_of_a_bundled_name_is_refused' (2799885) panicked at crates/loom-skills/src/agent_guard/tests.rs:60:5:
+  left: Ok(())
+ right: Err(Bundled("Worker"))
+thread 'agent_guard::tests::on_a_case_sensitive_filesystem_the_case_variant_is_still_refused' (2799893) panicked at crates/loom-skills/src/agent_guard/tests.rs:94:5:
+  left: Ok(())
+ right: Err(Bundled("Worker"))
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 305ad7f21fe1b8ed9dbfe5e3be9d0a763d1f098f
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): b1295d796b5e6f01460bb443a9410449169d7e09ae204205cfba5258d90c555b
+EXIT=0

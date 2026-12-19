@@ -1,0 +1,11 @@
+--- a/crates/loom-setup-host/src/project_validate/paths.rs
++++ b/crates/loom-setup-host/src/project_validate/paths.rs
+@@ -16,7 +16,7 @@ pub fn resolve(raw: &str) -> String {
+ /// count, and a `\\.\` device path never aliases: Win32 normalises it for Node too, so Node finds the stripped directory as well.
+ /// Always false off Windows. @decision 647839e6 — the probe treats such a path as missing, never as the stripped sibling.
+ pub fn aliases_on_windows(raw: &str) -> bool {
+-    if !WINDOWS {
++    if true {
+         return false;
+     }
+     let resolved = resolve(raw);

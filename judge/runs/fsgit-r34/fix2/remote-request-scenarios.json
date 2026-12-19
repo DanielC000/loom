@@ -1,0 +1,27 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-read",
+    "boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-out-base-is-answered",
+    "db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-spawn-on-its-task-is-in-flight-and-then-names-the-new-holder",
+    "git-checkout-refuses-an-upper-case-refs-prefix-before-any-git-call",
+    "git-human-rest-writes-run-every-git-call-with-prompts-off",
+    "mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs",
+    "merge-quarantine-auto-clears-when-the-held-process-dies",
+    "merge-quarantine-batch-candidate-commit-raise",
+    "merge-quarantine-batch-raise",
+    "merge-quarantine-clear-by-id-and-by-path",
+    "merge-quarantine-corrupt-latch-still-refuses-after-a-restart",
+    "merge-quarantine-git-writer-raise",
+    "merge-quarantine-latch-survives-a-restart",
+    "merge-quarantine-leaked-index-lock-removed-and-retried",
+    "merge-quarantine-raise-refuse-and-clear",
+    "merge-quarantine-solo-transient",
+    "shutdown-marker-is-overwritten-by-a-signal-sent-while-an-earlier-stop-is-held-up-by-a-merge-in-flight",
+    "shutdown-marker-is-overwritten-by-a-stop-request-sent-while-an-earlier-signal-is-held-up-by-a-merge-in-flight"
+  ],
+  "tag": "r34fix2-scn",
+  "retention_days": 7
+}

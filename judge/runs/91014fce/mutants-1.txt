@@ -1,0 +1,112 @@
+RAM-GATE FreePhysicalMemory=5178436KB min=524288KB waited=0s at 2026-12-06T18:15:09.022Z
+judgebox run, commit d2e16aaf6227e93767c10c91cee36b886956d7e9 tree 51f1335d41dcd91e6cad67d5e63ac0945455a0f1 (card 91014fce, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11308676 kB
+== control (unmutated): loom-gateway lib setup_mount::tests  ran=9 failed=0
+== m5730 the-role-gate-lets-every-session-through  file=crates/loom-gateway/src/guard.rs  filter=setup_mount::tests
+-  if req.extensions().get::<McpCaller>().and_then(McpCaller::role) == Some(&gate.role) {
++  if true {
+m5730 KILLED ran=9 failed=2
+test setup_mount::tests::a_session_that_is_not_a_setup_session_gets_the_exact_404_on_post_get_and_delete ... FAILED
+test setup_mount::tests::the_role_gate_answers_before_any_mcp_exchange_so_not_even_initialize_names_the_server ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 581 filtered out; finished in 0.07s
+thread 'setup_mount::tests::a_session_that_is_not_a_setup_session_gets_the_exact_404_on_post_get_and_delete' (2969058) panicked at crates/loom-gateway/src/setup_mount/tests.rs:107:13:
+  left: 200
+ right: 404
+thread 'setup_mount::tests::the_role_gate_answers_before_any_mcp_exchange_so_not_even_initialize_names_the_server' (2969080) panicked at crates/loom-gateway/src/setup_mount/tests.rs:119:9:
+== m5731 the-404-body-text-is-altered  file=crates/loom-gateway/src/guard.rs  filter=setup_mount::tests
+-  &format!("no {} surface for this session", gate.label)
++  &format!("no {} surface for the session", gate.label)
+m5731 KILLED ran=9 failed=2
+test setup_mount::tests::a_session_that_is_not_a_setup_session_gets_the_exact_404_on_post_get_and_delete ... FAILED
+test setup_mount::tests::the_role_gate_answers_before_any_mcp_exchange_so_not_even_initialize_names_the_server ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 581 filtered out; finished in 0.07s
+thread 'setup_mount::tests::a_session_that_is_not_a_setup_session_gets_the_exact_404_on_post_get_and_delete' (2969423) panicked at crates/loom-gateway/src/setup_mount/tests.rs:109:13:
+  left: "{\"error\":\"no setup surface for the session\"}"
+ right: "{\"error\":\"no setup surface for this session\"}"
+thread 'setup_mount::tests::the_role_gate_answers_before_any_mcp_exchange_so_not_even_initialize_names_the_server' (2969445) panicked at crates/loom-gateway/src/setup_mount/tests.rs:119:9:
+== m5732 the-gate-admits-a-manager-instead-of-a-setup-session  file=crates/loom-gateway/src/setup_mount.rs  filter=setup_mount::tests
+-  RoleGate { role: SessionRole::Setup, label: "setup" }
++  RoleGate { role: SessionRole::Manager, label: "setup" }
+m5732 KILLED ran=9 failed=6
+test setup_mount::tests::a_setup_session_initializes_and_lists_exactly_the_reference_tool_set ... FAILED
+test setup_mount::tests::project_archive_reports_the_bytes_the_rest_route_measures_in_the_projects_work_directory ... FAILED
+test setup_mount::tests::a_session_that_is_not_a_setup_session_gets_the_exact_404_on_post_get_and_delete ... FAILED
+thread 'setup_mount::tests::a_setup_session_initializes_and_lists_exactly_the_reference_tool_set' (2969782) panicked at crates/loom-gateway/src/setup_mount/tests.rs:127:5:
+  left: 404
+ right: 200
+thread 'setup_mount::tests::project_archive_reports_the_bytes_the_rest_route_measures_in_the_projects_work_directory' (2969783) panicked at crates/loom-gateway/src/setup_mount/tests.rs:72:84:
+== m5733 a-plain-session-with-no-role-passes-the-gate  file=crates/loom-gateway/src/guard.rs  filter=setup_mount::tests
+-  if req.extensions().get::<McpCaller>().and_then(McpCaller::role) == Some(&gate.role) {
++  if req.extensions().get::<McpCaller>().and_then(McpCaller::role).is_none_or(|r| r == &gate.role) {
+m5733 KILLED ran=9 failed=1
+test setup_mount::tests::a_session_that_is_not_a_setup_session_gets_the_exact_404_on_post_get_and_delete ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 581 filtered out; finished in 0.08s
+thread 'setup_mount::tests::a_session_that_is_not_a_setup_session_gets_the_exact_404_on_post_get_and_delete' (2970139) panicked at crates/loom-gateway/src/setup_mount/tests.rs:107:13:
+  left: 200
+ right: 404
+== m5734 the-home-guard-answers-false  file=crates/loom-gateway/src/setup_mount.rs  filter=setup_mount::tests
+-  is_loom_home_or_ancestor(self.probe.as_ref(), repo_path, &self.home, &self.worktrees)
++  { let _ = (&self.probe, repo_path, &self.home, &self.worktrees); false }
+m5734 KILLED ran=9 failed=2
+test setup_mount::tests::the_real_home_guard_bars_the_home_and_its_ancestors_and_nothing_else ... FAILED
+test setup_mount::tests::the_home_guard_is_the_real_one_so_a_profile_bound_in_a_project_rooted_at_an_ancestor_of_the_home_cannot_become_a_manager ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 581 filtered out; finished in 0.08s
+thread 'setup_mount::tests::the_real_home_guard_bars_the_home_and_its_ancestors_and_nothing_else' (2970514) panicked at crates/loom-gateway/src/setup_mount/tests.rs:193:5:
+thread 'setup_mount::tests::the_home_guard_is_the_real_one_so_a_profile_bound_in_a_project_rooted_at_an_ancestor_of_the_home_cannot_become_a_manager' (2970513) panicked at crates/loom-gateway/src/setup_mount/tests.rs:176:5:
+== m5735 the-home-guard-bars-the-home-but-not-its-ancestors  file=crates/loom-gateway/src/setup_mount.rs  filter=setup_mount::tests
+-  is_loom_home_or_ancestor(self.probe.as_ref(), repo_path, &self.home, &self.worktrees)
++  repo_path == self.home
+m5735 KILLED ran=9 failed=2
+test setup_mount::tests::the_real_home_guard_bars_the_home_and_its_ancestors_and_nothing_else ... FAILED
+test setup_mount::tests::the_home_guard_is_the_real_one_so_a_profile_bound_in_a_project_rooted_at_an_ancestor_of_the_home_cannot_become_a_manager ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 581 filtered out; finished in 0.09s
+thread 'setup_mount::tests::the_real_home_guard_bars_the_home_and_its_ancestors_and_nothing_else' (2970865) panicked at crates/loom-gateway/src/setup_mount/tests.rs:194:5:
+thread 'setup_mount::tests::the_home_guard_is_the_real_one_so_a_profile_bound_in_a_project_rooted_at_an_ancestor_of_the_home_cannot_become_a_manager' (2970864) panicked at crates/loom-gateway/src/setup_mount/tests.rs:176:5:
+== control (unmutated): loom-gateway lib tier::tests  ran=17 failed=0
+== m5736 the-setup-mount-is-registered-at-the-public-tier  file=crates/loom-gateway/src/tier.rs  filter=tier::tests
+-  self.mount(Tier::McpSession, pattern, gated, Verb::Any, false)
++  self.mount(Tier::Public, pattern, gated, Verb::Any, false)
+m5736 KILLED ran=17 failed=1
+test tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 573 filtered out; finished in 0.11s
+thread 'tier::tests::the_table_is_exactly_the_routes_registered_and_the_test_routes_exist_only_when_asked_for' (2971571) panicked at crates/loom-gateway/src/tier.rs:398:13:
+  left: [(Get, "/api/version", Public, false), (Head, "/api/version", Public, false), (Get, "/api/deploy-status", Public, false), (Head, "/api/deploy-status", Public, false), (Get, "/api/web-bundle", Public, false), (Head, "/api/web-bundle", Public, false), (Get, "/api/sessions", Public, false), (He
+ right: [(Get, "/api/version", Public, false), (Head, "/api/version", Public, false), (Get, "/api/deploy-status", Public, false), (Head, "/api/deploy-status", Public, false), (Get, "/api/web-bundle", Public, false), (Head, "/api/web-bundle", Public, false), (Get, "/api/sessions", Public, false), (He
+== m5737 project-init-builds-under-the-work-directory-not-the-workspace-base  file=crates/loom-gateway/src/setup_mount.rs  filter=setup_mount::tests
+-  workspaces: dirs.workspaces.clone() }
++  workspaces: dirs.work.clone() }
+m5737 KILLED ran=9 failed=1
+test setup_mount::tests::project_init_creates_its_directory_under_the_workspace_base_the_rest_route_uses ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 581 filtered out; finished in 0.08s
+thread 'setup_mount::tests::project_init_creates_its_directory_under_the_workspace_base_the_rest_route_uses' (2971901) panicked at crates/loom-gateway/src/setup_mount/tests.rs:205:77:
+== m5738 the-work-directory-measured-is-another-projects  file=crates/loom-gateway/src/setup_mount.rs  filter=setup_mount::tests
+-  let dir = self.work.join(project_id);
++  let dir = { let _ = project_id; self.work.join("no-such-project") };
+m5738 KILLED ran=9 failed=1
+test setup_mount::tests::project_archive_reports_the_bytes_the_rest_route_measures_in_the_projects_work_directory ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 581 filtered out; finished in 0.08s
+thread 'setup_mount::tests::project_archive_reports_the_bytes_the_rest_route_measures_in_the_projects_work_directory' (2972246) panicked at crates/loom-gateway/src/setup_mount/tests.rs:218:5:
+  left: Object {"bytes": Number(0), "truncated": Bool(false)}
+ right: Object {"bytes": Number(12), "truncated": Bool(false)}
+== m5739 the-role-gate-applies-to-post-only  file=crates/loom-gateway/src/guard.rs  filter=setup_mount::tests
+-  if req.extensions().get::<McpCaller>().and_then(McpCaller::role) == Some(&gate.role) {
++  if req.method() != axum::http::Method::POST || req.extensions().get::<McpCaller>().and_then(McpCaller::role) == Some(&gate.role) {
+m5739 KILLED ran=9 failed=1
+test setup_mount::tests::a_session_that_is_not_a_setup_session_gets_the_exact_404_on_post_get_and_delete ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 581 filtered out; finished in 0.07s
+thread 'setup_mount::tests::a_session_that_is_not_a_setup_session_gets_the_exact_404_on_post_get_and_delete' (2972602) panicked at crates/loom-gateway/src/setup_mount/tests.rs:107:13:
+  left: 405
+ right: 404
+== m5740 the-role-gate-layer-is-not-applied-to-the-mount  file=crates/loom-gateway/src/tier.rs  filter=setup_mount::tests
+-  let gated = any_service(service).layer(middleware::from_fn_with_state(gate, guard::only_role));
++  let gated = any_service(service);
+m5740 KILLED ran=9 failed=2
+test setup_mount::tests::a_session_that_is_not_a_setup_session_gets_the_exact_404_on_post_get_and_delete ... FAILED
+test setup_mount::tests::the_role_gate_answers_before_any_mcp_exchange_so_not_even_initialize_names_the_server ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 581 filtered out; finished in 0.08s
+thread 'setup_mount::tests::a_session_that_is_not_a_setup_session_gets_the_exact_404_on_post_get_and_delete' (2972977) panicked at crates/loom-gateway/src/setup_mount/tests.rs:107:13:
+  left: 200
+ right: 404
+thread 'setup_mount::tests::the_role_gate_answers_before_any_mcp_exchange_so_not_even_initialize_names_the_server' (2972999) panicked at crates/loom-gateway/src/setup_mount/tests.rs:119:9:
+EXIT-mutants=0
+EXIT=0

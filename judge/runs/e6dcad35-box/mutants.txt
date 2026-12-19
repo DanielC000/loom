@@ -1,0 +1,234 @@
+16:  nice -n 10 cargo test -j 4 --no-fail-fast -p loom-contract -p loom-store -p loom-gateway -- merge_gate_state config_routes::tests::a_cadence 2>&1 | grep -E "^error|panicked at|assertion|^test .*FAILED|^test result: (FAILED|ok)|left:|right:|\.\.\. FAILED" | head -30
+=== M1: clear without the owed guard (MemAvailable=11366200kB, commit 279af3b369462f88532daf11389036c81e55816b tree dee9db98b02b09d7cca7dd7ed320de9535930c7d)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+test config::merge_gate_state::tests::a_state_that_owes_nothing_is_unchanged_and_gets_no_row ... FAILED
+thread 'config::merge_gate_state::tests::a_state_that_owes_nothing_is_unchanged_and_gets_no_row' (1564114) panicked at crates/loom-contract/src/config/merge_gate_state.rs:63:9:
+assertion `left == right` failed
+  left: Some(MergeGateState { ungated_since_last_pass: 4, gate_owed: false, last_pass_at: Some("2026-12-01T00:00:00.000Z"), last_pass_sha: Some("abc"), recent: [Object {"at": String("x"), "result": String("fail"), "opId": String("op1"), "fromSha": String("abc"), "toSha": String("def"), "future": Number(1)}, Object {"at": String("2026-12-05T10:00:00.000Z"), "result": String("cleared"), "opId": Null, "fromSha": Null, "toSha": Null, "reason": String("cadence-changed")}], last_failure: Some(Object {"result": String("fail")}) })
+ right: None
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-contract --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not ... FAILED
+thread 'config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not' (1564122) panicked at crates/loom-gateway/src/config_routes.rs:781:9:
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.03s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+test merge_gate_state::tests::only_the_repos_that_owe_a_gate_are_written_and_they_share_one_at ... FAILED
+thread 'merge_gate_state::tests::only_the_repos_that_owe_a_gate_are_written_and_they_share_one_at' (1564134) panicked at crates/loom-store/src/merge_gate_state.rs:180:9:
+assertion `left == right` failed
+  left: ["docs", "primary", "quiet"]
+ right: ["docs", "primary"]
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.17s
+error: test failed, to rerun pass `-p loom-store --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 3 targets failed:
+=== M2: reset the ungated counter (MemAvailable=11126928kB, commit 279af3b369462f88532daf11389036c81e55816b tree dee9db98b02b09d7cca7dd7ed320de9535930c7d)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+test config::merge_gate_state::tests::an_owed_state_is_cleared_with_one_ring_row_and_everything_else_is_kept ... FAILED
+thread 'config::merge_gate_state::tests::an_owed_state_is_cleared_with_one_ring_row_and_everything_else_is_kept' (1566682) panicked at crates/loom-contract/src/config/merge_gate_state.rs:55:9:
+assertion `left == right` failed: the ungated counter, last pass, last failure and the legacy ring row's extra field are untouched
+  left: MergeGateState { ungated_since_last_pass: 0, gate_owed: false, last_pass_at: Some("2026-12-01T00:00:00.000Z"), last_pass_sha: Some("abc"), recent: [Object {"at": String("x"), "result": String("fail"), "opId": String("op1"), "fromSha": String("abc"), "toSha": String("def"), "future": Number(1)}, Object {"at": String("2026-12-05T10:00:00.000Z"), "result": String("cleared"), "opId": Null, "fromSha": Null, "toSha": Null, "reason": String("cadence-changed")}], last_failure: Some(Object {"result": String("fail")}) }
+ right: MergeGateState { ungated_since_last_pass: 4, gate_owed: false, last_pass_at: Some("2026-12-01T00:00:00.000Z"), last_pass_sha: Some("abc"), recent: [Object {"at": String("x"), "result": String("fail"), "opId": String("op1"), "fromSha": String("abc"), "toSha": String("def"), "future": Number(1)}, Object {"at": String("2026-12-05T10:00:00.000Z"), "result": String("cleared"), "opId": Null, "fromSha": Null, "toSha": Null, "reason": String("cadence-changed")}], last_failure: Some(Object {"result": String("fail")}) }
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-contract --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not ... FAILED
+thread 'config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not' (1566689) panicked at crates/loom-gateway/src/config_routes.rs:775:9:
+assertion `left == right` failed: cleared, counter kept
+  left: (false, 0)
+ right: (false, 3)
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.03s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+test merge_gate_state::tests::the_clear_writes_the_ts_ring_row_byte_for_byte ... FAILED
+thread 'merge_gate_state::tests::the_clear_writes_the_ts_ring_row_byte_for_byte' (1566702) panicked at crates/loom-store/src/merge_gate_state.rs:164:9:
+assertion `left == right` failed: owed cleared, counter kept, ring row exactly as TS stringifies it
+  left: (0, 0, "[{\"at\":\"2026-12-05T10:00:00.000Z\",\"result\":\"cleared\",\"opId\":null,\"fromSha\":null,\"toSha\":null,\"reason\":\"cadence-changed\"}]")
+ right: (3, 0, "[{\"at\":\"2026-12-05T10:00:00.000Z\",\"result\":\"cleared\",\"opId\":null,\"fromSha\":null,\"toSha\":null,\"reason\":\"cadence-changed\"}]")
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.18s
+error: test failed, to rerun pass `-p loom-store --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 3 targets failed:
+=== M3: leave gate_owed set (MemAvailable=11103344kB, commit 279af3b369462f88532daf11389036c81e55816b tree dee9db98b02b09d7cca7dd7ed320de9535930c7d)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+test config::merge_gate_state::tests::an_owed_state_is_cleared_with_one_ring_row_and_everything_else_is_kept ... FAILED
+thread 'config::merge_gate_state::tests::an_owed_state_is_cleared_with_one_ring_row_and_everything_else_is_kept' (1569249) panicked at crates/loom-contract/src/config/merge_gate_state.rs:55:9:
+assertion `left == right` failed: the ungated counter, last pass, last failure and the legacy ring row's extra field are untouched
+  left: MergeGateState { ungated_since_last_pass: 4, gate_owed: true, last_pass_at: Some("2026-12-01T00:00:00.000Z"), last_pass_sha: Some("abc"), recent: [Object {"at": String("x"), "result": String("fail"), "opId": String("op1"), "fromSha": String("abc"), "toSha": String("def"), "future": Number(1)}, Object {"at": String("2026-12-05T10:00:00.000Z"), "result": String("cleared"), "opId": Null, "fromSha": Null, "toSha": Null, "reason": String("cadence-changed")}], last_failure: Some(Object {"result": String("fail")}) }
+ right: MergeGateState { ungated_since_last_pass: 4, gate_owed: false, last_pass_at: Some("2026-12-01T00:00:00.000Z"), last_pass_sha: Some("abc"), recent: [Object {"at": String("x"), "result": String("fail"), "opId": String("op1"), "fromSha": String("abc"), "toSha": String("def"), "future": Number(1)}, Object {"at": String("2026-12-05T10:00:00.000Z"), "result": String("cleared"), "opId": Null, "fromSha": Null, "toSha": Null, "reason": String("cadence-changed")}], last_failure: Some(Object {"result": String("fail")}) }
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-contract --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not ... FAILED
+thread 'config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not' (1569256) panicked at crates/loom-gateway/src/config_routes.rs:775:9:
+assertion `left == right` failed: cleared, counter kept
+  left: (true, 3)
+ right: (false, 3)
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.03s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+test merge_gate_state::tests::the_clear_writes_the_ts_ring_row_byte_for_byte ... FAILED
+thread 'merge_gate_state::tests::the_clear_writes_the_ts_ring_row_byte_for_byte' (1569269) panicked at crates/loom-store/src/merge_gate_state.rs:164:9:
+assertion `left == right` failed: owed cleared, counter kept, ring row exactly as TS stringifies it
+  left: (3, 1, "[{\"at\":\"2026-12-05T10:00:00.000Z\",\"result\":\"cleared\",\"opId\":null,\"fromSha\":null,\"toSha\":null,\"reason\":\"cadence-changed\"}]")
+ right: (3, 0, "[{\"at\":\"2026-12-05T10:00:00.000Z\",\"result\":\"cleared\",\"opId\":null,\"fromSha\":null,\"toSha\":null,\"reason\":\"cadence-changed\"}]")
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.18s
+error: test failed, to rerun pass `-p loom-store --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 3 targets failed:
+=== M4: clear only the first owing repo (MemAvailable=11145236kB, commit 279af3b369462f88532daf11389036c81e55816b tree dee9db98b02b09d7cca7dd7ed320de9535930c7d)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not ... FAILED
+thread 'config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not' (1571823) panicked at crates/loom-gateway/src/config_routes.rs:775:9:
+assertion `left == right` failed: cleared, counter kept
+  left: (true, 3)
+ right: (false, 3)
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.03s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+test merge_gate_state::tests::only_the_repos_that_owe_a_gate_are_written_and_they_share_one_at ... FAILED
+thread 'merge_gate_state::tests::only_the_repos_that_owe_a_gate_are_written_and_they_share_one_at' (1571835) panicked at crates/loom-store/src/merge_gate_state.rs:180:9:
+assertion `left == right` failed
+  left: ["docs"]
+ right: ["docs", "primary"]
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.18s
+error: test failed, to rerun pass `-p loom-store --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 2 targets failed:
+=== M5: no ring cap (MemAvailable=11144172kB, commit 279af3b369462f88532daf11389036c81e55816b tree dee9db98b02b09d7cca7dd7ed320de9535930c7d)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+test config::merge_gate_state::tests::the_ring_keeps_only_the_last_six_rows ... FAILED
+thread 'config::merge_gate_state::tests::the_ring_keeps_only_the_last_six_rows' (1574383) panicked at crates/loom-contract/src/config/merge_gate_state.rs:72:9:
+assertion `left == right` failed
+  left: 7
+ right: 6
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-contract --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.17s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+=== M6: wrong reason string (MemAvailable=11098844kB, commit 279af3b369462f88532daf11389036c81e55816b tree dee9db98b02b09d7cca7dd7ed320de9535930c7d)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not ... FAILED
+thread 'config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not' (1576956) panicked at crates/loom-gateway/src/config_routes.rs:779:9:
+assertion `left == right` failed
+  left: String("cadence_changed")
+ right: "cadence-changed"
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.03s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+test merge_gate_state::tests::the_clear_writes_the_ts_ring_row_byte_for_byte ... FAILED
+thread 'merge_gate_state::tests::the_clear_writes_the_ts_ring_row_byte_for_byte' (1576969) panicked at crates/loom-store/src/merge_gate_state.rs:164:9:
+assertion `left == right` failed: owed cleared, counter kept, ring row exactly as TS stringifies it
+  left: (3, 0, "[{\"at\":\"2026-12-05T10:00:00.000Z\",\"result\":\"cleared\",\"opId\":null,\"fromSha\":null,\"toSha\":null,\"reason\":\"cadence_changed\"}]")
+ right: (3, 0, "[{\"at\":\"2026-12-05T10:00:00.000Z\",\"result\":\"cleared\",\"opId\":null,\"fromSha\":null,\"toSha\":null,\"reason\":\"cadence-changed\"}]")
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.18s
+error: test failed, to rerun pass `-p loom-store --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 2 targets failed:
+=== M7: inverted cadence compare (existing trigger code) (MemAvailable=11114916kB, commit 279af3b369462f88532daf11389036c81e55816b tree dee9db98b02b09d7cca7dd7ed320de9535930c7d)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test config_routes::tests::a_cadence_change_reaches_the_gate_owed_seam_and_an_unrelated_write_does_not ... FAILED
+test config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not ... FAILED
+thread 'config_routes::tests::a_cadence_change_reaches_the_gate_owed_seam_and_an_unrelated_write_does_not' (1579522) panicked at crates/loom-gateway/src/config_routes.rs:742:9:
+assertion `left == right` failed
+  left: 1
+ right: 2
+thread 'config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not' (1579523) panicked at crates/loom-gateway/src/config_routes.rs:766:9:
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.03s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.18s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+=== M8: ClearGateOwed does nothing (MemAvailable=11122708kB, commit 279af3b369462f88532daf11389036c81e55816b tree dee9db98b02b09d7cca7dd7ed320de9535930c7d)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not ... FAILED
+thread 'config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not' (1580322) panicked at crates/loom-gateway/src/config_routes.rs:775:9:
+assertion `left == right` failed: cleared, counter kept
+  left: (true, 3)
+ right: (false, 3)
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.03s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.18s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+=== M9: ignore the shared at (MemAvailable=11172320kB, commit 279af3b369462f88532daf11389036c81e55816b tree dee9db98b02b09d7cca7dd7ed320de9535930c7d)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+test merge_gate_state::tests::the_clear_writes_the_ts_ring_row_byte_for_byte ... FAILED
+test merge_gate_state::tests::only_the_repos_that_owe_a_gate_are_written_and_they_share_one_at ... FAILED
+thread 'merge_gate_state::tests::the_clear_writes_the_ts_ring_row_byte_for_byte' (1582055) panicked at crates/loom-store/src/merge_gate_state.rs:164:9:
+assertion `left == right` failed: owed cleared, counter kept, ring row exactly as TS stringifies it
+  left: (3, 0, "[{\"at\":\"x\",\"result\":\"cleared\",\"opId\":null,\"fromSha\":null,\"toSha\":null,\"reason\":\"cadence-changed\"}]")
+ right: (3, 0, "[{\"at\":\"2026-12-05T10:00:00.000Z\",\"result\":\"cleared\",\"opId\":null,\"fromSha\":null,\"toSha\":null,\"reason\":\"cadence-changed\"}]")
+thread 'merge_gate_state::tests::only_the_repos_that_owe_a_gate_are_written_and_they_share_one_at' (1582054) panicked at crates/loom-store/src/merge_gate_state.rs:182:9:
+assertion `left == right` failed: one `at` for every cleared repo
+  left: (String("x"), String("x"))
+ right: (String("2026-12-05T10:00:00.000Z"), String("2026-12-05T10:00:00.000Z"))
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 419 filtered out; finished in 0.18s
+error: test failed, to rerun pass `-p loom-store --lib`
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+done

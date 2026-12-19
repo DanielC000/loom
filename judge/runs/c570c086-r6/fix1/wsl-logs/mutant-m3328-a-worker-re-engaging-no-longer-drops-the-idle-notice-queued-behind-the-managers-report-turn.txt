@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  idle-notice-queued-behind-the-turn-a-delivered-report-starts-is-dropped-when-the-manager-replies-and-kept-when-it-does-not  with the manager busy only because the worker's own progress report was delivered live and started its turn, the worker's parked-awaiting-your-reply notice is queued behind that turn; the manager's reply to that worker, sent mid-turn, drops the notice at once, while a second manager that sends no reply keeps its worker's notice untouched and its worker stays idle  (14 checks, 52778ms)
+        x (answered) the manager is still busy with its report turn and the worker's stale notice is gone from its queue -- expected [true,0] got [true,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:117039) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] idle-notice-queued-behind-the-turn-a-delivered-report-starts-is-dropped-when-the-manager-replies-and-kept-when-it-does-not: kept /tmp/judge-failures/idle-notice-queued-behind-the-turn-a-delivered-report-starts-is-dropped-when-the-1795968938485.log
+
+EXIT=1

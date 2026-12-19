@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index cf98ca5ac..26dd4fb62 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -158,7 +158,7 @@ fn base_record(snapshot: Snapshot) -> io::Result<Map<String, Value>> {
+             _ => Map::new(),
+         }),
+         Snapshot::Missing | Snapshot::Held(Hold::NotRegular | Hold::Oversize) => Ok(Map::new()),
+-        Snapshot::Held(Hold::Symlink) => Err(io::Error::other("the usage record is a link, so it is not overwritten")),
++        Snapshot::Held(Hold::Symlink) => Ok(Map::new()),
+         Snapshot::Held(Hold::Unreadable(kind)) => Err(io::Error::new(kind, "the usage record cannot be read, so it is not overwritten")),
+     }
+ }

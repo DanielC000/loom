@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  worker-spawn-without-a-card-gets-its-own-worktree-counts-toward-the-cap-reports-without-a-board-move-and-lands-without-touching-the-board  a worker_spawn with no taskId answers a worker with its own worktree and branch and no card, two of them never share either, a reviewer of a no-commit profile spawns beside a live card worker, the reviewer's done report auto-retires it with no warning and leaves the card where it was, a plain cardless worker's done report with no commits warns and stays live, a cardless worker with a commit lands through worker_merge_confirm without moving any card, and a cardless spawn fills a slot of a cap of two  (16 checks, 26095ms)
+        x (2) a second cardless spawn gets a different worktree and branch and both are live -- expected [true,true,true,true] got [false,false,true,true]
+        x (7) no card changed column and the worker's worktree is gone -- expected [[["0dc18c74-10d1-4b32-ad2b-1818ae41bd3e","in_progress"],["4e6bb616-2d3a-4952-a10d-4c6acb709220","backlog"]],false] got [[["0dc18c74-10d1-4b32-ad2b-1818ae41bd3e","in_progress"],["4e6bb616-2d3a-4952-a10d-4c6acb709220","backlog"]],true]
+        ~ 2 fake engine process(es) outlived the daemon's stop and died within the bound
+        ! teardown: fetch failed
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 2 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:14496) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

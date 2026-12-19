@@ -1,0 +1,69 @@
+RAM-GATE FreePhysicalMemory=993048KB min=524288KB waited=0s at 2026-12-08T22:54:11.986Z
+judgebox run, commit e4dda5081693eac1d5e9b0a93371d401d6ddb117 tree c2b821948ee82075d03d54c01bb638df303c9112 (card 3a64aeeb, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11814420 kB
+Diff in <home>/loom-judge/3a64aeeb-fmt-20745/crates/loom/src/spawn/mcp_servers/tests.rs:217:
+ 
+ #[test]
+ fn a_pass_through_name_that_is_reserved_is_dropped_and_any_other_is_kept() {
+-    let caps = [stdio("gh", "gh", json!({ "type": "stdio", "command": "gh" }), &["HTTPS_PROXY", "LOOM_MCP_TOKEN", "loom_x", "CLAUDE_CODE_OAUTH", "NO_PROXY"])];
++    let caps = [stdio(
++        "gh",
++        "gh",
++        json!({ "type": "stdio", "command": "gh" }),
++        &["HTTPS_PROXY", "LOOM_MCP_TOKEN", "loom_x", "CLAUDE_CODE_OAUTH", "NO_PROXY"],
++    )];
+     let iso = iso();
+     let mut i = input(None, None, false, &caps);
+     i.env_isolation = Some(&iso);
+Diff in <home>/loom-judge/3a64aeeb-fmt-20745/crates/loom/src/spawn/mcp_servers/tests.rs:227:
+ #[test]
+ fn a_subprocess_mount_with_no_command_string_is_refused_never_emitted_unwrapped() {
+     let iso = iso();
+-    for server in [json!({ "type": "stdio" }), json!({ "type": "stdio", "command": 5 }), json!({ "type": "stdio", "command": null }), json!({ "args": ["x"] })] {
++    for server in [
++        json!({ "type": "stdio" }),
++        json!({ "type": "stdio", "command": 5 }),
++        json!({ "type": "stdio", "command": null }),
++        json!({ "args": ["x"] }),
++    ] {
+         let caps = [stdio("gh", "gh", server.clone(), &[])];
+         for launcher in [None, Some(&iso)] {
+             let mut i = input(None, None, false, &caps);
+Diff in <home>/loom-judge/3a64aeeb-fmt-20745/crates/loom/src/spawn/mcp_servers/tests.rs:234:
+             i.env_isolation = launcher;
+-            assert_eq!(build_mcp_servers(&i), Err(McpBuildError::MalformedStdioMount { key: "gh".to_owned() }), "{server} {}", launcher.is_some());
++            assert_eq!(
++                build_mcp_servers(&i),
++                Err(McpBuildError::MalformedStdioMount { key: "gh".to_owned() }),
++                "{server} {}",
++                launcher.is_some()
++            );
+         }
+     }
+ }
+Diff in <home>/loom-judge/3a64aeeb-fmt-20745/crates/loom/src/spawn/mcp_servers.rs:163:
+     };
+     let worktree = non_empty(gate.worktree_id);
+     if !is_plain_token(&id) || worktree.is_some_and(|worktree| !is_plain_token(worktree)) {
+-        tracing::warn!("[pty] {session_id} codescape names an id that is not a plain token, so the session starts without the Codescape MCP");
++        tracing::warn!(
++            "[pty] {session_id} codescape names an id that is not a plain token, so the session starts without the Codescape MCP"
++        );
+         return None;
+     }
+     let scope = worktree.map_or(id.clone(), |worktree| format!("{id}/{worktree}"));
+Diff in <home>/loom-judge/3a64aeeb-fmt-20745/crates/loom-contract/src/capability.rs:26:
+     if PASS_ENV_RESERVED_EXACT.contains(&upper.as_str()) {
+         return Some(format!("'{name}' is a reserved Loom credential name"));
+     }
+-    PASS_ENV_RESERVED_PREFIXES.iter().find(|prefix| upper.starts_with(**prefix)).map(|prefix| format!("'{name}' matches the reserved '{prefix}*' prefix"))
++    PASS_ENV_RESERVED_PREFIXES
++        .iter()
++        .find(|prefix| upper.starts_with(**prefix))
++        .map(|prefix| format!("'{name}' matches the reserved '{prefix}*' prefix"))
+ }
+ 
+ /// The slugs an agent's `capabilities` array may not name, in the order the refusal lists them.
+EXIT-fmt=1
+EXIT=1

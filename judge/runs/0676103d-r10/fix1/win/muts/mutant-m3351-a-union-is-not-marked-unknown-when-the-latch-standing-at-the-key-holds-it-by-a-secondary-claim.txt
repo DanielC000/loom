@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first  the latch of a registered repository x that names the key of another registered repository sub as a secondary, and the latch of a path that never resolves whose recorded key is sub's key too, read second, are joined at boot into one entry holding both tokens, which is of unknown provenance: a clear by id is refused, a clear by x's path lifts it, every latch file of it goes, and a later boot holds nothing  (6 checks, 5398ms)
+        x (clear by id) is refused as of incomplete provenance, naming sub's key, and x stays held -- expected [400,"latch id '716156b63e94e8742cabfebc' is ambiguous: it is currently armed by '<home>\\AppData\\Local\\Temp\\ljr-iRNxj4', but this union's own provenance is incomplete — it may fold together more than one repo's raise from before provenance tracking existed, and this daemon cannot rule  got [400,"latch id '716156b63e94e8742cabfebc' is ambiguous: it is currently armed by '<home>\\AppData\\Local\\Temp\\ljr-iRNxj4', but 1 other identity ('<home>\\AppData\\Local\\Temp\\ljr-CKp2oE-never-exists') also canonically collide with this exact key right now, or had their own rai
+        x (clear by path) x's path lifts the whole entry, z with it and flagged as released with it, the answer says the provenance was unknown, and no latch file is left -- expected [true,true,["<home>\\AppData\\Local\\Temp\\ljr-CKp2oE-never-exists","<home>\\AppData\\Local\\Temp\\ljr-iRNxj4"],["<home>\\AppData\\Local\\Temp\\ljr-CKp2oE-never-exists"],true,[]] got [true,true,[],null,null,["716156b63e94e8742cabfebc.json","stale-92ba4664234c-c4-z.json"]]
+        x (restart) nothing is held and no latch file is back -- expected [[],[]] got [[{"id":"716156b63e94e8742cabfebc","ids":["716156b63e94e8742cabfebc","4acccf2c632fb3fe67836065"],"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-iRNxj4","branch":"x-branch","reason":"x's own secondary claim on sub's key","opId":null,"enteredAt":1795969996080,"orphanLatchFiles":[],"placeholde
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:38404) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-p-1795970059285.log
+
+EXIT=1

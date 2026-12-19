@@ -1,0 +1,16 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": [
+    "recycle_settle::halted::finish::the_boot_finish",
+    "recycle_settle::halted::owed::a_marker_that_fails"
+  ],
+  "expectTests": [
+    "resume::tests::recycle_settle::halted::finish::the_boot_finish_waits_for_the_recovery_pass_to_end",
+    "resume::tests::recycle_settle::halted::finish::the_boot_finish_lists_nothing_until_the_recovery_pass_ended",
+    "resume::tests::recycle_settle::halted::owed::a_marker_that_fails_for_one_pair_ends_no_pairs_episode"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

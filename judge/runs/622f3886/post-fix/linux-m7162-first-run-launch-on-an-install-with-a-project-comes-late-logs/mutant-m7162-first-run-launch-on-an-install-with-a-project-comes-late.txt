@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-c9ea0d646b656d2e078a9203faba35229c95cd55-e1639da0-lane2/packages/daemon/.judge-mutant-m7162-first-run-launch-on-an-install-with-a-project-comes-late/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-first-run-launch-needs-an-install-with-no-ordinary-project  with the marker missing, a boot on an install that holds an ordinary project launches nothing and does not stamp the marker, and once that project is deleted the next boot launches the Lead on the reserved home even after the owner renamed it, and stamps the marker  (4 checks, 7416ms)
+        x a boot with a project present launches nothing and leaves the marker unset -- expected [null,0,true] got [null,0,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2827811) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-first-run-launch-needs-an-install-with-no-ordinary-project: kept <home>/loom-judge/r-c9ea0d646b656d2e078a9203faba35229c95cd55-e1639da0/out-kept-failures/db-first-run-launch-needs-an-install-with-no-ordinary-project-1797099991195.log
+
+EXIT=1

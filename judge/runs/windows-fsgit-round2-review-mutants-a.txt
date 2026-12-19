@@ -1,0 +1,5 @@
+OK   m1455-checkout-dedupe-ignores-the-owners-reset  exit=1  killed by manager-checkout-after-a-reset-made-while-main-is-detached-refuses-the-same-tip-again-and-files-a-fresh-alert: x (EP3) the refusal says the alert was just filed, not that it already exists -- refusing: branch "master"'s live tip (be1e87bf) does not match its ow  34s
+OK   m1456-vault-link-into-git-is-not-refused  exit=1  killed by vault-routes-refuse-a-write-through-a-link-that-resolves-into-the-vaults-own-git: x all three routes answer 400 path-escapes-the-vault-root for a path through the link -- expected [] got ["PUT: 200 {\"ok\":true,\"path\":\"escape/hoo  5s
+BAD  m1457-checkout-dedupe-never-matches  exit=0  SURVIVED  34s
+
+2/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

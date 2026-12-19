@@ -1,0 +1,398 @@
+[
+ {
+  "id": "m2127-a-pass-decided-by-an-uncommitted-file-still-squashes",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-never-caches-or-lands-a-verdict-the-worktrees-uncommitted-files-decided",
+  "check": "(B) the contaminated PASS is refused as gateWorktreeDirty during-gate and nothing landed -- expected [false,\"during-gate\",false] got [true,null,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) the contaminated PASS is refused as gateWorktreeDirty during-gate and nothing landed -- expected [false,\"during-gate\",false] got [true,null,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) the contaminated PASS is refused as gateWorktreeDirty during-gate and nothing landed -- expected [false,\"during-gate\",false] got [true,null,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2128-a-dirty-worktree-refusal-is-replayed-from-the-cache",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-never-caches-or-lands-a-verdict-the-worktrees-uncommitted-files-decided",
+  "check": "(A) after the worker discards the file the re-call re-gates (a second run), is not the first op's verdict, and merges -- expected [2,true,true,true] got [1,false,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) after the worker discards the file the re-call re-gates (a second run), is not the first op's verdict, and merges -- expected [2,true,true,true] got [1,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) after the worker discards the file the re-call re-gates (a second run), is not the first op's verdict, and merges -- expected [2,true,true,true] got [1,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2129-the-verdict-identity-ignores-the-main-tip",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-replays-a-rejection-only-while-nothing-it-depends-on-moved",
+  "check": "(never-forwarded) one run, main then advances, and the re-call re-gates for real instead of replaying -- expected [false,2,true] got [false,1,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(never-forwarded) one run, main then advances, and the re-call re-gates for real instead of replaying -- expected [false,2,true] got [false,1,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(never-forwarded) one run, main then advances, and the re-call re-gates for real instead of replaying -- expected [false,2,true] got [false,1,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2130-a-squash-refusal-is-replayed-from-the-cache",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-replays-a-rejection-only-while-nothing-it-depends-on-moved",
+  "check": "(squash after a pass) once the checkout is clean the re-call is a new op, not a replay of the refusal, and lands -- expected [true,true,true] got [false,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(squash after a pass) once the checkout is clean the re-call is a new op, not a replay of the refusal, and lands -- expected [true,true,true] got [false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(squash after a pass) once the checkout is clean the re-call is a new op, not a replay of the refusal, and lands -- expected [true,true,true] got [false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2131-a-canonical-index-lock-refusal-is-replayed-from-the-cache",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-never-replays-a-failure-earned-while-the-branch-or-head-moved-or-a-refusal-for-a-canonical-index-lock",
+  "check": "(lock) once the lock is gone the re-call is a new attempt that gates for real and merges -- expected [1,true,true,true] got [0,false,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(lock) once the lock is gone the re-call is a new attempt that gates for real and merges -- expected [1,true,true,true] got [0,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(lock) once the lock is gone the re-call is a new attempt that gates for real and merges -- expected [1,true,true,true] got [0,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2132-a-stranded-verification-refusal-is-replayed-from-the-cache",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-refuses-to-judge-stranded-work-when-the-worktrees-common-directory-is-redirected-and-never-replays-that-refusal",
+  "check": "(3) after the pointer is restored the re-call is a new op and reaches the real stranded-work refusal, not the stale one -- expected [true,false,true,null] got [false,false,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) after the pointer is restored the re-call is a new op and reaches the real stranded-work refusal, not the stale one -- expected [true,false,true,null] got [false,false,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) after the pointer is restored the re-call is a new op and reaches the real stranded-work refusal, not the stale one -- expected [true,false,true,null] got [false,false,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2134-a-cut-base-off-the-mainline-is-always-an-ancestor",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-refuses-a-worker-cut-from-a-commit-the-checked-out-branch-never-incorporated",
+  "check": "(A) refused as forkPointDiverged, not as a diverted branch, and the gate never ran -- expected [false,true,null,false,false] got [true,null,null,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) refused as forkPointDiverged, not as a diverted branch, and the gate never ran -- expected [false,true,null,false,false] got [true,null,null,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) refused as forkPointDiverged, not as a diverted branch, and the gate never ran -- expected [false,true,null,false,false] got [true,null,null,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2152-a-gate-identity-void-is-never-flagged",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-never-replays-a-failure-earned-while-the-branch-or-head-moved-or-a-refusal-for-a-canonical-index-lock",
+  "check": "(P1) the rejection is flagged gateIdentityVoid, so no gated identity is stamped on it -- expected [true,null] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(P1) the rejection is flagged gateIdentityVoid, so no gated identity is stamped on it -- expected [true,null] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(P1) the rejection is flagged gateIdentityVoid, so no gated identity is stamped on it -- expected [true,null] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2153-a-branch-that-union-merged-main-fails-the-fork-point-check",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-refuses-a-worker-cut-from-a-commit-the-checked-out-branch-never-incorporated",
+  "check": "(B) after three union merges already in its history and a fourth made by the landing itself the worker lands: no fork-point false positive -- expected [true,null,true,true] got [false,true,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) after three union merges already in its history and a fourth made by the landing itself the worker lands: no fork-point false positive -- expected [true,null,true,true] got [false,true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) after three union merges already in its history and a fourth made by the landing itself the worker lands: no fork-point false positive -- expected [true,null,true,true] got [false,true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ }
+]

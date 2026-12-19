@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10844848KB min=2621440KB waited=0s at 2026-12-17T06:20:59.158Z
+OK   m7816-third-branch-delete-after-a-landing-is-skipped-r24  exit=1  killed (rule-3 confirmed) by db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone: x b's worker branch is gone -- expected "" got "loom/67d2696a6fd8"  436s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

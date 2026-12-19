@@ -1,0 +1,8 @@
+diff --git a/crates/loom/src/session_stop.rs b/crates/loom/src/session_stop.rs
+--- a/crates/loom/src/session_stop.rs
++++ b/crates/loom/src/session_stop.rs
+@@ -103,3 +103,3 @@
+         match host.is_parked(&worker.id).await {
+-            Ok(true) => retire_or_warn(host, &worker.id).await,
++            Ok(true) => {}
+             Ok(false) => {}

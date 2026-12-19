@@ -1,0 +1,54 @@
+diff --git a/crates/loom-gateway/src/archive_routes.rs b/crates/loom-gateway/src/archive_routes.rs
+--- a/crates/loom-gateway/src/archive_routes.rs
++++ b/crates/loom-gateway/src/archive_routes.rs
+@@ -102,9 +102,6 @@ pub mod snapshots {
+         }
+         let dir = root.join(project_id);
+         let file = dir.join(format!("{session_id}.jsonl"));
+-        if loom_fspath::aliases_on_windows(&file) {
+-            return None;
+-        }
+         let real_root = std::fs::canonicalize(root).ok();
+         for target in [&dir, &file] {
+             if let Ok(real) = std::fs::canonicalize(target) {
+diff --git a/crates/loom-gateway/src/vault_guard.rs b/crates/loom-gateway/src/vault_guard.rs
+--- a/crates/loom-gateway/src/vault_guard.rs
++++ b/crates/loom-gateway/src/vault_guard.rs
+@@ -97,7 +97,7 @@ fn fold_upper(c: char) -> char {
+ }
+
+ fn walk(dir: &Path, rel: &str, out: &mut Vec<Value>) {
+-    if out.len() >= MAX_ENTRIES || loom_fspath::aliases_on_windows(dir) {
++    if out.len() >= MAX_ENTRIES {
+         return;
+     }
+     let Ok(read) = std::fs::read_dir(dir) else { return };
+diff --git a/crates/loom-skills/src/inject/target.rs b/crates/loom-skills/src/inject/target.rs
+--- a/crates/loom-skills/src/inject/target.rs
++++ b/crates/loom-skills/src/inject/target.rs
+@@ -40,13 +40,6 @@ fn escaped_ancestor(cwd: &Path, candidates: &[&Path]) -> Option<(PathBuf, PathBu
+ pub fn locate(cwd: &Path, action: &str) -> Option<Located> {
+     let claude_dir = cwd.join(CLAUDE_DIR);
+     let target_dir = claude_dir.join(SKILLS_SUBDIR);
+-    if loom_fspath::aliases_on_windows(&target_dir) {
+-        tracing::warn!(
+-            "[skills] refusing {action}: this working directory ({}) has a segment ending in a dot or space — {action} skipped",
+-            cwd.display()
+-        );
+-        return None;
+-    }
+     if let Some((path, real)) = escaped_ancestor(cwd, &[&claude_dir, &target_dir]) {
+         tracing::warn!(
+             "[skills] refusing {action}: {} resolves to {}, outside this working directory ({}) — {action} skipped",
+diff --git a/crates/loom/src/spawn/canonical_root.rs b/crates/loom/src/spawn/canonical_root.rs
+--- a/crates/loom/src/spawn/canonical_root.rs
++++ b/crates/loom/src/spawn/canonical_root.rs
+@@ -34,7 +34,7 @@ fn existing_ancestor_realpath(path: &Path) -> PathBuf {
+     let mut tail = Vec::new();
+     let mut probe = input.clone();
+     loop {
+-        if !loom_fspath::aliases_on_windows(&probe) && std::fs::canonicalize(&probe).is_ok() {
++        if std::fs::canonicalize(&probe).is_ok() {
+             let mut real = canonical_or_resolved(&probe);
+             real.extend(tail.iter().rev());
+             return real;

@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=2686192KB min=2621440KB waited=1s at 2026-12-02T18:06:17.296Z
+OK   m4121-the-win32-comparison-key-keeps-the-case-of-a-path  exit=1  killed (rule-3 confirmed) by mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows: x (3) the upper-case spelling of the repository directory is refused whole in the same words, naming the path as given -- expected "attachments[0]: at  55s
+OK   m4151-the-root-itself-refusal-counts-the-root-as-matched  exit=1  killed (rule-3 confirmed) by mcp-a-request-attachment-named-with-its-path-case-flipped-is-read-as-the-same-root-on-windows: x (2) naming the repository directory itself is refused whole as a root itself -- expected "attachments[0]: attachment path is a root itself, not a fi  32s
+OK   m4150-control-identity-mcp-r15-scenarios  exit=0  (control: must be green)  286s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

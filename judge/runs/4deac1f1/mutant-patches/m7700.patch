@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index d343c4017..95510c753 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -54,7 +54,7 @@ fn reached(time: Option<&str>, now_ms: f64) -> bool {
+ fn resume_unfinished(state: Option<&LoopBreakerState>) -> bool {
+     let Some(capped) = state.and_then(|state| state.last_cap_at.as_deref()).and_then(parse_iso_ms) else { return false };
+     let resumed = state.and_then(|state| state.last_resumed_at.as_deref()).and_then(parse_iso_ms);
+-    !resumed.is_some_and(|resumed| resumed >= capped)
++    !resumed.is_some_and(|resumed| resumed > capped)
+ }
+ 
+ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {

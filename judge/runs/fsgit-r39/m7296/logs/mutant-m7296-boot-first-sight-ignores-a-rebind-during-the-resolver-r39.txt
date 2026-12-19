@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f-lane2/packages/daemon/.judge-mutant-m7296-boot-first-sight-ignores-a-rebind-during-the-resolver-r39/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+margin: before the rebind 1 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the rebind's answer 28 ms after the read was held (the daemon's own bound on it is 10000 ms)
+FAIL  boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-resolver-read  a boot whose first-sight resolver read is held, with the project PATCHed to another repo meanwhile, stores no watermark under the key that now names the other repo  (6 checks, 3417ms)
+        x no watermark was stored under the primary key, which now names the other repo, and no mainline event was filed -- expected [null,[]] got [{"branch":"master","sha":"3b828a02c0d59dd96e3e53bbfb873574fb36f231"},[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1495547) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-resolver-read: kept <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/out-kept-failures/boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-res-1797156676639.log
+
+EXIT=1

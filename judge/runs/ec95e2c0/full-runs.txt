@@ -1,0 +1,12 @@
+# Full two-shard runs (judge/tools/run-chunk.mjs 0/2 and 1/2 at once; summed scenario ms from each log's per-scenario lines)
+
+before the fix (commit 7a916af0 judge files): leg0 452/452 198.0 min, leg1 452/452 190.6 min; 452/452 scenarios green, 5874 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck | 452/452 scenarios green, 5543 checks, 2 skipped, 0 engines outlived a stop, 0 engines stuck
+final (commit fabfec5f): leg0 452/452 204.2 min, leg1 452/452 196.2 min; 452/452 scenarios green, 5874 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries | 452/452 scenarios green, 5543 checks, 2 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+# The late-spawn red on the first 121 scenarios of shard 0 (single lane, run.mjs --scenario-id <ids>): red x4 with the first fix (rep1, rep2 with the pre-card fake engine, rep5 with lazy log read, rep6 with stop logging), green 121/121 with the pre-card runner/teardown/daemon files (rep4), green 121/121 with the late-spawn watch (rep7)
+rep1: 120/121 scenarios green, 1243 checks, 0 skipped, 0 engines outlived a stop, 1 engines stuck, 0 start retries
+rep2: 120/121 scenarios green, 1243 checks, 0 skipped, 0 engines outlived a stop, 1 engines stuck, 0 start retries
+rep4: 121/121 scenarios green, 1243 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+rep5: 120/121 scenarios green, 1243 checks, 0 skipped, 0 engines outlived a stop, 1 engines stuck, 0 start retries
+rep6: 120/121 scenarios green, 1243 checks, 0 skipped, 0 engines outlived a stop, 1 engines stuck, 0 start retries
+rep7: 121/121 scenarios green, 1243 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries

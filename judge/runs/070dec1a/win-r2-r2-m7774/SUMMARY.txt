@@ -1,0 +1,17 @@
+sourceTree=b1d35a370e73d9493982917bdccce35a70d9bbde
+snapshotTree=95c3013618ac6c1eea28f792494b4786751fbb52
+jobsPlanned=1
+mode=cargo
+tag=070dec1a-m7774
+oses=windows
+packages=loom
+locked=true
+testFilter=boot::pin_tests::,shutdown_marker::,stopping::
+expectTests=boot::pin_tests::a_teardown_stop_after_a_swap_to_another_plain_home_writes_no_marker_and_leaves_that_home_alone,boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=54 passed, 5 failed, 0 ignored	failedTests=boot::pin_tests::a_boot_cancelled_while_the_migrations_run_leaves_the_connection_open,boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home,boot::pin_tests::a_refused_stop_after_the_store_opened_does_not_close_the_store,boot::pin_tests::a_teardown_stop_after_a_swap_to_another_plain_home_writes_no_marker_and_leaves_that_home_alone,boot::pin_tests::a_teardown_stop_after_a_swap_to_the_protected_home_writes_no_marker_and_leaves_its_wal_alone	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=83cc45be776b04672b255168fa50994a5fe84ce5	run=49973901966.1

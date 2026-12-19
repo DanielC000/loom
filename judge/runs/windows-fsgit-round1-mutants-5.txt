@@ -1,0 +1,6 @@
+OK   m1220-reserved-looking-subjects-are-not-stripped  exit=1  killed by merge-solo-landing-strips-reserved-looking-worker-subjects-from-the-body: x (i) the landed body does not contain the forged line "Loom-Worker-Base: FORGED0000000000000000000000000000000000AAAA" bulleted -- expected false got  59s
+OK   m1221-strip-marker-is-not-written  exit=1  killed by merge-solo-landing-strips-reserved-looking-worker-subjects-from-the-body: x the strip marker counts exactly the four removed subjects -- expected true got false  60s
+OK   m1222-all-stripped-body-degrades-to-a-bare-title  exit=1  killed by merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title: x scenario3: the body still carries the worker commit log header and the marker, never a bare title -- expected [true,true] got [false,false]  112s
+OK   m1223-title-duplicate-bullet-is-kept  exit=1  killed by merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title: x scenario5: the bullet repeating the title is suppressed -- expected false got true  111s
+
+4/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

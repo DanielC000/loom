@@ -1,0 +1,25 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-57dc78ea4d74e37037ba559138d64bee72a67e3c-5488e662-lane1/packages/daemon/.judge-mutant-m7496-control-identity-rest-r15-scenarios/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  cli-parses-its-arguments-and-refuses-bad-ones  loom --help and -h list the commands, --version and -v print the daemon's version, and an unknown command or flag, a port outside 1-65535 or not a number, and an unknown or empty update channel exit 2 with a message naming the problem and nothing on stdout  (33 checks, 1975ms)
+PASS  cli-resolves-its-port-from-the-home-env-file-when-the-environment-names-none  with LOOM_PORT absent from the environment, loom open --print-url builds its URL from the LOOM_PORT line of the data directory's .env file, and a LOOM_PORT in the environment wins over that file  (2 checks, 121ms)
+PASS  cli-open-print-url-prints-the-credential-url-only-on-request  loom open --print-url prints exactly one line, the tokenized URL for the chosen host and port with the token URL-encoded, and warns on stderr that it is a live credential, refuses any host but 127.0.0.1 and localhost with exit 2, exits 1 with nothing on stdout when the credential is missing or unreadable, and loom status never prints the token  (39 checks, 2112ms)
+PASS  cli-stop-presents-the-loopback-secret-and-falls-back-to-a-signal-when-refused  loom stop sends the loopback secret as a bearer credential on POST /internal/shutdown, reports a graceful stop and removes its PID file when the daemon accepts it, and when the daemon refuses it with 401 says so and still ends the recorded process  (9 checks, 467ms)
+PASS  cli-update-refuses-while-a-daemon-with-no-pid-record-will-not-stop  loom update against a daemon that answers on the port, has no PID record and ignores the shutdown hook exits 1 refusing to update and naming the still-running daemon, never reaches the npm install step and never signals the daemon  (6 checks, 102ms)
+PARTIAL  cli-stop-identifies-a-daemon-launched-through-a-cmd-shim  on Windows a stand-in daemon launched through a hand-written .cmd shim whose directory prefix doubles the path separator in its live command line, with its own PID record and a shutdown hook that always answers 401, is identified by loom stop, reported as refused with 401, ended by the signal fallback and exit 0  (1 checks, 1 SKIPPED, 7ms)
+        ~ SKIPPED the cmd-shim launched stand-in daemon -- cmd shims and their doubled path separator exist only on Windows
+PASS  cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port  loom start --detach exits 0 saying a start is already in progress, writing nothing into the home, while the guard is held for the same home and port, and a guard held for another port or another home does not refuse it  (6 checks, 189ms)
+PASS  cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists  with the guard held for a real directory's .loom, loom start --detach on the same home reached through a symlinked or junctioned ancestor is refused both while the .loom directory does not exist and once it does  (5 checks, 192ms)
+PARTIAL  cli-start-detach-keys-the-start-guard-on-the-long-spelling-of-an-8dot3-short-home  on Windows with the guard held for a long-named directory, loom start --detach on the same directory spelt by its 8.3 short alias is refused  (1 checks, 1 SKIPPED, 5ms)
+        ~ SKIPPED 8.3 short names exist only on Windows -- this platform is not Windows
+PASS  ws-fleet-closes-a-client-that-stops-reading-and-keeps-serving-the-others  a /ws/fleet client that stops reading while far more event frames are pushed than the daemon will buffer is torn down once it reads again (any close frame it gets is 1013) and receives only part of what was pushed, a healthy fleet client gets every frame and stays open, and an event pushed after the drop still reaches it  (8 checks, 8978ms)
+PASS  cli-update-stops-a-daemon-with-no-pid-record-through-the-hook-and-goes-on-to-the-install  loom update against a daemon that answers on the port, has no PID record and honours the shutdown hook stops it through the hook alone, says so, then reaches the npm install step with the channel's package spec; the install stand-in fails, so update exits 1 saying the daemon was not restarted, and nothing is listening afterwards and no PID record was written  (9 checks, 277ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+11/11 scenarios green, 119 checks, 2 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3359188) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

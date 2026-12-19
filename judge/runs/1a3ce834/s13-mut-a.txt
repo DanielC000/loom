@@ -1,0 +1,44 @@
+RAM-GATE FreePhysicalMemory=5161296KB min=524288KB waited=0s at 2026-12-12T23:31:03.378Z
+judgebox run, commit 3c0fb151dfd340dfe2215c6219aa37eddf3fc24f tree bdc41c58066bb784dcd8deb2b9a747f527747cbd (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7214 m7215 m7216 m7217
+MEM MemAvailable: 11317360 kB
+== control (unmutated): loom recycle_carry a_durable_message_whose_remint_failed_goes_back  ran=1 failed=0
+== m7214 a durable message whose re-mint failed is not re-armed on the live predecessor  file=crates/loom/src/recycle/carry.rs  filter=a_durable_message_whose_remint_failed_goes_back
+-  if !from_box.put(held.remove(position)).await {
++  if !{ drop(held.remove(position)); true } {
+m7214 KILLED ran=1 failed=1
+test a_durable_message_whose_remint_failed_goes_back_to_the_live_predecessor_with_its_delivery_marker ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.22s
+thread 'a_durable_message_whose_remint_failed_goes_back_to_the_live_predecessor_with_its_delivery_marker' (3718274) panicked at crates/loom/tests/recycle_carry.rs:241:5:
+  left: []
+ right: ["a worker report"]
+== control (unmutated): loom recycle_carry a_durable_message_recorded_between_the_read_and_the_flush  ran=1 failed=0
+== m7215 a durable record written between the read and the flush is not re-read  file=crates/loom/src/recycle/carry.rs  filter=a_durable_message_recorded_between_the_read_and_the_flush
+-  add_late_records(store, from, &mut records).await;
++  let _ = &mut records;
+m7215 KILLED ran=1 failed=1
+test a_durable_message_recorded_between_the_read_and_the_flush_is_carried ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.25s
+thread 'a_durable_message_recorded_between_the_read_and_the_flush_is_carried' (3719464) panicked at crates/loom/tests/recycle_carry.rs:261:5:
+== control (unmutated): loom lib a_successor_that_dies_before_ready_hands_the_fleet_back  ran=1 failed=0
+== m7216 the hand-back nudge text is wrong  file=crates/loom/src/recycle/settle.rs  filter=a_successor_that_dies_before_ready_hands_the_fleet_back
+-  your recycle did not take effect
++  your recycle took effect
+m7216 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::a_successor_that_dies_before_ready_hands_the_fleet_back_and_is_retired ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 722 filtered out; finished in 0.22s
+thread 'resume::tests::recycle_settle::a_successor_that_dies_before_ready_hands_the_fleet_back_and_is_retired' (3720168) panicked at crates/loom/src/resume/tests/recycle_settle.rs:223:5:
+  left: [("[loom:recycle-failed] your successor 7c9123ea died before becoming ready — your recycle took effect; your workers/wakes/questions/cap-queue/pending are back on you — re-read worker_list to continue.", "system", "warning")]
+ right: [("[loom:recycle-failed] your successor 7c9123ea died before becoming ready — your recycle did not take effect; your workers/wakes/questions/cap-queue/pending are back on you — re-read worker_list to continue.", "system", "warning")]
+== control (unmutated): loom lib a_successor_that_never_confirms  ran=1 failed=0
+== m7217 the timeout alert event names another reason  file=crates/loom/src/recycle/settle.rs  filter=a_successor_that_never_confirms
+-  "oldStillLive": old_live, "reason": "timeout"
++  "oldStillLive": old_live, "reason": "hang"
+m7217 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::a_successor_that_never_confirms_raises_the_timeout_alert_and_a_late_ready_resolves_it_and_cancels_the_stale_question ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 722 filtered out; finished in 0.33s
+thread 'resume::tests::recycle_settle::a_successor_that_never_confirms_raises_the_timeout_alert_and_a_late_ready_resolves_it_and_cancels_the_stale_question' (3720810) panicked at crates/loom/src/resume/tests/recycle_settle.rs:259:5:
+  left: [Object {"deadSuccessorId": String("f1f599a7-4f02-417e-aef4-c5b47a35eeb6"), "oldStillLive": Bool(true), "reason": String("hang")}]
+ right: [Object {"deadSuccessorId": String("f1f599a7-4f02-417e-aef4-c5b47a35eeb6"), "oldStillLive": Bool(true), "reason": String("timeout")}]
+EXIT-mutants=0
+EXIT=0

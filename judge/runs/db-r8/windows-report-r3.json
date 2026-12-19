@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2284-a-recycled-session-with-a-successor-is-reconciled-as-a-dead-successor",
+  "firstPass": "killed",
+  "scenario": "db-a-a-manager-recycled-twice-before-its-successor-started-keeps-the-link-of-the-middle-manager",
+  "check": "the middle manager is still recycled from the first and the last from the middle -- expected [\"1869cbff-e79a-4cc0-aa8d-9440c96a15c8\",\"171c9cbd-34e6-4e5b-9182-d6fb5ad73ecb\"] got [null,\"171c9cbd-34e6-4e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the middle manager is still recycled from the first and the last from the middle -- expected [\"d4719038-d79d-41b9-90da-f373776d8bf2\",\"577026c1-d9e2-4671-b1df-7c64099712da\"] got [null,\"577026c1-d9e2-46",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the middle manager is still recycled from the first and the last from the middle -- expected [\"26bc7c8f-e0cd-4bf3-8df5-0aa5a9b74c5c\",\"f91e85f1-56f9-437a-9e49-6a9254e598cd\"] got [null,\"f91e85f1-56f9-43",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0eed1cac70fef3b61b3b498682bd6aab87db0522",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ }
+]

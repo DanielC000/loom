@@ -1,0 +1,19 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-skills", "loom-engine"],
+  "testFilter": ["permission_widening::tests::", "disallow::tests::"],
+  "expectTests": [
+    "permission_widening::tests::a_read_is_incomplete_only_when_a_block_opened_and_never_closed",
+    "permission_widening::tests::the_open_fence_line_itself_cut_by_the_cap_is_incomplete_even_with_no_newline_yet",
+    "permission_widening::tests::either_readings_close_counts_and_a_bom_is_split_off_first",
+    "permission_widening::tests::every_vector_but_the_two_shell_forms_is_scanned_including_one_not_yet_invented",
+    "disallow::tests::the_capability_sets_are_the_ts_lists",
+    "disallow::tests::with_no_input_set_the_spawn_list_is_exactly_the_roles",
+    "disallow::tests::each_input_appends_only_its_own_set_after_the_roles_in_the_fixed_order",
+    "disallow::tests::the_assistant_only_playwright_pair_needs_both_the_role_and_a_mounted_playwright",
+    "disallow::tests::a_tool_named_twice_is_listed_once"
+  ],
+  "tag": "cargo-23b66edd-2",
+  "retention_days": 7
+}

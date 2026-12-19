@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/token_sockets.rs b/crates/loom-gateway/src/token_sockets.rs
+index a73e51894..29eb81689 100644
+--- a/crates/loom-gateway/src/token_sockets.rs
++++ b/crates/loom-gateway/src/token_sockets.rs
+@@ -118,7 +118,7 @@ impl TokenSockets {
+         let registration = self.register(token_id);
+         match records.gateway_token_record(token_id.to_owned()).await {
+             Ok(None) => Err(Refused::Changed(TokenChange::Deleted)),
+-            Ok(Some(record)) if record.token.status == KeyStatus::Paused => Err(Refused::Changed(TokenChange::Paused)),
++            Ok(Some(record)) if record.token.status == KeyStatus::Paused => Err(Refused::Changed(TokenChange::Revoked)),
+             Ok(Some(record)) if record.token.status != KeyStatus::Active => Err(Refused::Changed(TokenChange::Revoked)),
+             Ok(Some(record)) if record.hash != *generation => Err(Refused::Changed(TokenChange::Rotated)),
+             Ok(Some(_)) => Ok(registration),

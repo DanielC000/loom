@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=1764996KB min=524288KB waited=1s at 2026-12-05T11:44:04.114Z
+# command: nice -n 10 cargo tree --locked -p loom --edges normal -i rustls
+# cwd: <home>/loom-judge/r-a1cbff43-47091925061
+# TMPDIR: <home>/loom-judge/r-a1cbff43-47091925061-tmp
+# source sha: 7a1bff8530d44afdc34f4469f705f30532c3f242 tree: 9fded9c61bf37587bfc244b34fc2e5ec43cb5d4a
+# MemAvailable kB at start: 10451308
+rustls v0.23.47
+├── loom-gateway v0.0.0 (<home>/loom-judge/r-a1cbff43-47091925061/crates/loom-gateway)
+│   └── loom v0.0.0 (<home>/loom-judge/r-a1cbff43-47091925061/crates/loom)
+└── tokio-rustls v0.26.6
+    └── loom-gateway v0.0.0 (<home>/loom-judge/r-a1cbff43-47091925061/crates/loom-gateway) (*)
+EXIT=0
+EXIT=0

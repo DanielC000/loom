@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=30245176KB min=2621440KB waited=0s at 2026-12-19T12:07:19.344Z
+BAD  m8756-a-flush-on-a-clean-composer-reasserts-the-paste-boundary-and-still-answers-composer-empty  exit=0  SURVIVED  29s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-manager-agent-update-applies-the-rename-checks-to-the-whole-patch  a manager's agent_update refuses an empty name, a duplicate name and a duplicate slug with an agent_update-prefixed error and writes nothing of the patch, and a clean rename lands trimmed  (7 checks, 5765ms)
+        x (3a) a duplicate name is refused with the agent_update prefix naming the other agent -- {"error":null,"data":{"id":"c649b353-3cee-4128-912f-d6c8f4d9c6f1","projectId":"359bb147-33d7-40c8-9e6b-e84384577b98","name":"LAMPLIGHTER","startupPrompt":"","position":1,"profileId":null,"endpoint":false,"ioSchema":null,"connections":[],"capabilities":[]}}
+        x (3a) nothing is written -- expected "Cartographer" got "LAMPLIGHTER"
+        x (3a) a duplicate slug is refused with the agent_update prefix -- {"error":null,"data":{"id":"c649b353-3cee-4128-912f-d6c8f4d9c6f1","projectId":"359bb147-33d7-40c8-9e6b-e84384577b98","name":"Lamplighter!","startupPrompt":"should not land","position":1,"profileId":null,"endpoint":false,"ioSchema":null,"connections":[],"capabilities":[]}}
+        x (3a) the WHOLE patch is dropped, name and prompt -- expected ["Cartographer",true] got ["Lamplighter!",false]
+        x (3a) a whitespace-only name is refused -- {"error":null,"data":{"id":"c649b353-3cee-4128-912f-d6c8f4d9c6f1","projectId":"359bb147-33d7-40c8-9e6b-e84384577b98","name":"","startupPrompt":"should not land","position":1,"profileId":null,"endpoint":false,"ioSchema":null,"connections":[],"capabilities":[]}}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:6396) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

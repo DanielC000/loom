@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4996-merge-in-flight-reason-says-re-spawn",
+  "firstPass": "killed",
+  "scenario": "db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-merge-for-its-task-is-in-flight-and-allowed-after-it-settles",
+  "check": "the resume is refused with 409 and the whole reason naming the merge op and saying to resume after it settles -- expected [409,\"cannot resume this worker: its task has a merge for this task in flight [op 79c0e001-001d-4de4-b297-784d68c90e3e]; resume after it settles\"] got [409,\"cannot resume this worker: its tas",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the resume is refused with 409 and the whole reason naming the merge op and saying to resume after it settles -- expected [409,\"cannot resume this worker: its task has a merge for this task in flight [op f6d7b35c-de64-4721-a0d7-31e03022f2eb]; resume after it settles\"] got [409,\"cannot resume this worker: its tas",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the resume is refused with 409 and the whole reason naming the merge op and saying to resume after it settles -- expected [409,\"cannot resume this worker: its task has a merge for this task in flight [op fb0e53f5-f55b-468d-94a4-c8416e382a70]; resume after it settles\"] got [409,\"cannot resume this worker: its tas",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5f324ca10f63c35943dbeeb2ecadb502657d8fb7",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T11:37:02.221Z"
+ }
+]

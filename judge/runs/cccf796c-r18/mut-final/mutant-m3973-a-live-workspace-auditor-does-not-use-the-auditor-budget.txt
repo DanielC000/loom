@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-scheduler-a-workspace-auditor-fills-the-shared-auditor-budget-and-a-manager-after-the-deferred-auditor-still-fires  with room for three managers and one auditor, a due workspace-auditor takes the auditor budget, the auditor schedule after it is deferred, and the manager schedule after that still fires  (8 checks, 53448ms)
+        x the auditor schedule is deferred once by the shared budget and holds no session -- expected [[["","0 0 1 1 *","auditor","auditor budget (1) reached"]],0] got [[],1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:25636) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-scheduler-a-workspace-auditor-fills-the-shared-auditor-budget-and-a-manager-after-the-deferred-auditor-still-fires: kept <home>\AppData\Local\Temp\judge-failures\db-scheduler-a-workspace-auditor-fills-the-shared-auditor-budget-and-a-manager-a-1796181889950.log
+
+EXIT=1

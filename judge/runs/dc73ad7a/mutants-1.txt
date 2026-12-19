@@ -1,0 +1,100 @@
+RAM-GATE FreePhysicalMemory=6041520KB min=524288KB waited=0s at 2026-12-12T17:00:19.296Z
+judgebox run, commit efe30b6a0bc0fdcbab251cbbce1ea187733a0e45 tree 4a36d79054f5fbfe95e00a4b8ab4d0be53d37974 (card dc73ad7a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/dc73ad7a/mutants.json 
+MEM MemAvailable: 11094980 kB
+== control (unmutated): loom lib resume::tests::kickoff::  ran=6 failed=0
+== m7119 kickoff-never-delivered  file=crates/loom/src/start.rs  filter=resume::tests::kickoff::
+-  tokio::spawn(deliver_kickoff(handle.clone(), text));
++  drop(text);
+m7119 KILLED ran=6 failed=3
+test resume::tests::kickoff::a_session_that_ends_before_it_is_ready_is_given_nothing_and_a_later_run_of_the_agent_gets_its_own ... FAILED
+test resume::tests::kickoff::a_manager_prompt_is_the_where_things_live_block_then_the_agents_own_prompt ... FAILED
+test resume::tests::kickoff::the_agent_prompt_is_the_first_turn_after_ready_and_queues_behind_a_message_held_before_it ... FAILED
+thread 'resume::tests::kickoff::a_session_that_ends_before_it_is_ready_is_given_nothing_and_a_later_run_of_the_agent_gets_its_own' (2529411) panicked at crates/loom/src/resume/tests/kickoff.rs:80:5:
+  left: []
+ right: ["Do the kickoff"]
+thread 'resume::tests::kickoff::a_manager_prompt_is_the_where_things_live_block_then_the_agents_own_prompt' (2529410) panicked at crates/loom/src/resume/tests/kickoff.rs:94:55:
+== control (unmutated): loom lib resume::tests::kickoff::the_agent_prompt_is_the_first_turn  ran=1 failed=0
+== m7120 kickoff-queued-without-waiting-for-ready  file=crates/loom/src/spawn/kickoff.rs  filter=resume::tests::kickoff::the_agent_prompt_is_the_first_turn
+-  if !handle.wait_ready().await {
++  if false {
+m7120 KILLED ran=1 failed=1
+test resume::tests::kickoff::the_agent_prompt_is_the_first_turn_after_ready_and_queues_behind_a_message_held_before_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.39s
+thread 'resume::tests::kickoff::the_agent_prompt_is_the_first_turn_after_ready_and_queues_behind_a_message_held_before_it' (2530143) panicked at crates/loom/src/resume/tests/kickoff.rs:56:5:
+  left: ["Do the kickoff"]
+ right: ["held before ready"]
+== control (unmutated): loom lib start_prompt::tests::a_manager_prompt_is_the_block  ran=1 failed=0
+== m7121 manager-block-not-composed  file=crates/loom/src/start_prompt.rs  filter=start_prompt::tests::a_manager_prompt_is_the_block
+-  (Some(SessionRole::Manager), Some(block)) =>
++  (Some(SessionRole::Manager), Some(block)) if block.deploy_note == "never" =>
+m7121 KILLED ran=1 failed=1
+test start_prompt::tests::a_manager_prompt_is_the_block_then_its_own_prompt_and_other_roles_get_no_block ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.00s
+thread 'start_prompt::tests::a_manager_prompt_is_the_block_then_its_own_prompt_and_other_roles_get_no_block' (2530816) panicked at crates/loom/src/start_prompt/tests.rs:42:5:
+== control (unmutated): loom lib start_prompt::tests::a_plan_block_for_a_role  ran=1 failed=0
+== m7122 plan-block-for-every-role  file=crates/loom/src/start_prompt.rs  filter=start_prompt::tests::a_plan_block_for_a_role
+-  let takes_plan = matches!(input.role, Some(SessionRole::Manager | SessionRole::Worker));
++  let takes_plan = true;
+m7122 KILLED ran=1 failed=1
+test start_prompt::tests::a_plan_block_for_a_role_that_is_not_manager_or_worker_is_dropped_but_the_digest_is_kept ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.00s
+thread 'start_prompt::tests::a_plan_block_for_a_role_that_is_not_manager_or_worker_is_dropped_but_the_digest_is_kept' (2531483) panicked at crates/loom/src/start_prompt/tests.rs:57:9:
+  left: Some("mine\n\n---\n\nPLAN\n\n---\n\nMEMORY")
+ right: Some("mine\n\n---\n\nMEMORY")
+== control (unmutated): loom lib start_prompt::tests::the_plan_block_follows  ran=1 failed=0
+== m7123 block-separator-weakened  file=crates/loom/src/start_prompt.rs  filter=start_prompt::tests::the_plan_block_follows
+-  format!("{prompt}\n\n---\n\n{block}")
++  format!("{prompt}\n---\n{block}")
+m7123 KILLED ran=1 failed=1
+test start_prompt::tests::the_plan_block_follows_the_prompt_and_precedes_the_memory_digest ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.00s
+thread 'start_prompt::tests::the_plan_block_follows_the_prompt_and_precedes_the_memory_digest' (2532100) panicked at crates/loom/src/start_prompt/tests.rs:50:5:
+  left: Some("mine\n---\nPLAN\n---\nMEMORY")
+ right: Some("mine\n\n---\n\nPLAN\n\n---\n\nMEMORY")
+== control (unmutated): loom lib start_prompt::manager::tests::an_oversized_resume_doc  ran=1 failed=0
+== m7124 resume-doc-size-note-dropped  file=crates/loom/src/start_prompt/manager.rs  filter=start_prompt::manager::tests::an_oversized_resume_doc
+-  let size_note = if resume_doc.is_empty() { String::new() } else { size_warning(&resume_doc, measured_at) };
++  let size_note = String::new();
+m7124 KILLED ran=1 failed=1
+test start_prompt::manager::tests::an_oversized_resume_doc_is_flagged_ahead_of_the_block_and_a_small_one_is_not ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.00s
+thread 'start_prompt::manager::tests::an_oversized_resume_doc_is_flagged_ahead_of_the_block_and_a_small_one_is_not' (2532724) panicked at crates/loom/src/start_prompt/manager/tests.rs:103:5:
+== control (unmutated): loom lib start_prompt::manager::tests::a_relative_vault_path  ran=1 failed=0
+== m7125 relative-vault-path-not-flagged  file=crates/loom/src/start_prompt/manager.rs  filter=start_prompt::manager::tests::a_relative_vault_path
+-  let vault_invalid = has_vault && !node_is_absolute(loc.vault_path);
++  let vault_invalid = false;
+m7125 KILLED ran=1 failed=1
+test start_prompt::manager::tests::a_relative_vault_path_is_flagged_for_a_human_and_no_vault_or_resume_doc_line_is_shown ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.00s
+thread 'start_prompt::manager::tests::a_relative_vault_path_is_flagged_for_a_human_and_no_vault_or_resume_doc_line_is_shown' (2533355) panicked at crates/loom/src/start_prompt/manager/tests.rs:66:5:
+  left: "## Where things live (this project's absolute paths)\n- **Repo root (your cwd):** `/r/repo`\n- **Project vault dir:** `rel/vault`\n- **Resume doc:** `rel/vault/Orchestrator Log.md`\n\nRead project files by ABSOLUTE path from these roots — never Glob from your home directory for them (a broa
+ right: "[loom:vault-path-invalid] This project's vault path (`rel/vault`) is not absolute, so Loom cannot resolve a vault dir or resume-doc location (neither is shown below). A HUMAN must re-bind it (project settings) to a real absolute path; do not derive or guess one yourself.\n\n## Where things 
+== control (unmutated): loom-engine lib session_name::tests  ran=3 failed=0
+== m7126 project-slug-cap-widened  file=crates/loom-engine/src/session_name.rs  filter=session_name::tests
+-  const MAX_PROJECT_SEG: usize = 16;
++  const MAX_PROJECT_SEG: usize = 32;
+m7126 KILLED ran=3 failed=1
+test session_name::tests::the_project_segment_is_folded_capped_and_never_empty ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.00s
+thread 'session_name::tests::the_project_segment_is_folded_capped_and_never_empty' (2535300) panicked at crates/loom-engine/src/session_name/tests.rs:24:5:
+  left: "loom-a-very-long-project-name-indeed-run"
+ right: "loom-a-very-long-proj-run"
+== control (unmutated): loom lib resume::tests::kickoff::only_a_manager_start_files  ran=1 failed=0
+== m7127 discovery-event-not-filed  file=crates/loom/src/resume/fresh.rs  filter=resume::tests::kickoff::only_a_manager_start_files
+-  self.file_discovery_block_injection(&row.id).await;
++  let _ = &row.id;
+m7127 KILLED ran=1 failed=1
+test resume::tests::kickoff::only_a_manager_start_files_the_discovery_block_event_and_it_says_nothing_was_injected ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.24s
+thread 'resume::tests::kickoff::only_a_manager_start_files_the_discovery_block_event_and_it_says_nothing_was_injected' (2537826) panicked at crates/loom/src/resume/tests/kickoff.rs:107:60:
+== control (unmutated): loom lib start_prompt::tests::a_forged_frame  ran=1 failed=0
+== m7128 plan-body-not-neutralised  file=crates/loom-contract/src/current_plan.rs  filter=start_prompt::tests::a_forged_frame
+-  let body = neutralise_loom_frames(&body);
++  let body = body;
+m7128 KILLED ran=1 failed=1
+test start_prompt::tests::a_forged_frame_and_a_forged_closing_fence_inside_the_plan_file_are_escaped_in_the_composed_prompt ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 673 filtered out; finished in 0.00s
+thread 'start_prompt::tests::a_forged_frame_and_a_forged_closing_fence_inside_the_plan_file_are_escaped_in_the_composed_prompt' (2540809) panicked at crates/loom/src/start_prompt/tests.rs:88:5:
+EXIT-mutants=0
+EXIT=0

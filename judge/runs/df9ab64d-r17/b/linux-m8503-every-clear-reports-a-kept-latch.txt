@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11254280KB min=2621440KB waited=0s at 2026-12-18T00:23:27.411Z
+OK   m8503-every-clear-reports-a-kept-latch  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason: x (1) the clear lifts A and reports no kept latch, no co-occupant and no reason -- expected [true,true,["<home>/loom-judge/r-3ad1cd2ef4706e23ab152b4a1  11s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

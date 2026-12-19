@@ -1,0 +1,12 @@
+diff --git a/crates/loom-store/src/question_pull.rs b/crates/loom-store/src/question_pull.rs
+index 0d202ee80..513944cac 100644
+--- a/crates/loom-store/src/question_pull.rs
++++ b/crates/loom-store/src/question_pull.rs
+@@ -86,7 +86,6 @@ pub(crate) fn pull_for_agent_bounded(
+             used += size;
+             consumed.push(row);
+         }
+-        consume(tx, &consumed, consumed_at)?;
+         Ok(BoundedPull { remaining: total - consumed.len(), consumed })
+     })
+ }

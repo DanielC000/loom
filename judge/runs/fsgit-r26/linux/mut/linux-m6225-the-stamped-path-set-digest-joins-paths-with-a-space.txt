@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11013812KB min=2621440KB waited=0s at 2026-12-08T03:56:01.336Z
+OK   m6225-the-stamped-path-set-digest-joins-paths-with-a-space  exit=1  killed (rule-3 confirmed) by merge-solo-landing-runs-the-commit-msg-hook-once-and-stamps-base-and-path-set-trailers: x (plain) the stamped path-set digest equals the independent digest of the landed change -- expected "e79741f82e6b71a49b37a0e2f4411ecd25585142f7fdcc0d  230s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

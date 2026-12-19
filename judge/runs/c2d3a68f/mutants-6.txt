@@ -1,0 +1,38 @@
+RAM-GATE FreePhysicalMemory=4828432KB min=524288KB waited=0s at 2026-12-06T21:46:44.541Z
+judgebox run, commit 3c4fde32a518e5a170dac94a94b09ff40cfe3794 tree 6519af3c89b1666c9ddf9d459c26cce0772dfa12 (card c2d3a68f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: pnpm install --frozen-lockfile && nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/c2d3a68f/mutants.json m5830 m5831
+MEM MemAvailable: 10810324 kB
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 2s using pnpm v10.6.4
+== control (unmutated): loom lib stopping::tests::requests_that_keep_arriving  ran=1 failed=0
+== m5830 the-final-flush-has-no-overall-deadline  file=crates/loom/src/stopping.rs  filter=stopping::tests::requests_that_keep_arriving
+-  if tokio::time::timeout(self.bound * 2, flushing).await.is_err() {
++  if { flushing.await; false } {
+m5830 KILLED ran=1 failed=1
+test stopping::tests::requests_that_keep_arriving_cannot_keep_the_final_flush_going ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 56 filtered out; finished in 30.01s
+thread 'stopping::tests::requests_that_keep_arriving_cannot_keep_the_final_flush_going' (3599593) panicked at crates/loom/src/stopping.rs:278:9:
+== control (unmutated): loom lib shutdown_marker::tests::a_write_that_runs_after_a_newer_read  ran=1 failed=0
+== m5831 a-boot-read-does-not-record-its-ticket  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests::a_write_that_runs_after_a_newer_read
+-  newest.insert(path.to_owned(), ticket);
++  
+m5831 KILLED ran=1 failed=1
+test shutdown_marker::tests::a_write_that_runs_after_a_newer_read_leaves_no_record ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.00s
+thread 'shutdown_marker::tests::a_write_that_runs_after_a_newer_read_leaves_no_record' (3601590) panicked at crates/loom/src/shutdown_marker.rs:297:9:
+EXIT-mutants=0
+EXIT=0

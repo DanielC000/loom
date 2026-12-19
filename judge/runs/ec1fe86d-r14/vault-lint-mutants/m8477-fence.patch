@@ -1,0 +1,13 @@
+diff --git a/packages/daemon/assets/vault-lint.mjs b/packages/daemon/assets/vault-lint.mjs
+index b85a7f0cd..114b049c0 100644
+--- a/packages/daemon/assets/vault-lint.mjs
++++ b/packages/daemon/assets/vault-lint.mjs
+@@ -74,7 +74,7 @@ function checkAppendScars(content) {
+   let inFence = false, sawNote = false, sawStrike = false;
+   content.split(/\r?\n/).forEach((rawLine, i) => {
+     if (/^\s{0,3}(`{3,}|~{3,})/.test(rawLine)) { inFence = !inFence; return; } // fence open/close
+-    if (inFence) return; // scars quoted inside a code block are legitimate, not a hit
++    if (false) return; // scars quoted inside a code block are legitimate, not a hit
+     const line = stripInlineCode(rawLine);
+     if (/^\s{0,3}>?\s*\*{0,2}(UPDATE|EDIT)\b\s*\*{0,2}\s*:/i.test(line)) {
+       hits.push(`line ${i + 1}: append marker "${line.trim().slice(0, 48)}"`);

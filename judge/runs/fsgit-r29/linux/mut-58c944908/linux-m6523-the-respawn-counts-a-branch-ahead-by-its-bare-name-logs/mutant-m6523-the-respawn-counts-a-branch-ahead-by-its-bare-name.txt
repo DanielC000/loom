@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369-lane1/packages/daemon/.judge-mutant-m6523-the-respawn-counts-a-branch-ahead-by-its-bare-name/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  respawn-onto-a-branch-with-unmerged-work-keeps-it-when-a-tag-named-like-the-branch-points-at-main  a worker respawned on a card whose branch holds an unmerged commit keeps that commit and its file in the reused worktree even though a tag named like the branch points at the repository's tip  (2 checks, 8425ms)
+        ! Error: ENOENT: no such file or directory, open '<home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369/t/lj-Ds92sT/h-worktrees/dfca3fb1-3a7a-4017-b006-7eae03da5613/43bac7457dff/real-unmerged-work.txt' |     at Object.readFileSync (node:fs:440:20) |     at Object.run (file://<home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369-lane1/judge/scenarios/b1-fsgit-r29-recut.mjs:35:55) |     at async runScenarios (file://<home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369-lane1/judge/lib/runner.mjs:280:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:82230) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] respawn-onto-a-branch-with-unmerged-work-keeps-it-when-a-tag-named-like-the-branch-points-at-main: kept <home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369/t/judge-failures/respawn-onto-a-branch-with-unmerged-work-keeps-it-when-a-tag-named-like-the-bran-1796751529210.log
+
+EXIT=1

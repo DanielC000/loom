@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb-lane1/packages/daemon/.judge-mutant-m2300-a-gate-notice-cancels-every-wake-of-the-worker/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran  a worker's gate that settles while the worker is idle hands the completion notice over at once and cancels the wake the worker set after the gate started, while the wake set before it started stays pending  (7 checks, 37207ms)
+        x only the wake set before the gate started is left -- expected ["wake before the gate"] got []
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3048442) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran: kept <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/out-kept-failures/db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set--1797200041485.log
+
+EXIT=1

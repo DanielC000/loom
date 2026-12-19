@@ -1,0 +1,18 @@
+sourceTree=8657b1658dbf3c400c56519a611e06764f0990c6
+snapshotTree=1410864d845ee123e1afbe315c5e33793ba5a914
+jobsPlanned=2
+mode=cargo
+tag=2ed7a0d0-m8731
+oses=windows,linux
+packages=loom-store,loom
+locked=true
+testFilter=crash_recovery::tests::,resume::tests::crash_episode::
+expectTests=crash_recovery::tests::a_retirement_whose_episode_close_cannot_be_filed_cancels_nothing_and_files_nothing,resume::tests::crash_episode::a_close_that_cannot_be_filed_fails_the_stop_of_a_worker_and_retires_nothing
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=101	tests=30 passed, 2 failed, 0 ignored	failedTests=resume::tests::crash_episode::a_close_that_cannot_be_filed_fails_the_stop_of_a_worker_and_retires_nothing,crash_recovery::tests::a_retirement_whose_episode_close_cannot_be_filed_cancels_nothing_and_files_nothing	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0f9a59c4280de8c24986ee29c0286cff39300cf5	run=50484643749.1
+windows-cargo	EXIT=101	tests=30 passed, 2 failed, 0 ignored	failedTests=resume::tests::crash_episode::a_close_that_cannot_be_filed_fails_the_stop_of_a_worker_and_retires_nothing,crash_recovery::tests::a_retirement_whose_episode_close_cannot_be_filed_cancels_nothing_and_files_nothing	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0f9a59c4280de8c24986ee29c0286cff39300cf5	run=50484643749.1

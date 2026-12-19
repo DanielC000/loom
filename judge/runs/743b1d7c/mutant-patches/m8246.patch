@@ -1,0 +1,13 @@
+--- a/crates/loom/src/start.rs
++++ b/crates/loom/src/start.rs
+@@ -270,7 +270,5 @@
+             Ok(true) => {}
+-            Ok(false) => {
+-                if let Err(error) = handle.resume_after_rate_limit().await {
+-                    tracing::error!(session = session_id, %error, "[rate-limit] a clear that landed during the start could not lift the hold the session started with");
+-                }
+-            }
++            Ok(false) => {
++                let _ = handle;
++            }
+             Err(error) => {

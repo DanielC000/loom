@@ -1,0 +1,13 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "boot-removes-the-worktree-and-deletes-the-branch-of-a-worker-whose-landing-is-already-recorded-when-nothing-retains-them",
+    "human-git-checkout-branch-and-commit-hold-one-vault-pause-lease-while-their-locked-git-call-runs-and-leave-none",
+    "boot-pass-b-leaves-the-worktree-of-a-project-deleted-during-pass-a-and-removes-the-clean-worktree-of-a-project-kept",
+    "forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory"
+  ],
+  "tag": "r41-scn",
+  "retention_days": 7
+}

@@ -1,0 +1,4 @@
+OK   m1894-reading-a-report-drops-no-note  exit=1  killed (rule-3 confirmed) by pty-reading-a-report-drops-only-that-reports-queued-note-and-leaves-an-unread-earlier-one: x reading it dropped the done report's note only: the unread progress note and the unrelated message are still queued -- expected [0,1,1,2] got [1,1,1  134s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0 secs=134

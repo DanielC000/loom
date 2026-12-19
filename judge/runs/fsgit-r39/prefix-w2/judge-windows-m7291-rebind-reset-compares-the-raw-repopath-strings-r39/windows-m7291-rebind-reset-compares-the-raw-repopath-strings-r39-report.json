@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7291-rebind-reset-compares-the-raw-repopath-strings-r39",
+  "firstPass": "killed",
+  "scenario": "landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs",
+  "check": "(setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Rl3MVf\\\\\",{\"branch\":\"master\",\"sha\":\"7a90606fb93fe4c9d59b24a0ba9bd0493bdfb8fb\"},0] got [400,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Rl3MVf\",{\"branch\":\"master",
+  "error": null,
+  "confirmation": {
+   "status": "unmutated-red",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-CubsFU\\\\\",{\"branch\":\"master\",\"sha\":\"c16da268a4999318c949ba6f241278e4e15b3ff7\"},0] got [400,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-CubsFU\",{\"branch\":\"master",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-hofy8y\\\\\",{\"branch\":\"master\",\"sha\":\"7034de91d903f65c639c47c970c9c870d9114625\"},0] got [400,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-hofy8y\",{\"branch\":\"master",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-sH2jHA\\\\\",{\"branch\":\"master\",\"sha\":\"8279fcb1198380be4169f71b05d68115c4d0a83f\"},0] got [400,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-sH2jHA\",{\"branch\":\"master",
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "563bc3ae1a0ae6b6f323aa25fc9569619af87e47",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T10:51:23.871Z"
+ }
+]

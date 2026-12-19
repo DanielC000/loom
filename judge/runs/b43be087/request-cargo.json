@@ -1,0 +1,26 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "expectOses": ["windows"],
+  "packages": ["loom-contract", "loom-pty", "loom-engine", "loom-skills", "loom"],
+  "expectTests": [
+    "atomic_write::tests::a_target_held_open_without_sharing_is_replaced_once_the_holder_lets_go",
+    "atomic_write::tests::busy_and_permission_denied_are_transient_everywhere_and_the_windows_codes_only_on_windows",
+    "atomic_write::tests::a_rename_that_fails_twelve_times_lands_on_the_thirteenth_try_after_exactly_the_documented_sleeps",
+    "sys::tests::a_process_that_exited_and_was_reaped_is_confirmed_dead",
+    "sys::tests::a_process_this_one_may_not_signal_is_alive_not_dead",
+    "sys::tests::a_file_keeps_its_identity_and_a_recreated_file_gets_another_while_the_old_one_is_still_held",
+    "fspath::tests::a_windows_path_folds_and_keys_with_forward_slashes_keeping_the_drive_letters_case",
+    "quote::tests::an_ordinary_path_is_wrapped_in_double_quotes_exactly_as_ts_wraps_it",
+    "quote::tests::a_value_that_would_expand_or_end_the_quote_is_refused",
+    "transcript::tests::the_project_dir_replaces_every_non_alphanumeric_unit_with_a_dash_and_a_supplementary_character_counts_twice",
+    "trust_lock::tests::the_real_host_breaks_a_lock_held_by_a_reaped_process_and_leaves_one_held_by_a_live_one",
+    "trust_lock::tests::the_real_host_takes_exclusively_writes_its_own_pid_and_releases",
+    "claude_config::tests::a_windows_working_directory_is_keyed_with_forward_slashes",
+    "claude_config::tests::a_lock_that_cannot_be_had_degrades_to_an_unlocked_write_that_still_lands_and_says_why",
+    "settings::tests::the_relay_command_names_the_shipped_script_the_session_the_port_and_the_token_exactly_as_ts_writes_it",
+    "claude_config::tests::concurrent_writers_never_lose_each_others_entries"
+  ],
+  "tag": "b43be087-cargo",
+  "retention_days": 7
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2592-a-redirected-spawn-is-not-delivered-to-the-live-manager",
+  "firstPass": "killed",
+  "scenario": "db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one",
+  "check": "the matched events reached the live manager as a prompt -- undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the matched events reached the live manager as a prompt -- undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the matched events reached the live manager as a prompt -- undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3514c4f8c41a5f104ce48f6cea5069f267da2cc1",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T13:18:39.520Z"
+ }
+]

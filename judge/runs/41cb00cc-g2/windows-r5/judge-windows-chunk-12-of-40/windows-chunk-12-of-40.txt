@@ -1,0 +1,71 @@
+RAM-GATE FreePhysicalMemory=13633600KB min=2621440KB waited=8s at 2026-12-03T07:57:11.665Z
+chunk 12/40: 28 of 1118 scenarios
+schedule-cron-preview
+db-project-memory-version-gate-ignores-an-updated-at-collision
+db-halted-recycle-a-resolved-marker-for-an-unrelated-successor-does-not-stand-the-watch-down
+db-board-columns-boot-backfills-roles-once-without-moving-cards
+db-first-run-launch-needs-an-install-with-no-ordinary-project
+db-a-auditor-workspace-auditor-setup-and-run-starts-that-throw-end-exited-not-live
+merge-canonical-untracked-collision-refused-before-the-gate
+merge-gate-runs-for-every-diff-not-provably-inert
+merge-confirm-never-replays-a-failure-earned-while-the-branch-or-head-moved-or-a-refusal-for-a-canonical-index-lock
+merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-is-still-a-repository-at-its-own-key-without-marking-its-origin-unknown
+idle-notice-for-a-worker-whose-merge-waits-for-the-gate-lane-names-the-queued-phase
+mcp-merge-by-a-foreign-manager-is-refused-and-never-cached
+mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs
+mcp-request-attachments-are-validated-on-ask-and-never-expose-their-paths-on-any-read-tool
+mcp-companion-board-create-accepts-a-title-quoted-from-the-last-five-owner-turns-and-no-older
+pty-allowlist-keeps-the-task-board-baseline-for-a-custom-allow-and-a-fork
+pty-restart-resume-replays-queued-messages-in-order-skipping-a-malformed-one-and-keeps-a-held-one-held
+pty-fake-engine-reads-an-escape-ending-one-stdin-chunk-and-the-bracket-starting-the-next-as-one-key
+rest-the-clone-guard-refuses-a-platform-or-auditor-rig-and-no-other-role
+ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit
+rest-setup-home-has-no-resolved-lead-on-a-dev-install
+rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes
+companion-board-writes-confirm-and-authored-content
+contract-tools-list-assistant
+presets-crud-and-validation
+internal-update-refused-for-a-from-source-daemon
+rest-project-create-validation
+session-unknown-ids
+
+(node:6904) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  schedule-cron-preview  preview answers valid with a summary and the next three fire times for a good cron, and valid:false (not an error) for an empty or bad one  (7 checks, 1781ms)
+PASS  db-project-memory-version-gate-ignores-an-updated-at-collision  a stale writer is refused on the version alone even when the stored updated_at is rewritten to equal the time of the version it read, the newer text survives the attempt, and the holder of the current version still lands  (5 checks, 15126ms)
+PASS  db-halted-recycle-a-resolved-marker-for-an-unrelated-successor-does-not-stand-the-watch-down  a halted manager recycle whose predecessor already carries a resolved-handoff event naming some other successor still has its stopped successor's fleet reclaimed, so the watch matches the successor id and not the mere presence of a resolved marker  (11 checks, 9371ms)
+PASS  db-board-columns-boot-backfills-roles-once-without-moving-cards  a board stored with no column roles gets them at the first boot over it, with no card moving: the legacy keys map to their roles, a custom board gets default landing on its first lane and terminal on its last, an override-less board stays unwritten, and the one-shot marker stops a later boot from touching another role-less board  (5 checks, 5444ms)
+PASS  db-first-run-launch-needs-an-install-with-no-ordinary-project  with the marker missing, a boot on an install that holds an ordinary project launches nothing and does not stamp the marker, and once that project is deleted the next boot launches the Lead on the reserved home even after the owner renamed it, and stamps the marker  (4 checks, 8629ms)
+PASS  db-a-auditor-workspace-auditor-setup-and-run-starts-that-throw-end-exited-not-live  with an engine that cannot be launched the Auditor, Workspace Auditor and Setup starts each answer 500 and leave exactly one exited row with the failed-start error, a run start answers 500 and leaves one failed run that holds no concurrency slot and does not answer an idempotency replay, and each start works once the engine launches  (14 checks, 6294ms)
+PASS  merge-canonical-untracked-collision-refused-before-the-gate  a canonical file that is not tracked but sits on a path the branch adds refuses the confirm before the gate runs, whatever its content, with the file untouched, while an untracked file on another path does not block  (13 checks, 82159ms)
+PASS  merge-gate-runs-for-every-diff-not-provably-inert  a diff confined to a bundled SKILL.md, mixing docs with a source file, empty, in an unknown top-level directory, renaming a source file into docs/, in directories that only look like docs/, or in a root CLAUDE.md still runs the gate command, and a skill-only diff is a red reduced gate, never a skip  (6 checks, 202344ms)
+        > callSettled fsgit.mjs:66<-b1-fsgit-r4-verdicts.mjs:121 worker_merge_confirm: answered 5049ms
+PASS  merge-confirm-never-replays-a-failure-earned-while-the-branch-or-head-moved-or-a-refusal-for-a-canonical-index-lock  a failing gate that committed to the branch, or detached HEAD and committed there, is not replayed once the worker puts the branch back, the re-call re-gates and lands the original commit alone, and a canonical checkout's git index lock refuses the confirm before any gate runs, again on a re-call while it stays, and is not replayed once it is gone  (9 checks, 100204ms)
+PASS  merge-quarantine-boot-arms-a-torn-latch-of-a-folder-that-is-still-a-repository-at-its-own-key-without-marking-its-origin-unknown  a torn latch file, as a final, a temp file or a safety temp file, filed under the key of a folder that is still a repository is armed at boot as a placeholder for that folder alone, with a reason that does not claim a legacy match, the repository enclosing it is not quarantined, and a clear of it by its id succeeds  (10 checks, 4298ms)
+        > callSettled b1-idle-r2-parks.mjs:129<-runner.mjs:280 worker_merge_confirm: answered 9180ms
+PASS  idle-notice-for-a-worker-whose-merge-waits-for-the-gate-lane-names-the-queued-phase  a worker idle while its branch's merge gate waits behind another gate for the lane draws the fyi merge notice with the queued phase, not the running one  (8 checks, 60820ms)
+        > callSettled b1-mcp-r1-manager.mjs:234<-runner.mjs:280 worker_merge_confirm: answered 7ms
+        > callSettled b1-mcp-r1-manager.mjs:236<-runner.mjs:280 merge_batch: answered 10ms
+PASS  mcp-merge-by-a-foreign-manager-is-refused-and-never-cached  another project's manager is refused worker_merge, worker_merge_confirm and a merge_batch naming a worker it does not own, nothing lands, and the owner's own confirm afterwards lands the worker fresh instead of replaying the refusal  (8 checks, 36810ms)
+PASS  mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs  worker_merge on a one-file branch whose numstat or patch git call hangs answers an error after the daemon's git bound instead of hanging, and with only the name-status call hanging answers the review with its stat row and no file status  (7 checks, 74423ms)
+PASS  mcp-request-attachments-are-validated-on-ask-and-never-expose-their-paths-on-any-read-tool  a manager's question_ask files a request with a valid image attachment and refuses a relative path and a path outside every allowed root with nothing filed, the Lead may attach to a notice, and question_pull, requests_list, task_request_get and the Auditor's requests_list carry the public attachment fields with no original path or stored name anywhere, while answering is unchanged  (25 checks, 17015ms)
+PASS  mcp-companion-board-create-accepts-a-title-quoted-from-the-last-five-owner-turns-and-no-older  a card title that is a verbatim piece of one of the owner's last five turns (the current one counting) is proposed even when the current turn does not hold it, the turn sixth from the end is out of the window and refused with the verbatim error, text the owner never said is refused, and a title typed in the current turn still proposes  (9 checks, 26870ms)
+PASS  pty-allowlist-keeps-the-task-board-baseline-for-a-custom-allow-and-a-fork  a project whose own permission.allow omits the task board gets mcp__loom-tasks exactly once beside its own entry in the settings file of a plain session, a manager and a worker, and the default project's list is the fixed default with the baseline once; a fork of a manager bound to a profile that adds an allow entry carries the baseline once, the profile's entry, the project's entry and the orchestration mount, boots as a fork of the source engine session, and a fork in the default project carries the default list  (14 checks, 13754ms)
+PASS  pty-restart-resume-replays-queued-messages-in-order-skipping-a-malformed-one-and-keeps-a-held-one-held  the messages a restart intent carries as queued for a session are put back in its queue on resume: a malformed element is skipped without stopping the ones around it, the ordinary message is delivered promptly, and a message whose give-up hold deadline the intent carries is not delivered until that deadline has passed, after the ordinary one  (5 checks, 122891ms)
+PASS  pty-fake-engine-reads-an-escape-ending-one-stdin-chunk-and-the-bracket-starting-the-next-as-one-key  the fake engine strips Shift+Tab whether its ESC and `[Z` arrive in one stdin chunk or in two, and a lone ESC before ordinary text leaves no trace  (3 checks, 749ms)
+PASS  rest-the-clone-guard-refuses-a-platform-or-auditor-rig-and-no-other-role  the Platform Lead's agent_clone refuses an agent whose rig has the platform role or the auditor role (the seeded Platform-audit rig) naming the role, and clones one whose rig has the workspace-auditor, setup, manager or worker role or none (the elevated-role rigs into the workspace home, where they may live), so the Workspace Auditor rig is not one of the elevated ones  (21 checks, 6858ms)
+PASS  ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit  every /ws/term viewer attached before a stop and resume gets, in this order, a reset, the session's engine id and the project's pinned grid, then the successor's own output, and none of them is told the session exited after the successor is up; the stop itself is announced to them with an exit frame first  (19 checks, 9020ms)
+PASS  rest-setup-home-has-no-resolved-lead-on-a-dev-install  on a LOOM_DEV install the setup home still seeds its operator agent but GET /api/setup/home reads resolvedLead {agentId: null, role: null}, with no fallback to the dev Lead  (2 checks, 1492ms)
+PASS  rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes  a live session whose loop breaker abandoned auto-resume reads parked-by-bail (no park, a bailed marker, one rate_limit_bailed event), and the per-session clear route and the global clear-hold cascade each clear the marker, resume it and replay its held turn, and a never-parked session's clear answers 200  (16 checks, 38172ms)
+PASS  companion-board-writes-confirm-and-authored-content  board_create and board_update act only on act-granted projects from the owner's own turn with the owner's own words, confirm once then stay warm, authored_content_grant lets one write author its own text, and board_relocate always confirms  (27 checks, 19569ms)
+PASS  contract-tools-list-assistant  a Companion (assistant role) session's mounts, its own loom-tasks list included, are pinned in full  (7 checks, 3163ms)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 38ms)
+PASS  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 25ms)
+PASS  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 182ms)
+PASS  session-unknown-ids  unknown session ids are refused cleanly across session routes  (3 checks, 24ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 278 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 12/40 EXIT=0
+EXIT=0

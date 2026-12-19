@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/decide.rs b/crates/loom/src/rate_limit/decide.rs
+index e9726fd4b..1333c203c 100644
+--- a/crates/loom/src/rate_limit/decide.rs
++++ b/crates/loom/src/rate_limit/decide.rs
+@@ -213,7 +213,7 @@ pub struct ParkDecision {
+ 
+ /// The loop breaker's streak after one cap: a cap counts only when it lands within the quick gap of the session's own last resume.
+ fn step_loop_breaker(prev_recap_count: i64, last_resumed_at: Option<&str>, now_ms: f64, cfg: &RateLimitConfig) -> (i64, Option<f64>, bool) {
+-    let quick = last_resumed_at.and_then(parse_iso_ms).is_some_and(|resumed| now_ms - resumed <= cfg.loop_breaker_quick_gap_ms.0);
++    let quick = last_resumed_at.and_then(parse_iso_ms).is_some_and(|resumed| now_ms - resumed < cfg.loop_breaker_quick_gap_ms.0);
+     let recaps = if quick { prev_recap_count + 1 } else { 0 };
+     if recaps == 0 {
+         return (0, None, false);

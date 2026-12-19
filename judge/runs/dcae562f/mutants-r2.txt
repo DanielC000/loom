@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=3941304KB min=524288KB waited=0s at 2026-12-08T03:45:06.368Z
+judgebox run, commit f9e1137db8863d74734002c458ca577b9545ae5d tree cc5b3b675d1999fdd5929c707484e946b9c84e83 (card dcae562f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/dcae562f/mutants.json m6271 m6272
+MEM MemAvailable: 11267828 kB
+== control (unmutated): loom-engine lib trust_lock::tests  ran=46 failed=0
+== m6271 a-mismatched-break-keeps-the-judged-holders-stat-for-the-stuck-memo  file=crates/loom-engine/src/trust_lock.rs  filter=trust_lock::tests
+-  Ok(live) => stat = live,
++  Ok(_live) => {}
+m6271 KILLED ran=46 failed=1
+test trust_lock::tests::race::w1_after_a_mismatched_break_the_stuck_memo_is_keyed_on_the_live_holder_so_a_second_caller_degrades_at_once ... FAILED
+test result: FAILED. 45 passed; 1 failed; 0 ignored; 0 measured; 320 filtered out; finished in 0.00s
+thread 'trust_lock::tests::race::w1_after_a_mismatched_break_the_stuck_memo_is_keyed_on_the_live_holder_so_a_second_caller_degrades_at_once' (1901688) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:50:5:
+== m6272 the-stat-failure-backoff-never-restarts  file=crates/loom-engine/src/trust_lock.rs  filter=trust_lock::tests
+-              stat_fail_attempt = 0;
++              let _ = stat_fail_attempt;
+m6272 KILLED ran=46 failed=1
+test trust_lock::tests::the_stat_failure_backoff_restarts_at_one_millisecond_after_a_stat_that_succeeds ... FAILED
+test result: FAILED. 45 passed; 1 failed; 0 ignored; 0 measured; 320 filtered out; finished in 0.00s
+thread 'trust_lock::tests::the_stat_failure_backoff_restarts_at_one_millisecond_after_a_stat_that_succeeds' (1902050) panicked at crates/loom-engine/src/trust_lock/tests.rs:55:5:
+  left: [1, 2, 50, 4]
+ right: [1, 2, 50, 1]
+EXIT-mutants=0
+EXIT=0

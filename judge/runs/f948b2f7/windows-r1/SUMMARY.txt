@@ -1,0 +1,18 @@
+sourceTree=2d59f25ab526ca712961f6448d436f312ea8032b
+snapshotTree=3806c611e718b4cf75e3661bbfd84e393768bd43
+jobsPlanned=2
+mode=cargo
+tag=cargo
+oses=windows,linux
+packages=loom,loom-store
+locked=true
+testFilter=scheduler::,resume::tests::scheduled,start_prompt::tests::a_scheduled,questions::tests::a_project_has_a_pending_request,a_tick_over_a_real_store_fires_a_due_schedule_through_the_public_seams
+expectTests=scheduler::tests::two_overlapping_ticks_start_a_due_schedule_once,scheduler::tests::a_start_that_fails_has_already_consumed_its_slot_and_is_recorded_never_retried,scheduler::tests::the_runner_reconciles_first_then_ticks_until_it_is_cancelled,scheduler::owner_gate::tests::a_pending_request_gates_an_empty_board_and_a_board_of_only_waiting_cards,resume::tests::scheduled::a_scheduled_start_pins_scheduled_spawn_and_carries_the_schedule_prompt_after_the_manager_block,resume::tests::scheduled::the_host_starts_managers_and_never_falls_back_to_one_for_an_auditor,start_prompt::tests::a_scheduled_prompt_follows_the_composed_one_under_its_heading_and_precedes_the_plan_and_the_memory,questions::tests::a_project_has_a_pending_request_whether_or_not_a_card_is_linked_and_only_while_it_is_pending,a_tick_over_a_real_store_fires_a_due_schedule_through_the_public_seams
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=33 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=29754828d009c45a730a90cd4c388e8bff4e945e	run=49553674687.1
+windows-cargo	EXIT=0	tests=33 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=29754828d009c45a730a90cd4c388e8bff4e945e	run=49553674687.1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m72-memory-forget-keeps-history",
+  "firstPass": "killed",
+  "scenario": "tasks-memory-curation-and-wakes",
+  "check": "the forgotten note's history is gone with it -- expected {\"entries\":[]} got {\"entries\":[{\"id\":\"acceaf24-e6a4-41d3-9ef6-23e2bd36a19f\",\"projectId\":\"d0cb6f65-6a26-42a5-8e6b-6a1e39d32203\",\"key\":\"n1-3783-mxsygk6s-3\",\"version\":4,\"oldText\":\"v2\",\"newText\":",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the forgotten note's history is gone with it -- expected {\"entries\":[]} got {\"entries\":[{\"id\":\"2f5b4cb0-97c2-4aea-8b49-ac407106c30a\",\"projectId\":\"97f7f170-b2c5-46c4-aac0-b2a87bc03bfd\",\"key\":\"n1-3875-mxsygqp0-3\",\"version\":4,\"oldText\":\"v2\",\"newText\":",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the forgotten note's history is gone with it -- expected {\"entries\":[]} got {\"entries\":[{\"id\":\"b6715b88-3fb8-4476-a7a3-c4d637bef977\",\"projectId\":\"9de5055c-e5a3-46c7-a616-f1b417834195\",\"key\":\"n1-3945-mxsygx7d-3\",\"version\":4,\"oldText\":\"v2\",\"newText\":",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70bbecb2d20fb5e5bbdf2739995ca316d8baba41",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T12:18:49.133Z"
+ }
+]

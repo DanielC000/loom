@@ -1,0 +1,15 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": ["canonical_git::"],
+  "expectTests": [
+    "canonical_git::index_lock_tests::canonical_env_pins_optional_locks_to_zero_in_any_windows_spelling_and_keeps_one_entry",
+    "canonical_git::index_lock_tests::a_canonical_status_on_a_stat_stale_index_leaves_the_index_untouched_even_under_an_ambient_one",
+    "canonical_git::index_lock_tests::canonical_diffs_on_a_stat_stale_index_leave_the_index_untouched",
+    "canonical_git::index_lock_tests::the_canonical_diff_reports_only_the_real_edit_among_stat_stale_files"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "d391f809-cargo",
+  "retention_days": 7
+}

@@ -1,0 +1,19 @@
+diff --git a/crates/loom-store/src/db_thread.rs b/crates/loom-store/src/db_thread.rs
+index 20984fde1..ef04faf23 100644
+--- a/crates/loom-store/src/db_thread.rs
++++ b/crates/loom-store/src/db_thread.rs
+@@ -129,12 +129,13 @@ impl Store {
+             guard("the DB open")?;
+             let conn = ManuallyDrop::new(open_connection(&path, OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_CREATE)?);
+             guard("loom.db migrations")?;
++            let conn = ManuallyDrop::into_inner(conn);
+             crate::migrate::run(&conn)?;
+             Ok::<_, StoreError>((conn, lock))
+         })
+         .await
+         .map_err(|_| StoreError::Panicked)??;
+-        Self::start(conn, Some((lock, permit)))
++        Self::start(ManuallyDrop::new(conn), Some((lock, permit)))
+     }
+ 
+     /// @decision 070dec1a — the connection stays in `ManuallyDrop` from its open until the DB thread's own close: a migration error or panic, a boot

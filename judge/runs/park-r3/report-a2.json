@@ -1,0 +1,354 @@
+[
+ {
+  "id": "m4923-a-plain-resume-deletes-every-wake-of-the-worker",
+  "firstPass": "killed",
+  "scenario": "worker-park-without-a-window-files-the-bounded-day-wake-the-row-reports-the-parks-own-wake-and-a-human-resume-deletes-only-that-wake",
+  "check": "the human resume unparked the worker, deleted the park's wake and left the wake_me -- expected [false,\"live\",[\"4717213d-1147-4075-9db6-46d19a0e2829\"]] got [false,\"live\",[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the human resume unparked the worker, deleted the park's wake and left the wake_me -- expected [false,\"live\",[\"dc4e2fec-9cb0-44a8-bc14-8882c6c96c0a\"]] got [false,\"live\",[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the human resume unparked the worker, deleted the park's wake and left the wake_me -- expected [false,\"live\",[\"ba5c5bbb-97e4-466f-bb44-81ed5e556ec3\"]] got [false,\"live\",[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4924-a-plain-resume-keeps-the-parks-own-wake",
+  "firstPass": "killed",
+  "scenario": "worker-park-without-a-window-files-the-bounded-day-wake-the-row-reports-the-parks-own-wake-and-a-human-resume-deletes-only-that-wake",
+  "check": "the human resume unparked the worker, deleted the park's wake and left the wake_me -- expected [false,\"live\",[\"a6cca120-c26a-4a7e-b415-99cd3022a816\"]] got [false,\"live\",[\"a6cca120-c26a-4a7e-b415-99cd3022a816\",\"6ebbeef8-7649-4b04-a305-f752c7acb194\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the human resume unparked the worker, deleted the park's wake and left the wake_me -- expected [false,\"live\",[\"32276825-aa8d-462b-8f8b-7eebe1a42f29\"]] got [false,\"live\",[\"32276825-aa8d-462b-8f8b-7eebe1a42f29\",\"e96fc8e4-ade2-4211-bd07-b9cf67a1412c\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the human resume unparked the worker, deleted the park's wake and left the wake_me -- expected [false,\"live\",[\"e5b630ce-2500-4969-a538-f4d8596be87f\"]] got [false,\"live\",[\"e5b630ce-2500-4969-a538-f4d8596be87f\",\"a23ddb0f-20fa-4120-b56a-cd14c2991826\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4925-concurrent-resumes-skip-the-liveness-recheck",
+  "firstPass": "killed",
+  "scenario": "worker-resume-called-concurrently-on-one-stopped-worker-resumes-it-once-and-refuses-the-rest-already-live",
+  "check": "exactly one call resumed and the other four are refused already-live, whole -- expected [1,[[false,{\"resumed\":false,\"refused\":true,\"reason\":\"already-live\",\"message\":\"that worker is already live\"}],[false,{\"resumed\":false,\"refused\":true,\"reason\":\"already-live\",\"message\":\"that wor",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one call resumed and the other four are refused already-live, whole -- expected [1,[[false,{\"resumed\":false,\"refused\":true,\"reason\":\"already-live\",\"message\":\"that worker is already live\"}],[false,{\"resumed\":false,\"refused\":true,\"reason\":\"already-live\",\"message\":\"that wor",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one call resumed and the other four are refused already-live, whole -- expected [1,[[false,{\"resumed\":false,\"refused\":true,\"reason\":\"already-live\",\"message\":\"that worker is already live\"}],[false,{\"resumed\":false,\"refused\":true,\"reason\":\"already-live\",\"message\":\"that wor",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4926-park-me-at-the-wake-maximum-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-park-me-at-the-pending-wake-maximum-is-refused-too-many-wakes-and-schedules-nothing",
+  "check": "park_me at the maximum is refused too-many-wakes, whole, and changes nothing -- expected [false,{\"parkScheduled\":false,\"refused\":true,\"reason\":\"too-many-wakes\",\"message\":\"the worker already has the maximum number of pending wakes; cancel one (wake_cancel) before parking, since a ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "park_me at the maximum is refused too-many-wakes, whole, and changes nothing -- expected [false,{\"parkScheduled\":false,\"refused\":true,\"reason\":\"too-many-wakes\",\"message\":\"the worker already has the maximum number of pending wakes; cancel one (wake_cancel) before parking, since a ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "park_me at the maximum is refused too-many-wakes, whole, and changes nothing -- expected [false,{\"parkScheduled\":false,\"refused\":true,\"reason\":\"too-many-wakes\",\"message\":\"the worker already has the maximum number of pending wakes; cancel one (wake_cancel) before parking, since a ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4927-a-dropped-park-wake-sends-no-manager-notice",
+  "firstPass": "killed",
+  "scenario": "worker-park-wake-that-cannot-resume-is-dropped-with-a-manager-notice-and-the-worker-stays-parked",
+  "check": "the drop notice reached the manager",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the drop notice reached the manager",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the drop notice reached the manager",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4928-a-latched-pause-does-not-defer-a-park-wake",
+  "firstPass": "killed",
+  "scenario": "worker-park-wake-is-deferred-by-a-latched-global-pause-and-by-the-managers-own-pause-and-released-by-unpausing",
+  "check": "under the global pause the due park wake is deferred: parked, exited, unarchived, not booted, not unparked, not dropped, same wake kept -- expected [\"exited\",true,false,1,0,0,[\"f7093c89-2389-46a9-bb14-caed65c08102\"]] got [\"live\",false,false,2,1,0,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "under the global pause the due park wake is deferred: parked, exited, unarchived, not booted, not unparked, not dropped, same wake kept -- expected [\"exited\",true,false,1,0,0,[\"e543e5bb-5346-45df-ad04-874567a37fa4\"]] got [\"live\",false,false,2,1,0,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "under the global pause the due park wake is deferred: parked, exited, unarchived, not booted, not unparked, not dropped, same wake kept -- expected [\"exited\",true,false,1,0,0,[\"822e1ae7-d85a-4fe1-8ee3-6b42f042c75c\"]] got [\"live\",false,false,2,1,0,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4929-the-kill-route-leaves-a-parked-worker-unretired",
+  "firstPass": "killed",
+  "scenario": "worker-kill-route-retires-a-parked-worker-cancels-its-wake-and-no-later-unpause-or-tick-resumes-it",
+  "check": "the parked worker is retired and its park wake is gone, and the live worker was stopped and archived -- expected [1,0,true] got [0,1,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the parked worker is retired and its park wake is gone, and the live worker was stopped and archived -- expected [1,0,true] got [0,1,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the parked worker is retired and its park wake is gone, and the live worker was stopped and archived -- expected [1,0,true] got [0,1,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4930-a-merge-in-flight-drops-a-park-wake",
+  "firstPass": "killed",
+  "scenario": "worker-park-wake-is-deferred-while-the-parked-workers-merge-is-in-flight-and-nothing-is-dropped",
+  "check": "the due park wake was deferred by the merge in flight: parked, exited, unarchived, not booted, not unparked, not dropped, same wake kept -- expected [\"exited\",true,false,1,0,0,[\"4dae79cc-85fb-47a5-9683-89ae8e7aa3f9\"]] got [\"exited\",true,false,1,0,1,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the due park wake was deferred by the merge in flight: parked, exited, unarchived, not booted, not unparked, not dropped, same wake kept -- expected [\"exited\",true,false,1,0,0,[\"cb5ad35a-0235-432b-b891-03f186b0be05\"]] got [\"exited\",true,false,1,0,1,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the due park wake was deferred by the merge in flight: parked, exited, unarchived, not booted, not unparked, not dropped, same wake kept -- expected [\"exited\",true,false,1,0,0,[\"7e5f213d-f013-427d-9559-e218bd4ca6d0\"]] got [\"exited\",true,false,1,0,1,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ }
+]

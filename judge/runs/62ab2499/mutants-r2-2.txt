@@ -1,0 +1,80 @@
+RAM-GATE FreePhysicalMemory=4450556KB min=524288KB waited=0s at 2026-12-08T15:53:58.816Z
+judgebox run, commit 38b80db4aec98fb11f7466049c744521738899a2 tree 4868bd9743b8ce1b82126174dcda7969eb0019db (card 62ab2499, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/62ab2499/mutants-r2.json m6509 m6510 m6511 m6512 m6513 m6514 m6515 m6516
+MEM MemAvailable: 11681236 kB
+== control (unmutated): loom lib a_capability_bound_skill_reaches  ran=1 failed=0
+== m6509 capability-bound-skills-are-not-withheld-the-bindings-are-empty  file=crates/loom/src/spawn/prepare.rs  filter=a_capability_bound_skill_reaches
+-  capability_bindings: CAPABILITY_BOUND_SKILLS,
++  capability_bindings: &[],
+m6509 KILLED ran=1 failed=1
+test spawn::prepare::tests::skills::a_capability_bound_skill_reaches_only_a_granted_session_in_its_own_worktree ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 183 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::skills::a_capability_bound_skill_reaches_only_a_granted_session_in_its_own_worktree' (4024690) panicked at crates/loom/src/spawn/prepare/tests/skills.rs:51:9:
+  left: true
+ right: false
+== control (unmutated): loom-engine lib a_secret_is_any_non_empty_string  ran=1 failed=0
+== m6510 the-secret-sweep-reads-only-env-never-headers  file=crates/loom-engine/src/settings.rs  filter=a_secret_is_any_non_empty_string
+-  ["env", "headers"].iter().any(|block| {
++  ["env"].iter().any(|block| {
+m6510 KILLED ran=1 failed=1
+test settings::tests::a_secret_is_any_non_empty_string_in_a_servers_env_or_headers_block ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.00s
+thread 'settings::tests::a_secret_is_any_non_empty_string_in_a_servers_env_or_headers_block' (4026390) panicked at crates/loom-engine/src/settings/tests.rs:416:5:
+== control (unmutated): loom lib the_obsidian_fragment_follows  ran=1 failed=0
+== m6511 the-obsidian-skills-flag-is-read-from-the-daemons-environment  file=crates/loom/src/spawn/prepare.rs  filter=the_obsidian_fragment_follows
+-  let obsidian_enabled = lookup(&input.session_env, OBSIDIAN_AUTOSTART) == Some("1");
++  let obsidian_enabled = lookup(&self.ctx.process_env, OBSIDIAN_AUTOSTART) == Some("1");
+m6511 KILLED ran=1 failed=1
+test spawn::prepare::tests::skills::the_obsidian_fragment_follows_the_sessions_own_env_and_never_the_daemons ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 183 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::skills::the_obsidian_fragment_follows_the_sessions_own_env_and_never_the_daemons' (4027209) panicked at crates/loom/src/spawn/prepare/tests/skills.rs:77:9:
+  left: false
+ right: true
+== control (unmutated): loom lib the_gitdir_line_is_found  ran=1 failed=0
+== m6512 the-gitdir-whitespace-after-the-colon-stops-at-a-line-break  file=crates/loom/src/spawn/canonical_root.rs  filter=the_gitdir_line_is_found
+-  let body = rest.trim_start_matches(is_js_space);
++  let body = rest.trim_start_matches([' ', '\t']);
+m6512 KILLED ran=1 failed=1
+test spawn::canonical_root::tests::the_gitdir_line_is_found_on_any_line_and_trimmed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 183 filtered out; finished in 0.00s
+thread 'spawn::canonical_root::tests::the_gitdir_line_is_found_on_any_line_and_trimmed' (4027805) panicked at crates/loom/src/spawn/canonical_root/tests.rs:123:5:
+  left: Some("")
+ right: Some("/a/b")
+== control (unmutated): loom lib a_world_read_for_another_role  ran=1 failed=0
+== m6513 a-world-read-for-another-role-is-accepted  file=crates/loom/src/spawn/prepare.rs  filter=a_world_read_for_another_role
+-  if input.world.role != input.role {
++  if false {
+m6513 KILLED ran=1 failed=1
+test spawn::prepare::tests::a_world_read_for_another_role_is_refused_before_anything_is_written ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 183 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::a_world_read_for_another_role_is_refused_before_anything_is_written' (4028401) panicked at crates/loom/src/spawn/prepare/tests.rs:381:5:
+== control (unmutated): loom lib the_skills_the_session_claims  ran=1 failed=0
+== m6514 the-claimed-skill-names-are-dropped  file=crates/loom/src/spawn/prepare.rs  filter=the_skills_the_session_claims
+-  self.report.claimed_names = injected.claimed_names;
++  let _ = injected.claimed_names;
+m6514 KILLED ran=1 failed=1
+test spawn::prepare::tests::the_skills_the_session_claims_are_carried_for_the_permission_scan ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 183 filtered out; finished in 0.00s
+thread 'spawn::prepare::tests::the_skills_the_session_claims_are_carried_for_the_permission_scan' (4028997) panicked at crates/loom/src/spawn/prepare/tests.rs:398:5:
+  left: []
+ right: ["probe-skill"]
+== control (unmutated): loom-pty lib debug_prints_the_environment_names  ran=1 failed=0
+== m6515 the-spawn-spec-debug-prints-the-environment-values  file=crates/loom-pty/src/spec.rs  filter=debug_prints_the_environment_names
+-  .field("env_names", &names)
++  .field("env", &self.env)
+m6515 KILLED ran=1 failed=1
+test spec::tests::debug_prints_the_environment_names_and_never_a_value ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s
+thread 'spec::tests::debug_prints_the_environment_names_and_never_a_value' (4029608) panicked at crates/loom-pty/src/spec.rs:171:9:
+== control (unmutated): loom lib a_pointer_written_with_an_alias_spelling  ran=1 failed=0
+== m6516 the-pointer-derived-main-checkout-is-canonicalized  file=crates/loom/src/spawn/canonical_root.rs  filter=a_pointer_written_with_an_alias_spelling
+-  return common.parent().map(Path::to_path_buf);
++  return common.parent().map(canonical_or_resolved);
+m6516 KILLED ran=1 failed=1
+test spawn::canonical_root::tests::a_pointer_written_with_an_alias_spelling_is_answered_as_written ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 183 filtered out; finished in 0.00s
+thread 'spawn::canonical_root::tests::a_pointer_written_with_an_alias_spelling_is_answered_as_written' (4030799) panicked at crates/loom/src/spawn/canonical_root/tests.rs:149:5:
+  left: Some("<home>/loom-judge/62ab2499-tmp/spawn-canon-alias-4030798/real-parent/main")
+ right: Some("<home>/loom-judge/62ab2499-tmp/spawn-canon-alias-4030798/alias/main")
+EXIT-mutants2=0
+EXIT=0

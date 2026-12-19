@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=2899876KB min=524288KB waited=0s at 2026-12-06T04:59:02.702Z
+judgebox run, commit 54c85071eac9a948d8cdd2be45fd6238d94c6d83 tree 95d085f0ef207a9214aefbeadaae5855137530ae (card ff6a862a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11504088 kB
+Diff in <home>/loom-judge/ff6a862a-fmt-1867/crates/loom-gateway/src/connection_routes/tests.rs:392:
+         .platform_config_replace("human".into(), |_, _| Ok::<_, String>(json!({ "remoteAccess": { "proxyPort": 9443 } })))
+         .await
+         .unwrap();
+-    let (status, got) = post(&r, json!({ "name": "p", "host": "127.0.0.1:9443", "authScheme": "bearer", "secret": "s", "allowPlainHttp": true })).await;
++    let (status, got) =
++        post(&r, json!({ "name": "p", "host": "127.0.0.1:9443", "authScheme": "bearer", "secret": "s", "allowPlainHttp": true })).await;
+     assert_eq!((status, error(&got)), (StatusCode::BAD_REQUEST, "refused: the host points at this daemon's own port"));
+ }
+ 
+EXIT-fmt=1
+EXIT=1

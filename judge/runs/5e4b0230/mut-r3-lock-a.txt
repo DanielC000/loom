@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=2311656KB min=524288KB waited=0s at 2026-12-09T12:53:35.827Z
+judgebox run, commit 9f079b82924b55a1a7712c201571bd438b7dd09b tree 99461186a738862bbd83322569e4e5e6fde79466 (card 5e4b0230, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/5e4b0230/mutate.mjs judge/runs/5e4b0230/mutants-r2-lock-a.json m6677
+MEM MemAvailable: 10529612 kB
+== control (unmutated): loom two_concurrent_resumes_of_one_session  ran=1 failed=0
+== m6677 the-service-takes-no-lock-for-a-resume  file=crates/loom/src/resume.rs  filter=two_concurrent_resumes_of_one_session
+-  self.resume_held(session_id, opts).await
++  { drop(_held); self.resume_held(session_id, opts).await }
+m6677 KILLED ran=1 failed=1
+test resume::tests::two_concurrent_resumes_of_one_session_start_it_once_and_leave_the_row_live ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 375 filtered out; finished in 0.23s
+thread 'resume::tests::two_concurrent_resumes_of_one_session_start_it_once_and_leave_the_row_live' (3564405) panicked at crates/loom/src/resume/tests.rs:520:5:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=2244356KB min=524288KB waited=0s at 2026-12-11T05:02:31.675Z
+judgebox run, commit 63e293668d94db6d77bc304a90a8e144b4c57cc1 tree abe4846e77073166fea1de772a24e12bfecc4db1 (card 3666fd82, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 7000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/3666fd82/mutants.json m6960 m6961 m6962
+MEM MemAvailable: 11118880 kB
+== control (unmutated): loom lib mcp_gate::  ran=8 failed=0
+== m6960 authorize-drops-the-liveness-check  file=crates/loom-mcp/src/auth.rs  filter=mcp_gate::
+-  if !tokens.verify(session_id, token) || !liveness.is_reachable(session_id) {
++  if !tokens.verify(session_id, token) {
+EXIT=255

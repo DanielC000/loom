@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/permission_rules.rs b/crates/loom-engine/src/permission_rules.rs
+index b56bc22bc..1fe947859 100644
+--- a/crates/loom-engine/src/permission_rules.rs
++++ b/crates/loom-engine/src/permission_rules.rs
+@@ -113,7 +113,7 @@ pub fn assert_glob_safe_root(label: &str, paths: &[&str], platform: EnvPlatform,
+ /// `None`. `allow_unsafe` is the human-only opt-out: it changes the wording, never whether the line is emitted. TS `loomHomeUnsafeDenyRootBootLine`.
+ pub fn loom_home_unsafe_deny_root_boot_line(paths: &[&str], platform: EnvPlatform, allow_unsafe: bool) -> Option<String> {
+     let env_var = ALLOW_UNSAFE_DENY_ROOTS_ENV_VAR;
+-    paths.iter().find_map(|path| {
++    paths.iter().rev().find_map(|path| {
+         let reason = unsafe_glob_root_reason(path, platform)?;
+         Some(if allow_unsafe {
+             format!("[boot] LOOM_HOME \"{path}\" contains {reason}; {env_var}=1 is set, so sessions will spawn but the LOOM_HOME deny rules may not match (the deny may fail open)")

@@ -1,0 +1,14 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-e7f30a4bf22da610e63ae59be1fc95cc1de94357-2d560c8a-lane1/packages/daemon/.judge-mutant-m8574-by-path-edit-on-the-project-clear-legs/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  merge-quarantine-project-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so  a clear of A through its project (POST /internal/merge-quarantine/clear) lifts A, reports the latch kept and names the foreign orphan O and the clear-by-path route in its reason, and leaves O held with both tokens, also after a restart  (5 checks, 3043ms)
+PASS  merge-quarantine-project-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason  a clear of A through its project of a latch whose record references no orphan file lifts it, reports no kept latch, no co-occupant and no reason  (1 checks, 1912ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2722419) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

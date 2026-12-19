@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2235-gate-child-gets-no-project-work-dir",
+  "firstPass": "killed",
+  "scenario": "pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off",
+  "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-nvjcxe/h-projects/9d26a04b-0378-4359-9305-cf5e6cb11c87\"] got [\"3\",\"0\",\"worker\",true,\"undefined\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-cdziva/h-projects/64d1f865-9377-458d-bf98-29b0480be4c5\"] got [\"3\",\"0\",\"worker\",true,\"undefined\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-gcqa7e/h-projects/110cee13-d25d-402b-b2ac-5b0560e600e2\"] got [\"3\",\"0\",\"worker\",true,\"undefined\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "410cd36657e999907b59c29060956933d9323b04",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:59:40.525Z"
+ }
+]

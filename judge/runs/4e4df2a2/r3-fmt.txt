@@ -1,0 +1,42 @@
+RAM-GATE FreePhysicalMemory=5125688KB min=524288KB waited=0s at 2026-12-12T13:29:23.006Z
+judgebox run, commit de0f727b9813e174e70c8c558860f2ce628ab7a6 tree 50c095439162c45b060f2650779c633571781373 (card 4e4df2a2, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11161024 kB
+Diff in <home>/loom-judge/4e4df2a2-fmt-2832/crates/loom/src/spawn/hook_consumer/tests.rs:310:
+     let megabyte = "a".repeat(1024 * 1024);
+     for refused in ["--x", "a\r\nb", megabyte.as_str()] {
+         match of(json!(refused)) {
+-            EngineId::Refused(shown) => assert!(shown.len() < 100 && !shown.contains("aaaa") && !shown.contains("--x") && !shown.contains('\n'), "{shown}"),
++            EngineId::Refused(shown) => {
++                assert!(shown.len() < 100 && !shown.contains("aaaa") && !shown.contains("--x") && !shown.contains('\n'), "{shown}")
++            }
+             other => panic!("{other:?}"),
+         }
+     }
+Diff in <home>/loom-judge/4e4df2a2-fmt-2832/crates/loom-gateway/src/hook_queue.rs:545:
+         assert_eq!(q.push(sized("d", "PreToolUse", 120)), Admission::DroppedNew);
+         assert_eq!(q.contents(), ["a:PreToolUse", "b:PreToolUse", "c:Stop"]);
+         assert_eq!(q.push(sized("d", "Stop", 120)), Admission::Shrunk, "80 droppable bytes freed still leaves 120 + 120 over 200");
+-        assert_eq!(q.contents(), ["a:PreToolUse", "b:PreToolUse", "c:Stop", "d:Stop"], "even shrunk it is charged ENTRY_FLOOR: it fits nowhere and evicts nothing");
++        assert_eq!(
++            q.contents(),
++            ["a:PreToolUse", "b:PreToolUse", "c:Stop", "d:Stop"],
++            "even shrunk it is charged ENTRY_FLOOR: it fits nowhere and evicts nothing"
++        );
+         assert_eq!(q.dropped(), 1);
+     }
+ 
+Diff in <home>/loom-judge/4e4df2a2-fmt-2832/crates/loom-gateway/src/hook_queue.rs:572:
+         assert_eq!(first.as_ref().map(|f| &f.0), Some(&json!({ "hook_event_name": "SessionStart", "session_id": "engine-1" })));
+         let kept = json!({ "hook_event_name": "PreToolUse", "tool_name": "mcp__loom-tasks__wake_me", "agent_id": "agent-1", "tool_use_id": "toolu_01" });
+         assert_eq!(second.as_ref().map(|f| &f.0), Some(&kept));
+-        assert!(first.is_some_and(|f| f.1 == ENTRY_FLOOR) && second.is_some_and(|f| f.1 == ENTRY_FLOOR), "a shrunk hook is charged the floor");
++        assert!(
++            first.is_some_and(|f| f.1 == ENTRY_FLOOR) && second.is_some_and(|f| f.1 == ENTRY_FLOOR),
++            "a shrunk hook is charged the floor"
++        );
+     }
+ 
+     /// RPR f62b55a8: the reference keys tool attribution on the QUALIFIED name, and `memory_write` exists on two servers.
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,542 @@
+RAM-GATE FreePhysicalMemory=3859188KB min=524288KB waited=1s at 2026-12-16T00:50:30.491Z
+judgebox run, commit 24b6862a7a0b071be8cd4a5021676101cfb35b0e tree 3cc692184e9dd4ac78afee5e561970dfaf1c5bf2 (card e77c8572, leg testf, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10027420 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling bytes v1.12.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling errno v0.3.15
+   Compiling smallvec v1.16.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling typenum v1.20.1
+   Compiling foldhash v0.2.0
+   Compiling once_cell v1.21.4
+   Compiling hashbrown v0.17.1
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling serde v1.0.229
+   Compiling utf_types v1.0.0
+   Compiling icu_properties_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling zmij v1.0.23
+   Compiling autocfg v1.5.1
+   Compiling synstructure v0.14.0
+   Compiling num-traits v0.2.19
+   Compiling tracing-core v0.1.36
+   Compiling equivalent v1.0.3
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.154
+   Compiling tracing-attributes v0.1.31
+   Compiling indexmap v2.14.2
+   Compiling percent-encoding v2.3.2
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive v1.0.229
+   Compiling zerofrom v0.1.8
+   Compiling thiserror-impl v2.0.21
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling tracing v0.1.44
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling form_urlencoded v1.2.2
+   Compiling iana-time-zone v0.1.65
+   Compiling version_check v0.9.5
+   Compiling chrono v0.4.45
+   Compiling generic-array v0.14.7
+   Compiling idna_adapter v1.2.2
+   Compiling unicode-general-category v1.1.0
+   Compiling log v0.4.35
+   Compiling idna v1.1.0
+   Compiling tinyvec v1.13.3
+   Compiling bitflags v2.13.2
+   Compiling unicode-normalization v0.1.24
+   Compiling url v2.5.8
+   Compiling cfg_aliases v0.1.1
+   Compiling thiserror v1.0.69
+   Compiling nix v0.28.0
+   Compiling thiserror-impl v1.0.69
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/e77c8572-testf-4215/crates/loom-contract)
+   Compiling anyhow v1.0.104
+   Compiling futures-core v0.3.34
+   Compiling crypto-common v0.1.7
+   Compiling serial2 v0.2.39
+   Compiling filedescriptor v0.8.3
+   Compiling shell-words v1.1.1
+   Compiling downcast-rs v1.2.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.2
+   Compiling http v1.5.0
+   Compiling portable-pty v0.9.0
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/e77c8572-testf-4215/crates/loom-pty)
+   Compiling futures-sink v0.3.34
+   Compiling futures-channel v0.3.34
+   Compiling futures-macro v0.3.34
+   Compiling futures-io v0.3.34
+   Compiling cpufeatures v0.2.17
+   Compiling futures-task v0.3.34
+   Compiling getrandom v0.3.4
+   Compiling slab v0.4.12
+   Compiling futures-util v0.3.34
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling sysinfo v0.40.5
+   Compiling zerocopy v0.8.66
+   Compiling rand_core v0.10.1
+   Compiling subtle v2.6.1
+   Compiling zeroize v1.9.2
+   Compiling getrandom v0.4.3
+   Compiling httparse v1.10.1
+   Compiling cpufeatures v0.3.1
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling ring v0.17.14
+   Compiling inout v0.1.4
+   Compiling tower-service v0.3.3
+   Compiling vcpkg v0.2.15
+   Compiling const-oid v0.10.3
+   Compiling base64 v0.23.1
+   Compiling pkg-config v0.3.34
+   Compiling digest v0.11.3
+   Compiling cipher v0.4.4
+   Compiling libsqlite3-sys v0.40.0
+   Compiling universal-hash v0.5.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.9.5
+   Compiling block-buffer v0.10.4
+   Compiling ref-cast v1.0.27
+   Compiling opaque-debug v0.3.1
+   Compiling polyval v0.6.2
+   Compiling digest v0.10.7
+   Compiling sha2 v0.11.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.9.0
+   Compiling uuid v1.29.2
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling rand v0.9.5
+   Compiling schemars_derive v1.2.3
+   Compiling sha1 v0.10.7
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling aead v0.5.2
+   Compiling hashlink v0.12.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling sync_wrapper v1.0.2
+   Compiling fallible-iterator v0.3.0
+   Compiling httpdate v1.0.3
+   Compiling dyn-clone v1.0.20
+   Compiling data-encoding v2.11.1
+   Compiling rustls v0.23.47
+   Compiling tower-layer v0.3.3
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling atomic-waker v1.1.2
+   Compiling rmcp v3.10.0
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling schemars v1.2.3
+   Compiling rustls-webpki v0.103.17
+   Compiling aes-gcm v0.10.3
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling pastey v0.2.3
+   Compiling ryu v1.0.23
+   Compiling regex-syntax v0.8.11
+   Compiling mime v0.3.18
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling regex-automata v0.4.18
+   Compiling rusqlite v0.43.0
+   Compiling loom-store v0.0.0 (<home>/loom-judge/e77c8572-testf-4215/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/e77c8572-testf-4215/crates/loom-keys)
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/e77c8572-testf-4215/crates/loom-skills)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/e77c8572-testf-4215/crates/loom-engine)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/e77c8572-testf-4215/crates/loom-setup-host)
+   Compiling base64 v0.22.1
+   Compiling matchit v0.8.4
+   Compiling lazy_static v1.5.1
+   Compiling sharded-slab v0.1.7
+   Compiling axum v0.8.9
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/e77c8572-testf-4215/crates/loom-mcp)
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling loom v0.0.0 (<home>/loom-judge/e77c8572-testf-4215/crates/loom)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/e77c8572-testf-4215/crates/loom-authz)
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/e77c8572-testf-4215/crates/loom-gateway)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/e77c8572-testf-4215/crates/loom-session)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 59s
+     Running unittests src/lib.rs (target/debug/deps/loom-8dfa0ac9f851c15e)
+
+running 41 tests
+test env::tests::a_bad_segment_is_named_after_the_spelling_that_holds_it_else_the_working_directory ... ok
+test real_home::identity::tests::a_local_path_and_its_unc_alias_are_one_directory_on_windows_though_their_devices_differ ... ok
+test real_home::identity::tests::another_index_or_another_tail_is_another_directory ... ok
+test real_home::identity::tests::a_tail_that_differs_only_in_case_is_another_directory_on_posix ... ok
+test recover::nul_scan::sample::tests::an_empty_file_and_a_directory_are_not_judged ... ok
+test recover::nul_scan::sample::tests::a_symlinked_directory_that_leaves_the_worktree_is_not_judged ... ok
+test current_plan::tests::a_directory_swapped_for_a_link_after_the_resolve_is_caught_by_the_second_resolve ... ok
+test current_plan::tests::a_directory_link_or_junction_to_outside_the_repo_is_refused_at_any_component ... ok
+test canonical_git::tests::a_git_that_is_not_the_plain_directory_git_made_is_refused_before_any_process_runs ... ok
+test current_plan::tests::a_link_into_the_git_directory_is_refused_by_its_real_path ... ok
+test current_plan::tests::a_missing_file_a_directory_and_a_missing_repo_each_have_their_own_class ... ok
+test resume::probes::tests::a_transcript_is_found_in_any_project_directory ... ok
+test spawn::claude_bin::tests::a_name_with_a_separator_resolves_against_the_working_directory_with_dots_folded ... ok
+test real_home::tests::a_different_directory_is_not_the_real_home ... ok
+test spawn::canonical_root::tests::a_directory_in_no_repository_has_no_canonical_root ... ok
+test spawn::claude_bin::tests::the_first_path_directory_with_the_name_wins ... ok
+test spawn::canonical_root::tests::a_plain_repository_and_every_directory_in_it_answer_the_repository_itself ... ok
+test spawn::node_code::tests::a_read_of_a_directory_handle_is_eisdir ... ok
+test shutdown_marker::tests::a_directory_in_the_marker_slot_is_no_marker_and_a_failed_write_is_swallowed ... ok
+test spawn::claude_bin::tests::a_hit_under_a_relative_path_entry_is_resolved_against_the_working_directory ... ok
+test spawn::settings_gc::tests::a_missing_directory_is_an_empty_sweep ... ok
+test spawn::settings_gc::tests::a_file_that_is_not_ours_and_a_directory_are_left_alone ... ok
+test spawn::prepare::tests::a_relative_hook_assets_directory_is_refused_and_leaves_no_settings_file ... ok
+test spawn::skill_scan::tests::a_clean_skill_and_a_missing_directory_report_nothing ... ok
+test spawn::skill_scan::tests::a_directory_that_cannot_be_listed_is_incomplete_not_clean ... ok
+test spawn::skill_scan::tests::a_skill_directory_name_cannot_forge_a_log_line ... ok
+test spawn::prepare::tests::a_spawn_trusts_the_directory_writes_both_files_and_returns_the_spec ... ok
+test spawn::prepare::tests::deny::the_edit_deny_names_the_directory_the_data_lives_in_for_a_home_spelled_through_a_link_and_dotdot ... ok
+test spawn::skill_scan::tests::a_skill_directory_with_no_skill_file_is_silent_and_an_unreadable_one_makes_the_scan_incomplete ... ok
+test spawn::skill_scan::tests::a_symlinked_skill_directory_is_never_followed ... ok
+test spawn::sources::tests::a_hook_assets_directory_is_remembered_once_found_and_looked_for_again_until_then ... ok
+test spawn::prepare::tests::deny::a_settings_directory_that_is_a_symlink_is_denied_under_its_real_path_too ... ok
+test spawn::prepare::tests::deny::the_settings_directory_and_the_home_are_denied_to_every_role ... ok
+test spawn::skill_scan::tests::a_directory_at_the_cap_is_not_truncated ... ok
+test spawn::skill_scan::tests::a_directory_past_the_entry_cap_reports_what_it_skipped_and_the_true_count ... ok
+test current_plan::tests::a_repo_with_no_git_directory_of_its_own_is_unreadable_never_a_parents_repository ... ok
+test deploy_staleness::tests::real_git_in_a_directory_that_is_no_checkout_is_refused_and_never_discovers_a_repository_above ... ok
+test recover::nul_scan::scan::tests::a_directory_that_git_cannot_read_is_not_scanned_and_is_never_a_clean_scan ... ok
+test recover::nul_scan::scan::tests::a_worktree_whose_dot_git_is_a_directory_with_a_commondir_redirect_is_refused ... ok
+test start::tests::a_prepare_that_failed_before_the_skill_delivery_never_scans_the_working_directory ... ok
+test resume::tests::a_missing_working_directory_stamps_the_row_dead ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 962 filtered out; finished in 29.00s
+
+     Running unittests src/main.rs (target/debug/deps/loom-3d3d18678329183f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-4d64ef259a845179)
+
+running 2 tests
+test a_boot_refused_on_a_fresh_home_creates_no_directory ... ok
+test a_link_at_the_skills_directory_fails_the_boot_naming_the_path_and_the_reason ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.01s
+
+     Running tests/build_script.rs (target/debug/deps/build_script-03489522622dd90d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-bac1fd90ff7dd30d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-d55c1b83824017fe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (target/debug/deps/close_releases_home-1379094d4e795dde)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (target/debug/deps/crash_surface-905674b55e8b5116)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-510455b31fdc4704)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-fa3559c592306f9e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-ef09ef8d90b3142c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-adfb66e83096e4ae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (target/debug/deps/home_normalised_once-182390f5e79634a1)
+
+running 1 test
+test a_boot_on_a_dotdot_home_makes_the_folded_directory_and_no_stray_one ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 13.41s
+
+     Running tests/real_home_precheck.rs (target/debug/deps/real_home_precheck-855d265c543947fd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (target/debug/deps/recycle_carry-7740fac0416f5b53)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-fa9e37f59afca06c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-5becd7d6a96c2a01)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (target/debug/deps/scheduler_surface-96ee119fd3c6eab7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-e7e187214e4777b2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-8f6cfd847f0ca3c7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-088a5ba29ee002bc)
+     Running unittests src/lib.rs (target/debug/deps/loom_engine-df7e7f2198467d30)
+
+running 58 tests
+test claude_config::tests::a_directory_outside_the_home_still_gets_the_homes_servers_and_the_walk_never_stops_at_the_wrong_place ... ok
+test trust_lock::tests::a_directory_at_the_lock_path_under_require_lock_skips_the_closure ... FAILED
+test claude_config::tests::mcp_names_come_from_every_mcp_json_between_the_directory_and_the_home_nearest_first_without_repeats ... ok
+test deny_rules::tests::an_unaliased_settings_dir_is_one_rule_and_an_aliased_one_adds_the_real_directorys ... ok
+test deny_rules::tests::another_projects_rules_name_it_by_id_and_by_its_repo_directory_and_gain_absolute_siblings_when_relocated ... ok
+test fspath::tests::a_relative_path_resolves_against_the_working_directory ... ok
+test settings::tests::the_store_walk_climbs_to_the_nearest_git_entry_and_falls_back_to_the_directory_itself ... ok
+test trust_lock::tests::a_dead_holders_lock_that_cannot_be_removed_waits_out_the_deadline_then_degrades ... ok
+test trust_lock::tests::a_dead_pid_verdict_is_not_trusted_when_the_holder_content_changed_between_the_two_reads ... ok
+test trust_lock::tests::a_dead_pid_verdict_is_not_trusted_when_the_lock_file_is_not_the_same_incarnation_on_the_second_look ... ok
+test trust_lock::tests::a_free_lock_is_taken_the_closure_runs_under_it_and_it_is_released ... ok
+test trust_lock::tests::a_lock_another_process_releases_in_time_is_taken_after_one_poll ... ok
+test trust_lock::tests::a_panicking_closure_still_releases_the_lock ... ok
+test trust_lock::tests::a_young_directory_at_the_lock_path_degrades_at_once_and_is_left_alone ... FAILED
+test trust_lock::tests::a_lock_older_than_the_ceiling_is_broken_whatever_its_content_says_and_one_exactly_at_it_is_not ... ok
+test trust_lock::tests::a_lock_that_can_never_be_statted_waits_out_the_deadline_then_degrades ... ok
+test trust_lock::tests::a_lock_that_vanishes_between_the_create_and_the_stat_is_retried_after_about_a_millisecond ... ok
+test trust_lock::tests::an_old_directory_at_the_lock_path_is_not_renamed_aside_or_leaked ... FAILED
+test trust_lock::tests::an_unparseable_or_unreadable_holder_is_never_broken_by_a_pid_check ... ok
+test trust_lock::tests::a_lock_whose_holder_is_alive_is_never_broken_and_the_caller_degrades_after_its_deadline ... ok
+test trust_lock::tests::race::a_release_finding_nothing_at_the_path_is_quiet ... ok
+test trust_lock::tests::an_unstattable_lock_under_require_lock_skips_the_closure ... ok
+test trust_lock::tests::race::a_refused_rename_on_a_break_degrades_and_is_never_taken_for_a_removal ... ok
+test trust_lock::tests::race::a_release_whose_move_aside_is_refused_warns_leaves_the_lock_and_does_not_spin ... ok
+test trust_lock::tests::a_transient_failure_that_outlasts_the_budget_degrades_to_an_unlocked_run_without_breaking_anything ... ok
+test trust_lock::tests::race::c1_an_older_build_reads_the_holder_this_one_writes_and_c2_this_one_reads_a_holder_with_no_nonce ... ok
+test trust_lock::tests::a_transient_create_failure_is_retried_with_the_shared_backoff_before_the_lock_is_taken ... ok
+test trust_lock::tests::a_stuck_lock_is_waited_out_once_and_then_degraded_at_once_until_it_changes_incarnation ... ok
+test trust_lock::tests::a_lock_whose_holder_is_confirmed_dead_is_broken_on_the_first_look_with_no_wait ... ok
+test trust_lock::tests::an_error_that_is_neither_transient_nor_a_held_lock_degrades_at_once ... ok
+test trust_lock::tests::race::l1_a_put_back_that_fails_for_another_reason_leaves_the_aside_copy_and_warns_without_a_rename_back ... ok
+test trust_lock::tests::race::e1_a_third_process_that_recreates_the_lock_while_ours_is_aside_is_never_clobbered ... ok
+test trust_lock::tests::race::u1_a_release_with_an_unknown_identity_leaves_the_lock_to_the_stale_paths_and_warns ... ok
+test trust_lock::tests::race::s2_a_stale_lock_that_cannot_be_removed_feeds_the_stuck_memo_and_the_next_caller_degrades_at_once ... ok
+test trust_lock::tests::race::x1_a_fresh_lock_whose_inode_the_old_one_had_is_not_broken_because_the_identity_captured_by_path_is_its_own ... ok
+test trust_lock::tests::race::o1_a_lock_restored_for_a_holder_that_has_since_died_is_broken_by_the_dead_pid_path ... ok
+test trust_lock::tests::race::u1_an_identity_with_nothing_to_compare_never_removes_anything ... ok
+test trust_lock::tests::race::x1_the_reused_inode_really_matches_so_only_the_abandonment_reverdict_protects_the_new_lock ... ok
+test trust_lock::tests::race::w1_a_lock_replaced_between_the_break_verdict_and_the_move_aside_is_put_back_not_deleted ... ok
+test trust_lock::tests::race::o2_a_restored_lock_keeps_its_mtime_so_the_ceiling_path_breaks_it_when_its_holder_is_gone ... ok
+test trust_lock::tests::race::w1_after_a_mismatched_break_the_stuck_memo_is_keyed_on_the_live_holder_so_a_second_caller_degrades_at_once ... ok
+test trust_lock::tests::race::w2_a_holder_whose_lock_was_broken_and_retaken_does_not_free_the_next_holders_lock ... ok
+test trust_lock::tests::race::two_aside_names_in_one_process_differ_and_carry_the_pid ... ok
+test trust_lock::tests::real::a_lock_handle_still_open_does_not_block_a_peers_rename_aside_and_delete ... ok
+test trust_lock::tests::real::a_holder_whose_lock_was_replaced_before_its_release_leaves_the_new_lock_in_place ... ok
+test trust_lock::tests::real::an_old_real_directory_at_the_lock_path_is_not_moved_aside_and_loses_nothing ... FAILED
+test trust_lock::tests::real::the_inode_a_create_reports_is_the_one_the_path_reports ... ok
+test trust_lock::tests::real::the_real_host_takes_exclusively_writes_its_own_pid_and_releases ... ok
+test trust_lock::tests::real::the_real_host_breaks_a_lock_held_by_a_reaped_process_and_leaves_one_held_by_a_live_one ... ok
+test trust_lock::tests::require_lock_skips_the_closure_when_the_lock_cannot_be_had ... ok
+test trust_lock::tests::real::two_acquires_on_the_real_host_carry_different_nonces ... ok
+test trust_lock::tests::the_stat_failure_backoff_restarts_at_one_millisecond_after_a_stat_that_succeeds ... ok
+test trust_lock::tests::the_holder_content_is_the_pid_the_acquire_time_and_a_nonce_and_only_pid_and_acquired_at_are_required_to_parse ... ok
+test trust_lock::tests::the_ceiling_is_ten_times_the_acquire_deadline_once_that_is_above_a_minute ... ok
+test trust_lock::tests::real::a_live_holders_lock_that_takes_over_the_path_after_a_break_verdict_survives_with_its_inode ... ok
+test trust_lock::tests::real::a_hard_link_put_back_never_overwrites_and_keeps_the_inode ... ok
+test trust_lock::tests::real::a_symlink_to_a_directory_at_the_lock_path_is_refused_like_the_directory_it_names ... FAILED
+test trust_lock::tests::real::a_young_real_directory_at_the_lock_path_degrades_and_is_left_alone ... FAILED
+
+failures:
+
+---- trust_lock::tests::a_directory_at_the_lock_path_under_require_lock_skips_the_closure stdout ----
+
+thread 'trust_lock::tests::a_directory_at_the_lock_path_under_require_lock_skips_the_closure' (2572910) panicked at crates/loom-engine/src/trust_lock/tests.rs:307:5:
+trust lock /home/me/.claude.json.loom-lock busy after 200ms — require_lock set, SKIPPING the write
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- trust_lock::tests::a_young_directory_at_the_lock_path_degrades_at_once_and_is_left_alone stdout ----
+
+thread 'trust_lock::tests::a_young_directory_at_the_lock_path_degrades_at_once_and_is_left_alone' (2572923) panicked at crates/loom-engine/src/trust_lock/tests.rs:276:5:
+trust lock /home/me/.claude.json.loom-lock busy after 200ms — proceeding best-effort (possible clobber)
+
+---- trust_lock::tests::an_old_directory_at_the_lock_path_is_not_renamed_aside_or_leaked stdout ----
+
+thread 'trust_lock::tests::an_old_directory_at_the_lock_path_is_not_renamed_aside_or_leaked' (2572925) panicked at crates/loom-engine/src/trust_lock/tests.rs:274:5:
+assertion `left == right` failed: the closure still runs, unlocked
+  left: (Some("ran"), true)
+ right: (Some("ran"), false)
+
+---- trust_lock::tests::real::an_old_real_directory_at_the_lock_path_is_not_moved_aside_and_loses_nothing stdout ----
+
+thread 'trust_lock::tests::real::an_old_real_directory_at_the_lock_path_is_not_moved_aside_and_loses_nothing' (2572952) panicked at crates/loom-engine/src/trust_lock/tests/real.rs:206:57:
+a directory was judged for a break
+
+---- trust_lock::tests::real::a_symlink_to_a_directory_at_the_lock_path_is_refused_like_the_directory_it_names stdout ----
+
+thread 'trust_lock::tests::real::a_symlink_to_a_directory_at_the_lock_path_is_refused_like_the_directory_it_names' (2572950) panicked at crates/loom-engine/src/trust_lock/tests/real.rs:212:5:
+trust lock <home>/loom-judge/e77c8572-tmp/len-2572899-7/.claude.json.loom-lock busy after 300ms — proceeding best-effort (possible clobber)
+
+---- trust_lock::tests::real::a_young_real_directory_at_the_lock_path_degrades_and_is_left_alone stdout ----
+
+thread 'trust_lock::tests::real::a_young_real_directory_at_the_lock_path_degrades_and_is_left_alone' (2572951) panicked at crates/loom-engine/src/trust_lock/tests/real.rs:212:5:
+trust lock <home>/loom-judge/e77c8572-tmp/len-2572899-9/.claude.json.loom-lock busy after 300ms — proceeding best-effort (possible clobber)
+
+
+failures:
+    trust_lock::tests::a_directory_at_the_lock_path_under_require_lock_skips_the_closure
+    trust_lock::tests::a_young_directory_at_the_lock_path_degrades_at_once_and_is_left_alone
+    trust_lock::tests::an_old_directory_at_the_lock_path_is_not_renamed_aside_or_leaked
+    trust_lock::tests::real::a_symlink_to_a_directory_at_the_lock_path_is_refused_like_the_directory_it_names
+    trust_lock::tests::real::a_young_real_directory_at_the_lock_path_degrades_and_is_left_alone
+    trust_lock::tests::real::an_old_real_directory_at_the_lock_path_is_not_moved_aside_and_loses_nothing
+
+test result: FAILED. 52 passed; 6 failed; 0 ignored; 0 measured; 406 filtered out; finished in 0.46s
+
+error: test failed, to rerun pass `-p loom-engine --lib`
+     Running unittests src/lib.rs (target/debug/deps/loom_pty-ea6ae7a24e4776fd)
+
+running 4 tests
+test account_home::tests::the_account_home_is_an_absolute_existing_directory ... ok
+test sys::tests::a_directory_has_an_identity_and_another_directory_has_another ... ok
+test sys::tests::a_stat_says_whether_the_path_is_a_directory ... ok
+test sys::tests::a_symlink_to_a_directory_is_a_directory_to_a_stat_that_follows_links ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 34 filtered out; finished in 0.00s
+
+     Running tests/containment.rs (target/debug/deps/containment-e20e47ef1adacdd7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+     Running tests/windows_cmd_program.rs (target/debug/deps/windows_cmd_program-087423873e84bbdd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/windows_console_helper.rs (target/debug/deps/windows_console_helper-a482773a201e973c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/windows_containment.rs (target/debug/deps/windows_containment-793c1098d3c5ab84)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_pty
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-engine --lib`
+EXIT-testf=101
+EXIT=101

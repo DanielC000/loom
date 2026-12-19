@@ -1,0 +1,5 @@
+OK   m3096-a-held-wake-is-written-into-the-busy-manager-at-once  exit=1  killed (rule-3 confirmed) by db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end: x the wake's first bytes reach the manager's terminal only after its sleeping turn has ended, none having been written into the turn -- ["boot","hook-  263s
+OK   m2062-a-wake-nudge-is-never-stored-when-it-is-held  exit=1  killed (rule-3 confirmed) by db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end: x the wake that fell due mid-turn is stored as a queued message  203s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+exit=0

@@ -1,0 +1,7 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -175,3 +175,3 @@
+         let threshold = (grace_ms - self.interval.as_secs_f64() * 1000.0).max(1.0);
+-        let late = deadline.and_then(parse_iso_ms).is_some_and(|deadline_ms| deadline_ms - now_ms < threshold);
++        let late = deadline.and_then(parse_iso_ms).is_some_and(|deadline_ms| deadline_ms - now_ms <= threshold);
+         if !late {

@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/env.rs b/crates/loom/src/env.rs
+index 6d149a318..ad10182c0 100644
+--- a/crates/loom/src/env.rs
++++ b/crates/loom/src/env.rs
+@@ -379,7 +379,7 @@ impl Env {
+             pass_anthropic_env: flag(get, "LOOM_PASS_ANTHROPIC_ENV"),
+             pass_openai_env: flag(get, "LOOM_PASS_OPENAI_ENV"),
+             allow_real_home_in_session: flag(get, "LOOM_ALLOW_REAL_HOME_IN_SESSION"),
+-            allow_unsafe_deny_roots: flag(get, "LOOM_ALLOW_UNSAFE_DENY_ROOTS"),
++            allow_unsafe_deny_roots: get("LOOM_ALLOW_UNSAFE_DENY_ROOTS").is_some(),
+             daemon_home_stamp: path(get, "LOOM_DAEMON_HOME"),
+             pty_use_conpty_dll: flag(get, "LOOM_PTY_USE_CONPTY_DLL"),
+             python_no_provision: flag(get, "LOOM_PYTHON_NO_PROVISION"),

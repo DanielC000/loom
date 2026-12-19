@@ -1,0 +1,33 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-store", "loom-contract"],
+  "testFilter": [
+    "runs::tests::",
+    "run_usage::tests::",
+    "session_usage::tests::",
+    "usage_samples::tests::",
+    "run_events::tests::",
+    "usage::tests::"
+  ],
+  "expectTests": [
+    "runs::tests::a_run_round_trips_every_field",
+    "runs::tests::a_failed_timed_out_or_cancelled_run_does_not_hold_its_idempotency_pair",
+    "runs::tests::a_second_live_run_for_a_pair_is_the_typed_conflict_and_a_failed_first_run_frees_the_pair",
+    "runs::tests::racing_claims_of_one_pair_insert_exactly_one_run_and_the_rest_read_it",
+    "runs::tests::the_claim_split_into_lookup_then_insert_lets_every_racer_believe_it_may_start_a_run",
+    "runs::tests::a_teardown_patch_changes_only_the_columns_it_names",
+    "runs::tests::a_keys_token_and_spend_sums_cover_its_retained_snapshots_from_the_cutoff_on",
+    "run_usage::tests::a_whole_sum_serializes_as_an_integer_and_a_row_lists_its_own_members_first",
+    "run_usage::tests::the_totals_count_only_runs_with_a_snapshot_inside_the_window",
+    "session_usage::tests::the_task_partition_puts_every_sample_in_exactly_one_bucket",
+    "session_usage::tests::by_session_is_ranked_by_cost_and_capped_at_fifty",
+    "session_usage::tests::an_empty_window_is_all_zero_with_a_null_ratio_and_a_whole_sum_prints_as_an_integer",
+    "usage_samples::tests::pruning_removes_the_samples_strictly_before_the_cutoff_and_counts_them",
+    "session_usage::tests::rows_of_equal_cost_rank_the_one_with_more_samples_first_in_every_breakdown",
+    "runs::tests::a_keys_sums_serialize_as_javascript_writes_them_for_the_cap_rejection_detail",
+    "usage::tests::the_ratio_is_none_unless_the_denominator_is_positive"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

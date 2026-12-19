@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/boot.rs b/crates/loom/src/boot.rs
+index e321026f9..64f4a5d47 100644
+--- a/crates/loom/src/boot.rs
++++ b/crates/loom/src/boot.rs
+@@ -479,9 +479,7 @@ async fn run(
+ 
+     let roots = DenyRoots::of(env);
+     let lines = held(&lock, move || roots.boot_lines()).await.context("checking the deny roots")?;
+-    for line in lines {
+-        tracing::warn!("{line}");
+-    }
++    drop(lines);
+     trace.push(Step::WarnUnsafeDenyRoots);
+ 
+     let skills = SkillStore::new(env.home.clone(), discover::asset_skills(env).await).with_package_assets(discover::hook_assets().await);

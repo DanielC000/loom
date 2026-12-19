@@ -1,0 +1,52 @@
+RAM-GATE FreePhysicalMemory=30282744KB min=524288KB waited=0s at 2026-12-19T08:04:09.455Z
+judgebox run, commit ea33fea79cb4a18b3e3b867ef6822107fda78e96 tree bc792e510d32189d1f934af75bc5da23703dc6b5 (card c477750e, leg mutant-loomh-m8627-a-refused-clear-counts-as-cleared, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 87416660
+MEM MemAvailable: 9792964 kB
+patching file crates/loom/src/rate_limit/watcher.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-sqlite-handle)
+   Compiling loom v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-session)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-skills)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/c477750e-mutant-loomh-m8627-a-refused-clear-counts-as-cleared-46527/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 20s
+     Running unittests src/lib.rs (<home>/loom-judge/c477750e-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 3 tests
+test rate_limit::tests::home_check::a_cap_in_a_refused_home_parks_the_session_and_files_the_class_but_records_nothing has been running for over 60 seconds
+test rate_limit::tests::home_check::a_human_clear_in_a_refused_home_fails_closed_and_touches_no_session has been running for over 60 seconds
+test rate_limit::tests::home_check::a_resume_in_a_refused_home_leaves_the_record_and_files_no_clear_but_still_resumes has been running for over 60 seconds
+test rate_limit::tests::home_check::a_human_clear_in_a_refused_home_fails_closed_and_touches_no_session ... ok
+test rate_limit::tests::home_check::a_cap_in_a_refused_home_parks_the_session_and_files_the_class_but_records_nothing ... ok
+test rate_limit::tests::home_check::a_resume_in_a_refused_home_leaves_the_record_and_files_no_clear_but_still_resumes ... FAILED
+
+failures:
+
+---- rate_limit::tests::home_check::a_resume_in_a_refused_home_leaves_the_record_and_files_no_clear_but_still_resumes stdout ----
+
+thread 'rate_limit::tests::home_check::a_resume_in_a_refused_home_leaves_the_record_and_files_no_clear_but_still_resumes' (283947) panicked at crates/loom/src/rate_limit/tests/home_check.rs:62:5:
+assertion `left == right` failed: a refused clear removed the record or was said to have cleared
+  left: (true, 1)
+ right: (true, 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rate_limit::tests::home_check::a_resume_in_a_refused_home_leaves_the_record_and_files_no_clear_but_still_resumes
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 1326 filtered out; finished in 227.48s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-loomh-m8627-a-refused-clear-counts-as-cleared=101
+EXIT-leg-mutant-loomh-m8627-a-refused-clear-counts-as-cleared=101
+EXIT=101

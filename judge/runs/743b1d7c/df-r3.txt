@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=3726732KB min=524288KB waited=0s at 2026-12-17T10:39:33.039Z
+# /dev/nvme0n1p2  468G  316G  129G  72% /
+# MemAvailable=10581384kB
+EXIT=0
+EXIT=0

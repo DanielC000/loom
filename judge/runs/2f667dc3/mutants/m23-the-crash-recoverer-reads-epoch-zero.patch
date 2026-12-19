@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/crash_watch/world.rs b/crates/loom/src/crash_watch/world.rs
+index 0835c3dc2..c7cdb44a1 100644
+--- a/crates/loom/src/crash_watch/world.rs
++++ b/crates/loom/src/crash_watch/world.rs
+@@ -179,7 +179,7 @@ impl FleetResumer for ResumeRecoverer {
+     }
+ 
+     fn kill_epoch(&self) -> KillEpoch {
+-        FleetResumer::kill_epoch(&self.service)
++        KillEpoch::default()
+     }
+ 
+     fn wait_released(&self, session_id: &str) -> ControlFuture<()> {

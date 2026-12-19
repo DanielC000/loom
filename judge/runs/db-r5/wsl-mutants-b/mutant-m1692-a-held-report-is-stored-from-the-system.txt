@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash  a worker's done report to a manager that is mid-turn is answered queued and stored as a durable agent-kind queued message from the worker carrying the id of its worker_report event, and after the daemon is killed and restarted the manager receives that report once, and the queued message is marked delivered  (8 checks, 21404ms)
+        x it is agent-kind, from the reporting worker, and carries the report event's id -- expected ["agent","7df9acc3-73fa-4d51-af32-cd907516fa4c","37cd2b71-5f3a-4ba8-8dea-25c23503d6c3","52999c1a-5722-483e-8798-c84c597830d8"] got ["agent","system","37cd2b71-5f3a-4ba8-8dea-25c23503d6c3","52999c1a-5722-483e-8798-c84c597830d8"]
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:6451) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

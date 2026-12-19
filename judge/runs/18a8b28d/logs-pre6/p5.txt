@@ -1,0 +1,17 @@
+RAM-GATE MemAvailable=11238680KB min=524288KB waited=0s at 2026-12-03T12:11:20.042Z
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:1531739) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 1125ms)
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 7642ms)
+PASS  db-legacy-human-hold-column-migrates-to-held-once  a board with a humanHold or roleless blocked column is migrated at the first boot over it: its cards become held by a human in the ready lane, the column leaves the stored layout, an untouched board is not rewritten, and the one-shot marker stops a later boot from moving more  (8 checks, 3578ms)
+PASS  mcp-manager-question-notice-advisory-and-bounded-pull  a notice that carries action or fulfillmentTarget is filed with a non-blocking advisory (other shapes get none), and question_pull returns an oldest-first prefix within its size budget with a remaining count, consuming only what it returned  (17 checks, 7657ms)
+        > callSettled b1-merge.mjs:110<-runner.mjs:280 worker_merge_confirm: answered 1825ms
+        > callSettled b1-merge.mjs:112<-runner.mjs:280 merge_batch: answered 2354ms
+        > callSettled b1-merge.mjs:125<-runner.mjs:280 merge_batch: answered 2841ms
+PASS  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 102674ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+5/5 scenarios green, 63 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

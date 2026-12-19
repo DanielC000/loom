@@ -1,0 +1,74 @@
+PASS  real tree: round files load without error
+PASS  real tree: every round row is already in b1-tests.tsv
+PASS  real tree: round rows are numerous enough to be the real corpus
+PASS  a tampered round note is reported as drift on exactly that test
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+ok   every hostile key is removed
+ok   every benign key survives
+ok   the input env is not mutated
+ok   the TS strip-list parity keys are removed
+ok   win32: a differently-cased key (Git_Dir) is removed
+ok   the daemon child keeps a scenario's explicit GIT_DIR / GIT_CONFIG_COUNT
+ok   the daemon child drops the host's copies of every other hostile key, incl. GIT_CONFIG_GLOBAL
+ok   the daemon child keeps benign host env
+ok   control: a hostile GIT_DIR really redirects an unscrubbed git call
+ok   scrubProcessGitEnv removes them from process.env
+ok   a git call after the scrub targets its own cwd repo
+ok   the global gitconfig is pinned to an empty judge-owned file
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 295 pinned rows checked, 100 incomplete (0 in strict rounds)
+(node:7084) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  idle-nudge-wording-reaches-a-busy-manager-for-a-stranded-parked-and-acked-worker  a worker whose turn ends with no worker_report draws the did-NOT-report nudge naming the transcript and the merge review, one that reported progress draws the parked-awaiting-your-reply copy, one the manager has answered since its progress report is stalled again and draws the did-NOT-report copy, each exactly once and each delivered to a manager that was busy when the worker went idle  (21 checks, 128999ms)
+PASS  idle-nudge-for-a-worker-parked-on-its-own-wake-or-task-says-no-reply-is-owed  a worker that reported progress and holds a pending wake, or flagged awaiting background, draws a no-reply-owed notice, and the wake wording wins when it has both, each held as an fyi while the manager is idle and delivered inside the manager's next real turn  (21 checks, 82877ms)
+PASS  idle-nudge-is-withheld-for-a-worker-with-a-pending-wake-and-no-report-until-the-wake-is-cancelled  a worker holding a pending wake and no report draws no idle nudge when its turn ends, and once the wake is cancelled its next idle edge draws the did-NOT-report nudge, each delivered to a manager that was busy when the worker went idle  (14 checks, 67563ms)
+PASS  idle-nudge-is-withheld-for-a-worker-whose-own-report-is-still-queued-for-the-manager  a worker whose progress report sits in a busy manager's queue draws no idle nudge when its turn ends, while a sibling with no report of its own draws one in the same drain  (12 checks, 66088ms)
+PASS  idle-nudge-for-a-taskless-worker-says-it-never-called-worker-report  a worker spawned without a card whose turn ends draws a nudge that says it never called worker_report and that there is no board card to check, delivered to a manager that was busy when it went idle  (6 checks, 45077ms)
+
+5/5 scenarios green, 74 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck

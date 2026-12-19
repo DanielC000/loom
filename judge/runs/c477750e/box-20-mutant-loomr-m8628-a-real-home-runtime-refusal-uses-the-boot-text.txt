@@ -1,0 +1,84 @@
+RAM-GATE FreePhysicalMemory=28415156KB min=524288KB waited=0s at 2026-12-19T08:11:29.586Z
+judgebox run, commit ea33fea79cb4a18b3e3b867ef6822107fda78e96 tree bc792e510d32189d1f934af75bc5da23703dc6b5 (card c477750e, leg mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 84203028
+MEM MemAvailable: 9930272 kB
+patching file crates/loom/src/real_home.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-pty)
+   Compiling loom v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-session)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-store)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/c477750e-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text-49625/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 57s
+     Running unittests src/lib.rs (<home>/loom-judge/c477750e-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 38 tests
+test real_home::tests::a_real_home_refusal_of_a_runtime_write_is_worded_for_the_running_daemon ... FAILED
+test real_home::tests::a_relative_spelling_of_the_real_home_is_the_real_home ... ok
+test real_home::tests::an_ambiguous_home_is_refused_with_the_ts_second_message ... ok
+test real_home::tests::a_custom_home_is_refused_only_when_it_is_the_stamped_daemon_home ... ok
+test real_home::tests::a_marker_name_in_another_case_is_no_marker_on_posix ... ok
+test real_home::tests::an_ambiguous_home_refusal_of_a_runtime_write_is_worded_for_the_running_daemon ... ok
+test real_home::tests::a_link_to_the_real_home_is_refused_by_identity_when_the_string_compare_misses_it ... ok
+test real_home::tests::a_home_that_does_not_exist_yet_under_a_linked_ancestor_is_still_the_real_home ... ok
+test real_home::tests::check_is_the_refusal_with_the_real_canonicaliser ... ok
+test real_home::tests::each_marker_alone_refuses_the_default_real_home ... ok
+test real_home::tests::a_lower_case_opt_in_name_does_not_opt_in_on_posix ... ok
+test real_home::tests::a_dotted_spelling_is_the_same_home ... ok
+test real_home::tests::a_different_directory_is_not_the_real_home ... ok
+test real_home::tests::a_real_home_that_does_not_exist_yet_is_refused_through_its_existing_ancestor ... ok
+test real_home::tests::a_link_to_the_real_home_is_the_real_home ... ok
+test real_home::tests::a_failed_account_lookup_keeps_protecting_the_env_derived_home ... ok
+test real_home::tests::an_empty_stamp_is_no_stamp ... ok
+test real_home::tests::opened_in_home_tests::a_database_whose_place_cannot_be_looked_up_is_refused ... ok
+test real_home::tests::opened_in_home_tests::a_database_that_has_moved_is_refused_even_when_its_directory_is_the_pinned_one ... ok
+test real_home::tests::opened_in_home_tests::the_opened_parent_is_compared_with_the_pin_not_with_the_home_as_it_is_now ... ok
+test real_home::tests::only_the_literal_one_opts_in ... ok
+test real_home::tests::a_trailing_separator_spelling_of_the_real_home_is_the_real_home ... ok
+test real_home::tests::no_marker_or_an_empty_marker_goes_on ... ok
+test real_home::tests::physical::posix::an_injected_canonicaliser_cannot_hide_a_mismatch ... ok
+test real_home::tests::physical::posix::a_symlink_then_dotdot_spelling_of_the_real_home_is_ambiguous_under_a_marker ... ok
+test real_home::tests::physical::posix::a_home_under_an_unreadable_directory_is_refused ... ok
+test real_home::tests::physical::posix::plain_spellings_keep_their_verdicts ... ok
+test real_home::tests::the_message_names_the_marker_the_home_and_the_opt_in ... ok
+test real_home::tests::physical::posix::the_check_reads_the_raw_default_home_and_a_relative_spelling ... ok
+test real_home::tests::physical::posix::a_dotdot_in_the_missing_tail_is_refused ... ok
+test real_home::tests::physical::posix::a_home_the_kernel_cannot_resolve_is_refused_not_compared_as_a_string ... ok
+test real_home::tests::the_env_derived_home_is_not_protected_when_the_account_home_is_known ... ok
+test real_home::tests::physical::posix::an_ambiguous_home_is_refused_though_it_names_no_protected_home ... ok
+test real_home::tests::the_account_home_is_protected_when_home_is_overridden_and_the_stamp_names_another_home ... ok
+test real_home::tests::physical::posix::the_walk_resolves_the_existing_prefix_and_folds_the_missing_tail ... ok
+test real_home::tests::the_whole_message_is_the_ts_template ... ok
+test real_home::tests::physical::posix::a_symlink_dotdot_spelling_contends_with_the_plain_home_it_names_lexically ... ok
+test real_home::tests::physical::posix::the_canonical_form_is_the_directory_the_daemon_locks_and_puts_its_database_in ... ok
+
+failures:
+
+---- real_home::tests::a_real_home_refusal_of_a_runtime_write_is_worded_for_the_running_daemon stdout ----
+
+thread 'real_home::tests::a_real_home_refusal_of_a_runtime_write_is_worded_for_the_running_daemon' (298270) panicked at crates/loom/src/real_home/tests.rs:313:5:
+assertion `left == right` failed
+  left: "[boot] REFUSING to start: this process runs inside a Loom agent session (LOOM_WORKTREE is set) and LOOM_HOME resolves to a real Loom home (X). Starting a daemon here would touch the live home's records. Set LOOM_HOME to a throwaway directory (and LOOM_PORT to a free port); to deliberately run on the real home set LOOM_ALLOW_REAL_HOME_IN_SESSION=1 (human-only). (before: a runtime write)"
+ right: "[run] REFUSING to write under LOOM_HOME (X) is a real Loom home and this process runs inside a Loom agent session (LOOM_WORKTREE is set). (before: a runtime write)"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    real_home::tests::a_real_home_refusal_of_a_runtime_write_is_worded_for_the_running_daemon
+
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 1291 filtered out; finished in 1.53s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text=101
+EXIT-leg-mutant-loomr-m8628-a-real-home-runtime-refusal-uses-the-boot-text=101
+EXIT=101

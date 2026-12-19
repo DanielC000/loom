@@ -1,0 +1,138 @@
+RAM-GATE FreePhysicalMemory=5381284KB min=524288KB waited=0s at 2026-12-16T18:13:27.461Z
+# MemAvailable=11282232kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): e76562a1a9430d2b82adb850ad731bc2cae84a2d
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): dd9e381bc2e9fca9622ecef54066aaa1aaf88f45
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 7e25eacaec3458e9170277bf5edbbb208b46e3273bb1bda0905a89b723c702fd
++ git apply --check <home>/loom-judge/r-43808cfa-r5/n2-reset-seconds-as-ms.patch
++ git apply <home>/loom-judge/r-43808cfa-r5/n2-reset-seconds-as-ms.patch
+ crates/loom-engine/src/claude_usage.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ nice -n 10 cargo test -j 4 --locked -p loom-engine --no-fail-fast -- --test-threads=4 claude_usage
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.04s
+     Running unittests src/lib.rs (target/debug/deps/loom_engine-24533fc4ecdb39b9)
+
+running 39 tests
+test claude_usage::tests::a_corrupt_or_non_object_record_is_not_limited_but_is_armed_so_it_can_be_cleared ... ok
+test claude_usage::tests::a_held_record_is_limited_armed_and_has_no_retry_after ... ok
+test claude_usage::tests::a_directory_at_the_path_is_held ... ok
+test claude_usage::tests::a_held_record_is_named_once_and_again_after_it_clears_or_changes_kind ... ok
+test claude_usage::tests::a_fractional_reset_is_cut_to_whole_milliseconds_like_a_date ... FAILED
+test claude_usage::tests::a_limited_record_is_armed ... ok
+test claude_usage::tests::a_missing_record_is_not_limited_armed_or_retrying ... ok
+test claude_usage::tests::a_missing_record_reads_as_missing ... ok
+test claude_usage::tests::a_passed_reset_has_no_retry_after_and_is_clear_even_for_a_fresh_hit ... ok
+test claude_usage::tests::a_fifo_at_the_path_is_held_and_the_read_returns ... ok
+test claude_usage::tests::a_path_that_cannot_be_inspected_is_held_not_missing ... ok
+test claude_usage::tests::a_hit_with_a_reset_replaces_the_reset ... FAILED
+test claude_usage::tests::a_hit_with_no_reset_keeps_the_reset_the_record_already_had ... FAILED
+test claude_usage::tests::a_record_one_byte_over_the_cap_is_held_and_one_at_the_cap_is_read ... ok
+test claude_usage::tests::a_record_keeps_the_other_members_of_an_existing_record_in_their_order ... ok
+test claude_usage::tests::a_record_creates_the_missing_tmp_directory_and_leaves_no_temp_file_behind ... ok
+test claude_usage::tests::a_record_over_a_directory_fails_and_leaves_the_directory_and_no_temp_file ... ok
+test claude_usage::tests::a_record_replaces_a_fifo_in_the_way ... ok
+test claude_usage::tests::a_record_over_a_file_that_cannot_be_read_is_refused_and_the_known_reset_survives ... ok
+test claude_usage::tests::a_record_with_no_hit_or_an_unusable_hit_has_no_retry_after ... ok
+test claude_usage::tests::a_record_replaces_an_oversize_file_in_the_way ... ok
+test claude_usage::tests::a_record_with_no_reset_writes_only_the_hit ... ok
+test claude_usage::tests::a_record_writes_the_exact_text_node_writes ... FAILED
+test claude_usage::tests::a_symlink_to_a_record_is_followed_like_node_does ... ok
+test claude_usage::tests::an_oversize_record_is_limited_and_armed_never_read_as_empty ... ok
+test claude_usage::tests::an_unusable_reset_falls_to_the_recency_window_for_the_retry_after_too ... ok
+test claude_usage::tests::clear_of_nothing_is_fine ... ok
+test claude_usage::tests::clear_refuses_a_directory_and_leaves_it_and_its_contents ... ok
+test claude_usage::tests::clear_removes_the_record_and_a_legacy_temp_and_nothing_else ... ok
+test claude_usage::tests::clear_reports_the_record_removed_when_only_the_legacy_temp_cannot_be_removed ... ok
+test claude_usage::tests::clear_still_removes_the_legacy_temp_when_the_record_is_a_directory ... ok
+test claude_usage::tests::clear_unlinks_a_fifo ... ok
+test claude_usage::tests::a_reset_beyond_the_time_range_is_refused_and_the_record_is_left_as_it_was ... FAILED
+test claude_usage::tests::opening_a_fifo_returns_without_a_writer ... ok
+test claude_usage::tests::the_retry_after_exists_exactly_when_a_record_with_a_hit_is_limited ... ok
+test claude_usage::tests::the_retry_after_is_the_known_future_reset_else_the_end_of_the_recency_window ... ok
+test claude_usage::tests::a_reset_that_is_not_a_finite_number_keeps_the_known_one_and_still_records_the_hit ... FAILED
+test claude_usage::tests::a_record_over_a_corrupt_or_non_object_file_starts_fresh ... ok
+test claude_usage::tests::concurrent_records_never_lose_a_reset ... FAILED
+
+failures:
+
+---- claude_usage::tests::a_fractional_reset_is_cut_to_whole_milliseconds_like_a_date stdout ----
+
+thread 'claude_usage::tests::a_fractional_reset_is_cut_to_whole_milliseconds_like_a_date' (2480386) panicked at crates/loom-engine/src/claude_usage/tests.rs:390:5:
+assertion `left == right` failed
+  left: String("1970-01-21T19:15:36.000Z")
+ right: "2026-12-15T12:00:00.123Z"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- claude_usage::tests::a_hit_with_a_reset_replaces_the_reset stdout ----
+
+thread 'claude_usage::tests::a_hit_with_a_reset_replaces_the_reset' (2480390) panicked at crates/loom-engine/src/claude_usage/tests.rs:72:5:
+assertion `left == right` failed
+  left: (Some("2026-12-15T09:30:00.000Z"), Some("1970-01-21T19:15:43.200Z"))
+ right: (Some("2026-12-15T09:30:00.000Z"), Some("2026-12-15T14:00:00.000Z"))
+
+---- claude_usage::tests::a_hit_with_no_reset_keeps_the_reset_the_record_already_had stdout ----
+
+thread 'claude_usage::tests::a_hit_with_no_reset_keeps_the_reset_the_record_already_had' (2480391) panicked at crates/loom-engine/src/claude_usage/tests.rs:62:5:
+assertion `left == right` failed: a hit that knows no reset leaves the known one
+  left: String("1970-01-21T19:15:36.000Z")
+ right: "2026-12-15T12:00:00.000Z"
+
+---- claude_usage::tests::a_record_writes_the_exact_text_node_writes stdout ----
+
+thread 'claude_usage::tests::a_record_writes_the_exact_text_node_writes' (2480417) panicked at crates/loom-engine/src/claude_usage/tests.rs:39:5:
+assertion `left == right` failed: two-space indent, no trailing newline
+  left: "{\n  \"lastRateLimitAt\": \"2026-12-15T09:00:00.000Z\",\n  \"lastResetsAt\": \"1970-01-21T19:15:36.000Z\"\n}"
+ right: "{\n  \"lastRateLimitAt\": \"2026-12-15T09:00:00.000Z\",\n  \"lastResetsAt\": \"2026-12-15T12:00:00.000Z\"\n}"
+
+---- claude_usage::tests::a_reset_beyond_the_time_range_is_refused_and_the_record_is_left_as_it_was stdout ----
+
+thread 'claude_usage::tests::a_reset_beyond_the_time_range_is_refused_and_the_record_is_left_as_it_was' (2480418) panicked at crates/loom-engine/src/claude_usage/tests.rs:378:5:
+assertion `left == right` failed: the last representable instant is written, in the form the reader parses
+  left: String("2243-10-17T00:00:00.000Z")
+ right: "+275760-09-13T00:00:00.000Z"
+
+---- claude_usage::tests::a_reset_that_is_not_a_finite_number_keeps_the_known_one_and_still_records_the_hit stdout ----
+
+thread 'claude_usage::tests::a_reset_that_is_not_a_finite_number_keeps_the_known_one_and_still_records_the_hit' (2480419) panicked at crates/loom-engine/src/claude_usage/tests.rs:364:9:
+assertion `left == right` failed: NaN
+  left: (Some("2026-12-15T09:30:00.000Z"), Some("1970-01-21T19:15:36.000Z"))
+ right: (Some("2026-12-15T09:30:00.000Z"), Some("2026-12-15T12:00:00.000Z"))
+
+---- claude_usage::tests::concurrent_records_never_lose_a_reset stdout ----
+
+thread 'claude_usage::tests::concurrent_records_never_lose_a_reset' (2480430) panicked at crates/loom-engine/src/claude_usage/tests.rs:138:9:
+assertion `left == right` failed: round 0: a record that knew the reset was overwritten by one that did not
+  left: String("1970-01-21T19:15:36.000Z")
+ right: "2026-12-15T12:00:00.000Z"
+
+
+failures:
+    claude_usage::tests::a_fractional_reset_is_cut_to_whole_milliseconds_like_a_date
+    claude_usage::tests::a_hit_with_a_reset_replaces_the_reset
+    claude_usage::tests::a_hit_with_no_reset_keeps_the_reset_the_record_already_had
+    claude_usage::tests::a_record_writes_the_exact_text_node_writes
+    claude_usage::tests::a_reset_beyond_the_time_range_is_refused_and_the_record_is_left_as_it_was
+    claude_usage::tests::a_reset_that_is_not_a_finite_number_keeps_the_known_one_and_still_records_the_hit
+    claude_usage::tests::concurrent_records_never_lose_a_reset
+
+test result: FAILED. 32 passed; 7 failed; 0 ignored; 0 measured; 465 filtered out; finished in 6.80s
+
+error: test failed, to rerun pass `-p loom-engine --lib`
+   Doc-tests loom_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-engine --lib`
+EXIT=101
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): dd9e381bc2e9fca9622ecef54066aaa1aaf88f45
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 7e25eacaec3458e9170277bf5edbbb208b46e3273bb1bda0905a89b723c702fd
+GIT-DIFF-LINES=0
+EXIT=0

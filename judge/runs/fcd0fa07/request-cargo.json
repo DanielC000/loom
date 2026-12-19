@@ -1,0 +1,28 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-session"],
+  "testFilter": [
+    "tests::"
+  ],
+  "expectTests": [
+    "tests::a_hook_is_applied_in_arrival_order_with_the_commands_around_it",
+    "tests::the_barrier_answers_applied_once_the_hook_is_applied_and_timed_out_while_it_is_not",
+    "tests::the_barrier_answers_gone_for_a_hook_a_session_ended_without_applying",
+    "tests::a_watched_tool_hook_is_never_refused_by_a_full_command_queue",
+    "tests::an_exit_is_dead_at_once_and_settles_only_after_its_row_commits",
+    "tests::an_exit_whose_row_fails_still_settles_as_failed",
+    "tests::an_exit_whose_row_never_commits_settles_as_failed_after_the_bound",
+    "tests::a_panicked_session_settles_its_exit_after_its_row_in_both_outcomes",
+    "tests::a_tree_is_killed_without_the_actor_and_only_the_captured_one",
+    "tests::every_handle_call_answers_a_gone_session_as_an_exited_actor_does",
+    "tests::the_drain_block_and_its_deadline_are_published_in_the_snapshot",
+    "tests::the_command_channel_holds_exactly_its_bound_and_a_caller_waits_for_room",
+    "tests::a_panicked_session_is_dead_and_gone_before_its_tree_kill_finishes",
+    "tests::a_ticket_of_an_earlier_session_of_the_id_is_never_applied_by_the_next_one",
+    "tests::an_id_whose_exit_row_is_pending_refuses_a_restart_as_exit_pending_on_both_paths",
+    "tests::a_recorder_that_panics_settles_the_row_as_failed_and_keeps_the_exit"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

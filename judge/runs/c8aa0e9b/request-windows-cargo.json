@@ -1,0 +1,15 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "spawn::claude_version::tests::"
+  ],
+  "expectTests": [
+    "spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child",
+    "spawn::claude_version::tests::a_cancelled_cmd_probe_takes_down_the_process_it_started"
+  ],
+  "expectOses": ["windows"],
+  "tag": "c8aa0e9b-windows",
+  "retention_days": 7
+}

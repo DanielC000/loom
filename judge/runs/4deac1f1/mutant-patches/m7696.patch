@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/rate_limit/cap.rs b/crates/loom/src/rate_limit/cap.rs
+index 4beb69843..cf41e51a6 100644
+--- a/crates/loom/src/rate_limit/cap.rs
++++ b/crates/loom/src/rate_limit/cap.rs
+@@ -98,6 +98,9 @@ impl<H: RateLimitHost> CapHandler<H> {
+             tracing::error!(session = session_id, class = error.label(), kind = ?error.kind(), %error, "[rate-limit] the usage record could not be armed; the session is parked all the same");
+         }
+         self.store.event_append(event(session_id, "usage_latch_armed", armed_detail(decision.global_resets_at_seconds, &armed))).await?;
++        if armed.is_err() {
++            return Ok(());
++        }
+ 
+         let resets = decision.resolved_resets_at_seconds.map_or_else(|| "none".to_owned(), |seconds| seconds.to_string());
+         let (source, type_label) = (decision.source.as_str(), &decision.type_label);

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7108-alert-claimed-with-no-manager-r35",
+  "firstPass": "killed",
+  "scenario": "boot-filed-first-sight-defer-notice-is-delivered-to-a-manager-on-its-first-mcp-call-and-only-once",
+  "check": "the third deferred boot files one marker for this notice, boot-sourced and undelivered -- expected [\"3\",[\"first-sight-resolve-deferred\"],\"boot\",null] got [\"3\",[\"first-sight-resolve-deferred\"],\"boot\",\"2026-12-12T15:23:36.092Z\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the third deferred boot files one marker for this notice, boot-sourced and undelivered -- expected [\"3\",[\"first-sight-resolve-deferred\"],\"boot\",null] got [\"3\",[\"first-sight-resolve-deferred\"],\"boot\",\"2026-12-12T15:24:57.968Z\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the third deferred boot files one marker for this notice, boot-sourced and undelivered -- expected [\"3\",[\"first-sight-resolve-deferred\"],\"boot\",null] got [\"3\",[\"first-sight-resolve-deferred\"],\"boot\",\"2026-12-12T15:26:19.306Z\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dd57139e2ca84e763b17aca3ed1edf198b53f25b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T15:23:02.444Z"
+ }
+]

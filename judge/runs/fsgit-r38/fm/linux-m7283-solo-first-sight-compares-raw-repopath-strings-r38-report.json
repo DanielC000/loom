@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7283-solo-first-sight-compares-raw-repopath-strings-r38",
+  "firstPass": "killed",
+  "scenario": "landing-advances-the-watermark-when-the-callers-repopath-has-a-trailing-separator-and-the-project-stores-the-plain-repo",
+  "check": "the watermark advanced from the seed tip to the landed tip -- expected [true,true,{\"branch\":\"master\",\"sha\":\"01324cfb5ce9fe75657f5f6dbca7b1740c377b72\"}] got [true,false,{\"branch\":\"master\",\"sha\":\"5c02aa6e2c7ef52a266c6b58499c46fe4ac8ed7e\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the watermark advanced from the seed tip to the landed tip -- expected [true,true,{\"branch\":\"master\",\"sha\":\"a9c9c97554d9a718fa971e6ea1a698ff425adc22\"}] got [true,false,{\"branch\":\"master\",\"sha\":\"0a6610c8c0d13c0b05438b8dbfbbfbd7d52094f7\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the watermark advanced from the seed tip to the landed tip -- expected [true,true,{\"branch\":\"master\",\"sha\":\"c32e729d6bf6cb8db7ee206dd44bc0fa801bf0d0\"}] got [true,false,{\"branch\":\"master\",\"sha\":\"11bbb3766634cb2c080dc9fceae345f268bc85cf\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "724aefe7db8166778693ea15759db8049466487f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T07:26:13.427Z"
+ }
+]

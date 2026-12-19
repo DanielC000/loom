@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=3005288KB min=524288KB waited=0s at 2026-12-16T14:24:18.612Z
+# MemAvailable=11045516kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 10ae6e89b0bff8fd45d2f480def8118a47e4b561
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 28453f361e9c117523859f4668897a081dc01be1
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): b4797078b362099afad6c4d22da52943d04f0e650aa2698ff4b60bf3f2370bd1
++ git apply --check <home>/loom-judge/r-2f667dc3-r7/m14-a-halted-plain-wake-is-dropped.patch
+error: patch failed: crates/loom/src/wake/park.rs:163
+error: crates/loom/src/wake/park.rs: patch does not apply
+PATCH-FAILED
+EXIT=6

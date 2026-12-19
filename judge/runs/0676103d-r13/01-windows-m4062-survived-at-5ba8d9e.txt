@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=5100648KB min=2621440KB waited=0s at 2026-12-06T18:15:30.291Z
+BAD  m4062-the-graceful-stop-snapshots-a-session-that-has-already-exited  exit=0  SURVIVED  13s
+OK   m4065-the-boot-snapshot-stops-at-the-first-doc-it-cannot-copy  exit=1  killed (rule-3 confirmed) by boot-resume-doc-snapshot-goes-on-past-a-doc-it-cannot-copy-and-copies-the-docs-after-it: x (boot) the Lead doc of the failing project was copied into its own archive, byte for byte -- expected [1,"the Lead doc beside it\n"] got [0,null]  23s
+OK   m4066-a-doc-that-cannot-be-copied-hides-the-lead-docs-after-it  exit=1  killed (rule-3 confirmed) by boot-resume-doc-snapshot-goes-on-past-a-doc-it-cannot-copy-and-copies-the-docs-after-it: x (boot) the Lead doc of the failing project was copied into its own archive, byte for byte -- expected [1,"the Lead doc beside it\n"] got [0,null]  14s
+OK   m4068-control-identity-fsgit-r18-scenarios  exit=0  (control: must be green)  17s
+
+2/3 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

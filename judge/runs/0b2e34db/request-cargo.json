@@ -1,0 +1,13 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-store"],
+  "expectTests": [
+    "the_lock_is_released_when_its_holder_drops",
+    "the_lock_is_free_the_moment_close_returns",
+    "a_store_booted_under_a_held_lock_keeps_that_lock_until_close",
+    "a_failed_boot_under_a_held_lock_releases_it"
+  ],
+  "tag": "0b2e34db-cargo",
+  "retention_days": 7
+}

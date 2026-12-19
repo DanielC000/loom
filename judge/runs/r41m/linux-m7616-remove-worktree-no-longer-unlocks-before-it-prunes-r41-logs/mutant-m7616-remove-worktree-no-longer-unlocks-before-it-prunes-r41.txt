@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-e4e2cec4ca8dea7941543fd0213ab29043146eb0-87f04594-lane1/packages/daemon/.judge-mutant-m7616-remove-worktree-no-longer-unlocks-before-it-prunes-r41/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-fsgit-r41-locked-residue.mjs:13<-b1-fsgit-r41-locked-residue.mjs:36 worker_merge_confirm: answered 1118ms
+        > callSettled b1-fsgit-r41-locked-residue.mjs:13<-b1-fsgit-r41-locked-residue.mjs:44 worker_merge_confirm: answered 1208ms
+        > callSettled b1-fsgit-r41-locked-residue.mjs:13<-b1-fsgit-r41-locked-residue.mjs:53 worker_merge_confirm: answered 1186ms
+FAIL  forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory  worker_merge_confirm with forceRemoveWorktree removes a locked dirty worktree with its admin record so the path can be added again, removes a plain dirty one, and removes a directory git does not know  (15 checks, 62332ms)
+        x (locked) the admin record is gone, no ghost residue -- expected false got true
+        x (locked) git worktree list no longer names the worktree and lists no locked one -- expected [false,false] got [true,true]
+        x (locked) a fresh worktree add at the same path succeeds (a probe by git, not a product route) -- expected true got false
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3105562) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory: kept <home>/loom-judge/r-e4e2cec4ca8dea7941543fd0213ab29043146eb0-87f04594/out-kept-failures-linux-m7616-remove-worktree-no-longer-unlocks-before-it-prunes-r41/forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-di-1797455737772.log
+
+EXIT=1

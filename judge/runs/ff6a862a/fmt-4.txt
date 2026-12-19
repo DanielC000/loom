@@ -1,0 +1,49 @@
+RAM-GATE FreePhysicalMemory=3781960KB min=524288KB waited=0s at 2026-12-06T05:12:28.593Z
+judgebox run, commit 1bfb771660cb3558e01319942d20e79438918322 tree a38919273ee4636d526c00630c490e84bba165b5 (card ff6a862a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10864180 kB
+Diff in <home>/loom-judge/ff6a862a-fmt-2066/crates/loom-contract/src/connection/edit/tests.rs:229:
+         }
+         other => panic!("{other:?}"),
+     }
+-    assert!(plan_with_users(json!({ "host": "api.github.com" }), users.clone()).unwrap().patch.is_none(), "the stored host keeps every binding");
++    assert!(
++        plan_with_users(json!({ "host": "api.github.com" }), users.clone()).unwrap().patch.is_none(),
++        "the stored host keeps every binding"
++    );
+     assert!(plan_with_users(json!({ "name": "other" }), users).is_ok(), "only a host change is judged");
+     let only_sessions = CodexUsers { profiles: vec![], sessions: vec![("abcdefghij".into(), bound("https://api.github.com"))] };
+     match plan_with_users(json!({ "host": "new.example.com" }), only_sessions) {
+Diff in <home>/loom-judge/ff6a862a-fmt-2066/crates/loom-contract/src/connection/edit/tests.rs:236:
+-        Err(EditError::Input(e)) => assert!(e.message.starts_with("host change refused: resumable session(s) abcdefgh use"), "{}", e.message),
++        Err(EditError::Input(e)) => {
++            assert!(e.message.starts_with("host change refused: resumable session(s) abcdefgh use"), "{}", e.message)
++        }
+         other => panic!("{other:?}"),
+     }
+ }
+Diff in <home>/loom-judge/ff6a862a-fmt-2066/crates/loom-contract/src/connection/edit.rs:117:
+ }
+ 
+ /// A host change must keep every codex binding true: the same rule the profile routes and the codex spawn apply, run against the new host.
+-fn assert_host_keeps_codex_bindings(row: &ConnectionRow, host: &str, scheme: &ConnectionAuthScheme, env: &EditEnv<'_>) -> Result<(), EditError> {
++fn assert_host_keeps_codex_bindings(
++    row: &ConnectionRow,
++    host: &str,
++    scheme: &ConnectionAuthScheme,
++    env: &EditEnv<'_>,
++) -> Result<(), EditError> {
+     let users = (env.codex_users)(&row.id)?;
+     let facts = ConnectionFacts { host: host.to_owned(), auth_scheme: scheme.as_str().to_owned() };
+     let broken = |users: &[(String, CodexProvider)], label: &dyn Fn(&str) -> String| -> Vec<String> {
+Diff in <home>/loom-judge/ff6a862a-fmt-2066/crates/loom-store/src/connections.rs:6:
+ //! can both create a row; the TS handlers are serialized by the event loop only between awaits, and the answer path
+ //! awaits, so the window exists there too (see `docs/cutover-notes.md`).
+ 
+-pub use loom_contract::connection::ConnectionPatch;
+ use loom_contract::connection::edit::CodexUsers;
++pub use loom_contract::connection::ConnectionPatch;
+ use loom_contract::connection::ConnectionRow;
+ use loom_contract::enums::ConnectionAuthScheme;
+ use loom_contract::secret::Secret;
+EXIT-fmt=1
+EXIT=1

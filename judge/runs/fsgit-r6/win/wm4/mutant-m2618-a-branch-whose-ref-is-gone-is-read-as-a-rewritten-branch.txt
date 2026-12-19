@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-batch-retained-branch-without-its-branch-ref-or-the-project-gate-is-refused-naming-what-is-missing  a retained branch whose branch ref is gone, or whose project has no gate command any more, is refused as held, naming the cause and leaving main alone  (14 checks, 107227ms)
+        x (no-live-tip) the confirm is refused as HELD naming that the branch's current tip could not be read, with main untouched -- expected [false,true,true,"1ecc0786ec559473238f64e418040fdc8c2d9da4"] got [false,true,false,"1ecc0786ec559473238f64e418040fdc8c2d9da4"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:11792) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

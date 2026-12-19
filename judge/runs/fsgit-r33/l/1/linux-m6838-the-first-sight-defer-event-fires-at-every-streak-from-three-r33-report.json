@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m6838-the-first-sight-defer-event-fires-at-every-streak-from-three-r33",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "de180711753384b0cd59f0370213f83be8d6a001",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T12:43:31.215Z"
+ }
+]

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  graceful-stop-snapshots-every-live-session-with-a-transcript-and-skips-one-whose-transcript-is-gone  a graceful stop of the daemon archives the transcripts of two live sessions byte for byte, and a third live session whose transcript the judge deleted gets no archive and does not stop the other two  (3 checks, 17291ms)
+        x (stop) the session whose transcript was gone has no archive -- expected false got true
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:11704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] graceful-stop-snapshots-every-live-session-with-a-transcript-and-skips-one-whose-transcript-is-gone: kept <home>\AppData\Local\Temp\judge-failures\graceful-stop-snapshots-every-live-session-with-a-transcript-and-skips-one-whose-1796203181944.log
+
+EXIT=1

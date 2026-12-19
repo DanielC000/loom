@@ -1,0 +1,350 @@
+RAM-GATE FreePhysicalMemory=2244336KB min=524288KB waited=0s at 2026-12-07T06:32:25.609Z
+judgebox run, commit f430d60c3cba0234291da070ac3ec688f7d88097 tree 63732e04d33bedd93f310c786f3c6802953aa191 (card b43be087, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b43be087/mutants.json 
+MEM MemAvailable: 10266796 kB
+== control (unmutated): loom-contract lib atomic_write::tests  ran=13 failed=0
+== m6001 retry-backoff-has-no-ceiling  file=crates/loom-contract/src/atomic_write.rs  filter=atomic_write::tests
+-  (1u64 << attempt.min(6)).min(BACKOFF_CEILING_MS)
++  1u64 << attempt.min(6)
+m6001 KILLED ran=13 failed=2
+test atomic_write::tests::a_rename_that_fails_twelve_times_lands_on_the_thirteenth_try_after_exactly_the_documented_sleeps ... FAILED
+test atomic_write::tests::the_backoff_is_one_two_four_eight_sixteen_thirty_two_then_fifty ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 306 filtered out; finished in 0.00s
+thread 'atomic_write::tests::a_rename_that_fails_twelve_times_lands_on_the_thirteenth_try_after_exactly_the_documented_sleeps' (573781) panicked at crates/loom-contract/src/atomic_write.rs:168:9:
+  left: [1, 2, 4, 8, 16, 32, 64, 64, 64, 64, 64, 64]
+ right: [1, 2, 4, 8, 16, 32, 50, 50, 50, 50, 50, 50]
+thread 'atomic_write::tests::the_backoff_is_one_two_four_eight_sixteen_thirty_two_then_fifty' (573785) panicked at crates/loom-contract/src/atomic_write.rs:159:9:
+== m6002 one-retry-too-many  file=crates/loom-contract/src/atomic_write.rs  filter=atomic_write::tests
+-  attempt < retry_limit && is_transient_fs_error(&e)
++  attempt <= retry_limit && is_transient_fs_error(&e)
+m6002 KILLED ran=13 failed=2
+test atomic_write::tests::a_rename_that_fails_thirteen_times_is_an_error_leaves_the_target_alone_and_removes_the_temp ... FAILED
+test atomic_write::tests::the_retry_limit_decides_how_many_retries_there_are ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 306 filtered out; finished in 0.00s
+thread 'atomic_write::tests::a_rename_that_fails_thirteen_times_is_an_error_leaves_the_target_alone_and_removes_the_temp' (574255) panicked at crates/loom-contract/src/atomic_write.rs:176:9:
+thread 'atomic_write::tests::the_retry_limit_decides_how_many_retries_there_are' (574261) panicked at crates/loom-contract/src/atomic_write.rs:188:13:
+  left: (2, 1)
+ right: (1, 0)
+== m6003 windows-lock-violation-not-transient  file=crates/loom-contract/src/atomic_write.rs  filter=atomic_write::tests
+-  const WINDOWS_TRANSIENT_CODES: [i32; 3] = [5, 32, 33];
++  const WINDOWS_TRANSIENT_CODES: [i32; 2] = [5, 32];
+m6003 KILLED ran=13 failed=1
+test atomic_write::tests::busy_and_permission_denied_are_transient_everywhere_and_the_windows_codes_only_on_windows ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 306 filtered out; finished in 0.00s
+thread 'atomic_write::tests::busy_and_permission_denied_are_transient_everywhere_and_the_windows_codes_only_on_windows' (574809) panicked at crates/loom-contract/src/atomic_write.rs:207:13:
+== m6004 terminal-rename-failure-keeps-the-temp-file  file=crates/loom-contract/src/atomic_write.rs  filter=atomic_write::tests
+-  Err(e) => {
++  Err(e) => { return Err(e);
+m6004 KILLED ran=13 failed=3
+test atomic_write::tests::a_failure_that_is_not_transient_is_never_retried_and_removes_the_temp ... FAILED
+test atomic_write::tests::a_rename_that_fails_thirteen_times_is_an_error_leaves_the_target_alone_and_removes_the_temp ... FAILED
+test atomic_write::tests::the_temp_exists_with_the_content_when_the_rename_starts_and_is_gone_after_a_terminal_failure ... FAILED
+thread 'atomic_write::tests::a_failure_that_is_not_transient_is_never_retried_and_removes_the_temp' (575327) panicked at crates/loom-contract/src/atomic_write.rs:197:9:
+thread 'atomic_write::tests::a_rename_that_fails_thirteen_times_is_an_error_leaves_the_target_alone_and_removes_the_temp' (575331) panicked at crates/loom-contract/src/atomic_write.rs:180:9:
+thread 'atomic_write::tests::the_temp_exists_with_the_content_when_the_rename_starts_and_is_gone_after_a_terminal_failure' (575338) panicked at crates/loom-contract/src/atomic_write.rs:235:9:
+== m6005 every-rename-error-is-retried  file=crates/loom-contract/src/atomic_write.rs  filter=atomic_write::tests
+-  attempt < retry_limit && is_transient_fs_error(&e)
++  attempt < retry_limit
+m6005 KILLED ran=13 failed=1
+test atomic_write::tests::a_failure_that_is_not_transient_is_never_retried_and_removes_the_temp ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 306 filtered out; finished in 0.00s
+thread 'atomic_write::tests::a_failure_that_is_not_transient_is_never_retried_and_removes_the_temp' (575875) panicked at crates/loom-contract/src/atomic_write.rs:195:27:
+== m6006 temp-file-mode-ignored  file=crates/loom-contract/src/atomic_write.rs  filter=atomic_write::tests
+-  std::os::unix::fs::OpenOptionsExt::mode(options, mode);
++  let _ = (options, mode);
+m6006 KILLED ran=13 failed=1
+test atomic_write::tests::a_file_is_created_with_the_requested_mode ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 306 filtered out; finished in 0.00s
+thread 'atomic_write::tests::a_file_is_created_with_the_requested_mode' (576352) panicked at crates/loom-contract/src/atomic_write.rs:311:9:
+  left: 436
+ right: 384
+== control (unmutated): loom-engine lib settings::tests  ran=24 failed=0
+== m6007 hooks-matcher-check-inverted  file=crates/loom-engine/src/settings.rs  filter=settings::tests
+-  group.get("matcher").is_some_and(|m| !m.is_string())
++  group.get("matcher").is_some_and(|m| m.is_string())
+m6007 KILLED ran=24 failed=4
+test settings::tests::the_shape_check_names_every_way_the_nesting_can_be_wrong ... FAILED
+test settings::tests::the_settings_and_mcp_config_files_are_created_owner_only ... FAILED
+test settings::tests::unlinking_removes_the_files_and_never_fails_for_a_missing_file_or_a_bad_id ... FAILED
+thread 'settings::tests::the_shape_check_names_every_way_the_nesting_can_be_wrong' (582099) panicked at crates/loom-engine/src/settings/tests.rs:318:9:
+  left: []
+ right: ["Stop[0]: matcher present but not a string"]
+thread 'settings::tests::the_settings_and_mcp_config_files_are_created_owner_only' (582098) panicked at crates/loom-engine/src/settings/tests.rs:259:87:
+== m6008 relay-command-drops-the-hook-token  file=crates/loom-engine/src/settings.rs  filter=settings::tests
+-  req.port, bare_arg("the hook token", req.hook_token)?);
++  req.port, String::new());
+m6008 KILLED ran=24 failed=3
+test settings::tests::a_value_that_would_break_a_command_line_fails_the_build_and_nothing_is_written ... FAILED
+test settings::tests::a_refused_value_drops_each_advisory_hook_and_fails_the_relay_and_the_bash_guard_at_every_call_site ... FAILED
+test settings::tests::the_relay_command_names_the_shipped_script_the_session_the_port_and_the_token_exactly_as_ts_writes_it ... FAILED
+thread 'settings::tests::a_value_that_would_break_a_command_line_fails_the_build_and_nothing_is_written' (582397) panicked at crates/loom-engine/src/settings/tests.rs:224:9:
+thread 'settings::tests::a_refused_value_drops_each_advisory_hook_and_fails_the_relay_and_the_bash_guard_at_every_call_site' (582395) panicked at crates/loom-engine/src/settings/tests.rs:385:5:
+thread 'settings::tests::the_relay_command_names_the_shipped_script_the_session_the_port_and_the_token_exactly_as_ts_writes_it' (582409) panicked at crates/loom-engine/src/settings/tests.rs:92:9:
+  left: Array [Object {"hooks": Array [Object {"type": String("command"), "command": String("node \"/a/hook-relay.mjs\" s-1 4317 ")}]}]
+== m6009 mcp-config-world-readable  file=crates/loom-engine/src/settings.rs  filter=settings::tests
+-  serde_json::to_string(&config)?.as_bytes(), Some(0o600), retry_limit)?;
++  serde_json::to_string(&config)?.as_bytes(), Some(0o644), retry_limit)?;
+m6009 KILLED ran=24 failed=1
+test settings::tests::the_settings_and_mcp_config_files_are_created_owner_only ... FAILED
+test result: FAILED. 23 passed; 1 failed; 0 ignored; 0 measured; 200 filtered out; finished in 0.00s
+thread 'settings::tests::the_settings_and_mcp_config_files_are_created_owner_only' (582733) panicked at crates/loom-engine/src/settings/tests.rs:262:9:
+  left: 420
+ right: 384
+== m6010 decision-records-hook-wired-without-a-store  file=crates/loom-engine/src/settings.rs  filter=settings::tests
+-  req.repo_path.is_none_or(any_decision_record_store_exists)
++  true
+m6010 KILLED ran=24 failed=1
+test settings::tests::post_tool_use_is_always_present_and_an_empty_one_is_an_empty_array ... FAILED
+test result: FAILED. 23 passed; 1 failed; 0 ignored; 0 measured; 200 filtered out; finished in 0.00s
+thread 'settings::tests::post_tool_use_is_always_present_and_an_empty_one_is_an_empty_array' (583290) panicked at crates/loom-engine/src/settings/tests.rs:142:5:
+  left: Array [Object {"matcher": String("Read"), "hooks": Array [Object {"type": String("command"), "command": String("node \"/a/decision-records.mjs\" \"/a/dedupe\"")}]}]
+ right: Array []
+== control (unmutated): loom-engine lib quote::tests  ran=6 failed=0
+== m6011 quote-allows-a-dollar-sign  file=crates/loom-engine/src/quote.rs  filter=quote::tests
+-  matches!(c, '"' | '$' | '`' | '%' | '!')
++  matches!(c, '"' | '`' | '%' | '!')
+m6011 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-engine lib transcript::tests  ran=21 failed=0
+== m6012 result-body-truncated-at-exactly-the-cap  file=crates/loom-engine/src/transcript.rs  filter=transcript::tests
+-  length > TOOL_RESULT_BODY_CAP
++  length >= TOOL_RESULT_BODY_CAP
+m6012 KILLED ran=21 failed=1
+test transcript::tests::a_long_result_body_is_cut_at_2048_utf16_units_and_says_how_many_were_dropped ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 203 filtered out; finished in 0.04s
+thread 'transcript::tests::a_long_result_body_is_cut_at_2048_utf16_units_and_says_how_many_were_dropped' (584516) panicked at crates/loom-engine/src/transcript/tests.rs:271:5:
+  left: "-> tool result {89abcdef}: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+ right: "-> tool result {89abcdef}: yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+== control (unmutated): loom-engine lib trust_lock::tests  ran=20 failed=0
+== m6013 dead-holder-verdict-skips-the-incarnation-check  file=crates/loom-engine/src/trust_lock.rs  filter=trust_lock::tests
+-  again.identity == stat.identity && self.read_holder(lock) == Some(holder)
++  self.read_holder(lock) == Some(holder)
+m6013 KILLED ran=20 failed=1
+test trust_lock::tests::a_dead_pid_verdict_is_not_trusted_when_the_lock_file_is_not_the_same_incarnation_on_the_second_look ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 204 filtered out; finished in 0.00s
+thread 'trust_lock::tests::a_dead_pid_verdict_is_not_trusted_when_the_lock_file_is_not_the_same_incarnation_on_the_second_look' (585401) panicked at crates/loom-engine/src/trust_lock/tests.rs:214:5:
+== m6014 lock-ceiling-ignores-the-acquire-deadline  file=crates/loom-engine/src/trust_lock.rs  filter=trust_lock::tests
+-  self.acquire_ms.saturating_mul(10).max(60_000)
++  60_000
+m6014 KILLED ran=20 failed=1
+test trust_lock::tests::the_ceiling_is_ten_times_the_acquire_deadline_once_that_is_above_a_minute ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 204 filtered out; finished in 0.00s
+thread 'trust_lock::tests::the_ceiling_is_ten_times_the_acquire_deadline_once_that_is_above_a_minute' (585746) panicked at crates/loom-engine/src/trust_lock/tests.rs:243:5:
+== m6015 stuck-lock-memo-never-consulted  file=crates/loom-engine/src/trust_lock.rs  filter=trust_lock::tests
+-  if stuck.contains(&key) {
++  if false && stuck.contains(&key) {
+m6015 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-engine lib claude_config::tests  ran=28 failed=0
+== m6016 lock-create-is-not-exclusive  file=crates/loom-engine/src/trust_lock.rs  filter=claude_config::tests
+-  fs::OpenOptions::new().write(true).create_new(true).open(lock)?
++  fs::OpenOptions::new().write(true).create(true).open(lock)?
+m6016 KILLED ran=28 failed=2
+test claude_config::tests::a_lock_that_cannot_be_had_degrades_to_an_unlocked_write_that_still_lands_and_says_why ... FAILED
+test claude_config::tests::concurrent_writers_never_lose_each_others_entries ... FAILED
+test result: FAILED. 26 passed; 2 failed; 0 ignored; 0 measured; 196 filtered out; finished in 0.02s
+thread 'claude_config::tests::a_lock_that_cannot_be_had_degrades_to_an_unlocked_write_that_still_lands_and_says_why' (587148) panicked at crates/loom-engine/src/claude_config/tests.rs:347:5:
+thread 'claude_config::tests::concurrent_writers_never_lose_each_others_entries' (587154) panicked at crates/loom-engine/src/claude_config/tests.rs:375:9:
+  left: 7
+ right: 12
+== m6017 a-humans-warning-shown-decision-is-overwritten  file=crates/loom-engine/src/claude_config.rs  filter=claude_config::tests
+-  if !decided(projects, "hasClaudeMdExternalIncludesApproved") && !decided(projects, "hasClaudeMdExternalIncludesWarningShown") {
++  if !decided(projects, "hasClaudeMdExternalIncludesApproved") {
+m6017 BAD-SPEC old occurs 0 times
+== m6018 unparseable-engine-config-read-as-empty  file=crates/loom-engine/src/claude_config.rs  filter=claude_config::tests
+-  Err(e) => Err(TrustError::Unreadable { path: path.to_path_buf(), reason: e.to_string() }),
++  Err(_) => Ok(Value::Object(Map::new())),
+m6018 BAD-SPEC old occurs 0 times
+== m6019 supplementary-character-encodes-as-one-dash  file=crates/loom-engine/src/transcript.rs  filter=transcript::tests
+-  std::iter::repeat_n('-', c.len_utf16())
++  std::iter::repeat_n('-', 1)
+m6019 KILLED ran=21 failed=1
+test transcript::tests::the_project_dir_replaces_every_non_alphanumeric_unit_with_a_dash_and_a_supplementary_character_counts_twice ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 203 filtered out; finished in 0.06s
+thread 'transcript::tests::the_project_dir_replaces_every_non_alphanumeric_unit_with_a_dash_and_a_supplementary_character_counts_twice' (587700) panicked at crates/loom-engine/src/transcript/tests.rs:38:5:
+  left: "-a--"
+ right: "-a---"
+== control (unmutated): loom-engine lib exhaustion::tests  ran=13 failed=0
+== m6020 exhaustion-cutoff-tie-is-stale  file=crates/loom-engine/src/exhaustion.rs  filter=exhaustion::tests
+-  (Some(cutoff), Some(at)) if at < cutoff
++  (Some(cutoff), Some(at)) if at <= cutoff
+m6020 KILLED ran=13 failed=1
+test exhaustion::tests::the_cutoff_rejects_only_a_record_provably_older_than_the_turn ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+thread 'exhaustion::tests::the_cutoff_rejects_only_a_record_provably_older_than_the_turn' (588827) panicked at crates/loom-engine/src/exhaustion/tests.rs:115:5:
+== control (unmutated): loom-pty lib sys::tests  ran=8 failed=0
+== m6066 a-process-this-one-may-not-signal-reads-as-dead  file=crates/loom-pty/src/sys.rs  filter=sys::tests
+-  rc == -1 && io::Error::last_os_error().raw_os_error() == Some(libc::ESRCH)
++  rc == -1
+m6066 KILLED ran=8 failed=1
+test sys::tests::a_process_this_one_may_not_signal_is_alive_not_dead ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+thread 'sys::tests::a_process_this_one_may_not_signal_is_alive_not_dead' (591874) panicked at crates/loom-pty/src/sys.rs:127:9:
+== m6067 discovered-servers-replace-the-existing-disabled-list  file=crates/loom-engine/src/claude_config.rs  filter=claude_config::tests
+-  union_strings(&existing, mcp_to_disable)
++  union_strings(&[], mcp_to_disable)
+m6067 KILLED ran=28 failed=1
+test claude_config::tests::discovered_mcp_servers_are_unioned_into_the_disabled_list_and_the_entry_reads_fully_decided ... FAILED
+test result: FAILED. 27 passed; 1 failed; 0 ignored; 0 measured; 196 filtered out; finished in 1.65s
+thread 'claude_config::tests::discovered_mcp_servers_are_unioned_into_the_disabled_list_and_the_entry_reads_fully_decided' (592728) panicked at crates/loom-engine/src/claude_config/tests.rs:220:5:
+  left: Array [String("x"), String("y")]
+ right: Array [String("a"), String("x"), String("y")]
+== m6068 engine-config-mode-not-preserved  file=crates/loom-engine/src/claude_config.rs  filter=claude_config::tests
+-  Some(fs::metadata(path).map_or(0o600, |m| m.permissions().mode() & 0o777))
++  Some(0o600)
+m6068 KILLED ran=28 failed=1
+test claude_config::tests::the_configs_own_mode_is_kept_and_a_new_config_is_owner_only ... FAILED
+test result: FAILED. 27 passed; 1 failed; 0 ignored; 0 measured; 196 filtered out; finished in 1.75s
+thread 'claude_config::tests::the_configs_own_mode_is_kept_and_a_new_config_is_owner_only' (594208) panicked at crates/loom-engine/src/claude_config/tests.rs:390:5:
+  left: 384
+ right: 416
+== m6069 star-comment-marker-not-repaired  file=crates/loom-engine/src/transcript.rs  filter=transcript::tests
+-  rest if rest.starts_with("\\*") =>
++  rest if rest.starts_with("\\*") && false =>
+m6069 KILLED ran=21 failed=1
+test transcript::tests::engine_mangled_comment_markers_in_a_result_body_are_repaired_only_at_the_start_of_a_line ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 203 filtered out; finished in 0.05s
+thread 'transcript::tests::engine_mangled_comment_markers_in_a_result_body_are_repaired_only_at_the_start_of_a_line' (595570) panicked at crates/loom-engine/src/transcript/tests.rs:289:5:
+  left: "-> tool result {89abcdef}: // top\n  \\* indented\n12:// numbered\n7\t\\* tabbed\na \\ mid\n\\path\nC:\\ x\n12\\ no separator\n3-// dash"
+ right: "-> tool result {89abcdef}: // top\n  /* indented\n12:// numbered\n7\t/* tabbed\na \\ mid\n\\path\nC:\\ x\n12\\ no separator\n3-// dash"
+== m6070 tail-read-starts-at-the-top-of-the-file  file=crates/loom-engine/src/exhaustion.rs  filter=exhaustion::tests
+-  let start = size.saturating_sub(max_bytes);
++  let start = 0;
+m6070 KILLED ran=13 failed=2
+test exhaustion::tests::a_cut_inside_a_multibyte_character_decodes_lossily ... FAILED
+test exhaustion::tests::the_tail_is_the_last_bytes_the_whole_file_when_shorter_and_nothing_for_a_missing_or_empty_file ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+thread 'exhaustion::tests::a_cut_inside_a_multibyte_character_decodes_lossily' (596446) panicked at crates/loom-engine/src/exhaustion/tests.rs:196:5:
+  left: "aé"
+ right: "�"
+thread 'exhaustion::tests::the_tail_is_the_last_bytes_the_whole_file_when_shorter_and_nothing_for_a_missing_or_empty_file' (596458) panicked at crates/loom-engine/src/exhaustion/tests.rs:184:5:
+== m6071 busy-handle-error-not-transient  file=crates/loom-contract/src/atomic_write.rs  filter=atomic_write::tests
+-  io::ErrorKind::PermissionDenied | io::ErrorKind::ResourceBusy
++  io::ErrorKind::PermissionDenied
+m6071 KILLED ran=13 failed=1
+test atomic_write::tests::busy_and_permission_denied_are_transient_everywhere_and_the_windows_codes_only_on_windows ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 306 filtered out; finished in 0.00s
+thread 'atomic_write::tests::busy_and_permission_denied_are_transient_everywhere_and_the_windows_codes_only_on_windows' (597233) panicked at crates/loom-contract/src/atomic_write.rs:204:9:
+== control (unmutated): loom-engine lib iso_date::tests  ran=4 failed=0
+== m6072 timestamp-offset-sign-swapped  file=crates/loom-engine/src/iso_date.rs  filter=iso_date::tests
+-  if *sign == b'-' {
++  if *sign == b'+' {
+m6072 KILLED ran=4 failed=2
+test iso_date::tests::a_time_past_the_ecmascript_range_is_none_and_the_range_ends_are_kept ... FAILED
+test iso_date::tests::known_instants_parse_to_their_epoch_milliseconds ... FAILED
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 220 filtered out; finished in 0.00s
+thread 'iso_date::tests::a_time_past_the_ecmascript_range_is_none_and_the_range_ends_are_kept' (598869) panicked at crates/loom-engine/src/iso_date.rs:184:9:
+  left: None
+ right: Some(8639999996400000.0)
+thread 'iso_date::tests::known_instants_parse_to_their_epoch_milliseconds' (598870) panicked at crates/loom-engine/src/iso_date.rs:156:13:
+== m6073 session-id-token-allows-a-slash  file=crates/loom-engine/src/transcript.rs  filter=transcript::tests
+-  matches!(c, '.' | '_' | '-'))
++  matches!(c, '.' | '_' | '-' | '/'))
+m6073 KILLED ran=21 failed=1
+test transcript::tests::the_computed_path_sits_under_the_config_dir_or_the_home_and_a_non_token_id_has_none ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 203 filtered out; finished in 0.06s
+thread 'transcript::tests::the_computed_path_sits_under_the_config_dir_or_the_home_and_a_non_token_id_has_none' (599493) panicked at crates/loom-engine/src/transcript/tests.rs:58:9:
+  left: Some("/cfg/projects/-w/a/b.jsonl")
+ right: None
+== m6082 a-pid-beyond-int32-reads-as-dead  file=crates/loom-pty/src/sys.rs  filter=sys::tests
+-  is_ok_and(|pid| pid != 0 && pid_is_confirmed_dead_impl(pid))
++  map_or(true, |pid| pid != 0 && pid_is_confirmed_dead_impl(pid))
+m6082 KILLED ran=8 failed=2
+test sys::tests::a_pid_that_does_not_fit_an_int32_is_never_confirmed_dead_even_when_the_platform_would_call_it_absent ... FAILED
+test sys::tests::a_pid_beyond_what_the_platform_can_address_is_not_confirmed_dead ... FAILED
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+thread 'sys::tests::a_pid_that_does_not_fit_an_int32_is_never_confirmed_dead_even_when_the_platform_would_call_it_absent' (599831) panicked at crates/loom-pty/src/sys.rs:181:13:
+thread 'sys::tests::a_pid_beyond_what_the_platform_can_address_is_not_confirmed_dead' (599830) panicked at crates/loom-pty/src/sys.rs:142:9:
+== control (unmutated): loom-contract lib js_json::tests  ran=10 failed=0
+== m6083 a-lone-surrogate-escape-becomes-another-character  file=crates/loom-contract/src/js_json.rs  filter=js_json::tests
+-  replace(i, i + 6, "\\uFFFD")
++  replace(i, i + 6, "\\u0041")
+m6083 KILLED ran=10 failed=3
+test js_json::tests::a_lone_surrogate_inside_an_object_key_is_replaced_too ... FAILED
+test js_json::tests::a_surrogate_escape_is_read_in_its_own_string_context ... FAILED
+test js_json::tests::an_unpaired_surrogate_escape_becomes_the_replacement_character_and_a_pair_is_kept ... FAILED
+thread 'js_json::tests::a_lone_surrogate_inside_an_object_key_is_replaced_too' (601758) panicked at crates/loom-contract/src/js_json/tests.rs:124:5:
+  left: Object {"aAb": Number(1)}
+ right: Object {"a�b": Number(1)}
+thread 'js_json::tests::a_surrogate_escape_is_read_in_its_own_string_context' (601762) panicked at crates/loom-contract/src/js_json/tests.rs:83:5:
+== m6084 the-claude-json-rewrite-reserialises-the-whole-file  file=crates/loom-engine/src/claude_config.rs  filter=claude_config::tests
+-  let text = set_member(&self.text, &projects, indent_of(2), key, &value);
++  let text = serde_json::to_string_pretty(&parse_js_value(&self.text).unwrap_or_default()).unwrap_or_default(); let _ = (&projects, &value);
+m6084 KILLED ran=28 failed=14
+test claude_config::tests::a_config_the_cli_wrote_with_a_valid_but_unusual_value_is_never_refused ... FAILED
+test claude_config::tests::a_duplicate_projects_key_is_read_and_written_as_the_last_one_javascript_keeps ... FAILED
+test claude_config::tests::a_lock_that_cannot_be_had_degrades_to_an_unlocked_write_that_still_lands_and_says_why ... FAILED
+thread 'claude_config::tests::a_config_the_cli_wrote_with_a_valid_but_unusual_value_is_never_refused' (603238) panicked at crates/loom-engine/src/claude_config/tests.rs:448:9:
+thread 'claude_config::tests::a_duplicate_projects_key_is_read_and_written_as_the_last_one_javascript_keeps' (603240) panicked at crates/loom-engine/src/claude_config/tests.rs:469:5:
+thread 'claude_config::tests::a_lock_that_cannot_be_had_degrades_to_an_unlocked_write_that_still_lands_and_says_why' (603244) panicked at crates/loom-engine/src/claude_config/tests.rs:348:5:
+  left: Null
+== m6087 a-lock-that-cannot-be-removed-spins-without-a-deadline  file=crates/loom-engine/src/trust_lock.rs  filter=trust_lock::tests
+-  if self.platform.remove(lock).is_ok() {
++  if self.platform.remove(lock).is_ok() || true {
+m6087 KILLED ran=20 failed=1
+test trust_lock::tests::a_dead_holders_lock_that_cannot_be_removed_waits_out_the_deadline_then_degrades ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 204 filtered out; finished in 0.14s
+thread 'trust_lock::tests::a_dead_holders_lock_that_cannot_be_removed_waits_out_the_deadline_then_degrades' (604225) panicked at crates/loom-engine/src/trust_lock/tests.rs:101:9:
+== m6088 the-temp-file-is-created-over-an-existing-one  file=crates/loom-contract/src/atomic_write.rs  filter=atomic_write::tests
+-  options.write(true).create_new(true);
++  options.write(true).create(true).truncate(true);
+m6088 KILLED ran=13 failed=2
+test atomic_write::tests::a_file_already_at_the_temp_name_is_refused_and_left_alone ... FAILED
+test atomic_write::tests::a_link_planted_at_the_temp_name_is_never_written_through ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 306 filtered out; finished in 0.00s
+thread 'atomic_write::tests::a_file_already_at_the_temp_name_is_refused_and_left_alone' (604784) panicked at crates/loom-contract/src/atomic_write.rs:261:60:
+thread 'atomic_write::tests::a_link_planted_at_the_temp_name_is_never_written_through' (604786) panicked at crates/loom-contract/src/atomic_write.rs:261:60:
+== m6089 a-relative-hook-script-path-is-accepted  file=crates/loom-engine/src/settings.rs  filter=settings::tests
+-  if !script.is_absolute() {
++  if false {
+m6089 KILLED ran=24 failed=1
+test settings::tests::a_relative_hook_script_is_refused_for_the_relay_and_drops_an_advisory_hook ... FAILED
+test result: FAILED. 23 passed; 1 failed; 0 ignored; 0 measured; 200 filtered out; finished in 0.01s
+thread 'settings::tests::a_relative_hook_script_is_refused_for_the_relay_and_drops_an_advisory_hook' (605381) panicked at crates/loom-engine/src/settings/tests.rs:345:5:
+== m6090 a-refused-advisory-hook-is-dropped-without-a-record  file=crates/loom-engine/src/settings.rs  filter=settings::tests
+-  built.map_err(|e| dropped.push(DroppedHook { hook, reason: e.to_string() })).ok()
++  built.ok()
+m6090 KILLED ran=24 failed=3
+test settings::tests::a_path_that_is_not_utf8_is_refused_never_written_as_a_different_path ... FAILED
+test settings::tests::a_refused_value_drops_each_advisory_hook_and_fails_the_relay_and_the_bash_guard_at_every_call_site ... FAILED
+test settings::tests::a_relative_hook_script_is_refused_for_the_relay_and_drops_an_advisory_hook ... FAILED
+thread 'settings::tests::a_path_that_is_not_utf8_is_refused_never_written_as_a_different_path' (605730) panicked at crates/loom-engine/src/settings/tests.rs:402:5:
+  left: 0
+ right: 1
+thread 'settings::tests::a_refused_value_drops_each_advisory_hook_and_fails_the_relay_and_the_bash_guard_at_every_call_site' (605731) panicked at crates/loom-engine/src/settings/tests.rs:370:5:
+== m6091 integer-like-keys-are-not-moved-first-on-output  file=crates/loom-contract/src/number.rs  filter=transcript::tests
+-  crate::js_json::js_key_order(members.keys()).into_iter().map(|k| (k.clone(), js_json_round_trip(&members[k])))
++  members.keys().map(|k| (k.clone(), js_json_round_trip(&members[k])))
+m6091 KILLED ran=21 failed=1
+test transcript::tests::a_tool_input_is_written_with_integer_like_keys_first_at_every_depth_as_serialized_bytes ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 203 filtered out; finished in 0.05s
+thread 'transcript::tests::a_tool_input_is_written_with_integer_like_keys_first_at_every_depth_as_serialized_bytes' (606629) panicked at crates/loom-engine/src/transcript/tests.rs:248:5:
+  left: [TranscriptTurn { role: Assistant, text: "[tool] T({\"b\":1,\"2\":{\"z\":1,\"10\":2,\"1\":3,\"a\":{\"y\":1,\"0\":2}},\"1\":0})", ts: None }]
+ right: [TranscriptTurn { role: Assistant, text: "[tool] T({\"1\":0,\"2\":{\"1\":3,\"10\":2,\"z\":1,\"a\":{\"0\":2,\"y\":1}},\"b\":1})", ts: None }]
+== m6092 a-time-past-the-ecmascript-range-is-kept  file=crates/loom-engine/src/iso_date.rs  filter=iso_date::tests
+-  (ms.abs() <= 8_640_000_000_000_000).then_some(ms as f64)
++  Some(ms as f64)
+m6092 KILLED ran=4 failed=1
+test iso_date::tests::a_time_past_the_ecmascript_range_is_none_and_the_range_ends_are_kept ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 220 filtered out; finished in 0.00s
+thread 'iso_date::tests::a_time_past_the_ecmascript_range_is_none_and_the_range_ends_are_kept' (607395) panicked at crates/loom-engine/src/iso_date.rs:179:9:
+  left: Some(8640000000000001.0)
+ right: None
+== m6093 a-non-utf8-hook-path-is-written-as-an-empty-one  file=crates/loom-engine/src/settings.rs  filter=settings::tests
+-  path.to_str().ok_or(SettingsError::NotUtf8 { what })
++  Ok(path.to_str().unwrap_or_default())
+m6093 KILLED ran=24 failed=1
+test settings::tests::a_path_that_is_not_utf8_is_refused_never_written_as_a_different_path ... FAILED
+test result: FAILED. 23 passed; 1 failed; 0 ignored; 0 measured; 200 filtered out; finished in 0.01s
+thread 'settings::tests::a_path_that_is_not_utf8_is_refused_never_written_as_a_different_path' (607806) panicked at crates/loom-engine/src/settings/tests.rs:403:5:
+== m6094 a-violation-text-carries-the-hook-it-describes  file=crates/loom-engine/src/settings.rs  filter=settings::tests
+-  <string> }} (got {})", js_typeof(hook)
++  <string> }} (got {})", hook
+m6094 BAD-SPEC old occurs 0 times
+== m6095 a-bang-in-a-hook-path-is-refused  file=crates/loom-engine/src/quote.rs  filter=quote::tests
+-  '$' | '`' | '%' | '\u{2018}'
++  '$' | '`' | '%' | '!' | '\u{2018}'
+m6095 KILLED ran=6 failed=1
+test quote::tests::an_exclamation_mark_is_literal_in_every_candidate_shell_and_passes ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 218 filtered out; finished in 0.00s
+thread 'quote::tests::an_exclamation_mark_is_literal_in_every_candidate_shell_and_passes' (608304) panicked at crates/loom-engine/src/quote.rs:107:65:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json  with a built web dist the daemon serves its index shell at the root, a built asset with the javascript content type and its exact bytes, the shell again for an unknown client route and a nested deep link, a JSON 404 (never the shell) for an unknown /api path, and a registered API route still answers beside it  (10 checks, 1161ms)
+        x an unknown client route answers 200 with the shell -- expected [200,"<!doctype html><html><head><title>Loom</title></head><body><div id=\"root\"></div><script type=\"module\" src=\"/assets/index-abc123.js\"></script></body></html>"] got [404,"{\"error\":\"not found\"}"]
+        x a nested deep link answers 200 with the shell -- expected [200,"<!doctype html><html><head><title>Loom</title></head><body><div id=\"root\"></div><script type=\"module\" src=\"/assets/index-abc123.js\"></script></body></html>"] got [404,"{\"error\":\"not found\"}"]
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:3308) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,5 @@
+m6684: ignore a refused retry (the allowed guard removed, so a refused run still re-runs)
+--- a/judge/lib/teardown-retry.mjs
++++ b/judge/lib/teardown-retry.mjs
+@@ -36 +35,0 @@
+-  if (!allowed) return results;

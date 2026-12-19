@@ -1,0 +1,45 @@
+chunk 17/20: 19 of 381 scenarios
+oauth-callback-refuses-bad-requests
+db-legacy-credential-requests-backfill-deliveries
+db-legacy-tasks-oldest-shape-backfills-and-keeps-cas
+mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects
+platform-lead-recycle-guards-lineage-and-chain
+requests-amend-ownership-state-lineage-and-event
+rest-loopback-listener-refuses-cross-origin-and-rebound-requests
+companion-media-and-git-levers
+contract-rest-global-reads
+e2e-archive-search-filters-server-side
+e2e-profile-grant-reach-and-role
+skills-user-skill-lifecycle
+merge-quarantine-auto-clears-when-the-held-process-dies
+orch-companion-memory
+persist-crash-recovers-in-flight-worker
+rest-agent-crud
+session-rest-merge-lands-worker-branch
+ws-fleet-deltas
+mcp-agent-surfaces-omit-human-only-tools
+
+(node:7648) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 1939ms)
+PASS  db-legacy-credential-requests-backfill-deliveries  answered and consumed credential Requests with no delivery rows are backfilled into deliveries once at boot (pending, provisioned and cancelled ones are not), keep their sealed bytes and answer time, a further boot adds none, and a table without undeliverable_notified_at or the provisioning columns opens in place  (15 checks, 13757ms)
+PASS  db-legacy-tasks-oldest-shape-backfills-and-keeps-cas  a tasks table with none of the migrated columns opens in place: version backfills to 1 and gates edits by compare-and-set, merge and deferral provenance read null and are never invented, a hold gains a human holder, and deferred defaults off and survives omitted patches  (19 checks, 8311ms)
+PASS  mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects  worker_spawn refuses an omitted, unknown, manager-role or platform-role agent, an unknown, foreign-project or done-lane task, and a held card (alone or also deferred), creating no session each time, while a deferred card spawns and agent names, slugs and task id prefixes resolve  (60 checks, 11908ms)
+PASS  platform-lead-recycle-guards-lineage-and-chain  recycle_me refuses a blank continuation without tearing anything down, a second recycle of the same Lead, hands over a gen+1 successor that inherits the warm-up and the handoff, chains to gen+2, and a second Lead cannot be spawned beside the successor  (17 checks, 20446ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 11833ms)
+PASS  rest-loopback-listener-refuses-cross-origin-and-rebound-requests  a present non-loopback or null Origin, a non-loopback Host and an absent-Origin Sec-Fetch-Site: cross-site /api request (any method, also through a percent-encoded path) are refused 403 before the handler runs, while loopback origins (also the dev proxy's), an absent Origin, other Sec-Fetch-Site values and a key-bearing client pass  (26 checks, 1824ms)
+PASS  companion-media-and-git-levers  send_media delivers only files inside the configured roots, git_commit commits the granted repo with the owner's own message, and git_push confirms first and publishes the branch to its remote  (24 checks, 27742ms)
+PASS  contract-rest-global-reads  the workspace-wide REST reads (projects, profiles, skills, setup, platform, gates, events, schedules, version) answer with their full pinned shapes on a fresh daemon  (19 checks, 2159ms)
+PASS  e2e-archive-search-filters-server-side  GET /api/projects/:id/archive?q= filters by agent name and id case-insensitively, reports the filtered total, treats % and _ literally, and a blank q is no filter  (13 checks, 9729ms)
+PASS  e2e-profile-grant-reach-and-role  widening a profile's grants or role files one profile_grant_reach event naming the added keys, the bound agents and the role change; a non-widening edit files none; role clears back to null  (23 checks, 244ms)
+PASS  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 173ms)
+PASS  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (5 checks, 74502ms)
+PASS  orch-companion-memory  a companion's durable memory writes, overwrites, lists, reads and removes entries in a store no other companion shares  (9 checks, 1006ms)
+PASS  persist-crash-recovers-in-flight-worker  after a daemon crash the manager and its in-flight worker are resumed by boot reconcile and the worker is back in worker_list  (5 checks, 30264ms)
+PASS  rest-agent-crud  agent create/rename/duplicate-name/delete  (9 checks, 189ms)
+PASS  session-rest-merge-lands-worker-branch  the human merge route lands a worker's commit on the project repo, and refuses a session that is not a worker or does not exist  (6 checks, 15776ms)
+PASS  ws-fleet-deltas  /ws/fleet says hello then pushes session upserts as sessions start  (3 checks, 649ms)
+PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 17999ms)
+
+19/19 scenarios green, 303 checks, 0 skipped
+CHUNK 17/20 EXIT=0

@@ -1,0 +1,25 @@
+m01-rate-window-edge-inclusive exit=101 5 failed compile-errors=0
+m02-token-cap-keyed-by-ip exit=101 1 failed compile-errors=0
+m03-verified-request-counted-against-ip exit=101 1 failed compile-errors=0
+m04-success-resets-failure-counter exit=101 1 failed compile-errors=0
+m05-failure-lockout-instead-of-429 exit=101 1 failed compile-errors=0
+m06-lookup-by-the-whole-token-not-its-id exit=101 19 failed compile-errors=0
+m07-lookup-skipped exit=101 21 failed compile-errors=0
+m08-unknown-key-answers-another-message exit=101 1 failed compile-errors=0
+m09-bad-secret-is-a-403 exit=101 2 failed compile-errors=0
+m10-paused-is-a-401 exit=101 2 failed compile-errors=0
+m11-store-error-mapped-to-401 exit=101 2 failed compile-errors=0
+m12-store-error-swallowed-as-unknown exit=101 2 failed compile-errors=0
+m13-writable-status-dropped exit=101 2 failed (loom-store, run with --workspace: the gateway-only run of this table cannot see it) compile-errors=0
+m14-tier-zero-refusal-skipped exit=101 4 failed compile-errors=0
+m15-no-wall-passes-instead-of-failing-closed exit=101 5 failed compile-errors=0
+m16-head-inherits-the-get-tier exit=101 3 failed compile-errors=0
+m17-wall-passed-does-not-stand-the-human-guard-down exit=101 1 failed compile-errors=0
+m18-rejected-subprotocol-falls-back-to-the-query-token exit=101 2 failed compile-errors=0
+m19-host-check-skipped exit=101 3 failed compile-errors=0
+m20-origin-check-skipped exit=101 4 failed compile-errors=0
+m21-tier-wall-off-still-serves-through-an-attached-wall exit=101 1 failed compile-errors=0
+m22-wall-passed-rescues-an-undeterminable-peer exit=101 1 failed compile-errors=0
+m23-listener-marked-no-peer-exempt-from-the-no-wall-refusal exit=101 1 failed compile-errors=0
+m24-forwarded-request-keyed-by-peer-address exit=101 1 failed compile-errors=0
+m25-empty-token-counts-as-a-presented-credential exit=101 1 failed compile-errors=0

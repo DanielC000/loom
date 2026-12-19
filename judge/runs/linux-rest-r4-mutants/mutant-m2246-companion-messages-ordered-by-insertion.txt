@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-companion-messages-review-returns-every-channel-in-order-and-only-its-own  the companion chat history route returns the companion's rows from every channel in time order with id, session, channel, chat, author, text, time and the voice flag, excludes another companion's rows, and answers 404 for an unknown session and 400 for a session that is not a companion  (6 checks, 6544ms)
+        x (1) the four rows of both channels come back in time order, whatever order they were stored in -- expected [200,["hi there","hello!","a telegram row on the SAME session","a voice note transcript"]] got [200,["a voice note transcript","a telegram row on the SAME session","hello!","hi there"]]
+        x (1) a row carries id, sessionId, channel, chatId, author, text, createdAt and viaVoice -- expected [[],true,"56ed8d39-cbf2-4874-a963-a0df0c1be1fe","in-app","56ed8d39-cbf2-4874-a963-a0df0c1be1fe","user","2026-07-06T10:00:00.000Z"] got [[],false,"56ed8d39-cbf2-4874-a963-a0df0c1be1fe","telegram","123","user","2026-07-06T10:00:03.000Z"]
+        x (1) the telegram row is tagged with its own channel and chat -- expected ["telegram","123"] got ["in-app","56ed8d39-cbf2-4874-a963-a0df0c1be1fe"]
+        x (1) only the voice-note row is flagged viaVoice -- expected [false,false,false,true] got [true,false,false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:12094) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

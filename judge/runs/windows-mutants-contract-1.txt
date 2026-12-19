@@ -1,0 +1,5 @@
+OK   m300-tool-input-schema-property-renamed  exit=1  killed by contract-tools-list-plain: x golden tasks -- contract-tools-list-plain.tasks.json  7s
+OK   m301-tool-description-changed  exit=1  killed by contract-tools-list-plain: x golden tasks -- contract-tools-list-plain.tasks.json  7s
+OK   m302-orchestration-input-schema-property-renamed  exit=1  killed by contract-tools-list-manager: x golden orchestration -- contract-tools-list-manager.orchestration.json  9s
+OK   m303-platform-tool-description-changed  exit=1  killed by contract-tools-list-platform: x golden platform -- contract-tools-list-platform.platform.json  7s
+STALE MUTANT m304-solo-landing-drops-landed-tip-trailer: pattern not found in git/worktrees.js

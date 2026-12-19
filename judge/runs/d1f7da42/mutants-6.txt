@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=3517120KB min=524288KB waited=1s at 2026-12-09T11:10:17.032Z
+judgebox run, commit 7d946ce43e6ab073d7887de5924199940f824e6d tree 0e690d6129a7e0ba97d702d0e1d8e0d12bc3983c (card d1f7da42, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/d1f7da42/mutants.json m6671 m6673
+MEM MemAvailable: 11854992 kB
+== control (unmutated): loom boot_order the_recorder_signals_reach_a_socket  ran=1 failed=0
+== m6671 app-state-builds-its-own-hub  file=crates/loom/src/wiring.rs  filter=the_recorder_signals_reach_a_socket
+-          fleet,
++          fleet: { drop(fleet); FleetHub::new() },
+m6671 KILLED ran=1 failed=1
+test the_recorder_signals_reach_a_socket_on_the_gateway_states_own_hub_and_the_teardown_closes_the_store ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 33 filtered out; finished in 32.60s
+== control (unmutated): loom lib the_boot_built_context_starts_a_session  ran=1 failed=0
+== m6673 start-build-drops-the-signals-it-was-given  file=crates/loom/src/start.rs  filter=the_boot_built_context_starts_a_session
+-  StoreRecorder::with_signals(store.clone(), signals)
++  StoreRecorder::new(store.clone())
+m6673 KILLED ran=1 failed=1
+test start::tests::the_boot_built_context_starts_a_session_over_the_environments_directories ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 336 filtered out; finished in 35.90s
+thread 'start::tests::the_boot_built_context_starts_a_session_over_the_environments_directories' (3148920) panicked at crates/loom/src/start/tests.rs:149:65:
+EXIT-mutants=0
+EXIT=0

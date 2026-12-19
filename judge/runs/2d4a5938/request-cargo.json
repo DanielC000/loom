@@ -1,0 +1,32 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-contract"],
+  "testFilter": [
+    "current_plan::neutralise::tests",
+    "current_plan::tests::a_body_cannot_close",
+    "current_plan::tests::lookalike_and_placeholder",
+    "current_plan::tests::control_chars_are_stripped_before"
+  ],
+  "expectTests": [
+    "current_plan::neutralise::tests::an_invisible_char_inside_the_opener_is_stripped_and_the_frame_escaped",
+    "current_plan::neutralise::tests::pixel_identical_confusables_composed_forms_and_a_table_source_that_is_a_mark_are_escaped",
+    "current_plan::neutralise::tests::the_backslash_run_before_the_bracket_decides_by_parity",
+    "current_plan::neutralise::tests::every_ignorable_format_and_del_char_is_stripped_in_a_frame",
+    "current_plan::neutralise::tests::every_confusable_table_source_is_escaped_in_its_target_position",
+    "current_plan::neutralise::tests::the_generated_table_has_the_pinned_size_and_every_target_keeps_its_minimum",
+    "current_plan::neutralise::tests::a_precomposed_stroke_or_hook_letter_is_escaped_in_the_slot_of_the_letter_it_imitates",
+    "current_plan::neutralise::tests::a_forged_paste_placeholder_is_escaped_like_a_loom_frame",
+    "current_plan::neutralise::tests::text_that_only_resembles_a_paste_placeholder_is_left_alone",
+    "current_plan::neutralise::tests::a_mark_of_every_kind_and_a_confusable_found_only_after_nfkd_are_seen_through",
+    "current_plan::neutralise::tests::the_rust_neutraliser_reproduces_the_ts_output_on_the_shared_corpus",
+    "current_plan::neutralise::tests::every_code_point_is_stripped_and_projected_exactly_as_the_ts_function_does",
+    "current_plan::neutralise::tests::every_non_trivial_code_point_is_treated_in_every_frame_slot_as_the_ts_function_treats_it",
+    "current_plan::tests::a_body_cannot_close_the_fence_early",
+    "current_plan::tests::lookalike_and_placeholder_forgeries_end_to_end_leave_only_the_header_and_the_fence_as_frames",
+    "current_plan::tests::control_chars_are_stripped_before_the_neutraliser_so_one_cannot_hide_a_frame"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "2d4a5938-cargo",
+  "retention_days": 7
+}

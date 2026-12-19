@@ -1,0 +1,35 @@
+--- a/crates/loom-skills/src/inject/target.rs
++++ b/crates/loom-skills/src/inject/target.rs
+@@ -126,17 +126,21 @@
+
+ /// Components of `path.resolve(p)`, lower-cased on Windows: what `path.relative` compares. A trailing dot or space is part of its segment.
+ fn folded_components(p: &Path) -> Vec<String> {
+-    loom_fspath::resolve(p)
+-        .components()
+-        .map(|c| {
+-            let s = c.as_os_str().to_string_lossy().into_owned();
+-            if cfg!(windows) {
+-                s.to_lowercase()
+-            } else {
+-                s
+-            }
+-        })
+-        .collect()
++    let abs = std::path::absolute(p).unwrap_or_else(|_| p.to_path_buf());
++    let mut out: Vec<String> = Vec::new();
++    for c in abs.components() {
++        match c {
++            Component::ParentDir => {
++                out.pop();
++            }
++            Component::CurDir => {}
++            other => {
++                let s = other.as_os_str().to_string_lossy().into_owned();
++                out.push(if cfg!(windows) { s.to_lowercase() } else { s });
++            }
++        }
++    }
++    out
+ }
+
+ /// `isWorktreeCwd`: `cwd` is a directory below the worktrees directory, so it belongs to one session alone. A purely lexical test. An empty

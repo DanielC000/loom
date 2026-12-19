@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live  forking the live setup session or an exited one beside a live sibling and resuming an exited one beside a live sibling are 409s with the singleton message that change nothing, while a fork or resume with no live setup session succeeds and a non-setup fork is untouched by the rule  (21 checks, 33902ms)
+        x (A) forking the live setup session itself is a 409 with the fork singleton message -- expected [409,{"error":"refusing to fork: a live setup session already exists for this agent (the Setup operator is a singleton — never two LIVE setup sessions)"}] got [500,{"statusCode":500,"error":"Internal Server Error","message":"refusing to fork: a live setup session already exists for this agent (the Setup operator is a singleton — never two LIVE setup sessions)"}]
+        x (B) forking the exited setup session beside a live sibling is the same 409 -- expected [409,{"error":"refusing to fork: a live setup session already exists for this agent (the Setup operator is a singleton — never two LIVE setup sessions)"}] got [500,{"statusCode":500,"error":"Internal Server Error","message":"refusing to fork: a live setup session already exists for this agent (the Setup operator is a singleton — never two LIVE setup sessions)"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:16404) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live: kept <home>\AppData\Local\Temp\judge-failures\rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-an-1795870739073.log
+
+EXIT=1

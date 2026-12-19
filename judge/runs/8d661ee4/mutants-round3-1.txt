@@ -1,0 +1,41 @@
+RAM-GATE FreePhysicalMemory=4482480KB min=524288KB waited=1s at 2026-12-15T21:54:48.128Z
+judgebox run, commit 22e44f57185cf0c265788278af6b3dac22cb79e5 tree 29e87675e8e37c34e2e30d026a1a89778b039760 (card 8d661ee4 round 3, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11198816 kB
+== control (unmutated): loom recycle_late a_halted_recovered_lineage_with_no_live_predecessor  ran=1 failed=0
+== m8d6301 a-halted-recovered-nudge-that-is-only-recorded-keeps-the-marker  file=crates/loom/src/recover/late/halted.rs  filter=a_halted_recovered_lineage_with_no_live_predecessor
+-      if !cx.sink.send(nudge).dispatched().await.taken_over() {
++      if cx.sink.send(nudge).dispatched().await != crate::nudge::Dispatch::Dispatched {
+m8d6301 KILLED ran=1 failed=1
+test a_halted_recovered_lineage_with_no_live_predecessor_is_complete_after_one_boot_with_one_record ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 28 filtered out; finished in 1.08s
+thread 'a_halted_recovered_lineage_with_no_live_predecessor_is_complete_after_one_boot_with_one_record' (2058573) panicked at crates/loom/tests/recycle_late.rs:640:13:
+  left: []
+ right: ["P"]
+== control (unmutated): loom lib a_nudge_to_a_session_that_is_not_running_is_recorded  ran=1 failed=0
+== m8d6302 a-nudge-written-to-a-recipient-that-is-not-live-answers-not-dispatched  file=crates/loom/src/nudge/durable.rs  filter=a_nudge_to_a_session_that_is_not_running_is_recorded
+-              (false, true) => Dispatch::Recorded,
++              (false, true) => Dispatch::NotDispatched,
+m8d6302 KILLED ran=1 failed=1
+test resume::tests::durable_nudge::a_nudge_to_a_session_that_is_not_running_is_recorded_and_answers_recorded ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 944 filtered out; finished in 0.39s
+thread 'resume::tests::durable_nudge::a_nudge_to_a_session_that_is_not_running_is_recorded_and_answers_recorded' (2062933) panicked at crates/loom/src/resume/tests/durable_nudge.rs:98:5:
+  left: NotDispatched
+ right: Recorded
+== control (unmutated): loom lib a_reattempt_does_not_wait_for_the_receipt  ran=1 failed=0
+== m8d6303 the-reattempt-handoff-wait-ignores-the-draining-token  file=crates/loom/src/recycle/reattempt.rs  filter=a_reattempt_does_not_wait_for_the_receipt
+-                  () = shutdown.cancelled() => return,
++  
+m8d6303 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_reattempt_does_not_wait_for_the_receipt_of_its_handoff_note_and_its_stop_ends_the_wait ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 944 filtered out; finished in 20.54s
+thread 'resume::tests::recycle_settle::halted::a_reattempt_does_not_wait_for_the_receipt_of_its_handoff_note_and_its_stop_ends_the_wait' (2064020) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:290:75:
+== control (unmutated): loom lib a_recorded_handoff_note_is_not_undelivered  ran=1 failed=0
+== m8d6304 a-recorded-handoff-note-is-undelivered  file=crates/loom/src/recycle/reattempt.rs  filter=a_recorded_handoff_note_is_not_undelivered
+-              if dispatch.taken_over() {
++              if dispatch == crate::nudge::Dispatch::Dispatched {
+m8d6304 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_recorded_handoff_note_is_not_undelivered_and_one_that_landed_nowhere_is_filed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 944 filtered out; finished in 2.17s
+thread 'resume::tests::recycle_settle::halted::a_recorded_handoff_note_is_not_undelivered_and_one_that_landed_nowhere_is_filed' (2065020) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:302:5:
+EXIT-mutants=0
+EXIT=0

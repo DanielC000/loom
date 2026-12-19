@@ -1,0 +1,10 @@
+--- a/crates/loom-setup-host/src/project_validate/probe.rs
++++ b/crates/loom-setup-host/src/project_validate/probe.rs
+@@ -145,6 +145,6 @@
+         if super::paths::aliases_on_windows(path) {
+             return None;
+         }
+-        std::fs::canonicalize(&*reachable(path)).ok().map(|p| strip_verbatim(p.to_string_lossy().into_owned()))
++        std::fs::canonicalize(path).ok().map(|p| strip_verbatim(p.to_string_lossy().into_owned()))
+     }
+ }

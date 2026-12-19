@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7261-defer-event-at-every-streak-from-threshold-r37",
+  "firstPass": "killed",
+  "scenario": "boot-first-sight-defer-event-fires-once-at-the-threshold-while-an-unrelated-undelivered-marker-holds-the-slot",
+  "check": "with a foreign undelivered marker (PLANTED) on the slot, the defer events after each of five deferred boots are 0, 0, 1, 1, 1 -- expected [0,0,1,1,1] got [0,0,1,2,3]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "with a foreign undelivered marker (PLANTED) on the slot, the defer events after each of five deferred boots are 0, 0, 1, 1, 1 -- expected [0,0,1,1,1] got [0,0,1,2,3]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "with a foreign undelivered marker (PLANTED) on the slot, the defer events after each of five deferred boots are 0, 0, 1, 1, 1 -- expected [0,0,1,1,1] got [0,0,1,2,3]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7b9abf91051d1ce690520eecc988b7cc104a08ee",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T05:52:48.384Z"
+ }
+]

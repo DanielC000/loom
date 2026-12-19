@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2379-the-live-worker-list-leaves-out-sessions-with-no-role",
+  "firstPass": "killed",
+  "scenario": "idle-watcher-renudges-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-after-its-idle-window",
+  "check": "the periodic watcher's pass reaches the role-less child: its notice is queued on the sleeping manager",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the periodic watcher's pass reaches the role-less child: its notice is queued on the sleeping manager",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the periodic watcher's pass reaches the role-less child: its notice is queued on the sleeping manager",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7fbf196e72e6c8f692504e9406afe707b1d0f137",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T00:44:14.447Z"
+ }
+]

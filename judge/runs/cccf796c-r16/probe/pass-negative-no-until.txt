@@ -1,0 +1,12 @@
+waiting RAM free=2531476
+RAM-OK FreePhysicalMemory=2637668
+(node:38644) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[diag] db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-eve-1796009229061.log
+FAIL  db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it  at boot a repo whose HEAD is detached keeps its watermark and files nothing while the next repo key is still stored, so the trailing-key wait alone proves nothing about the key before it, and the next boot with the branch back moves the watermark to the tip  (8 checks, 7939ms)
+        x with the branch checked out again the same state is read: the watermark moves to the tip and nothing is filed, and a value-anchored wait took the second boot for it -- expected ["a5699976c847ec2c479a143f588feb13f5eb3d1c",0,2] got ["ba9df83bcae3e4e05a46106c3224ae777c65f6b2",0,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries

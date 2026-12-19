@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (18 checks, 2558ms)
+        x the reason names the key and the transcript trust gap, not the dotted-key grammar -- invalid config: sessionEnv key "CLAUDE_CONFIG_DIR" may not be set to CLAUDE_CONFIG_DIR — a per-project override relocates where the engine writes transcripts while Loom's transcript reads and deny rules still resolve the daemon's own CLAUDE_CONFIG_DIR, opening a trust-boundary gap (see the dot-path unset grammar); set CLAUDE_CONFIG_DIR in the daemon's own process environment instead if you need it relocated for every project
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped
+
+--- stderr ---
+(node:18500) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

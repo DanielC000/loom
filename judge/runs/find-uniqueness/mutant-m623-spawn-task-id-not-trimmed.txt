@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects  worker_spawn refuses an omitted, unknown, manager-role or platform-role agent, an unknown, foreign-project or done-lane task, and a held card (alone or also deferred), creating no session each time, while a deferred card spawns and agent names, slugs and task id prefixes resolve  (60 checks, 10844ms)
+        x a too-short truncated task id with a trailing space: the refusal says "does not resolve" -- worker_spawn taskId '2369f ' is not a valid task id
+        x a task id with surrounding spaces spawns a worker -- {"error":"worker_spawn taskId ' 3b73c77d-306c-4ef9-a462-4ed9db5dc3ae ' is not a valid task id"}
+        x it is trimmed and binds the real task -- expected "3b73c77d-306c-4ef9-a462-4ed9db5dc3ae" got undefined
+
+0/1 scenarios green (stopped at first red: --bail), 60 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:13652) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

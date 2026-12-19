@@ -1,0 +1,10 @@
+--- a/crates/loom/src/orchestration.rs
++++ b/crates/loom/src/orchestration.rs
+@@ -53,7 +53,7 @@
+     /// has the same type).
+     pub fn new(env: &Env, store: Store, runtime: Handle, home: &HomeGuard) -> Self {
+-        Self::assemble(env, store, runtime, home.gate_check())
++        Self::assemble(env, store, runtime, home.usage_check())
+     }
+
+     #[cfg(test)]

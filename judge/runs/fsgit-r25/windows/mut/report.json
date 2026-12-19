@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m5821-a-shared-file-marks-only-the-first-kept-claimant",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart",
+  "check": "(clear last alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming every other folder -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 2 other pending claimant(s) (<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-kTIYBt\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear last alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming every other folder -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 2 other pending claimant(s) (<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-0RtsvU\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear last alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming every other folder -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 2 other pending claimant(s) (<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-57mrQx\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e224f50d0afd20bd2ddc02ea8bbd485f0de07581",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T07:54:20.045Z"
+ },
+ {
+  "id": "m5975-a-shared-file-is-never-seen-on-disk",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart",
+  "check": "(clear last alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming every other folder -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 2 other pending claimant(s) (<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-VtsXjc\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear last alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming every other folder -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 2 other pending claimant(s) (<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-OStL45\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear last alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming every other folder -- expected \"this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 2 other pending claimant(s) (<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-SgsGWF\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e224f50d0afd20bd2ddc02ea8bbd485f0de07581",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T07:54:20.045Z"
+ },
+ {
+  "id": "m5976-a-kept-temp-residue-is-deleted-though-a-sibling-names-it",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-tmp-latch-files-keeps-them-and-all-return-on-a-restart",
+  "check": "(clear last alone) the answer says the shared file is kept and names every other folder as still referencing it -- expected [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-qGgfMN\\\\a\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-qGgfMN\\\\b\"]] got [true,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear last alone) the answer says the shared file is kept and names every other folder as still referencing it -- expected [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-p6nHCa\\\\a\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-p6nHCa\\\\b\"]] got [true,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear last alone) the answer says the shared file is kept and names every other folder as still referencing it -- expected [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-eiaq3J\\\\a\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-eiaq3J\\\\b\"]] got [true,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e224f50d0afd20bd2ddc02ea8bbd485f0de07581",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T07:54:20.045Z"
+ },
+ {
+  "id": "m5977-a-clear-by-project-drops-the-kept-claimants-from-the-answer",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart",
+  "check": "(clear last alone) the answer says the shared file is kept and names every other folder as still referencing it -- expected [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-lz9wzg\\\\a\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-lz9wzg\\\\b\"]] got [true,true,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear last alone) the answer says the shared file is kept and names every other folder as still referencing it -- expected [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-oFRUVP\\\\a\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-oFRUVP\\\\b\"]] got [true,true,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear last alone) the answer says the shared file is kept and names every other folder as still referencing it -- expected [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-BDAGaR\\\\a\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-BDAGaR\\\\b\"]] got [true,true,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e224f50d0afd20bd2ddc02ea8bbd485f0de07581",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T07:54:20.045Z"
+ },
+ {
+  "id": "m5978-a-clear-by-path-lists-the-second-and-later-kept-claimants-as-lifted",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart",
+  "check": "(clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-l7IlvG\\\\c\"] got [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-l7IlvG\\\\c\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-l7IlvG\\\\b\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-CT4ga0\\\\c\"] got [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-CT4ga0\\\\c\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-CT4ga0\\\\b\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-V0enAA\\\\c\"] got [\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-V0enAA\\\\c\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-V0enAA\\\\b\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e224f50d0afd20bd2ddc02ea8bbd485f0de07581",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-07T07:54:20.045Z"
+ }
+]

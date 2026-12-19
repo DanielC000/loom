@@ -1,0 +1,351 @@
+RAM-GATE FreePhysicalMemory=4501848KB min=524288KB waited=0s at 2026-12-06T02:14:54.720Z
+# MemAvailable=10657400kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 253304b329a89ceb9288c5a0cedbb5ce898d2c81
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom/src/wiring.rs:14:
+ 
+ use crate::env::Env;
+ 
+-pub fn app_state(env: &Env, store: Store, skills: SkillStore, secret: LoopbackSecret, web: WebDist, version: String, started: Instant) -> AppState {
++pub fn app_state(
++    env: &Env,
++    store: Store,
++    skills: SkillStore,
++    secret: LoopbackSecret,
++    web: WebDist,
++    version: String,
++    started: Instant,
++) -> AppState {
+     AppState {
+         skills: SkillsContext { store: skills, dev: env.dev },
+         store,
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-gateway/src/skills_routes/tests.rs:97:
+     post(&r, "/api/skills", json!({ "name": "a" })).await;
+     post(&r, "/api/skills", json!({ "name": "b", "content": null })).await;
+     post(&r, "/api/skills", json!({ "name": "c", "content": "" })).await;
+-    let template = |n: &str| format!("---\nname: {n}\ndescription: \n---\n\n# {n}\n\nDescribe when this skill triggers and the steps to follow.\n");
++    let template =
++        |n: &str| format!("---\nname: {n}\ndescription: \n---\n\n# {n}\n\nDescribe when this skill triggers and the steps to follow.\n");
+     assert_eq!(r.call("GET", "/api/skills/a", "").await.1["content"], template("a"));
+     assert_eq!(r.call("GET", "/api/skills/b", "").await.1["content"], template("b"));
+     assert_eq!(r.call("GET", "/api/skills/c", "").await.1["content"], "");
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-gateway/src/skills_routes/tests.rs:108:
+     let r = rig().await;
+     post(&r, "/api/skills", json!({ "name": "taken", "content": "x" })).await;
+     let bad_name = "invalid skill name (kebab-case: a-z, 0-9, -)";
+-    for body in [json!({}), json!({ "name": "" }), json!({ "name": "Bad" }), json!({ "name": 0 }), json!({ "name": false }), json!({ "name": null }), json!({ "name": {} }), json!({ "name": ["a", "b"] }), json!({ "name": 1.5 }), json!([])] {
++    for body in [
++        json!({}),
++        json!({ "name": "" }),
++        json!({ "name": "Bad" }),
++        json!({ "name": 0 }),
++        json!({ "name": false }),
++        json!({ "name": null }),
++        json!({ "name": {} }),
++        json!({ "name": ["a", "b"] }),
++        json!({ "name": 1.5 }),
++        json!([]),
++    ] {
+         let (s, b) = post(&r, "/api/skills", body.clone()).await;
+         assert_eq!((s, error(&b)), (StatusCode::BAD_REQUEST, bad_name), "{body}");
+     }
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-gateway/src/skills_routes/tests.rs:141:
+     assert!(r.call("GET", "/api/skills", "").await.1.as_array().unwrap().is_empty(), "nothing was created");
+     let (s, b) = post(&r, "/api/skills", json!({ "name": "numeric-content", "content": 5 })).await;
+     assert_eq!((s, b["statusCode"].as_i64()), (StatusCode::INTERNAL_SERVER_ERROR, Some(500)));
+-    assert!(r.call("GET", "/api/skills", "").await.1.as_array().unwrap().is_empty(), "the hollow directory the reference leaves is not a skill");
++    assert!(
++        r.call("GET", "/api/skills", "").await.1.as_array().unwrap().is_empty(),
++        "the hollow directory the reference leaves is not a skill"
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-gateway/src/skills_routes/tests.rs:220:
+     assert_eq!((s, error(&b)), (StatusCode::CONFLICT, "merge has conflicts; resolve and resubmit content"));
+     let (s, b) = post(&r, "/api/skills/w/adopt", json!({ "content": "resolved by hand" })).await;
+     assert_eq!((s, b), (StatusCode::OK, json!({ "name": "w", "content": "resolved by hand" })));
+-    for (path, want_status, want) in [("/api/skills/Bad/adopt", StatusCode::BAD_REQUEST, "invalid skill name"), ("/api/skills/nope/adopt", StatusCode::CONFLICT, "no update available")] {
++    for (path, want_status, want) in [
++        ("/api/skills/Bad/adopt", StatusCode::BAD_REQUEST, "invalid skill name"),
++        ("/api/skills/nope/adopt", StatusCode::CONFLICT, "no update available"),
++    ] {
+         let (s, b) = post(&r, path, json!({})).await;
+         assert_eq!((s, error(&b)), (want_status, want), "{path}");
+     }
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-gateway/src/skills_routes/tests.rs:237:
+         (json!({}), StatusCode::BAD_REQUEST, "path required"),
+         (json!({ "path": "references/r.md" }), StatusCode::BAD_REQUEST, "take must be \"mine\" or \"shipped\""),
+         (json!({ "path": "references/r.md", "take": "both" }), StatusCode::BAD_REQUEST, "take must be \"mine\" or \"shipped\""),
+-        (json!({ "path": "references/r.md", "take": "mine" }), StatusCode::BAD_REQUEST, "shippedHash required (re-open the diff to get one)"),
+-        (json!({ "path": "SKILL.md", "take": "mine", "shippedHash": hash }), StatusCode::BAD_REQUEST, "SKILL.md resolves through adopt / reset, not per-file resolve"),
++        (
++            json!({ "path": "references/r.md", "take": "mine" }),
++            StatusCode::BAD_REQUEST,
++            "shippedHash required (re-open the diff to get one)",
++        ),
++        (
++            json!({ "path": "SKILL.md", "take": "mine", "shippedHash": hash }),
++            StatusCode::BAD_REQUEST,
++            "SKILL.md resolves through adopt / reset, not per-file resolve",
++        ),
+         (json!({ "path": "../x", "take": "mine", "shippedHash": hash }), StatusCode::BAD_REQUEST, "not a tracked file of this skill"),
+     ] {
+         let (s, b) = post(&r, path, body.clone()).await;
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-gateway/src/skills_routes/tests.rs:246:
+     }
+     let (s, b) = post(&r, path, json!({ "path": "references/r.md", "take": "shipped", "shippedHash": "deadbeefdeadbeef" })).await;
+     assert_eq!(s, StatusCode::CONFLICT);
+-    assert_eq!((error(&b), b["shippedHash"].as_str()), ("the shipped version of this file changed since you opened the diff — re-open it to see the current change", Some(hash.as_str())));
++    assert_eq!(
++        (error(&b), b["shippedHash"].as_str()),
++        ("the shipped version of this file changed since you opened the diff — re-open it to see the current change", Some(hash.as_str()))
++    );
+     assert!(b.to_string().find("error").unwrap() < b.to_string().find("shippedHash").unwrap(), "error comes first");
+     assert_eq!(std::fs::read_to_string(&file).unwrap(), "my edit");
+     let (s, b) = post(&r, path, json!({ "path": "references/r.md", "take": "mine", "shippedHash": hash })).await;
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-gateway/src/skills_routes/tests.rs:269:
+     r.state.skills.store.write_skill("w", "my edit", None).unwrap();
+     let (s, b) = post(&r, "/api/skills/w/reset", json!({})).await;
+     assert_eq!((s, b), (StatusCode::OK, json!({ "name": "w", "content": md("w", "v2") })));
+-    for (path, want_status, want) in [("/api/skills/Bad/reset", StatusCode::BAD_REQUEST, "invalid skill name"), ("/api/skills/nope/reset", StatusCode::NOT_FOUND, "no bundled version for this skill")] {
++    for (path, want_status, want) in [
++        ("/api/skills/Bad/reset", StatusCode::BAD_REQUEST, "invalid skill name"),
++        ("/api/skills/nope/reset", StatusCode::NOT_FOUND, "no bundled version for this skill"),
++    ] {
+         let (s, b) = post(&r, path, json!({})).await;
+         assert_eq!((s, error(&b)), (want_status, want), "{path}");
+     }
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/lib.rs:3:
+ //!
+ //! Synchronous and filesystem-only. The gateway runs each call on the blocking pool; every change goes through [`fs_guard`].
+ 
+-#![allow(clippy::disallowed_methods, reason = "every call here is synchronous filesystem work that the gateway and the boot run on the blocking pool")]
++#![allow(
++    clippy::disallowed_methods,
++    reason = "every call here is synchronous filesystem work that the gateway and the boot run on the blocking pool"
++)]
+ 
+ pub mod diff3;
+ pub mod fs_guard;
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/permission_widening/tests.rs:9:
+     let clean = "---\nname: x\ndescription: d\n---\n\nbody\n";
+     assert!(found(clean).is_empty());
+     assert!(permission_widening_field(clean).is_empty());
+-    assert_eq!(Value::Object(permission_widening_field("---\nallowed-tools: Bash\n---\n")).to_string(), r#"{"permissionWidening":["allowed-tools"]}"#);
++    assert_eq!(
++        Value::Object(permission_widening_field("---\nallowed-tools: Bash\n---\n")).to_string(),
++        r#"{"permissionWidening":["allowed-tools"]}"#
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/permission_widening/tests.rs:17:
+     assert_eq!(found("---\nname: x\nallowed-tools: Bash\n---\n"), ["allowed-tools"]);
+     assert_eq!(found("---\nhooks:\n  PreToolUse: x\n---\n"), ["hooks"]);
+     assert_eq!(found("---\nhooks: a\nallowed-tools: b\n---\n"), ["allowed-tools", "hooks"]);
+-    assert_eq!(found("---\nAllowed-Tools: Bash\n---\n"), ["allowed-tools"], "a lookalike is reported: over-reporting is the safe direction");
++    assert_eq!(
++        found("---\nAllowed-Tools: Bash\n---\n"),
++        ["allowed-tools"],
++        "a lookalike is reported: over-reporting is the safe direction"
++    );
+     assert_eq!(found("---\n\"hooks\": x\n---\n").first().copied(), Some("hooks"), "a quoted key is still named");
+ }
+ 
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/permission_widening/tests.rs:80:
+ 
+ #[test]
+ fn the_fence_the_real_loader_reads_differently_is_flagged() {
+-    assert!(!frontmatter_fence_unrecognized("---\n\n\nname: x\n---\n"), "blank lines after the open are swallowed by the real loader only, and stripped from both");
++    assert!(
++        !frontmatter_fence_unrecognized("---\n\n\nname: x\n---\n"),
++        "blank lines after the open are swallowed by the real loader only, and stripped from both"
++    );
+     assert!(!frontmatter_fence_unrecognized("---\nname: x\n---\nbody\n"), "an ordinary skill is read the same by both");
+     assert!(!frontmatter_fence_unrecognized("no frontmatter"), "nothing to disagree about");
+-    assert!(frontmatter_fence_unrecognized("---\nname: a---b\nother: c\n---\nbody"), "a value holding --- truncates the real loader's read");
++    assert!(
++        frontmatter_fence_unrecognized("---\nname: a---b\nother: c\n---\nbody"),
++        "a value holding --- truncates the real loader's read"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/permission_widening/tests.rs:98:
+ #[test]
+ fn an_empty_block_is_a_block_with_no_keys_and_a_later_close_wins_over_an_immediate_one() {
+     assert!(found("---\n---\nbody\n").is_empty());
+-    assert_eq!(found("---\n---\nallowed-tools: x\n---\n").first().copied(), Some("allowed-tools"), "the group is tried first, so the block runs to the second fence");
++    assert_eq!(
++        found("---\n---\nallowed-tools: x\n---\n").first().copied(),
++        Some("allowed-tools"),
++        "the group is tried first, so the block runs to the second fence"
++    );
+ }
+ 
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/seed/tests.rs:174:
+     assert_eq!(s.seed_global_skills(), ["worker"]);
+     assert_eq!(store_md(&s, "worker"), shipped);
+     let moved = s.skills_dir().join("worker-agent-renamed");
+-    assert!(read(&moved.join("SKILL.md")).starts_with("---\nname: worker-agent-renamed\ndescription: written by an agent\n---\n\nagent body"));
++    assert!(
++        read(&moved.join("SKILL.md")).starts_with("---\nname: worker-agent-renamed\ndescription: written by an agent\n---\n\nagent body")
++    );
+     assert_eq!(read(&moved.join("notes.md")), "agent notes");
+     assert_eq!(s.skill_provenance("worker-agent-renamed"), Some(Provenance::Agent));
+     assert_eq!(s.skill_provenance("worker"), None, "the old name's stamp is cleared");
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/seed/tests.rs:223:
+ 
+ #[test]
+ fn the_frontmatter_rename_changes_the_name_line_only_and_keeps_a_bom_and_crlf() {
+-    assert_eq!(rename_frontmatter_name("---\nname: old\ndescription: d\n---\nbody name: old\n", "new"), "---\nname: new\ndescription: d\n---\nbody name: old\n");
++    assert_eq!(
++        rename_frontmatter_name("---\nname: old\ndescription: d\n---\nbody name: old\n", "new"),
++        "---\nname: new\ndescription: d\n---\nbody name: old\n"
++    );
+     assert_eq!(rename_frontmatter_name("\u{feff}---\r\nname: old\r\n---\r\n", "new"), "\u{feff}---\r\nname: new\r\n---\r\n");
+-    assert_eq!(rename_frontmatter_name("---\nname:\ndescription: d\n---\n", "new"), "---\nname: new\ndescription: d\n---\n", "an empty name does not eat the next line");
++    assert_eq!(
++        rename_frontmatter_name("---\nname:\ndescription: d\n---\n", "new"),
++        "---\nname: new\ndescription: d\n---\n",
++        "an empty name does not eat the next line"
++    );
+     assert_eq!(rename_frontmatter_name("---\ndescription: d\n---\n", "new"), "---\ndescription: d\n---\n");
+     assert_eq!(rename_frontmatter_name("no frontmatter", "new"), "no frontmatter");
+     assert_eq!(rename_frontmatter_name("---\nname: old\nnever closed", "new"), "---\nname: old\nnever closed");
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/seed.rs:31:
+         Some(rest) => ("\u{feff}", rest),
+         None => ("", content),
+     };
+-    let Some(open) = body0.strip_prefix("---").and_then(|r| r.strip_prefix("\r\n").or_else(|| r.strip_prefix('\n'))) else { return content.to_owned() };
++    let Some(open) = body0.strip_prefix("---").and_then(|r| r.strip_prefix("\r\n").or_else(|| r.strip_prefix('\n'))) else {
++        return content.to_owned();
++    };
+     let open_len = body0.len() - open.len();
+     let Some(k) = (0..=open.len()).filter(|&k| open.is_char_boundary(k)).find(|&k| {
+         let tail = &open[k..];
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/seed.rs:132:
+             let max_base = 64usize.checked_sub(suffix.len()).filter(|m| *m > 0)?;
+             let truncated: String = base.chars().take(max_base).collect();
+             let candidate = format!("{truncated}{suffix}");
+-            (is_valid_skill_name(&candidate) && !self.skills_dir().join(&candidate).exists() && !bundled.contains(&candidate)).then_some(candidate)
++            (is_valid_skill_name(&candidate) && !self.skills_dir().join(&candidate).exists() && !bundled.contains(&candidate))
++                .then_some(candidate)
+         })
+     }
+ 
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/seed.rs:190:
+             let src = self.assets_dir().join(&name);
+             if let Some(r) = self.rename_aside_agent_collision(&name) {
+                 if !r.stamp_cleared {
+-                    tracing::warn!("[skills] skipping this boot's seed of '{name}' — its old provenance stamp failed to clear; will retry next boot");
++                    tracing::warn!(
++                        "[skills] skipping this boot's seed of '{name}' — its old provenance stamp failed to clear; will retry next boot"
++                    );
+                     continue;
+                 }
+             }
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/store/tests.rs:67:
+     assert_eq!((&r["customized"], &r["updateAvailable"], &r["mdUpdateAvailable"]), (&json!(false), &json!(true), &json!(true)));
+     write(&s.skills_dir().join("w").join("references").join("r.md"), "my ref edit");
+     let r = row(&s);
+-    assert_eq!((&r["customized"], &r["mdCustomized"]), (&json!(true), &json!(false)), "a reference edit counts for the skill but not for SKILL.md");
++    assert_eq!(
++        (&r["customized"], &r["mdCustomized"]),
++        (&json!(true), &json!(false)),
++        "a reference edit counts for the skill but not for SKILL.md"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/store/tests.rs:192:
+     write(&file, "my edit");
+     let hash = content_hash("ref v2");
+     let stale = s.resolve_skill_file("w", "references/r.md", Take::Shipped, "0000000000000000").unwrap().unwrap_err();
+-    assert_eq!(stale, ResolveRefusal::Stale { message: "the shipped version of this file changed since you opened the diff — re-open it to see the current change", shipped_hash: hash.clone() });
++    assert_eq!(
++        stale,
++        ResolveRefusal::Stale {
++            message: "the shipped version of this file changed since you opened the diff — re-open it to see the current change",
++            shipped_hash: hash.clone()
++        }
++    );
+     assert_eq!(read(&file), "my edit", "a stale token discards nothing");
+     assert!(s.resolve_skill_file("w", "references/r.md", Take::Mine, &hash).unwrap().is_ok());
+     assert_eq!(read(&file), "my edit", "keeping mine leaves the file byte-identical");
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/store/tests.rs:202:
+     let hash3 = content_hash("ref v3");
+     assert!(s.resolve_skill_file("w", "references/r.md", Take::Shipped, &hash3).unwrap().is_ok());
+     assert_eq!(read(&file), "ref v3");
+-    assert_eq!(read(&s.base_dir().join(".pre-ff-backups").join("w").join("references").join("r.md")), "my edit", "the discarded text was backed up first");
++    assert_eq!(
++        read(&s.base_dir().join(".pre-ff-backups").join("w").join("references").join("r.md")),
++        "my edit",
++        "the discarded text was backed up first"
++    );
+     assert!(matches!(s.resolve_skill_file("w", "references/r.md", Take::Mine, &hash3).unwrap(), Err(ResolveRefusal::NotDiverged(_))));
+     assert!(matches!(s.resolve_skill_file("w", "SKILL.md", Take::Mine, &hash3).unwrap(), Err(ResolveRefusal::Invalid(_))));
+     assert!(matches!(s.resolve_skill_file("w", "../x", Take::Mine, &hash3).unwrap(), Err(ResolveRefusal::Invalid(_))));
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/store.rs:206:
+ 
+     /// `resolveSkillFile`: keep mine (base := shipped, the file untouched) or take shipped (the overwritten content backed up first), for one
+     /// diverged reference or script file. `SKILL.md` has its own adopt and reset.
+-    pub fn resolve_skill_file(&self, name: &str, rel: &str, take: Take, expected_hash: &str) -> Result<Result<(), ResolveRefusal>, GuardError> {
++    pub fn resolve_skill_file(
++        &self,
++        name: &str,
++        rel: &str,
++        take: Take,
++        expected_hash: &str,
++    ) -> Result<Result<(), ResolveRefusal>, GuardError> {
+         use ResolveRefusal::{Invalid, NotDiverged, NotFound, Stale};
+         if !is_valid_skill_name(name) {
+             return Ok(Err(Invalid("invalid skill name")));
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/tracked/tests.rs:85:
+ #[test]
+ fn only_a_pristine_out_of_date_file_advances_and_each_file_is_judged_alone() {
+     let (_t, s) = fixture();
+-    bundle(&s, "w", &[("SKILL.md", "x"), ("references/pristine.md", "new"), ("references/edited.md", "new"), ("references/current.md", "same")]);
++    bundle(
++        &s,
++        "w",
++        &[("SKILL.md", "x"), ("references/pristine.md", "new"), ("references/edited.md", "new"), ("references/current.md", "same")],
++    );
+     let store = s.skills_dir().join("w");
+     write(&store.join("SKILL.md"), "customized skill md");
+     for (f, text) in [("pristine.md", "old"), ("edited.md", "my edit"), ("current.md", "same")] {
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/tracked/tests.rs:118:
+     write(&s.skills_dir().join("w").join("references").join("r.md"), "x");
+     write(&s.skills_dir().join("secret.txt"), "outside the skill");
+     assert!(s.is_tracked_file("w", "SKILL.md") && s.is_tracked_file("w", "references/r.md"));
+-    for bad in ["../secret.txt", "references/../../secret.txt", "/etc/passwd", "C:/Windows/win.ini", "references\\r.md", "References/r.md", "references/", "", "nope.md", "references/r.md/"] {
++    for bad in [
++        "../secret.txt",
++        "references/../../secret.txt",
++        "/etc/passwd",
++        "C:/Windows/win.ini",
++        "references\\r.md",
++        "References/r.md",
++        "references/",
++        "",
++        "nope.md",
++        "references/r.md/",
++    ] {
+         assert!(!s.is_tracked_file("w", bad), "{bad:?}");
+     }
+     assert!(!s.is_tracked_file("../w", "SKILL.md") && !s.is_tracked_file("W", "SKILL.md"));
+Diff in <home>/loom-judge/r-2d868448-r2/tree/crates/loom-skills/src/tracked.rs:130:
+     pub(crate) fn customization_state(&self, name: &str, store_content: &str) -> (bool, bool) {
+         let Some(shipped) = read_text(&self.asset_md(name)) else { return (false, false) };
+         let base = read_text(&self.base_file(name)).unwrap_or_else(|| shipped.clone());
+-        let (n_mine, n_base, n_shipped) = (normalize_for_compare(store_content), normalize_for_compare(&base), normalize_for_compare(&shipped));
++        let (n_mine, n_base, n_shipped) =
++            (normalize_for_compare(store_content), normalize_for_compare(&base), normalize_for_compare(&shipped));
+         (n_mine != n_base, n_base != n_shipped)
+     }
+ 
+EXIT=1
+EXIT=0

@@ -1,0 +1,43 @@
+chunk 12/24: 17 of 403 scenarios
+delivered-credentials-views
+db-legacy-connections-columns-migrate-in-place
+merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not
+mcp-manager-requests-list-filters-hides-consumed-and-never-consumes
+mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck
+orch-gate-history-fields-opid-scope-and-surface
+companion-write-routes-refuse-a-non-assistant-session
+companion-provision-config-and-status
+contract-manager-startup-text
+e2e-connections-api-key-header-and-host-rules
+requests-permission-and-credential-answers
+merge-quarantine-raise-refuse-and-clear
+orch-companion-chat-reply-and-notify-lead
+platform-git-checkout-refuses-unsafe-names
+rest-preset-prompts-crud
+session-kickoff-delivered-after-ready
+rest-write-tier-sweep
+
+(node:36589) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  delivered-credentials-views  delivered credentials list empty for a project, an unknown project is 404, and revoking validates the reason and the id  (4 checks, 1096ms)
+PASS  db-legacy-connections-columns-migrate-in-place  a connections table without its oauth, project scope, ssh, plain-http and api-key-header columns opens in place: the old row keeps its name, host and sealed secret bytes, reads as a global non-oauth non-ssh row, an http host is flagged and not rewritten, and new scoped, header and plain-http rows work  (17 checks, 5141ms)
+PASS  merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not  any staged canonical change refuses the confirm before the gate runs and stays staged, while an unstaged edit on a path the branch does not change and an unstaged delete of a path it changes do not block the landing  (13 checks, 72000ms)
+PASS  mcp-manager-requests-list-filters-hides-consumed-and-never-consumes  requests_list is scoped to the caller's project with no projectId argument, filters by state and type, hides consumed rows unless asked, narrows to the caller's own agent with mine, and reading never changes a request's state  (20 checks, 14596ms)
+PASS  mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck  a card deferred until a request is answered reads stuck when that request was dismissed, never existed or is a notice, and not stuck while it is pending or once it is answered, and a gate-fail-naming deferral is never stuck even with a dismissed request's id as its key  (25 checks, 5369ms)
+PASS  orch-gate-history-fields-opid-scope-and-surface  gate_history rows carry duration, cap, concurrency, the op id that gate_status resolves and gateRan, are scoped to the caller's own project, and the tool is absent from a worker's surface  (12 checks, 64594ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 5083ms)
+PASS  companion-provision-config-and-status  provisioning makes a companion with an in-app route, config reads mask the token, edits validate and keep the stored token, status lists it, and deleting the config retires the session  (22 checks, 4589ms)
+PASS  contract-manager-startup-text  the startup prompt a manager's engine receives when its session starts is pinned in full  (1 checks, 8977ms)
+PASS  e2e-connections-api-key-header-and-host-rules  apiKeyHeader is stored, validated and cleared on an api-key connection only; a URL-shaped host is refused naming the scheme; plain http is an explicit opt-in  (22 checks, 53ms)
+PASS  requests-permission-and-credential-answers  a permission answer is validated and records scope and expiry, and a credential answer is acknowledged without ever echoing the secret  (15 checks, 4921ms)
+PARTIAL  merge-quarantine-raise-refuse-and-clear  an unconfirmed kill of the squash raises a quarantine: the confirm says so, the list route names it, every merge (solo code, solo docs-only, batch) is refused with the exact reason and never cached, a review still works, and a credentialed clear lets the very same confirms land  (25 checks, 1 SKIPPED, 95974ms)
+        ~ SKIPPED the docs-only landing after the clear -- this host's git lacks --attr-source (git < 2.40), so the daemon cannot verify the union-merge a branch behind main needs
+PASS  orch-companion-chat-reply-and-notify-lead  chat_reply reaches a connected in-app chat and says so when nobody is listening; notify_lead files a durable message for the lead  (7 checks, 9028ms)
+PASS  platform-git-checkout-refuses-unsafe-names  the Platform Lead's git_checkout refuses option-like, reflog and ref-path branch names itself and leaves HEAD where it was  (5 checks, 5963ms)
+PASS  rest-preset-prompts-crud  preset prompt create/list/delete  (6 checks, 12ms)
+PASS  session-kickoff-delivered-after-ready  a worker's kickoff reaches the engine as its first prompt after the SessionStart hook, never on argv  (6 checks, 22509ms)
+PASS  rest-write-tier-sweep  every REST write route in the reference inventory is default-denied without the loopback secret  (6 checks, 4648ms)
+
+17/17 scenarios green, 216 checks, 1 skipped
+CHUNK 12/24 EXIT=0
+SCRIPT_EXIT=0

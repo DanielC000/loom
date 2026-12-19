@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-is-refused-while-manager-direction-is-queued-for-the-worker-and-nothing-changes  worker_park of an idle worker that holds a queued worker_message (its engine is rate-limited, so the drain holds) is refused queued-direction, whole, naming the drain, and leaves the worker live with its queue, wakes and events as they were  (3 checks, 27215ms)
+        x the park is refused queued-direction, whole, and changes nothing, queue included -- expected [false,{"parked":false,"refused":true,"reason":"queued-direction","message":"the worker has queued, unconsumed direction; let it drain and act on it first"},{"listed":true,"processState":"live","parked":false,"parkedWakeAt":null,"wakes":[],"events":[],"boots":1,"archived":false},[{"id":"8dad40e3-fcc got [false,{"parked":true,"workerSessionId":"665f613c-45c5-4f75-9eca-430fa9b4203e","wakeId":"ba69b729-60b5-4852-8825-e2af60e4603e","wakeAt":"2026-12-05T05:31:15.980Z"},{"listed":true,"processState":"live","parked":true,"parkedWakeAt":"2026-12-05T05:31:15.980Z","wakes":["ba69b729-60b5-4852-8825-e2af60e46
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:32620) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-is-refused-while-manager-direction-is-queued-for-the-worker-and-nothing-changes: kept <home>\AppData\Local\Temp\judge-failures\worker-park-is-refused-while-manager-direction-is-queued-for-the-worker-and-noth-1796448076007.log
+
+EXIT=1

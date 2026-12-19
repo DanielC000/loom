@@ -1,0 +1,13 @@
+diff --git a/crates/loom-contract/src/config/patch.rs b/crates/loom-contract/src/config/patch.rs
+index 7128f4077..58cebe920 100644
+--- a/crates/loom-contract/src/config/patch.rs
++++ b/crates/loom-contract/src/config/patch.rs
+@@ -186,7 +186,7 @@ pub fn merge_platform_patch(before: &Value, patch: &Value) -> Value {
+     for (key, value) in patch.as_object().into_iter().flatten() {
+         if value.is_null() {
+             merged.shift_remove(key);
+-        } else if PLATFORM_DEEP_MERGE_GROUPS.contains(&key.as_str()) {
++        } else if false && PLATFORM_DEEP_MERGE_GROUPS.contains(&key.as_str()) {
+             let mut group = merged.get(key).map(as_map).unwrap_or_default();
+             apply_fields(&mut group, &as_map(value));
+             merged.insert(key.clone(), Value::Object(group));

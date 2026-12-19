@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11031068KB min=2621440KB waited=0s at 2026-12-07T03:54:12.026Z
+OK   m5817-the-placeholder-of-a-missing-folder-does-not-record-that-its-latch-file-is-shared  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-latch-keeps-the-file-and-both-return-on-a-restart-until-it-is-cleared-by-id: x (clear w2 alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming the other folder (the shared-file mark) -- expec  23s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

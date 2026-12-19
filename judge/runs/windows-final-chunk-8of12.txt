@@ -1,0 +1,49 @@
+chunk 8/12: 22 of 266 scenarios
+platform-housekeeping-routes
+audit-surface-and-role-gate
+connections-ssh-repin-refusals-and-manual-edit-audit
+orch-manager-writes-stay-inside-its-own-project
+requests-amend-successor-lineage-and-empty-patch
+requests-amend-ownership-state-lineage-and-event
+companion-tools-appear-with-their-grant
+connections-api-key-crud-and-validation
+contract-rest-project-reads
+contract-tools-list-setup
+presets-crud-and-validation
+mcp-manager-surface
+merge-quarantine-leaked-index-lock-removed-and-retried
+internal-update-refused-for-a-from-source-daemon
+orch-manager-end-and-recycle
+persist-graceful-shutdown-exit
+platform-adopt-orphaned-workers-refusals
+rest-skills-seeded
+session-rate-limit-clear-and-modal-hold
+session-stop-escalates-and-reaps-descendants
+surfaces-reserved-home-and-elevated-rig-asymmetry
+mcp-mounts-follow-session-role
+
+PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 1560ms)
+PASS  audit-surface-and-role-gate  an auditor session mounts exactly the audit tools, and no other role reaches the audit router  (12 checks, 24754ms)
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 86ms)
+PASS  orch-manager-writes-stay-inside-its-own-project  a manager's agent, schedule and profile writes refuse a foreign project's agent or schedule, name the blocking foreign or archived reference on profile_delete, and leave the foreign state untouched  (25 checks, 8528ms)
+PASS  requests-amend-successor-lineage-and-empty-patch  a second session of the same agent can amend the ask the first filed, and an amend naming no field is refused  (4 checks, 11632ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 11797ms)
+PASS  companion-tools-appear-with-their-grant  a companion's MCP surface is its base tools until a capability is granted, each capability adds exactly its own tools, read mode withholds the act tools, and revoking a grant removes them again  (17 checks, 6296ms)
+PASS  connections-api-key-crud-and-validation  a bearer connection is created, listed, edited and deleted with field validation, and the secret is never returned  (20 checks, 47ms)
+PASS  contract-rest-project-reads  one project's REST reads (board, tasks, a task, agents, memory, config history, merge gate, git log, an agent's sessions, a session transcript) answer with their full pinned shapes  (10 checks, 5178ms)
+PASS  contract-tools-list-setup  a setup operator's loom-tasks and loom-setup tools/list are pinned in full  (7 checks, 5055ms)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 28ms)
+PASS  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 10827ms)
+PASS  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (7 checks, 72733ms)
+PASS  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 9ms)
+PASS  orch-manager-end-and-recycle  end_me refuses while the manager has live workers and stops it otherwise; recycle_me hands the seat to a successor and closes the old session  (6 checks, 58974ms)
+PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 1692ms)
+PASS  platform-adopt-orphaned-workers-refusals  session_adopt_orphaned_workers refuses an unknown session, the same session twice, a manager that is still live and a stopped manager with no live workers  (7 checks, 9839ms)
+PASS  rest-skills-seeded  bundled skills are seeded and readable by name  (7 checks, 86ms)
+PASS  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 4994ms)
+PASS  session-stop-escalates-and-reaps-descendants  a graceful stop of an engine that ignores Ctrl-C escalates to a hard kill, and no process of the session survives  (7 checks, 12276ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 11506ms)
+PASS  mcp-mounts-follow-session-role  each session can reach exactly the MCP mounts its role was given, and no other router  (34 checks, 17416ms)
+
+22/22 scenarios green, 263 checks, 0 skipped
+CHUNK 8/12 EXIT=0

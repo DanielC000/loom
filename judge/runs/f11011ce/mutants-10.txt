@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=2698628KB min=524288KB waited=0s at 2026-12-08T20:01:09.858Z
+judgebox run, commit a7f91def83326a8a3b129cc19c06a58664379e81 tree 0552d654d9bbdbe842add521a22c53a78ad936d7 (card f11011ce, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f11011ce/mutants-fix.json m6564
+MEM MemAvailable: 10990020 kB
+== control (unmutated): loom lib a_prepare_that_failed_before_the_skill_delivery  ran=1 failed=0
+== m6564 the-scan-runs-on-a-prepare-that-never-reached-it  file=crates/loom/src/start.rs  filter=a_prepare_that_failed_before_the_skill_delivery
+-  if outcome.report.scan_point_reached {
++  if true {
+m6564 KILLED ran=1 failed=1
+test start::tests::a_prepare_that_failed_before_the_skill_delivery_never_scans_the_working_directory ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.15s
+thread 'start::tests::a_prepare_that_failed_before_the_skill_delivery_never_scans_the_working_directory' (615142) panicked at crates/loom/src/start/tests.rs:304:5:
+EXIT-mutants-fix=0
+EXIT=0

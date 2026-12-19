@@ -1,0 +1,19 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-db-r6-killedit.mjs:97<-runner.mjs:280 worker_merge_confirm: answered 5801ms
+FAIL  db-a-landing-retires-a-second-live-session-bound-to-the-same-worktree  with two live worker sessions on one task and worktree (PLANTED as in the recycle scenario) a confirmed landing removes the worktree and leaves no live session bound to it: the landed worker and the sibling are both exited  (10 checks, 54634ms)
+        x the worktree is gone -- <home>\AppData\Local\Temp\lj-HFJa5U\h-worktrees\70cf16db-d43d-4a6c-a368-782c08658aca\abc353e9110d
+        x the landed worker and the sibling are both exited -- expected ["exited","exited"] got ["exited","live"]
+        x no live session is bound to the removed worktree -- expected 0 got 1
+        x the sweep filed one worker_retired event naming the sibling with the reason sibling_sweep -- expected ["sibling_sweep"] got []
+        x the sibling's engine process has ended, not only its row -- pid 2680
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:8276) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-landing-retires-a-second-live-session-bound-to-the-same-worktree: kept <home>\AppData\Local\Temp\judge-failures\db-a-landing-retires-a-second-live-session-bound-to-the-same-worktree-1796408928532.log
+
+EXIT=1

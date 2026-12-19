@@ -1,0 +1,64 @@
+RAM-GATE FreePhysicalMemory=28750340KB min=524288KB waited=0s at 2026-12-19T16:01:20.679Z
+# source sha (git get-tar-commit-id of the uploaded archive): fa7ace7db48f5677c4b36b1ada1c1639c3ceb0fe
+# leg: fmt  args: 
+DISK-FREE-KB 121267336
+MEM MemAvailable: 11307736 kB
+Diff in <home>/loom-judge/e0d5fefd-r2/tree-fmt/crates/loom-engine/src/deny_rules/tests/relocated_root.rs:73:
+ fn another_projects_rules_follow_every_base() {
+     let canon = aliasing(&[("/cfg/projects", "/real/store")]);
+     let rules = other_project_transcript_deny_rules(&dirs("/cfg"), POSIX, "pid1", Path::new("/r/o"), &canon, false).unwrap();
+-    assert_eq!(rules[2..], [
+-        "Read(//cfg/projects/*-pid1-*/**)",
+-        "Read(//real/store/*-pid1-*/**)",
+-        "Read(//cfg/projects/-r-o/**)",
+-        "Read(//real/store/-r-o/**)",
+-    ]);
++    assert_eq!(
++        rules[2..],
++        [
++            "Read(//cfg/projects/*-pid1-*/**)",
++            "Read(//real/store/*-pid1-*/**)",
++            "Read(//cfg/projects/-r-o/**)",
++            "Read(//real/store/-r-o/**)",
++        ]
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/e0d5fefd-r2/tree-fmt/crates/loom-engine/src/deny_rules/tests/relocated_root.rs:94:
+     let case = root_rules(r"C:\Cfg", WINDOWS, &aliasing(&[(r"C:\Cfg", r"C:\CFG"), ("C:/Cfg/projects", r"C:\CFG\projects")]));
+     assert_eq!(case, [HOME_RULE, "Read(//c/Cfg/projects/**)", "Read(C:/Cfg/projects/**)"]);
+     let short = root_rules(r"C:\LONGCO~1", WINDOWS, &aliasing(&[(r"C:\LONGCO~1", r"C:\LongConfigName")]));
+-    assert_eq!(short, [
+-        HOME_RULE,
+-        "Read(//c/LONGCO~1/projects/**)",
+-        "Read(C:/LONGCO~1/projects/**)",
+-        "Read(//c/LongConfigName/projects/**)",
+-        "Read(C:/LongConfigName/projects/**)",
+-    ]);
++    assert_eq!(
++        short,
++        [
++            HOME_RULE,
++            "Read(//c/LONGCO~1/projects/**)",
++            "Read(C:/LONGCO~1/projects/**)",
++            "Read(//c/LongConfigName/projects/**)",
++            "Read(C:/LongConfigName/projects/**)",
++        ]
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/e0d5fefd-r2/tree-fmt/crates/loom-engine/src/deny_rules/tests/relocated_root.rs:241:
+         assert_eq!(canonical_or_resolved(&dotted.join("projects")), cfg.join("projects"));
+         let rules = rules_for(&dotted, EnvPlatform::Windows);
+         let real = crate::join_normalized(&cfg.to_string_lossy(), "projects", EnvPlatform::Windows);
+-        let want = crate::permission_rules::claude_absolute_rules(crate::permission_rules::RuleTool::Read, &real, "/**", EnvPlatform::Windows);
++        let want =
++            crate::permission_rules::claude_absolute_rules(crate::permission_rules::RuleTool::Read, &real, "/**", EnvPlatform::Windows);
+         assert!(want.iter().all(|rule| rules.contains(rule)), "{rules:?} lacks {want:?}");
+     }
+ }
+EXIT-fmt=1
+EXIT=1
+EXIT=0

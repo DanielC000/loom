@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7619-ledger-row-membership-never-accepts-an-intermediate-r23",
+  "firstPass": "killed",
+  "scenario": "db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone",
+  "check": "a confirm on candidate a (not the batch's last commit) answers from the recorded landing -- expected [true,null] got [false,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a confirm on candidate a (not the batch's last commit) answers from the recorded landing -- expected [true,null] got [false,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a confirm on candidate a (not the batch's last commit) answers from the recorded landing -- expected [true,null] got [false,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2d1ceb5487a52e6daaef1f7164ab3eb3ef208d0c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T23:18:28.764Z"
+ }
+]

@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=28854200KB min=2621440KB waited=1s at 2026-12-19T10:09:38.134Z
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+OK   m8704-platform-escalation-card-is-deleted-after-filing  exit=1  killed (FIRST-PASS, unconfirmed) by lead-parked-by-idle-report-is-woken: x (L125) the escalation's board card is readable by its id -> HTTP 200 -- got 404: {"error":"task not found"}  46s
+OK   m8709-control-parked-lead-card  exit=0  (control: must be green)  46s
+OK   m8701-broken-spawn-holdoff-always-elapsed  exit=1  killed (FIRST-PASS, unconfirmed) by mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-one-past-it: x (4) that notice reports at least the 60 s holdoff since the pty last started -- [loom:worker-spawn-broken] worker ae722727-27c1-42ba-b42a-ac4887d101  30s
+OK   m8702-broken-spawn-holdoff-never-elapsed  exit=1  killed (FIRST-PASS, unconfirmed) by mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-one-past-it: x (1) the never-started notice arrived within the holdoff plus the stated margin -- 4 edges seen  143s
+OK   m8710-control-broken-spawn-holdoff  exit=0  (control: must be green)  69s
+
+3/3 mutants killed FIRST-PASS ONLY (NOT confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+!!! CONFIRMATION OFF: these are FIRST-PASS kills, NOT rule-3 confirmed; do not report this as a kill tally !!!
+EXIT=0

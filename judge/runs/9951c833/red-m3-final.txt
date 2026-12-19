@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=4549748KB min=2621440KB waited=0s at 2026-12-13T14:11:22.348Z
+selftest label: mutant=red-m3 mutant-diff=red-m3.diff.txt tree=43a003059ad4290fc9e905af3fb852827ee4a6d1
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: tier 3b: a rejection the scenario caught itself is no leak (unhandled rejection (may originate in an earlier scenario): Error: planted handled rejection |     at Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8272c5d24670/judge/tools/runner-rejection-selftest.mjs:77:132) |     at runPasses (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8272c5d24670/judge/lib/runner.mjs:292:18) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5))
+
+false !== true
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8272c5d24670/judge/tools/runner-rejection-selftest.mjs:79:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0
+EXIT=1

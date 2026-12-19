@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10997580KB min=2621440KB waited=0s at 2026-12-08T15:28:26.156Z
+OK   m6502-the-diverted-batch-refusal-carries-no-fallback-list  exit=1  killed (rule-3 confirmed) by merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-branch-as-expected: x the batch is refused as a branch divert, landing nothing and starting no fallback -- expected [false,true,[],true] got [false,true,[],false]  320s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

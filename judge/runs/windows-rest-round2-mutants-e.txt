@@ -1,0 +1,11 @@
+OK   m1176-forbidden-names-match-as-substrings  exit=1  killed by rest-api-key-header-name-is-validated-and-kept-human-only: x (A) every valid name and every near-miss of a forbidden one is accepted and echoed as sent -- expected [] got ["X-Host -> 400","Hostname -> 400","X-  4s
+OK   m1177-forbidden-names-match-as-prefixes-of-the-name  exit=1  killed by rest-api-key-header-name-is-validated-and-kept-human-only: x (A) every valid name and every near-miss of a forbidden one is accepted and echoed as sent -- expected [] got ["A -> 400","Content -> 400"]  4s
+OK   m1180-task-scoped-ack-echoes-the-stored-secret  exit=1  killed by rest-credential-answer-provisions-a-connection-and-never-returns-the-secret: x (H) task_request_get serves the same acknowledgements as the pull, and neither carries the secret it stored -- expected [true,true,false,false] got   8s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+
+--- full failing near-miss lists (from --log-dir) ---
+m1176:
+x (A) every valid name and every near-miss of a forbidden one is accepted and echoed as sent -- expected [] got ["X-Host -> 400","Hostname -> 400","X-Cookie-Token -> 400","Connection-Id -> 400","TEx -> 400","PRIVATE-TOKEN -> 400","X-Accept -> 400","Acceptx -> 400","X-Forwarded -> 400","Content -> 400","X-Content-Type -> 400"]
+m1177:
+x (A) every valid name and every near-miss of a forbidden one is accepted and echoed as sent -- expected [] got ["A -> 400","Content -> 400"]

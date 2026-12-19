@@ -1,0 +1,23 @@
+### node judge/tools/check-row-notes.mjs
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 671 pinned rows checked, 100 incomplete (0 in strict rounds)
+EXIT=0
+### node judge/traceability/map-b1.mjs --check
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 743, covered-by 82, candidate 0, not yet 763, dropped 35; reviewed 918, round rows 693
+EXIT=0
+### node judge/traceability/build-matrix.mjs --check
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 743, covered-by 82, candidate 0, not yet 763, dropped 35; reviewed 918, round rows 693
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 671 pinned rows checked, 100 incomplete (0 in strict rounds)
+EXIT=0
+### node judge/tools/check-label-length.mjs
+ok: no new check label over 150 characters, no stale allowlist entry
+EXIT=0
+### node judge/tools/b1-rounds-selftest.mjs
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+EXIT=0
+### node judge/mutants/run-mutants.mjs --check-finds
+2446 mutant(s): every find matches exactly once
+EXIT=0

@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/resume.rs b/crates/loom/src/resume.rs
+index 08d85be52..bf12a7b91 100644
+--- a/crates/loom/src/resume.rs
++++ b/crates/loom/src/resume.rs
+@@ -415,7 +415,7 @@ impl ResumeService {
+                 self.roll_back(session, &error, door).await;
+                 if error.is_killed() {
+                     // Fail closed: a worker whose retirement could not be filed answers a store fault, not the halt, so a wake is dropped rather than put back.
+-                    self.retire_killed(session).await?;
++                    let _ = self.retire_killed(session).await;
+                 }
+                 Err(error)
+             }

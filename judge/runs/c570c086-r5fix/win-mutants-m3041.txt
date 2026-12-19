@@ -1,0 +1,4 @@
+OK   m3041-the-report-reminder-is-sent-again-without-an-episode-end  exit=1  killed (rule-3 confirmed) by worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction: x (a) the later worker's first reminder came after the first worker's reminder turn ended, so the first worker's second timer had expired and drew not  1682s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0 secs=1684 freeBefore=3973892

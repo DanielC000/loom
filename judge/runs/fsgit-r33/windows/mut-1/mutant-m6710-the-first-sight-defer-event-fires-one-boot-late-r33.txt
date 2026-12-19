@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6710-the-first-sight-defer-event-fires-one-boot-late-r33\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boot-and-not-before-or-after  with origin/HEAD holding garbage and no watermark row, boots one and two defer the seed without the event, boot three files exactly one, boot four adds none  (6 checks, 13757ms)
+        x exactly one event after boot three: low severity, boot source, the checked-out branch -- expected [["primary","low","boot",["first-sight-resolve-deferred"],"master"]] got []
+        x still one event after boot four (the streak row reached 4 first): it fires once, never past the threshold -- expected [1,true] got [1,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:15708) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boot-and-not-before-or-after: kept <home>\AppData\Local\Temp\judge-failures\boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boo-1796906513230.log
+
+EXIT=1

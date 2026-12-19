@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > merge-quarantine-batch-raise: the batch merge_batch call went pending (op 381048de-8c25-4f6c-bf0c-4129ff18a0ec): read from gate_status and the manager's settle note
+FAIL  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a clear the same batch is a real attempt that lands  (16 checks, 109869ms)
+        x the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- [loom:merge-batch-failed] merge_batch [op 381048de-8c25-4f6c-bf0c-4129ff18a0ec] landed nothing via the batch path (fast-forward merge's git process tree could not be confirmed dead after a kill — refusing further cleanup to avoid racing it (canonical main may already be at e23fa9c8a4eb5036880c383b884588f26f7f1f53 if the merge itself landed before the kill); canonical repo may need manual inspection: git merge --ff-only (canonical, batch fast-forward) exceeded 15000ms, killed, but did not die within 15000ms — giving up (hung git child?)) — 0 candidate(s) routed to an individual worker_merge_confirm instead (each already notified separately); 2 candidate(s) NOT started — re-run worker_merge_confirm on them by hand (see per-candidate reasons). Per-candidate reasons: worker b6c365c4: fast-forward merge's git process tree could not be confirmed dead after a kill — refusing further cleanup to 
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21992) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-batch-raise: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-batch-raise-1796014485777.log
+
+EXIT=1

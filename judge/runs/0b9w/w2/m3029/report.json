@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3029-retained-nothing-protects-a-live-workers-worktree",
+  "firstPass": "killed",
+  "scenario": "rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal",
+  "check": "(b) only the two stopped workers are listed: the live worker's worktree is left out -- expected [2,[\"45046426-6bbf-47fd-bf50-7a47c67cfcb3\",\"d46a6b59-4ffc-4339-8d11-5ad90281fad8\"]] got [3,[\"45046426-6bbf-47fd-bf50-7a47c67cfcb3\",\"6748a625-036b-4b4e-b155-32c16635fb36\",\"d46a6b59-4ffc-4339-8",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) only the two stopped workers are listed: the live worker's worktree is left out -- expected [2,[\"ad5ac9bf-fe2f-4964-9521-e851b5d14ec0\",\"ec09e2d9-038a-4b1b-9a70-dd79bf3fca34\"]] got [3,[\"90c9d4d8-a985-4bf6-b333-97fa96701bb4\",\"ad5ac9bf-fe2f-4964-9521-e851b5d14ec0\",\"ec09e2d9-038a-4b1b-9",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) only the two stopped workers are listed: the live worker's worktree is left out -- expected [2,[\"c8feb757-8344-43c8-8ab8-6b0b0013c7b2\",\"ce134c22-6b39-4224-be8b-d5c8d3133c11\"]] got [2,[\"8886f069-b2b4-434f-9728-0cbd31e0b37c\",\"ce134c22-6b39-4224-be8b-d5c8d3133c11\"]]",
+     "error": "TypeError: Cannot read properties of undefined (reading 'reason') |     at Object.run (<repo>/judge/scenarios/b1-rest-r8-retained-redirect.mjs:36:143) |     at process.processTicksAndRejections (node:"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "410cd36657e999907b59c29060956933d9323b04",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:59:43.802Z"
+ }
+]

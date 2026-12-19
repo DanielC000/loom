@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8011-voice-prefs-read-skips-the-companion-check-r25",
+  "firstPass": "killed",
+  "scenario": "db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed",
+  "check": "(6) the read route refuses an unknown session with a 404 and an error body (TS L326) -- expected [404,\"string\"] got [200,\"undefined\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) the read route refuses an unknown session with a 404 and an error body (TS L326) -- expected [404,\"string\"] got [200,\"undefined\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) the read route refuses an unknown session with a 404 and an error body (TS L326) -- expected [404,\"string\"] got [200,\"undefined\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e77fa18828dceff4412f324d465ae5373ef1312b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:24:38.653Z"
+ }
+]

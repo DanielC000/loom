@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6568-the-batch-has-no-empty-stage-probe\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:42<-runner.mjs:280 merge_batch: went pending (op 89a94938-b82f-4339-ac61-8d10a4a5f372) 12519ms
+FAIL  merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree  a branch whose second commit repeats a file another branch already landed is dropped whole at assembly with an empty-commit reason, and its first commit does not reach the batch  (4 checks, 90797ms)
+        x one drop event names the mixed branch with the same reason, not a conflict -- expected [1,"loom/86624158747f: cherry-pick of aa72bcd produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit",false] got [1,"loom/86624158747f: commit failed while landing commit aa72bcd: On branch loom/800d9839e341\nnothing to commit, working tree clean",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:34788) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+warning: in the working copy of 'mc-mixed-new.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'mc-mixed-new.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'mc-shared.txt', LF will be replaced by CRLF the next time Git touches it
+[diag] merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-1796766870989.log
+
+EXIT=1

@@ -1,0 +1,102 @@
+RAM-GATE FreePhysicalMemory=934532KB min=524288KB waited=0s at 2026-12-08T15:36:56.689Z
+judgebox run, commit 0b722d441eb0e00db9194327980944cec330db3b tree fcf4a8111ccfb69d05dd9931e83be56986e3d032 (card 62ab2499, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11492172 kB
+Diff in <home>/loom-judge/62ab2499-fmt-35485/crates/loom/src/spawn/canonical_root/tests.rs:123:
+     assert_eq!(gitdir_target("gitdir:\n/a/b\n"), Some("/a/b"), "`\\s*` after the colon crosses a line break");
+     assert_eq!(gitdir_target("gitdir: /a/b c \t\nnext"), Some("/a/b c"));
+     assert_eq!(gitdir_target("gitdir:\n\n"), None);
+-    assert_eq!(gitdir_target("gitdir:\ngitdir: /x\n"), Some("gitdir: /x"), "the first line's colon whitespace reaches the next line's text");
+-    assert_eq!(gitdir_target("gitdir:   \n"), Some(" "), "only whitespace follows: the regex backtracks and captures its last non-break character");
++    assert_eq!(
++        gitdir_target("gitdir:\ngitdir: /x\n"),
++        Some("gitdir: /x"),
++        "the first line's colon whitespace reaches the next line's text"
++    );
++    assert_eq!(
++        gitdir_target("gitdir:   \n"),
++        Some(" "),
++        "only whitespace follows: the regex backtracks and captures its last non-break character"
++    );
+ }
+ 
+ #[cfg(unix)]
+Diff in <home>/loom-judge/62ab2499-fmt-35485/crates/loom/src/spawn/canonical_root.rs:65:
+ /// whitespace. The whitespace after the colon may include line breaks (`\s` crosses them), so `gitdir:\n/a/b` answers `/a/b`; and when nothing
+ /// but whitespace follows, the regex backtracks and captures the last whitespace character that is not a line terminator.
+ fn gitdir_target(pointer: &str) -> Option<&str> {
+-    let line_starts = std::iter::once(0).chain(pointer.char_indices().filter(|(_, c)| LINE_TERMINATORS.contains(c)).map(|(at, c)| at + c.len_utf8()));
++    let line_starts =
++        std::iter::once(0).chain(pointer.char_indices().filter(|(_, c)| LINE_TERMINATORS.contains(c)).map(|(at, c)| at + c.len_utf8()));
+     line_starts.filter_map(|at| pointer[at..].strip_prefix("gitdir:")).find_map(capture_after_key)
+ }
+ 
+Diff in <home>/loom-judge/62ab2499-fmt-35485/crates/loom/src/spawn/prepare/tests.rs:345:
+ fn a_secret_in_the_map_alone_forces_the_file_whether_it_is_an_env_value_or_a_header() {
+     let carriers = [
+         ("env", json!({ "cap": { "type": "stdio", "command": "x", "env": { "API_KEY": "env-secret-4471" } } })),
+-        ("headers", json!({ "cap": { "type": "http", "url": "http://127.0.0.1:1/mcp", "headers": { "Authorization": "Bearer hdr-secret-9102" } } })),
++        (
++            "headers",
++            json!({ "cap": { "type": "http", "url": "http://127.0.0.1:1/mcp", "headers": { "Authorization": "Bearer hdr-secret-9102" } } }),
++        ),
+     ];
+     for (block, servers) in carriers {
+         let fx = Fx::new(&format!("prep-mcpsecret-{block}"));
+Diff in <home>/loom-judge/62ab2499-fmt-35485/crates/loom/src/spawn/prepare.rs:10:
+ use loom_contract::enums::SessionRole;
+ use loom_engine::{
+     build_spawn_args, canonical_or_resolved, compute_boot_mode, disallowed_tools_for_spawn, ensure_trusted_resilient, gated_session_name,
+-    mcp_config_has_secret, other_project_transcript_deny_rules, preflight_windows_command_line, session_mcp_config_path, session_settings_path, spawn_deny_list,
+-    unlink_session_mcp_config, write_session_mcp_config, write_session_settings, CliPermissionMode, EnvPlatform, HookScripts, LockPlatform,
+-    McpConfig, Resume, SettingsError, SettingsRequest, SpawnArgsRequest, SpawnDenyInputs, SpawnDisallowInputs, TrustContext,
++    mcp_config_has_secret, other_project_transcript_deny_rules, preflight_windows_command_line, session_mcp_config_path,
++    session_settings_path, spawn_deny_list, unlink_session_mcp_config, write_session_mcp_config, write_session_settings, CliPermissionMode,
++    EnvPlatform, HookScripts, LockPlatform, McpConfig, Resume, SettingsError, SettingsRequest, SpawnArgsRequest, SpawnDenyInputs,
++    SpawnDisallowInputs, TrustContext,
+ };
+ use loom_pty::SpawnSpec;
+ use loom_session::Written;
+Diff in <home>/loom-judge/62ab2499-fmt-35485/crates/loom-engine/src/lib.rs:73:
+ pub use session_name_gate::{gated_session_name, meets_min_version, MIN_SESSION_NAME_VERSION};
+ pub use settings::{
+     any_decision_record_store_exists, assert_valid_hooks_shape, build_session_settings, hooks_shape_violations, mcp_config_has_secret,
+-    mcp_token_rides_env,
+-    session_mcp_config_path, session_settings_path, unlink_session_mcp_config, unlink_session_settings, write_session_mcp_config,
+-    write_session_settings, DroppedHook, HookScripts, SettingsError, SettingsRequest, WrittenSettings, DECISION_RECORD_STORE_KINDS,
++    mcp_token_rides_env, session_mcp_config_path, session_settings_path, unlink_session_mcp_config, unlink_session_settings,
++    write_session_mcp_config, write_session_settings, DroppedHook, HookScripts, SettingsError, SettingsRequest, WrittenSettings,
++    DECISION_RECORD_STORE_KINDS,
+ };
+ pub use transcript::{
+     encode_project_dir, engine_transcript_path, line_timestamp, list_all_transcript_ids, parse_transcript_file, read_transcript,
+Diff in <home>/loom-judge/62ab2499-fmt-35485/crates/loom-engine/src/settings.rs:309:
+     let Some(servers) = mcp_servers.as_object() else { return false };
+     servers.values().any(|server| {
+         ["env", "headers"].iter().any(|block| {
+-            server.get(block).and_then(Value::as_object).is_some_and(|values| values.values().any(|v| v.as_str().is_some_and(|s| !s.is_empty())))
++            server
++                .get(block)
++                .and_then(Value::as_object)
++                .is_some_and(|values| values.values().any(|v| v.as_str().is_some_and(|s| !s.is_empty())))
+         })
+     })
+ }
+Diff in <home>/loom-judge/62ab2499-fmt-35485/crates/loom-store/src/lib.rs:84:
+ pub use agent_writes::{AgentDelete, AgentUpdated, ConnectionGranted, DeletedAgent, Facts, ProfileUpdatePlan, UpdatePlan};
+ pub use agents::{AgentDeleted, AgentPatch, ConnectionAdded};
+ pub use api_keys::{ApiKeyPatch, KeyWrite, NewApiKey};
+-pub use session_cwds::SpawnWorldRows;
+ pub use backup::{auto_backup_dir, snapshot_filename, take_backup, take_backup_holding, take_pre_purge_backup};
+ pub use backup_watcher::{BackupWatcher, InFlight, Ticker, WatcherConfig};
+ pub use board_layout::project_task_ids;
+Diff in <home>/loom-judge/62ab2499-fmt-35485/crates/loom-store/src/lib.rs:129:
+ pub use rusqlite::Transaction;
+ pub use seed::{LeadUpgrade, RetireOperatorResult, SeedReport};
+ pub use session_archive::ArchivedPage;
++pub use session_cwds::SpawnWorldRows;
+ pub use session_exit::SpawnFailureWrite;
+ pub use session_lifecycle::{CutBaseRestamp, LifecycleWrite, Retirement, RetirementEvent, SessionDeleted};
+ pub use session_limits::LoopBreakerState;
+EXIT-fmt=1
+EXIT=1

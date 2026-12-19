@@ -1,0 +1,55 @@
+chunk 4/12: 25 of 297 scenarios
+capability-catalog-crud
+shell-terminals-lifecycle
+companion-auto-recycle-flag-rules
+orch-gate-history-fields-opid-scope-and-surface
+orch-gate-history-cancelled-outcome-and-failing-test
+setup-templates-agent-surface-refuses-a-field-carrying-profile-collision
+tasks-title-type-guard-create-update-override
+companion-capability-grants
+contract-responses-auditor
+contract-tools-list-plain
+e2e-board-hierarchy-rollups
+e2e-gateway-remote-vault-and-attachments
+e2e-terminal-pinned-geometry
+skills-user-skill-lifecycle
+mcp-setup-surface
+merge-quarantine-git-writer-raise
+orch-companion-surface-and-skills
+worker-spawn-report-merge
+persist-crash-keeps-session-resumable
+rest-version
+rest-platform-config
+agent-connection-grant
+session-hook-token-required
+rest-parameterless-reads-answer
+mcp-credentials-do-not-cross-sessions
+
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 1519ms)
+PASS  shell-terminals-lifecycle  a plain shell terminal needs a project, is listed alive, and deleting it removes it from the list; the default shell is reported  (9 checks, 318ms)
+PASS  companion-auto-recycle-flag-rules  the auto-recycle flag defaults off, persists both ways, refuses non-booleans, unknown, non-companion and unconfigured targets, and the ordinary config PUT can neither set nor clear it  (18 checks, 5507ms)
+PASS  orch-gate-history-fields-opid-scope-and-surface  gate_history rows carry duration, cap, concurrency, the op id that gate_status resolves and gateRan, are scoped to the caller's own project, and the tool is absent from a worker's surface  (12 checks, 73321ms)
+PASS  orch-gate-history-cancelled-outcome-and-failing-test  a cancelled worker gate reads outcome cancelled and never reject, and a rejected row recovers the failing test name from the gate output  (9 checks, 59891ms)
+PASS  setup-templates-agent-surface-refuses-a-field-carrying-profile-collision  through the setup assistant's tool a template apply is refused when a profile of a bundled name carries vaultWrite, and nothing is written  (4 checks, 6709ms)
+PASS  tasks-title-type-guard-create-update-override  a type-shaped title with an unrecognised type is refused on create and update unless allowNonConventionalType, while prose, valid types and field-only patches pass  (10 checks, 5140ms)
+PASS  companion-capability-grants  grants are per capability and project, validate the capability, mode and project, warn when co-granted risky levers, update only what exists, and delete by capability  (17 checks, 5326ms)
+PASS  contract-responses-auditor  the auditor's session, request, repo and transcript reads answer with their full pinned response shapes  (7 checks, 11355ms)
+PASS  contract-tools-list-plain  a plain session's loom-tasks tools/list is pinned in full  (4 checks, 5050ms)
+PASS  e2e-board-hierarchy-rollups  parent/child rollups on the board and single-task routes, reverse edges and derived resolved flags  (22 checks, 239ms)
+PASS  e2e-gateway-remote-vault-and-attachments  vault raw files and request attachments are refused without a gateway token and served with exact bytes and hardening headers with one; HEAD sizes without a body  (21 checks, 9201ms)
+PASS  e2e-terminal-pinned-geometry  a viewer attached to a session is told the project's resolved pty grid, and a project override changes what the next attach is told  (4 checks, 9856ms)
+PASS  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 143ms)
+PASS  mcp-setup-surface  a setup session mounts loom-setup with its documented tool set  (4 checks, 5014ms)
+PASS  merge-quarantine-git-writer-raise  an unconfirmed kill of the human git commit latches the repo: the commit is refused, later git writes are refused by the latch, and once the held process is gone the latch lifts and the commit lands  (11 checks, 38560ms)
+PASS  orch-companion-surface-and-skills  an enabled companion's orchestration mount carries the companion tools and no manager tools, and its self-authored skills create, refine in place, list, read and remove  (13 checks, 6774ms)
+PASS  worker-spawn-report-merge  a manager spawns a worker on a card; its done report moves the card to review; the confirmed merge lands one conventional commit and retires the worker  (18 checks, 29465ms)
+PASS  persist-crash-keeps-session-resumable  after a crash (kill, no graceful handlers) the session and its engine id survive and a manual resume relaunches the engine  (6 checks, 9675ms)
+PASS  rest-version  GET /api/version reports a semver string  (3 checks, 9ms)
+PASS  rest-platform-config  platform config resolves defaults and records overrides with history  (4 checks, 16ms)
+PASS  agent-connection-grant  granting a connection to an agent adds it once, reports whether it was new, and refuses a bad body, an unknown agent or an unknown connection  (8 checks, 165ms)
+PASS  session-hook-token-required  POST /internal/hook refuses a missing or wrong per-session token  (3 checks, 5070ms)
+PASS  rest-parameterless-reads-answer  every parameterless GET route in the reference inventory answers without a server error, with a pinned status and body kind  (3 checks, 1107ms)
+PASS  mcp-credentials-do-not-cross-sessions  a session credential opens only its own mount: not another project's manager, not its own manager's, not a worker's  (10 checks, 12846ms)
+
+25/25 scenarios green, 264 checks, 0 skipped
+CHUNK 4/12 EXIT=0

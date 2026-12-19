@@ -1,0 +1,47 @@
+RAM-GATE FreePhysicalMemory=2579088KB min=524288KB waited=1s at 2026-12-10T16:51:08.962Z
+judgebox run, commit a153f50d4a16278fc006b096c7e5008cfe8189d1 tree cbb5393c76f0ae8e2dc248b33768a25751dd78bf (card 2fe0d8a9, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/2fe0d8a9/mutants.json m6890 m6891 m6892 m6893
+MEM MemAvailable: 10834932 kB
+== control (unmutated): loom lib recover::nul_scan::sample::tests::  ran=8 failed=0
+== m6890 the-tail-of-a-long-file-is-not-sampled  file=crates/loom/src/recover/nul_scan/sample.rs  filter=recover::nul_scan::sample::tests::
+-      if size > sample_bytes * 2 {
++      if false && size > sample_bytes * 2 {
+m6890 KILLED ran=8 failed=1
+test recover::nul_scan::sample::tests::a_long_file_is_judged_by_its_head_and_its_tail ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 545 filtered out; finished in 0.00s
+thread 'recover::nul_scan::sample::tests::a_long_file_is_judged_by_its_head_and_its_tail' (825448) panicked at crates/loom/src/recover/nul_scan/sample/tests.rs:55:5:
+  left: Fine
+ right: Nul
+== m6891 containment-accepts-any-path  file=crates/loom/src/recover/nul_scan/sample.rs  filter=recover::nul_scan::sample::tests::
+-      real.strip_prefix(root).is_ok_and(|rest| !rest.as_os_str().is_empty())
++      real.is_absolute() || root.is_absolute()
+m6891 KILLED ran=8 failed=2
+test recover::nul_scan::sample::tests::is_inside_wants_a_strictly_deeper_path ... FAILED
+test recover::nul_scan::sample::tests::a_symlinked_directory_that_leaves_the_worktree_is_not_judged ... FAILED
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 545 filtered out; finished in 0.00s
+thread 'recover::nul_scan::sample::tests::is_inside_wants_a_strictly_deeper_path' (825817) panicked at crates/loom/src/recover/nul_scan/sample/tests.rs:96:5:
+thread 'recover::nul_scan::sample::tests::a_symlinked_directory_that_leaves_the_worktree_is_not_judged' (825815) panicked at crates/loom/src/recover/nul_scan/sample/tests.rs:117:5:
+  left: Nul
+ right: Skip
+== control (unmutated): loom lib recover::nul_scan::prepass::tests::  ran=9 failed=0
+== m6892 the-budget-is-not-the-wall  file=crates/loom/src/recover/nul_scan/prepass.rs  filter=recover::nul_scan::prepass::tests::
+-          match timeout_at(deadline, job).await {
++          match timeout_at(deadline + Duration::from_secs(30), job).await {
+m6892 KILLED ran=9 failed=2
+test recover::nul_scan::prepass::tests::a_scan_that_never_finishes_ends_at_the_budget_and_the_rest_are_never_started ... FAILED
+test recover::nul_scan::prepass::tests::one_hung_lane_does_not_hold_back_the_scans_the_other_lanes_finish ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 544 filtered out; finished in 5.00s
+thread 'recover::nul_scan::prepass::tests::a_scan_that_never_finishes_ends_at_the_budget_and_the_rest_are_never_started' (826621) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:128:5:
+thread 'recover::nul_scan::prepass::tests::one_hung_lane_does_not_hold_back_the_scans_the_other_lanes_finish' (826631) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:140:5:
+== m6893 a-scan-that-could-not-run-reads-as-clean  file=crates/loom/src/recover/nul_scan/prepass.rs  filter=recover::nul_scan::prepass::tests::
+-              Ok(_) => {}
++              Ok(Ok(None)) => found.push((id.clone(), NulScan::default())), Ok(_) => {}
+m6893 KILLED ran=9 failed=1
+test recover::nul_scan::prepass::tests::a_scan_that_answered_nothing_or_panicked_is_absent_and_the_others_are_kept ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 544 filtered out; finished in 0.31s
+thread 'tokio-rt-worker' (827076) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:63:23:
+thread 'recover::nul_scan::prepass::tests::a_scan_that_answered_nothing_or_panicked_is_absent_and_the_others_are_kept' (827074) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:96:5:
+  left: ["w0", "w1", "w3"]
+ right: ["w0", "w3"]
+EXIT-mutants=0
+EXIT=0

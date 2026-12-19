@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11132660KB min=2621440KB waited=0s at 2026-12-18T01:48:07.382Z
+OK   m8561-rpr-identity-clear-sweeps-orphan  exit=1  killed (rule-3 confirmed) by merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it: x (2) A is no longer listed and O is held -- expected [null,"<home>/loom-judge/r-bfd4244d58e4c9e45dd1e9bc35adcbbe65434205-a1b90cdb/t/ljq-orphan-2Tra6z  13s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

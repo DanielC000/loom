@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=6861908KB min=524288KB waited=0s at 2026-12-16T03:42:11.097Z
+judgebox run, commit 31d7b474d7da9b2a1cab67b841f8ef625d4fe898 tree fc6396d64838e6b099723a0291d496f4d6dd3e5f (card 0227fdcc, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10982852 kB
+Diff in <home>/loom-judge/0227fdcc-fmt-1041/crates/loom/src/deploy_staleness/tests.rs:594:
+     assert_eq!(resolve_repo_root(None, Some(&plain)), Some(plain.clone()), "the plain spelling is a checkout");
+     assert_eq!(resolve_repo_root(None, Some(&dotted)), None);
+     assert_eq!(resolve_repo_root(None, Some(&spaced)), None);
+-    assert_eq!(resolve_repo_root(None, Some(&dir.path().join("x.").join("..").join("repo"))), Some(plain), "a dotted segment that folds away is not one");
++    assert_eq!(
++        resolve_repo_root(None, Some(&dir.path().join("x.").join("..").join("repo"))),
++        Some(plain),
++        "a dotted segment that folds away is not one"
++    );
+ }
+ 
+ #[cfg(unix)]
+Diff in <home>/loom-judge/0227fdcc-fmt-1041/crates/loom/src/main.rs:90:
+     let addr = prepared.listener.local_addr().context("reading the bound address")?;
+     tracing::info!(%addr, gate_cap = prepared.config.orchestration.max_concurrent_gates.0, "listening");
+     let web_root = discover::web_dist(&env).await;
+-    let facts =
+-        Facts { web: WebDist { serve: discover::web_serves(&web_root).await, root: web_root }, version: discover::version(&env).await, started };
++    let facts = Facts {
++        web: WebDist { serve: discover::web_serves(&web_root).await, root: web_root },
++        version: discover::version(&env).await,
++        started,
++    };
+     let store = prepared.store.clone();
+     let hub = FleetHub::new();
+     let fleet = Arc::new(FleetSignals::new(hub.clone(), SessionFeed::new(hub.clone(), store.clone(), Handle::current())));
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,21 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-a878beb00273db46828f4d91e6851a3f1143f7c6-a67c5306/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  landing-advances-the-watermark-when-the-callers-repopath-has-a-trailing-separator-and-the-project-stores-the-plain-repo  a landing that began with a trailing-separator repoPath, whose project is PATCHed back to the plain repo while its gate runs, merges and advances the watermark  (8 checks, 47848ms)
+PASS  landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs  a landing on a seeded project that is PATCHed to the same repo with a trailing separator while its gate runs merges and advances the watermark to the landed tip  (7 checks, 45713ms)
+PASS  landing-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs  a first landing whose project is PATCHed to a different repo while its gate runs still merges but seeds no watermark under the key that now names the other repo  (7 checks, 26225ms)
+        > callSettled b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:78<-b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:25 merge_batch: answered 1919ms
+PASS  merge-batch-advances-the-watermark-when-the-callers-repopath-has-a-trailing-separator-and-the-project-stores-the-plain-repo  a batch that began with a trailing-separator repoPath, whose project is PATCHed back to the plain repo while its gate runs, lands both and advances the watermark  (9 checks, 64151ms)
+        > callSettled b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:78<-b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:25 merge_batch: answered 1835ms
+PASS  merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs  a batch on a seeded project that is PATCHed to the same repo with a trailing separator while its gate runs lands both and advances the watermark to the batch tip  (8 checks, 63925ms)
+        > callSettled b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:78<-b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:25 merge_batch: answered 1712ms
+PASS  merge-batch-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs  a first batch whose project is PATCHed to a different repo while its gate runs still lands but seeds no watermark under the key that now names the other repo  (8 checks, 44092ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+6/6 scenarios green, 47 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:854159) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

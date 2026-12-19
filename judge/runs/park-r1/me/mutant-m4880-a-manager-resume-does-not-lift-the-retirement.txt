@@ -1,0 +1,19 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-resume-brings-a-stopped-worker-back-as-the-same-engine-session-and-files-the-lift-of-its-retirement-and-every-stop-retires-it-again  worker_resume of a stopped worker answers resumed with wasRetired true, boots the engine on the same engine session id with the worktree and branch it had, delivers the given nudge and else the default one, un-archives it with no second session for the task and files worker_retirement_lifted, and a later worker_stop retires it again before a second resume lifts that too  (6 checks, 131188ms)
+        x worker_resume answers resumed with the engine session, task, branch, worktree, wasRetired true, wasParked false, the nudge queued and the capacity -- expected [false,{"resumed":true,"workerSessionId":"07837925-9ef4-4570-b77a-1346f760de21","engineSessionId":"c17fae59-74d4-4fcd-8574-8bf9904eb94f","taskId":"8fbd37e6-08f2-4784-806c-d25ba1495bc1","branch":"loom/f3ea3ccca71d","worktreePath":"<home>\\AppData\\Local\\Temp\\lj-QtVhuf\\h-worktrees\\20a613 got [false,{"error":"session was administratively retired (worker_stop/killAllWorkers/auto-retire/merge-confirm/sibling-sweep) — only a manual (human) resume may force it"}]
+        x the engine booted again on the same engine session id -- expected "c17fae59-74d4-4fcd-8574-8bf9904eb94f" got undefined
+        x the nudge reached the engine with the manager tag -- expected [true] got []
+        x one worker_retirement_lifted event names the manager's resume, the worker is no longer archived and is live on the fleet view -- expected [[{"reason":"manager_worker_resume"}],false,"live"] got [[],true,"dangling"]
+        x no second session exists for the task, in the sessions list or the fleet view -- expected [1,1] got [0,1]
+        ! Error: timed out waiting for the resumed worker idle |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/36232cddba33/judge/lib/client.mjs:32:9) |     at async Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/36232cddba33/judge/scenarios/b1-park-r1-resume.mjs:34:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/36232cddba33/judge/lib/runner.mjs:280:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:32848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-resume-brings-a-stopped-worker-back-as-the-same-engine-session-and-files-the-lift-of-its-retirement-and-every-stop-retires-it-again: kept <home>\AppData\Local\Temp\judge-failures\worker-resume-brings-a-stopped-worker-back-as-the-same-engine-session-and-files--1796437194958.log
+
+EXIT=1

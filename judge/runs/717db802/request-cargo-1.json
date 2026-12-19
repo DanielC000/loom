@@ -1,0 +1,39 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom",
+    "loom-store"
+  ],
+  "testFilter": [
+    "recovery::",
+    "recover::awaiting::tests::",
+    "lineage::tests::",
+    "session_parked::tests::",
+    "the_stale_session_reconcile_runs_after_the_config_and_before_the_marker_and_the_bind",
+    "a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them"
+  ],
+  "expectTests": [
+    "recovery::the_backfills_come_first_the_early_reconciles_next_then_the_stale_reconcile_the_derivation_and_the_archive",
+    "recovery::the_early_settle_reconcile_runs_before_the_stale_reconcile_so_the_derivation_sees_the_corrected_lineage",
+    "recovery::each_pending_settle_lands_in_its_own_bucket_and_a_row_that_fails_aborts_nothing",
+    "recovery::the_halted_event_pass_sorts_each_lineage_and_leaves_an_ordinary_recycle_alone",
+    "recovery::a_halted_marker_left_by_a_prior_boot_is_continued_and_a_stale_one_is_cleared",
+    "recovery::the_derivation_keeps_exactly_the_workers_and_managers_a_crash_recovery_may_resume",
+    "recovery::the_archive_backstop_spares_a_parked_worker_and_a_run_and_the_backfill_never_touches_a_session_about_to_be_recovered",
+    "recovery::a_second_boot_derives_nothing_because_nothing_is_left_live",
+    "lineage::tests::the_successor_the_latest_halt_names_at_its_generation_is_the_halted_one_and_not_superseded",
+    "lineage::tests::a_generation_that_is_missing_or_not_a_number_never_matches",
+    "session_parked::tests::a_worker_is_parked_by_its_latest_park_whatever_its_state_or_task",
+    "session_parked::tests::an_unpark_or_a_retirement_after_the_park_ends_it_and_a_fresh_park_starts_it_again",
+    "recover::awaiting::tests::the_latest_done_or_blocked_report_awaits_review",
+    "recover::awaiting::tests::each_resolving_kind_after_the_report_consumes_it",
+    "the_stale_session_reconcile_runs_after_the_config_and_before_the_marker_and_the_bind",
+    "a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

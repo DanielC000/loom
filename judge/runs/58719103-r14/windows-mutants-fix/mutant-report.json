@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3922-the-pre-gate-merge-check-never-reads-the-card-title",
+  "firstPass": "killed",
+  "scenario": "mcp-a-solo-merge-confirm-refuses-a-card-title-carrying-an-html-entity-and-lands-a-clean-one",
+  "check": "(1) the refusal reason is the pre-gate entity refusal, whole -- expected \"task title contains an HTML entity — would become a permanent, unrewritable mainline commit subject; retitle the card and re-confirm\" got \"squash subject contains an HTML entity (\\\"&lt;\\\") —",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the refusal reason is the pre-gate entity refusal, whole -- expected \"task title contains an HTML entity — would become a permanent, unrewritable mainline commit subject; retitle the card and re-confirm\" got \"squash subject contains an HTML entity (\\\"&lt;\\\") —",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the refusal reason is the pre-gate entity refusal, whole -- expected \"task title contains an HTML entity — would become a permanent, unrewritable mainline commit subject; retitle the card and re-confirm\" got \"squash subject contains an HTML entity (\\\"&lt;\\\") —",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e7bb8c162146f44ece619ca298c5a972ffb749dc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ },
+ {
+  "id": "m3923-the-pre-gate-title-refusal-files-no-merge-rejected-event",
+  "firstPass": "killed",
+  "scenario": "mcp-a-solo-merge-confirm-refuses-a-card-title-carrying-an-html-entity-and-lands-a-clean-one",
+  "check": "(1) one merge_rejected event names title_html_entity -- expected [\"title_html_entity\"] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) one merge_rejected event names title_html_entity -- expected [\"title_html_entity\"] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) one merge_rejected event names title_html_entity -- expected [\"title_html_entity\"] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e7bb8c162146f44ece619ca298c5a972ffb749dc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ },
+ {
+  "id": "m3924-an-entity-title-is-refused-even-after-its-content-landed-out-of-band",
+  "firstPass": "killed",
+  "scenario": "mcp-a-solo-merge-confirm-refuses-a-card-title-carrying-an-html-entity-and-lands-a-clean-one",
+  "check": "(4) an entity title whose content already landed out of band is finalised, not refused -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) an entity title whose content already landed out of band is finalised, not refused -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) an entity title whose content already landed out of band is finalised, not refused -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e7bb8c162146f44ece619ca298c5a972ffb749dc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ },
+ {
+  "id": "m3925-the-squash-site-never-checks-the-subject-for-an-entity",
+  "firstPass": "killed",
+  "scenario": "mcp-a-card-retitled-with-an-html-entity-while-its-gate-runs-is-refused-at-the-squash-and-leaves-main-clean",
+  "check": "(1) the confirm answers not merged with the squash refusal that names the entity, whole -- expected [false,\"squash subject contains an HTML entity (\\\"&lt;\\\") — would become a PERMANENT, unrewritable mainline commit subject (this has already happened once: commit fe2c1c6b). Retitle the card ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the confirm answers not merged with the squash refusal that names the entity, whole -- expected [false,\"squash subject contains an HTML entity (\\\"&lt;\\\") — would become a PERMANENT, unrewritable mainline commit subject (this has already happened once: commit fe2c1c6b). Retitle the card ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the confirm answers not merged with the squash refusal that names the entity, whole -- expected [false,\"squash subject contains an HTML entity (\\\"&lt;\\\") — would become a PERMANENT, unrewritable mainline commit subject (this has already happened once: commit fe2c1c6b). Retitle the card ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e7bb8c162146f44ece619ca298c5a972ffb749dc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ },
+ {
+  "id": "m3926-the-squash-site-refusal-leaves-the-staged-squash-behind",
+  "firstPass": "killed",
+  "scenario": "mcp-a-card-retitled-with-an-html-entity-while-its-gate-runs-is-refused-at-the-squash-and-leaves-main-clean",
+  "check": "(1) the canonical working tree is clean -- expected \"\" got \"A  late.txt\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the canonical working tree is clean -- expected \"\" got \"A  late.txt\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the canonical working tree is clean -- expected \"\" got \"A  late.txt\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e7bb8c162146f44ece619ca298c5a972ffb749dc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ },
+ {
+  "id": "m3932-the-pre-gate-refusal-reason-drops-its-retitle-instruction",
+  "firstPass": "killed",
+  "scenario": "mcp-a-solo-merge-confirm-refuses-a-card-title-carrying-an-html-entity-and-lands-a-clean-one",
+  "check": "(1) the refusal reason is the pre-gate entity refusal, whole -- expected \"task title contains an HTML entity — would become a permanent, unrewritable mainline commit subject; retitle the card and re-confirm\" got \"task title contains an HTML entity — would become a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the refusal reason is the pre-gate entity refusal, whole -- expected \"task title contains an HTML entity — would become a permanent, unrewritable mainline commit subject; retitle the card and re-confirm\" got \"task title contains an HTML entity — would become a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the refusal reason is the pre-gate entity refusal, whole -- expected \"task title contains an HTML entity — would become a permanent, unrewritable mainline commit subject; retitle the card and re-confirm\" got \"task title contains an HTML entity — would become a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e7bb8c162146f44ece619ca298c5a972ffb749dc",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ }
+]

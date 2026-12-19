@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7110-tracked-edit-is-not-work-r35",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status",
+  "check": "the workers with a tracked edit, a mixed tree and a tracked .claude edit keep their directory and their branch -- expected [[true,true,true],[true,true,true]] got [[false,true,true],[false,true,true]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the workers with a tracked edit, a mixed tree and a tracked .claude edit keep their directory and their branch -- expected [[true,true,true],[true,true,true]] got [[false,true,true],[false,true,true]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the workers with a tracked edit, a mixed tree and a tracked .claude edit keep their directory and their branch -- expected [[true,true,true],[true,true,true]] got [[false,true,true],[false,true,true]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4b9e7692d3390d8157f92c5f79f5f1306e019d78",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T01:24:08.333Z"
+ }
+]

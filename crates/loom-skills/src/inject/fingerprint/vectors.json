@@ -1,0 +1,70 @@
+{
+ "a-single-skill-file": {
+  "files": [
+   {
+    "rel": "SKILL.md",
+    "hex": "2d2d2d0a6e616d653a20780a2d2d2d0a626f64790a"
+   }
+  ],
+  "fingerprint": "41bc7063364371fa888e27527db439e36bc980975a10a425d5d5bc99a65241fd"
+ },
+ "an-empty-directory": {
+  "files": [],
+  "fingerprint": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "nested-paths-and-a-dot-before-a-slash": {
+  "files": [
+   {
+    "rel": "a.md",
+    "hex": "31"
+   },
+   {
+    "rel": "a/b.md",
+    "hex": "32"
+   },
+   {
+    "rel": "a-b.md",
+    "hex": "33"
+   },
+   {
+    "rel": "references/deep/x.md",
+    "hex": "34"
+   },
+   {
+    "rel": "SKILL.md",
+    "hex": "73"
+   }
+  ],
+  "fingerprint": "5804bea0aaefb4dc4342b64c24769c49be9c303c777b2d21d90379f33768955e"
+ },
+ "an-astral-name-sorts-before-a-bmp-name-in-utf16-and-after-it-in-utf8": {
+  "files": [
+   {
+    "rel": "𝒜.md",
+    "hex": "61737472616c"
+   },
+   {
+    "rel": "ｱ.md",
+    "hex": "626d70"
+   },
+   {
+    "rel": "SKILL.md",
+    "hex": "73"
+   }
+  ],
+  "fingerprint": "01ee2eca242bb6c1266302e6570ea6972d0c0b47bd3918ce4d72340a7f8ed375"
+ },
+ "binary-bytes-and-crlf": {
+  "files": [
+   {
+    "rel": "SKILL.md",
+    "hex": "610d0a620d0a"
+   },
+   {
+    "rel": "bin/blob",
+    "hex": "00ff010200"
+   }
+  ],
+  "fingerprint": "9214ca7bc4676d65b8df77d744f804f992a393d32028034bd359035510d878c1"
+ }
+}

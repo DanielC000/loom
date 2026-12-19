@@ -1,0 +1,61 @@
+{
+  "isError": false,
+  "data": [
+    {
+      "workerSessionId": "<id:1>",
+      "taskId": "<id:2>",
+      "processState": "live",
+      "busy": false,
+      "branch": "loom/<branch>",
+      "ctxInputTokens": null,
+      "ctxPct": null,
+      "ctxMeasuredAt": null,
+      "ctxMidTurn": false,
+      "contextTelemetry": true,
+      "neverCompletedTurn": false,
+      "model": null,
+      "lastActivity": "<ts>",
+      "lastEngineOutputAt": "<epoch>",
+      "composerDirtyLen": 0,
+      "composerDirtyLenBelieved": 0,
+      "unconfirmedDeliveryMs": null,
+      "midSessionModalSince": null,
+      "kickoffConfirmPending": null,
+      "pendingQueueDepth": 0,
+      "currentTurnBusyForMs": null,
+      "codexBootStuck": null,
+      "lastMismatchReplay": null,
+      "lastMismatchFusion": null,
+      "lastMismatchPastedContentWrapReplay": null,
+      "lastMismatch": null,
+      "lastMismatchNoticeSuppressed": null,
+      "lastPasteTripwireGiveUp": null,
+      "lastFlushAttribution": null,
+      "pendingMerge": null,
+      "rateLimitedUntil": null,
+      "rateLimitDeadline": null,
+      "contextExhaustedAt": null,
+      "worktreePathAliases": 0,
+      "reportedState": null,
+      "awaitingReview": false,
+      "staleReport": null,
+      "directive": {
+        "msgId": null,
+        "state": "none",
+        "at": null
+      },
+      "staleDirective": null,
+      "parkedDirective": null,
+      "archivedWithoutReport": false,
+      "parked": false,
+      "parkedWakeAt": null,
+      "unresolvedCascade": null,
+      "capacity": {
+        "cap": 3,
+        "live": 1,
+        "inFlight": 0,
+        "free": 2
+      }
+    }
+  ]
+}

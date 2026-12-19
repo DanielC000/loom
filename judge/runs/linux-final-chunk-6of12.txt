@@ -1,0 +1,50 @@
+chunk 6/12: 22 of 266 scenarios
+event-triggers-crud
+project-purge-archived-only-and-confirmed
+companion-config-heartbeat-prompt-and-home
+orch-worker-set-mode-validation-and-audit
+merge-gate-skips-a-docs-only-landing-but-not-a-code-one
+worker-run-gate-failure-nudge-reaches-the-worker
+board-column-layout-contract
+companion-lifecycle-flags-and-logs
+contract-responses-orchestration-project
+contract-tools-list-worker
+requests-acknowledge-read-and-notices
+mcp-memory-roundtrip
+merge-quarantine-batch-present-index-lock
+orch-deploy-runs-the-human-set-command
+orch-worker-reads-and-recovery
+persist-crash-recovers-in-flight-worker
+platform-git-and-vault-writes
+rest-profiles-seeded
+session-rest-merge-lands-worker-branch
+session-spawn-env-scrub-and-disallowed-tools
+setup-templates-and-end-me
+internal-routes-need-loopback-secret
+
+PASS  event-triggers-crud  an event trigger needs a known event kind, a mode and its matching target, can be edited and disabled, and is deleted idempotently  (19 checks, 5731ms)
+PASS  project-purge-archived-only-and-confirmed  an archived project can be purged only with its exact name, after a preview, and an active or unknown one is refused  (10 checks, 57ms)
+PASS  companion-config-heartbeat-prompt-and-home  the masked config reports a raw null heartbeatPrompt beside the resolved default, round-trips a real override, and a non-companion session cannot be configured  (7 checks, 4623ms)
+PASS  orch-worker-set-mode-validation-and-audit  worker_set_mode refuses bypassPermissions, unknown modes, plan for a worker and a worker that is not the caller's, and every accepted call files a set_worker_mode event under the manager  (11 checks, 17333ms)
+PASS  merge-gate-skips-a-docs-only-landing-but-not-a-code-one  under a red gate command a landing that changes only files under docs/ is let through without running the gate, while a landing that changes code is refused  (3 checks, 43386ms)
+PASS  worker-run-gate-failure-nudge-reaches-the-worker  a worker gate that outlasts the sync wait and then fails pushes exactly one failure nudge naming the op id into the worker's own session  (4 checks, 43163ms)
+PASS  board-column-layout-contract  PUT columns validates the layout, rejects a stale editor with 409 and the current layout, and applies a rename  (9 checks, 36ms)
+PASS  companion-lifecycle-flags-and-logs  restricted tools, lead mode and auto-recycle are boolean switches set per companion, recycle needs an exhausted context, upgrade answers the session, and the conversation logs start empty  (22 checks, 7723ms)
+PASS  contract-responses-orchestration-project  the manager's agent, board column, schedule, request, escalation, event and gate-read tools answer with their full pinned response shapes  (15 checks, 5993ms)
+PASS  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 5077ms)
+PASS  requests-acknowledge-read-and-notices  a pending request can be snoozed and un-snoozed, marked read in a batch, and a notice is terminal until the human dismisses it  (19 checks, 4902ms)
+PASS  mcp-memory-roundtrip  project memory write/read is visible over REST and updates are version-gated  (5 checks, 4581ms)
+PARTIAL  merge-quarantine-batch-present-index-lock  a real .git/index.lock in the canonical repo refuses a batch before anything is assembled, raises no latch, and the same batch lands both branches once the lock is gone  (1 checks, 1 SKIPPED, 4845ms)
+        ~ SKIPPED the batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  orch-deploy-runs-the-human-set-command  deploy exists only while a human has set orchestration.deployCommand, runs it, reports success or the failing exit code with its output tail, is rate limited per manager and settles in gate_status  (12 checks, 5597ms)
+PASS  orch-worker-reads-and-recovery  a manager reads a worker's transcript and filed reports and runs the recovery levers on it, and cannot reach another project's worker  (23 checks, 31222ms)
+PASS  persist-crash-recovers-in-flight-worker  after a daemon crash the manager and its in-flight worker are resumed by boot reconcile and the worker is back in worker_list  (5 checks, 26767ms)
+PASS  platform-git-and-vault-writes  git_create_branch, git_checkout, git_commit and git_push act on the project's repo and refuse unsafe input; vault_write confines itself to the vault and commits  (27 checks, 6645ms)
+PASS  rest-profiles-seeded  bundled profiles are seeded with stable names and roles  (2 checks, 9ms)
+PASS  session-rest-merge-lands-worker-branch  the human merge route lands a worker's commit on the project repo, and refuses a session that is not a worker or does not exist  (6 checks, 10682ms)
+PASS  session-spawn-env-scrub-and-disallowed-tools  the engine's env drops the daemon's inherited Claude and Anthropic variables, and each role gets its own --disallowedTools set  (12 checks, 10372ms)
+PASS  setup-templates-and-end-me  template_list and template_apply stand up a template in a user project once and refuse the reserved home; end_me stops the calling session  (12 checks, 8605ms)
+PASS  internal-routes-need-loopback-secret  every /internal route except the hook relay refuses a caller without the loopback secret, reads included, and the secret opens the read-only quarantine list  (13 checks, 17ms)
+
+22/22 scenarios green, 244 checks, 1 skipped
+CHUNK 6/12 EXIT=0

@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2535940KB min=524288KB waited=1s at 2026-12-08T19:59:41.374Z
+judgebox run, commit a7f91def83326a8a3b129cc19c06a58664379e81 tree 0552d654d9bbdbe842add521a22c53a78ad936d7 (card f11011ce, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f11011ce/mutants-fix.json m6563
+MEM MemAvailable: 11798332 kB
+== control (unmutated): loom lib a_unix_errno_is_its_libc_symbolic_name  ran=1 failed=0
+== m6563 an-errno-reads-as-the-wrong-code  file=crates/loom/src/spawn/node_code.rs  filter=a_unix_errno_is_its_libc_symbolic_name
+-  (libc::EACCES, "EACCES")
++  (libc::EACCES, "EPERM")
+m6563 KILLED ran=1 failed=1
+test spawn::node_code::tests::a_unix_errno_is_its_libc_symbolic_name ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 248 filtered out; finished in 0.00s
+thread 'spawn::node_code::tests::a_unix_errno_is_its_libc_symbolic_name' (602630) panicked at crates/loom/src/spawn/node_code/tests.rs:18:5:
+  left: Some("EPERM")
+ right: Some("EACCES")
+EXIT-mutants-fix=0
+EXIT=0

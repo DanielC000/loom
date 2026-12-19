@@ -1,0 +1,28 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "spawn::resolve::tests::",
+    "a_profile_read_that_fails",
+    "the_harness_layers_are_read_after",
+    "the_bound_profile_confers",
+    "the_fanout_exemption_is_read",
+    "the_default_harness_comes_from"
+  ],
+  "expectTests": [
+    "spawn::resolve::tests::a_resume_or_a_recycle_resolves_an_assistant_row_and_returns_its_permission",
+    "spawn::resolve::tests::a_resume_or_a_recycle_resolves_a_codex_worker_and_a_fresh_mint_is_refused",
+    "spawn::resolve::tests::a_forced_plain_spawn_ignores_a_profile_it_is_handed_and_judges_the_grants_without_it",
+    "spawn::resolve::tests::an_empty_string_profile_harness_is_no_harness_and_the_default_applies",
+    "spawn::resolve::tests::the_assistant_role_is_refused_on_a_fresh_mint_whether_explicit_or_from_the_profile",
+    "spawn::resolve::tests::an_agent_created_schedule_carries_no_human_authority",
+    "a_profile_read_that_fails_refuses_the_spawn_and_a_forced_plain_spawn_never_makes_it",
+    "the_harness_layers_are_read_after_the_grants_check_so_a_failed_read_cannot_mask_a_refusal",
+    "the_bound_profile_confers_its_role_and_a_forced_plain_spawn_never_reads_it",
+    "the_fanout_exemption_is_read_from_the_store_and_only_when_the_check_runs",
+    "the_default_harness_comes_from_the_project_over_the_platform_and_codex_is_refused"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

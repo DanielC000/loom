@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused  a solo landing writes exactly one merge_landing_started with no branch field before its one merge_done; a landing the gate refuses writes none; a batch landing writes one per landed worker, marked as a batch, before that worker's own merge_done  (11 checks, 100614ms)
+        x it names no branch -- expected undefined got "x"
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped
+
+--- stderr ---
+(node:9160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

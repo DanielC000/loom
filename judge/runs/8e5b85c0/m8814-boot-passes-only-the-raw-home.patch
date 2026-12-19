@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/boot.rs b/crates/loom/src/boot.rs
+index e321026f9..a78ec53c2 100644
+--- a/crates/loom/src/boot.rs
++++ b/crates/loom/src/boot.rs
+@@ -237,7 +237,7 @@ impl DenyRoots {
+         let raw = self.home.to_string_lossy();
+         let real = canonical_or_resolved(&self.home);
+         let real = real.to_string_lossy();
+-        let home = loom_home_unsafe_deny_root_boot_line(&[&raw, &real], self.platform, self.allow_unsafe);
++        let home = loom_home_unsafe_deny_root_boot_line(&[&raw], self.platform, self.allow_unsafe);
+         let config = claude_config_dir_unsafe_deny_root_boot_line(self.config_dir.as_deref(), self.platform, self.allow_unsafe);
+         home.into_iter().chain(config).collect()
+     }

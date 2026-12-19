@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10005304KB min=2621440KB waited=0s at 2026-12-14T06:47:50.132Z
+OK   m7502-start-guard-home-is-not-resolved-through-links  exit=1  killed (rule-3 confirmed) by cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists: x (1) with the real home's guard taken while the home was absent, start --detach through the link is refused -- expected [false,0,"loom: a start for t  7s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

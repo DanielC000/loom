@@ -1,0 +1,62 @@
+RAM-GATE FreePhysicalMemory=6432992KB min=524288KB waited=0s at 2026-12-08T22:06:39.451Z
+judgebox run, commit 5b37792b7b72070b1be77e63e06680309d9b3b7d tree 44f38355f9efb64344ec44e3a8608948eca49b05 (card a2d7583f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/a2d7583f/mutants.json m6601 m6602 m6603 m6604 m6605 m6606
+MEM MemAvailable: 11342340 kB
+== control (unmutated): loom lib the_profile_allow_is_layered  ran=1 failed=0
+== m6601 the-baseline-allow-is-not-unioned-back  file=crates/loom/src/spawn/resolve/permission.rs  filter=the_profile_allow_is_layered
+-  if !policy.allow.iter().any(|allowed| allowed == entry) {
++  if false {
+m6601 KILLED ran=1 failed=1
+test spawn::resolve::tests::the_profile_allow_is_layered_in_order_and_the_baseline_is_always_present ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 267 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::the_profile_allow_is_layered_in_order_and_the_baseline_is_always_present' (1082071) panicked at crates/loom/src/spawn/resolve/tests.rs:186:5:
+  left: ["Read", "Bash(ls:*)", "Edit"]
+ right: ["Read", "Bash(ls:*)", "Edit", "mcp__loom-tasks"]
+== control (unmutated): loom lib only_a_worker_or_assistant_boot_cycle  ran=1 failed=0
+== m6602 the-worker-boot-cycle-pin-is-dropped  file=crates/loom/src/spawn/resolve/permission.rs  filter=only_a_worker_or_assistant_boot_cycle
+-  if matches!(role, Some(SessionRole::Worker | SessionRole::Assistant)) {
++  if false {
+m6602 KILLED ran=1 failed=1
+test spawn::resolve::tests::only_a_worker_or_assistant_boot_cycle_target_is_pinned_to_auto ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 267 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::only_a_worker_or_assistant_boot_cycle_target_is_pinned_to_auto' (1083506) panicked at crates/loom/src/spawn/resolve/tests.rs:203:5:
+  left: JsNumber(0.0)
+ right: JsNumber(2.0)
+== control (unmutated): loom resolve_spawn the_bound_profile_confers  ran=1 failed=0
+== m6603 a-forced-plain-spawn-still-looks-up-the-profile  file=crates/loom/src/spawn/resolve.rs  filter=the_bound_profile_confers
+-  agent.profile_id.as_deref().filter(|_| !force_plain)
++  agent.profile_id.as_deref()
+m6603 KILLED ran=1 failed=1
+test the_bound_profile_confers_its_role_and_a_forced_plain_spawn_never_reads_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.22s
+thread 'the_bound_profile_confers_its_role_and_a_forced_plain_spawn_never_reads_it' (1085484) panicked at crates/loom/tests/resolve_spawn.rs:71:5:
+  left: (Some(Worker), Some(Worker), Some("hello"))
+ right: (None, None, Some("hello"))
+== control (unmutated): loom lib a_skills_subset_is_dropped  ran=1 failed=0
+== m6604 a-diverging-locked-role-keeps-the-skills-subset  file=crates/loom/src/spawn/resolve.rs  filter=a_skills_subset_is_dropped
+-  session_skills_for_role(role.as_ref().map(SessionRole::as_str), resolved.role
++  session_skills_for_role(resolved.role.as_ref().map(SessionRole::as_str), resolved.role
+m6604 KILLED ran=1 failed=1
+test spawn::resolve::tests::a_skills_subset_is_dropped_when_a_locked_session_role_diverges_from_the_profiles ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 267 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::a_skills_subset_is_dropped_when_a_locked_session_role_diverges_from_the_profiles' (1086619) panicked at crates/loom/src/spawn/resolve/tests.rs:219:5:
+  left: Some(["worker"])
+ right: None
+== control (unmutated): loom lib a_default_codex_stays_on_claude  ran=1 failed=0
+== m6605 a-default-codex-ignores-the-compat-skip  file=crates/loom/src/spawn/resolve/harness.rs  filter=a_default_codex_stays_on_claude
+-  if items.is_empty() {
++  if true {
+m6605 KILLED ran=1 failed=1
+test spawn::resolve::tests::a_default_codex_stays_on_claude_for_a_profile_codex_cannot_honour_and_says_why ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 267 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::a_default_codex_stays_on_claude_for_a_profile_codex_cannot_honour_and_says_why' (1088235) panicked at crates/loom/src/spawn/resolve/tests.rs:100:23:
+== control (unmutated): loom lib a_resolved_codex_for_a_transcript_root_role  ran=1 failed=0
+== m6606 a-transcript-root-role-keeps-a-resolved-codex  file=crates/loom/src/spawn/resolve/harness.rs  filter=a_resolved_codex_for_a_transcript_root_role
+-  && is_transcript_root_deny_role(role.as_str()))
++  && false)
+m6606 KILLED ran=1 failed=1
+test spawn::resolve::tests::a_resolved_codex_for_a_transcript_root_role_is_forced_to_claude_and_its_provider_dropped ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 267 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::a_resolved_codex_for_a_transcript_root_role_is_forced_to_claude_and_its_provider_dropped' (1089995) panicked at crates/loom/src/spawn/resolve/tests.rs:100:23:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/spawn/claim.rs b/crates/loom/src/spawn/claim.rs
+index 567c6ca27..6202075d2 100644
+--- a/crates/loom/src/spawn/claim.rs
++++ b/crates/loom/src/spawn/claim.rs
+@@ -179,7 +179,7 @@ impl ClaimBuilder {
+         let pause = Arc::clone(&self.pause);
+         let (task, manager) = (task.map(str::to_owned), manager.map(str::to_owned));
+         Box::new(move || {
+-            if pause.kill_epoch() != admission.decided_at {
++            if false && pause.kill_epoch() != admission.decided_at {
+                 return Some(ClaimRefused::killed(mode, task));
+             }
+             let paused = match &manager {

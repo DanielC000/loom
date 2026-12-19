@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/deny_rules.rs b/crates/loom-engine/src/deny_rules.rs
+index 0e6715038..b8a129162 100644
+--- a/crates/loom-engine/src/deny_rules.rs
++++ b/crates/loom-engine/src/deny_rules.rs
+@@ -104,7 +104,7 @@ pub fn other_project_transcript_deny_rules(
+     let by_id = format!("*-{other_project_id}-*");
+     let mut rules = vec![format!("Read(~/.claude/projects/{by_id}/**)"), format!("Read(~/.claude/projects/{encoded}/**)")];
+     if dirs.has_config_dir() {
+-        let bases = relocated_root_bases(dirs, platform, canonicalize, allow_unsafe)?;
++        let bases = vec![dirs.projects_root_text(platform)];
+         rules.extend(rules_over_bases(&bases, &format!("/{by_id}/**"), platform));
+         rules.extend(rules_over_bases(&bases, &format!("/{encoded}/**"), platform));
+     }

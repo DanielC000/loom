@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag  a store copy that differs from its shipped text only by line endings reads unedited; a real edit reads edited; publish copies it over the asset and reset takes the shipped text back, both clearing the flag; a user-made skill cannot be published  (14 checks, 1819ms)
+        x (local) publishing it answers 404 no bundled version and mints no asset directory -- expected [404,{"error":"no bundled version for this skill"},false] got [200,{"ok":true},true]
+        x (local) it carries no edited flag at all -- expected [true,false] got [true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1138790) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag: kept /tmp/judge-failures/skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-re-1796266519837.log
+
+EXIT=1

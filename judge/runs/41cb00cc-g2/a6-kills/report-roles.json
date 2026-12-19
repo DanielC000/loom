@@ -1,0 +1,310 @@
+[
+ {
+  "id": "m4171-the-platform-lead-also-drops-native-task-tracking-not",
+  "firstPass": "killed",
+  "scenario": "session-spawn-disallowed-tools-of-every-role",
+  "check": "a platform session's --disallowedTools set -- expected [\"TaskCreate\",\"TaskGet\",\"TaskList\",\"TaskOutput\",\"TaskStop\",\"TaskUpdate\"] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a platform session's --disallowedTools set -- expected [\"TaskCreate\",\"TaskGet\",\"TaskList\",\"TaskOutput\",\"TaskStop\",\"TaskUpdate\"] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a platform session's --disallowedTools set -- expected [\"TaskCreate\",\"TaskGet\",\"TaskList\",\"TaskOutput\",\"TaskStop\",\"TaskUpdate\"] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4172-the-auditor-keeps-native-task-tracking",
+  "firstPass": "killed",
+  "scenario": "session-spawn-disallowed-tools-of-every-role",
+  "check": "a auditor session's --disallowedTools set -- expected [\"AskUserQuestion\",\"CronCreate\",\"CronDelete\",\"CronList\",\"EnterPlanMode\",\"ExitPlanMode\",\"RemoteTrigger\",\"ScheduleWakeup\",\"TaskCreate\",\"TaskGet\",\"TaskList\",\"TaskOutput\",\"TaskStop\",\"TaskUpdate\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a auditor session's --disallowedTools set -- expected [\"AskUserQuestion\",\"CronCreate\",\"CronDelete\",\"CronList\",\"EnterPlanMode\",\"ExitPlanMode\",\"RemoteTrigger\",\"ScheduleWakeup\",\"TaskCreate\",\"TaskGet\",\"TaskList\",\"TaskOutput\",\"TaskStop\",\"TaskUpdate\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a auditor session's --disallowedTools set -- expected [\"AskUserQuestion\",\"CronCreate\",\"CronDelete\",\"CronList\",\"EnterPlanMode\",\"ExitPlanMode\",\"RemoteTrigger\",\"ScheduleWakeup\",\"TaskCreate\",\"TaskGet\",\"TaskList\",\"TaskOutput\",\"TaskStop\",\"TaskUpdate\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4173-the-manager-keeps-native-task-tracking",
+  "firstPass": "killed",
+  "scenario": "session-spawn-disallowed-tools-of-every-role",
+  "check": "a manager session's --disallowedTools set -- expected [\"CronCreate\",\"CronDelete\",\"CronList\",\"RemoteTrigger\",\"ScheduleWakeup\",\"TaskCreate\",\"TaskGet\",\"TaskList\",\"TaskOutput\",\"TaskStop\",\"TaskUpdate\"] got [\"CronCreate\",\"CronDelete\",\"CronList\",\"Remot",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a manager session's --disallowedTools set -- expected [\"CronCreate\",\"CronDelete\",\"CronList\",\"RemoteTrigger\",\"ScheduleWakeup\",\"TaskCreate\",\"TaskGet\",\"TaskList\",\"TaskOutput\",\"TaskStop\",\"TaskUpdate\"] got [\"CronCreate\",\"CronDelete\",\"CronList\",\"Remot",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a manager session's --disallowedTools set -- expected [\"CronCreate\",\"CronDelete\",\"CronList\",\"RemoteTrigger\",\"ScheduleWakeup\",\"TaskCreate\",\"TaskGet\",\"TaskList\",\"TaskOutput\",\"TaskStop\",\"TaskUpdate\"] got [\"CronCreate\",\"CronDelete\",\"CronList\",\"Remot",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4174-the-setup-assistant-may-self-schedule",
+  "firstPass": "killed",
+  "scenario": "session-spawn-disallowed-tools-of-every-role",
+  "check": "a setup session's --disallowedTools set -- expected [\"AskUserQuestion\",\"CronCreate\",\"CronDelete\",\"CronList\",\"EnterPlanMode\",\"ExitPlanMode\",\"RemoteTrigger\",\"ScheduleWakeup\"] got [\"AskUserQuestion\",\"EnterPlanMode\",\"ExitPlanMode\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a setup session's --disallowedTools set -- expected [\"AskUserQuestion\",\"CronCreate\",\"CronDelete\",\"CronList\",\"EnterPlanMode\",\"ExitPlanMode\",\"RemoteTrigger\",\"ScheduleWakeup\"] got [\"AskUserQuestion\",\"EnterPlanMode\",\"ExitPlanMode\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a setup session's --disallowedTools set -- expected [\"AskUserQuestion\",\"CronCreate\",\"CronDelete\",\"CronList\",\"EnterPlanMode\",\"ExitPlanMode\",\"RemoteTrigger\",\"ScheduleWakeup\"] got [\"AskUserQuestion\",\"EnterPlanMode\",\"ExitPlanMode\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4175-the-assistant-may-self-schedule",
+  "firstPass": "killed",
+  "scenario": "session-spawn-disallowed-tools-of-every-role",
+  "check": "an assistant session drops the human-prompt and self-scheduling tools, and leaves native task tracking and the worker-only pair allowed -- [\"Agent\",\"AskUserQuestion\",\"Bash\",\"Edit\",\"EnterPlanMode\",\"ExitPlanMode\",\"MultiEdit\",\"NotebookEdit\",\"Task\",\"WebFetch\",\"WebSearch\",\"Write\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "an assistant session drops the human-prompt and self-scheduling tools, and leaves native task tracking and the worker-only pair allowed -- [\"Agent\",\"AskUserQuestion\",\"Bash\",\"Edit\",\"EnterPlanMode\",\"ExitPlanMode\",\"MultiEdit\",\"NotebookEdit\",\"Task\",\"WebFetch\",\"WebSearch\",\"Write\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "an assistant session drops the human-prompt and self-scheduling tools, and leaves native task tracking and the worker-only pair allowed -- [\"Agent\",\"AskUserQuestion\",\"Bash\",\"Edit\",\"EnterPlanMode\",\"ExitPlanMode\",\"MultiEdit\",\"NotebookEdit\",\"Task\",\"WebFetch\",\"WebSearch\",\"Write\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4176-the-workspace-auditor-may-ask-the-human",
+  "firstPass": "killed",
+  "scenario": "session-spawn-disallowed-tools-of-every-role",
+  "check": "a workspace-auditor session's --disallowedTools set -- expected [\"AskUserQuestion\",\"CronCreate\",\"CronDelete\",\"CronList\",\"EnterPlanMode\",\"ExitPlanMode\",\"RemoteTrigger\",\"ScheduleWakeup\"] got [\"CronCreate\",\"CronDelete\",\"CronList\",\"RemoteTrigger\",\"ScheduleWak",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a workspace-auditor session's --disallowedTools set -- expected [\"AskUserQuestion\",\"CronCreate\",\"CronDelete\",\"CronList\",\"EnterPlanMode\",\"ExitPlanMode\",\"RemoteTrigger\",\"ScheduleWakeup\"] got [\"CronCreate\",\"CronDelete\",\"CronList\",\"RemoteTrigger\",\"ScheduleWak",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a workspace-auditor session's --disallowedTools set -- expected [\"AskUserQuestion\",\"CronCreate\",\"CronDelete\",\"CronList\",\"EnterPlanMode\",\"ExitPlanMode\",\"RemoteTrigger\",\"ScheduleWakeup\"] got [\"CronCreate\",\"CronDelete\",\"CronList\",\"RemoteTrigger\",\"ScheduleWak",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4177-the-auditor-may-ask-the-human",
+  "firstPass": "killed",
+  "scenario": "session-spawn-disallowed-tools-of-every-role",
+  "check": "a auditor session's --disallowedTools set -- expected [\"AskUserQuestion\",\"CronCreate\",\"CronDelete\",\"CronList\",\"EnterPlanMode\",\"ExitPlanMode\",\"RemoteTrigger\",\"ScheduleWakeup\",\"TaskCreate\",\"TaskGet\",\"TaskList\",\"TaskOutput\",\"TaskStop\",\"TaskUpdate\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a auditor session's --disallowedTools set -- expected [\"AskUserQuestion\",\"CronCreate\",\"CronDelete\",\"CronList\",\"EnterPlanMode\",\"ExitPlanMode\",\"RemoteTrigger\",\"ScheduleWakeup\",\"TaskCreate\",\"TaskGet\",\"TaskList\",\"TaskOutput\",\"TaskStop\",\"TaskUpdate\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a auditor session's --disallowedTools set -- expected [\"AskUserQuestion\",\"CronCreate\",\"CronDelete\",\"CronList\",\"EnterPlanMode\",\"ExitPlanMode\",\"RemoteTrigger\",\"ScheduleWakeup\",\"TaskCreate\",\"TaskGet\",\"TaskList\",\"TaskOutput\",\"TaskStop\",\"TaskUpdate\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ }
+]

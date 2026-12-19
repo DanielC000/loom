@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=4499616KB min=524288KB waited=0s at 2026-12-06T04:34:16.181Z
+judgebox run, commit 5d57b070b80254abc46e2dbd162fbcea3733795d tree e73981489fe9cf590171dbc1e6fa366235a9f481 (card 77a5b637, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11462672 kB
+== control (unmutated): loom-mcp setup::  ran=8 failed=0
+== c25 setup-assignable-profile-allows-human-only-fields  file=crates/loom-mcp/src/setup.rs  filter=setup::
+-  agent_assignable_profile_error(profile, AssignOpts::default())
++  agent_assignable_profile_error(profile, AssignOpts { human_authorized: true, ..AssignOpts::default() })
+c25 KILLED ran=8 failed=1
+test setup::tests::a_rig_is_assignable_unless_it_is_a_locked_role_or_carries_a_human_only_field ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 55 filtered out; finished in 0.00s
+thread 'setup::tests::a_rig_is_assignable_unless_it_is_a_locked_role_or_carries_a_human_only_field' (4081437) panicked at crates/loom-mcp/src/setup.rs:108:9:
+== c26 setup-locks-no-role  file=crates/loom-mcp/src/setup.rs  filter=setup::
+-  role.filter(|r| is_locked_profile_role(r))?
++  role.filter(|r| is_locked_profile_role(r) && false)?
+c26 KILLED ran=8 failed=2
+test setup::tests::a_locked_role_is_refused_and_the_subject_and_role_are_named ... FAILED
+test setup::tests::an_agent_is_untouchable_when_its_project_is_reserved_or_its_rig_is_locked ... FAILED
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 55 filtered out; finished in 0.00s
+thread 'setup::tests::a_locked_role_is_refused_and_the_subject_and_role_are_named' (4081708) panicked at crates/loom-mcp/src/setup.rs:132:13:
+thread 'setup::tests::an_agent_is_untouchable_when_its_project_is_reserved_or_its_rig_is_locked' (4081713) panicked at crates/loom-mcp/src/setup.rs:168:9:
+EXIT-mutants2=0
+EXIT=0

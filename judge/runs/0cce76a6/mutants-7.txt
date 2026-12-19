@@ -1,0 +1,50 @@
+RAM-GATE FreePhysicalMemory=4479764KB min=524288KB waited=0s at 2026-12-16T14:34:12.614Z
+judgebox run, commit 132e7ea9e79da365ad3ba09aca99677c5fcc74b7 tree c0b455a355be2ccfe9d0f78414e75d096c98eb4e (card 0cce76a6, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11206364 kB
+== control (unmutated): loom lib orchestration::tests::an_enabled_runner  ran=1 failed=0
+== w01 scheduler-started-without-the-gates  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::an_enabled_runner
+-  scheduler::boot(settings, store.clone(), schedule_host, next_fire, Some(gates), draining.child_token());
++  { drop(gates); scheduler::boot(settings, store.clone(), schedule_host, next_fire, None, draining.child_token()) };
+w01 KILLED ran=1 failed=1
+test orchestration::tests::an_enabled_runner_with_the_gates_starts_fires_a_due_schedule_and_the_status_says_so ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1097 filtered out; finished in 0.17s
+thread 'orchestration::tests::an_enabled_runner_with_the_gates_starts_fires_a_due_schedule_and_the_status_says_so' (1502597) panicked at crates/loom/src/orchestration/tests.rs:193:9:
+== control (unmutated): loom lib orchestration::tests::a_pause_holds_a_due_schedule  ran=1 failed=0
+== w08 private-latch-for-the-scheduler-gates  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::a_pause_holds_a_due_schedule
+-  let gates = Gates { pause: self.pause_control(), usage:
++  let gates = Gates { pause: Arc::new(PauseLatch::new()), usage:
+w08 KILLED ran=1 failed=1
+test orchestration::tests::a_pause_holds_a_due_schedule_and_the_resume_releases_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1097 filtered out; finished in 0.34s
+thread 'orchestration::tests::a_pause_holds_a_due_schedule_and_the_resume_releases_it' (1503685) panicked at crates/loom/src/orchestration/tests.rs:304:5:
+  left: 1
+ right: 0
+== control (unmutated): loom lib a_park_wake_that_lost_the_resume_lock  ran=1 failed=1
+
+running 1 test
+test resume::tests::park_wake::a_park_wake_that_lost_the_resume_lock_to_another_start_queues_no_plan_and_is_superseded ... FAILED
+
+failures:
+
+---- resume::tests::park_wake::a_park_wake_that_lost_the_resume_lock_to_another_start_queues_no_plan_and_is_superseded stdout ----
+
+thread 'resume::tests::park_wake::a_park_wake_that_lost_the_resume_lock_to_another_start_queues_no_plan_and_is_superseded' (1506091) panicked at crates/loom/src/resume/tests/park_wake.rs:129:5:
+assertion `left == right` failed
+  left: Ok(Resumed)
+ right: Ok(Superseded)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    resume::tests::park_wake::a_park_wake_that_lost_the_resume_lock_to_another_start_queues_no_plan_and_is_superseded
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1097 filtered out; finished in 0.37s
+
+   Compiling loom v0.0.0 (<home>/loom-judge/0cce76a6-mutants-1473/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.97s
+     Running unittests src/lib.rs (target/debug/deps/loom-11058f0aadb63037)
+error: test failed, to rerun pass `-p loom --lib`
+
+CONTROL-FAILED
+EXIT-mutants=4
+EXIT=4

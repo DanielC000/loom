@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369-lane1/packages/daemon/.judge-mutant-m6520-the-batch-records-its-retry-as-passed-whatever-it-did/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-retry.mjs:59<-runner.mjs:280 merge_batch: answered 2791ms
+FAIL  merge-batch-refuses-and-gates-each-branch-alone-when-its-single-file-retry-fails-too  a batch gate that fails on one named test file whose retry fails too lands nothing as a batch, records the retry as failed with the first failure kept, and gates each branch alone  (5 checks, 46060ms)
+        x the answer records the retry as failed with the failed-retry warning for 2 branches -- expected ["flaky-batch-fail",false,"⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 'flaky-batch-fail' in isolation once failed too. This means the failure reproduces in isolation — it is NOT an order-dependent/cross-test-pollution bug. This retry was the batch's last chance for 2 branch(es) got ["flaky-batch-fail",true,"⚠ RESCUED, THEN REJECTED: the first gate attempt's own failure was rescued — retrying 'flaky-batch-fail' in isolation passed — but the gate is REJECTED anyway: a step the original run's own '&&' chain never reached was resumed afterward and failed for real. This is a genuin
+        x the settled op fails with the same warning, which never says passed -- expected ["fail","⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 'flaky-batch-fail' in isolation once failed too. This means the failure reproduces in isolation — it is NOT an order-dependent/cross-test-pollution bug. This retry was the batch's last chance for 2 branch(es) — NONE of them la got ["fail","⚠ RESCUED, THEN REJECTED: the first gate attempt's own failure was rescued — retrying 'flaky-batch-fail' in isolation passed — but the gate is REJECTED anyway: a step the original run's own '&&' chain never reached was resumed afterward and failed for real. This is a genuine rejection, neve
+        x the answer's op id is the history row's, which records the failed retry and keeps the FIRST attempt's failing line -- expected ["b1598de4-806f-4ed3-967e-237883d27ed1",false,"flaky-batch-fail",false,"FAIL  flaky-batch-fail  (exit 1)"] got ["b1598de4-806f-4ed3-967e-237883d27ed1",false,"flaky-batch-fail",true,"FAIL  flaky-batch-fail  (exit 1)"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:62612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-refuses-and-gates-each-branch-alone-when-its-single-file-retry-fails-too: kept <home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369/t/judge-failures/merge-batch-refuses-and-gates-each-branch-alone-when-its-single-file-retry-fails-1796751327084.log
+
+EXIT=1

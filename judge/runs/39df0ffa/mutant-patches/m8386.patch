@@ -1,0 +1,7 @@
+--- a/crates/loom/src/start.rs
++++ b/crates/loom/src/start.rs
+@@ -273,3 +273,3 @@
+             Ok(Some(row)) if row.rate_limited_until.is_some() => return,
+-            Ok(row) if row.as_ref().is_some_and(|row| row.rate_limit_bailed_at.is_some()) => handle.lift_rate_limit_hold().await,
++            Ok(row) if row.as_ref().is_some_and(|row| row.rate_limit_bailed_at.is_some()) => handle.resume_after_rate_limit().await,
+             Ok(_) => handle.resume_after_rate_limit().await,

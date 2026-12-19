@@ -1,0 +1,10 @@
+diff --git a/crates/loom/src/wake.rs b/crates/loom/src/wake.rs
+--- a/crates/loom/src/wake.rs
++++ b/crates/loom/src/wake.rs
+@@ -135,5 +135,5 @@ impl<H: WakeHost> WakeScheduler<H> {
+             Ok(Err(error)) => {
+                 tracing::error!(%error, "[wake] the usage window is unknown; this pass is skipped");
+-                return Ok(report);
++                true
+             }
+             Err(_) => true,

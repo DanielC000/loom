@@ -1,0 +1,41 @@
+RAM-GATE FreePhysicalMemory=2049760KB min=524288KB waited=0s at 2026-12-12T20:28:51.548Z
+judgebox run, commit b4b7e36a4ac3494e342dc2c6aedf135baccfcc96 tree d63e0d6bb9f1e506a5161dc8591c017f20d31104 (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7187 m7188 m7189 m7190
+MEM MemAvailable: 11197640 kB
+== control (unmutated): loom lib a_recycle_starts_a_linked_marked_successor  ran=1 failed=0
+== m7187 a plain insert instead of the recycle successor insert (no link, no settle marker)  file=crates/loom/src/resume/recycle.rs  filter=a_recycle_starts_a_linked_marked_successor
+-  inner.store.session_insert_recycle_successor(row.clone(), old.id.clone()).await?;
++  inner.store.session_insert(row.clone()).await?;
+m7187 KILLED ran=1 failed=1
+test resume::tests::recycle::a_recycle_starts_a_linked_marked_successor_one_generation_on_and_hands_it_the_handoff ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 708 filtered out; finished in 0.17s
+thread 'resume::tests::recycle::a_recycle_starts_a_linked_marked_successor_one_generation_on_and_hands_it_the_handoff' (3300513) panicked at crates/loom/src/resume/tests/recycle.rs:63:5:
+  left: []
+ right: [("0c99ac58-0efd-42dc-b3b9-3601fce86bab", "7c48e351-3472-4270-8cfe-44e22a9c2686")]
+== control (unmutated): loom lib only_the_steps_that_failed_run_again  ran=1 failed=0
+== m7188 the retry runs every step again, not only the failed ones  file=crates/loom/src/recycle/transfer.rs  filter=only_the_steps_that_failed_run_again
+-  failed = pass(&failed, &mut run, "STILL failing after retry").await;
++  failed = pass(steps, &mut run, "STILL failing after retry").await;
+m7188 KILLED ran=1 failed=1
+test recycle::transfer::tests::only_the_steps_that_failed_run_again ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 708 filtered out; finished in 0.00s
+thread 'recycle::transfer::tests::only_the_steps_that_failed_run_again' (3301153) panicked at crates/loom/src/recycle/transfer/tests.rs:38:5:
+  left: [Workers, Wakes, Questions, EventTriggers, PollJobs, Webhooks, PendingOwnerMessage, CapQueue, Workers, Wakes, Questions, EventTriggers, PollJobs, Webhooks, PendingOwnerMessage, CapQueue]
+ right: [Workers, Wakes, Questions, EventTriggers, PollJobs, Webhooks, PendingOwnerMessage, CapQueue, Wakes, Webhooks]
+== control (unmutated): loom recycle_carry nothing_is_read_flushed_or_carried_while_the_workers_step_failed  ran=1 failed=0
+== m7189 the pending carry runs although the workers step failed  file=crates/loom/src/recycle/carry.rs  filter=nothing_is_read_flushed_or_carried_while_the_workers_step_failed
+-  if workers_failed {
+        return PendingCarry::default();
++  if false && workers_failed {
+        return PendingCarry::default();
+m7189 BAD-SPEC old occurs 0 times
+== control (unmutated): loom lib an_incomplete_handoff_halts  ran=1 failed=0
+== m7190 a halted recycle leaves the settle marker set  file=crates/loom/src/recycle.rs  filter=an_incomplete_handoff_halts
+-  if let Err(error) = self.store.recycle_clear_settle_pending(old.to_owned()).await {
++  if let Err(error) = Ok::<(), loom_store::StoreError>(()) {
+m7190 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::an_incomplete_handoff_halts_with_both_managers_live_the_marker_cleared_and_the_halt_event_filed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 708 filtered out; finished in 0.17s
+thread 'resume::tests::recycle_settle::an_incomplete_handoff_halts_with_both_managers_live_the_marker_cleared_and_the_halt_event_filed' (3302408) panicked at crates/loom/src/resume/tests/recycle_settle.rs:126:5:
+EXIT-mutants=0
+EXIT=0

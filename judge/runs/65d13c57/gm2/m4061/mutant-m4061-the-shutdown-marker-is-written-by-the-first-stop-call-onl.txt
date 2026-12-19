@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m4061-the-shutdown-marker-is-written-by-the-first-stop-call-only/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+margin: the first marker was 49 ms old when the SIGTERM was sent
+FAIL  shutdown-marker-is-overwritten-by-a-signal-sent-while-an-earlier-stop-is-held-up-by-a-merge-in-flight  while a canonical merge squash is held inside git, a stop through POST /internal/shutdown writes the intentional marker and the daemon stays up; a SIGTERM sent then replaces it with the signal-kind record naming SIGTERM and the daemon exits  (6 checks, 29724ms)
+        x (signal) the marker was replaced by the signal-kind record of the same daemon -- expected ["signal","SIGTERM","SIGTERM",3665] got ["intentional","POST /internal/shutdown",null,3665]
+        ~ 1 fake engine process(es) outlived the daemon's stop and died within the bound
+
+pid-reuse verdicts (this process only; a shard prints its own): 1 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 1 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3656) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] shutdown-marker-is-overwritten-by-a-signal-sent-while-an-earlier-stop-is-held-up-by-a-merge-in-flight: kept <home>/work/loom/loom/out-kept-failures-linux-m4061-the-shutdown-marker-is-written-by-the-first-stop-call-only/shutdown-marker-is-overwritten-by-a-signal-sent-while-an-earlier-stop-is-held-up-1797653589818.log
+
+EXIT=1

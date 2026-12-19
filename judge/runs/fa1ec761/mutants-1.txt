@@ -1,0 +1,205 @@
+RAM-GATE FreePhysicalMemory=2290116KB min=524288KB waited=0s at 2026-12-08T11:43:23.145Z
+judgebox run, commit 8ad96959952d52939668186682bd5a96a298d58d tree 4bf38b858fbebbcf57a8b6c7061f7b0f982a4313 (card fa1ec761, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: for f in crates/loom-engine/src/deny_rules.rs crates/loom-engine/src/disallow.rs crates/loom-engine/src/env.rs crates/loom-engine/src/env_warnings.rs crates/loom-engine/src/fspath.rs crates/loom-engine/src/claude_config.rs crates/loom-engine/src/permission_rules.rs crates/loom-engine/src/loom_home_registry.rs crates/loom/src/spawn_env.rs; do tr -d '\r' < $f > $f.lf && mv $f.lf $f; done; LOOM_TEST_NO_SKIP=1 timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fa1ec761/mutants.json 
+MEM MemAvailable: 11093076 kB
+== control (unmutated): loom-engine lib deny_rules::tests  ran=17 failed=0
+== m6416 the-settings-dir-real-twin-is-dropped  file=crates/loom-engine/src/deny_rules.rs  filter=deny_rules::tests
+-  if comparison_key(&text(settings_dir_real), platform) != comparison_key(&text(settings_dir), platform) {
++  if false {
+m6416 KILLED ran=17 failed=2
+test deny_rules::tests::an_unaliased_settings_dir_is_one_rule_and_an_aliased_one_adds_the_real_directorys ... FAILED
+test deny_rules::tests::on_windows_the_two_spellings_are_one_when_only_the_case_or_the_slashes_differ ... FAILED
+test result: FAILED. 15 passed; 2 failed; 0 ignored; 0 measured; 400 filtered out; finished in 0.00s
+thread 'deny_rules::tests::an_unaliased_settings_dir_is_one_rule_and_an_aliased_one_adds_the_real_directorys' (3321391) panicked at crates/loom-engine/src/deny_rules/tests.rs:87:5:
+  left: ["Read(//h/.loom/tmp/settings/**)"]
+ right: ["Read(//h/.loom/tmp/settings/**)", "Read(//real/loom/tmp/settings/**)"]
+thread 'deny_rules::tests::on_windows_the_two_spellings_are_one_when_only_the_case_or_the_slashes_differ' (3321395) panicked at crates/loom-engine/src/deny_rules/tests.rs:101:5:
+== m6417 setup-is-exempt-from-the-instruction-registry  file=crates/loom-engine/src/deny_rules.rs  filter=deny_rules::tests
+-  .filter(|e| !e.exempt_roles.contains(&role.as_str()))
++  .filter(|e| !e.exempt_roles.contains(&role.as_str()) && role.as_str() != "setup")
+m6417 KILLED ran=17 failed=1
+test deny_rules::tests::the_instruction_registry_denies_every_role_but_the_platform_lead_and_exempts_a_session_with_no_role ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 400 filtered out; finished in 0.00s
+thread 'deny_rules::tests::the_instruction_registry_denies_every_role_but_the_platform_lead_and_exempts_a_session_with_no_role' (3321712) panicked at crates/loom-engine/src/deny_rules/tests.rs:149:9:
+== control (unmutated): loom lib spawn_env::tests  ran=25 failed=0
+== m6418 a-codex-token-rides-on-windows-only  file=crates/loom/src/spawn_env.rs  filter=spawn_env::tests
+-  Harness::Codex => true,
++  Harness::Codex => mcp_token_rides_env(platform),
+m6418 KILLED ran=25 failed=3
+test spawn_env::tests::a_codex_childs_token_rides_env_on_every_os_whenever_there_is_one ... FAILED
+test spawn_env::tests::a_spawn_env_never_prints_a_secret_in_debug_and_has_no_whole_value_equality ... FAILED
+test spawn_env::tests::every_pinned_name_is_overwritten_by_the_daemons_value_over_the_daemon_env_and_session_env ... FAILED
+thread 'spawn_env::tests::a_codex_childs_token_rides_env_on_every_os_whenever_there_is_one' (3326554) panicked at crates/loom/src/spawn_env/tests.rs:99:9:
+  left: None
+ right: Some("tok-REAL")
+thread 'spawn_env::tests::a_spawn_env_never_prints_a_secret_in_debug_and_has_no_whole_value_equality' (3326564) panicked at crates/loom/src/spawn_env/tests.rs:125:5:
+== control (unmutated): loom-engine lib debug_prints_the_env_names  ran=1 failed=0
+== m6419 the-spawn-env-debug-prints-the-values  file=crates/loom-engine/src/env.rs  filter=debug_prints_the_env_names
+-  .map(|(name, _)| name.as_str())
++  .map(|(_, value)| value.as_str())
+m6419 KILLED ran=1 failed=1
+test env::tests::debug_prints_the_env_names_and_never_a_value ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 416 filtered out; finished in 0.00s
+thread 'env::tests::debug_prints_the_env_names_and_never_a_value' (3327172) panicked at crates/loom-engine/src/env/tests.rs:607:5:
+== control (unmutated): loom-engine lib the_capability_sets_are_the_ts_lists  ran=1 failed=0
+== m6420 a-codescape-write-tool-is-renamed  file=crates/loom-engine/src/disallow.rs  filter=the_capability_sets_are_the_ts_lists
+-  "mcp__codescape__annotate",
+    "mcp__codescape__show_diff",
++  "mcp__codescape__annotate",
+    "mcp__codescape__show_diffs",
+m6420 KILLED ran=1 failed=1
+test disallow::tests::the_capability_sets_are_the_ts_lists ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 416 filtered out; finished in 0.00s
+thread 'disallow::tests::the_capability_sets_are_the_ts_lists' (3327768) panicked at crates/loom-engine/src/disallow.rs:211:9:
+  left: ["mcp__codescape__focus_flow", "mcp__codescape__highlight", "mcp__codescape__open_view", "mcp__codescape__annotate", "mcp__codescape__show_diffs", "mcp__codescape__clear_annotations"]
+ right: ["mcp__codescape__focus_flow", "mcp__codescape__highlight", "mcp__codescape__open_view", "mcp__codescape__annotate", "mcp__codescape__show_diff", "mcp__codescape__clear_annotations"]
+== m6421 an-absolute-project-id-is-accepted  file=crates/loom/src/spawn_env.rs  filter=spawn_env::tests
+-  (Some(Component::Normal(_)), None))
++  (Some(_), None))
+m6421 KILLED ran=25 failed=1
+test spawn_env::tests::a_project_id_that_is_not_one_plain_segment_is_refused_and_nothing_is_created ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::a_project_id_that_is_not_one_plain_segment_is_refused_and_nothing_is_created' (3328285) panicked at crates/loom/src/spawn_env/tests.rs:404:9:
+== m6422 no-role-gets-the-blanket-transcript-deny  file=crates/loom-engine/src/deny_rules.rs  filter=deny_rules::tests
+-  is_transcript_root_deny_role(r.as_str())
++  false && is_transcript_root_deny_role(r.as_str())
+m6422 KILLED ran=17 failed=2
+test deny_rules::tests::composing_twice_changes_nothing ... FAILED
+test deny_rules::tests::the_role_scope_is_the_blanket_set_for_the_blanket_roles_the_projects_for_a_worker_and_nothing_else ... FAILED
+test result: FAILED. 15 passed; 2 failed; 0 ignored; 0 measured; 400 filtered out; finished in 0.00s
+thread 'deny_rules::tests::composing_twice_changes_nothing' (3328607) panicked at crates/loom-engine/src/deny_rules/tests.rs:257:5:
+  left: 0
+ right: 1
+thread 'deny_rules::tests::the_role_scope_is_the_blanket_set_for_the_blanket_roles_the_projects_for_a_worker_and_nothing_else' (3328614) panicked at crates/loom-engine/src/deny_rules/tests.rs:71:9:
+== m6423 every-role-gets-the-worker-project-rules  file=crates/loom-engine/src/deny_rules.rs  filter=deny_rules::tests
+-  if matches!(role, Some(SessionRole::Worker)) {
++  if role.is_some() {
+m6423 KILLED ran=17 failed=1
+test deny_rules::tests::the_role_scope_is_the_blanket_set_for_the_blanket_roles_the_projects_for_a_worker_and_nothing_else ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 400 filtered out; finished in 0.00s
+thread 'deny_rules::tests::the_role_scope_is_the_blanket_set_for_the_blanket_roles_the_projects_for_a_worker_and_nothing_else' (3328928) panicked at crates/loom-engine/src/deny_rules/tests.rs:71:9:
+  left: ["Read(~/.claude/projects/**)", "Read(~/.claude/projects/*-x-*/**)"]
+ right: ["Read(~/.claude/projects/**)"]
+== control (unmutated): loom-engine lib permission_rules::tests  ran=7 failed=0
+== m6424 windows-loses-the-plain-drive-form  file=crates/loom-engine/src/permission_rules.rs  filter=permission_rules::tests
+-  EnvPlatform::Windows => vec![universal, forward_slashed(abs_path)],
++  EnvPlatform::Windows => vec![universal],
+m6424 KILLED ran=7 failed=3
+test permission_rules::tests::a_rule_wraps_every_form_and_never_holds_a_backslash ... FAILED
+test permission_rules::tests::posix_emits_only_the_documented_form_and_windows_adds_the_plain_one ... FAILED
+test permission_rules::tests::the_windows_plain_form_is_never_the_universal_one_so_both_are_always_emitted ... FAILED
+thread 'permission_rules::tests::a_rule_wraps_every_form_and_never_holds_a_backslash' (3329533) panicked at crates/loom-engine/src/permission_rules/tests.rs:45:5:
+  left: ["Read(//c/a/b/**)"]
+ right: ["Read(//c/a/b/**)", "Read(C:/a/b/**)"]
+thread 'permission_rules::tests::posix_emits_only_the_documented_form_and_windows_adds_the_plain_one' (3329535) panicked at crates/loom-engine/src/permission_rules/tests.rs:31:5:
+== m6425 the-drive-letter-keeps-its-case  file=crates/loom-engine/src/permission_rules.rs  filter=permission_rules::tests
+-  Some((drive, rest)) => format!("//{}/{rest}", drive.to_ascii_lowercase()),
++  Some((drive, rest)) => format!("//{drive}/{rest}"),
+m6425 KILLED ran=7 failed=4
+test permission_rules::tests::a_drive_pattern_needs_a_letter_then_colon_slash_and_no_line_break_in_the_rest ... FAILED
+test permission_rules::tests::a_windows_path_gets_the_lowercase_drive_and_no_colon_whatever_its_slashes ... FAILED
+test permission_rules::tests::a_rule_wraps_every_form_and_never_holds_a_backslash ... FAILED
+thread 'permission_rules::tests::a_drive_pattern_needs_a_letter_then_colon_slash_and_no_line_break_in_the_rest' (3329835) panicked at crates/loom-engine/src/permission_rules/tests.rs:25:5:
+  left: "//C/"
+ right: "//c/"
+thread 'permission_rules::tests::a_windows_path_gets_the_lowercase_drive_and_no_colon_whatever_its_slashes' (3329838) panicked at crates/loom-engine/src/permission_rules/tests.rs:14:5:
+== m6426 the-union-appends-duplicates  file=crates/loom-engine/src/permission_rules.rs  filter=permission_rules::tests
+-          if !deny.contains(&rule) {
++          if true {
+m6426 KILLED ran=7 failed=1
+test permission_rules::tests::the_union_appends_only_what_is_missing_in_order_and_never_reorders ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 410 filtered out; finished in 0.00s
+thread 'permission_rules::tests::the_union_appends_only_what_is_missing_in_order_and_never_reorders' (3330137) panicked at crates/loom-engine/src/permission_rules/tests.rs:53:5:
+  left: ["a", "b", "c", "a", "d", "c"]
+ right: ["a", "b", "c", "d"]
+== m6427 a-rebound-repo-root-is-never-denied  file=crates/loom-engine/src/deny_rules.rs  filter=deny_rules::tests
+-  (PlatformRoot::RepoPath, Some(p)) => p.repo_paths.iter().map(PathBuf::as_path).collect(),
++  (PlatformRoot::RepoPath, Some(_)) => Vec::new(),
+m6427 KILLED ran=17 failed=2
+test deny_rules::tests::a_rebound_home_gets_each_entry_at_the_root_its_own_reader_follows_and_never_the_other ... FAILED
+test deny_rules::tests::a_rebound_root_is_canonicalized_and_one_that_is_the_real_home_adds_nothing ... FAILED
+test result: FAILED. 15 passed; 2 failed; 0 ignored; 0 measured; 400 filtered out; finished in 0.00s
+thread 'deny_rules::tests::a_rebound_home_gets_each_entry_at_the_root_its_own_reader_follows_and_never_the_other' (3330444) panicked at crates/loom-engine/src/deny_rules/tests.rs:173:9:
+thread 'deny_rules::tests::a_rebound_root_is_canonicalized_and_one_that_is_the_real_home_adds_nothing' (3330445) panicked at crates/loom-engine/src/deny_rules/tests.rs:193:5:
+== control (unmutated): loom-engine lib loom_home_registry::tests  ran=4 failed=0
+== m6428 the-secret-key-entry-is-a-dir  file=crates/loom-engine/src/loom_home_registry.rs  filter=loom_home_registry::tests
+-      file("secret.key"),
++      dir("secret.key"),
+m6428 KILLED ran=4 failed=1
+test loom_home_registry::tests::the_write_deny_registry_is_every_ts_entry_with_its_kind_in_order ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 413 filtered out; finished in 0.00s
+thread 'loom_home_registry::tests::the_write_deny_registry_is_every_ts_entry_with_its_kind_in_order' (3331061) panicked at crates/loom-engine/src/loom_home_registry/tests.rs:51:5:
+  left: ["file loom.db", "file loom.db-wal", "file loom.db-shm", "dir secret.key", "file gateway-loopback.key", "file .env", "file .gitignore", "file skill-provenance.json", "file restart-intent.json", "file last-shutdown.json", "file crash.log", "dir reports", "file daemon-supervisor.pid", "file da
+ right: ["file loom.db", "file loom.db-wal", "file loom.db-shm", "file secret.key", "file gateway-loopback.key", "file .env", "file .gitignore", "file skill-provenance.json", "file restart-intent.json", "file last-shutdown.json", "file crash.log", "dir reports", "file daemon-supervisor.pid", "file d
+== m6429 setup-is-exempt-in-every-instruction-entry  file=crates/loom-engine/src/loom_home_registry.rs  filter=loom_home_registry::tests
+-  exempt_roles: PLATFORM_ONLY, platform_root }
++  exempt_roles: &["platform", "setup"], platform_root }
+m6429 KILLED ran=4 failed=1
+test loom_home_registry::tests::the_instruction_registry_is_every_ts_entry_with_its_root_and_only_the_platform_exempt ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 413 filtered out; finished in 0.00s
+thread 'loom_home_registry::tests::the_instruction_registry_is_every_ts_entry_with_its_root_and_only_the_platform_exempt' (3331361) panicked at crates/loom-engine/src/loom_home_registry/tests.rs:69:5:
+== control (unmutated): loom-engine lib fspath::tests  ran=6 failed=0
+== m6430 the-verbatim-prefix-is-not-stripped  file=crates/loom-engine/src/fspath.rs  filter=fspath::tests
+-  None => text.strip_prefix(r"\\?\").map(PathBuf::from),
++  None => None,
+m6430 KILLED ran=6 failed=1
+test fspath::tests::the_verbatim_prefix_is_stripped_for_a_drive_and_for_a_unc_path_and_nothing_else_changes ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 411 filtered out; finished in 0.00s
+thread 'fspath::tests::the_verbatim_prefix_is_stripped_for_a_drive_and_for_a_unc_path_and_nothing_else_changes' (3331961) panicked at crates/loom-engine/src/fspath.rs:89:9:
+  left: "\\\\?\\C:\\x\\y"
+ right: "C:\\x\\y"
+== control (unmutated): loom-engine lib env::tests  ran=52 failed=0
+== m6431 a-posix-env-name-matches-in-any-case  file=crates/loom-engine/src/env.rs  filter=env::tests
+-  EnvPlatform::Posix => a == b,
++  EnvPlatform::Posix => a.to_uppercase() == b.to_uppercase(),
+m6431 KILLED ran=52 failed=2
+test env::tests::a_name_matches_by_any_case_on_windows_and_exactly_on_posix ... FAILED
+test env::tests::removing_a_name_drops_every_windows_spelling_and_only_the_exact_posix_one ... FAILED
+test result: FAILED. 50 passed; 2 failed; 0 ignored; 0 measured; 365 filtered out; finished in 0.00s
+thread 'env::tests::a_name_matches_by_any_case_on_windows_and_exactly_on_posix' (3332613) panicked at crates/loom-engine/src/env/tests.rs:617:5:
+thread 'env::tests::removing_a_name_drops_every_windows_spelling_and_only_the_exact_posix_one' (3332643) panicked at crates/loom-engine/src/env/tests.rs:626:5:
+  left: 1
+ right: 3
+== control (unmutated): loom-engine lib env_warnings::tests  ran=6 failed=0
+== m6432 a-dropped-unspawnable-entry-has-no-log-line  file=crates/loom-engine/src/env_warnings.rs  filter=env_warnings::tests
+-  for key in &notes.dropped_invalid_session_env {
++  for key in notes.dropped_invalid_session_env.iter().take(0) {
+m6432 KILLED ran=6 failed=1
+test env_warnings::tests::a_dropped_real_home_opt_in_and_a_dropped_unspawnable_entry_each_get_a_line_naming_only_the_key ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 411 filtered out; finished in 0.00s
+thread 'env_warnings::tests::a_dropped_real_home_opt_in_and_a_dropped_unspawnable_entry_each_get_a_line_naming_only_the_key' (3333260) panicked at crates/loom-engine/src/env_warnings/tests.rs:81:5:
+  left: 1
+ right: 2
+== m6433 the-home-relative-transcript-rule-is-narrower  file=crates/loom-engine/src/deny_rules.rs  filter=deny_rules::tests
+-  pub const TRANSCRIPT_ROOT_READ_DENY_RULE: &str = "Read(~/.claude/projects/**)";
++  pub const TRANSCRIPT_ROOT_READ_DENY_RULE: &str = "Read(~/.claude/projects/*)";
+m6433 KILLED ran=17 failed=5
+test deny_rules::tests::a_relocated_root_adds_its_absolute_forms_beside_the_home_relative_rule_never_instead_of_it ... FAILED
+test deny_rules::tests::composing_twice_changes_nothing ... FAILED
+test deny_rules::tests::the_deny_list_keeps_the_projects_own_rules_first_then_transcript_then_settings_then_home ... FAILED
+thread 'deny_rules::tests::a_relocated_root_adds_its_absolute_forms_beside_the_home_relative_rule_never_instead_of_it' (3333566) panicked at crates/loom-engine/src/deny_rules/tests.rs:36:5:
+  left: ["Read(~/.claude/projects/*)", "Read(//cfg/projects/**)"]
+ right: ["Read(~/.claude/projects/**)", "Read(//cfg/projects/**)"]
+thread 'deny_rules::tests::composing_twice_changes_nothing' (3333571) panicked at crates/loom-engine/src/deny_rules/tests.rs:257:5:
+== m6434 a-relocated-transcript-root-adds-no-absolute-rule  file=crates/loom-engine/src/deny_rules.rs  filter=deny_rules::tests
+-  rules.extend(claude_absolute_rules(RuleTool::Read, &text(&dirs.projects_root()), "/**", platform));
++  let _ = platform;
+m6434 KILLED ran=17 failed=1
+test deny_rules::tests::a_relocated_root_adds_its_absolute_forms_beside_the_home_relative_rule_never_instead_of_it ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 400 filtered out; finished in 0.00s
+thread 'deny_rules::tests::a_relocated_root_adds_its_absolute_forms_beside_the_home_relative_rule_never_instead_of_it' (3333880) panicked at crates/loom-engine/src/deny_rules/tests.rs:36:5:
+  left: ["Read(~/.claude/projects/**)"]
+ right: ["Read(~/.claude/projects/**)", "Read(//cfg/projects/**)"]
+== m6435 the-config-dir-test-is-inverted  file=crates/loom-engine/src/claude_config.rs  filter=deny_rules::tests
+-  self.config_dir.is_some()
++  self.config_dir.is_none()
+m6435 KILLED ran=17 failed=6
+test deny_rules::tests::a_relocated_root_adds_its_absolute_forms_beside_the_home_relative_rule_never_instead_of_it ... FAILED
+test deny_rules::tests::an_empty_config_dir_is_unset_so_it_adds_nothing ... FAILED
+test deny_rules::tests::another_projects_rules_name_it_by_id_and_by_its_repo_directory_and_gain_absolute_siblings_when_relocated ... FAILED
+thread 'deny_rules::tests::a_relocated_root_adds_its_absolute_forms_beside_the_home_relative_rule_never_instead_of_it' (3334194) panicked at crates/loom-engine/src/deny_rules/tests.rs:36:5:
+  left: ["Read(~/.claude/projects/**)"]
+ right: ["Read(~/.claude/projects/**)", "Read(//cfg/projects/**)"]
+thread 'deny_rules::tests::an_empty_config_dir_is_unset_so_it_adds_nothing' (3334196) panicked at crates/loom-engine/src/deny_rules/tests.rs:48:5:
+EXIT-mutants=0
+EXIT=0

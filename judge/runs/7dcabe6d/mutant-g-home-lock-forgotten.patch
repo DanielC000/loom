@@ -1,0 +1,10 @@
+--- a/crates/loom/src/boot.rs
++++ b/crates/loom/src/boot.rs
+@@ -277,6 +277,7 @@
+     tokio::task::spawn_blocking(move || real_home::check(&checked)).await.context("checking the home against the agent session")??;
+     let mut trace = vec![Step::ReadEnv, Step::RealHomePrecheck, Step::InstallShutdownHandlers];
+     let lock = HomeLock::acquire(&env.home).await.context("claiming the home")?;
++    std::mem::forget(lock.clone());
+     progress.mark_home_locked();
+     trace.push(Step::ClaimHome);
+

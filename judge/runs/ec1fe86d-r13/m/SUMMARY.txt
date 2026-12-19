@@ -1,0 +1,12 @@
+sourceTree=1db07a3c0c37df713aae2bb243777ed7ab2656fe
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a6308b0b6e6884b9d3bc1e784d19e1911117aded	run=unset.unset
+linux-m8020-the-persona-reinject-is-stored-as-an-owner-message-before-the-new-ar	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a6308b0b6e6884b9d3bc1e784d19e1911117aded	run=unset.unset
+linux-m8021-the-weekly-cap-sentinel-never-matches-the-engines-reply	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a6308b0b6e6884b9d3bc1e784d19e1911117aded	run=unset.unset
+linux-m8022-the-weekly-cap-sentinel-ignores-the-reset-clock-time	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a6308b0b6e6884b9d3bc1e784d19e1911117aded	run=unset.unset
+linux-m8023-the-weekly-cap-sentinel-matches-every-reply	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a6308b0b6e6884b9d3bc1e784d19e1911117aded	run=unset.unset
+linux-m8024-a-rate-limit-clear-replays-the-last-prompt-into-a-busy-session	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a6308b0b6e6884b9d3bc1e784d19e1911117aded	run=unset.unset
+linux-m8026-the-vault-lint-hook-is-scoped-to-another-folder-than-the-projects-va	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a6308b0b6e6884b9d3bc1e784d19e1911117aded	run=unset.unset

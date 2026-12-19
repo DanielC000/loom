@@ -1,0 +1,12 @@
+OK   m1092-agent-config-shape-refuses-a-sibling-orchestration-key  exit=1  killed by rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change: x control: the Setup Assistant, whose validator refused the interval, accepts a sibling orchestration key -- {"error":"invalid config: orchestration:   12s
+OK   m1093-agent-config-shape-accepts-the-merge-gate-interval  exit=1  killed by rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change: x the Setup Assistant refuses it too -- {"ok":true,"projectId":"c35ef3dd-9500-4378-b224-c12ea3a99bf0","config":{"orchestration":{"mergeGateInterval":9  12s
+OK   m1094-agent-config-shape-accepts-the-merge-gate  exit=1  killed by rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change: x and the Setup Assistant refuses it too -- {"ok":true,"projectId":"1505db69-d7b3-49eb-85aa-59b71a94211c","config":{"orchestration":{"mergeGateInterva  12s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+OK   m1095-gate-next-under-the-never-cadence-owes-nothing  exit=1  killed by rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change: x gate-next works under the never cadence too: it owes the next landing a gate -- expected [true,true,"never"] got [false,false,"never"]  12s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+OK   m1074-merge-gate-never-cadence-gates-the-next-landing  exit=1  killed by rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change: x moves the cadence to never, with no landing gated, and clears the owed flag -- expected ["never",null,false,false] got ["never",null,true,false]  13s
+OK   m1075-merge-gate-leaves-the-operator-only-list  exit=1  killed by rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change: x the Lead refuses to set orchestration.mergeGate, the interval's sibling, naming that key -- {"ok":true,"projectId":"3092f5b5-6702-47e6-bf66-e4a45dbd  12s
+
+2/2 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

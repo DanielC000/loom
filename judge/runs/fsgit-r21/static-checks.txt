@@ -1,0 +1,28 @@
+tip df96cded72650fdf0242dfb5d402ea45d4aa7770 (text-fix round; the first run of this file was at d33c4eb46)
+### node judge/tools/check-row-notes.mjs
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 738 pinned rows checked, 100 incomplete (0 in strict rounds)
+EXIT=0
+### node judge/traceability/map-b1.mjs --check
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 782, covered-by 82, covered-by-crate 2, candidate 0, not yet 722, dropped 35; reviewed 864, round rows 747
+EXIT=0
+### node judge/traceability/build-matrix.mjs --check
+round rows: 747 rows reproduce in b1-tests.tsv
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 782, covered-by 82, covered-by-crate 2, candidate 0, not yet 722, dropped 35; reviewed 864, round rows 747
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 738 pinned rows checked, 100 incomplete (0 in strict rounds)
+EXIT=0
+### node judge/mutants/run-mutants.mjs --check-finds --only m5813-control-identity-fsgit-r20-scenarios,m4075-the-identity-wide-check-for-a-lingering-latch-file-counts-no-temp-file,m4076-the-token-aware-check-for-a-lingering-latch-file-counts-no-temp-file,m5815-control-identity-fsgit-r21-scenarios
+4 mutant(s): every find matches exactly once
+EXIT=0
+### node judge/tools/check-label-length.mjs
+ok: no new check label over 150 characters, no stale allowlist entry
+EXIT=0
+### node judge/tools/b1-rounds-selftest.mjs
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+PASS  a later round of one family that differs only in disposition supersedes the earlier row
+EXIT=0
+### node packages/daemon/test/working-tree-eol-guard.mjs (output to a scratch path, after --fix of this file)
+EXIT=0

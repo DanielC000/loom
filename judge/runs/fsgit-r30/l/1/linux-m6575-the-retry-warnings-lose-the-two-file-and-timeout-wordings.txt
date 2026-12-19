@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10711960KB min=2621440KB waited=0s at 2026-12-09T01:56:44.352Z
+OK   m6575-the-retry-warnings-lose-the-two-file-and-timeout-wordings  exit=1  killed (rule-3 confirmed) by merge-batch-words-a-failed-two-file-retry-as-ruling-out-the-rest-of-the-suite-only: x the answer records the retry as failed with the two-file failed-retry warning -- expected ["flaky-two-a,flaky-two-b",false,"⚠ RETRY ALSO FAILED: the  283s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

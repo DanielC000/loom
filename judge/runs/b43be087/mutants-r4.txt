@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2480640KB min=524288KB waited=0s at 2026-12-07T07:23:01.224Z
+judgebox run, commit 7e3be4307dcd152ed1ffbfbed99ad45ef9a5c441 tree b3b572061e7b1af74bc7409b69e7f2122f5e92d6 (card b43be087, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b43be087/mutants.json m6099
+MEM MemAvailable: 11418216 kB
+== control (unmutated): loom-engine lib claude_config::tests  ran=29 failed=0
+== m6099 the-first-of-a-duplicate-key-is-the-one-replaced  file=crates/loom-engine/src/claude_config/raw_json.rs  filter=claude_config::tests
+-  self.members.iter().rev().find(|m| m.key == key)
++  self.members.iter().find(|m| m.key == key)
+m6099 KILLED ran=29 failed=2
+test claude_config::tests::a_duplicate_projects_key_is_read_and_written_as_the_last_one_javascript_keeps ... FAILED
+test claude_config::tests::an_owned_project_key_that_appears_twice_has_only_its_last_occurrence_replaced ... FAILED
+test result: FAILED. 27 passed; 2 failed; 0 ignored; 0 measured; 277 filtered out; finished in 2.37s
+thread 'claude_config::tests::a_duplicate_projects_key_is_read_and_written_as_the_last_one_javascript_keeps' (730751) panicked at crates/loom-engine/src/claude_config/tests.rs:482:5:
+thread 'claude_config::tests::an_owned_project_key_that_appears_twice_has_only_its_last_occurrence_replaced' (730760) panicked at crates/loom-engine/src/claude_config/tests.rs:470:5:
+EXIT-mutants=0
+EXIT=0

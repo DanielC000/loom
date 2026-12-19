@@ -1,0 +1,11 @@
+--- a/judge/ci/collect.mjs
++++ b/judge/ci/collect.mjs
+@@ -115,7 +115,7 @@
+   if (text !== null && exit === "missing") problems.push(`job ${p.job} never finished: its log has no EXIT= line`);
+   if (text !== null && /^RUN-(INTERRUPTED|TIMEOUT)/m.test(text)) incomplete.push(p.job);
+   const recorded = (() => { try { const j = JSON.parse(p.jobJson); return j && ["cargo", "scenarios"].includes(j.kind) && j.name === p.job ? j : undefined; } catch { return undefined; } })();
+-  const job = planned ? planned.find((j) => j.name === p.job) : recorded;
++  const job = planned ? planned.find((j) => j.name === p.job) : undefined;
+   if (!planned && !recorded) { if (/-cargo$/.test(p.job)) cargoUnchecked.push(p.job); else if (/-scenarios$/.test(p.job)) daemonUnchecked.push(p.job); }
+   if (job?.kind === "chunk" && job.shard === 0 && !skipPreflight) {
+     const pre = f.replace(/-provenance\.txt$/, "-preflight.txt");

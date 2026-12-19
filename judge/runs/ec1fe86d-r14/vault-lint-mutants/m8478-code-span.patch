@@ -1,0 +1,13 @@
+diff --git a/packages/daemon/assets/vault-lint.mjs b/packages/daemon/assets/vault-lint.mjs
+index b85a7f0cd..482d0c6bb 100644
+--- a/packages/daemon/assets/vault-lint.mjs
++++ b/packages/daemon/assets/vault-lint.mjs
+@@ -67,7 +67,7 @@ function listVaultNoteKeys(vaultPath) {
+ // Inline `code spans` (single line) are exempt too: a run of N backticks opens a span that closes at the
+ // next run of EXACTLY N backticks (so ``a ` b`` is one span); an unclosed run stays literal text.
+ function stripInlineCode(line) {
+-  return line.replace(/(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)/g, " ");
++  return line;
+ }
+ function checkAppendScars(content) {
+   const hits = [];

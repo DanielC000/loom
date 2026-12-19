@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  rest-setup-home-resolves-the-lead-from-the-seeded-marker-not-the-current-role  GET /api/setup/home names the seeded operator agent as resolvedLead with role platform on a fresh install, still names that same agent with role setup once its profile is switched to the Setup Assistant profile, and reads {agentId: null, role: null} on a dev install  (4 checks, 1380ms)
+FAIL  rest-setup-home-has-no-resolved-lead-on-a-dev-install  on a LOOM_DEV install the setup home still seeds its operator agent but GET /api/setup/home reads resolvedLead {agentId: null, role: null}, with no fallback to the dev Lead  (2 checks, 1297ms)
+        x (4) resolvedLead is {agentId: null, role: null} -- expected {"agentId":null,"role":null} got {"agentId":null,"role":"setup"}
+
+1/2 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:1000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,5364 @@
+/* Loom "Graphite" — global stylesheet.
+   Token values (the single source of truth) + base element styling.
+   Spec: packages/web/design/DESIGN.md. TS access: src/theme.ts. */
+
+/* Fonts. Self-hosted and bundled — no network request, so the app renders identically offline and
+   leaks nothing to a third party. Fallbacks below keep the layout intact if a face fails to load. */
+@import "./fonts.css";
+
+/* Colour tokens: Direction C's semantic map ("Ink & Signal", card d2a44f7b, owner decision e6339f6b)
+   with Direction A's cobalt brand and slate-tinted neutrals restored (card 7d7ccee6, owner decision
+   719d954c). One semantic set per theme. Surface, text, accent and work values are A's own (vault
+   Mockups/2026-11-06 Graphite palette/palette.html, .d-a.t-dark / .d-a.t-light); live, attn and danger
+   keep C's values. Tokens the spec does not name are derived on the same slate hue.
+   Cobalt is the brand: the primary action, focus, selection, links and the healthy meter. It is never
+   a status. Every other coloured pixel is a state:
+     live    a process is alive and healthy, or something succeeded;
+     work    an agent is doing something (normal, no action needed);
+     attn    a human is needed (a request, the Review lane, unsaved work, a threshold, P1);
+     danger  failed, refused, destructive, P0.
+   Identity and metadata (roles, branches, ids, P2/P3) are neutral.
+   The theme is chosen per browser by lib/themePref.ts, which sets data-theme on <html>; index.html's
+   inline script sets it before first paint. Bare :root carries the dark set too, so a page whose
+   attribute never got set still renders dark rather than unstyled. */
+:root,
+:root[data-theme="dark"] {
+  /* Surfaces, darkest to lightest. */
+  --loom-bg: oklch(0.17 0.014 258);
+  --loom-inset: oklch(0.15 0.013 258);
+  --loom-field-bg: oklch(0.15 0.013 258);
+  --loom-rail-bg: oklch(0.155 0.015 258);
+  --loom-lane-bg: oklch(0.195 0.016 258);
+  --loom-surface: oklch(0.212 0.017 258);
+  --loom-surface-2: oklch(0.252 0.019 258);
+  --loom-btn-bg: oklch(0.252 0.019 258);
+  --loom-raised: oklch(0.258 0.019 258);
+  --loom-card-bg: oklch(0.258 0.019 258);
+  /* State steps. Selection carries a cobalt tint. */
+  --loom-hover: oklch(0.27 0.021 258);
+  --loom-pressed: oklch(0.29 0.022 258);
+  --loom-selected: oklch(0.3 0.07 262);
+  /* Lines. */
+  --loom-line: oklch(0.295 0.018 258);
+  --loom-line-strong: oklch(0.54 0.025 258);
+  --loom-line-hover: oklch(0.63 0.025 258);
+  /* Text. */
+  --loom-text: oklch(0.97 0.006 258);
+  --loom-text-2: oklch(0.83 0.018 258);
+  --loom-text-3: oklch(0.715 0.024 258);
+  /* Accent is the cobalt brand: primary action, focus ring, selection, links. Never a status. */
+  --loom-accent: oklch(0.56 0.215 264);
+  --loom-accent-hover: oklch(0.62 0.21 264);
+  --loom-on-accent: oklch(1 0 0);
+  --loom-accent-fg: oklch(0.79 0.13 262);
+  --loom-accent-edge: oklch(0.7 0.14 262);
+  --loom-ring: oklch(0.74 0.16 262);
+  --loom-ring-soft: oklch(0.33 0.09 262);
+  /* Signals. Each has a fill (dots, edges, meters), a -text shade and a soft fill for capsules. */
+  --loom-live: oklch(0.8 0.21 148);
+  --loom-live-text: oklch(0.84 0.19 148);
+  --loom-live-soft: oklch(0.3 0.09 148);
+  /* Live green as bare small text or a glyph on a page surface (diff +N/A, "ON", ticks). Dark keeps the
+     fill value byte-for-byte; light drops to a shade that clears 4.5:1 (card 92d197ed). */
+  --loom-live-fg: oklch(0.8 0.21 148);
+  --loom-work: oklch(0.79 0.13 200);
+  --loom-work-text: oklch(0.83 0.12 200);
+  --loom-work-soft: oklch(0.31 0.065 205);
+  --loom-attn: oklch(0.82 0.17 70);
+  --loom-attn-text: oklch(0.86 0.155 76);
+  --loom-attn-soft: oklch(0.34 0.095 66);
+  --loom-on-attn: oklch(0.18 0.04 66);
+  /* Amber as bare small text or a glyph on a page surface (▲, "refused" counts and marks). Dark keeps the
+     fill value byte-for-byte; light drops to a shade that clears 4.5:1 (card 9e67a900). */
+  --loom-attn-fg: oklch(0.82 0.17 70);
+  --loom-danger: oklch(0.68 0.22 25);
+  --loom-danger-text: oklch(0.76 0.17 24);
+  --loom-danger-soft: oklch(0.31 0.11 25);
+  --loom-danger-fill: oklch(0.58 0.22 26);
+  --loom-danger-line: oklch(0.5 0.16 25);
+  --loom-on-danger: oklch(1 0 0);
+  /* Meters, overlays and elevation. Dark elevation is tonal, so panels and cards cast nothing. The
+     healthy meter fill is the brand cobalt. */
+  --loom-track: oklch(0.31 0.02 258);
+  --loom-meter-ok: oklch(0.7 0.16 262);
+  --loom-scrim: oklch(0 0 0 / 0.55);
+  --loom-panel-shadow: none;
+  --loom-card-border: transparent;
+  --loom-card-shadow: none;
+  --loom-pop-shadow: 0 16px 40px oklch(0 0 0 / 0.5);
+  /* Segmented control: the raised thumb under the chosen option. */
+  --loom-seg-on: oklch(0.31 0.022 258);
+  --loom-seg-shadow: none;
+  /* The terminal well. It stays dark in BOTH themes (see lib/xtermTheme.ts). */
+  --loom-term-bg: oklch(0.115 0.004 260);
+  --loom-term-fg: oklch(0.93 0.003 260);
+  --loom-diff-add: oklch(0.78 0.17 148);
+  --loom-diff-del: oklch(0.73 0.17 25);
+  /* Markdown reader. Wikilinks are links, so the accent (underlined in the reader); the callout hues mirror
+     Obsidian's own callouts, which are content rather than chrome. */
+  --loom-md-wikilink: oklch(0.79 0.13 262);
+  --loom-md-callout-note: oklch(0.68 0.13 260);
+  --loom-md-callout-question: oklch(0.7 0.13 300);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --loom-bg: oklch(0.982 0.005 258);
+  --loom-inset: oklch(0.962 0.008 258);
+  --loom-field-bg: oklch(1 0 0);
+  --loom-rail-bg: oklch(0.962 0.009 258);
+  --loom-lane-bg: oklch(0.952 0.011 258);
+  --loom-surface: oklch(1 0 0);
+  --loom-surface-2: oklch(0.955 0.01 258);
+  --loom-btn-bg: oklch(1 0 0);
+  --loom-raised: oklch(1 0 0);
+  --loom-card-bg: oklch(1 0 0);
+  --loom-hover: oklch(0.942 0.013 258);
+  --loom-pressed: oklch(0.925 0.015 258);
+  --loom-selected: oklch(0.925 0.05 264);
+  --loom-line: oklch(0.905 0.011 258);
+  --loom-line-strong: oklch(0.6 0.025 258);
+  --loom-line-hover: oklch(0.5 0.025 258);
+  --loom-text: oklch(0.2 0.022 262);
+  --loom-text-2: oklch(0.4 0.028 262);
+  --loom-text-3: oklch(0.5 0.028 262);
+  --loom-accent: oklch(0.5 0.225 264);
+  --loom-accent-hover: oklch(0.44 0.21 264);
+  --loom-on-accent: oklch(1 0 0);
+  --loom-accent-fg: oklch(0.48 0.215 264);
+  --loom-accent-edge: oklch(0.5 0.225 264);
+  --loom-ring: oklch(0.5 0.225 264);
+  --loom-ring-soft: oklch(0.9 0.06 264);
+  --loom-live: oklch(0.62 0.2 148);
+  --loom-live-text: oklch(0.46 0.15 148);
+  --loom-live-soft: oklch(0.93 0.09 148);
+  --loom-live-fg: oklch(0.46 0.15 148);
+  --loom-work: oklch(0.6 0.12 205);
+  --loom-work-text: oklch(0.45 0.095 210);
+  --loom-work-soft: oklch(0.935 0.045 205);
+  --loom-attn: oklch(0.66 0.17 58);
+  --loom-attn-text: oklch(0.5 0.14 55);
+  --loom-attn-soft: oklch(0.94 0.08 80);
+  --loom-on-attn: oklch(0.18 0.04 60);
+  --loom-attn-fg: oklch(0.5 0.14 55);
+  --loom-danger: oklch(0.56 0.23 25);
+  --loom-danger-text: oklch(0.5 0.21 25);
+  --loom-danger-soft: oklch(0.945 0.045 25);
+  --loom-danger-fill: oklch(0.55 0.22 25);
+  --loom-danger-line: oklch(0.76 0.12 25);
+  --loom-on-danger: oklch(1 0 0);
+  --loom-track: oklch(0.91 0.012 258);
+  --loom-meter-ok: oklch(0.5 0.225 264);
+  --loom-scrim: oklch(0.2 0.02 260 / 0.35);
+  /* Light elevation is a hairline ring plus a short shadow. */
+  --loom-panel-shadow: 0 0 0 1px oklch(0.91 0.011 258), 0 1px 2px oklch(0.88 0.015 258);
+  --loom-card-border: oklch(0.91 0.011 258);
+  --loom-card-shadow: 0 1px 2px oklch(0.88 0.015 258);
+  --loom-pop-shadow: 0 16px 40px oklch(0.2 0.02 260 / 0.14);
+  --loom-seg-on: oklch(1 0 0);
+  --loom-seg-shadow: 0 1px 2px oklch(0.85 0.015 258), 0 0 0 1px oklch(0.91 0.011 258);
+  --loom-term-bg: oklch(0.17 0.005 260);
+  --loom-term-fg: oklch(0.94 0.002 260);
+  --loom-diff-add: oklch(0.78 0.17 148);
+  --loom-diff-del: oklch(0.74 0.17 25);
+  --loom-md-wikilink: oklch(0.48 0.215 264);
+  --loom-md-callout-note: oklch(0.55 0.15 260);
+  --loom-md-callout-question: oklch(0.52 0.16 300);
+  color-scheme: light;
+}
+
+:root {
+  /* The keyboard focus ring as one value (card 78eaac95): `outline: var(--loom-focus-ring)`. Each rule
+     still picks its own outline-offset, since that depends on what clips the control. Resolved here on
+     :root, the same element the theme blocks above set --loom-ring on, so it follows the theme. */
+  --loom-focus-ring: 2px solid var(--loom-ring);
+
+  /* Type */
+  --loom-font-ui: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --loom-font-mono: "Geist Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Type scale (Graphite). xs is the floor: the one size for dense meta, small labels and mono ids. No
+     text is set below it and there are no in-between steps (audit A-23 folded 9 to 11.5px into it). */
+  --loom-fs-xs: 11px;
+  --loom-fs-sm: 12px;
+  --loom-fs-mono: 12.5px;
+  --loom-fs-body: 14px;
+  --loom-fs-lg: 17.5px;
+  --loom-fs-h1: 22px;
+  --loom-fs-kpi: 27.5px;
+
+  /* Shape (Graphite): one 8px base, a smaller step for tags, a larger one for panels and cards. */
+  --loom-radius: 8px;
+  --loom-radius-sm: 6px;
+  --loom-radius-lg: 12px;
+  --loom-radius-pill: 999px;
+
+  /* Motion: the one easing and duration for state changes (hover, press, focus). */
+  --loom-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --loom-dur-1: 140ms;
+
+  /* Atlas shell (card 757c80dd) — the entity-tree rail's width. Mirrors the round-4
+     mockup's own --tree-w; the shell is dropped entirely below the narrow breakpoint
+     while the tree is still empty (see .loom-atlas below). */
+  --loom-atlas-tree-w: 244px;
+
+  /* Graphite has no grid texture; the .loom-grid class stays, drawing nothing. */
+  --loom-grid-line: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--loom-bg);
+  color: var(--loom-text);
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-body);
+  line-height: 1.45;
+  /* Tabular figures everywhere: mono and number cells inherit it, so a column of counts, ids or
+     timestamps never jitters as digits change. */
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--loom-ring-soft);
+}
+
+/* Scrollbars — thin, instrument-grade, square */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--loom-line-strong) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--loom-line-strong);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Utility: faint 32px grid backdrop for dense panels (apply class="loom-grid"). */
+.loom-grid {
+  background-image:
+    linear-gradient(var(--loom-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--loom-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Board (kanban) responsive lane grid ─────────────────────────────────────────
+   Lanes are equal 1fr tracks with a per-lane MIN width that holds at EVERY width. Few lanes still
+   fill the width (1fr wins until the mins overflow); once the lanes can't all fit at that min, the
+   board scrolls HORIZONTALLY inside its own box instead of crushing every lane to an unreadable
+   sliver — self-adapting to the lane count (a 3-lane board fills the width; a 7-lane board scrolls
+   on a narrow window). A partial next-lane peek is the swipe affordance. Auto-flow:column keeps the
+   lanes in a single row at every width.
+   The min MUST be non-zero: a `minmax(0, 1fr)` track can shrink to zero, so the grid never overflows
+   and `overflow-x: auto` below never engages — the lanes just crush indefinitely, collapsing card
+   titles to one character per row on a many-column board at a narrow-but-wide window. The 240px floor
+   is what makes the horizontal scroll actually kick in. */
+.loom-board-grid {
+  /* The per-lane floor, as a variable so a board with a COLLAPSED lane (card 67c43038) can write an
+     explicit track list inline and still get the right floor at each breakpoint. */
+  --loom-lane-min: 240px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(var(--loom-lane-min), 1fr);
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px; /* breathing room so the scrollbar never sits on a lane's bottom edge */
+}
+@media (max-width: 560px) {
+  /* Phone: a tighter min so a full lane plus a peek of the next fits a ~380px viewport. */
+  .loom-board-grid {
+    --loom-lane-min: 200px;
+  }
+}
+@media (min-width: 1280px) {
+  /* Desktop (card c315f579): 224px lets a 7-lane board fit a 1920 window (7 × 224 + 6 gaps = 1628px
+     of the 1636 available beside the tree). Measured floor: below ~215px a card's title drops under its
+     priority chip and every card grows a line, so do not go lower than that. */
+  .loom-board-grid {
+    --loom-lane-min: 224px;
+  }
+}
+/* Lanes past an edge (card c315f579). A partly-clipped lane used to just stop mid-word, with the grid's
+   only scroll cue (its scrollbar) below the fold. The edge that has more lanes behind it fades out, and
+   the "N more lanes" chip (LaneOverflowChip, Board.tsx) scrolls them in. A mask, not a painted gradient,
+   so it works over whatever surface the board sits on (the /board page, the Overview embed). */
+.loom-board-grid[data-more-right="true"] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+.loom-board-grid[data-more-left="true"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 32px);
+  mask-image: linear-gradient(to right, transparent, #000 32px);
+}
+.loom-board-grid[data-more-left="true"][data-more-right="true"] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 48px), transparent);
+}
+/* The chips sit in their own row above the lanes, never over them: overlaid, the right chip covered the
+   last visible lane's count and ⋯ menu. */
+.loom-lane-more-row {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px; min-height: 26px;
+}
+.loom-lane-more-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px; border-radius: var(--loom-radius-pill);
+  background: var(--loom-surface); border: 1px solid var(--loom-line-strong);
+  box-shadow: var(--loom-panel-shadow);
+  color: var(--loom-text-2); font-size: var(--loom-fs-sm); font-weight: 500; line-height: 16px;
+  white-space: nowrap; cursor: pointer;
+}
+.loom-lane-more-chip:hover { color: var(--loom-text); border-color: var(--loom-accent-edge); }
+.loom-lane-more-chip:focus-visible { outline: var(--loom-focus-ring); outline-offset: 1px; color: var(--loom-text); }
+
+/* ── Board lane controls (card 67c43038) ─────────────────────────────────────────
+   The header is the drag handle (grip + label); the grip is revealed on hover / keyboard focus inside the
+   header so a resting board stays quiet. The ⋯ menu button is always present (dim at rest) because it is
+   the keyboard path, and a control that only appears on hover is unreachable to a keyboard user. */
+.loom-lane-handle { cursor: grab; }
+/* While a lane reorder is saving, the header drag is off (no overlapping reorders), so it stops looking grabbable. */
+.loom-lane-handle[data-drag-disabled="true"] { cursor: progress; }
+.loom-lane-grip { width: 10px; color: var(--loom-text-3); opacity: 0; transition: opacity 120ms ease; }
+.loom-lane-head:hover .loom-lane-grip,
+.loom-lane-head:focus-within .loom-lane-grip { opacity: 1; }
+.loom-lane-more {
+  display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
+  background: transparent; border: 1px solid transparent; border-radius: var(--loom-radius-sm);
+  color: var(--loom-text-3); font-size: 14px; line-height: 1; cursor: pointer;
+}
+.loom-lane-head:hover .loom-lane-more,
+.loom-lane-more[aria-expanded="true"] { border-color: var(--loom-line-strong); color: var(--loom-text-2); }
+.loom-lane-more:focus-visible { outline: var(--loom-focus-ring); outline-offset: 1px; color: var(--loom-text); }
+/* Portalled to <body> and positioned inline (fixed, from the trigger's rect) by LaneMenu. */
+.loom-lane-menu {
+  z-index: 60;
+  min-width: 228px; padding: 4px; display: flex; flex-direction: column;
+  background: var(--loom-surface); border: 1px solid var(--loom-line-strong); border-radius: var(--loom-radius);
+  box-shadow: var(--loom-pop-shadow);
+}
+.loom-lane-menu-item {
+  display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 6px 8px;
+  background: transparent; border: 0; border-radius: var(--loom-radius-sm); text-align: left; text-decoration: none;
+  font-family: var(--loom-font-ui); font-size: 12px; color: var(--loom-text); cursor: pointer; white-space: nowrap;
+}
+.loom-lane-menu-item.is-quiet { color: var(--loom-text-2); }
+.loom-lane-menu-item:hover { background: var(--loom-inset); }
+.loom-lane-menu-item:focus-visible { outline: var(--loom-focus-ring); outline-offset: -2px; }
+.loom-lane-menu-item[aria-disabled="true"] { color: var(--loom-text-3); cursor: default; }
+.loom-lane-menu-item[aria-disabled="true"]:hover { background: transparent; }
+.loom-lane-menu-hint { margin-left: auto; color: var(--loom-text-3); font-family: var(--loom-font-mono); font-size: var(--loom-fs-xs); }
+.loom-lane-menu-sep { height: 1px; margin: 4px 2px; background: var(--loom-line); }
+/* A collapsed lane: the whole slim rail is the expand button, label running bottom-to-top. */
+.loom-lane-rail {
+  flex: 1; display: flex; justify-content: center; padding: 10px 0; width: 100%;
+  background: transparent; border: 0; cursor: pointer;
+  font-family: var(--loom-font-ui); font-size: var(--loom-fs-xs); font-weight: 700;
+}
+.loom-lane-rail:hover { background: var(--loom-inset); }
+.loom-lane-rail:focus-visible { outline: var(--loom-focus-ring); outline-offset: -2px; }
+.loom-lane-rail-label { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .loom-lane-grip { transition: none; }
+}
+
+/* ── Settings field grids ────────────────────────────────────────────────────────
+   Groups of labelled form fields (Orchestration Caps, Rate Limits, Watcher Cadences, Timeouts,
+   Memory, the connection guard, the poll-job form). Two separate things have to be true for these to
+   survive a phone width, and the fixed inline `1fr 1fr 1fr` track lists these replace had NEITHER:
+     1. The COLUMN COUNT has to drop — a fixed track list holds three fields side by side at 420px.
+     2. The items have to be ABLE to shrink. Each field is a <label> wrapping an <input>, and an
+        <input>'s intrinsic width (its default `size`) is that grid item's min-content floor. Under
+        the grid item's default `min-width: auto`, a `1fr` track therefore silently FLOORS at that
+        width instead of dividing the container — three tracks resolved to 200px each and overflowed
+        a ~300px panel, even though `1fr` "should" have fitted by construction.
+   `min-width: 0` on the items is what actually removes the overflow (the inputs then stretch to
+   whatever track they are given, at any width); the breakpoints keep the result READABLE rather than
+   three slivers. 560px is the same phone breakpoint the board grid above uses; 760px is where three
+   numeric fields plus their labels stop being legible three-up in this page's 820px column. */
+.loom-field-grid {
+  display: grid;
+  gap: 12px;
+}
+.loom-field-grid > * {
+  min-width: 0;
+}
+.loom-field-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.loom-field-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+/* A narrow leading control (e.g. an HTTP-method <select>) beside a wide one (a path <input>). */
+.loom-field-grid-aside {
+  grid-template-columns: 120px 1fr;
+}
+/* The mirror of -aside: a wide field FOLLOWED by a narrow one (the profile editor's Name + Icon pair).
+   Same `min-width: 0` release as every other modifier here — without it the Name input's own intrinsic
+   width floored this pair at 308px inside a 290px panel. */
+.loom-field-grid-trail {
+  grid-template-columns: minmax(0, 1fr) 90px;
+}
+@media (max-width: 760px) {
+  .loom-field-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .loom-field-grid-2,
+  .loom-field-grid-3,
+  .loom-field-grid-aside,
+  .loom-field-grid-trail {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Merge-gate strip (components/mergeGate.tsx, card 00664e74) — the project Settings tab's cadence row
+   (re-homed from the deleted full-width Overview by card acbb6df6).
+   It holds ONE row when its column is wide enough: the plain sentence is the only part allowed to shrink, and
+   it ellipses rather than letting any control wrap away from its siblings (a lone orphaned button on a second
+   line reads as a layout bug, and in the failed state this row carries the most chips). Below 980px of its
+   OWN width there genuinely isn't room, so the row wraps and the sentence is released to full width on its
+   own line. A CONTAINER query, not a viewport one: the Settings column is ~800px at a 1440 window, so a
+   viewport breakpoint kept the one-row layout there, squeezed the sentence to 0px and pushed the buttons
+   past the panel's edge. */
+.loom-gate-host {
+  container-type: inline-size;
+  container-name: gatestrip;
+}
+.loom-gate-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.loom-gate-strip > * {
+  flex: none;
+}
+.loom-gate-strip .loom-gate-msg {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loom-gate-strip .loom-gate-spacer {
+  flex: 1 1 0;
+  min-width: 0;
+}
+@container gatestrip (max-width: 980px) {
+  .loom-gate-strip {
+    flex-wrap: wrap;
+  }
+  .loom-gate-strip .loom-gate-spacer {
+    display: none;
+  }
+  .loom-gate-strip .loom-gate-msg {
+    flex-basis: 100%;
+    white-space: normal;
+    overflow: visible;
+  }
+}
+
+/* The Actors page's two bodies (Profiles and Skills) share ONE list→editor shell: a fixed 300px
+   definition list beside the editor for whatever is selected. The inline `300px 1fr` track list these
+   replace overflowed the page at phone width twice over, and BOTH halves had to go (measured on
+   /actors at 390px, where the classic content box is 290px):
+     1. The 300px track is wider than the whole box on its own, before the editor gets a single pixel.
+     2. `1fr` floors at its content's min-content width under the grid item's default `min-width: auto`,
+        so the editor track resolved to 334px rather than dividing what was left — the document went to
+        730px (300 + 16 gap + 334), exactly the figure the defect was reported at. `minmax(0, 1fr)`
+        is what releases that floor; the fold below is what keeps the result usable rather than two
+        slivers.
+   760px is `.loom-field-grid`'s own breakpoint, reused deliberately: the editor is BUILT from those
+   field grids, and below it the editor track (~344px) is narrower than the Name+Icon pair they lay out.
+   Above it both panels keep their desktop shape, so no wide viewport is reflowed. */
+.loom-actor-split {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+}
+@media (max-width: 760px) {
+  .loom-actor-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Skeleton shimmer for the board's first-load placeholder — a faint breathing pulse (dropped under
+   prefers-reduced-motion below). Beats a spinner: the lane layout is already in place as it loads. */
+@keyframes loom-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+.loom-skeleton {
+  animation: loom-skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+/* ── Component-kit interaction states (see components/ui) ─────────────────────── */
+
+/* Button (Graphite): primary is a solid ink fill; default a filled control on a strong hairline;
+   ghost is bare until hovered; danger is a red outline that tints on hover. Every variant steps to a
+   darker fill on press. */
+/* Safe base so a RAW `loom-btn` (set color but no background) matches the Button component
+   instead of falling back to the UA's button chrome, whose bevel buries the label. Transparent
+   background + transparent border neutralizes both; the Button component and any caller that
+   sets its own background/border/color inline still wins (inline > class). */
+.loom-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: inherit;
+  transition:
+    background var(--loom-dur-1) var(--loom-ease),
+    border-color var(--loom-dur-1) var(--loom-ease),
+    color var(--loom-dur-1) var(--loom-ease);
+}
+.loom-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loom-btn {
+    transition: none;
+  }
+}
+/* "Working": the one state that moves. A slow breath on the work dot (kit Dot, tone="work"), so a
+   working agent reads as alive without the amber alarm it used to wear. Off under reduced motion. */
+@keyframes loom-dot-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+.loom-dot-work {
+  animation: loom-dot-breathe 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loom-dot-work {
+    animation: none;
+  }
+}
+/* Variant REST chrome. These live here, not inline on the Button component, because inline
+   declarations beat class rules — a variant that set its own background/border-color/color inline
+   shadowed every one of its own :hover rules below, so hover (and its 80ms transition) was
+   visually inert for the whole app. @decision db040811 — do not move these back inline.
+   They also apply to a RAW `loom-btn loom-btn-<variant>` element, which is why a raw caller that
+   wants no border states `border: 1px solid transparent` for itself. */
+.loom-btn-default {
+  background: var(--loom-btn-bg);
+  border-color: var(--loom-line-strong);
+  color: var(--loom-text);
+}
+.loom-btn-primary {
+  background: var(--loom-accent);
+  border-color: var(--loom-accent);
+  color: var(--loom-on-accent);
+}
+.loom-btn-danger {
+  border-color: var(--loom-danger-line);
+  color: var(--loom-danger-text);
+}
+.loom-btn-ghost {
+  border-color: transparent;
+  color: var(--loom-text-2);
+}
+.loom-btn-default:not(:disabled):hover {
+  background: var(--loom-hover);
+  border-color: var(--loom-line-hover);
+}
+.loom-btn-primary:not(:disabled):hover {
+  background: var(--loom-accent-hover);
+  border-color: var(--loom-accent-hover);
+}
+.loom-btn-danger:not(:disabled):hover {
+  background: var(--loom-danger-soft);
+}
+.loom-btn-ghost:not(:disabled):hover {
+  background: var(--loom-hover);
+  color: var(--loom-text);
+}
+/* Press: one step past hover. The ink primary moves AWAY from its rest shade (darker in dark, lighter
+   in light), so it mixes toward text-3 rather than toward black, which would vanish in light. */
+.loom-btn-default:not(:disabled):active,
+.loom-btn-ghost:not(:disabled):active {
+  background: var(--loom-pressed);
+}
+.loom-btn-primary:not(:disabled):active {
+  background: color-mix(in oklab, var(--loom-accent-hover) 70%, var(--loom-text-3));
+  border-color: color-mix(in oklab, var(--loom-accent-hover) 70%, var(--loom-text-3));
+}
+.loom-btn-danger:not(:disabled):active {
+  background: color-mix(in oklab, var(--loom-danger-soft) 80%, var(--loom-danger));
+}
+
+/* Caller-level MODIFIERS (not variants — they tune a variant's rest label/fill, they don't replace it).
+   A call site that wants a dimmer label, an accented "this is open" label, or a filled on-state states
+   one of these as its `className` INSTEAD of an inline `color`/`background`: a caller's inline
+   declaration shadows the variant's own :hover rule exactly as the component's own inline chrome once
+   did app-wide, so the button lands visually inert on hover with nothing to catch it.
+   @decision 6cefdf25 — a call site's chrome belongs in a class, never its inline style.
+   Each rest rule is ONE class, same as a variant's, so it must sit AFTER the variant block above for
+   the tie to resolve here; each carries its own 3-class :not(:disabled):hover so the hover end state is
+   the modifier's, not whichever variant it happens to be composed with. */
+.loom-btn-muted {
+  color: var(--loom-text-3);
+}
+.loom-btn-muted:not(:disabled):hover {
+  color: var(--loom-text);
+}
+.loom-btn-accent {
+  color: var(--loom-accent-fg);
+}
+.loom-btn-accent:not(:disabled):hover {
+  background: var(--loom-selected);
+  color: var(--loom-accent-fg);
+}
+/* A filled on-state is a SELECTION, so it is the accent: the selected fill, an accent edge and label. */
+.loom-btn-on {
+  background: var(--loom-selected);
+  border-color: var(--loom-accent-edge);
+  color: var(--loom-accent-fg);
+}
+.loom-btn-on:not(:disabled):hover {
+  background: var(--loom-pressed);
+  color: var(--loom-accent-fg);
+}
+/* A destructive action that must not be the loudest thing on its page (card eb516fba — a project's
+   permanent delete). Composed with `ghost`: muted text and no edge at rest, then the danger voice on
+   hover AND keyboard focus, so a keyboard reader sees exactly what a pointer reader sees before acting. */
+.loom-btn-quietdanger {
+  color: var(--loom-text-3);
+}
+.loom-btn-quietdanger:not(:disabled):hover,
+.loom-btn-quietdanger:not(:disabled):focus-visible {
+  background: var(--loom-danger-soft);
+  border-color: var(--loom-danger-line);
+  color: var(--loom-danger-text);
+}
+/* The COMMIT step of an armed destructive confirm (audit A-41: Kill all's "Confirm"). Composed with
+   `danger`: the solid danger fill with its on-danger label, so the one irreversible click is the loudest
+   thing in the row and never reads as a normal button beside Cancel. Reserved for that second step;
+   the arming button stays the quieter `danger` outline. */
+.loom-btn-dangerfill {
+  background: var(--loom-danger-fill);
+  border-color: var(--loom-danger-fill);
+  color: var(--loom-on-danger);
+}
+.loom-btn-dangerfill:not(:disabled):hover {
+  background: color-mix(in oklab, var(--loom-danger-fill) 88%, black);
+  color: var(--loom-on-danger);
+}
+.loom-btn-dangerfill:not(:disabled):active {
+  background: color-mix(in oklab, var(--loom-danger-fill) 78%, black);
+}
+
+/* Field: chrome lives here, not inline on the kit Input/Select, for the same reason as .loom-btn's
+   (decision db040811): an inline border beat the :hover and :focus border rules below and left them
+   inert. A --loom-ring focus border with a soft halo, no default outline; the halo is a box-shadow, so it
+   is never clipped the way an offset outline can be, and it still shows on a raw .loom-field whose
+   caller sets its own border inline. */
+.loom-field {
+  background: var(--loom-field-bg);
+  color: var(--loom-text);
+  border: 1px solid var(--loom-line-strong);
+  border-radius: var(--loom-radius);
+  transition:
+    border-color var(--loom-dur-1) var(--loom-ease),
+    box-shadow var(--loom-dur-1) var(--loom-ease);
+}
+.loom-field:hover:not(:disabled):not(:focus) {
+  border-color: var(--loom-line-hover);
+}
+.loom-field:focus {
+  border-color: var(--loom-ring);
+  box-shadow: 0 0 0 1px var(--loom-ring), 0 0 0 4px var(--loom-ring-soft);
+  outline: none;
+}
+/* A select draws the kit's own chevron instead of the OS one, so it matches the field's tokens in both
+   themes (audit A-24). The chevron is two small gradient triangles in text-2, sat in the right padding
+   the kit Select reserves inline. A caller must not set an inline `background` shorthand on a Select,
+   which would wipe this image; set `backgroundColor` instead. */
+select.loom-field {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--loom-text-2) 50%),
+    linear-gradient(135deg, var(--loom-text-2) 50%, transparent 50%);
+  background-position: right 14px center, right 9px center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+select.loom-field:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Explainer (kit `Explainer`): a tab's lead-in folded to one line plus "More" (audit A-39). Folded, the
+   text is clamped to one ellipsised line; open, it wraps at a 75ch measure. The toggle sits on the line's baseline
+   at the end, so it reads as the paragraph's own continuation, not a separate control row.
+   `contain: inline-size` is load-bearing: without it the folded line's full unwrapped length is the
+   block's intrinsic width, and a panel or wrapping row that sizes to content grows to that length and
+   runs off the page (measured on Automation's Schedules head). With it, the block only ever takes the
+   width its container gives it. */
+.loom-explainer {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  contain: inline-size;
+}
+.loom-explainer-text {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-sm);
+  line-height: 1.5;
+  color: var(--loom-text-3);
+  /* A one-line CLAMP, not a nowrap ellipsis: the text wraps as usual and the lines after the first are
+     hidden below, so nothing inside it (an inline <code>) is laid out past the right edge of the page,
+     which a nowrap line does even while clipped (actors-narrow-viewport.spec.ts measures exactly that). */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+  overflow: hidden;
+}
+.loom-explainer.is-open {
+  align-items: flex-end;
+}
+.loom-explainer.is-open .loom-explainer-text {
+  display: block;
+  -webkit-line-clamp: none;
+  line-clamp: none;
+  max-width: 75ch;
+}
+.loom-explainer-more {
+  flex: none;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-sm);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--loom-text-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.loom-explainer-more:hover {
+  color: var(--loom-text);
+}
+.loom-explainer-more:focus-visible {
+  outline: var(--loom-focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Workspace Settings: the 820px column plus a sticky "On this page" index in the empty right third
+   (audit A-33). Hidden below 1280px, where there is no spare third and the page stays one column.
+   `scroll-margin-top` keeps a jumped-to section's label clear of the top edge of the scroll area. */
+.loom-settings-section {
+  scroll-margin-top: 16px;
+}
+.loom-settings-indexed {
+  display: grid;
+  grid-template-columns: minmax(0, 820px) 200px;
+  gap: 48px;
+  align-items: start;
+}
+.loom-settings-index {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 12px;
+  border-left: 1px solid var(--loom-line);
+}
+.loom-settings-index-lbl {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  font-weight: 600;
+  color: var(--loom-text-3);
+}
+.loom-settings-index ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.loom-settings-index button {
+  display: block;
+  width: 100%;
+  padding: 3px 8px;
+  margin-left: -8px;
+  border: none;
+  border-radius: var(--loom-radius-sm);
+  background: transparent;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-sm);
+  line-height: 1.5;
+  text-align: left;
+  color: var(--loom-text-2);
+  cursor: pointer;
+  transition: background var(--loom-dur-1) var(--loom-ease), color var(--loom-dur-1) var(--loom-ease);
+}
+.loom-settings-index button:hover {
+  background: var(--loom-hover);
+  color: var(--loom-text);
+}
+.loom-settings-index button.is-current {
+  color: var(--loom-text);
+  font-weight: 600;
+}
+.loom-settings-index button:focus-visible {
+  outline: var(--loom-focus-ring);
+  outline-offset: -2px;
+}
+@media (max-width: 1279px) {
+  .loom-settings-indexed {
+    display: block;
+  }
+  .loom-settings-index {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loom-settings-index button {
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loom-field {
+    transition: none;
+  }
+}
+
+/* Toggle chip (board filters): outlined when off, filled when on. Hover lifts an off chip's
+   border/label; on chips already read as active so they don't shift on hover. */
+.loom-toggle {
+  cursor: pointer;
+  transition:
+    background 80ms linear,
+    border-color 80ms linear,
+    color 80ms linear;
+}
+.loom-toggle:not(.is-active):hover {
+  border-color: var(--loom-text-2);
+  color: var(--loom-text);
+}
+
+/* Task link (card drawer's links block — parent / children / relations): reads as metadata at rest,
+   underlines and brightens on hover so it's discoverably clickable without cyan-underlining a whole
+   block of rows by default. */
+.loom-task-link {
+  transition:
+    color 80ms linear,
+    background 80ms linear;
+}
+.loom-task-link:hover {
+  color: var(--loom-accent-fg);
+  background: var(--loom-hover);
+  text-decoration: underline;
+}
+
+/* Keyboard focus ring — shown only for keyboard nav (:focus-visible), so mouse clicks stay clean
+   while Tab users get a clear blue --loom-ring on every interactive control. Every focus ring in
+   this sheet uses that one token. A .loom-field draws its own ring (border plus halo, above), so it is
+   not listed here: an outline on top of the halo would double it.
+
+   The :where() rule is the fallback for every keyboard-focusable thing WITHOUT a rule of its own (card
+   78eaac95): those fell through to Chromium's `auto 1px` ring, near-black on the dark theme, so a Tab walk
+   showed three different treatments and some stops all but vanished. :where() has zero specificity, so
+   every class rule below (its own offset, a field's halo, an `outline: none` on a programmatic focus
+   target) still wins; only the browser's own default loses. */
+:where(:focus-visible) {
+  outline: var(--loom-focus-ring);
+  outline-offset: 2px;
+}
+.loom-toggle:focus-visible,
+.loom-btn:focus-visible,
+.loom-task-link:focus-visible,
+.loom-manifest-row:focus-visible {
+  outline: var(--loom-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Segmented option (components/ui `Segmented`): the same ring, drawn INSET. The track's 2px inner
+   padding is too tight for an outset ring to read. Same reason the Atlas tree nodes below use a negative
+   offset. `segmented-focus-ring.spec.ts` asserts the resolved `-2px`. */
+.loom-segment:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: -2px;
+}
+
+/* Segmented (components/ui `Segmented`): a tinted track holding a raised thumb under the chosen
+   option. Chrome lives here rather than inline so the hover rule can win (decision db040811's
+   reason); the kit writes only `aria-checked`, which this keys on. */
+.loom-segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--loom-surface-2);
+  border-radius: var(--loom-radius);
+  align-self: flex-start;
+}
+.loom-segment {
+  border: 0;
+  background: transparent;
+  color: var(--loom-text-2);
+  padding: 4px 12px;
+  border-radius: var(--loom-radius-sm);
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background var(--loom-dur-1) var(--loom-ease),
+    color var(--loom-dur-1) var(--loom-ease);
+}
+.loom-segment:hover {
+  color: var(--loom-text);
+}
+.loom-segment[aria-checked="true"] {
+  background: var(--loom-seg-on);
+  color: var(--loom-text);
+  box-shadow: var(--loom-seg-shadow);
+}
+@media (prefers-reduced-motion: reduce) {
+  .loom-segment {
+    transition: none;
+  }
+}
+
+/* Board card open target (pages/Board.tsx `Card`, card a6d7a102) — the same ring, INSET for
+   the same reason as the segments above: a lane's card list is `overflow-y: auto`, which computes the
+   other axis to `auto` as well, so the ring on the first or last card in a lane would be clipped away
+   at a positive offset. Drawn inside the border box, nothing can eat it. */
+.loom-board-open:focus-visible {
+  outline: var(--loom-focus-ring);
+  outline-offset: -2px;
+  border-radius: 3px;
+}
+
+/* Board card worker pill as a link to its session (pages/Board.tsx `Card`, card fa4234ab). The pill keeps
+   its own capsule and EXACT width (a lane is ~240px, and any extra glyph wraps the branch chip and grows
+   the card), so the link cue is hover-only: the label underlines and the capsule lifts. A lane full of
+   worker cards therefore never reads as a column of bright links. */
+.loom-card-worker {
+  display: inline-flex;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 999px;
+}
+.loom-card-worker:hover > span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  filter: brightness(1.15);
+}
+.loom-card-worker:focus-visible {
+  outline: var(--loom-focus-ring);
+  outline-offset: 1px;
+}
+
+/* Board card drag grip (pages/Board.tsx `Card`). Not a Tab stop (591fe6ed), but a press focuses it and a
+   later key makes that focus visible, which fell through to the browser's own 1px auto ring — the one
+   odd treatment on the board (card 78eaac95). Same ring as the card, inset like it. */
+.loom-card-grip {
+  border-radius: 3px;
+}
+.loom-card-grip:focus-visible {
+  outline: var(--loom-focus-ring);
+  outline-offset: -2px;
+}
+
+/* One-time keyboard hint (pages/Board.tsx `BoardNavHint`, card 78eaac95), on the left of the lane
+   overflow row: above the grid, so it never covers the focused card, and never over the filters. */
+.loom-board-navhint {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 2px 10px;
+  border-radius: var(--loom-radius-pill);
+  background: var(--loom-surface);
+  border: 1px solid var(--loom-line-strong);
+  box-shadow: var(--loom-panel-shadow);
+  color: var(--loom-text-2);
+  font-size: var(--loom-fs-sm);
+  line-height: 16px;
+  pointer-events: none;
+}
+.loom-board-navhint kbd {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  line-height: 1;
+  padding: 2px 4px;
+  border: 1px solid var(--loom-line-strong);
+  border-radius: 2px;
+  background: var(--loom-inset);
+  color: var(--loom-text);
+}
+.loom-board-navhint-keys {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: 1px;
+}
+.loom-board-navhint-sep {
+  margin: 0 6px;
+  color: var(--loom-text-3);
+}
+@media (max-width: 560px) {
+  /* Phone: the row's right side holds the "N more lanes" chip, so the selection key gives way. */
+  .loom-board-navhint-wide {
+    display: none;
+  }
+}
+
+/* Attachment-manifest row (the Requests inbox's attached-files list, card 19b7cf7a): one dense `ls`-like
+   row per file. Reads as plain text at rest and lifts to panel-2 on hover, so a whole manifest of 20 rows
+   isn't pre-highlighted — the SELECTED row's own phosphor left edge (inline, since it is state, not
+   chrome) stays the one strong mark. Hover/focus chrome lives here rather than inline for the same reason
+   .loom-btn's does: an inline declaration beats the class and would make these rules inert. */
+.loom-manifest-row {
+  transition: background 80ms linear;
+}
+.loom-manifest-row:hover {
+  background: var(--loom-inset);
+}
+
+/* NavTab: sentence-case sans; the active tab is semibold with an ink underline. */
+.loom-navtab {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-body);
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--loom-text-2);
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  transition:
+    color var(--loom-dur-1) var(--loom-ease),
+    border-color var(--loom-dur-1) var(--loom-ease);
+}
+.loom-navtab:hover {
+  color: var(--loom-text);
+}
+.loom-navtab.is-active {
+  color: var(--loom-text);
+  font-weight: 600;
+  border-bottom-color: var(--loom-accent);
+}
+/* Accent addition 5 (card 7d7ccee6): the active tab's label takes the accent, matching its underline. */
+.loom-navtab.is-active {
+  color: var(--loom-accent-fg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .loom-navtab {
+    transition: none;
+  }
+}
+/* The session card's pane tabs (components/TerminalCard.tsx): `.loom-navtab` on a <button>, so the UA
+   button chrome is reset and the underline slot is kept. A hairline under the row seats the tabs. */
+.loom-cardtabs {
+  border-bottom: 1px solid var(--loom-line);
+}
+button.loom-cardtab {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 4px 0 6px;
+  cursor: pointer;
+}
+button.loom-cardtab.is-active {
+  border-bottom-color: var(--loom-accent);
+}
+button.loom-cardtab:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Role picker cards (Profiles editor, components/RolePicker): a selectable capability "class" card.
+   Hover brightens an unselected card's border; the selected card carries its phosphor ring inline. A
+   locked (dev-layer) card gets a not-allowed cursor + a faint diagonal-hatch overlay so it reads as
+   present-but-unavailable. Focus-visible gives Tab users a --loom-ring on every reachable card. */
+.loom-rolecard {
+  transition:
+    border-color 90ms linear,
+    box-shadow 90ms linear,
+    background 90ms linear;
+}
+.loom-rolecard:not(.is-locked):not(.is-selected):hover {
+  border-color: var(--loom-text-2);
+}
+.loom-rolecard:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: 2px;
+}
+.loom-rolecard.is-locked::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 7px,
+    color-mix(in oklab, var(--loom-text) 3%, transparent) 7px,
+    color-mix(in oklab, var(--loom-text) 3%, transparent) 8px
+  );
+}
+
+/* Schedules table rows: a quiet hover wash signalling the whole row is a click-to-edit target. */
+.loom-sched-row {
+  transition: background-color 80ms linear;
+}
+.loom-sched-row:hover {
+  background-color: var(--loom-inset) !important;
+}
+
+/* A project's read-only schedule rows (components/projectSchedules.tsx): each row links to the
+   Automation page, so it gets the same quiet wash on hover plus a firmer edge. Border and background live
+   here, not inline, or the hover rules would be inert. */
+.loom-projsched-row {
+  background: transparent;
+  border: 1px solid var(--loom-line);
+  transition: background-color 80ms linear, border-color 80ms linear;
+}
+.loom-projsched-row:hover {
+  background-color: var(--loom-inset);
+  border-color: var(--loom-line-strong);
+}
+.loom-projsched-row:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: 2px;
+}
+
+/* Vault file-tree rows + breadcrumb segments: a quiet hover wash, no layout shift. */
+.loom-tree-row {
+  transition: background-color 80ms linear;
+}
+.loom-tree-row:hover {
+  background-color: var(--loom-inset) !important;
+}
+.loom-crumb {
+  transition: color 80ms linear;
+}
+.loom-crumb:hover {
+  color: var(--loom-text) !important;
+  text-decoration: underline;
+}
+
+/* Hover/focus-reveal fade (e.g. the board column-header actions): opacity is toggled inline; this
+   carries the transition so it can be nulled under prefers-reduced-motion (an inline transition can't). */
+.loom-fade {
+  transition: opacity 120ms ease;
+}
+
+/* Mic recording indicator (Composer voice input): a gentle pulse while the recognizer is live. */
+@keyframes loom-mic-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(0.6);
+  }
+}
+.loom-mic-pulse {
+  animation: loom-mic-pulse 1s ease-in-out infinite;
+}
+
+/* Large-editor overlay entrance: a short, decelerating fade + 6px settle. Motivated (it signals the
+   surface arriving from the composer) and under 300ms per the motion budget. */
+@keyframes loom-overlay-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.loom-overlay-in {
+  animation: loom-overlay-in 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Preset "Spark" popover entrance: a short scale-up + fade rising from the composer's bottom-right
+   corner (transform-origin set inline). Motivated (the overlay arriving from the trigger) and under
+   the 300ms motion budget. */
+@keyframes loom-preset-overlay-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.loom-preset-overlay-in {
+  animation: loom-preset-overlay-in 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Companion chat bubble entrance: a short, decelerating fade + 4px settle as each message lands.
+   Motivated (a new message arriving) and well under the 300ms motion budget. */
+@keyframes loom-chat-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.loom-chat-in {
+  animation: loom-chat-in 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Companion "typing" indicator: three dots breathing in sequence while a reply is awaited. */
+@keyframes loom-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+.loom-typing-dot {
+  animation: loom-typing 1.2s ease-in-out infinite;
+}
+
+/* ── Companion chat: day divider — a centered pill between hairlines, segmenting the stream by day. ── */
+.loom-chat-day {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 2px 12px;
+}
+.loom-chat-day::before,
+.loom-chat-day::after {
+  content: "";
+  height: 1px;
+  background: var(--loom-line);
+  flex: 1;
+}
+.loom-chat-day span {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  font-weight: 700;
+  color: var(--loom-text-3);
+  padding: 3px 11px;
+  border: 1px solid var(--loom-line);
+  border-radius: 999px;
+  background: var(--loom-inset);
+  white-space: nowrap;
+}
+
+/* ── Companion chat: inline "/new" reset boundary — a dashed rule marking a conversation reset. ── */
+.loom-chat-reset {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 2px;
+}
+.loom-chat-reset::before,
+.loom-chat-reset::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dashed var(--loom-line-strong);
+}
+.loom-chat-reset span {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  white-space: nowrap;
+}
+
+/* ── Companion chat: floating "Jump to latest" anchor — the direct fix for "grows endlessly". ──
+   Absolutely positioned over the scroll region; fades + slides in only once the reader scrolls up. */
+.loom-chat-jump {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%) translateY(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px 7px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  background: var(--loom-surface);
+  border: 1px solid var(--loom-line-strong);
+  color: var(--loom-text);
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-sm);
+  box-shadow:
+    var(--loom-pop-shadow),
+    0 0 0 4px color-mix(in oklab, var(--loom-text) 6%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 140ms ease,
+    transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 20;
+}
+.loom-chat-jump.is-shown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Direction C — merge-gate hairline sweep meter on a Board card's bottom edge (card 7b7fa6d).
+   A 2px track flush at the card's bottom, absolutely positioned so it adds no card height. */
+.loom-merge-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  border-bottom-left-radius: var(--loom-radius);
+  border-bottom-right-radius: var(--loom-radius);
+  pointer-events: none;
+}
+/* Running: a "working" segment sweeps left↔right like an oscilloscope pulse — the liveness cue. */
+.loom-merge-sweep {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, var(--loom-work), transparent);
+  animation: loom-merge-sweep 1.5s ease-in-out infinite;
+}
+@keyframes loom-merge-sweep {
+  0% {
+    left: -40%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+/* Gates page (card a1c86452): a hairline row-hover for the settled-gate history table. */
+.loom-gate-row {
+  transition: background 80ms;
+}
+.loom-gate-row:hover {
+  background: var(--loom-inset);
+}
+/* Card 87798130: the override detail panel under a History row. The table's scroller is the query
+   container, so the panel sizes to what is actually visible (Gates.tsx's 100cqw) and, when that is narrow,
+   stacks each label above its value instead of squeezing the value into a sliver. */
+.loom-gate-scroller {
+  container-type: inline-size;
+}
+.loom-gate-override {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 8px 16px;
+}
+@container (max-width: 560px) {
+  .loom-gate-override {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px 0;
+  }
+  .loom-gate-override dd + dt {
+    margin-top: 8px;
+  }
+}
+/* Settled: a solid full-width fill (color set inline — phosphor merged / red failed). */
+.loom-merge-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+
+/* ── Atlas shell (card 757c80dd; the app's only shell since card acbb6df6) ────────────────
+   A fixed entity-tree rail, a breadcrumb + node-head topbar, and a content column that scrolls on its
+   own rather than the document. Structure only — every colour, font and radius is the same token every other surface reads.
+   Plan: docs/plans/archive/atlas-ui/02-architecture.md. */
+.loom-atlas {
+  display: grid;
+  grid-template-columns: var(--loom-atlas-tree-w) minmax(0, 1fr);
+  /* dvh so a mobile browser's collapsing toolbar cannot leave the frame taller than the visible
+     viewport; the vh line above it is the fallback for engines without dvh. */
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Entity tree: head (brand) + a body that scrolls, so a long tree never pushes the frame. */
+.loom-atlas-tree {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  /* Graphite: the rail is its own tonal step (rail-bg), separated from the content by tone, not a line. */
+  background: var(--loom-rail-bg);
+}
+.loom-atlas-treehead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* 52px — the topbar's own height, so the tree head and the crumb row share one baseline. */
+  height: 52px;
+  flex: none;
+  padding: 0 16px;
+}
+.loom-atlas-treebody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 6px;
+}
+
+/* ── Atlas tree nodes (card 8cbb2ac2 — P1-1) ──────────────────────────────────────────
+   One row per nav destination (components/AtlasTree.tsx), in the round-4 mockup's tree
+   language: a reserved twist column, a 14px icon and an ellipsising label. The active node
+   takes Graphite's selection fill with an accent icon; the 2px left border slot stays
+   reserved (transparent) so the open project branch can light it without a shift. */
+.loom-atlas-nodes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* Children indent by one twist column, so a child's icon sits under its parent's label. */
+.loom-atlas-nodes.is-kids {
+  padding-left: 14px;
+}
+/* A project branch with nothing running (card 4a0ad464, which left the branch holding only live
+   sessions). Deliberately NOT a `.loom-atlas-node`: it is not a control, takes no pointer or keyboard
+   state, and must not look like one more row a reader could click. It borrows the node row's left
+   padding and line box so the branch keeps its rhythm, and sits at the muted dim the rest of the
+   rail's secondary text uses. */
+.loom-atlas-idle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 24px;
+  padding: 0 10px;
+  border-left: 2px solid transparent;
+  color: var(--loom-text-3);
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  font-style: italic;
+}
+.loom-atlas-node {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 28px;
+  padding: 0 10px;
+  color: var(--loom-text-2);
+  text-decoration: none;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-body);
+  border-left: 2px solid transparent;
+  border-radius: var(--loom-radius);
+  transition:
+    color 80ms linear,
+    background 80ms linear;
+}
+/* Both element kinds are real controls: a destination is an <a>, a project row (card e47df20a — P1-4)
+   is a <button> that re-scopes rather than navigating. They share one set of interaction states so
+   the tier a row sits in never changes how it answers the pointer or the keyboard. */
+a.loom-atlas-node,
+button.loom-atlas-node {
+  cursor: pointer;
+}
+/* A <button> arrives with UA chrome an <a> does not: a bevelled border on all four sides, centred
+   text, and a shrink-to-fit width. Reset all three, then restore the transparent 2px left edge the
+   active-state rule below lights. Font is NOT touched — .loom-atlas-node already sets family and
+   size, and author origin beats the UA's `button { font }` whatever the specificity. */
+button.loom-atlas-node {
+  border: none;
+  border-left: 2px solid transparent;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+}
+a.loom-atlas-node:hover,
+button.loom-atlas-node:hover {
+  color: var(--loom-text);
+  background: var(--loom-hover);
+}
+/* Graphite selection: the cobalt-tinted fill (`--loom-selected`) with the icon in the accent. The edge
+   is in the accent, never green: green stays reserved for "live". */
+a.loom-atlas-node.is-active {
+  color: var(--loom-text);
+  font-weight: 500;
+  background: var(--loom-selected);
+}
+/* Accent addition 3 (card 7d7ccee6): a 2px accent edge on the selected tree node. */
+a.loom-atlas-node.is-active {
+  box-shadow: inset 2px 0 0 var(--loom-accent);
+}
+a.loom-atlas-node.is-active .loom-atlas-ico {
+  color: var(--loom-accent-fg);
+}
+/* Keyboard focus ring, matching the rail's inset ring. The tree is the app's primary
+   navigation with the switch on, so every node has to be reachable and VISIBLY focused by Tab. */
+a.loom-atlas-node:focus-visible,
+button.loom-atlas-node:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: -2px;
+}
+/* "Skip to content" (card fa8a2887): the shell's first Tab stop. Off-screen until focused, then a
+   raised chip over the tree's head, above the narrow drawer (46) and the dialogs' 50, with the same
+   ring every stop carries. Its target, <main>, is tabIndex=-1 and only ever focused by this link, so
+   it draws no ring of its own: the next Tab lands on the page's first control, which does. */
+.loom-skiplink {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 70;
+  padding: 8px 12px;
+  color: var(--loom-text);
+  background: var(--loom-raised);
+  border: 1px solid var(--loom-line-strong);
+  border-radius: var(--loom-radius);
+  box-shadow: var(--loom-pop-shadow);
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-body);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 16px));
+}
+.loom-skiplink:focus {
+  transform: none;
+}
+.loom-skiplink:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: 2px;
+}
+.loom-atlas-content:focus {
+  outline: none;
+}
+/* The no-project placeholder row (a <div>): there is nothing to select, so it stays the plain label
+   the project tier was before selection existed. */
+div.loom-atlas-node.is-branch {
+  color: var(--loom-text);
+  cursor: default;
+}
+/* The OPEN project row says which branch you are INSIDE, not where you are — so it takes the
+   accent edge and the brighter text but NOT the active destination's selection fill. Two rows
+   wearing an identical "you are here" treatment would leave neither reading as it. Closed rows keep
+   the dim rest colour every other row has, so the tier reads as one list with one selection. */
+button.loom-atlas-node.is-branch.is-open {
+  color: var(--loom-text);
+  border-left-color: var(--loom-accent);
+}
+/* Reserved, blank on a destination row — see the note in AtlasTree.tsx. The width is the point: it
+   keeps every label on one text origin so the phase-2 branch nodes can land without rows shifting. */
+.loom-atlas-twist {
+  flex: 0 0 12px;
+}
+/* Drawn only on a project row, where it reports a real open/closed state. Centred so the rotation
+   turns in place rather than drifting off its own column. */
+.loom-atlas-node.is-branch .loom-atlas-twist {
+  display: grid;
+  place-items: center;
+  font-size: var(--loom-fs-xs);
+  line-height: 1;
+  color: var(--loom-text-3);
+  transition:
+    transform 110ms cubic-bezier(0.2, 0, 0, 1),
+    color 80ms linear;
+}
+.loom-atlas-node.is-branch.is-open .loom-atlas-twist {
+  transform: rotate(90deg);
+  color: var(--loom-accent-fg);
+}
+/* Live-session marker on a project row: a count + phosphor dot that says "work is running here". */
+.loom-atlas-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  color: var(--loom-text-2);
+  font-size: var(--loom-fs-xs);
+}
+/* A project row whose name the counts would clip (card eb516fba — AtlasTree's `useNameWinsWidth`):
+   the counts give way, never the name. The live count keeps its dot, the attention badge becomes a dot
+   in its own hue; both numbers stay in the row's screen-reader text and each mark's `title`. */
+.loom-atlas-node.is-compact .loom-atlas-livenum {
+  display: none;
+}
+/* Dots need less air than numbers: 4px before each (not the row's 7px), and a 6px tail. The icon-to-
+   label gap is untouched, so the label keeps the text origin every other row shares. */
+.loom-atlas-node.is-compact {
+  padding-right: 6px;
+}
+.loom-atlas-node.is-compact > .loom-atlas-nodebadge,
+.loom-atlas-node.is-compact > .loom-atlas-live {
+  margin-left: -3px;
+}
+.loom-atlas-node.is-compact .loom-atlas-nodebadge {
+  min-width: 0;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 8px;
+  background: var(--loom-attn);
+  font-size: 0;
+  line-height: 0;
+}
+.loom-atlas-livedot {
+  width: 7px;
+  height: 7px;
+  border-radius: 7px;
+  background: var(--loom-live);
+}
+.loom-atlas-ico {
+  flex: 0 0 14px;
+  display: grid;
+  place-items: center;
+  color: inherit;
+}
+.loom-atlas-ico svg {
+  width: 14px;
+  height: 14px;
+}
+.loom-atlas-lbl {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+/* What tells two same-named session rows apart (card eb516fba): quieter than the agent name it
+   qualifies, and inside the label so one ellipsis truncates the pair. */
+.loom-atlas-lblsub {
+  color: var(--loom-text-3);
+  letter-spacing: 0;
+}
+/* No scope marker here on purpose — depth carries it. See the note in AtlasTree.tsx's TreeNode. */
+
+/* ── The project BRANCH row (card 0d0c6cee) ───────────────────────────────────────────
+   The twist is its own button now, because expansion is not selection — so it sits
+   OUTSIDE the selector, as a sibling in the row. Which makes the ROW, not the button,
+   the thing that starts at the rail's left edge: the accent "you are inside this
+   branch" edge moves onto the row, and the selector gives up its own left border so the
+   pair still reads as one row rather than as a control with a gutter in front of it.
+   A branch label lands on the SAME text origin as a destination label's, which is what
+   keeps the tier from stepping in and out: 2px border + 10px row padding + 12px twist +
+   7px selector padding, against a destination's own 2px border + 10px padding + 12px
+   twist + 7px flex gap. MEASURED (both label boxes read at 58px from the viewport edge),
+   not reasoned: the first draft of this rule dropped the row to 8px, forgetting that a
+   destination row carries its own 2px transparent left border, and sat 2px adrift. */
+.loom-atlas-noderow.is-branchrow {
+  padding-left: 10px;
+  border-left: 2px solid transparent;
+}
+.loom-atlas-noderow.is-branchrow.is-open {
+  border-left-color: var(--loom-accent);
+}
+.loom-atlas-noderow.is-branchrow:hover {
+  background: var(--loom-hover);
+}
+.loom-atlas-noderow.is-branchrow > button.loom-atlas-node.is-branch {
+  padding-left: 7px;
+  border-left: none;
+}
+/* Hovering anywhere in the row already tints the whole row; a second tint on the button
+   alone would make the selector read as a separate strip inside its own row. */
+.loom-atlas-noderow.is-branchrow > button.loom-atlas-node.is-branch:hover {
+  background: transparent;
+}
+/* The twist: a real control, so it answers the pointer and the keyboard in its own right,
+   and rotates to report the one state it owns. Centred so the rotation turns in place
+   rather than drifting off its own column. */
+.loom-atlas-twistbtn {
+  flex: 0 0 12px;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--loom-text-3);
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform 110ms cubic-bezier(0.2, 0, 0, 1),
+    color 80ms linear;
+}
+.loom-atlas-twistbtn:hover {
+  color: var(--loom-text);
+}
+.loom-atlas-twistbtn.is-expanded {
+  transform: rotate(90deg);
+  color: var(--loom-accent-fg);
+}
+.loom-atlas-twistbtn:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: -1px;
+}
+
+/* ── The ENTITY tier (card 3b563642) ──────────────────────────────────────────────────
+   A row whose link is an <a> — a manager with workers, the Board with open cards — draws
+   its twist OVER the anchor's own reserved column rather than in front of it. The anchor
+   then stays structurally identical to a childless row, which is what keeps the whole
+   tier on ONE label origin and leaves the 2px phosphor landed edge at the same x as
+   every sibling's. (The project BRANCH row above does the opposite, and correctly: it is
+   a <button> whose edge belongs at the rail's own left edge.)
+   `left: 12px` = the anchor's 2px left border + its 10px padding, i.e. exactly where its
+   `.loom-atlas-twist` span begins; `top: 3px` centres the 22px button in the 28px row. */
+.loom-atlas-noderow.is-twistrow {
+  position: relative;
+}
+/* `width` is restated because taking the button out of flow also takes it out of FLEX,
+   where `flex: 0 0 12px` was what sized it: MEASURED at 5.3px without this line, a hit
+   area a third of the project row's own twist for the identical control. */
+.loom-atlas-noderow.is-twistrow > .loom-atlas-twistbtn {
+  position: absolute;
+  top: 3px;
+  left: 12px;
+  width: 12px;
+  z-index: 1;
+}
+
+/* An entity's status, where a destination carries its nav glyph. Sized and placed to the
+   same 14px icon box so the two kinds of row share one column. A SESSION dot answers
+   "what is this doing" in the app's existing three states — the amber/phosphor/muted the
+   node head's own StatusPill and the project row's live dot already use. A CARD dot
+   answers "how urgent is this" instead, in the four PRIORITY_META tones, hollow rather
+   than filled so a board of Normal cards stays as calm in the rail as it does on the
+   board. No new colour value enters the system either way. */
+.loom-atlas-entdot {
+  width: 7px;
+  height: 7px;
+  border-radius: 7px;
+  background: var(--loom-text-3);
+}
+.loom-atlas-entdot.is-live {
+  background: var(--loom-live);
+}
+.loom-atlas-entdot.is-work {
+  background: var(--loom-work);
+}
+/* (The card tier's own dot and its `+N more` row went with the Board tree row — card
+   ec1aa18e; a session dot is the only entity dot left.) */
+
+/* ── Row metrics (card 0d0c6cee) ──────────────────────────────────────────────────────
+   The mockup's `.node-meta` and `.node-badge`: every row answers "how much is in here"
+   without being opened. Two treatments, because they carry two different claims — a
+   metric is a quantity and stays muted; a badge is an ATTENTION count and is allowed to
+   be loud. `tabular-nums` so a column of counts does not jitter as they change.
+   The badge's two alphas are `atlas.css`'s own `.node-badge` values, lifted verbatim
+   rather than tokenised: they are the approved design's, laid on the "needs you" attn
+   hue — no new colour enters the system. */
+.loom-atlas-nodemeta {
+  flex: none;
+  color: var(--loom-text-3);
+  font-size: var(--loom-fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+.loom-atlas-nodemeta.is-attn {
+  color: var(--loom-attn-text);
+}
+/* Read by a screen reader, never drawn. A tree row's badges are bare digits, so this is where their words
+   and separators go: without it the row's name read "AUDIT-Alpha Storefront32" (card 73b41b5d, A-19). */
+.loom-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.loom-atlas-nodebadge {
+  flex: none;
+  min-width: 16px;
+  padding: 0 4px;
+  border: 1px solid color-mix(in oklab, var(--loom-attn) 30%, transparent);
+  border-radius: 7px;
+  background: color-mix(in oklab, var(--loom-attn) 14%, transparent);
+  color: var(--loom-attn-text);
+  font-size: var(--loom-fs-xs);
+  line-height: 15px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Main column: a fixed topbar over a content region that owns the scroll. */
+.loom-atlas-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+/* Graphite: the topbar sits on the page tone; one hairline under the crumbs and one under the head. */
+.loom-atlas-topbar {
+  flex: none;
+  background: var(--loom-bg);
+  border-bottom: 1px solid var(--loom-line);
+}
+.loom-atlas-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 4px 16px;
+  border-bottom: 1px solid var(--loom-line);
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-sm);
+}
+.loom-atlas-nodehead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px 12px;
+  /* A session node fills the extras slot with its state + lifecycle cluster (card 525c8ad9), which on
+     a phone needs a second row rather than squeezing the heading to nothing. */
+  flex-wrap: wrap;
+}
+/* The node head's slot. Empty on every node that has no live state of its own — and then it must take
+   neither width nor one of the row's gaps, hence `:empty`. */
+.loom-atlas-nodehead-extras {
+  /* A BASIS, not a bare `flex: 1`: with the heading beside it this row runs out of width long before a
+     phone does, and a shrink-to-nothing slot stacks the state run on top of the controls instead of
+     wrapping below the heading. 280px is the width at which the state run and the control cluster still
+     read as two clusters rather than one jumble. */
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.loom-atlas-nodehead-extras:empty {
+  display: none;
+}
+/* What a node portals into that slot: its own left-hand state run, its controls pinned right. */
+.loom-atlas-nodehead-row {
+  min-width: 0;
+  gap: 12px;
+}
+.loom-atlas-nodehead-row > :first-child {
+  min-width: 0;
+}
+/* The SESSION node's row: when its state run and its controls no longer fit side by side, the controls
+   take a row of their own, right-aligned, rather than the state run squeezing under and into them (at
+   390px the context readout printed over Fork — card 4f62b5cb). */
+.loom-atlas-sessionhead-row {
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.loom-atlas-sessionhead-row > :last-child {
+  margin-left: auto;
+}
+/* Fork while the session is busy (card 4f62b5cb): still tappable, so a touch reader can learn why it
+   won't fork, which a hover-only `title` never told them. Looks exactly like a disabled button. */
+.loom-btn.loom-btn-blocked {
+  opacity: 0.45;
+}
+.loom-forkwrap {
+  position: relative;
+  display: inline-flex;
+}
+.loom-forkwhy {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  width: max-content;
+  max-width: min(320px, 80vw);
+  padding: 6px 10px;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-sm);
+  line-height: 1.4;
+  color: var(--loom-text);
+  background: var(--loom-surface);
+  border: 1px solid var(--loom-line);
+  border-radius: var(--loom-radius);
+  box-shadow: var(--loom-pop-shadow);
+}
+/* Closed: out of sight but still in the accessibility tree, since the button's aria-describedby names it. */
+.loom-forkwhy:not(.is-open) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+}
+/* The node's own pills (card 5968d7e0). Wraps rather than clips, for the same reason the tab row
+   below it does: at phone width a three-pill session head is wider than the column. */
+.loom-atlas-headpills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.loom-atlas-headactions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+/* Round, tinted, NOT upper-cased — deliberately the opposite of `.loom-kpipill` one row below,
+   which is square and leads with an upper-cased label. The two rows carry different KINDS of
+   reading (a state phrase vs a labelled figure) and must not read as one repeated readout. */
+.loom-atlas-headpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  /* Graphite status capsule: a tonal fill, no outline. The 1px border slot stays (transparent) so the
+     pill keeps its measured box. */
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--loom-surface-2);
+  padding: 2px 10px;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-sm);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--loom-text-2);
+}
+/* The pill's reading rides its OWN element, which is what makes the ellipsis fire: this span is a
+   flex ITEM of the pill above, so it is blockified, and a block container is the only kind of box
+   `text-overflow` applies to. `min-width: 0` is just as load-bearing — a flex item's default
+   `min-width: auto` floors it at the nowrap text's min-content width, so without it the span never
+   shrinks, never overflows ITSELF, and the pill's own `overflow: hidden` clips it mid-word instead.
+   @decision 359bcdaa — never move these four properties up onto `.loom-atlas-headpill`. They read as
+   if they belong there and have twice been written there; on an `inline-flex` pill the text becomes
+   an ANONYMOUS flex item, which is unstylable, so `text-overflow` has nothing to apply to and the
+   reading is chopped with no "…". `AtlasNodeHead` owns the only element allowed to carry them. */
+.loom-atlas-headpill-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Keyed by the kit Tone, which is exactly what HeadPill writes (`is-${tone}`). These used to be keyed
+   by legacy colour names (is-phosphor/-amber/-cyan/-red) that nothing emitted, so no pill was tinted.
+   muted and accent keep the base pill's neutral chrome. */
+.loom-atlas-headpill.is-live {
+  background: var(--loom-live-soft);
+  color: var(--loom-live-text);
+}
+.loom-atlas-headpill.is-work {
+  background: var(--loom-work-soft);
+  color: var(--loom-work-text);
+}
+.loom-atlas-headpill.is-attn {
+  background: var(--loom-attn-soft);
+  color: var(--loom-attn-text);
+}
+.loom-atlas-headpill.is-danger {
+  background: var(--loom-danger-soft);
+  color: var(--loom-danger-text);
+}
+/* A pill still loading (card eb516fba): its box, at its placeholder text's width, with the text itself
+   invisible — so the row is already the width it will be and nothing shifts when the reading lands. */
+.loom-atlas-headpill.is-pending .loom-atlas-headpill-text {
+  visibility: hidden;
+}
+.loom-atlas-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+/* The drawer toggle, the crumb disclosure (card 9477a5ed) and the scrim are OUT of the media query in
+   their off state, so the wide crumb row gains no control and no gap. */
+.loom-atlas-drawerbtn {
+  display: none;
+}
+
+.loom-atlas-crumbmore {
+  display: none;
+}
+.loom-atlas-scrim {
+  display: none;
+}
+
+/* The ⌘K palette's visible door (card bafbca40): before it, nothing in Atlas said the palette
+   existed. Right-hand chrome, so it never yields to the trail. */
+.loom-atlas-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* 28px tall with the key below, the row's own control height, so the crumb row does not grow. */
+  padding: 4px 4px 4px 10px;
+  flex: none;
+  white-space: nowrap;
+  color: var(--loom-text-2);
+}
+.loom-atlas-jump kbd {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-sm);
+  line-height: 1;
+  padding: 2px 5px;
+  border: 1px solid var(--loom-line-strong);
+  border-radius: 2px;
+  background: var(--loom-inset);
+  color: var(--loom-text-2);
+}
+.loom-atlas-jump-icon {
+  display: none;
+}
+/* The trail and its disclosure share a line. The gaps live here rather than inline so the narrow
+   rule can tighten them: at 420px three separators' worth of gap is ~35px of a 233px nav. */
+.loom-atlas-crumbnav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.loom-atlas-crumblist {
+  --loom-crumb-gap: 8px;
+  /* About four characters and then the ellipsis. Keep in step with AtlasShell's CRUMB_FLOOR_CHARS,
+     which decides which ancestors are long enough to need it. */
+  --loom-crumb-floor: 5ch;
+  gap: var(--loom-crumb-gap);
+}
+/* A segment's own layout belongs HERE, not on its inline `style`: inline beats class, so an inline
+   `display: flex` shadows the narrow-width collapse rule below and every segment keeps rendering
+   (measured — the collapse was inert with the disclosure sitting beside a full four-crumb trail).
+   Only `flex-shrink` and `color`, which vary per segment, stay inline. */
+.loom-atlas-crumblist > li {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--loom-crumb-gap);
+}
+.loom-atlas-crumblist > li > span[aria-hidden] {
+  flex: none;
+}
+/* An ancestor's legibility floor (card c88ac078). It sits on the `<li>`, not the label span: the
+   `<li>` is the flex item 1d3192dc's shrink ratio acts on, and a floor on its child alone would let
+   the `<li>` keep shrinking and paint the label over its neighbour. Hence the separator's ~1ch and
+   the gap are added back for every segment but the first, which has no separator. */
+.loom-atlas-crumblist > li.is-floored {
+  min-width: calc(var(--loom-crumb-floor) + 1ch + var(--loom-crumb-gap));
+}
+.loom-atlas-crumblist > li.is-floored:first-child {
+  min-width: var(--loom-crumb-floor);
+}
+
+/* ── The tree below the narrow line (cards 8cbb2ac2, 49e883a9, then cc0a6ff9) ─────────────────────
+   The tree holds every destination, so it is the ONLY navigation this shell has — hiding it, as the
+   empty-frame phase did, would leave a phone with no way to move around the app at all. ≤820px it
+   becomes an OVERLAY drawer behind a toggle that is always in the crumb row: still one tap away,
+   never gone. 820 is the shell's one narrow line, shared with the board chrome (card c315f579).
+   The stacked 33dvh strip it replaced spent a third of the screen on chrome, cut a row in half
+   against the crumb bar, and scrolled the current project out of view (card cc0a6ff9, measured).
+
+   @decision 49e883a9 — the drawer OVERLAYS; it must never be expressed by unmounting the tree, the
+   content column or the page panels. Unmounting the content discards unfinished input, and
+   unmounting the tree throws away its own branch-expansion state. Only drawer-coupled rules live in
+   this query; the crumb row's compaction stays at ≤720 below. */
+@media (max-width: 820px) {
+  .loom-atlas {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .loom-atlas-tree {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    /* Wide enough for a four-level row to still read at its own indent, never so wide that the page
+       behind it stops being visible context for where you are about to go. */
+    width: min(300px, 86vw);
+    z-index: 45;
+    transform: translateX(-100%);
+    /* `visibility`, not just the transform: an off-canvas drawer that stays `visible` keeps every row
+       in the tab order and in the accessibility tree, so a keyboard reader would tab through a dozen
+       hidden links before reaching the page. Held until the slide finishes on the way out, taken
+       immediately on the way in — hence the two transition delays rather than one. */
+    visibility: hidden;
+    transition:
+      transform 180ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      visibility 0s linear 180ms;
+  }
+  .loom-atlas-tree.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    transition:
+      transform 180ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      visibility 0s linear 0s;
+    box-shadow: var(--loom-pop-shadow);
+  }
+  .loom-atlas-tree:focus-visible {
+    outline: none;
+  }
+  .loom-atlas-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    /* Under the drawer, and under the 50-and-up every dialog in this app uses — a board card opened
+       from the tree still arrives as the centred dialog ON TOP of this, never behind it. */
+    z-index: 44;
+    background: var(--loom-scrim);
+  }
+  /* 52px of crumb row, matching `.loom-atlas-treehead`'s own 52px exactly — so the toggle sits on the
+     SAME centre line as the drawer's logo whether the drawer is open or shut, and the control does not
+     appear to jump when the panel slides out from under it. (`min-height` is border-box here, so this
+     is the whole row, not 52 plus the padding — measured, after 44px left the toggle 4.5px high.) */
+  .loom-atlas-crumbs {
+    min-height: 52px;
+  }
+  .loom-atlas-drawerbtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--loom-line-strong);
+    border-radius: var(--loom-radius);
+    background: transparent;
+    color: var(--loom-text);
+    cursor: pointer;
+    transition:
+      background 80ms linear,
+      border-color 80ms linear;
+  }
+  .loom-atlas-drawerbtn:hover {
+    background: var(--loom-surface);
+    border-color: var(--loom-text-2);
+  }
+  /* Above the drawer, not under it: the toggle is the one control that has to stay hittable while the
+     panel it opened covers its own corner, or "the toggle closes it" is only true in prose. The
+     drawer's head is padded to clear it, below. */
+  .loom-atlas-drawerbtn.is-open {
+    position: relative;
+    z-index: 46;
+    border-color: var(--loom-text-2);
+  }
+  .loom-atlas-treehead {
+    padding-left: 56px;
+  }
+}
+
+/* ≤720px: the crumb row compacts for phone width (cards 49e883a9, 9477a5ed). Not drawer-coupled, so
+   it stays here when the drawer widened to 820 (card cc0a6ff9): at 721–820 the full row fits beside
+   the toggle (measured, see docs/decisions/49e883a9-*). */
+@media (max-width: 720px) {
+  /* At this width the request pill (App.tsx › RequestCountPill) spans most of the row, so whatever the
+     page puts last — a Submit button, a Save — scrolls to rest UNDER it. The pill publishes its own
+     footprint as `--loom-request-pill-reserve` while it is on screen, and the scroller reserves exactly
+     that much below its normal 20px; unset (pill dismissed, suppressed, or no requests) costs nothing.
+     Narrow only: on a wide row the pill sits in the corner beside the content, and the extra padding
+     would steal height from every full-height page (terminals, board) for no gain. */
+  .loom-atlas-content {
+    padding-bottom: calc(20px + var(--loom-request-pill-reserve, 0px));
+  }
+  .loom-atlas-crumbs {
+    padding: 4px 12px;
+    gap: 6px;
+  }
+  /* The palette door becomes a search icon here, the same 34px square as the drawer toggle: a key hint
+     means nothing on a phone, and the trail keeps the width the word took. The name is the
+     `aria-label`, so it does not move with the breakpoint either. */
+  .loom-atlas-jump-word,
+  .loom-atlas-jump kbd {
+    display: none;
+  }
+  .loom-atlas-jump-icon {
+    display: block;
+    /* Without this the button's flex row squeezes the 16px glyph to 8px wide (measured). */
+    flex: none;
+  }
+  .loom-atlas-jump {
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+  }
+
+  /* ── A four-segment trail at phone width (card 9477a5ed) ──────────────────────────────────────
+     1d3192dc's lopsided shrink hands the deficit to the ancestors, which is right and stays — but
+     it can only SHARE OUT a deficit, and at 420px a session address's deficit exceeds the row:
+     MEASURED, the trail got 184px for four labels and three separators, and the project crumb
+     painted its "/" and zero characters. The count is what has to come down, so the leading
+     ancestors collapse behind `.loom-atlas-crumbmore` and the deepest TWO segments render — the
+     node and the tab within it, which is the pair the heading below does not already state.
+
+     Count-based, in CSS, not measured: `:nth-last-child(n+3)` is every item with two or more
+     siblings after it. `.is-collapsible` (set only for a trail longer than three) is what keeps a
+     three-segment trail whole — without it this selector would hide a 3-crumb trail's first
+     segment too — and 1-to-2-segment trails match nothing here at any width.
+
+     @decision 9477a5ed — never derive this collapse by measuring rendered boxes, and never express
+     it as a width cap on a segment. */
+  .loom-atlas-crumbnav {
+    gap: 5px;
+  }
+  .loom-atlas-crumblist {
+    --loom-crumb-gap: 5px;
+  }
+  .loom-atlas-crumblist.is-collapsible:not(.is-open) > li:nth-last-child(n+3) {
+    display: none;
+  }
+  /* Expanded, the full trail WRAPS rather than squeezing: the row is already 52px tall for the
+     drawer toggle and the single-line trail uses ~17px of it, so two lines cost no extra chrome at
+     all. A pathological set of names takes a third line and grows the row — `min-height`, not
+     `height` — which is the honest outcome for a reveal the reader asked for. */
+  .loom-atlas-crumblist.is-collapsible.is-open {
+    flex-wrap: wrap;
+  }
+  /* No count condition on the control itself: it is RENDERED only for a collapsible trail
+     (AtlasShell's `collapsibleTrail`), so this rule only ever has one to show. */
+  .loom-atlas-crumbmore {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 3px;
+    border: 1px solid var(--loom-line-strong);
+    border-radius: var(--loom-radius-sm);
+    background: transparent;
+    color: var(--loom-text-2);
+    font-family: var(--loom-font-mono);
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background 80ms linear,
+      border-color 80ms linear,
+      color 80ms linear;
+  }
+  .loom-atlas-crumbmore:hover {
+    background: var(--loom-surface);
+    border-color: var(--loom-text-2);
+    color: var(--loom-text);
+  }
+  .loom-atlas-crumbmore[aria-expanded="true"] {
+    color: var(--loom-text);
+    border-color: var(--loom-text-2);
+    /* The nav centres its items, which against a wrapped two-or-three-line trail would leave the
+       control floating beside the MIDDLE of the path it just opened. On the first line it reads as
+       what it is: the thing the trail starts at. */
+    align-self: flex-start;
+  }
+  /* A three-segment trail's disclosure only means something at phone width, below. */
+  .loom-atlas-crumbmore.is-phone-only {
+    display: none;
+  }
+}
+
+/* ≤480px: a THREE-segment trail collapses as well, down to its deepest segment (card c88ac078,
+   finding A-14). At 390px "Workspace / <project> / Agents" clipped the leaf to "Agen…" while a long
+   project name kept its room; the project crumb goes behind the same disclosure first, so the leaf
+   is the last thing to give up width. Count-based, like the four-segment rule above.
+   @decision 9477a5ed — never derive this collapse by measuring rendered boxes, and never express
+   it as a width cap on a segment. */
+@media (max-width: 480px) {
+  .loom-atlas-crumbmore.is-phone-only {
+    display: inline-flex;
+  }
+  .loom-atlas-crumblist.is-collapsible-phone:not(.is-open) > li:nth-last-child(n+2) {
+    display: none;
+  }
+  .loom-atlas-crumblist.is-collapsible-phone.is-open {
+    flex-wrap: wrap;
+  }
+}
+
+/* The slide is the only motion this frame adds, so it is the only thing to null. Stated at the same
+   specificity as `.is-open`'s own transition, which would otherwise win. */
+@media (prefers-reduced-motion: reduce) {
+  .loom-atlas-tree,
+  .loom-atlas-tree.is-open {
+    transition: none;
+  }
+  /* The dashboard disclosure's twist and its bar's hover tint (card 44f725fe) — the only other
+     motion the Atlas home nodes add. The twist still ROTATES, it just arrives there at once: the
+     rotation is the control's open/closed state, not decoration, so nulling the transform itself
+     would leave a collapsed bar pointing down. */
+  .loom-banddisc-twist,
+  .loom-banddisc-bar {
+    transition: none;
+  }
+}
+
+/* ── Atlas home nodes (card fd99b2d7 — P2-1) ──────────────────────────────────────────
+   The Workspace root and the project node: a tab row, a KPI deck, a dashboard band, and
+   the one full-size primary surface each node is really about (the project grid at the
+   root, the board at a project). Structure only — every colour, font and radius is the
+   same token the classic pages read. Mockup: Mockups/2026-10-19 UI Overhaul Round 4. */
+.loom-atlas-home {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Node tabs. The row is alone on its line: card 4a0ad464 removed the compact KPI strip that used to
+   ride the same baseline on the right, on the owner's own instruction that the chips cost the tabs
+   more width than they were worth. */
+.loom-atlas-tabs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--loom-line);
+  padding-bottom: 6px;
+}
+.loom-atlas-tabrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  /* WRAPS (cards 25c08fba and 41eab0eb). With the two tabs this row was built for it never reached
+     its container's edge; the project node's ten do and the Workspace node's nine do, and an
+     unwrapped row is CLIPPED at that edge — measured at 420px, where the last five tabs were
+     off-screen with no scrollbar and no other way to reach them. Wrapping inside the row (rather
+     than scrolling it, or letting it push the page wide) keeps every tab reachable at phone width
+     with no affordance a reader has to discover; the parent `.loom-atlas-tabs` already wraps, so
+     this is the row following its own container rather than a new behaviour. `row-gap` is smaller
+     than the 18px column gap because wrapped tab LINES sit closer than tabs within a line, and it
+     only ever applies once a second line exists. Nothing changes where the row already fits — every
+     node whose tabs fit on one line, 1440 included, lays out identically, so the two-tab nodes are
+     byte-unchanged. */
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+/* .loom-navtab carries no focus ring of its own (it is a shared primitive). Scoped here rather than
+   added to the primitive. */
+.loom-atlas-tabs .loom-navtab:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.loom-atlas-tabcount {
+  margin-left: 6px;
+  color: var(--loom-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The overflow trigger and its menu (card d4350286). The tabs that do not fit BESIDE whatever else
+   is on the row's line — on the two home nodes, the KPI strip card 7874e8c2 put on every tab — fold
+   into this one chip, which is what returns the whole block to a single line at 1440 and recovers
+   the 39px the strip's own wrapped line costs there. The row's `flex-wrap` above stays as a safety
+   net under a sub-pixel mis-measure, not as the primary behaviour it was for cards 25c08fba/41eab0eb.
+   Everything here is a token the app already reads: the chip is `.loom-navtab` with a button's
+   defaults stripped, and the panel is the same chrome vocabulary as `.loom-kpi-pop`. */
+.loom-atlas-tabmore-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.loom-atlas-tabmore {
+  background: none;
+  /* `.loom-navtab`'s own `border-bottom` is the underline channel every tab reserves; a blanket
+     `border: none` would collapse it and leave this chip 2px shorter than its neighbours. */
+  border: 0;
+  border-bottom: 2px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+/* Deliberately NOT the phosphor underline: on this row phosphor means "the tab you are on", and the
+   active tab is never in this menu (components/atlasHome.tsx › NodeTabs). Open is a neutral state. */
+.loom-atlas-tabmore[aria-expanded="true"] {
+  color: var(--loom-text);
+  border-bottom-color: var(--loom-line-strong);
+}
+.loom-atlas-tabmore-dots {
+  color: var(--loom-text-3);
+  letter-spacing: 0;
+}
+.loom-atlas-tabmenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  /* Right-anchored to the trigger: the trigger sits mid-row with the strip to its right, so a
+     left-anchored panel would run off the content column at the widths where it collapses most. */
+  right: 0;
+  z-index: 60;
+  min-width: 184px;
+  max-width: min(280px, 86vw);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  background: var(--loom-surface);
+  border: 1px solid var(--loom-line);
+  border-radius: var(--loom-radius-lg);
+  box-shadow: var(--loom-pop-shadow);
+}
+.loom-atlas-tabmenu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 40px;
+  padding: 9px 11px;
+  font-family: var(--loom-font-mono);
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--loom-text-2);
+  border-radius: var(--loom-radius-sm);
+  transition:
+    background 80ms linear,
+    color 80ms linear;
+}
+.loom-atlas-tabmenu-item:hover {
+  background: var(--loom-inset);
+  color: var(--loom-text);
+}
+/* Inset, unlike the row's own 3px offset ring: the panel's 4px padding is all the room there is, so
+   an outset ring would be clipped by the panel's border and read as a broken focus state. */
+.loom-atlas-tabmenu-item:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: -2px;
+  color: var(--loom-text);
+}
+/* The count keeps the row's muted treatment but loses its left margin — in the menu it is pushed to
+   the far edge by `justify-content`, not trailing the label. */
+.loom-atlas-tabmenu-item .loom-atlas-tabcount {
+  margin-left: 0;
+}
+
+/* ── Atlas session node (card 525c8ad9 — P2-7, owner decision "B · Inline") ───────────
+   One flowing column: the real pane tabs, the active pane, then the inline strips the owner chose to
+   keep adjacent to the terminal rather than promote to tabs — bound task, wakes, the queue ledger and
+   the composer. The frame's crumb bar and <h1> are the node's chrome, so there is no card wrapper:
+   only the terminal and transcript take a bordered box, because they are the two panes with a fixed
+   viewport rather than a natural length.
+   Why each piece is the way it is: docs/decisions/525c8ad9-atlas-session-node.md. */
+.loom-atlas-sessionnode {
+  /* ONE pane height for every tab that has a viewport (terminal, transcript, timeline), less whatever the
+     queue ledger is currently taking (`--loom-atlas-queue-h`, measured in TerminalCard). Together they
+     pin the composer: a tab switch or a queue expanding no longer moves it (card 4f62b5cb). */
+  --loom-atlas-pane-h: min(58vh, 640px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.loom-atlas-nodepanes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+/* The terminal's own viewport. Bounded against the VIEWPORT, not the content, so the strips below it
+   stay reachable with one short scroll on any screen instead of being pushed a page down on a tall
+   one. `overflow: hidden` clips xterm's canvas to the box, the same guarantee the card body makes. */
+.loom-atlas-termbox,
+.loom-atlas-panebox {
+  height: calc(var(--loom-atlas-pane-h, min(58vh, 640px)) - var(--loom-atlas-queue-h, 0px));
+  min-height: 240px;
+}
+.loom-atlas-termbox {
+  overflow: hidden;
+  /* Graphite terminal well: the terminal's own dark ground in BOTH themes (--loom-term-bg), radius 12,
+     no outline. The 1px border slot is kept transparent so the box measures as before. */
+  border: 1px solid transparent;
+  border-radius: var(--loom-radius-lg);
+  background: var(--loom-term-bg);
+  padding: 6px;
+  box-sizing: border-box;
+}
+/* A pane with a natural length (the manager's timeline) held to the terminal's height: its content
+   flexes to fill and scrolls inside. */
+.loom-atlas-panebox {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.loom-atlas-nodesections {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.loom-atlas-nodesec {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* ── Worker lane rail beside a manager's node (card dd5c8724, owner pick "C · Lane rail") ─────────
+   A standing right-hand column: one lane per worker with a lifecycle track. The split is sized off the
+   NODE's own width (a container query), not the viewport, because the Atlas tree takes a variable share
+   of the screen. Below 720px of node the rail moves ABOVE the tab row and its lanes become a
+   horizontally swipeable strip. The terminal re-fits on its own: its pane's ResizeObserver rescales the
+   pinned grid to the narrower track. Classes are `wlane`, never `lane`: the board owns `.loom-lane-*`. */
+.loom-atlas-sessionnode.has-rail {
+  container-type: inline-size;
+  container-name: sessionnode;
+}
+.loom-atlas-sessionsplit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  gap: 16px;
+  align-items: start;
+}
+.loom-atlas-sessionmain {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.loom-atlas-sessionrail {
+  position: sticky;
+  top: 0;
+  min-width: 0;
+}
+.loom-wlanes {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(100dvh - 190px);
+  overflow: hidden;
+}
+.loom-wlanes-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--loom-line);
+}
+.loom-wlanes-head h2 {
+  margin: 0;
+  font-size: var(--loom-fs-body);
+  font-weight: 600;
+}
+.loom-wlanes-count {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-mono);
+  color: var(--loom-text-3);
+}
+.loom-wlane-grow {
+  flex: 1;
+}
+.loom-wlane-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--loom-radius);
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-sm);
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.loom-wlane-act:focus-visible {
+  outline: var(--loom-focus-ring);
+  outline-offset: 1px;
+}
+.loom-wlanes-stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+  /* The last visible lane fades at the bottom edge, so a cut-off lane reads as "more below". */
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent);
+}
+.loom-wlane {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--loom-line);
+  cursor: pointer;
+  transition: background var(--loom-dur-1) var(--loom-ease);
+}
+.loom-wlane:last-child {
+  border-bottom: 0;
+}
+.loom-wlane:hover {
+  background: var(--loom-hover);
+}
+.loom-wlane.is-selected {
+  background: var(--loom-lane-bg);
+  box-shadow: inset 2px 0 0 var(--loom-accent-edge);
+}
+.loom-wlane:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: -2px;
+}
+.loom-wlane-top,
+.loom-wlane-bot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.loom-wlane-name {
+  font-weight: 600;
+  font-size: var(--loom-fs-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.loom-wlane-id,
+.loom-wlane-meta {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.loom-wlane-title {
+  font-size: var(--loom-fs-sm);
+  line-height: 1.4;
+  color: var(--loom-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.loom-wlane-taskid,
+.loom-wlane-branch {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+}
+.loom-wlane-taskid {
+  margin-right: 5px;
+}
+/* The track: five equal segments; done steps a strong hairline, the current one the pill's own tone. */
+.loom-wlane-track,
+.loom-wlane-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+}
+.loom-wlane-track i {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--loom-track);
+}
+.loom-wlane-track i.is-done { background: var(--loom-line-strong); }
+.loom-wlane-track i.tone-work { background: var(--loom-work); }
+.loom-wlane-track i.tone-attn { background: var(--loom-attn); }
+.loom-wlane-track i.tone-live { background: var(--loom-live); }
+.loom-wlane-track i.tone-danger { background: var(--loom-danger); }
+.loom-wlane-track i.tone-muted { background: var(--loom-text-3); }
+.loom-wlane-steps {
+  margin-top: -4px;
+  font-size: 10.5px;
+  color: var(--loom-text-3);
+}
+.loom-wlane-steps span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loom-wlane-steps span.is-now {
+  color: var(--loom-text);
+  font-weight: 500;
+}
+.loom-wlane-rep {
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.loom-wlane-rep.is-needs { color: var(--loom-attn-fg); }
+.loom-wlane-rep.is-none { color: var(--loom-text-3); }
+.loom-wlane-bot {
+  gap: 10px;
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+}
+.loom-wlane-ctx {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--loom-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.loom-wlane-ctx .is-warn { color: var(--loom-attn-fg); }
+.loom-wlane-gate {
+  font-family: var(--loom-font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--loom-work-text);
+  white-space: nowrap;
+}
+.loom-wlane-gate.is-queued { color: var(--loom-text-3); }
+/* Actions: out only on the selected lane (always out on the phone strip, below). */
+.loom-wlane-acts {
+  display: none;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.loom-wlane.is-selected .loom-wlane-acts { display: flex; }
+.loom-wlanes-empty {
+  margin: 0;
+  padding: 18px 14px;
+  font-size: var(--loom-fs-sm);
+  line-height: 1.5;
+  color: var(--loom-text-2);
+}
+.loom-wlanes-fin {
+  display: grid;
+  gap: 6px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--loom-line);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  flex-shrink: 0;
+}
+.loom-wlanes-fin-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.loom-wlanes-fin-who {
+  color: var(--loom-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loom-wlane { transition: none; }
+}
+@container sessionnode (max-width: 1000px) {
+  .loom-atlas-sessionsplit { grid-template-columns: minmax(0, 1fr) 320px; }
+}
+/* Narrow node (a phone): the rail goes ABOVE the tab row as a swipeable strip of lanes. */
+@container sessionnode (max-width: 720px) {
+  .loom-atlas-sessionsplit {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .loom-atlas-sessionrail {
+    order: -1;
+    position: static;
+  }
+  .loom-wlanes { max-height: none; }
+  .loom-wlanes-stack {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    mask-image: none;
+  }
+  .loom-wlane {
+    min-width: 0;
+    scroll-snap-align: start;
+    border-bottom: 0;
+    border-right: 1px solid var(--loom-line);
+  }
+  .loom-wlane-acts { display: flex; }
+  .loom-wlane-steps span:not(.is-now) { visibility: hidden; }
+  .loom-wlane-id { display: none; }
+  .loom-atlas-sessionrail:has(.loom-wlanes.is-empty) { display: none; }
+}
+
+@media (max-width: 820px) {
+  /* A phone has far less height to give the terminal, and the strips below it are the half a reader
+     came for on a narrow screen. */
+  .loom-atlas-sessionnode {
+    --loom-atlas-pane-h: min(46vh, 420px);
+  }
+}
+
+/* ── Session Loom MCP activity strip (card a9a7140c, direction B · Ledger) ────────────────────
+   Shape AND colour per subsystem, so nothing is read off colour alone. No time or duration column:
+   the transcript carries neither (lib/mcpActivity.ts). Outcome: ok phosphor, refused amber (a body
+   heuristic), error red (transport isError), pending dashed. */
+.loom-mcp {
+  container-type: inline-size;
+  container-name: mcp;
+  border: 1px solid var(--loom-line);
+  border-radius: var(--loom-radius);
+  background: var(--loom-inset);
+  min-width: 0;
+}
+.loom-mcp-lab {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  flex-shrink: 0;
+}
+.loom-mcp-muted { color: var(--loom-text-3); }
+.loom-mcp-empty-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 12px;
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-2);
+}
+.loom-mcp-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  width: 100%;
+  padding: 8px 10px 9px 12px;
+  background: none;
+  border: 0;
+  border-radius: var(--loom-radius);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.loom-mcp-bar:hover { background: color-mix(in oklab, var(--loom-inset), var(--loom-text) 3%); }
+.loom-mcp-bar:focus-visible { outline: 2px solid var(--loom-ring); outline-offset: -2px; }
+.loom-mcp-l1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  white-space: nowrap;
+}
+.loom-mcp-beads { display: inline-flex; gap: 3px; align-items: center; min-width: 0; overflow: hidden; }
+.loom-mcp-more { font-size: var(--loom-fs-xs); color: var(--loom-text-3); margin-right: 2px; }
+.loom-mcp-bead {
+  width: 14px;
+  height: 14px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 3px;
+  border: 1px solid var(--loom-line-strong);
+  background: var(--loom-surface);
+}
+.loom-mcp-bead.error { border-color: var(--loom-danger); background: color-mix(in oklab, var(--loom-danger) 18%, transparent); }
+.loom-mcp-bead.pending { border-color: var(--loom-text-3); border-style: dashed; }
+/* Refused (card 825e38da) is amber: a heuristic, not the transport's red error. */
+.loom-mcp-bead.refused { border-color: var(--loom-attn); background: color-mix(in oklab, var(--loom-attn) 18%, transparent); }
+.loom-mcp-bead .loom-mcp-gl { transform: scale(0.75); }
+.loom-mcp-bead .loom-mcp-gl.gate { transform: rotate(45deg) scale(0.62); }
+.loom-mcp-bead .loom-mcp-gl.external { transform: rotate(45deg) scale(0.6); }
+.loom-mcp-l2 {
+  grid-column: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+  white-space: nowrap;
+  animation: loom-mcp-arrive 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.loom-mcp-say {
+  font-family: var(--loom-font-ui);
+  font-size: 15px;
+  letter-spacing: -0.005em;
+  color: var(--loom-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.loom-mcp-say b, .loom-mcp-s b {
+  font-family: var(--loom-font-mono);
+  font-weight: 500;
+  color: var(--loom-text);
+}
+.loom-mcp-say b { font-size: 13px; }
+.loom-mcp-tail { color: var(--loom-text-2); }
+.loom-mcp-meta { font-size: var(--loom-fs-xs); color: var(--loom-text-3); flex-shrink: 0; }
+.loom-mcp-ocx { font-size: 12px; font-weight: 600; flex-shrink: 0; }
+.loom-mcp-ocx.ok { color: var(--loom-live-fg); }
+.loom-mcp-ocx.error { color: var(--loom-danger); }
+.loom-mcp-ocx.pending { color: var(--loom-text-3); }
+.loom-mcp-ocx.refused { color: var(--loom-attn-fg); cursor: help; }
+.loom-mcp-right {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.loom-mcp-errn { color: var(--loom-danger); }
+.loom-mcp-refn { color: var(--loom-attn-fg); }
+.loom-mcp-chev {
+  display: inline-block;
+  margin-left: 8px;
+  color: var(--loom-text-3);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.loom-mcp.open .loom-mcp-chev { transform: rotate(180deg); }
+@keyframes loom-mcp-arrive {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Subsystem glyphs. */
+.loom-mcp-gl { display: inline-block; width: 9px; height: 9px; flex-shrink: 0; box-sizing: border-box; }
+.loom-mcp-gl.board { background: var(--loom-text-3); border-radius: 1px; }
+.loom-mcp-gl.fleet { background: var(--loom-live); border-radius: 50%; }
+.loom-mcp-gl.gate { background: var(--loom-work); transform: rotate(45deg) scale(0.82); }
+.loom-mcp-gl.memory { border: 2px solid var(--loom-text-3); border-radius: 50%; }
+.loom-mcp-gl.inbox { border: 2px solid var(--loom-attn); border-radius: 1px; }
+.loom-mcp-gl.self { border: 2px solid var(--loom-text-2); border-radius: 50%; }
+/* Card 6232d9b4: workspace admin, the auditors' routers, and third-party servers (a hollow diamond: off Loom). */
+.loom-mcp-gl.workspace { background: var(--loom-accent); border-radius: 1px; }
+.loom-mcp-gl.audit { background: var(--loom-text-2); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.loom-mcp-gl.external { border: 1.5px solid var(--loom-text-2); transform: rotate(45deg) scale(0.78); }
+
+/* Expanded: facet rail + turn-grouped log. The height bound sits on the BODY, never the log alone
+   (card d3d10823): the one row is `minmax(0, 1fr)`, so it grows to the taller column up to max-height,
+   both columns stretch to that row, and each scrolls on its own. A log capped by itself stopped short
+   of a taller rail and left a blank band under the list. */
+.loom-mcp-x {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  max-height: clamp(420px, 70vh, 760px);
+  border-top: 1px solid var(--loom-line);
+}
+.loom-mcp-facets {
+  border-right: 1px solid var(--loom-line);
+  padding: 10px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+.loom-mcp-fh {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+}
+.loom-mcp-fh button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--loom-accent-fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.loom-mcp-search {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--loom-surface);
+  border: 1px solid var(--loom-line-strong);
+  border-radius: var(--loom-radius);
+  color: var(--loom-text);
+  font: inherit;
+  font-size: var(--loom-fs-xs);
+  padding: 4px 8px;
+}
+.loom-mcp-search::placeholder { color: var(--loom-text-3); }
+.loom-mcp-search:focus-visible { outline: 2px solid var(--loom-ring); outline-offset: 1px; }
+.loom-mcp-fr {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) 24px;
+  gap: 6px;
+  align-items: center;
+  width: calc(100% + 8px);
+  margin: 0 -4px;
+  padding: 3px 4px;
+  background: none;
+  border: 0;
+  border-radius: var(--loom-radius-sm);
+  cursor: pointer;
+  color: var(--loom-text-2);
+  font: inherit;
+  font-size: var(--loom-fs-xs);
+  text-align: left;
+}
+.loom-mcp-fr:hover { background: var(--loom-surface); color: var(--loom-text); }
+.loom-mcp-fr:focus-visible { outline: 2px solid var(--loom-ring); outline-offset: -1px; }
+.loom-mcp-fr[aria-pressed="true"] { background: var(--loom-surface); color: var(--loom-text); box-shadow: inset 2px 0 0 var(--loom-text); }
+.loom-mcp-nm { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.loom-mcp-nm > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.loom-mcp-bar3 { height: 3px; border-radius: 2px; background: var(--loom-line); position: relative; overflow: hidden; }
+.loom-mcp-bar3 i { position: absolute; inset: 0 auto 0 0; border-radius: 2px; background: var(--loom-text-3); }
+.loom-mcp-n { text-align: right; color: var(--loom-text-3); font-variant-numeric: tabular-nums; }
+.loom-mcp-bar3 i.board, .loom-mcp-bar3 i.memory, .loom-mcp-stack i.board, .loom-mcp-stack i.memory { background: var(--loom-text-3); }
+.loom-mcp-bar3 i.fleet, .loom-mcp-stack i.fleet, .loom-mcp-bar3 i.ok { background: var(--loom-live); }
+.loom-mcp-bar3 i.gate, .loom-mcp-stack i.gate { background: var(--loom-work); }
+.loom-mcp-bar3 i.inbox, .loom-mcp-stack i.inbox { background: var(--loom-attn); }
+.loom-mcp-bar3 i.self, .loom-mcp-stack i.self { background: var(--loom-text-2); }
+.loom-mcp-bar3 i.workspace, .loom-mcp-stack i.workspace { background: var(--loom-accent); }
+.loom-mcp-bar3 i.audit, .loom-mcp-stack i.audit { background: var(--loom-text-2); }
+.loom-mcp-bar3 i.external, .loom-mcp-stack i.external { background: color-mix(in oklab, var(--loom-text-3) 55%, transparent); }
+.loom-mcp-bar3 i.error, .loom-mcp-stack i.error { background: var(--loom-danger); }
+.loom-mcp-bar3 i.pending { background: var(--loom-text-3); }
+.loom-mcp-bar3 i.refused, .loom-mcp-stack i.refused { background: var(--loom-attn); }
+.loom-mcp-legend {
+  margin: 6px 0 0;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  line-height: 1.45;
+  color: var(--loom-text-3);
+}
+.loom-mcp-legend .loom-mcp-ocx { font-size: var(--loom-fs-xs); margin-right: 2px; cursor: default; }
+.loom-mcp-legend b { font-family: var(--loom-font-mono); font-weight: 500; color: var(--loom-text-2); }
+.loom-mcp-stack i.pending { background: none; outline: 1px dashed var(--loom-text-3); outline-offset: -1px; }
+
+.loom-mcp-log { min-width: 0; min-height: 0; overflow: auto; padding-bottom: 6px; }
+.loom-mcp-none { margin: 0; padding: 18px 12px; color: var(--loom-text-3); font-size: var(--loom-fs-xs); }
+.loom-mcp-turnh {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px 6px;
+  background: var(--loom-inset);
+  border-bottom: 1px solid var(--loom-line);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  white-space: nowrap;
+}
+.loom-mcp-tn { font-family: var(--loom-font-ui); font-size: 12px; font-weight: 600; color: var(--loom-text); flex-shrink: 0; }
+.loom-mcp-tcount { flex-shrink: 0; }
+/* What opened the turn (card 7627a850): prose in the UI face, the id in mono, the excerpt muted and
+   the first thing to give way when the row runs out of room. */
+.loom-mcp-why {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loom-mcp-l1 .loom-mcp-why { font-size: var(--loom-fs-xs); color: inherit; }
+.loom-mcp-l1 .loom-mcp-why b { color: var(--loom-text-2); }
+.loom-mcp-why b { font-family: var(--loom-font-mono); font-weight: 500; font-size: 0.95em; color: var(--loom-text); }
+.loom-mcp-whymore { font-family: var(--loom-font-mono); font-size: 0.95em; color: var(--loom-text-3); }
+.loom-mcp-quote { color: var(--loom-text-3); }
+.loom-mcp-stack { margin-left: auto; display: flex; gap: 1px; width: 90px; height: 5px; flex-shrink: 0; }
+.loom-mcp-stack i { flex: 1; height: 100%; border-radius: 1px; }
+.loom-mcp-ent {
+  display: grid;
+  /* time · glyph · sentence · tool · duration · outcome. The time column only exists once a call has a
+     time (card 0bcdd158); a transcript with none keeps the old layout. */
+  grid-template-columns: 16px minmax(0, 1fr) minmax(0, 150px) 96px 16px;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 6px 12px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--loom-line);
+  color: var(--loom-text-2);
+  font: inherit;
+  font-size: var(--loom-fs-xs);
+  text-align: left;
+  cursor: pointer;
+}
+.loom-mcp-ent:hover, .loom-mcp-ent[aria-expanded="true"] { background: var(--loom-surface); }
+.loom-mcp-ent:focus-visible { outline: 2px solid var(--loom-ring); outline-offset: -2px; }
+.loom-mcp-ent.error { box-shadow: inset 2px 0 0 var(--loom-danger); }
+.loom-mcp-ent.error .loom-mcp-s { color: color-mix(in oklab, var(--loom-danger) 55%, var(--loom-text)); }
+.loom-mcp-ent.refused { box-shadow: inset 2px 0 0 var(--loom-attn); }
+.loom-mcp-s {
+  font-family: var(--loom-font-ui);
+  font-size: 13px;
+  color: var(--loom-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loom-mcp-s b { font-size: var(--loom-fs-xs); }
+.loom-mcp-tool { color: var(--loom-text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: right; }
+.loom-mcp-log.timed .loom-mcp-ent { grid-template-columns: 56px 16px minmax(0, 1fr) minmax(0, 150px) 96px 16px; }
+.loom-mcp-log:not(.timed) .loom-mcp-t { display: none; }
+.loom-mcp-t, .loom-mcp-tat { color: var(--loom-text-3); font-size: var(--loom-fs-xs); font-variant-numeric: tabular-nums; }
+.loom-mcp-tat { flex-shrink: 0; }
+.loom-mcp-dur {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  color: var(--loom-text-3);
+  font-size: var(--loom-fs-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  cursor: help;
+}
+.loom-mcp-dur:empty { cursor: default; }
+.loom-mcp-dur i { display: block; flex-shrink: 0; height: 4px; border-radius: 2px; background: var(--loom-text-3); }
+.loom-mcp-dur i.error { background: var(--loom-danger); }
+.loom-mcp-dur i.refused { background: var(--loom-attn); }
+.loom-mcp-ob {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  padding: 6px 12px 12px 36px;
+  border-bottom: 1px solid var(--loom-line);
+  background: var(--loom-surface);
+  animation: loom-mcp-arrive 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.loom-mcp-obmeta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+}
+.loom-mcp-obmeta b { color: var(--loom-text-2); font-weight: 500; }
+.loom-mcp-subh {
+  margin-bottom: 4px;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+}
+.loom-mcp-blk {
+  margin: 0;
+  max-height: 160px;
+  overflow: auto;
+  padding: 8px 10px;
+  background: var(--loom-inset);
+  border: 1px solid var(--loom-line);
+  border-radius: var(--loom-radius);
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--loom-text-2);
+}
+.loom-mcp-blk.error { color: var(--loom-danger); border-color: color-mix(in oklab, var(--loom-danger) 40%, var(--loom-line)); }
+.loom-mcp-blk.pending { color: var(--loom-text-3); }
+.loom-mcp-blk.refused { color: var(--loom-attn-fg); border-color: color-mix(in oklab, var(--loom-attn) 40%, var(--loom-line)); }
+.loom-mcp-hint { margin: 5px 0 0; font-family: var(--loom-font-ui); font-size: var(--loom-fs-xs); color: var(--loom-text-3); }
+.loom-mcp-hint.refused { color: color-mix(in oklab, var(--loom-attn-fg) 70%, var(--loom-text-2)); }
+/* A recorded (codex) call's detail: no Asked/Answered columns, so its note spans the row (card d4d3481e). */
+.loom-mcp-obnote { grid-column: 1 / -1; }
+.loom-mcp-obnote > .loom-mcp-hint:first-child { margin-top: 0; }
+.loom-mcp-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: var(--loom-fs-xs); }
+.loom-mcp-links .loom-mcp-subh { margin: 0; }
+.loom-mcp-lk {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  padding: 1px 7px;
+  border: 1px solid var(--loom-line-strong);
+  border-radius: var(--loom-radius-sm);
+  color: var(--loom-text);
+}
+.loom-mcp-lk span { color: var(--loom-text-3); }
+
+@container mcp (max-width: 700px) {
+  .loom-mcp-x { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .loom-mcp-facets {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: 18px;
+    border-right: 0;
+    border-bottom: 1px solid var(--loom-line);
+    padding-bottom: 10px;
+  }
+  .loom-mcp-facets > div { min-width: 150px; }
+  .loom-mcp-facets > .loom-mcp-fq { min-width: 170px; }
+  .loom-mcp-ent { grid-template-columns: 14px minmax(0, 1fr) 16px; }
+  .loom-mcp-log.timed .loom-mcp-ent { grid-template-columns: 56px 14px minmax(0, 1fr) 16px; }
+  .loom-mcp-ent .loom-mcp-tool, .loom-mcp-ent .loom-mcp-dur { display: none; }
+  .loom-mcp-ob { padding-left: 12px; grid-template-columns: minmax(0, 1fr); }
+  .loom-mcp-say { font-size: 14px; }
+  .loom-mcp-meta, .loom-mcp-stack { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loom-mcp-l2, .loom-mcp-ob { animation: none; }
+  .loom-mcp-chev { transition: none; }
+}
+
+/* ── Atlas Companion node (card e2af6ad7) ─────────────────────────────────────────────
+   The node column itself: the companion picker, the Chat/Manage/Terminal tab row, then the
+   active panel. No card wrapper — the Atlas frame's own crumb bar and <h1> are the chrome,
+   and a bordered panel around the whole column would read as a second one. */
+.loom-companion-node {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* The chat column reads as prose, so it keeps a measure rather than running to a wide
+     viewport's full width. Manage's forms and the pty pane inherit the same bound, which is
+     what keeps the three modes feeling like one surface instead of three widths. */
+  max-width: 1180px;
+}
+/* Who is in focus, then the picker, on one row. The picker takes the slack so its own trailing
+   "+ New companion" lands at the right edge; below ~560px it wraps to its own line instead of
+   crushing the companion's name. */
+.loom-companion-ident {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.loom-companion-switch {
+  display: flex;
+  flex: 1 1 260px;
+  min-width: 0;
+}
+.loom-companion-switch > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* The chat pane's history rail + conversation column (components/CompanionChat.tsx). Side by side on a
+   real screen; STACKED below the narrow breakpoint, where a 232px non-shrinking rail otherwise left the
+   message column a few characters wide and pushed the connection pill past the right edge (measured at
+   420px). */
+.loom-companion-chatsplit {
+  display: flex;
+  min-width: 0;
+}
+.loom-companion-histrail {
+  width: 232px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+@media (max-width: 820px) {
+  .loom-companion-chatsplit {
+    flex-direction: column;
+  }
+  .loom-companion-histrail {
+    width: auto;
+    flex-shrink: 1;
+    /* Capped so the rail can never push the live conversation off the bottom of a phone screen; its own
+       list already scrolls inside this. */
+    max-height: 24vh;
+  }
+}
+
+/* Manage's four sub-sections. The row is indented from the node tabs above it and carries no
+   underline of its own, so the node's own tab row stays the louder of the two — one glance
+   says which mode you are in, a second says which part of it. */
+.loom-companion-manage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.loom-companion-manage-head {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.loom-companion-manage-blurb {
+  margin: 0;
+  max-width: 68ch;
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  line-height: 1.5;
+  color: var(--loom-text-3);
+}
+
+/* ── KPI deck ──────────────────────────────────────────────────────────────────────────
+   Six readouts, full size, on ONE row — the row IS the readout, and a tile pushed onto a
+   second row stops being part of it.
+
+   Columns flow from the ITEM COUNT (`grid-auto-flow: column`), not from a minimum tile
+   width. `repeat(auto-fit, minmax(190px, 1fr))` derived the count from the available width
+   instead, which inside this frame's content column (viewport − 244px tree − 40px padding)
+   resolved to FIVE at 1440 and orphaned the sixth tile on a row of its own — measured 1156px
+   of deck, five 223px columns, tile six at a second offsetTop (card 14e48890). The orphan was
+   not a 1440 edge case either: the same five-up landed at 1280, and the ≤820px rule below
+   used to re-derive five 148px columns and orphan tile six a second time. Any width-derived
+   count has that failure mode for a six-item deck — 5+1 and 4+2 are both reachable — so the
+   count is declared instead, exactly as the approved mockup's own deck declares it
+   (Mockups/2026-10-19 UI Overhaul Round 4, atlas.css `.kpideck`).
+
+   The folds below are therefore the ONLY column counts this deck ever takes: 6 → 3 → 2, each
+   a whole number of rows. That also makes KpiDeck's index-based pop-over alignment true
+   rather than approximately true — it assumes the count is fixed per breakpoint, which it
+   now is. 1320px is the mockup's own first fold and sits comfortably above the width where
+   a six-up tile stops holding "GATE RUN·QUEUED" on one line (measured: the label needs
+   ~120px of content box, i.e. a ~148px tile, i.e. a ~1222px viewport). */
+.loom-kpideck {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.loom-kpi-slot {
+  position: relative;
+  min-width: 0;
+}
+.loom-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  /* Graphite tile: a surface step on the page, radius 12, no outline (a light-theme ring + shadow comes
+     from --loom-panel-shadow). The 1px border slot stays, transparent, so the open state can light it. */
+  padding: 11px 14px 12px;
+  background: var(--loom-surface);
+  border: 1px solid transparent;
+  border-radius: var(--loom-radius-lg);
+  box-shadow: var(--loom-panel-shadow);
+  transition:
+    border-color 80ms linear,
+    background 80ms linear;
+}
+button.loom-kpi {
+  cursor: pointer;
+  font: inherit;
+}
+button.loom-kpi:hover {
+  background: var(--loom-hover);
+}
+button.loom-kpi:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: -2px;
+}
+/* The open tile keeps its own light while its breakdown is showing, so the pop-over reads as
+   hanging off THIS number and not as a floating panel that arrived from nowhere. */
+button.loom-kpi.is-open {
+  border-color: var(--loom-accent-edge);
+  background: var(--loom-selected);
+}
+.loom-kpi-label {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  font-weight: 600;
+  color: var(--loom-text-2);
+}
+.loom-kpi-value {
+  font-family: var(--loom-font-ui);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+/* A KPI subtitle is a short phrase ("2 active · 1 idle", "nothing landed yet"), so it is the sans,
+   with tabular figures for the counts in it (audit A-25: mono is for ids, counts in tables and paths). */
+.loom-kpi-sub {
+  font-family: var(--loom-font-ui);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loom-kpi-track {
+  display: block;
+  height: 3px;
+  margin-top: 4px;
+  border-radius: var(--loom-radius-sm);
+  background: var(--loom-track);
+  overflow: hidden;
+}
+.loom-kpi-fill {
+  display: block;
+  height: 100%;
+}
+
+/* The breakdown. Hangs from the tile, inside the content column's own scroll — the shell's
+   topbar is above it in paint order, so a scrolled deck never pushes a panel over the crumbs. */
+/* The pop-over chrome is shared with the fleet-controls chip (card 7b893d54) rather than copied —
+   two definitions of one panel is two things to keep in visual step. `.loom-orch-pop` only adds the
+   width it needs for a four-control cluster. */
+.loom-kpi-pop,
+.loom-orch-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 60;
+  width: min(380px, 86vw);
+  background: var(--loom-surface);
+  border: 1px solid var(--loom-line);
+  border-radius: var(--loom-radius-lg);
+  box-shadow: var(--loom-pop-shadow);
+}
+.loom-orch-pop {
+  /* Right-anchored to the chip — in CSS rather than inline, so the narrow-viewport rule below can
+     actually win. The KPI tiles set their own edge inline because theirs varies per tile. */
+  right: 0;
+  width: min(430px, 90vw);
+}
+.loom-kpi-pophead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px 8px 12px;
+  border-bottom: 1px solid var(--loom-line);
+}
+.loom-kpi-popbody {
+  padding: 10px 12px 12px;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+/* One compact figure+label pill — what the dashboard disclosure's collapsed bar states its counts
+   in (card 44f725fe). ⛔ This size is NOT a replacement for the full tiles: round 3 shrank the
+   Overview's readouts to it and the page stopped reading as an overview at all (card 939922ee), and
+   card 4a0ad464 then deleted the tab-row strip that was the last place they appeared at this size.
+   A node's readout is .loom-kpideck. */
+.loom-kpipill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid var(--loom-line);
+  border-radius: var(--loom-radius-sm);
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+}
+.loom-kpipill-v {
+  font-variant-numeric: tabular-nums;
+}
+.loom-kpipill-l {
+  color: var(--loom-text-3);
+  font-size: var(--loom-fs-xs);
+}
+
+/* ── Dashboard band ────────────────────────────────────────────────────────────────────
+   Five panels, one line, and the track weights are a BUDGET: the band is over-subscribed at
+   every width it is five-up at, so these numbers say which panel gives first, not what each
+   one would like.
+
+   The first two columns are the two whose rows carry inline ACTION CONTROLS, so neither is
+   the column that gives up width first: "Needs you" (its attention rows), and the second
+   column — Agents at a project, Operators at the workspace root — whose rows carry a role
+   badge, a live pill AND a split button on one 28px line. Measured at 1600 (card c6160c7d):
+   at a flat 1fr the agent NAME was left ~90px and "Orchestrator" ellipsised to eight
+   characters, which is the one word on that row a reader is actually scanning for.
+
+   The LAST column is Pulse on both nodes, and card b4442d27 measured why it cannot be a bare
+   1fr. Its `EventRow` is a FOUR-column row (time · project chip · kind · detail) whose
+   un-shrinkable timestamp alone is 72px, so it is the only panel here with a bounded, additive
+   width appetite: 255px of body before the project chip can show a single character, 328 for
+   a full-width chip, 479 for every column at natural width. Every other panel in the band
+   degrades by ellipsis against a `title` tooltip; Pulse degraded to a 12px bordered box with
+   ZERO content width and a 34px kind — not a truncated readout but an unreadable one.
+   MEASURED body widths at a flat 1fr: 142px at 1280, 170 at 1440, 254 at 1920 — so the chip
+   sat on its floor at EVERY desktop width, and 1440 was tighter than 420px phone width
+   (354px, one column) ever was.
+
+   ⚠️ So the 308px FLOOR is load-bearing, not a round number: it is the measured "chip can
+   show anything at all" threshold plus margin, sized for the WIDEST 12h timestamp (an hour of
+   10–12 is one 7.2px glyph wider than 1–9; card 6ba79d7c raised it from 300 for exactly that
+   glyph), and it binds only below ~1300px viewport —
+   above that the 1.9fr share is already larger and the floor is inert. Do not drop it to make
+   a neighbouring column wider, and do not flatten this track back toward 1fr: at 1fr the band
+   gives Pulse less room at 1440 than the phone layout gives it at 420.
+
+   ⚠️ The FIRST track's 1.7fr is pinned from the other end, and by a different card: it is the
+   Needs-you column, and the narrower it gets the less of each compact attention row's ask fits
+   in its two clamped lines (cards d0d430d4, 104a31a4). 1.7fr holds that track at 329px at
+   1600px. Lowering it to widen another column costs the reader the ask itself.
+
+   @decision b4442d27 — the fifth track is Pulse on BOTH nodes and its budget is additive, not
+   proportional. Never return it to a bare 1fr and never remove or lower the 308px floor. */
+.loom-atlas-band {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.7fr) minmax(0, 1.3fr) minmax(0, 0.9fr) minmax(0, 0.8fr) minmax(308px, 1.9fr);
+  gap: 10px;
+  /* `start`, not `stretch` (card 104a31a4): stretched, every panel took the height of the tallest
+     (usually Needs you), leaving the quiet ones as ~260px of empty frame at 1920. A panel is now as
+     tall as its content, up to `.loom-bandpanel`'s max-height. */
+  align-items: start;
+}
+/* ⛔ REQUIRED by the disclosure below (card 44f725fe), and the same trap card 25c08fba's own
+   record names from the tab-body side: the `display: grid` directly above is an AUTHOR rule, so it
+   OUT-SPECIFIES the UA's `[hidden] { display: none }` and a folded band stays fully laid out and
+   visible. Measured in the mockup before this rule existed: the board sat 1199px down the page
+   with the band "collapsed". */
+.loom-atlas-band[hidden] {
+  display: none;
+}
+
+/* ── The dashboard disclosure (card 44f725fe) ───────────────────────────────────────────
+   The band folded behind one bar. The bar is a summary ROW and not a tab row: collapsed, it
+   keeps carrying the band's own live counts, so folding costs the reader the DETAIL and
+   never the SIGNAL. */
+.loom-banddisc {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.loom-banddisc-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 12px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: var(--loom-inset);
+  border: 1px solid var(--loom-line);
+  border-radius: var(--loom-radius);
+  color: var(--loom-text-2);
+  transition: border-color 80ms linear, background 80ms linear;
+}
+.loom-banddisc-bar:hover {
+  border-color: var(--loom-line-strong);
+  background: var(--loom-surface);
+}
+/* Inset, like the board card's own ring (card a6d7a102): the bar is a full-width block, so a
+   positive offset would put the ring under the panel edge above it. */
+.loom-banddisc-bar:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: -2px;
+}
+.loom-banddisc-twist {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 12px;
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  transition: transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+.loom-banddisc-bar[aria-expanded="true"] .loom-banddisc-twist {
+  transform: rotate(90deg);
+}
+.loom-banddisc-lbl {
+  flex: none;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  font-weight: 700;
+  color: var(--loom-text-2);
+}
+/* Wraps rather than ellipsising: every pill here is a figure the fold has hidden, so a pill
+   pushed out of sight would be the one thing this row exists to prevent. */
+.loom-banddisc-sum {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.loom-banddisc-hint {
+  flex: none;
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+}
+.loom-bandpanel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* A capped height is what makes the band a BAND — five panels on one line, each owning its
+     own scroll — rather than five columns of wildly different length. A cap, not a fixed height
+     (card 104a31a4): a quiet panel collapses to its one-line empty state instead of standing as
+     an empty frame, and `AttentionList`'s `fitPanel` reads THIS value to decide how many rows fit. */
+  max-height: 320px;
+  padding: 10px 12px 12px;
+}
+/* The Needs-you panel's explicit overflow row (card 104a31a4): the rows that did not fit, and the
+   way to them. A link with the row's own frame, so it reads as the list's last entry rather than
+   as a footnote, and so a clipped list never looks like a rendering error. */
+.loom-attn-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  /* Slim on purpose: at the 320px cap three compact rows (68.5px + 6px gap each) leave ~29px, and a
+     31px overflow row would cost the reader a whole third row. */
+  padding: 4px 10px;
+  border: 1px dashed var(--loom-line-strong);
+  border-radius: var(--loom-radius-sm);
+  font-size: var(--loom-fs-sm);
+  line-height: 1.4;
+  color: var(--loom-text-2);
+  text-decoration: none;
+}
+.loom-attn-more:hover {
+  color: var(--loom-text);
+  border-color: var(--loom-text-3);
+}
+.loom-attn-more:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: 2px;
+}
+.loom-bandslot {
+  background: transparent;
+  border: 1px dashed var(--loom-line-strong);
+  border-radius: var(--loom-radius);
+}
+.loom-bandhead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  row-gap: 3px;
+  /* The safety net, not the plan — see BandPanel's own note: keep the label short enough to fit. */
+  flex-wrap: wrap;
+  flex: none;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--loom-line);
+}
+/* Accent addition 1 (card 7d7ccee6): a short accent bar marking each band heading. It sits in the
+   panel's 12px left padding, absolutely positioned, so the heading row's measured widths (the band
+   tracks are budgeted to the pixel, see atlasHome.tsx) do not move. */
+.loom-bandhead {
+  position: relative;
+}
+.loom-bandhead::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 3px;
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--loom-accent);
+}
+.loom-bandcount {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+/* A full-width slot (the fleet-controls bar) is a NOTICE, not a band column — it must not inherit
+   the band's fixed panel height, which would leave a 320px box holding two lines of text. */
+.loom-bandslot.is-bar {
+  height: auto;
+}
+.loom-bandlink {
+  padding: 2px 8px;
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  text-decoration: none;
+  flex: none;
+}
+/* Accent addition 2 (card 7d7ccee6): a band's jump link reads as navigation, in accent text on a soft
+   accent edge. Scoped to the default button, so a primary button carrying the class keeps its label. */
+.loom-btn-default.loom-bandlink {
+  color: var(--loom-accent-fg);
+  border-color: color-mix(in oklab, var(--loom-accent-edge) 55%, transparent);
+}
+.loom-bandbody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-top: 8px;
+}
+.loom-bandempty,
+.loom-slotnote {
+  margin: 0;
+  font-size: var(--loom-fs-sm);
+  line-height: 1.65;
+  color: var(--loom-text-3);
+}
+/* Accent addition 4 (card 7d7ccee6): a small accent glyph before empty-band copy. Decorative: the
+   second `content` gives it empty alt text, and a browser without that syntax keeps the first. */
+.loom-bandempty::before {
+  content: "\25C7";
+  content: "\25C7" / "";
+  margin-right: 7px;
+  color: var(--loom-accent-fg);
+}
+.loom-slotcard {
+  margin-top: 8px;
+  color: var(--loom-text-2);
+}
+.loom-bandfoot {
+  margin-top: 8px;
+  font-size: var(--loom-fs-xs);
+  line-height: 1.6;
+  color: var(--loom-text-3);
+}
+
+/* ── Fleet controls (card 7b893d54) ─────────────────────────────────────────────────────
+   One cluster, two mounts: a full-width bar at the Workspace root and a crumb-bar chip whose
+   pop-over holds the same cluster. See components/fleetControls.tsx. */
+.loom-fleetbar {
+  /* NOT a band column: the band's fixed 320px would leave a single control row in a tall box. */
+  height: auto;
+  padding: 9px 12px;
+}
+.loom-fleetbar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  row-gap: 8px;
+  flex-wrap: wrap;
+}
+.loom-fleetbar-note {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  white-space: nowrap;
+}
+.loom-fleetctl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  row-gap: 6px;
+  flex-wrap: wrap;
+}
+/* In the pop-over the cluster is a block under the gauges, not a trailing inline run. */
+.loom-fleetctl.is-pop {
+  margin-top: 12px;
+}
+/* The armed question is a sentence, so the sans at the body-small step in the danger TEXT shade (the
+   text-safe one in light); the solid Confirm beside it carries the alarm (audit A-41). */
+.loom-fleetctl-ask {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-sm);
+  font-weight: 500;
+  color: var(--loom-danger-text);
+  white-space: nowrap;
+}
+
+.loom-orch-slot {
+  position: relative;
+  flex: none;
+}
+.loom-orchchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  background: transparent;
+  border: 1px solid var(--loom-line);
+  border-radius: var(--loom-radius-sm);
+  padding: 2px 8px;
+  white-space: nowrap;
+  transition: border-color 120ms cubic-bezier(0.22, 0.61, 0.36, 1), color 120ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.loom-orchchip:hover {
+  border-color: var(--loom-line-strong);
+  color: var(--loom-text-2);
+}
+.loom-orchchip:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: 2px;
+}
+/* PAUSED is a state you must not be able to miss from any node — hence both the chip's own colour
+   and the frame's inset below, which reads without being looked at. */
+.loom-orchchip.is-paused {
+  color: var(--loom-danger);
+  border-color: color-mix(in oklab, var(--loom-danger) 50%, transparent);
+  background: color-mix(in oklab, var(--loom-danger) 8%, transparent);
+}
+.loom-atlas-topbar.is-paused {
+  box-shadow: inset 0 2px 0 var(--loom-danger);
+}
+@media (prefers-reduced-motion: reduce) {
+  .loom-orchchip { transition: none; }
+}
+
+/* ── Rows shared by the panels and the pop-overs ───────────────────────────────────────── */
+.loom-datarow,
+.loom-meterrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 3px 0;
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+}
+.loom-datarow-l,
+.loom-meterrow-l {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--loom-text-2);
+}
+/* `GatePair`: the separator is padded and dimmed so `0 · 0` cannot read as "00" (card 73b41b5d). */
+.loom-gatepair-sep {
+  white-space: pre;
+  margin: 0 0.12em;
+  color: var(--loom-text-3);
+}
+/* Two figures, then the bar on a line of its own. The figures never ellipsise: when both do not fit on
+   one line the value wraps under the label instead (a band panel is ~125px of content at 1440). */
+.loom-meterrow.is-stacked {
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 4px;
+}
+.loom-meterrow.is-stacked .loom-meterrow-l {
+  flex: none;
+  overflow: visible;
+}
+.loom-meterrow.is-stacked .loom-meterrow-v {
+  margin-left: auto;
+}
+.loom-meterrow.is-stacked .loom-meterrow-track {
+  order: 3;
+  flex: 1 0 100%;
+}
+.loom-datarow-v,
+.loom-meterrow-v {
+  flex: none;
+  color: var(--loom-text);
+  font-variant-numeric: tabular-nums;
+}
+.loom-meterrow-track {
+  flex: 0 1 110px;
+  height: 4px;
+  border-radius: var(--loom-radius-sm);
+  background: var(--loom-line);
+  overflow: hidden;
+}
+
+/* ── Lane bar + day bars ───────────────────────────────────────────────────────────────── */
+.loom-lanebar {
+  display: flex;
+  gap: 2px;
+  width: 100%;
+  height: 6px;
+  border-radius: var(--loom-radius-sm);
+  overflow: hidden;
+}
+.loom-laneseg {
+  display: block;
+  height: 100%;
+  min-width: 3px;
+  border-radius: 1px;
+}
+.loom-daybars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 46px;
+}
+.loom-daybar {
+  display: flex;
+  align-items: flex-end;
+  flex: 1;
+  height: 100%;
+  min-width: 3px;
+}
+
+/* ── The primary surface (the project grid / the board) ─────────────────────────────────── */
+.loom-atlas-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.loom-atlas-primaryhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.loom-atlas-primarylbl {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  font-weight: 700;
+  color: var(--loom-text-2);
+}
+/* In a board HEAD the lane bar is a COMPACT trailing readout, and the base `width: 100%` below is
+   not it: after the head's own `flex: 1` spacer a full-width bar stretches the whole content column
+   and reads as a divider or a progress bar rather than a figure — measured at 1230px wide at 1600px
+   (card 44f725fe, caught by eye against the approved mockup, which sizes its own at `flex: 0 0
+   180px`). The base rule stays as it is for the OTHER use site, a project card, where the bar is a
+   full-width footer under the card's own meta line and 100% is correct. */
+.loom-atlas-primaryhead > .loom-lanebar {
+  flex: 0 0 180px;
+  width: auto;
+}
+
+/* ── The PROJECT node's Overview (card 269f46ef) ─────────────────────────────────────────
+   The owner's "C · Roster" pick: a briefing line, then Needs-you full width (his own
+   amendment), then the work-in-flight roster as the page's primary surface, then the board
+   lanes, then Pulse. Every rule below is reached only from components/atlasProjectOverview.tsx,
+   which only pages/ProjectHome.tsx mounts — the WORKSPACE node keeps `.loom-kpideck`,
+   `.loom-atlas-band` and `.loom-bandpanel` exactly as they are and is untouched by this block.
+
+   The one fold is at 1180px, the SAME breakpoint `.loom-atlas-band` already folds at, so the
+   two Atlas home nodes still change shape together rather than at two widths nobody can
+   predict. At 1180px the content column is ~896px (viewport minus the 244px tree and the
+   40px gutters), which is where the roster's fixed cells stop leaving the Card column a
+   readable share.
+
+   @decision 269f46ef — the roster row's stacked form must keep all seven cells in the same
+   order; never drop a column at narrow width, which is the failure the fixed-height band had.
+   ───────────────────────────────────────────────────────────────────────────────────────── */
+.loom-ovbrief {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  background: var(--loom-surface);
+  border: 1px solid transparent;
+  border-radius: var(--loom-radius-lg);
+  box-shadow: var(--loom-panel-shadow);
+}
+/* The divider lives on the CHILD, not on the cell, because a cell with a pop-over is wrapped in
+   its own positioned slot — so `:first-child` has to resolve against whichever of the two it is. */
+/* `flex-grow: 1` on EVERY child, not only on the trailing chart cell: MEASURED at 1440 with the
+   chart cell alone taking the slack, the four readings sat at their natural 233 / 175 / 147 / 121px
+   and the chart's cell ran to 480px, leaving a ~175px hole between the last reading and it. Spread
+   evenly instead, each reading gains ~35px of breathing room and the line reads as one instrument. */
+.loom-ovbrief > * {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  border-left: 1px solid var(--loom-line);
+}
+.loom-ovbrief > :first-child {
+  border-left: 0;
+}
+.loom-ovbrief-slot {
+  position: relative;
+}
+.loom-ovbrief-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 16px;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  transition: background 80ms linear;
+}
+button.loom-ovbrief-cell {
+  cursor: pointer;
+}
+button.loom-ovbrief-cell:hover {
+  background: var(--loom-hover);
+}
+button.loom-ovbrief-cell:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: -2px;
+}
+/* The open reading keeps its own light while its breakdown shows — the same affordance
+   `button.loom-kpi.is-open` gives a tile, drawn as an inset edge because these cells share one
+   border rather than each carrying their own. */
+button.loom-ovbrief-cell.is-open {
+  background: var(--loom-selected);
+  box-shadow: inset 0 2px 0 var(--loom-accent);
+}
+.loom-ovbrief-l {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  font-weight: 700;
+  color: var(--loom-text-3);
+  white-space: nowrap;
+}
+.loom-ovbrief-v {
+  font-family: var(--loom-font-mono);
+  font-size: 15px;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.loom-ovbrief-v em {
+  font-style: normal;
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  margin-left: 6px;
+}
+.loom-ovbrief-trail {
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 9px 16px;
+}
+.loom-ovbrief-trailtext {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: none;
+  min-width: 0;
+}
+.loom-ovbrief-chart {
+  display: block;
+  flex: 0 1 170px;
+  min-width: 56px;
+}
+.loom-ovbrief-chart .loom-daybars {
+  height: 26px;
+}
+
+/* A full-width Overview card. The band's head/body grammar without `.loom-bandpanel`'s fixed
+   320px height — the same split the Workspace Sessions card makes, and for the same reason. */
+.loom-ovcard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px 12px 12px;
+}
+.loom-ovcard > .loom-bandbody {
+  flex: 0 1 auto;
+}
+.loom-ovcard-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--loom-line);
+  /* Sans, not mono, and held to a reading measure (card 006ed11f, audit B-20): in mono at full width
+     these explanatory notes ran ~200 characters a line and were the heaviest-looking text on the
+     page for its least important content. */
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-sm);
+  line-height: 1.55;
+  color: var(--loom-text-3);
+}
+/* The measure goes on the TEXT, not the footer box, so the rule above it still spans the card. */
+.loom-ovcard-foot > p {
+  margin: 0;
+  max-width: 72ch;
+}
+
+/* The work-in-flight roster. Fixed cells for every column whose content has a KNOWN natural
+   width (a pill, a branch, a meter, an event name) and ONE flexible cell for the Card, which is
+   the only genuinely unbounded one — a proportional template instead gives the pill column slack
+   it cannot use and squeezes the one cell that could spend it. */
+.loom-ovroster {
+  display: flex;
+  flex-direction: column;
+}
+.loom-ovroster-head,
+.loom-ovroster-row {
+  display: grid;
+  /* `Last event` is 186px because the longest real event kind plus its relative time —
+     `worker_dispatched just now` — measures ~179px in the row's own 11.5px mono. Sized to the
+     content, not to a round number; the Card cell takes whatever is left (316px at 1440). */
+  grid-template-columns: 188px 76px minmax(0, 1fr) 118px 126px 186px 74px;
+  align-items: center;
+  column-gap: 12px;
+}
+.loom-ovroster-head {
+  padding: 0 0 7px;
+  border-bottom: 1px solid var(--loom-line);
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  font-weight: 700;
+  color: var(--loom-text-3);
+}
+.loom-ovroster-row {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--loom-line);
+}
+.loom-ovroster-row:last-child {
+  border-bottom: 0;
+}
+.loom-ovroster-row:hover {
+  background: var(--loom-inset);
+}
+/* The table's ONE level of indent: a worker under the manager that owns it. */
+.loom-ovroster-row.is-child > .loom-ovroster-agent {
+  margin-left: 3px;
+  padding-left: 14px;
+  border-left: 1px solid var(--loom-line);
+}
+.loom-ovroster-agent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.loom-ovroster-agent b {
+  font-family: var(--loom-font-mono);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--loom-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.loom-ovroster-agent i {
+  flex: none;
+  font-style: normal;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  font-weight: 700;
+  color: var(--loom-text-3);
+}
+.loom-ovroster-state {
+  min-width: 0;
+}
+.loom-ovroster-cell {
+  display: block;
+  min-width: 0;
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.loom-ovroster-ctx {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-2);
+}
+.loom-ovroster-track {
+  flex: 1 1 auto;
+  min-width: 24px;
+  height: 4px;
+  border-radius: var(--loom-radius-sm);
+  background: var(--loom-line);
+  overflow: hidden;
+}
+.loom-ovroster-track > span {
+  display: block;
+  height: 100%;
+}
+.loom-ovroster-pct {
+  flex: none;
+  font-size: var(--loom-fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+.loom-ovroster-open {
+  justify-self: end;
+}
+/* Present in the DOM at EVERY width and hidden here: it is what lets the stacked row below name
+   all seven facts without a second render path, and a screen reader keeps it either way. */
+.loom-ovroster-lbl {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The empty roster's next step (card 006ed11f): the reason, then the action that fixes it. */
+.loom-ovempty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 4px 0;
+}
+.loom-ovempty-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* The board's lanes as label+count chips under the bar — the whole board signal in one strip. */
+/* Gaps and top margin are the pre-link 7px / 16px / 10px less each chip's own 3px / 6px padding, so
+   the strip's visible rhythm is unchanged now that the chips carry a hit area. */
+.loom-ovlanes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 4px;
+  margin-top: 7px;
+}
+.loom-ovlane {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  /* A link now (card 006ed11f): the padding is its hit area. No negative margin to claw the old
+     rhythm back: the card body is an `overflow-y: auto` box, which clips BOTH axes, so a chip pulled
+     outside it lost the left edge of its focus ring (measured on the first chip). */
+  padding: 3px 6px;
+  border-radius: var(--loom-radius-sm);
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-2);
+  text-decoration: none;
+  transition: background 80ms linear, color 80ms linear;
+}
+.loom-ovlane:hover {
+  background: var(--loom-inset);
+  color: var(--loom-text);
+}
+/* Inset, for the same clipping reason as the padding note above. */
+.loom-ovlane:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: -2px;
+}
+/* The lane a `?lane=` link landed on (pages/Board.tsx, card 006ed11f): a ring that fades out, so the
+   eye finds it once and the board is back to normal a moment later. Outline, never border or
+   box-shadow, both of which the lane sets inline for drag feedback. */
+[data-lane-flash] {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: 2px;
+  animation: loom-lane-flash 1600ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+@keyframes loom-lane-flash {
+  0%, 55% { outline-color: var(--loom-ring); }
+  100% { outline-color: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lane-flash] {
+    animation: none;
+  }
+}
+.loom-ovlane-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.loom-ovlane-n {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The fold. A roster row becomes a labelled stacked block — the SAME seven cells in the SAME
+   order, each gaining its own label rather than any of them being dropped. */
+@media (max-width: 1180px) {
+  .loom-ovbrief {
+    flex-wrap: wrap;
+  }
+  .loom-ovbrief > * {
+    flex: 1 1 44%;
+  }
+  .loom-ovbrief > :nth-child(odd) {
+    border-left: 0;
+  }
+  .loom-ovbrief > :nth-child(n + 3) {
+    border-top: 1px solid var(--loom-line);
+  }
+  .loom-ovbrief-trail {
+    flex: 1 1 100%;
+    border-left: 0;
+    border-top: 1px solid var(--loom-line);
+    justify-content: space-between;
+  }
+  .loom-ovbrief-chart {
+    /* Grows, but capped: a 14-bar series drawn across a whole 616px row is 14 dashes with holes
+       between them, not a chart. */
+    flex: 1 1 auto;
+    max-width: 320px;
+  }
+  /* The header row has nothing to head once the cells stack. */
+  .loom-ovroster-head {
+    display: none;
+  }
+  .loom-ovroster-lbl {
+    position: static;
+    width: 68px;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    display: inline-block;
+    flex: none;
+    font-family: var(--loom-font-ui);
+    font-size: var(--loom-fs-xs);
+    font-weight: 700;
+    color: var(--loom-text-3);
+  }
+  .loom-ovroster-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 5px;
+    padding: 11px 0;
+  }
+  .loom-ovroster-row > .loom-ovroster-agent,
+  .loom-ovroster-row > .is-last {
+    grid-column: 1;
+  }
+  .loom-ovroster-row > .loom-ovroster-state,
+  .loom-ovroster-row > .loom-ovroster-open {
+    grid-column: 2;
+    justify-self: end;
+  }
+  .loom-ovroster-row > .is-card,
+  .loom-ovroster-row > .is-branch,
+  .loom-ovroster-row > .loom-ovroster-ctx {
+    grid-column: 1 / -1;
+  }
+  /* A 10% fill drawn across the whole row is a worse reading than the same fill across 200px —
+     the eye compares the BAR, and a bar that long turns every value into "almost nothing". */
+  .loom-ovroster-row > .loom-ovroster-ctx .loom-ovroster-track {
+    flex: 0 1 200px;
+  }
+}
+
+/* The Replay tab: two full-width sections stacked at the node's own rhythm (card ff6123de). The
+   tab's panel wrapper is a plain div, so the gap lives here rather than on .loom-atlas-home. */
+.loom-atlas-replay {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* ── The Workspace node's Sessions card (card 9b6be377) ────────────────────────────────────
+   A Panel wearing the band's own `.loom-bandhead`, but deliberately NOT `.loom-bandpanel`: that
+   class pins a 320px height so the band's five tracks sit on one line, and this card has to hold
+   a terminal. Its height is its content instead — head, then one line per running session, then
+   the one expanded terminal if a reader asked for one. */
+.loom-wsessions {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px 12px 12px;
+}
+/* Bounded scroll for the same reason a band panel owns one: N running sessions change this card's
+   SCROLL DEPTH, never the page's layout. ~8 rows visible, which is past the live-session count on
+   a busy host — a deeper fleet scrolls rather than pushing the project grid off the page. */
+.loom-wsessions-list {
+  max-height: 272px;
+  overflow-y: auto;
+  padding-top: 4px;
+}
+/* Card b439c2dc kept a `.loom-termpage*` block here — a deeper scroll track, a band-head filter
+   group and a reserved terminal seat — for the Atlas Terminals node when that node rendered this
+   single-column list. Card 17420720 deleted the block: on the owner's verdict that node now mounts
+   the classic tile GRID (pages/Terminals.tsx), so nothing in src referenced any of those classes
+   any more. The `.loom-wsession*` grammar below is untouched — it is the DECK cards' own, and they
+   were never styled by what was removed. */
+.loom-wsessionrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  border-bottom: 1px solid var(--loom-line);
+}
+.loom-wsessionrow:last-child {
+  border-bottom: none;
+}
+/* The expanded row is the terminal's label — the mounted card sits BELOW the scroll track, so
+   without a mark on the row the pair reads as unrelated. A left edge rather than a fill: the row
+   is still a row, and a filled row competes with the project cards two sections down. */
+.loom-wsessionrow.is-expanded {
+  box-shadow: inset 2px 0 0 0 var(--loom-accent-fg);
+}
+.loom-wsessionbtn {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 6px;
+  background: transparent;
+  border: none;
+  border-radius: var(--loom-radius-sm);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 80ms linear;
+}
+/* Fixed-size FACTS (the state pill, the role badge, the uptime) never give up width — only the
+   identity text ellipsises. Same rule, and the same reason, as `.loom-agentrow-head`'s: a ~600px
+   content column otherwise wraps "◆ MANAGER" onto a second line and doubles every row's height. */
+.loom-wsessionbtn > span:not(.loom-wsession-id) {
+  flex: none;
+  white-space: nowrap;
+}
+.loom-wsessionbtn:hover {
+  background: var(--loom-inset);
+}
+/* INSET, because the list above is an `overflow-y: auto` track: a positive offset is clipped on the
+   first and last row, which is how a focus ring goes missing on exactly the two rows a keyboard
+   reader reaches first. */
+.loom-wsessionbtn:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: -2px;
+}
+.loom-wsession-twist {
+  display: grid;
+  place-items: center;
+  width: 12px;
+  font-size: var(--loom-fs-xs);
+  line-height: 1;
+  color: var(--loom-text-3);
+  transition:
+    transform 110ms cubic-bezier(0.2, 0, 0, 1),
+    color 80ms linear;
+}
+.loom-wsession-twist.is-expanded {
+  transform: rotate(90deg);
+  color: var(--loom-accent-fg);
+}
+/* State + role as ONE cluster of fixed minimum width, so every row's identity text starts at the
+   same x. `min-width` rather than `width`: a longer badge pushes its own row a pixel or two instead
+   of being clipped. Sized for the widest real pair since the row took `sessionStatus`'s vocabulary
+   (card 006ed11f): "waiting on you" + "◆ Manager". */
+.loom-wsession-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  min-width: 204px;
+}
+/* A flex row of its own so each part can ellipsise separately (card 73b41b5d, Atlas audit A-19). ORDER:
+   the project gives way first, down to a stub; the tail (agent + id) never shrinks but is capped (inline,
+   sessionTerminals.tsx), so past the stub the agent ellipsises; the 8-char id never does. */
+.loom-wsession-id {
+  display: flex;
+  align-items: baseline;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--loom-font-mono);
+  font-size: 12px;
+}
+.loom-wsession-proj,
+.loom-wsession-agent {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Its floor is set inline (sessionTerminals.tsx): a short stub survives so a row never loses its block
+   boundary outright, capped at the name's own length so a short name never gains a gap. */
+.loom-wsession-proj {
+  flex: 0 1 auto;
+}
+.loom-wsession-tail {
+  display: flex;
+  align-items: baseline;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.loom-wsession-agent {
+  flex: 0 1 auto;
+}
+.loom-wsession-sep,
+.loom-wsession-short {
+  flex: none;
+}
+.loom-wsession-sep {
+  color: var(--loom-text-3);
+  white-space: pre;
+}
+/* The AGENT carries the weight and the project trails behind it, dim. The rows are project-major,
+   so a project's rows are already adjacent and its name only has to mark that block's boundary —
+   given the readable weight it repeats at full strength on every row and buries the one token that
+   tells two rows of the same block apart. */
+.loom-wsession-proj {
+  color: var(--loom-text-3);
+}
+.loom-wsession-agent {
+  color: var(--loom-text);
+  font-weight: 600;
+}
+.loom-wsession-short {
+  color: var(--loom-text-3);
+  /* Flex items are blockified and a block box strips a leading space at the start of its line —
+     the same fix `TileTitle` needs for its own " · " prefix. */
+  white-space: pre;
+}
+.loom-wsession-up {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  font-variant-numeric: tabular-nums;
+}
+.loom-wsession-open {
+  padding-right: 4px;
+}
+.loom-wsession-term {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--loom-line);
+}
+/* Below Atlas's own 820px breakpoint (where the tree rail becomes a drawer and hands the content
+   column its width back) the shared label origin stops being worth what it costs: at 600px the
+   cluster was 28% of the row and the agent name — the one token that tells two rows apart — was
+   ellipsised before the project name it trails. Alignment yields to legibility, in that order. */
+@media (max-width: 820px) {
+  .loom-wsession-state {
+    min-width: 0;
+  }
+}
+.loom-wsession-spacer {
+  flex: 1;
+}
+/* Phone width (card 006ed11f, audit B-11). At 390 the pill + role cluster took the whole row and the
+   agent name clipped to "Orch…". Below 560 the row is two lines: the IDENTITY first (twist, name,
+   uptime), then the same two pills under it, indented to the name's own x. Nothing is dropped, and
+   the pills keep their role-badge partner, so a row still reads the same facts as at desktop. */
+@media (max-width: 560px) {
+  .loom-wsessionbtn {
+    flex-wrap: wrap;
+    row-gap: 5px;
+  }
+  .loom-wsessionbtn > .loom-wsession-id {
+    order: 1;
+    flex: 1 1 0;
+  }
+  .loom-wsessionbtn > span.loom-wsession-up {
+    order: 2;
+  }
+  .loom-wsessionbtn > span.loom-wsession-spacer {
+    display: none;
+  }
+  /* 19px = the twist's 12px + the row's 7px gap, so the pills start under the name. */
+  .loom-wsessionbtn > span.loom-wsession-state {
+    order: 3;
+    flex: 0 0 calc(100% - 19px);
+    margin-left: 19px;
+  }
+}
+
+/* ── Project cards (the Workspace node's primary surface) ──────────────────────────────── */
+.loom-projgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.loom-projcard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  padding: 12px 14px 13px;
+  background: var(--loom-surface);
+  border: 1px solid var(--loom-line);
+  border-radius: var(--loom-radius);
+  cursor: pointer;
+  font: inherit;
+  transition:
+    border-color 80ms linear,
+    background 80ms linear;
+}
+.loom-projcard:hover {
+  border-color: var(--loom-line-strong);
+  background: var(--loom-inset);
+}
+.loom-projcard:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: -2px;
+}
+.loom-projcard-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.loom-projcard-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--loom-font-ui);
+  font-size: 14px;
+  color: var(--loom-text);
+}
+.loom-projcard-meta,
+.loom-projcard-foot {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-2);
+}
+.loom-projcard-foot {
+  color: var(--loom-text-3);
+  padding-top: 7px;
+  border-top: 1px solid var(--loom-line);
+}
+
+/* The KPI deck's first fold, at the mockup's own breakpoint. Below this a six-up tile is too
+   narrow to hold its label on one line, so the deck becomes two rows of three rather than six
+   cramped columns — an explicit count, for the reason in `.loom-kpideck`'s own note above. */
+@media (max-width: 1320px) {
+  .loom-kpideck {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Narrow: the band and the deck both collapse to one column, and the band's fixed panel
+   height is released — at phone width a panel is read in sequence, not scanned across a row,
+   so capping its height would hide rows behind a scroll nobody would find. */
+@media (max-width: 1180px) {
+  .loom-atlas-band {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+@media (max-width: 820px) {
+  /* `.loom-bandpanel` keeps its 320px cap here too (card 104a31a4). This rule used to release the
+     fixed height to `auto` under a 300px cap; the base rule is a cap now, and Needs-you renders only
+     whole rows, so 300 bought nothing but the loss of a second row at phone width. */
+  /* The second fold. Two of three, never the five 148px columns `auto-fit` used to derive here —
+     which orphaned tile six at phone width exactly as it did at 1440 (card 14e48890). */
+  .loom-kpideck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .loom-kpi-value {
+    font-size: 22px;
+  }
+  .loom-kpi-pop {
+    /* Anchored to the slot, but at phone width a 380px panel hanging off a 140px tile would
+       leave the column; clamp it to the content width instead and let it start at the left. */
+    left: 0;
+    right: auto;
+    width: min(380px, calc(100vw - 48px));
+  }
+  /* The fleet-controls chip (card 7b893d54) needs the OPPOSITE treatment to a KPI tile, which is why
+     it cannot simply inherit the rule above: the chip sits mid-row in the crumb bar, so LEFT-anchoring
+     runs the panel off the right edge and right-anchoring runs it off the left (measured: a 372px
+     panel at a slot spanning 120–197px in a 420px viewport leaves the viewport either way). At this
+     width it stops hanging off the chip at all and spans the crumb row instead — `top:calc(100% + 6px)`
+     then resolves against that row, so a row that wraps still pushes the panel below itself. */
+  .loom-atlas-crumbs {
+    position: relative;
+  }
+  .loom-orch-slot {
+    position: static;
+  }
+  .loom-orch-pop {
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+}
+
+/* ── Atlas agent roster (card c6160c7d — P2-2) ─────────────────────────────────────────
+   One roster, three widths: a ~250px band column, a quick-spawn dialog, and the Agents
+   node's own grid. Identity sits ABOVE the controls in every one of them — a 250px column
+   cannot hold a name and a split button on one line without the button losing its label —
+   so the three read as the same component at different sizes, not as three layouts.
+   Structure only; every colour, font and radius is the token the rest of the app reads. */
+.loom-agentrow {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--loom-line);
+}
+.loom-agentrow:last-of-type {
+  border-bottom: none;
+}
+.loom-agentrow-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+/* The role badge and the live pill are fixed-size FACTS — only the name gives up width. Both are
+   bare <span>s from the kit (no class of their own), so they are addressed as the head's own span
+   children; the flex spacer between them carries an inline `flex: 1`, which wins over this. Without
+   it a ~250px band column wrapped "◆ MANAGER" onto two lines and made the row twice as tall. */
+.loom-agentrow-head > span:not(.loom-agentrow-meta) {
+  flex: none;
+  white-space: nowrap;
+}
+.loom-agentrow-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--loom-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--loom-text);
+}
+.loom-agentrow-meta {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  line-height: 1.5;
+  color: var(--loom-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loom-agentrow-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  /* The spawn-role menu hangs off the split button with `position: absolute`; without a
+     positioned ancestor here it would resolve against the page instead of the row. */
+  position: relative;
+}
+.loom-agentrow-err {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  line-height: 1.5;
+  color: var(--loom-danger);
+}
+
+/* The "workers are dispatched" line. Sticky ONLY inside a band panel's own scroll: that is
+   where the roster can grow past the panel and carry this sentence out of view, which is
+   precisely when "where did Dev go?" gets asked. On the node page it is an ordinary line —
+   sticking it there would pin it to the content column's scrollport instead. */
+.loom-agentnote {
+  margin: 8px 0 0;
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  line-height: 1.6;
+  color: var(--loom-text-3);
+}
+.loom-bandbody > .loom-agentnote {
+  position: sticky;
+  bottom: -8px;
+  margin-bottom: -8px;
+  padding: 6px 0 8px;
+  background: var(--loom-surface);
+  border-top: 1px solid var(--loom-line);
+}
+.loom-agentnote strong {
+  color: var(--loom-text-2);
+  font-weight: 600;
+}
+.loom-agentnote-names {
+  color: var(--loom-text-2);
+}
+
+/* The Sessions tab's controls bar — the project filter, and (project-scoped mounts only) the inline
+   quick-start. `column-gap` is twice the row gap deliberately: the two groups are separate controls
+   and need to read as such on one line, while a WRAPPED bar must not open a 20px hole between a
+   group and the one below it. */
+.loom-sessionbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+  margin-bottom: 12px;
+}
+/* BASELINE, not `center`. The quick-start wraps internally once its picker, rig line and split
+   button stop fitting (which depends on how long the project's rig and agent names are, so it is not
+   a width a media query could name) — and against a two-line group, a centred label floats down into
+   the gap between the two rows and reads as belonging to neither. Baseline keeps it on the first row
+   at every width, with no breakpoint to keep in step. */
+.loom-sessionbar-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.loom-sessionbar-group > span {
+  flex: none;
+  white-space: nowrap;
+}
+/* A `<select>` is as wide as its longest option, and a flex item never shrinks below that by default,
+   so one long project name pushed the whole page sideways at phone width (card 41a933d4: 646px wide
+   at a 390px viewport). Letting it shrink truncates the closed control instead; the open list still
+   shows every name in full. */
+.loom-sessionbar-group > select {
+  min-width: 0;
+  max-width: 100%;
+}
+/* The quick-start's own row: picker · rig line · spawn controls. It wraps INSIDE its group so the
+   spawn button drops under the picker at narrow widths rather than being pushed off the bar. */
+.loom-quickstart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+/* The rig line is the ONE part of this row that may give up width — it has `text-overflow` of its
+   own (`.loom-agentrow-meta`), but that needs a shrinkable box to act on, and a flex item's floor is
+   its content width until `min-width: 0` says otherwise. The cap keeps a long "rig · browser ·
+   documents" line from taking the whole bar on a wide screen, where the control it describes should
+   still sit near the picker it belongs to. */
+.loom-quickstart > .loom-agentrow-meta {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 240px;
+}
+/* A deliberate one-step lift off the `--loom-text-3` both of these classes carry by default. Muted
+   is right for their usual job (a passive subtitle inside a card or a band panel, read once that
+   panel already has your attention); here the same two lines are the live answer to "what is this
+   button about to start" / "why is there no button", in a row where everything else is interactive
+   and nothing else is dim, so they take `--loom-text-2`. Scoped to this one mount on purpose —
+   re-toning either shared class is a design-system call, not this row's. */
+.loom-quickstart > .loom-agentrow-meta,
+.loom-quickstart > .loom-bandempty {
+  color: var(--loom-text-2);
+}
+
+/* ── The Agents node's LAUNCH BAY (card 699fe92a) ──────────────────────────────────────
+   The owner's instruction was "update all UI elements. I dont like it currently", and the
+   measured complaint underneath it was that one entity wore two visual languages: spawnable
+   agents as thin cards, worker rigs as rows in a separate panel with different type, spacing
+   and status treatment. Everything below draws ONE card at two weights instead, grouped by
+   who dispatches it. Structure and weight only — every colour, font and radius is the token
+   the rest of the app already reads, and no new scale is introduced. */
+
+/* The bay's own head: the section label, the reconciling tally, and the two head actions. It
+   is the shared `.loom-atlas-primaryhead` plus `baseline` alignment, because the tally is a
+   sentence that WRAPS at narrow widths and a centred label floats into the gap between its
+   two rows — the same measured failure, and the same fix, as `.loom-sessionbar-group`. */
+.loom-bayhead {
+  align-items: baseline;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+/* The head's two actions wrap as ONE unit — see the comment at its mount for the measured
+   split this prevents. */
+.loom-bayhead-acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+/* One group of the bay. The rule under the bar is what makes two groups read as two groups
+   without either of them needing a box of its own — the panel-inside-a-panel the old rigs
+   list used, and the layout tell this project's own design doctrine warns about. */
+.loom-baygroup + .loom-baygroup {
+  margin-top: 22px;
+}
+.loom-baygroup-bar {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--loom-line);
+}
+/* The group's own reason for existing, beside the label rather than orphaned below the grid.
+   `--loom-text-2`, not `--loom-text-3`: at 11px this is the one line that answers "why does this
+   group have no Spawn", so it is read deliberately rather than skimmed past. */
+.loom-baygroup-why {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  line-height: 1.6;
+  color: var(--loom-text-2);
+}
+.loom-baygroup-n {
+  flex: none;
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The Agents node's own full-size roster. `stretch`, not `start`: the cards in a row end in a
+   control bar, and a bar that floats at a different height on each card reads as three
+   unrelated boxes. `.loom-baycard`'s own `margin-top:auto` on the bar is what pins them. */
+.loom-agentgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+/* The node head's count carries a project NAME, so it shrinks and ellipsises instead of pushing
+   the head's own button out of the column — unlike the band's bare-number counts. */
+.loom-agentscount {
+  font-family: var(--loom-font-ui);
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* THE CARD. Every band inside it owns its own gutter and the control bar is a full-bleed
+   footer, so the card itself has no padding.
+
+   ⛔ Its `padding`, `background` and `border-left` are NOT settable from here: `Panel` writes
+   all three as INLINE styles and spreads its own `style` prop last, so a rule for any of them
+   is silently inert. They are passed through that prop at the mount — see the comment there.
+   ⛔ And NO `overflow: hidden`: the spawn split-button's ▾ menu hangs off the control bar with
+   `position: absolute`, so clipping the card clips the menu (measured — it cut the role
+   override down to one half-visible row). The bar carries the bottom radius instead. */
+.loom-baycard {
+  display: flex;
+  flex-direction: column;
+  transition: border-left-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .loom-baycard { transition: none; }
+}
+
+.loom-baycard-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px 10px;
+  min-width: 0;
+}
+/* The role's identity MARK at a size you can actually read — the sigil lib/roleDisplay.tsx
+   already owns, boxed in that role's own signal colour (`currentColor`, set inline from the
+   same map). A legibility layer ON TOP of the role identifier, never a rename of it. */
+.loom-baysigil {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--loom-radius);
+  display: grid;
+  place-items: center;
+  font-family: var(--loom-font-mono);
+  font-size: 15px;
+  line-height: 1;
+  border: 1px solid currentColor;
+  background: color-mix(in oklab, var(--loom-text) 3%, transparent);
+}
+.loom-baycard-id {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.loom-baycard-name {
+  font-family: var(--loom-font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--loom-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loom-baycard.is-dispatched .loom-baycard-name {
+  color: var(--loom-text-2);
+  font-weight: 500;
+}
+.loom-baycard-role {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  font-weight: 700;
+}
+.loom-baycard-tier {
+  color: var(--loom-text-3);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+/* The head's badge/pill are fixed-size FACTS — only the identity column gives up width, the
+   same rule and the same reason as `.loom-agentrow-head`'s. */
+.loom-baycard-head > span:not(.loom-baycard-id) {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* The agent's own mission, in its own words. Clamped to two lines: it is an orienting line,
+   not the prompt itself — the editor is where the whole thing is read and written.
+
+   ⚠️ The bottom gutter is a MARGIN, never padding. `-webkit-line-clamp` clips at the CONTENT
+   box while `overflow: hidden` clips at the PADDING box, so any `padding-bottom` here is a
+   window a third line paints through — measured: it drew straight over the RIG row below. */
+.loom-baymission {
+  margin: 0 0 10px;
+  padding: 0 12px;
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  line-height: 1.6;
+  color: var(--loom-text-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* The rig as labelled FACTS, not one run-together grey string. Same term/definition grammar
+   the deleted "What a spawn does" panel used — repurposed from generic documentation about
+   spawning to THIS agent's own configuration, which is what a reader went there for. */
+.loom-bayfacts {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 4px 10px;
+  margin: 0;
+  padding: 0 12px 11px;
+}
+.loom-bayfacts dt {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  font-weight: 700;
+  color: var(--loom-text-3);
+  padding-top: 3px;
+}
+.loom-bayfacts dd {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.loom-bayfact {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  line-height: 1.5;
+  color: var(--loom-text-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.loom-baychip {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  line-height: 1.5;
+  padding: 1px 6px;
+  border-radius: var(--loom-radius-sm);
+  border: 1px solid var(--loom-line-strong);
+  color: var(--loom-text-2);
+  white-space: nowrap;
+}
+/* An opt-in HOST capability the rig confers (a browser, document conversion) is toned apart
+   from the skill subset every rig has — the two answer different questions. */
+.loom-baychip.is-cap {
+  color: var(--loom-text);
+  border-color: var(--loom-line-strong);
+}
+.loom-baychip.is-cron {
+  color: var(--loom-text-2);
+  border-color: var(--loom-line-strong);
+  font-variant-numeric: tabular-nums;
+}
+/* An absence, drawn as one: a plain agent has no rig, and a dashed outline says so without
+   needing the word "none" beside it. */
+.loom-baychip.is-none {
+  border-style: dashed;
+  color: var(--loom-text-3);
+}
+
+/* The control bar. `margin-top: auto` pins it to the bottom of a stretched card, so a row of
+   cards with missions of different lengths still ends on one line of controls. */
+.loom-baycard-bar {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-top: 1px solid var(--loom-line);
+  background: var(--loom-inset);
+  /* The card cannot clip (it would clip the ▾ menu — see `.loom-baycard`), so the bottom
+     corners are the bar's own job. */
+  border-radius: 0 0 var(--loom-radius) var(--loom-radius);
+}
+.loom-baycard.is-dispatched .loom-baycard-bar {
+  background: transparent;
+}
+/* A dispatched rig's bar states the fact where the spawn controls would be, so the missing
+   control reads as a deliberate fact about this agent rather than a button that failed to
+   render — which is what an empty gap there would say. */
+.loom-baystamp {
+  font-family: var(--loom-font-ui);
+  font-size: var(--loom-fs-xs);
+  font-weight: 700;
+  color: var(--loom-text-3);
+}
+
+/* Schedules, given a home. It used to float as a bare line below the panels, belonging to
+   nothing (defect 8 of this card's own measured list); the rule is what attaches it to the
+   bay above without boxing a component that draws its own box when it has rows. */
+.loom-baysched {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--loom-line);
+}
+
+/* The Workspace root's standing-operator rows — a status read, so no control cluster. */
+.loom-operrow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--loom-line);
+}
+.loom-operrow:last-of-type {
+  border-bottom: none;
+}
+.loom-operrow-foot {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.loom-inlinelink {
+  flex: none;
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-fs-xs);
+  color: var(--loom-accent-fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.loom-inlinelink:hover {
+  text-decoration: underline;
+}
+
+/* The tree's quick-spawn `＋`. The row becomes a flex pair so the button is a SIBLING of the
+   NavLink, never nested inside it — a button inside an anchor is invalid and unreachable by
+   keyboard. Visible at rest (dim), lifting on hover/focus: it is the control that answers
+   "how do I spawn?", so it cannot be a hover-only secret. */
+.loom-atlas-noderow {
+  display: flex;
+  align-items: center;
+}
+.loom-atlas-noderow > .loom-atlas-node {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+/* A tree group heading that carries a control — the Projects heading's "New project" `＋` (card
+   291cc8aa). Same right inset as a project row, so the heading's `＋` stands in the same column as
+   every row `＋` under it. */
+.loom-atlas-grouphead {
+  display: flex;
+  align-items: center;
+  margin: 18px 0 4px;
+  padding-left: 10px;
+}
+.loom-atlas-plus {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--loom-line);
+  border-radius: var(--loom-radius-sm);
+  color: var(--loom-text-3);
+  font-family: var(--loom-font-mono);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 80ms linear,
+    border-color 80ms linear;
+}
+.loom-atlas-plus:hover {
+  color: var(--loom-accent-fg);
+  border-color: var(--loom-line-strong);
+}
+.loom-atlas-plus:focus-visible {
+  outline: 2px solid var(--loom-ring);
+  outline-offset: 1px;
+}
+/* A 32px pointer target around the 22px glyph box (card cc0a6ff9, audit A-28), shared with the
+   twist above. An invisible, CENTRED pseudo-element rather than padding: the `＋` draws its own
+   border and the twist rotates, so padding would grow the drawn box or swing off-centre with the
+   rotation. A pseudo-element hit-tests as its button, takes no layout, and a centred square is the
+   same square at 0° and 90°. The rows stay 28px; the 2px overlap into a neighbour row is the cost. */
+.loom-atlas-plus,
+.loom-atlas-twistbtn {
+  position: relative;
+}
+.loom-atlas-plus::before,
+.loom-atlas-twistbtn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  transform: translate(-50%, -50%);
+}
+
+/* The re-homed destinations' escape hatch (card 0d0c6cee) was deleted with card 5afd71bd,
+   which retired the last two destinations it held. Its demolition date was named when it
+   landed; this is it. Nothing styles `.loom-atlas-unhomed*` any more because nothing
+   renders it: see `ATLAS_RETIREMENTS` in src/nav.tsx. */
+
+@media (max-width: 820px) {
+  /* One column. The grid's own `auto-fill, minmax(330px, 1fr)` already collapses there, but a
+     330px track plus the content column's gutters overflows a 420px viewport — so the track
+     floor is released rather than relied on. */
+  .loom-agentgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The group's `why` takes its own full-width line, so the label keeps the count beside it
+     (right-aligned by the spacer) instead of pushing it onto a line of its own — a bare "3"
+     alone on a line reads as a stray number rather than this group's size. Order, not DOM
+     position, so the wide layout keeps the count at the far right where it belongs. */
+  .loom-baygroup-why {
+    order: 2;
+    flex-basis: 100%;
+  }
+  /* The band panel's height cap is released at this width (see the rule above), so the
+     roster no longer scrolls inside it and the sticky treatment has nothing to stick to. */
+  .loom-bandbody > .loom-agentnote {
+    position: static;
+    margin-bottom: 0;
+  }
+}
+
+/* Honor reduced-motion: drop the cosmetic hover/active transitions + the mic pulse + overlay entrance. */
+@media (prefers-reduced-motion: reduce) {
+  .loom-btn,
+  .loom-navtab,
+  .loom-toggle,
+  .loom-task-link,
+  .loom-rolecard,
+  .loom-fade,
+  .loom-tree-row,
+  .loom-crumb,
+  .loom-manifest-row,
+  .loom-gate-row,
+  /* The Atlas tree's rows: their hover/active colour fade, and the project twist's rotation (card
+     e47df20a). The node row itself was missed when the tree landed — same block, same fix. */
+  .loom-atlas-node,
+  .loom-atlas-twist,
+  /* The project twist's own button (card 0d0c6cee): the same cosmetic rotation, so it drops
+     under the same rule. (Its two escape-hatch siblings went with card 5afd71bd.) */
+  .loom-atlas-twistbtn,
+  /* The Atlas home nodes' own hover fades (card fd99b2d7) — the KPI tiles and the project cards. */
+  .loom-kpi,
+  .loom-projcard,
+  /* The project Overview's briefing readings (card 269f46ef) — the same hover fade, same rule. */
+  .loom-ovbrief-cell,
+  /* The Atlas tree's quick-spawn `＋` (card c6160c7d). */
+  .loom-atlas-plus,
+  /* The Workspace Sessions card (card 9b6be377): its row's hover fade and its twist's rotation —
+     the same two cosmetic transitions, so the same rule. */
+  .loom-wsessionbtn,
+  .loom-wsession-twist,
+  /* The overflow menu's rows (card d4350286). The trigger itself needs no entry — it wears
+     `.loom-navtab`, which is already the second selector in this list. */
+  .loom-atlas-tabmenu-item {
+    transition: none;
+  }
+  .loom-mic-pulse {
+    animation: none;
+  }
+  .loom-overlay-in {
+    animation: none;
+  }
+  .loom-preset-overlay-in {
+    animation: none;
+  }
+  .loom-chat-in {
+    animation: none;
+  }
+  .loom-chat-jump {
+    transition: none;
+  }
+  .loom-typing-dot {
+    animation: none;
+  }
+  .loom-skeleton {
+    animation: none;
+  }
+  /* The oscilloscope sweep degrades to a static, dimmed full-width "working" segment — still a clear
+     "merge in flight" cue, no motion. */
+  .loom-merge-sweep {
+    animation: none;
+    left: 0;
+    width: 100%;
+    opacity: 0.5;
+  }
+}
+
+/* ── Review surface: Files list + Diff (components/ReviewSurface.tsx) ──────────────────────────
+   Sized off the surface's OWN width (a container query), not the viewport: under Atlas the tree
+   takes 244px, so a 768px viewport leaves ~480px, too narrow for a 220px Files column beside the
+   diff. Below 640px it is one column and the Files list is dropped, because every Diff header
+   already carries the same row and its own open/close toggle (card 2b7826f4). */
+.rv-files { container: rv-files / inline-size; }
+.rv-files-grid {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+@container rv-files (max-width: 640px) {
+  .rv-files-grid { grid-template-columns: minmax(0, 1fr); }
+  .rv-files-list { display: none; }
+}
+
+/* The collapsed startup-prompt preview renders its Markdown inline-sized: the caller's own type and
+   colour, no block margins or heading scale, so the 2-line clamp shows two lines of prose. */
+.loom-prompt-preview .loom-md {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+.loom-prompt-preview .loom-md :is(h1, h2, h3, h4, h5, h6, p, ul, ol, li, pre, blockquote, table) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: inherit;
+}
+
+/* ── Inbox request row (components/requests.tsx RequestRow, card defc70c1) ────────────────────────
+   Body on the left, a type tag + needs chip + actions column on the right. Below 480px that column
+   squeezed the title to ~14 characters, so there it stacks UNDER the body as one wrapping row, with
+   the buttons pushed to the trailing edge. */
+.loom-req-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.loom-req-row-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.loom-req-row-buttons {
+  display: flex;
+  gap: 6px;
+}
+@media (max-width: 480px) {
+  .loom-req-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .loom-req-row-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .loom-req-row-buttons {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m765-minted-token-not-assigned-to-the-engine-env",
+  "firstPass": "killed",
+  "scenario": "mcp-session-env-cannot-override-the-minted-mcp-token",
+  "check": "the token in the engine's mcp-config header is a minted one, never the sessionEnv value -- \"attacker-controlled-via-sessionenv\"",
+  "error": "Error: MCP initialize on /mcp/7fb44e83-0b79-4ad2-b2e6-263bc61b1288 failed: status 401, JSON-RPC error \"unauthorized\" |     at McpClient.init (<repo>/judge/lib/client.mjs:57:13) |     at process.proces",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the token in the engine's mcp-config header is a minted one, never the sessionEnv value -- \"attacker-controlled-via-sessionenv\"",
+     "error": "Error: MCP initialize on /mcp/d436dfad-c768-4f60-8823-3de131557bc3 failed: status 401, JSON-RPC error \"unauthorized\" |     at McpClient.init (<repo>/judge/lib/client.mjs:57:13) |     at process.proces"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the token in the engine's mcp-config header is a minted one, never the sessionEnv value -- \"attacker-controlled-via-sessionenv\"",
+     "error": "Error: MCP initialize on /mcp/deb6a779-fa57-4659-aabb-adf3aab675ed failed: status 401, JSON-RPC error \"unauthorized\" |     at McpClient.init (<repo>/judge/lib/client.mjs:57:13) |     at process.proces"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7cd63fa033230093ab19c11edc05e34a3851d9f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:47:40.746Z"
+ }
+]

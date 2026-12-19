@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-usage-limited-worker-spawn-carries-the-reset-parks-the-manager-and-the-hold-clear-wakes-it  with the global usage latch holding a known reset, worker_spawn is refused with the reset deadline in its message and no worker, worktree or card move, one worker_spawn_usage_blocked event carries the deadline, the agent, parked true and the task, the manager is parked until that deadline with a later give-up deadline, and POST /api/usage/clear-hold clears the park and the latch and records rate_limit_recovered (manual_global_clear) and usage_latch_cleared (manual_clear_hold)  (10 checks, 7564ms)
+        x (2) one usage_latch_cleared event is attributed to the manual clear -- expected [1,"manual_clear_hold"] got [1,"manual_session_clear"]
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:9904) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

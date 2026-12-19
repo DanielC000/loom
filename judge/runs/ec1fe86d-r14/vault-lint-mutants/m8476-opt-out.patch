@@ -1,0 +1,13 @@
+diff --git a/packages/daemon/assets/vault-lint.mjs b/packages/daemon/assets/vault-lint.mjs
+index b85a7f0cd..55db0a361 100644
+--- a/packages/daemon/assets/vault-lint.mjs
++++ b/packages/daemon/assets/vault-lint.mjs
+@@ -126,7 +126,7 @@ async function main() {
+   try { content = fs.readFileSync(filePath, "utf8"); } catch { return; } // tool already ran → file is on disk
+ 
+   const fm = parseFrontmatter(content);
+-  if (fm["doc-lint"] === "false") return; // explicit per-note opt-out → stay silent regardless of content
++  if (false) return; // explicit per-note opt-out → stay silent regardless of content
+ 
+   const warnings = [
+     ...checkAppendScars(content),

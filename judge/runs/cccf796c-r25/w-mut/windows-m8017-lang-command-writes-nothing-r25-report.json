@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8017-lang-command-writes-nothing-r25",
+  "firstPass": "killed",
+  "scenario": "db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed",
+  "check": "(2) and writes one row for the in-app route with both languages and voice replies off (TS L109) -- expected [200,[{\"channel\":\"in-app\",\"chatId\":\"4f711757-e461-4ada-a4ce-059e853117f0\",\"senderId\":null,\"sttLang\":\"pt-BR\",\"ttsLang\":\"pt-BR\",\"voiceReplies\":\"off\"}]] got [200,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) and writes one row for the in-app route with both languages and voice replies off (TS L109) -- expected [200,[{\"channel\":\"in-app\",\"chatId\":\"67578139-18a3-41a3-9f0d-cf6d5a478de1\",\"senderId\":null,\"sttLang\":\"pt-BR\",\"ttsLang\":\"pt-BR\",\"voiceReplies\":\"off\"}]] got [200,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) and writes one row for the in-app route with both languages and voice replies off (TS L109) -- expected [200,[{\"channel\":\"in-app\",\"chatId\":\"63ded218-5a61-4993-87fa-81a8e76cc498\",\"senderId\":null,\"sttLang\":\"pt-BR\",\"ttsLang\":\"pt-BR\",\"voiceReplies\":\"off\"}]] got [200,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "03ff2e12e442d9f5313bb2a5b636fdb099a86b10",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:55:34.287Z"
+ }
+]

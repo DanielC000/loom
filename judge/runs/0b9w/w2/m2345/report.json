@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2345-gate-child-work-dir-is-the-project-worktree-root",
+  "firstPass": "killed",
+  "scenario": "pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off",
+  "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-ggc4mr/h-projects/3197ab33-9a4e-4484-8793-ac2c126b74f6\"] got [\"3\",\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-ggc4mr/h-worktrees/3197a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-qn0rps/h-projects/32fa123f-fa87-4074-8cf5-e3355b804567\"] got [\"3\",\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-qn0rps/h-worktrees/32fa1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected [\"3\",\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-vkqtgc/h-projects/683ae91e-f17f-4e6f-a896-68ecd2a359ec\"] got [\"3\",\"0\",\"worker\",true,\"<home>/appdata/local/temp/lj-vkqtgc/h-worktrees/683ae",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "410cd36657e999907b59c29060956933d9323b04",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:59:36.315Z"
+ }
+]

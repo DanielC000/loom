@@ -1,0 +1,43 @@
+chunk 14/16: 19 of 303 scenarios
+project-git-log-routes
+companion-config-heartbeat-prompt-and-home
+orch-worker-advisories-short-hold-redirect-count-and-idle
+companion-write-routes-refuse-a-non-assistant-session
+board-column-layout-contract
+connections-ssh-create-edit-and-guards
+contract-manager-continuation-text
+e2e-board-bulk-hold-priority
+e2e-profile-harness-persistence
+presets-crud-and-validation
+mcp-setup-surface
+orch-agent-and-profile-admin
+orch-merge-batch
+persist-crash-keeps-session-resumable
+rest-project-lifecycle
+seq-gate-queue
+session-spawn-recipe
+rest-parameterless-reads-answer
+git-writes-branch-checkout-commit-push
+
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 1830ms)
+PASS  companion-config-heartbeat-prompt-and-home  the masked config reports a raw null heartbeatPrompt beside the resolved default, round-trips a real override, and a non-companion session cannot be configured  (7 checks, 5514ms)
+PASS  orch-worker-advisories-short-hold-redirect-count-and-idle  worker_message carries no advisory on an idle delivery or a short hold, and worker_redirect's advisory names the exact discarded count and the re-send remedy only when something was discarded  (8 checks, 26920ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 6799ms)
+PASS  board-column-layout-contract  PUT columns validates the layout, rejects a stale editor with 409 and the current layout, and applies a rename  (9 checks, 175ms)
+PASS  connections-ssh-create-edit-and-guards  an SSH connection needs a parseable key and a pinned fingerprint, edits are validated, and a re-pin refuses a stale or unreadable fingerprint  (32 checks, 132ms)
+PASS  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (4 checks, 25066ms)
+PASS  e2e-board-bulk-hold-priority  bulk hold/release and priority writes persist per card, stamp heldBy, and a refused write leaves the rest alone  (17 checks, 273ms)
+PASS  e2e-profile-harness-persistence  a profile's harness persists, a partial PUT omitting it keeps it with its siblings, codex is refused alongside restrictedTools, and a clear-then-switch lands atomically  (16 checks, 37ms)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 30ms)
+PASS  mcp-setup-surface  a setup session mounts loom-setup with its documented tool set  (4 checks, 4910ms)
+PASS  orch-agent-and-profile-admin  a manager lists, reads, edits, profiles and deletes agents in its own project, and refuses the unsafe cases  (18 checks, 6072ms)
+PASS  orch-merge-batch  merge_batch lands several reviewed worker branches in one pass with one commit each, runs the gate once, and refuses an empty or single-branch batch  (12 checks, 75432ms)
+PASS  persist-crash-keeps-session-resumable  after a crash (kill, no graceful handlers) the session and its engine id survive and a manual resume relaunches the engine  (6 checks, 9787ms)
+PASS  rest-project-lifecycle  project create/list/archive/restore/delete lifecycle  (7 checks, 169ms)
+PASS  seq-gate-queue  seeded gate-queue sequences (seeds 20261122,20261123, one fixed round plan per seed, every command kind per seed): the cap, arrival order, a strict cancel of a queued op, the retain-window replay, a merge reusing a worker's own green self-check, and a merge racing a run for the cap  (46 checks, 187753ms)
+PASS  session-spawn-recipe  the engine is spawned interactively with the load-bearing flag set (never headless)  (9 checks, 5016ms)
+PASS  rest-parameterless-reads-answer  every parameterless GET route in the reference inventory answers without a server error, with a pinned status and body kind  (3 checks, 1212ms)
+PASS  git-writes-branch-checkout-commit-push  the human git writes create and switch branches, commit the working tree and push to a remote, and report a refusal as ok:false rather than an HTTP error  (21 checks, 2262ms)
+
+19/19 scenarios green, 249 checks, 0 skipped
+CHUNK 14/16 EXIT=0

@@ -1,0 +1,18 @@
+sourceTree=80d85dd3063fa8511f125dccfcf3c817aa967b1d
+snapshotTree=08a623e2bcb9f8072ebdb5c07b0429e5d573d9bf
+jobsPlanned=2
+mode=cargo
+tag=300fcdd7-r2-cargo
+oses=windows,linux
+packages=loom,loom-store
+locked=true
+testFilter=boot::pin_tests::home_guard::,the_state_the_daemon_serves_asserts_the_boots_pin,error::tests::a_refusal_propagates
+expectTests=boot::pin_tests::home_guard::an_unswapped_home_passes_the_shared_guard_as_a_concrete_type_and_as_the_trait_the_gateway_holds,boot::pin_tests::home_guard::a_swap_to_another_plain_home_after_the_boot_refuses_the_shared_guard,boot::pin_tests::home_guard::a_swap_to_the_protected_home_after_the_boot_refuses_the_shared_guard,boot::pin_tests::home_guard::a_held_lock_moved_along_with_a_retargeted_home_refuses_the_shared_guard_by_the_boots_pin,boot::pin_tests::home_guard::a_store_opened_in_a_plain_home_passes_the_shared_guards_opened_check,boot::pin_tests::home_guard::a_store_opened_in_another_home_while_the_link_was_away_is_refused_by_the_shared_guards_opened_check,boot::pin_tests::home_guard::a_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused,boot::pin_tests::home_guard::an_opened_handle_checked_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused,the_state_the_daemon_serves_asserts_the_boots_pin_until_the_store_closes,error::tests::a_refusal_propagates_through_the_boot_guard_adapter_with_its_stage,error::tests::a_refusal_propagates_through_the_opened_check_adapter_with_its_stage
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=12 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=6fb831692fd40b62bbd41f9b66739268a5177e31	run=50061445953.1
+windows-cargo	EXIT=0	tests=11 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=6fb831692fd40b62bbd41f9b66739268a5177e31	run=50061445953.1

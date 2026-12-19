@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13446348KB min=2621440KB waited=3s at 2026-12-17T07:18:17.832Z
+OK   m7842-platform-refresh-reaches-other-projects-r24  exit=1  killed (rule-3 confirmed) by db-the-seeded-platform-prompts-refresh-to-the-current-text-from-every-earlier-shipped-value-and-an-edited-or-foreign-prompt-is-left-alone: x (foreign) the same-named agent of the ordinary project still holds its earlier text after every boot (TS L194) -- expected true got false  42s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

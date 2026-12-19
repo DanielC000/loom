@@ -1,0 +1,35 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-store"],
+  "testFilter": [
+    "late::",
+    "question_cancel::",
+    "a_remint",
+    "a_stop_",
+    "_deferred_",
+    "predecessor",
+    "_marker_cl",
+    "dispatched"
+  ],
+  "expectTests": [
+    "question_cancel::tests::the_reason_is_trimmed_as_javascript_trims_it",
+    "question_cancel::tests::a_pending_request_of_the_askers_lineage_is_cancelled_with_a_trimmed_reason_by_the_agent",
+    "recycle::tests::a_failed_settle_marker_clear_leaves_no_event",
+    "recycle::tests::the_settle_event_and_the_marker_clear_land_together",
+    "queued_messages::tests::a_remint_that_fails_at_its_last_write_leaves_nothing_behind",
+    "a_store_failure_after_a_good_successor_resume_never_falls_through_to_the_predecessor",
+    "a_failed_reparent_write_in_the_deferred_hand_back_still_leaves_the_successor_retired",
+    "a_stop_after_the_recovered_rows_leaves_the_deferred_and_stranded_ones_alone",
+    "a_stop_after_the_halted_recovered_rows_leaves_the_consolidated_ones_alone",
+    "a_stop_before_the_halted_recovered_rows_touches_nothing",
+    "a_failed_settle_marker_clear_files_no_recovery_event",
+    "a_platform_predecessor_is_told_only_about_its_wakes_and_questions",
+    "a_recovered_lineage_is_archived_resumed_announced_and_only_then_its_marker_clears",
+    "a_deferred_successor_that_will_not_resume_hands_everything_back_to_the_predecessor",
+    "a_halted_recovered_lineage_completes_only_once_its_nudge_is_dispatched",
+    "a_both_dead_lineage_is_consolidated_as_bookkeeping_and_the_predecessor_joins_the_consolidated_set"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

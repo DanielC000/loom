@@ -1,0 +1,156 @@
+RAM-GATE FreePhysicalMemory=27595252KB min=524288KB waited=0s at 2026-12-19T13:49:53.409Z
+judgebox run, commit c1ecd976909ccd2d1b26fedaa3a86908487297e1 tree a899d2361621a749d540c2ca9f11dc05e51ce32a (card 7619ce82, leg test-gateway-skills, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 99420724
+MEM MemAvailable: 11326484 kB
+   Compiling libc v0.2.191
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling crypto-common v0.1.7
+   Compiling tracing-core v0.1.36
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling icu_normalizer v2.4.0
+   Compiling tracing v0.1.44
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling log v0.4.35
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/7619ce82-test-gateway-skills-2361/crates/loom-fspath)
+   Compiling url v2.5.8
+   Compiling zerocopy v0.8.66
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling serde v1.0.229
+   Compiling tokio v1.54.1
+   Compiling indexmap v2.14.2
+   Compiling chrono v0.4.45
+   Compiling serde_json v1.0.154
+   Compiling getrandom v0.3.4
+   Compiling getrandom v0.4.3
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/7619ce82-test-gateway-skills-2361/crates/loom-contract)
+   Compiling cipher v0.4.4
+   Compiling uuid v1.29.2
+   Compiling rand_core v0.9.5
+   Compiling ppv-lite86 v0.2.21
+   Compiling getrandom v0.2.17
+   Compiling httparse v1.10.1
+   Compiling universal-hash v0.5.1
+   Compiling block-buffer v0.10.4
+   Compiling untrusted v0.9.0
+   Compiling polyval v0.6.2
+   Compiling ring v0.17.14
+   Compiling rusqlite v0.43.0
+   Compiling digest v0.10.7
+   Compiling thiserror v1.0.69
+   Compiling rand_chacha v0.9.0
+   Compiling serde_path_to_error v0.1.20
+   Compiling rustls-pki-types v1.16.0
+   Compiling nix v0.28.0
+   Compiling rand v0.9.5
+   Compiling filedescriptor v0.8.3
+   Compiling sha1 v0.10.7
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/7619ce82-test-gateway-skills-2361/crates/loom-sqlite-handle)
+   Compiling anyhow v1.0.104
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling serial2 v0.2.39
+   Compiling aead v0.5.2
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling data-encoding v2.11.1
+   Compiling sync_wrapper v1.0.2
+   Compiling atomic-waker v1.1.2
+   Compiling httpdate v1.0.3
+   Compiling deranged v0.5.9
+   Compiling shell-words v1.1.1
+   Compiling powerfmt v0.2.1
+   Compiling tower-layer v0.3.3
+   Compiling downcast-rs v1.2.1
+   Compiling portable-pty v0.9.0
+   Compiling schemars v1.2.3
+   Compiling tungstenite v0.29.0
+   Compiling time v0.3.55
+   Compiling hyper v1.12.0
+   Compiling loom-store v0.0.0 (<home>/loom-judge/7619ce82-test-gateway-skills-2361/crates/loom-store)
+   Compiling aes-gcm v0.10.3
+   Compiling rand v0.10.4
+   Compiling rustls-webpki v0.103.17
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling mime v0.3.18
+   Compiling lazy_static v1.5.1
+   Compiling ryu v1.0.23
+   Compiling rmcp v3.10.0
+   Compiling serde_urlencoded v0.7.1
+   Compiling sharded-slab v0.1.7
+   Compiling axum-core v0.5.6
+   Compiling rustls v0.23.47
+   Compiling hyper-util v0.1.21
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/7619ce82-test-gateway-skills-2361/crates/loom-keys)
+   Compiling yasna v0.6.0
+   Compiling tokio-tungstenite v0.29.0
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/7619ce82-test-gateway-skills-2361/crates/loom-pty)
+   Compiling tower v0.5.3
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/7619ce82-test-gateway-skills-2361/crates/loom-setup-host)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7619ce82-test-gateway-skills-2361/crates/loom-skills)
+   Compiling pem v4.0.0
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling base64 v0.22.1
+   Compiling matchit v0.8.4
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling axum v0.8.9
+   Compiling rcgen v0.14.11
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/7619ce82-test-gateway-skills-2361/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/7619ce82-test-gateway-skills-2361/crates/loom-mcp)
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/7619ce82-test-gateway-skills-2361/crates/loom-authz)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/7619ce82-test-gateway-skills-2361/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 40.05s
+     Running unittests src/lib.rs (<home>/loom-judge/7619ce82-target/debug/deps/loom_gateway-f2875a53eafa5d8a)
+
+running 35 tests
+test released_skills_routes::tests::a_human_credential_is_required_for_the_readopt_and_not_for_the_reads ... ok
+test released_skills_routes::tests::a_project_with_nothing_released_lists_none_and_a_diff_or_readopt_for_a_skill_that_is_not_released_is_a_404 ... ok
+test released_skills_routes::tests::a_malformed_or_mistyped_readopt_body_is_refused_first_even_for_an_unknown_project ... ok
+test released_skills_routes::tests::a_git_tracked_copy_reads_tracked_and_its_readopt_is_a_409_that_names_it ... ok
+test released_skills_routes::tests::a_readopt_needs_a_non_empty_string_fingerprint_and_reads_any_other_body_as_none ... ok
+test released_skills_routes::tests::a_dot_claude_link_out_of_the_working_directory_lists_nothing_diffs_as_a_404_and_is_refused_by_the_readopt_with_the_target_untouched ... ok
+test released_skills_routes::tests::a_copy_inside_a_repository_reads_unknown_under_the_fail_closed_check_and_its_readopt_is_a_409_that_says_so ... ok
+test released_skills_routes::tests::a_repository_that_tracks_nothing_under_the_copy_reads_untracked_and_the_readopt_goes_through ... ok
+test released_skills_routes::tests::a_readopt_refuses_a_wrong_fingerprint_with_the_disk_untouched_then_restores_the_store_copy_and_unlists_it ... ok
+test released_skills_routes::tests::a_file_symlink_inside_the_copy_is_never_served_by_the_diff ... ok
+test released_skills_routes::tests::a_directory_link_inside_the_copy_is_never_served_by_the_diff ... ok
+test released_skills_routes::tests::a_file_diff_serves_both_sides_of_a_tracked_path_and_refuses_any_other_with_the_not_tracked_text ... ok
+test released_skills_routes::tests::the_tiers_are_the_references_two_public_reads_and_a_human_readopt_and_none_is_reachable_remotely ... ok
+test released_skills_routes::tests::a_vault_only_project_lists_nothing_and_answers_the_no_doctrine_dir_refusal_after_the_name_check ... ok
+test released_skills_routes::tests::an_invalid_name_is_a_400_before_anything_is_read ... ok
+test released_skills_routes::tests::an_unknown_project_is_a_404_on_all_three_routes_and_wins_over_an_invalid_name ... ok
+test skills_routes::tests::a_create_with_no_content_gets_the_template_and_a_null_content_too_but_an_empty_one_is_kept ... ok
+test released_skills_routes::tests::the_list_and_the_diff_carry_the_reference_keys_in_the_reference_order ... ok
+test released_skills_routes::tests::an_empty_or_repeated_path_is_the_summary_not_a_file_diff ... ok
+test skills_routes::tests::a_number_too_large_for_a_double_is_infinity_as_a_skill_name_and_as_content ... ok
+test skills_routes::tests::a_reset_restores_the_shipped_skill_and_answers_the_skill_not_a_flag ... ok
+test skills_routes::tests::a_name_or_content_that_is_not_a_string_fails_where_the_reference_throws ... ok
+test skills_routes::tests::a_skill_write_while_the_home_is_refused_writes_nothing_and_tells_the_client_nothing_of_the_home ... ok
+test skills_routes::tests::the_twelve_routes_have_the_reference_tiers_five_public_reads_and_seven_human_writes ... ok
+test skills_routes::tests::a_user_skill_goes_through_create_read_replace_and_delete ... ok
+test skills_routes::tests::a_write_that_would_follow_a_link_out_of_the_store_is_refused_not_followed ... ok
+test skills_routes::tests::every_refusal_of_the_create_read_replace_and_delete_routes_has_the_reference_status_and_text ... ok
+test skills_routes::tests::the_listed_and_read_skill_carry_the_permission_field_only_when_there_is_a_hazard ... ok
+test skills_routes::tests::the_update_diff_the_file_diff_and_the_merge_preview_read_what_shipped ... ok
+test skills_routes::tests::resolving_a_file_answers_each_refusal_with_its_status_and_a_stale_hash_with_the_current_one ... ok
+test skills_routes::tests::concurrent_puts_of_many_skills_each_end_stamped_human ... ok
+test skills_routes::tests::adopting_takes_the_clean_merge_a_given_text_or_refuses_a_conflict_and_a_second_adopt_a_409 ... ok
+test skills_routes::tests::publish_is_refused_outside_a_dev_build_and_writes_the_asset_inside_one ... ok
+test released_skills_routes::tests::the_projects_obsidian_setting_decides_whether_the_readopt_appends_the_preflight_fragment ... ok
+test skills_routes::tests::a_put_waits_while_the_store_lock_is_held_and_completes_once_it_is_released ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 697 filtered out; finished in 0.49s
+
+EXIT-test-gateway-skills=0
+EXIT-leg-test-gateway-skills=0
+EXIT=0

@@ -1,0 +1,110 @@
+RAM-GATE FreePhysicalMemory=2867828KB min=524288KB waited=1s at 2026-12-08T23:08:53.296Z
+judgebox run, commit e7af205ed6a83928cf56ddcbfcf801d174aef27b tree d843fdd36edd380b2d801620b6f0fa3992db81dd (card 310e1572, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/310e1572/mutants.json m6583 m6584 m6585 m6586 m6587 m6588 m6589 m6590 m6620 m6621 m6622
+MEM MemAvailable: 11226908 kB
+== control (unmutated): loom lib the_first_path_directory_with_the_name_wins  ran=1 failed=0
+== m6583 path-directories-are-searched-in-reverse-order  file=crates/loom/src/spawn/claude_bin.rs  filter=the_first_path_directory_with_the_name_wins
+-  .filter(|dir| !dir.is_empty())
++  .filter(|dir| !dir.is_empty()).collect::<Vec<_>>().into_iter().rev()
+m6583 KILLED ran=1 failed=1
+test spawn::claude_bin::tests::the_first_path_directory_with_the_name_wins ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.00s
+thread 'spawn::claude_bin::tests::the_first_path_directory_with_the_name_wins' (1348612) panicked at crates/loom/src/spawn/claude_bin/tests.rs:22:5:
+  left: Some("/b/claude")
+ right: Some("/a/claude")
+== control (unmutated): loom lib windows_tries_the_pathext_entries_in_order  ran=1 failed=0
+== m6584 pathext-entries-are-tried-in-reverse-order  file=crates/loom/src/spawn/claude_bin.rs  filter=windows_tries_the_pathext_entries_in_order
+-  .filter(|ext| !ext.is_empty()).collect()
++  .filter(|ext| !ext.is_empty()).rev().collect()
+m6584 KILLED ran=1 failed=1
+test spawn::claude_bin::tests::windows_tries_the_pathext_entries_in_order_and_defaults_them ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.00s
+thread 'spawn::claude_bin::tests::windows_tries_the_pathext_entries_in_order_and_defaults_them' (1349287) panicked at crates/loom/src/spawn/claude_bin/tests.rs:39:5:
+  left: Some("d/claude.EXE")
+ right: Some("d/claude.CMD")
+== control (unmutated): loom lib windows_leaves_a_name_that_has_an_extension_alone  ran=1 failed=0
+== m6585 a-name-with-an-extension-still-gets-the-pathext-suffixes  file=crates/loom/src/spawn/claude_bin.rs  filter=windows_leaves_a_name_that_has_an_extension_alone
+-  if !windows || has_extension(name) {
++  if !windows {
+m6585 KILLED ran=1 failed=1
+test spawn::claude_bin::tests::windows_leaves_a_name_that_has_an_extension_alone ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.00s
+thread 'spawn::claude_bin::tests::windows_leaves_a_name_that_has_an_extension_alone' (1350001) panicked at crates/loom/src/spawn/claude_bin/tests.rs:50:5:
+  left: Some("d/claude.cmd.EXE")
+ right: Some("d/claude.cmd")
+== control (unmutated): loom lib a_rooted_windows_name_is_absolute  ran=1 failed=0
+== m6586 the-rooted-name-test-is-the-host-is-absolute  file=crates/loom/src/spawn/claude_bin.rs  filter=a_rooted_windows_name_is_absolute
+-  if is_absolute_name(name, search.platform) {
++  if Path::new(name).is_absolute() {
+m6586 KILLED ran=1 failed=1
+test spawn::claude_bin::tests::a_rooted_windows_name_is_absolute_and_a_drive_relative_one_is_not ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.00s
+thread 'spawn::claude_bin::tests::a_rooted_windows_name_is_absolute_and_a_drive_relative_one_is_not' (1350698) panicked at crates/loom/src/spawn/claude_bin/tests.rs:71:9:
+  left: Some("<home>/loom-judge/310e1572-mutants-22358/crates/loom/\\x")
+ right: Some("\\x")
+== control (unmutated): loom lib a_name_with_a_separator_resolves  ran=1 failed=0
+== m6587 a-name-with-a-separator-is-returned-unresolved  file=crates/loom/src/spawn/claude_bin.rs  filter=a_name_with_a_separator_resolves
+-  return Some(resolve(Path::new(name)));
++  return Some(PathBuf::from(name));
+m6587 KILLED ran=1 failed=1
+test spawn::claude_bin::tests::a_name_with_a_separator_resolves_against_the_working_directory_with_dots_folded ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.00s
+thread 'spawn::claude_bin::tests::a_name_with_a_separator_resolves_against_the_working_directory_with_dots_folded' (1351355) panicked at crates/loom/src/spawn/claude_bin/tests.rs:90:9:
+  left: Some("sub/../bin/./claude")
+ right: Some("<home>/loom-judge/310e1572-mutants-22358/crates/loom/bin/claude")
+== control (unmutated): loom lib the_first_version_in_the_text_is_taken  ran=1 failed=0
+== m6588 the-version-is-the-last-match-not-the-first  file=crates/loom/src/spawn/claude_version.rs  filter=the_first_version_in_the_text_is_taken
+-  return Some(stdout[start..end].to_owned());
++  return Some(parse_version(&stdout[end..]).unwrap_or_else(|| stdout[start..end].to_owned()));
+m6588 KILLED ran=1 failed=1
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.00s
+thread 'spawn::claude_version::tests::the_first_version_in_the_text_is_taken' (1352006) panicked at crates/loom/src/spawn/claude_version/tests.rs:52:5:
+  left: Some("9.9.9")
+ right: Some("2.1.7")
+== control (unmutated): loom lib a_failed_probe_caches_nothing  ran=1 failed=0
+== m6589 a-failed-probe-caches-the-pinned-fallback  file=crates/loom/src/spawn/claude_version.rs  filter=a_failed_probe_caches_nothing
+-  Err(error) => tracing::warn!("[claude-version] prewarm failed (continuing): {error}"),
++  Err(error) => { self.set("2.1.162".to_owned()); tracing::warn!("[claude-version] prewarm failed (continuing): {error}") }
+m6589 KILLED ran=1 failed=1
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.00s
+thread 'spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries' (1352690) panicked at crates/loom/src/spawn/claude_version/tests.rs:84:9:
+  left: Some("2.1.162")
+ right: None
+== control (unmutated): loom lib a_hanging_probe_is_killed_and_reaped  ran=1 failed=0
+== m6590 the-probe-timeout-neither-kills-nor-reaps-the-child  file=crates/loom/src/spawn/claude_version.rs  filter=a_hanging_probe_is_killed_and_reaped
+-  Err(_) => {
++  Err(_) => { std::mem::forget(child); return Err(ProbeError::Timeout);
+m6590 KILLED ran=1 failed=1
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 3.01s
+thread 'spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires' (1353411) panicked at crates/loom/src/spawn/claude_version/tests.rs:114:5:
+== control (unmutated): loom lib a_corrupt_newest_rotation_leaves_the_older_value  ran=1 failed=0
+== m6620 a-decrypt-error-removes-the-older-delivered-value  file=crates/loom-keys/src/credential_env.rs  filter=a_corrupt_newest_rotation_leaves_the_older_value
+-  match decrypt_secret(row.secret_blob.as_str(), key_path) {
++  match { env.remove(name); decrypt_secret(row.secret_blob.as_str(), key_path) } {
+m6620 KILLED ran=1 failed=1
+test spawn::start_env::tests::a_corrupt_newest_rotation_leaves_the_older_value_delivered ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.19s
+thread 'spawn::start_env::tests::a_corrupt_newest_rotation_leaves_the_older_value_delivered' (1354575) panicked at crates/loom/src/spawn/start_env/tests.rs:130:5:
+  left: []
+ right: [("API_TOKEN", "tok-1")]
+== control (unmutated): loom lib a_project_less_start_reads_no_credentials  ran=1 failed=0
+== m6621 an-empty-project-id-reads-the-empty-projects-credentials  file=crates/loom/src/spawn/start_env.rs  filter=a_project_less_start_reads_no_credentials
+-  match project_id.filter(|id| !id.is_empty()) {
++  match project_id {
+m6621 KILLED ran=1 failed=1
+test spawn::start_env::tests::a_project_less_start_reads_no_credentials_even_for_an_empty_project_id ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.21s
+thread 'spawn::start_env::tests::a_project_less_start_reads_no_credentials_even_for_an_empty_project_id' (1355681) panicked at crates/loom/src/spawn/start_env/tests.rs:140:5:
+== control (unmutated): loom lib a_newline_in_a_dropped_session_env_key  ran=1 failed=0
+== m6622 the-dropped-key-warn-line-formats-with-display  file=crates/loom/src/spawn/start_env.rs  filter=a_newline_in_a_dropped_session_env_key
+-  entry {:?}: its value is not a string
++  entry {}: its value is not a string
+m6622 KILLED ran=1 failed=1
+test spawn::start_env::tests::a_newline_in_a_dropped_session_env_key_cannot_forge_a_log_line ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 281 filtered out; finished in 0.00s
+thread 'spawn::start_env::tests::a_newline_in_a_dropped_session_env_key_cannot_forge_a_log_line' (1356358) panicked at crates/loom/src/spawn/start_env/tests.rs:104:5:
+EXIT-mutants=0
+EXIT=0

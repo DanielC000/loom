@@ -1,0 +1,83 @@
+tree a3022a0e8677ecc83cb3bd8242f6ab9a8ad76a8a
+chunk 4/6: 38 of 230 scenarios
+capability-catalog-crud
+merge-quarantine-internal-routes
+shell-terminals-lifecycle
+audit-repo-reads
+companion-auto-recycle-flag-rules
+connections-create-name-collisions-across-kinds
+orch-gate-history-fields-opid-scope-and-surface
+orch-worker-advisories-short-hold-redirect-count-and-idle
+orch-gate-history-cancelled-outcome-and-failing-test
+setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role
+setup-templates-agent-surface-refuses-a-field-carrying-profile-collision
+requests-stale-flag-follows-the-routing-session
+tasks-title-type-guard-create-update-override
+companion-decision-resolve-confirm-flow
+companion-capability-grants
+connections-ssh-create-edit-and-guards
+requests-acknowledge-read-and-notices
+profiles-edit-reset-and-adopt-guards
+mcp-memory-roundtrip
+merge-confirm-behind-main-needs-a-git-identity
+orch-board-column-tools
+orch-companion-memory
+orch-worker-self-check-gate
+worker-worktree-is-provisioned-per-worktree-without-secrets
+manager-checkout-refuses-unsafe-branches
+platform-lead-manages-projects-agents-and-cards
+platform-lead-own-lifecycle
+rest-unknown-route-404
+rest-task-crud
+rest-project-config-override
+session-transcript-and-paging
+queue-human-entries-edit-reorder-delete
+session-start-ready
+session-input-busy-cycle
+setup-project-configure-update-archive
+tasks-update-guards-and-versioning
+tasks-ssh-exec-guards
+mcp-agent-surfaces-omit-human-only-tools
+
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 1078ms)
+PASS  merge-quarantine-internal-routes  the loopback quarantine routes validate their bodies, report nothing quarantined on a clean repo, and list no entries  (13 checks, 53ms)
+PASS  shell-terminals-lifecycle  a plain shell terminal needs a project, is listed alive, and deleting it removes it from the list; the default shell is reported  (9 checks, 41ms)
+PASS  audit-repo-reads  repo_read_file, repo_grep and repo_glob read the source repo with bounds and refuse paths that leave it, binary files and bad patterns  (20 checks, 4874ms)
+PASS  companion-auto-recycle-flag-rules  the auto-recycle flag defaults off, persists both ways, refuses non-booleans, unknown, non-companion and unconfigured targets, and the ordinary config PUT can neither set nor clear it  (18 checks, 4662ms)
+PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 66ms)
+PASS  orch-gate-history-fields-opid-scope-and-surface  gate_history rows carry duration, cap, concurrency, the op id that gate_status resolves and gateRan, are scoped to the caller's own project, and the tool is absent from a worker's surface  (12 checks, 64336ms)
+PASS  orch-worker-advisories-short-hold-redirect-count-and-idle  worker_message carries no advisory on an idle delivery or a short hold, and worker_redirect's advisory names the exact discarded count and the re-send remedy only when something was discarded  (8 checks, 23423ms)
+PASS  orch-gate-history-cancelled-outcome-and-failing-test  a cancelled worker gate reads outcome cancelled and never reject, and a rejected row recovers the failing test name from the gate output  (9 checks, 53460ms)
+PASS  setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role  a human template apply onto the reserved setup home succeeds with its manager-role Orchestrator agent  (3 checks, 1234ms)
+PASS  setup-templates-agent-surface-refuses-a-field-carrying-profile-collision  through the setup assistant's tool a template apply is refused when a profile of a bundled name carries vaultWrite, and nothing is written  (4 checks, 5503ms)
+PASS  requests-stale-flag-follows-the-routing-session  a pending ask whose routing session is live reads stale:false, once that session exits it reads stale:true, and an answered ask is never stale  (5 checks, 9542ms)
+PASS  tasks-title-type-guard-create-update-override  a type-shaped title with an unrecognised type is refused on create and update unless allowNonConventionalType, while prose, valid types and field-only patches pass  (10 checks, 4595ms)
+PASS  companion-decision-resolve-confirm-flow  decision_resolve needs the owner's own turn, proposes a confirm code the owner must type back, then resolves the request as the owner's answer, stays warm for ordinary decisions, and refuses an option, a note or a project it was not given  (22 checks, 31001ms)
+PASS  companion-capability-grants  grants are per capability and project, validate the capability, mode and project, warn when co-granted risky levers, update only what exists, and delete by capability  (17 checks, 4578ms)
+PASS  connections-ssh-create-edit-and-guards  an SSH connection needs a parseable key and a pinned fingerprint, edits are validated, and a re-pin refuses a stale or unreadable fingerprint  (32 checks, 54ms)
+PASS  requests-acknowledge-read-and-notices  a pending request can be snoozed and un-snoozed, marked read in a batch, and a notice is terminal until the human dismisses it  (19 checks, 4872ms)
+PASS  profiles-edit-reset-and-adopt-guards  a bundled profile edit is validated and marks it customized, reset restores it, and bundled-only operations refuse a user profile  (21 checks, 1146ms)
+PASS  mcp-memory-roundtrip  project memory write/read is visible over REST and updates are version-gated  (5 checks, 4553ms)
+PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 25376ms)
+PASS  orch-board-column-tools  board_column_create/rename/delete edit the project's lanes, refusing duplicate and missing keys  (8 checks, 4850ms)
+PASS  orch-companion-memory  a companion's durable memory writes, overwrites, lists, reads and removes entries in a store no other companion shares  (9 checks, 535ms)
+PASS  orch-worker-self-check-gate  run_gate runs the project's gate command in the worker's worktree and records it; without a gate command it says nothing ran; gate_status, gate_history, gate_queue and gate_cancel read it back  (19 checks, 41681ms)
+PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 11636ms)
+PASS  manager-checkout-refuses-unsafe-branches  project_checkout_branch refuses option-like, range, ref-path and reflog branch names, absent branches, and creation before a landing has established trust  (9 checks, 5131ms)
+PASS  platform-lead-manages-projects-agents-and-cards  the Platform Lead creates and edits projects, agents, cards, profiles and schedules over MCP and REST sees every change  (47 checks, 5845ms)
+PASS  platform-lead-own-lifecycle  idle_report snoozes, resume_doc_check contains its paths, recycle_me hands the seat to a successor and end_me stops the Lead  (14 checks, 17251ms)
+PASS  rest-unknown-route-404  unknown route returns 404 JSON error  (2 checks, 15ms)
+PASS  rest-task-crud  task create/get/move/validation/delete  (10 checks, 52ms)
+PASS  rest-project-config-override  project config PATCH deep-merges, unsets, validates and is history-tracked  (11 checks, 48ms)
+PASS  session-transcript-and-paging  a session's transcript is its turns in order, offset and limit page it with a continuation, bad paging is a 400 and an unknown session has no turns  (7 checks, 4528ms)
+PASS  queue-human-entries-edit-reorder-delete  the human's queued composer messages can be edited, reordered and deleted while the session is busy, and edits of missing things say so  (19 checks, 44556ms)
+PASS  session-start-ready  a session boots the external engine, captures its engine id via the hook and reaches ready  (5 checks, 4525ms)
+PASS  session-input-busy-cycle  composer input reaches the engine and the hook-driven busy flag cycles true -> false  (4 checks, 4832ms)
+PASS  setup-project-configure-update-archive  project_configure merges and guards the agent config tier, project_update is atomic, and project_archive refuses the reserved home  (27 checks, 4786ms)
+PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 4731ms)
+PASS  tasks-ssh-exec-guards  ssh_exec appears only once an SSH connection is granted, refuses shell syntax, non-read verbs and an ungranted connection before anything is sent, holds a risky command for owner approval, and reports an unreachable host  (15 checks, 13356ms)
+PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 14719ms)
+
+38/38 scenarios green, 544 checks, 0 skipped
+CHUNK 4/6 EXIT=0
+SCRIPT_EXIT=0

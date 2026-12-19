@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager-or-an-exited-one  a manager with two answered questions older than fifteen minutes is told each once by title, the questions answered five minutes ago, still pending, already pulled or filed as a notice are not, a manager that snoozed itself, one that was paused and one that reported done are told nothing until each is released and then are told, and a manager that has exited is never  (29 checks, 62162ms)
+        x (later ticks) after those later ticks the first manager has still been told each stuck question once, and the young, pending, consumed and notice questions never -- expected ["[loom:answered-stuck] Your decision \"Roll back first?\" was answered a while ago but you haven't pulled it — call question_pull to fetch it.","[loom:answered-stuck] Your decision \"Ship it?\" was answered a while ago but you haven't pulled it — call question_pull to fetch it."] got ["[loom:answered-stuck] Your decision \"Roll back first?\" was answered a while ago but you haven't pulled it — call question_pull to fetch it.","[loom:answered-stuck] Your decision \"Roll back first?\" was answered a while ago but you haven't pulled it — call question_pull to fetch it.","[loom:answ
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 29 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1996) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-re-nudge-each-and-none-for-a-young-pending-consumed-or-notice-question-a-snoozed-paused-or-done-manager-or-an-exited-one: kept <home>\AppData\Local\Temp\judge-failures\pty-answered-question-its-manager-has-not-pulled-for-fifteen-minutes-draws-one-r-1795909142228.log
+
+EXIT=1

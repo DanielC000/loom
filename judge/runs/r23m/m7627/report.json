@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7627-companion-home-migration-accepts-any-parsed-blob-r23",
+  "firstPass": "killed",
+  "scenario": "db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once",
+  "check": "(d, added, not a TS row) no value is stored under the companion's own home key (the home read hides a malformed one) -- expected null got \"{}\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(d, added, not a TS row) no value is stored under the companion's own home key (the home read hides a malformed one) -- expected null got \"{}\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(d, added, not a TS row) no value is stored under the companion's own home key (the home read hides a malformed one) -- expected null got \"{}\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "85f7d937b5f049ff2b088e2c24214eb7952996d2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T23:34:45.386Z"
+ }
+]

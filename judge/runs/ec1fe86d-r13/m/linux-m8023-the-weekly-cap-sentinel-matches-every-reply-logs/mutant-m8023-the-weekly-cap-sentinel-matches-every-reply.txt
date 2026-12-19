@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-1db07a3c0c37df713aae2bb243777ed7ab2656fe-d369eaba-lane1/packages/daemon/.judge-mutant-m8023-the-weekly-cap-sentinel-matches-every-reply/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  pty-weekly-usage-cap-reply-with-a-clean-stop-parks-the-session-and-holds-its-queue  an engine reply saying it hit the weekly limit and when it resets, ended by a clean Stop, parks the session the way a StopFailure cap does: it is idle with a park deadline and the message queued behind its turn is held, not typed  (5 checks, 14004ms)
+FAIL  pty-weekly-limit-prose-without-a-reset-clock-time-is-an-ordinary-reply-and-its-queue-drains  an engine reply that mentions hitting the weekly limit but gives no reset clock time does not park the session: the message queued behind its turn is typed and the session holds no park deadline  (5 checks, 43814ms)
+        x the follow-up reached the engine and left the queue -- expected [true,false] got [false,true]
+        x the session holds no park deadline -- expected false got true
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:574840) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-weekly-limit-prose-without-a-reset-clock-time-is-an-ordinary-reply-and-its-queue-drains: kept <home>/loom-judge/r-1db07a3c0c37df713aae2bb243777ed7ab2656fe-d369eaba/out-kept-failures-linux-m8023-the-weekly-cap-sentinel-matches-every-reply/pty-weekly-limit-prose-without-a-reset-clock-time-is-an-ordinary-reply-and-its-q-1797499782147.log
+
+EXIT=1

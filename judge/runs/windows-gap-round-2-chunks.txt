@@ -1,0 +1,230 @@
+# Fix round: Windows chunks holding the changed scenarios (1, 3, 7, 8, 15 of 16). Chunk 7's first run failed one unchanged scenario (merge-gate-interval-owed-state-last-failure-and-gate-next) on a session-ready timeout while the host was loaded; its re-run is below and is green.
+chunk 1/16: 20 of 307 scenarios
+board-column-order
+oauth-callback-refuses-bad-requests
+connections-ssh-repin-refusals-and-manual-edit-audit
+orch-worker-message-idle-delivers-and-busy-queues-at-position-one
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+tasks-version-counter-is-content-only
+connections-oauth-create-and-consent-url
+contract-worker-kickoff-full-text
+e2e-archive-search-filters-server-side
+e2e-gateway-token-gate-and-tiers
+requests-input-and-note-only-answers
+mcp-memory-roundtrip
+merge-quarantine-batch-candidate-commit-raise
+orch-peer-message-tools
+manager-checkout-refuses-unsafe-branches
+platform-adopt-orphaned-workers-refusals
+rest-schedules-crud
+session-start-ready
+surfaces-reserved-home-and-elevated-rig-asymmetry
+vault-write-tree-raw-and-guards
+
+PASS  board-column-order  PUT columns/order reorders the columns by key, refuses a stale or malformed list, and an unknown project is 404  (9 checks, 1912ms)
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 14ms)
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 92ms)
+PASS  orch-worker-message-idle-delivers-and-busy-queues-at-position-one  a message to an idle worker is delivered at once, a message to a busy worker is queued at position 1  (2 checks, 26159ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 8043ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 5145ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 36ms)
+PASS  contract-worker-kickoff-full-text  the kickoff of a worker whose agent has a startupPrompt, on a project with a reference repo, a registered second repo and a pinned memory note, is pinned in full  (8 checks, 29461ms)
+PASS  e2e-archive-search-filters-server-side  GET /api/projects/:id/archive?q= filters by agent name and id case-insensitively, reports the filtered total, treats % and _ literally, and a blank q is no filter  (13 checks, 9726ms)
+PASS  e2e-gateway-token-gate-and-tiers  a remote request needs a valid gateway token (absent and wrong look identical), Tier-0 routes stay refused to a token holder, and the host must be the trusted one  (23 checks, 3611ms)
+PASS  requests-input-and-note-only-answers  an input ask takes a free-text note, a decision with options also accepts a note alone, and an option on an option-less ask is refused  (7 checks, 6041ms)
+PASS  mcp-memory-roundtrip  project memory write/read is visible over REST and updates are version-gated  (5 checks, 5086ms)
+PASS  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (12 checks, 99856ms)
+PASS  orch-peer-message-tools  peer tools appear only once the owner links two projects; a manager messages its linked peer, cannot reach an unlinked, unknown or own project, and reads delivery status only for its own messages  (12 checks, 17207ms)
+PASS  manager-checkout-refuses-unsafe-branches  project_checkout_branch refuses option-like, range, ref-path and reflog branch names, absent branches, and creation before a landing has established trust  (9 checks, 7345ms)
+PASS  platform-adopt-orphaned-workers-refusals  session_adopt_orphaned_workers refuses an unknown session, the same session twice, a manager that is still live and a stopped manager with no live workers  (7 checks, 11264ms)
+PASS  rest-schedules-crud  schedule create/list/delete and unknown-delete is idempotent  (9 checks, 202ms)
+PASS  session-start-ready  a session boots the external engine, captures its engine id via the hook and reaches ready  (5 checks, 5046ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 11481ms)
+PASS  vault-write-tree-raw-and-guards  vault files are created, overwritten, read, served raw under a sandbox policy and deleted, each write commits to the vault's git, and escapes and gaps are refused  (26 checks, 1592ms)
+
+20/20 scenarios green, 248 checks, 0 skipped
+CHUNK 1/16 EXIT=0
+chunk 3/16: 19 of 307 scenarios
+setup-home-templates-and-init
+session-adopt-orphaned-workers-refusals
+connections-create-name-collisions-across-kinds
+platform-list-all-sessions-summary-full-paging-and-state
+connections-are-not-a-project-config-field
+task-blockers-resolve-when-done
+contract-internal-routes
+contract-manager-continuation-text
+e2e-board-done-window
+e2e-gateway-remote-terminal-is-view-only
+requests-question-resolve-uses-the-owners-words
+mcp-manager-surface
+merge-quarantine-corrupt-latch-still-refuses-after-a-restart
+merge-gate-interval-and-ungated-landing-check
+persist-crash-recovers-in-flight-worker
+rest-unknown-route-404
+rest-orchestration-status
+session-spawn-env-scrub-and-disallowed-tools
+tasks-update-guards-and-versioning
+
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 2111ms)
+PASS  session-adopt-orphaned-workers-refusals  the human adopt route needs a newManagerId and refuses unknown sessions and the same session  (4 checks, 5035ms)
+PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 116ms)
+PASS  platform-list-all-sessions-summary-full-paging-and-state  list_all_sessions returns bounded summaries newest first, full:true restores the heavy fields, limit and offset page one stable order, and state selects live, exited or all  (12 checks, 22160ms)
+PASS  connections-are-not-a-project-config-field  a connections key in a project config is refused and stores nothing, whether it comes through the REST PATCH (400), the Platform Lead's project_configure or a manager's project_update  (6 checks, 10907ms)
+PASS  task-blockers-resolve-when-done  a blocker is reported unresolved until its card reaches the terminal column, identically over REST and MCP  (7 checks, 5086ms)
+PASS  contract-internal-routes  the loopback internal routes answer with their full pinned status and body (update refusal, quarantine list/clear, shutdown without credentials, hook refusals)  (10 checks, 6545ms)
+PASS  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (4 checks, 25661ms)
+PASS  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 322ms)
+PASS  e2e-gateway-remote-terminal-is-view-only  a remote /ws/term viewer is told readOnly first, its stdin never reaches the engine while a loopback viewer's does, and host shells are refused outright  (10 checks, 8754ms)
+PASS  requests-question-resolve-uses-the-owners-words  question_resolve records the owner's own latest message as the answer, refuses without one, and never for an option that was not offered; clear-ssh-approval refuses a non-ssh request  (8 checks, 11105ms)
+PASS  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 10769ms)
+PASS  merge-quarantine-corrupt-latch-still-refuses-after-a-restart  a latch file truncated to zero bytes while the daemon is down still quarantines that repo at the next boot (fail closed), and a human clear lifts it  (4 checks, 66867ms)
+PASS  merge-gate-interval-and-ungated-landing-check  with a merge-gate interval N the first N landings skip the gate and the next runs it; the ungated-landing safety net can refuse an ungated landing without spending its turn  (9 checks, 86302ms)
+PASS  persist-crash-recovers-in-flight-worker  after a daemon crash the manager and its in-flight worker are resumed by boot reconcile and the worker is back in worker_list  (5 checks, 30284ms)
+PASS  rest-unknown-route-404  unknown route returns 404 JSON error  (2 checks, 10ms)
+PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 10ms)
+PASS  session-spawn-env-scrub-and-disallowed-tools  the engine's env drops the daemon's inherited Claude and Anthropic variables, and each role gets its own --disallowedTools set  (12 checks, 12938ms)
+PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 5277ms)
+
+19/19 scenarios green, 191 checks, 0 skipped
+CHUNK 3/16 EXIT=0
+chunk 7/16: 19 of 307 scenarios
+schedule-cron-preview
+audit-requests-list
+batch-merge-red-gate-conflict-drop-order-and-authorship
+merge-gate-interval-owed-state-last-failure-and-gate-next
+session-spawn-disallowed-tools-run-role
+companion-board-writes-confirm-and-authored-content
+contract-responses-setup
+contract-tools-list-worker
+e2e-board-stale-save-and-defer-release
+e2e-profile-document-conversion-and-agent-connection-grant
+presets-crud-and-validation
+merge-confirm-behind-main-needs-a-git-identity
+orch-project-update-and-archive
+orch-worker-reads-and-recovery
+platform-lead-manages-projects-agents-and-cards
+rest-agent-crud
+session-rest-merge-lands-worker-branch
+session-input-busy-cycle
+tasks-vault-write-grant
+
+PASS  schedule-cron-preview  preview answers valid with a summary and the next three fire times for a good cron, and valid:false (not an error) for an empty or bad one  (7 checks, 1604ms)
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (14 checks, 16888ms)
+PASS  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 130805ms)
+PASS  merge-gate-interval-owed-state-last-failure-and-gate-next  a red periodic gate refuses the landing without advancing the counter and leaves a gate owed and the failure on the status route, the owed gate runs on the next landing and clears both, and gate-next owes the next landing a gate under a wide interval  (14 checks, 85773ms)
+PASS  session-spawn-disallowed-tools-run-role  a run started through a project key and an endpoint agent spawns with only the human-prompt tools disallowed, before --strict-mcp-config  (6 checks, 878ms)
+PASS  companion-board-writes-confirm-and-authored-content  board_create and board_update act only on act-granted projects from the owner's own turn with the owner's own words, confirm once then stay warm, authored_content_grant lets one write author its own text, and board_relocate always confirms  (27 checks, 17659ms)
+PASS  contract-responses-setup  the setup operator's list, create, template and skill tools answer with their full pinned response shapes  (8 checks, 6929ms)
+PASS  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 6694ms)
+PASS  e2e-board-stale-save-and-defer-release  a title/body save with a stale baseVersion is a 409 carrying the current row; hold/defer state persists and releases  (15 checks, 280ms)
+PASS  e2e-profile-document-conversion-and-agent-connection-grant  documentConversion reads back on the profile after a PUT and clears again, and a connection grant is stored on the AGENT row while the bound profile gains nothing  (13 checks, 256ms)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 31ms)
+PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 33839ms)
+PASS  orch-project-update-and-archive  project_update renames the manager's own project and refuses another; project_archive archives it  (7 checks, 6206ms)
+PASS  orch-worker-reads-and-recovery  a manager reads a worker's transcript and filed reports and runs the recovery levers on it, and cannot reach another project's worker  (23 checks, 35268ms)
+PASS  platform-lead-manages-projects-agents-and-cards  the Platform Lead creates and edits projects, agents, cards, profiles and schedules over MCP and REST sees every change  (47 checks, 7062ms)
+PASS  rest-agent-crud  agent create/rename/duplicate-name/delete  (9 checks, 155ms)
+PASS  session-rest-merge-lands-worker-branch  the human merge route lands a worker's commit on the project repo, and refuses a session that is not a worker or does not exist  (6 checks, 15176ms)
+PASS  session-input-busy-cycle  composer input reaches the engine and the hook-driven busy flag cycles true -> false  (4 checks, 5498ms)
+PASS  tasks-vault-write-grant  vault_write appears only under a profile that grants it, writes and commits a note inside the project's vault, and refuses escapes, backslashes, directories and a project with no vault  (15 checks, 15461ms)
+
+19/19 scenarios green, 250 checks, 0 skipped
+CHUNK 7/16 EXIT=0
+chunk 8/16: 19 of 307 scenarios
+platform-housekeeping-routes
+audit-suggest-preset-and-end-me
+batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves
+merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval
+requests-amend-ownership-state-lineage-and-event
+companion-session-levers-and-transcripts
+contract-responses-auditor
+contract-tools-list-platform
+e2e-card-policies-match-unmet-waive
+e2e-requests-linked-card-and-filer
+preset-suggestions-dedupe-adopt-dismiss
+merge-quarantine-raise-refuse-and-clear
+orch-schedule-tools
+orch-worker-recycle-and-revive
+platform-git-checkout-refuses-unsafe-names
+rest-board-defaults
+session-grant-drift-and-repin
+session-stop-resume
+tasks-authenticated-request
+
+PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 1880ms)
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 9135ms)
+warning: in the working copy of 'moved.txt', LF will be replaced by CRLF the next time Git touches it
+PASS  batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves  merge_batch lands branches oldest author date first whatever order they are named in, a branch carrying only a main-forward merge lands without it, a branch carrying a merge of other content is dropped, and a batch whose main moved during the gate is forfeited and lands nothing  (11 checks, 236015ms)
+PASS  merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval  under a wide interval a red gate that was owed refuses the landing and stays owed, and once repaired the very next landing runs it although the interval alone would not  (8 checks, 36489ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 11748ms)
+PASS  companion-session-levers-and-transcripts  session_message, session_steer, session_stop, session_resume and transcript_read act on sessions of act- or read-granted projects only, frame what they send as the owner's, and session_spawn always confirms and only mints a manager or plain session  (28 checks, 34988ms)
+PASS  contract-responses-auditor  the auditor's session, request, repo and transcript reads answer with their full pinned response shapes  (7 checks, 11922ms)
+PASS  contract-tools-list-platform  a platform lead's loom-tasks and loom-platform tools/list are pinned in full  (7 checks, 5022ms)
+PASS  e2e-card-policies-match-unmet-waive  a stored policy marks only matching cards unmet, a waiver needs a reason and flips the verdict, revoking restores it, and card ids are resolved to full ids or refused  (19 checks, 211ms)
+PASS  e2e-requests-linked-card-and-filer  a request carries its filer and a linked taskId enriched with the card's current title and column; a deleted card leaves a dangling id and null enrichment; an unknown card is refused at the ask  (12 checks, 6101ms)
+PASS  preset-suggestions-dedupe-adopt-dismiss  a suggestion is deduped against presets and other suggestions, adopting mints a preset once, dismissing hides it, and stale ids conflict  (18 checks, 35ms)
+PASS  merge-quarantine-raise-refuse-and-clear  an unconfirmed kill of the squash raises a quarantine: the confirm says so, the list route names it, every merge (solo code, solo docs-only, batch) is refused with the exact reason and never cached, a review still works, and a credentialed clear lets the very same confirms land  (26 checks, 130575ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 6233ms)
+PASS  orch-worker-recycle-and-revive  worker_recycle hands a worker's worktree to a fresh generation, and worker_revive forks a merged worker onto a follow-up card; bad targets are refused  (11 checks, 50086ms)
+PASS  platform-git-checkout-refuses-unsafe-names  the Platform Lead's git_checkout refuses option-like, reflog and ref-path branch names itself and leaves HEAD where it was  (5 checks, 7088ms)
+PASS  rest-board-defaults  a fresh project's board has the default columns and roles  (2 checks, 159ms)
+PASS  session-grant-drift-and-repin  grant drift and re-pin are for manager, worker and lead sessions only: a plain session is a 409, an unknown one a 404, and a manager reports no drift and re-pins  (8 checks, 10735ms)
+PASS  session-stop-resume  graceful stop leaves a resumable session; resume restarts the engine with --resume <engine id>  (4 checks, 6571ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 10043ms)
+
+19/19 scenarios green, 220 checks, 0 skipped
+CHUNK 8/16 EXIT=0
+chunk 15/16: 19 of 307 scenarios
+mainline-watermark-reset-and-commondir-repin
+companion-session-state-scope-and-order
+event-triggers-watermark-seed-allowlist-and-atomic-edits
+gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check
+tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap
+ws-companion-in-app-chat
+contract-responses-tasks-memory-wake
+contract-tools-list-assistant
+e2e-gates-history-rows-filter-and-paging
+e2e-terminal-shell-echo
+mcp-project-scoping
+merge-quarantine-leaked-index-lock-removed-and-retried
+orch-companion-memory
+worker-message-drain-sender-and-bounds
+platform-git-and-vault-writes
+rest-project-config-override
+session-fork-resumes-a-copy
+setup-templates-and-end-me
+mcp-agent-surfaces-omit-human-only-tools
+
+PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 1673ms)
+PASS  companion-session-state-scope-and-order  sessions_status state live equals the default, exited and all stay inside the granted project, and an exited page is capped newest first with a true total  (15 checks, 29408ms)
+PASS  event-triggers-watermark-seed-allowlist-and-atomic-edits  an event trigger's watermark is seeded to the bus max on create and re-enable and not on a no-op enable, rate_limit_bailed is allowed while its siblings are not, rejected edits change nothing, and target normalisation follows the mode  (21 checks, 32351ms)
+PASS  gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check  with one gate slot a worker's run_gate waits behind the one already running, and a merge confirm that arrives after a queued self-check is admitted before it  (6 checks, 89946ms)
+warning: in the working copy of 'docs/adr/aadd1122-adr.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/55554444-mid.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/99998888-huge.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/dd74bb00-real.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/deadc0de-fake.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/investigations/bbcc3344-incident/findings.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/bar.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/huge.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/mid.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/s.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/z.txt', LF will be replaced by CRLF the next time Git touches it
+PASS  tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap  decisions_for verifies sha: anchors against real history, refuses a path escape, reads the adr and investigations stores, resolves a symbol to its file, and names a file too large to scan  (15 checks, 6876ms)
+PASS  ws-companion-in-app-chat  an authenticated in-app chat socket records a user message in the companion log, and an unauthenticated upgrade is refused  (3 checks, 609ms)
+PASS  contract-responses-tasks-memory-wake  the project memory tools, the wake timers, the card's requests and the decision lookup answer with their full pinned response shapes  (13 checks, 5185ms)
+PASS  contract-tools-list-assistant  a Companion (assistant role) session's mounts, its own loom-tasks list included, are pinned in full  (7 checks, 811ms)
+PASS  e2e-gates-history-rows-filter-and-paging  gate history lists a green and a red worker gate newest first with outcome, session, task, branch, duration and gateRan, filters by project and pages with a true total  (11 checks, 46870ms)
+PASS  e2e-terminal-shell-echo  a plain shell spawned over REST streams a typed command's real output to a loopback viewer, and is listed until deleted  (9 checks, 1388ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 9762ms)
+PASS  merge-quarantine-leaked-index-lock-removed-and-retried  a cleanup reset that hangs, is killed and leaves its index.lock behind has that lock removed and is retried once, so the merge fails as an ordinary squash-commit failure with a clean canonical tree  (7 checks, 73121ms)
+PASS  orch-companion-memory  a companion's durable memory writes, overwrites, lists, reads and removes entries in a store no other companion shares  (9 checks, 1078ms)
+PASS  worker-message-drain-sender-and-bounds  queued agent messages from one sender coalesce into one turn up to a count and a byte bound; a different sender's message always gets its own turn  (6 checks, 37177ms)
+PASS  platform-git-and-vault-writes  git_create_branch, git_checkout, git_commit and git_push act on the project's repo and refuse unsafe input; vault_write confines itself to the vault and commits  (27 checks, 10370ms)
+PASS  rest-project-config-override  project config PATCH deep-merges, unsets, validates and is history-tracked  (11 checks, 162ms)
+PASS  session-fork-resumes-a-copy  fork starts a second session for the same agent that resumes the source's engine conversation  (5 checks, 5309ms)
+PASS  setup-templates-and-end-me  template_list and template_apply stand up a template in a user project once and refuse the reserved home; end_me stops the calling session  (12 checks, 10887ms)
+PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 17631ms)
+
+19/19 scenarios green, 200 checks, 0 skipped
+CHUNK 15/16 EXIT=0

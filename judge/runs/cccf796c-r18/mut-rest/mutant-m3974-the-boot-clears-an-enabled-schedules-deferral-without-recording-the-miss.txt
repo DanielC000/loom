@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one  a restart replaces the deferral of a still-due enabled schedule with a missed-fire record and event and a later due time, clears a disabled schedule's deferral without an event, leaves a deferral whose due time is in the future, and fires nothing  (15 checks, 10050ms)
+        x the enabled schedule's due time moved to the next cron slot and its deferral became the miss, stamped later -- expected ["2026-12-31T23:00:00.000Z","missed — daemon down (was due 2026-12-02T02:47:45.745Z)",true,null] got ["2026-12-31T23:00:00.000Z",null,true,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:8672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one: kept <home>\AppData\Local\Temp\judge-failures\db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-o-1796179676394.log
+
+EXIT=1

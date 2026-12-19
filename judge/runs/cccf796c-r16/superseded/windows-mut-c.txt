@@ -1,0 +1,7 @@
+RAM-OK FreePhysicalMemory=3429444
+OK   m3548-an-alerting-boot-pass-absorbs-the-move  exit=1  killed (rule-3 confirmed) by db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing: x the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected ["7428088bfdf4149ff24cbf36318  699s
+OK   m3549-a-batch-over-a-moved-tip-files-no-trust-freeze  exit=1  killed (rule-3 confirmed) by db-mainline-batch-landings-start-silent-and-alert-once-on-a-move-made-between-batches-with-a-trust-freeze: x it files exactly TWO events: the move alert, high with both evidences naming the worker's tip as to and a suspect on the branch, and the trust freez  1041s
+OK   m3550-a-corrupt-watermark-refusal-drops-its-flag  exit=1  killed (rule-3 confirmed) by db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched: x a batch over an unreadable watermark row is refused with nothing landed, flagged as that and with each candidate named, and the row is left byte for  726s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

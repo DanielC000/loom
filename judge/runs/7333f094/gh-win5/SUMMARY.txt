@@ -1,0 +1,18 @@
+sourceTree=e0297f5ab6a9f4f67a9b213b1b73b301a8744947
+snapshotTree=8e8b7dd82fb1cb56daa88dc6c43206cc3df64524
+jobsPlanned=2
+mode=cargo
+tag=7333f094-cargo-r5
+oses=windows,linux
+packages=loom-gateway,loom
+locked=true
+testFilter=secret::tests::,the_key_write_is_retried
+expectTests=secret::tests::a_link_is_refused_at_the_link_check_before_any_open,secret::tests::the_key_is_opened_without_following_a_link,secret::tests::a_link_is_seen_as_no_key_even_when_it_points_at_a_valid_one,secret::tests::a_file_symlink_to_an_empty_outside_file_is_replaced_not_written_through,secret::tests::a_symlink_to_an_outside_file_holding_a_valid_key_is_not_adopted,secret::tests::a_directory_link_at_the_key_is_never_written_through,secret::tests::a_real_directory_in_the_key_slot_is_the_one_refusal_and_is_left_untouched,secret::tests::the_retry_limit_handed_to_load_or_create_is_the_one_the_rename_uses,secret::tests::a_file_that_is_not_exactly_a_key_is_replaced_by_a_real_one,secret::tests::a_valid_key_is_used_and_left_byte_for_byte_alone,secret::tests::a_second_boot_reuses_the_secret_instead_of_rotating_it,boot::tests::the_key_write_is_retried_as_often_as_the_environments_retry_limit
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=33 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=dfb65ff082ccdffa409c4172f228b93f1d6bb326	run=50475730642.1
+windows-cargo	EXIT=0	tests=26 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=dfb65ff082ccdffa409c4172f228b93f1d6bb326	run=50475730642.1

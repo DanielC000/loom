@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=4276960KB min=524288KB waited=0s at 2026-12-06T08:54:37.564Z
+# MemAvailable=11688432kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 461936972ef98e3f3caf68ef7a81cca0de0e6471
+# leg: mutantsscn  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): b9cee4519a164a0a420b0e21cfa6ae729e9d86ad
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): e1aed962be3524dfbac35ebb594852624bef442cb6ac0e0dc5c7a7efa9d4f324
+== control (unmutated): scenarios released-skills-views  ran=1 failed=0
+== m5439 the-not-released-diff-text-differs-from-the-reference  file=crates/loom-gateway/src/released_skills_routes.rs  scenarios=released-skills-views
+-  ApiError::not_found("this skill is not currently released at this project")
++  ApiError::not_found("this skill is not released at this project")
+m5439 KILLED ran=1 failed=1
+FAIL  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 295ms)
+        x says so -- expected {"error":"this skill is not currently released at this project"} got {"error":"this skill is not released at this project"}
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): b9cee4519a164a0a420b0e21cfa6ae729e9d86ad
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): e1aed962be3524dfbac35ebb594852624bef442cb6ac0e0dc5c7a7efa9d4f324
+EXIT=0

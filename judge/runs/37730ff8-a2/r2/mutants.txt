@@ -1,0 +1,182 @@
+RAM-GATE FreePhysicalMemory=1693112KB min=524288KB waited=1s at 2026-12-05T10:50:21.872Z
+# command: nice -n 10 bash ../r-37730ff8-f2-judge2.sh mutants
+# cwd: <home>/loom-judge/r-37730ff8-f2
+# TMPDIR: <home>/loom-judge/r-37730ff8-f2-tmp
+# source sha: 4c0a7bafca8dc20fdd5243b02ae09584c935eb08 tree: 0d64cb56e8cfcfc22c0f9c70289e8db7daf3078c
+# MemAvailable kB at start: 11503812
+=== m01-pause-closes-nothing
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/gateway_token_routes.rs
+Hunk #1 succeeded at 95 (offset 1 line).
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::every_socket_of_a_token_is_closed_with_1008_and_its_reason_when_it_is_revoked_paused_rotated_or_deleted_and_no_other_socket_is ... FAILED
+test result: FAILED. 197 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.24s
+MUTANT-EXIT=101 compile-errors=0
+=== m02-revoke-closes-nothing
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/gateway_token_routes.rs
+Hunk #1 succeeded at 96 (offset 1 line).
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::a_client_that_never_reads_cannot_keep_a_revoked_socket_open ... FAILED
+test gateway_token_routes::tests::every_socket_of_a_token_is_closed_with_1008_and_its_reason_when_it_is_revoked_paused_rotated_or_deleted_and_no_other_socket_is ... FAILED
+test result: FAILED. 196 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.48s
+MUTANT-EXIT=101 compile-errors=0
+=== m03-rotate-closes-nothing
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/gateway_token_routes.rs
+Hunk #1 succeeded at 116 (offset 2 lines).
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::every_socket_of_a_token_is_closed_with_1008_and_its_reason_when_it_is_revoked_paused_rotated_or_deleted_and_no_other_socket_is ... FAILED
+test result: FAILED. 197 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.25s
+MUTANT-EXIT=101 compile-errors=0
+=== m04-delete-closes-nothing
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/gateway_token_routes.rs
+Hunk #1 succeeded at 136 (offset 2 lines).
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::every_socket_of_a_token_is_closed_with_1008_and_its_reason_when_it_is_revoked_paused_rotated_or_deleted_and_no_other_socket_is ... FAILED
+test result: FAILED. 197 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.27s
+MUTANT-EXIT=101 compile-errors=0
+=== m05-an-edit-that-keeps-the-token-usable-closes-its-sockets
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/gateway_token_routes.rs
+Hunk #1 succeeded at 97 with fuzz 1 (offset 1 line).
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::an_edit_that_leaves_the_token_usable_closes_nothing ... FAILED
+test result: FAILED. 197 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.31s
+MUTANT-EXIT=101 compile-errors=0
+=== m06-any-status-string-is-accepted
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/gateway_token_routes.rs
+Hunk #1 FAILED at 87.
+1 out of 1 hunk FAILED -- saving rejects to file crates/loom-gateway/src/gateway_token_routes.rs.rej
+PATCH-FAILED
+EXIT=1
+=== m07-no-recheck-after-register
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/token_sockets.rs
+Hunk #1 FAILED at 114.
+1 out of 1 hunk FAILED -- saving rejects to file crates/loom-gateway/src/token_sockets.rs.rej
+PATCH-FAILED
+EXIT=1
+=== m08-recheck-ignores-the-generation
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/token_sockets.rs
+Hunk #1 FAILED at 118.
+1 out of 1 hunk FAILED -- saving rejects to file crates/loom-gateway/src/token_sockets.rs.rej
+PATCH-FAILED
+EXIT=1
+=== m09-only-one-socket-of-a-token-is-closed
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/token_sockets.rs
+Hunk #1 succeeded at 132 (offset 2 lines).
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::every_socket_of_a_token_is_closed_with_1008_and_its_reason_when_it_is_revoked_paused_rotated_or_deleted_and_no_other_socket_is ... FAILED
+test result: FAILED. 196 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.31s
+test token_sockets::tests::close_all_tells_only_that_tokens_sockets_and_forgets_them ... FAILED
+MUTANT-EXIT=101 compile-errors=0
+=== m10-sockets-registered-under-the-wrong-token-id
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/token_sockets.rs
+Hunk #1 FAILED at 113.
+1 out of 1 hunk FAILED -- saving rejects to file crates/loom-gateway/src/token_sockets.rs.rej
+PATCH-FAILED
+EXIT=1
+=== m11-a-closed-socket-stays-registered
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/token_sockets.rs
+Hunk #1 succeeded at 82 (offset 2 lines).
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::a_socket_whose_token_changed_after_the_wall_verified_it_is_closed_before_it_is_greeted ... FAILED
+test result: FAILED. 194 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.31s
+test token_sockets::tests::a_dropped_registration_leaves_the_registry ... FAILED
+test token_sockets::tests::a_token_that_changed_before_the_registration_is_refused_with_the_reason_its_route_would_have_sent ... FAILED
+test token_sockets::tests::close_all_tells_only_that_tokens_sockets_and_forgets_them ... FAILED
+MUTANT-EXIT=101 compile-errors=0
+=== m12-minting-is-not-human-tier
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/lib.rs
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test api::tests::the_test_seed_route_exists_only_in_test_mode_needs_the_secret_and_refuses_what_it_cannot_seed ... FAILED
+test api::tests::version_and_deploy_status_report_the_state_the_boot_gave ... FAILED
+test config_routes::tests::a_cadence_change_reaches_the_gate_owed_seam_and_an_unrelated_write_does_not ... FAILED
+test config_routes::tests::a_cadence_patch_clears_gate_owed_on_every_owing_repo_and_a_non_cadence_patch_does_not ... FAILED
+test config_routes::tests::a_card_policy_written_with_card_ids_is_stored_with_the_full_ids ... FAILED
+test config_routes::tests::a_corrupt_stored_platform_config_is_a_409_and_nothing_is_written ... FAILED
+test config_routes::tests::a_failing_gate_owed_seam_rolls_the_config_write_back ... FAILED
+test config_routes::tests::a_legacy_history_row_with_raw_secrets_is_masked_on_the_way_out ... FAILED
+test config_routes::tests::a_malformed_json_body_is_the_fastify_400_for_both_patches ... FAILED
+test config_routes::tests::an_invalid_patch_is_refused_and_writes_nothing ... FAILED
+test config_routes::tests::a_null_deletes_a_key_and_a_group_merges_field_by_field ... FAILED
+MUTANT-EXIT=101 compile-errors=0
+=== m13-every-route-gets-the-verified-token
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/remote_guard.rs
+Hunk #1 FAILED at 224.
+1 out of 1 hunk FAILED -- saving rejects to file crates/loom-gateway/src/remote_guard.rs.rej
+PATCH-FAILED
+EXIT=1
+=== m14-the-socket-never-listens-for-the-close-signal
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/fleet.rs
+Hunk #1 succeeded at 281 (offset 19 lines).
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::every_socket_of_a_token_is_closed_with_1008_and_its_reason_when_it_is_revoked_paused_rotated_or_deleted_and_no_other_socket_is ... FAILED
+test result: FAILED. 197 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.18s
+MUTANT-EXIT=101 compile-errors=0
+=== m15-delete-leaves-the-row
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/gateway_token_routes.rs
+Hunk #1 succeeded at 133 (offset 2 lines).
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::a_socket_whose_token_changed_after_the_wall_verified_it_is_closed_before_it_is_greeted ... FAILED
+test gateway_token_routes::tests::a_token_is_minted_listed_without_its_secret_edited_rotated_and_deleted ... FAILED
+test result: FAILED. 196 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.32s
+MUTANT-EXIT=101 compile-errors=0
+=== m16-a-paused-token-is-refused-as-revoked
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/token_sockets.rs
+Hunk #1 FAILED at 116.
+1 out of 1 hunk FAILED -- saving rejects to file crates/loom-gateway/src/token_sockets.rs.rej
+PATCH-FAILED
+EXIT=1
+=== m17-the-blocked-write-ignores-the-close-signal
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/fleet.rs
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::a_client_that_never_reads_cannot_keep_a_revoked_socket_open ... FAILED
+test result: FAILED. 197 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.46s
+MUTANT-EXIT=101 compile-errors=0
+=== m18-a-rotation-is-not-detected
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/token_sockets.rs
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::a_socket_whose_token_changed_after_the_wall_verified_it_is_closed_before_it_is_greeted ... FAILED
+test result: FAILED. 195 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.30s
+test token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen ... FAILED
+test token_sockets::tests::a_token_that_changed_before_the_registration_is_refused_with_the_reason_its_route_would_have_sent ... FAILED
+MUTANT-EXIT=101 compile-errors=0
+=== m19-the-token-is-read-before-the-socket-is-registered
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/token_sockets.rs
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test result: FAILED. 197 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.32s
+test token_sockets::tests::the_socket_is_registered_before_the_token_is_read_so_a_change_during_the_read_still_closes_it ... FAILED
+MUTANT-EXIT=101 compile-errors=0
+=== m20-the-gateway-token-routes-are-on-the-remote-tier-one-list
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/remote_tier.rs
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::a_remote_caller_holding_a_valid_token_is_refused_every_gateway_token_route ... FAILED
+test remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier ... FAILED
+test remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both ... FAILED
+test result: FAILED. 195 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.30s
+MUTANT-EXIT=101 compile-errors=0
+=== m21-a-refused-socket-keeps-its-fleet-slot
+(Stripping trailing CRs from patch; use --binary to disable.)
+patching file crates/loom-gateway/src/fleet.rs
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test gateway_token_routes::tests::a_socket_whose_token_changed_after_the_wall_verified_it_is_closed_before_it_is_greeted ... FAILED
+test result: FAILED. 197 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.15s
+MUTANT-EXIT=101 compile-errors=0
+EXIT=0

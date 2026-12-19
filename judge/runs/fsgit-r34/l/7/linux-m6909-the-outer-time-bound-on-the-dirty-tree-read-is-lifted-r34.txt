@@ -1,0 +1,4 @@
+RAM-GATE MemAvailable=11106060KB min=2621440KB waited=0s at 2026-12-10T22:59:32.911Z
+NON-UNIQUE FIND m6909-the-outer-time-bound-on-the-dirty-tree-read-is-lifted-r34: 2 match(es) in git/worktrees.js, need exactly 1
+refusing to run: a find that is not unique mutates the wrong site
+EXIT=2

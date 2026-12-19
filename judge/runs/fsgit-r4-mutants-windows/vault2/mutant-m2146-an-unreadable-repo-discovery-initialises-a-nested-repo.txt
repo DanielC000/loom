@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  vault-write-never-initialises-a-repo-inside-a-repo-it-does-not-own  a vault write whose vault is a folder of some other git repository, or a folder made to look like a bare repository inside one, writes the file but commits nothing and creates no repository of its own, while a vault in no repository at all is initialised and committed  (4 checks, 2978ms)
+        x (1) a vault made to look like a bare repository inside a real repository: the write lands, nothing is committed and no nested repository is created -- expected [true,false,true,false,1] got [true,true,true,true,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:15776) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

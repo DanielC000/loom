@@ -1,0 +1,29 @@
+RAM-GATE FreePhysicalMemory=4028584KB min=524288KB waited=0s at 2026-12-12T20:45:10.264Z
+judgebox run, commit 24f32976b8a2b8c68546fc53db8a820c938f623a tree fa05c252224c1bf00975625d9473e7f3d5141099 (card ba27ee25, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10820312 kB
+Diff in <home>/loom-judge/ba27ee25-fmt-1844/crates/loom-store/src/wakes/tests.rs:68:
+ #[test]
+ fn a_sessions_wakes_list_soonest_first_and_never_include_another_sessions() {
+     let conn = db();
+-    for (id, session, at) in [("late", "s1", "2026-12-03T00:00:00.000Z"), ("other", "s2", "2026-12-01T00:00:00.000Z"), ("soon", "s1", "2026-12-02T00:00:00.000Z")] {
++    for (id, session, at) in [
++        ("late", "s1", "2026-12-03T00:00:00.000Z"),
++        ("other", "s2", "2026-12-01T00:00:00.000Z"),
++        ("soon", "s1", "2026-12-02T00:00:00.000Z"),
++    ] {
+         insert(&conn, &row(id, session, at)).unwrap();
+     }
+     let ids = |session| list_for_session(&conn, session).unwrap().into_iter().map(|w| w.id).collect::<Vec<_>>();
+Diff in <home>/loom-judge/ba27ee25-fmt-1844/crates/loom-store/src/wakes.rs:24:
+     /// The wire shape (TS `toWake`): the stored route is parsed, and a missing or empty one leaves the key out. A malformed route is an error, as
+     /// `JSON.parse` throws.
+     pub fn to_wire(&self) -> Result<serde_json::Value, serde_json::Error> {
+-        let mut wire = json!({ "id": self.id, "sessionId": self.session_id, "wakeAt": self.wake_at, "note": self.note, "createdAt": self.created_at });
++        let mut wire =
++            json!({ "id": self.id, "sessionId": self.session_id, "wakeAt": self.wake_at, "note": self.note, "createdAt": self.created_at });
+         if let Some(route) = self.route.as_deref().filter(|route| !route.is_empty()) {
+             wire["route"] = serde_json::from_str(route)?;
+         }
+EXIT-fmt=1
+EXIT=1

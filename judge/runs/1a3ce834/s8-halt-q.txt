@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=2412104KB min=524288KB waited=0s at 2026-12-12T20:43:14.982Z
+judgebox run, commit 4d0f673770f67ebe83352af17c11d5e45119cce6 tree a92059be76f575a4b5bba0f6fc296a536b3df60c (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7190
+MEM MemAvailable: 11209156 kB
+== control (unmutated): loom lib an_incomplete_handoff_halts  ran=1 failed=0
+== m7190 a halted recycle leaves the settle marker set  file=crates/loom/src/recycle.rs  filter=an_incomplete_handoff_halts
+-  if let Err(error) = self.store.recycle_clear_settle_pending(old.to_owned()).await {
++  if let Err(error) = Ok::<(), loom_store::StoreError>(()) {
+m7190 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::an_incomplete_handoff_halts_with_both_managers_live_the_marker_cleared_and_the_halt_event_filed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 709 filtered out; finished in 0.19s
+thread 'resume::tests::recycle_settle::an_incomplete_handoff_halts_with_both_managers_live_the_marker_cleared_and_the_halt_event_filed' (3340369) panicked at crates/loom/src/resume/tests/recycle_settle.rs:126:5:
+EXIT-mutants=0
+EXIT=0

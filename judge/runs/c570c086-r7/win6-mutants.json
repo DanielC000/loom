@@ -1,0 +1,58 @@
+[
+ {
+  "id": "m3663-the-idle-classifier-no-longer-leaves-a-usage-capped-worker-out-of-the-managers-unreported-count",
+  "firstPass": "killed",
+  "scenario": "manager-idle-message-names-a-usage-capped-worker-as-neither-unreported-nor-absent",
+  "check": "(a) the capped worker's manager is sent the idle message for a live worker that is not stranded -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unreported — nobody else watches this. Check on them first: worker_transcript / worker_status, then worker_message or wo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the capped worker's manager is sent the idle message for a live worker that is not stranded -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unreported — nobody else watches this. Check on them first: worker_transcript / worker_status, then worker_message or wo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the capped worker's manager is sent the idle message for a live worker that is not stranded -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unreported — nobody else watches this. Check on them first: worker_transcript / worker_status, then worker_message or wo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb5fbeb5391dd87438863f85f88b345bfb97d1ac",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3668-a-settled-merge-op-is-never-evicted-from-the-workers-row",
+  "firstPass": "crash-or-error-only",
+  "scenario": "idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one",
+  "check": null,
+  "error": "Error: timed out waiting for the marker reaching the manager |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async drained (fil<repo>/judge/lib/idle.mjs:30:3) |     at async Object.run",
+  "confirmation": null,
+  "judgeSha": "bb5fbeb5391dd87438863f85f88b345bfb97d1ac",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ }
+]

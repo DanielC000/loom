@@ -1,0 +1,18 @@
+sourceTree=a45e03c4536449f9558f6389ef1a777f417188cb
+snapshotTree=84eb03687bce3856aa189a71e54fbf5d5757336d
+jobsPlanned=2
+mode=cargo
+tag=cd5d7990-cargo-r2
+oses=windows,linux
+packages=loom
+locked=true
+testFilter=boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order,leaves_its_marker_alone,writes_no_key_there,leaves_its_empty_key_alone,reads_the_marker_from_the_claimed_home,a_refusal_at_the_marker_read_stops_the_boot_before_the_loopback_secret,the_guard_is_asked,a_refusing_guard
+expectTests=boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order,boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_read_leaves_its_marker_alone,boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_read_leaves_its_marker_alone,boot::pin_tests::a_swap_to_the_protected_home_before_the_loopback_secret_writes_no_key_there,boot::pin_tests::a_swap_to_another_plain_home_before_the_loopback_secret_writes_no_key_there,boot::pin_tests::a_refusal_at_the_marker_read_stops_the_boot_before_the_loopback_secret,boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_job_leaves_its_marker_alone,boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_job_leaves_its_marker_alone,boot::pin_tests::a_swap_to_the_protected_home_before_the_secret_job_writes_no_key_there,boot::pin_tests::a_swap_to_another_plain_home_before_the_secret_job_writes_no_key_there,boot::pin_tests::a_swap_to_the_protected_home_before_the_secret_job_leaves_its_empty_key_alone,boot::pin_tests::a_swap_to_another_plain_home_before_the_secret_job_leaves_its_empty_key_alone,boot::pin_tests::a_home_sent_away_and_back_before_the_marker_stage_reads_the_marker_from_the_claimed_home,shutdown_marker::tests::the_guard_is_asked_under_the_file_lock_before_anything_is_read,shutdown_marker::tests::a_refusing_guard_leaves_the_marker_where_it_is,shutdown_marker::tests::a_read_older_than_a_newer_ticket_returns_before_the_guard_is_asked
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=17 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=c6cd5a6298cb543a42eef576b2ea293c14a04768	run=50463608355.1
+windows-cargo	EXIT=0	tests=17 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=c6cd5a6298cb543a42eef576b2ea293c14a04768	run=50463608355.1

@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-c9bcac4be27f98211827ea76466e840becdfe107-b05dddf6-lane2/packages/daemon/.judge-mutant-m7168-the-escalation-also-nudges-in-the-same-tick/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap  a manager over the context ratio is nudged once and its state is stored, a restart keeps it and draws no early nudge, a nudge older than the cadence is repeated, a manager at the unanswered cap is escalated once instead of nudged, the project's own cadence and cap apply, and an escalated manager stays silent  (36 checks, 77042ms)
+        x inside the cadence no nudge repeats, a planted-escalated manager is silent, and the escalated capped manager is not nudged by a later tick -- expected [0,0,0,0,0,0] got [0,0,0,0,0,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 36 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3024614) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap: kept <home>/loom-judge/r-c9bcac4be27f98211827ea76466e840becdfe107-b05dddf6/out-kept-failures/db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-th-1797103297294.log
+
+EXIT=1

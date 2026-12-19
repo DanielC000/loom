@@ -1,0 +1,24 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": [
+    "an_explicit_work_root_whose",
+    "the_refusal_names_where",
+    "a_windows_home_or_work_root",
+    "a_bad_segment_is_named",
+    "a_refused_windows_home",
+    "a_normal_home_boots"
+  ],
+  "expectTests": [
+    "env::tests::an_explicit_work_root_whose_bad_segment_folds_away_boots_and_is_kept_as_given",
+    "env::tests::the_refusal_names_where_the_bad_home_came_from",
+    "env::tests::a_windows_home_or_work_root_with_a_segment_ending_in_a_dot_or_space_is_refused",
+    "env::tests::a_bad_segment_is_named_after_the_spelling_that_holds_it_else_the_working_directory",
+    "a_refused_windows_home_never_creates_a_directory",
+    "a_normal_home_boots_and_holds_its_lock"
+  ],
+  "expectOses": ["windows"],
+  "tag": "home-refusal-7dcabe6d",
+  "retention_days": 7
+}

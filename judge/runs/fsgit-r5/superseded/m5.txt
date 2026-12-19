@@ -1,0 +1,4 @@
+OK   m2161-a-late-commit-main-already-made-is-not-flagged-empty  exit=1  killed (rule-3 confirmed) by merge-batch-retained-branch-late-commit-main-changed-is-refused-by-name-and-one-main-already-made-lands-nothing: x (empty) the review lists the one late commit as empty on main, with no diff -- expected [[["feat(judge): late-revert",true]],0] got [[["feat(judge):  579s
+OK   m2162-an-unappliable-late-commit-is-worded-as-a-merge-commit  exit=1  killed (rule-3 confirmed) by merge-batch-retained-branch-late-commit-main-changed-is-refused-by-name-and-one-main-already-made-lands-nothing: x (conflict) the review shows no late range and its warning names the commit that does not apply -- expected [null,true] got [null,false]  347s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

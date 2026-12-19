@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10289168KB min=2621440KB waited=0s at 2026-12-17T10:51:31.929Z
+OK   m8109-stop-never-warns  exit=1  killed (rule-3 confirmed) by mcp-worker-stop-of-a-large-unconfirmed-kickoff-warns-and-still-stops-and-no-other-stop-warns: x (2) it carries an advisory warning naming the kickoff's own character count -- {"stopped":true}  226s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

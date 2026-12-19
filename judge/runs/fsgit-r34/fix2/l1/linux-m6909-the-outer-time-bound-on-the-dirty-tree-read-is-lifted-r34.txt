@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11165080KB min=2621440KB waited=0s at 2026-12-11T10:18:20.759Z
+OK   m6909-the-outer-time-bound-on-the-dirty-tree-read-is-lifted-r34  exit=1  killed (rule-3 confirmed) by boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-read: x the two hung workers and the unreadable one keep their worktree directory and their card stays in_progress -- expected [true,true,true,"in_progress"  1107s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=3121064KB min=2621440KB waited=0s at 2026-12-03T00:16:30.641Z
+OK   m4210-the-seed-backfills-no-file-into-a-seeded-skill  exit=1  killed (rule-3 confirmed) by skill-boot-seeds-from-the-bundled-assets-by-default-and-from-LOOM_ASSET_SKILLS-when-set-with-the-base-snapshots-of-every-file: x (backfill) a file the bundle added after the skill was seeded reached the store and recorded its base -- expected ["SECOND new file.\n","SECOND new   37s
+OK   m4213-the-seed-reads-the-wrong-default-asset-directory  exit=1  killed (rule-3 confirmed) by skill-boot-seeds-from-the-bundled-assets-by-default-and-from-LOOM_ASSET_SKILLS-when-set-with-the-base-snapshots-of-every-file: x (default) the worker skill the first boot seeded is the repository asset, byte for byte -- expected "---\nname: worker\ndescription: The operating d  18s
+OK   m4214-the-boot-never-runs-the-fast-forward  exit=1  killed (rule-3 confirmed) by skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one: x (pristine) the copy is now the shipped text -- expected "---\nname: pristine\ndescription: pristine desc\n---\n\n# pristine\n\nLine one.\nNEW doctri  30s
+OK   m4212-control-identity-fsgit-r13-scenarios  exit=0  (control: must be green)  20s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

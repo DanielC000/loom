@@ -1,0 +1,83 @@
+chunk 1/6: 39 of 230 scenarios
+board-column-order
+schedule-cron-preview
+released-skills-views
+session-adopt-orphaned-workers-refusals
+audit-file-finding-on-the-dev-platform-home
+companion-session-state-scope-and-order
+merge-review-diff-green-cleanup-and-conflict-path
+orch-escalation-appends-links-and-never-clobbers
+platform-list-all-sessions-summary-full-paging-and-state
+companion-config-create-needs-a-token-and-a-chat
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+session-spawn-disallowed-tools-run-role
+session-spawn-disallowed-tools-per-role
+task-blockers-resolve-when-done
+companion-media-and-git-levers
+ws-companion-in-app-chat
+requests-permission-and-credential-answers
+preset-suggestions-dedupe-adopt-dismiss
+mcp-rest-board-parity
+mcp-platform-surface
+orch-agent-and-profile-admin
+orch-served-status-matches-deploy-status
+merge-gate-runs-refuses-red-and-can-be-switched-off
+orch-worker-recycle-and-revive
+worker-redirect-flushes-queue
+persist-restart-keeps-state
+platform-agent-clone-and-profile-assign
+platform-skill-tools
+rest-project-lifecycle
+rest-profile-crud
+rest-git-readonly
+session-grant-drift-and-repin
+session-wake-roundtrip
+session-kickoff-delivered-after-ready
+ws-term-attach
+setup-skill-tools
+tasks-requests-reads-and-decision-index
+rest-write-tier-sweep
+git-writes-branch-checkout-commit-push
+
+PASS  board-column-order  PUT columns/order reorders the columns by key, refuses a stale or malformed list, and an unknown project is 404  (9 checks, 2565ms)
+PASS  schedule-cron-preview  preview answers valid with a summary and the next three fire times for a good cron, and valid:false (not an error) for an empty or bad one  (7 checks, 42ms)
+PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 284ms)
+PASS  session-adopt-orphaned-workers-refusals  the human adopt route needs a newManagerId and refuses unknown sessions and the same session  (4 checks, 5174ms)
+PASS  audit-file-finding-on-the-dev-platform-home  audit_file_finding files a severity-tagged card onto the reserved Platform board once per title, refuses nothing it should accept, and an end_me with no scan report files its own low-severity finding  (11 checks, 21798ms)
+PASS  companion-session-state-scope-and-order  sessions_status state live equals the default, exited and all stay inside the granted project, and an exited page is capped newest first with a true total  (15 checks, 30195ms)
+PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 56784ms)
+PASS  orch-escalation-appends-links-and-never-clobbers  a re-escalation appends dated detail beside the original and a Lead's triage note, a retitled follow-up links both ways when exactly one card is open and lists candidates when several are, and a severity bump appends its payload  (15 checks, 6200ms)
+PASS  platform-list-all-sessions-summary-full-paging-and-state  list_all_sessions returns bounded summaries newest first, full:true restores the heavy fields, limit and offset page one stable order, and state selects live, exited or all  (12 checks, 21881ms)
+PASS  companion-config-create-needs-a-token-and-a-chat  creating a companion config without a bot token or without an allowed chat id is refused with a 400 naming the missing field, and nothing is stored  (9 checks, 421ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 7243ms)
+PASS  session-spawn-disallowed-tools-run-role  a run started through a project key and an endpoint agent spawns with only the human-prompt tools disallowed, before --strict-mcp-config  (6 checks, 895ms)
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-mcp-config, and a resumed session keeps it  (15 checks, 29094ms)
+PASS  task-blockers-resolve-when-done  a blocker is reported unresolved until its card reaches the terminal column, identically over REST and MCP  (7 checks, 5208ms)
+PASS  companion-media-and-git-levers  send_media delivers only files inside the configured roots, git_commit commits the granted repo with the owner's own message, and git_push confirms first and publishes the branch to its remote  (24 checks, 27149ms)
+PASS  ws-companion-in-app-chat  an authenticated in-app chat socket records a user message in the companion log, and an unauthenticated upgrade is refused  (3 checks, 569ms)
+PASS  requests-permission-and-credential-answers  a permission answer is validated and records scope and expiry, and a credential answer is acknowledged without ever echoing the secret  (15 checks, 6559ms)
+PASS  preset-suggestions-dedupe-adopt-dismiss  a suggestion is deduped against presets and other suggestions, adopting mints a preset once, dismissing hides it, and stale ids conflict  (18 checks, 35ms)
+PASS  mcp-rest-board-parity  REST and MCP read and write the same task store, including a column move  (4 checks, 5065ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 4929ms)
+PASS  orch-agent-and-profile-admin  a manager lists, reads, edits, profiles and deletes agents in its own project, and refuses the unsafe cases  (18 checks, 6145ms)
+PASS  orch-served-status-matches-deploy-status  served_status is always registered and returns the same field set as the unprivileged GET /api/deploy-status  (6 checks, 8043ms)
+PASS  merge-gate-runs-refuses-red-and-can-be-switched-off  a confirmed merge runs the project's gate command and lands only on green; a red gate leaves main and the worktree untouched; with the human-only merge gate off the landing is recorded as ungated  (6 checks, 80837ms)
+PASS  orch-worker-recycle-and-revive  worker_recycle hands a worker's worktree to a fresh generation, and worker_revive forks a merged worker onto a follow-up card; bad targets are refused  (11 checks, 50344ms)
+PASS  worker-redirect-flushes-queue  worker_redirect discards superseded queued direction and leaves exactly one authoritative entry  (3 checks, 31278ms)
+PASS  persist-restart-keeps-state  projects, agents, tasks and config survive a graceful daemon restart  (4 checks, 3456ms)
+PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 6763ms)
+PASS  platform-skill-tools  skill_list, skill_write and skill_edit manage user skills behind the confirm gate and refuse bundled skills on a non-dev install  (22 checks, 7243ms)
+PASS  rest-project-lifecycle  project create/list/archive/restore/delete lifecycle  (7 checks, 171ms)
+PASS  rest-profile-crud  profile create/get/delete round-trip  (4 checks, 15ms)
+PASS  rest-git-readonly  git log/branches read-only views reflect the repo  (6 checks, 223ms)
+PASS  session-grant-drift-and-repin  grant drift and re-pin are for manager, worker and lead sessions only: a plain session is a 409, an unknown one a 404, and a manager reports no drift and re-pins  (8 checks, 10515ms)
+PASS  session-wake-roundtrip  wake_me schedules a one-shot wake that REST lists and can cancel, and bad input is refused  (7 checks, 5038ms)
+PASS  session-kickoff-delivered-after-ready  a worker's kickoff reaches the engine as its first prompt after the SessionStart hook, never on argv  (6 checks, 24685ms)
+PASS  ws-term-attach  /ws/term streams the engine's PTY bytes and control frames to an authenticated viewer  (3 checks, 5116ms)
+PASS  setup-skill-tools  skill_list and skill_write manage user skills behind the confirm gate and refuse bundled skill names  (9 checks, 7115ms)
+PASS  tasks-requests-reads-and-decision-index  task_requests_list and task_request_get read a card's Requests without consuming them and scope by task and project, and decisions_for indexes the anchors and records in the project's own repo  (19 checks, 11515ms)
+PASS  rest-write-tier-sweep  every REST write route in the reference inventory is default-denied without the loopback secret  (6 checks, 5113ms)
+PASS  git-writes-branch-checkout-commit-push  the human git writes create and switch branches, commit the working tree and push to a remote, and report a refusal as ok:false rather than an HTTP error  (21 checks, 2491ms)
+
+39/39 scenarios green, 401 checks, 0 skipped
+CHUNK 1/6 EXIT=0

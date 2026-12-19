@@ -1,0 +1,6 @@
+sourceTree=cb1ef26e5a62c044829d6b1719051fd4e57471ec
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=sys::tests::a_process_that_exited_with_code_259_is_confirmed_dead	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=db5ca34bd1e1ffac5a7d4fbb0ae4fce865e251b5	run=47767498064.1

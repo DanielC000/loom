@@ -1,0 +1,5 @@
+tree=t-1 judge-code sha=772a5e77 (git archive, core.eol=lf); whole-tree CR bytes: 7 files only (spikes/pty-host/corpus/*.bin, install.ps1), 0 in judge/ and packages/ text; git version 2.34.1 node=v22.22.1; mutant m236-leaked-lock
+OK   m236-leaked-lock-never-removed  exit=1  killed (rule-3 confirmed) by merge-quarantine-leaked-index-lock-removed-and-retried: x the confirm was rejected as an ordinary merge failure, not a transient one or a quarantine -- expected ["05059f70-3ad9-4838-8b54-279038af3243","merg  289s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

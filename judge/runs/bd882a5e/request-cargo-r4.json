@@ -1,0 +1,18 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["recycle_settle::halted::hand_back"],
+  "expectTests": [
+    "resume::tests::recycle_settle::halted::hand_back::a_hand_back_whose_completion_marker_cannot_be_filed_is_tried_again_and_files_everything_once",
+    "resume::tests::recycle_settle::halted::hand_back::the_watch_retries_a_refused_hand_back_marker_on_its_next_tick_and_files_everything_once",
+    "resume::tests::recycle_settle::halted::hand_back::a_reattempt_whose_hand_back_marker_cannot_be_filed_answers_the_store_fault",
+    "resume::tests::recycle_settle::halted::hand_back::an_already_retired_successor_of_a_dead_predecessor_with_an_unfinished_hand_back_is_reported",
+    "resume::tests::recycle_settle::halted::hand_back::a_store_fault_inside_a_recycle_answers_the_store_fault_through_the_tool",
+    "resume::tests::recycle_settle::halted::hand_back::a_reattempt_runs_on_a_tracked_task_that_a_stop_waits_for",
+    "resume::tests::recycle_settle::halted::hand_back::a_recycle_runs_on_a_tracked_task_that_a_stop_waits_for",
+    "resume::tests::recycle_settle::halted::hand_back::a_successor_brought_back_while_the_watch_waits_for_the_lineage_is_never_reclaimed"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

@@ -1,0 +1,78 @@
+RAM-GATE FreePhysicalMemory=13593584KB min=2621440KB waited=3s at 2026-12-10T06:50:15.545Z
+chunk 15/40: 32 of 1272 scenarios
+merge-quarantine-internal-routes
+db-legacy-usage-samples-task-id-column-and-index
+db-a-gate-completion-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake
+db-board-columns-carry-only-what-the-request-sends
+db-first-run-launch-is-suppressed-but-still-spends-the-install-s-one-attempt
+db-a-ending-a-worker-on-purpose-cancels-its-wakes-and-a-crash-does-not
+merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone
+skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one
+merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-b
+merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-tmp-latch-files-each-carry-their-own-files-wording
+skills-a-planted-manifest-cannot-delete-outside-the-skills-directory-or-turn-injection-off
+merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest
+merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-a-registered-repository
+idle-notice-queued-for-a-busy-manager-is-dropped-when-the-worker-re-engages
+mcp-operators-refuse-the-human-only-commit-trailer-keys
+mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path
+mcp-worker-capacity-follows-a-stop-and-an-in-flight-spawn-exactly
+mcp-worker-list-dangling-placeholder-names-a-stopped-workers-unmerged-branch-for-its-own-managers-lineage-only
+worker-resume-of-a-stopped-worker-is-refused-while-its-merge-gate-is-held
+pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it
+pty-text-reaches-the-engine-without-escape-and-control-bytes
+pty-question-pull-drops-the-answered-stuck-re-nudge-still-queued-for-a-busy-manager-and-keeps-an-unrelated-queued-entry
+cli-stop-identifies-a-daemon-launched-through-a-cmd-shim
+rest-api-key-header-name-is-validated-and-kept-human-only
+rest-daemon-without-a-web-dist-still-serves-its-api
+rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition
+connections-api-key-crud-and-validation
+e2e-card-policies-match-unmet-waive
+mcp-rest-board-parity
+orch-merge-batch
+rest-platform-config
+rest-parameterless-reads-answer
+
+(node:1808) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  merge-quarantine-internal-routes  the loopback quarantine routes validate their bodies, report nothing quarantined on a clean repo, and list no entries  (13 checks, 2524ms)
+PASS  db-legacy-usage-samples-task-id-column-and-index  a usage-samples table without task_id opens in place: the old sample keeps its numbers with a null task, the task index exists once on the right table, and a further boot adds neither twice  (5 checks, 5823ms)
+PASS  db-a-gate-completion-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake  a worker recycled while its own gate runs hands both wakes to the successor, and the gate's completion notice lands on the successor once, never on the retired worker, and reaps only the wake set after the gate started  (9 checks, 62324ms)
+PASS  db-board-columns-carry-only-what-the-request-sends  the atomic column-layout PUT stores accentColor, wipLimit and excludeFromIdleWatchdog only when the request carries them: omitting one drops it, a round-tripped one survives a label edit and a key rename (its card following), an explicit false stays false, and the request-only prevKey is never stored  (15 checks, 2790ms)
+PASS  db-first-run-launch-is-suppressed-but-still-spends-the-install-s-one-attempt  on a fresh install with the suppress flag on the first boot stamps the first-run marker and starts no operator session, and a later boot with the flag off reads the marker and still starts none  (3 checks, 9860ms)
+PASS  db-a-ending-a-worker-on-purpose-cancels-its-wakes-and-a-crash-does-not  a worker stopped by its manager, a worker reported done with no changes and every worker stopped by the emergency kill each lose their pending wakes and get one worker_retired event with the reason and the count cancelled, while a worker whose engine crashes keeps its wake, files no worker_retired event and is resumed when the wake falls due  (18 checks, 155859ms)
+PASS  merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone  a confirm on a project whose repo is a depth-limited clone refuses before the gate with a shallow reason that names git fetch --unshallow and changes nothing, while the same confirm on a full clone lands  (8 checks, 59376ms)
+PASS  skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one  a boot advances a skill whose copy equals its base (up to line endings and trailing blanks) to the shipped text, leaves an edited copy byte for byte with its update pending, and a second boot changes nothing  (7 checks, 10373ms)
+PASS  merge-quarantine-boot-attributes-a-torn-latch-to-every-missing-folder-sharing-its-key-registered-first-or-second-order-b  a torn latch at the key two missing registered folders walk up to is listed for both, never only the first registered, and the unrelated repository is not quarantined (second folder registered first)  (3 checks, 8618ms)
+PASS  merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-tmp-latch-files-each-carry-their-own-files-wording  at the boot each of two missing folders sharing a torn json file and a torn tmp residue is listed once per file, and the two reasons are the wording of the json file and the wording of the tmp residue, the same for both folders  (2 checks, 4972ms)
+PASS  skills-a-planted-manifest-cannot-delete-outside-the-skills-directory-or-turn-injection-off  a manifest committed in the repository naming a path that climbs out of .claude/skills, an empty name or a dot is not pruned (a sibling directory and the repo's own skill survive, neither entry is written back), and a manifest holding a non-list record for another session does not stop the session's skills being delivered  (11 checks, 13936ms)
+        > callSettled b1-fsgit-r5-forkbatch.mjs:26<-runner.mjs:281 merge_batch: answered 7944ms
+PASS  merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest  a merge_batch of one worker cut from the mainline and one cut from an unrelated branch the mainline never incorporated lands the first and drops the second naming the fork-point divergence, that recycling cannot clear it and that a fresh worker is the remedy, without aborting the batch or touching the checkout  (5 checks, 75708ms)
+PASS  merge-quarantine-boot-keeps-every-token-and-at-most-one-safety-copy-over-six-boots-when-two-missing-folders-share-the-key-of-a-registered-repository  with the enclosing repository registered, two missing registered folders sharing its key and a stale-named latch of the repository itself keep every planted token on disk and at most one safety copy through 6 boots, with the planted files' layout and the listed repositories unchanged  (10 checks, 12036ms)
+PASS  idle-notice-queued-for-a-busy-manager-is-dropped-when-the-worker-re-engages  a did-NOT-report notice held in a busy manager's queue is removed when the manager then messages that worker and the worker takes its turn, leaving only the notice for the worker's later idle edge, while a sibling that was never answered keeps its one held notice  (12 checks, 82452ms)
+PASS  mcp-operators-refuse-the-human-only-commit-trailer-keys  the Lead and the Setup Assistant refuse orchestration.commitTrailers and commitLogBody, the Lead cannot clear a stored value by unset, prefix unset or replace, and sibling keys stay writable and clearable with both values surviving  (15 checks, 12669ms)
+PASS  mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path  memory_read answers mentions for the cards that resolve to one task on the board, the @decision anchors and the real paths a note shares with another live note, in card, decision, path order, and an empty list for a card no other note cites, an unresolvable or ambiguous hex, a ratio like 3/3, a wikilinked id, an expired sharer or a hex run longer than eight  (58 checks, 8348ms)
+PASS  mcp-worker-capacity-follows-a-stop-and-an-in-flight-spawn-exactly  on a project with cap two and no queued spawn a stop frees exactly one slot in the very next worker_list (live 1, inFlight 0, free 1, no stale read), and while a spawn is still being set up the list reports it as inFlight 1 with free 0 until it lands live  (6 checks, 11569ms)
+PASS  mcp-worker-list-dangling-placeholder-names-a-stopped-workers-unmerged-branch-for-its-own-managers-lineage-only  a stopped worker holding a commit on its task is listed as a dangling placeholder carrying its branch, task and worktree, a taskless stopped worker is listed only when it committed something, a live worker is never a placeholder, removing the worktree from disk drops the row on the next read, and a second manager of the same project on another agent sees none of them  (13 checks, 39363ms)
+PASS  worker-resume-of-a-stopped-worker-is-refused-while-its-merge-gate-is-held  worker_resume of a worker that was stopped while its worker_merge_confirm gate is held is refused merge-in-flight, whole, and changes nothing  (4 checks, 35585ms)
+PASS  pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it  wake_me refuses a delay of ten seconds, one of twenty-five hours, a blank note, no note, a call with neither a delay nor a time, one with both, and an eleventh pending wake of one session, each by its own message and scheduling nothing, accepts a reason in place of a note and lets an explicit delay win over minutes, and a wake of one session cannot be cancelled by another but is by its own  (15 checks, 12549ms)
+PASS  pty-text-reaches-the-engine-without-escape-and-control-bytes  escape, other C0 and the C1 control characters are stripped from what the daemon types into an engine while tab survives, whether it comes from a human typing into the session, from a worker's report to its manager, or from an agent's startup prompt, so a paste terminator in the text arrives as plain text and ends nothing  (7 checks, 26363ms)
+PASS  pty-question-pull-drops-the-answered-stuck-re-nudge-still-queued-for-a-busy-manager-and-keeps-an-unrelated-queued-entry  a busy manager holding the watchdog's re-nudge of a stuck answered question and an unrelated human line loses the re-nudge when it pulls that question, keeps the human line byte for byte, and is never told to pull the question afterwards  (8 checks, 59632ms)
+PASS  cli-stop-identifies-a-daemon-launched-through-a-cmd-shim  on Windows a stand-in daemon launched through a hand-written .cmd shim whose directory prefix doubles the path separator in its live command line, with its own PID record and a shutdown hook that always answers 401, is identified by loom stop, reported as refused with 401, ended by the signal fallback and exit 0  (7 checks, 1292ms)
+PASS  rest-api-key-header-name-is-validated-and-kept-human-only  an api-key connection may name the header that carries its secret: valid names are stored (trimmed), forbidden, malformed and non-string names are refused with fixed text that never echoes them, the field is api-key only and clears with null or blank, an edit audits only the field's name, and a remote token holder cannot set it  (30 checks, 3805ms)
+PASS  rest-daemon-without-a-web-dist-still-serves-its-api  pointed at a web dist directory that does not exist the daemon still boots and answers its API, and the root is a plain 404 that is not a shell  (3 checks, 1752ms)
+PASS  rest-owner-message-episode-opens-on-the-composer-surfaces-once-at-park-and-is-closed-by-a-disposition  a manager's composer turns open one episode that keeps the first message and counts the rest and is surfaced once by idle_report waiting or done, never by working, with a bounded excerpt and an audit row that carries lengths only, and a card or a request filed first closes it while a refused disposition does not  (28 checks, 16692ms)
+PASS  connections-api-key-crud-and-validation  a bearer connection is created, listed, edited and deleted with field validation, and the secret is never returned  (20 checks, 46ms)
+PASS  e2e-card-policies-match-unmet-waive  a stored policy marks only matching cards unmet, a waiver needs a reason and flips the verdict, revoking restores it, and card ids are resolved to full ids or refused  (19 checks, 268ms)
+PASS  mcp-rest-board-parity  REST and MCP read and write the same task store, including a column move  (4 checks, 8104ms)
+        > callSettled orch-worker-tools.mjs:173<-runner.mjs:281 merge_batch: answered 7384ms
+PASS  orch-merge-batch  merge_batch lands several reviewed worker branches in one pass with one commit each, runs the gate once, and refuses an empty or single-branch batch  (12 checks, 79076ms)
+PASS  rest-platform-config  platform config resolves defaults and records overrides with history  (4 checks, 28ms)
+[sweep-prune] rest-parameterless-reads-answer (reference target): 56 swept, 0 pruned
+PASS  rest-parameterless-reads-answer  every parameterless GET route in the reference inventory answers without a server error, with a pinned status and body kind  (4 checks, 299ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+32/32 scenarios green, 378 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 15/40 EXIT=0
+EXIT=0

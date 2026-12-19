@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13680588KB min=2621440KB waited=3s at 2026-12-05T23:49:33.484Z
+OK   m4932-a-park-wake-checks-the-global-pause-and-not-the-managers-own  exit=1  killed (rule-3 confirmed) by worker-park-wake-is-deferred-by-a-latched-global-pause-and-by-the-managers-own-pause-and-released-by-unpausing: x under the manager's own pause the due park wake is deferred too -- expected ["exited",true,false,1,0,0,["04e9e2f6-898e-41c7-922c-6e2bf245c96e"]] got  701s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

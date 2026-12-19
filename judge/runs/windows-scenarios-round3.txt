@@ -1,0 +1,24 @@
+# Individual Windows runs of every scenario touched in the re-judgment-2 round (four runs, outputs concatenated; the first line of each run is its reference line).
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 58607ms)
+PASS  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 132037ms)
+PASS  orch-gate-history-cancelled-outcome-and-failing-test  a cancelled worker gate reads outcome cancelled and never reject, and a rejected row recovers the failing test name from the gate output  (9 checks, 60085ms)
+PASS  companion-config-create-needs-a-token-and-a-chat  creating a companion config without a bot token or without an allowed chat id is refused with a 400 naming the missing field, and nothing is stored  (9 checks, 369ms)
+PASS  requests-amend-successor-lineage-and-empty-patch  a second session of the same agent can amend the ask the first filed, and an amend naming no field is refused  (4 checks, 11453ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 7076ms)
+
+6/6 scenarios green, 63 checks, 0 skipped
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  merge-gate-skips-a-docs-only-landing-but-not-a-code-one  under a red gate command a landing that changes only files under docs/ is let through without running the gate, while a landing that changes code is refused  (3 checks, 56740ms)
+
+1/1 scenarios green, 3 checks, 0 skipped
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  worker-run-gate-failure-nudge-reaches-the-worker  a worker gate that outlasts the sync wait and then fails pushes exactly one failure nudge naming the op id into the worker's own session  (4 checks, 48078ms)
+
+1/1 scenarios green, 4 checks, 0 skipped
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest  no agent surface (worker, assistant, setup, platform) exposes a connection or host-key tool, and a stored connection secret appears nowhere in the daemon's data directory  (32 checks, 23187ms)
+PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 28866ms)
+PASS  worker-run-gate-failure-nudge-reaches-the-worker  a worker gate that outlasts the sync wait and then fails pushes exactly one failure nudge naming the op id into the worker's own session  (4 checks, 46378ms)
+
+3/3 scenarios green, 39 checks, 0 skipped

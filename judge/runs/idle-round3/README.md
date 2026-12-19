@@ -1,0 +1,5 @@
+Worker-idle B1 round 3 (card c570c086), rule-3 reports of the mutants of `judge/mutants/idle-r3-mutants.mjs`: `win-<id>.json` on Windows, `wsl-<id>.json` on WSL (Ubuntu 22.04, a card-scoped clone made from `git archive` of the committed tip, `core.eol=lf`, installed and built there).
+
+- m2372-m2378: the first pass of the round, killed by assertion on both legs.
+- m2379 (the live-worker list leaves out role-less children), m2380, m2381 and m2382 (a clause appended after the closing sentence of the taskless, did-NOT-report and parked-after-report copies): the review fix round, each killed by assertion and rule-3 confirmed on both legs. The Windows reports carry judge commit 345c9ca7, the committed tip they ran at (the WSL clone has its own commit of the same tree).
+- `wsl-scenarios-fix.txt`: the role-less family (the three scenarios of `b1-idle-r3-roleless.mjs` and the busy-flag one), 4/4 green on WSL at that tip. The same four were green on Windows in this round, run before the last edit to the periodic scenario; its later Windows runs are the unmutated rule-3 passes inside the m2379 report.

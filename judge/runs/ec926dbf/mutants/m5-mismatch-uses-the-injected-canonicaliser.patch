@@ -1,0 +1,23 @@
+--- a/crates/loom/src/real_home/physical.rs
++++ b/crates/loom/src/real_home/physical.rs
+@@ -9,9 +9,9 @@
+ /// Why the home is ambiguous, or `None` when its physical and lexical readings agree. Windows has no such rule (TS returns null there).
+ #[cfg(unix)]
+-pub fn ambiguity(home: &Path) -> Option<AmbiguousReason> {
++pub fn ambiguity(home: &Path, canonical: &dyn Fn(&Path) -> std::path::PathBuf) -> Option<AmbiguousReason> {
+     let Some(walked) = walk(home) else { return Some(AmbiguousReason::PhysicallyUnresolvable) };
+     if walked.tail_has_dotdot {
+         return Some(AmbiguousReason::TailDotDot);
+     }
+-    (walked.path != super::canonical_home(home)).then_some(AmbiguousReason::Mismatch)
++    (walked.path != canonical(home)).then_some(AmbiguousReason::Mismatch)
+ }
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -104,5 +104,5 @@
+     let refused = |kind| RealHomeRefused { marker, home: env.home_raw.to_string_lossy().into_owned(), kind };
+-    if let Some(reason) = physical::ambiguity(&env.home_raw) {
++    if let Some(reason) = physical::ambiguity(&env.home_raw, canonical) {
+         return Some(refused(RefusalKind::Ambiguous(reason)));
+     }
+     let home = canonical(&env.home_raw);

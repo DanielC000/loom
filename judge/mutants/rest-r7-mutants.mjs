@@ -1,0 +1,26 @@
+// Mutants for the REST/WS/CLI/hook B1 mapping, round 7 (scenarios/b1-rest-r7-*.mjs). Each is killed by the scenario of its filter, by a check, never by a golden or a boot failure.
+const GW = "gateway/server.js";
+const PROFILES = "profiles/customization.js";
+const SKILLS = "skills/store.js";
+
+const F = "rest-bundled-profile-state,rest-skill-file-diff";
+const P = "rest-bundled-profile-state";
+const K = "rest-skill-file-diff";
+
+export default [
+  { id: "m2740-control-identity-rest-r7-scenarios", control: true, file: "index.js", find: "", replace: "", filter: F, what: "no change; the round 7 scenarios must stay green" },
+  { id: "m2741-profile-adopt-leaves-the-base-behind", file: PROFILES, filter: P, find: "db.setProfileBaseSnapshot(id, JSON.stringify(v.shipped)); // base = shipped: the update is now adopted", replace: "; // base = shipped: the update is now adopted", what: "adopt writes the merge but never advances the profile's base snapshot" },
+  { id: "m2742-profile-adopt-conflict-refusal-names-no-field", file: GW, filter: P, find: 'return reply.code(409).send({ error: "merge has conflicts; resolve and resubmit", unresolved: r.unresolved });', replace: 'return reply.code(409).send({ error: "merge has conflicts; resolve and resubmit", unresolved: [] });', what: "the refusal of an unresolved profile conflict names no field" },
+  { id: "m2743-profile-merge-keeps-an-untouched-field-at-mine", file: PROFILES, filter: P, find: "merged[f] = sv; // user didn't touch → take shipped", replace: "merged[f] = mv; // user didn't touch → take shipped", what: "a field the user never touched keeps its old value instead of taking the shipped one" },
+  { id: "m2744-profile-update-flag-compares-the-copy-to-shipped", file: PROFILES, filter: P, find: "const updateAvailable = MERGEABLE_PROFILE_FIELDS.some((f) => !fieldEqual(f, nb[f], ns[f]));", replace: "const updateAvailable = MERGEABLE_PROFILE_FIELDS.some((f) => !fieldEqual(f, nm[f], ns[f]));", what: "the update flag compares the copy to shipped, so a copy equal to the shipped fields but behind an older base reads no update available (an edited copy whose base is shipped would read one)" },
+  { id: "m2745-profile-reset-leaves-the-base-behind", file: "profiles/seed.js", filter: P, find: "db.setProfileBaseSnapshot(id, JSON.stringify(bundled)); // base = shipped: post-reset is pristine", replace: "; // base = shipped: post-reset is pristine", what: "reset restores the fields but never advances the base snapshot" },
+  { id: "m2751-profile-boot-never-backfills-a-missing-base", file: "profiles/seed.js", filter: P, find: "db.setProfileBaseSnapshot(p.id, JSON.stringify(shipped));", replace: ";", what: "boot leaves a bundled profile's missing base snapshot empty" },
+  { id: "m2752-profile-reset-keeps-the-capability-flags-the-shipped-profile-omits", file: "profiles/seed.js", filter: P, find: "db.updateProfile(id, { ...bundled, ...normalizedShippedFields(bundled) });", replace: "db.updateProfile(id, { ...bundled });", what: "reset restores only the fields the shipped definition names, so an omitted capability flag and the harness survive" },
+  { id: "m2753-profile-reset-keeps-the-harness", file: "profiles/seed.js", filter: P, find: "db.updateProfile(id, { ...bundled, ...normalizedShippedFields(bundled) });", replace: "db.updateProfile(id, { ...bundled, ...normalizedShippedFields(bundled), harness: undefined });", what: "reset restores every shipped field except the harness" },
+  { id: "m2754-profile-missing-base-reads-as-the-copy", file: PROFILES, filter: P, find: "const base = snap ? JSON.parse(snap) : shipped; // missing → shipped", replace: "const base = snap ? JSON.parse(snap) : mine; // missing → shipped", what: "a profile with no stored base reads its own copy as the base instead of the shipped fields" },
+  { id: "m2746-skill-file-resolve-ignores-a-stale-hash", file: SKILLS, filter: K, find: "if (expectedShippedHash !== currentHash) {", replace: "if (false) {", what: "a wrong shipped hash is accepted by file-resolve" },
+  { id: "m2747-skill-file-resolve-mine-overwrites-the-copy", file: SKILLS, filter: K, find: "writeFileBaseSnapshot(name, relPath, v.shipped); // base := shipped; `mine` untouched, no backup", replace: "advanceExtraFile(name, relPath, v.shipped);", what: "take mine overwrites the user's file with the shipped text and backs it up" },
+  { id: "m2748-skill-file-resolve-writes-for-an-in-sync-file", file: SKILLS, filter: K, find: "if (!customized && !updateAvailable)\n        return { ok: false, code: \"not-diverged\"", replace: "if (false)\n        return { ok: false, code: \"not-diverged\"", what: "resolving an already in-sync file is not refused" },
+  { id: "m2749-skill-file-resolve-accepts-skill-md", file: SKILLS, filter: K, find: "if (relPath === \"SKILL.md\") {\n        return { ok: false, code: \"invalid\"", replace: "if (false) {\n        return { ok: false, code: \"invalid\"", what: "SKILL.md goes through the per-file resolve instead of being refused" },
+  { id: "m2750-skill-file-diff-hash-is-of-the-base", file: SKILLS, filter: K, find: "shippedHash: contentHash(v.shipped),", replace: "shippedHash: contentHash(v.base),", what: "the shipped hash file-diff hands out is the base's, so a resolve with it reads as stale" },
+];

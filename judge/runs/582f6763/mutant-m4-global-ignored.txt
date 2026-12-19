@@ -1,0 +1,80 @@
+RAM-GATE FreePhysicalMemory=6755024KB min=524288KB waited=0s at 2026-12-16T02:50:03.923Z
+# MemAvailable=11091456kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): b25504f6befe24f5aeb17d9655d3ba05dcef42c6
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): d1ea5074b4f3c45834f01d5f6073720dedbc8965
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 528cc6c0ce3af345c2a4ff789e62a629eae950b9f588de6cefdcea8268468aad
++ git apply --check <home>/loom-judge/r-582f6763-r7/m4-global-ignored.patch
++ git apply <home>/loom-judge/r-582f6763-r7/m4-global-ignored.patch
+ crates/loom-gateway/src/pause_latch.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ nice -n 10 cargo test -j 4 --locked -p loom-gateway --no-fail-fast -- --test-threads=4 pause_latch::tests::the_global_scope_pauses_every_manager
+   Compiling tokio v1.54.1
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling deranged v0.5.9
+   Compiling powerfmt v0.2.1
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/r-582f6763-r7/tree/crates/loom-setup-host)
+   Compiling pem v4.0.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling time v0.3.55
+   Compiling yasna v0.6.0
+   Compiling rcgen v0.14.11
+   Compiling tokio-stream v0.1.19
+   Compiling tokio-util v0.7.20
+   Compiling hyper v1.12.0
+   Compiling tower v0.5.3
+   Compiling hyper-util v0.1.21
+   Compiling rmcp v3.10.0
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/r-582f6763-r7/tree/crates/loom-pty)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-582f6763-r7/tree/crates/loom-store)
+   Compiling tokio-tungstenite v0.29.0
+   Compiling axum v0.8.9
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/r-582f6763-r7/tree/crates/loom-engine)
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-582f6763-r7/tree/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-582f6763-r7/tree/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 01s
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-977a722208fca90f)
+
+running 1 test
+test pause_latch::tests::the_global_scope_pauses_every_manager_and_a_manager_scope_only_that_manager ... FAILED
+
+failures:
+
+---- pause_latch::tests::the_global_scope_pauses_every_manager_and_a_manager_scope_only_that_manager stdout ----
+
+thread 'pause_latch::tests::the_global_scope_pauses_every_manager_and_a_manager_scope_only_that_manager' (3090603) panicked at crates/loom-gateway/src/pause_latch/tests.rs:30:5:
+the global scope pauses a manager that has no scope of its own
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    pause_latch::tests::the_global_scope_pauses_every_manager_and_a_manager_scope_only_that_manager
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 676 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-gateway --lib`
+     Running tests/gateway.rs (target/debug/deps/gateway-35d12d2bb212fa0b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+   Doc-tests loom_gateway
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-gateway --lib`
+EXIT=101
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): d1ea5074b4f3c45834f01d5f6073720dedbc8965
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 528cc6c0ce3af345c2a4ff789e62a629eae950b9f588de6cefdcea8268468aad
+GIT-DIFF-LINES=0
+EXIT=0

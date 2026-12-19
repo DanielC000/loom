@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13586820KB min=2621440KB waited=3s at 2026-12-17T09:52:54.851Z
+OK   m7994-profile-prompt-rename-loses-the-stored-text-r25  exit=1  killed (rule-3 confirmed) by db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once: x (a) the legacy profile's prompt moved into description and the legacy topic survived as an agent with a null profile (TS L71, L75 and L77) -- expect  31s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

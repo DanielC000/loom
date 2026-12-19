@@ -1,0 +1,75 @@
+RAM-GATE FreePhysicalMemory=4243544KB min=524288KB waited=0s at 2026-12-16T09:10:12.258Z
+judgebox run, commit da4b44e8bdf4605f377f305f46554de2f1b3e6d0 tree 3161a5050e6c88bebed66ab028c003d86d5a96bf (card f120b18f, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10981940 kB
+Diff in <home>/loom-judge/f120b18f-fmt-1093/crates/loom/src/spawn/canonical_root/tests.rs:222:
+     let inner = plain_repo(&scratch, "outer/inner");
+     assert_eq!(main_checkout_root(&inner), Some(real(&inner)), "the plain spelling is the inner repository");
+     assert!(fs::metadata(outer.join("inner.").join(".git")).is_ok(), "premise: std opens `inner./.git` as `inner/.git`");
+-    assert_eq!(main_checkout_root(&outer.join("inner.")), Some(real(&outer)), "the dotted spelling is missing, so the outer repository answers");
++    assert_eq!(
++        main_checkout_root(&outer.join("inner.")),
++        Some(real(&outer)),
++        "the dotted spelling is missing, so the outer repository answers"
++    );
+ }
+ 
+ #[cfg(unix)]
+Diff in <home>/loom-judge/f120b18f-fmt-1093/crates/loom-gateway/src/web.rs:424:
+         std::fs::create_dir_all(root.join("sub")).unwrap();
+         std::fs::write(root.join("sub").join("x.js"), "x").unwrap();
+         std::fs::write(root.join("app.js"), "a").unwrap();
+-        assert!(find_file(&root, "/sub/x.js").await.is_some() && find_file(&root, "/app.js").await.is_some(), "the plain spellings are found");
++        assert!(
++            find_file(&root, "/sub/x.js").await.is_some() && find_file(&root, "/app.js").await.is_some(),
++            "the plain spellings are found"
++        );
+         assert!(std::fs::metadata(root.join("sub.").join("x.js")).is_ok(), "premise: std opens `sub./x.js` as `sub/x.js`");
+         assert!(std::fs::metadata(root.join("app.js.")).is_ok(), "premise: std opens `app.js.` as `app.js`");
+         assert!(std::fs::metadata(root.join("app.js ")).is_ok(), "premise: std opens `app.js ` as `app.js`");
+Diff in <home>/loom-judge/f120b18f-fmt-1093/crates/loom-skills/src/inject/env/tests.rs:5:
+ 
+ #[test]
+ fn the_production_wiring_finds_the_obsidian_fragment_in_the_package_assets_and_scratches_under_the_home() {
+-    let store = SkillStore::new(Path::new("h"), Path::new("elsewhere").join("skills")).with_package_assets(Some(Path::new("pkg").join("assets")));
++    let store =
++        SkillStore::new(Path::new("h"), Path::new("elsewhere").join("skills")).with_package_assets(Some(Path::new("pkg").join("assets")));
+     let env = InjectEnv::for_home(store, PathBuf::from("wt"));
+     assert_eq!(env.obsidian_fragment, Path::new("pkg").join("assets").join("skill-fragments").join("obsidian-preflight.md"));
+     assert_eq!((env.scratch_dir, env.worktrees_dir), (Path::new("h").join("tmp"), PathBuf::from("wt")));
+Diff in <home>/loom-judge/f120b18f-fmt-1093/crates/loom-skills/src/inject/env/tests.rs:18:
+     for override_dir in [Path::new("elsewhere").join("skills"), PathBuf::from(".."), PathBuf::from("assets."), PathBuf::from("assets ")] {
+         let store = SkillStore::new(Path::new("h"), override_dir).with_package_assets(Some(PathBuf::from("pkg")));
+         let env = InjectEnv::for_home(store, PathBuf::from("wt"));
+-        assert_eq!(env.obsidian_fragment, Path::new("pkg").join("skill-fragments").join("obsidian-preflight.md"), "the override moved the fragment");
++        assert_eq!(
++            env.obsidian_fragment,
++            Path::new("pkg").join("skill-fragments").join("obsidian-preflight.md"),
++            "the override moved the fragment"
++        );
+     }
+ }
+ 
+Diff in <home>/loom-judge/f120b18f-fmt-1093/crates/loom-skills/src/inject/env.rs:122:
+     /// TS `OBSIDIAN_PREFLIGHT_FRAGMENT`, a `__dirname` path that `LOOM_ASSET_SKILLS` never moves) and the probe's scratch area under the store's home
+     /// (`<home>/tmp`). With no package assets directory there is no fragment: the path is empty, which reads as a missing file (@decision f120b18f).
+     pub fn for_home(store: SkillStore, worktrees_dir: PathBuf) -> Self {
+-        let fragment = store.package_assets().map_or_else(PathBuf::new, |assets| assets.join("skill-fragments").join("obsidian-preflight.md"));
++        let fragment =
++            store.package_assets().map_or_else(PathBuf::new, |assets| assets.join("skill-fragments").join("obsidian-preflight.md"));
+         let scratch = store.home().join("tmp");
+         Self::new(store, worktrees_dir, fragment, scratch)
+     }
+Diff in <home>/loom-judge/f120b18f-fmt-1093/crates/loom-skills/src/inject/target.rs:41:
+     let claude_dir = cwd.join(CLAUDE_DIR);
+     let target_dir = claude_dir.join(SKILLS_SUBDIR);
+     if loom_fspath::aliases_on_windows(&target_dir) {
+-        tracing::warn!("[skills] refusing {action}: this working directory ({}) has a segment ending in a dot or space — {action} skipped", cwd.display());
++        tracing::warn!(
++            "[skills] refusing {action}: this working directory ({}) has a segment ending in a dot or space — {action} skipped",
++            cwd.display()
++        );
+         return None;
+     }
+     if let Some((path, real)) = escaped_ancestor(cwd, &[&claude_dir, &target_dir]) {
+EXIT-fmt=1
+EXIT=1

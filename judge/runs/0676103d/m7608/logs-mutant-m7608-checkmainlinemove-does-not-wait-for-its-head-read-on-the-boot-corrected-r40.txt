@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-e55264d9138a1fc713d562f656359ce5836cf463-d605f265-lane2/packages/daemon/.judge-mutant-m7608-checkmainlinemove-does-not-wait-for-its-head-read-on-the-boot-corrected-r40/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+margin: before the reset 1 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 15 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 17 ms after the read was held (the daemon's own bound on it is 10000 ms)
+FAIL  boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read  a boot whose mainline check's head read is held, with the branch renamed since the watermark, while the human reset is answered, files no divert event and leaves the adopted watermark  (15 checks, 20088ms)
+        x the boot's pass had not reached the trailing repo key when the reset was answered: it was still waiting on the held read -- expected null got "{\"branch\":\"master\",\"sha\":\"e91b0a9e9a8b54961b462b6c13a5a77a350be68d\"}"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2488795) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read: kept <home>/loom-judge/r-e55264d9138a1fc713d562f656359ce5836cf463-d605f265/out-kept-failures-linux-m7608-checkmainlinemove-does-not-wait-for-its-head-read-on-the-boot-correc/boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-i-1797444912359.log
+
+EXIT=1

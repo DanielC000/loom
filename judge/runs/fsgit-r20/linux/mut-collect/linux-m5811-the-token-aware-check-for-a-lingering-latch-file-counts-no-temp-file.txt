@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10466824KB min=2621440KB waited=0s at 2026-12-06T21:17:56.933Z
+BAD  m5811-the-token-aware-check-for-a-lingering-latch-file-counts-no-temp-file-on-the-id-clear  exit=0  SURVIVED  6s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

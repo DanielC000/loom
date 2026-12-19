@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin  creating a project pins the real top level of its primary repo and of each extra repo at bind time, without a pin for a repo that is not bound, and deleting the project retires its own pins and no other project's  (7 checks, 2120ms)
+        x its pins and index entries are gone -- expected [null,null,[]] got [{"toplevel":"<home>\\AppData\\Local\\Temp\\ljr-C7Dhg0","pinnedAt":"2026-11-18T07:49:53.692Z","source":"bind","projectId":"eb1833c6-b081-4d0c-8ce7-bb63e8466cd7","repoKey":"primary"},{"toplevel":"<home>\\AppData\\Local\\Temp\\ljr-K1rklj","pinnedAt":"2026-11-18T07:49:53.693Z","sour
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped
+
+--- stderr ---
+(node:5076) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

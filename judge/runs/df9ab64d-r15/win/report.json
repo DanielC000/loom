@@ -1,0 +1,398 @@
+[
+ {
+  "id": "m7497-fleet-client-backlog-unbounded",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-closes-a-client-that-stops-reading-and-keeps-serving-the-others",
+  "check": "(1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d664211b7a696f8ffdb8a15802bdf98b05f6e26",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T06:06:48.018Z"
+ },
+ {
+  "id": "m7498-fleet-client-bound-raised-to-a-gigabyte",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-closes-a-client-that-stops-reading-and-keeps-serving-the-others",
+  "check": "(1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d664211b7a696f8ffdb8a15802bdf98b05f6e26",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T06:06:48.018Z"
+ },
+ {
+  "id": "m7499-start-detach-ignores-a-held-guard",
+  "firstPass": "killed",
+  "scenario": "cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port",
+  "check": "(1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d664211b7a696f8ffdb8a15802bdf98b05f6e26",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T06:06:48.018Z"
+ },
+ {
+  "id": "m7500-start-guard-key-ignores-the-port",
+  "firstPass": "killed",
+  "scenario": "cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port",
+  "check": "(1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d664211b7a696f8ffdb8a15802bdf98b05f6e26",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T06:06:48.018Z"
+ },
+ {
+  "id": "m7501-start-guard-key-ignores-the-home",
+  "firstPass": "killed",
+  "scenario": "cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port",
+  "check": "(1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d664211b7a696f8ffdb8a15802bdf98b05f6e26",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T06:06:48.018Z"
+ },
+ {
+  "id": "m7504-slow-fleet-client-is-never-terminated",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-closes-a-client-that-stops-reading-and-keeps-serving-the-others",
+  "check": "(1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d664211b7a696f8ffdb8a15802bdf98b05f6e26",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T06:06:48.018Z"
+ },
+ {
+  "id": "m7505-start-detach-refuses-whatever-guard-is-held",
+  "firstPass": "killed",
+  "scenario": "cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port",
+  "check": "(2) with the guard held for another port, start --detach is not refused -- expected [false,false] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) with the guard held for another port, start --detach is not refused -- expected [false,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) with the guard held for another port, start --detach is not refused -- expected [false,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d664211b7a696f8ffdb8a15802bdf98b05f6e26",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T06:06:48.018Z"
+ },
+ {
+  "id": "m7502-start-guard-home-is-not-resolved-through-links",
+  "firstPass": "killed",
+  "scenario": "cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists",
+  "check": "(1) with the real home's guard taken while the home was absent, start --detach through the link is refused -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) with the real home's guard taken while the home was absent, start --detach through the link is refused -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) with the real home's guard taken while the home was absent, start --detach through the link is refused -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d664211b7a696f8ffdb8a15802bdf98b05f6e26",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T06:06:48.018Z"
+ },
+ {
+  "id": "m7503-start-guard-home-keeps-an-8dot3-short-name",
+  "firstPass": "killed",
+  "scenario": "cli-start-detach-keys-the-start-guard-on-the-long-spelling-of-an-8dot3-short-home",
+  "check": "(1) with the long spelling's guard held, start --detach through the short spelling is refused -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) with the long spelling's guard held, start --detach through the short spelling is refused -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) with the long spelling's guard held, start --detach through the short spelling is refused -- expected [false,0,\"loom: a start for this LOOM_HOME/port is already in progress.\",\"\"] got [false,1,\"\",\"loom: daemon entry not found at <home>\\\\.loom-worktrees\\\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\\\ru",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d664211b7a696f8ffdb8a15802bdf98b05f6e26",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T06:06:48.018Z"
+ }
+]

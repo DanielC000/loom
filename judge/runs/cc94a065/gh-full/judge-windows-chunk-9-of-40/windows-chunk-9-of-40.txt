@@ -1,0 +1,75 @@
+RAM-GATE FreePhysicalMemory=13636504KB min=2621440KB waited=3s at 2026-12-10T06:41:05.500Z
+chunk 9/40: 32 of 1272 scenarios
+capability-catalog-crud
+db-legacy-credential-requests-backfill-deliveries
+db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean
+db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner
+db-manual-spawn-reuses-a-live-setup-session-and-a-non-dev-install-refuses-a-second-live-lead
+db-a-boot-finishes-a-landed-merge-and-resolves-a-dangling-request-once-and-never-undoes-a-manual-move
+merge-solo-confirm-is-not-fooled-by-a-forged-tip-advance-ref-and-never-refuses-an-unreviewed-worker
+skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag
+vault-routes-refuse-an-operational-directory-and-its-ancestors-and-create-no-git
+merge-solo-squash-keeps-an-identity-given-only-by-the-git-variables
+boot-sweep-finalizes-a-worker-landed-on-the-mainline-branch-and-keeps-one-landed-only-on-the-branch-the-checkout-was-diverted-to
+vault-write-never-initialises-a-repo-inside-a-repo-it-does-not-own
+merge-quarantine-boot-lists-a-missing-repository-once-when-an-unrelated-torn-latch-is-read-beside-its-latch
+idle-nudge-for-a-taskless-worker-says-it-never-called-worker-report
+mcp-manager-question-notice-advisory-and-bounded-pull
+mcp-a-solo-merge-confirm-refuses-a-card-title-carrying-an-html-entity-and-lands-a-clean-one
+mcp-lead-project-update-rebinds-the-repo-path-only-for-an-ordinary-project-without-live-worktrees
+mcp-companion-grant-changes-bind-the-live-companion-and-a-downgrade-cools-its-trust-window
+worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task-a-missing-worktree-a-missing-branch-and-a-claimed-task-and-change-nothing
+pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role
+pty-schedule-prompt-is-stored-trimmed-to-null-when-blank-and-cleared-on-update
+pty-held-fyi-is-dropped-when-its-worker-starts-another-turn-while-another-workers-copy-stays-held
+rest-the-seeded-profiles-include-the-platform-auditor-under-dev-mode
+rest-companion-recycle-of-an-exhausted-companion-posted-twice-together-recycles-once-and-refuses-the-second-as-not-exhausted
+rest-manager-spawns-a-worker-unattended-from-its-own-turn
+rest-harness-drain-lists-exactly-the-live-sessions-a-fresh-spawn-would-move-and-recomputes
+companion-provision-config-and-status
+e2e-board-position-priority-writes
+skills-bundled-edit-and-reset
+orch-companion-chat-reply-and-notify-lead
+rest-board-defaults
+setup-project-create-init-and-reads
+
+(node:2960) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 1674ms)
+PASS  db-legacy-credential-requests-backfill-deliveries  answered and consumed credential Requests with no delivery rows are backfilled into deliveries once at boot (pending, provisioned and cancelled ones are not), keep their sealed bytes and answer time, a further boot adds none, and a table without undeliverable_notified_at or the provisioning columns opens in place  (15 checks, 12235ms)
+PASS  db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean  a manager recycle whose wake move fails once is retried: it answers the successor with no halt, files a complete event without failed steps and no transfer-failed event, and the worker, wake and question all belong to the successor  (11 checks, 14699ms)
+PASS  db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner  a crash while a recycle's successor never started, the predecessor's engine transcript having been removed, makes the next boot file one stranded event naming the successor, show the predecessor exited on the live list with the orphaned-fleet banner, clear the settle marker, leave the wake on the successor and the successor linked  (9 checks, 10139ms)
+PASS  db-manual-spawn-reuses-a-live-setup-session-and-a-non-dev-install-refuses-a-second-live-lead  spawning the Setup Assistant on an agent that already has a live one returns that session and starts no engine, and after it is stopped a new spawn mints a new row and never resumes the stopped one, and when a live session sits beside a more recently active exited one (a rewritten database) a spawn returns the live one; on an install without the dev flag a second Platform Lead spawn while one is live is refused with an error and starts no engine, and once the first is stopped a new Lead spawn succeeds and does not resume it  (13 checks, 6557ms)
+PASS  db-a-boot-finishes-a-landed-merge-and-resolves-a-dangling-request-once-and-never-undoes-a-manual-move  a daemon booted after a merge request's branch and worktree are gone and its card is done files one reconciling merge_done for it while a request whose card is not done gets none, a later boot finishes a squash that landed with the worker's branch trailer once (card done, worktree and branch removed, one merge_done), and a still later boot neither repeats a merge_done nor moves a card the manager put into another lane, which can then be dispatched again  (23 checks, 95295ms)
+PASS  merge-solo-confirm-is-not-fooled-by-a-forged-tip-advance-ref-and-never-refuses-an-unreviewed-worker  a worker that writes a refs/loom/tip-advance ref naming its reviewed tip does not launder a later commit, which is still refused, while a worker that was never reviewed lands as before  (3 checks, 50438ms)
+PASS  skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag  a store copy that differs from its shipped text only by line endings reads unedited; a real edit reads edited; publish copies it over the asset and reset takes the shipped text back, both clearing the flag; a user-made skill cannot be published  (14 checks, 2656ms)
+PASS  vault-routes-refuse-an-operational-directory-and-its-ancestors-and-create-no-git  a project whose vault is the daemon's own home, a directory holding a loom.db, a directory holding a worktrees folder or an ancestor of the home gets an operational-directory refusal on the vault write, create and delete routes, with no file written and no git repository created, while a sibling directory of the home and an ordinary vault still write and commit  (2 checks, 4897ms)
+PASS  merge-solo-squash-keeps-an-identity-given-only-by-the-git-variables  a solo squash with the identity only in the GIT_AUTHOR_* and GIT_COMMITTER_* variables lands under them  (2 checks, 28046ms)
+PASS  boot-sweep-finalizes-a-worker-landed-on-the-mainline-branch-and-keeps-one-landed-only-on-the-branch-the-checkout-was-diverted-to  after a restart, a worker whose trailer commit is on the mainline branch is finalized, while one whose trailer commit is only on a stray branch the canonical checkout sits on keeps its worktree and card and has no merge done event  (5 checks, 75074ms)
+PASS  vault-write-never-initialises-a-repo-inside-a-repo-it-does-not-own  a vault write whose vault is a folder of some other git repository, or a folder made to look like a bare repository inside one, writes the file but commits nothing and creates no repository of its own, while a vault in no repository at all is initialised and committed  (4 checks, 1308ms)
+PASS  merge-quarantine-boot-lists-a-missing-repository-once-when-an-unrelated-torn-latch-is-read-beside-its-latch  a latch of a repository that does not exist, filed at the key of a real registered repository, is listed once at boot and on two later boots when a torn latch file that matches no registered repository is read beside it, and a clear of the missing repository by its path lifts it for good  (5 checks, 7042ms)
+PASS  idle-nudge-for-a-taskless-worker-says-it-never-called-worker-report  a worker spawned without a card whose turn ends draws a nudge that says it never called worker_report and that there is no board card to check, delivered to a manager that was busy when it went idle  (6 checks, 46313ms)
+PASS  mcp-manager-question-notice-advisory-and-bounded-pull  a notice that carries action or fulfillmentTarget is filed with a non-blocking advisory (other shapes get none), and question_pull returns an oldest-first prefix within its size budget with a remaining count, consuming only what it returned  (17 checks, 9841ms)
+PASS  mcp-a-solo-merge-confirm-refuses-a-card-title-carrying-an-html-entity-and-lands-a-clean-one  worker_merge_confirm refuses a card whose title carries an HTML entity, whether the entity came from an edit or from a per-call allow at the write boundary, leaving main, the branch and the card untouched and recording one merge_rejected event, lands a clean title with that title as the one squash subject, and does not refuse an entity title whose content already landed out of band  (19 checks, 94653ms)
+PASS  mcp-lead-project-update-rebinds-the-repo-path-only-for-an-ordinary-project-without-live-worktrees  the Lead's project_update takes repoPath, refuses a non-repository and the reserved home project and an unknown project, is blocked by a live worktree session (naming it) until that worker exits, updates name and vaultPath beside repoPath, and the Setup Assistant's project_update has no repoPath so a smuggled one rejects the whole call  (17 checks, 19567ms)
+PASS  mcp-companion-grant-changes-bind-the-live-companion-and-a-downgrade-cools-its-trust-window  revoking the session-steer grant stops the very next steer from landing without a respawn (the tool is gone and nothing reaches the target), and downgrading then re-upgrading a decisions-relay grant makes the next decision propose again where the warm window had resolved it directly  (15 checks, 24387ms)
+PASS  worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task-a-missing-worktree-a-missing-branch-and-a-claimed-task-and-change-nothing  worker_resume refuses a worker of another manager with not your worker, a live worker with already-live, a worker whose task merged with merged naming worker_revive, a worker whose worktree is gone, one whose branch is gone, and one whose task another live worker holds, each whole and with the worker, its wakes and its events exactly as before  (10 checks, 141843ms)
+PASS  pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role  every engine's settings file denies edits of exactly the registered LOOM_HOME files and directories (a drive-rooted and a plain spelling of each on Windows and one on POSIX, no Write rule, and never scratch, workspaces or runs); a manager, worker, Setup Assistant, Auditor, Workspace Auditor and assistant also deny edits of the instruction files, a plain session and the Lead do not; the blanket transcript read deny is carried by the manager, Lead, Setup Assistant, Auditor, Workspace Auditor and assistant and not by a plain session or a worker, whose deny names every other project's transcripts and the home's own and not its own project's; a project's own deny entry survives beside them  (52 checks, 11279ms)
+PASS  pty-schedule-prompt-is-stored-trimmed-to-null-when-blank-and-cleared-on-update  a schedule created with a prompt reads it back, one created with no prompt or a blank prompt reads null, an update that leaves the prompt out keeps it, one that sends null or only white space clears it, and a new prompt replaces it  (18 checks, 1645ms)
+PASS  pty-held-fyi-is-dropped-when-its-worker-starts-another-turn-while-another-workers-copy-stays-held  of two held wake-parked idle notices, the one whose worker then starts a turn is gone from the next turn's block while the other worker's notice, held the same way, is still there  (13 checks, 59204ms)
+PASS  rest-the-seeded-profiles-include-the-platform-auditor-under-dev-mode  with LOOM_DEV=1 the profile list holds the Workspace Auditor, Platform-lead and Platform-audit rigs  (3 checks, 1376ms)
+PASS  rest-companion-recycle-of-an-exhausted-companion-posted-twice-together-recycles-once-and-refuses-the-second-as-not-exhausted  two recycle POSTs for one exhausted companion sent together answer one 200 and one 409 with the whole not-exhausted text, start exactly one fresh engine, and leave the companion live on it  (2 checks, 12866ms)
+PASS  rest-manager-spawns-a-worker-unattended-from-its-own-turn  a manager whose turn calls worker_spawn spawns a worker session (role worker, parent the manager) with its worktree on disk and moves the card to in_progress  (5 checks, 12783ms)
+PASS  rest-harness-drain-lists-exactly-the-live-sessions-a-fresh-spawn-would-move-and-recomputes  the harness drain read, under a platform default of codex, lists exactly the live worker sessions whose agent has no pinned harness, leaves a pinned worker, a manager and a stopped worker out, narrows by project, follows a project override, reports done when nothing differs and recomputes from the config alone  (20 checks, 15775ms)
+PASS  companion-provision-config-and-status  provisioning makes a companion with an in-app route, config reads mask the token, edits validate and keep the stored token, status lists it, and deleting the config retires the session  (22 checks, 8683ms)
+PASS  e2e-board-position-priority-writes  POST /api/tasks/:id persists position and priority, refuses a non-finite position or unknown priority, and leaves neighbours alone  (11 checks, 200ms)
+PASS  skills-bundled-edit-and-reset  editing a bundled skill marks it customized, reset restores the shipped text, and its update diff is readable  (9 checks, 1469ms)
+PASS  orch-companion-chat-reply-and-notify-lead  chat_reply reaches a connected in-app chat and says so when nobody is listening; notify_lead files a durable message for the lead  (7 checks, 11767ms)
+PASS  rest-board-defaults  a fresh project's board has the default columns and roles  (2 checks, 185ms)
+PASS  setup-project-create-init-and-reads  project_create and project_init bind a project through the agent validator and refuse bad paths and human-only config; project_get and list_all_projects read it back  (18 checks, 8401ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+32/32 scenarios green, 393 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 9/40 EXIT=0
+EXIT=0

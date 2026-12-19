@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=3919816KB min=524288KB waited=0s at 2026-12-10T22:16:29.779Z
+judgebox run, commit b0edd9a761939ef60fde4cc86f71d11f29d7fe87 tree da6b695b5b759884755ba17394602fb631529271 (card 2fe0d8a9, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/2fe0d8a9/mutants-2.json m6901 m6902 m6903
+MEM MemAvailable: 10673924 kB
+== control (unmutated): loom lib a_worktree_whose_dot_git_is_a_directory_with_a_commondir_redirect_is_refused  ran=1 failed=0
+== m6901 a-dot-git-directory-with-a-commondir-is-accepted  file=crates/loom/src/canonical_git.rs  filter=a_worktree_whose_dot_git_is_a_directory_with_a_commondir_redirect_is_refused
+-   && !(meta.is_dir() && dot_git.join("commondir").exists())
++  
+m6901 KILLED ran=1 failed=1
+test recover::nul_scan::scan::tests::a_worktree_whose_dot_git_is_a_directory_with_a_commondir_redirect_is_refused ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 560 filtered out; finished in 0.05s
+thread 'recover::nul_scan::scan::tests::a_worktree_whose_dot_git_is_a_directory_with_a_commondir_redirect_is_refused' (1132498) panicked at crates/loom/src/recover/nul_scan/scan/tests.rs:203:5:
+  left: Some(NulScan { count: 1, tracked_count: 0, untracked_count: 1, paths: [], untracked_paths: ["z.rs"] })
+ right: None
+== control (unmutated): loom lib a_fifo_in_the_worktree_is_skipped_without_waiting_for_a_writer  ran=1 failed=0
+== m6902 the-file-open-can-block-on-a-fifo  file=crates/loom/src/recover/nul_scan/sample.rs  filter=a_fifo_in_the_worktree_is_skipped_without_waiting_for_a_writer
+-          options.custom_flags(libc::O_NONBLOCK);
++          options.custom_flags(0);
+m6902 KILLED ran=1 failed=1
+test recover::nul_scan::sample::tests::a_fifo_in_the_worktree_is_skipped_without_waiting_for_a_writer ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 560 filtered out; finished in 10.00s
+thread 'recover::nul_scan::sample::tests::a_fifo_in_the_worktree_is_skipped_without_waiting_for_a_writer' (1133390) panicked at crates/loom/src/recover/nul_scan/sample/tests.rs:120:71:
+== control (unmutated): loom lib a_worktree_whose_dot_git_is_a_symlink_is_refused  ran=1 failed=0
+== m6903 a-symlinked-dot-git-is-accepted  file=crates/loom/src/canonical_git.rs  filter=a_worktree_whose_dot_git_is_a_symlink_is_refused
+-  !meta.file_type().is_symlink() && 
++  
+m6903 KILLED ran=1 failed=1
+test recover::nul_scan::scan::tests::a_worktree_whose_dot_git_is_a_symlink_is_refused ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 560 filtered out; finished in 0.03s
+thread 'recover::nul_scan::scan::tests::a_worktree_whose_dot_git_is_a_symlink_is_refused' (1134805) panicked at crates/loom/src/recover/nul_scan/scan/tests.rs:216:5:
+  left: Some(NulScan { count: 0, tracked_count: 0, untracked_count: 0, paths: [], untracked_paths: [] })
+ right: None
+EXIT-mutants2=0
+EXIT=0

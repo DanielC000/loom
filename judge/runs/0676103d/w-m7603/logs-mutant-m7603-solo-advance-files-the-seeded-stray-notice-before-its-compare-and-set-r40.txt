@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7603-solo-advance-files-the-seeded-stray-notice-before-its-compare-and-set-r40\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+margin: before the reset 63 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 131 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 133 ms after the read was held (the daemon's own bound on it is 10000 ms)
+landing verdict: {"merged":true}
+FAIL  landing-files-no-seeded-stray-notice-when-the-human-reset-lands-during-its-held-resolver-read-and-the-default-branch-disagrees  a first landing whose origin/HEAD read is held, with a declined default branch and the human reset answered meanwhile, leaves the reset's watermark and files no seeded-stray event or nudge  (14 checks, 42911ms)
+        x the whole list of mainline events is exactly the reset's own -- expected [{"projectId":"f549895e-a5ab-414a-8fe1-d2c8bfad2c0a","repoKey":"primary","source":"human-reset","severity":"low","reset":true,"reason":"mainline watermark reset by a human","adoptedTrust":{"branch":"winner","sha":"2efddb1c2d319fab2ffdcbcf1f26a3671390bf5d"}}] got [{"projectId":"f549895e-a5ab-414a-8fe1-d2c8bfad2c0a","repoKey":"primary","branch":"master","severity":"low","evidence":["first-sight-seeded-stray"],"expectedBranch":"judge-other-default","suspectShas":["2efddb1c2d319fab2ffdcbcf1f26a3671390bf5d"],"source":"landing","reason":"first sight at a landing:
+        x no mainline nudge reached the manager's stdin -- expected 0 got 1
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:6556) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] landing-files-no-seeded-stray-notice-when-the-human-reset-lands-during-its-held-resolver-read-and-the-default-branch-disagrees: kept D:\a\loom\loom\out-kept-failures-windows-m7603-solo-advance-files-the-seeded-stray-notice-before-its-compare-and-\landing-files-no-seeded-stray-notice-when-the-human-reset-lands-during-its-held--1797446296849.log
+
+EXIT=1

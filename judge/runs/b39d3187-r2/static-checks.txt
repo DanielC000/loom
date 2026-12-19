@@ -1,0 +1,72 @@
+### node judge/tools/check-row-notes.mjs
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 677 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+### node judge/traceability/map-b1.mjs --check
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 746, covered-by 82, candidate 0, not yet 760, dropped 35; reviewed 915, round rows 696
+exit=0
+### node judge/traceability/build-matrix.mjs --check
+superseded (information): mainline-watch-branch-divert.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round16.tsv, round 16)
+superseded (information): mainline-worker-branch-migration.mjs: not yet (b1-db-round1.tsv, round 1) -> scenario (b1-db-round16.tsv, round 16)
+round rows: 696 rows reproduce in b1-tests.tsv
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 746, covered-by 82, candidate 0, not yet 760, dropped 35; reviewed 915, round rows 696
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 677 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+### node judge/tools/check-label-length.mjs
+ok: no new check label over 150 characters, no stale allowlist entry
+exit=0
+### node judge/mutants/run-mutants.mjs --check-finds --only m3706-,m3707-,m3708-,m3709-,m3710-,m3711-,m3712-,m3713-,m3714-,m3715-
+10 mutant(s): every find matches exactly once
+exit=0
+### timeout 300 node judge/tools/verdict-of-op-selftest.mjs
+PASS  a solo-only re-caller is caught by the solo cases alone
+PASS  a variant that ignores the op id gate_status names is caught
+PASS  callSettled, callUntilSettled and batchResultOfLanded satisfy every case
+PASS  the old callSettled (a second call after a pending answer) is caught by the callSettled cases alone
+PASS  a batch reader that replays any settled verdict is caught by the landed cases alone
+PASS  a callUntilSettled that calls again after a pending answer is caught by the until cases alone
+exit=0
+### timeout 300 node judge/tools/check-row-notes-selftest.mjs
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+exit=0
+### timeout 300 node judge/tools/mutant-verdict-selftest.mjs
+PASS  exit 2 (harness error) is NOT killed
+PASS  exit 0 survives
+PASS  a control at exit 0 is ok, at exit 1 is not
+PASS  a noop at exit 0 is ok, at exit 1 with only a notes failure is not
+
+mutant verdict selftest green
+exit=0
+### timeout 300 node judge/tools/run-mutants-cli-selftest.mjs
+PASS  control: a mutant of fixtures/fake-claude.mjs is not refused (--check-finds passes)
+PASS  on an old git the requirement-marked mutants read SKIPPED (requirement), run nothing, and exit 3
+PASS  a simulated host that would run a real mutant exits 2 naming it, runs and copies nothing
+PASS  an empty JUDGE_HOST_GIT exits 2 before any mutant runs
+PASS  an unparseable JUDGE_HOST_GIT exits 2 before any mutant runs
+PASS  a real host with no runnable git exits 2 instead of skipping
+exit=0
+### timeout 300 node judge/tools/scrub-selftest.mjs
+PASS  an allowlisted over-cap label is green
+PASS  a STALE allowlist entry (label edited, or now within the cap) is red
+PASS  a multi-line over-cap template label measures and keys the same as CRLF and as LF
+PASS  scrubCheck keeps a 202-char label whole and cuts only the detail
+PASS  scrubCheck passes null through and keeps a detail-less label whole
+scrub selftest ok
+exit=0
+### timeout 300 node judge/tools/confirm-selftest.mjs
+PASS  run-mutants.mjs: negative control: the same scan fails once the start-up removal is gone
+PASS  run-independent.mjs: the baseline copy is removed at start, before it is first copied
+PASS  run-independent.mjs: negative control: the same scan fails once the start-up removal is gone
+PASS  git ignores the baseline copy path
+
+confirm selftest green
+exit=0
+### node judge/mutants/run-mutants.mjs --check-finds
+2498 mutant(s): every find matches exactly once
+exit=0

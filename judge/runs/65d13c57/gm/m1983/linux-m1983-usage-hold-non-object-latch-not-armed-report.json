@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1983-usage-hold-non-object-latch-not-armed",
+  "firstPass": "killed",
+  "scenario": "rest-usage-limits-reports-whether-the-usage-hold-latch-is-armed",
+  "check": "a corrupt or non-object latch file reads as armed, so the clear button stays reachable -- expected [[\"garbage text\",true],[\"an empty file\",true],[\"JSON null\",true],[\"a JSON number\",true]] got [[\"garbage text\",true],[\"an empty file\",true],[\"JSON null\",false],[\"a JSON number\",false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a corrupt or non-object latch file reads as armed, so the clear button stays reachable -- expected [[\"garbage text\",true],[\"an empty file\",true],[\"JSON null\",true],[\"a JSON number\",true]] got [[\"garbage text\",true],[\"an empty file\",true],[\"JSON null\",false],[\"a JSON number\",false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a corrupt or non-object latch file reads as armed, so the clear button stays reachable -- expected [[\"garbage text\",true],[\"an empty file\",true],[\"JSON null\",true],[\"a JSON number\",true]] got [[\"garbage text\",true],[\"an empty file\",true],[\"JSON null\",false],[\"a JSON number\",false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70bbecb2d20fb5e5bbdf2739995ca316d8baba41",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T12:42:54.962Z"
+ }
+]

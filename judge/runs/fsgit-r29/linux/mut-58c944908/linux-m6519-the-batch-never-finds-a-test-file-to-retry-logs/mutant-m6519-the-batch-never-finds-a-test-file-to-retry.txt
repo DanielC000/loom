@@ -1,0 +1,22 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369/packages/daemon/.judge-mutant-m6519-the-batch-never-finds-a-test-file-to-retry/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-retry.mjs:38<-runner.mjs:280 merge_batch: answered 5600ms
+FAIL  merge-batch-lands-both-branches-after-a-passing-single-file-retry-and-says-it-was-a-weaker-pass  a batch gate that fails once on one named test file is retried for that file alone with --only=, passes, lands both branches and records the retry as a weaker pass for the batch  (8 checks, 48979ms)
+        x the batch landed both branches, naming its op -- expected [true,2,"string"] got [false,null,"string"]
+        x the gate command ran once and the retry ran once, for the named file alone -- expected [1,["--only=flaky-batch-pass"]] got [3,[]]
+        x the answer names the retried file, that the retry passed, and the weaker-pass warning with the batch clause for 2 branches -- expected ["flaky-batch-pass",true,"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 'flaky-batch-pass' in isolation once. The cause is not established by this signal alone — plausible explanations include a timeout kill, host contention, an order-dependent/cross-test-pollution bug, or got [null,null,null]
+        x the settled op carries the same retry fields and the same warning -- expected ["pass","flaky-batch-pass",true,"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 'flaky-batch-pass' in isolation once. The cause is not established by this signal alone — plausible explanations include a timeout kill, host contention, an order-dependent/cross-test-pollution  got ["fail",null,null,null]
+        x it counts 2 batch branches, landed, and shows a measured false transient retry with no transient warning -- expected [2,true,false,false] got [2,null,false,false]
+        x the answer's op id is the history row's op id, and the row records the retry and no decline reason -- expected ["df14e6b6-dba4-4497-8df8-a706f5f62241","flaky-batch-pass",true,null] got ["df14e6b6-dba4-4497-8df8-a706f5f62241",null,null,"no-fail-tier-match"]
+        x the row is one passing batch row of 2 branches -- expected [true,true,2,false] got [false,true,2,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:82943) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-lands-both-branches-after-a-passing-single-file-retry-and-says-it-was-a-weaker-pass: kept <home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369/t/judge-failures/merge-batch-lands-both-branches-after-a-passing-single-file-retry-and-says-it-wa-1796751575136.log
+
+EXIT=1

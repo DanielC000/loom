@@ -1,0 +1,11 @@
+[
+  {"id":"m6457","name":"the-relocated-root-is-not-folded","file":"crates/loom-engine/src/claude_config.rs","old":"join_normalized(&self.user_settings_dir().to_string_lossy(), \"projects\", platform)","new":"format!(\"{}/projects\", self.user_settings_dir().to_string_lossy())","crate":"loom-engine","filter":"deny_rules::tests"},
+  {"id":"m6458","name":"a-trailing-dot-id-is-accepted","file":"crates/loom/src/spawn_env.rs","old":"&& !id.ends_with('.')","new":"","crate":"loom","filter":"spawn_env::tests"},
+  {"id":"m6459","name":"the-union-dedupes-within-its-batch","file":"crates/loom-engine/src/permission_rules.rs","old":"deny.extend(missing);","new":"for rule in missing { if !deny.contains(&rule) { deny.push(rule); } }","crate":"loom-engine","filter":"permission_rules::tests"},
+  {"id":"m6459","name":"the-union-dedupes-within-its-batch","file":"crates/loom-engine/src/permission_rules.rs","old":"deny.extend(missing);","new":"for rule in missing { if !deny.contains(&rule) { deny.push(rule); } }","crate":"loom-engine","filter":"deny_rules::tests"},
+  {"id":"m6460","name":"a-windows-env-name-match-is-case-sensitive","file":"crates/loom-engine/src/env.rs","old":"EnvPlatform::Windows => a.to_uppercase() == b.to_uppercase(),","new":"EnvPlatform::Windows => a == b,","crate":"loom-engine","filter":"env::tests"},
+  {"id":"m6461","name":"the-windows-home-comparison-is-case-sensitive","file":"crates/loom-engine/src/deny_rules.rs","old":"EnvPlatform::Windows => slashed.to_lowercase(),","new":"EnvPlatform::Windows => slashed,","crate":"loom-engine","filter":"deny_rules::tests"},
+  {"id":"m6462","name":"the-verbatim-strip-re-encodes-a-non-unicode-path","file":"crates/loom-engine/src/fspath.rs","old":".map(|rest| OsString::from_vec(rest.to_vec()))","new":".map(|rest| OsString::from(String::from_utf8_lossy(rest).into_owned()))","crate":"loom-engine","filter":"fspath::tests"},
+  {"id":"m6463","name":"a-relative-join-drops-a-leading-dot-dot","file":"crates/loom-engine/src/fspath.rs","old":"_ => parts.push(\"..\"),","new":"_ => {}","crate":"loom-engine","filter":"fspath::tests"},
+  {"id":"m6464","name":"a-windows-drive-prefix-is-not-read","file":"crates/loom-engine/src/fspath.rs","old":"if bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' {","new":"if false {","crate":"loom-engine","filter":"fspath::tests"}
+]

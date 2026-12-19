@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not  a graceful stop through POST /internal/shutdown leaves last-shutdown.json with the intentional kind, that route as its detail, no signal and the daemon's pid; the next boot deletes it, and deletes a corrupt, an unknown-kind and a signal-kind one too; a hard kill leaves none; on a host with signals a SIGTERM leaves a signal-kind record  (13 checks, 1 SKIPPED, 11187ms)
+        ~ SKIPPED (signal) a SIGTERM leaves a signal-kind record naming the signal -- Windows has no signal delivery to a node child that runs its handlers
+        x (boot) the next boot deleted the marker -- expected false got true
+        x (boot) the boot over a corrupt record deleted it -- expected false got true
+        x (boot) the boot over a record of an unknown kind deleted it -- expected false got true
+        x (boot) the boot over a signal-kind record deleted it -- expected false got true
+        x (kill) a hard kill left no marker for the boot to find -- expected false got true
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:48896) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not: kept <home>\AppData\Local\Temp\judge-failures\shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-1796139571532.log
+
+EXIT=1

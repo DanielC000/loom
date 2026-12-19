@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14932412KB min=2621440KB waited=0s at 2026-12-18T12:26:41.110Z
+OK   m2551-retained-worktree-project-filter-is-ignored  exit=1  killed (rule-3 confirmed) by rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-and-excludes-a-clean-one: x (d) another project's filter is empty -- expected {"count":0,"entries":[]} got {"count":3,"entries":[{"worktreePath":"/tmp/lj-Jxq3kb/h-worktrees/a7b  64s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

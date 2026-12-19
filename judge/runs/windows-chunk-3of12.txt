@@ -1,0 +1,67 @@
+chunk 3/12: 25 of 297 scenarios
+setup-home-templates-and-init
+mainline-watermark-reset-and-commondir-repin
+board-explicit-columns-override-the-default
+session-kickoff-once-never-on-resume-and-handoff-on-recycle
+platform-git-branch-name-shape-and-pathspec-refusals
+connections-are-not-a-project-config-field
+tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap
+companion-bindings-senders-home-pairing
+contract-responses-setup
+contract-platform-handoff-text
+e2e-board-done-window
+e2e-gates-history-rows-filter-and-paging
+e2e-project-lifecycle-vault-move-and-repo-entries
+preset-suggestions-dedupe-adopt-dismiss
+mcp-platform-surface
+merge-quarantine-batch-raise
+internal-update-refused-for-a-from-source-daemon
+orch-manager-end-and-recycle
+persist-graceful-shutdown-exit
+platform-adopt-orphaned-workers-refusals
+rest-skills-seeded
+session-rate-limit-clear-and-modal-hold
+session-stop-escalates-and-reaps-descendants
+surfaces-reserved-home-and-elevated-rig-asymmetry
+mcp-mounts-follow-session-role
+
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 1897ms)
+PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 205ms)
+PASS  board-explicit-columns-override-the-default  a project's explicit column layout replaces the platform default and a fresh project still reads the default  (4 checks, 298ms)
+PASS  session-kickoff-once-never-on-resume-and-handoff-on-recycle  a worker's kickoff reaches its engine exactly once, a resume delivers nothing new, and a recycled manager's successor receives its continuation exactly once  (8 checks, 49120ms)
+PASS  platform-git-branch-name-shape-and-pathspec-refusals  git_checkout and git_create_branch refuse unsafe names, pathspec lookalikes never touch a dirty tracked file or detach HEAD, and the branch set never grows from a refusal  (24 checks, 7488ms)
+PASS  connections-are-not-a-project-config-field  a project config PATCH carrying a connections key is refused with a 400 and stores nothing  (3 checks, 168ms)
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/adr/aadd1122-adr.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/55554444-mid.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/99998888-huge.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/9e30ce1f-real.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions/deadc0de-fake.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/investigations/bbcc3344-incident/findings.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/bar.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/huge.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/mid.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/s.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/z.txt', LF will be replaced by CRLF the next time Git touches it
+PASS  tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap  decisions_for verifies sha: anchors against real history, refuses a path escape, reads the adr and investigations stores, resolves a symbol to its file, and names a file too large to scan  (15 checks, 6946ms)
+PASS  companion-bindings-senders-home-pairing  a chat binding needs a companion, a channel, a numeric DM chat id and a scope, a route binds once, allowed senders and pairing codes validate, and a home needs a live binding  (33 checks, 5682ms)
+PASS  contract-responses-setup  the setup operator's list, create, template and skill tools answer with their full pinned response shapes  (8 checks, 7059ms)
+PASS  contract-platform-handoff-text  the continuation a recycled platform lead's successor receives is pinned in full  (4 checks, 15774ms)
+PASS  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 318ms)
+PASS  e2e-gates-history-rows-filter-and-paging  gate history lists a green and a red worker gate newest first with outcome, session, task, branch, duration and gateRan, filters by project and pages with a true total  (11 checks, 46545ms)
+PASS  e2e-project-lifecycle-vault-move-and-repo-entries  moving the vault round-trips and reports agents whose startup prompt names the old path; a vault inside the repo and bad repo entries are refused with named causes  (17 checks, 1105ms)
+PASS  preset-suggestions-dedupe-adopt-dismiss  a suggestion is deduped against presets and other suggestions, adopting mints a preset once, dismissing hides it, and stale ids conflict  (18 checks, 33ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 5030ms)
+PASS  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a clear the same batch is a real attempt that lands  (12 checks, 104934ms)
+PASS  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 14ms)
+PASS  orch-manager-end-and-recycle  end_me refuses while the manager has live workers and stops it otherwise; recycle_me hands the seat to a successor and closes the old session  (6 checks, 59032ms)
+PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 1694ms)
+PASS  platform-adopt-orphaned-workers-refusals  session_adopt_orphaned_workers refuses an unknown session, the same session twice, a manager that is still live and a stopped manager with no live workers  (7 checks, 9797ms)
+PASS  rest-skills-seeded  bundled skills are seeded and readable by name  (7 checks, 93ms)
+PASS  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 5004ms)
+PASS  session-stop-escalates-and-reaps-descendants  a graceful stop of an engine that ignores Ctrl-C escalates to a hard kill, and no process of the session survives  (7 checks, 12274ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 11540ms)
+PASS  mcp-mounts-follow-session-role  each session can reach exactly the MCP mounts its role was given, and no other router  (34 checks, 17465ms)
+
+25/25 scenarios green, 305 checks, 0 skipped
+CHUNK 3/12 EXIT=0

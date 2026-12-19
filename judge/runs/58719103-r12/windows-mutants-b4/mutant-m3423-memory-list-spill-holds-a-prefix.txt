@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory  memory_list on a project with two small notes answers two NDJSON lines and no pointer, and after enough two-thousand-character notes to pass the inline budget answers one pointer object whose file lies under the calling session's own scratch directory and holds one parseable line per note  (4 checks, 9516ms)
+        x (a) notesChars is the file's own length and the file holds one parseable line per note including the first big one -- expected [48010,31,31,true] got [48010,19,20,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:5544) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory: kept <home>\AppData\Local\Temp\judge-failures\mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-1795979128640.log
+
+EXIT=1

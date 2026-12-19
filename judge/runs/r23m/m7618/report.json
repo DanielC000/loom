@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7618-batch-landing-records-no-ledger-row-r23",
+  "firstPass": "killed",
+  "scenario": "db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone",
+  "check": "the batch added exactly one ledger row, not one per candidate -- expected 2 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch added exactly one ledger row, not one per candidate -- expected 2 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch added exactly one ledger row, not one per candidate -- expected 2 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "85f7d937b5f049ff2b088e2c24214eb7952996d2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T23:34:45.386Z"
+ }
+]

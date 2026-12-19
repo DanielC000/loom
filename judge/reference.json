@@ -1,0 +1,6 @@
+{
+  "source": "primary repo, branch main, paths packages/**, bin/** and docs/decisions/**",
+  "sha": "011789bcace073c480903e597e6c820d759b50d5",
+  "subject": "fix(orchestration): keep the parked notice for a resent wedged message",
+  "forkPoint": "934382b4"
+}

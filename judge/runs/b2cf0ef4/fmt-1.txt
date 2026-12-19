@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=2607488KB min=524288KB waited=0s at 2026-12-06T19:11:45.243Z
+judgebox run, commit c9a14419f0031141427f3097c1a57836fa957c41 tree f96653badb066ec30bb1776b85521abbbe192461 (card b2cf0ef4, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11390476 kB
+Diff in <home>/loom-judge/b2cf0ef4-fmt-1783/crates/loom/src/boot.rs:7:
+ use std::path::PathBuf;
+ 
+ use anyhow::{Context, Result};
++use loom_contract::agent::Agent;
+ use loom_contract::config::{resolve_config, ResolvedConfig};
+ use loom_gateway::project_validate::probe::RealProbe;
+ use loom_gateway::project_validate::PathProbe;
+Diff in <home>/loom-judge/b2cf0ef4-fmt-1783/crates/loom/src/boot.rs:13:
+ use loom_gateway::LoopbackSecret;
+-use loom_contract::agent::Agent;
+ use loom_skills::SkillStore;
+ use loom_store::{FirstRunGate, SeedReport, Store, StoreError, Walks};
+ use tokio::net::TcpListener;
+Diff in <home>/loom-judge/b2cf0ef4-fmt-1783/crates/loom/tests/boot_order.rs:234:
+     let env = home.env()?;
+     let prepared = prepare(&env).await?;
+     assert_eq!(first_run_marker(&prepared.store).await?, None);
+-    let FirstRun::Launch(agent) = boot::first_run(&prepared.store, &env).await? else { panic!("the flag-off boot did not ask for a launch") };
++    let FirstRun::Launch(agent) = boot::first_run(&prepared.store, &env).await? else {
++        panic!("the flag-off boot did not ask for a launch")
++    };
+     assert_eq!(agent.name, "Platform");
+     assert_eq!(first_run_marker(&prepared.store).await?, None);
+     Ok(())
+EXIT-fmt=1
+EXIT=1

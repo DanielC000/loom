@@ -1,0 +1,14 @@
+{
+  "status": 200,
+  "body": {
+    "repoKey": "primary",
+    "cadence": "every",
+    "interval": null,
+    "ungatedSinceLastPass": 0,
+    "nextLandingGated": true,
+    "gateOwed": false,
+    "lastPassAt": null,
+    "lastFailure": null,
+    "recent": []
+  }
+}

@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/real_home.rs b/crates/loom/src/real_home.rs
+index 880f43493..88254c536 100644
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -303,7 +303,8 @@ fn database_is_link(home: &Path) -> bool {
+ /// tied to the pin. Any error from either asks refuses.
+ #[cfg(unix)]
+ #[allow(clippy::disallowed_methods, reason = "blocking by contract: the boot runs this on the blocking pool")]
+-fn opened_in_home(_home: &Path, pinned: FileIdentity, opened: &OpenedDb<'_>) -> bool {
++fn opened_in_home(home: &Path, _pinned: FileIdentity, opened: &OpenedDb<'_>) -> bool {
++    let pinned = file_stat(home).map_or(_pinned, |now| now.identity);
+     let unmoved = opened.has_moved().is_ok_and(|moved| !moved);
+     let dir = opened.path().ok().and_then(Path::parent).and_then(|dir| file_stat(dir).ok());
+     unmoved && dir.is_some_and(|dir| dir.is_dir && dir.identity == pinned)

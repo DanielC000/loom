@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=4286740KB min=524288KB waited=0s at 2026-12-13T12:09:21.133Z
+judgebox run, commit f8e004c71ae80eef128a036c862c485a9bbaabfa tree 6e84d6eb77eb444233290df7dc7fab68aca622e0 (card b9aa738d, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11261660 kB
+Diff in <home>/loom-judge/b9aa738d-fmt-28989/crates/loom-store/src/exit_archive.rs:11:
+ use serde_json::json;
+ 
+ use crate::events::{append, NewEvent};
+-use crate::session_archive::archive_row;
+ use crate::repo::best_effort;
++use crate::session_archive::archive_row;
+ use crate::session_lists::{self, workers};
+ use crate::session_parked::is_worker_parked;
+ use crate::session_write::set_last_error;
+EXIT-fmt=1
+EXIT=1

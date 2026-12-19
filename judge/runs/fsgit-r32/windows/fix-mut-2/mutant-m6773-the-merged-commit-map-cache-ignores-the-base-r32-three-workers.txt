@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6773-the-merged-commit-map-cache-ignores-the-base-r32-three-workers\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path  after a restart, with two projects bound to one repository path, the sweep finalizes the worker of the project with no watermark row at setup (the boot tripwire may seed it with the stray branch first; either way it scans the stray branch) and keeps both workers of the project whose stored watermark names main (the second read against main follows the other project's read of the other base), though all three trailer commits are on the stray branch only  (9 checks, 152113ms)
+        x project 2's worker, read against the checked-out stray branch, was finalized -- expected [1,"done",false] got [0,"review",true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:6492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path: kept <home>\AppData\Local\Temp\judge-failures\boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path-1796901648889.log
+
+EXIT=1

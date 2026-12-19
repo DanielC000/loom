@@ -1,0 +1,33 @@
+chunk 12/40: 13 of 523 scenarios
+delivered-credentials-views
+db-legacy-config-history-masks-cleartext-secrets
+merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not
+mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup
+mcp-daemon-env-token-does-not-reach-a-spawned-engine
+merge-gate-skips-a-docs-only-landing-but-not-a-code-one
+rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite
+board-column-layout-contract
+contract-tools-list-manager-supervised
+requests-permission-and-credential-answers
+orch-schedule-tools
+platform-skill-tools
+session-kickoff-delivered-after-ready
+
+(node:21884) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  delivered-credentials-views  delivered credentials list empty for a project, an unknown project is 404, and revoking validates the reason and the id  (4 checks, 969ms)
+PASS  db-legacy-config-history-masks-cleartext-secrets  config history rows written before masking existed have their sessionEnv values and alert-webhook url masked in place at boot, in the route and in the stored bytes, siblings and row counts untouched, and a second boot changes nothing  (42 checks, 3334ms)
+PASS  merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not  any staged canonical change refuses the confirm before the gate runs and stays staged, while an unstaged edit on a path the branch does not change and an unstaged delete of a path it changes do not block the landing  (13 checks, 70791ms)
+PASS  mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup  skill_write and skill_edit on the Platform Lead and skill_write on the Setup Assistant refuse allowed-tools, hooks, inline shell and fenced shell content (and their spelling variants) naming the vector and writing nothing, while a clean skill is written and confirm is still required  (18 checks, 10092ms)
+PASS  mcp-daemon-env-token-does-not-reach-a-spawned-engine  a token variable inherited by the daemon's own environment is not passed on to a session's engine  (3 checks, 1224ms)
+PASS  merge-gate-skips-a-docs-only-landing-but-not-a-code-one  under a red gate command a landing that changes only files under docs/ is let through without running the gate, while a landing that changes code is refused  (3 checks, 43006ms)
+PASS  rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite  a human title/body save holding a stale baseVersion is a 409 conflict carrying the current card and changing nothing, a current one, an omitted one and a field-only move with a bogus one are accepted, and a non-finite or non-numeric position is a 400 that writes nothing from the same patch  (51 checks, 4710ms)
+PASS  board-column-layout-contract  PUT columns validates the layout, rejects a stale editor with 409 and the current layout, and applies a rename  (9 checks, 36ms)
+PASS  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 5829ms)
+PASS  requests-permission-and-credential-answers  a permission answer is validated and records scope and expiry, and a credential answer is acknowledged without ever echoing the secret  (15 checks, 4852ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 4893ms)
+PASS  platform-skill-tools  skill_list, skill_write and skill_edit manage user skills behind the confirm gate and refuse bundled skills on a non-dev install  (22 checks, 5864ms)
+PASS  session-kickoff-delivered-after-ready  a worker's kickoff reaches the engine as its first prompt after the SessionStart hook, never on argv  (6 checks, 22402ms)
+
+13/13 scenarios green, 204 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 12/40 EXIT=0

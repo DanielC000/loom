@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2156-a-branch-with-work-main-lacks-counts-as-landed",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks",
+  "check": "(B1) a late commit on a new path still gates, lands, and files one merge_done that is not a gate-skipped finish -- expected [true,true,null,1,true] got [false,true,\"already-landed\",1,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B1) a late commit on a new path still gates, lands, and files one merge_done that is not a gate-skipped finish -- expected [true,true,null,1,true] got [false,true,\"already-landed\",1,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B1) a late commit on a new path still gates, lands, and files one merge_done that is not a gate-skipped finish -- expected [true,true,null,1,true] got [false,true,\"already-landed\",1,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "db3fe182065aa0d74cfd876a1e2c4d8bf20a69d0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T18:05:04.324Z"
+ }
+]

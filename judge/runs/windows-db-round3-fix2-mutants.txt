@@ -1,0 +1,4 @@
+OK   m1616-setup-reuse-ignores-whether-a-session-is-live  exit=1  killed by db-manual-spawn-reuses-a-live-setup-session-and-a-non-dev-install-refuses-a-second-live-lead: x a spawn after the stop mints a different session -- e768f03d-9914-4896-944e-6005737eece0 vs e768f03d-9914-4896-944e-6005737eece0  6s
+OK   m1618-setup-reuse-takes-the-most-recent-session-before-checking-it-is-live  exit=1  killed by db-manual-spawn-reuses-a-live-setup-session-and-a-non-dev-install-refuses-a-second-live-lead: x with a live session and a more recently active exited one a spawn returns the live one, adds no row and boots no engine -- expected ["2a428bff-dab5-  8s
+
+2/2 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

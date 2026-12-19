@@ -1,0 +1,24 @@
+RAM-GATE FreePhysicalMemory=4640428KB min=524288KB waited=0s at 2026-12-13T06:43:24.143Z
+judgebox run, commit 8558bac667f0696586a8a13c591850eb3862a7ab tree 1c030c52da1afa41f49ac9f99e979d5937a9e5af (card bd882a5e, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/bd882a5e/mutants.json m7255 m7275
+MEM MemAvailable: 11001276 kB
+== control (unmutated): loom lib the_settles_close_cancels_a_question_filed_after_a_halted_alert  ran=1 failed=0
+== m7255 the settle's close cancels no question filed after a halted alert  file=crates/loom/src/recycle/settle.rs  filter=the_settles_close_cancels_a_question_filed_after_a_halted_alert
+-  cancel_stale_escalation_questions(self.store, old, fresh, &alerted_at).await;
++  let _ = &alerted_at;
+m7255 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::the_settles_close_cancels_a_question_filed_after_a_halted_alert_and_spares_an_earlier_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 777 filtered out; finished in 0.42s
+thread 'resume::tests::recycle_settle::halted::the_settles_close_cancels_a_question_filed_after_a_halted_alert_and_spares_an_earlier_one' (691764) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:150:5:
+  left: "pending"
+ right: "cancelled"
+== control (unmutated): loom lib a_successor_that_never_confirms_raises_the_timeout_alert  ran=1 failed=0
+== m7275 the live settle's close cancels no question after a late ready  file=crates/loom/src/recycle/settle.rs  filter=a_successor_that_never_confirms_raises_the_timeout_alert
+-  cancel_stale_escalation_questions(self.store, old, fresh, &alerted_at).await;
++  let _ = &alerted_at;
+m7275 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::a_successor_that_never_confirms_raises_the_timeout_alert_and_a_late_ready_resolves_it_and_cancels_the_stale_question ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 777 filtered out; finished in 10.37s
+thread 'resume::tests::recycle_settle::a_successor_that_never_confirms_raises_the_timeout_alert_and_a_late_ready_resolves_it_and_cancels_the_stale_question' (692711) panicked at crates/loom/src/resume/tests/recycle_settle.rs:51:9:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,220 @@
+RAM-GATE FreePhysicalMemory=6343944KB min=524288KB waited=0s at 2026-12-15T11:47:40.107Z
+judgebox run, commit fc0e37ab41970c1bef09ca14c57ca9ffa52ad2b4 tree 4728c16f871cdcb2ea6b6d1f7ddb9a05eb056398 (card 8d661ee4, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 7248856 kB
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/crash_watch/tests.rs:204:
+         self.calls.fetch_add(1, Ordering::SeqCst);
+         self.attempt_was_filed.store(self.world.count("session_resume_attempt") > 0, Ordering::SeqCst);
+         let fails = self.fails.load(Ordering::SeqCst);
+-        Box::pin(async move { if fails { Err(ResumeError::NotFound) } else { Ok(()) } })
++        Box::pin(async move {
++            if fails {
++                Err(ResumeError::NotFound)
++            } else {
++                Ok(())
++            }
++        })
+     }
+ 
+     fn wait_released(&self, _: &str) -> ControlFuture<()> {
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/crash_watch/tests.rs:267:
+ async fn at_the_cap_it_gives_up_once_with_an_event_a_banner_and_a_notice_to_the_live_manager() {
+     let mut worker = session("s", "worker", "exited");
+     (worker.parent_session_id, worker.task_id) = (Some("m".to_owned()), Some("task-0001-abcd".to_owned()));
+-    let world = World::with(worker, vec![event("session_died", 0, None), event("session_resume_attempt", 1, None), event("session_resume_attempt", 2, None)], 2.0);
++    let world = World::with(
++        worker,
++        vec![event("session_died", 0, None), event("session_resume_attempt", 1, None), event("session_resume_attempt", 2, None)],
++        2.0,
++    );
+     world.sessions.lock().unwrap().insert("m".to_owned(), session("m", "manager", "live"));
+     let resumer = Resumer::new(&world);
+     let sink = Arc::new(RecordOnly::default());
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/crash_watch/tests.rs:287:
+ 
+ #[tokio::test]
+ async fn a_session_that_stayed_live_is_recovered_its_counter_resets_and_its_banner_clears() {
+-    let world = World::with(session("s", "worker", "live"), vec![event("session_died", 0, None), event("session_resume_attempt", 1, None)], 3.0);
++    let world =
++        World::with(session("s", "worker", "live"), vec![event("session_died", 0, None), event("session_resume_attempt", 1, None)], 3.0);
+     let resumer = Resumer::new(&world);
+     let sink = Arc::new(RecordOnly::default());
+     let watcher = watcher(&world, &resumer, &sink).with_stability(Duration::from_secs(60));
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/crash_watch/texts.rs:27:
+         "[loom:auto-recovered] Loom resumed you because a worker reported while you were stopped — its report reached nobody and its branch is waiting. Call worker_list: one or more workers are awaiting your review. Run the review→gate→merge loop on it, then continue orchestrating."
+             .to_owned()
+     } else if role == "platform" {
+-        format!("{LEAD} — re-orient from your home board and your living resume doc, then continue your platform work from where you left off.")
++        format!(
++            "{LEAD} — re-orient from your home board and your living resume doc, then continue your platform work from where you left off."
++        )
+     } else {
+         format!("{LEAD} — re-check your workers' state AND worktrees (some may need attention) and continue orchestrating from where you left off.")
+     };
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/crash_watch.rs:139:
+         if role == "worker" {
+             self.tell_parent(session, attempts).await;
+         }
+-        tracing::warn!("[crash-recovery-watcher] GAVE UP on {} ({role}) after {attempts} re-death(s) — escalated via the session's lastError banner", session.id);
++        tracing::warn!(
++            "[crash-recovery-watcher] GAVE UP on {} ({role}) after {attempts} re-death(s) — escalated via the session's lastError banner",
++            session.id
++        );
+         Ok(())
+     }
+ 
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/crash_watch.rs:156:
+ 
+     /// Records the attempt FIRST, then resumes through the one fleet-resume core, then tells the session to carry on. A cancelled tick files nothing:
+     /// an unattended resume is a spend, and the daemon is stopping.
+-    async fn resume(&self, session: &Session, episode: &Episode<'_>, attempt: usize, max: f64, cancel: &CancellationToken) -> Result<(), String> {
++    async fn resume(
++        &self,
++        session: &Session,
++        episode: &Episode<'_>,
++        attempt: usize,
++        max: f64,
++        cancel: &CancellationToken,
++    ) -> Result<(), String> {
+         if cancel.is_cancelled() {
+             return Ok(());
+         }
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/crash_watch.rs:198:
+         };
+         if let Some(text) = text {
+             let kind = NudgeKind::Warning;
+-            drop(self.nudges.send(Nudge { session_id: session.id.clone(), role: Some(role.to_owned()), text, task_id: session.task_id.clone(), kind }));
++            drop(self.nudges.send(Nudge {
++                session_id: session.id.clone(),
++                role: Some(role.to_owned()),
++                text,
++                task_id: session.task_id.clone(),
++                kind,
++            }));
+         }
+     }
+ }
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/recover/late/halted.rs:7:
+ 
+ use super::shared::{carry_pending, completed, event, unlink_and_archive_dead_successor};
+ use super::{Cx, Finished, LateResumer};
+-use crate::recover::awaiting::derive_awaiting_review;
+ use crate::nudge::{Dispatch, Nudge, NudgeKind, Nudges};
++use crate::recover::awaiting::derive_awaiting_review;
+ use crate::recover::execute::state_json;
+ use crate::recover::{HaltedEarly, Moved};
+ 
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/recover/late/halted.rs:81:
+         short(fresh_id)
+     );
+     // The role stays `manager` whatever the predecessor is, as in TS (service.ts:18239).
+-    let nudge = Nudge { session_id: predecessor_id.to_owned(), role: Some("manager".to_owned()), text, task_id: None, kind: NudgeKind::Warning };
++    let nudge =
++        Nudge { session_id: predecessor_id.to_owned(), role: Some("manager".to_owned()), text, task_id: None, kind: NudgeKind::Warning };
+     if cx.sink.send(nudge).dispatched().await == Dispatch::NotDispatched {
+         tracing::error!(
+             "[halted-recycle-reconcile] nudge to predecessor {} never dispatched — marker left set for a later boot to retry",
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/recycle.rs:30:
+ pub use continuation::continuation_prompt;
+ pub use error::RecycleError;
+ pub use finish::Finish;
+-pub(crate) use recovery::{RECOVERABLE_ROLES, TRIGGERS};
+ pub use recovery::{will_recover_automatically, Facts, NeverPaused, Paused, Recovery};
++pub(crate) use recovery::{RECOVERABLE_ROLES, TRIGGERS};
+ pub use settle::{settle, Fleet, Reclaimed, Settled, Settler, Timings, Workers};
+ pub use transfer::{ownership_transfer, run_with_one_retry, Step, Transfer};
+ pub use watch::{watch, Down, Halted, HaltedWorld, Watched};
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/resume/tests/durable_nudge.rs:47:
+     let records = held(&rig).await;
+     assert_eq!(records.len(), 1, "{records:?}");
+     let detail = records[0].detail.clone().unwrap();
+-    assert_eq!((detail["kind"].as_str(), detail["sender"].as_str(), detail["rootMsgId"] == detail["msgId"]), (Some("warning"), Some("system"), true));
++    assert_eq!(
++        (detail["kind"].as_str(), detail["sender"].as_str(), detail["rootMsgId"] == detail["msgId"]),
++        (Some("warning"), Some("system"), true)
++    );
+     assert_eq!(records[0].task_id.as_deref(), Some("t1"));
+     let queued = rig.svc.inner.start.registry().get("m1").unwrap().flush_pending().await.unwrap();
+     assert_eq!(queued.len(), 1, "the entry sits on the live queue");
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/resume/tests/durable_nudge.rs:54:
+     assert!(queued[0].is_durable(), "a delivered entry resolves its record");
+-    assert_eq!(Some(queued[0].logical_id.as_str()), record_root(&records[0]), "the recycle carry finds the record by the entry's logical id");
++    assert_eq!(
++        Some(queued[0].logical_id.as_str()),
++        record_root(&records[0]),
++        "the recycle carry finds the record by the entry's logical id"
++    );
+     assert!(sink.stop(Duration::from_secs(5)).await);
+ }
+ 
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/resume/tests/durable_nudge.rs:86:
+     let rig = rig("durable-nudge-down").await;
+     manager(&rig).await;
+     let sink = sink(&rig);
+-    assert_eq!(sink.send(nudge("manager")).dispatched().await, Dispatch::Dispatched, "a session nobody holds will never connect, so no wait");
++    assert_eq!(
++        sink.send(nudge("manager")).dispatched().await,
++        Dispatch::Dispatched,
++        "a session nobody holds will never connect, so no wait"
++    );
+     assert_eq!(held(&rig).await.len(), 1);
+     assert!(sink.stop(Duration::from_secs(5)).await);
+ }
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/resume/tests/durable_nudge.rs:98:
+     let sink = sink(&rig);
+     let carrying = queue_gate::carry().await;
+     let mut receipt = Box::pin(sink.send(nudge("platform")).dispatched());
+-    assert!(tokio::time::timeout(Duration::from_millis(300), &mut receipt).await.is_err(), "a nudge is not queued while a carry holds the queue");
++    assert!(
++        tokio::time::timeout(Duration::from_millis(300), &mut receipt).await.is_err(),
++        "a nudge is not queued while a carry holds the queue"
++    );
+     assert!(held(&rig).await.is_empty(), "no record is written under a carry");
+     drop(carrying);
+     assert_eq!(tokio::time::timeout(Duration::from_secs(20), receipt).await.expect("the carry let go"), Dispatch::Dispatched);
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/main.rs:9:
+ use loom::cap_queue::CapQueue;
+ use loom::crash_watch::{self, AlwaysTell, CrashWatcher, ResumeRecoverer, StoreWorld, WATCHER_STOP_BOUND};
+ use loom::deploy_staleness::{CanonicalReader, GitStalenessSource};
+-use loom::nudge::{DurableNudges, Nudges};
+ use loom::env::Env;
+ use loom::fleet_signals::{end_sessions_then_close_store, FleetSignals};
++use loom::nudge::{DurableNudges, Nudges};
+ use loom::real_home::RealHomeRefused;
+ use loom::recover::{
+-    nul_scan_candidates, scan_worktrees, should_scan, worktree_of_rows, Boot, GitWorktreeScan, LateReconcile, ReconcileEarly, RecoveryInputs,
+-    RecoveryTask, NUL_SCAN_PARALLELISM, NUL_SCAN_TOTAL_BUDGET, RECOVERY_STOP_BOUND,
++    nul_scan_candidates, scan_worktrees, should_scan, worktree_of_rows, Boot, GitWorktreeScan, LateReconcile, ReconcileEarly,
++    RecoveryInputs, RecoveryTask, NUL_SCAN_PARALLELISM, NUL_SCAN_TOTAL_BUDGET, RECOVERY_STOP_BOUND,
+ };
+ use loom::recycle::{NeverPaused, Recycler};
+ use loom::resume::ResumeService;
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/src/main.rs:113:
+     let nudges = Arc::new(DurableNudges::new(store.clone(), ctx.registry().clone()));
+     let recovery = (!recovery_inputs.is_empty()).then(|| {
+         let late = Arc::new(LateReconcile::new(store.clone(), Arc::clone(&control), Arc::clone(&nudges)));
+-        RecoveryTask::start(Arc::clone(&control), Arc::new(store.clone()), Arc::clone(&nudges), late, recovery_inputs, ready, &stop.draining())
++        RecoveryTask::start(
++            Arc::clone(&control),
++            Arc::new(store.clone()),
++            Arc::clone(&nudges),
++            late,
++            recovery_inputs,
++            ready,
++            &stop.draining(),
++        )
+     });
+     // The first tick is one interval away, so the recovery pass above has had its start; both resume through the same gate.
+     let watching = crash_watch::start(
+Diff in <home>/loom-judge/8d661ee4-fmt-3279/crates/loom/tests/recycle_late.rs:10:
+ 
+ use loom::env::{sibling_of, Env};
+ use loom::nudge::{Dispatch, Nudge, NudgeReceipt, Nudges};
+-use loom::recover::{FinishReconciles, Finished, HaltedEarly, LateReconcile, LateResumer, Moved, Pair, ReconcileEarly, SettleEarly, Stranded};
++use loom::recover::{
++    FinishReconciles, Finished, HaltedEarly, LateReconcile, LateResumer, Moved, Pair, ReconcileEarly, SettleEarly, Stranded,
++};
+ use loom::resume::ResumeError;
+ use loom::stopping::BootProgress;
+ use loom_gateway::ControlFuture;
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10146840KB min=2621440KB waited=0s at 2026-12-17T09:29:16.879Z
+OK   m8012-duplicate-report-never-updates-its-card-in-place-r25  exit=1  killed (rule-3 confirmed) by db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair: x (3) a second sweep updates that same card in place: still one card with the same id, now naming both pairs -- expected [["7fb9a86e-8df9-4ea2-bb29-95  52s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

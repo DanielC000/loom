@@ -1,0 +1,290 @@
+RAM-GATE FreePhysicalMemory=30119948KB min=524288KB waited=0s at 2026-12-19T12:55:14.135Z
+judgebox run, commit b9c1acebf4018909505a29f865391e09970dfb28 tree 47b6c7b1cf9a249c87175867a16f87a524688449 (card 7619ce82, leg test-loom-lib, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 75043804
+MEM MemAvailable: 10815780 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-pty)
+   Compiling loom v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-session)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-keys)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-setup-host)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-engine)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-skills)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/7619ce82-test-loom-lib-1258/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 26s
+     Running unittests src/lib.rs (<home>/loom-judge/7619ce82-target/debug/deps/loom-56edbead389ddf3a)
+
+running 1349 tests
+test background::tests::the_background_ends_tickers_then_recovery_then_watchers_then_nudges_then_recycler ... ok
+test boot::pin_tests::a_backup_source_opened_in_another_home_while_the_directories_were_renamed_is_refused_after_they_come_back ... ok
+test boot::pin_tests::a_backup_source_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back ... ok
+test boot::pin_tests::a_backup_source_opened_while_the_link_was_away_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_held_lock_moved_along_with_a_retargeted_home_is_refused_by_the_pin_alone ... ok
+test boot::pin_tests::a_backup_source_opened_while_the_directories_were_renamed_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_lock_file_swapped_for_a_link_to_the_protected_lock_is_refused_before_the_skill_seed ... ok
+test boot::pin_tests::a_loom_db_that_is_a_link_is_refused_with_its_own_reason ... ok
+test boot::pin_tests::a_boot_cancelled_while_the_migrations_run_leaves_the_connection_open has been running for over 60 seconds
+test boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order has been running for over 60 seconds
+test boot::pin_tests::a_home_sent_away_and_back_before_the_marker_stage_reads_the_marker_from_the_claimed_home has been running for over 60 seconds
+test boot::pin_tests::a_refusal_at_the_marker_read_stops_the_boot_before_the_loopback_secret has been running for over 60 seconds
+test boot::pin_tests::a_boot_cancelled_while_the_migrations_run_leaves_the_connection_open ... ok
+test boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order ... ok
+test boot::pin_tests::a_home_sent_away_and_back_before_the_marker_stage_reads_the_marker_from_the_claimed_home ... ok
+test boot::pin_tests::a_refusal_at_the_marker_read_stops_the_boot_before_the_loopback_secret ... ok
+test boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker ... ok
+test boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home ... ok
+test boot::pin_tests::a_stop_between_two_stages_of_an_unswapped_boot_writes_the_marker ... ok
+test boot::pin_tests::a_store_opened_in_another_home_while_the_directories_were_renamed_is_refused_after_they_come_back ... ok
+test boot::pin_tests::a_store_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back ... ok
+test boot::pin_tests::a_refused_stop_after_the_store_opened_does_not_close_the_store ... ok
+test boot::pin_tests::a_store_opened_while_the_directories_were_renamed_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_swap_that_stays_in_place_through_the_db_open_is_refused_before_any_statement ... ok
+test boot::pin_tests::a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved ... ok
+test boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker ... ok
+test boot::pin_tests::a_store_opened_while_the_link_was_away_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_loopback_secret_writes_no_key_there ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_job_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_read_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_after_the_db_open ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_before_the_skill_seed ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_after_the_backup_source_opens_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_ensure_dirs_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_backup_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_db_open_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_after_the_db_open_is_refused_before_any_statement ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_secret_job_leaves_its_empty_key_alone ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_secret_job_writes_no_key_there ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_job_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_loopback_secret_writes_no_key_there ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_skill_seed_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_read_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_secret_job_leaves_its_empty_key_alone ... ok
+test boot::pin_tests::a_teardown_stop_after_a_swap_to_another_plain_home_writes_no_marker_and_leaves_that_home_alone ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_secret_job_writes_no_key_there ... ok
+test boot::pin_tests::a_teardown_stop_after_a_swap_to_the_protected_home_writes_no_marker_and_leaves_its_wal_alone ... ok
+test boot::pin_tests::a_teardown_stop_on_an_unswapped_home_writes_the_marker_and_the_close_removes_the_wal ... ok
+test boot::pin_tests::backup_guard::a_claim_taken_before_the_store_closed_keeps_the_home_locked_until_it_is_dropped ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_after_the_directories_were_renamed_and_back_copies_and_rotates_nothing ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_after_the_home_went_away_and_back_copies_and_rotates_nothing ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_after_the_store_closed_is_refused_as_a_released_pin ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_while_the_home_leads_elsewhere_is_refused_at_the_first_assertion ... ok
+test boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_directories_were_renamed_and_back_is_refused_and_writes_nothing ... ok
+test boot::pin_tests::home_guard::a_store_opened_in_another_home_while_the_link_was_away_is_refused_by_the_shared_guards_opened_check ... ok
+test boot::pin_tests::home_guard::a_store_opened_while_the_directories_were_renamed_is_refused_by_the_shared_guards_opened_check ... ok
+test boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_home_went_away_and_back_is_refused_and_writes_nothing ... ok
+test boot::pin_tests::home_guard::a_held_lock_moved_along_with_a_retargeted_home_refuses_the_shared_guard_by_the_boots_pin ... ok
+test boot::pin_tests::home_guard::a_store_opened_in_a_plain_home_passes_the_shared_guards_opened_check ... ok
+test boot::pin_tests::home_guard::a_swap_to_another_plain_home_after_the_boot_refuses_the_shared_guard ... ok
+test boot::pin_tests::home_guard::a_swap_to_the_protected_home_after_the_boot_refuses_the_shared_guard ... ok
+test boot::pin_tests::home_guard::a_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::pin_tests::home_guard::an_opened_handle_checked_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::pin_tests::home_guard::an_unswapped_home_passes_the_shared_guard_as_a_concrete_type_and_as_the_trait_the_gateway_holds ... ok
+test boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back ... ok
+test boot::pin_tests::the_claim_checks_and_the_pin_are_one_awaited_job ... ok
+test boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back ... ok
+test boot::pin_tests::skills_guard::a_skill_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::pin_tests::usage_guard::a_human_clear_over_a_swapped_home_tells_the_client_nothing_about_the_home ... ok
+test boot::pin_tests::skills_guard::a_skill_write_in_the_booted_home_lands_there ... ok
+test boot::pin_tests::usage_guard::a_record_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::tests::a_held_job_keeps_the_home_claimed_after_its_caller_is_gone_until_it_returns ... ok
+test boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back ... ok
+test boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens ... ok
+test boot::tests::a_lock_file_replaced_by_a_link_after_the_claim_is_refused ... ok
+test boot::tests::a_lock_file_that_is_a_hard_link_to_a_protected_lock_is_refused ... ok
+test boot::tests::a_lock_file_that_is_a_link_to_a_protected_lock_is_refused_at_the_claim ... ok
+test boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back ... ok
+test boot::tests::a_home_reached_through_a_link_that_stays_boots ... ok
+test boot::pin_tests::usage_guard::the_share_the_usage_check_hands_out_keeps_the_home_locked_until_it_is_dropped ... ok
+test boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_another_lock_file_is_refused ... ok
+test boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_no_lock_file_is_refused ... ok
+test canonical_git::index_lock_tests::a_canonical_status_on_a_stat_stale_index_leaves_the_index_untouched_even_under_an_ambient_one ... ok
+test boot::tests::a_missing_home_created_between_the_check_and_the_claim_still_boots ... ok
+test canonical_git::index_lock_tests::canonical_env_pins_optional_locks_to_zero_in_any_windows_spelling_and_keeps_one_entry ... ok
+test canonical_git::index_lock_tests::canonical_diffs_on_a_stat_stale_index_leave_the_index_untouched ... ok
+test canonical_git::tests::a_call_that_could_not_finish_is_a_failed_call_with_the_canonical_wording ... ok
+test canonical_git::index_lock_tests::the_canonical_diff_reports_only_the_real_edit_among_stat_stale_files ... ok
+test canonical_git::tests::a_dot_git_that_is_a_link_or_junction_is_refused ... ok
+test canonical_git::tests::a_file_dot_git_or_a_commondir_redirect_is_refused_through_raw_before_any_git_runs ... ok
+test canonical_git::tests::a_git_init_in_a_pinned_subdir_after_the_pin_is_refused ... ok
+test canonical_git::tests::a_git_that_is_not_the_plain_directory_git_made_is_refused_before_any_process_runs ... ok
+test canonical_git::tests::a_canonical_call_hides_a_shallow_checkouts_history_unless_it_opts_in ... ok
+test canonical_git::tests::a_pin_whose_live_walk_no_longer_resolves_is_refused ... ok
+test canonical_git::tests::a_pinned_subdir_is_read_through_its_pinned_toplevel_and_never_without_a_pin ... ok
+test canonical_git::tests::a_live_merge_driver_is_blanked_and_an_unblankable_one_refuses_a_check_ignore ... ok
+test canonical_git::tests::a_real_canonical_child_inherits_nothing_from_the_daemons_own_environment ... ok
+test canonical_git::tests::drivers_are_listed_from_the_config_blanked_and_verified_empty ... ok
+test canonical_git::tests::env_fixture ... ok
+test canonical_git::tests::every_call_gets_fresh_unused_graft_and_shallow_sentinels_and_the_repo_parent_as_the_ceiling ... ok
+test canonical_git::tests::on_windows_the_strips_match_any_spelling_of_the_key_and_on_unix_they_do_not ... ok
+test canonical_git::tests::only_a_named_pure_read_skips_the_merge_driver_check ... ok
+test canonical_git::tests::a_quiet_non_zero_exit_is_a_success_and_a_loud_one_is_a_failure ... ok
+test canonical_git::tests::the_canonical_command_carries_every_config_pair_first_and_exactly_the_given_environment ... ok
+test canonical_git::tests::the_default_env_hides_the_shallow_file_and_only_the_opt_in_env_leaves_it_to_git ... ok
+test canonical_git::tests::the_env_drops_editors_pagers_transport_repo_selectors_the_config_file_and_every_test_variable ... ok
+test cap_drain::tests::a_drain_replays_the_manager_queue_oldest_first_until_it_is_empty ... ok
+test cap_drain::tests::a_guard_ends_its_window_when_the_recycle_unwinds ... ok
+test cap_drain::tests::a_paused_managers_queue_is_left_untouched ... ok
+test cap_drain::tests::a_replay_that_fails_for_itself_is_dropped_and_told_and_the_rest_still_drain ... ok
+test cap_drain::tests::a_replay_that_hits_a_condition_of_the_moment_goes_back_to_the_front_and_stops_the_drain ... ok
+test cap_drain::tests::a_start_error_is_classified_for_the_drain ... ok
+test cap_drain::tests::a_suppressed_manager_is_not_drained_until_the_guard_drops ... ok
+test cap_drain::tests::a_suppression_is_one_managers_only ... ok
+test cap_drain::tests::a_taskless_failure_names_the_task_as_taskless ... ok
+test cap_drain::tests::overlapping_suppressions_of_one_manager_end_one_at_a_time ... ok
+test cap_queue::tests::a_cancel_of_another_managers_entry_learns_nothing_and_removes_nothing ... ok
+test cap_queue::tests::a_cancel_says_whether_the_entry_fired_or_aged_out ... ok
+test cap_queue::tests::a_cancel_takes_a_full_op_id_or_an_unambiguous_prefix_of_eight_or_more ... ok
+test cap_queue::tests::a_clear_by_op_id_removes_that_entry_for_its_own_manager_only ... ok
+test cap_queue::tests::a_clear_for_a_task_removes_only_that_tasks_marker ... ok
+test cap_queue::tests::a_label_is_cut_at_120_utf16_units_and_never_inside_a_pair ... ok
+test cap_queue::tests::a_manager_recycle_moves_its_entries_onto_the_successor_in_their_order ... ok
+test cap_queue::tests::a_record_projects_what_a_caller_may_see_and_labels_the_prompt ... ok
+test cap_queue::tests::a_refused_spawn_is_recorded_and_reads_as_the_cap_message ... ok
+test cap_queue::tests::a_requeued_entry_keeps_its_op_id_and_the_front_of_the_queue ... ok
+test cap_queue::tests::a_requeued_taskless_entry_goes_in_front_of_the_taskless_entries_behind_it ... ok
+test cap_queue::tests::a_second_intent_for_a_task_replaces_the_first_where_it_stands ... ok
+test cap_queue::tests::a_taskless_clear_removes_one_entry_of_the_same_review_target_and_no_sibling ... ok
+test cap_queue::tests::an_empty_review_id_is_no_review_id ... ok
+test cap_queue::tests::an_entry_is_reaped_at_exactly_the_ttl_by_every_kind_of_call_and_the_notifier_is_told ... ok
+test cap_queue::tests::re_marking_a_known_op_id_in_a_full_record_still_evicts_the_oldest_first ... ok
+test cap_queue::tests::re_marking_a_known_op_id_keeps_its_place_and_replaces_its_reason_and_manager ... ok
+test cap_queue::tests::re_marking_the_oldest_op_id_in_a_full_record_moves_it_to_the_end ... ok
+test cap_queue::tests::the_oldest_entry_is_evicted_when_the_queue_is_full ... ok
+test cap_queue::tests::the_oldest_entry_of_a_manager_is_taken_first_whatever_the_other_managers_hold ... ok
+test cap_queue::tests::the_record_of_removed_entries_is_bounded_and_forgets_the_oldest ... ok
+test crash_watch::judge::tests::a_live_session_is_recovered_only_once_it_has_stayed_up_since_its_last_attempt ... ok
+test crash_watch::judge::tests::a_live_session_with_no_attempt_is_timed_from_its_death ... ok
+test crash_watch::judge::tests::a_recovery_in_the_same_millisecond_as_the_trigger_but_after_it_in_the_log_resolves_it ... ok
+test crash_watch::judge::tests::a_starting_session_settles_on_a_later_tick ... ok
+test crash_watch::judge::tests::a_trigger_after_the_recovery_in_the_log_opens_a_new_episode_even_at_the_same_millisecond ... ok
+test crash_watch::judge::tests::an_attempt_counts_by_its_place_in_the_log_even_when_the_clock_stepped_back_or_tied ... ok
+test crash_watch::judge::tests::attempts_and_abandonment_count_from_the_last_recovery_only ... ok
+test crash_watch::judge::tests::no_trigger_means_no_candidate ... ok
+test crash_watch::tests::a_manager_with_no_live_worker_and_no_replayed_work_resumes_silently_and_one_with_a_stake_is_told ... ok
+test crash_watch::tests::a_recovery_is_filed_against_the_events_it_was_judged_on_and_left_for_the_next_tick_when_the_store_refuses_it ... ok
+test crash_watch::tests::a_resumed_manager_is_told_unless_its_wake_has_nothing_to_recheck_and_a_stranded_report_points_at_the_review ... ok
+test crash_watch::tests::a_resumed_worker_is_told_what_its_last_report_allows ... ok
+test crash_watch::tests::a_session_that_stayed_live_is_recovered_its_counter_resets_and_its_banner_clears ... ok
+test boot::tests::a_plain_home_boots_through_the_lock_identity_check ... ok
+test crash_watch::tests::a_structural_refusal_or_a_pause_skips_the_candidate_before_any_attempt_is_filed ... ok
+test crash_watch::tests::a_tick_that_panics_ends_only_that_tick_and_the_next_one_runs ... ok
+test boot::tests::the_key_write_is_retried_as_often_as_the_environments_retry_limit ... ok
+test crash_watch::tests::an_attempt_refused_by_a_halt_is_taken_back_and_never_walks_the_worker_to_a_false_give_up ... ok
+test crash_watch::tests::at_the_cap_it_gives_up_once_with_an_event_a_banner_and_a_notice_to_the_live_manager ... ok
+test crash_watch::tests::no_attempt_is_filed_and_nothing_is_resumed_when_a_human_acted_on_the_session_after_the_read ... ok
+test crash_watch::tests::the_attempt_is_filed_before_the_resume_and_counts_even_when_the_resume_fails ... ok
+test crash_watch::tests::the_resume_decides_at_the_kill_epoch_read_when_the_candidate_is_picked_not_later ... ok
+test current_plan::tests::a_configured_path_the_validator_refuses_is_outside_repo_before_anything_is_read ... ok
+test current_plan::tests::a_directory_link_or_junction_to_outside_the_repo_is_refused_at_any_component ... ok
+test current_plan::tests::a_directory_swapped_for_a_link_after_the_resolve_is_caught_by_the_second_resolve ... ok
+test current_plan::tests::a_hardlink_to_a_file_outside_or_inside_the_repo_is_refused ... ok
+test current_plan::tests::a_link_into_the_git_directory_is_refused_by_its_real_path ... ok
+test current_plan::tests::a_fifo_swapped_in_for_the_plan_is_refused_and_never_waited_on ... ok
+test current_plan::tests::a_link_that_stays_inside_the_repo_is_read_under_the_configured_spelling ... ok
+test current_plan::tests::a_missing_file_a_directory_and_a_missing_repo_each_have_their_own_class ... ok
+test current_plan::tests::a_path_swapped_for_another_file_between_the_stat_and_the_open_is_never_read ... ok
+test current_plan::tests::a_plan_inside_the_repo_is_read_and_framed_with_the_configured_spelling ... ok
+test canonical_git::tests::replace_refs_and_grafts_do_not_change_what_a_canonical_read_sees ... ok
+test current_plan::tests::a_repo_with_no_git_directory_of_its_own_is_unreadable_never_a_parents_repository ... ok
+test current_plan::tests::a_repository_git_cannot_read_fails_closed ... ok
+test current_plan::tests::a_symlink_to_a_file_outside_the_repo_is_refused ... ok
+test current_plan::tests::a_zero_zero_identity_is_not_comparable ... ok
+test current_plan::tests::an_ignore_answer_that_is_true_or_unavailable_refuses_and_only_false_reads ... ok
+test crash_watch::tests::a_stop_waits_for_the_tick_that_is_mid_call_and_no_call_starts_after_it ... ok
+test current_plan::tests::a_rule_source_git_cannot_read_makes_the_plan_unreadable_never_not_ignored ... ok
+test current_plan::tests::invalid_utf8_decodes_as_node_does ... ok
+test current_plan::tests::the_byte_cap_and_the_char_cap_mark_their_truncation ... ok
+test current_plan::tests::git_decides_ignored_from_the_gitignore_the_info_exclude_and_the_global_excludes_file_and_a_tracked_file_is_never_ignored ... ok
+test deploy_staleness::tests::a_baked_sha_that_is_not_a_full_sha_is_never_put_on_a_command_line ... ok
+test deploy_staleness::tests::a_build_with_no_baked_sha_cannot_be_measured_and_reads_no_git ... ok
+test deploy_staleness::tests::a_build_with_no_missing_commit_is_current ... ok
+test deploy_staleness::tests::a_check_that_failed_says_so_without_claiming_stale_or_current ... ok
+test deploy_staleness::tests::a_configured_root_ending_in_a_dot_is_an_ordinary_name_off_windows ... ok
+test deploy_staleness::tests::a_configured_root_has_its_dots_folded_like_path_resolve ... ok
+test deploy_staleness::tests::a_configured_root_is_made_absolute_so_the_discovery_ceiling_is_never_relative ... ok
+test deploy_staleness::tests::a_configured_root_wins_over_the_walk_and_must_hold_a_dot_git ... ok
+test deploy_staleness::tests::a_current_daemon_and_a_packaged_install_say_nothing ... ok
+test deploy_staleness::tests::a_divergent_build_whose_diff_cannot_be_read_stays_stale_by_its_commit_count ... ok
+test deploy_staleness::tests::a_divergent_build_whose_shipped_paths_differ_is_stale ... ok
+test deploy_staleness::tests::a_divergent_build_whose_shipped_paths_match_is_not_stale_though_commits_differ ... ok
+test deploy_staleness::tests::a_divergent_build_with_no_missing_commit_spends_no_diff ... ok
+test deploy_staleness::tests::a_failed_read_is_could_not_measure_with_its_own_reason_and_never_a_verdict ... ok
+test deploy_staleness::tests::a_foreign_repository_the_executable_sits_in_is_a_packaged_install ... ok
+test deploy_staleness::tests::a_good_read_is_rendered_as_the_notice ... ok
+test deploy_staleness::tests::a_head_that_is_not_a_full_sha_is_never_put_on_a_command_line ... ok
+test deploy_staleness::tests::a_read_that_never_finishes_is_given_up_on_and_reported_as_a_failed_read ... ok
+test deploy_staleness::tests::a_replaced_executable_is_said_in_the_stale_notice ... ok
+test deploy_staleness::tests::a_shallow_checkout_whose_head_is_the_build_reads_current_and_never_could_not_measure ... ok
+test deploy_staleness::tests::a_source_with_no_checkout_is_not_applicable_and_runs_no_git ... ok
+test deploy_staleness::tests::a_throwing_read_degrades_to_not_measured_and_never_fails_the_start ... ok
+test deploy_staleness::tests::a_throwing_read_on_a_packaged_install_stays_silent ... ok
+test deploy_staleness::tests::an_ancestor_build_never_reads_the_content_diff ... ok
+test deploy_staleness::tests::an_executable_modified_after_the_process_started_reads_as_ahead_of_the_process ... ok
+test deploy_staleness::tests::commits_the_build_lacks_make_it_stale_and_carry_the_head_it_is_compared_with ... ok
+test deploy_staleness::tests::every_read_asks_git_again_and_nothing_is_cached ... ok
+test deploy_staleness::tests::head_is_read_once_without_signature_checks_and_every_later_read_names_its_sha ... ok
+test deploy_staleness::tests::real_git_answers_for_the_repository_asked_about_even_when_the_daemon_environment_names_another ... ok
+test deploy_staleness::tests::real_git_counts_only_the_daemon_commits_after_the_built_commit ... ok
+test deploy_staleness::tests::real_git_in_a_directory_that_is_no_checkout_is_refused_and_never_discovers_a_repository_above ... ok
+test deploy_staleness::tests::real_git_reads_a_divergent_build_with_the_same_shipped_tree_as_current ... ok
+test deploy_staleness::tests::real_git_reports_an_unknown_built_sha_as_could_not_measure ... ok
+test deploy_staleness::tests::real_git_that_passes_its_bound_is_a_failed_read_not_a_hang ... ok
+test deploy_staleness::tests::the_checkout_is_the_nearest_ancestor_of_the_executable_that_is_a_loom_checkout ... ok
+test deploy_staleness::tests::the_executable_replaced_after_the_start_is_carried_into_the_answer ... ok
+test deploy_staleness::tests::the_history_read_is_scoped_to_the_daemon_paths_and_counts_from_the_built_commit ... ok
+test deploy_staleness::tests::the_nearest_loom_checkout_wins_over_an_enclosing_one ... ok
+test deploy_staleness::tests::the_not_measured_notice_is_the_reference_line ... ok
+test deploy_staleness::tests::the_stale_notice_names_the_head_the_count_and_the_build_and_points_at_daemon_restart ... ok
+test discover::tests::a_bundled_web_dir_beats_the_umbrella_checkout_and_the_checkout_beats_nothing ... ok
+test discover::tests::a_web_root_ending_in_a_dot_is_an_ordinary_name_off_windows ... ok
+test discover::tests::the_hook_assets_are_the_checkouts_daemon_assets_else_assets_beside_the_binary ... ok
+test discover::tests::the_walk_finds_the_nearest_umbrella_package_and_skips_others ... ok
+test discover::tests::the_web_override_is_resolved_and_the_asset_override_is_kept_as_given ... ok
+test env::tests::a_bad_segment_is_named_after_the_spelling_that_holds_it_else_the_working_directory ... ok
+test env::tests::a_loom_value_that_is_not_unicode_is_an_error_and_other_names_are_skipped ... ok
+test env::tests::a_numeric_knob_replaces_zero_blank_and_nan_and_keeps_a_real_value ... ok
+test env::tests::a_segment_ending_in_a_dot_or_space_is_found_and_dots_that_fold_away_are_not ... ok
+test env::tests::a_text_override_is_none_when_empty_or_unset ... ok
+test env::tests::an_empty_env_has_the_ts_defaults_for_the_paths ... ok
+test env::tests::an_infinite_ms_value_is_the_longest_timer_and_an_infinite_count_stays_infinite ... ok
+test env::tests::an_optional_interval_is_none_unless_it_is_a_nonzero_number ... ok
+test env::tests::finite_positive_reads_fall_back_on_zero_negative_and_infinity ... ok
+test env::tests::flags_accept_only_the_literal_one ... ok
+test env::tests::infinity_stays_for_a_tolerance_or_rate_and_clamps_for_a_timer_delay ... ok
+test env::tests::packaged_is_a_three_state ... ok
+test env::tests::port_zero_is_a_port_and_blank_is_the_default ... ok
+test env::tests::the_debug_output_names_inherited_variables_but_never_their_values ... ok
+test env::tests::the_home_falls_back_to_the_user_home_then_the_os_and_errors_without_either ... ok
+test env::tests::the_inherited_snapshot_keeps_every_variable_including_non_loom_ones ... ok
+test env::tests::the_integer_clamps_follow_their_ts_helpers ... ok
+test env::tests::the_npm_registry_defaults_and_loses_trailing_slashes ... ok
+test env::tests::the_prompt_mismatch_window_is_a_positive_timer_length ... ok
+test env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds ... ok
+test env::tests::unix_names_are_case_sensitive ... ok
+test env::tests::version_and_supervisor_iteration_follow_their_ts_reads ... ok
+test gitignore::tests::a_fresh_file_gets_every_entry ... ok
+test gitignore::tests::bytes_that_are_not_utf8_do_not_hide_an_entry_or_a_line_end ... ok
+test gitignore::tests::crlf_lines_and_padding_count_as_present ... ok
+test gitignore::tests::only_missing_entries_are_added_and_a_missing_final_newline_is_supplied ... ok
+test mcp_tokens::tests::a_fixed_entry_never_answers_for_a_session_with_a_run_offer ... ok
+test mcp_tokens::tests::an_unknown_session_and_an_empty_token_are_refused ... ok
+test mcp_tokens::tests::the_fixed_file_is_read_in_test_mode_only ... ok
+test mcp_tokens::tests::the_shared_fixed_table_exists_in_test_mode_only ... ok
+test nudge::tests::only_the_roles_that_mount_the_orchestration_mcp_wait_for_it ... ok
+test nudge::tests::the_kind_is_written_in_its_wire_word ... ok
+test current_plan::tests::a_pinned_subdir_bound_project_reads_its_plan_and_a_git_init_after_the_pin_is_refused has been running for over 60 seconds
+test current_plan::tests::an_unset_empty_or_non_string_key_is_none_and_a_set_one_resolves_through_the_entry_point has been running for over 60 seconds
+test current_plan::tests::through_the_entry_point_with_real_git_a_plan_edited_after_the_commit_arrives_fresh_with_head_and_mtime has been running for over 60 seconds
+test orchestration::tests::a_disabled_runner_starts_nothing_while_the_wake_ticker_still_runs_and_the_status_says_so has been running for over 60 seconds
+test current_plan::tests::a_pinned_subdir_bound_project_reads_its_plan_and_a_git_init_after_the_pin_is_refused ... ok
+test current_plan::tests::an_unset_empty_or_non_string_key_is_none_and_a_set_one_resolves_through_the_entry_point ... ok
+test orchestration::tests::a_due_wake_resumes_its_session_and_is_delivered_through_the_wiring has been running for over 60 seconds
+test current_plan::tests::through_the_entry_point_with_real_git_a_plan_edited_after_the_commit_arrives_fresh_with_head_and_mtime ... ok
+EXIT-test-loom-lib=124
+EXIT-leg-test-loom-lib=124
+EXIT=124

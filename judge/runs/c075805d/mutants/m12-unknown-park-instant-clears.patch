@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 122ec8746..c7a12483d 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -463,7 +463,7 @@ fn resolve_clear(text: &str, now_ms: f64, parked_cap_at: Option<&str>, window_ms
+         }
+     }
+     let Some(hit_ms) = string_ms(hit_member) else { return ClearReason::Unparseable };
+-    let Some(cap_ms) = cap_ms else { return ClearReason::ParkInstantUnknown };
++    let Some(cap_ms) = cap_ms else { return ClearReason::HitNotNewer };
+     if hit_ms > cap_ms + OWN_HIT_SLACK_MS {
+         ClearReason::NewerHit
+     } else {

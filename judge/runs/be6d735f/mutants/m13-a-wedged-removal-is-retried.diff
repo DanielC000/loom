@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib project_dirs::
+diff --git a/a/crates/loom-gateway/src/project_dirs.rs b/b/crates/loom-gateway/src/project_dirs.rs
+index bd72f9a..82f6627 100644
+--- a/a/crates/loom-gateway/src/project_dirs.rs
++++ b/b/crates/loom-gateway/src/project_dirs.rs
+@@ -99,7 +99,7 @@ async fn remove_with(
+             other => other,
+         });
+         match tokio::time::timeout(timeout, task).await {
+-            Err(_) => return Removal::Wedged,
++            Err(_) => last = "timed out".to_owned(),
+             Ok(Err(joined)) => return Removal::Failed(joined.to_string()),
+             Ok(Ok(Ok(()))) => return Removal::Removed,
+             Ok(Ok(Err(e))) => last = e.to_string(),

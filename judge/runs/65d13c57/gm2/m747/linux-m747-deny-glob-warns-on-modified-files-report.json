@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m747-deny-glob-warns-on-modified-files",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking",
+  "check": "(C) modifying an existing mockup has no warning -- \"DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): mockups/existing/direction-1.html. This commonly means a mockup or other deliverable landed in the code repo instea",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(C) modifying an existing mockup has no warning -- \"DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): mockups/existing/direction-1.html. This commonly means a mockup or other deliverable landed in the code repo instea",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(C) modifying an existing mockup has no warning -- \"DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): mockups/existing/direction-1.html. This commonly means a mockup or other deliverable landed in the code repo instea",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:10:09.278Z"
+ }
+]

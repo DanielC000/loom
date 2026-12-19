@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m2216-stop-keeps-the-queue/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  pty-stopping-a-busy-session-clears-its-queue-and-nothing-queued-is-ever-delivered  stopping a busy session that has a message waiting in its queue empties that queue at once, the waiting message never reaches the engine, and a message typed while the stop is under way is not delivered either  (10 checks, 15939ms)
+        x the queue is empty as soon as the stop is accepted -- expected [] got [{"id":"3ca9254f-54bd-4d10-b777-410464833a41","text":"BETA-QUEUED-BEHIND","source":"human","kind":"agent"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-stopping-a-busy-session-clears-its-queue-and-nothing-queued-is-ever-delivered: kept <home>/work/loom/loom/out-kept-failures-linux-m2216-stop-keeps-the-queue/pty-stopping-a-busy-session-clears-its-queue-and-nothing-queued-is-ever-delivere-1797653444078.log
+
+EXIT=1

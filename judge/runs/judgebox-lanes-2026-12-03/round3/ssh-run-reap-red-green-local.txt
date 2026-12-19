@@ -1,0 +1,12 @@
+# judge/ci/selftest.mjs on the Windows host, ssh-run.mjs with its reap block disabled (the stand-in-ssh seam kept): the four ssh-run reap checks FAIL
+FAIL ssh-run: a build-reap exits 144, writes RAM-REAPED.txt and removes the box run dir 2 tar: This does not look like a tar archive
+FAIL ssh-run: collect refuses the output of a build-reap collect: no files
+FAIL ssh-run: a judge-reap exits 144, writes RAM-REAPED.txt and removes the box run dir 144  RUN-START exclusive
+FAIL ssh-run: collect refuses the output of a judge-reap collect: no *-provenance.txt file
+selftest: 4 FAILED
+# same selftest with the reap block in place
+PASS ssh-run: a build-reap exits 144, writes RAM-REAPED.txt and removes the box run dir
+PASS ssh-run: collect refuses the output of a build-reap
+PASS ssh-run: a judge-reap exits 144, writes RAM-REAPED.txt and removes the box run dir
+PASS ssh-run: collect refuses the output of a judge-reap
+selftest: all passed

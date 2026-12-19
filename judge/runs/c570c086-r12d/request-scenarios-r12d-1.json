@@ -1,0 +1,11 @@
+{
+  "mode": "scenarios",
+  "oses": ["linux", "windows"],
+  "tag": "c570c086-r12d-scen-1",
+  "scenarios": [
+    "mcp-never-started-worker-has-no-delivered-broken-spawn-notice-before-the-holdoff-and-exactly-one-from-the-recheck-timer-after-it",
+    "mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice",
+    "mcp-parked-large-kickoff-is-escalated-once-at-a-restart-intent-boot-and-nudged-only-at-the-next"
+  ],
+  "target": "ts"
+}

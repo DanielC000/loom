@@ -1,0 +1,28 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "resume::tests::kickoff::a_start_delivers_the_memory",
+    "resume::tests::kickoff::a_start_of_a_project_with_no_notes",
+    "resume::tests::kickoff::a_start_recalls_an_unpinned",
+    "resume::tests::kickoff::a_forged_frame_in_a_stored_note",
+    "resume::tests::kickoff::a_second_live_manager_start",
+    "resume::tests::kickoff::a_barred_manager_start",
+    "resume::tests::kickoff::a_memory_read_that_fails",
+    "resume::tests::kickoff::a_stamp_that_fails"
+  ],
+  "expectTests": [
+    "resume::tests::kickoff::a_start_delivers_the_memory_digest_after_the_plan_block_stamps_the_pool_and_marks_the_notes_retrieved",
+    "resume::tests::kickoff::a_start_of_a_project_with_no_notes_delivers_its_prompt_alone_and_stamps_the_empty_pool",
+    "resume::tests::kickoff::a_start_recalls_an_unpinned_note_that_matches_its_prompt_and_resolves_a_linked_request_live",
+    "resume::tests::kickoff::a_forged_frame_in_a_stored_note_reaches_the_session_escaped_with_the_digests_own_fence_last",
+    "resume::tests::kickoff::a_second_live_manager_start_is_refused_before_any_note_is_touched",
+    "resume::tests::kickoff::a_barred_manager_start_is_refused_before_any_note_is_touched",
+    "resume::tests::kickoff::a_memory_read_that_fails_leaves_an_exited_row_with_its_error_and_spawns_nothing",
+    "resume::tests::kickoff::a_stamp_that_fails_to_write_leaves_an_exited_row_with_no_digest_and_spawns_nothing"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "700606f3-loom-cargo",
+  "retention_days": 7
+}

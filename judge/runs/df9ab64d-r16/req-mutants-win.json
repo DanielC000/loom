@@ -1,0 +1,19 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": [
+    "m8055-control-identity-rest-r16-scenarios",
+    "m8056-remote-listener-speaks-plain-http",
+    "m8057-remote-listener-requests-are-not-marked-remote",
+    "m8058-remote-listener-drops-websocket-upgrades",
+    "m8059-remote-listener-opens-without-a-gateway-token",
+    "m8060-wildcard-bind-needs-no-allowed-hosts",
+    "m8061-source-daemon-asks-the-registry",
+    "m8062-update-check-ignores-the-channel",
+    "m8063-update-available-whenever-a-tag-exists",
+    "m8064-registry-error-status-is-taken-as-tags",
+    "m8065-session-log-error-has-no-listener"
+  ],
+  "tag": "r16-mutants",
+  "retention_days": 7
+}

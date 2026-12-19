@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-legacy-companion-messages-gain-conversations-at-boot  companion messages written before conversations existed get conversation 1 at boot: the column and its index are added back, every old row reads 1, and one open conversation per session starts at that session's earliest message  (4 checks, 12853ms)
+        x one open conversation 1 per session with messages, started at that session's earliest message -- expected [["6b901771-87f5-43ba-a75f-a8b75dc68ef7",1,"2026-02-03T08:00:00.000Z",null],["ac48f0a8-fa3c-459e-90b1-38bdcafb624c",1,"2026-02-01T09:00:00.000Z",null]] got [["6b901771-87f5-43ba-a75f-a8b75dc68ef7",1,"2026-02-03T08:00:00.000Z",null],["ac48f0a8-fa3c-459e-90b1-38bdcafb624c",1,"2026-02-02T10:00:00.000Z",null]]
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped
+
+--- stderr ---
+(node:10928) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9816148KB min=2621440KB waited=0s at 2026-12-17T09:08:49.108Z
+OK   m7991-seeded-platform-auditor-prompt-differs-from-the-clean-text-r25  exit=1  killed (rule-3 confirmed) by db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice: x (a) the seeded Lead and Auditor prompts are byte-identical to the TS clean constants (TS L69 and L70) -- expected [true,true] got [true,false]  142s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10359548KB min=2621440KB waited=0s at 2026-12-17T09:29:17.716Z
+OK   m8011-voice-prefs-read-skips-the-companion-check-r25  exit=1  killed (rule-3 confirmed) by db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed: x (6) the read route refuses an unknown session with a 404 and an error body (TS L326) -- expected [404,"string"] got [200,"undefined"]  23s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

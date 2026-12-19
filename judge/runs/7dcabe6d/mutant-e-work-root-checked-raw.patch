@@ -1,0 +1,11 @@
+--- a/crates/loom/src/env.rs
++++ b/crates/loom/src/env.rs
+@@ -354,7 +354,7 @@
+         require_addressable(home_source(get), &home_raw, &home)?;
+         let project_work_root = path(get, "LOOM_PROJECT_WORK_ROOT");
+         if let Some(root) = &project_work_root {
+-            require_addressable("LOOM_PROJECT_WORK_ROOT", root, &loom_engine::resolve(root))?;
++            require_addressable("LOOM_PROJECT_WORK_ROOT", root, root)?;
+         }
+         let mut knobs = Knobs::read(get);
+         knobs.upgrade_busy_wait_ms = knobs.upgrade_busy_wait_ms.min(UPGRADE_BUSY_WAIT_MAX_MS);

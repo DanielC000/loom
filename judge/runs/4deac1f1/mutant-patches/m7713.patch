@@ -1,0 +1,15 @@
+diff --git a/crates/loom-gateway/src/usage_routes.rs b/crates/loom-gateway/src/usage_routes.rs
+index 5e6bdea0c..187cde504 100644
+--- a/crates/loom-gateway/src/usage_routes.rs
++++ b/crates/loom-gateway/src/usage_routes.rs
+@@ -29,9 +29,7 @@ pub async fn clear_session(State(state): State<AppState>, Path(id): Path<String>
+         Ok(None) => return (StatusCode::NOT_FOUND, Json(json!({ "error": "session not found" }))).into_response(),
+         Err(error) => return ApiError::from_error(&error).into_response(),
+     }
+-    if let Err(message) = state.usage.clear_session(id.clone()).await {
+-        return unhandled(None, &message);
+-    }
++    let _ = state.usage.clear_session(id.clone()).await;
+     match state.store.session_get(id).await {
+         Ok(Some(session)) => Json(session).into_response(),
+         Ok(None) => (StatusCode::NOT_FOUND, Json(json!({ "error": "session not found" }))).into_response(),

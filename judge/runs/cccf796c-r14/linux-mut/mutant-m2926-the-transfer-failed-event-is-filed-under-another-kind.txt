@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean  a manager recycle whose wake move fails once is retried: it answers the successor with no halt, files a complete event without failed steps and no transfer-failed event, and the worker, wake and question all belong to the successor  (11 checks, 10457ms)
+        x (control) the same read sees one transfer-failed event under a second manager's successor once the permanent plant makes its wake step fail, and still none under the first successor -- expected [1,0] got [0,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:14093) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean: kept /tmp/judge-failures/db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clea-1795890724817.log
+
+EXIT=1

@@ -1,0 +1,29 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-session"],
+  "testFilter": [
+    "::tests::",
+    "tests::inbound_"
+  ],
+  "expectTests": [
+    "actor::tests::a_drain_hold_set_while_booting_is_still_in_force_once_ready",
+    "actor::tests::a_draft_typed_while_booting_is_still_in_force_once_ready",
+    "actor::tests::a_human_message_is_refused_by_a_modal_hold_set_while_booting",
+    "actor::tests::updating_a_queued_messages_hold_is_honoured_by_the_planner",
+    "actor::tests::an_exit_ready_with_an_enqueue_ends_the_session_before_the_write",
+    "actor::tests::identical_output_chunks_wake_no_snapshot_watcher_and_a_real_change_does",
+    "actor::tests::every_command_left_at_the_end_gets_the_answer_an_exited_actor_gives",
+    "actor::tests::a_command_left_in_the_channel_at_the_end_gets_the_dead_session_answer",
+    "actor::tests::a_requeued_arrival_is_framed_as_a_possible_duplicate_and_drains_alone",
+    "actor::tests::a_held_entry_waits_while_a_later_arrival_goes_out",
+    "actor::tests::a_same_sender_arrival_is_spliced_next_to_its_sender_and_the_run_drains_as_one_turn",
+    "actor::tests::a_stop_clears_the_queue_and_holds_every_later_drain",
+    "phase::tests::the_phase_maps_to_the_planners_gates",
+    "registry::tests::a_later_session_of_the_same_id_neither_inherits_nor_loses_census_rows",
+    "tests::inbound_mcp_requests_are_counted_per_router_for_live_sessions_only",
+    "text::tests::the_join_puts_the_drain_separator_between_members_only"
+  ],
+  "tag": "75b05567-cargo",
+  "retention_days": 7
+}

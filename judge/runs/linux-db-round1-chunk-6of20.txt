@@ -1,0 +1,43 @@
+chunk 6/20: 18 of 356 scenarios
+event-triggers-crud
+board-columns-stale-save-protocol
+db-legacy-event-log-indexes-return-at-boot
+mcp-tasks-relations-parents-blocks-related-and-discovered-from
+orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause
+gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check
+task-blockers-resolve-when-done
+contract-responses-setup
+contract-tools-list-manager-linked
+e2e-gates-history-rows-filter-and-paging
+requests-question-resolve-uses-the-owners-words
+mcp-setup-surface
+orch-board-column-tools
+worker-done-refused-while-direction-queued
+platform-adopt-orphaned-workers-refusals
+seq-board-state-machine
+session-stop-escalates-and-reaps-descendants
+tasks-ssh-exec-guards
+
+(node:37257) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  event-triggers-crud  an event trigger needs a known event kind, a mode and its matching target, can be edited and disabled, and is deleted idempotently  (19 checks, 5505ms)
+PASS  board-columns-stale-save-protocol  a stale column editor gets a 409 naming added and removed keys with the current layout and moves nothing, a clean save re-homes removed columns' cards, and baseKeys is validated  (21 checks, 96ms)
+PASS  db-legacy-event-log-indexes-return-at-boot  an event log whose worker and kind indexes are missing gets them back at boot, exactly once, over the same rows  (3 checks, 8240ms)
+PASS  mcp-tasks-relations-parents-blocks-related-and-discovered-from  tasks_update refuses a parent that is too deep, cyclic, self, in another project or that carries too tall a subtree, and rejects a whole patch with an unresolvable relation; blocks refuse 2- and 3-node cycles and self-blocks, resolve when the blocker is done and re-open when it moves back; related is symmetric and discoveredFrom lists its discoveries  (29 checks, 5062ms)
+PASS  orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause  two worker_spawn calls fired together get distinct sessions, worktrees and branches, and the kill switch latches the global pause until resume  (7 checks, 6104ms)
+PASS  gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check  with one gate slot a worker's run_gate waits behind the one already running, and a merge confirm that arrives after a queued self-check is admitted before it  (6 checks, 87720ms)
+PASS  task-blockers-resolve-when-done  a blocker is reported unresolved until its card reaches the terminal column, identically over REST and MCP  (7 checks, 4631ms)
+PASS  contract-responses-setup  the setup operator's list, create, template and skill tools answer with their full pinned response shapes  (8 checks, 5682ms)
+PASS  contract-tools-list-manager-linked  a manager of a project linked to another project also gets the peer tools; its loom-orchestration tools/list is pinned in full  (9 checks, 4992ms)
+PASS  e2e-gates-history-rows-filter-and-paging  gate history lists a green and a red worker gate newest first with outcome, session, task, branch, duration and gateRan, filters by project and pages with a true total  (11 checks, 41023ms)
+PASS  requests-question-resolve-uses-the-owners-words  question_resolve records the owner's own latest message as the answer, refuses without one, and never for an option that was not offered; clear-ssh-approval refuses a non-ssh request  (8 checks, 9328ms)
+PASS  mcp-setup-surface  a setup session mounts loom-setup with its documented tool set  (4 checks, 4474ms)
+PASS  orch-board-column-tools  board_column_create/rename/delete edit the project's lanes, refusing duplicate and missing keys  (8 checks, 4995ms)
+PASS  worker-done-refused-while-direction-queued  a worker cannot report done while manager direction is unconsumed; the queue is visible over REST and drains once the turn ends  (8 checks, 28969ms)
+PASS  platform-adopt-orphaned-workers-refusals  session_adopt_orphaned_workers refuses an unknown session, the same session twice, a manager that is still live and a stopped manager with no live workers  (7 checks, 6149ms)
+PASS  seq-board-state-machine  seeded random board sequences (seeds 101,102,103,104, 40 commands each, every command kind per seed): every accepted and refused write matches the model, versions only move on title/body writes, and the dependency graph stays acyclic  (116 checks, 19758ms)
+PASS  session-stop-escalates-and-reaps-descendants  a graceful stop of an engine that ignores Ctrl-C escalates to a hard kill, and no process of the session survives  (7 checks, 11378ms)
+PASS  tasks-ssh-exec-guards  ssh_exec appears only once an SSH connection is granted, refuses shell syntax, non-read verbs and an ungranted connection before anything is sent, holds a risky command for owner approval, and reports an unreachable host  (15 checks, 13357ms)
+
+18/18 scenarios green, 293 checks, 0 skipped
+CHUNK 6/20 EXIT=0

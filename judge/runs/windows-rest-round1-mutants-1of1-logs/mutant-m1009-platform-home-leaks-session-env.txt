@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads  the reserved homes' GET /api/platform/home and /api/setup/home mask a stored sessionEnv at the same length and keep the other config verbatim  (14 checks, 1750ms)
+        x platform: the secret reads as same-length filler -- expected {"JUDGE_PROBE_HOME":"••••••••••••••••••••••••••••"} got {"JUDGE_PROBE_HOME":"home-secret-value-0123456789"}
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped
+
+--- stderr ---
+(node:25364) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

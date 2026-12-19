@@ -1,0 +1,40 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom-store",
+    "loom"
+  ],
+  "testFilter": [
+    "crash_recovery::tests::",
+    "session_exit::tests::an_intended_stop",
+    "resume::tests::crash_episode::",
+    "resume::tests::kill_in_flight::"
+  ],
+  "expectTests": [
+    "crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing",
+    "crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one",
+    "crash_recovery::tests::an_intended_stop_clears_a_crash_loop_banner_and_only_that",
+    "crash_recovery::tests::an_intended_stop_counts_only_the_attempts_after_the_last_recovery",
+    "crash_recovery::tests::an_intended_stop_of_a_role_the_watcher_does_not_recover_files_nothing",
+    "crash_recovery::tests::a_genuine_crash_after_the_marker_is_a_new_episode_counted_from_the_marker",
+    "crash_recovery::tests::the_open_episode_test_reads_position_when_every_event_has_the_same_ts",
+    "crash_recovery::tests::closing_the_episode_of_a_stopped_dead_manager_files_one_marker_under_itself_and_clears_the_banner",
+    "crash_recovery::tests::retiring_a_dead_worker_with_no_open_episode_files_only_the_retirement",
+    "crash_recovery::tests::retiring_a_killed_worker_files_the_retirement_and_closes_its_open_episode_once",
+    "session_exit::tests::an_intended_stop_closes_the_open_episode_in_the_transaction_of_the_exit_row",
+    "resume::tests::crash_episode::stopping_a_dead_worker_closes_its_episode_so_the_watcher_neither_resumes_it_nor_pages_the_manager",
+    "resume::tests::crash_episode::stopping_a_dead_manager_closes_its_episode_so_the_watcher_does_not_resume_it",
+    "resume::tests::crash_episode::stopping_a_session_with_no_open_episode_files_no_marker",
+    "resume::tests::crash_episode::a_stop_the_human_asked_for_ends_the_episode_so_the_watcher_does_not_resume_it_and_a_new_crash_starts_a_fresh_cap"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "2ed7a0d0-cargo",
+  "retention_days": 7
+}

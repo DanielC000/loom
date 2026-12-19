@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m234-batch-may-have-landed-wording",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- [loom:merge-batch-failed] merge_batch [op 15ed625d-f196-45da-9440-ff87112146e0] landed nothing via the batch path (fast-forward merge's git process tree could not be confirmed dead after a kill — refu",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- [loom:merge-batch-failed] merge_batch [op a6d0a419-7dad-4519-b5cf-e6eb8bd6b90d] landed nothing via the batch path (fast-forward merge's git process tree could not be confirmed dead after a kill — refu",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- [loom:merge-batch-failed] merge_batch [op 8ceb67ed-8110-422e-9f36-2da118140119] landed nothing via the batch path (fast-forward merge's git process tree could not be confirmed dead after a kill — refu",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "db06d20dd476f856f832f15084c469314b620e06",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T16:53:19.892Z"
+ }
+]

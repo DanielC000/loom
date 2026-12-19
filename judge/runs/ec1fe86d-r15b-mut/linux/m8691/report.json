@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8691-a-lead-without-loom-dev-is-handed-the-dev-addendum",
+  "firstPass": "killed",
+  "scenario": "pty-platform-lead-first-turn-carries-no-dev-addendum-without-loom-dev-at-spawn-and-at-recycle",
+  "check": "the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,0] got [true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,0] got [true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,0] got [true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c6b07c6da8e152f7bccc3ca125397e8f95d71855",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T13:43:44.074Z"
+ }
+]

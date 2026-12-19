@@ -1,0 +1,15 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-holds-no-cap-slot-and-a-due-wake-at-a-full-cap-is-deferred-kept-and-announced-to-the-manager-once-until-a-slot-frees  with a worker cap of one a parked worker holds no slot so a second worker spawns, worker_unpark of the parked one is refused cap-full with the capacity and changes nothing, its due timed wake is deferred with one worker_park_wake_deferred event and one manager notice however many ticks follow, its wake is kept, and once the other worker is stopped the next tick resumes it on the same engine session  (7 checks, 107407ms)
+        x exactly one deferral event names the full cap, and the deferred worker is still parked and exited -- expected [[{"phase":"cap_full","cap":1,"live":1}],"exited",true] got [[{"phase":"cap_full","cap":1,"live":1},{"phase":"cap_full","cap":1,"live":1},{"phase":"cap_full","cap":1,"live":1},{"phase":"cap_full","cap":1,"live":1}],"exited",true]
+        x the wake is kept as the same wake, and exactly one deferral notice reached the manager -- expected [["1c983814-56da-4364-850a-36af0e9b443d"],1] got [["1c983814-56da-4364-850a-36af0e9b443d"],3]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:46472) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-holds-no-cap-slot-and-a-due-wake-at-a-full-cap-is-deferred-kept-and-announced-to-the-manager-once-until-a-slot-frees: kept <home>\AppData\Local\Temp\judge-failures\worker-park-holds-no-cap-slot-and-a-due-wake-at-a-full-cap-is-deferred-kept-and--1796447214623.log
+
+EXIT=1

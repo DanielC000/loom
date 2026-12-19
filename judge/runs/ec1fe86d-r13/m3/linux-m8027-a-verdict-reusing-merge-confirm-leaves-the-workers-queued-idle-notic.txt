@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10781280KB min=2621440KB waited=0s at 2026-12-17T10:47:10.337Z
+OK   m8027-a-verdict-reusing-merge-confirm-leaves-the-workers-queued-idle-notice-in-place  exit=1  killed (rule-3 confirmed) by pty-worker-idle-while-its-verdict-reusing-merge-confirm-is-in-flight-never-has-its-merge-parked-notice-reach-the-manager: x the manager's turns carry no idle notice for the merged worker -- expected 0 got 1  374s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

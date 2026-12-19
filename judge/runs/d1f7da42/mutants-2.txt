@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=6735568KB min=524288KB waited=0s at 2026-12-09T09:51:26.309Z
+judgebox run, commit 7b6a883150d6ac5c622bdd9e44163e262703f857 tree 4fd011826a7171e5b1dfa85d68084d3936026289 (card d1f7da42, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/d1f7da42/mutants.json m6662
+MEM MemAvailable: 11660544 kB
+== control (unmutated): loom-gateway lib a_panicking_flush  ran=1 failed=0
+== m6662 an-unwind-leaves-armed-true  file=crates/loom-gateway/src/session_feed.rs  filter=a_panicking_flush
+-  pending.flushing = false;
++  pending.flushing = false; if std::thread::panicking() { pending.armed = true; return; }
+m6662 KILLED ran=1 failed=1
+test session_feed::tests::a_panicking_flush_leaves_the_next_mark_able_to_arm ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 600 filtered out; finished in 30.02s
+thread 'session_feed::tests::a_panicking_flush_leaves_the_next_mark_able_to_arm' (2876145) panicked at crates/loom-gateway/src/session_feed.rs:177:9:
+thread 'session_feed::tests::a_panicking_flush_leaves_the_next_mark_able_to_arm' (2876145) panicked at crates/loom-gateway/src/session_feed/tests.rs:248:6:
+EXIT-mutants=0
+EXIT=0

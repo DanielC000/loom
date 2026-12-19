@@ -1,0 +1,12 @@
+diff --git a/crates/loom-contract/src/atomic_write.rs b/crates/loom-contract/src/atomic_write.rs
+index ed79e655d..efea1b93a 100644
+--- a/crates/loom-contract/src/atomic_write.rs
++++ b/crates/loom-contract/src/atomic_write.rs
+@@ -87,7 +87,6 @@ pub fn rename_retrying(
+                 attempt += 1;
+             }
+             Err(e) => {
+-                let _ = fs::remove_file(tmp);
+                 return Err(e);
+             }
+         }

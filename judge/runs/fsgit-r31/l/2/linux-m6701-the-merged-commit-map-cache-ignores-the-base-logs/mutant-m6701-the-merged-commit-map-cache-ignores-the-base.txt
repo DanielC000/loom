@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-1e725efcfd88f2a6ee7a1b195ac69f077260b30a-a2d469e7-lane2/packages/daemon/.judge-mutant-m6701-the-merged-commit-map-cache-ignores-the-base/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path  after a restart, with two projects bound to one repository path, the sweep finalizes the worker of the project with no watermark row (it scans the checked-out stray branch) and keeps the worker of the project whose stored watermark names main, though both trailer commits are on the stray branch only  (6 checks, 128253ms)
+        x the worker of the project with no watermark row was finalized: one merge done event, its card done, its worktree and branch gone -- expected [1,"done",false,""] got [0,"review",true,"+ loom/6dc1577cbc75"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1161780) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path: kept <home>/loom-judge/r-1e725efcfd88f2a6ee7a1b195ac69f077260b30a-a2d469e7/t/judge-failures/boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path-1796872055639.log
+
+EXIT=1

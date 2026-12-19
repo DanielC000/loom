@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13553868KB min=2621440KB waited=5s at 2026-12-17T00:49:36.208Z
+OK   m7618-batch-landing-records-no-ledger-row-r23  exit=1  killed (rule-3 confirmed) by db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone: x the batch added exactly one ledger row, not one per candidate -- expected 2 got 1  401s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

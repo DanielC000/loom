@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m234-batch-may-have-landed-wording",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80ddd4ac10ff0e9a02efc113b4928e161f3c2ea6",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ },
+ {
+  "id": "m3521-batch-quarantine-fallback-reason-is-generic",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80ddd4ac10ff0e9a02efc113b4928e161f3c2ea6",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ },
+ {
+  "id": "m3522-batch-not-started-candidate-reported-started",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80ddd4ac10ff0e9a02efc113b4928e161f3c2ea6",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ },
+ {
+  "id": "m3531-batch-settle-note-lists-candidates-reversed",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch was given them, as not started with that reason -- ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80ddd4ac10ff0e9a02efc113b4928e161f3c2ea6",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ },
+ {
+  "id": "m3534-batch-settle-note-swaps-the-candidates-reasons",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-candidate-commit-raise",
+  "check": "the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the abort reason and is not started -- expected [2,\"40192",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the abort reason and is not started -- expected [2,\"2dc63",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the candidates are listed in the order the batch was given them: the first, whose commit was killed, names that commit, and the second carries the abort reason and is not started -- expected [2,\"f61d9",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80ddd4ac10ff0e9a02efc113b4928e161f3c2ea6",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T16:52:06.568Z"
+ }
+]

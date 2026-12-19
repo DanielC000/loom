@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7136-a-garbage-withheld-marker-reads-as-an-existing-one",
+  "firstPass": "killed",
+  "scenario": "db-boot-sweep-with-no-live-manager-files-the-withheld-event-over-a-garbage-marker-holds-the-nudge-and-delivers-it-once-on-the-resumed-managers-first-orchestration-call",
+  "check": "the boot with no live manager still files ONE withheld event, unreadable, no branch (the garbage marker row did not read as an existing marker) -- expected [{\"projectId\":\"374cabc2-f9d9-4fd1-bca0-ea95e025fdf2\",\"repoKey\":\"primary\",\"cause\":\"unreadable\"}] got []",
+  "error": "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2) |     at JSON.parse (<anonymous>) |     at marker (<repo>/judge/scenarios/b1-db-r21-finalize-defer.mjs:37:95) |     a",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the boot with no live manager still files ONE withheld event, unreadable, no branch (the garbage marker row did not read as an existing marker) -- expected [{\"projectId\":\"7eafae5f-7ab1-42bd-b774-1282222ca362\",\"repoKey\":\"primary\",\"cause\":\"unreadable\"}] got []",
+     "error": "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2) |     at JSON.parse (<anonymous>) |     at marker (<repo>/judge/scenarios/b1-db-r21-finalize-defer.mjs:37:95) |     a"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the boot with no live manager still files ONE withheld event, unreadable, no branch (the garbage marker row did not read as an existing marker) -- expected [{\"projectId\":\"1b90b46e-4df1-4e38-9555-476af626735e\",\"repoKey\":\"primary\",\"cause\":\"unreadable\"}] got []",
+     "error": "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2) |     at JSON.parse (<anonymous>) |     at marker (<repo>/judge/scenarios/b1-db-r21-finalize-defer.mjs:37:95) |     a"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebc518a6fa067a1a0c35cbb22307886cb225cf66",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T18:09:25.323Z"
+ }
+]

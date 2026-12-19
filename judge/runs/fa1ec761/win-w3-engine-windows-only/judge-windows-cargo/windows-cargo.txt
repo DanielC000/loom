@@ -1,0 +1,146 @@
+RAM-GATE FreePhysicalMemory=13838292KB min=2621440KB waited=3s at 2026-12-08T12:48:44.735Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded indexmap v2.14.2
+  Downloaded potential_utf v0.1.6
+  Downloaded idna_adapter v1.2.2
+  Downloaded zerofrom v0.1.8
+  Downloaded itoa v1.0.19
+  Downloaded form_urlencoded v1.2.2
+  Downloaded equivalent v1.0.3
+  Downloaded tokio-macros v2.7.2
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded utf8_iter v1.1.0
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded yoke-derive v0.8.4
+  Downloaded windows-link v0.2.1
+  Downloaded percent-encoding v2.3.2
+  Downloaded utf_types v1.0.0
+  Downloaded writeable v0.6.4
+  Downloaded pin-project-lite v0.2.17
+  Downloaded synstructure v0.14.0
+  Downloaded zmij v1.0.23
+  Downloaded quote v1.0.47
+  Downloaded zerovec-derive v0.11.7
+  Downloaded foldhash v0.2.0
+  Downloaded thiserror v2.0.21
+  Downloaded thiserror-impl v2.0.21
+  Downloaded tinystr v0.8.5
+  Downloaded once_cell v1.21.4
+  Downloaded displaydoc v0.2.7
+  Downloaded yoke v0.8.4
+  Downloaded litemap v0.8.3
+  Downloaded unicode-ident v1.0.27
+  Downloaded smallvec v1.16.5
+  Downloaded icu_provider v2.4.0
+  Downloaded serde_derive v1.0.229
+  Downloaded tracing-attributes v0.1.31
+  Downloaded serde_core v1.0.229
+  Downloaded proc-macro2 v1.0.107
+  Downloaded socket2 v0.6.5
+  Downloaded icu_locale_core v2.4.0
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded tracing-core v0.1.36
+  Downloaded serde v1.0.229
+  Downloaded url v2.5.8
+  Downloaded base64 v0.23.1
+  Downloaded icu_collections v2.4.0
+  Downloaded memchr v2.8.3
+  Downloaded zerotrie v0.2.5
+  Downloaded mio v1.2.5
+  Downloaded idna v1.1.0
+  Downloaded zerovec v0.11.9
+  Downloaded icu_properties v2.4.0
+  Downloaded hashbrown v0.17.1
+  Downloaded icu_properties_data v2.4.0
+  Downloaded serde_json v1.0.154
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded icu_normalizer v2.4.0
+  Downloaded tracing v0.1.44
+  Downloaded tokio v1.54.1
+  Downloaded windows-sys v0.61.2
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling icu_properties_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling windows-link v0.2.1
+   Compiling windows-sys v0.61.2
+   Compiling zmij v1.0.23
+   Compiling once_cell v1.21.4
+   Compiling percent-encoding v2.3.2
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling serde v1.0.229
+   Compiling equivalent v1.0.3
+   Compiling thiserror v2.0.21
+   Compiling pin-project-lite v0.2.17
+   Compiling serde_json v1.0.154
+   Compiling hashbrown v0.17.1
+   Compiling mio v1.2.5
+   Compiling indexmap v2.14.2
+   Compiling synstructure v0.14.0
+   Compiling socket2 v0.6.5
+   Compiling form_urlencoded v1.2.2
+   Compiling tracing-core v0.1.36
+   Compiling foldhash v0.2.0
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling base64 v0.23.1
+   Compiling tracing-attributes v0.1.31
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling thiserror-impl v2.0.21
+   Compiling zerotrie v0.2.5
+   Compiling tokio-macros v2.7.2
+   Compiling zerovec v0.11.9
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling tracing v0.1.44
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling loom-pty v0.0.0 (D:\a\loom\loom\crates\loom-pty)
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling loom-engine v0.0.0 (D:\a\loom\loom\crates\loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 35.62s
+     Running unittests src\lib.rs (target\debug\deps\loom_engine-db4e121ef060b48a.exe)
+
+running 8 tests
+test fspath::tests::a_relative_path_resolves_against_the_working_directory ... ok
+test fspath::tests::a_path_with_a_lone_surrogate_keeps_its_units_through_the_prefix_strip ... ok
+test fspath::tests::a_posix_join_folds_dots_and_repeated_separators_the_way_node_does_and_never_makes_a_path_absolute ... ok
+test fspath::tests::a_join_with_an_empty_base_is_the_rest_alone_as_node_has_it ... ok
+test fspath::tests::a_windows_join_reads_drives_and_unc_shares_and_treats_both_slashes_as_separators ... ok
+test fspath::tests::a_windows_path_folds_and_keys_with_forward_slashes_keeping_the_drive_letters_case ... ok
+test fspath::tests::the_verbatim_prefix_is_stripped_for_a_drive_and_for_a_unc_path_and_nothing_else_changes ... ok
+test fspath::tests::an_existing_path_canonicalizes_to_a_stable_real_dir_and_a_missing_one_keeps_its_resolved_spelling ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 413 filtered out; finished in 0.00s
+
+   Doc-tests loom_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

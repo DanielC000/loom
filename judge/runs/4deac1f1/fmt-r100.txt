@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=4080268KB min=524288KB waited=0s at 2026-12-17T08:50:30.701Z
+# MemAvailable=11215304kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 17f7de91314dd43be97506b0105249d9add16489
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-4deac1f1-r10/tree/crates/loom/src/spawn/hook_consumer/tests.rs:437:
+ async fn the_cap_ticket_is_taken_before_the_hold_is_delivered() {
+     let rig = rig("caps-order").await;
+     let handle = adopt(&rig, "s1");
+-    let sink = Arc::new(HeldAtBegin { handle: handle.clone(), before: handle.hooks_delivered(), unchanged_when_begun: Mutex::new(Vec::new()) });
++    let sink =
++        Arc::new(HeldAtBegin { handle: handle.clone(), before: handle.hooks_delivered(), unchanged_when_begun: Mutex::new(Vec::new()) });
+     let hooks = rig.hooks.with_caps(sink.clone());
+     hooks.handle(HookEvent::new("s1".to_owned(), json!({ "hook_event_name": "StopFailure", "error": "rate_limit" }), 10));
+     until("the hold to be published", || handle.snapshot().rate_limited).await;
+EXIT=1
+EXIT=0

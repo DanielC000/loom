@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7850-skill-scan-never-reports-hooks-r24",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields",
+  "check": "the three widening skills are named with exactly their fields, the clean one is not (TS PART1-1 to PART1-4) -- expected [[\"allowed-tools-skill\",[\"allowed-tools\"]],[\"both-skill\",[\"allowed-tools\",\"hooks\"]],[\"hooks-skill\",[\"hooks\"]]] got [[\"allowed-tools-skill\",[\"allowed-tools\"]],[\"both-skill\",[\"allowed-tools\"]]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the three widening skills are named with exactly their fields, the clean one is not (TS PART1-1 to PART1-4) -- expected [[\"allowed-tools-skill\",[\"allowed-tools\"]],[\"both-skill\",[\"allowed-tools\",\"hooks\"]],[\"hooks-skill\",[\"hooks\"]]] got [[\"allowed-tools-skill\",[\"allowed-tools\"]],[\"both-skill\",[\"allowed-tools\"]]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the three widening skills are named with exactly their fields, the clean one is not (TS PART1-1 to PART1-4) -- expected [[\"allowed-tools-skill\",[\"allowed-tools\"]],[\"both-skill\",[\"allowed-tools\",\"hooks\"]],[\"hooks-skill\",[\"hooks\"]]] got [[\"allowed-tools-skill\",[\"allowed-tools\"]],[\"both-skill\",[\"allowed-tools\"]]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3621a8da3cca60ba4fba1a1257c372ac89889828",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T06:02:15.180Z"
+ }
+]

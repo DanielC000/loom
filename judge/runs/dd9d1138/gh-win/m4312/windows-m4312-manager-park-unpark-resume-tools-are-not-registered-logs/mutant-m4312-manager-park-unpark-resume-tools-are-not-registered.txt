@@ -1,0 +1,45 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  contract-tools-list-manager  a manager session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 10811ms)
+        x golden orchestration -- contract-tools-list-manager.orchestration.json
+golden 1672 lines, actual 1593 lines; first difference at line 1269
+      },
+      {
+  -     "name": "worker_park",
+  -     "description": "PARK one of your workers to free host RAM while keeping its conversation: its process is s...
+  -     "inputSchema": {
+  -       "$schema": "http://json-schema.org/draft-07/schema#",
+  -       "type": "object",
+  -       "properties": {
+  -         "workerSessionId": {
+  -           "type": "string"
+  -         },
+  -         "minutes": {
+  -           "type": "number"
+  -         },
+  - ... 379 more golden line(s)
+  +     "name": "worker_reap",
+  +     "description": "Reap (kill) any OS process still lingering in one of your workers' worktree — a stuck test...
+  +     "inputSchema": {
+  +       "$schema": "http://json-schema.org/draft-07/schema#",
+  +       "type": "object",
+  +       "properties": {
+  +         "workerSessionId": {
+  +           "type": "string"
+  +         }
+  +       },
+  +       "required": [
+  +         "workerSessionId"
+  + ... 300 more actual line(s)
+            }
+          },
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:8924) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-tools-list-manager: kept <home>\AppData\Local\Temp\judge-failures\contract-tools-list-manager-1796418655507.log
+
+EXIT=1

@@ -1,0 +1,23 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-gateway", "loom"],
+  "testFilter": ["secret::tests::", "the_key_write_is_retried"],
+  "expectTests": [
+    "secret::tests::a_link_is_refused_at_the_link_check_before_any_open",
+    "secret::tests::the_key_is_opened_without_following_a_link",
+    "secret::tests::a_link_is_seen_as_no_key_even_when_it_points_at_a_valid_one",
+    "secret::tests::a_file_symlink_to_an_empty_outside_file_is_replaced_not_written_through",
+    "secret::tests::a_symlink_to_an_outside_file_holding_a_valid_key_is_not_adopted",
+    "secret::tests::a_directory_link_at_the_key_is_never_written_through",
+    "secret::tests::a_real_directory_in_the_key_slot_is_the_one_refusal_and_is_left_untouched",
+    "secret::tests::the_retry_limit_handed_to_load_or_create_is_the_one_the_rename_uses",
+    "secret::tests::a_file_that_is_not_exactly_a_key_is_replaced_by_a_real_one",
+    "secret::tests::a_valid_key_is_used_and_left_byte_for_byte_alone",
+    "secret::tests::a_second_boot_reuses_the_secret_instead_of_rotating_it",
+    "boot::tests::the_key_write_is_retried_as_often_as_the_environments_retry_limit"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "7333f094-cargo-r5",
+  "retention_days": 7
+}

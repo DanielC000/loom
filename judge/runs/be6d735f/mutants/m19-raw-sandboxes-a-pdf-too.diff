@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib vault_routes::
+diff --git a/a/crates/loom-gateway/src/vault_routes.rs b/b/crates/loom-gateway/src/vault_routes.rs
+index 0ac4292..932e957 100644
+--- a/a/crates/loom-gateway/src/vault_routes.rs
++++ b/b/crates/loom-gateway/src/vault_routes.rs
+@@ -129,7 +129,7 @@ pub async fn raw(
+     headers.insert(header::CONTENT_TYPE, header_value(content_type));
+     headers.insert(header::CONTENT_LENGTH, HeaderValue::from(stat.size));
+     headers.insert(header::X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff"));
+-    if content_type == "application/pdf" {
++    if false {
+         headers.insert(header::VARY, HeaderValue::from_static("Sec-Fetch-Dest"));
+         if request.get("sec-fetch-dest").is_some_and(|v| v == "document") {
+             headers.insert(header::CONTENT_DISPOSITION, HeaderValue::from_static("attachment"));

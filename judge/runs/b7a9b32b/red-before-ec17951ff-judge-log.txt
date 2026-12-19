@@ -1,0 +1,511 @@
+RAM-GATE MemAvailable=11442028KB min=2621440KB waited=0s at 2026-12-04T21:40:15.817Z
+PASS  real tree: round files load without error
+PASS  real tree: every round row is already in b1-tests.tsv
+PASS  real tree: round rows are numerous enough to be the real corpus
+PASS  a tampered round note is reported as drift on exactly that test
+PASS  the later round of the same family wins, with its own row content
+PASS  the superseded earlier row is listed with old and new status and round
+PASS  a test whose rows disagree across two families is an error
+PASS  a later round number in another family does not override: it is still an error
+PASS  a b1-review row for a test a round owns is reported as shadowed
+PASS  real tree: no b1-review row is shadowed by a round
+PASS  control: matching prompts by pid alone gives B the earlier engine's three prompts too
+PASS  a reused pid counts only the prompts after its own boot
+PASS  the earlier session keeps its own three prompts
+PASS  a resume of one session, a second boot under another pid, counts both engines in order
+PASS  a session with no boot has no prompts
+PASS  control: events matched by pid alone hand B the earlier engine's sleep and result
+PASS  eventsOfBoot gives B only its own result, and no sleep
+PASS  eventsOfBoot of A stops at the boot that reused its pid
+PASS  eventsOfSession keeps log order and each session's own events only
+PASS  a resumed session's events from both engines come back in order
+PASS  a boot the log does not hold, or none, has no events
+PASS  isBootOf is false for a non-boot record naming the id
+PASS  bareEscapes: an ESC alone in its chunk is bare even when the next chunk opens with [
+PASS  bareEscapes: an ESC followed by [ inside one chunk is a key sequence, not bare
+PASS  bareEscapes: a chunk-final ESC that shares its chunk and is followed by [ in the next chunk is a split key sequence
+PASS  bareEscapes: two ESC in two chunks count two, and a chunk with none counts none
+PASS  arrivedBefore: a needle that arrived before the event is true, and one that arrived after, absent or with the event absent is false
+PASS  rawInputOf: the stdin chunks are joined in arrival order, whatever other events sit between them
+PASS  rawInputOf: a needle split across two chunks is whole in the joined text
+PASS  rawInputOf: only stdin-raw events count, so a log with none, or none at all, is the empty string
+PASS  rawInputOf: the chunks are not reordered or deduplicated
+PASS  rawArrivalIndex: a needle whole inside one chunk is found at that chunk
+PASS  rawArrivalIndex: a needle split across two chunks, inside its first eight characters, is found where it starts
+PASS  rawArrivalIndex: a needle split across three chunks is found where it starts
+PASS  rawArrivalIndex: a needle split after its eighth character is found where it starts
+PASS  rawArrivalIndex: a tag sharing the needle's first eight characters that arrives first is not the needle
+PASS  rawArrivalIndex: a sharing tag alone, or only the needle's head, is absent
+PASS  rawArrivalIndex: an absent needle, and a log with no stdin, is -1
+PASS  rawArrivalIndex: the index counts every event, not only stdin chunks
+PASS  rawArrivalIndex: an empty needle is -1
+PASS  rawArrivalIndex: a repeated needle gives its first arrival
+PASS  arrivedBefore: a sharing tag that arrived before the event does not stand in for the needle that arrived after it
+PASS  arrivedBefore: a needle split across chunks that starts before the event and completes after it counts as arrived before
+PASS  sleeping: no sleep-start is false
+PASS  sleeping: a sleep-start with no sleep-end is true
+PASS  sleeping: a sleep-start followed by its sleep-end is false
+PASS  sleeping: a second sleep-start after an ended sleep is true again
+PASS  sleeping: an empty log is false
+PASS  typedLinesOf: text and Enter in separate chunks, merged into one chunk, or two lines merged all give the same lines
+PASS  typedLinesOf: bracketed-paste markers around each line, in their own chunks, are not part of the lines
+engine-events selftest: all checks passed
+ok   every hostile key is removed
+ok   every benign key survives
+ok   the input env is not mutated
+ok   the TS strip-list parity keys are removed
+skip win32 case-insensitive key check (not win32)
+ok   the daemon child keeps a scenario's explicit GIT_DIR / GIT_CONFIG_COUNT
+ok   the daemon child drops the host's copies of every other hostile key, incl. GIT_CONFIG_GLOBAL
+ok   the daemon child keeps benign host env
+ok   the daemon child drops the host's NODE_ENV but keeps a scenario's explicit one
+ok   control: a hostile GIT_DIR really redirects an unscrubbed git call
+ok   scrubProcessGitEnv removes them from process.env
+ok   a git call after the scrub targets its own cwd repo
+ok   the global gitconfig is pinned to an empty judge-owned file
+ok   two notes of one tag joined in one turn count two, where counting turns would say one
+ok   each note runs from its own tag onwards
+ok   a note of a different tag between them is not counted, and rides inside the first note
+ok   notes spread over separate turns count the same as when coalesced
+ok   a turn without the tag counts nothing
+ok   an empty list counts nothing
+ok   a duplicated note in one turn is counted twice
+ok   a message duplicated into one turn counts two by occurrence, where counting turns says one
+ok   occurrences add up across turns and a text that is absent counts nothing
+ok   a line of 9000 characters arrives whole
+ok   a written 0x7f (read by the fake as BS) erases one character each
+ok   a written 0x08 (read by the fake as DEL) erases one character each
+ok   Ctrl-U kills the line
+ok   an erase never reaches into a previous prompt
+ok   (setup) a turn that ignores SIGINT
+ok   an ignored Ctrl-C clears what was typed before it, and the text after it submits
+ok   one Ctrl-C byte is one interrupt
+ok   two Ctrl-C bytes in one chunk are two interrupts, the text between them is cleared
+ok   two Ctrl-C bytes in one chunk interrupt twice
+all fake-claude stdin checks passed
+start-retries selftest: ok
+PASS  scrubbed: spelling #0 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #0
+PASS  scrubbed: spelling #1 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #1
+PASS  scrubbed: spelling #2 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #2
+PASS  scrubbed: spelling #3 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #3
+PASS  scrubbed: spelling #4 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #4
+PASS  scrubbed: spelling #5 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #5
+PASS  scrubbed: spelling #6 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #6
+PASS  scrubbed: spelling #7 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #7
+PASS  scrubbed: spelling #8 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #8
+PASS  scrubbed: spelling #9 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #9
+PASS  scrubbed: spelling #10 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #10
+PASS  scrubbed: spelling #11 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #11
+PASS  a POSIX home given as the home dir is scrubbed
+PASS  the placeholder replaces only the path
+PASS  text without the path is unchanged
+PASS  a longer user name sharing the prefix is not partly scrubbed
+PASS  a path at the end of a sentence still scrubs
+PASS  a differently cased spelling is scrubbed when case-insensitive
+PASS  a differently cased Windows-style spelling is scrubbed even when case-sensitive
+PASS  a differently cased POSIX spelling follows the case switch
+PASS  a regex metacharacter in the name is matched literally
+PASS  an empty home and user scrub nothing
+PASS  a German wsl.exe .wslconfig warning is scrubbed as text
+PASS  the same warning as UTF-8 bytes is scrubbed
+PASS  the same warning as UTF-16LE bytes is scrubbed
+PASS  the same warning as BOM-prefixed UTF-16LE bytes is scrubbed
+PASS  control: UTF-16LE bytes read as UTF-8 hide the path from a plain scrub
+PASS  an all-Cyrillic UTF-16LE line (no NUL byte) followed by a path line scrubs the path
+PASS  control: the earlier classifier mangles that path line into text the leak check flags
+PASS  a U+010A (`0a 01`) UTF-16LE line followed by a path line ends scrubbed or refused, never leaked
+PASS  a mixed line (UTF-8 bytes then UTF-16LE, odd parity) is scrubbed
+PASS  a UTF-8 line with a stray NUL inside the home path is scrubbed
+PASS  a UTF-8 line with a stray NUL ahead of it is scrubbed
+PASS  a multi-line UTF-16LE log scrubs every line and keeps their order
+PASS  a UTF-16LE line then a UTF-8 line then a UTF-16LE line each scrub
+PASS  a BOM line with no NUL byte and a character holding `0a` (U+040A) stays one line, the next line scrubs
+PASS  an unterminated BOM line with no NUL byte decodes as UTF-16LE
+PASS  CRLF in UTF-8 and in UTF-16LE is kept
+PASS  an odd trailing byte after a UTF-16LE line, and after an unterminated one, is kept and nothing leaks
+PASS  an empty buffer scrubs to an empty string
+PASS  control (leak check): flags the plain path, the NUL-interleaved path, the byte-swapped path and a bare user name
+PASS  the leak check passes scrubbed text, a longer user name and unrelated CJK
+PASS  text that still leaks is withheld and replaced by one SCRUB-REFUSED line naming nothing
+PASS  the public hosted-runner user: its home path is scrubbed, the repo file runner.mjs is not a leak, so a stack line naming it is kept
+PASS  control: a real user's bare name is still refused, and the hosted-runner home path alone is still a leak
+PASS  a short-name profile path is scrubbed (native)
+PASS  a short-name profile path is scrubbed (lower case, forward slash, ~12)
+PASS  a short-name profile path is scrubbed (escaped, MSYS, WSL, URL-encoded)
+PASS  a short-name profile path on a drive other than the profile's is scrubbed too (D:, /mnt/e, MSYS)
+PASS  a short name is left alone off Windows
+PASS  another profile's short name is left alone
+PASS  an 8.3-safe name gets no short form
+PASS  a short name followed by a name character is not scrubbed
+PASS  WSL: a /mnt/c/Users/<windows user> path in WSL-side output is scrubbed
+PASS  WSL: an upper-case C:\USERS\<WINDOWS USER> path is scrubbed with ci off
+PASS  WSL: the Linux user's /home path is still scrubbed, case-sensitively
+PASS  WSL: a /mnt/c/users/<windows user> path in any case is scrubbed
+PASS  WSL: an 8.3 short form of a long Windows user name is scrubbed
+PASS  WSL: the fixture phrase with the Linux user's bare name is NOT refused
+PASS  WSL: the Windows user's bare name IS refused
+PASS  WSL: a /mnt/c/Users line and an upper-case C:\USERS line pass the checked scrub, scrubbed
+PASS  control: a scrubber that only knows the Linux user leaves the Windows-side path in WSL output
+PASS  WSL: a Windows path whose user could not be derived is a name-free SCRUB-WARNING
+PASS  WSL identity: the user and profile come from cmd.exe output
+PASS  WSL identity: a profile folder that differs from the user name adds both, on its own drive
+PASS  WSL identity: unexpanded %VARS% and no output derive nothing, never a bogus name
+PASS  WSL identity: a WSLENV USERPROFILE (Windows or /mnt form) and JUDGE_SCRUB_EXTRA_USERS fill in when cmd.exe gave nothing
+PASS  WSL cmd.exe: a non-ASCII user name comes back from `/u` UTF-16LE output exactly
+PASS  WSL cmd.exe: the query names both %USERNAME% and %USERPROFILE%, so a profile folder that differs from the user is found
+PASS  WSL: resolveScrubOpts derives the Windows user through its `run` seam, and that user's non-ASCII paths are then scrubbed
+PASS  WSL: a Cyrillic Windows user is derived and scrubbed the same way
+PASS  WSL: OEM-encoded cmd.exe output (CP850 "José", CP866 Cyrillic) is rejected by the decoder, not decoded into a wrong name
+PASS  WSL: a rejected decode ends in the name-free SCRUB-WARNING, never a wrong name, and the non-ASCII path is not scrubbed
+PASS  WSL identity: a name holding U+FFFD or a control character is rejected, falling back to the next source
+PASS  decoder: UTF-16LE with a BOM is accepted, an odd-length or unterminated buffer is not
+PASS  WSL: the cmd.exe query runs `/u`
+SKIP  WSL live: resolveScrubOpts derivation (not WSL, or no interop)
+PASS  a path split across two lines (UTF-8, LF and CRLF) is refused
+PASS  a path split across two lines in UTF-16LE (NUL-stripped view) is refused
+PASS  control: the same split names without the user are not refused
+PASS  control (non-Latin user): the plain view finds the path, and a clean buffer is not flagged
+PASS  a non-Latin user's UTF-16LE path at an ODD byte offset is found (only the offset-1 views can)
+PASS  a non-Latin user's byte-swapped UTF-16 path is found (only the swapped views can)
+PASS  a non-Latin user's byte-swapped path at an odd offset is found (needs both)
+PASS  control: a per-chunk scrub leaks a path split across chunk boundaries
+PASS  a path split across chunk boundaries is scrubbed, because lines are re-assembled first
+PASS  run.mjs: ran to its normal end with real scrubbing
+PASS  run.mjs: no spelling of the home path survives
+PASS  run.mjs: a placeholder stands in for the path
+PASS  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-chunk.mjs: ran to its normal end with real scrubbing
+PASS  run-chunk.mjs: no spelling of the home path survives
+PASS  run-chunk.mjs: a placeholder stands in for the path
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  a synchronous throw: ran to its normal end with real scrubbing
+PASS  a synchronous throw: no spelling of the home path survives
+PASS  a synchronous throw: a placeholder stands in for the path
+PASS  control (a synchronous throw): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  an unhandled rejection: ran to its normal end with real scrubbing
+PASS  an unhandled rejection: no spelling of the home path survives
+PASS  an unhandled rejection: a placeholder stands in for the path
+PASS  control (an unhandled rejection): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (stdout): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (stdout): no spelling of the home path survives
+PASS  run-mutants.mjs (stdout): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (stdout)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (log file): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (log file): no spelling of the home path survives
+PASS  run-mutants.mjs (log file): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  scrubOwnOutput called twice prints a fatal trace once
+PASS  a Buffer write passes through byte-exact and unscrubbed
+PASS  every leaked line keeps its marker and tail after scrubbing (run.mjs)
+PASS  wsl.exe is asked for the user and home, stdin ignored and stderr dropped, bounded
+PASS  WSL user: UTF-8 output derives the home
+PASS  WSL user: UTF-16LE (BOM, CRLF) output derives the same home
+PASS  WSL user: a non-/home HOME is kept next to the /home/<user> form
+PASS  WSL user: a garbled name (U+FFFD or a control character) derives nothing: state failed
+PASS  WSL user: no wsl.exe (ENOENT) is absent, a non-zero exit or empty output is failed
+PASS  WSL user: JUDGE_SCRUB_EXTRA_HOMES adds absolute paths and drops the rest
+PASS  WSL user: derived homes and the explicit list merge without duplicates
+PASS  WSL home: every path spelling is scrubbed on the Windows side
+PASS  WSL home: a path is replaced, its tail kept; a longer user name sharing the prefix is left alone
+PASS  WSL home: a line reaching the checked scrub as UTF-8 and as UTF-16LE is scrubbed
+PASS  WSL home: a path broken across two lines is refused (the joined-lines view)
+PASS  WSL home: the bare name is NOT refused, in text, UTF-16LE or a longer word
+PASS  control: without the derived home the same Windows-side line leaks and is not refused
+PASS  WSL home: only a /home/ mention triggers the query, once, in any encoding
+PASS  WSL home: a failed derivation gives a name-free SCRUB-WARNING, an absent wsl.exe none
+PASS  WSL home: no warning without a /home/ mention, whatever wsl.exe would say
+PASS  WSL home: the derivation is memoized per process
+PASS  separator spelling (derived home): /home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): /home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): \home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): \home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): /home//fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): /home//fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): /home/./fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): /home/./fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): \/home\/fakewsl\/x is scrubbed, never refused
+PASS  separator spelling (derived home): \/home\/fakewsl\/x is flagged by the leak check
+PASS  separator spelling (derived home): \\home\\fakewsl\\x is scrubbed, never refused
+PASS  separator spelling (derived home): \\home\\fakewsl\\x is flagged by the leak check
+PASS  separator spelling (derived home): \home\.\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): \home\.\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): %2Fhome/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): %2Fhome/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): /home%2Ffakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): /home%2Ffakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): %2Fhome%5Cfakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): %2Fhome%5Cfakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): %2fhome%2ffakewsl%2fx is scrubbed, never refused
+PASS  separator spelling (derived home): %2fhome%2ffakewsl%2fx is flagged by the leak check
+PASS  separator spelling (derived home): \\wsl$\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): \\wsl$\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): //wsl.localhost/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): //wsl.localhost/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): //wsl$/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): //wsl$/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu/home\fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu/home\fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): the trigger sees every shape, so the query runs
+PASS  separator spelling (derived home): a longer user name, another user and the bare name are left alone
+PASS  separator spelling (WSL host): /home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): \home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): \home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): /home//fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home//fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): /home/./fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home/./fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): \/home\/fakewsl\/x is scrubbed, never refused
+PASS  separator spelling (WSL host): \/home\/fakewsl\/x is flagged by the leak check
+PASS  separator spelling (WSL host): \\home\\fakewsl\\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\home\\fakewsl\\x is flagged by the leak check
+PASS  separator spelling (WSL host): \home\.\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \home\.\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): %2Fhome/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): %2Fhome/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): /home%2Ffakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home%2Ffakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): %2Fhome%5Cfakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): %2Fhome%5Cfakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): %2fhome%2ffakewsl%2fx is scrubbed, never refused
+PASS  separator spelling (WSL host): %2fhome%2ffakewsl%2fx is flagged by the leak check
+PASS  separator spelling (WSL host): \\wsl$\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\wsl$\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): //wsl.localhost/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): //wsl.localhost/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): //wsl$/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): //wsl$/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu/home\fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu/home\fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): the trigger sees every shape, so the query runs
+PASS  separator spelling (WSL host): a longer user name, another user and the bare name are left alone
+PASS  separator spelling: a path split across two lines is still refused
+PASS  mixed-separator Windows paths never leak (scrubbed or refused)
+PASS  WSL host: UNC and mixed Windows-side paths for the Windows user never leak
+PASS  an explicit JUDGE_WSL_EXE that does not exist is an absent wsl.exe, which draws no warning
+PASS  the memoized derivation honours the env it is given, not process.env
+PASS  WSL home: scrub-log.mjs warns, name-free, when its query fails (a node stand-in that exits 1 as wsl.exe) and still scrubs an explicit home
+PASS  WSL distro probe: a listed distro counts, in UTF-16LE and UTF-8; the Docker Desktop helper distros do not
+PASS  WSL distro probe: the inbox stub (non-zero exit, or empty output), a missing exe and a timeout count none
+SKIP  WSL live: wsl.exe derivation (not Windows, or no WSL distro installed)
+PASS  a golden recorded from home-path-bearing values holds no spelling of the home path
+PASS  a golden shows the placeholder where the home path was
+PASS  control (golden): with the scrubber stubbed out the same write leaks
+PASS  the mcp-conformance log is written through scrubHome (source check, not a run)
+PASS  the label-length guard finds a literal label over the cap and its line, and passes one at the cap
+PASS  a NEW over-cap label is red, naming file, line and label
+PASS  an allowlisted over-cap label is green
+PASS  a STALE allowlist entry (label edited, or now within the cap) is red
+PASS  a multi-line over-cap template label measures and keys the same as CRLF and as LF
+PASS  scrubCheck keeps a 202-char label whole and cuts only the detail
+PASS  scrubCheck passes null through and keeps a detail-less label whole
+PASS  live line scrub: a clean line passes byte-identical
+PASS  live line scrub: a leaking line becomes the marker, keeping its terminator
+PASS  live line scrub: only the leaking line of a multi-line string is replaced
+PASS  live line scrub: a scrubbable path is scrubbed, not refused
+PASS  live line scrub: pipe
+PASS  control: the mutant differs from the real module
+PASS  mutant (leak check removed): every leaking-line case fails, so the selftest could fail
+PASS  mutant (leak check removed): the clean-line case still passes, so the leak cases are what discriminate
+PASS  scrubOwnOutput: the leaking line is replaced, the others kept, and the exit code is unchanged
+PASS  a refused check line keeps its indent and status token, so the mutant classifier still sees it
+PASS  a failed WSL home query warns exactly once on stderr across many lines
+scrub selftest ok
+PASS  the helpers satisfy every case
+PASS  a variant that calls the mutating tool again is caught (15 cases fail)
+PASS  a batch-only re-caller is caught by the batch cases alone
+PASS  a solo-only re-caller is caught by the solo cases alone
+PASS  a variant that ignores the op id gate_status names is caught
+PASS  callSettled, callUntilSettled and batchResultOfLanded satisfy every case
+PASS  the old callSettled (a second call after a pending answer) is caught by the callSettled cases alone
+PASS  a batch reader that replays any settled verdict is caught by the landed cases alone
+PASS  a callUntilSettled that calls again after a pending answer is caught by the until cases alone
+PASS  soloCallUntilSettled satisfies every case
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  note grammar: a nested parenthesis is dropped whole
+PASS  note grammar: a semicolon and a sentence stop inside a parenthesis do not split the clause
+PASS  note grammar: a semicolon after the closing parenthesis still splits
+PASS  note grammar: an unclosed parenthesis is a loud error
+PASS  note grammar: a stray closing parenthesis is a loud error
+PASS  note grammar: parentheses closed in the wrong order are a loud error
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 728 pinned rows checked, 100 incomplete (0 in strict rounds)
+ok: no new check label over 150 characters, no stale allowlist entry
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+(node:1479301) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[shard 2] (node:1479746) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 2] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 0] (node:1479744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 0] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] (node:1479745) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 1] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 2] [diag] contract-tools-list-platform: kept <home>/loom-judge/r-d693651cad8ce60ae43df59027eba8542610036b-d2723e4b/t/judge-failures/contract-tools-list-platform-1796420454191.log
+[shard 0] [diag] mcp-end-user-lead-surface-is-the-dev-surface-minus-daemon-restart: kept <home>/loom-judge/r-d693651cad8ce60ae43df59027eba8542610036b-d2723e4b/t/judge-failures/mcp-end-user-lead-surface-is-the-dev-surface-minus-daemon-restart-1796420454230.log
+[shard 2] FAIL  contract-tools-list-platform  a platform lead's loom-tasks and loom-platform tools/list are pinned in full  (7 checks, 7514ms)
+[shard 2]         x golden platform -- contract-tools-list-platform.platform.json
+[shard 2] golden 1939 lines, actual 2310 lines; first difference at line 242
+[shard 2]       {
+[shard 2]         "name": "events_search",
+[shard 2]   - ...recovery_escalated, grants_repinned, harness_default_skipped, harness_role_forced_claude, idle_escalated, idle_report, instructions_loaded, kickoff_confirm_escalated, kill_switch, ...
+[shard 2]   - ...
+[shard 2]   - ...
+[shard 2]   - ...
+[shard 2]   - ...
+[shard 2]   - ...
+[shard 2]   - ...
+[shard 2]   - ...
+[shard 2]   - ...
+[shard 2]   - ...
+[shard 2]   - ...
+[shard 2]   - ...
+[shard 2]   - ... 1374 more golden line(s)
+[shard 2]   + ...recovery_escalated, grants_repinned, harness_default_skipped, harness_role_forced_claude, host_gate, host_job_run, human_draft_discarded, idle_escalated, idle_report, instructions_...
+[shard 2]   + ...
+[shard 2]   + ...
+[shard 2]   + ...
+[shard 2]   + ...
+[shard 2]   + ...
+[shard 2]   + ...
+[shard 2]   + ...
+[shard 2]   + ...
+[shard 2]   + ...
+[shard 2]   + ...
+[shard 2]   + ...
+[shard 2]   + ... 1745 more actual line(s)
+[shard 2]         "inputSchema": {
+[shard 2]           "$schema": "http://json-schema.org/draft-07/schema#",
+[shard 0] FAIL  mcp-end-user-lead-surface-is-the-dev-surface-minus-daemon-restart  the Platform Lead of a daemon without dev mode lists exactly the tools the pinned dev-mode Lead surface lists, minus daemon_restart, which is omitted from the list entirely  (5 checks, 7542ms)
+[shard 0]         x (1) the extra tools beyond the dev surface minus daemon_restart -- expected [] got ["host_create","host_doctor","host_job_define","host_job_list","host_job_remove","host_list","host_probe_key","host_remove","host_update","project_host_configure"]
+[shard 2] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+[shard 0] [diag] contract-tools-list-platform-dev: kept <home>/loom-judge/r-d693651cad8ce60ae43df59027eba8542610036b-d2723e4b/t/judge-failures/contract-tools-list-platform-dev-1796420461763.log
+[shard 0] FAIL  contract-tools-list-platform-dev  a platform lead's loom-platform tools/list on a dev daemon (LOOM_DEV=1), with its dev-gated tools, is pinned in full  (7 checks, 5418ms)
+[shard 0]         x golden platform -- contract-tools-list-platform-dev.platform.json
+[shard 0] golden 1966 lines, actual 2337 lines; first difference at line 269
+[shard 0]       {
+[shard 0]         "name": "events_search",
+[shard 0]   - ...recovery_escalated, grants_repinned, harness_default_skipped, harness_role_forced_claude, idle_escalated, idle_report, instructions_loaded, kickoff_confirm_escalated, kill_switch, ...
+[shard 0]   - ...
+[shard 0]   - ...
+[shard 0]   - ...
+[shard 0]   - ...
+[shard 0]   - ...
+[shard 0]   - ...
+[shard 0]   - ...
+[shard 0]   - ...
+[shard 0]   - ...
+[shard 0]   - ...
+[shard 0]   - ...
+[shard 0]   - ... 1374 more golden line(s)
+[shard 0]   + ...recovery_escalated, grants_repinned, harness_default_skipped, harness_role_forced_claude, host_gate, host_job_run, human_draft_discarded, idle_escalated, idle_report, instructions_...
+[shard 0]   + ...
+[shard 0]   + ...
+[shard 0]   + ...
+[shard 0]   + ...
+[shard 0]   + ...
+[shard 0]   + ...
+[shard 0]   + ...
+[shard 0]   + ...
+[shard 0]   + ...
+[shard 0]   + ...
+[shard 0]   + ...
+[shard 0]   + ... 1745 more actual line(s)
+[shard 0]         "inputSchema": {
+[shard 0]           "$schema": "http://json-schema.org/draft-07/schema#",
+[shard 0] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+[shard 1] [diag] connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest: kept <home>/loom-judge/r-d693651cad8ce60ae43df59027eba8542610036b-d2723e4b/t/judge-failures/connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest-1796420467499.log
+[shard 1] FAIL  connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest  no agent surface (worker, assistant, setup, platform) exposes a connection or host-key tool, and a stored connection secret appears nowhere in the daemon's data directory  (32 checks, 18714ms)
+[shard 1]         x platform/loom-platform has no tool description that grants a connection capability -- host_create,host_remove
+[shard 1] [diag] mcp-platform-surface: kept <home>/loom-judge/r-d693651cad8ce60ae43df59027eba8542610036b-d2723e4b/t/judge-failures/mcp-platform-surface-1796420472781.log
+[shard 1] FAIL  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 7382ms)
+[shard 1]         x golden tool-names -- mcp-platform-surface.tool-names.json
+[shard 1] golden 63 lines, actual 73 lines; first difference at line 16
+[shard 1]       "git_create_branch",
+[shard 1]       "git_push",
+[shard 1]   -   "idle_report",
+[shard 1]   -   "list_all_agents",
+[shard 1]   -   "list_all_profiles",
+[shard 1]   -   "list_all_projects",
+[shard 1]   -   "list_all_schedules",
+[shard 1]   -   "list_all_sessions",
+[shard 1]   -   "list_all_tasks",
+[shard 1]   -   "platform_config_get",
+[shard 1]   -   "profile_assign",
+[shard 1]   -   "profile_create",
+[shard 1]   -   "profile_delete",
+[shard 1]   -   "profile_get",
+[shard 1]   - ... 5 more golden line(s)
+[shard 1]   +   "host_create",
+[shard 1]   +   "host_doctor",
+[shard 1]   +   "host_job_define",
+[shard 1]   +   "host_job_list",
+[shard 1]   +   "host_job_remove",
+[shard 1]   +   "host_list",
+[shard 1]   +   "host_probe_key",
+[shard 1]   +   "host_remove",
+[shard 1]   +   "host_update",
+[shard 1]   +   "idle_report",
+[shard 1]   +   "list_all_agents",
+[shard 1]   +   "list_all_profiles",
+[shard 1]   + ... 15 more actual line(s)
+[shard 1]       "project_init",
+[shard 1]       "project_memory_search",
+[shard 1] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/5 scenarios green, 55 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries (3 shards)
+EXIT=1

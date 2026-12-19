@@ -1,0 +1,35 @@
+chunk 2/40: 14 of 523 scenarios
+project-links-lifecycle
+db-legacy-card-policy-waivers-created-at-boot
+db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile
+merge-gate-does-not-skip-a-docs-only-diff-in-a-repo-whose-tests-read-docs-or-that-is-not-js-ts
+mcp-lead-sets-and-clears-the-hold-flag-on-another-projects-card
+event-triggers-watermark-seed-allowlist-and-atomic-edits
+cli-stop-identifies-a-daemon-launched-through-a-cmd-shim
+ws-term-closes-a-viewer-that-stops-reading-and-leaves-the-session-and-other-viewers-alone
+contract-worker-kickoff-text
+e2e-requests-linked-card-and-filer
+merge-quarantine-solo-transient
+persist-crash-keeps-session-resumable
+agent-connection-grant
+git-writes-branch-checkout-commit-push
+
+(node:21360) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-links-lifecycle  a link joins two distinct existing projects once, is listed, and deleting it is idempotent  (11 checks, 2119ms)
+PASS  db-legacy-card-policy-waivers-created-at-boot  method: drop-table. A DB with none of the four card-policy tables gets them at boot with the project-scoped shapes, a waiver can be set, re-set with a new reason, revoked and set again, a retitle records the old title's match, and a further boot keeps the waiver and the match  (10 checks, 4780ms)
+PASS  db-a-plain-start-persists-forced-plain-and-resume-and-fork-never-adopt-a-reassigned-profile  a plain start of an agent whose profile has a role records the session as forced plain with no role; after the agent is moved to another profile a resume and a fork of it do not pick up that profile's allowlist, and a stopped role-less session that was not forced plain is not given a reassigned profile's allowlist either; a fork of a row with no stored flag is stamped forced plain  (15 checks, 12424ms)
+PASS  merge-gate-does-not-skip-a-docs-only-diff-in-a-repo-whose-tests-read-docs-or-that-is-not-js-ts  a docs-only branch still runs the gate when a test in the repo reads docs/ and when the repo's only source file is Python, so the skip is never certified for a project the scan cannot vouch for  (2 checks, 62386ms)
+PASS  mcp-lead-sets-and-clears-the-hold-flag-on-another-projects-card  the Lead's project_task_update sets held true, sets it false, and leaves it alone when the patch omits it, on a card of another project  (4 checks, 5181ms)
+PASS  event-triggers-watermark-seed-allowlist-and-atomic-edits  an event trigger's watermark is seeded to the bus max on create and re-enable and not on a no-op enable, rate_limit_bailed is allowed while its siblings are not, rejected edits change nothing, and target normalisation follows the mode  (21 checks, 32081ms)
+PASS  cli-stop-identifies-a-daemon-launched-through-a-cmd-shim  on Windows a stand-in daemon launched through a hand-written .cmd shim whose directory prefix doubles the path separator in its live command line, with its own PID record and a shutdown hook that always answers 401, is identified by loom stop, reported as refused with 401, ended by the signal fallback and exit 0  (7 checks, 823ms)
+PASS  ws-term-closes-a-viewer-that-stops-reading-and-leaves-the-session-and-other-viewers-alone  a /ws/term viewer whose client stops reading while the engine writes far more than the daemon will buffer is closed 1013, a healthy viewer on the same session under the same output is not closed and receives all of it, the engine is neither restarted nor disturbed, and later output still reaches the remaining viewer  (10 checks, 10555ms)
+PASS  contract-worker-kickoff-text  the kickoff a spawned worker's engine receives (daemon preamble plus the manager's kickoffPrompt) is pinned in full  (3 checks, 24724ms)
+PASS  e2e-requests-linked-card-and-filer  a request carries its filer and a linked taskId enriched with the card's current title and column; a deleted card leaves a dangling id and null enrichment; an unknown card is refused at the ask  (12 checks, 6102ms)
+PASS  merge-quarantine-solo-transient  a squash commit and then its cleanup reset that hang and are killed (confirmed) end as a transient refusal, not a quarantine: no latch, the squash residue is named, a re-confirm is refused on that residue, and the confirm lands once the canonical tree is clean  (8 checks, 90540ms)
+PASS  persist-crash-keeps-session-resumable  after a crash (kill, no graceful handlers) the session and its engine id survive and a manual resume relaunches the engine  (6 checks, 9674ms)
+PASS  agent-connection-grant  granting a connection to an agent adds it once, reports whether it was new, and refuses a bad body, an unknown agent or an unknown connection  (8 checks, 198ms)
+PASS  git-writes-branch-checkout-commit-push  the human git writes create and switch branches, commit the working tree and push to a remote, and report a refusal as ok:false rather than an HTTP error  (21 checks, 2715ms)
+
+14/14 scenarios green, 138 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 2/40 EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7072-the-ticker-never-checks-for-a-stale-lock",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one",
+  "check": "(S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expected [\"303ccc64-82ad-4c7e-b732-f9c5ab81471f\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-377geG\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-377geG\\\\.git\\\\index.lock\",\"Make sure no editor or git GUI is actually mid",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expected [\"e6d70bf7-051c-46f6-932f-6c283ff10ab4\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-X4SUOm\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-X4SUOm\\\\.git\\\\index.lock\",\"Make sure no editor or git GUI is actually mid",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expected [\"ce41661d-48d0-4f85-b15a-29e996b73157\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-aDWqDx\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-aDWqDx\\\\.git\\\\index.lock\",\"Make sure no editor or git GUI is actually mid",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "87b23935bd2a469eadcc2e27cf93d8fd189d8971",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T10:24:27.232Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7993-profile-prompt-column-is-renamed-and-added-back-r25",
+  "firstPass": "killed",
+  "scenario": "db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once",
+  "check": "(a) agents gained profile_id and profiles renamed startup_prompt to description (TS L66 to L69) -- expected [true,true,false] got [true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) agents gained profile_id and profiles renamed startup_prompt to description (TS L66 to L69) -- expected [true,true,false] got [true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) agents gained profile_id and profiles renamed startup_prompt to description (TS L66 to L69) -- expected [true,true,false] got [true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "03ff2e12e442d9f5313bb2a5b636fdb099a86b10",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:52:26.185Z"
+ }
+]

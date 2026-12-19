@@ -1,0 +1,77 @@
+RAM-GATE FreePhysicalMemory=1653836KB min=524288KB waited=1s at 2026-12-06T19:21:21.567Z
+judgebox run, commit b1f76719fd7588f375c8f84151a34e42616cc0ea tree 5ba479456f18dc688c4afdbc3edb973c1c993db7 (card b2cf0ef4, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 9506572 kB
+== control (unmutated): loom boot_order first  ran=3 failed=0
+== m5750 a-suppressed-boot-does-not-stamp  file=crates/loom/src/boot.rs  filter=first
+-          store.first_run_stamp().await?;
++  
+m5750 KILLED ran=3 failed=1
+test a_suppressed_first_boot_spends_the_attempt_and_a_flag_off_boot_keeps_it ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.46s
+== m5751 a-flag-off-boot-stamps-anyway  file=crates/loom/src/boot.rs  filter=first
+-      if env.suppress_first_run_launch {
++      store.first_run_stamp().await?;
+    if env.suppress_first_run_launch {
+m5751 KILLED ran=3 failed=2
+test a_flag_off_first_boot_stamps_nothing_and_asks_for_the_launch ... FAILED
+test an_ordinary_project_stops_the_first_run_and_stamps_nothing_even_when_suppressed ... FAILED
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.92s
+thread 'a_flag_off_first_boot_stamps_nothing_and_asks_for_the_launch' (3131296) panicked at crates/loom/tests/boot_order.rs:236:5:
+  left: Some("2026-12-06T19:22:36.501Z")
+ right: None
+thread 'an_ordinary_project_stops_the_first_run_and_stamps_nothing_even_when_suppressed' (3131298) panicked at crates/loom/tests/boot_order.rs:268:5:
+== control (unmutated): loom-store lib first_run::tests  ran=6 failed=0
+== m5752 an-ordinary-project-does-not-close-the-gate  file=crates/loom-store/src/first_run.rs  filter=first_run::tests
+-      if !projects::list_picker(conn)?.is_empty() {
++      if false {
+m5752 KILLED ran=6 failed=1
+test first_run::tests::an_ordinary_project_closes_the_gate_but_an_archived_or_reserved_one_does_not ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 754 filtered out; finished in 0.41s
+thread 'first_run::tests::an_ordinary_project_closes_the_gate_but_an_archived_or_reserved_one_does_not' (3139251) panicked at crates/loom-store/src/first_run.rs:83:9:
+  left: Ready(Agent { id: "op", project_id: "h", name: "Platform", startup_prompt: "", position: 0, profile_id: None, endpoint: false, io_schema: Null, connections: [], capabilities: [] })
+ right: HasProjects
+== m5753 a-set-marker-is-ignored  file=crates/loom-store/src/first_run.rs  filter=first_run::tests
+-      if meta::get(conn, FIRST_RUN_KEY)?.is_some_and(|v| !v.is_empty()) {
++      if false {
+m5753 KILLED ran=6 failed=1
+test first_run::tests::a_set_marker_wins_over_everything ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 754 filtered out; finished in 0.52s
+thread 'first_run::tests::a_set_marker_wins_over_everything' (3140385) panicked at crates/loom-store/src/first_run.rs:73:9:
+  left: Ready(Agent { id: "op", project_id: "h", name: "Platform", startup_prompt: "", position: 0, profile_id: None, endpoint: false, io_schema: Null, connections: [], capabilities: [] })
+ right: MarkerSet
+== m5754 the-reserved-homes-count-as-projects  file=crates/loom-store/src/first_run.rs  filter=first_run::tests
+-      if !projects::list_picker(conn)?.is_empty() {
++      if !projects::list_all(conn)?.is_empty() {
+m5754 KILLED ran=6 failed=3
+test first_run::tests::a_reserved_home_with_its_operator_is_ready_on_both_dev_states ... FAILED
+test first_run::tests::an_ordinary_project_closes_the_gate_but_an_archived_or_reserved_one_does_not ... FAILED
+test first_run::tests::no_home_or_no_operator_leaves_the_gate_closed ... FAILED
+thread 'first_run::tests::a_reserved_home_with_its_operator_is_ready_on_both_dev_states' (3141756) panicked at crates/loom-store/src/first_run.rs:63:79:
+thread 'first_run::tests::an_ordinary_project_closes_the_gate_but_an_archived_or_reserved_one_does_not' (3141759) panicked at crates/loom-store/src/first_run.rs:81:9:
+thread 'first_run::tests::no_home_or_no_operator_leaves_the_gate_closed' (3141828) panicked at crates/loom-store/src/first_run.rs:91:9:
+  left: HasProjects
+== m5755 the-name-fallback-is-gone  file=crates/loom-store/src/first_run.rs  filter=first_run::tests
+-          None => agents::list(conn, &home.id)?.into_iter().find(|a| a.name == OPERATOR_NAME),
++          None => None,
+m5755 KILLED ran=6 failed=1
+test first_run::tests::a_reserved_home_with_its_operator_is_ready_on_both_dev_states ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 754 filtered out; finished in 0.36s
+thread 'first_run::tests::a_reserved_home_with_its_operator_is_ready_on_both_dev_states' (3142567) panicked at crates/loom-store/src/first_run.rs:63:79:
+== m5756 an-archived-home-is-a-home  file=crates/loom-store/src/first_run.rs  filter=first_run::tests
+-      let Some(home) = reserved_home::live_setup_home(conn)? else { return Ok(FirstRunGate::AgentMissing) };
++      let Some(home) = reserved_home::setup_home(conn)? else { return Ok(FirstRunGate::AgentMissing) };
+m5756 KILLED ran=6 failed=1
+test first_run::tests::an_archived_home_is_no_home ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 754 filtered out; finished in 0.37s
+thread 'first_run::tests::an_archived_home_is_no_home' (3143314) panicked at crates/loom-store/src/first_run.rs:99:9:
+  left: Ready(Agent { id: "op", project_id: "h", name: "Platform", startup_prompt: "", position: 0, profile_id: None, endpoint: false, io_schema: Null, connections: [], capabilities: [] })
+ right: AgentMissing
+== m5757 the-stamp-is-empty  file=crates/loom-store/src/first_run.rs  filter=first_run::tests
+-          self.meta_set(FIRST_RUN_KEY.to_owned(), crate::iso_now()).await
++          self.meta_set(FIRST_RUN_KEY.to_owned(), String::new()).await
+m5757 KILLED ran=6 failed=1
+test first_run::tests::the_stamp_is_a_parseable_time_under_the_marker_key ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 754 filtered out; finished in 0.40s
+thread 'first_run::tests::the_stamp_is_a_parseable_time_under_the_marker_key' (3144273) panicked at crates/loom-store/src/first_run.rs:107:9:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-gate-skips-a-docs-only-diff-and-records-it-as-skipped  a branch whose whole diff is under docs/ lands without running the gate command, with gateRan false, no reused op id, a docs warning, a build_gate event marked skipped and not reused and a gate history row whose outcome is skipped, and the card moves to done  (7 checks, 36379ms)
+        x (A) the gate command never ran -- expected false got true
+        x (A) the confirm merges with gateRan false and no reused op id -- expected [true,false,null] got [true,true,null]
+        x (A) a warning names docs/
+        x (A) the build_gate event is a skip and not a reuse -- expected [true,false] got [null,false]
+        x (A) the gate history row reads skipped with gateRan false, never pass -- expected ["skipped",false] got ["pass",true]
+        x (A) gate_status reads the settled op as skipped and not passed -- expected ["settled","skipped",false] got ["settled","pass",true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:14024) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-gate-skips-a-docs-only-diff-and-records-it-as-skipped: kept <home>\AppData\Local\Temp\judge-failures\merge-gate-skips-a-docs-only-diff-and-records-it-as-skipped-1796145417261.log
+
+EXIT=1

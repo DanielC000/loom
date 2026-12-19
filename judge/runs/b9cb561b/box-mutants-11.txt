@@ -1,0 +1,97 @@
+RAM-GATE FreePhysicalMemory=5373356KB min=524288KB waited=0s at 2026-12-13T14:45:48.657Z
+judgebox run, commit 667535762dd0463c66d73ee9b2eb78d0e7b4456d tree 75d855ceed6771ce80b8f576607fcb3596228a58 (card b9cb561b, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b9cb561b/mutants.json m7407 m7408 m7409 m7410 m7411 m7412 m7413 m7414 m7415 m7416 m7417
+MEM MemAvailable: 11184096 kB
+== control (unmutated): loom lib the_fourth_recycle_proceeds_only_once_its_alert_is_durable  ran=1 failed=0
+== m7407 Q1a: the recycle after the bound proceeds although its alert could not be filed  file=crates/loom/src/recycle/owed.rs  filter=the_fourth_recycle_proceeds_only_once_its_alert_is_durable
+-  match self.store.event_append(event(old_id, UNRESOLVED, detail)).await {
++  match self.store.event_append(event(old_id, UNRESOLVED, detail)).await.or_else(|_| Ok::<i64, loom_store::StoreError>(0)) {
+m7407 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::owed::the_fourth_recycle_proceeds_only_once_its_alert_is_durable ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 873 filtered out; finished in 0.41s
+thread 'resume::tests::recycle_settle::halted::owed::the_fourth_recycle_proceeds_only_once_its_alert_is_durable' (2271469) panicked at crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:14:5:
+== control (unmutated): loom lib a_refusal_is_worded_as_a_count_only_once_it_is_durable  ran=1 failed=0
+== m7408 Q1b: a refusal that could not be appended is worded as a counted refusal  file=crates/loom/src/recycle/owed.rs  filter=a_refusal_is_worded_as_a_count_only_once_it_is_durable
+-  let counted = self.store.event_append(noted).await;
++  let counted = self.store.event_append(noted).await.or_else(|_| Ok::<i64, loom_store::StoreError>(0));
+m7408 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::owed::a_refusal_is_worded_as_a_count_only_once_it_is_durable ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 873 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::owed::a_refusal_is_worded_as_a_count_only_once_it_is_durable' (2272125) panicked at crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:35:5:
+== control (unmutated): loom lib two_faulting_owed_pairs_are_each_refused  ran=1 failed=0
+== m7409 Q1d: only the first faulting pair is counted and refused  file=crates/loom/src/recycle/owed.rs  filter=two_faulting_owed_pairs_are_each_refused
+-  for Faulted { error, fresh } in &faults {
++  for Faulted { error, fresh } in faults.iter().take(1) {
+m7409 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::owed::two_faulting_owed_pairs_are_each_refused_and_counted_on_their_own ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 873 filtered out; finished in 0.21s
+thread 'resume::tests::recycle_settle::halted::owed::two_faulting_owed_pairs_are_each_refused_and_counted_on_their_own' (2272788) panicked at crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:73:5:
+  left: ["d0336caf-84f5-4864-980e-eb98b700585b"]
+ right: ["d0336caf-84f5-4864-980e-eb98b700585b", "second"]
+== m7410 Q1d: finish_owed stops at the first faulting pair (the second is never tried)  file=crates/loom/src/recycle/finish.rs  filter=two_faulting_owed_pairs_are_each_refused
+-  faults.push(Faulted { error, fresh: Some(pair.fresh_id) });
++  return Err(vec![Faulted { error, fresh: Some(pair.fresh_id) }]);
+m7410 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::owed::two_faulting_owed_pairs_are_each_refused_and_counted_on_their_own ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 873 filtered out; finished in 0.23s
+thread 'resume::tests::recycle_settle::halted::owed::two_faulting_owed_pairs_are_each_refused_and_counted_on_their_own' (2273116) panicked at crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:73:5:
+  left: ["fe398616-0b21-4c4d-8aa0-d8e046b3a389"]
+ right: ["fe398616-0b21-4c4d-8aa0-d8e046b3a389", "second"]
+== control (unmutated): loom lib an_unreadable_log_files_the_alert_and_the_recycle_proceeds  ran=1 failed=0
+== m7411 Q11: an unreadable log refuses the recycle instead of filing the alert  file=crates/loom/src/recycle/owed.rs  filter=an_unreadable_log_files_the_alert_and_the_recycle_proceeds
+-  let known = fresh.as_deref().zip(events.as_ref().ok())
++  if events.is_err() { return Err(RecycleError::Refused("an unreadable log refuses".to_owned())); } let known = fresh.as_deref().zip(events.as_ref().ok())
+m7411 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::owed::an_unreadable_log_files_the_alert_and_the_recycle_proceeds ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 873 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::owed::an_unreadable_log_files_the_alert_and_the_recycle_proceeds' (2273772) panicked at crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:90:5:
+== control (unmutated): loom lib a_reopened_pair_gets_a_fresh_three  ran=1 failed=0
+== m7412 Q12: the refusal count ignores the episode (counts every refusal ever)  file=crates/loom/src/recycle/owed.rs  filter=a_reopened_pair_gets_a_fresh_three
+-  let since = alert.map_or(0, |at| at + 1);
++  let since = 0;
+m7412 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::owed::a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 873 filtered out; finished in 0.25s
+thread 'resume::tests::recycle_settle::halted::owed::a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert' (2274429) panicked at crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:14:5:
+== m7413 Q1c: a second alert is filed while the pair's alert still stands  file=crates/loom/src/recycle/owed.rs  filter=a_reopened_pair_gets_a_fresh_three
+-  Some((_, Episode { alert_open: true, .. })) => None,
++  Some((_, Episode { alert_open: true, .. })) if false => None,
+m7413 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::owed::a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 873 filtered out; finished in 0.29s
+thread 'resume::tests::recycle_settle::halted::owed::a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert' (2274750) panicked at crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:134:5:
+  left: 2
+ right: 1
+== control (unmutated): loom lib the_nudge_of_a_reopened_pair_names_the_lost_replacement  ran=1 failed=0
+== m7414 Q2: the nudge of a reopened pair never names the lost replacement  file=crates/loom/src/recycle/settle.rs  filter=the_nudge_of_a_reopened_pair_names_the_lost_replacement
+-  (self.scope_of(old, fresh).await?, replaced_by(&events, fresh))
++  (self.scope_of(old, fresh).await?, None)
+m7414 MISBUILT error[E0282]: type annotations needed | error: could not compile `loom` (lib test) due to 1 previous error
+== control (unmutated): loom lib only_a_real_finish_is_logged_as_finished  ran=1 failed=0
+== m7415 Q3: a finisher that ended on a live successor logs the hand-back as finished  file=crates/loom/src/recycle/finish.rs  filter=only_a_real_finish_is_logged_as_finished
+-  Finish::SuccessorLive => "was not finished: its successor is alive, which is never retired",
++  Finish::SuccessorLive => "was finished",
+m7415 KILLED ran=1 failed=1
+test recycle::finish::tests::only_a_real_finish_is_logged_as_finished ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 873 filtered out; finished in 0.00s
+thread 'recycle::finish::tests::only_a_real_finish_is_logged_as_finished' (2275740) panicked at crates/loom/src/recycle/finish/tests.rs:24:5:
+  left: 2
+ right: 1
+== control (unmutated): loom lib a_pre_boot_pair_whose_timestamp_is_later_than_the_boot  ran=1 failed=0
+== m7416 Q4: the boot scope is decided by the wall clock, not the log order  file=crates/loom-store/src/recycle_finish.rs  filter=a_pre_boot_pair_whose_timestamp_is_later_than_the_boot
+-  AND seq <= ?4)
++  AND (ts < '2000-01-01T00:00:00.000Z' OR ?4 < 0))
+m7416 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::owed::a_pre_boot_pair_whose_timestamp_is_later_than_the_boot_still_gets_the_boot_scope ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 873 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::owed::a_pre_boot_pair_whose_timestamp_is_later_than_the_boot_still_gets_the_boot_scope' (2277094) panicked at crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:171:5:
+== control (unmutated): loom lib a_faulting_owed_pair_refuses_three  ran=1 failed=0
+== m7417 Q12: the bound is off by one (a fourth recycle is still refused)  file=crates/loom/src/recycle/owed.rs  filter=a_faulting_owed_pair_refuses_three
+-  if refusals < MAX_OWED_REFUSALS => {
++  if refusals <= MAX_OWED_REFUSALS => {
+m7417 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_faulting_owed_pair_refuses_three_recycles_and_the_fourth_proceeds_with_an_alert ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 873 filtered out; finished in 0.21s
+thread 'resume::tests::recycle_settle::halted::finish::a_faulting_owed_pair_refuses_three_recycles_and_the_fourth_proceeds_with_an_alert' (2278464) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:467:5:
+EXIT-mutants=0
+EXIT=0

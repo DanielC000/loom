@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=5280828KB min=524288KB waited=0s at 2026-12-12T20:54:31.259Z
+judgebox run, commit 8de6977dc1e379c02c40d010b771466386b7a2fb tree ae62b15cc08bfd55eb27e86fa822e5bbd166e451 (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7207
+MEM MemAvailable: 10371040 kB
+== control (unmutated): loom lib a_halt_names_the_question_that_stayed  ran=1 failed=0
+== m7207 a halt names no stranded question  file=crates/loom/src/recycle.rs  filter=a_halt_names_the_question_that_stayed
+-  if steps.iter().any(|s| s == "questions") {
++  if false && steps.iter().any(|s| s == "questions") {
+m7207 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::a_halt_names_the_question_that_stayed_with_the_predecessor ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 709 filtered out; finished in 0.35s
+thread 'resume::tests::recycle_settle::a_halt_names_the_question_that_stayed_with_the_predecessor' (3427638) panicked at crates/loom/src/resume/tests/recycle_settle.rs:147:5:
+  left: Array []
+ right: Array [String("q1")]
+EXIT-mutants=0
+EXIT=0

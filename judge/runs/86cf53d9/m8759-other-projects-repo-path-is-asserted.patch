@@ -1,0 +1,12 @@
+diff --git a/crates/loom-engine/src/deny_rules.rs b/crates/loom-engine/src/deny_rules.rs
+index 362f88cd6..14983710e 100644
+--- a/crates/loom-engine/src/deny_rules.rs
++++ b/crates/loom-engine/src/deny_rules.rs
+@@ -64,6 +64,7 @@ pub fn other_project_transcript_deny_rules(
+     if dirs.has_config_dir() {
+         let root = dirs.projects_root_text(platform);
+         assert_config_dir_safe(dirs, &root, platform, allow_unsafe)?;
++        assert_glob_safe_root("other", &[&text(other_repo_path)], platform, allow_unsafe)?;
+         rules.extend(claude_absolute_rules(RuleTool::Read, &root, &format!("/{by_id}/**"), platform));
+         rules.extend(claude_absolute_rules(RuleTool::Read, &root, &format!("/{encoded}/**"), platform));
+     }

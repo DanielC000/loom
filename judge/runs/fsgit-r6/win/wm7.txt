@@ -1,0 +1,4 @@
+mem=4272632
+OK   m2621-a-latch-of-a-missing-repository-is-re-filed-under-a-degraded-key  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-keeps-a-latch-of-a-repository-that-is-absent-untouched-and-still-listed-once-it-is-back: x (absent) it is listed under the id of the key it was filed under and no other, not a degraded one -- expected ["d2ebb778d48f44cd315f50b5",["d2ebb778  28s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

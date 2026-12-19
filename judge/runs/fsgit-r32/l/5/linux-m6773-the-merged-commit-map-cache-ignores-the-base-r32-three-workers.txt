@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10390760KB min=2621440KB waited=0s at 2026-12-10T10:28:58.462Z
+OK   m6773-the-merged-commit-map-cache-ignores-the-base-r32-three-workers  exit=1  killed (rule-3 confirmed) by boot-sweep-keeps-a-second-worker-read-against-main-after-another-project-read-the-same-repository-against-the-checked-out-branch: x project 2's worker, read against the checked-out stray branch, was finalized -- expected [1,"done",false] got [0,"review",true]  650s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

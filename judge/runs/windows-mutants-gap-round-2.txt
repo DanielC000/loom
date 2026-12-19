@@ -1,0 +1,13 @@
+# Fix round after the review of card 0085e66c: each new or re-targeted mutant run alone (run-mutants.mjs scrubs the host home path at the source). m252 now uses the new multi-edit format.
+### r2m1
+OK   m252-batch-stamps-the-trailer-on-every-landed-commit  exit=1  killed by batch-merge-red-gate-conflict-drop-order-and-authorship: x only the branch's tip commit carries its Loom-Worker-Branch trailer -- expected [true,false] g
+OK   m268-manager-project-update-skips-config-validation  exit=1  killed by connections-are-not-a-project-config-field: x a manager's project_update refuses it too, in its error field naming the key -- {"status":200,"isError":fals
+OK   m472-profile-update-writes-harness-null  exit=1  killed by e2e-profile-harness-persistence: x harness and the sibling fields survived -- expected ["codex","partial","some-model"] got [null,"partial","some-model"]  2s
+OK   m453-profile-partial-put-drops-harness  exit=1  killed by e2e-profile-harness-persistence: x restrictedTools on a codex profile -> HTTP 400 -- got 200: {"id":"d6845031-37b4-4250-a498-4ed91dff8590","name":"prof-18212-mwjmumt5-
+### r2m4
+OK   m269-gate-queue-view-lists-low-priority-first  exit=1  killed by gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check: x the merge that arrived last is first in line, ahead of the self-check
+OK   m270-git-writer-commit-never-auto-clears  exit=1  killed by merge-quarantine-git-writer-raise: x the latch lifted itself once the held process was gone -- expected [true,0] got [false,1]  79s
+### r2m5
+OK   m251-owed-gate-ignored-under-a-wide-interval  exit=1  killed by merge-gate-red-owed-gate-forces-a-landing-under-a-wide-interval: x the owed red gate refuses the landing although the counter is far under the interval, by runni
+OK   m451-connection-url-host-accepted  exit=1  killed by e2e-connections-api-key-header-and-host-rules: x names the scheme and the plain-http opt-in -- {"error":"host must not contain a path, query, fragment, user info or backsla
+# m473 and m474 (the reviewer's HEAD one-find mutants for the vault and attachment routes) were built and both SURVIVED, so they were removed; see gaps-round4.tsv

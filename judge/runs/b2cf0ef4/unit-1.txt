@@ -1,0 +1,295 @@
+RAM-GATE FreePhysicalMemory=1669204KB min=524288KB waited=0s at 2026-12-06T19:12:46.481Z
+judgebox run, commit d48c09344548dc227c9997629a31eb4db0c964da tree 2fe97861a797b50cf023f30fbe5e074104ff31aa (card b2cf0ef4, leg unit, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11477692 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling typenum v1.20.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling bytes v1.12.1
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.10
+   Compiling memchr v2.8.3
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling find-msvc-tools v0.1.15
+   Compiling version_check v0.9.5
+   Compiling shlex v2.0.1
+   Compiling generic-array v0.14.7
+   Compiling cc v1.11.2
+   Compiling hashbrown v0.17.1
+   Compiling errno v0.3.15
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling serde v1.0.229
+   Compiling litemap v0.8.3
+   Compiling utf8_iter v1.1.0
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling zmij v1.0.23
+   Compiling once_cell v1.21.4
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.154
+   Compiling indexmap v2.14.2
+   Compiling percent-encoding v2.3.2
+   Compiling synstructure v0.14.0
+   Compiling futures-core v0.3.34
+   Compiling form_urlencoded v1.2.2
+   Compiling tracing-core v0.1.36
+   Compiling syn v2.0.119
+   Compiling thiserror v2.0.21
+   Compiling crypto-common v0.1.7
+   Compiling rand_core v0.10.1
+   Compiling getrandom v0.4.3
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling tokio-macros v2.7.2
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling serde_derive v1.0.229
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling tracing v0.1.44
+   Compiling vcpkg v0.2.15
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling pkg-config v0.3.34
+   Compiling http v1.5.0
+   Compiling url v2.5.8
+   Compiling libsqlite3-sys v0.40.0
+   Compiling futures-sink v0.3.34
+   Compiling futures-channel v0.3.34
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/b2cf0ef4-unit-1830/crates/loom-contract)
+   Compiling futures-macro v0.3.34
+   Compiling uuid v1.29.2
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling futures-io v0.3.34
+   Compiling unicode-general-category v1.1.0
+   Compiling futures-util v0.3.34
+   Compiling serde_path_to_error v0.1.20
+   Compiling hashlink v0.12.2
+   Compiling cpufeatures v0.2.17
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling getrandom v0.3.4
+   Compiling bitflags v2.13.2
+   Compiling fallible-iterator v0.3.0
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling subtle v2.6.1
+   Compiling zerocopy v0.8.66
+   Compiling cpufeatures v0.3.1
+   Compiling autocfg v1.5.1
+   Compiling zeroize v1.9.2
+   Compiling httparse v1.10.1
+   Compiling num-traits v0.2.19
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling ring v0.17.14
+   Compiling tower-service v0.3.3
+   Compiling const-oid v0.10.3
+   Compiling digest v0.11.3
+   Compiling rand_core v0.9.5
+   Compiling http-body-util v0.1.5
+   Compiling inout v0.1.4
+   Compiling block-buffer v0.10.4
+   Compiling ref-cast v1.0.27
+   Compiling log v0.4.35
+   Compiling digest v0.10.7
+   Compiling cipher v0.4.4
+   Compiling sha2 v0.11.1
+   Compiling ppv-lite86 v0.2.21
+   Compiling universal-hash v0.5.1
+   Compiling ref-cast-impl v1.0.27
+   Compiling rand_chacha v0.9.0
+   Compiling rusqlite v0.43.0
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling opaque-debug v0.3.1
+   Compiling untrusted v0.9.0
+   Compiling polyval v0.6.2
+   Compiling rand v0.9.5
+   Compiling schemars_derive v1.2.3
+   Compiling loom-store v0.0.0 (<home>/loom-judge/b2cf0ef4-unit-1830/crates/loom-store)
+   Compiling chrono v0.4.45
+   Compiling sha1 v0.10.7
+   Compiling rustls-pki-types v1.16.0
+   Compiling chacha20 v0.10.2
+   Compiling futures-executor v0.3.34
+   Compiling atomic-waker v1.1.2
+   Compiling rmcp v3.10.0
+   Compiling sync_wrapper v1.0.2
+   Compiling base64 v0.23.1
+   Compiling rustls v0.23.47
+   Compiling httpdate v1.0.3
+   Compiling data-encoding v2.11.1
+   Compiling dyn-clone v1.0.20
+   Compiling tower-layer v0.3.3
+   Compiling schemars v1.2.3
+   Compiling tungstenite v0.29.0
+   Compiling hyper v1.12.0
+   Compiling rustls-webpki v0.103.17
+   Compiling futures v0.3.34
+   Compiling rand v0.10.4
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling aead v0.5.2
+   Compiling mime v0.3.18
+   Compiling ryu v1.0.23
+   Compiling regex-syntax v0.8.11
+   Compiling pastey v0.2.3
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling regex-automata v0.4.18
+   Compiling aes-gcm v0.10.3
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/b2cf0ef4-unit-1830/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/b2cf0ef4-unit-1830/crates/loom-setup-host)
+   Compiling matchit v0.8.4
+   Compiling base64 v0.22.1
+   Compiling lazy_static v1.5.1
+   Compiling anyhow v1.0.104
+   Compiling sharded-slab v0.1.7
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/b2cf0ef4-unit-1830/crates/loom-keys)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/b2cf0ef4-unit-1830/crates/loom-authz)
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/b2cf0ef4-unit-1830/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/b2cf0ef4-unit-1830/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/b2cf0ef4-unit-1830/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 42.46s
+     Running unittests src/lib.rs (target/debug/deps/loom-c3b21a8d89c7bc17)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/loom-d516ebe84a81a5f2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-e7cebb0c6ed660fe)
+
+running 3 tests
+test a_flag_off_first_boot_stamps_nothing_and_asks_for_the_launch ... ok
+test an_ordinary_project_stops_the_first_run_and_stamps_nothing_even_when_suppressed ... ok
+test a_suppressed_first_boot_spends_the_attempt_and_a_flag_off_boot_keeps_it ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.59s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-620fdfba8b016521)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-df6f48142532160c)
+     Running unittests src/lib.rs (target/debug/deps/loom_store-d8f56d16b077e32d)
+
+running 45 tests
+test companion_config::tests::a_first_insert_derives_bindings_seeded_from_an_existing_binding_and_an_update_keeps_what_is_stored ... ok
+test agents::tests::the_endpoint_allowlist_names_the_first_agent_that_is_not_an_endpoint_of_the_project ... ok
+test event_reads::tests::recent_by_kinds_is_newest_first_capped_and_empty_for_no_kinds ... ok
+test companion_config::tests::a_first_insert_defaults_the_optional_fields_and_the_returned_row_is_what_is_stored ... ok
+test escalations::tests::escalations_are_found_by_origin_or_by_platform_project_newest_first ... ok
+test companion_voice::tests::a_first_insert_uses_the_column_defaults_for_what_is_omitted ... ok
+test companion_messages::tests::the_first_message_opens_conversation_one_and_later_ones_reuse_it ... ok
+test api_keys::tests::keys_list_newest_first_per_project ... ok
+test companion_messages::tests::the_conversation_list_is_newest_first_skips_empty_ones_and_previews_the_first_message ... ok
+test companion_messages::tests::history_lists_oldest_first_with_insertion_order_breaking_a_tie_and_one_channel_apart_from_the_rest ... ok
+test companion_pairing::tests::minting_first_purges_the_codes_that_expired_before_now_and_keeps_one_that_expires_at_it ... ok
+test lockout::tests::a_single_strike_policy_locks_on_the_first_failure ... ok
+test lockout::tests::the_first_failure_starts_a_window_at_strike_one_and_does_not_lock ... ok
+test companion_messages::tests::racing_first_messages_open_one_conversation ... ok
+test event_reads::tests::the_gate_op_events_are_found_by_op_id_oldest_first ... ok
+test first_run::tests::no_home_or_no_operator_leaves_the_gate_closed ... ok
+test event_reads::tests::the_per_actor_reads_are_chronological_by_time_first_and_scoped ... ok
+test events::tests::the_tail_read_returns_events_after_the_cursor_oldest_first_with_their_seq ... ok
+test first_run::tests::an_ordinary_project_closes_the_gate_but_an_archived_or_reserved_one_does_not ... ok
+test first_run::tests::a_set_marker_wins_over_everything ... ok
+test first_run::tests::an_archived_home_is_no_home ... ok
+test gateway_tokens::tests::tokens_list_newest_first_and_an_unknown_status_is_kept_for_the_gate_to_refuse ... ok
+test mainline::tests::the_first_ledger_row_of_a_scope_seeds_the_boundary_once ... ok
+test first_run::tests::the_stamp_is_a_parseable_time_under_the_marker_key ... ok
+test mainline::tests::concurrent_landings_seed_the_boundary_with_the_first_rows_base_and_never_move_it ... ok
+test mcp_calls::tests::a_batch_is_stored_with_the_ts_number_coercions_and_listed_newest_first ... ok
+test platform_config::tests::a_retired_key_is_dropped_on_the_first_replace_and_never_recorded ... ok
+test presets::tests::a_new_preset_goes_at_the_end_and_the_first_is_zero ... ok
+test project_links::tests::a_link_is_stored_once_smaller_id_first_whichever_side_declared_it ... ok
+test first_run::tests::a_reserved_home_with_its_operator_is_ready_on_both_dev_states ... ok
+test memory::tests::pinned_notes_skip_the_expired_and_come_newest_first ... ok
+test memory::tests::eviction_removes_never_retrieved_oldest_first_then_the_least_recently_retrieved ... ok
+test queued_messages::tests::a_queued_message_is_unresolved_until_its_marker_and_the_scan_is_oldest_first ... ok
+test migrate::tests::a_session_with_messages_gets_conversation_one_started_at_its_first_message ... ok
+test reserved_home::tests::live_sessions_are_the_live_unarchived_rows_of_an_agent_most_recent_first ... ok
+test seed::lead_upgrade::tests::the_first_of_two_same_named_lead_profiles_is_the_one_bound ... ok
+test seed::tests::the_second_home_on_the_same_toplevel_gets_an_index_row_and_leaves_the_pin_with_the_first ... ok
+test session_archive::tests::the_archive_lists_are_newest_archived_first_and_scoped_as_named ... ok
+test session_limits::tests::the_first_deadline_of_an_episode_is_kept_until_it_is_cleared ... ok
+test session_lifecycle::tests::the_first_ready_stamp_is_kept_by_every_later_call ... ok
+test session_nudge::tests::the_first_owner_message_keeps_its_excerpt_and_time_and_later_ones_only_count ... ok
+test seed::tests::the_setup_home_binds_the_first_of_two_same_named_profiles ... ok
+test session_limits::tests::racing_caps_keep_the_first_deadline_armed ... ok
+test session_limits::tests::a_deadline_split_into_read_then_write_lets_every_racer_think_it_armed_first ... ok
+test session_nudge::tests::racing_owner_messages_keep_the_first_excerpt_and_count_every_one ... ok
+
+test result: ok. 45 passed; 0 failed; 0 ignored; 0 measured; 715 filtered out; finished in 2.00s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-e2a25c24c60c42f9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-unit=0
+EXIT=0

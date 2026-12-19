@@ -1,0 +1,21 @@
+sourceTree=1ddc32d9343c73e81e4ccaf9a5a6f1e17aee53e3
+snapshotTree=d036d92b80512e37590441c619137c251aa1254a
+jobsPlanned=9
+mode=mutants
+tag=df9ab64d-r16fix-mutants
+oses=windows
+mutantsRun=m00-control-identity,m8210-control-identity-rest-r16-fix-round-scenarios,m8211-remote-listener-honours-the-loopback-secret,m8212-shell-terminal-log-stream-has-no-error-listener,m8213-terminal-stop-runs-after-the-codex-dispatch,m8214-usage-poll-follows-redirects,m8215-usage-poll-has-no-timeout,m8216-usage-poll-has-no-size-cap,m8217-usage-poll-takes-a-redirect-as-a-response
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=08f88d5f1769f7b9c1568a85f244dcdff8824649	run=50059098240.1
+windows-m8210-control-identity-rest-r16-fix-round-scenarios	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=08f88d5f1769f7b9c1568a85f244dcdff8824649	run=50059098240.1
+windows-m8211-remote-listener-honours-the-loopback-secret	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=08f88d5f1769f7b9c1568a85f244dcdff8824649	run=50059098240.1
+windows-m8212-shell-terminal-log-stream-has-no-error-listener	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=08f88d5f1769f7b9c1568a85f244dcdff8824649	run=50059098240.1
+windows-m8213-terminal-stop-runs-after-the-codex-dispatch	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=08f88d5f1769f7b9c1568a85f244dcdff8824649	run=50059098240.1
+windows-m8214-usage-poll-follows-redirects	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=08f88d5f1769f7b9c1568a85f244dcdff8824649	run=50059098240.1
+windows-m8215-usage-poll-has-no-timeout	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=08f88d5f1769f7b9c1568a85f244dcdff8824649	run=50059098240.1
+windows-m8216-usage-poll-has-no-size-cap	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=08f88d5f1769f7b9c1568a85f244dcdff8824649	run=50059098240.1
+windows-m8217-usage-poll-takes-a-redirect-as-a-response	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=08f88d5f1769f7b9c1568a85f244dcdff8824649	run=50059098240.1

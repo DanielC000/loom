@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-confirm-names-the-commit-that-introduced-the-content-when-a-later-main-commit-re-uses-the-branch-trailer  when a later main commit re-uses the branch trailer over an unrelated path, the already-landed finish still skips the gate and reports the commit that introduced the content as landedSha and in its warning, while the card's recorded merge commit stays the newest trailer commit  (4 checks, 32246ms)
+        x (G) it finishes as already landed with no gate, and merge_done.landedSha is the commit that introduced the content -- expected [true,"already-landed",false,"fd3a1e207adc5143dd559a88508345b8d452162f"] got [true,"already-landed",false,"041476c4fc7f18688f6c84938f3b19186400b95e"]
+        x (G) the warning names the introducing commit and not the newer trailer commit -- expected [true,false] got [false,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:9868) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

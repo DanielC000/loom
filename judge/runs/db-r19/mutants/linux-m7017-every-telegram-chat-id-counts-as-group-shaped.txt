@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10912068KB min=2621440KB waited=0s at 2026-12-11T23:36:43.854Z
+OK   m7017-every-telegram-chat-id-counts-as-group-shaped  exit=1  killed (rule-3 confirmed) by db-companion-a-dm-binding-of-a-group-shaped-chat-id-is-flagged-on-every-write-and-a-real-fix-clears-it: x (A3 setup) a dm re-bind to a positive chat id is unflagged -- expected [201,"111222333","dm",false,false] got [201,"111222333","dm",true,true]  7s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

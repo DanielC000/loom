@@ -1,0 +1,2 @@
+FAIL target: the reference sweeps every selected route and prunes none -- 50/4
+FAIL target: the checked sweep passes on both targets -- [["the sweep prunes nothing on the reference target"],[]]

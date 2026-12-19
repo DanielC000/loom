@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3107-requests-list-shows-the-routing-session-as-the-filer",
+  "firstPass": "killed",
+  "scenario": "mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-session-moves-and-both-requests-lists-show-both-fields",
+  "check": "(3) the manager's requests_list shows the routing session and the original filer -- expected [\"008c69f2-1704-43de-96ad-da82ce985e67\",\"fbcd8703-e8ae-45a4-98ca-7eaade1a48e2\"] got [\"008c69f2-1704-43de-96",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the manager's requests_list shows the routing session and the original filer -- expected [\"3aa4fb17-688c-42ee-bdb9-eaeaa222de30\",\"8b9684ab-7bdc-4209-b239-3835e4461911\"] got [\"3aa4fb17-688c-42ee-bd",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the manager's requests_list shows the routing session and the original filer -- expected [\"caa52965-5ab9-4914-8cc5-27a126b58f1e\",\"bf32d21a-09b3-41cf-8c90-8ac4f4b5104d\"] got [\"caa52965-5ab9-4914-8c",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3108-agent-prompt-read-never-spills",
+  "firstPass": "killed",
+  "scenario": "mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline",
+  "check": "(A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [[\"id\",\"name\",\"note\",\"projectId\",\"startupPromptChars\",\"startupProm",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [[\"id\",\"name\",\"note\",\"projectId\",\"startupPromptChars\",\"startupProm",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [[\"id\",\"name\",\"note\",\"projectId\",\"startupPromptChars\",\"startupProm",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3109-skill-read-never-spills",
+  "firstPass": "killed",
+  "scenario": "mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline",
+  "check": "(B) an oversized skill read is a pointer: the name, a file, its length and a note, and no inline content -- expected [[\"contentChars\",\"contentFile\",\"name\",\"note\"],\"audbig-55191-mx2944cy-5\",53061] got ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) an oversized skill read is a pointer: the name, a file, its length and a note, and no inline content -- expected [[\"contentChars\",\"contentFile\",\"name\",\"note\"],\"audbig-55255-mx294agc-5\",53061] got ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) an oversized skill read is a pointer: the name, a file, its length and a note, and no inline content -- expected [[\"contentChars\",\"contentFile\",\"name\",\"note\"],\"audbig-55319-mx294gn8-5\",53061] got ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3196-agent-prompt-spill-reports-no-length",
+  "firstPass": "killed",
+  "scenario": "mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline",
+  "check": "(A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [[\"id\",\"name\",\"note\",\"projectId\",\"startupPromptChars\",\"startupProm",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [[\"id\",\"name\",\"note\",\"projectId\",\"startupPromptChars\",\"startupProm",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) an oversized prompt read is a pointer, not the inline prompt: the id, project and name, a file, its length and a note -- expected [[\"id\",\"name\",\"note\",\"projectId\",\"startupPromptChars\",\"startupProm",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3197-agent-prompt-spills-into-a-shared-scratch",
+  "firstPass": "killed",
+  "scenario": "mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline",
+  "check": "(A) the file is inside this auditor session's own scratch directory -- /tmp/lj-WMGmCK/h/tmp/scratch/shared-scratch/agent-prompt-read-spills/040d3ef9-2400-4898-bb19-e940da4392ff",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the file is inside this auditor session's own scratch directory -- /tmp/lj-6NwWEh/h/tmp/scratch/shared-scratch/agent-prompt-read-spills/d06dd584-119a-4e8e-803b-f64b7085ad01",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the file is inside this auditor session's own scratch directory -- /tmp/lj-fvfOAd/h/tmp/scratch/shared-scratch/agent-prompt-read-spills/023958c6-8e3f-4487-8e20-1310b8562e42",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3198-skill-spill-holds-only-a-prefix",
+  "firstPass": "killed",
+  "scenario": "mcp-workspace-auditor-agent-prompt-read-and-skill-read-spill-an-oversized-value-to-its-own-scratch-and-keep-a-small-one-inline",
+  "check": "(B) an oversized skill read is a pointer: the name, a file, its length and a note, and no inline content -- expected [[\"contentChars\",\"contentFile\",\"name\",\"note\"],\"audbig-55767-mx295o6t-5\",53061] got ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) an oversized skill read is a pointer: the name, a file, its length and a note, and no inline content -- expected [[\"contentChars\",\"contentFile\",\"name\",\"note\"],\"audbig-55831-mx295uds-5\",53061] got ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) an oversized skill read is a pointer: the name, a file, its length and a note, and no inline content -- expected [[\"contentChars\",\"contentFile\",\"name\",\"note\"],\"audbig-55895-mx2960hj-5\",53061] got ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ }
+]

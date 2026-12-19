@@ -1,0 +1,17 @@
+sourceTree=0b1a9b6161eba9e9344567cec34f1c2ab841e7e1
+snapshotTree=963ac2a4935366b08a65187d9084bf66427ae05c
+jobsPlanned=1
+mode=cargo
+tag=alias-refusal-win-0227fdcc
+oses=windows
+packages=loom-contract,loom-fspath,loom-setup-host,loom-skills,loom-store,loom-gateway,loom
+locked=true
+testFilter=worktree_identity,a_resolved_segment_,inject::target::tests,seed::tests::a_bundled,commondir::tests,vault_guard::tests,discover::tests,deploy_staleness::tests::a_configured_root
+expectTests=worktree_identity::tests::windows::a_trailing_dot_or_space_segment_is_part_of_the_key_as_in_node,tests::a_resolved_segment_after_the_prefix_ending_in_a_dot_or_space_aliases_except_under_a_device_prefix,project_validate::paths::tests::windows::a_resolved_segment_ending_in_a_dot_or_space_is_an_alias_but_a_dotdot_that_folds_away_is_not,inject::target::tests::a_trailing_dot_or_space_segment_is_a_different_directory_as_in_node,seed::tests::a_bundled_directory_ending_in_a_dot_reads_as_missing_though_win32_would_open_the_stripped_one,commondir::tests::a_windows_path_with_a_dotted_segment_keys_as_node_path_win32_resolve_does,commondir::tests::a_trailing_dot_or_space_is_part_of_the_key_on_every_platform_as_node_path_resolve_keeps_it,commondir::tests::an_empty_path_keeps_the_empty_key_and_never_shares_one_with_the_working_directory,vault_guard::tests::a_vault_root_or_a_segment_ending_in_a_dot_or_space_names_nothing_though_win32_would_open_the_stripped_one,discover::tests::a_web_root_ending_in_a_dot_or_space_has_no_shell_though_win32_would_open_the_stripped_one,deploy_staleness::tests::a_configured_root_ending_in_a_dot_or_space_is_not_a_checkout_though_win32_would_open_the_stripped_one
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=63 passed, 2 failed, 0 ignored	failedTests=deploy_staleness::tests::a_configured_root_ending_in_a_dot_or_space_is_not_a_checkout_though_win32_would_open_the_stripped_one,vault_guard::tests::a_vault_root_or_a_segment_ending_in_a_dot_or_space_names_nothing_though_win32_would_open_the_stripped_one	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e46ace72efb5746a4540372a3c2665676ca44379	run=49722681455.1

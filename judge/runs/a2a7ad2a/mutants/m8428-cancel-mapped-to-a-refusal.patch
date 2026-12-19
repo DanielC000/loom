@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/home_job.rs b/crates/loom-store/src/home_job.rs
+index ed4753a87..e4894f4ff 100644
+--- a/crates/loom-store/src/home_job.rs
++++ b/crates/loom-store/src/home_job.rs
+@@ -56,7 +56,7 @@ fn failure_of(stage: &'static str, ended: &tokio::task::JoinError) -> HomeJobErr
+         tracing::error!(stage, "[home-job] the job panicked; failing closed");
+         HomeJobError::Panicked
+     } else {
+-        HomeJobError::Cancelled
++        HomeJobError::Refused(GuardRefused("cancelled".into()))
+     }
+ }
+ 

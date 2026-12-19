@@ -1,0 +1,35 @@
+RAM-GATE FreePhysicalMemory=7694796KB min=524288KB waited=0s at 2026-12-12T16:03:15.410Z
+judgebox run, commit 0b4632954f032670150f144f8ef37b6af06d3cd2 tree 62d6bd47d05ff5e2399fdf4c2b01996ec145832a (card 587f6103, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/587f6103/mutants.json m7116 m7117 m7118
+MEM MemAvailable: 10932260 kB
+== control (unmutated): loom-gateway lib orchestration_mount  ran=6 failed=0
+== m7116 the-orchestration-mount-skips-the-role-gate  file=crates/loom-gateway/src/orchestration_mount.rs  filter=orchestration_mount
+-  Ok(routes.gated_service(PATTERN, gate(), service))
++  { let _ = gate(); Ok(routes.service(crate::Tier::McpSession, PATTERN, service)) }
+m7116 KILLED ran=6 failed=1
+test orchestration_mount::tests::a_session_that_is_neither_a_manager_nor_a_worker_gets_the_exact_404_on_post_get_and_delete ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.11s
+thread 'orchestration_mount::tests::a_session_that_is_neither_a_manager_nor_a_worker_gets_the_exact_404_on_post_get_and_delete' (2347162) panicked at crates/loom-gateway/src/orchestration_mount/tests.rs:112:13:
+  left: 200
+ right: 404
+== control (unmutated): loom-mcp lib wake_me  ran=13 failed=0
+== m7117 wake-me-does-not-refuse-a-retiring-manager  file=crates/loom-mcp/src/wake_me.rs  filter=wake_me
+-  if who.role() == Some(&SessionRole::Manager)
++  if false && who.role() == Some(&SessionRole::Manager)
+m7117 KILLED ran=13 failed=2
+test wake_me::tests::a_manager_with_a_recycle_successor_is_refused_with_the_retired_message_and_schedules_nothing ... FAILED
+test wake_me::tests::a_predecessor_whose_successor_never_confirmed_start_is_told_the_one_way_out ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 190 filtered out; finished in 0.05s
+thread 'wake_me::tests::a_manager_with_a_recycle_successor_is_refused_with_the_retired_message_and_schedules_nothing' (2349225) panicked at crates/loom-mcp/src/wake_me/tests.rs:182:5:
+  left: Null
+ right: "you are being retired (recycled); your successor successor-1 owns the fleet"
+thread 'wake_me::tests::a_predecessor_whose_successor_never_confirmed_start_is_told_the_one_way_out' (2349227) panicked at crates/loom-mcp/src/wake_me/tests.rs:212:5:
+== m7118 wake-me-refuses-a-wake-exactly-thirty-seconds-out  file=crates/loom-mcp/src/wake_me.rs  filter=wake_me
+-  if delta_seconds < MIN_DELAY_SECONDS {
++  if delta_seconds <= MIN_DELAY_SECONDS {
+m7118 KILLED ran=13 failed=1
+test wake_me::tests::the_window_is_thirty_seconds_to_a_day_inclusive_of_both_ends ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 190 filtered out; finished in 0.05s
+thread 'wake_me::tests::the_window_is_thirty_seconds_to_a_day_inclusive_of_both_ends' (2349578) panicked at crates/loom-mcp/src/wake_me/tests.rs:55:80:
+EXIT-mutants=0
+EXIT=0

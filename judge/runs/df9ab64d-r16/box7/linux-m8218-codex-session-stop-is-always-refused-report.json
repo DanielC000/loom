@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8218-codex-session-stop-is-always-refused",
+  "firstPass": "killed",
+  "scenario": "rest-a-terminal-stop-on-a-codex-agent-session-is-refused-and-a-real-shell-still-stops",
+  "check": "(3 control) the ordinary stop of the codex session answers ok -- expected [200,{\"ok\":true}] got [409,{\"error\":\"host shell terminals are not sessions; close them from the Terminals page\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3 control) the ordinary stop of the codex session answers ok -- expected [200,{\"ok\":true}] got [409,{\"error\":\"host shell terminals are not sessions; close them from the Terminals page\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3 control) the ordinary stop of the codex session answers ok -- expected [200,{\"ok\":true}] got [409,{\"error\":\"host shell terminals are not sessions; close them from the Terminals page\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0f544d2648ab63a6a864b29ff2fc886176dac3af",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T14:01:49.316Z"
+ }
+]

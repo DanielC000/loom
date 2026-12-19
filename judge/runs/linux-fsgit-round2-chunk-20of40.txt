@@ -1,0 +1,33 @@
+chunk 20/40: 13 of 523 scenarios
+rest-hard-stop-kills-the-engine
+db-board-column-lifecycle-never-orphans-a-card
+merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone
+mcp-gate-status-redacts-another-projects-settled-op
+mcp-tool-argument-aliases-resolve-with-the-canonical-name-winning
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+ws-fleet-refuses-a-connection-past-the-cap
+companion-provision-config-and-status
+e2e-board-position-priority-writes
+skills-bundled-edit-and-reset
+orch-companion-chat-reply-and-notify-lead
+rest-board-defaults
+setup-project-create-init-and-reads
+
+(node:32741) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  rest-hard-stop-kills-the-engine  a hard stop of a live session ends its engine process within the bound, so the runner's teardown never has to be the thing that notices a daemon that leaves the engine running  (3 checks, 5371ms)
+PASS  db-board-column-lifecycle-never-orphans-a-card  a column layout change never leaves a card on a column that does not exist: a removed lane's cards go to the default landing lane with a warning that names the lane by label, a renamed key carries its cards while a label edit moves none, the guards refuse a layout with no, two or a lost landing or terminal column, a swept orphan, and accent/wip persist  (23 checks, 2400ms)
+PASS  merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone  a confirm on a project whose repo is a depth-limited clone refuses before the gate with a shallow reason that names git fetch --unshallow and changes nothing, while the same confirm on a full clone lands  (8 checks, 46774ms)
+PASS  mcp-gate-status-redacts-another-projects-settled-op  gate_status answers a manager of another project for a settled op with its outcome only: steps, gateDetail, reason and validatedHead stay with the owning project, and an op that never existed reads the same to both  (12 checks, 27791ms)
+PASS  mcp-tool-argument-aliases-resolve-with-the-canonical-name-winning  worker_spawn, worker_message, worker_redirect, platform_escalate, question_ask, idle_report and tasks_update accept their documented alias name, prefer the canonical name when both are given, and refuse a call with neither (naming both) without acting  (40 checks, 76926ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 6017ms)
+PASS  ws-fleet-refuses-a-connection-past-the-cap  the 65th simultaneous /ws/fleet connection is closed 1013 with 'too many fleet connections' and never receives hello, existing sockets keep working, and a freed slot admits a new one  (6 checks, 4545ms)
+PASS  companion-provision-config-and-status  provisioning makes a companion with an in-app route, config reads mask the token, edits validate and keep the stored token, status lists it, and deleting the config retires the session  (22 checks, 4590ms)
+PASS  e2e-board-position-priority-writes  POST /api/tasks/:id persists position and priority, refuses a non-finite position or unknown priority, and leaves neighbours alone  (11 checks, 47ms)
+PASS  skills-bundled-edit-and-reset  editing a bundled skill marks it customized, reset restores the shipped text, and its update diff is readable  (9 checks, 1014ms)
+PASS  orch-companion-chat-reply-and-notify-lead  chat_reply reaches a connected in-app chat and says so when nobody is listening; notify_lead files a durable message for the lead  (7 checks, 8931ms)
+PASS  rest-board-defaults  a fresh project's board has the default columns and roles  (2 checks, 29ms)
+PASS  setup-project-create-init-and-reads  project_create and project_init bind a project through the agent validator and refuse bad paths and human-only config; project_get and list_all_projects read it back  (18 checks, 4864ms)
+
+13/13 scenarios green, 181 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 20/40 EXIT=0

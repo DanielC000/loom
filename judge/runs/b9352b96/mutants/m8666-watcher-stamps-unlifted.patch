@@ -1,0 +1,11 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -207,7 +207,7 @@
+         if cleared {
+             self.file(id, "usage_latch_cleared", Some(json!({ "actor": "watcher" }))).await?;
+         }
+-        if lifted {
++        if true {
+             let at = iso_now();
+             self.store.session_record_rate_limit_resume(id.to_owned(), at).await?;
+             self.file(id, "rate_limit_resumed", Some(json!({ "late": window.late, "deadline": window.deadline }))).await?;

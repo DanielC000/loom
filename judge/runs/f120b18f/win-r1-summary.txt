@@ -1,0 +1,14 @@
+Windows r1 (hosted windows-2025), the code tip `a6517a56f`'s requests; extracts of the collected windows-cargo.txt logs (raw logs staged by the Lead at
+$LOOM_PROJECT_WORK_DIR/dl-f120b18f-win-r1/{clean,m1,m2,m3}). Test names are those of r1; the web test was renamed in r2.
+
+clean   run f2b31726fe425844320133a5d4e1c2f7bf9facb8   EXIT=0
+        every expected test ok: web, archive, vault, target, env `the_fragment_never_follows_the_bundled_skills_override`, both canonical_root tests
+m1      run 49766295481, commit 156ad530341c1881eb606326141fa391a1bb1b40   EXIT=101
+        killed: canonical_root `a_directory_with_a_trailing_dot_or_space_segment_is_missing_...` (tests.rs:209) and `a_dotted_nested_directory_climbs_...` (tests.rs:225),
+                archive `a_project_id_ending_in_a_dot_or_space_has_no_snapshot_...` (tests.rs:262), vault `a_vault_root_ending_in_a_dot_or_space_lists_nothing_...` (tests.rs:346),
+                target `a_cwd_ending_in_a_dot_or_space_is_refused_...` (tests.rs:96)
+        SURVIVED: web `a_request_segment_ending_in_a_dot_or_space_names_no_file_...` ok. The candidate is a `\\?\` verbatim path, already literal; the web guard was deleted in r2.
+m2      run 49766295435, commit b52564a99aa2156b0d2944faa0e66033081ea202   EXIT=101
+        killed: archive (`ids` row, tests.rs:264), canonical_root `a_dotted_nested_directory_climbs_...` (tests.rs:225)
+m3      run 49766297095, commit c87ee678b4446dcab9526867c817931eda086df0   EXIT=101
+        killed: canonical_root `a_directory_with_a_trailing_dot_or_space_segment_is_missing_...` (tests.rs:209)

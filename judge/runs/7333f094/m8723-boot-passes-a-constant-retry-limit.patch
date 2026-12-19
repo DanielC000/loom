@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/boot.rs b/crates/loom/src/boot.rs
+index f324e8885..bd43574fb 100644
+--- a/crates/loom/src/boot.rs
++++ b/crates/loom/src/boot.rs
+@@ -527,7 +527,7 @@ async fn run(
+     let listener = TcpListener::bind(SocketAddr::from((Ipv4Addr::LOCALHOST, env.port))).await.context("binding the loopback port")?;
+     trace.push(Step::BindListener);
+ 
+-    let (key_path, stage, retry_limit) = (env.home.join("gateway-loopback.key"), after_open, env.transient_fs_retry_limit as u32);
++    let (key_path, stage, retry_limit) = (env.home.join("gateway-loopback.key"), after_open, 12);
+     let secret = held(&share, move || {
+         stage(SECRET_STAGE).map_err(refused_error)?;
+         LoopbackSecret::load_or_create(&key_path, retry_limit).context("writing the loopback secret")

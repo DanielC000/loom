@@ -1,0 +1,26 @@
+[package]
+name = "loom-engine"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+base64.workspace = true
+loom-contract.workspace = true
+loom-fspath.workspace = true
+loom-pty.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+unicode-normalization.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+# O_NONBLOCK for the usage record's open, so a FIFO at its path cannot block the reader.
+libc = "0.2"
+
+[dev-dependencies]
+loom-contract = { workspace = true, features = ["test-support"] }
+
+[lints]
+workspace = true

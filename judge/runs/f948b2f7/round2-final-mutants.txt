@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=3289816KB min=524288KB waited=1s at 2026-12-15T15:46:04.200Z
+# MemAvailable=11284072kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 6ce203882f3397ed7c2811dc1cf731d97f7d05ad
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): c0348bbdc4033666eb86b708c158a718a9ea80c2
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 99093b04da22e5aa3600507ce258d7358579cef2c7ba33178128fba7746ae431
++ node judge/tools/scheduler-mutate.mjs claim-after-start,stop-not-checked-before-the-claim,gates-not-rechecked-before-the-claim,claim-lost-still-starts,next-fire-on-the-runtime,usage-read-on-the-runtime,unfirable-failure-written-every-tick,failed-reconcile-still-arms-the-runner,fired-event-failure-fails-the-fire,cap-counts-standing-managers,claim-ignores-the-enabled-flag,claim-ignores-the-slot,claim-always-answers-yes,start-trusts-any-schedule,start-never-vouches-for-the-human
+RED       claim-after-start  [predicted-killer-failed] <- scheduler::tests::a_start_that_fails_has_already_consumed_its_slot_and_is_recorded_never_retried
+RED       stop-not-checked-before-the-claim  [predicted-killer-failed] <- scheduler::tests::a_stop_during_a_pass_starts_no_further_schedule
+RED       gates-not-rechecked-before-the-claim  [predicted-killer-failed] <- scheduler::tests::a_pause_that_begins_during_a_pass_holds_the_schedules_behind_it
+RED       claim-lost-still-starts  [predicted-killer-failed] <- scheduler::tests::a_schedule_disabled_deleted_or_moved_between_the_read_and_the_claim_is_not_started
+RED       next-fire-on-the-runtime  [predicted-killer-failed] <- scheduler::tests::the_next_fire_is_computed_off_the_runtime_thread
+RED       usage-read-on-the-runtime  [predicted-killer-failed] <- scheduler::tests::the_usage_read_is_made_off_the_runtime_thread
+RED       unfirable-failure-written-every-tick  [predicted-killer-failed] <- scheduler::tests::a_next_fire_that_throws_fails_that_schedule_only_and_claims_nothing
+RED       failed-reconcile-still-arms-the-runner  [predicted-killer-failed] <- scheduler::tests::a_failed_boot_reconcile_never_arms_the_runner
+RED       fired-event-failure-fails-the-fire  [predicted-killer-failed] <- scheduler::tests::a_started_session_counts_against_the_cap_even_when_its_fired_event_cannot_be_written
+RED       cap-counts-standing-managers  [predicted-killer-failed] <- scheduler::tests::a_standing_manager_never_counts_against_the_manager_cap
+RED       claim-ignores-the-enabled-flag  [predicted-killer-failed] <- schedules::tests::a_claim_is_made_once_and_only_on_an_enabled_schedule_still_on_the_slot_that_was_read
+RED       claim-ignores-the-slot  [predicted-killer-failed] <- schedules::tests::a_claim_is_made_once_and_only_on_an_enabled_schedule_still_on_the_slot_that_was_read
+RED       claim-always-answers-yes  [predicted-killer-failed] <- schedules::tests::a_claim_is_made_once_and_only_on_an_enabled_schedule_still_on_the_slot_that_was_read
+RED       start-trusts-any-schedule  [predicted-killer-failed] <- resume::tests::scheduled::only_a_schedule_a_human_created_carries_a_human_set_grant_onto_the_manager_role
+RED       start-never-vouches-for-the-human  [predicted-killer-failed] <- resume::tests::scheduled::only_a_schedule_a_human_created_carries_a_human_set_grant_onto_the_manager_role
+EXIT=0
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): c0348bbdc4033666eb86b708c158a718a9ea80c2
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 99093b04da22e5aa3600507ce258d7358579cef2c7ba33178128fba7746ae431
+GIT-DIFF-LINES=0
+EXIT=0

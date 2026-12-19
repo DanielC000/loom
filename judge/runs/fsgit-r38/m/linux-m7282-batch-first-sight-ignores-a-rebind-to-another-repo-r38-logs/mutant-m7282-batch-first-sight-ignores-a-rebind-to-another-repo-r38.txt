@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-ba86075c413971e80bd2fe36fe7822df8ea48997-b959662a-lane2/packages/daemon/.judge-mutant-m7282-batch-first-sight-ignores-a-rebind-to-another-repo-r38/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:62<-b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:19 merge_batch: answered 1518ms
+PASS  merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs  a batch on a seeded project that is PATCHed to the same repo with a trailing separator while its gate runs lands both and advances the watermark to the batch tip  (7 checks, 63918ms)
+        > callSettled b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:62<-b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:19 merge_batch: answered 1583ms
+FAIL  merge-batch-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs  a first batch whose project is PATCHed to a different repo while its gate runs still lands but seeds no watermark under the key that now names the other repo  (7 checks, 43575ms)
+        x no watermark was seeded -- expected null got {"branch":"master","sha":"95ced561ea0bb169f9b03b5bbfdf049d7d55177f"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:614738) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs: kept <home>/loom-judge/r-ba86075c413971e80bd2fe36fe7822df8ea48997-b959662a/out-kept-failures/merge-batch-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-re-1797143482171.log
+
+EXIT=1

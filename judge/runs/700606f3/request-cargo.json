@@ -1,0 +1,28 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-contract", "loom"],
+  "testFilter": [
+    "project_memory::tests::",
+    "project_memory::text::tests::",
+    "resume::tests::kickoff::a_start_delivers_the_memory",
+    "resume::tests::kickoff::a_start_of_a_project_with_no_notes",
+    "resume::tests::kickoff::a_start_recalls_an_unpinned",
+    "resume::tests::kickoff::a_forged_frame_in_a_stored_note"
+  ],
+  "expectTests": [
+    "project_memory::tests::every_digest_tier_is_the_reference_byte_for_byte_with_the_closing_fence_added",
+    "project_memory::tests::the_floor_rule_and_the_lead_are_the_reference_cuts",
+    "project_memory::tests::the_recall_query_and_the_task_section_are_the_reference_words",
+    "project_memory::tests::trigger_globs_path_tokens_and_cited_keys_match_as_the_reference_does",
+    "project_memory::tests::a_forged_frame_in_a_title_body_annotation_or_dropped_title_is_escaped_and_so_is_a_forged_closing_fence",
+    "project_memory::tests::control_and_invisible_characters_are_stripped_from_a_note_while_non_ascii_text_survives",
+    "project_memory::text::tests::locale_compare_orders_case_blind_first_then_lowercase_first",
+    "resume::tests::kickoff::a_start_delivers_the_memory_digest_after_the_plan_block_stamps_the_pool_and_marks_the_notes_retrieved",
+    "resume::tests::kickoff::a_start_recalls_an_unpinned_note_that_matches_its_prompt_and_resolves_a_linked_request_live",
+    "resume::tests::kickoff::a_forged_frame_in_a_stored_note_reaches_the_session_escaped_with_the_digests_own_fence_last"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "700606f3-cargo",
+  "retention_days": 7
+}

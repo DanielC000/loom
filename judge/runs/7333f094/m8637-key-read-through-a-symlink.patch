@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index e410a3332..8951ba71e 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -37,7 +37,7 @@ fn is_key(bytes: &[u8]) -> bool {
+ /// The key on disk, or `None` when there is nothing usable there: nothing at all, a link or other non-file, or content that is not exactly a key
+ /// (apart from trailing ASCII whitespace). The refusal is logged without the content.
+ fn read_existing(path: &Path) -> io::Result<Option<String>> {
+-    match fs::symlink_metadata(path) {
++    match fs::metadata(path) {
+         Ok(meta) if meta.is_file() => {}
+         Ok(_) => {
+             tracing::warn!("[boot] the loopback key path is not a regular file; a new secret replaces it");

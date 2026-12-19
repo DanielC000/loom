@@ -1,0 +1,6 @@
+sourceTree=de13bbddfabeea3aaf512dbd0c781c82c96b7f03
+completeness=UNCHECKED, a --tree run has no request to plan from
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c6040f6a4814423cf6977eebbf0c454a9d383cb3	run=unset.unset
+linux-m244-batch-quarantined-outcome-is-cached	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c6040f6a4814423cf6977eebbf0c454a9d383cb3	run=unset.unset
+linux-m267-batch-commit-kill-raises-no-latch	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c6040f6a4814423cf6977eebbf0c454a9d383cb3	run=unset.unset

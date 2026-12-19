@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9177968KB min=2621440KB waited=0s at 2026-12-17T11:57:13.549Z
+OK   m8065-session-log-error-has-no-listener  exit=1  killed (rule-3 confirmed) by rest-a-session-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives: x (3) the session still reaches ready -- null  160s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8540-boot-escalation-then-continuation-nudge",
+  "firstPass": "killed",
+  "scenario": "mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice",
+  "check": "(2) the worker's manager received the broken-spawn notice",
+  "error": null,
+  "confirmation": {
+   "status": "unconfirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the parked worker, resumed in the same boot, was handed no continuation nudge in its turns -- expected [] got [\"[loom:daemon-restarted] (origin: unknown — no restart-intent was captured, so this could be a deliberate stop or a crash; the daemon cannot tell which, and it was NOT triggered by an",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the worker's manager received the broken-spawn notice",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ceca6711d52c791d5eca9b985e3cf746d7ad58c3",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T15:21:15.329Z"
+ }
+]

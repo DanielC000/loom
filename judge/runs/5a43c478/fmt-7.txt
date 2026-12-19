@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=1511144KB min=524288KB waited=1s at 2026-12-13T09:36:16.719Z
+judgebox run, commit d2d3711726727e4666227fcc7448210f7c9e44c7 tree 055b0396ffa984bb1e1ae4b28c866aa1fcd479da (card 5a43c478, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10138616 kB
+Diff in <home>/loom-judge/5a43c478-fmt-8675/crates/loom/src/deploy_staleness/tests.rs:161:
+     assert_eq!(calls[0][..3], ["log", "-1", "--no-show-signature"]);
+     let diff = calls.iter().find(|args| args[0] == "diff").expect("the content diff");
+     assert_eq!(diff, &["diff", "--name-only", BUILT, HEAD, "--", "crates", "Cargo.toml", "Cargo.lock"]);
+-    assert!(calls.iter().all(|args| !args.contains(&"HEAD".to_owned())), "a read named the moving HEAD instead of the sha read once: {calls:?}");
++    assert!(
++        calls.iter().all(|args| !args.contains(&"HEAD".to_owned())),
++        "a read named the moving HEAD instead of the sha read once: {calls:?}"
++    );
+ }
+ 
+ #[tokio::test]
+EXIT-fmt=1
+EXIT=1

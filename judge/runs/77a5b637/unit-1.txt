@@ -1,0 +1,132 @@
+RAM-GATE FreePhysicalMemory=3012220KB min=524288KB waited=0s at 2026-12-06T03:29:28.960Z
+judgebox run, commit e12c7379f6c25da72453c481a43efad06736bb9c tree 78e6d0a2997c4f9c281a82fc2b3f9e3707b1089f (card 77a5b637, leg unit, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11311856 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling icu_properties_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling percent-encoding v2.3.2
+   Compiling hashbrown v0.17.1
+   Compiling equivalent v1.0.3
+   Compiling syn v3.0.10
+   Compiling serde v1.0.229
+   Compiling form_urlencoded v1.2.2
+   Compiling indexmap v2.14.2
+   Compiling memchr v2.8.3
+   Compiling foldhash v0.2.0
+   Compiling itoa v1.0.19
+   Compiling synstructure v0.14.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/77a5b637-unit-2660/crates/loom-contract)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.05s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-f8b4bf3d13ef0ac3)
+
+running 51 tests
+test profile::agent_guard::tests::a_clean_payload_and_a_non_object_pass_and_the_two_agent_writable_keys_stay_writable ... ok
+test profile::agent_guard::tests::a_grant_bound_to_an_oauth2_or_ssh_connection_is_refused_and_an_api_key_passes ... ok
+test profile::agent_guard::tests::a_role_change_refuses_when_the_stored_profile_carries_any_human_set_grant ... ok
+test profile::agent_guard::tests::a_non_empty_skills_subset_on_a_locked_role_is_refused_but_clearing_it_is_not ... ok
+test profile::agent_guard::tests::assigning_refuses_a_locked_role_then_each_human_only_field_in_order ... ok
+test profile::agent_guard::tests::a_role_change_into_a_locked_role_must_not_carry_a_stored_skills_subset ... ok
+test profile::agent_guard::tests::each_forbidden_key_is_refused_with_its_own_reason_and_the_first_in_key_order_wins ... ok
+test profile::agent_guard::tests::the_assign_options_lift_only_the_axis_they_name ... ok
+test profile::agent_guard::tests::flipping_onto_codex_is_refused_only_while_a_bound_agent_carries_capabilities ... ok
+test profile::agent_guard::tests::the_locked_roles_are_every_profile_role_but_manager_and_worker ... ok
+test profile::codex_compat::tests::incompatibilities_come_one_per_field_in_the_fixed_order ... ok
+test profile::codex_compat::tests::the_permission_deny_reason_pluralises_by_count ... ok
+test profile::codex_compat::tests::the_stdio_reason_is_singular_or_plural_by_the_offender_count ... ok
+test profile::codex_compat::tests::the_transcript_role_set_is_exactly_the_six_roles_and_excludes_worker ... ok
+test profile::codex_provider::tests::a_builtin_provider_takes_nothing_and_a_present_empty_value_still_counts ... ok
+test profile::codex_provider::tests::a_bare_question_mark_or_hash_is_not_a_query_or_fragment ... ok
+test profile::codex_provider::tests::openai_is_reserved_and_a_custom_provider_needs_both_fields ... ok
+test profile::codex_provider::tests::plain_http_is_allowed_only_to_a_loopback_host ... ok
+test profile::codex_provider::tests::the_binding_names_a_connection_only_when_both_fields_are_set ... ok
+test profile::codex_provider::tests::the_binding_accepts_the_same_host_in_any_spelling ... ok
+test profile::codex_provider::tests::the_binding_refuses_a_missing_wrong_scheme_or_other_host_connection ... ok
+test profile::codex_provider::tests::the_endpoint_hostname_is_lowercased_dot_stripped_and_ignores_the_port ... ok
+test profile::codex_provider::tests::the_id_must_match_the_provider_id_pattern ... ok
+test profile::grant_reach::tests::a_role_change_carries_its_from_and_to ... ok
+test profile::grant_reach::tests::a_role_change_in_either_direction_is_reported_and_restricted_tools_only_when_relaxed ... ok
+test profile::codex_provider::tests::the_url_rules_run_in_order ... ok
+test profile::grant_reach::tests::a_second_allow_entry_or_a_repointed_provider_is_a_new_grant_but_a_dropped_one_is_not ... ok
+test profile::grant_reach::tests::a_widening_that_reaches_nobody_still_has_a_reach ... ok
+test profile::grant_reach::tests::a_valid_profile_and_a_stored_one_read_the_same_fields ... ok
+test profile::grant_reach::tests::deleting_a_restricted_or_roled_profile_widens_but_deleting_a_grant_does_not ... ok
+test profile::grant_reach::tests::each_grant_key_is_reported_when_it_is_newly_granted ... ok
+test profile::grant_reach::tests::nothing_widened_means_no_reach_at_all_even_with_agents_bound ... ok
+test profile::grant_reach::tests::a_truncated_reach_serializes_truncated_between_the_agents_and_the_role_change ... ok
+test profile::grant_reach::tests::the_default_harness_is_not_a_grant_and_a_move_back_to_it_is_not_either ... ok
+test profile::grant_reach::tests::the_agent_list_is_capped_at_fifty_but_the_count_stays_exact ... ok
+test profile::grant_reach::tests::the_delete_backstop_is_the_ts_observed_one ... ok
+test profile::grant_reach::tests::the_keys_come_in_forbidden_key_order_then_role_then_restricted_tools ... ok
+test profile::grant_reach::tests::the_event_detail_is_profile_source_then_the_reach_in_ts_key_order ... ok
+test profile::grant_reach::tests::the_reach_lists_every_bound_agent_across_projects_and_no_unbound_one ... ok
+test profile::validate::tests::a_validated_provider_serializes_in_id_base_url_connection_order_whatever_order_it_arrived_in ... ok
+test profile::validate::tests::an_empty_or_null_payload_fails_on_the_missing_name_and_defaults_fill_the_rest ... ok
+test profile::validate::tests::a_provider_needs_the_codex_harness_and_a_well_formed_shape ... ok
+test profile::validate::tests::codex_is_refused_for_a_carried_forward_transcript_role_too ... ok
+test profile::validate::tests::an_assistant_must_state_restricted_tools_when_it_becomes_one ... ok
+test profile::validate::tests::nullable_fields_accept_null_and_the_others_do_not ... ok
+test profile::validate::tests::the_patch_defaults_to_the_payload_when_the_caller_passes_none_or_null ... ok
+test profile::validate::tests::the_auditor_roles_are_carry_forward_only ... ok
+test profile::validate::tests::codex_refuses_restricted_tools_first_then_the_stdio_flags_then_the_role ... ok
+test profile::validate::tests::the_retired_credential_keys_are_refused_before_the_schema_runs ... ok
+test profile::validate::tests::the_post_answer_is_in_the_reference_key_order_with_a_present_null_provider_and_no_unset_harness ... ok
+test profile::validate::tests::the_schema_is_strict_and_reports_every_issue_joined_by_a_semicolon ... ok
+
+test result: ok. 51 passed; 0 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-e8f71074f16b3ffc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-e3a201ef76466fae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-2d058a0936544b60)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-unit=0
+EXIT=0

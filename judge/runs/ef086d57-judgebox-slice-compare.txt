@@ -1,0 +1,62 @@
+RAM-GATE FreePhysicalMemory=5012864KB min=524288KB waited=0s at 2026-12-04T07:29:25.560Z
+# card ef086d57 judgebox leg3, commit 2affa884746933ce9caefcb67e730b990d6870b6 tree f33d6f9118d707716e61033944e7033e2c1fa0c7
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+reference: tools/list names = tasks_list,tasks_get,task_requests_list,task_request_get,tasks_create,tasks_update,tasks_defer_item,tasks_defer_item_ack,memory_write,memory_forget,memory_list,memory_read,memory_history,decisions_for,wake_me,wake_cancel,wake_list
+candidate: tools/list names = tasks_list,tasks_get
+compared 49 responses (reference TS daemon vs candidate, same fixture DB, judge normaliser)
+EQUAL   GET /api/sessions
+EQUAL   board alpha
+EQUAL   board beta
+EQUAL   board unknown project
+EQUAL   GET /api/version
+EQUAL   GET /api/web-bundle
+EQUAL   GET /api/deploy-status (the four shared fields: key order, version, webBundle, integer types)
+EQUAL   GET / (the shell)
+EQUAL   GET /board (spa fallback)
+EQUAL   GET /assets/index-abc123.js
+EQUAL   GET /api/does-not-exist
+EQUAL   GET /internal/does-not-exist
+EQUAL   POST /internal/shutdown without the secret
+EQUAL   POST /internal/shutdown with a wrong secret
+EQUAL   GET /api/version with a proxy-shaped header
+EQUAL   GET /api/version with a foreign Origin
+EQUAL   HEAD /api/version status
+EQUAL   initialize serverInfo
+EQUAL   MCP envelope (tools/call tasks_get)
+EQUAL   tools/list (tasks_get, tasks_list entries, without `execution`)
+EQUAL   tasks_get epic
+EQUAL   tasks_get held child
+EQUAL   tasks_get done card
+EQUAL   tasks_get blocked card
+EQUAL   tasks_get id prefix
+EQUAL   tasks_get taskId alias
+EQUAL   tasks_get unknown
+EQUAL   tasks_get other project's card
+EQUAL   tasks_get no id
+EQUAL   tasks_get grep and slice
+EQUAL   tasks_get fields
+EQUAL   tasks_get bodyGrep
+EQUAL   tasks_get bodySlice
+EQUAL   tasks_list default
+EQUAL   tasks_list includeBody
+EQUAL   tasks_list excludeDone false
+EQUAL   tasks_list columns
+EQUAL   tasks_list minPriority
+EQUAL   tasks_list idPrefix
+EQUAL   tasks_list titleContains
+EQUAL   tasks_list parentId
+EQUAL   tasks_list parentId no match
+EQUAL   tasks_list ready
+EQUAL   tasks_list limit
+EQUAL   tasks_list limit offset
+EQUAL   tasks_list offset past the end
+EQUAL   tasks_list countsOnly
+EQUAL   tasks_list fields
+EQUAL   tasks_list no match
+reference: 45 raw bodies scanned for non-JS number tokens, 0 with some
+candidate: 45 raw bodies scanned for non-JS number tokens, 0 with some
+raw text compared for 45 responses (keys NOT sorted): 45 equal, 0 differ
+git-backed project: reference merged = {"sha":"7ce316b","date":"2026-12-04T08:29:31+01:00","verification":"trailer-only"}, rows with merged in list = 1; candidate tasks_get isError = true, tasks_list isError = true, text = "not supported by this build yet: a card on a project bound to a repository path that exists (its merged ship state needs a git scan)"
+GIT-BACKED OK (the reference computes merged; the candidate refuses instead of answering null)
+SLICE-EXIT=0
+EXIT=0

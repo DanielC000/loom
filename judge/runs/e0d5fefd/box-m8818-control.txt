@@ -1,0 +1,273 @@
+RAM-GATE FreePhysicalMemory=26859560KB min=524288KB waited=0s at 2026-12-19T17:17:13.712Z
+# source sha (git get-tar-commit-id of the uploaded archive): 539d8124df3675559b541543459e29e51a513b09
+# leg: mutant-loom  args: m8818-control-comment-only.patch spawn::prepare::tests
+DISK-FREE-KB 105584724
+MEM MemAvailable: 10477040 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling typenum v1.20.1
+   Compiling itoa v1.0.19
+   Compiling bytes v1.12.1
+   Compiling version_check v0.9.5
+   Compiling stable_deref_trait v1.2.1
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.10
+   Compiling generic-array v0.14.7
+   Compiling errno v0.3.15
+   Compiling smallvec v1.16.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling syn v2.0.119
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling futures-core v0.3.34
+   Compiling find-msvc-tools v0.1.15
+   Compiling foldhash v0.2.0
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.2
+   Compiling hashbrown v0.17.1
+   Compiling crypto-common v0.1.7
+   Compiling once_cell v1.21.4
+   Compiling writeable v0.6.4
+   Compiling serde v1.0.229
+   Compiling synstructure v0.14.0
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling icu_properties_data v2.4.0
+   Compiling autocfg v1.5.1
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling thiserror v2.0.21
+   Compiling zmij v1.0.23
+   Compiling num-traits v0.2.19
+   Compiling tracing-core v0.1.36
+   Compiling serde_json v1.0.154
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling zerovec v0.11.9
+   Compiling thiserror-impl v2.0.21
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling futures-channel v0.3.34
+   Compiling form_urlencoded v1.2.2
+   Compiling tracing v0.1.44
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling futures-macro v0.3.34
+   Compiling slab v0.4.12
+   Compiling bitflags v2.13.2
+   Compiling cpufeatures v0.2.17
+   Compiling futures-io v0.3.34
+   Compiling getrandom v0.3.4
+   Compiling futures-task v0.3.34
+   Compiling iana-time-zone v0.1.65
+   Compiling futures-util v0.3.34
+   Compiling idna_adapter v1.2.2
+   Compiling chrono v0.4.45
+   Compiling getrandom v0.4.3
+   Compiling unicode-general-category v1.1.0
+   Compiling rand_core v0.10.1
+   Compiling log v0.4.35
+   Compiling idna v1.1.0
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling zeroize v1.9.2
+   Compiling pkg-config v0.3.34
+   Compiling zerocopy v0.8.66
+   Compiling vcpkg v0.2.15
+   Compiling tinyvec v1.13.3
+   Compiling subtle v2.6.1
+   Compiling url v2.5.8
+   Compiling libsqlite3-sys v0.40.0
+   Compiling unicode-normalization v0.1.24
+   Compiling thiserror v1.0.69
+   Compiling cpufeatures v0.3.1
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-fspath)
+   Compiling httparse v1.10.1
+   Compiling cfg_aliases v0.1.1
+   Compiling nix v0.28.0
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-contract)
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling thiserror-impl v1.0.69
+   Compiling ring v0.17.14
+   Compiling inout v0.1.4
+   Compiling const-oid v0.10.3
+   Compiling tower-service v0.3.3
+   Compiling anyhow v1.0.104
+   Compiling digest v0.11.3
+   Compiling cipher v0.4.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling uuid v1.29.2
+   Compiling universal-hash v0.5.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.9.5
+   Compiling hashlink v0.12.2
+   Compiling block-buffer v0.10.4
+   Compiling opaque-debug v0.3.1
+   Compiling fallible-iterator v0.3.0
+   Compiling ref-cast v1.0.27
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling polyval v0.6.2
+   Compiling digest v0.10.7
+   Compiling rand_chacha v0.9.0
+   Compiling filedescriptor v0.8.3
+   Compiling sha2 v0.11.1
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling serde_path_to_error v0.1.20
+   Compiling serial2 v0.2.39
+   Compiling getrandom v0.2.17
+   Compiling shell-words v1.1.1
+   Compiling untrusted v0.9.0
+   Compiling base64 v0.23.1
+   Compiling downcast-rs v1.2.1
+   Compiling portable-pty v0.9.0
+   Compiling schemars_derive v1.2.3
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling aead v0.5.2
+   Compiling sync_wrapper v1.0.2
+   Compiling data-encoding v2.11.1
+   Compiling rustls v0.23.47
+   Compiling httpdate v1.0.3
+   Compiling rmcp v3.10.0
+   Compiling tower-layer v0.3.3
+   Compiling atomic-waker v1.1.2
+   Compiling dyn-clone v1.0.20
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling schemars v1.2.3
+   Compiling rusqlite v0.43.0
+   Compiling rustls-webpki v0.103.17
+   Compiling aes-gcm v0.10.3
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-sqlite-handle)
+   Compiling sse-stream v0.2.6
+   Compiling loom-store v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-store)
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling regex-syntax v0.8.11
+   Compiling pastey v0.2.3
+   Compiling ryu v1.0.23
+   Compiling mime v0.3.18
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling regex-automata v0.4.18
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-skills)
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-setup-host)
+   Compiling lazy_static v1.5.1
+   Compiling base64 v0.22.1
+   Compiling matchit v0.8.4
+   Compiling axum v0.8.9
+   Compiling sharded-slab v0.1.7
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-mcp)
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-engine)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling loom v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom)
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-authz)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-gateway)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-session v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-session)
+   Compiling sysinfo v0.40.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 39s
+     Running unittests src/lib.rs (<home>/loom-judge/e0d5fefd-mutant-target/debug/deps/loom-56edbead389ddf3a)
+
+running 53 tests
+test spawn::prepare::tests::a_corrupt_engine_config_is_refused_once_after_one_pause_and_left_untouched ... ok
+test spawn::prepare::tests::a_failing_mcp_config_write_removes_the_settings_file_already_written ... ok
+test spawn::prepare::tests::a_cmd_claude_with_a_cmd_exe_operator_in_its_model_is_refused_by_name_and_removes_its_files ... ok
+test spawn::prepare::tests::a_free_lock_reports_no_degrade ... ok
+test spawn::prepare::tests::a_missing_claude_executable_refuses_before_anything_is_written ... ok
+test spawn::prepare::tests::a_real_mcp_token_forces_the_file_even_with_no_capability_secret ... ok
+test spawn::prepare::tests::a_command_line_over_the_windows_limit_is_refused_and_removes_its_files ... ok
+test spawn::prepare::tests::a_relative_hook_assets_directory_is_refused_and_leaves_no_settings_file ... ok
+test spawn::prepare::tests::a_shape_failure_is_logged_without_the_context_that_names_the_file ... ok
+test spawn::prepare::tests::a_spawn_trusts_the_directory_writes_both_files_and_returns_the_spec ... ok
+test spawn::prepare::tests::a_trust_error_names_its_kind_and_never_its_path ... ok
+test spawn::prepare::tests::a_world_read_for_another_project_is_refused_before_anything_is_written ... ok
+test spawn::prepare::tests::a_world_read_for_another_role_is_refused_before_anything_is_written ... ok
+test spawn::prepare::tests::a_secret_in_the_map_alone_forces_the_file_whether_it_is_an_env_value_or_a_header ... ok
+test spawn::prepare::tests::a_world_read_for_the_spawns_own_project_is_accepted ... ok
+test spawn::prepare::tests::an_installed_claude_too_old_for_the_name_flag_gets_none ... ok
+test spawn::prepare::tests::deny::a_rebound_platform_home_is_denied_at_its_own_root_for_a_role_that_is_not_exempt ... ok
+test spawn::prepare::tests::deny::a_settings_directory_that_is_a_symlink_is_denied_under_its_real_path_too ... ok
+test spawn::prepare::tests::deny::a_relocated_config_dir_whose_projects_is_a_link_is_denied_under_its_real_target_for_a_worker_and_a_manager ... ok
+test spawn::prepare::tests::deny::a_worker_is_denied_every_other_projects_transcripts_and_the_reserved_homes_are_among_them ... ok
+test spawn::prepare::tests::deny::another_role_gets_no_other_project_rules ... ok
+test spawn::prepare::tests::deny::no_platform_home_adds_no_rebound_rule ... ok
+test spawn::prepare::tests::deny::the_edit_deny_names_the_directory_the_data_lives_in_for_a_home_spelled_through_a_link_and_dotdot ... ok
+test spawn::prepare::tests::a_config_that_heals_during_the_pause_lets_the_second_attempt_succeed ... ok
+test spawn::prepare::tests::deny::the_settings_directory_and_the_home_are_denied_to_every_role ... ok
+test spawn::prepare::tests::env::a_project_id_that_is_not_a_plain_token_is_refused ... ok
+test spawn::prepare::tests::env::a_clean_skills_delivery_reports_nothing ... ok
+test spawn::prepare::tests::env::a_skills_failure_is_logged_without_a_path_reported_as_data_and_never_stops_the_spawn ... ok
+test spawn::prepare::tests::env::the_daemon_home_a_child_is_stamped_with_is_the_folded_home_of_a_dotdot_spelling ... ok
+test spawn::prepare::tests::env::an_empty_preflight_is_replaced_and_a_deliberate_one_wins ... ok
+test spawn::prepare::tests::env::the_daemon_pinned_names_and_the_project_work_dir_are_set_after_the_merge ... ok
+test spawn::prepare::tests::env::the_env_scrub_warnings_are_logged_by_name_and_never_with_a_value ... ok
+test spawn::prepare::tests::env::the_project_work_dir_a_session_is_handed_is_the_folded_spelling_of_a_dotdot_work_root ... ok
+test spawn::prepare::tests::env::the_session_env_autostart_flag_hands_the_session_the_preflight_script ... ok
+test spawn::prepare::tests::env::the_preflight_flag_is_read_from_the_built_env_so_the_session_env_overrides_the_daemons ... ok
+test spawn::prepare::tests::missing_hook_assets_refuse_once_and_leave_no_settings_file ... ok
+test spawn::prepare::tests::skills::a_capability_bound_skill_reaches_only_a_granted_session_in_its_own_worktree ... ok
+test spawn::prepare::tests::env::with_autostart_off_or_not_exactly_one_there_is_no_preflight_script ... ok
+test spawn::prepare::tests::the_boot_mode_the_disallow_list_and_the_name_flag_follow_their_inputs ... ok
+test spawn::prepare::tests::the_same_model_on_a_native_claude_exe_is_not_refused ... ok
+test spawn::prepare::tests::the_retry_pause_is_the_entropy_mapped_onto_150_to_400_milliseconds ... ok
+test spawn::prepare::tests::unsafe_roots::a_glob_unsafe_config_dir_refuses_a_blanket_role_and_a_worker_with_another_project_but_spawns_a_worker_with_none ... ok
+test spawn::prepare::tests::the_skills_the_session_claims_are_carried_for_the_permission_scan ... ok
+test spawn::prepare::tests::unsafe_roots::a_home_with_a_glob_character_refuses_by_its_own_label ... ok
+test spawn::prepare::tests::unsafe_roots::a_project_repo_path_with_a_glob_character_still_spawns ... ok
+test spawn::prepare::tests::unsafe_roots::a_safe_root_spawns_without_the_opt_out ... ok
+test spawn::prepare::tests::unsafe_roots::a_settings_directory_with_a_glob_character_refuses_before_trust_skills_or_any_file ... ok
+test spawn::prepare::tests::unsafe_roots::the_opt_out_spawns_and_the_rule_is_emitted_unescaped ... ok
+test spawn::prepare::tests::unsafe_roots::the_context_production_builds_refuses_an_unsafe_home_and_the_environments_opt_out_lets_it_through ... ok
+test spawn::prepare::tests::unsafe_roots::the_opt_out_warns_with_its_name_the_path_and_the_fail_open_cost ... ok
+test spawn::prepare::tests::with_no_token_and_no_secret_the_servers_ride_the_command_line_and_a_stale_file_goes ... ok
+test spawn::prepare::tests::skills::the_obsidian_fragment_follows_the_sessions_own_env_and_never_the_daemons ... ok
+test spawn::prepare::tests::a_lock_that_cannot_be_taken_is_reported_as_data_and_the_spawn_still_goes ... ok
+
+test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 1322 filtered out; finished in 0.11s
+
+EXIT-mutant-m8818-control-comment-only.patch=0
+EXIT=0
+EXIT=0

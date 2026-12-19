@@ -1,0 +1,5 @@
+OK   m2302-a-redrive-delivered-at-the-recipients-next-turn-leaves-the-stored-message-unresolved  exit=1  killed (rule-3 confirmed) by db-a-a-held-message-redriven-into-an-idle-resumed-manager-is-resolved-at-once-and-not-redriven-by-the-next-boot: x after the first restart the manager has the report once and its stored copy is marked delivered once -- expected [1,1] got [1,0]  202s
+OK   m2303-a-replayed-finalize-files-a-second-merge-done  exit=1  killed (rule-3 confirmed) by db-a-a-landed-worker-confirmed-again-files-no-second-merge-done: x and the worker still has one merge_done event -- expected 1 got 2  125s
+BAD  m2304-the-merge-done-event-names-no-landed-commit  exit=0  SURVIVED  6s
+
+2/3 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

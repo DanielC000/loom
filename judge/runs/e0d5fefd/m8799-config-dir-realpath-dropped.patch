@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/deny_rules.rs b/crates/loom-engine/src/deny_rules.rs
+index 0e6715038..5bb036393 100644
+--- a/crates/loom-engine/src/deny_rules.rs
++++ b/crates/loom-engine/src/deny_rules.rs
+@@ -66,7 +66,7 @@ fn relocated_root_bases(
+     )?;
+     let mut seen = vec![comparison_key(&root, platform)];
+     let mut bases = vec![root];
+-    for real in [real_projects, real_via_config_dir] {
++    for real in [real_projects] {
+         let key = comparison_key(&real, platform);
+         if seen.contains(&key) {
+             continue;

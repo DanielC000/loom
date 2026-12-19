@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3772-a-session-reap-answers-an-empty-kill-list-without-reaping",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_reap: the prefix call answers without an error, names the stray child rooted in the worker's worktree among the pids it killed and leaves that child dead, while a stray rooted elsewhere is neither named nor killed -- expected [null,true,false,false,true] got [null,false,true,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_reap: the prefix call answers without an error, names the stray child rooted in the worker's worktree among the pids it killed and leaves that child dead, while a stray rooted elsewhere is neither named nor killed -- expected [null,true,false,false,true] got [null,false,true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_reap: the prefix call answers without an error, names the stray child rooted in the worker's worktree among the pids it killed and leaves that child dead, while a stray rooted elsewhere is neither named nor killed -- expected [null,true,false,false,true] got [null,false,true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7739fdf2268d3215e3daefe1e22997661f575975",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T08:45:27.984Z"
+ },
+ {
+  "id": "m3773-a-session-reap-also-kills-a-process-named-by-the-judge-marker-outside-the-worktree",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_reap: the prefix call answers without an error, names the stray child rooted in the worker's worktree among the pids it killed and leaves that child dead, while a stray rooted elsewhere is neither named nor killed -- expected [null,true,false,false,true] got [null,true,false,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_reap: the prefix call answers without an error, names the stray child rooted in the worker's worktree among the pids it killed and leaves that child dead, while a stray rooted elsewhere is neither named nor killed -- expected [null,true,false,false,true] got [null,true,false,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_reap: the prefix call answers without an error, names the stray child rooted in the worker's worktree among the pids it killed and leaves that child dead, while a stray rooted elsewhere is neither named nor killed -- expected [null,true,false,false,true] got [null,true,false,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7739fdf2268d3215e3daefe1e22997661f575975",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T08:45:27.984Z"
+ },
+ {
+  "id": "m3774-a-worktree-reap-names-the-pid-without-killing-it",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_reap: the prefix call answers without an error, names the stray child rooted in the worker's worktree among the pids it killed and leaves that child dead, while a stray rooted elsewhere is neither named nor killed -- expected [null,true,false,false,true] got [null,true,true,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_reap: the prefix call answers without an error, names the stray child rooted in the worker's worktree among the pids it killed and leaves that child dead, while a stray rooted elsewhere is neither named nor killed -- expected [null,true,false,false,true] got [null,true,true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_reap: the prefix call answers without an error, names the stray child rooted in the worker's worktree among the pids it killed and leaves that child dead, while a stray rooted elsewhere is neither named nor killed -- expected [null,true,false,false,true] got [null,true,true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7739fdf2268d3215e3daefe1e22997661f575975",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T08:45:27.984Z"
+ }
+]

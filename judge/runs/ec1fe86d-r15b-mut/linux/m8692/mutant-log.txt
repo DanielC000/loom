@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m8692-a-lead-under-loom-dev-loses-the-dev-addendum/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  pty-platform-lead-first-turn-carries-the-dev-addendum-exactly-once-under-loom-dev-at-spawn-and-at-recycle  with LOOM_DEV=1 the first turn of a fresh Platform Lead and of its recycle successor each name the dev addendum once  (3 checks, 17782ms)
+        x the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,1] got [true,0]
+        x its recycle successor's first turn carries the resume doc block, the continuation tag, the handoff and the addendum the expected number of times -- expected [true,true,true,1] got [true,true,true,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 18 s wall
+
+--- stderr ---
+(node:4517) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-platform-lead-first-turn-carries-the-dev-addendum-exactly-once-under-loom-dev-at-spawn-and-at-recycle: kept <home>/work/loom/loom/out-kept-failures-linux-m8692-a-lead-under-loom-dev-loses-the-dev-addendum/pty-platform-lead-first-turn-carries-the-dev-addendum-exactly-once-under-loom-de-1797687845989.log
+
+EXIT=1

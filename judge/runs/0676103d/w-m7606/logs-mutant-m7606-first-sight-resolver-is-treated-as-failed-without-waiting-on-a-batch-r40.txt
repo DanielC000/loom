@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7606-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-batch-r40\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:239<-b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:69 merge_batch: went pending (op 3d899516-eb6d-43ac-b6f2-7deded580f7c) 13551ms
+margin: after the checkout 103 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the reset 107 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 316 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 321 ms after the read was held (the daemon's own bound on it is 10000 ms)
+FAIL  merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch  a first batch whose origin/HEAD read is held, with the checkout moved to another branch and the human reset answered meanwhile, leaves that reset's watermark and not its own  (14 checks, 71008ms)
+        x (setup) no defer streak row exists while the resolver read is held, before the reset or PATCH is sent -- expected null got "1"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:7244) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch: kept D:\a\loom\loom\out-kept-failures-windows-m7606-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-bat\merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-h-1797446326255.log
+
+EXIT=1

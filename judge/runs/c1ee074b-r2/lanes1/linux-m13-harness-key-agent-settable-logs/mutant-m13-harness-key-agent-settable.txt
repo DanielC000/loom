@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  config-tiers-human-elevated-agent  human-only config keys are accepted over REST, refused to the elevated platform agent, and unreachable to managers  (6 checks, 9931ms)
+        x the elevated agent is refused the harness key, naming it human-only -- {"ok":true,"projectId":"209eee46-7a29-4223-ab16-859c87a0e9db","config":{"harness":{"default":"codex","scope":"workers"}}}
+        x the refused write left the human's value -- expected {"default":"claude","scope":"workers"} got {"default":"codex","scope":"workers"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2248951) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] config-tiers-human-elevated-agent: kept <home>/loom-judge/r-1514592b484e750b57f342f7e77bbc8cc5048294-eafb3b26/t/judge-failures/config-tiers-human-elevated-agent-1796359310941.log
+
+EXIT=1

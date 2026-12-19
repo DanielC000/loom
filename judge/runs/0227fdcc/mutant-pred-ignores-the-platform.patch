@@ -1,0 +1,12 @@
+--- a/crates/loom-fspath/src/lib.rs
++++ b/crates/loom-fspath/src/lib.rs
+@@ -122,9 +122,6 @@
+ /// `\\.\` device path never aliases: Win32 normalises it for Node too, so Node finds the stripped directory as well. Always false off Windows.
+ /// @decision 647839e6 — a path that reaches `std::fs` and aliases is treated as missing, never as the stripped sibling.
+ pub fn aliases_on_windows(path: impl AsRef<Path>) -> bool {
+-    if !cfg!(windows) {
+-        return false;
+-    }
+     let resolved = resolve(path.as_ref());
+     let mut parts = resolved.components().peekable();
+     if matches!(parts.peek(), Some(Component::Prefix(p)) if matches!(p.kind(), Prefix::DeviceNS(_))) {

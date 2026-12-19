@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4993-allow-superseded-lifts-the-claim-seen-by-seq",
+  "firstPass": "killed",
+  "scenario": "seq-finding-resume-ignores-the-task-holder",
+  "check": "the stopped worker is refused while the task is held -> HTTP 409 -- got 200: {\"id\":\"329ce9e0-2078-49cd-a467-3144239562a8\",\"projectId\":\"0f749416-e877-4e42-808c-c2ca30fc0ec6\",\"agentId\":\"cb1e9121-cbab-4523-93ee-32b675e7b103\",\"engineSessionId\":\"20c49ee4-80bd-4fd4-b118-f8c",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stopped worker is refused while the task is held -> HTTP 409 -- got 200: {\"id\":\"3f646821-b040-4e15-af47-bc4d6e6c34af\",\"projectId\":\"f05fe1fc-865d-43fe-916f-458903a16e8e\",\"agentId\":\"c592559f-d60d-4e88-8112-8eca61c693f4\",\"engineSessionId\":\"15d88b45-a2e9-438e-ac05-dbd",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stopped worker is refused while the task is held -> HTTP 409 -- got 200: {\"id\":\"10e8d357-dacd-4178-bf1c-92839ed0f155\",\"projectId\":\"602dc0ad-8703-45fd-9d37-81fb78c3ee09\",\"agentId\":\"4b550cc7-bcb7-4d1a-8049-c9d4438a454d\",\"engineSessionId\":\"2c78a8a1-431e-4e37-9281-008",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5f324ca10f63c35943dbeeb2ecadb502657d8fb7",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T11:37:02.221Z"
+ }
+]

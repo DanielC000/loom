@@ -1,0 +1,3 @@
+OK   m2594-a-wake-aimed-at-the-oldest-manager-is-not-redirected  exit=1  killed (rule-3 confirmed) by db-resume-a-wake-aimed-at-the-oldest-of-two-recycled-managers-lands-on-the-newest-live-one-and-resumes-neither-stale-row: x a trigger still aimed at the oldest manager lands on the newest live one, not the middle one -- expected ["63b48093-b348-4a9e-8350-6df96725cb71","df  572s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,3 @@
+OK   m2583-a-human-revival-leaves-the-successor-dead  exit=1  killed (rule-3 confirmed) by db-resume-lets-a-human-force-a-retired-recycle-successor-once-and-the-next-automatic-wake-refuses-it-again: x it is live again, healed to resumable, unarchived, and still holds its engine id -- expected ["live","resumable",null,"b3207f05-3391-4684-8115-9dede  432s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

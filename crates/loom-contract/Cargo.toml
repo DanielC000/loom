@@ -1,0 +1,22 @@
+[package]
+name = "loom-contract"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[dependencies]
+loom-fspath.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+url.workspace = true
+unicode-general-category.workspace = true
+unicode-normalization.workspace = true
+
+[features]
+# The helpers every crate's tests share (`test_support`); a dev-dependency turns it on, so a plain daemon build does not carry it (under `--all-targets` the features unify and the bin links it as unreachable code).
+test-support = []
+
+[lints]
+workspace = true

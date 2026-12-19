@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=3196284KB min=2621440KB waited=0s at 2026-12-09T11:55:16.712Z
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: (b) a leak is red again after its retry
+
+true !== false
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/908e11b13554/judge/tools/teardown-retry-selftest.mjs:51:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0
+EXIT=1

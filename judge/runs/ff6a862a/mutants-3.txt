@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=3178036KB min=524288KB waited=0s at 2026-12-06T04:50:02.405Z
+judgebox run, commit af38f6a580fadb26f496f62114a5eb3da0849455 tree 408b5d95ab78e1897c91b7a0b5455282109e833b (card ff6a862a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10443668 kB
+== control (unmutated): loom-gateway connection_routes::tests  ran=16 failed=1
+   Compiling axum-core v0.5.6
+   Compiling loom-store v0.0.0 (<home>/loom-judge/ff6a862a-mutants-1357/crates/loom-store)
+   Compiling aes-gcm v0.10.3
+   Compiling hyper-util v0.1.21
+   Compiling yasna v0.6.0
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling pem v4.0.0
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling matchit v0.8.4
+   Compiling base64 v0.22.1
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling rcgen v0.14.11
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/ff6a862a-mutants-1357/crates/loom-keys)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/ff6a862a-mutants-1357/crates/loom-authz)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/ff6a862a-mutants-1357/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/ff6a862a-mutants-1357/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 52.62s
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-16d7e75c647a3f17)
+error: test failed, to rerun pass `-p loom-gateway --lib`
+
+CONTROL-FAILED
+EXIT-mutants=4
+EXIT=4

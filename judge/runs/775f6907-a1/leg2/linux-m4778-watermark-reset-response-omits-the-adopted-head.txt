@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10561776KB min=2621440KB waited=0s at 2026-12-04T19:08:10.504Z
+OK   m4778-watermark-reset-response-omits-the-adopted-head  exit=1  killed (rule-3 confirmed) by rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head: x (E2) a registered repo's own key resets only that key, adopts that repo's head and leaves the primary row alone -- expected [{"reset":true,"adopted"  38s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-store", "loom"],
+  "expectTests": [
+    "a_boot_refused_by_the_home_lock_writes_nothing_under_the_home",
+    "a_boot_refused_on_a_fresh_home_creates_no_directory",
+    "a_boot_dropped_after_the_claim_frees_the_home",
+    "a_boot_that_fails_after_the_claim_frees_the_home",
+    "at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked",
+    "the_stdio_guard_precedes_the_claim_and_the_crash_handlers_follow_it",
+    "the_home_is_claimed_before_any_other_boot_write",
+    "the_ported_steps_run_in_the_documented_order",
+    "a_second_boot_on_the_same_home_is_refused_and_writes_no_key",
+    "a_boot_dropped_while_its_snapshot_job_runs_keeps_the_home_claimed_until_the_job_returns",
+    "boot::tests::a_held_job_keeps_the_home_claimed_after_its_caller_is_gone_until_it_returns",
+    "db_thread::tests::a_store_booted_under_a_held_lock_keeps_that_lock_until_close",
+    "db_thread::tests::a_failed_boot_under_a_held_lock_releases_it",
+    "stopping::tests::a_signal_during_a_pending_boot_after_the_lock_ends_it_with_a_signal_marker",
+    "stopping::tests::a_signal_during_a_pending_boot_before_the_lock_writes_nothing",
+    "home_lock::tests::a_second_holder_on_the_same_home_is_refused"
+  ],
+  "tag": "efa88b56-cargo",
+  "retention_days": 7
+}

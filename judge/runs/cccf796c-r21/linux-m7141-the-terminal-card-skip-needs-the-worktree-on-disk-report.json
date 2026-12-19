@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7141-the-terminal-card-skip-needs-the-worktree-on-disk",
+  "firstPass": "killed",
+  "scenario": "db-boot-sweep-skips-a-sibling-row-of-a-card-the-sweep-just-finalized-and-records-no-wedge-for-its-unregistered-repo",
+  "check": "the stale sibling was skipped: no merge was finished for it and no merge-reconcile wedge names it or its project -- expected [0,[]] got [0,[{\"sessionId\":\"c3702a07-560c-4368-a363-9d0219b0597c\",\"branch\":\"loom/stale-sibling-r21\",\"taskId\":\"7298d97b-d650-4505-ada6-7fc64a87d667\",\"projectId\":\"7e64d535-92f0-436f-beac-7085d",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stale sibling was skipped: no merge was finished for it and no merge-reconcile wedge names it or its project -- expected [0,[]] got [0,[{\"sessionId\":\"a5b229e3-079f-4fba-9b6c-dd3ef17f2baa\",\"branch\":\"loom/stale-sibling-r21\",\"taskId\":\"5aa0355a-4d24-4da9-9f8a-2c99d30f4450\",\"projectId\":\"a55fa225-578e-452b-8fa8-6c84b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stale sibling was skipped: no merge was finished for it and no merge-reconcile wedge names it or its project -- expected [0,[]] got [0,[{\"sessionId\":\"05b985d1-55a4-4102-b27a-d990a699825d\",\"branch\":\"loom/stale-sibling-r21\",\"taskId\":\"bf8d51bf-7686-4759-9ae1-e282d7b54077\",\"projectId\":\"245b3814-cb08-4147-bbea-d36d8",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "036132dfe417d0a56b6d46e7a554f5b6bcc36c60",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T17:19:29.182Z"
+ }
+]

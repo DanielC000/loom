@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=3496568KB min=524288KB waited=0s at 2026-12-13T09:47:16.282Z
+judgebox run, commit 5a6b1f36806091a1d7625c46790379dbf035a241 tree fbb5e766ea3581c05267843d62f9550a576829f5 (card b9cb561b, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b9cb561b/mutants.json m7348 m7350
+MEM MemAvailable: 10150312 kB
+== control (unmutated): loom lib a_second_trigger_for_the_same_pair  ran=1 failed=0
+== m7348 the finisher dedupe set admits every trigger  file=crates/loom/src/recycle/finish.rs  filter=a_second_trigger_for_the_same_pair
+-  self.running.lock().unwrap_or_else(PoisonError::into_inner).insert(pair.clone())
++  { self.running.lock().unwrap_or_else(PoisonError::into_inner).insert(pair.clone()); true }
+m7348 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_second_trigger_for_the_same_pair_starts_no_second_finisher ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 801 filtered out; finished in 0.24s
+thread 'resume::tests::recycle_settle::halted::finish::a_second_trigger_for_the_same_pair_starts_no_second_finisher' (1368701) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:203:5:
+  left: 2
+ right: 1
+== control (unmutated): loom lib a_claim_that_stopped_before_its_recovery  ran=1 failed=0
+== m7350 the died nudge is filed before the recovery marker  file=crates/loom/src/recycle/settle.rs  filter=a_claim_that_stopped_before_its_recovery
+-          self.store.event_append(event(old, RECOVERED_KIND, detail)).await?;
+        let text = format!(
+            "[loom:recycle-failed] your successor {} died before becoming ready — your recycle did not take effect; your workers/wakes/questions/cap-queue/pending are back on you — re-read worker_list to continue.",
+            short(fresh)
+        );
+        self.nudge(old, text).await;
++          let text = format!(
+            "[loom:recycle-failed] your successor {} died before becoming ready — your recycle did not take effect; your workers/wakes/questions/cap-queue/pending are back on you — re-read worker_list to continue.",
+            short(fresh)
+        );
+        self.nudge(old, text).await;
+        self.store.event_append(event(old, RECOVERED_KIND, detail)).await?;
+m7350 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_claim_that_stopped_before_its_recovery_is_finished_at_the_next_boot_exactly_once ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 801 filtered out; finished in 0.28s
+thread 'resume::tests::recycle_settle::halted::finish::a_claim_that_stopped_before_its_recovery_is_finished_at_the_next_boot_exactly_once' (1370095) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:70:5:
+EXIT-mutants=0
+EXIT=0

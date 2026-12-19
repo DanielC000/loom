@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1130-ssh-undefined-parse-result-throws",
+  "firstPass": "killed",
+  "scenario": "rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text",
+  "check": "ssh2 keyCount=0 envelope: 400 with a clean non-empty error string -- expected [400,true] got [500,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "ssh2 keyCount=0 envelope: 400 with a clean non-empty error string -- expected [400,true] got [500,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "ssh2 keyCount=0 envelope: 400 with a clean non-empty error string -- expected [400,true] got [500,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "629503f07d1fc4ebe7b5ff8f7c53e3c2c4e24db6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T05:24:53.753Z"
+ }
+]

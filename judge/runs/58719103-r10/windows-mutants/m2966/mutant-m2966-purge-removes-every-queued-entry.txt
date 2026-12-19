@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-question-pull-drops-the-queued-answer-nudges-of-the-questions-it-consumes-and-keeps-every-other-queued-entry-while-a-lone-answer-nudge-is-delivered  with a manager mid-turn, three answered questions each queue one nudge naming its title among a human entry, question_pull returns all three as consumed and leaves only the human entry queued, a repeat pull is empty, and a lone answer to an idle manager's question is delivered as a turn naming its title with nothing queued and pulled whole  (14 checks, 25665ms)
+        x (2) only the human entry is still queued, byte for byte as it was: the three nudges of the consumed questions are gone -- expected ["UNRELATED HUMAN ENTRY MUST SURVIVE"] got []
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:49628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-question-pull-drops-the-queued-answer-nudges-of-the-questions-it-consumes-and-keeps-every-other-queued-entry-while-a-lone-answer-nudge-is-delivered: kept <home>\AppData\Local\Temp\judge-failures\mcp-question-pull-drops-the-queued-answer-nudges-of-the-questions-it-consumes-an-1795847531484.log
+
+EXIT=1

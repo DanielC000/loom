@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3971-a-deferral-is-filed-on-every-pass",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once",
+  "check": "that later pass deferred the third manager and re-read both earlier deferred schedules, filing nothing more for them and leaving the first one's stamp -- expected [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],1,1,true] got [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],2,2,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "that later pass deferred the third manager and re-read both earlier deferred schedules, filing nothing more for them and leaving the first one's stamp -- expected [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],1,1,true] got [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],2,2,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "that later pass deferred the third manager and re-read both earlier deferred schedules, filing nothing more for them and leaving the first one's stamp -- expected [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],1,1,true] got [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],2,2,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T06:11:43.085Z"
+ },
+ {
+  "id": "m4046-the-scheduler-reads-the-due-schedules-of-one-pass-only",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once",
+  "check": "that later pass deferred the third manager and re-read both earlier deferred schedules, filing nothing more for them and leaving the first one's stamp -- expected [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],1,1,true] got [[],1,1,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "that later pass deferred the third manager and re-read both earlier deferred schedules, filing nothing more for them and leaving the first one's stamp -- expected [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],1,1,true] got [[],1,1,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "that later pass deferred the third manager and re-read both earlier deferred schedules, filing nothing more for them and leaving the first one's stamp -- expected [[[\"\",\"0 0 1 1 *\",\"manager\",\"manager cap (1) reached\"]],1,1,true] got [[],1,1,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T06:11:43.085Z"
+ },
+ {
+  "id": "m4047-a-recovered-predecessor-is-neither-unlinked-early-nor-resumed-late",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it",
+  "check": "the predecessor's engine is booted again by the restarted daemon",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor's engine is booted again by the restarted daemon",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor's engine is booted again by the restarted daemon",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T06:11:43.085Z"
+ }
+]

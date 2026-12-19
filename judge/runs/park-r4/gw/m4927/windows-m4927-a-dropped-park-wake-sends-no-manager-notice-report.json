@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4927-a-dropped-park-wake-sends-no-manager-notice",
+  "firstPass": "killed",
+  "scenario": "worker-park-wake-that-cannot-resume-is-dropped-with-a-manager-notice-and-the-worker-stays-parked",
+  "check": "the drop notice reached the manager",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the drop notice reached the manager",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the drop notice reached the manager",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a4ae1bb69777c3dafff412f406e8ec07e655e3fc",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T21:48:31.532Z"
+ }
+]

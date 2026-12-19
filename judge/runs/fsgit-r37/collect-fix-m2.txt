@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=2954504KB min=524288KB waited=0s at 2026-12-13T05:40:16.251Z
+collect: 3 destination path(s) over 200 characters, which a GitHub Windows checkout cannot hold; collect outside the repository, then re-home the logs under a short folder (e.g. <run>/gh-win/m<num>/) with a mapping README:
+  judge/runs/fsgit-r37/fm2/linux-m7265-defer-notice-generic-tail-reaches-the-resumed-manager-r37-failure-boot-filed-first-sight-defer-notice-reaches-a-manager-resumed-at-boot-on-its-fir-1797140288838.txt (201 characters)
+  judge/runs/fsgit-r37/fm2/linux-m7265-defer-notice-generic-tail-reaches-the-resumed-manager-r37-failure-boot-filed-first-sight-defer-notice-reaches-a-manager-resumed-at-boot-on-its-fir-1797140316638.txt (201 characters)
+  judge/runs/fsgit-r37/fm2/linux-m7265-defer-notice-generic-tail-reaches-the-resumed-manager-r37-failure-boot-filed-first-sight-defer-notice-reaches-a-manager-resumed-at-boot-on-its-fir-1797140344445.txt (201 characters)
+EXIT=1

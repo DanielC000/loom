@@ -1,0 +1,64 @@
+RAM-GATE FreePhysicalMemory=5124988KB min=524288KB waited=0s at 2026-12-13T05:03:16.622Z
+judgebox run, commit 90c4b11ad4e02d5eecb437ac6099f412e612384c tree ce28b341099ace13c5e15075483385e7941451df (card bd882a5e, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/bd882a5e/mutants.json m7247 m7248 m7249 m7250 m7251 m7252
+MEM MemAvailable: 11226756 kB
+== control (unmutated): loom lib the_late_ready_cancel_spares_a_question_filed_before_the_alert  ran=1 failed=0
+== m7247 the late-ready cancel has no lower bound: a question filed before the alert is cancelled too  file=crates/loom/src/recover/late/shared.rs  filter=the_late_ready_cancel_spares_a_question_filed_before_the_alert
+-  let ids = match store.question_pending_ids_created_after(old_id.to_owned(), alerted_at.to_owned()).await {
++  let ids = match store.question_pending_ids_created_after(old_id.to_owned(), String::new()).await {
+m7247 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::the_late_ready_cancel_spares_a_question_filed_before_the_alert ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.36s
+thread 'resume::tests::recycle_settle::halted::the_late_ready_cancel_spares_a_question_filed_before_the_alert' (383214) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:124:5:
+  left: "cancelled"
+ right: "pending"
+== control (unmutated): loom lib a_reattempt_with_a_step_still_failing_stays_split  ran=1 failed=0
+== m7248 a still-split reattempt files no recycle_reattempt_failed event  file=crates/loom/src/recycle/reattempt.rs  filter=a_reattempt_with_a_step_still_failing_stays_split
+-  if let Err(error) = self.store.event_append(failed).await {
++  if let Err(error) = Ok::<(), loom_store::StoreError>(drop(failed)) {
+m7248 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_reattempt_with_a_step_still_failing_stays_split_and_files_the_failure ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.18s
+thread 'resume::tests::recycle_settle::halted::a_reattempt_with_a_step_still_failing_stays_split_and_files_the_failure' (383863) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:209:5:
+  left: []
+ right: [Object {"successorId": String("a2cf740d-db14-469f-90a1-1e82173eb25f"), "gen": Number(1), "failedSteps": Array [String("workers")], "failedMessageRefs": Array []}]
+== control (unmutated): loom lib a_forged_frame_in_the_note_is_escaped  ran=1 failed=0
+== m7249 the reattempt's handoff note is relayed raw, not neutralised  file=crates/loom/src/recycle/text.rs  filter=a_forged_frame_in_the_note_is_escaped
+-  neutralise_relayed(note)
++  note.to_owned()
+m7249 KILLED ran=1 failed=1
+test recycle::text::tests::a_forged_frame_in_the_note_is_escaped_and_only_the_notices_own_prefix_is_live ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.00s
+thread 'recycle::text::tests::a_forged_frame_in_the_note_is_escaped_and_only_the_notices_own_prefix_is_live' (384497) panicked at crates/loom/src/recycle/text/tests.rs:81:5:
+== control (unmutated): loom-store lib a_resolved_lineage_is_never_reclaimed  ran=1 failed=0
+== m7250 a reclaim claims a lineage a reattempt already resolved  file=crates/loom-store/src/recycle_guard.rs  filter=a_resolved_lineage_is_never_reclaimed
+-  if resolved_for(&for_session(conn, predecessor_id)?, fresh_id) {
++  if false && resolved_for(&for_session(conn, predecessor_id)?, fresh_id) {
+m7250 KILLED ran=1 failed=1
+test recycle_guard::tests::a_resolved_lineage_is_never_reclaimed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 983 filtered out; finished in 0.05s
+thread 'recycle_guard::tests::a_resolved_lineage_is_never_reclaimed' (386274) panicked at crates/loom-store/src/recycle_guard/tests.rs:77:5:
+  left: Claimed
+ right: Resolved
+== control (unmutated): loom lib a_reattempt_queues_behind_an_actor_that_is_inside_its_move  ran=1 failed=0
+== m7251 a reattempt takes no lock on its lineage  file=crates/loom/src/recycle/reattempt.rs  filter=a_reattempt_queues_behind_an_actor_that_is_inside_its_move
+-  let _lineage = self.lineages.hold(predecessor_id).await;
++  let _lineage = ();
+m7251 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_reattempt_queues_behind_an_actor_that_is_inside_its_move_and_then_resolves_wholly ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.20s
+thread 'resume::tests::recycle_settle::halted::a_reattempt_queues_behind_an_actor_that_is_inside_its_move_and_then_resolves_wholly' (387636) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:418:5:
+  left: 1
+ right: 2
+== control (unmutated): loom lib a_hand_back_that_failed_after_the_claim_is_completed  ran=1 failed=0
+== m7252 a reclaim that finds the successor already retired moves nothing instead of running the hand-back again  file=crates/loom/src/recycle/settle.rs  filter=a_hand_back_that_failed_after_the_claim_is_completed
+-  if claim == Claim::Resolved {
++  if claim != Claim::Claimed {
+m7252 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::a_hand_back_that_failed_after_the_claim_is_completed_by_the_next_reclaim ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 775 filtered out; finished in 0.19s
+thread 'resume::tests::recycle_settle::halted::a_hand_back_that_failed_after_the_claim_is_completed_by_the_next_reclaim' (388278) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:514:5:
+  left: Settled
+ right: Done
+EXIT-mutants=0
+EXIT=0

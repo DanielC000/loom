@@ -1,0 +1,6 @@
+[
+  {"id":"m6804","name":"a-check-ignore-that-warned-on-exit-1-reads-as-not-ignored","file":"crates/loom/src/current_plan.rs","old":"            (Some(1), true) => Ok(false),","new":"            (Some(1), _) => Ok(false),","crate":"loom","filter":"current_plan::"},
+  {"id":"m6805","name":"an-ignored-path-reads-as-not-ignored","file":"crates/loom/src/current_plan.rs","old":"            (Some(0), _) => Ok(true),","new":"            (Some(0), _) => Ok(false),","crate":"loom","filter":"current_plan::"},
+  {"id":"m6806","name":"the-live-toplevel-always-matches-the-pin","file":"crates/loom/src/canonical_git/shape.rs","old":"    if fold(&live) == fold(pinned) {","new":"    if true {","crate":"loom","filter":"pinned"},
+  {"id":"m6807","name":"a-fatal-check-ignore-exit-reads-as-not-ignored","file":"crates/loom/src/current_plan.rs","old":"            (Some(1), true) => Ok(false),","new":"            (Some(1), true) | (Some(2..), _) => Ok(false),","crate":"loom","filter":"current_plan::"}
+]

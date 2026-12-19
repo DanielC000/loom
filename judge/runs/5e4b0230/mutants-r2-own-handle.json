@@ -1,0 +1,3 @@
+[
+  {"id":"m6660","name":"a-join-error-reports-any-live-slot-of-the-id-as-this-starts-run","file":"crates/loom/src/start.rs","old":"Err(error) => match registered.get() {","new":"Err(error) => match self.registry.get(&session_id).as_ref() {","crate":"loom","filter":"a_start_task_that_fails_while_another_run_holds_the_id"}
+]

@@ -1,0 +1,44 @@
+RAM-GATE FreePhysicalMemory=25760292KB min=524288KB waited=1s at 2026-12-19T16:37:19.848Z
+# source sha (git get-tar-commit-id of the uploaded archive): 78514615a1db08a96e8d80dda79c9aea7eaef81b
+# leg: fmt  args: 
+DISK-FREE-KB 99410636
+MEM MemAvailable: 11382144 kB
+Diff in <home>/loom-judge/e0d5fefd-r6/tree-fmt/crates/loom/src/spawn/prepare.rs:11:
+ use loom_engine::{
+     build_spawn_args, canonical_or_resolved, compute_boot_mode, disallowed_tools_for_spawn, ensure_trusted_resilient, gated_session_name,
+     mcp_config_has_secret, other_project_transcript_deny_rules, preflight_windows_command_line, session_mcp_config_path,
+-    session_settings_path, spawn_deny_list, spawn_transcript_bases, unlink_session_mcp_config, write_session_mcp_config, write_session_settings, CliPermissionMode,
+-    EnvPlatform, HookScripts, LockPlatform, McpConfig, Resume, SettingsError, SettingsRequest, SpawnArgsRequest, SpawnDenyInputs,
+-    SpawnDisallowInputs, TrustContext,
++    session_settings_path, spawn_deny_list, spawn_transcript_bases, unlink_session_mcp_config, write_session_mcp_config,
++    write_session_settings, CliPermissionMode, EnvPlatform, HookScripts, LockPlatform, McpConfig, Resume, SettingsError, SettingsRequest,
++    SpawnArgsRequest, SpawnDenyInputs, SpawnDisallowInputs, TrustContext,
+ };
+ use loom_pty::SpawnSpec;
+ use loom_session::Written;
+Diff in <home>/loom-judge/e0d5fefd-r6/tree-fmt/crates/loom-engine/src/deny_rules/tests.rs:336:
+     let out = spawn_deny_list(&[], &inputs(Some(&worker), bases_of(&dirs, POSIX).as_deref(), &rules, &identity));
+     let shared = format!("Read(~/.claude/projects/{}/**)", encode_project_dir(a));
+     assert_eq!(out.iter().filter(|rule| **rule == shared).count(), 2);
+-    assert_eq!(spawn_deny_list(&out, &inputs(Some(&worker), bases_of(&dirs, POSIX).as_deref(), &rules, &identity)), out, "a second pass adds nothing");
++    assert_eq!(
++        spawn_deny_list(&out, &inputs(Some(&worker), bases_of(&dirs, POSIX).as_deref(), &rules, &identity)),
++        out,
++        "a second pass adds nothing"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/e0d5fefd-r6/tree-fmt/crates/loom-engine/src/lib.rs:55:
+ pub use cmdline::{preflight_windows_command_line, CommandLineRefused, CommandLineTooLong, WINDOWS_COMMAND_LINE_LIMIT};
+ pub use deny_rules::{
+     loom_home_write_deny_rules, other_project_transcript_deny_rules, role_transcript_deny_rules, settings_dir_read_deny_rules,
+-    spawn_deny_list, spawn_transcript_bases, transcript_root_read_deny_rules, PlatformHomePaths, SpawnDenyInputs, TRANSCRIPT_ROOT_READ_DENY_RULE,
++    spawn_deny_list, spawn_transcript_bases, transcript_root_read_deny_rules, PlatformHomePaths, SpawnDenyInputs,
++    TRANSCRIPT_ROOT_READ_DENY_RULE,
+ };
+ pub use disallow::{
+     disallowed_tools_for_role, disallowed_tools_for_spawn, SpawnDisallowInputs, ASSISTANT_PLAYWRIGHT_DISALLOWED_TOOLS,
+EXIT-fmt=1
+EXIT=1
+EXIT=0

@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=3548196KB min=524288KB waited=0s at 2026-12-15T13:09:14.332Z
+# MemAvailable=11051640kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 5afc6800b85d8bc648615c93688f353c4d2bba57
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 2977f3cb5028a39df7f7e9976cd85965221eda06
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 028a7a01be52aa6a70df72b058cfc217fb724ce9e410cd1d94ce8c6f3ef15dbd
++ node judge/tools/scheduler-mutate.mjs gate-ignores-an-excluded-column,gate-prefix-without-a-dash,gate-any-length-is-a-prefix,host-falls-back-to-a-manager,start-not-pinned-scheduled,start-never-vouches-for-the-human,start-reads-its-own-staleness,prompt-drops-the-schedule-block,store-counts-an-answered-request,store-counts-any-projects-request
+RED       gate-ignores-an-excluded-column  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_column_excluded_from_the_idle_watchdog_holds_no_actionable_card
+RED       gate-prefix-without-a-dash  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_card_with_its_own_pending_request_is_waiting_and_a_legacy_prefix_link_matches_on_a_dash_boundary
+RED       gate-any-length-is-a-prefix  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_card_with_its_own_pending_request_is_waiting_and_a_legacy_prefix_link_matches_on_a_dash_boundary
+RED       host-falls-back-to-a-manager  [predicted-killer-failed] <- resume::tests::scheduled::the_host_starts_managers_and_never_falls_back_to_one_for_an_auditor
+RED       start-not-pinned-scheduled  [predicted-killer-failed] <- resume::tests::scheduled::a_scheduled_start_pins_scheduled_spawn_and_carries_the_schedule_prompt_after_the_manager_block
+RED       start-never-vouches-for-the-human  [predicted-killer-failed] <- resume::tests::scheduled::only_a_human_authorized_scheduled_start_carries_a_human_set_grant_onto_the_manager_role
+RED       start-reads-its-own-staleness  [predicted-killer-failed] <- resume::tests::scheduled::a_scheduled_start_pins_scheduled_spawn_and_carries_the_schedule_prompt_after_the_manager_block
+RED       prompt-drops-the-schedule-block  [predicted-killer-failed] <- start_prompt::tests::a_scheduled_prompt_follows_the_composed_one_under_its_heading_and_precedes_the_plan_and_the_memory
+RED       store-counts-an-answered-request  [predicted-killer-failed] <- questions::tests::a_project_has_a_pending_request_whether_or_not_a_card_is_linked_and_only_while_it_is_pending
+RED       store-counts-any-projects-request  [predicted-killer-failed] <- questions::tests::a_project_has_a_pending_request_whether_or_not_a_card_is_linked_and_only_while_it_is_pending
+EXIT=0
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 2977f3cb5028a39df7f7e9976cd85965221eda06
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 028a7a01be52aa6a70df72b058cfc217fb724ce9e410cd1d94ce8c6f3ef15dbd
+GIT-DIFF-LINES=0
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8493-start-detach-refuses-whatever-guard-is-held-wide",
+  "firstPass": "killed",
+  "scenario": "cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port",
+  "check": "(2) with the guard held for another port, start --detach is not refused -- expected [false,false] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) with the guard held for another port, start --detach is not refused -- expected [false,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) with the guard held for another port, start --detach is not refused -- expected [false,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b6fff4eb739d4b0fbd7446a728f96132ff696659",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T00:45:14.182Z"
+ }
+]

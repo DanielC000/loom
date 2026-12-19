@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m765-minted-token-not-assigned-to-the-engine-env\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  mcp-session-env-cannot-override-the-minted-mcp-token  a project sessionEnv that names the MCP token variable cannot replace the token minted for the session, which still opens the session's MCP mounts  (2 checks, 5011ms)
+        x the token in the engine's mcp-config header is a minted one, never the sessionEnv value -- "attacker-controlled-via-sessionenv"
+        ! Error: MCP initialize on /mcp/7fb44e83-0b79-4ad2-b2e6-263bc61b1288 failed: status 401, JSON-RPC error "unauthorized" |     at McpClient.init (file:///D:/a/loom/loom/judge/lib/client.mjs:57:13) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file:///D:/a/loom/loom/judge/scenarios/b1-mcp-r2-launch.mjs:16:5)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:5108) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-session-env-cannot-override-the-minted-mcp-token: kept D:\a\loom\loom\out-kept-failures\mcp-session-env-cannot-override-the-minted-mcp-token-1797202085804.log
+
+EXIT=1

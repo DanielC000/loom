@@ -1,0 +1,11 @@
+[
+ {
+  "id": "m6716",
+  "name": "the-by-id-end-of-a-shutdown-ends-nothing",
+  "file": "crates/loom/src/spawn/runs.rs",
+  "old": "self.end(None, session_id);",
+  "new": "let _ = session_id;",
+  "crate": "loom",
+  "filter": "a_slow_kill_that_outlives_the_registry"
+ }
+]

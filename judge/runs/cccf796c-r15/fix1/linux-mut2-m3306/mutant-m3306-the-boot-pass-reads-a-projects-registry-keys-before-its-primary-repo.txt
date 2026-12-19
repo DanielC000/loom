@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again  a move of main outside Loom is alerted on at the next boot and not again at the next two boots while the watermark stays put, and a later different move files a second alert naming the new tip  (4 checks, 2387ms)
+        x (setup) the boot's first sight stored the watermark at the repo tip and filed nothing -- expected ["39504ab594156047e1765d557c157fd347a8cf51",[]] got [null,[]]
+        x (setup) the pass read the project's primary repo before its registry key, the order every later boot read is anchored on -- expected ["primary","zz-tail"] got ["zz-tail","primary"]
+        ! TypeError: Cannot read properties of null (reading 'sha') |     at oneProject (file://<home>/cccf796c-r15fix/t-2/judge/scenarios/b1-db-r15-mainline.mjs:21:28) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/cccf796c-r15fix/t-2/judge/scenarios/b1-db-r15-mainline.mjs:26:29)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:102844) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again: kept /tmp/judge-failures/db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-mo-1795967755884.log
+
+EXIT=1

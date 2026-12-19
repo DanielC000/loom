@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10812340KB min=2621440KB waited=0s at 2026-12-12T14:40:37.841Z
+OK   m7108-alert-claimed-with-no-manager-r35  exit=1  killed (rule-3 confirmed) by boot-filed-first-sight-defer-notice-is-delivered-to-a-manager-on-its-first-mcp-call-and-only-once: x the third deferred boot files one marker for this notice, boot-sourced and undelivered -- expected ["3",["first-sight-resolve-deferred"],"boot",null  275s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

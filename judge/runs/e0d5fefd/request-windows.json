@@ -1,0 +1,39 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom-engine",
+    "loom"
+  ],
+  "testFilter": [
+    "deny_rules::tests::relocated_root::",
+    "spawn::prepare::tests::deny::a_relocated",
+    "spawn::prepare::tests::unsafe_roots::a_glob_unsafe_config"
+  ],
+  "expectTests": [
+    "deny_rules::tests::relocated_root::an_unaliased_config_dir_gets_the_raw_rules_alone",
+    "deny_rules::tests::relocated_root::a_link_at_projects_is_denied_by_its_realpath",
+    "deny_rules::tests::relocated_root::a_link_at_the_config_dir_is_denied_even_while_its_projects_does_not_exist_yet",
+    "deny_rules::tests::relocated_root::both_realpaths_are_denied_once_each_when_they_differ",
+    "deny_rules::tests::relocated_root::another_projects_rules_follow_every_base",
+    "deny_rules::tests::relocated_root::a_blanket_role_gets_the_realpath_rules_and_a_worker_only_its_own_list",
+    "deny_rules::tests::relocated_root::a_case_variant_realpath_gets_no_separate_rule_on_windows_and_a_short_name_alias_does",
+    "deny_rules::tests::relocated_root::a_clean_alias_of_a_bracketed_real_dir_is_refused",
+    "deny_rules::tests::relocated_root::a_posix_realpath_differing_only_by_a_backslash_is_refused_and_emits_no_duplicate_under_the_opt_out",
+    "deny_rules::tests::relocated_root::real_links::a_real_link_at_the_config_dir_is_denied_by_its_real_projects_dir_even_before_that_exists",
+    "deny_rules::tests::relocated_root::real_links::a_real_link_at_projects_is_denied_by_its_real_target",
+    "deny_rules::tests::relocated_root::real_links::an_unaliased_real_dir_adds_nothing_to_the_raw_rules",
+    "deny_rules::tests::relocated_root::real_links::a_trailing_dot_alias_resolves_to_the_real_dir_and_is_denied",
+    "deny_rules::tests::relocated_root::a_relative_config_dir_with_no_alias_gets_the_raw_rules_alone",
+    "spawn::prepare::tests::deny::a_relocated_config_dir_whose_projects_is_a_link_is_denied_under_its_real_target_for_a_worker_and_a_manager",
+    "spawn::prepare::tests::unsafe_roots::a_glob_unsafe_config_dir_refuses_a_blanket_role_and_a_worker_with_another_project_but_spawns_a_worker_with_none"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "e0d5fefd-cargo-r4",
+  "retention_days": 7
+}

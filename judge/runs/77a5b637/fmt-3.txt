@@ -1,0 +1,40 @@
+RAM-GATE FreePhysicalMemory=3202512KB min=524288KB waited=0s at 2026-12-06T04:27:00.151Z
+judgebox run, commit e25c065aa94b26e5b5fe1fb1e5ed19b2a6c566d9 tree ff19251d6193b7cb07424b4da9ad6950e2b232d8 (card 77a5b637, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11476112 kB
+Diff in <home>/loom-judge/77a5b637-fmt-2023/crates/loom-gateway/src/profile_routes/tests.rs:361:
+     let pid = id(&make(&r, json!({ "name": uniq("Late") })).await);
+     let late = bind_agent(&r, &pid, 0).await;
+     r.sql("UPDATE agents SET profile_id = NULL").await;
+-    let trigger = format!("CREATE TRIGGER bind_late AFTER UPDATE ON profiles BEGIN UPDATE agents SET profile_id = '{pid}' WHERE id = '{late}'; END");
++    let trigger =
++        format!("CREATE TRIGGER bind_late AFTER UPDATE ON profiles BEGIN UPDATE agents SET profile_id = '{pid}' WHERE id = '{late}'; END");
+     r.state.store.call(move |c| Ok(c.execute_batch(&trigger)?)).await.unwrap();
+     let (status, saved) = put(&r, &pid, json!({ "vaultWrite": true })).await;
+     assert_eq!(status, StatusCode::OK);
+Diff in <home>/loom-judge/77a5b637-fmt-2023/crates/loom-gateway/src/profile_routes.rs:115:
+     let members: Map<String, Value> = match raw {
+         Value::Object(members) => members,
+         Value::Array(items) => items.into_iter().enumerate().map(|(i, v)| (i.to_string(), v)).collect(),
+-        Value::String(text) => text
+-            .encode_utf16()
+-            .enumerate()
+-            .map(|(i, unit)| (i.to_string(), Value::from(String::from_utf16_lossy(&[unit]))))
+-            .collect(),
++        Value::String(text) => {
++            text.encode_utf16().enumerate().map(|(i, unit)| (i.to_string(), Value::from(String::from_utf16_lossy(&[unit])))).collect()
++        }
+         _ => Map::new(),
+     };
+     members.into_iter().filter(|(key, _)| !COMPUTED_KEYS.contains(&key.as_str())).collect()
+Diff in <home>/loom-judge/77a5b637-fmt-2023/crates/loom-store/src/profiles.rs:15:
+ use loom_contract::maybe::Maybe;
+ use rusqlite::{params, Connection, OptionalExtension, Row};
+ 
+-use crate::repo::{flag, in_tx, json_column, query_all, Sets};
+ use crate::agents;
++use crate::repo::{flag, in_tx, json_column, query_all, Sets};
+ use crate::{Store, StoreError};
+ 
+ /// NULL or empty is no provider. A non-empty value that does not parse reads as the malformed sentinel, so a spawn
+EXIT-fmt=1
+EXIT=1

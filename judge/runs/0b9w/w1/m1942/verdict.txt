@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13536556KB min=2621440KB waited=3s at 2026-12-13T22:48:18.166Z
+OK   m1942-exited-worker-is-never-archived-on-exit  exit=1  killed (rule-3 confirmed) by mcp-worker-list-flags-a-worker-that-exited-without-a-report-and-clears-it-for-an-intended-stop-a-no-op-retire-or-a-moved-card: x (1) worker_list keeps the stranded worker visible with archivedWithoutReport true and its task -- null  367s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

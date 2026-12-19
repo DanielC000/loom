@@ -1,0 +1,18 @@
+sourceTree=853dd19e69eef8a914d0a2b0ac67fe53d8c8300b
+snapshotTree=4b7b778f32f9cbf6bb86956c202212c0335d4f2d
+jobsPlanned=2
+mode=cargo
+tag=587f6103-cargo-2
+oses=windows,linux
+packages=loom-mcp,loom-gateway,loom-store,loom-contract,loom-engine
+locked=true
+testFilter=wake_me::,orchestration_mount::,wakes::tests::,lineage::tests::,time_echo::,supersession::,iso_date::
+expectTests=wake_me::tests::the_window_is_thirty_seconds_to_a_day_inclusive_of_both_ends,wake_me::tests::a_wake_is_stored_with_its_event_and_answered_with_the_instant_and_the_server_clock,wake_me::tests::a_manager_with_a_recycle_successor_is_refused_with_the_retired_message_and_schedules_nothing,wake_me::tests::every_iso_form_with_an_explicit_zone_reads_as_node_reads_it,wake_me::tests::a_wake_at_with_no_zone_or_in_a_non_iso_form_is_refused_with_the_iso_message,orchestration_mount::tests::a_session_that_is_neither_a_manager_nor_a_worker_gets_the_exact_404_on_post_get_and_delete,orchestration_mount::tests::the_conditional_tools_follow_the_daemon_s_supervision_the_project_s_deploy_command_and_its_links,orchestration_mount::tests::a_link_to_another_project_shows_the_peer_tools_from_either_side,orchestration_mount::tests::a_deploy_command_in_the_platform_override_is_not_a_deploy_command_the_platform_has_no_such_key,wakes::tests::a_session_at_its_cap_is_refused_with_no_wake_and_no_event_written_and_another_session_is_not_counted
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=47 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=8b51e0c1b2b1184826de8acf434ce9b193ac8f25	run=49003039982.1
+windows-cargo	EXIT=0	tests=47 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=8b51e0c1b2b1184826de8acf434ce9b193ac8f25	run=49003039982.1

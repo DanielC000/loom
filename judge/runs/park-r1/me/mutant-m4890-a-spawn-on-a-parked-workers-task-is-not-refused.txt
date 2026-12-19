@@ -1,0 +1,15 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  a-parked-worker-still-owns-its-task-so-a-spawn-on-it-and-a-recycle-of-it-are-refused-naming-it-while-a-stopped-worker-owns-nothing  while a worker is parked, worker_spawn on its task is refused naming the parked worker and telling to unpark or stop it, worker_recycle of the parked worker is refused the same way, neither creates a session or changes the worker, and once the worker is stopped the same spawn is accepted  (6 checks, 92477ms)
+        x a spawn on the parked worker's task is refused, naming the parked worker and the two ways out -- expected "worker_spawn taskId '00bc9d62-cb24-47e0-a40c-c06aaec860f5' has a PARKED worker (580a9a52-f4ec-4c67-8f2c-720cb98155b3); worker_unpark or worker_stop it first" got ""
+        x neither call created a session or changed the parked worker -- expected [1,{"processState":"exited","parked":true,"parkedWakeAt":"2026-12-05T03:28:32.339Z","wakes":["8a19e097-63f7-412a-a991-776a903c6db1"],"events":["289cfe67-87ab-44bc-8e77-a80062a9d845"],"boots":1,"archived":false}] got [2,{"processState":"exited","parked":true,"parkedWakeAt":"2026-12-05T03:28:32.339Z","wakes":["8a19e097-63f7-412a-a991-776a903c6db1"],"events":["289cfe67-87ab-44bc-8e77-a80062a9d845"],"boots":1,"archived":false}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:30344) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] a-parked-worker-still-owns-its-task-so-a-spawn-on-it-and-a-recycle-of-it-are-refused-naming-it-while-a-stopped-worker-owns-nothing: kept <home>\AppData\Local\Temp\judge-failures\a-parked-worker-still-owns-its-task-so-a-spawn-on-it-and-a-recycle-of-it-are-ref-1796440774437.log
+
+EXIT=1

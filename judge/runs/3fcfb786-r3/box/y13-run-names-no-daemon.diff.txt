@@ -1,0 +1,11 @@
+--- a/judge/run.mjs
++++ b/judge/run.mjs
+@@ -23,7 +23,7 @@
+ 
+ const here = path.dirname(fileURLToPath(import.meta.url));
+ const args = process.argv.slice(2);
+-if (!args.includes("--shard")) console.log(`judge: target=${process.env.JUDGE_TARGET ?? "unset"} daemon=${daemonCommand().join(" ")}`);
++if (false) console.log(`judge: target=${process.env.JUDGE_TARGET ?? "unset"} daemon=${daemonCommand().join(" ")}`);
+ const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : undefined; };
+ const filter = opt("--filter");
+ if (args.includes("--scenario-id") && (opt("--scenario-id") === undefined || opt("--scenario-id").startsWith("--"))) { console.error("--scenario-id needs a value"); process.exit(2); }

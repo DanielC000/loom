@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib vault_guard::
+diff --git a/a/crates/loom-gateway/src/vault_guard.rs b/b/crates/loom-gateway/src/vault_guard.rs
+index 8f16d14..f890612 100644
+--- a/a/crates/loom-gateway/src/vault_guard.rs
++++ b/b/crates/loom-gateway/src/vault_guard.rs
+@@ -77,7 +77,7 @@ pub(crate) fn tree(vault: &Path) -> Vec<Value> {
+ /// NTFS lists a directory case-insensitively, so on Windows the order folds case (ordinal tie-break); elsewhere it is the raw name bytes, as libuv sorts.
+ /// An approximation: NTFS folds with its own upcase table, this folds with Unicode lowercase.
+ fn order_key(name: &std::ffi::OsStr, case_insensitive: bool) -> (std::ffi::OsString, std::ffi::OsString) {
+-    let folded = if case_insensitive { name.to_string_lossy().to_lowercase().into() } else { name.to_owned() };
++    let folded = if false && case_insensitive { name.to_string_lossy().to_lowercase().into() } else { name.to_owned() };
+     (folded, name.to_owned())
+ }
+ 

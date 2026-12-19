@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2466852KB min=524288KB waited=1s at 2026-12-08T23:40:07.547Z
+judgebox run, commit 3c6106022fe60a05244357acae60e3efd6d75b14 tree 22d49bf7a88459c729f3700bde6cf0cea5e7e6f2 (card 8515e576, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/8515e576/mutants.json m6637
+MEM MemAvailable: 11131836 kB
+== control (unmutated): loom-gateway lib a_missing_row_is_a_remove_frame_carrying_the_id  ran=1 failed=0
+== m6637 the-remove-frame-drops-the-id  file=crates/loom-gateway/src/session_feed.rs  filter=a_missing_row_is_a_remove_frame_carrying_the_id
+-  json!({ "t": "session:remove", "id": id })
++  json!({ "t": "session:remove" })
+m6637 KILLED ran=1 failed=1
+test session_feed::tests::a_missing_row_is_a_remove_frame_carrying_the_id ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 594 filtered out; finished in 0.00s
+thread 'session_feed::tests::a_missing_row_is_a_remove_frame_carrying_the_id' (1494197) panicked at crates/loom-gateway/src/session_feed/tests.rs:65:5:
+  left: Some(Object {"t": String("session:remove")})
+ right: Some(Object {"t": String("session:remove"), "id": String("gone")})
+EXIT-mutants=0
+EXIT=0

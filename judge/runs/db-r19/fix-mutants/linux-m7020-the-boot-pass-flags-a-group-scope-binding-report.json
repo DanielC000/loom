@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7020-the-boot-pass-flags-a-group-scope-binding",
+  "firstPass": "killed",
+  "scenario": "db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others",
+  "check": "the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,true,true] got [false,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,true,true] got [false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,true,true] got [false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ab5cccbad3e83d08801bf9733042347e46fb1ddd",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T04:43:26.233Z"
+ }
+]

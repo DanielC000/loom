@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9288112KB min=2621440KB waited=0s at 2026-12-17T12:52:56.284Z
+OK   m8216-usage-poll-has-no-size-cap  exit=1  killed (rule-3 confirmed) by rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body: x (3a) a body past the cap is a clean unavailable status naming the cap -- expected [false,"usage fetch failed: response exceeded the 65536-byte cap"]  137s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,407 @@
+RAM-GATE FreePhysicalMemory=1989220KB min=524288KB waited=0s at 2026-12-13T10:18:31.674Z
+judgebox run, commit 38df032c06a5a878943596f8582563babdc0eaf2 tree f0de6220e4ca4d551d805130d1169774841ddcd5 (card 5a43c478, leg filtered, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: LOOM_TEST_NO_SKIP=1 nice -n 10 cargo test -p loom --locked -j 4 --no-fail-fast -- deploy_staleness canonical_git build_script
+MEM MemAvailable: 10526872 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling typenum v1.20.1
+   Compiling itoa v1.0.19
+   Compiling version_check v0.9.5
+   Compiling bytes v1.12.1
+   Compiling syn v3.0.10
+   Compiling generic-array v0.14.7
+   Compiling stable_deref_trait v1.2.1
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling futures-core v0.3.34
+   Compiling smallvec v1.16.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling crypto-common v0.1.7
+   Compiling foldhash v0.2.0
+   Compiling once_cell v1.21.4
+   Compiling hashbrown v0.17.1
+   Compiling writeable v0.6.4
+   Compiling find-msvc-tools v0.1.15
+   Compiling synstructure v0.14.0
+   Compiling serde v1.0.229
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling shlex v2.0.1
+   Compiling utf8_iter v1.1.0
+   Compiling cc v1.11.2
+   Compiling icu_normalizer_data v2.4.0
+   Compiling zmij v1.0.23
+   Compiling icu_properties_data v2.4.0
+   Compiling tracing-core v0.1.36
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling tokio-macros v2.7.2
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling zerovec v0.11.9
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.154
+   Compiling thiserror v2.0.21
+   Compiling indexmap v2.14.2
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling thiserror-impl v2.0.21
+   Compiling http v1.5.0
+   Compiling percent-encoding v2.3.2
+   Compiling futures-sink v0.3.34
+   Compiling futures-channel v0.3.34
+   Compiling form_urlencoded v1.2.2
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tracing v0.1.44
+   Compiling futures-macro v0.3.34
+   Compiling getrandom v0.3.4
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling cpufeatures v0.2.17
+   Compiling futures-io v0.3.34
+   Compiling idna_adapter v1.2.2
+   Compiling unicode-general-category v1.1.0
+   Compiling log v0.4.35
+   Compiling futures-util v0.3.34
+   Compiling idna v1.1.0
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling zeroize v1.9.2
+   Compiling bitflags v2.13.2
+   Compiling tinyvec v1.13.3
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling subtle v2.6.1
+   Compiling zerocopy v0.8.66
+   Compiling unicode-normalization v0.1.24
+   Compiling url v2.5.8
+   Compiling autocfg v1.5.1
+   Compiling thiserror v1.0.69
+   Compiling cpufeatures v0.3.1
+   Compiling cfg_aliases v0.1.1
+   Compiling httparse v1.10.1
+   Compiling nix v0.28.0
+   Compiling num-traits v0.2.19
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/5a43c478-filtered-16600/crates/loom-contract)
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling ring v0.17.14
+   Compiling thiserror-impl v1.0.69
+   Compiling inout v0.1.4
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling const-oid v0.10.3
+   Compiling anyhow v1.0.104
+   Compiling tower-service v0.3.3
+   Compiling digest v0.11.3
+   Compiling libsqlite3-sys v0.40.0
+   Compiling cipher v0.4.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling universal-hash v0.5.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.9.5
+   Compiling block-buffer v0.10.4
+   Compiling ref-cast v1.0.27
+   Compiling opaque-debug v0.3.1
+   Compiling polyval v0.6.2
+   Compiling rand_chacha v0.9.0
+   Compiling digest v0.10.7
+   Compiling filedescriptor v0.8.3
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling serial2 v0.2.39
+   Compiling downcast-rs v1.2.1
+   Compiling base64 v0.23.1
+   Compiling shell-words v1.1.1
+   Compiling untrusted v0.9.0
+   Compiling portable-pty v0.9.0
+   Compiling schemars_derive v1.2.3
+   Compiling chrono v0.4.45
+   Compiling sha1 v0.10.7
+   Compiling rand v0.9.5
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling hashlink v0.12.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling aead v0.5.2
+   Compiling rmcp v3.10.0
+   Compiling rustls v0.23.47
+   Compiling dyn-clone v1.0.20
+   Compiling tower-layer v0.3.3
+   Compiling atomic-waker v1.1.2
+   Compiling fallible-iterator v0.3.0
+   Compiling data-encoding v2.11.1
+   Compiling httpdate v1.0.3
+   Compiling sync_wrapper v1.0.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling schemars v1.2.3
+   Compiling aes-gcm v0.10.3
+   Compiling rustls-webpki v0.103.17
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/5a43c478-filtered-16600/crates/loom-pty)
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling ryu v1.0.23
+   Compiling rusqlite v0.43.0
+   Compiling pastey v0.2.3
+   Compiling mime v0.3.18
+   Compiling regex-syntax v0.8.11
+   Compiling axum-core v0.5.6
+   Compiling loom-store v0.0.0 (<home>/loom-judge/5a43c478-filtered-16600/crates/loom-store)
+   Compiling regex-automata v0.4.18
+   Compiling serde_urlencoded v0.7.1
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/5a43c478-filtered-16600/crates/loom-keys)
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/5a43c478-filtered-16600/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/5a43c478-filtered-16600/crates/loom-setup-host)
+   Compiling matchit v0.8.4
+   Compiling lazy_static v1.5.1
+   Compiling base64 v0.22.1
+   Compiling axum v0.8.9
+   Compiling sharded-slab v0.1.7
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/5a43c478-filtered-16600/crates/loom-mcp)
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/5a43c478-filtered-16600/crates/loom-engine)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/5a43c478-filtered-16600/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/5a43c478-filtered-16600/crates/loom)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/5a43c478-filtered-16600/crates/loom-gateway)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/5a43c478-filtered-16600/crates/loom-session)
+   Compiling sysinfo v0.40.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 09s
+     Running unittests src/lib.rs (target/debug/deps/loom-62633bab5fff8bbb)
+
+running 66 tests
+test canonical_git::tests::a_call_that_could_not_finish_is_a_failed_call_with_the_canonical_wording ... ok
+test canonical_git::index_lock_tests::canonical_env_pins_optional_locks_to_zero_in_any_windows_spelling_and_keeps_one_entry ... ok
+test canonical_git::tests::a_dot_git_that_is_a_link_or_junction_is_refused ... ok
+test canonical_git::tests::a_file_dot_git_or_a_commondir_redirect_is_refused_through_raw_before_any_git_runs ... ok
+test canonical_git::tests::a_pin_whose_live_walk_no_longer_resolves_is_refused ... ok
+test canonical_git::tests::env_fixture ... ok
+test canonical_git::tests::drivers_are_listed_from_the_config_blanked_and_verified_empty ... ok
+test canonical_git::tests::on_windows_the_strips_match_any_spelling_of_the_key_and_on_unix_they_do_not ... ok
+test canonical_git::tests::only_a_named_pure_read_skips_the_merge_driver_check ... ok
+test canonical_git::tests::a_git_that_is_not_the_plain_directory_git_made_is_refused_before_any_process_runs ... ok
+test canonical_git::tests::every_call_gets_fresh_unused_graft_and_shallow_sentinels_and_the_repo_parent_as_the_ceiling ... ok
+test canonical_git::tests::the_canonical_command_carries_every_config_pair_first_and_exactly_the_given_environment ... ok
+test canonical_git::tests::the_default_env_hides_the_shallow_file_and_only_the_opt_in_env_leaves_it_to_git ... FAILED
+test canonical_git::tests::the_env_drops_editors_pagers_transport_repo_selectors_the_config_file_and_every_test_variable ... ok
+test deploy_staleness::tests::a_build_with_no_baked_sha_cannot_be_measured_and_reads_no_git ... ok
+test deploy_staleness::tests::a_baked_sha_that_is_not_a_full_sha_is_never_put_on_a_command_line ... ok
+test deploy_staleness::tests::a_check_that_failed_says_so_without_claiming_stale_or_current ... ok
+test deploy_staleness::tests::a_build_with_no_missing_commit_is_current ... ok
+test deploy_staleness::tests::a_configured_root_is_made_absolute_so_the_discovery_ceiling_is_never_relative ... ok
+test deploy_staleness::tests::a_current_daemon_and_a_packaged_install_say_nothing ... ok
+test deploy_staleness::tests::a_divergent_build_whose_diff_cannot_be_read_stays_stale_by_its_commit_count ... ok
+test deploy_staleness::tests::a_divergent_build_whose_shipped_paths_differ_is_stale ... ok
+test deploy_staleness::tests::a_divergent_build_whose_shipped_paths_match_is_not_stale_though_commits_differ ... ok
+test deploy_staleness::tests::a_divergent_build_with_no_missing_commit_spends_no_diff ... ok
+test deploy_staleness::tests::a_failed_read_is_could_not_measure_with_its_own_reason_and_never_a_verdict ... ok
+test canonical_git::tests::a_real_canonical_child_inherits_nothing_from_the_daemons_own_environment ... ok
+test deploy_staleness::tests::a_good_read_is_rendered_as_the_notice ... ok
+test deploy_staleness::tests::a_head_that_is_not_a_full_sha_is_never_put_on_a_command_line ... ok
+test deploy_staleness::tests::a_read_that_never_finishes_is_given_up_on_and_reported_as_a_failed_read ... ok
+test deploy_staleness::tests::a_replaced_executable_is_said_in_the_stale_notice ... ok
+test deploy_staleness::tests::a_configured_root_wins_over_the_walk_and_must_hold_a_dot_git ... ok
+test deploy_staleness::tests::a_source_with_no_checkout_is_not_applicable_and_runs_no_git ... ok
+test deploy_staleness::tests::a_throwing_read_degrades_to_not_measured_and_never_fails_the_start ... ok
+test deploy_staleness::tests::a_throwing_read_on_a_packaged_install_stays_silent ... ok
+test deploy_staleness::tests::an_ancestor_build_never_reads_the_content_diff ... ok
+test deploy_staleness::tests::an_executable_modified_after_the_process_started_reads_as_ahead_of_the_process ... ok
+test deploy_staleness::tests::commits_the_build_lacks_make_it_stale_and_carry_the_head_it_is_compared_with ... ok
+test deploy_staleness::tests::every_read_asks_git_again_and_nothing_is_cached ... ok
+test deploy_staleness::tests::head_is_read_once_without_signature_checks_and_every_later_read_names_its_sha ... ok
+test deploy_staleness::tests::a_foreign_repository_the_executable_sits_in_is_a_packaged_install ... ok
+test canonical_git::index_lock_tests::the_canonical_diff_reports_only_the_real_edit_among_stat_stale_files ... ok
+test canonical_git::tests::a_pinned_subdir_is_read_through_its_pinned_toplevel_and_never_without_a_pin ... ok
+test canonical_git::tests::a_quiet_non_zero_exit_is_a_success_and_a_loud_one_is_a_failure ... ok
+test canonical_git::index_lock_tests::a_canonical_status_on_a_stat_stale_index_leaves_the_index_untouched_even_under_an_ambient_one ... ok
+test canonical_git::tests::a_git_init_in_a_pinned_subdir_after_the_pin_is_refused ... ok
+test deploy_staleness::tests::the_checkout_is_the_nearest_ancestor_of_the_executable_that_is_a_loom_checkout ... ok
+test deploy_staleness::tests::the_executable_replaced_after_the_start_is_carried_into_the_answer ... ok
+test deploy_staleness::tests::the_history_read_is_scoped_to_the_daemon_paths_and_counts_from_the_built_commit ... ok
+test deploy_staleness::tests::the_nearest_loom_checkout_wins_over_an_enclosing_one ... ok
+test deploy_staleness::tests::the_not_measured_notice_is_the_reference_line ... ok
+test deploy_staleness::tests::the_stale_notice_names_the_head_the_count_and_the_build_and_points_at_daemon_restart ... ok
+test canonical_git::tests::a_live_merge_driver_is_blanked_and_an_unblankable_one_refuses_a_check_ignore ... ok
+test deploy_staleness::tests::real_git_in_a_directory_that_is_no_checkout_is_refused_and_never_discovers_a_repository_above ... ok
+test deploy_staleness::tests::real_git_reports_an_unknown_built_sha_as_could_not_measure ... ok
+test canonical_git::tests::replace_refs_and_grafts_do_not_change_what_a_canonical_read_sees ... ok
+test deploy_staleness::tests::real_git_that_passes_its_bound_is_a_failed_read_not_a_hang ... ok
+test canonical_git::index_lock_tests::canonical_diffs_on_a_stat_stale_index_leave_the_index_untouched ... ok
+test deploy_staleness::tests::real_git_counts_only_the_daemon_commits_after_the_built_commit ... ok
+test deploy_staleness::tests::real_git_answers_for_the_repository_asked_about_even_when_the_daemon_environment_names_another ... ok
+test deploy_staleness::tests::real_git_reads_a_divergent_build_with_the_same_shipped_tree_as_current ... ok
+test canonical_git::tests::a_canonical_call_hides_a_shallow_checkouts_history_unless_it_opts_in ... ok
+test deploy_staleness::tests::a_shallow_checkout_whose_head_is_the_build_reads_current_and_never_could_not_measure ... ok
+test resume::tests::deploy_staleness::a_start_that_is_not_a_manager_never_reads_staleness ... ok
+test resume::tests::deploy_staleness::a_read_that_fails_starts_the_manager_with_the_not_measured_notice ... ok
+test resume::tests::deploy_staleness::a_stale_daemon_opens_a_manager_prompt_with_the_notice_before_the_where_things_live_block ... ok
+test resume::tests::deploy_staleness::a_read_that_fails_on_a_packaged_install_starts_the_manager_with_no_notice ... ok
+
+failures:
+
+---- canonical_git::tests::the_default_env_hides_the_shallow_file_and_only_the_opt_in_env_leaves_it_to_git stdout ----
+
+thread 'canonical_git::tests::the_default_env_hides_the_shallow_file_and_only_the_opt_in_env_leaves_it_to_git' (1548619) panicked at crates/loom/src/canonical_git/tests.rs:479:5:
+assertion `left == right` failed: [("GIT_SHALLOW_FILE", "/planted"), ("GIT_SHALLOW_FILE", "/s/shallow-b00af6cd58434f6a82e28bf3187b8c74")]
+  left: 2
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    canonical_git::tests::the_default_env_hides_the_shallow_file_and_only_the_opt_in_env_leaves_it_to_git
+
+test result: FAILED. 65 passed; 1 failed; 0 ignored; 0 measured; 768 filtered out; finished in 6.23s
+
+error: test failed, to rerun pass `-p loom --lib`
+     Running unittests src/main.rs (target/debug/deps/loom-3d03871329a4a407)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-34d8db4799f2cd5b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (target/debug/deps/build_script-c2fa883ff57104cb)
+
+running 7 tests
+test build_script::a_machine_with_no_git_bakes_unknown_and_the_build_does_not_fail ... ok
+test build_script::a_tree_that_is_no_checkout_bakes_unknown_and_the_build_does_not_fail ... ok
+test build_script::a_checkout_bakes_its_head_sha_and_watches_head_the_ref_and_the_reflog ... ok
+test build_script::a_tree_inside_a_checkout_bakes_the_enclosing_checkouts_sha ... ok
+test build_script::a_commit_after_pack_refs_changes_a_file_the_script_watched ... ok
+test build_script::packed_refs_is_watched_once_it_exists ... ok
+test build_script::a_branch_moved_from_another_worktree_after_pack_refs_changes_a_file_the_script_watched ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-9939e34e98f2a812)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-5dca7c1f5dce6066)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (target/debug/deps/close_releases_home-8de519a3bc292632)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-6513b9f4dd8e4181)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-aa001478d460f7ea)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-88b85e062d07f407)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-80e9011ed9db23e5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (target/debug/deps/recycle_carry-cf01195b3de86651)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-f276d7e366d73705)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-2f74fda5c7f72fba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-9f1f561fbfb1c3a0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-ca8170cd8fa9e858)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-bb8f24866ef22ff1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-filtered=101
+EXIT=101

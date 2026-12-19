@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=5049740KB min=524288KB waited=0s at 2026-12-11T02:43:01.500Z
+judgebox run, commit f23fef8fe6f39f22fbcdace949af732cd98a0569 tree 04bf9cd172a54d38b66704bc4676eaaf5977b4a7 (card 2d4a5938, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10683404 kB
+== control (unmutated): loom-contract lib a_precomposed_stroke  ran=1 failed=0
+== m6989 the-table-has-no-entry-for-l-with-stroke  file=crates/loom-contract/src/current_plan/frame_tables.rs  filter=a_precomposed_stroke
+-      (0x0142, 'l'),
++  
+m6989 MISBUILT error[E0308]: mismatched types | error: could not compile `loom-contract` (lib test) due to 1 previous error
+== m6990 t-with-stroke-reads-as-x  file=crates/loom-contract/src/current_plan/frame_tables.rs  filter=a_precomposed_stroke
+-      (0x0167, 't'),
++      (0x0167, 'x'),
+m6990 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::a_precomposed_stroke_or_hook_letter_is_escaped_in_the_slot_of_the_letter_it_imitates ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 389 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::a_precomposed_stroke_or_hook_letter_is_escaped_in_the_slot_of_the_letter_it_imitates' (2618064) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:218:5:
+== m6991 the-table-has-no-entry-for-d-with-stroke  file=crates/loom-contract/src/current_plan/frame_tables.rs  filter=a_precomposed_stroke
+-      (0x0111, 'd'),
++  
+m6991 MISBUILT error[E0308]: mismatched types | error: could not compile `loom-contract` (lib test) due to 1 previous error
+== m6992 the-table-has-no-entry-for-o-with-stroke  file=crates/loom-contract/src/current_plan/frame_tables.rs  filter=a_precomposed_stroke
+-      (0x00F8, 'o'),
++  
+m6992 MISBUILT error[E0308]: mismatched types | error: could not compile `loom-contract` (lib test) due to 1 previous error
+EXIT-mutants=0
+EXIT=0

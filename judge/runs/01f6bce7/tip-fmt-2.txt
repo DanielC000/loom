@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=2730664KB min=524288KB waited=1s at 2026-12-12T18:58:23.751Z
+judgebox run, commit 9687fd9335e26b7da90265b269858dec11ee1d3b tree 6e83febeae3b59bd9a1520de712b6ab3a7c8eeb0 (card 01f6bce7, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11209744 kB
+Diff in <home>/loom-judge/01f6bce7-fmt-10500/crates/loom-gateway/src/orchestration_mount/tests.rs:211:
+     let reply = post(&r, MANAGER, &ask).await;
+     let text = reply.json()["result"]["content"][0]["text"].as_str().unwrap_or_else(|| panic!("{}", reply.body)).to_owned();
+     let id = serde_json::from_str::<Value>(&text).unwrap()["questionId"].as_str().unwrap().to_owned();
+-    let filed: Option<String> = r
+-        .state
+-        .store
+-        .call(move |c| Ok(c.query_row("SELECT session_id FROM questions WHERE id = ?", [id], |row| row.get(0))?))
+-        .await
+-        .ok();
++    let filed: Option<String> =
++        r.state.store.call(move |c| Ok(c.query_row("SELECT session_id FROM questions WHERE id = ?", [id], |row| row.get(0))?)).await.ok();
+     assert_eq!(filed.as_deref(), Some(MANAGER));
+     let refused = post(&r, WORKER, &ask).await;
+     assert_eq!(refused.json()["error"]["message"], "tool 'question_ask' not found", "{}", refused.body);
+EXIT-fmt=1
+EXIT=1

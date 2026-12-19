@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=28139772KB min=524288KB waited=0s at 2026-12-19T05:19:42.263Z
+# source sha (git get-tar-commit-id of the uploaded archive): 9b475011eeaece3a2e9fc4a44e891de3502b6555
+# leg: fmt  args: 
+DISK-FREE-KB 129174852
+MEM MemAvailable: 11167144 kB
+Diff in <home>/loom-judge/7333f094-r6/tree-fmt/crates/loom-gateway/src/secret.rs:103:
+                 remove_link(to)?;
+                 rename(from, to)
+             }
+-            Ok(meta) if !meta.is_file() => Err(io::Error::other("the loopback key path is not a regular file or a link: remove it by hand")),
++            Ok(meta) if !meta.is_file() => {
++                Err(io::Error::other("the loopback key path is not a regular file or a link: remove it by hand"))
++            }
+             _ => Err(error),
+         }
+     };
+EXIT-fmt=1
+EXIT=1
+EXIT=0

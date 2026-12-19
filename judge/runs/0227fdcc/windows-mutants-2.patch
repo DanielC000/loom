@@ -1,0 +1,57 @@
+--- a/crates/loom-store/src/commondir.rs
++++ b/crates/loom-store/src/commondir.rs
+@@ -36,9 +36,6 @@
+ /// keeps the empty key where Node would answer the working directory, so an empty stored path never shares a pin with
+ /// a real repository (@decision 0227fdcc).
+ pub fn literal_repo_path_key(p: &str) -> String {
+-    if p.is_empty() {
+-        return String::new();
+-    }
+     let resolved = loom_fspath::resolve(Path::new(p));
+     let text = resolved.to_string_lossy();
+     fold(text.trim_end_matches(['/', '\\']))
+--- a/crates/loom-gateway/src/vault_guard.rs
++++ b/crates/loom-gateway/src/vault_guard.rs
+@@ -23,5 +23,5 @@
+         return None;
+     }
+-    let root = loom_fspath::resolve(vault);
++    let root = std::path::absolute(vault).ok()?;
+     let target = join_inside(&root, rel)?;
+     if loom_fspath::aliases_on_windows(&target) {
+--- a/crates/loom-fspath/src/lib.rs
++++ b/crates/loom-fspath/src/lib.rs
+@@ -127,9 +127,6 @@
+     }
+     let resolved = resolve(path.as_ref());
+     let mut parts = resolved.components().peekable();
+-    if matches!(parts.peek(), Some(Component::Prefix(p)) if matches!(p.kind(), Prefix::DeviceNS(_))) {
+-        return false;
+-    }
+     parts.any(|c| matches!(c, Component::Normal(s) if s.to_string_lossy().ends_with(['.', ' '])))
+ }
+
+--- a/crates/loom-contract/src/worktree_identity.rs
++++ b/crates/loom-contract/src/worktree_identity.rs
+@@ -25,9 +25,6 @@
+ /// case folded. An empty path keeps the empty key where Node answers the working directory, so an empty identity never equals the working directory's
+ /// (@decision 0227fdcc).
+ pub fn norm_for_compare(path: &str) -> String {
+-    if path.is_empty() {
+-        return String::new();
+-    }
+     let input = if cfg!(windows) { fold_extended_prefix(path) } else { path.to_owned() };
+     let resolved = loom_fspath::resolve(Path::new(&input)).to_string_lossy().into_owned();
+     let trimmed = resolved.trim_end_matches(['/', '\\']);
+--- a/crates/loom-skills/src/inject/target.rs
++++ b/crates/loom-skills/src/inject/target.rs
+@@ -143,9 +143,6 @@
+ /// `isWorktreeCwd`: `cwd` is a directory below the worktrees directory, so it belongs to one session alone. A purely lexical test. An empty
+ /// directory or cwd names nothing, where Node would read it as the working directory: never a worktree cwd (@decision 0227fdcc).
+ pub fn is_worktree_cwd(worktrees_dir: &Path, cwd: &Path) -> bool {
+-    if worktrees_dir.as_os_str().is_empty() || cwd.as_os_str().is_empty() {
+-        return false;
+-    }
+     let (base, dir) = (folded_components(worktrees_dir), folded_components(cwd));
+     dir.len() > base.len() && dir.starts_with(&base)
+ }

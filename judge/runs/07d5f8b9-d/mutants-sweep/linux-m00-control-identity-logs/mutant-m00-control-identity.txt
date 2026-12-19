@@ -1,0 +1,16 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  db-recycling-a-worker-moves-its-scheduled-wakes-to-the-successor  when a manager recycles a worker, the wakes the worker had scheduled move to the successor with their notes, none is left on the retired session, and the owner can resume the retired session by hand only once the successor has stopped: while the successor is live the resume is refused with a 409 naming it  (10 checks, 23632ms)
+PASS  db-a-recycle-retires-a-second-live-session-bound-to-the-same-task  with two live worker sessions on one task and worktree (PLANTED: a role-less sibling row of the task, resumed through the resume route with a real engine) a worker recycle leaves exactly one live session for the task, the successor, and the sibling exited  (9 checks, 23562ms)
+        > callSettled b1-db-r6-killedit.mjs:97<-runner.mjs:280 worker_merge_confirm: answered 1374ms
+PASS  db-a-landing-retires-a-second-live-session-bound-to-the-same-worktree  with two live worker sessions on one task and worktree (PLANTED as in the recycle scenario) a confirmed landing removes the worktree and leaves no live session bound to it: the landed worker and the sibling are both exited  (10 checks, 24742ms)
+PASS  seq-finding-resume-ignores-the-task-holder  resuming a stopped worker whose task already has another live worker is refused with a 409 naming that worker and leaves exactly one live worker on the task, as worker_spawn and worker_recycle do (findings F1, fixed upstream by 5c9b9182b, record 936dd348)  (4 checks, 41101ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/4 scenarios green, 33 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1096684) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

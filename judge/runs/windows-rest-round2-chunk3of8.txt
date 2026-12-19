@@ -1,0 +1,129 @@
+chunk 3/8: 61 of 489 scenarios
+setup-home-templates-and-init
+audit-and-card-policy-reads
+session-adopt-orphaned-workers-refusals
+board-explicit-columns-override-the-default
+connections-create-name-collisions-across-kinds
+db-legacy-usage-samples-task-id-column-and-index
+db-legacy-config-history-masks-cleartext-secrets
+db-board-column-lifecycle-never-orphans-a-card
+db-delivered-credentials-rotation-picks-one-effective-row-and-revokes-by-variable
+db-project-update-merges-config-instead-of-replacing-it
+db-idle-nudge-columns-are-added-to-an-old-sessions-table-with-watching-defaults
+merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not
+merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone
+merge-solo-landing-strips-reserved-looking-worker-subjects-from-the-body
+mcp-manager-requests-list-filters-hides-consumed-and-never-consumes
+mcp-connection-plain-http-opt-in-is-for-private-hosts-only
+mcp-tasks-deferral-fields-are-guarded
+mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck
+mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home
+mcp-session-boot-reflects-the-project-permission-mode-and-role-pins
+orch-gate-history-fields-opid-scope-and-surface
+platform-cross-project-task-defaults-guards-and-paging
+companion-config-create-needs-a-token-and-a-chat
+companion-write-routes-refuse-a-non-assistant-session
+requests-stale-flag-follows-the-routing-session
+cli-parses-its-arguments-and-refuses-bad-ones
+rest-no-gate-by-design-is-human-only
+rest-task-delete-refuses-a-card-with-a-live-worker
+ws-frame-size-cap-closes-an-oversized-frame-with-1009
+rest-proxy-listener-checks-host-origin-funnel-and-credential
+rest-remote-tier-wall-classifies-every-route
+setup-templates-bind-bundled-profiles-and-gate-collisions
+task-blockers-resolve-when-done
+companion-bindings-senders-home-pairing
+contract-internal-routes
+contract-responses-orchestration-fleet-and-landing
+contract-manager-continuation-text
+contract-tools-list-manager-linked
+e2e-board-done-window
+e2e-connections-edit-and-oauth-scopes
+e2e-gateway-remote-terminal-is-view-only
+e2e-settings-project-repos-and-reference-repos
+requests-question-resolve-uses-the-owners-words
+profiles-edit-reset-and-adopt-guards
+mcp-memory-roundtrip
+merge-quarantine-clear-by-id-and-by-path
+merge-quarantine-batch-candidate-commit-raise
+orch-board-column-tools
+orch-peer-message-tools
+orch-manager-end-and-recycle
+manager-checkout-refuses-unsafe-branches
+platform-project-init-archive-and-templates
+platform-adopt-orphaned-workers-refusals
+rest-task-crud
+rest-schedules-crud
+session-transcript-and-paging
+session-archive-list-restore-and-delete
+session-stop-escalates-and-reaps-descendants
+setup-project-configure-update-archive
+tasks-memory-curation-and-wakes
+mcp-mounts-follow-session-role
+
+(node:33012) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 2032ms)
+PASS  audit-and-card-policy-reads  audit timelines and card-policy views answer 404 for unknown ids and an empty shape for a card with no policy, and waivers validate their body  (13 checks, 191ms)
+PASS  session-adopt-orphaned-workers-refusals  the human adopt route needs a newManagerId and refuses unknown sessions and the same session  (4 checks, 5011ms)
+PASS  board-explicit-columns-override-the-default  a project's explicit column layout replaces the platform default and a fresh project still reads the default  (4 checks, 424ms)
+PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 131ms)
+PASS  db-legacy-usage-samples-task-id-column-and-index  a usage-samples table without task_id opens in place: the old sample keeps its numbers with a null task, the task index exists once on the right table, and a further boot adds neither twice  (5 checks, 6119ms)
+PASS  db-legacy-config-history-masks-cleartext-secrets  config history rows written before masking existed have their sessionEnv values and alert-webhook url masked in place at boot, in the route and in the stored bytes, siblings and row counts untouched, and a second boot changes nothing  (42 checks, 5525ms)
+PASS  db-board-column-lifecycle-never-orphans-a-card  a column layout change never leaves a card on a column that does not exist: a removed lane's cards go to the default landing lane with a warning that names the lane by label, a renamed key carries its cards while a label edit moves none, the guards refuse a layout with no, two or a lost landing or terminal column, a swept orphan, and accent/wip persist  (23 checks, 5192ms)
+PASS  db-delivered-credentials-rotation-picks-one-effective-row-and-revokes-by-variable  of several live deliveries for one variable the newest is effective and each older one names it as shadowedBy; revoking any one revokes every live sibling of that variable and nothing else, a second revoke of the same row is refused naming its state, and revoked rows report neither effective nor shadowed  (13 checks, 7955ms)
+PASS  db-project-update-merges-config-instead-of-replacing-it  a manager's project_update patch is a deep merge onto the stored config: an unrelated patch keeps sessionEnv, the human-only gate command and its timeout, the sibling orchestration keys and the memory budget while its own key lands; a columns-only patch keeps the rest; an agent-submitted gateCommand is refused and leaves the stored one alone  (8 checks, 6223ms)
+PASS  db-idle-nudge-columns-are-added-to-an-old-sessions-table-with-watching-defaults  a sessions table without the four idle-nudge columns opens in place: each is added once, the old row reads the watching policy, zero unanswered nudges and no snooze or nudge time, its other fields are untouched, and a further boot adds nothing twice  (6 checks, 14360ms)
+PASS  merge-canonical-staged-change-refuses-before-the-gate-and-unrelated-or-deleted-paths-do-not  any staged canonical change refuses the confirm before the gate runs and stays staged, while an unstaged edit on a path the branch does not change and an unstaged delete of a path it changes do not block the landing  (13 checks, 90535ms)
+PASS  merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone  a confirm on a project whose repo is a depth-limited clone refuses before the gate with a shallow reason that names git fetch --unshallow and changes nothing, while the same confirm on a full clone lands  (8 checks, 58951ms)
+PASS  merge-solo-landing-strips-reserved-looking-worker-subjects-from-the-body  worker commit subjects shaped like reserved trailers (a forged base, landed tip, another branch's quoted name, a lower-case variant) never reach the landed message, the plain subject survives as a bullet, a visible marker counts what was removed, only the four genuine trailers are in the message and another branch's own landing still resolves  (16 checks, 57522ms)
+PASS  mcp-manager-requests-list-filters-hides-consumed-and-never-consumes  requests_list is scoped to the caller's project with no projectId argument, filters by state and type, hides consumed rows unless asked, narrows to the caller's own agent with mine, and reading never changes a request's state  (20 checks, 18341ms)
+PASS  mcp-connection-plain-http-opt-in-is-for-private-hosts-only  a connection's plain-http opt-in defaults off, is accepted only for a private or loopback host form without a default port or a scheme, rejects a public literal or a non-boolean on create and on edit, and no agent tool surface can manage connections  (17 checks, 17599ms)
+PASS  mcp-tasks-deferral-fields-are-guarded  deferredUntilEvent accepts the two kinds, trims its key, refuses an unknown kind or blank key as a whole patch, clears on null and never touches the deferral; a placeholder deferredReason cannot replace a long one without allowTruncate, while flag flips, nulls, short and half-size rewrites still land  (25 checks, 5300ms)
+PASS  mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck  a card deferred until a request is answered reads stuck when that request was dismissed, never existed or is a notice, and not stuck while it is pending or once it is answered, and a gate-fail-naming deferral is never stuck even with a dismissed request's id as its key  (25 checks, 6589ms)
+PASS  mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home  a project whose repo path is the operational home refuses a manager-role profile by the Lead's agent_update, profile_assign, a profile role flip and a template, while worker-role profiles and an ordinary project are unaffected and no manager session can start there  (20 checks, 15480ms)
+PASS  mcp-session-boot-reflects-the-project-permission-mode-and-role-pins  a plain session in a project whose human-set mode is plan or default (with no startup mode cycles) boots in that mode, a spawned worker is pinned out of it, and the Setup Assistant (which cannot leave plan mode) carries ExitPlanMode in its disallowed tools while the Lead does not  (13 checks, 14454ms)
+PASS  orch-gate-history-fields-opid-scope-and-surface  gate_history rows carry duration, cap, concurrency, the op id that gate_status resolves and gateRan, are scoped to the caller's own project, and the tool is absent from a worker's surface  (12 checks, 75426ms)
+PASS  platform-cross-project-task-defaults-guards-and-paging  project_task_create lands on the default lane, refuses an unknown project, project_task_get and project_task_update refuse a card of another project, and list_all_tasks pages with a stable envelope  (9 checks, 9780ms)
+PASS  companion-config-create-needs-a-token-and-a-chat  creating a companion config without a bot token or without an allowed chat id is refused with a 400 naming the missing field, and nothing is stored  (9 checks, 499ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 7616ms)
+PASS  requests-stale-flag-follows-the-routing-session  a pending ask whose routing session is live reads stale:false, once that session exits it reads stale:true, and an answered ask is never stale  (5 checks, 12419ms)
+PASS  cli-parses-its-arguments-and-refuses-bad-ones  loom --help and -h list the commands, --version and -v print the daemon's version, and an unknown command or flag, a port outside 1-65535 or not a number, and an unknown or empty update channel exit 2 with a message naming the problem and nothing on stdout  (33 checks, 2220ms)
+PASS  rest-no-gate-by-design-is-human-only  noGateByDesign round-trips on project create, PATCH and setup project-init, a non-boolean PATCH is a 400 that changes nothing, an unrelated PATCH leaves it, and neither operator surface's project_create, project_init or project_update accepts it (nothing created or renamed) or lists it in its schema, nor does a profile  (28 checks, 12363ms)
+PASS  rest-task-delete-refuses-a-card-with-a-live-worker  DELETE /api/tasks/:id removes a card and is idempotent on an unknown id, refuses with 400 and removes nothing while a live worker is bound to the card, and deletes it once that worker has stopped  (7 checks, 6860ms)
+PASS  ws-frame-size-cap-closes-an-oversized-frame-with-1009  a /ws/fleet or /ws/term frame over 8 MiB is closed 1009 and its payload never acted on, a frame just under it is processed and the socket stays open, and the daemon serves a new socket afterwards  (9 checks, 7651ms)
+PASS  rest-proxy-listener-checks-host-origin-funnel-and-credential  every request on the trusted-proxy listener is remote-class whatever its Host: the loopback secret is no credential and opens no write, a Host that is not the trusted entry (a loopback one, a trailing dot, userinfo, another or no port) is refused host-header-not-allowed, an Origin that is not the entry's own is refused cross-origin, an absent Origin passes with a token, a Funnel-fronted request is refused, and the same checks hold on a WebSocket upgrade  (27 checks, 3553ms)
+PASS  rest-remote-tier-wall-classifies-every-route  through the trusted-proxy listener every route of the reference's route table is Tier 0 (403 forbidden even with a valid token, and with none) unless it is on the Tier-1 allowlist (401 without a token, past the wall with one), the webhook ingress is not reachable there, and an unmatched write or a spoofed X-Forwarded-For does not get past it  (17 checks, 4459ms)
+PASS  setup-templates-bind-bundled-profiles-and-gate-collisions  applied template agents are bound to the existing bundled profiles with their roles, a human apply is allowed a field-carrying profile collision but never an elevated role, and a refused apply writes nothing  (13 checks, 2687ms)
+PASS  task-blockers-resolve-when-done  a blocker is reported unresolved until its card reaches the terminal column, identically over REST and MCP  (7 checks, 5138ms)
+PASS  companion-bindings-senders-home-pairing  a chat binding needs a companion, a channel, a numeric DM chat id and a scope, a route binds once, allowed senders and pairing codes validate, and a home needs a live binding  (33 checks, 5743ms)
+PASS  contract-internal-routes  the loopback internal routes answer with their full pinned status and body (update refusal, quarantine list/clear, shutdown without credentials, hook refusals)  (10 checks, 6838ms)
+PASS  contract-responses-orchestration-fleet-and-landing  worker_spawn, worker_list, worker_status, the merge review, worker_merge_confirm and the worker's own run_gate, gate_status, worker_report and directive_status answer with their full pinned response shapes  (17 checks, 33291ms)
+PASS  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (4 checks, 25334ms)
+PASS  contract-tools-list-manager-linked  a manager of a project linked to another project also gets the peer tools; its loom-orchestration tools/list is pinned in full  (9 checks, 6270ms)
+PASS  e2e-board-done-window  GET board?doneLimit=N windows only the done lane, reports the true doneTotal and effective doneLimit, and fails open on garbage  (11 checks, 325ms)
+PASS  e2e-connections-edit-and-oauth-scopes  a bearer edit moving the host persists without leaking the secret; an oauth2 google connection stores exactly the ticked scopes; an ssh edit of only the user keeps the pin while a host move needs a new one  (18 checks, 80ms)
+PASS  e2e-gateway-remote-terminal-is-view-only  a remote /ws/term viewer is told readOnly first, its stdin never reaches the engine while a loopback viewer's does, and host shells are refused outright  (10 checks, 8656ms)
+PASS  e2e-settings-project-repos-and-reference-repos  project PATCH validates reference repos and registered repos; create refuses a bad reference repo by name  (22 checks, 746ms)
+PASS  requests-question-resolve-uses-the-owners-words  question_resolve records the owner's own latest message as the answer, refuses without one, and never for an option that was not offered; clear-ssh-approval refuses a non-ssh request  (8 checks, 11167ms)
+PASS  profiles-edit-reset-and-adopt-guards  a bundled profile edit is validated and marks it customized, reset restores it, and bundled-only operations refuse a user profile  (21 checks, 1735ms)
+PASS  mcp-memory-roundtrip  project memory write/read is visible over REST and updates are version-gated  (5 checks, 4996ms)
+PASS  merge-quarantine-clear-by-id-and-by-path  a latch is cleared by its id or by its recorded repo path (never by a wrong one), each answer names what was lifted, and a later raise on the same repo latches and clears again  (15 checks, 106393ms)
+PASS  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (13 checks, 98018ms)
+PASS  orch-board-column-tools  board_column_create/rename/delete edit the project's lanes, refusing duplicate and missing keys  (8 checks, 6069ms)
+PASS  orch-peer-message-tools  peer tools appear only once the owner links two projects; a manager messages its linked peer, cannot reach an unlinked, unknown or own project, and reads delivery status only for its own messages  (12 checks, 16667ms)
+PASS  orch-manager-end-and-recycle  end_me refuses while the manager has live workers and stops it otherwise; recycle_me hands the seat to a successor and closes the old session  (6 checks, 59363ms)
+PASS  manager-checkout-refuses-unsafe-branches  project_checkout_branch refuses option-like, range, ref-path and reflog branch names, absent branches, and creation before a landing has established trust  (9 checks, 6844ms)
+PASS  platform-project-init-archive-and-templates  project_init builds a project under the sanctioned base, project_archive soft-archives it and refuses the reserved home, template_apply stands up a template once  (24 checks, 6794ms)
+PASS  platform-adopt-orphaned-workers-refusals  session_adopt_orphaned_workers refuses an unknown session, the same session twice, a manager that is still live and a stopped manager with no live workers  (7 checks, 10545ms)
+PASS  rest-task-crud  task create/get/move/validation/delete  (10 checks, 241ms)
+PASS  rest-schedules-crud  schedule create/list/delete and unknown-delete is idempotent  (9 checks, 237ms)
+PASS  session-transcript-and-paging  a session's transcript is its turns in order, offset and limit page it with a continuation, bad paging is a 400 and an unknown session has no turns  (7 checks, 5040ms)
+PASS  session-archive-list-restore-and-delete  a stopped session is archived, listed globally and per project with its snapshot flag, restorable, and only an archived one can be permanently deleted  (19 checks, 10187ms)
+PASS  session-stop-escalates-and-reaps-descendants  a graceful stop of an engine that ignores Ctrl-C escalates to a hard kill, and no process of the session survives  (7 checks, 12378ms)
+PASS  setup-project-configure-update-archive  project_configure merges and guards the agent config tier, project_update is atomic, and project_archive refuses the reserved home  (27 checks, 5420ms)
+PASS  tasks-memory-curation-and-wakes  memory_list shows every note with its live annotations, memory_history keeps the prior texts of an edit, memory_forget is idempotent and takes the history with it, and wake_cancel cancels one pending wake  (22 checks, 5208ms)
+PASS  mcp-mounts-follow-session-role  each session can reach exactly the MCP mounts its role was given, and no other router  (34 checks, 17405ms)
+
+61/61 scenarios green, 899 checks, 0 skipped
+CHUNK 3/8 EXIT=0

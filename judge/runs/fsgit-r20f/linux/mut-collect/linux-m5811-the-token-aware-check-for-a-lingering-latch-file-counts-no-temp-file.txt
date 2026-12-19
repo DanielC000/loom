@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11238408KB min=2621440KB waited=0s at 2026-12-06T21:44:05.900Z
+OK   m5811-the-token-aware-check-for-a-lingering-latch-file-counts-no-temp-file-on-the-id-clear  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-id-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it-active-tier: x (safety) the tokens recorded as cleared are exactly those of the repositories whose temp file had a non-writer name -- expected ["token-lax","token-  22s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

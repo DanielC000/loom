@@ -1,0 +1,29 @@
+[
+ {
+  "id": "m6725",
+  "name": "one-right-first-party-mount-is-enough",
+  "file": "crates/loom/src/spawn/mcp_servers.rs",
+  "old": "first_party.iter().all(|mount| mount.get(\"headers\") == expected.as_ref())",
+  "new": "first_party.iter().any(|mount| mount.get(\"headers\") == expected.as_ref())",
+  "crate": "loom",
+  "filter": "a_map_with_one_wrong_first_party_mount"
+ },
+ {
+  "id": "m6726",
+  "name": "a-map-with-no-first-party-mount-passes",
+  "file": "crates/loom/src/spawn/mcp_servers.rs",
+  "old": "!first_party.is_empty() && first_party.iter()",
+  "new": "first_party.iter()",
+  "crate": "loom",
+  "filter": "a_map_with_one_wrong_first_party_mount"
+ },
+ {
+  "id": "m6727",
+  "name": "every-mount-counts-as-first-party",
+  "file": "crates/loom/src/spawn/mcp_servers.rs",
+  "old": ".filter(|(id, _)| FIRST_PARTY_SERVER_IDS.contains(&id.as_str()))",
+  "new": ".filter(|(_, _)| true)",
+  "crate": "loom",
+  "filter": "a_codescape_mount_and_a_third_party_http_mcp_mount"
+ }
+]

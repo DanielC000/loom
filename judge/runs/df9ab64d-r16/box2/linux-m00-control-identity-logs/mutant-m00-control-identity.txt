@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-157c13bff5f1106f4d616b910b7f152ebb4ea50f-f2352876/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  rest-a-session-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives  when the daemon's logs directory is replaced by a file, a session started afterwards is still accepted and reaches ready, the daemon stays up and answers, it reports that it disabled that session's log, and a session started with the logs directory back gets its log file  (6 checks, 10450ms)
+PASS  rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-class  with remote access enabled on a loopback-range bind, a gateway token and a TLS pair, the daemon opens a second listener on its own port that speaks TLS only (the loopback listener stays plain HTTP), where a request without a token is refused with the token-required body even from a loopback peer, a write is Tier-0 forbidden even with a token, the browser origin must be the listener's own, and a WebSocket upgrade is forwarded  (13 checks, 2009ms)
+PASS  rest-remote-listener-stays-closed-when-a-precondition-fails-and-loopback-stays-plain-http  remote access enabled with a TLS pair but no gateway token, or a wildcard bind with a token and TLS but no allowedHosts, opens no remote listener: the port refuses connections, the daemon logs that it is not opening one and carries on as plain HTTP on loopback, and the same config with a token on a loopback-range bind does open it  (8 checks, 4018ms)
+PASS  rest-update-status-follows-the-registry-dist-tag-of-the-persisted-channel  a packaged daemon asks the registry for the loomctl dist-tags at boot and serves them at /api/update-status: the stable channel reads the latest tag and the beta channel (persisted in update-config.json) the beta tag, an update is available only when that tag is newer than the installed version, and a registry that fails leaves the status packaged with no latest and no check time  (7 checks, 4758ms)
+PASS  rest-update-status-of-a-from-source-daemon-never-asks-the-registry  a daemon that is not packaged serves packaged false, no latest and no update at /api/update-status and never sends the registry a request  (3 checks, 4987ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+5/5 scenarios green, 37 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:645631) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

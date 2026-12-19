@@ -1,0 +1,34 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom-engine"
+  ],
+  "testFilter": [
+    "deny_rules::tests::unsafe_roots::",
+    "deny_rules::tests::on_windows_",
+    "deny_rules::tests::an_unaliased_settings_dir_is_one_rule",
+    "deny_rules::tests::a_rebound_root_is_canonicalized"
+  ],
+  "expectTests": [
+    "deny_rules::tests::unsafe_roots::a_posix_config_dir_with_a_backslash_is_refused",
+    "deny_rules::tests::unsafe_roots::a_posix_settings_dir_real_with_a_backslash_is_refused_behind_a_clean_raw_spelling",
+    "deny_rules::tests::unsafe_roots::a_posix_home_real_with_a_backslash_is_refused_behind_a_clean_raw_spelling",
+    "deny_rules::tests::unsafe_roots::a_posix_settings_real_that_differs_only_by_a_backslash_is_a_second_spelling_under_the_opt_out",
+    "deny_rules::tests::unsafe_roots::a_posix_rebound_root_that_differs_from_the_home_only_by_a_backslash_is_still_checked",
+    "deny_rules::tests::unsafe_roots::a_rebound_root_is_checked_as_the_filesystem_names_it_not_after_its_backslashes_are_folded",
+    "deny_rules::tests::on_windows_the_two_spellings_are_one_when_only_the_case_or_the_slashes_differ",
+    "deny_rules::tests::on_windows_a_rebound_root_that_differs_from_the_home_only_in_case_or_slashes_adds_nothing",
+    "deny_rules::tests::an_unaliased_settings_dir_is_one_rule_and_an_aliased_one_adds_the_real_directorys",
+    "deny_rules::tests::a_rebound_root_is_canonicalized_and_one_that_is_the_real_home_adds_nothing"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "3e11a790-cargo",
+  "retention_days": 7
+}

@@ -1,0 +1,189 @@
+RAM-GATE FreePhysicalMemory=6298304KB min=524288KB waited=0s at 2026-12-16T02:41:40.582Z
+# MemAvailable=10467312kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): b25504f6befe24f5aeb17d9655d3ba05dcef42c6
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): d1ea5074b4f3c45834f01d5f6073720dedbc8965
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 528cc6c0ce3af345c2a4ff789e62a629eae950b9f588de6cefdcea8268468aad
++ git apply --check <home>/loom-judge/r-582f6763-r7/m6-window-not-live.patch
++ git apply <home>/loom-judge/r-582f6763-r7/m6-window-not-live.patch
+ crates/loom/src/usage.rs | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
++ nice -n 10 cargo test -j 4 --locked -p loom --no-fail-fast -- --test-threads=4 usage::tests::the_window_is_read_live usage::tests::a_stored_window_decides
+   Compiling loom v0.0.0 (<home>/loom-judge/r-582f6763-r7/tree/crates/loom)
+warning: unused import: `resolve_config`
+  --> crates/loom/src/usage.rs:18:29
+   |
+18 | use loom_contract::config::{resolve_config, EnvLayer};
+   |                             ^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (lib) generated 1 warning (run `cargo fix --lib -p loom` to apply 1 suggestion)
+warning: `loom` (lib test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 03s
+     Running unittests src/lib.rs (target/debug/deps/loom-d07317bb5ac8be12)
+
+running 2 tests
+test usage::tests::the_window_is_read_live_from_the_platform_config_on_every_call ... FAILED
+test usage::tests::a_stored_window_decides_the_gate_end_to_end ... FAILED
+
+failures:
+
+---- usage::tests::the_window_is_read_live_from_the_platform_config_on_every_call stdout ----
+
+thread 'usage::tests::the_window_is_read_live_from_the_platform_config_on_every_call' (3052616) panicked at crates/loom/src/usage/tests.rs:246:5:
+assertion `left == right` failed: an override stored after the first read is the next call's window
+  left: 21600000.0
+ right: 7200000.0
+
+---- usage::tests::a_stored_window_decides_the_gate_end_to_end stdout ----
+
+thread 'usage::tests::a_stored_window_decides_the_gate_end_to_end' (3052615) panicked at crates/loom/src/usage/tests.rs:263:5:
+and outside a one-hour window stored since
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    usage::tests::a_stored_window_decides_the_gate_end_to_end
+    usage::tests::the_window_is_read_live_from_the_platform_config_on_every_call
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 1024 filtered out; finished in 39.55s
+
+error: test failed, to rerun pass `-p loom --lib`
+     Running unittests src/main.rs (target/debug/deps/loom-0c7fa44e3fb16ae4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-f98adb113340f82f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (target/debug/deps/build_script-9a3611a5eb95a5e8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-036db30d02306fb0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-8dbf1c60aba26581)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (target/debug/deps/close_releases_home-eccb0e721c711825)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (target/debug/deps/crash_surface-920e9f684107cb13)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-c6f5d9da4fc0119b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-5f53c181ed817122)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-ebc9c8b15fa8a9fe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-c4d9c1ed91d7c738)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (target/debug/deps/home_normalised_once-50cbc64b94423e7b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (target/debug/deps/real_home_precheck-84d4c03c42e96298)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (target/debug/deps/recycle_carry-68105b082f0e1115)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-1c2b9ebc766911b5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-a4fc1fb73325ec78)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (target/debug/deps/scheduler_surface-e6d6a9a02b073fba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-46d4f36ce5ad5589)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-447243cb6de7fcab)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-95913039479304df)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom --lib`
+EXIT=101
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): d1ea5074b4f3c45834f01d5f6073720dedbc8965
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 528cc6c0ce3af345c2a4ff789e62a629eae950b9f588de6cefdcea8268468aad
+GIT-DIFF-LINES=0
+EXIT=0

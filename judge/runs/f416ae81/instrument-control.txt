@@ -1,0 +1,2 @@
+eventsOf(B) old [1,2,3,4] new [3,4] -> instrument would count a difference: true
+eventsOfBoot(B) old [1,2,3,4] new [3,4]

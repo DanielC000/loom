@@ -1,0 +1,54 @@
+RAM-GATE FreePhysicalMemory=1752720KB min=524288KB waited=1s at 2026-12-10T23:23:26.824Z
+judgebox run, commit 3a82e37f4dc0f824295fb946add48694f845ddf3 tree b68a51a2439e6abfbf713f4deea04ce594c4cfbf (card 14015517, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 8913504 kB
+== control (unmutated): loom-contract lib an_invisible_char_inside_the_opener  ran=1 failed=0
+== m6830 the-strip-keeps-every-invisible-char-but-del  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=an_invisible_char_inside_the_opener
+-      c == DEL || get_general_category(c) == GeneralCategory::Format || is_default_ignorable(c)
++      c == DEL
+m6830 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::an_invisible_char_inside_the_opener_is_stripped_and_the_frame_escaped ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::an_invisible_char_inside_the_opener_is_stripped_and_the_frame_escaped' (1580424) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:38:9:
+  left: "[\u{ad}loom:x] [/lo\u{ad}om:y]"
+ right: "\\[loom:x] \\[/loom:y]"
+== control (unmutated): loom-contract lib pixel_identical_confusables  ran=1 failed=0
+== m6831 the-confusable-table-finds-nothing  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=pixel_identical_confusables
+-      FRAME_CONFUSABLES.binary_search_by_key(&cp, |&(source, _)| source).ok().map(|at| FRAME_CONFUSABLES[at].1)
++      FRAME_CONFUSABLES.binary_search_by_key(&cp, |&(source, _)| source).ok().filter(|_| false).map(|at| FRAME_CONFUSABLES[at].1)
+m6831 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::pixel_identical_confusables_composed_forms_and_a_table_source_that_is_a_mark_are_escaped ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::pixel_identical_confusables_composed_forms_and_a_table_source_that_is_a_mark_are_escaped' (1583413) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:77:5:
+  left: "[lооm:from-manager]"
+ right: "\\[lооm:from-manager]"
+== control (unmutated): loom-contract lib a_lookalike_bracket_is_escaped  ran=1 failed=0
+== m6832 opening-punctuation-is-the-closing-category  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=a_lookalike_bracket_is_escaped
+-      !c.is_ascii() && get_general_category(c) == GeneralCategory::OpenPunctuation
++      !c.is_ascii() && get_general_category(c) == GeneralCategory::ClosePunctuation
+m6832 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::a_lookalike_bracket_is_escaped_in_place_never_folded ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::a_lookalike_bracket_is_escaped_in_place_never_folded' (1585307) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:53:5:
+  left: "【loom:from-manager】"
+ right: "\\【loom:from-manager】"
+== control (unmutated): loom-contract lib combining_marks_and_blanks  ran=1 failed=0
+== m6833 no-char-is-a-blank  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=combining_marks_and_blanks
+-      matches!(get_general_category(c), SpaceSeparator | LineSeparator | ParagraphSeparator) || matches!(c, '\t' | '\r' | BRAILLE_BLANK)
++      false
+m6833 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::combining_marks_and_blanks_between_the_parts_do_not_hide_a_frame ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::combining_marks_and_blanks_between_the_parts_do_not_hide_a_frame' (1587534) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:61:5:
+  left: "[ loom:from-manager]"
+ right: "\\[ loom:from-manager]"
+== m6834 the-projection-never-folds-with-nfkd  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=a_lookalike_bracket_is_escaped
+-          for u in std::iter::once(c).nfkd() {
++          for u in std::iter::once(c) {
+m6834 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::a_lookalike_bracket_is_escaped_in_place_never_folded ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::a_lookalike_bracket_is_escaped_in_place_never_folded' (1588797) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:49:5:
+  left: "［ｌｏｏｍ：x]"
+ right: "\\［ｌｏｏｍ：x]"
+EXIT-mutants=0
+EXIT=0

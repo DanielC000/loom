@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3548-an-alerting-boot-pass-absorbs-the-move",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing",
+  "check": "the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected [\"7428088bfdf4149ff24cbf36318641148d0ce233\",1,true] got [\"25de901eef3eaa94cd0abfc",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected [\"4fe44fd9fdf80a25d974bfd98926dc678fa2d928\",1,true] got [\"468b87595470eed2be4a015",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected [\"ef3c1605097893b964aa62268294bb6bf57afd3f\",1,true] got [\"f0a56ec53c49bca3e82935e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7506ae2576f9b28a38d8e2a9f6937f8e8be6b71c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3549-a-batch-over-a-moved-tip-files-no-trust-freeze",
+  "firstPass": "killed",
+  "scenario": "db-mainline-batch-landings-start-silent-and-alert-once-on-a-move-made-between-batches-with-a-trust-freeze",
+  "check": "it files exactly TWO events: the move alert, high with both evidences naming the worker's tip as to and a suspect on the branch, and the trust freeze, high with the tip-mismatch evidence -- expected [",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it files exactly TWO events: the move alert, high with both evidences naming the worker's tip as to and a suspect on the branch, and the trust freeze, high with the tip-mismatch evidence -- expected [",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it files exactly TWO events: the move alert, high with both evidences naming the worker's tip as to and a suspect on the branch, and the trust freeze, high with the tip-mismatch evidence -- expected [",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7506ae2576f9b28a38d8e2a9f6937f8e8be6b71c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3550-a-corrupt-watermark-refusal-drops-its-flag",
+  "firstPass": "killed",
+  "scenario": "db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched",
+  "check": "a batch over an unreadable watermark row is refused with nothing landed, flagged as that and with each candidate named, and the row is left byte for byte -- expected [false,0,true,[\"12031cd5-a6f0-4a5a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a batch over an unreadable watermark row is refused with nothing landed, flagged as that and with each candidate named, and the row is left byte for byte -- expected [false,0,true,[\"ede20ed2-16ff-4fef",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a batch over an unreadable watermark row is refused with nothing landed, flagged as that and with each candidate named, and the row is left byte for byte -- expected [false,0,true,[\"a8166a14-905a-48f0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7506ae2576f9b28a38d8e2a9f6937f8e8be6b71c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ }
+]

@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=3198864KB min=2621440KB waited=43s at 2026-12-05T12:31:50.065Z
+m5071-collect-ignores-the-derived-names -> ci/selftest.mjs: exit 1, 2 FAIL line(s)
+    FAIL collect --remote: a log naming the login user (id -un over ssh) is refused, writes nothing and does not echo the name 
+    FAIL collect --remote: the user line of ssh -G is refused too 
+m5072-check-public-ignores-the-user-names -> ci/selftest.mjs: exit 1, 5 FAIL line(s)
+    FAIL collect --remote: a log naming the login user (id -un over ssh) is refused, writes nothing and does not echo the name 
+    FAIL collect --remote: the user line of ssh -G is refused too 
+    FAIL collect: JUDGE_SCRUB_BARE_NAMES alone refuses a log naming it; with none configured (a hosted runner) nothing is derived and the log is collected 
+    FAIL check-public: a configured user name is refused as a word, in UTF-8 and UTF-16LE, and never echoed 
+m5073-an-allowance-matches-by-prefix -> ci/selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL check-public --tree: a directory prefix or a base name is no allowance (and the unused entry is stale) 
+m5074-a-stale-allowance-is-not-reported -> ci/selftest.mjs: exit 1, 1 FAIL line(s)
+    FAIL check-public --tree: a stale allowance (a file that no longer names the user, or is gone) is itself a problem; one outside the scanned folder is not 
+EXIT=0

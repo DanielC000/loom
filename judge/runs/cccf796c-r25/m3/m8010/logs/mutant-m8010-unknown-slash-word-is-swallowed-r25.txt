@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-dc83787e3156c174dc6e945fcc5947ac09ba3058-a905f25e/packages/daemon/.judge-mutant-m8010-unknown-slash-word-is-swallowed-r25/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed  the owner's /lang and /voice in the in-app chat answer an acknowledgement and write one preference row that the read route lists, a later command keeps the other field, a malformed command answers its usage line and writes nothing, and an unknown /word is still sent to the companion as a turn  (9 checks, 34157ms)
+        ! Error: timed out waiting for the unknown command recorded as an owner line |     at waitFor (file://<home>/loom-judge/r-dc83787e3156c174dc6e945fcc5947ac09ba3058-a905f25e/judge/lib/client.mjs:32:9) |     at async Object.run (file://<home>/loom-judge/r-dc83787e3156c174dc6e945fcc5947ac09ba3058-a905f25e/judge/scenarios/b1-db-r25-companion-voice.mjs:63:23) |     at async runPasses (file://<home>/loom-judge/r-dc83787e3156c174dc6e945fcc5947ac09ba3058-a905f25e/judge/lib/runner.mjs:292:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:574606) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed: kept <home>/loom-judge/r-dc83787e3156c174dc6e945fcc5947ac09ba3058-a905f25e/out-kept-failures-linux-m8010-unknown-slash-word-is-swallowed-r25/db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-eac-1797499754699.log
+
+EXIT=1

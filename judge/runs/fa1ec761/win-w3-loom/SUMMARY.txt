@@ -1,0 +1,18 @@
+sourceTree=bf919fcc6b4a7f51b688ebc9ce87661c5dffab7e
+jobsPlanned=2
+mode=cargo
+tag=fa1ec761-loom
+oses=windows,linux
+packages=loom
+locked=true
+testFilter=spawn_env::tests
+expectTests=spawn_env::tests::a_claude_childs_token_rides_env_on_windows_only_and_only_when_there_is_one,spawn_env::tests::a_codex_childs_token_rides_env_on_every_os_whenever_there_is_one,spawn_env::tests::a_token_that_does_not_ride_leaves_the_name_absent_whatever_the_daemon_or_session_env_hold,spawn_env::tests::a_spawn_envs_debug_names_its_variables_and_never_prints_a_secret,spawn_env::tests::the_log_lines_for_a_session_env_entry_the_spawn_drops_never_carry_its_value,spawn_env::tests::a_project_id_that_is_not_a_plain_token_is_refused_and_nothing_is_created,spawn_env::tests::a_daemon_made_uuid_id_and_an_inner_dotted_name_are_plain_tokens,spawn_env::tests::the_project_work_dir_is_created_under_the_root_and_a_name_writes_the_marker,spawn_env::tests::an_unwritable_root_returns_the_path_without_failing,spawn_env::tests::every_pinned_name_is_overwritten_by_the_daemons_value_over_the_daemon_env_and_session_env,spawn_env::tests::on_windows_every_case_variant_of_a_pinned_name_is_removed_before_the_value_is_set,spawn_env::tests::a_session_env_real_home_opt_in_is_dropped_with_every_case_variant_on_windows
+expectOses=windows,linux (collect flag --expect-os)
+coverage=PARTIAL, the listed packages or filter only
+requestFile=given with --request: the plan and the cargo checks come from that file, the snapshot itself was not checked
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=25 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=b64d1bf9ad509e64e1010c3a9fdedad55d3798aa	run=48063175235.1
+windows-cargo	EXIT=0	tests=25 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=b64d1bf9ad509e64e1010c3a9fdedad55d3798aa	run=48063175235.1

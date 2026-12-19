@@ -1,0 +1,6 @@
+probe known_hosts=known_hosts-probe entries-before=0
+probe known_hosts=known_hosts-probe entries-before=0
+leg   known_hosts=known_hosts-leg entries-before=0
+leg   known_hosts=known_hosts-leg entries-before=1
+leg   known_hosts=known_hosts-leg entries-before=1
+leg   known_hosts=known_hosts-leg entries-before=1

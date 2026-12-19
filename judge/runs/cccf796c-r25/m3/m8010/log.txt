@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9812008KB min=2621440KB waited=0s at 2026-12-17T09:28:41.849Z
+BAD  m8010-unknown-slash-word-is-swallowed-r25  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for the unknown command recorded as an owner line |     at waitFor (file://<home>/loom-judge/r-dc83787e3156c174dc6e945fcc59  35s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

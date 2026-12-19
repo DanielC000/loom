@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-after-a-drop-is-not-a-replayed-non-delivery  session_message to an exited session with a live successor is routed there; a dropped send is not cached, so its retry after the predecessor stopped routes, and only then is a resend a duplicate  (1 checks, 55979ms)
+        x a message to an exited session with a live successor is delivered-live, routed to that successor, with no replacedBy -- expected ["delivered-live","976a3a51-1d04-44b1-95b2-7c62b80293a9",null] got ["boarded",null,null]
+        ! Error: timed out waiting for the routed message reaching the successor's engine |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/83bb2162aa1c/judge/lib/client.mjs:32:9) |     at async Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/83bb2162aa1c/judge/scenarios/b1-pty-r13-superseded.mjs:97:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/83bb2162aa1c/judge/lib/runner.mjs:280:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 1 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:23028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-after-a-drop-is-not-a-replayed-non-delivery: kept <home>\AppData\Local\Temp\judge-failures\pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-a-1796191065667.log
+
+EXIT=1

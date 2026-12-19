@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 122ec8746..ba862ce09 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -378,7 +378,7 @@ fn limited_until(hit: &Stamp, reset: &Stamp, window_ms: f64) -> Option<HeldUntil
+         Stamp::At(hit) => {
+             let window_end = hit + window_ms;
+             match binding {
+-                Some(reset) if reset >= window_end => Some(HeldUntil { at: reset, via_reset: true }),
++                Some(reset) => Some(HeldUntil { at: reset, via_reset: true }),
+                 _ => Some(HeldUntil { at: window_end, via_reset: false }),
+             }
+         }

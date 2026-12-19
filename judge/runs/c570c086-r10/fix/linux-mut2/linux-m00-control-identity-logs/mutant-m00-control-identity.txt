@@ -1,0 +1,14 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-4f063fa1287762096b7592416e606edf7b2baed9-0efab734/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  mcp-worker-stop-of-a-large-unconfirmed-kickoff-warns-and-still-stops-and-no-other-stop-warns  worker_stop answers stopped true with an advisory kickoffConfirmPendingWarning naming the kickoff size when the large kickoff was unconfirmed, and carries no warning for an ordinary held kickoff or for a worker whose first turn ran  (9 checks, 49331ms)
+PASS  mcp-large-size-with-a-started-first-turn-reads-no-pending-field-and-no-stop-warning-and-the-size-outlives-the-stop  while a large kickoff's composer is marked and the engine has printed after the daemon's Enter, worker_list and worker_status read no pending field and worker_stop carries no warning, and after the held Stop the size is still large  (9 checks, 44228ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1026000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

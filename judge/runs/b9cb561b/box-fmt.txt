@@ -1,0 +1,138 @@
+RAM-GATE FreePhysicalMemory=4882956KB min=524288KB waited=1s at 2026-12-13T09:00:16.194Z
+judgebox run, commit d64bbc0d6f58288948c5a73bc06687728b8c4f86 tree eca393f31330649321be438a7f6af03b9ac7a5d8 (card b9cb561b, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10688728 kB
+Diff in <home>/loom-judge/b9cb561b-fmt-4549/crates/loom/src/recycle/finish.rs:161:
+                         this.spawn_finisher(pair.predecessor_id, pair.fresh_id);
+                     }
+                 }
+-                Err(error) => tracing::error!(%error, "[recycle] the boot could not list the hand-backs left unfinished; the next boot tries again"),
++                Err(error) => {
++                    tracing::error!(%error, "[recycle] the boot could not list the hand-backs left unfinished; the next boot tries again")
++                }
+             }
+         });
+     }
+Diff in <home>/loom-judge/b9cb561b-fmt-4549/crates/loom/src/recycle/reattempt.rs:50:
+             // @decision b9cb561b — a retired successor whose hand-back never finished is finished here, under this lock, and answered like a reclaim.
+             return match self.finish_owed(&predecessor.id).await.map_err(|e| store_refusal(&e))? {
+                 Some(reclaimed) => Ok(reclaimed),
+-                None => Err(refuse(
+-                    "recycle_reattempt: you are not a halted recycle predecessor with an unresolved ownership-transfer handoff",
+-                )),
++                None => {
++                    Err(refuse("recycle_reattempt: you are not a halted recycle predecessor with an unresolved ownership-transfer handoff"))
++                }
+             };
+         };
+         let settler = self.settler();
+Diff in <home>/loom-judge/b9cb561b-fmt-4549/crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:9:
+ use super::hand_back::died_nudges;
+ use super::*;
+ 
+-const PLANT_QUESTIONS: &str = "CREATE TRIGGER judge_questions BEFORE UPDATE OF session_id ON questions BEGIN SELECT RAISE(ABORT, 'planted'); END";
++const PLANT_QUESTIONS: &str =
++    "CREATE TRIGGER judge_questions BEFORE UPDATE OF session_id ON questions BEGIN SELECT RAISE(ABORT, 'planted'); END";
+ const UNPLANT_QUESTIONS: &str = "DROP TRIGGER judge_questions";
+ /// Refuses the retirement marker, so a claim cannot commit.
+ const PLANT_RETIREMENT: &str = "CREATE TRIGGER judge_retired BEFORE INSERT ON orchestration_events WHEN NEW.kind = 'recycle_successor_retired' BEGIN SELECT RAISE(ABORT, 'planted'); END";
+Diff in <home>/loom-judge/b9cb561b-fmt-4549/crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:25:
+ }
+ 
+ async fn recovered_rowid(rig: &Rig, old: &str) -> Option<i64> {
+-    first_rowid(rig, "SELECT min(rowid) FROM orchestration_events WHERE kind = 'recycle_fleet_recovered' AND manager_session_id = ?1", old.to_owned()).await
++    first_rowid(
++        rig,
++        "SELECT min(rowid) FROM orchestration_events WHERE kind = 'recycle_fleet_recovered' AND manager_session_id = ?1",
++        old.to_owned(),
++    )
++    .await
+ }
+ 
+ async fn died_nudge_rowid(rig: &Rig, old: &str) -> Option<i64> {
+Diff in <home>/loom-judge/b9cb561b-fmt-4549/crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:48:
+     rig.backend.fake.handle(1).unwrap().exit(1);
+     until("the successor's death", || async { !alive(rig, &fresh) }).await;
+     let (queue, timings) = settler_parts(rig);
+-    let settler = Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default() };
++    let settler =
++        Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default() };
+     assert!(settler.reclaim(&old.id, &fresh).await.is_err(), "the questions step is planted to fail");
+     assert!(get(rig, &fresh).await.archived_at.is_some(), "the claim committed the retirement before the fleet moved");
+     assert_eq!(question_owner(rig, "qf").await, fresh);
+Diff in <home>/loom-judge/b9cb561b-fmt-4549/crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:117:
+     finishing.spawn_boot_finish(None);
+     until("the finishers to end", || async { finishing.settles_running() == 0 }).await;
+     let row = get(&rig, &fresh).await;
+-    assert_eq!((row.archived_at.is_none(), row.resumability.as_str() != "dead", row.recycled_from.as_deref()), (true, true, Some(old.id.as_str())));
++    assert_eq!(
++        (row.archived_at.is_none(), row.resumability.as_str() != "dead", row.recycled_from.as_deref()),
++        (true, true, Some(old.id.as_str()))
++    );
+     assert!(events_of(&rig, "recycle_fleet_recovered", &old.id).await.is_empty());
+     assert_eq!(get(&rig, "w1").await.parent_session_id.as_deref(), Some(old.id.as_str()), "no fleet moved");
+ }
+Diff in <home>/loom-judge/b9cb561b-fmt-4549/crates/loom/src/resume/tests/recycle_settle/halted/hand_back.rs:32:
+     rig.backend.fake.handle(1).unwrap().exit(1);
+     until("the successor's death", || async { !alive(&rig, &fresh) }).await;
+     let (queue, timings) = settler_parts(&rig);
+-    let settler = Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default() };
++    let settler =
++        Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default() };
+     assert!(settler.reclaim(&old.id, &fresh).await.is_err(), "a hand-back whose marker was refused is not done");
+     assert!(get(&rig, &fresh).await.archived_at.is_some(), "the retirement committed before the hand-back's steps");
+     assert!(events_of(&rig, "recycle_fleet_recovered", &old.id).await.is_empty(), "the marker is refused");
+Diff in <home>/loom-judge/b9cb561b-fmt-4549/crates/loom/src/resume/tests/recycle_settle/halted/hand_back.rs:109:
+     rig.backend.fake.handle(1).unwrap().exit(1);
+     until("the successor's death", || async { !alive(&rig, &fresh) }).await;
+     let (queue, timings) = settler_parts(&rig);
+-    let settler = Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default() };
++    let settler =
++        Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default() };
+     assert!(settler.reclaim(&old.id, &fresh).await.is_err(), "the questions step is planted to fail, after the retirement committed");
+     assert!(get(&rig, &fresh).await.archived_at.is_some(), "the retirement committed before the hand-back's steps");
+     rig.backend.fake.handle(0).unwrap().exit(1);
+Diff in <home>/loom-judge/b9cb561b-fmt-4549/crates/loom/src/resume/tests/recycle_settle/halted.rs:140:
+     plant_question_just_before_alert(&rig, "q0", &old.id).await;
+     plant_question(&rig, "q9", &old.id, "2999-01-01T00:00:00.000Z").await;
+     let (queue, timings) = settler_parts(&rig);
+-    let settler = Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default() };
++    let settler =
++        Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default() };
+     settler.close_alert(&old.id, &fresh).await;
+     assert_eq!(
+         events_of(&rig, "recycle_fleet_resolved", &old.id).await,
+Diff in <home>/loom-judge/b9cb561b-fmt-4549/crates/loom/src/resume/tests/recycle_settle/halted.rs:557:
+     rig.backend.fake.handle(1).unwrap().exit(1);
+     until("the successor's death", || async { !alive(&rig, &fresh) }).await;
+     let (queue, timings) = settler_parts(&rig);
+-    let settler = Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default() };
++    let settler =
++        Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default() };
+     assert!(settler.reclaim(&old.id, &fresh).await.is_err(), "the questions step is planted to fail");
+     assert!(get(&rig, &fresh).await.archived_at.is_some(), "the claim committed the retirement before the fleet moved");
+     assert!(events_of(&rig, "recycle_fleet_recovered", &old.id).await.is_empty(), "the hand-back is incomplete");
+Diff in <home>/loom-judge/b9cb561b-fmt-4549/crates/loom/src/resume/tests/recycle_settle/halted.rs:581:
+     rig.backend.fake.handle(0).unwrap().exit(1);
+     until("the predecessor's death", || async { !alive(&rig, &old.id) }).await;
+     let (queue, timings) = settler_parts(&rig);
+-    let settler = Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default() };
++    let settler =
++        Settler { store: &rig.store, registry: rig.svc.inner.start.registry(), cap_queue: &queue, timings, lineages: &Default::default() };
+     assert_eq!(settler.reclaim(&old.id, &fresh).await.unwrap(), Reclaimed::Settled, "the lineage was settled before the predecessor died");
+     assert!(
+         events_of(&rig, "recycle_fleet_unresolved", &old.id).await.is_empty(),
+Diff in <home>/loom-judge/b9cb561b-fmt-4549/crates/loom-store/src/recycle_guard.rs:95:
+         }
+         // The settle marker of this very pair leaves in the transaction that retires the successor: a marker still set means the retirement did not
+         // commit (the boot's settle reconcile owns it), and a retirement without a marker is owned by the hand-back finisher (decision b9cb561b).
+-        tx.execute("UPDATE sessions SET recycle_settle_pending_for = NULL WHERE id = ? AND recycle_settle_pending_for = ?", [predecessor_id, fresh_id])?;
++        tx.execute(
++            "UPDATE sessions SET recycle_settle_pending_for = NULL WHERE id = ? AND recycle_settle_pending_for = ?",
++            [predecessor_id, fresh_id],
++        )?;
+         if !exists(tx, "SELECT 1 FROM sessions WHERE id = ?", [fresh_id])? {
+             return Ok(Claim::Claimed);
+         }
+EXIT-fmt=1
+EXIT=1

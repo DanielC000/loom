@@ -1,0 +1,42 @@
+RAM-GATE FreePhysicalMemory=3357592KB min=524288KB waited=0s at 2026-12-06T02:37:58.877Z
+# MemAvailable=11300148kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 1b129523ff902246597ebe405e673216ed52c1e2
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-2d868448-r11/tree/crates/loom-gateway/src/skills_routes/tests.rs:161:
+     }
+     assert!(r.call("GET", "/api/skills", "").await.1.as_array().unwrap().is_empty(), "nothing was created");
+     let data = "The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received ";
+-    for (content, received) in [(json!(5), "type number (5)"), (json!({}), "an instance of Object"), (json!(false), "type boolean (false)")] {
++    for (content, received) in [(json!(5), "type number (5)"), (json!({}), "an instance of Object"), (json!(false), "type boolean (false)")]
++    {
+         let (s, b) = post(&r, "/api/skills", json!({ "name": "numeric-content", "content": content })).await;
+         assert_eq!(s, StatusCode::INTERNAL_SERVER_ERROR);
+         assert_eq!(b["message"], json!(format!("{data}{received}")));
+Diff in <home>/loom-judge/r-2d868448-r11/tree/crates/loom-gateway/src/skills_routes.rs:149:
+     }
+     // A coerced-valid but non-string name reaches `path.join` in the reference and throws there.
+     let Value::String(name) = name else {
+-        return unhandled(Some("ERR_INVALID_ARG_TYPE"), &format!("The \"path\" argument must be of type string. Received {}", received(name)));
++        return unhandled(
++            Some("ERR_INVALID_ARG_TYPE"),
++            &format!("The \"path\" argument must be of type string. Received {}", received(name)),
++        );
+     };
+     let name = name.clone();
+     let content = input.get("content").filter(|c| !c.is_null()).cloned();
+Diff in <home>/loom-judge/r-2d868448-r11/tree/crates/loom-skills/src/store/tests.rs:143:
+     let blocker = break_stamps(&s);
+     assert_eq!(s.adopt_skill_update("w", "my resolved text").unwrap(), AdoptOutcome::StampFailed);
+     assert_eq!(store_md(&s, "w"), "my resolved text", "the content did land");
+-    assert!(s.three_versions("w").unwrap().update_available(), "the SKILL.md base moved before the stamp: the retry would answer no update available");
++    assert!(
++        s.three_versions("w").unwrap().update_available(),
++        "the SKILL.md base moved before the stamp: the retry would answer no update available"
++    );
+     fs::remove_dir_all(blocker).unwrap();
+     assert!(matches!(s.adopt_skill_update("w", "my resolved text").unwrap(), AdoptOutcome::Adopted(_)));
+     assert_eq!(s.skill_provenance("w"), Some(Provenance::Human));
+EXIT=1
+EXIT=0

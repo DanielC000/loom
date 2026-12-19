@@ -1,0 +1,3 @@
+OK   m2947-expired-note-is-not-a-near-duplicate-candidate  exit=1  killed (rule-3 confirmed) by mcp-memory-an-expired-note-still-counts-as-a-near-duplicate-and-a-new-key-near-it-is-flagged: x (1) a new key repeating the expired note is flagged with that note's key -- expected ["","expired-original"] got ["",null]  40s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

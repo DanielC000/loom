@@ -1,0 +1,1 @@
+windows FreePhysicalMemory gate before the WSL run: 2697852 KB

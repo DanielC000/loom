@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6223-the-by-project-kept-text-at-the-reporting-call-site-is-replaced",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-by-project-of-one-of-two-registered-repositories-naming-an-unmatched-corrupt-latch-file-keeps-the-file-for-the-other",
+  "check": "(clear A by project) the whole reason says A MAY RE-DIVERT too (the same pass-2 orphan text as the by-path clear) -- expected \"this identity's own quarantine record is lifted, but a corrupt/unreadable latch file matching no registered repo is still on disk and is still referenced by 1 other claimant(s) (<home>/loom-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear A by project) the whole reason says A MAY RE-DIVERT too (the same pass-2 orphan text as the by-path clear) -- expected \"this identity's own quarantine record is lifted, but a corrupt/unreadable latch file matching no registered repo is still on disk and is still referenced by 1 other claimant(s) (<home>/loom-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear A by project) the whole reason says A MAY RE-DIVERT too (the same pass-2 orphan text as the by-path clear) -- expected \"this identity's own quarantine record is lifted, but a corrupt/unreadable latch file matching no registered repo is still on disk and is still referenced by 1 other claimant(s) (<home>/loom-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "629503f07d1fc4ebe7b5ff8f7c53e3c2c4e24db6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T05:24:56.504Z"
+ }
+]

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-held-warning-message-keeps-its-kind-and-its-give-up-lineage-across-a-manager-recycle  a stored warning-kind message of a manager that recycles before it is delivered is stored again for the successor still of kind warning, with its root message id and its give-up chain depth carried as they were, and the old copy is marked delivered as superseded  (3 checks, 9856ms)
+        x the successor holds one copy, still warning-kind, with its root id and chain depth as planted -- expected [1,"warning","root-planted",2] got [1,"agent","root-planted",2]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:67226) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-held-warning-message-keeps-its-kind-and-its-give-up-lineage-across-a-manager-recycle: kept /tmp/judge-failures/db-a-held-warning-message-keeps-its-kind-and-its-give-up-lineage-across-a-manage-1795913558039.log
+
+EXIT=1

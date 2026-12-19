@@ -1,0 +1,47 @@
+Windows 11 host, 2026-12-16. Labels and results only, no paths. Both programs were given the same directory holding `repo`, a real git repository (`git init`).
+Node v22.16.0: `node judge/runs/6a7ca130/measure-node-verbatim.mjs <dir>` (existsSync, statSync().isDirectory(), realpathSync.native, and spawnSync("git", ["rev-parse","--is-inside-work-tree"], {cwd}) as simple-git spawns).
+Rust std (stable, rustc built out of tree, `judge/runs/6a7ca130/measure-rust-verbatim.rs`): Path::metadata().is_dir(), fs::canonicalize, Command::current_dir + `git rev-parse --is-inside-work-tree`.
+A first Rust run given a forward-slash base printed InvalidFilename for every verbatim row; that was the harness (a `/` in a verbatim path), not the result, and is discarded. The rows below are the backslash base.
+
+== Node ==
+plain                                    "repo"           existsSync=true statIsDir=true realpathSync.native=ok gitCwd=exit0:true
+plain                                    "x.\\..\\repo"   existsSync=true statIsDir=true realpathSync.native=ok gitCwd=exit0:true
+plain                                    "repo\\."        existsSync=true statIsDir=true realpathSync.native=ok gitCwd=exit0:true
+plain                                    "repo\\.\\"      existsSync=true statIsDir=true realpathSync.native=ok gitCwd=exit0:true
+verbatim \\?\                            "repo"           existsSync=true statIsDir=true realpathSync.native=ok gitCwd=exit0:true
+verbatim \\?\                            "x.\\..\\repo"   existsSync=true statIsDir=true realpathSync.native=ok gitCwd=exit0:true
+verbatim \\?\                            "repo\\."        existsSync=true statIsDir=true realpathSync.native=ok gitCwd=exit0:true
+verbatim \\?\                            "repo\\.\\"      existsSync=true statIsDir=true realpathSync.native=ok gitCwd=exit0:true
+verbatim UNC \\?\UNC\localhost\C$        "repo"           existsSync=true statIsDir=true realpathSync.native=ok gitCwd=exit0:true
+verbatim UNC \\?\UNC\localhost\C$        "x.\\..\\repo"   existsSync=true statIsDir=true realpathSync.native=ok gitCwd=exit0:true
+verbatim UNC \\?\UNC\localhost\C$        "repo\\."        existsSync=true statIsDir=true realpathSync.native=ok gitCwd=exit0:true
+verbatim UNC \\?\UNC\localhost\C$        "repo\\.\\"      existsSync=true statIsDir=true realpathSync.native=ok gitCwd=exit0:true
+
+== Rust std ==
+plain                                    "repo"           metadata_is_dir=Ok(true) canonicalize_ok=true gitCwd=exitSome(0):true
+plain                                    "x.\\..\\repo"   metadata_is_dir=Ok(true) canonicalize_ok=true gitCwd=exitSome(0):true
+plain                                    "repo\\."        metadata_is_dir=Ok(true) canonicalize_ok=true gitCwd=exitSome(0):true
+plain                                    "repo\\.\\"      metadata_is_dir=Ok(true) canonicalize_ok=true gitCwd=exitSome(0):true
+verbatim \\?\                            "repo"           metadata_is_dir=Ok(true) canonicalize_ok=true gitCwd=exitSome(0):true
+verbatim \\?\                            "x.\\..\\repo"   metadata_is_dir=Err(NotFound) canonicalize_ok=false gitCwd=exitSome(0):true
+verbatim \\?\                            "repo\\."        metadata_is_dir=Err(InvalidFilename) canonicalize_ok=false gitCwd=exitSome(0):true
+verbatim \\?\                            "repo\\.\\"      metadata_is_dir=Err(InvalidFilename) canonicalize_ok=false gitCwd=exitSome(0):true
+verbatim UNC \\?\UNC\localhost\C$        "repo"           metadata_is_dir=Ok(true) canonicalize_ok=true gitCwd=exitSome(0):true
+verbatim UNC \\?\UNC\localhost\C$        "x.\\..\\repo"   metadata_is_dir=Err(InvalidFilename) canonicalize_ok=false gitCwd=exitSome(0):true
+verbatim UNC \\?\UNC\localhost\C$        "repo\\."        metadata_is_dir=Err(InvalidFilename) canonicalize_ok=false gitCwd=exitSome(0):true
+verbatim UNC \\?\UNC\localhost\C$        "repo\\.\\"      metadata_is_dir=Err(InvalidFilename) canonicalize_ok=false gitCwd=exitSome(0):true
+
+== Node, round 3 additions (same host, same repo; labels only) ==
+verbatim       "x./../repo"   existsSync=true realpathSync.native=ok
+verbatim       "repo/."       existsSync=true realpathSync.native=ok
+verbatim       "repo/./"      existsSync=true realpathSync.native=ok
+verbatim UNC   "x./../repo"   existsSync=true realpathSync.native=ok
+verbatim UNC   "repo/."       existsSync=true realpathSync.native=ok
+verbatim UNC   "repo/./"      existsSync=true realpathSync.native=ok
+verbatim UNC share-root climb (`\\?\UNC\localhost\C$\..\C$\<dir>\repo`) existsSync=true
+plain mid-path drive (`<root>\x\D:\repo`) existsSync=false
+Rust was NOT measured for these rows (no local rustc, ruled): see the README's forward-slash and share-root entries.
+
+== Reading ==
+- Node accepts every spelling (a lexical fold happens in its C++ path step before the Win32 call). Rust std on a verbatim path does not fold: `x.\..\repo` and `repo\.` both fail metadata and canonicalize, under `\\?\` and `\\?\UNC\` alike. The card named only `x.\..\repo`; `repo\.` is the same defect.
+- `Command::current_dir` succeeds for all twelve (CreateProcess folds the directory itself), so git is NOT the failing consumer: the two that fail are metadata (`is_dir`, and the precheck of `is_git_repo`/`git_toplevel`) and canonicalize (`realpath`).

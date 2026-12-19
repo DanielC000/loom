@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m6906-a-failed-dirty-tree-read-reads-as-no-work-r34/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-read  after a restart, clean stopped workers whose git status call hangs (silent or dripping) or whose worktree git cannot read keep their worktree and a clean control is removed; a second restart removes the two formerly hung ones  (14 checks, 176162ms)
+        x the boot's worktree pass finished: the control's worktree and its merged branch are gone and the unreadable worker is retained -- expected true got false
+        x the control's merged branch was reclaimed only after the last hung status call's own time bound had passed (a lower bound, as in the TS test) -- expected true got false
+        x the retained list names the unreadable worker -- expected true got false
+        x the two hung workers and the unreadable one keep their worktree directory and their card stays done -- expected [true,true,true,"done","done","done"] got [false,false,false,"done","done","done"]
+        x a second restart with nothing hung removes both formerly hung workers' worktrees and still keeps the unreadable one -- expected [false,false,true,["f0c3e671-a8ac-40dd-9274-fbdc378baf02"]] got [false,false,false,[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3531) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-read: kept <home>/work/loom/loom/out-kept-failures-linux-m6906-a-failed-dirty-tree-read-reads-as-no-work-r34/boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-r-1797596924320.log
+
+EXIT=1

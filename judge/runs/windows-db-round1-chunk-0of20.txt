@@ -1,0 +1,43 @@
+chunk 0/20: 18 of 356 scenarios
+project-rename-archive-restore
+audit-surface-and-role-gate
+db-project-memory-version-gate-ignores-an-updated-at-collision
+mcp-manager-events-search-is-scoped-to-its-own-project
+merge-gate-interval-counter-resets-after-a-green-periodic-gate
+merge-gate-skips-a-docs-only-landing-but-not-a-code-one
+session-spawn-disallowed-tools-per-role
+connections-oauth-create-and-consent-url
+contract-tools-list-plain
+e2e-companion-heartbeat-default
+e2e-terminal-pinned-geometry
+mcp-project-scoping
+merge-quarantine-corrupt-latch-still-refuses-after-a-restart
+orch-worker-reads-and-recovery
+platform-cross-project-reads
+rest-project-config-override
+session-fork-resumes-a-copy
+tasks-update-guards-and-versioning
+
+(node:24296) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (16 checks, 1873ms)
+PASS  audit-surface-and-role-gate  an auditor session mounts exactly the audit tools, and no other role reaches the audit router  (12 checks, 24962ms)
+PASS  db-project-memory-version-gate-ignores-an-updated-at-collision  a stale writer is refused on the version alone even when the stored updated_at is rewritten to equal the time of the version it read, the newer text survives the attempt, and the holder of the current version still lands  (5 checks, 13013ms)
+PASS  mcp-manager-events-search-is-scoped-to-its-own-project  events_search on the manager surface returns only the caller's project, has no projectId argument, and cannot be steered to another project's rows by kind, session or task filters  (14 checks, 13207ms)
+PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 104994ms)
+PASS  merge-gate-skips-a-docs-only-landing-but-not-a-code-one  under a red gate command a landing that changes only files under docs/ is let through without running the gate, while a landing that changes code is refused  (3 checks, 54158ms)
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-mcp-config, and a resumed session keeps it  (15 checks, 28207ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 59ms)
+PASS  contract-tools-list-plain  a plain session's loom-tasks tools/list is pinned in full  (4 checks, 5125ms)
+PASS  e2e-companion-heartbeat-default  an unset heartbeat prompt reads back as raw null beside the resolved default and an explicit one is stored and clearable; a token is stored masked while the companion stays disabled  (11 checks, 573ms)
+PASS  e2e-terminal-pinned-geometry  a viewer attached to a session is told the project's resolved pty grid, and a project override changes what the next attach is told  (4 checks, 9864ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 10111ms)
+PASS  merge-quarantine-corrupt-latch-still-refuses-after-a-restart  a latch file truncated to zero bytes while the daemon is down still quarantines that repo at the next boot (fail closed), and a human clear lifts it  (4 checks, 65251ms)
+PASS  orch-worker-reads-and-recovery  a manager reads a worker's transcript and filed reports and runs the recovery levers on it, and cannot reach another project's worker  (23 checks, 35213ms)
+PASS  platform-cross-project-reads  list_all_schedules, events_search, agent_prompt_search, project_memory_search and gate_queue read across projects with their filters and refusals  (22 checks, 11840ms)
+PASS  rest-project-config-override  project config PATCH deep-merges, unsets, validates and is history-tracked  (11 checks, 171ms)
+PASS  session-fork-resumes-a-copy  fork starts a second session for the same agent that resumes the source's engine conversation  (5 checks, 5389ms)
+PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 5360ms)
+
+18/18 scenarios green, 206 checks, 0 skipped
+CHUNK 0/20 EXIT=0

@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3778-the-warning-names-tools-in-first-seen-order",
+  "firstPass": "killed",
+  "scenario": "mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block",
+  "check": "setup agent_create: each offending tool is named once, sorted by name -- expected [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: vault_write, worker_spawn. Double-check the role/profile actually has access, or the agent will burn failed looku",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "setup agent_create: each offending tool is named once, sorted by name -- expected [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: vault_write, worker_spawn. Double-check the role/profile actually has access, or the agent will burn failed looku",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "setup agent_create: each offending tool is named once, sorted by name -- expected [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: vault_write, worker_spawn. Double-check the role/profile actually has access, or the agent will burn failed looku",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T09:43:49.452Z"
+ },
+ {
+  "id": "m3779-the-qualified-tool-form-is-never-flagged",
+  "firstPass": "killed",
+  "scenario": "mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block",
+  "check": "lead agent_create: the mcp__ form names the same bare tool in the warning -- expected [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: vault_write. Double-check the role/profile actually has access, or the agent will burn failed lookups at runtime.",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "lead agent_create: the mcp__ form names the same bare tool in the warning -- expected [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: vault_write. Double-check the role/profile actually has access, or the agent will burn failed lookups at runtime.",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "lead agent_create: the mcp__ form names the same bare tool in the warning -- expected [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: vault_write. Double-check the role/profile actually has access, or the agent will burn failed lookups at runtime.",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T09:43:49.452Z"
+ },
+ {
+  "id": "m3780-the-lead-agent-update-drops-the-prompt-warning",
+  "firstPass": "killed",
+  "scenario": "mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block",
+  "check": "lead agent_update: switching back to the worker profile warns about the same stored prompt -- expected [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: worker_spawn. Double-check the role/profile actually has access, or the agent will burn failed lookups at runtime",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "lead agent_update: switching back to the worker profile warns about the same stored prompt -- expected [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: worker_spawn. Double-check the role/profile actually has access, or the agent will burn failed lookups at runtime",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "lead agent_update: switching back to the worker profile warns about the same stored prompt -- expected [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: worker_spawn. Double-check the role/profile actually has access, or the agent will burn failed lookups at runtime",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T09:43:49.452Z"
+ },
+ {
+  "id": "m3781-a-warned-setup-agent-create-answers-an-error-instead-of-the-agent",
+  "firstPass": "killed",
+  "scenario": "mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block",
+  "check": "setup agent_create: the bare name of a tool a worker cannot call is warned about, whole, and the agent is saved with its prompt -- expected [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: vault_write. Double-check the role/profile actually has access, or the agent will burn failed lookups at runtime.",
+  "error": "TypeError: Cannot use 'in' operator to search for 'promptWarning' in MCP error -32602: Input validation error: Invalid arguments for tool agent_update: [ |   { |     \"expected\": \"string\", |     \"code\"",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "setup agent_create: the bare name of a tool a worker cannot call is warned about, whole, and the agent is saved with its prompt -- expected [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: vault_write. Double-check the role/profile actually has access, or the agent will burn failed lookups at runtime.",
+     "error": "TypeError: Cannot use 'in' operator to search for 'promptWarning' in MCP error -32602: Input validation error: Invalid arguments for tool agent_update: [ |   { |     \"expected\": \"string\", |     \"code\""
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "setup agent_create: the bare name of a tool a worker cannot call is warned about, whole, and the agent is saved with its prompt -- expected [null,\"startupPrompt names tool(s) not on this agent's resolved role surface: vault_write. Double-check the role/profile actually has access, or the agent will burn failed lookups at runtime.",
+     "error": "TypeError: Cannot use 'in' operator to search for 'promptWarning' in MCP error -32602: Input validation error: Invalid arguments for tool agent_update: [ |   { |     \"expected\": \"string\", |     \"code\""
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T09:43:49.452Z"
+ }
+]

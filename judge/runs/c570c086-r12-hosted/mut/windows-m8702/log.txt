@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13518052KB min=2621440KB waited=3s at 2026-12-19T11:24:55.482Z
+OK   m8702-broken-spawn-holdoff-never-elapsed  exit=1  killed (rule-3 confirmed) by mcp-worker-idle-at-turn-zero-draws-no-broken-spawn-notice-inside-the-holdoff-and-one-past-it: x (1) the never-started notice arrived within the holdoff plus the stated margin -- 4 edges seen  575s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

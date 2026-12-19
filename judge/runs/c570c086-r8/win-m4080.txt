@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=2698276KB min=2621440KB waited=21s at 2026-12-02T10:54:06.906Z
+OK   m4080-a-background-park-goes-stale-after-twenty-four-minutes  exit=1  killed (rule-3 confirmed) by idle-notice-for-a-worker-parked-on-a-background-task-turns-stale-after-twenty-minutes-and-not-before: x (a) the manager's queue holds the 22-minute worker's stale notice, whole, and the 18-minute worker's none -- expected [1,true,0] got [0,false,0]  465s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

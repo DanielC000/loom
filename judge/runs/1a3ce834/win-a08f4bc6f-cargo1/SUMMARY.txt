@@ -1,0 +1,17 @@
+sourceTree=fe0c0b9b6efa539ebcacc9b15a68a36aea5e8a3e
+snapshotTree=9828c0511e37a6627980606a14f089753790d1ca
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom,loom-mcp
+locked=true
+testFilter=resume::tests::recycle,recycle::settle::tests,recycle::transfer::tests,recycle::continuation::tests,recycle_me::tests
+expectTests=resume::tests::recycle_settle::an_incomplete_handoff_halts_with_both_managers_live_the_marker_cleared_and_the_halt_event_filed,resume::tests::recycle_settle::a_halt_names_the_question_that_stayed_with_the_predecessor,resume::tests::recycle_settle::a_ready_successor_owns_the_fleet_and_the_predecessor_is_then_stopped_and_the_marker_cleared,resume::tests::recycle_settle::a_successor_that_dies_before_ready_hands_the_fleet_back_and_is_retired,resume::tests::recycle::a_recycle_starts_a_linked_marked_successor_one_generation_on_and_hands_it_the_handoff,resume::tests::recycle::a_manager_is_recycled_at_most_once,resume::tests::recycle::a_blank_handoff_is_refused_before_anything_is_written,resume::tests::recycle::a_failed_spawn_unlinks_and_archives_the_successor_clears_the_marker_and_files_the_failure_under_the_predecessor,recycle::settle::tests::a_ready_successor_stops_the_predecessor_and_the_marker_is_cleared_last,recycle::transfer::tests::only_the_steps_that_failed_run_again,recycle::continuation::tests::a_forged_frame_and_a_forged_closing_fence_in_the_handoff_are_escaped,recycle_me::tests::a_halted_recycle_answers_with_the_successor_halted_and_the_failed_steps,recycle_me::tests::only_a_manager_may_recycle_and_nothing_is_asked_of_the_recycler_for_anyone_else
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=32 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=a08f4bc6f0f3099f3d64a224f0767d1ad2fb42d2	run=49038449876.1

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13521568KB min=2621440KB waited=3s at 2026-12-18T03:05:39.423Z
+OK   m8547-control-escalation  exit=0  (control: must be green)  135s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

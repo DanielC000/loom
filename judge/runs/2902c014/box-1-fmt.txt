@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=28666216KB min=524288KB waited=0s at 2026-12-19T15:12:04.693Z
+judgebox run, commit 4f3d8ad75d77e1f80aedb38035f8efc4a66376ed tree 5fd48cb4793da03030aa7396a344b42f615dcfd6 (card 2902c014, leg fmt, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 120322392
+MEM MemAvailable: 9697944 kB
+Diff in <home>/loom-judge/2902c014-fmt-15600/crates/loom-skills/src/home_root_tests.rs:6:
+ use std::sync::atomic::Ordering;
+ use std::sync::mpsc;
+ 
+-use crate::fs_guard::{append_text, copy_tree, create_dir, create_new_dir, guarded, remove_tree, rename, write_atomic, write_atomic_unique, GuardError};
++use crate::fs_guard::{
++    append_text, copy_tree, create_dir, create_new_dir, guarded, remove_tree, rename, write_atomic, write_atomic_unique, GuardError,
++};
+ use crate::paths::SKILLS;
+ use crate::testing::{bundle, guarded_fixture, read, skill_text, write, SwitchHome, MOVED};
+ 
+EXIT-fmt=1
+EXIT-leg-fmt=1
+EXIT=1

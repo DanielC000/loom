@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=2621832KB min=524288KB waited=1s at 2026-12-10T13:55:46.147Z
+judgebox run, commit f3c824439e6b503f094698c44fa09d961a0a6c89 tree 31bf49d0533e3e9fcdf0905e64bf0ec1755a4d63 (card 052e6315, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11434216 kB
+Diff in <home>/loom-judge/052e6315-fmt-26713/crates/loom-setup-host/src/git/run/tests.rs:127:
+     assert_eq!(ran(Some(1), "").into_stdout(), Ok("out".to_owned()), "a quiet non-zero exit is the reference's success");
+     assert_eq!(ran(Some(128), "").into_stdout(), Ok("out".to_owned()), "a quiet exit is a success whatever its code");
+     assert_eq!(ran(Some(2), "").into_stdout(), Ok("out".to_owned()));
+-    assert!(ran(Some(1), "\n").into_stdout().is_err(),"the reference tests stderr's raw length, not its trimmed text");
++    assert!(ran(Some(1), "\n").into_stdout().is_err(), "the reference tests stderr's raw length, not its trimmed text");
+     assert!(ran(None, "").into_stdout().is_err(), "a child with no exit code (a signal) is never a success");
+     assert_eq!(ran(Some(128), "fatal: x\nmore").into_stdout(), Err("fatal: x".to_owned()), "the message is stderr's first line");
+ }
+Diff in <home>/loom-judge/052e6315-fmt-26713/crates/loom-setup-host/src/lib.rs:14:
+ 
+ pub use bootstrap::{bootstrap_project_dir, ensure_vault_root, remove_created, DECISION_RECORD_README};
+ pub use git::{
+-    check_commit_identity, commit_identity_host_warning, git_init, origin_host, run_bounded, Git, GitOutput, RealGit,
+-    RunError, GIT_TIMEOUT, SCRUBBED_GIT_ENV,
++    check_commit_identity, commit_identity_host_warning, git_init, origin_host, run_bounded, Git, GitOutput, RealGit, RunError,
++    GIT_TIMEOUT, SCRUBBED_GIT_ENV,
+ };
+ pub use target::{project_init_leaf, resolve_project_init_target, slugify_project_dir};
+ 
+EXIT-fmt=1
+EXIT=1

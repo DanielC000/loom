@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/cap.rs b/crates/loom/src/rate_limit/cap.rs
+index 00e6b50d8..3116c1fde 100644
+--- a/crates/loom/src/rate_limit/cap.rs
++++ b/crates/loom/src/rate_limit/cap.rs
+@@ -95,7 +95,7 @@ impl<H: RateLimitHost> CapHandler<H> {
+     async fn arm_without_the_store(&self, session_id: &str, detail: &CapDetail, now_ms: i64) {
+         let defaults = resolve_config(None, None, &self.layer).platform.rate_limit;
+         let fallback = decide_rate_limit_park(detail.resets_at_seconds, detail.kind.as_deref(), None, 0, None, now_ms as f64, &defaults);
+-        let armed = arm_record(&self.usage, now_ms, fallback.global_resets_at_seconds).await;
++        let armed = arm_record(&self.usage, now_ms, None).await;
+         if let Err(error) = &armed {
+             tracing::error!(session = session_id, class = error.label(), %error, "[rate-limit] the usage record could not be armed after a store failure");
+         }

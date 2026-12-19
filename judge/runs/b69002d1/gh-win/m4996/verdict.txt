@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13706344KB min=2621440KB waited=3s at 2026-12-05T11:56:36.032Z
+OK   m4996-merge-in-flight-reason-says-re-spawn  exit=1  killed (rule-3 confirmed) by db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-merge-for-its-task-is-in-flight-and-allowed-after-it-settles: x the resume is refused with 409 and the whole reason naming the merge op and saying to resume after it settles -- expected [409,"cannot resume this w  220s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

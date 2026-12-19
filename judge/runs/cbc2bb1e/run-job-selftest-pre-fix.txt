@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3106120KB min=2621440KB waited=0s at 2026-12-14T01:54:07.447Z
+FAIL job-a: exactly its own dump is published under its name {"mine":[],"bodies":[]}
+FAIL job-b: exactly its own dump is published under its name {"mine":["job-b-failure-scenario-job-a-1797213248062.txt","job-b-failure-scenario-job-b-1797213248070.txt"],"bodies":["dump from job-a\n","dump from job-b\n"]}
+PASS no dump is published under a name other than the two jobs'
+PASS no kept-failures dir is left beside out
+run-job-selftest: 2 FAILED
+EXIT=1

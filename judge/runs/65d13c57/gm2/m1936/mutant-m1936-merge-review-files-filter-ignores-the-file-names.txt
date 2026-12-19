@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m1936-merge-review-files-filter-ignores-the-file-names/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  mcp-worker-merge-review-scopes-the-diff-to-a-file-or-glob-and-spills-an-oversized-patch-to-a-readable-file  worker_merge's review answers a bounded diffstat with no patch by default and the inline patch under fullDiff, a files or pathGlob filter scopes the stat and the patch to the matching file only (a filter matching nothing answers 0 files and an empty patch), and an oversized patch is left out of the answer and written to a UTF-8 file with real line breaks under the manager's own scratch directory at the same path on a repeat pull  (18 checks, 8221ms)
+        x (3) a files filter matches exactly one file, the right one -- {"filesChanged":0,"insertions":0,"deletions":0,"files":[],"patch":"","rawTitle":"feat(judge): big review","commitSubject":"feat(judge): big review","coerced":false,"ownTipSubject":"feat(judge): big plus small plus web change","ownTipSubjectConventional":true,"mergeGate":{"repoKey":"primary","cadence":"every","interval":null,"ungatedSinceLastPass":0,"nextLandingGated":true,"gateOwed":false}}
+        x (3) and scopes the patch to that file only -- {"filesChanged":0,"insertions":0,"deletions":0,"files":[],"patch":"","rawTitle":"feat(judge): big review","commitSubject":"feat(judge): big review","coerced":false,"ownTipSubject":"feat(judge): big plus small plus web change","ownTipSubjectConventional":true,"mergeGate":{"repoKey":"primary","cadence":"every","interval":null,"ungatedSinceLastPass":0,"nextLandingGated":true,"gateOwed":false}}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3709) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-worker-merge-review-scopes-the-diff-to-a-file-or-glob-and-spills-an-oversized-patch-to-a-readable-file: kept <home>/work/loom/loom/out-kept-failures-linux-m1936-merge-review-files-filter-ignores-the-file-names/mcp-worker-merge-review-scopes-the-diff-to-a-file-or-glob-and-spills-an-oversize-1797653423838.log
+
+EXIT=1

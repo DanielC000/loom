@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=4104920KB min=524288KB waited=0s at 2026-12-13T18:23:33.909Z
+TIP c790a2ac58488b58a5291293f4604a37b92c95aa tree 75b276274f232ad3005a31ed63ca0a0c9ebf8505 (card c8aa0e9b, leg fmt , fresh git archive, --locked, nice 10, TMPDIR inside ~/loom-judge)
+ENV LOOM_TEST_NO_SKIP=1 JUDGE_WSL_EXE=none
+MEM MemAvailable: 11081208 kB
+EXIT-fmt=0
+EXIT=0

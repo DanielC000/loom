@@ -1,0 +1,7 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -62,3 +62,3 @@
+                     report.bailed.push(session.id.clone());
+-                } else if reached(Some(until), now_ms) {
++                } else {
+                     self.resume(&session.id, until, session.role.as_deref()).await?;

@@ -1,0 +1,912 @@
+RAM-GATE FreePhysicalMemory=13432592KB min=2621440KB waited=21s at 2026-12-17T07:05:08.405Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded crypto-common v0.2.2
+  Downloaded futures-task v0.3.34
+  Downloaded futures-channel v0.3.34
+  Downloaded anyhow v1.0.104
+  Downloaded pastey v0.2.3
+  Downloaded aead v0.5.2
+  Downloaded subtle v2.6.1
+  Downloaded aho-corasick v1.1.5
+  Downloaded ref-cast-impl v1.0.27
+  Downloaded rand_chacha v0.9.0
+  Downloaded yoke-derive v0.8.4
+  Downloaded cc v1.11.2
+  Downloaded const-oid v0.10.3
+  Downloaded cpufeatures v0.2.17
+  Downloaded rand_core v0.10.1
+  Downloaded ref-cast v1.0.27
+  Downloaded rusqlite v0.43.0
+  Downloaded schemars v1.2.3
+  Downloaded windows-core v0.62.2
+  Downloaded async-trait v0.1.92
+  Downloaded block-buffer v0.10.4
+  Downloaded rustls v0.23.47
+  Downloaded ryu v1.0.23
+  Downloaded serde_core v1.0.229
+  Downloaded serde_derive v1.0.229
+  Downloaded serde_json v1.0.154
+  Downloaded ring v0.17.14
+  Downloaded serde_derive_internals v0.30.0
+  Downloaded cipher v0.4.4
+  Downloaded bytes v1.12.1
+  Downloaded indexmap v2.14.2
+  Downloaded synstructure v0.14.0
+  Downloaded rustls-webpki v0.103.17
+  Downloaded aes-gcm v0.10.3
+  Downloaded futures-io v0.3.34
+  Downloaded http v1.5.0
+  Downloaded rand_core v0.9.5
+  Downloaded regex-syntax v0.8.11
+  Downloaded serde_urlencoded v0.7.1
+  Downloaded tracing-core v0.1.36
+  Downloaded windows-collections v0.3.2
+  Downloaded zerovec-derive v0.11.7
+  Downloaded block-buffer v0.12.1
+  Downloaded icu_locale_core v2.4.0
+  Downloaded schemars_derive v1.2.3
+  Downloaded sha2 v0.11.1
+  Downloaded atomic-waker v1.1.2
+  Downloaded crypto-common v0.1.7
+  Downloaded find-msvc-tools v0.1.15
+  Downloaded futures-sink v0.3.34
+  Downloaded sharded-slab v0.1.7
+  Downloaded rustls-pki-types v1.16.0
+  Downloaded form_urlencoded v1.2.2
+  Downloaded hybrid-array v0.4.15
+  Downloaded rmcp v3.10.0
+  Downloaded serde_path_to_error v0.1.20
+  Downloaded tinyvec v1.13.3
+  Downloaded chacha20 v0.10.2
+  Downloaded displaydoc v0.2.7
+  Downloaded httpdate v1.0.3
+  Downloaded pkg-config v0.3.34
+  Downloaded serde v1.0.229
+  Downloaded shlex v2.0.1
+  Downloaded tokio v1.54.1
+  Downloaded cfg-if v1.0.5
+  Downloaded futures-core v0.3.34
+  Downloaded getrandom v0.2.17
+  Downloaded hashlink v0.12.2
+  Downloaded tokio-util v0.7.20
+  Downloaded tower-layer v0.3.3
+  Downloaded regex-automata v0.4.18
+  Downloaded tower-service v0.3.3
+  Downloaded dyn-clone v1.0.20
+  Downloaded generic-array v0.14.7
+  Downloaded ghash v0.5.1
+  Downloaded inout v0.1.4
+  Downloaded itoa v1.0.19
+  Downloaded potential_utf v0.1.6
+  Downloaded sse-stream v0.2.6
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded syn v3.0.10
+  Downloaded uuid v1.29.2
+  Downloaded sync_wrapper v1.0.2
+  Downloaded version_check v0.9.5
+  Downloaded axum-core v0.5.6
+  Downloaded http-body v1.1.0
+  Downloaded hyper-util v0.1.21
+  Downloaded cpufeatures v0.3.1
+  Downloaded ctr v0.9.2
+  Downloaded digest v0.11.3
+  Downloaded autocfg v1.5.1
+  Downloaded tokio-macros v2.7.2
+  Downloaded sha1 v0.10.7
+  Downloaded http-body-util v0.1.5
+  Downloaded idna_adapter v1.2.2
+  Downloaded percent-encoding v2.3.2
+  Downloaded equivalent v1.0.3
+  Downloaded windows-numerics v0.3.1
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded ppv-lite86 v0.2.21
+  Downloaded data-encoding v2.11.1
+  Downloaded digest v0.10.7
+  Downloaded lazy_static v1.5.1
+  Downloaded mime v0.3.18
+  Downloaded tokio-stream v0.1.19
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded futures-executor v0.3.34
+  Downloaded futures-macro v0.3.34
+  Downloaded opaque-debug v0.3.1
+  Downloaded quote v1.0.47
+  Downloaded bitflags v2.13.2
+  Downloaded untrusted v0.9.0
+  Downloaded utf8_iter v1.1.0
+  Downloaded windows-implement v0.60.2
+  Downloaded windows-link v0.2.1
+  Downloaded windows-threading v0.2.1
+  Downloaded getrandom v0.3.4
+  Downloaded thiserror-impl v2.0.21
+  Downloaded tracing-log v0.2.0
+  Downloaded unicode-general-category v1.1.0
+  Downloaded universal-hash v0.5.1
+  Downloaded utf_types v1.0.0
+  Downloaded windows-strings v0.5.1
+  Downloaded writeable v0.6.4
+  Downloaded yoke v0.8.4
+  Downloaded zeroize v1.9.2
+  Downloaded slab v0.4.12
+  Downloaded thiserror v2.0.21
+  Downloaded tinystr v0.8.5
+  Downloaded tokio-rustls v0.26.6
+  Downloaded tracing-attributes v0.1.31
+  Downloaded tungstenite v0.29.0
+  Downloaded typenum v1.20.1
+  Downloaded icu_provider v2.4.0
+  Downloaded matchers v0.2.0
+  Downloaded matchit v0.8.4
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded once_cell v1.21.4
+  Downloaded fallible-iterator v0.3.0
+  Downloaded foldhash v0.2.0
+  Downloaded tokio-tungstenite v0.29.0
+  Downloaded url v2.5.8
+  Downloaded windows-result v0.4.1
+  Downloaded zmij v1.0.23
+  Downloaded log v0.4.35
+  Downloaded num-traits v0.2.19
+  Downloaded pin-project-lite v0.2.17
+  Downloaded polyval v0.6.2
+  Downloaded unicode-normalization v0.1.24
+  Downloaded base64 v0.22.1
+  Downloaded futures v0.3.34
+  Downloaded httparse v1.10.1
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded ntapi v0.4.3
+  Downloaded proc-macro2 v1.0.107
+  Downloaded tower v0.5.3
+  Downloaded tracing-subscriber v0.3.23
+  Downloaded unicode-ident v1.0.27
+  Downloaded zerovec v0.11.9
+  Downloaded base64 v0.23.1
+  Downloaded getrandom v0.4.3
+  Downloaded hashbrown v0.17.1
+  Downloaded litemap v0.8.3
+  Downloaded memchr v2.8.3
+  Downloaded mio v1.2.5
+  Downloaded rand v0.10.4
+  Downloaded socket2 v0.6.5
+  Downloaded thread_local v1.1.10
+  Downloaded zerotrie v0.2.5
+  Downloaded icu_collections v2.4.0
+  Downloaded rand v0.9.5
+  Downloaded smallvec v1.16.5
+  Downloaded vcpkg v0.2.15
+  Downloaded aes v0.8.4
+  Downloaded futures-util v0.3.34
+  Downloaded icu_properties v2.4.0
+  Downloaded windows-future v0.3.2
+  Downloaded zerocopy v0.8.66
+  Downloaded axum v0.8.9
+  Downloaded chrono v0.4.45
+  Downloaded hyper v1.12.0
+  Downloaded syn v2.0.119
+  Downloaded sysinfo v0.40.5
+  Downloaded idna v1.1.0
+  Downloaded zerofrom v0.1.8
+  Downloaded icu_properties_data v2.4.0
+  Downloaded tracing v0.1.44
+  Downloaded windows-interface v0.59.3
+  Downloaded icu_normalizer v2.4.0
+  Downloaded libc v0.2.191
+  Downloaded winapi v0.3.9
+  Downloaded libsqlite3-sys v0.40.0
+  Downloaded windows-sys v0.61.2
+  Downloaded windows v0.62.2
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling windows-link v0.2.1
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling version_check v0.9.5
+   Compiling bytes v1.12.1
+   Compiling generic-array v0.14.7
+   Compiling stable_deref_trait v1.2.1
+   Compiling windows-sys v0.61.2
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling futures-core v0.3.34
+   Compiling smallvec v1.16.5
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling crypto-common v0.1.7
+   Compiling once_cell v1.21.4
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling serde v1.0.229
+   Compiling synstructure v0.14.0
+   Compiling writeable v0.6.4
+   Compiling shlex v2.0.1
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling find-msvc-tools v0.1.15
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling cc v1.11.2
+   Compiling icu_normalizer_data v2.4.0
+   Compiling autocfg v1.5.1
+   Compiling zmij v1.0.23
+   Compiling tracing-core v0.1.36
+   Compiling num-traits v0.2.19
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling equivalent v1.0.3
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling serde_json v1.0.154
+   Compiling indexmap v2.14.2
+   Compiling icu_provider v2.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling tracing-attributes v0.1.31
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling futures-channel v0.3.34
+   Compiling tracing v0.1.44
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling futures-macro v0.3.34
+   Compiling getrandom v0.3.4
+   Compiling cpufeatures v0.2.17
+   Compiling futures-io v0.3.34
+   Compiling slab v0.4.12
+   Compiling futures-task v0.3.34
+   Compiling idna_adapter v1.2.2
+   Compiling chrono v0.4.45
+   Compiling unicode-general-category v1.1.0
+   Compiling futures-util v0.3.34
+   Compiling idna v1.1.0
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling zeroize v1.9.2
+   Compiling getrandom v0.4.3
+   Compiling subtle v2.6.1
+   Compiling tinyvec v1.13.3
+   Compiling zerocopy v0.8.66
+   Compiling rand_core v0.10.1
+   Compiling unicode-normalization v0.1.24
+   Compiling url v2.5.8
+   Compiling cpufeatures v0.3.1
+   Compiling loom-fspath v0.0.0 (D:\a\loom\loom\crates\loom-fspath)
+   Compiling httparse v1.10.1
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling ring v0.17.14
+   Compiling inout v0.1.4
+   Compiling tower-service v0.3.3
+   Compiling pkg-config v0.3.34
+   Compiling const-oid v0.10.3
+   Compiling vcpkg v0.2.15
+   Compiling digest v0.11.3
+   Compiling cipher v0.4.4
+   Compiling libsqlite3-sys v0.40.0
+   Compiling universal-hash v0.5.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.9.5
+   Compiling windows-interface v0.59.3
+   Compiling ppv-lite86 v0.2.21
+   Compiling windows-implement v0.60.2
+   Compiling block-buffer v0.10.4
+   Compiling windows-strings v0.5.1
+   Compiling windows-result v0.4.1
+   Compiling opaque-debug v0.3.1
+   Compiling ref-cast v1.0.27
+   Compiling log v0.4.35
+   Compiling windows-core v0.62.2
+   Compiling polyval v0.6.2
+   Compiling digest v0.10.7
+   Compiling rand_chacha v0.9.0
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling base64 v0.23.1
+   Compiling untrusted v0.9.0
+   Compiling schemars_derive v1.2.3
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling hashlink v0.12.2
+   Compiling aead v0.5.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling winapi v0.3.9
+   Compiling atomic-waker v1.1.2
+   Compiling sync_wrapper v1.0.2
+   Compiling rmcp v3.10.0
+   Compiling fallible-iterator v0.3.0
+   Compiling bitflags v2.13.2
+   Compiling data-encoding v2.11.1
+   Compiling rustls v0.23.47
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling httpdate v1.0.3
+   Compiling dyn-clone v1.0.20
+   Compiling tower-layer v0.3.3
+   Compiling hyper v1.12.0
+   Compiling schemars v1.2.3
+   Compiling tungstenite v0.29.0
+   Compiling rusqlite v0.43.0
+   Compiling rustls-webpki v0.103.17
+   Compiling aes-gcm v0.10.3
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling loom-pty v0.0.0 (D:\a\loom\loom\crates\loom-pty)
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling windows-threading v0.2.1
+   Compiling mime v0.3.18
+   Compiling regex-syntax v0.8.11
+   Compiling pastey v0.2.3
+   Compiling ryu v1.0.23
+   Compiling ntapi v0.4.3
+   Compiling libc v0.2.191
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling windows-future v0.3.2
+   Compiling regex-automata v0.4.18
+   Compiling loom-store v0.0.0 (D:\a\loom\loom\crates\loom-store)
+   Compiling loom-keys v0.0.0 (D:\a\loom\loom\crates\loom-keys)
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (D:\a\loom\loom\crates\loom-skills)
+   Compiling windows-collections v0.3.2
+   Compiling windows-numerics v0.3.1
+   Compiling loom-setup-host v0.0.0 (D:\a\loom\loom\crates\loom-setup-host)
+   Compiling lazy_static v1.5.1
+   Compiling base64 v0.22.1
+   Compiling matchit v0.8.4
+   Compiling anyhow v1.0.104
+   Compiling loom-mcp v0.0.0 (D:\a\loom\loom\crates\loom-mcp)
+   Compiling axum v0.8.9
+   Compiling sharded-slab v0.1.7
+   Compiling windows v0.62.2
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-engine v0.0.0 (D:\a\loom\loom\crates\loom-engine)
+   Compiling tracing-log v0.2.0
+   Compiling nu-ansi-term v0.50.3
+   Compiling thread_local v1.1.10
+   Compiling loom-authz v0.0.0 (D:\a\loom\loom\crates\loom-authz)
+   Compiling loom v0.0.0 (D:\a\loom\loom\crates\loom)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-gateway v0.0.0 (D:\a\loom\loom\crates\loom-gateway)
+   Compiling loom-session v0.0.0 (D:\a\loom\loom\crates\loom-session)
+   Compiling sysinfo v0.40.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 53s
+     Running unittests src\lib.rs (target\debug\deps\loom-37e392328d4f2702.exe)
+
+running 375 tests
+test rate_limit::cap::tests::a_failed_write_is_tried_once_more_and_the_second_answer_stands ... ok
+test rate_limit::cap::tests::a_link_is_never_retried_because_a_link_stays_a_link ... ok
+test rate_limit::cap::tests::a_record_that_cannot_be_read_twice_is_held_and_tried_no_third_time ... ok
+test rate_limit::cap::tests::a_record_that_could_not_be_read_is_tried_once_more_so_a_passing_sharing_violation_loses_no_hit ... ok
+test rate_limit::cap::tests::a_record_that_lands_is_not_tried_again ... ok
+test rate_limit::cap::tests::a_write_that_fails_twice_is_tried_no_third_time ... ok
+test rate_limit::cap::tests::a_fractional_reset_stays_fractional ... ok
+test rate_limit::cap::tests::a_failed_record_names_its_class_and_carries_no_merged_reset ... ok
+test rate_limit::cap::tests::an_absent_member_omits_its_key_and_is_never_null ... ok
+test rate_limit::cap::tests::the_armed_detail_serialises_a_whole_reset_as_an_integer_and_the_merged_reset_with_it ... ok
+test rate_limit::decide::tests::a_bailed_cap_still_arms_the_global_reset ... ok
+test rate_limit::decide::tests::a_known_reset_parks_to_the_reset_plus_the_buffer_with_a_grace_deadline_and_none_to_the_default_backoff ... ok
+test rate_limit::decide::tests::a_billing_error_is_never_a_rate_limit_and_the_error_text_is_a_backstop ... ok
+test rate_limit::decide::tests::a_near_exhausted_weekly_window_does_not_override_a_hook_reset_but_does_without_one ... ok
+test rate_limit::decide::tests::a_reset_is_read_from_the_three_places_a_hook_may_carry_it ... ok
+test rate_limit::decide::tests::a_status_reset_beyond_the_ceiling_parks_the_session_but_is_never_armed_on_the_account ... ok
+test rate_limit::decide::tests::a_status_window_with_a_passed_or_missing_reset_is_not_a_reset ... ok
+test rate_limit::decide::tests::a_tripped_backoff_never_shortens_a_known_reset ... ok
+test rate_limit::decide::tests::a_type_label_is_a_short_token_and_never_free_text ... ok
+test rate_limit::decide::tests::c5_a_nine_day_reset_arms_no_global_reset_and_a_seven_day_one_does ... ok
+test rate_limit::decide::tests::consecutive_quick_re_caps_escalate_the_backoff_and_the_third_bails ... ok
+test rate_limit::decide::tests::h1_a_bogus_hook_reset_is_ignored_and_the_status_weekly_reset_wins ... ok
+test rate_limit::decide::tests::h2_a_bogus_hook_reset_with_no_status_is_no_reset ... ok
+test rate_limit::decide::tests::h3_a_plausible_weekly_hook_reset_still_wins_the_max ... ok
+test rate_limit::decide::tests::h4_the_global_reset_and_the_park_follow_the_weekly_status_reset ... ok
+test rate_limit::decide::tests::only_a_stop_failure_can_be_a_usage_limit ... ok
+test rate_limit::decide::tests::the_backoff_is_capped_at_the_ceiling ... ok
+test rate_limit::decide::tests::the_first_cap_and_a_slow_re_cap_reset_the_streak ... ok
+test rate_limit::decide::tests::the_global_reset_is_armed_only_inside_the_window_floor_and_the_ceiling ... ok
+test rate_limit::decide::tests::the_quick_gap_is_inclusive ... ok
+test rate_limit::in_flight::tests::a_session_is_in_flight_from_begin_until_its_last_ticket_drops ... ok
+test rate_limit::tests::a_failed_loop_breaker_read_alone_leaves_the_park_in_place_so_the_next_tick_retries ... ok
+test rate_limit::tests::a_failed_read_before_the_resume_leaves_the_park_in_place_so_the_next_tick_retries ... ok
+test rate_limit::tests::a_loop_breaker_bail_names_its_own_mechanism_and_a_session_with_no_parent_is_not_nudged ... ok
+test rate_limit::tests::a_parked_session_before_its_reset_waits ... ok
+test rate_limit::tests::a_parked_session_past_its_deadline_is_abandoned_not_resumed_and_the_latch_stays ... ok
+test rate_limit::tests::a_parked_session_whose_reset_has_passed_is_resumed_and_the_global_latch_dropped ... ok
+test rate_limit::tests::a_pass_that_panics_does_not_end_the_ticker ... ok
+test rate_limit::tests::a_no_reset_hit_merged_under_an_earlier_reset_is_held_until_its_own_window_ends ... ok
+test rate_limit::tests::a_recovering_busy_session_past_its_deadline_is_abandoned ... ok
+test rate_limit::tests::a_recovering_idle_session_ends_its_episode_and_a_busy_one_waits ... ok
+test rate_limit::tests::a_reset_exactly_now_is_due ... ok
+test rate_limit::tests::a_resume_still_happens_when_the_usage_record_is_held ... ok
+test rate_limit::tests::a_session_the_actor_still_holds_is_neither_recovered_nor_replayed ... ok
+test rate_limit::tests::a_resumed_manager_drains_its_own_cap_queue_and_a_worker_does_not ... ok
+test rate_limit::tests::a_session_with_no_live_process_is_left_alone_even_when_due ... ok
+test rate_limit::tests::a_stop_aborts_a_pass_that_is_hung_in_the_host_once_the_grace_is_over ... ok
+test rate_limit::tests::a_session_whose_cap_is_being_handled_is_neither_recovered_nor_replayed ... ok
+test rate_limit::tests::a_stop_during_a_pass_starts_no_further_session_and_lets_the_one_in_flight_finish ... ok
+test rate_limit::tests::a_stop_lets_a_pass_that_is_slow_but_finishing_complete_within_the_grace ... ok
+test rate_limit::tests::a_time_that_does_not_parse_never_comes_due ... ok
+test rate_limit::tests::an_idle_session_whose_resume_was_stamped_before_its_cap_is_an_unfinished_resume ... ok
+test rate_limit::tests::an_idle_session_with_no_cap_instant_is_recovered_as_before ... ok
+test rate_limit::tests::an_idle_session_whose_resume_was_stamped_at_or_after_its_cap_is_recovered ... ok
+test rate_limit::tests::another_sessions_later_reset_survives_this_sessions_resume_and_files_no_latch_cleared ... ok
+test rate_limit::tests::an_idle_session_with_no_resume_stamped_since_its_cap_is_resumed_again_not_recovered ... ok
+test rate_limit::tests::cap::a_cap_handler_that_fails_still_ends_its_mark ... ok
+test rate_limit::tests::cap::a_cap_with_no_reset_on_a_clean_home_files_an_empty_detail_and_parks_to_the_default_backoff ... ok
+test rate_limit::tests::cap::a_bailed_cap_still_arms_the_record_and_the_event_and_leaves_the_session_bailed_not_parked ... ok
+test rate_limit::tests::another_sessions_newer_no_reset_hit_survives_and_the_sessions_own_hit_is_cleared ... ok
+test rate_limit::tests::cap::a_tick_inside_a_running_cap_handler_recovers_and_replays_nothing_and_the_mark_ends_with_the_handler ... ok
+test rate_limit::tests::cap::a_record_that_cannot_be_written_is_named_in_the_event_and_the_session_is_parked_all_the_same ... ok
+test rate_limit::tests::cap::c5_a_nine_day_reset_is_not_armed_globally_and_the_park_falls_to_the_default_backoff ... ok
+test rate_limit::tests::cap::a_store_failure_before_the_park_still_arms_the_account_record ... ok
+test rate_limit::tests::cap::e1_the_first_arm_files_the_own_and_merged_weekly_reset_and_a_no_reset_hit_files_only_the_kept_one ... ok
+test rate_limit::tests::cap::s7_a_sessions_own_record_is_cleared_by_its_own_resume_with_one_latch_cleared_event ... ok
+test rate_limit::tests::cap::s8_a_later_cap_of_another_session_survives_a_resume_and_files_no_clear ... ok
+test rate_limit::tests::clear::a_global_clear_of_an_armed_record_files_the_latch_event_even_when_no_session_was_resumed ... ok
+test rate_limit::tests::clear::a_global_clear_drops_the_record_clears_every_parked_or_bailed_row_and_resumes_only_the_live_ones ... ok
+test rate_limit::tests::clear::a_global_clear_lifts_an_empty_directory_at_the_record_path_and_files_the_latch_event ... ok
+test rate_limit::tests::clear::a_global_clear_whose_record_cannot_be_dropped_fails_closed_before_touching_any_session ... ok
+test rate_limit::tests::clear::a_global_clear_with_nothing_armed_and_nothing_parked_files_no_event ... ok
+test rate_limit::tests::clear::a_global_clear_with_a_row_that_cannot_be_cleared_answers_an_error_naming_it_and_still_clears_the_others ... ok
+test rate_limit::tests::clear::a_global_clear_with_no_latch_still_clears_the_parked_rows_but_files_no_latch_event ... ok
+test rate_limit::tests::clear::a_session_clear_of_a_bailed_session_counts_as_parked ... ok
+test rate_limit::tests::clear::a_session_clear_whose_record_cannot_be_dropped_leaves_the_sessions_park_and_files_nothing ... ok
+test rate_limit::tests::clear::a_session_clear_resumes_stamps_and_drains_a_manager ... ok
+test rate_limit::tests::one_session_whose_step_fails_stalls_neither_the_resume_nor_the_bail_of_the_sessions_after_it ... ok
+test rate_limit::tests::the_first_pass_comes_one_interval_after_the_start_the_rest_no_sooner_and_a_cancel_ends_it ... ok
+test rate_limit::tests::the_park_is_cleared_and_the_latch_dropped_before_the_turn_is_resubmitted ... ok
+test rate_limit::tests::the_own_hit_slack_is_inclusive_at_five_seconds ... ok
+test rate_limit::tests::the_watcher_reads_the_live_session_for_busy_never_the_store_column ... ok
+test rate_limit::tests::clear::a_session_clear_gates_the_two_events_independently ... ok
+test resume::tests::a_codex_or_assistant_row_is_refused_before_anything_is_written ... ok
+test resume::tests::a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_and_its_bookkeeping_done ... ok
+test resume::tests::a_failed_spawn_leaves_the_row_exited_with_the_error_and_archived_again ... ok
+test resume::tests::a_failed_spawn_of_a_session_that_was_not_archived_does_not_archive_it ... ok
+test resume::tests::a_manager_in_a_barred_project_is_refused_and_the_refusal_is_filed ... ok
+test resume::tests::a_missing_transcript_stamps_the_row_dead ... ok
+test resume::tests::a_missing_working_directory_stamps_the_row_dead ... ok
+test resume::tests::a_probe_that_panics_refuses_without_stamping_the_row_dead ... ok
+test resume::tests::a_recycled_session_is_refused_to_an_automatic_caller_and_resumed_for_a_human ... ok
+test resume::tests::a_restore_of_a_dead_session_only_shows_it_again ... ok
+test resume::tests::a_platform_session_of_an_agent_that_is_not_the_lead_is_refused_off_a_dev_install ... ok
+test resume::tests::a_restore_of_a_resumable_session_resumes_it_with_the_human_override ... ok
+test resume::tests::a_resume_flips_the_row_live_spawns_with_the_engine_id_and_clears_what_it_must ... ok
+test resume::tests::a_resume_held_before_its_start_is_refused_once_the_daemon_is_stopping_and_the_store_closes ... ok
+test resume::tests::a_resume_inside_the_exit_window_is_the_already_alive_no_op_and_writes_nothing ... ok
+test resume::tests::a_resume_that_lost_the_lock_to_a_start_reports_already_live_and_the_one_that_started_reports_started ... ok
+test resume::tests::a_resume_whose_spawn_fails_leaves_no_token_that_verifies ... ok
+test resume::tests::a_resume_that_arrives_while_the_first_is_still_starting_is_the_already_alive_no_op ... ok
+test resume::tests::a_resumed_session_carries_a_token_its_mounts_verify_until_its_exit_is_recorded ... ok
+test resume::tests::a_second_live_manager_of_the_agent_is_refused_naming_the_holder ... ok
+test resume::tests::a_retired_recycle_successor_is_resumed_by_a_human_only ... ok
+test resume::tests::a_retired_worker_needs_a_human_who_then_files_the_lift_only_after_the_spawn ... ok
+test resume::tests::a_second_live_setup_session_of_the_agent_is_refused ... ok
+test resume::tests::a_session_that_is_already_live_is_returned_without_a_second_spawn ... ok
+test resume::tests::a_second_resume_of_a_session_mints_its_own_token_and_the_first_stays_refused ... ok
+test resume::tests::a_session_with_no_engine_id_is_refused_and_not_stamped_dead ... ok
+test resume::tests::a_start_refused_because_another_start_holds_the_id_does_not_write_the_row ... ok
+test resume::tests::an_unknown_session_is_not_found ... ok
+test resume::tests::a_worker_whose_task_is_held_by_a_live_worker_is_refused_and_its_row_is_untouched ... ok
+test resume::tests::crash_episode::a_stop_the_human_asked_for_ends_the_episode_so_the_watcher_does_not_resume_it_and_a_new_crash_starts_a_fresh_cap ... ok
+test resume::tests::crash_episode::a_watcher_read_never_sees_an_intended_stop_exited_with_its_episode_still_open ... ok
+test resume::tests::crash_episode::an_exit_between_the_draining_cancel_and_end_all_is_the_daemons_own_and_files_no_death ... ok
+test resume::tests::crash_episode::an_unexpected_exit_of_a_resumable_manager_files_the_death_the_watcher_acts_on ... ok
+test resume::tests::crash_episode::the_watchers_recoverer_and_the_recovery_question_read_one_latch_for_a_session_the_global_scope_and_its_parent ... ok
+test resume::tests::deploy_staleness::a_read_that_fails_on_a_packaged_install_starts_the_manager_with_no_notice ... ok
+test resume::tests::deploy_staleness::a_read_that_fails_starts_the_manager_with_the_not_measured_notice ... ok
+test resume::tests::deploy_staleness::a_stale_daemon_opens_a_manager_prompt_with_the_notice_before_the_where_things_live_block ... ok
+test resume::tests::deploy_staleness::a_start_that_is_not_a_manager_never_reads_staleness ... ok
+test resume::tests::durable_nudge::a_carry_waits_while_a_delivery_sits_between_its_enqueue_and_its_record ... ok
+test resume::tests::durable_nudge::a_manager_nudge_is_recorded_once_its_mcp_is_seen_and_its_entry_is_keyed_by_the_records_root ... ok
+test resume::tests::durable_nudge::a_nudge_to_a_session_that_is_not_running_is_recorded_and_answers_recorded ... ok
+test resume::tests::durable_nudge::a_nudge_to_a_session_that_is_not_running_whose_record_cannot_be_written_answers_not_dispatched ... ok
+test resume::tests::durable_nudge::a_nudge_waits_for_a_recycle_carry_that_holds_the_queue_and_goes_through_once_it_lets_go ... ok
+test resume::tests::fleet::a_codex_row_is_refused_by_name_never_retried_and_never_listed_as_a_plain_failure ... ok
+test resume::tests::durable_nudge::a_platform_nudge_does_not_wait_for_an_mcp_that_is_never_seen ... ok
+test resume::tests::fleet::a_live_duplicate_and_an_ordinary_refusal_are_failures_tried_once ... ok
+test resume::tests::fleet::a_spawn_or_recycle_in_flight_refusal_is_transient_and_a_live_holder_is_not ... ok
+test resume::tests::fleet::a_stop_before_an_entry_leaves_it_and_the_rest_unattempted ... ok
+test resume::tests::fleet::a_stop_during_the_wait_interrupts_the_entry_and_it_is_not_a_failure ... ok
+test resume::tests::fleet::a_stop_that_lands_during_an_attempt_starts_no_new_one_even_when_the_release_is_ready ... ok
+test resume::tests::fleet::a_worker_refused_by_the_task_claim_is_skipped_never_failed_and_any_other_role_is_a_failure ... ok
+test resume::tests::fleet::an_attempt_refused_as_closed_after_a_stop_is_interrupted_and_before_a_stop_is_a_failure ... ok
+test resume::tests::durable_nudge::a_stop_ends_a_nudge_parked_for_its_mcp_and_leaves_no_record_behind ... ok
+test resume::tests::fleet::an_exit_pending_refusal_is_retried_after_the_id_is_released_and_then_resumes ... ok
+test resume::tests::durable_nudge::control_characters_never_reach_the_queue_or_the_record_but_line_breaks_and_tabs_do ... ok
+test resume::tests::fleet::the_retry_stops_at_the_attempt_limit_and_the_entry_is_failed ... ok
+test resume::tests::fleet::the_retry_stops_at_the_wall_clock_deadline_when_the_id_is_never_released ... ok
+test resume::tests::fleet::a_crash_recovery_over_the_real_service_resumes_manager_then_worker_and_never_waits_on_a_hook ... ok
+test resume::tests::fleet::an_entry_that_cannot_be_resumed_is_failed_and_the_pass_goes_on_to_the_next ... ok
+test resume::tests::fleet::the_boot_resume_starts_through_the_registry_so_the_task_claim_refuses_a_second_worker_of_the_task ... ok
+test resume::tests::fresh::a_failed_spawn_leaves_the_row_exited_with_its_error ... ok
+test resume::tests::fresh::a_manager_start_in_a_barred_project_is_refused_and_a_plain_one_is_not ... ok
+test resume::tests::fresh::a_manager_start_inserts_a_live_row_and_spawns_a_fresh_claude ... ok
+test resume::tests::fresh::a_manager_start_of_a_worker_profile_with_a_human_grant_is_allowed ... ok
+test resume::tests::fresh::a_plain_start_enforces_the_check_and_a_worker_profile_with_a_human_grant_carries_nothing_onto_it ... ok
+test resume::tests::fresh::a_plain_start_forces_plain_and_an_auto_start_follows_the_profile ... ok
+test resume::tests::fresh::a_start_error_maps_to_the_failure_the_route_answers ... ok
+test resume::tests::fresh::a_profile_derived_manager_is_refused_beside_a_live_manager_too ... ok
+test resume::tests::fresh::a_rolled_back_fresh_start_never_words_its_error_as_a_resume ... ok
+test resume::tests::fresh::a_second_live_manager_of_the_agent_is_refused_naming_the_holder_and_writes_nothing ... ok
+test resume::tests::fresh::a_start_that_forces_a_codex_manager_to_claude_files_its_audit_event ... ok
+test resume::tests::fresh::an_agent_driven_manager_start_of_a_worker_profile_with_a_human_grant_is_refused ... ok
+test resume::tests::fresh::an_unknown_agent_is_refused_before_anything_is_written ... ok
+test resume::tests::fresh::two_simultaneous_manager_starts_of_one_agent_spawn_exactly_one ... ok
+test resume::tests::fresh::an_agent_driven_manager_start_is_a_manager_start_in_every_other_way ... ok
+test resume::tests::kickoff::a_barred_manager_start_is_refused_before_any_note_is_touched ... ok
+test resume::tests::kickoff::a_forged_frame_in_a_stored_note_reaches_the_session_escaped_with_the_digests_own_fence_last ... ok
+test resume::tests::kickoff::a_fresh_session_is_named_for_its_role_and_a_worker_for_its_agent ... ok
+test resume::tests::kickoff::a_manager_prompt_is_the_where_things_live_block_then_the_agents_own_prompt ... ok
+test resume::tests::kickoff::a_manager_prompt_names_the_folded_work_dir_of_a_dotdot_work_root ... ok
+test resume::tests::kickoff::a_project_id_that_is_not_a_plain_token_names_no_work_dir_so_the_prompt_leaves_the_line_out ... ok
+test resume::tests::kickoff::a_manager_start_delivers_the_plan_block_after_its_prompt_with_a_forged_frame_escaped ... ok
+test resume::tests::kickoff::a_memory_read_that_fails_leaves_an_exited_row_with_its_error_and_spawns_nothing ... ok
+test resume::tests::kickoff::a_resume_of_the_same_session_id_after_its_first_run_ended_unready_is_not_given_the_first_runs_prompt ... ok
+test resume::tests::kickoff::a_second_live_manager_start_is_refused_before_any_note_is_touched ... ok
+test resume::tests::kickoff::a_session_that_ends_before_it_is_ready_is_given_nothing_and_a_later_start_of_the_agent_gets_its_own ... ok
+test resume::tests::kickoff::a_stamp_that_fails_to_write_leaves_an_exited_row_with_no_digest_and_spawns_nothing ... ok
+test resume::tests::kickoff::a_start_of_a_project_with_no_notes_delivers_its_prompt_alone_and_stamps_the_empty_pool ... ok
+test resume::tests::kickoff::a_start_delivers_the_memory_digest_after_the_plan_block_stamps_the_pool_and_marks_the_notes_retrieved ... ok
+test resume::tests::kickoff::a_start_of_a_worker_profile_delivers_the_plan_block_after_its_prompt_with_a_forged_frame_escaped ... ok
+test resume::tests::kickoff::a_plain_start_and_a_setup_or_auditor_profile_start_deliver_no_plan_block_though_the_project_names_one ... ok
+test resume::tests::kickoff::a_start_recalls_an_unpinned_note_that_matches_its_prompt_and_resolves_a_linked_request_live ... ok
+test resume::tests::kickoff::a_started_session_is_spawned_with_its_name_when_the_installed_claude_knows_the_flag_and_without_it_when_not ... ok
+test resume::tests::kickoff::an_agent_with_no_prompt_is_given_no_first_turn ... ok
+test resume::tests::kickoff::only_a_manager_start_files_the_discovery_block_event_and_it_says_nothing_was_injected ... ok
+test resume::tests::kickoff::the_agent_prompt_is_the_first_turn_after_ready_and_queues_behind_a_message_held_before_it ... ok
+test resume::tests::kill_all::a_failed_park_check_is_logged_and_neither_the_live_workers_nor_the_other_parked_ones_are_missed ... ok
+test resume::tests::kill_all::a_failed_retirement_is_logged_the_worker_is_still_stopped_and_every_later_worker_is_still_handled ... ok
+test resume::tests::kill_all::a_held_row_that_cannot_be_read_is_retried_then_decided_from_its_claim_and_otherwise_left_alone_and_reported ... ok
+test resume::tests::kill_all::a_live_worker_is_retired_before_its_stop_is_requested ... ok
+test resume::tests::kill_all::a_worker_only_the_registry_holds_is_retired_then_stopped_once_after_the_live_rows_and_before_the_parked_ones ... ok
+test resume::tests::kill_all::the_registry_is_swept_even_when_the_worker_rows_cannot_be_listed_and_the_error_is_still_answered ... ok
+test resume::tests::kill_all::the_kill_stops_and_counts_live_workers_only_and_retires_parked_ones_too ... ok
+test resume::tests::kill_in_flight::a_boot_or_crash_recovery_pass_that_decided_before_a_kill_skips_the_worker_and_never_counts_a_crash ... ok
+test resume::tests::kill_in_flight::a_boot_pass_with_no_pause_check_of_its_own_is_held_by_the_pause_at_the_claim ... ok
+test resume::tests::kill_in_flight::a_boot_recovery_that_began_before_a_kill_resumes_its_manager_and_skips_its_worker ... ok
+test resume::tests::kill_in_flight::a_crash_recovery_the_kill_refused_closes_its_episode_so_no_later_tick_gives_up ... ok
+test resume::tests::kill_in_flight::a_fresh_worker_start_that_decided_before_a_kill_is_refused_at_its_claim_and_its_worker_is_retired ... ok
+test resume::tests::kill_in_flight::a_human_resume_decided_before_the_kill_is_refused_and_one_decided_after_it_starts ... ok
+test resume::tests::kill_in_flight::a_kill_refused_start_whose_retirement_cannot_be_filed_fails_closed_and_its_wake_is_dropped ... ok
+test resume::tests::kill_in_flight::a_non_worker_the_registry_holds_survives_the_kill ... ok
+test resume::tests::kill_in_flight::a_park_wake_in_flight_when_the_whole_kill_ran_is_dropped_by_the_retirement_the_walk_filed ... ok
+test resume::tests::kill_in_flight::a_park_wake_is_held_by_a_pause_latched_after_its_own_check_and_a_plain_wake_is_not ... ok
+test resume::tests::kill_in_flight::a_park_wake_that_passed_its_pause_check_is_deferred_when_a_kill_lands_before_its_claim ... ok
+test resume::tests::kill_in_flight::a_restore_clicked_before_the_kill_is_refused_even_when_it_first_runs_after_the_kill ... ok
+test resume::tests::kill_in_flight::a_restore_decided_before_the_kill_is_refused_too ... ok
+test resume::tests::kill_in_flight::a_start_whose_slot_is_in_place_is_retired_and_stopped_the_moment_it_is_up_even_with_an_archived_row_the_count_leaves_out ... ok
+test resume::tests::kill_in_flight::a_wake_of_an_unparked_worker_that_a_kill_refused_is_deferred_once_and_the_next_tick_never_resumes_it ... ok
+test resume::tests::kill_in_flight::an_unattended_resume_that_decided_before_a_kill_is_refused_at_its_claim_even_after_the_pause_is_lifted ... ok
+test resume::tests::kill_in_flight::an_unattended_resume_that_passed_its_own_pause_check_is_held_by_a_pause_latched_before_its_claim ... ok
+test resume::tests::kill_in_flight::the_crash_recoverer_is_held_by_the_latch_the_gateway_pauses ... ok
+test resume::tests::mcp_gate::a_bad_token_and_a_dead_process_are_refused_with_the_same_answer ... ok
+test resume::tests::kill_in_flight::the_crash_recoverer_reads_the_real_epoch_and_carries_the_epoch_it_was_given_to_the_claim ... ok
+test resume::tests::mcp_gate::a_session_in_its_exit_window_is_refused_while_the_registry_still_holds_the_id ... ok
+test resume::tests::mcp_gate::a_session_whose_spawn_is_still_in_flight_is_refused_and_is_served_once_live ... ok
+test resume::tests::mcp_gate::a_session_with_a_live_process_and_its_own_token_passes_the_gate ... ok
+test resume::tests::mcp_gate::a_stopped_session_whose_token_still_verifies_is_refused_by_liveness_alone ... ok
+test resume::tests::mcp_gate::an_archived_session_is_refused_even_when_its_row_and_its_token_remain ... ok
+test resume::tests::mcp_gate::an_unknown_session_is_refused_as_unauthorized_not_as_unknown ... ok
+test resume::tests::mcp_gate::the_judges_fixed_table_makes_a_seeded_session_reachable_and_nothing_else ... ok
+test resume::tests::park_wake::a_due_wake_of_a_parked_worker_with_a_free_seat_brings_it_back_and_ends_the_park ... ok
+test resume::tests::park_wake::a_failure_no_later_tick_can_fix_drops_the_wake_and_tells_the_manager ... ok
+test resume::tests::park_wake::a_full_cap_defers_the_wake_and_tells_the_manager_once_per_episode ... ok
+test resume::tests::park_wake::a_park_wake_that_lost_the_resume_lock_to_another_start_queues_no_plan_and_is_superseded ... ok
+test resume::tests::park_wake::a_pause_holds_the_wake_before_the_cap_is_even_looked_at ... ok
+test resume::tests::park_wake::a_pause_that_lands_while_a_park_wake_waits_for_the_resume_lock_stops_it_spawning ... ok
+test resume::tests::park_wake::a_plain_wake_resumes_while_orchestration_is_paused ... ok
+test resume::tests::park_wake::a_start_refused_because_the_daemon_is_stopping_defers_the_wake_on_both_paths ... ok
+test resume::tests::park_wake::a_wake_decided_after_a_kill_all_that_was_lifted_resumes_a_parked_worker_and_a_plain_one ... ok
+test resume::tests::park_wake::a_wake_for_a_session_that_cannot_be_resumed_at_all_is_dropped_without_a_manager_note ... ok
+test resume::tests::park_wake::a_wake_for_a_session_inside_its_exit_window_defers_on_both_paths ... ok
+test resume::tests::park_wake::a_wake_that_is_not_for_a_parked_worker_reads_no_plan ... ok
+test resume::tests::park_wake::the_current_plan_of_a_timed_wake_is_read_after_the_resume_and_queued_alone ... ok
+test resume::tests::park_wake::the_gateways_pause_latch_holds_a_parked_workers_wake_and_the_resume_releases_it ... ok
+test resume::tests::park_wake::the_episode_ends_when_the_worker_resumes_so_a_later_full_cap_tells_the_manager_again ... ok
+test resume::tests::recycle::a_barred_project_refuses_the_recycle_and_files_the_barred_event_leaving_the_manager_untouched ... ok
+test resume::tests::recycle::a_prompt_that_could_not_be_composed_refuses_the_recycle_and_a_composed_one_passes ... ok
+test resume::tests::recycle::a_blank_handoff_is_refused_before_anything_is_written ... ok
+test resume::tests::recycle::a_failed_spawn_unlinks_and_archives_the_successor_clears_the_marker_and_files_the_failure_under_the_predecessor ... ok
+test resume::tests::recycle::a_manager_is_recycled_at_most_once ... ok
+test resume::tests::recycle::a_recycle_starts_a_linked_marked_successor_one_generation_on_and_hands_it_the_handoff ... ok
+test resume::tests::recycle::a_row_pinned_grant_is_carried_from_the_old_row_to_the_successor ... ok
+test resume::tests::recycle::only_a_manager_session_is_recycled ... ok
+test resume::tests::recycle::the_anti_double_recycle_check_precedes_the_project_and_agent_reads ... ok
+test resume::tests::recycle_settle::a_halt_names_the_question_that_stayed_with_the_predecessor ... ok
+test resume::tests::recycle_settle::a_hand_back_whose_durable_read_fails_files_no_recovery_and_no_nudge_but_still_clears_the_marker ... ok
+test resume::tests::recycle_settle::a_late_ready_resolves_a_halted_alert ... ok
+test resume::tests::recycle_settle::a_late_ready_resolves_a_non_timeout_alert ... ok
+test resume::tests::recycle_settle::a_parked_worker_rides_the_recycle_and_an_exited_unparked_one_stays ... ok
+test resume::tests::recycle_settle::a_ready_successor_owns_the_fleet_and_the_predecessor_is_then_stopped_and_the_marker_cleared ... ok
+test resume::tests::recycle_settle::a_successor_that_dies_before_ready_hands_the_fleet_back_and_is_retired ... ok
+test resume::tests::recycle_settle::a_successor_that_never_confirms_raises_the_timeout_alert_and_a_late_ready_resolves_it_and_cancels_the_stale_question ... ok
+test resume::tests::recycle_settle::an_incomplete_handoff_halts_with_both_managers_live_the_marker_cleared_and_the_halt_event_filed ... ok
+test resume::tests::recycle_settle::halted::a_clean_reattempt_resolves_hands_the_note_on_and_retires_the_predecessor ... ok
+test resume::tests::recycle_settle::halted::a_dead_predecessors_handoff_is_settled_forward_from_the_successor_only_once_the_fault_is_gone ... ok
+test resume::tests::recycle_settle::halted::a_forward_settle_queues_behind_an_actor_that_is_inside_its_move ... ok
+test resume::tests::recycle_settle::halted::a_forward_settle_whose_resolution_cannot_be_recorded_refuses_without_the_store_error ... ok
+test resume::tests::recycle_settle::halted::a_halt_files_both_nudge_rows_whole_and_leaves_the_halted_marker_to_the_boot ... ok
+test resume::tests::recycle_settle::halted::a_halted_successor_that_dies_before_ready_is_reclaimed_by_the_watch_and_the_predecessor_is_never_stopped ... ok
+test resume::tests::recycle_settle::halted::a_halted_successors_self_recycle_is_refused_once_per_channel_while_its_predecessor_is_live ... ok
+test resume::tests::recycle_settle::halted::a_hand_back_that_failed_after_the_claim_is_completed_by_the_next_reclaim ... ok
+test resume::tests::recycle_settle::halted::a_live_watch_files_nothing_more_once_a_reattempt_has_finished_the_hand_back ... ok
+test resume::tests::recycle_settle::halted::a_ready_halted_successor_closes_the_alert_and_cancels_no_question ... ok
+test resume::tests::recycle_settle::halted::a_reattempt_does_not_wait_for_the_receipt_of_its_handoff_note_and_its_stop_ends_the_wait ... ok
+test resume::tests::recycle_settle::halted::a_reattempt_is_refused_for_a_session_that_is_not_a_halted_predecessor_or_for_a_blank_note ... ok
+test resume::tests::recycle_settle::halted::a_reattempt_never_reclaims_a_resumable_successor_that_completed_a_turn_and_says_what_happens_next ... ok
+test resume::tests::recycle_settle::halted::a_reattempt_queues_behind_an_actor_that_is_inside_its_move_and_then_resolves_wholly ... ok
+test resume::tests::recycle_settle::halted::a_reattempt_reclaims_for_a_successor_that_died_with_nothing_to_keep ... ok
+test resume::tests::recycle_settle::halted::a_reattempt_with_a_step_still_failing_stays_split_and_files_the_failure ... ok
+test resume::tests::recycle_settle::halted::a_resolution_that_cannot_be_recorded_refuses_and_never_starts_the_settle_that_stops_the_caller ... ok
+test resume::tests::recycle_settle::halted::a_resolved_reattempt_hands_a_question_filed_after_a_halted_alert_to_the_successor_uncancelled ... ok
+test resume::tests::recycle_settle::halted::a_shutdown_ends_the_halted_watch_and_decides_nothing ... ok
+test resume::tests::recycle_settle::halted::a_recorded_handoff_note_is_not_undelivered_and_one_that_landed_nowhere_is_filed ... ok
+test resume::tests::recycle_settle::halted::a_successor_whose_start_is_in_progress_is_alive_and_is_never_reclaimed ... ok
+test resume::tests::recycle_settle::halted::an_already_retired_successor_of_a_dead_predecessor_files_no_successor_died_alert ... ok
+test resume::tests::recycle_settle::halted::finish::a_boot_finish_moves_the_exited_workers_too_and_its_nudge_says_how_many_came_back_live_and_exited ... ok
+test resume::tests::recycle_settle::halted::finish::a_boot_finish_started_before_the_recovery_pass_resumed_the_predecessor_files_no_died_alert ... ok
+test resume::tests::recycle_settle::halted::finish::a_claim_that_stopped_before_its_recovery_is_finished_at_the_next_boot_exactly_once ... ok
+test resume::tests::recycle_settle::halted::finish::a_dead_predecessor_is_never_resurrected_and_the_pair_is_alerted_once_across_triggers ... ok
+test resume::tests::recycle_settle::halted::finish::a_faulting_owed_pair_refuses_three_recycles_and_the_fourth_proceeds_with_an_alert ... ok
+test resume::tests::recycle_settle::halted::finish::a_finish_queues_behind_an_actor_that_is_inside_its_move ... ok
+test resume::tests::recycle_settle::halted::finish::a_finisher_waits_for_a_dead_predecessor_and_finishes_once_it_is_live_again ... ok
+test resume::tests::recycle_settle::halted::finish::a_lineage_already_recovered_is_untouched_by_every_trigger ... ok
+test resume::tests::recycle_settle::halted::finish::a_live_finish_leaves_an_exited_worker_on_the_retired_successor ... ok
+test resume::tests::recycle_settle::halted::finish::a_live_settle_whose_hand_back_fails_after_the_claim_is_finished_by_a_finisher ... ok
+test resume::tests::recycle_settle::halted::finish::a_live_successor_is_never_retired_by_a_finish ... ok
+test resume::tests::recycle_settle::halted::finish::a_live_successor_owed_pair_never_blocks_a_recycle ... ok
+test resume::tests::recycle_settle::halted::finish::a_pair_retired_before_the_boot_is_finished_with_the_boot_scope_by_a_recycle_too ... ok
+test resume::tests::recycle_settle::halted::finish::a_planted_pair_whose_predecessor_was_superseded_is_closed_by_the_state_alone ... ok
+test resume::tests::recycle_settle::halted::finish::a_reattempt_finishes_every_owed_pair_of_its_predecessor ... ok
+test resume::tests::recycle_settle::halted::finish::a_reattempt_finishes_its_own_retired_but_unrecovered_successor_and_answers_a_reclaim ... ok
+test resume::tests::recycle_settle::halted::finish::a_reattempt_that_faults_after_its_claim_is_finished_by_the_background_finisher_once_the_fault_lifts ... ok
+test resume::tests::recycle_settle::halted::finish::a_reattempt_that_finishes_one_pair_and_faults_on_another_names_both ... ok
+test resume::tests::recycle_settle::halted::finish::a_second_trigger_for_the_same_pair_starts_no_second_finisher ... ok
+test resume::tests::recycle_settle::halted::finish::a_recycle_finishes_what_is_owed_first_and_refuses_while_a_step_still_fails ... ok
+test resume::tests::recycle_settle::halted::finish::a_stop_ends_the_background_finisher_and_leaves_the_hand_back_for_the_next_boot ... ok
+test resume::tests::recycle_settle::halted::finish::an_archived_predecessor_is_waited_for_and_finished_once_it_is_resumed ... ok
+test resume::tests::recycle_settle::halted::finish::the_boot_finish_waits_for_the_recovery_pass_to_end ... ok
+test resume::tests::recycle_settle::halted::finish::the_boot_finish_lists_nothing_until_the_recovery_pass_ended ... ok
+test resume::tests::recycle_settle::halted::finish::the_died_alert_is_deduped_by_its_own_reason_and_filed_once_by_concurrent_paths ... ok
+test resume::tests::recycle_settle::halted::finish::the_settle_marker_and_the_retired_key_are_never_apart_across_a_failed_retirement ... ok
+test resume::tests::recycle_settle::halted::finish::two_owed_pairs_of_a_dead_predecessor_are_alerted_once_each_across_many_polls ... ok
+test resume::tests::recycle_settle::halted::hand_back::a_hand_back_whose_completion_marker_cannot_be_filed_is_tried_again_and_files_everything_once ... ok
+test resume::tests::recycle_settle::halted::hand_back::a_reattempt_runs_on_a_tracked_task_that_a_stop_waits_for ... ok
+test resume::tests::recycle_settle::halted::hand_back::a_reattempt_whose_hand_back_marker_cannot_be_filed_answers_the_store_fault ... ok
+test resume::tests::recycle_settle::halted::hand_back::a_recycle_runs_on_a_tracked_task_that_a_stop_waits_for ... ok
+test resume::tests::recycle_settle::halted::hand_back::a_store_fault_inside_a_recycle_answers_the_store_fault_through_the_tool ... ok
+test resume::tests::recycle_settle::halted::hand_back::a_successor_brought_back_while_the_watch_waits_for_the_lineage_is_never_reclaimed ... ok
+test resume::tests::recycle_settle::halted::hand_back::an_already_retired_successor_of_a_dead_predecessor_with_an_unfinished_hand_back_is_reported ... ok
+test resume::tests::recycle_settle::halted::hand_back::the_watch_retries_a_refused_hand_back_marker_on_its_next_tick_and_files_everything_once ... ok
+test resume::tests::recycle_settle::halted::owed::a_marker_that_fails_for_one_pair_ends_no_pairs_episode ... ok
+test resume::tests::recycle_settle::halted::owed::a_pre_boot_pair_whose_timestamp_is_later_than_the_boot_still_gets_the_boot_scope ... ok
+test resume::tests::recycle_settle::halted::owed::a_proceed_whose_start_fails_resets_the_count ... ok
+test resume::tests::recycle_settle::halted::owed::a_refusal_is_worded_as_a_count_only_once_it_is_durable ... ok
+test resume::tests::recycle_settle::halted::owed::a_refusal_stamped_earlier_than_the_marker_but_appended_after_it_is_counted ... ok
+test resume::tests::recycle_settle::halted::owed::an_alert_filed_while_another_pair_refuses_does_not_reset_the_count ... ok
+test resume::tests::recycle_settle::halted::owed::an_unreadable_log_and_an_unwritable_alert_refuse_and_say_both ... ok
+test resume::tests::recycle_settle::halted::owed::an_alert_for_an_unreadable_owed_list_names_no_pair ... ok
+test resume::tests::recycle_settle::halted::owed::an_unreadable_log_files_the_alert_and_the_recycle_proceeds ... ok
+test resume::tests::recycle_settle::halted::owed::the_nudge_of_a_pair_reopened_twice_names_the_latest_replacement ... ok
+test resume::tests::recycle_settle::halted::owed::the_fourth_recycle_proceeds_only_once_its_alert_is_durable ... ok
+test resume::tests::recycle_settle::halted::owed::every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert ... ok
+test resume::tests::recycle_settle::halted::owed::the_nudge_of_a_pair_the_halted_reconcile_reopened_names_the_lost_replacement ... ok
+test resume::tests::recycle_settle::halted::owed::the_nudge_of_a_reopened_pair_names_the_lost_replacement ... ok
+test resume::tests::recycle_settle::halted::owed::the_recycle_after_the_bound_proceeds_only_once_its_episode_boundary_is_durable ... ok
+test resume::tests::recycle_settle::halted::owed::two_faulting_owed_pairs_are_each_refused_and_counted_on_their_own ... ok
+test resume::tests::recycle_settle::halted::the_daemons_pause_latch_withdraws_the_promise_of_an_automatic_recovery_for_its_own_scope_and_the_global_one ... ok
+test resume::tests::recycle_settle::halted::the_late_ready_cancel_spares_a_question_filed_before_the_alert ... ok
+test resume::tests::recycle_settle::halted::the_settles_close_cancels_a_question_filed_after_a_halted_alert_and_spares_an_earlier_one ... ok
+test resume::tests::recycle_settle::halted::the_watch_waits_for_a_resumable_successor_with_a_trigger_and_alerts_once_that_it_is_waiting ... ok
+test resume::tests::recycle_settle::halted::the_watchs_reclaim_queues_behind_an_actor_that_is_inside_its_move_and_then_hands_the_fleet_back_wholly ... ok
+test resume::tests::recycle_settle::when_both_managers_die_the_loss_is_filed_and_the_dead_successor_is_left_exactly_as_it_was ... ok
+test resume::tests::scheduled::a_rebind_and_demotion_that_land_between_the_start_reads_never_hand_the_new_profile_the_humans_authority ... ok
+test resume::tests::scheduled::a_schedule_of_another_agent_vouches_for_nobody ... ok
+test resume::tests::scheduled::a_schedule_rebound_to_an_agent_after_it_fell_due_no_longer_vouches_for_the_human ... ok
+test resume::tests::scheduled::a_scheduled_start_pins_scheduled_spawn_and_carries_the_schedule_prompt_after_the_manager_block ... ok
+test resume::tests::scheduled::only_a_schedule_a_human_created_carries_a_human_set_grant_onto_the_manager_role ... ok
+test resume::tests::scheduled::the_host_reports_a_refused_start_as_its_error_text ... ok
+test resume::tests::scheduled::the_host_starts_managers_and_never_falls_back_to_one_for_an_auditor ... ok
+test resume::tests::scheduled::a_scheduled_start_with_no_notice_reads_its_own_and_an_ordinary_manager_start_is_not_scheduled ... ok
+test resume::tests::stop::a_graceful_stop_sends_ctrl_c_and_does_not_kill_a_session_that_exits_on_it ... ok
+test resume::tests::stop::a_hard_stop_during_a_graceful_one_kills_promptly ... ok
+test resume::tests::stop::a_hard_stop_kills_the_tree_at_once_and_the_session_leaves_the_registry ... ok
+test resume::tests::stop::a_second_stop_of_a_stopped_session_is_harmless ... ok
+test resume::tests::stop::an_unknown_session_is_answered_and_leaves_no_trace ... ok
+test resume::tests::stop::a_stop_during_a_resumes_start_kills_the_engine_that_comes_up_and_files_the_retirement_first ... ok
+test resume::tests::stop::stopping_a_worker_cancels_its_wakes_and_files_the_retirement_before_the_answer ... ok
+test resume::tests::stop::stopping_anything_but_a_worker_retires_nothing ... ok
+test resume::tests::the_halted_partner_of_a_recycle_may_run_beside_its_predecessor_but_not_a_third_manager ... ok
+test resume::tests::stop::the_shutdown_waits_for_a_stop_that_was_answered_but_has_not_finished ... ok
+test resume::tests::unpark::a_configured_cap_becomes_a_slot_count_the_way_the_reference_judges_it ... ok
+test resume::tests::the_service_answers_the_gateway_with_the_failure_each_error_maps_to ... ok
+test resume::tests::two_concurrent_resumes_of_one_session_start_it_once_and_leave_the_row_live ... ok
+test resume::tests::two_managers_of_one_agent_resumed_together_start_exactly_one ... ok
+test resume::tests::unpark::a_resume_of_a_parked_worker_ends_the_park_and_deletes_its_own_wake_and_no_other ... ok
+test resume::tests::unpark::a_resume_of_a_worker_that_is_not_parked_files_no_unpark_and_deletes_no_wake ... ok
+test resume::tests::unpark::a_resume_that_fails_leaves_the_worker_parked_with_its_wake ... ok
+test resume::tests::unpark::a_worker_that_was_never_retired_files_no_lift_and_an_automatic_resume_cannot_lift ... ok
+test resume::tests::unpark::at_a_full_cap_a_park_wake_defers_a_managers_resume_is_refused_and_a_plain_resume_is_not_counted ... ok
+test resume::tests::unpark::only_a_worker_can_be_parked_so_a_manager_resume_files_no_unpark ... ok
+test resume::tests::unpark::the_capacity_read_counts_what_the_claim_counts ... ok
+test resume::tests::unpark::the_human_override_keeps_its_own_lift_reason ... ok
+test resume::tests::unpark::the_narrow_lift_never_passes_a_recycle ... ok
+test resume::tests::unpark::the_narrow_retirement_lift_passes_only_the_retirement_and_says_who_lifted_it ... ok
+test spawn::hook_consumer::tests::a_refused_engine_id_is_shown_by_its_length_only ... ok
+test spawn::hook_consumer::tests::a_capture_held_back_while_its_run_ends_writes_nothing_afterwards ... ok
+test spawn::hook_consumer::tests::a_failed_engine_id_write_flags_the_session_and_it_still_becomes_ready ... ok
+test spawn::hook_consumer::tests::a_refused_cap_hook_leaves_no_mark_in_flight ... ok
+test spawn::hook_consumer::tests::a_repeated_session_start_with_the_same_id_changes_and_announces_nothing ... ok
+test spawn::hook_consumer::tests::a_session_start_for_a_session_the_registry_does_not_hold_does_nothing ... ok
+test spawn::hook_consumer::tests::a_session_start_is_applied_when_its_gateway_share_is_full_of_never_dropped_hooks ... ok
+test spawn::hook_consumer::tests::a_session_start_records_the_engine_id_then_the_first_ready_and_announces_each_after_its_commit ... ok
+test spawn::hook_consumer::tests::a_session_start_that_arrives_while_the_start_is_in_flight_still_takes_effect ... ok
+test spawn::hook_consumer::tests::a_session_start_that_names_no_engine_id_makes_the_session_ready_and_records_no_id ... ok
+test spawn::hook_consumer::tests::a_session_start_whose_barrier_times_out_waits_again_and_then_takes_effect ... ok
+test spawn::hook_consumer::tests::only_a_stop_failure_that_is_a_usage_limit_is_flagged_rate_limited ... ok
+test spawn::hook_consumer::tests::the_engine_id_is_validated_when_it_is_taken_off_the_hook_and_no_raw_refused_id_is_retained ... ok
+test spawn::hook_consumer::tests::a_session_start_with_another_id_rotates_the_engine_id_and_keeps_the_first_ready_stamp ... ok
+test spawn::hook_consumer::tests::the_session_layer_never_drops_exactly_what_the_gateway_queue_never_drops ... ok
+test spawn::hook_consumer::tests::a_usage_limit_stop_failure_is_reported_to_the_cap_sink_and_no_other_hook_is ... ok
+test spawn::hook_consumer::tests::an_engine_id_that_is_not_a_plain_token_is_never_recorded_and_the_session_still_becomes_ready ... ok
+test spawn::hook_consumer::tests::the_rate_limit_host_reads_busy_and_the_cap_hold_from_the_live_session ... ok
+
+test result: ok. 375 passed; 0 failed; 0 ignored; 0 measured; 874 filtered out; finished in 302.83s
+
+     Running unittests src\main.rs (target\debug\deps\loom-82a2a89b2d28642e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\boot_order.rs (target\debug\deps\boot_order-35934e86c173089e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 55 filtered out; finished in 0.00s
+
+     Running tests\build_script.rs (target\debug\deps\build_script-5159bfbb6bef104b.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests\cap_drain_registry.rs (target\debug\deps\cap_drain_registry-355f5a161c73840c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests\claim_builder.rs (target\debug\deps\claim_builder-df33a8963dc97924.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running tests\close_releases_home.rs (target\debug\deps\close_releases_home-7616b203c4cb3376.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests\crash_surface.rs (target\debug\deps\crash_surface-349398744ad82342.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests\env_manifest.rs (target\debug\deps\env_manifest-be97ff905cc07bd9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests\failed_boot_release.rs (target\debug\deps\failed_boot_release-3735b7d70f0c6f85.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests\fleet_signals.rs (target\debug\deps\fleet_signals-29230298bd95d8e0.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests\gitignore.rs (target\debug\deps\gitignore-a665e3b080ee02b1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests\home_normalised_once.rs (target\debug\deps\home_normalised_once-1ad3b8f231ba8b1a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests\real_home_precheck.rs (target\debug\deps\real_home_precheck-e98d7ff8f4ad7843.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests\recycle_carry.rs (target\debug\deps\recycle_carry-b9047e500389fffe.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests\recycle_late.rs (target\debug\deps\recycle_late-7a6056edef2db4cd.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests\resolve_spawn.rs (target\debug\deps\resolve_spawn-414af1b89d1997be.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests\scheduler_surface.rs (target\debug\deps\scheduler_surface-c8cf0dfb926c4bc2.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests\session_recorder.rs (target\debug\deps\session_recorder-24e83773c05225cc.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests\skill_warning.rs (target\debug\deps\skill_warning-709013f364b79b95.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests\spawn_world.rs (target\debug\deps\spawn_world-11cf92f7f85fda31.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

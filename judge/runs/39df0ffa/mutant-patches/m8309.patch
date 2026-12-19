@@ -1,0 +1,7 @@
+--- a/crates/loom/src/rate_limit/cap.rs
++++ b/crates/loom/src/rate_limit/cap.rs
+@@ -153,3 +153,3 @@
+             .await?
+-            .unwrap_or(candidate);
++            .map_or(candidate.clone(), |_| candidate.clone());
+         let tripped = decision

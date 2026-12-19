@@ -1,0 +1,30 @@
+RAM-GATE MemAvailable=7468196KB min=2621440KB waited=0s at 2026-12-02T00:09:42.293Z
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:8961) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PARTIAL  merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result  a second merge_batch for the same candidate set, fired while the first batch's gate is held, attaches to the first: the gate runs once and both callers get the same op id and the same landed commits  (1 checks, 1 SKIPPED, 7551ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none  workers landed together by merge_batch each have exactly one merge_done event naming the landed commit, and confirming one of them again answers already merged and adds none  (1 checks, 1 SKIPPED, 5523ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches  merge_batch does not assemble a branch that gained a commit after its review, reports it started:false with the re-review message and both tips, never confirms it on its own and keeps its branch, commit and card, while a reviewed unmoved branch and a never reviewed one land  (1 checks, 1 SKIPPED, 6587ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  merge-confirm-refuses-a-shallow-canonical-repo-before-the-gate-and-lands-on-a-full-clone  a confirm on a project whose repo is a depth-limited clone refuses before the gate with a shallow reason that names git fetch --unshallow and changes nothing, while the same confirm on a full clone lands  (8 checks, 48057ms)
+PARTIAL  merge-batch-retained-branch-rewritten-is-refused-as-held-and-nothing-lands  a retained branch whose history was rewritten so the batch's assembled tip is no longer its ancestor is reviewed with no late range and a warning and its confirm is refused as HELD naming the rewrite, leaving main, the branch and the worktree as they were  (1 checks, 1 SKIPPED, 6633ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PARTIAL  merge-batch-retained-branch-late-revert-still-lands-after-the-worker-merged-main-into-it  a retained branch whose worker then merged an older main commit, or the current main that brought the reverted file back, and committed one more file still lands its late revert and the new file, with the older commit's file and the branch's other work kept  (1 checks, 1 SKIPPED, 6569ms)
+        ~ SKIPPED the merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker  a manager asleep holds a human message and the copies of one worker's progress and done reports and of another worker's done report; landing the first worker with worker_merge_confirm drops both of its copies and marks their stored messages handed off in the order they were queued, while the human message and the other worker's copy stay, as the only two left, and reach the manager when it wakes  (20 checks, 108637ms)
+PASS  worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction  a worker whose turn ended on an in-progress card with no report is reminded to call worker_report once; the turn that reminder starts ends unreported too and draws no second reminder, read after a worker spawned later has drawn its own first reminder; a worker_message from its manager then re-opens the episode and the next turn end draws one more reminder  (4 checks, 403414ms)
+fatal: unknown rev --write-tree
+PARTIAL  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (1 checks, 1 SKIPPED, 6590ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  pty-merge-confirm-past-the-sync-budget-answers-pending-and-the-manager-is-later-told-once-by-a-note-of-the-right-kind  with the manager busy, a merge whose gate outlasts the synchronous wait answers pending with an op id and queues nothing yet, and when the gate then passes the manager's queue gets exactly one merge-done note, a warning, naming the worker, the task, the same op id and the landed subject, and the branch is on main, while a merge that settles in time queues no note  (9 checks, 62915ms)
+PASS  merge-quarantine-present-index-lock  a real .git/index.lock in the canonical repo refuses the confirm as a lock refusal, not a quarantine, raises no latch, and the same confirm lands once the lock is gone  (6 checks, 25759ms)
+PASS  gate-concurrency-is-bounded-by-the-cap  worker self-check gates from different workers never run more at once than gate_queue's cap  (1 checks, 68838ms)
+        > callSettled orch-worker-tools.mjs:257<-runner.mjs:280 worker_merge_confirm: answered 1061ms
+PASS  orch-worker-recycle-and-revive  worker_recycle hands a worker's worktree to a fresh generation, and worker_revive forks a merged worker onto a follow-up card; bad targets are refused  (11 checks, 43095ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+13/13 scenarios green, 65 checks, 6 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

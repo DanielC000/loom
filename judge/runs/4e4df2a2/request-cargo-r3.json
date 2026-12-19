@@ -1,0 +1,28 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-gateway", "loom"],
+  "testFilter": [
+    "hook_queue::tests::a_shrunk_",
+    "hook_queue::tests::a_flood_of_tiny",
+    "hook_queue::tests::a_megabyte_",
+    "hook::tests::a_flood_of_tiny",
+    "hook_queue::tests::a_session_whose_share",
+    "spawn::hook_consumer::tests::the_engine_id_is_validated",
+    "spawn::hook_consumer::tests::an_engine_id_that_is_not"
+  ],
+  "expectTests": [
+    "hook_queue::tests::a_shrunk_watched_hook_keeps_the_qualified_table_name_and_nothing_for_a_foreign_server_or_a_bare_name",
+    "hook_queue::tests::a_shrunk_hook_keeps_an_attribution_field_only_when_it_is_a_short_plain_token",
+    "hook_queue::tests::a_shrunk_hook_never_weighs_more_than_the_shrunk_maximum_whatever_its_fields_hold",
+    "hook_queue::tests::a_flood_of_tiny_never_dropped_hooks_fills_the_budget_by_the_floor_and_is_then_shrunk",
+    "hook_queue::tests::a_megabyte_tool_name_on_a_stop_hook_cannot_grow_the_queue_past_the_budget",
+    "hook_queue::tests::a_megabyte_server_name_on_a_watched_tool_hook_cannot_grow_the_queue_past_the_budget",
+    "hook::tests::a_flood_of_tiny_never_dropped_hooks_past_the_charged_budget_is_all_admitted_and_flags_each_session",
+    "hook_queue::tests::a_session_whose_share_is_full_of_never_dropped_hooks_still_has_its_next_never_dropped_hook_admitted",
+    "spawn::hook_consumer::tests::the_engine_id_is_validated_when_it_is_taken_off_the_hook_and_no_raw_refused_id_is_retained",
+    "spawn::hook_consumer::tests::an_engine_id_that_is_not_a_plain_token_is_never_recorded_and_the_session_still_becomes_ready"
+  ],
+  "tag": "4e4d-cargo-r3",
+  "retention_days": 7
+}

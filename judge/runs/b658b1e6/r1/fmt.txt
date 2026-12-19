@@ -1,0 +1,99 @@
+RAM-GATE FreePhysicalMemory=3226016KB min=524288KB waited=0s at 2026-12-06T09:43:06.834Z
+# MemAvailable=10676464kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): ff7c905ecad01ab399b67ffefc23ad3bdcb54a93
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-b658b1e6-r1/tree/crates/loom-mcp/src/setup_tools/skill_tools.rs:46:
+         .into_iter()
+         .map(|mut row| {
+             let editable = row.get("bundled").and_then(Value::as_bool) != Some(true);
+-            let content = if editable { row["name"].as_str().and_then(|n| store.read_skill(n)).map(|s| s.content).unwrap_or_default() } else { String::new() };
++            let content = if editable {
++                row["name"].as_str().and_then(|n| store.read_skill(n)).map(|s| s.content).unwrap_or_default()
++            } else {
++                String::new()
++            };
+             if let Value::Object(members) = &mut row {
+                 members.insert("editable".into(), json!(editable));
+                 if editable {
+Diff in <home>/loom-judge/r-b658b1e6-r1/tree/crates/loom-mcp/src/setup_tools/tests/skills.rs:30:
+ 
+     async fn user_skill_names(&self) -> Vec<String> {
+         let listed = self.data("skill_list", json!({})).await;
+-        listed["skills"].as_array().unwrap().iter().filter(|s| s["editable"] == true).map(|s| s["name"].as_str().unwrap().to_owned()).collect()
++        listed["skills"]
++            .as_array()
++            .unwrap()
++            .iter()
++            .filter(|s| s["editable"] == true)
++            .map(|s| s["name"].as_str().unwrap().to_owned())
++            .collect()
+     }
+ }
+ 
+Diff in <home>/loom-judge/r-b658b1e6-r1/tree/crates/loom-mcp/src/setup_tools/tests/skills.rs:77:
+ async fn the_refusals_run_in_the_reference_order() {
+     let f = fixture().await;
+     let widening = hooks_text("worker");
+-    let widening_error = format!("skill_write/skill_edit refused: this content carries a frontmatter `hooks:` registration (hooks){WIDENING_TAIL}");
++    let widening_error =
++        format!("skill_write/skill_edit refused: this content carries a frontmatter `hooks:` registration (hooks){WIDENING_TAIL}");
+     assert_eq!(f.write("Bad Name", &widening, None).await["error"], CONFIRM, "confirm before the name");
+     assert_eq!(f.write("note", &widening, Some(false)).await["error"], CONFIRM, "confirm before the content");
+     assert_eq!(f.write("Bad Name", &widening, Some(true)).await["error"], INVALID_NAME, "the name before the content");
+Diff in <home>/loom-judge/r-b658b1e6-r1/tree/crates/loom-mcp/src/setup_tools/tests/skills.rs:103:
+     let keys: Vec<&str> = made.as_object().unwrap().keys().map(String::as_str).collect();
+     assert_eq!(keys, ["ok", "name", "bundled", "skill"]);
+     assert_eq!((made["ok"].clone(), made["name"].clone(), made["bundled"].clone()), (json!(true), json!("note"), json!(false)));
+-    assert_eq!(
+-        made["skill"],
+-        json!({"name": "note", "description": "a note skill", "bundled": false, "provenance": "agent"})
+-    );
++    assert_eq!(made["skill"], json!({"name": "note", "description": "a note skill", "bundled": false, "provenance": "agent"}));
+     assert_eq!(f.skills.skill_provenance("note"), Some(Provenance::Agent));
+     assert_eq!(f.skills.read_skill("note").unwrap().content, skill_text("note", "one"));
+     f.write("note", &skill_text("note", "two"), Some(true)).await;
+Diff in <home>/loom-judge/r-b658b1e6-r1/tree/crates/loom-mcp/src/setup_tools/tests/skills.rs:163:
+     let text = std::fs::read_to_string(&file).unwrap();
+     assert_eq!(text.encode_utf16().count(), 48_001);
+     assert_eq!(spilled.as_object().unwrap().keys().collect::<Vec<_>>(), ["skillsFile", "skillsChars", "rowCount", "note"]);
+-    assert_eq!((spilled["skillsFile"].clone(), spilled["skillsChars"].clone(), spilled["rowCount"].clone()), (json!(file.display().to_string()), json!(48_001), json!(2)));
++    assert_eq!(
++        (spilled["skillsFile"].clone(), spilled["skillsChars"].clone(), spilled["rowCount"].clone()),
++        (json!(file.display().to_string()), json!(48_001), json!(2))
++    );
+     assert_eq!(
+         spilled["note"],
+         json!(format!(
+Diff in <home>/loom-judge/r-b658b1e6-r1/tree/crates/loom-mcp/src/setup_tools/tests.rs:77:
+         registry: setup_registry().unwrap(),
+     };
+     let id = |k: &str| ids[k].as_str().unwrap().to_owned();
+-    Fixture {
+-        tools,
+-        store,
+-        alpha: id("alphaProjectId"),
+-        beta: id("betaProjectId"),
+-        alpha_agent: id("alphaAgentId"),
+-        skills,
+-        scratch_root,
+-    }
++    Fixture { tools, store, alpha: id("alphaProjectId"), beta: id("betaProjectId"), alpha_agent: id("alphaAgentId"), skills, scratch_root }
+ }
+ 
+ fn project(id: &str, reserved: bool) -> Project {
+Diff in <home>/loom-judge/r-b658b1e6-r1/tree/crates/loom-mcp/src/spill.rs:23:
+ 
+ /// One safe path segment: `[A-Za-z0-9._-]+`, and neither `.` nor `..`. Every value joined into the scratch path must be one, so no caller can leave it.
+ fn is_path_segment(value: &str) -> bool {
+-    !value.is_empty() && value != "." && value != ".." && value.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
++    !value.is_empty()
++        && value != "."
++        && value != ".."
++        && value.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
+ }
+ 
+ /// Writes `text` to `<scratch_root>/<session_id>/<subdir>/<key>` when it is longer than `cap_units` UTF-16 units. The path is deterministic, so a
+EXIT=1
+EXIT=0

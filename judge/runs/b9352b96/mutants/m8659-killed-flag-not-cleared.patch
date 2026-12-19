@@ -1,0 +1,11 @@
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -415,7 +415,7 @@
+             tracing::info!(session = %self.id, "[rate-limit-resume] not held, no lift");
+             return false;
+         }
+-        let killed = std::mem::take(&mut self.killed_turn);
++        let killed = self.killed_turn;
+         if !self.kickoff_owed && !self.phase.is_busy() {
+             match self.last_prompt.clone() {
+                 Some(last) if killed => self.replay_killed_turn(last),

@@ -1,0 +1,12 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["boot::pin_tests::"],
+  "expectTests": [
+    "boot::pin_tests::a_loom_db_that_is_a_link_is_refused_with_its_own_reason"
+  ],
+  "expectOses": ["windows"],
+  "tag": "f7c02809-m7869",
+  "retention_days": 7
+}

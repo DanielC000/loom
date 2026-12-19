@@ -1,0 +1,38 @@
+Round 2 box legs, commit 88673e0eb3e21d13f7f2539228207bb72d98b550 (tree 2980e40c0c604975a2e276aa1e4ed9218c795e81). EXCERPTS of the three scrubbed gated-run logs
+(the full logs stayed in the session scratch: round 2 forbade copying files into the repo). Lines below are copied verbatim from them.
+
+== fmt ==
+RAM-GATE FreePhysicalMemory=3679076KB min=524288KB waited=0s at 2026-12-16T02:34:41.916Z
+judgebox run, commit 88673e0eb3e21d13f7f2539228207bb72d98b550 tree 2980e40c0c604975a2e276aa1e4ed9218c795e81 (card 126a7013, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 7335952 kB
+EXIT-fmt=0
+EXIT=0
+
+== clippy (--workspace --all-targets --locked -- -D warnings) ==
+RAM-GATE FreePhysicalMemory=6505392KB min=524288KB waited=0s at 2026-12-16T02:40:43.537Z
+judgebox run, commit 88673e0eb3e21d13f7f2539228207bb72d98b550 tree 2980e40c0c604975a2e276aa1e4ed9218c795e81 (card 126a7013, leg clippy, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 32s
+EXIT-clippy=0
+EXIT=0
+
+== test (--workspace --locked --no-fail-fast) ==
+RAM-GATE FreePhysicalMemory=6474908KB min=524288KB waited=0s at 2026-12-16T02:44:42.216Z
+judgebox run, commit 88673e0eb3e21d13f7f2539228207bb72d98b550 tree 2980e40c0c604975a2e276aa1e4ed9218c795e81 (card 126a7013, leg test, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+64 `test result: ok` lines, 0 `FAILED`
+The work-dir tests (all `ok`):
+test resume::tests::kickoff::a_project_id_that_is_not_a_plain_token_names_no_work_dir_so_the_prompt_leaves_the_line_out ... ok
+test resume::tests::kickoff::a_manager_prompt_names_the_folded_work_dir_of_a_dotdot_work_root ... ok
+test spawn::prepare::tests::env::the_project_work_dir_a_session_is_handed_is_the_folded_spelling_of_a_dotdot_work_root ... ok
+test project_work_dir::tests::a_posix_root_folds_like_path_posix_join ... ok
+test project_work_dir::tests::a_relative_root_comes_back_absolute_against_the_daemons_cwd ... ok
+test project_work_dir::tests::a_daemon_made_uuid_id_and_an_inner_dotted_name_are_plain_tokens ... ok
+test project_work_dir::tests::an_id_that_is_not_a_plain_token_is_refused_and_never_folded_into_the_path ... ok
+test project_dirs::tests::a_dotdot_root_removes_the_folded_directory ... ok
+test project_dirs::tests::a_link_at_the_project_name_under_a_dotdot_root_is_unlinked_not_followed ... ok
+test project_dirs::tests::a_symlink_before_dotdot_never_sends_the_removal_to_the_links_sibling ... ok
+test project_routes::tests::a_permanent_delete_never_reaches_the_sibling_a_symlink_before_dotdot_leads_the_os_to ... ok
+test project_routes::tests::an_archive_reports_the_bytes_of_the_folded_work_directory_of_a_dotdot_work_root ... ok
+test project_routes::tests::a_permanent_delete_removes_the_folded_work_directory_of_a_dotdot_work_root ... ok
+test setup_mount::tests::project_archive_measures_the_folded_work_directory_of_a_dotdot_work_root ... ok
+EXIT-test=0
+EXIT=0

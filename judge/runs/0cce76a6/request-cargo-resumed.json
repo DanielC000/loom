@@ -1,0 +1,26 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "resume::tests::a_resume_that_lost_the_lock",
+    "resume::tests::a_session_that_is_already_live",
+    "resume::tests::a_resume_that_arrives_while_the_first",
+    "park_wake::",
+    "wake::tests::",
+    "orchestration::tests::"
+  ],
+  "expectTests": [
+    "resume::tests::a_resume_that_lost_the_lock_to_a_start_reports_already_live_and_the_one_that_started_reports_started",
+    "resume::tests::a_session_that_is_already_live_is_returned_without_a_second_spawn",
+    "resume::tests::a_resume_that_arrives_while_the_first_is_still_starting_is_the_already_alive_no_op",
+    "resume::tests::park_wake::a_park_wake_that_lost_the_resume_lock_to_another_start_queues_no_plan_and_is_superseded",
+    "resume::tests::park_wake::the_current_plan_of_a_timed_wake_is_read_after_the_resume_and_queued_alone",
+    "wake::tests::a_wake_whose_session_another_path_brought_back_is_spent_and_sends_nothing",
+    "wake::tests::a_deferred_park_wake_goes_back_while_the_worker_is_still_parked",
+    "orchestration::tests::a_due_wake_resumes_its_session_and_is_delivered_through_the_wiring",
+    "orchestration::tests::the_wake_ticker_ends_after_the_schedule_runner"
+  ],
+  "tag": "0cce76a6-resumed",
+  "retention_days": 7
+}

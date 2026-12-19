@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-batch-landings-start-silent-and-alert-once-on-a-move-made-between-batches-with-a-trust-freeze  a first batch files nothing and stores the landed tip, a worker's bare update-ref of main between batches gives the next batch exactly one move event carrying both evidences and one trust-freeze event with a nudge each while it still lands, and the batch after and one after a human commit file nothing  (13 checks, 208643ms)
+        x it files exactly TWO events: the move alert, high with both evidences naming the worker's tip as to and a suspect on the branch, and the trust freeze, high with the tip-mismatch evidence -- expected [2,"high",true,"4426a37c45c37fecfb63729e2d678cf56f9a1be4",true,"master","primary","high",["untrusted-tip-mismatch"]] got [1,"high",true,"4426a37c45c37fecfb63729e2d678cf56f9a1be4",true,"master","primary",null,null]
+        x it nudges the manager twice, once for each, and the watermark is the batch's landed tip -- expected [2,"a1fccbafc52414533197175ea879cddda5246bdf"] got [1,"a1fccbafc52414533197175ea879cddda5246bdf"]
+        x the next batch lands and neither alert is filed again -- expected [true,2,2,2] got [true,2,1,1]
+        x a human commit between batches files nothing and the batch after it stores its own tip -- expected [true,2,2,"f2d601f8630f09a4a9c4cdb217fa2a21809eefb5"] got [true,2,1,"f2d601f8630f09a4a9c4cdb217fa2a21809eefb5"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21384) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-batch-landings-start-silent-and-alert-once-on-a-move-made-between-batches-with-a-trust-freeze: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-batch-landings-start-silent-and-alert-once-on-a-move-made-between-ba-1796013107971.log
+
+EXIT=1

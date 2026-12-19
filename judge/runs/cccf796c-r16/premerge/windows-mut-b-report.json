@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3545-a-skipped-check-deletes-the-watermark",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it",
+  "check": "the skipped check leaves its watermark where it was and files nothing -- expected [\"ce39d66db53d63f7bcd6564ffa53296e0f412d67\",0] got [null,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the skipped check leaves its watermark where it was and files nothing -- expected [\"97e62714d34dea6663a9e17be604522fb0d42c4b\",0] got [null,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the skipped check leaves its watermark where it was and files nothing -- expected [\"ad299921a0dfba778e7f183be6167835a1893270\",0] got [null,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "31aecce31fb617fb0d80eda4c2e96c5548218146",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3546-a-declined-boot-first-sight-files-nothing",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-first-sight-on-a-stray-branch-with-a-resolvable-default-stays-unseeded-and-files-one-low-event-once",
+  "check": "the stray first sight stays unseeded and files ONE low event naming the stray branch as seen and the default as expected -- expected [null,1,\"low\",true,\"boot-stray\",\"master\",\"boot\"] got [null,0,null,n",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stray first sight stays unseeded and files ONE low event naming the stray branch as seen and the default as expected -- expected [null,1,\"low\",true,\"boot-stray\",\"master\",\"boot\"] got [null,0,null,n",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stray first sight stays unseeded and files ONE low event naming the stray branch as seen and the default as expected -- expected [null,1,\"low\",true,\"boot-stray\",\"master\",\"boot\"] got [null,0,null,n",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "31aecce31fb617fb0d80eda4c2e96c5548218146",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3547-a-delivered-boot-alert-is-worded-as-a-landing-one",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing",
+  "check": "the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected [\"e50a5108b04d79bcbada798b80ff1e3567709dad\",1,true] got [\"e50a5108b04d79bcbada798",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected [\"d87904f0079e852979dc154a669596b7e6ba1219\",1,true] got [\"d87904f0079e852979dc154",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the boot does not advance the watermark, and the live manager got ONE nudge saying it was found at startup -- expected [\"9d7e0a374e72bb6909dbf7a0d29d8d5ebe4c9da6\",1,true] got [\"9d7e0a374e72bb6909dbf7a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "31aecce31fb617fb0d80eda4c2e96c5548218146",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3308-a-failing-ancestry-read-deletes-the-watermark",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-pass-skips-a-repo-with-no-branch-head-without-a-store-or-an-event-and-still-stores-the-keys-after-it",
+  "check": "a check whose ancestry read fails leaves its watermark, files nothing, and the pass still stores the trailing key -- expected [\"6d567d645bf0729528ed30801414aef943128ee5\",0,\"b366e9cbd7347c758b80edfb3d5",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a check whose ancestry read fails leaves its watermark, files nothing, and the pass still stores the trailing key -- expected [\"e1d2cb7a1029e30c92356644549b310cde670dab\",0,\"88bdfd351abc911e8cbf80225b2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a check whose ancestry read fails leaves its watermark, files nothing, and the pass still stores the trailing key -- expected [\"7211f9785239f94b124d669a10fa6486a8ff1e12\",0,\"63841581e7114f75e289345bd8e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "31aecce31fb617fb0d80eda4c2e96c5548218146",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ }
+]

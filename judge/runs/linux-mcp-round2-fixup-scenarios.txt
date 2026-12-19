@@ -1,0 +1,9 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+(node:411) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  mcp-tools-reject-an-unknown-argument-before-running  memory_write, wake_me and the Lead's session_message reject an unknown argument with a schema error naming it and a real parameter, and run nothing (no memory written, no wake scheduled, no message queued), while the same call without it still works  (14 checks, 15276ms)
+PASS  mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands  a card deferred behind one blocker card stays deferred until the blocker's branch lands on main, then clears once (persisted, nulling the blocker id, with no further write on later reads, from a list read as well as a get), a held flag survives the clear, a dangling blocker leaves it deferred, a plain deferral never clears, and a re-deferral after the clear sticks  (21 checks, 6777ms)
+PASS  mcp-scoped-connections-reach-only-their-own-project  a project-scoped connection can be granted and used only by agents of its own project (by id and by name), a global one by any, a foreign project's agent cannot be granted it, and asking for it by name is refused exactly like a name that never existed  (18 checks, 9025ms)
+PASS  mcp-worker-lookups-that-miss-hint-at-the-right-id-and-never-leak-another-manager  worker_status, worker_transcript, worker_report_get and the write tools answer an unknown id with 'no such worker session', a task id or its 8-character prefix with a did-you-mean naming the worker, another manager's worker with exactly 'not your worker', another manager's task id with no hint, and never reach the service for a miss  (55 checks, 28299ms)
+
+4/4 scenarios green, 108 checks, 0 skipped

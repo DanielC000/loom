@@ -1,0 +1,1102 @@
+[
+ {
+  "id": "m3180-a-gate-failure-notice-targets-the-originating-worker-after-a-recycle",
+  "firstPass": "killed",
+  "scenario": "db-a-gate-failure-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake",
+  "check": "the failure notice reached the successor exactly once, no completion notice reached it, and the retired worker got neither -- expected [{\"done\":0,\"failed\":1},{\"done\":0,\"failed\":0}] got [{\"done\":0,\"fai",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the failure notice reached the successor exactly once, no completion notice reached it, and the retired worker got neither -- expected [{\"done\":0,\"failed\":1},{\"done\":0,\"failed\":0}] got [{\"done\":0,\"fai",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the failure notice reached the successor exactly once, no completion notice reached it, and the retired worker got neither -- expected [{\"done\":0,\"failed\":1},{\"done\":0,\"failed\":0}] got [{\"done\":0,\"fai",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3181-a-delivered-gate-failure-notice-never-reaps-the-fallback-wake",
+  "firstPass": "killed",
+  "scenario": "db-a-gate-failure-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake",
+  "check": "only the wake set before the gate started is left, on the successor -- expected [[\"wake before the gate\"],[]] got [[\"fallback wake for the gate\",\"wake before the gate\"],[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left, on the successor -- expected [[\"wake before the gate\"],[]] got [[\"fallback wake for the gate\",\"wake before the gate\"],[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left, on the successor -- expected [[\"wake before the gate\"],[]] got [[\"fallback wake for the gate\",\"wake before the gate\"],[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3182-a-boot-alert-is-filed-again-at-every-boot",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "two further boots over the same move file nothing new -- expected 1 got 3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "two further boots over the same move file nothing new -- expected 1 got 3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "two further boots over the same move file nothing new -- expected 1 got 3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3183-the-boot-alert-dedupes-on-the-watermark-alone",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "a later, different move files again: two alerts, one per tip, both from the same watermark -- expected [[\"16d1840ca9efdc99b6aec270ef6aea608a7c0342\",\"7f49d07252066b79d57ee23a619c4434e3c890cd\"],[\"4422f6",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a later, different move files again: two alerts, one per tip, both from the same watermark -- expected [[\"b09db1c477830e0bee100402c91a8f9346586ee3\",\"f3bd8f22b14da0e7d114ac7224f334fb606ec55f\"],[\"53f834",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a later, different move files again: two alerts, one per tip, both from the same watermark -- expected [[\"42624450f5d8bac0ada2aec3003c2b04b50cb2b8\",\"680fafc47b9ff47a0aeed5ca15422d8c02c8c145\"],[\"d4d580",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3184-a-boot-alert-stores-the-watermark-too",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "a boot alert never stores the watermark: it is still where it was -- expected \"e0ffd9c82c1a7cdb6275c48221de70063fcf95f7\" got \"9024f652fa74f6e5bb85b7362d748e1e26ebc462\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a boot alert never stores the watermark: it is still where it was -- expected \"6d366b40f5b64c1cec99eea7042137cb8a2bcba6\" got \"43707e2173f289fbc2416ca4e2160f22db48fef8\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a boot alert never stores the watermark: it is still where it was -- expected \"ed067f98c757b2f6ac8824b20acd12d8de165ccd\" got \"4bb8ec321d751f47afe4b0fcb0cc4214aee00c9a\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3185-a-loom-tip-cap-skip-files-nothing",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark",
+  "check": "the cap skip files one low unverifiable event naming the skip -- expected [1,\"low\",true,\"loom-tip signal skipped (cap)\"] got [0,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the cap skip files one low unverifiable event naming the skip -- expected [1,\"low\",true,\"loom-tip signal skipped (cap)\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the cap skip files one low unverifiable event naming the skip -- expected [1,\"low\",true,\"loom-tip signal skipped (cap)\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3186-a-loom-tip-cap-skip-does-not-store-the-watermark",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark",
+  "check": "and the watermark is still stored at the new tip -- expected \"038520b4e70ef4f8f257e4f736a0b38bafd964ac\" got \"01d5450a81f31047974365185d9bbc916c5c6eaf\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "and the watermark is still stored at the new tip -- expected \"54d739d905d9c5f4f02a882758ac0f1901c460af\" got \"feeaee03e7961743ad5595fdaaf6b79fa056df22\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "and the watermark is still stored at the new tip -- expected \"5bff1f81380e8c75229f2dbeae255ab0deabd73f\" got \"6253d9d36cc8d30d51e6b22073091a9d656c2783\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3187-the-cap-event-is-filed-for-every-non-alert-verdict",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark",
+  "check": "control: with no cap trip nothing is filed and the watermark follows main -- expected [0,\"c1672b70367de383bce52f3c3214e53d59bf695e\"] got [1,\"c1672b70367de383bce52f3c3214e53d59bf695e\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "control: with no cap trip nothing is filed and the watermark follows main -- expected [0,\"b230062fd8c1b8526f36f285bd8a703d77e2044f\"] got [1,\"b230062fd8c1b8526f36f285bd8a703d77e2044f\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "control: with no cap trip nothing is filed and the watermark follows main -- expected [0,\"0ca82a137df2f2c494b2d1bc9bfab86ab4fba6c0\"] got [1,\"0ca82a137df2f2c494b2d1bc9bfab86ab4fba6c0\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3188-a-repo-path-rebind-that-changes-nothing-still-resets-the-baseline",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "a no-op rebind and a rename keep the watermark and file nothing, and the path is stored as it was spelled -- expected [\"193b14b06e279e36a8c1cd4f2e07baf555431e7b\",[],\"/tmp/ljr-tgTr7u/\"] got [null,[{\"id",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a no-op rebind and a rename keep the watermark and file nothing, and the path is stored as it was spelled -- expected [\"c09ad25f1fd29c7dd71231adbe45565e9d877928\",[],\"/tmp/ljr-4t9JB8/\"] got [null,[{\"id",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a no-op rebind and a rename keep the watermark and file nothing, and the path is stored as it was spelled -- expected [\"9836092bed8e6095c471681a3143b21330d9d098\",[],\"/tmp/ljr-S8EqUA/\"] got [null,[{\"id",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3189-a-rebind-over-an-unread-alert-files-a-low-event",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low",
+  "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3190-a-rebind-event-does-not-say-an-unread-alert-was-discarded",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low",
+  "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3191-a-removed-registry-key-event-names-an-empty-target-path",
+  "firstPass": "killed",
+  "scenario": "db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline",
+  "check": "removing y drops its watermark and files one event with no target path -- expected [null,1,\"y\",null] got [null,1,\"y\",\"\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "removing y drops its watermark and files one event with no target path -- expected [null,1,\"y\",null] got [null,1,\"y\",\"\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "removing y drops its watermark and files one event with no target path -- expected [null,1,\"y\",null] got [null,1,\"y\",\"\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3286-a-rebind-never-resets-the-baseline",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-zS8nop/\",\"/tmp/ljr-WBYfiN\"] got [{\"branch\":\"master\",\"sha\":",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-sayulN/\",\"/tmp/ljr-0cHbba\"] got [{\"branch\":\"master\",\"sha\":",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-aPQUmf/\",\"/tmp/ljr-r7bo3y\"] got [{\"branch\":\"master\",\"sha\":",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3287-a-rebind-deletes-another-key-for-the-boot-alert-marker",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low",
+  "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind files one high event carrying the marker's branch, from, to and evidence and saying an unread alert was discarded -- expected [1,\"high\",\"rebind\",true,\"master\",\"aaaaaaaa11111111\",\"bbbbbbbb22",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3288-a-second-first-sight-landing-on-the-same-stray-branch-files-again",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "and files no second event or nudge for the same fact -- expected [1,1] got [2,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "and files no second event or nudge for the same fact -- expected [1,1] got [2,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "and files no second event or nudge for the same fact -- expected [1,1] got [2,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3289-the-stray-branch-first-sight-event-is-high",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [1,\"high\",[\"first-sight-seeded-stray\"],",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [1,\"high\",[\"first-sight-seeded-stray\"],",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [1,\"high\",[\"first-sight-seeded-stray\"],",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3290-the-worker-landed-tip-column-is-added-with-a-default",
+  "firstPass": "killed",
+  "scenario": "db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them",
+  "check": "the old row keeps its commit ids and reads null in both new columns -- expected [{\"tip\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"base\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"worker_landed_tip\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the old row keeps its commit ids and reads null in both new columns -- expected [{\"tip\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"base\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"worker_landed_tip\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the old row keeps its commit ids and reads null in both new columns -- expected [{\"tip\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"base\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"worker_landed_tip\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3291-a-landing-writes-no-worker-tip",
+  "firstPass": "killed",
+  "scenario": "db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them",
+  "check": "the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",null,null],[\"5ad6b16a19d0dbf4cf0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",null,null],[\"2ac50e040900c061286",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",null,null],[\"744d07742ce87298fb4",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3292-a-landing-writes-the-mainline-branch-as-the-worker-branch",
+  "firstPass": "killed",
+  "scenario": "db-mainline-ledger-worker-tip-columns-are-added-once-to-a-table-that-predates-both-and-a-landing-then-fills-them",
+  "check": "the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",null,null],[\"0a3db5ebf06f01881ba",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",null,null],[\"7cbbdabd63442555b78",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the landing wrote a row with the squash commit, the worker's head and its branch, and the old row is untouched -- expected [[\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",null,null],[\"317e177b95f1adca78c",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3295-a-stale-watermark-that-no-longer-resolves-is-explained",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3296-a-boot-alert-is-never-filed",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"353beceb48ec85c450dfb1a448d4e2bd25280fbb\",\"0257a71350112733f1d02a25113bbeaa570bac02\"] got [0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"80a2039cb94cc8c5b0d1ba5a06935ce741c13acb\",\"4e792fd2cb5caac3c150e07bec12fbbcfcd3dff8\"] got [0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"b8a3a5f38fc2543bba3fc86a4df0fedf6fdc6480\",\"b43aa45f69186e034b9ff11c978324d2f9218c38\"] got [0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3297-the-stray-branch-first-sight-notice-is-not-filed",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [0,null,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [0,null,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one low first-sight-seeded-stray event names the stray branch and the expected one -- expected [1,\"low\",[\"first-sight-seeded-stray\"],\"judge-stray\",\"master\"] got [0,null,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3298-a-first-landing-on-a-stray-branch-does-not-seed-the-watermark",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "the watermark is seeded from the stray branch at its tip -- expected {\"branch\":\"judge-stray\",\"sha\":\"a86ea66791df423b8455755a17515321ff1ae43f\"} got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the watermark is seeded from the stray branch at its tip -- expected {\"branch\":\"judge-stray\",\"sha\":\"47b7388ff4e4082aca2d427f0149b997f67edd68\"} got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the watermark is seeded from the stray branch at its tip -- expected {\"branch\":\"judge-stray\",\"sha\":\"e3afbc9b629965a9ed19306263cd3ca57e6637c6\"} got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3299-the-stray-branch-nudge-names-no-remedy",
+  "firstPass": "killed",
+  "scenario": "db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once",
+  "check": "one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [1,true,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [1,true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [1,true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ },
+ {
+  "id": "m3301-a-rebind-event-is-always-high",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-rqhq2o/\",\"/tmp/ljr-YML1Ho\"] got [null,1,\"high\",\"rebind\",tr",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-7UdVP4/\",\"/tmp/ljr-ZJsrP6\"] got [null,1,\"high\",\"rebind\",tr",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,\"low\",\"rebind\",true,\"primary\",\"/tmp/ljr-BsANmq/\",\"/tmp/ljr-wzRq0l\"] got [null,1,\"high\",\"rebind\",tr",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8ce92ebc0d7e9a1b9889e38aeedc910cf448e10c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T18:22:16.932Z"
+ }
+]

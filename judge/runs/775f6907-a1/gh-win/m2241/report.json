@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2241-watermark-reset-keeps-the-alert-marker",
+  "firstPass": "killed",
+  "scenario": "rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head",
+  "check": "(A) the watermark and the alert marker are gone -- expected [null,null] got [null,\"{\\\"branch\\\":\\\"renamed-main\\\",\\\"from\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\",\\\"to\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\",\\\"evidence\\\":[\\\"branch-diverted\\\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the watermark and the alert marker are gone -- expected [null,null] got [null,\"{\\\"branch\\\":\\\"renamed-main\\\",\\\"from\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\",\\\"to\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\",\\\"evidence\\\":[\\\"branch-diverted\\\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the watermark and the alert marker are gone -- expected [null,null] got [null,\"{\\\"branch\\\":\\\"renamed-main\\\",\\\"from\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\",\\\"to\\\":\\\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\",\\\"evidence\\\":[\\\"branch-diverted\\\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "75057086587f883943b04680c64d92ba3eda3dc9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T19:13:58.981Z"
+ }
+]

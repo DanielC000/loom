@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6770-the-sweeps-merged-commit-scan-carries-a-grep-argument-r32",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-out-base-is-answered",
+  "check": "setup: the held call is the whole-history scan, its argv carries no --grep (so the branches read's own scan cannot be the held call) -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "setup: the held call is the whole-history scan, its argv carries no --grep (so the branches read's own scan cannot be the held call) -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "setup: the held call is the whole-history scan, its argv carries no --grep (so the branches read's own scan cannot be the held call) -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "82ae95fc6cabe7308d5f527ea00b45e87fb9083a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T09:39:13.219Z"
+ }
+]

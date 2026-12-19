@@ -1,0 +1,10 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["a_refused_windows_home"],
+  "expectTests": ["a_refused_windows_home_never_creates_a_directory"],
+  "expectOses": ["windows"],
+  "tag": "home-refusal-7dcabe6d-f",
+  "retention_days": 7
+}

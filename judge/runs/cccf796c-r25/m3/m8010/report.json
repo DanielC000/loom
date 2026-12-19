@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m8010-unknown-slash-word-is-swallowed-r25",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed",
+  "check": null,
+  "error": "Error: timed out waiting for the unknown command recorded as an owner line |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-db-r25-compani",
+  "confirmation": null,
+  "judgeSha": "e77fa18828dceff4412f324d465ae5373ef1312b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:24:11.041Z"
+ }
+]

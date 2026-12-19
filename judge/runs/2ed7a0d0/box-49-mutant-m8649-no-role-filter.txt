@@ -1,0 +1,67 @@
+RAM-GATE FreePhysicalMemory=27035016KB min=524288KB waited=0s at 2026-12-19T09:15:04.554Z
+judgebox run, commit 173a188906d61ff5e517b5bbbdd43820c20d55f7 tree 23ff4f0f0d5206a1dfd960d8f0924de67ce8130c (card 2ed7a0d0, leg mutant-m8649-no-role-filter, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 85113364
+MEM MemAvailable: 11230212 kB
+patching file crates/loom-store/src/crash_recovery.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8649-no-role-filter-173a188906d6/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8649-no-role-filter-173a188906d6/crates/loom-sqlite-handle)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8649-no-role-filter-173a188906d6/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8649-no-role-filter-173a188906d6/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 35.38s
+     Running unittests src/lib.rs (<home>/loom-judge/2ed7a0d0-target/debug/deps/loom_store-25acac64cb096a49)
+
+running 31 tests
+test crash_recovery::tests::a_read_returns_the_session_its_events_in_log_order_and_the_last_seq ... ok
+test crash_recovery::tests::a_genuine_crash_after_the_marker_is_a_new_episode_counted_from_the_marker ... ok
+test crash_recovery::tests::a_death_that_could_not_be_resumed_or_is_not_a_recoverable_role_files_nothing ... ok
+test crash_recovery::tests::a_session_recycled_away_files_no_death ... ok
+test crash_recovery::tests::an_attempt_is_refused_when_the_row_changed_or_any_event_is_newer_than_the_read_and_filed_otherwise ... ok
+test crash_recovery::tests::an_intended_stop_clears_a_crash_loop_banner_and_only_that ... ok
+test crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one ... ok
+test crash_recovery::tests::an_intended_stop_counts_only_the_attempts_after_the_last_recovery ... ok
+test crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing ... ok
+test crash_recovery::tests::an_undelivered_report_is_filed_for_a_resumable_manager_unless_it_is_parked_or_gone ... ok
+test crash_recovery::tests::an_intended_stop_of_a_role_the_watcher_does_not_recover_files_nothing ... FAILED
+test crash_recovery::tests::an_unexpected_death_of_a_resumable_session_files_session_died_under_its_parent ... ok
+test crash_recovery::tests::retiring_a_killed_worker_files_the_retirement_and_closes_its_open_episode_once ... ok
+test crash_recovery::tests::retiring_a_dead_worker_with_no_open_episode_files_only_the_retirement ... ok
+test crash_recovery::tests::closing_the_episode_of_a_stopped_dead_manager_files_one_marker_under_itself_and_clears_the_banner ... ok
+test crash_recovery::tests::session_recovered_is_refused_when_a_trigger_was_filed_after_the_read_or_the_row_is_no_longer_live ... ok
+test crash_recovery::tests::the_abandoned_event_and_its_banner_are_one_write ... ok
+test crash_recovery::tests::the_open_episode_test_reads_position_when_every_event_has_the_same_ts ... ok
+test crash_recovery::tests::unfiling_an_attempt_removes_only_the_newest_attempt_of_that_worker_after_the_read ... ok
+test session_exit::tests::a_filing_that_fails_is_undone_alone_and_the_exit_row_still_commits ... ok
+test session_exit::tests::a_refused_spawn_failure_event_leaves_the_exit_row_the_last_error_and_the_archive ... ok
+test session_exit::tests::a_refused_last_error_leaves_the_event_the_exit_row_and_the_archive ... ok
+test session_exit::tests::a_session_with_no_parent_is_its_own_manager_and_an_unknown_memory_is_null ... ok
+test session_exit::tests::a_spawn_failure_sets_the_last_error_and_files_the_event_under_the_parent ... ok
+test session_exit::tests::an_exit_row_for_a_session_the_store_does_not_hold_is_no_error ... ok
+test session_exit::tests::an_exit_clears_the_usage_limit_episode_and_keeps_the_last_error ... ok
+test session_exit::tests::an_exit_row_marks_the_session_exited_and_not_busy ... ok
+test session_exit::tests::an_exit_row_that_fails_files_no_death ... ok
+test session_exit::tests::the_exit_row_and_the_busy_clear_commit_in_one_transaction ... ok
+test session_exit::tests::an_unexpected_exit_files_its_death_in_the_transaction_of_the_exit_row ... ok
+test session_exit::tests::an_intended_stop_closes_the_open_episode_in_the_transaction_of_the_exit_row ... ok
+
+failures:
+
+---- crash_recovery::tests::an_intended_stop_of_a_role_the_watcher_does_not_recover_files_nothing stdout ----
+
+thread 'crash_recovery::tests::an_intended_stop_of_a_role_the_watcher_does_not_recover_files_nothing' (423620) panicked at crates/loom-store/src/crash_recovery/tests.rs:262:5:
+assertion `left == right` failed
+  left: EpisodeClosed
+ right: Nothing
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    crash_recovery::tests::an_intended_stop_of_a_role_the_watcher_does_not_recover_files_nothing
+
+test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 1209 filtered out; finished in 1.54s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+    `-p loom-store --lib`
+EXIT-mutant-m8649-no-role-filter=101
+EXIT-leg-mutant-m8649-no-role-filter=101
+EXIT=101

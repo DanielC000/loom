@@ -1,0 +1,85 @@
+tree a3022a0e8677ecc83cb3bd8242f6ab9a8ad76a8a
+chunk 2/6: 38 of 230 scenarios
+project-links-lifecycle
+platform-housekeeping-routes
+project-git-log-routes
+audit-surface-and-role-gate
+board-columns-stale-save-protocol
+connections-ssh-repin-refusals-and-manual-edit-audit
+batch-merge-red-gate-conflict-drop-order-and-authorship
+orch-manager-writes-stay-inside-its-own-project
+platform-lead-recycle-guards-lineage-and-chain
+requests-amend-successor-lineage-and-empty-patch
+companion-write-routes-refuse-a-non-assistant-session
+requests-amend-ownership-state-lineage-and-event
+session-spawn-disallowed-tools-platform-lead
+companion-tools-appear-with-their-grant
+companion-provision-config-and-status
+connections-api-key-crud-and-validation
+requests-question-resolve-uses-the-owners-words
+skills-user-skill-lifecycle
+mcp-project-scoping
+mcp-setup-surface
+orch-project-update-and-archive
+internal-update-refused-for-a-from-source-daemon
+merge-gate-interval-and-ungated-landing-check
+orch-manager-end-and-recycle
+worker-message-drain-sender-and-bounds
+persist-graceful-shutdown-exit
+platform-cross-project-reads
+platform-adopt-orphaned-workers-refusals
+rest-agent-crud
+rest-skills-seeded
+rest-orchestration-status
+session-rate-limit-clear-and-modal-hold
+session-fork-resumes-a-copy
+session-stop-escalates-and-reaps-descendants
+ws-fleet-deltas
+surfaces-reserved-home-and-elevated-rig-asymmetry
+tasks-vault-write-grant
+mcp-mounts-follow-session-role
+
+PASS  project-links-lifecycle  a link joins two distinct existing projects once, is listed, and deleting it is idempotent  (11 checks, 1012ms)
+PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 25ms)
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 64ms)
+PASS  audit-surface-and-role-gate  an auditor session mounts exactly the audit tools, and no other role reaches the audit router  (12 checks, 22100ms)
+PASS  board-columns-stale-save-protocol  a stale column editor gets a 409 naming added and removed keys with the current layout and moves nothing, a clean save re-homes removed columns' cards, and baseKeys is validated  (21 checks, 111ms)
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 55ms)
+fatal: unknown rev --write-tree
+PARTIAL  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (1 checks, 1 SKIPPED, 4853ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  orch-manager-writes-stay-inside-its-own-project  a manager's agent, schedule and profile writes refuse a foreign project's agent or schedule, name the blocking foreign or archived reference on profile_delete, and leave the foreign state untouched  (25 checks, 6317ms)
+PASS  platform-lead-recycle-guards-lineage-and-chain  recycle_me refuses a blank continuation without tearing anything down, a second recycle of the same Lead, hands over a gen+1 successor that inherits the warm-up and the handoff, chains to gen+2, and a second Lead cannot be spawned beside the successor  (17 checks, 18508ms)
+PASS  requests-amend-successor-lineage-and-empty-patch  a second session of the same agent can amend the ask the first filed, and an amend naming no field is refused  (4 checks, 9607ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 5084ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 9696ms)
+PASS  session-spawn-disallowed-tools-platform-lead  the Platform Lead spawns with the task-tracking tools disallowed and nothing else, before --strict-mcp-config  (2 checks, 5583ms)
+PASS  companion-tools-appear-with-their-grant  a companion's MCP surface is its base tools until a capability is granted, each capability adds exactly its own tools, read mode withholds the act tools, and revoking a grant removes them again  (17 checks, 5417ms)
+PASS  companion-provision-config-and-status  provisioning makes a companion with an in-app route, config reads mask the token, edits validate and keep the stored token, status lists it, and deleting the config retires the session  (22 checks, 4406ms)
+PASS  connections-api-key-crud-and-validation  a bearer connection is created, listed, edited and deleted with field validation, and the secret is never returned  (20 checks, 29ms)
+PASS  requests-question-resolve-uses-the-owners-words  question_resolve records the owner's own latest message as the answer, refuses without one, and never for an option that was not offered; clear-ssh-approval refuses a non-ssh request  (8 checks, 9381ms)
+PASS  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 54ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 8869ms)
+PASS  mcp-setup-surface  a setup session mounts loom-setup with its documented tool set  (4 checks, 4530ms)
+PASS  orch-project-update-and-archive  project_update renames the manager's own project and refuses another; project_archive archives it  (7 checks, 4880ms)
+PASS  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 6ms)
+PASS  merge-gate-interval-and-ungated-landing-check  with a merge-gate interval N the first N landings skip the gate and the next runs it; the ungated-landing safety net can refuse an ungated landing without spending its turn  (9 checks, 64500ms)
+PASS  orch-manager-end-and-recycle  end_me refuses while the manager has live workers and stops it otherwise; recycle_me hands the seat to a successor and closes the old session  (6 checks, 52391ms)
+PASS  worker-message-drain-sender-and-bounds  queued agent messages from one sender coalesce into one turn up to a count and a byte bound; a different sender's message always gets its own turn  (6 checks, 33986ms)
+PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 1121ms)
+PASS  platform-cross-project-reads  list_all_schedules, events_search, agent_prompt_search, project_memory_search and gate_queue read across projects with their filters and refusals  (22 checks, 10200ms)
+PASS  platform-adopt-orphaned-workers-refusals  session_adopt_orphaned_workers refuses an unknown session, the same session twice, a manager that is still live and a stopped manager with no live workers  (7 checks, 6379ms)
+PASS  rest-agent-crud  agent create/rename/duplicate-name/delete  (9 checks, 52ms)
+PASS  rest-skills-seeded  bundled skills are seeded and readable by name  (7 checks, 27ms)
+PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 6ms)
+PASS  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 4540ms)
+PASS  session-fork-resumes-a-copy  fork starts a second session for the same agent that resumes the source's engine conversation  (5 checks, 4652ms)
+PASS  session-stop-escalates-and-reaps-descendants  a graceful stop of an engine that ignores Ctrl-C escalates to a hard kill, and no process of the session survives  (7 checks, 11361ms)
+PASS  ws-fleet-deltas  /ws/fleet says hello then pushes session upserts as sessions start  (3 checks, 440ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 10065ms)
+PASS  tasks-vault-write-grant  vault_write appears only under a profile that grants it, writes and commits a note inside the project's vault, and refuses escapes, backslashes, directories and a project with no vault  (15 checks, 13504ms)
+PASS  mcp-mounts-follow-session-role  each session can reach exactly the MCP mounts its role was given, and no other router  (34 checks, 14558ms)
+
+38/38 scenarios green, 430 checks, 1 skipped
+CHUNK 2/6 EXIT=0
+SCRIPT_EXIT=0

@@ -1,0 +1,126 @@
+RAM-GATE FreePhysicalMemory=13453392KB min=2621440KB waited=3s at 2026-12-11T05:02:47.467Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded windows-link v0.2.1
+  Downloaded quote v1.0.47
+  Downloaded windows-collections v0.3.2
+  Downloaded windows-numerics v0.3.1
+  Downloaded windows-threading v0.2.1
+  Downloaded windows-future v0.3.2
+  Downloaded tokio-macros v2.7.2
+  Downloaded windows-implement v0.60.2
+  Downloaded windows-result v0.4.1
+  Downloaded windows-strings v0.5.1
+  Downloaded thiserror v2.0.21
+  Downloaded thiserror-impl v2.0.21
+  Downloaded windows-interface v0.59.3
+  Downloaded tracing-attributes v0.1.31
+  Downloaded unicode-ident v1.0.27
+  Downloaded windows-core v0.62.2
+  Downloaded once_cell v1.21.4
+  Downloaded pin-project-lite v0.2.17
+  Downloaded socket2 v0.6.5
+  Downloaded tracing-core v0.1.36
+  Downloaded proc-macro2 v1.0.107
+  Downloaded memchr v2.8.3
+  Downloaded mio v1.2.5
+  Downloaded ntapi v0.4.3
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded sysinfo v0.40.5
+  Downloaded libc v0.2.191
+  Downloaded tracing v0.1.44
+  Downloaded tokio v1.54.1
+  Downloaded winapi v0.3.9
+  Downloaded windows-sys v0.61.2
+  Downloaded windows v0.62.2
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling windows-link v0.2.1
+   Compiling windows-strings v0.5.1
+   Compiling windows-result v0.4.1
+   Compiling windows-sys v0.61.2
+   Compiling winapi v0.3.9
+   Compiling windows-threading v0.2.1
+   Compiling ntapi v0.4.3
+   Compiling thiserror v2.0.21
+   Compiling pin-project-lite v0.2.17
+   Compiling libc v0.2.191
+   Compiling once_cell v1.21.4
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling tracing-core v0.1.36
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling memchr v2.8.3
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling tokio v1.54.1
+   Compiling windows-interface v0.59.3
+   Compiling windows-implement v0.60.2
+   Compiling tracing-attributes v0.1.31
+   Compiling windows-core v0.62.2
+   Compiling windows-collections v0.3.2
+   Compiling windows-future v0.3.2
+   Compiling windows-numerics v0.3.1
+   Compiling tracing v0.1.44
+   Compiling windows v0.62.2
+   Compiling loom-pty v0.0.0 (D:\a\loom\loom\crates\loom-pty)
+   Compiling sysinfo v0.40.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 49.87s
+     Running unittests src\lib.rs (target\debug\deps\loom_pty-4b69e6a6c2cfa02e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.00s
+
+     Running tests\containment.rs (target\debug\deps\containment-df9b12f651f5fbda.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests\windows_cmd_program.rs (target\debug\deps\windows_cmd_program-dbd8bf65c57ce2f3.exe)
+
+running 1 test
+test a_cmd_program_runs_and_its_child_sees_the_exact_argv ... FAILED
+
+failures:
+
+---- a_cmd_program_runs_and_its_child_sees_the_exact_argv stdout ----
+
+thread 'a_cmd_program_runs_and_its_child_sees_the_exact_argv' (7840) panicked at crates\loom-pty\tests\windows_cmd_program.rs:26:5:
+assertion `left == right` failed: the shim ran to its end
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_cmd_program_runs_and_its_child_sees_the_exact_argv
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p loom-pty --test windows_cmd_program`
+     Running tests\windows_console_helper.rs (target\debug\deps\windows_console_helper-4a745bbcd1aec22d.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests\windows_containment.rs (target\debug\deps\windows_containment-71dac8b320d56eeb.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+   Doc-tests loom_pty
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-pty --test windows_cmd_program`
+EXIT=101

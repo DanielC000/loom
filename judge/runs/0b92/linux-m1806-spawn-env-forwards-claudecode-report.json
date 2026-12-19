@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1806-spawn-env-forwards-claudecode",
+  "firstPass": "killed",
+  "scenario": "pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins",
+  "check": "CLAUDECODE and CLAUDE_CODE_ENTRYPOINT are dropped while the two alternate-screen variables the daemon sets itself remain -- expected [\"CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT\",\"CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN\"] got [\"CLAUDECODE\",\"CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT\",\"CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "CLAUDECODE and CLAUDE_CODE_ENTRYPOINT are dropped while the two alternate-screen variables the daemon sets itself remain -- expected [\"CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT\",\"CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN\"] got [\"CLAUDECODE\",\"CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT\",\"CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "CLAUDECODE and CLAUDE_CODE_ENTRYPOINT are dropped while the two alternate-screen variables the daemon sets itself remain -- expected [\"CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT\",\"CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN\"] got [\"CLAUDECODE\",\"CLAUDE_CODE_ALT_SCREEN_FULL_REPAINT\",\"CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:35:55.563Z"
+ }
+]

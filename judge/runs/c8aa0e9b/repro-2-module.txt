@@ -1,0 +1,610 @@
+RAM-GATE FreePhysicalMemory=4343796KB min=524288KB waited=0s at 2026-12-13T18:03:34.794Z
+TIP 03f41c0bbadd42d3c6947718f9d7a4feb9e433cd tree c7221ed209155fe7a492c0629511f1cc2c0b8621 (card c8aa0e9b, leg loop module 400 12 420, fresh git archive, --locked, nice 10, TMPDIR inside ~/loom-judge)
+ENV LOOM_TEST_NO_SKIP=1 JUDGE_WSL_EXE=none
+MEM MemAvailable: 11068684 kB
+LOOP mode=module iterations=400 burners=12 burst=420s
+TIP 03f41c0bbadd42d3c6947718f9d7a4feb9e433cd
+ENV LOOM_TEST_NO_SKIP=1 TMPDIR=<home>/loom-judge/c8aa0e9b-tmp cargo=cargo 1.99.0 (5f94df478 2026-08-27) nproc=12
+LOAD-BEFORE 1.22 1.13 1.79
+   Compiling sysinfo v0.40.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 54.27s
+  Executable unittests src/lib.rs (target/debug/deps/loom-62633bab5fff8bbb)
+BURNERS pids: 2795178 2795179 2795180 2795181 2795182 2795183 2795184 2795185 2795186 2795187 2795188 2795189 load: 2.18 1.44 1.87
+ITER 1 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 2 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.00s
+ITER 3 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.02s
+ITER 4 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 5 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 6 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 7 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 8 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 9 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 10 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.00s
+
+running 12 tests
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... FAILED
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_cached_version_is_never_probed_again stdout ----
+
+thread 'spawn::claude_version::tests::a_cached_version_is_never_probed_again' (2795817) panicked at crates/loom/src/spawn/claude_version/tests.rs:59:5:
+assertion `left == right` failed
+  left: None
+ right: Some("2.1.7")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_cached_version_is_never_probed_again
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.00s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 11 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.03s
+ITER 12 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 13 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 14 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 15 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 16 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 17 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 18 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 19 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.00s
+ITER 20 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 21 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+
+running 12 tests
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... FAILED
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing stdout ----
+
+thread 'spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing' (2796555) panicked at crates/loom/src/spawn/claude_version/tests.rs:83:5:
+the cap, not the timeout, ended the probe: 2026-12-13T18:06:13.092938Z  WARN loom::spawn::claude_version: [claude-version] prewarm failed (continuing, claude from test): it could not be started (ExecutableFileBusy)
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 22 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 23 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.05s
+ITER 24 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 25 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 26 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 27 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 28 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 29 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 0.01s
+
+running 12 tests
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... FAILED
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires stdout ----
+
+thread 'spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires' (2797089) panicked at crates/loom/src/spawn/testing.rs:73:64:
+the fixture never started: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 30 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 31 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 32 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 33 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 34 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 35 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 36 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+
+running 12 tests
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... FAILED
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache stdout ----
+
+thread 'spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache' (2797538) panicked at crates/loom/src/spawn/claude_version/tests.rs:32:5:
+assertion `left == right` failed
+  left: None
+ right: Some("2.1.7")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 37 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 30.02s
+
+running 12 tests
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... FAILED
+
+failures:
+
+---- spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child stdout ----
+
+thread 'spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child' (2797601) panicked at crates/loom/src/spawn/testing.rs:84:9:
+the fixture never wrote its pid
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 30.02s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 38 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 39 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 40 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 41 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 42 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 43 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 44 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.03s
+ITER 45 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 46 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 47 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.00s
+ITER 48 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 49 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+
+running 12 tests
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... FAILED
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache stdout ----
+
+thread 'spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache' (2798592) panicked at crates/loom/src/spawn/claude_version/tests.rs:32:5:
+assertion `left == right` failed
+  left: None
+ right: Some("2.1.7")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 50 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 51 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 52 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+
+running 12 tests
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... FAILED
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing stdout ----
+
+thread 'spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing' (2798795) panicked at crates/loom/src/spawn/claude_version/tests.rs:83:5:
+the cap, not the timeout, ended the probe: 2026-12-13T18:08:16.500177Z  WARN loom::spawn::claude_version: [claude-version] prewarm failed (continuing, claude from test): it could not be started (ExecutableFileBusy)
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 53 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 54 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 0.01s
+
+running 12 tests
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... FAILED
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires stdout ----
+
+thread 'spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires' (2798923) panicked at crates/loom/src/spawn/testing.rs:73:64:
+the fixture never started: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 55 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 56 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 57 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 58 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 59 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 30.01s
+
+running 12 tests
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... FAILED
+
+failures:
+
+---- spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child stdout ----
+
+thread 'spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child' (2799234) panicked at crates/loom/src/spawn/testing.rs:84:9:
+the fixture never wrote its pid
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 30.01s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 60 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 61 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.03s
+
+running 12 tests
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... FAILED
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing stdout ----
+
+thread 'spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing' (2799559) panicked at crates/loom/src/spawn/claude_version/tests.rs:83:5:
+the cap, not the timeout, ended the probe: 2026-12-13T18:09:09.377829Z  WARN loom::spawn::claude_version: [claude-version] prewarm failed (continuing, claude from test): it could not be started (ExecutableFileBusy)
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.03s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 62 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.00s
+ITER 63 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+
+running 12 tests
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... FAILED
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_cached_version_is_never_probed_again stdout ----
+
+thread 'spawn::claude_version::tests::a_cached_version_is_never_probed_again' (2799691) panicked at crates/loom/src/spawn/claude_version/tests.rs:59:5:
+assertion `left == right` failed
+  left: None
+ right: Some("2.1.7")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_cached_version_is_never_probed_again
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 64 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.03s
+ITER 65 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.00s
+
+running 12 tests
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... FAILED
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing stdout ----
+
+thread 'spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing' (2799831) panicked at crates/loom/src/spawn/claude_version/tests.rs:83:5:
+the cap, not the timeout, ended the probe: 2026-12-13T18:09:22.253556Z  WARN loom::spawn::claude_version: [claude-version] prewarm failed (continuing, claude from test): it could not be started (ExecutableFileBusy)
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.00s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 66 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 67 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 68 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 69 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 70 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 71 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 0.02s
+
+running 12 tests
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... FAILED
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires stdout ----
+
+thread 'spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires' (2800226) panicked at crates/loom/src/spawn/testing.rs:73:64:
+the fixture never started: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 72 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 73 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 74 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 75 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 76 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 77 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.03s
+ITER 78 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 79 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 80 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 81 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.03s
+ITER 82 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 83 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.00s
+ITER 84 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 85 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 86 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 87 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 88 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 89 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.02s
+ITER 90 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 91 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 92 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 93 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 94 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 95 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 96 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.00s
+ITER 97 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 98 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.00s
+ITER 99 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.03s
+ITER 100 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 101 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+
+running 12 tests
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... FAILED
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_cached_version_is_never_probed_again stdout ----
+
+thread 'spawn::claude_version::tests::a_cached_version_is_never_probed_again' (2802189) panicked at crates/loom/src/spawn/claude_version/tests.rs:59:5:
+assertion `left == right` failed
+  left: None
+ right: Some("2.1.7")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_cached_version_is_never_probed_again
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 102 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.03s
+ITER 103 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.03s
+ITER 104 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 105 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 106 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.02s
+ITER 107 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 108 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 109 EXIT=101 test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 0.02s
+
+running 12 tests
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... FAILED
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+
+failures:
+
+---- spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires stdout ----
+
+thread 'spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires' (2802731) panicked at crates/loom/src/spawn/testing.rs:73:64:
+the fixture never started: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires
+
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 823 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `-p loom --lib`
+ITER 110 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 111 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 112 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 113 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 114 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 115 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 116 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.01s
+ITER 117 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.04s
+ITER 118 EXIT=0 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 823 filtered out; finished in 3.03s
+SUMMARY mode=module ran=118 failed=15 elapsed=421s load-after: 12.17 9.70 5.73
+BURNER 2795178 STILL ALIVE
+BURNER 2795179 STILL ALIVE
+BURNER 2795180 STILL ALIVE
+BURNER 2795181 STILL ALIVE
+BURNER 2795182 STILL ALIVE
+BURNER 2795183 STILL ALIVE
+BURNER 2795184 STILL ALIVE
+BURNER 2795185 STILL ALIVE
+BURNER 2795186 STILL ALIVE
+BURNER 2795187 STILL ALIVE
+BURNER 2795188 STILL ALIVE
+BURNER 2795189 STILL ALIVE
+BURNERS-GONE
+EXIT-loop=1
+EXIT=1

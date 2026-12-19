@@ -1,0 +1,134 @@
+RAM-GATE FreePhysicalMemory=3194704KB min=524288KB waited=0s at 2026-12-15T15:04:53.194Z
+judgebox run, commit ebcc4aa5186d941eab2a6cee13003c03b0dea5c0 tree 10ab17eed64a2b48ff330d2f5869a0e17792f842 (card 8d661ee4 round 2, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10876948 kB
+== control (unmutated): loom lib a_carry_waits_while_a_delivery_sits_between  ran=1 failed=0
+== m8d6201 the-queue-gate-is-held-for-the-acquisition-only  file=crates/loom/src/nudge/durable.rs  filter=a_carry_waits_while_a_delivery_sits_between
+-          let _producing = queue_gate::producer().await;
++          drop(queue_gate::producer().await);
+m8d6201 KILLED ran=1 failed=1
+test resume::tests::durable_nudge::a_carry_waits_while_a_delivery_sits_between_its_enqueue_and_its_record ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 935 filtered out; finished in 0.39s
+thread 'resume::tests::durable_nudge::a_carry_waits_while_a_delivery_sits_between_its_enqueue_and_its_record' (1456733) panicked at crates/loom/src/resume/tests/durable_nudge.rs:126:5:
+== control (unmutated): loom lib a_nudge_to_a_session_that_is_not_running_keeps_its_record  ran=1 failed=0
+== m8d6202 a-nudge-that-did-not-land-is-dispatched  file=crates/loom/src/nudge/durable.rs  filter=a_nudge_to_a_session_that_is_not_running_keeps_its_record
+-          if landed {
+            Dispatch::Dispatched
+        } else {
+            Dispatch::NotDispatched
+        }
++          let _ = landed;
+        Dispatch::Dispatched
+m8d6202 KILLED ran=1 failed=1
+test resume::tests::durable_nudge::a_nudge_to_a_session_that_is_not_running_keeps_its_record_but_is_not_dispatched ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 935 filtered out; finished in 3.98s
+thread 'resume::tests::durable_nudge::a_nudge_to_a_session_that_is_not_running_keeps_its_record_but_is_not_dispatched' (1460557) panicked at crates/loom/src/resume/tests/durable_nudge.rs:98:5:
+  left: Dispatched
+ right: NotDispatched
+== control (unmutated): loom-store lib an_intended_stop_closes_the_open_episode  ran=1 failed=0
+== m8d6203 an-intended-stop-does-not-close-the-open-episode  file=crates/loom-store/src/crash_recovery.rs  filter=an_intended_stop_closes_the_open_episode
+-              file(tx, &session, "session_recovered", json!({ "closedBy": "intended_stop" }))?;
+            return Ok(ExitFiled::EpisodeClosed);
++              return Ok(ExitFiled::Nothing);
+m8d6203 KILLED ran=1 failed=1
+test crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1196 filtered out; finished in 0.05s
+thread 'crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one' (1463765) panicked at crates/loom-store/src/crash_recovery/tests.rs:73:5:
+  left: Nothing
+ right: EpisodeClosed
+== control (unmutated): loom lib a_stop_the_human_asked_for_ends_the_episode  ran=1 failed=0
+== m8d6204 an-intended-stop-does-not-close-the-open-episode-over-the-watcher  file=crates/loom-store/src/crash_recovery.rs  filter=a_stop_the_human_asked_for_ends_the_episode
+-              file(tx, &session, "session_recovered", json!({ "closedBy": "intended_stop" }))?;
+            return Ok(ExitFiled::EpisodeClosed);
++              return Ok(ExitFiled::Nothing);
+m8d6204 KILLED ran=1 failed=1
+test resume::tests::crash_episode::a_stop_the_human_asked_for_ends_the_episode_so_the_watcher_does_not_resume_it_and_a_new_crash_starts_a_fresh_cap ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 935 filtered out; finished in 12.82s
+thread 'resume::tests::crash_episode::a_stop_the_human_asked_for_ends_the_episode_so_the_watcher_does_not_resume_it_and_a_new_crash_starts_a_fresh_cap' (1467832) panicked at crates/loom/src/resume/tests/crash_episode.rs:113:5:
+  left: (2, 2, 2)
+ right: (1, 1, 1)
+== control (unmutated): loom lib an_exit_after_the_draining_token_fires  ran=1 failed=0
+== m8d6205 an-exit-after-the-draining-token-is-a-crash  file=crates/loom/src/crash_watch/exit.rs  filter=an_exit_after_the_draining_token_fires
+-          let intended = exit.intended || self.draining.is_cancelled();
++          let intended = exit.intended;
+m8d6205 KILLED ran=1 failed=1
+test resume::tests::crash_episode::an_exit_after_the_draining_token_fires_is_the_daemons_own_and_files_no_death ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 935 filtered out; finished in 0.16s
+thread 'resume::tests::crash_episode::an_exit_after_the_draining_token_fires_is_the_daemons_own_and_files_no_death' (1474920) panicked at crates/loom/src/resume/tests/crash_episode.rs:138:5:
+== control (unmutated): loom-gateway lib an_authorized_request_is_noted  ran=1 failed=0
+== m8d6206 the-first-orchestration-request-is-not-noted  file=crates/loom-gateway/src/guard.rs  filter=an_authorized_request_is_noted
+-              if is_orchestration_route(&req) {
+                state.mcp_seen.note_mcp_request(caller.session_id(), loom_mcp::MCP_ROUTER);
+            }
+
++  
+m8d6206 KILLED ran=1 failed=1
+test orchestration_mount::tests::an_authorized_request_is_noted_as_that_sessions_first_contact_even_when_the_role_gate_then_refuses_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 660 filtered out; finished in 7.34s
+thread 'orchestration_mount::tests::an_authorized_request_is_noted_as_that_sessions_first_contact_even_when_the_role_gate_then_refuses_it' (1482543) panicked at crates/loom-gateway/src/orchestration_mount/tests.rs:277:5:
+  left: []
+ right: [("sess-manager", "mcp-orch")]
+== control (unmutated): loom-gateway lib a_request_the_guard_refuses_notes_nothing  ran=1 failed=0
+== m8d6207 a-request-is-noted-before-it-is-authorized  file=crates/loom-gateway/src/guard.rs  filter=a_request_the_guard_refuses_notes_nothing
+-      match loom_mcp::authorize(&state.store,
++      if is_orchestration_route(&req) {
+        state.mcp_seen.note_mcp_request(&session_id, loom_mcp::MCP_ROUTER);
+    }
+    match loom_mcp::authorize(&state.store,
+m8d6207 KILLED ran=1 failed=1
+test orchestration_mount::tests::a_request_the_guard_refuses_notes_nothing_so_no_caller_can_release_a_waiting_nudge ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 660 filtered out; finished in 0.31s
+thread 'orchestration_mount::tests::a_request_the_guard_refuses_notes_nothing_so_no_caller_can_release_a_waiting_nudge' (1485538) panicked at crates/loom-gateway/src/orchestration_mount/tests.rs:293:5:
+  left: [("sess-manager", "mcp-orch"), ("sess-manager", "mcp-orch")]
+ right: []
+== control (unmutated): loom-store lib session_recovered_is_refused_when_a_trigger_was_filed_after_the_read  ran=1 failed=0
+== m8d6208 a-recovery-is-filed-over-a-newer-trigger  file=crates/loom-store/src/crash_recovery.rs  filter=session_recovered_is_refused_when_a_trigger_was_filed_after_the_read
+-          if !live || trigger_after(tx, id, last_seq)? {
++          if !live {
+m8d6208 KILLED ran=1 failed=1
+test crash_recovery::tests::session_recovered_is_refused_when_a_trigger_was_filed_after_the_read_or_the_row_is_no_longer_live ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1196 filtered out; finished in 0.05s
+thread 'crash_recovery::tests::session_recovered_is_refused_when_a_trigger_was_filed_after_the_read_or_the_row_is_no_longer_live' (1487064) panicked at crates/loom-store/src/crash_recovery/tests.rs:103:5:
+== m8d6209 a-recovery-is-filed-for-a-row-that-is-no-longer-live  file=crates/loom-store/src/crash_recovery.rs  filter=session_recovered_is_refused_when_a_trigger_was_filed_after_the_read
+-          if !live || trigger_after(tx, id, last_seq)? {
++          if trigger_after(tx, id, last_seq)? {
+m8d6209 KILLED ran=1 failed=1
+test crash_recovery::tests::session_recovered_is_refused_when_a_trigger_was_filed_after_the_read_or_the_row_is_no_longer_live ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1196 filtered out; finished in 0.05s
+thread 'crash_recovery::tests::session_recovered_is_refused_when_a_trigger_was_filed_after_the_read_or_the_row_is_no_longer_live' (1487602) panicked at crates/loom-store/src/crash_recovery/tests.rs:107:5:
+== control (unmutated): loom lib an_attempt_counts_by_its_place_in_the_log  ran=1 failed=0
+== m8d6211 attempts-are-counted-by-ts-text  file=crates/loom/src/crash_watch/judge.rs  filter=an_attempt_counts_by_its_place_in_the_log
+-      let episode = &events[events.iter().rposition(|e| e.kind == "session_recovered").map_or(0, |recovered| recovered + 1)..];
++      let episode = events;
+m8d6211 KILLED ran=1 failed=1
+test crash_watch::judge::tests::an_attempt_counts_by_its_place_in_the_log_even_when_the_clock_stepped_back_or_tied ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 935 filtered out; finished in 0.00s
+thread 'crash_watch::judge::tests::an_attempt_counts_by_its_place_in_the_log_even_when_the_clock_stepped_back_or_tied' (1489863) panicked at crates/loom/src/crash_watch/judge.rs:117:9:
+  left: Some(Down { attempts: 3, abandoned: false, trigger: "session_died" })
+ right: Some(Down { attempts: 2, abandoned: false, trigger: "session_died" })
+== control (unmutated): loom lib a_manager_with_no_live_worker_and_no_replayed_work  ran=1 failed=0
+== m8d6212 a-manager-with-no-stake-is-told  file=crates/loom/src/crash_watch/world.rs  filter=a_manager_with_no_live_worker_and_no_replayed_work
+-          let no_stake = live_workers == 0 && queued_io_replayed == 0;
++          let no_stake = false;
+m8d6212 KILLED ran=1 failed=1
+test crash_watch::tests::a_manager_with_no_live_worker_and_no_replayed_work_resumes_silently_and_one_with_a_stake_is_told ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 935 filtered out; finished in 0.00s
+thread 'crash_watch::tests::a_manager_with_no_live_worker_and_no_replayed_work_resumes_silently_and_one_with_a_stake_is_told' (1490593) panicked at crates/loom/src/crash_watch/tests.rs:457:9:
+  left: (1, 1)
+ right: (1, 0)
+== control (unmutated): loom lib a_tick_that_panics_ends_only_that_tick  ran=1 failed=0
+== m8d6213 a-panicking-tick-ends-the-loop  file=crates/loom/src/crash_watch.rs  filter=a_tick_that_panics_ends_only_that_tick
+-              tick.spawn(async move { running.tick(now_ms, &stopping).await });
++              running.tick(now_ms, &stopping).await;
+m8d6213 MISBUILT error[E0282]: type annotations needed for `JoinSet<_>` | error: could not compile `loom` (lib test) due to 1 previous error
+== control (unmutated): loom lib control_characters_never_reach_the_queue  ran=1 failed=0
+== m8d6214 a-control-character-reaches-the-recipient  file=crates/loom/src/nudge/durable.rs  filter=control_characters_never_reach_the_queue
+-      text.chars().filter(|c| !c.is_control() || matches!(c, '\n' | '\t')).collect()
++      text.to_owned()
+m8d6214 KILLED ran=1 failed=1
+test resume::tests::durable_nudge::control_characters_never_reach_the_queue_or_the_record_but_line_breaks_and_tabs_do ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 935 filtered out; finished in 0.63s
+thread 'resume::tests::durable_nudge::control_characters_never_reach_the_queue_or_the_record_but_line_breaks_and_tabs_do' (1492359) panicked at crates/loom/src/resume/tests/durable_nudge.rs:145:5:
+  left: "a\u{1b}[2Jb\r\nc\td\0e"
+ right: "a[2Jb\nc\tde"
+EXIT-mutants=0
+EXIT=0

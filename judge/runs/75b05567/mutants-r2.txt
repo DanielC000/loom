@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=2316784KB min=524288KB waited=1s at 2026-12-07T20:41:36.486Z
+judgebox run, commit d41530f16e3e4f48114380c8f9d0f84786bea730 tree ed08716714ab98693e30217a0a8479a7446713f7 (card 75b05567, leg mutants, fresh git archive, --locked except the lock leg, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/75b05567/mutants.json m6171 m6172
+MEM MemAvailable: 11176256 kB
+== control (unmutated): loom-session lib actor::tests  ran=30 failed=0
+== m6171 a-slot-forgets-its-arrivals-give-up-generation  file=crates/loom-session/src/message.rs  filter=actor::tests
+-  entry.give_up_gen = give_up.gen;
++  entry.give_up_gen = None;
+m6171 KILLED ran=30 failed=1
+test actor::tests::a_requeued_arrival_is_framed_as_a_possible_duplicate_and_drains_alone ... FAILED
+test result: FAILED. 29 passed; 1 failed; 0 ignored; 0 measured; 100 filtered out; finished in 0.00s
+thread 'actor::tests::a_requeued_arrival_is_framed_as_a_possible_duplicate_and_drains_alone' (1304809) panicked at crates/loom-session/src/actor.rs:942:9:
+  left: ["redo\n\n────────\n\nnext"]
+ right: ["[loom:possible-duplicate root:0123abcd] redo"]
+== m6172 the-written-text-reads-no-give-up-generation  file=crates/loom-session/src/message.rs  filter=actor::tests
+-  annotated_message_text(&self.message, self.entry.give_up_gen, current_gen)
++  annotated_message_text(&self.message, None, current_gen)
+m6172 KILLED ran=30 failed=1
+test actor::tests::a_requeued_arrival_is_framed_as_a_possible_duplicate_and_drains_alone ... FAILED
+test result: FAILED. 29 passed; 1 failed; 0 ignored; 0 measured; 100 filtered out; finished in 0.00s
+thread 'actor::tests::a_requeued_arrival_is_framed_as_a_possible_duplicate_and_drains_alone' (1305117) panicked at crates/loom-session/src/actor.rs:942:9:
+  left: ["redo"]
+ right: ["[loom:possible-duplicate root:0123abcd] redo"]
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,17 @@
+sourceTree=9601eb66ff0f8b7becaeaa0ef90883b469c12269
+snapshotTree=62c2e565238bb1a588da4639ccef78b1f62f341a
+jobsPlanned=1
+mode=cargo
+tag=cron-8e8e92ce
+oses=windows
+packages=loom-contract
+locked=true
+testFilter=every_row_matches_what_cron_parser_answered,a_hashed_h_slot_is_refused_where_cron_parser_draws_a_random_one,an_expression_that_never_fires_still_answers,a_huge_count_is_not_a_reservation,the_os_zone_is_sane_and_agrees_with_a_table_read_from_it,cron_zone::tests
+expectTests=every_row_matches_what_cron_parser_answered,a_hashed_h_slot_is_refused_where_cron_parser_draws_a_random_one,an_expression_that_never_fires_still_answers,a_huge_count_is_not_a_reservation,the_os_zone_is_sane_and_agrees_with_a_table_read_from_it,cron_zone::tests::civil_days_round_trip_and_weekday_of_the_epoch_is_thursday,cron_zone::tests::iso_strings_follow_date_to_iso_string
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=7 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b83c3c588554e0b8ea5dd4b8fdee729f947ffbb6	run=49555095825.1

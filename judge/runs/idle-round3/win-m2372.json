@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2372-the-did-not-report-notice-reports-a-turn-counter-one-ahead-of-the-workers-own",
+  "firstPass": "killed",
+  "scenario": "idle-notice-fires-at-the-end-of-a-workers-very-first-turn",
+  "check": "(first turn) the notice's counter is exactly one behind the worker's own row counter read at the edge (the notice is built before the row's counter takes the finished turn: 1 and 2 on Windows) -- expe",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(first turn) the notice's counter is exactly one behind the worker's own row counter read at the edge (the notice is built before the row's counter takes the finished turn: 1 and 2 on Windows) -- expe",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(first turn) the notice's counter is exactly one behind the worker's own row counter read at the edge (the notice is built before the row's counter takes the finished turn: 1 and 2 on Windows) -- expe",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e177cf57b48b9861f92a02c0c9b1e515f89fa2a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:47.175Z"
+ }
+]

@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=4202368KB min=524288KB waited=0s at 2026-12-08T10:57:35.919Z
+judgebox run, commit 6c7969a48a6be598668d2c3f345cf789e78c4808 tree 9f0fcb50ec1907c85d7a809879d0c59d56252c73 (card fdda7d4c, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fdda7d4c/mutants.json m6366
+MEM MemAvailable: 10806744 kB
+== control (unmutated): loom-store lib task_write::tests::  ran=46 failed=0
+== m6366 the-stamp-scan-reads-then-writes-in-two-jobs  file=crates/loom-store/src/task_write.rs  filter=task_write::tests::
+-  self.call(move |conn| in_tx(conn, |tx| apply_stamp_scan(tx, &id, &scan))).await
++  { let seen = self.call({ let id = id.clone(); move |conn| get_task(conn, &id) }).await?; match (seen, scan) { (None, _) => Ok(StampOutcome::NoTask), (Some(t), _) if t.merged_sha.is_some() => Ok(StampOutcome::Unchanged), (Some(_), StampScan::Found(f)) => { let stamp = StampRewrite::Backfilled(BackfilledStamp { merged_sha: Some(f.sha), merged_repo_key: f.repo_key, merged_date: Some(f.date), merged_verification: f.verification, source: StampSource::Backfill }); self.call(move |conn| rewrite_merged_stamp_blind(conn, &id, &stamp)).await?; Ok(StampOutcome::Written) } (Some(_), StampScan::DefinitiveNegative) => Ok(StampOutcome::Unchanged) } }
+m6366 KILLED ran=46 failed=3
+test task_write::tests::a_scan_queued_before_a_landing_runs_first_and_the_landing_is_the_last_word ... FAILED
+test task_write::tests::scans_racing_a_landing_never_clobber_it ... FAILED
+test task_write::tests::the_store_methods_reach_the_free_functions ... FAILED
+thread 'task_write::tests::a_scan_queued_before_a_landing_runs_first_and_the_landing_is_the_last_word' (3135451) panicked at crates/loom-store/src/task_write/tests.rs:720:5:
+  left: (Some("s"), Some("backfill"))
+ right: (Some("real"), None)
+thread 'task_write::tests::scans_racing_a_landing_never_clobber_it' (3135486) panicked at crates/loom-store/src/task_write/tests.rs:616:5:
+EXIT-mutants=0
+EXIT=0

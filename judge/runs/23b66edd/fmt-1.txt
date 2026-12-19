@@ -1,0 +1,181 @@
+RAM-GATE FreePhysicalMemory=4277360KB min=524288KB waited=0s at 2026-12-08T09:42:30.203Z
+judgebox run, commit 35159ea2ddd0b69a1d30c877e3921530dacd882c tree 357596fad465208a8bf0ea87941521a69ad4d39c (card 23b66edd, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10824784 kB
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-contract/src/profile/rebind_guard.rs:87:
+ /// Decision 8b236b22 (profiles/validate.ts:510): a rebind can strip `restrictedTools` without touching either profile's own fields. Refuses only
+ /// that direction (before restricted, after not); the caller applies it to the Setup and manager `agent_assign_profile` paths only.
+ pub fn agent_rebind_restricted_tools_widening_error(before: &GrantFields, after: &GrantFields) -> Option<String> {
+-    (before.restricted_tools && !after.restricted_tools)
+-        .then(|| "rebinding would remove this agent's tool restriction (restrictedTools); ask the human to do it in the Profiles UI".to_owned())
++    (before.restricted_tools && !after.restricted_tools).then(|| {
++        "rebinding would remove this agent's tool restriction (restrictedTools); ask the human to do it in the Profiles UI".to_owned()
++    })
+ }
+ 
+ #[cfg(test)]
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-contract/src/profile/session_grants/tests.rs:29:
+     CapabilityGrant { slug: slug.into(), connection_id: None }
+ }
+ 
+-fn mint(profile_role: Option<&str>, explicit: Option<&str>, existing: &Profile, connections: &[String], caps: &[CapabilityGrant]) -> Option<String> {
++fn mint(
++    profile_role: Option<&str>,
++    explicit: Option<&str>,
++    existing: &Profile,
++    connections: &[String],
++    caps: &[CapabilityGrant],
++) -> Option<String> {
+     explicit_role_grant_carryover_error(
+         profile_role,
+         explicit,
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-contract/src/profile/session_grants/tests.rs:48:
+             SessionSkills { skills: None, dropped: true },
+             "{locked}"
+         );
+-        assert_eq!(session_skills_for_role(Some(locked), None, Some(&subset)), SessionSkills { skills: None, dropped: true }, "{locked} null profile role");
++        assert_eq!(
++            session_skills_for_role(Some(locked), None, Some(&subset)),
++            SessionSkills { skills: None, dropped: true },
++            "{locked} null profile role"
++        );
+     }
+ }
+ 
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-contract/src/profile/session_grants/tests.rs:109:
+         mint(Some("worker"), Some("manager"), &carrying, &connections, &caps),
+         Some("cannot spawn as role \"manager\": the bound profile's own role is \"worker\" and it (or this agent) carries human-set connections (it grants access to real external secrets), capabilities (a grant can launch a host process and bind egress via a P1 connection), browserTesting (it launches a per-session browser-automation capability (arbitrary web navigation)) — ask the human to authorize this spawn, or rebind a profile without them".to_owned())
+     );
+-    assert!(mint(Some("worker"), Some("manager"), &profile(), &[], &caps).is_some_and(|m| m.contains("carries human-set capabilities (")), "capabilities alone");
+-    assert!(mint(None, Some("manager"), &profile(), &connections, &[]).is_some_and(|m| m.contains("own role is \"null\"")), "role-less profile, non-worker");
++    assert!(
++        mint(Some("worker"), Some("manager"), &profile(), &[], &caps).is_some_and(|m| m.contains("carries human-set capabilities (")),
++        "capabilities alone"
++    );
++    assert!(
++        mint(None, Some("manager"), &profile(), &connections, &[]).is_some_and(|m| m.contains("own role is \"null\"")),
++        "role-less profile, non-worker"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-contract/src/profile/session_grants/tests.rs:136:
+         mint(None, Some("worker"), &carrying, &connections, &[grant("g")]),
+         Some("cannot spawn as role \"worker\": this agent carries its own human-set connections (it grants access to real external secrets), capabilities (a grant can launch a host process and bind egress via a P1 connection) — ask the human to authorize this spawn, or remove the agent-level grant".to_owned())
+     );
+-    assert!(mint(None, Some("worker"), &profile(), &connections, &[]).is_some_and(|m| m.contains("connections (") && !m.contains("capabilities")));
++    assert!(mint(None, Some("worker"), &profile(), &connections, &[])
++        .is_some_and(|m| m.contains("connections (") && !m.contains("capabilities")));
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-contract/src/profile/session_grants/tests.rs:148:
+     let exempt_caps = skills(&["fan-cap"]);
+     let grants = AgentGrants { connections: &connections, capabilities: &caps };
+     let leg = |e| explicit_role_grant_carryover_error(None, Some("worker"), &profile(), grants, e);
+-    assert!(leg(exempt(&exempt_conns, &exempt_caps)).is_some_and(|m| m.contains("connections (") && !m.contains("capabilities")), "own connection still refused");
++    assert!(
++        leg(exempt(&exempt_conns, &exempt_caps)).is_some_and(|m| m.contains("connections (") && !m.contains("capabilities")),
++        "own connection still refused"
++    );
+     let all = skills(&["fan", "own"]);
+     assert_eq!(leg(exempt(&all, &exempt_caps)), None, "everything exempt");
+     assert!(leg(FanoutExempt::default()).is_some(), "no exemption");
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-engine/src/disallow.rs:51:
+ /// The dangerous native tools a `restrictedTools` session spawns without: shell and host writes, subagent delegation (both engine names, so the
+ /// bypass is closed whichever the engine registers; `MultiEdit` is a defensive no-op today) and network egress. Fixed by construction, never
+ /// configurable (TS `RESTRICTED_NATIVE_TOOLS`, host.ts:4854).
+-pub const RESTRICTED_NATIVE_TOOLS: &[&str] = &["Bash", "Edit", "Write", "NotebookEdit", "MultiEdit", "Task", "Agent", "WebFetch", "WebSearch"];
++pub const RESTRICTED_NATIVE_TOOLS: &[&str] =
++    &["Bash", "Edit", "Write", "NotebookEdit", "MultiEdit", "Task", "Agent", "WebFetch", "WebSearch"];
+ 
+ /// The Codescape MCP's control and write tools: advertised by the server even though never allowlisted, so they are removed whenever it is mounted
+ /// (TS `CODESCAPE_WRITE_TOOLS`, host.ts:2892).
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-engine/src/disallow.rs:203:
+     #[test]
+     fn the_capability_sets_are_the_ts_lists() {
+         // host.ts 4854, 2892, 2960, 2970
+-        assert_eq!(RESTRICTED_NATIVE_TOOLS, ["Bash", "Edit", "Write", "NotebookEdit", "MultiEdit", "Task", "Agent", "WebFetch", "WebSearch"]);
++        assert_eq!(
++            RESTRICTED_NATIVE_TOOLS,
++            ["Bash", "Edit", "Write", "NotebookEdit", "MultiEdit", "Task", "Agent", "WebFetch", "WebSearch"]
++        );
+         assert_eq!(CODESCAPE_WRITE_TOOLS.len(), 6);
+         assert!(CODESCAPE_WRITE_TOOLS.iter().all(|t| t.starts_with("mcp__codescape__")));
+         assert_eq!(PLAYWRIGHT_DISALLOWED_TOOLS, ["mcp__playwright__browser_run_code_unsafe"]);
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-engine/src/disallow.rs:234:
+             SpawnDisallowInputs { image_gen_mount_keys: &keys, ..Default::default() },
+             &["mcp__image-gen__generate_video", "mcp__second__generate_video"],
+         );
+-        let every = SpawnDisallowInputs { restricted_tools: true, codescape_mounted: true, playwright_mounted: true, image_gen_mount_keys: &keys };
++        let every =
++            SpawnDisallowInputs { restricted_tools: true, codescape_mounted: true, playwright_mounted: true, image_gen_mount_keys: &keys };
+         let mut want = base.clone();
+         for set in [RESTRICTED_NATIVE_TOOLS, CODESCAPE_WRITE_TOOLS, PLAYWRIGHT_DISALLOWED_TOOLS] {
+             want.extend(owned(set));
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-engine/src/disallow.rs:252:
+             assert!(ASSISTANT_PLAYWRIGHT_DISALLOWED_TOOLS.iter().all(|t| !tools.iter().any(|x| x == t)), "{role}");
+         }
+         assert!(
+-            ASSISTANT_PLAYWRIGHT_DISALLOWED_TOOLS.iter().all(|t| !spawn_list("assistant", &SpawnDisallowInputs::default()).iter().any(|x| x == t)),
++            ASSISTANT_PLAYWRIGHT_DISALLOWED_TOOLS
++                .iter()
++                .all(|t| !spawn_list("assistant", &SpawnDisallowInputs::default()).iter().any(|x| x == t)),
+             "an unmounted playwright disallows nothing"
+         );
+     }
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-engine/src/env_warnings/tests.rs:5:
+ }
+ 
+ fn scrubbed() -> SpawnEnvNotes {
+-    SpawnEnvNotes { scrubbed_anthropic: keys(&["ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL"]), scrubbed_openai: keys(&["OPENAI_API_KEY"]), ..Default::default() }
++    SpawnEnvNotes {
++        scrubbed_anthropic: keys(&["ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL"]),
++        scrubbed_openai: keys(&["OPENAI_API_KEY"]),
++        ..Default::default()
++    }
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-engine/src/lib.rs:43:
+ };
+ pub use cmdline::{preflight_windows_command_line, CommandLineRefused, CommandLineTooLong, WINDOWS_COMMAND_LINE_LIMIT};
+ pub use disallow::{
+-    disallowed_tools_for_role, disallowed_tools_for_spawn, SpawnDisallowInputs, ASSISTANT_PLAYWRIGHT_DISALLOWED_TOOLS, CODESCAPE_WRITE_TOOLS,
+-    HARNESS_SCHEDULING_TOOLS, HUMAN_PROMPT_TOOLS, PLAYWRIGHT_DISALLOWED_TOOLS, RESTRICTED_NATIVE_TOOLS, TASK_TRACKING_TOOLS,
+-    WORKER_UNUSED_HARNESS_TOOLS,
++    disallowed_tools_for_role, disallowed_tools_for_spawn, SpawnDisallowInputs, ASSISTANT_PLAYWRIGHT_DISALLOWED_TOOLS,
++    CODESCAPE_WRITE_TOOLS, HARNESS_SCHEDULING_TOOLS, HUMAN_PROMPT_TOOLS, PLAYWRIGHT_DISALLOWED_TOOLS, RESTRICTED_NATIVE_TOOLS,
++    TASK_TRACKING_TOOLS, WORKER_UNUSED_HARNESS_TOOLS,
+ };
+ pub use env::{
+     build_spawn_env, is_anthropic_spawn_env_key, is_claude_config_dir_env_key, is_openai_spawn_env_key, is_pass_anthropic_env_enabled,
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-engine/src/lib.rs:53:
+     LOOPBACK_NO_PROXY_HOSTS,
+ };
+ pub use env_warnings::SpawnEnvWarnings;
+-pub use session_name_gate::{gated_session_name, meets_min_version, MIN_SESSION_NAME_VERSION};
+ pub use exhaustion::{
+     detect_context_exhaustion_in_tail, has_recovery_evidence_in_tail, read_tail, ContextExhaustion, CONTEXT_EXHAUSTION_TAIL_BYTES,
+ };
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-engine/src/lib.rs:60:
+ pub use modes::{CliPermissionMode, LandedMode};
+ pub use quote::Unquotable;
++pub use session_name_gate::{gated_session_name, meets_min_version, MIN_SESSION_NAME_VERSION};
+ pub use settings::{
+     any_decision_record_store_exists, assert_valid_hooks_shape, build_session_settings, hooks_shape_violations, mcp_token_rides_env,
+     session_mcp_config_path, session_settings_path, unlink_session_mcp_config, unlink_session_settings, write_session_mcp_config,
+Diff in <home>/loom-judge/23b66edd-fmt-57045/crates/loom-skills/src/permission_widening/tests.rs:196:
+     assert!(!frontmatter_read_incomplete("---\nname: x\n---"), "Loom's own reading closes it");
+     assert!(!frontmatter_read_incomplete("\u{feff}---\nname: x\n---\n"), "one leading BOM");
+     assert!(frontmatter_read_incomplete("\u{feff}---\nname: x\n"), "BOM does not hide an unclosed block");
+-    assert!(!frontmatter_read_incomplete("---\u{a0}\nname: x\n---\n"), "only the real loader opens (a NBSP after the fence) and only it closes");
++    assert!(
++        !frontmatter_read_incomplete("---\u{a0}\nname: x\n---\n"),
++        "only the real loader opens (a NBSP after the fence) and only it closes"
++    );
+     assert!(frontmatter_read_incomplete("---\u{a0}\nname: x\n"), "opened by the real loader alone, never closed");
+ }
+ 
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,37 @@
+RAM-GATE FreePhysicalMemory=1595836KB min=524288KB waited=0s at 2026-12-12T18:34:57.569Z
+judgebox run, commit 312b9845ad6655fae7c8d5cdd257b7d22d0979cf tree e86b249b7478d1c239e7fe3e7b9b998ce0585225 (card dc73ad7a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/dc73ad7a/mutants.json m7167 m7148 m7146
+MEM MemAvailable: 11572744 kB
+== control (unmutated): loom lib start_prompt::resume_doc::tests  ran=11 failed=0
+== m7167 resume-doc-rooted-override-treated-as-inside  file=crates/loom/src/start_prompt/resume_doc.rs  filter=start_prompt::resume_doc::tests
+-  let inside = !is_rooted(filename, platform)
++  let inside = true
+m7167 KILLED ran=11 failed=1
+test start_prompt::resume_doc::tests::a_rooted_or_drive_prefixed_override_is_outside_the_vault ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 674 filtered out; finished in 0.00s
+thread 'start_prompt::resume_doc::tests::a_rooted_or_drive_prefixed_override_is_outside_the_vault' (2890219) panicked at crates/loom/src/start_prompt/resume_doc/tests.rs:48:5:
+  left: "/v/etc/x.md"
+ right: "/v/Orchestrator Log.md"
+== m7148 resume-doc-path-not-normalised  file=crates/loom/src/start_prompt/resume_doc.rs  filter=start_prompt::resume_doc::tests
+-  let joined = join_normalized(vault_path, if inside { filename } else { DEFAULT_FILENAME }, platform);
++  let joined = format!("{vault_path}/{}", if inside { filename } else { DEFAULT_FILENAME });
+m7148 KILLED ran=11 failed=2
+test start_prompt::resume_doc::tests::a_vault_at_the_root_keeps_an_override_inside_it_and_a_sibling_prefix_is_outside ... FAILED
+test start_prompt::resume_doc::tests::the_path_is_folded_as_nodes_join_folds_it_with_the_platforms_separator ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 674 filtered out; finished in 0.00s
+thread 'start_prompt::resume_doc::tests::a_vault_at_the_root_keeps_an_override_inside_it_and_a_sibling_prefix_is_outside' (2891055) panicked at crates/loom/src/start_prompt/resume_doc/tests.rs:63:5:
+  left: "//Log.md"
+ right: "/Log.md"
+thread 'start_prompt::resume_doc::tests::the_path_is_folded_as_nodes_join_folds_it_with_the_platforms_separator' (2891059) panicked at crates/loom/src/start_prompt/resume_doc/tests.rs:31:5:
+== control (unmutated): loom lib delivers_the_plan_block  ran=2 failed=0
+== m7146 plan-never-read-for-manager-or-worker  file=crates/loom/src/resume/fresh_prompt.rs  filter=delivers_the_plan_block
+-  if takes_plan_block(spawn.role.as_ref()) {
++  if false {
+m7146 KILLED ran=2 failed=2
+test resume::tests::kickoff::a_start_of_a_worker_profile_delivers_the_plan_block_after_its_prompt_with_a_forged_frame_escaped ... FAILED
+test resume::tests::kickoff::a_manager_start_delivers_the_plan_block_after_its_prompt_with_a_forged_frame_escaped ... FAILED
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 683 filtered out; finished in 0.24s
+thread 'resume::tests::kickoff::a_start_of_a_worker_profile_delivers_the_plan_block_after_its_prompt_with_a_forged_frame_escaped' (2893009) panicked at crates/loom/src/resume/tests/kickoff.rs:235:5:
+thread 'resume::tests::kickoff::a_manager_start_delivers_the_plan_block_after_its_prompt_with_a_forged_frame_escaped' (2893008) panicked at crates/loom/src/resume/tests/kickoff.rs:204:5:
+EXIT-mutants=0
+EXIT=0

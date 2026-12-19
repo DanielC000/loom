@@ -1,0 +1,18 @@
+sourceTree=a573663b91d2a0650e3de9231ef35fdd365b3dd0
+snapshotTree=2160bf3d37d5514a2bbc6c70552823ce61f05216
+jobsPlanned=2
+mode=cargo
+tag=5a6b882f-cargo-2
+oses=windows,linux
+packages=loom
+locked=true
+testFilter=scheduler::stop_tests::,scheduler::boot_tests::,stopping::tests::the_wait_for_a_signal
+expectTests=scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after,scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight,scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending,scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing,scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one,scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends,scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns,scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing,scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event,scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed,scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event,stopping::tests::the_wait_for_a_signal_records_every_request_it_takes_and_only_a_signal_ends_it,stopping::tests::the_wait_for_a_signal_leaves_the_marker_of_the_signal_that_ended_it,scheduler::boot_tests::the_caps_are_the_platform_override_before_the_default_and_the_cadence_is_the_watcher_setting,scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either,scheduler::boot_tests::a_due_schedule_fires_a_live_manager_through_the_start_context_the_resume_service_and_the_host_main_builds
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=18 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=99f21c6f63e20b753dd9fc28cc23805550f9217e	run=49723102713.1
+windows-cargo	EXIT=0	tests=18 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=99f21c6f63e20b753dd9fc28cc23805550f9217e	run=49723102713.1

@@ -1,0 +1,45 @@
+RAM-GATE FreePhysicalMemory=8317368KB min=524288KB waited=0s at 2026-12-11T04:23:43.369Z
+judgebox run, commit 4b98fc65b2cde0b31f341f4c2499edc963a2cab5 tree 401c8238b64fd3ffdbd628fb282e6a760da38256 (card 66761a5b, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/66761a5b/mutants.json m7005 m7006 m7007 m7008
+MEM MemAvailable: 11188420 kB
+== control (unmutated): loom-pty lib cmdline::tests::spaces_empty_and_quotes  ran=1 failed=0
+== m7005 cmdline-quotes-a-lone-space-argument  file=crates/loom-pty/src/cmdline.rs  filter=cmdline::tests::spaces_empty_and_quotes
+-  spaced && arg.chars().count() > 1 && (lopsided || no_enclosing_quotes)
++  spaced && (lopsided || no_enclosing_quotes)
+m7005 KILLED ran=1 failed=1
+test cmdline::tests::spaces_empty_and_quotes_follow_node_pty ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.00s
+thread 'cmdline::tests::spaces_empty_and_quotes_follow_node_pty' (3355082) panicked at crates/loom-pty/src/cmdline.rs:85:9:
+  left: "p \" \""
+ right: "p  "
+== control (unmutated): loom-pty lib cmdline::tests::backslashes_double_only  ran=1 failed=0
+== m7006 cmdline-does-not-double-trailing-backslashes-in-a-quoted-arg  file=crates/loom-pty/src/cmdline.rs  filter=cmdline::tests::backslashes_double_only
+-  line.extend(std::iter::repeat_n('\\', backslashes * 2));
++  line.extend(std::iter::repeat_n('\\', backslashes));
+m7006 KILLED ran=1 failed=1
+test cmdline::tests::backslashes_double_only_before_a_quote_or_the_closing_quote ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.00s
+thread 'cmdline::tests::backslashes_double_only_before_a_quote_or_the_closing_quote' (3355583) panicked at crates/loom-pty/src/cmdline.rs:92:9:
+  left: "p \"a b\\\""
+ right: "p \"a b\\\\\""
+== control (unmutated): loom-pty lib cmdline::tests::a_program_is_quoted_only  ran=1 failed=0
+== m7007 cmdline-separates-arguments-with-an-underscore  file=crates/loom-pty/src/cmdline.rs  filter=cmdline::tests::a_program_is_quoted_only
+-  line.push(' ');
++  line.push('_');
+m7007 KILLED ran=1 failed=1
+test cmdline::tests::a_program_is_quoted_only_when_it_holds_a_space ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.00s
+thread 'cmdline::tests::a_program_is_quoted_only_when_it_holds_a_space' (3356076) panicked at crates/loom-pty/src/cmdline.rs:77:9:
+  left: "\"C:\\a b\\x.exe\"_--flag_v"
+ right: "\"C:\\a b\\x.exe\" --flag v"
+== m7008 cmdline-escapes-a-quote-without-its-extra-backslash  file=crates/loom-pty/src/cmdline.rs  filter=cmdline::tests::spaces_empty_and_quotes
+-  line.extend(std::iter::repeat_n('\\', backslashes * 2 + 1));
++  line.extend(std::iter::repeat_n('\\', backslashes * 2));
+m7008 KILLED ran=1 failed=1
+test cmdline::tests::spaces_empty_and_quotes_follow_node_pty ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.00s
+thread 'cmdline::tests::spaces_empty_and_quotes_follow_node_pty' (3356320) panicked at crates/loom-pty/src/cmdline.rs:84:9:
+  left: "p \"a b\" \"\" q\"x"
+ right: "p \"a b\" \"\" q\\\"x"
+EXIT-mutants=0
+EXIT=0

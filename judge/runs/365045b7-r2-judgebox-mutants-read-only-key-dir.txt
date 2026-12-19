@@ -1,0 +1,7 @@
+# card 365045b7 round 2 mutants for the read-only key directory (S1), commit f34bc43b4aa4515b3566bd970f832d52030926a9
+# box MemAvailable:    9371220 kB
+RED       envelope-existing-key-not-reused  <- envelope::tests::an_existing_key_in_a_read_only_directory_still_encrypts_and_decrypts
+RED       envelope-an-existing-key-is-overwritten  <- credential_env::tests::a_failed_audit_write_still_drops_the_row_and_still_delivers_siblings, credential_env::tests::a_reserved_name_is_dropped_and_marked_once_without_blocking_its_siblings, credential_env::tests::an_undecryptable_blob_drops_only_its_own_row (+9)
+restored tree: cargo test exit=0
+mutants run: 50, not red: 0
+EXIT=0

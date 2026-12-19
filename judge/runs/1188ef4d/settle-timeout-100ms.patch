@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/env.rs b/crates/loom/src/env.rs
+index e230f3fa5..decd1c6db 100644
+--- a/crates/loom/src/env.rs
++++ b/crates/loom/src/env.rs
+@@ -359,8 +359,7 @@ impl Env {
+         let mut knobs = Knobs::read(get);
+         knobs.upgrade_busy_wait_ms = knobs.upgrade_busy_wait_ms.min(UPGRADE_BUSY_WAIT_MAX_MS);
+         let codex_boot_ready_timeout_ms = falsy_or(get, "LOOM_CODEX_BOOT_READY_TIMEOUT_MS", CODEX_BOOT_READY_TIMEOUT_MS);
+-        let settle_default =
+-            (knobs.ready_fallback_absolute_ceiling_ms.max(codex_boot_ready_timeout_ms) + SETTLE_TIMEOUT_MARGIN_MS).min(MAX_TIMER_MS);
++        let settle_default = 100.0;
+         Ok(Self {
+             port: port(get)?,
+             home_raw,

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2332-batch-landing-sends-a-note-per-branch",
+  "firstPass": "killed",
+  "scenario": "pty-batch-landing-past-the-sync-budget-queues-one-batch-done-note-naming-every-branch-and-no-per-branch-already-merged-note",
+  "check": "the manager's whole queue is exactly the one batch-done note -- expected [1,1] got [4,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's whole queue is exactly the one batch-done note -- expected [1,1] got [4,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's whole queue is exactly the one batch-done note -- expected [1,1] got [4,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ },
+ {
+  "id": "m2333-batch-done-note-names-no-task",
+  "firstPass": "killed",
+  "scenario": "pty-batch-landing-past-the-sync-budget-queues-one-batch-done-note-naming-every-branch-and-no-per-branch-already-merged-note",
+  "check": "it names every branch and every task of the batch -- expected [true,true,true,true,true,true] got [true,false,true,false,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it names every branch and every task of the batch -- expected [true,true,true,true,true,true] got [true,false,true,false,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it names every branch and every task of the batch -- expected [true,true,true,true,true,true] got [true,false,true,false,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ }
+]

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2339-merge-rejection-note-carries-no-trigger-line",
+  "firstPass": "killed",
+  "scenario": "pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches",
+  "check": "the rejection note carries one trigger line naming the failing file and the watching card -- expected [1,true] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the rejection note carries one trigger line naming the failing file and the watching card -- expected [1,true] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the rejection note carries one trigger line naming the failing file and the watching card -- expected [1,true] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ },
+ {
+  "id": "m2340-worker-gate-failed-note-carries-no-trigger-line",
+  "firstPass": "killed",
+  "scenario": "pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches",
+  "check": "the worker's gate-failed note names the op id and carries one trigger line naming the file and the card -- expected [true,1,true] got [true,0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker's gate-failed note names the op id and carries one trigger line naming the file and the card -- expected [true,1,true] got [true,0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker's gate-failed note names the op id and carries one trigger line naming the file and the card -- expected [true,1,true] got [true,0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ }
+]

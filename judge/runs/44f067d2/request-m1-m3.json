@@ -1,0 +1,24 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": [
+    "unc_localhost_alias_of_the_account_home_is_refused",
+    "unc_127_0_0_1_alias_of_the_account_home_is_refused",
+    "unc_extended_prefix_alias_of_the_account_home_is_refused",
+    "unc_aliases_of_the_stamped_daemon_home_are_refused",
+    "unc_alias_of_a_real_home_that_does_not_exist_yet_is_refused",
+    "a_unc_share_that_does_not_exist_is_refused_as_unresolvable"
+  ],
+  "expectTests": [
+    "real_home::tests::unc::unc_localhost_alias_of_the_account_home_is_refused",
+    "real_home::tests::unc::unc_127_0_0_1_alias_of_the_account_home_is_refused",
+    "real_home::tests::unc::unc_extended_prefix_alias_of_the_account_home_is_refused",
+    "real_home::tests::unc::unc_aliases_of_the_stamped_daemon_home_are_refused",
+    "real_home::tests::unc::unc_alias_of_a_real_home_that_does_not_exist_yet_is_refused",
+    "real_home::tests::unc::a_unc_share_that_does_not_exist_is_refused_as_unresolvable"
+  ],
+  "expectOses": ["windows"],
+  "tag": "44f067d2-m1-m3",
+  "retention_days": 7
+}

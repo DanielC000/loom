@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6711-the-first-sight-defer-streak-never-accumulates-r33",
+  "firstPass": "killed",
+  "scenario": "boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boot-and-not-before-or-after",
+  "check": "the streak row read 1, 2, 3 and 4 after the four boots (the anchor: one deferred attempt per boot, none lost) -- expected [1,2,3,4] got [1,1,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the streak row read 1, 2, 3 and 4 after the four boots (the anchor: one deferred attempt per boot, none lost) -- expected [1,2,3,4] got [1,1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the streak row read 1, 2, 3 and 4 after the four boots (the anchor: one deferred attempt per boot, none lost) -- expected [1,2,3,4] got [1,1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "de180711753384b0cd59f0370213f83be8d6a001",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T12:42:53.535Z"
+ }
+]

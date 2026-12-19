@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-58926a26c509084d95bddcffc2a3b8613cf06e51-39184bf9-lane2/packages/daemon/.judge-mutant-m7730-the-persona-reinject-reports-success-and-types-nothing/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-companion-refresh-types-the-persona-again-with-no-clear-and-leaves-history-and-viewer-untouched  the owner's /refresh in the in-app chat types the companion's persona once more behind the reinject tag and nothing else, acknowledges it, and neither stores nor shows the persona while the earlier history stays as it was  (8 checks, 47185ms)
+        x what was typed for the command starts with the persona behind the reinject tag, so no clear came first -- expected true got false
+        x and the reinject tag occurs once in it -- expected 1 got 0
+        x and still once after a later owner line has been typed and its turn ended -- expected 1 got 0
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:175179) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-companion-refresh-types-the-persona-again-with-no-clear-and-leaves-history-and-viewer-untouched: kept <home>/loom-judge/r-58926a26c509084d95bddcffc2a3b8613cf06e51-39184bf9/out-kept-failures-linux-m7730-the-persona-reinject-reports-success-and-types-nothing/pty-companion-refresh-types-the-persona-again-with-no-clear-and-leaves-history-a-1797489811665.log
+
+EXIT=1

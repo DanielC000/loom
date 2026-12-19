@@ -1,0 +1,14 @@
+diff --git a/crates/loom-store/src/delivered_credentials.rs b/crates/loom-store/src/delivered_credentials.rs
+index 0023b6428..c69cfc8d2 100644
+--- a/crates/loom-store/src/delivered_credentials.rs
++++ b/crates/loom-store/src/delivered_credentials.rs
+@@ -114,9 +114,6 @@ pub(crate) fn revoke(conn: &Connection, id: &str, revoked_reason: Option<&str>)
+     let at = iso_now();
+     in_tx(conn, |tx| {
+         let Some(target) = get(tx, id)? else { return Ok(Revoked::Missing) };
+-        if target.revoked_at.is_some() {
+-            return Ok(Revoked::AlreadyRevoked);
+-        }
+         let live: Vec<String> = query_all(
+             tx,
+             "SELECT id FROM delivered_credentials WHERE project_id = ? AND credential_env_var = ? AND revoked_at IS NULL ORDER BY rowid",

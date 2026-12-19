@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10630552KB min=2621440KB waited=0s at 2026-12-13T07:36:15.287Z
+OK   m7287-solo-guard-normalises-only-the-callers-path-r38  exit=1  killed (rule-3 confirmed) by landing-advances-the-watermark-when-the-callers-repopath-has-a-trailing-separator-and-the-project-stores-the-plain-repo: x (setup) the seeding landing merges and stores the watermark at the tip -- expected [true,"b5c06221d6f8587096d7035ebd61a4239d68746c"] got [true,null]  236s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

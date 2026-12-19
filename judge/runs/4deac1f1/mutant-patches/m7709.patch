@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index beaa49d3a..1a1393c4c 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -548,7 +548,7 @@ impl Snapshot {
+     pub fn has_hit(&self) -> bool {
+         match self {
+             Self::Missing => false,
+-            Self::Held(_) => true,
++            Self::Held(_) => false,
+             Self::Text(text) => {
+                 serde_json::from_str::<Value>(text).is_ok_and(|state| state.get("lastRateLimitAt").is_some_and(|hit| !hit.is_null()))
+             }

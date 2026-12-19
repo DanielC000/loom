@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": [
+    "spawn::node_code::tests::",
+    "spawn::skill_scan::tests::",
+    "spawn::runs::tests::",
+    "start::tests::"
+  ],
+  "expectTests": [
+    "spawn::node_code::tests::a_read_dir_of_a_regular_file_is_enotdir_on_both_oses",
+    "spawn::node_code::tests::a_missing_path_is_enoent_and_is_what_counts_as_missing",
+    "spawn::node_code::tests::a_file_another_handle_holds_with_no_sharing_is_ebusy",
+    "spawn::node_code::tests::an_error_with_no_os_code_has_no_node_code",
+    "spawn::skill_scan::tests::a_directory_that_cannot_be_listed_is_incomplete_not_clean",
+    "spawn::skill_scan::tests::an_incomplete_entry_carries_nodes_error_code_or_none",
+    "spawn::skill_scan::tests::a_skill_directory_with_no_skill_file_is_silent_and_an_unreadable_one_makes_the_scan_incomplete",
+    "spawn::skill_scan::tests::the_mtime_in_milliseconds_is_nodes_msfromtimespec_not_a_seconds_float_times_a_thousand",
+    "spawn::runs::tests::a_late_own_of_run_one_leaves_the_files_and_the_token_of_run_two",
+    "start::tests::a_child_that_exited_before_the_launch_leaves_no_file_and_no_token"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

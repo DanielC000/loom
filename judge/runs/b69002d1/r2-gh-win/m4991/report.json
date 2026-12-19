@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4991-restore-route-maps-no-claim-refusal-to-409",
+  "firstPass": "killed",
+  "scenario": "db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-worker-holds-its-task-and-allowed-once-it-stops",
+  "check": "(restore) the archived worker is refused with 409 and the whole reason naming the holder -- expected [409,\"cannot resume this worker: its task already has a live worker (2a9cea59-83fe-4ba3-9906-094b4702d9e7); stop or recycle it before resuming\"] got [400,\"cannot resume this worker: its task ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(restore) the archived worker is refused with 409 and the whole reason naming the holder -- expected [409,\"cannot resume this worker: its task already has a live worker (4ef10f5b-b7ce-4a4d-b6dd-dcfdda8702ca); stop or recycle it before resuming\"] got [400,\"cannot resume this worker: its task ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(restore) the archived worker is refused with 409 and the whole reason naming the holder -- expected [409,\"cannot resume this worker: its task already has a live worker (29f3082e-8e1a-4e64-b664-e02da071f4b3); stop or recycle it before resuming\"] got [400,\"cannot resume this worker: its task ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "923222532bd8f445597acf4db80e0cce320498bb",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T13:00:45.331Z"
+ }
+]

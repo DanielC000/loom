@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/resume.rs b/crates/loom/src/resume.rs
+index c9a9dcb9e..8c8fa6fd4 100644
+--- a/crates/loom/src/resume.rs
++++ b/crates/loom/src/resume.rs
+@@ -413,9 +413,6 @@ impl ResumeService {
+             Err(error) => {
+                 let error = ResumeError::from(error);
+                 self.roll_back(session, &error, door).await;
+-                if error.is_killed() {
+-                    self.retire_killed(session).await;
+-                }
+                 Err(error)
+             }
+         }

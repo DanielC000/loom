@@ -1,0 +1,12 @@
+{
+  "mode": "scenarios",
+  "target": "ts",
+  "oses": ["windows"],
+  "scenarios": [
+    "vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one",
+    "db-boot-sweep-files-one-finalize-withheld-event-and-nudge-per-break-not-per-worker-or-boot-and-files-again-after-a-repair",
+    "db-finalize-withheld-marker-is-cleared-by-the-watermark-reset-route-a-repo-path-rebind-and-a-project-delete-and-only-for-that-project"
+  ],
+  "tag": "db-r20-scenarios",
+  "retention_days": 7
+}

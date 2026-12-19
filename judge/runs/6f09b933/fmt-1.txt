@@ -1,0 +1,210 @@
+RAM-GATE FreePhysicalMemory=2921716KB min=524288KB waited=0s at 2026-12-08T16:33:34.183Z
+judgebox run, commit e8268929f2282d6674acda3cdfed9abd2b569704 tree ae14ecb421f864ce7cf7a0422fc3f743a49464d7 (card 6f09b933, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11741156 kB
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom/src/spawn/grants/tests.rs:36:
+     let mut profile = bound(Some(SessionRole::Worker));
+     profile.harness = Some(Harness::Codex);
+     profile.codex_provider = Some(provider());
+-    assert_eq!(check(Some(&profile), Some("manager")), None, "harness is exempt for a transcript-root-deny role and the provider is never passed");
+-    let whole = explicit_role_grant_carryover_error(Some("worker"), Some("manager"), &profile, AgentGrants::default(), FanoutExempt::default());
++    assert_eq!(
++        check(Some(&profile), Some("manager")),
++        None,
++        "harness is exempt for a transcript-root-deny role and the provider is never passed"
++    );
++    let whole =
++        explicit_role_grant_carryover_error(Some("worker"), Some("manager"), &profile, AgentGrants::default(), FanoutExempt::default());
+     assert!(whole.is_some_and(|text| text.contains("codexProvider")), "passing the bound profile whole would refuse on the provider");
+ }
+ 
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom/src/spawn/grants/tests.rs:62:
+         set(&mut profile);
+         let refusal = check(Some(&profile), Some("manager")).unwrap_or_default();
+         assert!(
+-            refusal.starts_with("cannot spawn as role \"manager\": the bound profile's own role is \"worker\" and it (or this agent) carries human-set ")
+-                && refusal.contains(name),
++            refusal.starts_with(
++                "cannot spawn as role \"manager\": the bound profile's own role is \"worker\" and it (or this agent) carries human-set "
++            ) && refusal.contains(name),
+             "{name}: {refusal}"
+         );
+     }
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom/src/spawn/grants/tests.rs:92:
+     assert_eq!(check(None, Some("manager")), None);
+     assert_eq!(check(None, Some("worker")), None);
+     let connections = vec!["conn".to_owned()];
+-    let refusal = explicit_role_grant_carryover(None, Some("worker"), AgentGrants { connections: &connections, capabilities: &[] }, FanoutExempt::default());
+-    assert!(refusal.is_some_and(|text| text.starts_with("cannot spawn as role \"worker\": this agent carries its own human-set connections")));
++    let refusal = explicit_role_grant_carryover(
++        None,
++        Some("worker"),
++        AgentGrants { connections: &connections, capabilities: &[] },
++        FanoutExempt::default(),
++    );
++    assert!(
++        refusal.is_some_and(|text| text.starts_with("cannot spawn as role \"worker\": this agent carries its own human-set connections"))
++    );
+ }
+ 
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom/src/spawn/skill_scan/tests.rs:39:
+     skill(&scratch, "hooked", HOOKED);
+     let mut found = scan(&scratch).findings;
+     found.sort_by(|a, b| a.name.cmp(&b.name));
+-    assert_eq!(found.iter().map(|f| (f.name.as_str(), f.fields.clone())).collect::<Vec<_>>(), [("hooked", vec!["hooks"]), ("wide", vec!["allowed-tools"])]);
++    assert_eq!(
++        found.iter().map(|f| (f.name.as_str(), f.fields.clone())).collect::<Vec<_>>(),
++        [("hooked", vec!["hooks"]), ("wide", vec!["allowed-tools"])]
++    );
+     assert_eq!(found[1].content_hash, sha256_hex(WIDE.as_bytes()));
+     assert_ne!(found[0].content_hash, found[1].content_hash);
+ }
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom/src/spawn/skill_scan/tests.rs:141:
+     let scratch = Scratch::new("scan-role");
+     skill(&scratch, "wide", WIDE);
+     let report = PrepareReport::default();
+-    for driven in [SessionRole::Worker, SessionRole::Setup, SessionRole::Auditor, SessionRole::WorkspaceAuditor, SessionRole::Run, SessionRole::Assistant] {
++    for driven in [
++        SessionRole::Worker,
++        SessionRole::Setup,
++        SessionRole::Auditor,
++        SessionRole::WorkspaceAuditor,
++        SessionRole::Run,
++        SessionRole::Assistant,
++    ] {
+         let scanned = scan_for_role(Some(&driven), scratch.path(), &report);
+         assert_eq!(scanned.map(|s| s.findings.len()), Some(1), "{driven:?}");
+     }
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom/src/spawn/skill_scan.rs:128:
+                 if truncated && frontmatter_read_incomplete(&content) {
+                     result.truncated.push(Truncation::ReadBytes { name: name.clone(), size, mtime_ms });
+                 }
+-                let fields: Vec<&'static str> = detect_permission_widening(&content).into_iter().filter(|v| is_scanned_permission_field(v)).collect();
++                let fields: Vec<&'static str> =
++                    detect_permission_widening(&content).into_iter().filter(|v| is_scanned_permission_field(v)).collect();
+                 if !fields.is_empty() {
+                     result.findings.push(Finding { name, fields, content_hash: sha256_hex(content.as_bytes()) });
+                 }
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom/src/spawn/skill_scan.rs:162:
+         Err(error) => return Head::Unreadable(error.kind()),
+     };
+     let (size, mtime_ms) = match handle.metadata() {
+-        Ok(meta) => (meta.len(), meta.modified().ok().and_then(|time| time.duration_since(UNIX_EPOCH).ok()).and_then(|age| u64::try_from(age.as_millis()).ok())),
++        Ok(meta) => (
++            meta.len(),
++            meta.modified().ok().and_then(|time| time.duration_since(UNIX_EPOCH).ok()).and_then(|age| u64::try_from(age.as_millis()).ok()),
++        ),
+         Err(error) => return Head::Unreadable(error.kind()),
+     };
+     let mut buffer = Vec::new();
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom/src/spawn/skill_scan.rs:209:
+         lines.push(format!("{PREFIX} {session_id}: scan truncated at the {cap} cap ({SCOPE}) — {named}{total} may hide an undetected finding, see card 015fdb23"));
+     }
+     if scan.incomplete() {
+-        lines.push(format!("{PREFIX} {session_id}: scan INCOMPLETE (I/O error reading {SCOPE}) — results may be missing a finding, see card 015fdb23"));
++        lines.push(format!(
++            "{PREFIX} {session_id}: scan INCOMPLETE (I/O error reading {SCOPE}) — results may be missing a finding, see card 015fdb23"
++        ));
+     }
+     lines
+ }
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom/src/spawn/spawn_log/tests.rs:31:
+ 
+ #[test]
+ fn the_settings_path_and_a_file_mcp_config_path_never_print() {
+-    let argv = args(&["--settings", "/home/u/tmp/settings/s1.json", "--strict-mcp-config", "--mcp-config", "/home/u/tmp/settings/s1.mcp-config.json"]);
++    let argv = args(&[
++        "--settings",
++        "/home/u/tmp/settings/s1.json",
++        "--strict-mcp-config",
++        "--mcp-config",
++        "/home/u/tmp/settings/s1.mcp-config.json",
++    ]);
+     let line = spawn_log_line("s1", None, &argv, &[]);
+     assert!(!line.contains("/home/") && !line.contains("s1.json") && !line.contains("mcp-config.json"), "{line}");
+     assert!(line.contains(r#""--settings","<path>""#) && line.contains(r#""--mcp-config","<path>""#), "{line}");
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom/src/spawn/world.rs:45:
+         .filter(|project| Some(project.id.as_str()) != worker_project)
+         .map(|project| OtherProject { id: project.id.clone(), repo_path: PathBuf::from(&project.repo_path) })
+         .collect();
+-    Ok(SpawnWorld { role: role.cloned(), project_id: project_id.map(str::to_owned), other_projects, platform_home: platform_home_paths(rows) })
++    Ok(SpawnWorld {
++        role: role.cloned(),
++        project_id: project_id.map(str::to_owned),
++        other_projects,
++        platform_home: platform_home_paths(rows),
++    })
+ }
+ 
+ /// The platform home's current bound roots. `repo_paths` is a SET: the project's repo path, then the cwd of every platform session that can
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom/src/spawn.rs:9:
+ pub mod grants;
+ pub mod prepare;
+ pub mod session_files;
++pub mod settings_gc;
+ pub mod skill_scan;
+ pub mod spawn_log;
+-pub mod settings_gc;
+ #[cfg(test)]
+ mod testing;
+ pub mod trust_pause;
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom/tests/claim_builder.rs:287:
+     assert!(!spawn.transient, "a park is durable");
+     let other = worker("other", Some("t1"), Some("m1"));
+     let recycle = run_facts(w.builder.recycle(&other)).await?.ok_or("a parked worker must refuse a recycle")?;
+-    assert_eq!(
+-        recycle.message(),
+-        "worker_recycle: taskId 't1' has a PARKED worker (parked-w); worker_unpark or worker_stop it first"
+-    );
++    assert_eq!(recycle.message(), "worker_recycle: taskId 't1' has a PARKED worker (parked-w); worker_unpark or worker_stop it first");
+     let parked_row = worker("parked-w", Some("t1"), Some("m1"));
+     assert_eq!(run_facts(w.builder.resume(&parked_row)).await?, None, "a resume is the parked row itself");
+     assert_eq!(run_facts(w.builder.worker_resume(&parked_row, "m1", 3)).await?, None);
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom-engine/src/lib.rs:73:
+ pub use session_name_gate::{gated_session_name, meets_min_version, MIN_SESSION_NAME_VERSION};
+ pub use settings::{
+     any_decision_record_store_exists, assert_valid_hooks_shape, build_session_settings, collect_mcp_env_secrets, hooks_shape_violations,
+-    mcp_config_has_secret, mcp_token_rides_env, session_mcp_config_path, session_settings_path, unlink_session_mcp_config, unlink_session_settings,
+-    write_session_mcp_config, write_session_settings, DroppedHook, HookScripts, SettingsError, SettingsRequest, WrittenSettings,
+-    DECISION_RECORD_STORE_KINDS,
++    mcp_config_has_secret, mcp_token_rides_env, session_mcp_config_path, session_settings_path, unlink_session_mcp_config,
++    unlink_session_settings, write_session_mcp_config, write_session_settings, DroppedHook, HookScripts, SettingsError, SettingsRequest,
++    WrittenSettings, DECISION_RECORD_STORE_KINDS,
+ };
+ pub use transcript::{
+     encode_project_dir, engine_transcript_path, line_timestamp, list_all_transcript_ids, parse_transcript_file, read_transcript,
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom-engine/src/settings.rs:310:
+     let Some(servers) = mcp_servers.as_object() else { return false };
+     servers.values().any(|server| {
+         ["env", "headers"].iter().any(|block| {
+-            server
+-                .get(block)
+-                .and_then(Value::as_object)
+-                .is_some_and(|values| values.values().any(loom_contract::js_json::is_js_truthy))
++            server.get(block).and_then(Value::as_object).is_some_and(|values| values.values().any(loom_contract::js_json::is_js_truthy))
+         })
+     })
+ }
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom-session/src/claim.rs:160:
+         let resume = self.mode.is_resume();
+         let again = if resume { "resume" } else { "re-spawn" };
+         let tail = match &self.kind {
+-            ClaimRefusal::FactsUnavailable => return "the task's claim could not be checked because its state could not be read; retry".to_owned(),
++            ClaimRefusal::FactsUnavailable => {
++                return "the task's claim could not be checked because its state could not be read; retry".to_owned()
++            }
+             ClaimRefusal::CapFull { cap } => {
+                 return match self.mode {
+                     ClaimMode::WorkerResume => {
+Diff in <home>/loom-judge/6f09b933-fmt-41908/crates/loom-store/src/session_parked/tests.rs:6:
+ 
+ fn worker(conn: &Connection, id: &str, set: &[(&str, &str)]) {
+     let defaults = [("role", "worker"), ("task_id", TASK), ("process_state", "exited"), ("resumability", "resumable")];
+-    let mut columns: Vec<(&str, &str)> = defaults.into_iter().filter(|(name, _)| !set.iter().any(|(set_name, _)| set_name == name)).collect();
++    let mut columns: Vec<(&str, &str)> =
++        defaults.into_iter().filter(|(name, _)| !set.iter().any(|(set_name, _)| set_name == name)).collect();
+     columns.extend_from_slice(set);
+     seed_session(conn, id, &columns);
+ }
+EXIT-fmt=1
+EXIT=1

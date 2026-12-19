@@ -1,0 +1,17 @@
+sourceTree=be8e30e64484f618211c60b9ff0e45ad1ae8cab1
+snapshotTree=73038dfa93b8d356912a93d3fc507870a96c0fdd
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom
+locked=true
+testFilter=recycle_settle::halted
+expectTests=resume::tests::recycle_settle::halted::a_clean_reattempt_resolves_hands_the_note_on_and_retires_the_predecessor,resume::tests::recycle_settle::halted::a_hand_back_that_failed_after_the_claim_is_completed_by_the_next_reclaim,resume::tests::recycle_settle::halted::an_already_retired_successor_of_a_dead_predecessor_files_no_successor_died_alert,resume::tests::recycle_settle::halted::a_successor_whose_start_is_in_progress_is_alive_and_is_never_reclaimed,resume::tests::recycle_settle::halted::a_reattempt_queues_behind_an_actor_that_is_inside_its_move_and_then_resolves_wholly,resume::tests::recycle_settle::halted::the_watchs_reclaim_queues_behind_an_actor_that_is_inside_its_move_and_then_hands_the_fleet_back_wholly,resume::tests::recycle_settle::halted::a_forward_settle_queues_behind_an_actor_that_is_inside_its_move,resume::tests::recycle_settle::halted::the_settles_close_cancels_a_question_filed_after_a_halted_alert_and_spares_an_earlier_one,resume::tests::recycle_settle::halted::a_resolved_reattempt_hands_a_question_filed_after_a_halted_alert_to_the_successor_uncancelled,resume::tests::recycle_settle::halted::the_late_ready_cancel_spares_a_question_filed_before_the_alert,resume::tests::recycle_settle::halted::a_ready_halted_successor_closes_the_alert_and_cancels_no_question,resume::tests::recycle_settle::halted::a_halt_files_both_nudge_rows_whole_and_leaves_the_halted_marker_to_the_boot,resume::tests::recycle_settle::halted::a_halted_successors_self_recycle_is_refused_once_per_channel_while_its_predecessor_is_live,resume::tests::recycle_settle::halted::a_dead_predecessors_handoff_is_settled_forward_from_the_successor_only_once_the_fault_is_gone,resume::tests::recycle_settle::halted::a_halted_successor_that_dies_before_ready_is_reclaimed_by_the_watch_and_the_predecessor_is_never_stopped,resume::tests::recycle_settle::halted::a_reattempt_never_reclaims_a_resumable_successor_that_completed_a_turn_and_says_what_happens_next
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=21 passed, 1 failed, 0 ignored	failedTests=resume::tests::recycle_settle::halted::the_watch_waits_for_a_resumable_successor_with_a_trigger_and_alerts_once_that_it_is_waiting	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=a9161b60cbd2716b118782e6a22c8e31f64133da	run=49070896504.1

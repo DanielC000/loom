@@ -1,0 +1,249 @@
+RAM-GATE FreePhysicalMemory=3729300KB min=524288KB waited=0s at 2026-12-06T03:09:32.745Z
+judgebox run, commit 3aabcc76137b05fae43215e3b7078172cce96b19 tree be39f7c666afe1d323470d9186eaf1f53ecf0e67 (card 198a3e33, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10827268 kB
+== control (unmutated): loom-gateway key_routes::tests  ran=11 failed=0
+== k01 create-checks-the-allowlist-before-the-status  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      let status = match status_of(&input) {
+        Ok(status) => status,
+        Err(refusal) => return *refusal,
+    };
+    let endpoint_agent_ids = match allowlist_of(&state, &project_id, &input).await {
+        Ok(ids) => ids.unwrap_or_default(),
+        Err(refusal) => return *refusal,
+    };
+
++      let endpoint_agent_ids = match allowlist_of(&state, &project_id, &input).await {
+        Ok(ids) => ids.unwrap_or_default(),
+        Err(refusal) => return *refusal,
+    };
+    let status = match status_of(&input) {
+        Ok(status) => status,
+        Err(refusal) => return *refusal,
+    };
+
+k01 BAD-SPEC old occurs 0 times
+== k02 create-drops-the-caps-check  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      let caps = match caps_of(input.get("caps")) {
+        Ok(caps) => caps,
+        Err(refusal) => return *refusal,
+    };
+
++      let caps = caps_of(input.get("caps")).unwrap_or(ApiKeyCaps { max_concurrent_runs: None, daily_token_cap: None, daily_spend_cap: None });
+
+k02 BAD-SPEC old occurs 0 times
+== k03 edit-drops-the-caps-check  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-          match caps_of(Some(raw)) {
+            Ok(caps) => patch.caps = Some(caps),
+            Err(refusal) => return *refusal,
+        }
+
++          patch.caps = caps_of(Some(raw)).ok();
+
+k03 BAD-SPEC old occurs 0 times
+== k04 edit-checks-the-status-before-the-allowlist  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      match allowlist_of(&state, &existing.project_id, &input).await {
+        Ok(ids) => patch.endpoint_agent_ids = ids,
+        Err(refusal) => return *refusal,
+    }
+
++      match status_of(&input) {
+        Ok(status) => patch.status = status,
+        Err(refusal) => return *refusal,
+    }
+    match allowlist_of(&state, &existing.project_id, &input).await {
+        Ok(ids) => patch.endpoint_agent_ids = ids,
+        Err(refusal) => return *refusal,
+    }
+
+k04 BAD-SPEC old occurs 0 times
+== k05 the-allowlist-pre-check-is-dropped  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      match state.store.first_non_endpoint_agent(project_id.to_owned(), ids.clone()).await {
+        Ok(None) => Ok(Some(ids)),
+        Ok(Some(bad)) => Err(Box::new(bad_agent(&bad))),
+        Err(e) => Err(Box::new(failed(&e))),
+    }
+
++      let _ = (state, project_id);
+    Ok(Some(ids))
+
+k05 BAD-SPEC old occurs 0 times
+== k06 the-allowlist-shape-check-is-dropped  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      let Some(ids) = ids else { return Err(refuse("endpointAgentIds must be a string[]")) };
+
++      let ids = ids.unwrap_or_default();
+
+k06 BAD-SPEC old occurs 0 times
+== k07 create-does-not-look-the-project-up  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-          Err(reply) => return *reply,
+    };
+    match state.store.project_get(project_id.clone()).await {
+        Ok(Some(_)) => {}
+        Ok(None) => return ApiError::not_found("project not found").into_response(),
+
++          Err(reply) => return *reply,
+    };
+    match state.store.project_get(project_id.clone()).await {
+        Ok(Some(_)) => {}
+        Ok(None) => {}
+
+k07 BAD-SPEC old occurs 0 times
+== k08 list-does-not-look-the-project-up  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-  pub async fn list(State(state): State<AppState>, Path(project_id): Path<String>) -> Response {
+    match state.store.project_get(project_id.clone()).await {
+        Ok(Some(_)) => {}
+        Ok(None) => return ApiError::not_found("project not found").into_response(),
+
++  pub async fn list(State(state): State<AppState>, Path(project_id): Path<String>) -> Response {
+    match state.store.project_get(project_id.clone()).await {
+        Ok(Some(_)) => {}
+        Ok(None) => {}
+
+k08 BAD-SPEC old occurs 0 times
+== k09 create-answers-200  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      (StatusCode::CREATED, Json(json!({ "key": key, "plaintext": plaintext }))).into_response()
+
++      Json(json!({ "key": key, "plaintext": plaintext })).into_response()
+
+k09 BAD-SPEC old occurs 0 times
+== k10 the-list-carries-the-salt  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-          Ok(keys) => Json(keys).into_response(),
+
++          Ok(keys) => {
+            let mut view = serde_json::to_value(&keys).unwrap_or_default();
+            if let Some(first) = keys.first() {
+                if let Ok(Some(record)) = state.store.api_key_record(first.id.clone()).await {
+                    view[0]["salt"] = json!(record.salt.as_str());
+                }
+            }
+            Json(view).into_response()
+        }
+
+k10 BAD-SPEC old occurs 0 times
+== k11 the-edit-answer-carries-the-hash  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-          Ok(KeyWrite::Written(key)) => Json(key).into_response(),
+
++          Ok(KeyWrite::Written(key)) => {
+            let mut view = serde_json::to_value(&key).unwrap_or_default();
+            if let Ok(Some(record)) = state.store.api_key_record(key.id.clone()).await {
+                view["hash"] = json!(record.hash.as_str());
+            }
+            Json(view).into_response()
+        }
+
+k11 BAD-SPEC old occurs 0 times
+== k12 the-created-key-carries-the-plaintext  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      (StatusCode::CREATED, Json(json!({ "key": key, "plaintext": plaintext }))).into_response()
+
++      let mut view = serde_json::to_value(&key).unwrap_or_default();
+    view["secret"] = json!(plaintext);
+    (StatusCode::CREATED, Json(json!({ "key": view, "plaintext": plaintext }))).into_response()
+
+k12 BAD-SPEC old occurs 0 times
+== k13 rotate-stores-a-hash-the-new-plaintext-does-not-match  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      match state.store.api_key_rotate(key_id, minted.salt.as_str().to_owned(), minted.hash).await {
+
++      match state.store.api_key_rotate(key_id, minted.salt.as_str().to_owned(), "0".repeat(64)).await {
+
+k13 BAD-SPEC old occurs 0 times
+== k14 rotate-mints-a-new-row-id  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-  mint_credential(TokenKind::ApiKey, Some(&key_id))
++  mint_credential(TokenKind::ApiKey, None)
+k14 KILLED ran=11 failed=1
+test key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.13s
+thread 'key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret' (3657128) panicked at crates/loom-gateway/src/key_routes/tests.rs:105:5:
+== k15 delete-has-no-404  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      match state.store.api_key_get(key_id.clone()).await {
+        Ok(Some(_)) => {}
+        Ok(None) => return key_not_found(),
+        Err(e) => return failed(&e),
+    }
+    match state.store.api_key_delete(key_id).await {
+
++      match state.store.api_key_delete(key_id).await {
+
+k15 BAD-SPEC old occurs 0 times
+== k16 a-non-string-create-name-is-dropped  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-  input.get("name").map(js_string).unwrap_or_default()
++  input.get("name").and_then(Value::as_str).map(str::to_owned).unwrap_or_default()
+k16 KILLED ran=11 failed=1
+test key_routes::tests::a_create_reads_the_members_the_way_the_reference_does ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.11s
+thread 'key_routes::tests::a_create_reads_the_members_the_way_the_reference_does' (3657769) panicked at crates/loom-gateway/src/key_routes/tests.rs:204:9:
+  left: String("")
+ right: "5"
+== k17 a-null-caps-member-on-edit-is-read-as-absent  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      if let Some(raw) = input.get("caps") {
+
++      if let Some(raw) = input.get("caps").filter(|v| !v.is_null()) {
+
+k17 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-gateway tier::tests  ran=17 failed=0
+== k18 the-edit-route-is-a-public-route  file=crates/loom-gateway/src/lib.rs  filter=tier::tests
+-  .route(Tier::Human, Verb::Post, "/api/keys/{key_id}", key_routes::edit)
++  .route(Tier::Public, Verb::Post, "/api/keys/{key_id}", key_routes::edit)
+k18 KILLED ran=17 failed=10
+test remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted ... FAILED
+test remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier ... FAILED
+test remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both ... FAILED
+thread 'remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted' (3658925) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier' (3658923) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both' (3658924) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first' (3658933) panicked at crates/loom-gateway/src/tier.rs:162:9:
+== k19 the-create-route-is-a-public-route  file=crates/loom-gateway/src/lib.rs  filter=tier::tests
+-  .route(Tier::Human, Verb::Post, "/api/projects/{id}/keys", key_routes::create)
++  .route(Tier::Public, Verb::Post, "/api/projects/{id}/keys", key_routes::create)
+k19 KILLED ran=17 failed=10
+test remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier ... FAILED
+test remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted ... FAILED
+test remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both ... FAILED
+thread 'remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier' (3659333) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted' (3659335) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both' (3659334) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first' (3659343) panicked at crates/loom-gateway/src/tier.rs:162:9:
+== k20 the-key-list-joins-the-remote-tier-one-list  file=crates/loom-gateway/src/remote_tier.rs  filter=key_routes::tests
+-  const TIER_ONE: &[(&str, &str)] = &[
+
++  const TIER_ONE: &[(&str, &str)] = &[
+    ("GET", "/api/projects/{id}/keys"),
+
+k20 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-store api_keys::tests  ran=13 failed=0
+== k21 the-store-create-does-not-recheck-the-allowlist  file=crates/loom-store/src/api_keys.rs  filter=api_keys::tests
+-          if let Some(bad) = non_endpoint_agent(tx, &new.project_id, &new.endpoint_agent_ids)? {
+            return Ok(KeyWrite::BadEndpointAgent(bad));
+        }
+
++  
+k21 BAD-SPEC old occurs 0 times
+== k22 the-store-update-does-not-recheck-the-allowlist  file=crates/loom-store/src/api_keys.rs  filter=api_keys::tests
+-              if let Some(bad) = non_endpoint_agent(tx, &existing.project_id, ids)? {
+                return Ok(KeyWrite::BadEndpointAgent(bad));
+            }
+
++              let _ = ids;
+
+k22 BAD-SPEC old occurs 0 times
+== k23 the-store-rotate-leaves-the-hash  file=crates/loom-store/src/api_keys.rs  filter=api_keys::tests
+-  "UPDATE api_keys SET salt = ?, hash = ?, rotated_at = ? WHERE id = ?", params![salt, hash, iso_now(), id]
++  "UPDATE api_keys SET rotated_at = ? WHERE id = ?", params![iso_now(), id]
+k23 KILLED ran=13 failed=2
+test api_keys::tests::a_rotation_that_reports_a_key_had_written_before_the_delete_ran ... FAILED
+test api_keys::tests::rotation_replaces_salt_and_hash_of_the_same_row_and_stamps_the_time ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 448 filtered out; finished in 1.13s
+thread 'api_keys::tests::a_rotation_that_reports_a_key_had_written_before_the_delete_ran' (3664623) panicked at crates/loom-store/src/api_keys.rs:426:9:
+  left: Some("hash-k")
+ right: Some("h2")
+thread 'api_keys::tests::rotation_replaces_salt_and_hash_of_the_same_row_and_stamps_the_time' (3664785) panicked at crates/loom-store/src/api_keys.rs:345:9:
+== control (unmutated): loom-store agents::tests  ran=11 failed=0
+== k24 the-pre-check-read-ignores-the-project  file=crates/loom-store/src/agents.rs  filter=agents::tests
+-  if !get(conn, id)?.is_some_and(|a| a.project_id == project_id && a.endpoint) {
++  if !get(conn, id)?.is_some_and(|a| a.endpoint) {
+k24 KILLED ran=11 failed=1
+test agents::tests::the_endpoint_allowlist_names_the_first_agent_that_is_not_an_endpoint_of_the_project ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 450 filtered out; finished in 1.00s
+thread 'agents::tests::the_endpoint_allowlist_names_the_first_agent_that_is_not_an_endpoint_of_the_project' (3665996) panicked at crates/loom-store/src/agents.rs:359:9:
+  left: None
+ right: Some("other")
+EXIT-mutants=0
+EXIT=0

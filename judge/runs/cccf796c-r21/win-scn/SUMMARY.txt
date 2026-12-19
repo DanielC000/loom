@@ -1,0 +1,14 @@
+sourceTree=348b6757c9d574d65ff414dc670cca38963cd4a1
+snapshotTree=a7a0560ce154bb2443d98d075a6908d0e38afd01
+jobsPlanned=1
+mode=scenarios
+tag=db-r21-scenarios
+oses=windows
+target=ts
+scenarios=db-boot-sweep-with-no-live-manager-files-the-withheld-event-over-a-garbage-marker-holds-the-nudge-and-delivers-it-once-on-the-resumed-managers-first-orchestration-call,vault-ticker-reads-a-linked-worktree-vaults-lock-and-marker-in-its-private-git-dir-and-files-one-stale-and-one-cleared-event,vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one,db-boot-sweep-skips-a-sibling-row-of-a-card-the-sweep-just-finalized-and-records-no-wedge-for-its-unregistered-repo,db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap,db-context-emergency-interrupt-fires-once-per-manager-while-it-is-measured-in-every-new-turn-over-the-floor
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=524508f4aaf9b9fdc4cf43c60a6d2788d7cb5ae3	run=49007998098.1

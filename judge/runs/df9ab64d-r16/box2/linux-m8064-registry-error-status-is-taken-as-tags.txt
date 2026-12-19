@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10315500KB min=2621440KB waited=0s at 2026-12-17T10:01:09.035Z
+OK   m8064-registry-error-status-is-taken-as-tags  exit=1  killed (rule-3 confirmed) by rest-update-status-follows-the-registry-dist-tag-of-the-persisted-channel: x (c) a registry error leaves a packaged stable status with no latest, update or check time; malformed config reads stable (timing-dependent) -- expec  29s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

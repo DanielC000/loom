@@ -1,0 +1,59 @@
+chunk 7/20: 25 of 500 scenarios
+schedule-cron-preview
+board-columns-stale-save-protocol
+db-legacy-companion-messages-gain-conversations-at-boot
+db-companion-unbind-clears-that-channels-allowlist-codes-and-the-sessions-grants
+db-delivered-message-index-is-recreated-at-boot-once
+merge-solo-landing-commit-message-follows-the-two-project-switches
+mcp-lead-reserved-home-refuses-a-manager-profile-on-every-route
+mcp-scoped-connections-reach-only-their-own-project
+mcp-worker-capacity-reports-the-resolved-cap-on-spawn-and-on-every-list-row
+merge-gate-interval-owed-state-last-failure-and-gate-next
+rest-git-writes-refuse-the-operational-home-and-leave-it-alone
+rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads
+rest-loopback-port-treats-proxy-shaped-requests-as-forwarded
+tasks-title-type-guard-create-update-override
+contract-solo-landing-commit-message
+contract-tools-list-platform
+e2e-fleet-event-push-and-resync
+requests-decision-ask-answer-pull
+mcp-engine-driven-tool-call
+orch-agent-and-profile-admin
+worker-spawn-report-merge
+platform-schedules-and-requests
+rest-git-readonly
+session-spawn-recipe
+tasks-requests-reads-and-decision-index
+
+(node:20309) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  schedule-cron-preview  preview answers valid with a summary and the next three fire times for a good cron, and valid:false (not an error) for an empty or bad one  (7 checks, 971ms)
+PASS  board-columns-stale-save-protocol  a stale column editor gets a 409 naming added and removed keys with the current layout and moves nothing, a clean save re-homes removed columns' cards, and baseKeys is validated  (21 checks, 96ms)
+PASS  db-legacy-companion-messages-gain-conversations-at-boot  companion messages written before conversations existed get conversation 1 at boot: the column and its index are added back, every old row reads 1, and one open conversation per session starts at that session's earliest message  (4 checks, 10804ms)
+PASS  db-companion-unbind-clears-that-channels-allowlist-codes-and-the-sessions-grants  a per-channel companion unbind clears only that channel's allowed senders and unredeemed pairing codes (the other channel's and another session's survive) and keeps the capability grants; a full unbind clears the codes, senders and grants of that session alone, is safe to repeat, and a re-bind starts with no allowlist and no grants; deleting a project removes the grants scoped to it  (23 checks, 2139ms)
+PASS  db-delivered-message-index-is-recreated-at-boot-once  the partial index over delivered message ids exists on a fresh DB, comes back at the next boot after it was dropped, and a further boot does not duplicate it  (3 checks, 3073ms)
+PASS  merge-solo-landing-commit-message-follows-the-two-project-switches  a solo landing writes the four reserved trailers and the worker commit log by default, either one can be switched off on its own through the project's orchestration config, and the task still reads as merged by content with its sha in every combination  (20 checks, 95609ms)
+PASS  mcp-lead-reserved-home-refuses-a-manager-profile-on-every-route  the Lead cannot put a manager-role agent in the reserved home by create, clone, agent_update, profile_assign, a profile role flip or a template, while worker-role and profile-less agents and ordinary projects still work, and a reserved project keeps its name  (29 checks, 5925ms)
+PASS  mcp-scoped-connections-reach-only-their-own-project  a project-scoped connection can be granted and used only by agents of its own project (by id and by name), a global one by any, a foreign project's agent cannot be granted it, and asking for it by name is refused exactly like a name that never existed  (18 checks, 9026ms)
+FAIL  mcp-worker-capacity-reports-the-resolved-cap-on-spawn-and-on-every-list-row  with a project cap of two worker_spawn answers the resolved cap, live, inFlight and free, a third spawn is refused with the cap error and no capacity field but a queued marker, every worker_list row (the queue placeholder too) carries the same capacity, and a stopped worker frees a slot in the next list with no new spawn  (15 checks, 5209ms)
+        x (4) the next list accounts the freed slot with no new spawn: the queued third spawn claims it (inFlight 1, free 0) -- {"cap":2,"live":2,"inFlight":0,"free":0}
+        x (4) live counts only the remaining worker and the cap stays 2 -- {"cap":2,"live":2,"inFlight":0,"free":0}
+PASS  merge-gate-interval-owed-state-last-failure-and-gate-next  a red periodic gate refuses the landing without advancing the counter and leaves a gate owed and the failure on the status route, the owed gate runs on the next landing and clears both, and gate-next owes the next landing a gate under a wide interval  (14 checks, 64310ms)
+PASS  rest-git-writes-refuse-the-operational-home-and-leave-it-alone  the human git routes (checkout, branch, commit, push) refuse a project whose repo is Loom's own data directory or lives inside a git repo rooted there, naming the operational home, creating no branch, staging nothing and keeping HEAD, while an ordinary project's writes work  (18 checks, 1343ms)
+PASS  rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads  the reserved homes' GET /api/platform/home and /api/setup/home mask a stored sessionEnv at the same length and keep the other config verbatim  (15 checks, 2123ms)
+PASS  rest-loopback-port-treats-proxy-shaped-requests-as-forwarded  a request on the daemon's own loopback port that carries X-Forwarded-For (or any other proxy-shaped header) is refused 403 proxy-shaped-header while no proxy mode is configured, and once a trusted-proxy listener exists it is the forwarded class there (401 token required on a Tier-1 read, 403 forbidden for the shell and Tier-0 routes), while a trusted entry Host on that port is refused host-header-not-allowed and a plain loopback request is unchanged  (10 checks, 2064ms)
+PASS  tasks-title-type-guard-create-update-override  a type-shaped title with an unrecognised type is refused on create and update unless allowNonConventionalType, while prose, valid types and field-only patches pass  (10 checks, 4596ms)
+PASS  contract-solo-landing-commit-message  a solo-landed worker branch becomes one squash commit whose full message (card title subject, worker-commit body, reserved trailers) is pinned  (3 checks, 24155ms)
+PASS  contract-tools-list-platform  a platform lead's loom-tasks and loom-platform tools/list are pinned in full  (7 checks, 4614ms)
+PASS  e2e-fleet-event-push-and-resync  /ws/fleet pushes each orchestration event as it is appended, the frame equals the REST row, and a reconnect resyncs missed events from REST  (15 checks, 4996ms)
+PASS  requests-decision-ask-answer-pull  a decision ask is listed, the human's answer is validated against the offered options, and the manager's pull returns it once  (22 checks, 4868ms)
+PASS  mcp-engine-driven-tool-call  a prompt typed into the engine PTY drives a real MCP tool call that lands on the REST board  (3 checks, 4824ms)
+PASS  orch-agent-and-profile-admin  a manager lists, reads, edits, profiles and deletes agents in its own project, and refuses the unsafe cases  (18 checks, 4934ms)
+PASS  worker-spawn-report-merge  a manager spawns a worker on a card; its done report moves the card to review; the confirmed merge lands one conventional commit and retires the worker  (18 checks, 23825ms)
+PASS  platform-schedules-and-requests  schedule_update validates and applies edits, and the Lead's question tools ask, amend, resolve with the owner's words, cancel and pull  (25 checks, 10021ms)
+PASS  rest-git-readonly  git log/branches read-only views reflect the repo  (6 checks, 38ms)
+PASS  session-spawn-recipe  the engine is spawned interactively with the load-bearing flag set (never headless)  (9 checks, 4524ms)
+PASS  tasks-requests-reads-and-decision-index  task_requests_list and task_request_get read a card's Requests without consuming them and scope by task and project, and decisions_for indexes the anchors and records in the project's own repo  (19 checks, 9533ms)
+
+24/25 scenarios green, 352 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 7/20 EXIT=1

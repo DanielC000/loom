@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8029-every-parked-chain-has-its-notice-suppressed-as-a-duplicate",
+  "firstPass": "killed",
+  "scenario": "pty-message-never-confirmed-after-every-redelivery-parks-and-its-sender-is-told-once",
+  "check": "one chain parked, with no suppression marker -- expected [1,[[false,null]]] got [1,[[true,\"duplicate-parked\"]]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one chain parked, with no suppression marker -- expected [1,[[false,null]]] got [1,[[true,\"duplicate-parked\"]]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one chain parked, with no suppression marker -- expected [1,[[false,null]]] got [1,[[true,\"duplicate-parked\"]]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d0314f8e94ee5cf4b58eff69f2ac59c84b95fcf9",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T13:00:15.743Z"
+ }
+]

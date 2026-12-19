@@ -1,0 +1,5 @@
+m6696: the already-alive no-op asks is_reachable (the m6677 no-op variant, re-run against the exit-window test; spec mutants-r4.json)
+file: crates/loom/src/resume.rs, in `ResumeService::resume_held`
+-        if inner.start.registry().is_live_or_starting(&session.id) {
++        if inner.start.registry().is_reachable(&session.id) {
+red log: mut-r4-m6695-m6696.txt (KILLED by a_resume_inside_the_exit_window_is_the_already_alive_no_op_and_writes_nothing; the earlier mut-r3-noop.txt survivor ran against the pin test)

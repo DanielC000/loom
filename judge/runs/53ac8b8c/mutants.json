@@ -1,0 +1,7 @@
+[
+  {"id":"m6977","name":"the-wake-note-is-framed-raw","file":"crates/loom/src/wake.rs","old":"        neutralise_relayed(&wake.note)","new":"        &wake.note","crate":"loom","filter":"wake_note"},
+  {"id":"m6978","name":"the-relay-entry-skips-the-strip","file":"crates/loom-contract/src/current_plan.rs","old":"    neutralise_loom_frames(&strip_control_chars(text))","new":"    neutralise_loom_frames(text)","crate":"loom-contract","filter":"relay"},
+  {"id":"m6979","name":"the-relay-entry-skips-the-neutralise","file":"crates/loom-contract/src/current_plan.rs","old":"    neutralise_loom_frames(&strip_control_chars(text))","new":"    strip_control_chars(text)","crate":"loom-contract","filter":"relay"},
+  {"id":"m6980","name":"the-relay-entry-escapes-every-open-bracket","file":"crates/loom-contract/src/current_plan.rs","old":"    neutralise_loom_frames(&strip_control_chars(text))","new":"    neutralise_loom_frames(&strip_control_chars(text)).replace('[', \"\\\\[\")","crate":"loom-contract","filter":"returned_verbatim"},
+  {"id":"m6981","name":"an-escaped-frame-is-escaped-again","file":"crates/loom-contract/src/current_plan/neutralise.rs","old":"        if run % 2 == 0 {","new":"        if true {","crate":"loom-contract","filter":"twice_changes_nothing"}
+]

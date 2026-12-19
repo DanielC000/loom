@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8059-remote-listener-opens-without-a-gateway-token",
+  "firstPass": "killed",
+  "scenario": "rest-remote-listener-stays-closed-when-a-precondition-fails-and-loopback-stays-plain-http",
+  "check": "(C) with no gateway token the daemon logs that it is not opening a remote listener and why --  ticker on",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(C) with no gateway token the daemon logs that it is not opening a remote listener and why --  ticker on",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(C) with no gateway token the daemon logs that it is not opening a remote listener and why -- 000ms)",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d40915cde7b633b992e92a7e3c048b520ee707b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:41:34.874Z"
+ }
+]

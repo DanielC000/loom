@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 5de3f352e..0b7df6adf 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -151,7 +151,7 @@ impl ClaudeUsageFile {
+         }
+         let text = serde_json::to_string_pretty(&Value::Object(state)).map_err(io::Error::other)?;
+         write_file_atomic(&self.path, text.as_bytes(), None, self.retry_limit)?;
+-        Ok(merged.map(|(ms, _)| (ms / 1000.0).floor() as i64))
++        Ok(merged.map(|(ms, _)| (ms / 1000.0).ceil() as i64))
+     }
+ 
+     /// The compare-and-clear of a resume: drops the record only on positive proof that it holds nothing beyond the park being resumed, else keeps it (a

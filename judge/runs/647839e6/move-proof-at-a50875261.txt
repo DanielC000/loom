@@ -1,0 +1,558 @@
+RAM-GATE FreePhysicalMemory=5931400KB min=2621440KB waited=0s at 2026-12-15T21:37:11.801Z
+ crates/loom-engine/src/fspath.rs | 224 +---------------------------------
+ crates/loom-fspath/Cargo.toml    |   9 ++
+ crates/loom-fspath/src/lib.rs    | 254 +++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 265 insertions(+), 222 deletions(-)
+== lines only in the OLD fspath.rs (not present in either new file)
+        let tmp = crate::testing::Tmp::new();
+        let tmp = crate::testing::Tmp::new();
+== lines only in the NEW files (not present in the old fspath.rs)
+
+
+
+
+
+
+
+            &self.0
+            Tmp(dir)
+            let _ = std::fs::remove_dir_all(&self.0);
+            let dir = std::env::temp_dir().join(format!("lfp-{}-{}", std::process::id(), NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst)));
+            self.0.join(rest)
+            static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+            std::fs::create_dir_all(&dir).unwrap();
+        fn drop(&mut self) {
+        fn join(&self, rest: &str) -> PathBuf {
+        fn new() -> Self {
+        fn path(&self) -> &Path {
+        let tmp = Tmp::new();
+        let tmp = Tmp::new();
+        }
+        }
+        }
+        }
+    /// A temp directory removed on drop: `std::env::temp_dir()` plus the process id and a counter, the pattern the workspace's other tests use.
+    impl Drop for Tmp {
+    impl Tmp {
+    struct Tmp(PathBuf);
+    use super::*;
+    }
+    }
+#[cfg(test)]
+//! `path.resolve` and the forward-slash project key built from it (the std-only part lives in `loom-fspath`), and Node's `path.join`.
+mod tests {
+pub use loom_fspath::*;
+}
+== per-file moved check, git diff --color-moved=plain --color-moved-ws=no -M (plain text, - and + lines)
+diff --git a/crates/loom-engine/src/fspath.rs b/crates/loom-engine/src/fspath.rs
+index 74e356c37..b9827bed8 100644
+--- a/crates/loom-engine/src/fspath.rs
++++ b/crates/loom-engine/src/fspath.rs
+@@ -1,111 +1,8 @@
+-//! `path.resolve` and the forward-slash project key built from it.
+-
+-use std::ffi::OsString;
+-use std::path::{Component, Path, PathBuf};
++//! `path.resolve` and the forward-slash project key built from it (the std-only part lives in `loom-fspath`), and Node's `path.join`.
+ 
+ use crate::env::EnvPlatform;
+ 
+-/// Node's `path.resolve(path)`: absolute against the working directory, with `.` and `..` folded away lexically and no trailing separator.
+-/// `std::path::absolute` leaves `..` in place on POSIX, so the fold is done here for both platforms.
+-pub fn resolve(path: &Path) -> PathBuf {
+-    let mut out = PathBuf::new();
+-    for component in anchored(path).components() {
+-        match component {
+-            Component::CurDir => {}
+-            Component::ParentDir => {
+-                if matches!(out.components().next_back(), Some(Component::Normal(_))) {
+-                    out.pop();
+-                }
+-            }
+-            other => out.push(other.as_os_str()),
+-        }
+-    }
+-    out
+-}
+-
+-#[cfg(not(windows))]
+-fn anchored(path: &Path) -> PathBuf {
+-    std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf())
+-}
+-
+-/// Node's win32 `path.resolve` keeps a trailing dot or space in a segment (`C:\data\loom.` stays), but `std::path::absolute` is
+-/// `GetFullPathNameW`, which strips them. So the OS is asked only for the head a path lacks (the working directory, a drive's working
+-/// directory, or the current drive) and every segment is appended as written. @decision 2bac6209 — never call `absolute` on a whole path here.
+-#[cfg(windows)]
+-fn anchored(path: &Path) -> PathBuf {
+-    use std::path::Component;
+-    let mut rest = path.components().peekable();
+-    let mut head = PathBuf::new();
+-    let prefixed = matches!(rest.peek(), Some(Component::Prefix(_)));
+-    if prefixed {
+-        head.push(rest.next().map(|c| backslashed(c.as_os_str())).unwrap_or_default());
+-    }
+-    let rooted = matches!(rest.peek(), Some(Component::RootDir));
+-    if rooted {
+-        head.push(Component::RootDir.as_os_str());
+-        rest.next();
+-    }
+-    if !(prefixed && rooted) {
+-        let base = if head.as_os_str().is_empty() { std::env::current_dir() } else { std::path::absolute(&head) };
+-        if let Ok(base) = base {
+-            head = base;
+-        }
+-    }
+-    head.extend(rest);
+-    head
+-}
+-
+-/// A UNC or device prefix written with `/` (`//server/share`, `//./C:`): `path.win32.resolve` answers it with `\`.
+-#[cfg(windows)]
+-fn backslashed(prefix: &std::ffi::OsStr) -> OsString {
+-    match prefix.to_str() {
+-        Some(text) => OsString::from(text.replace('/', "\\")),
+-        None => prefix.to_owned(),
+-    }
+-}
+-
+-/// `fs.realpathSync.native(path)`, or `path.resolve(path)` when it fails (TS `canonicalizeExistingPath`): a junction or symlink alias collapses
+-/// to the real directory, and a path that does not exist yet keeps its own spelling. Blocking: the spawn path runs it on the blocking pool.
+-pub fn canonical_or_resolved(path: &Path) -> PathBuf {
+-    real_path(path).unwrap_or_else(|_| resolve(path))
+-}
+-
+-/// `fs.realpathSync.native(path)`: every link and junction followed, Node's spelling on Windows (no `\\?\` prefix), and the failure itself when the
+-/// path cannot be resolved. Blocking.
+-#[expect(clippy::disallowed_methods, reason = "the one blocking realpath, run on the blocking pool")]
+-pub fn real_path(path: &Path) -> std::io::Result<PathBuf> {
+-    std::fs::canonicalize(path).map(without_verbatim_prefix)
+-}
+-
+-/// Rust's `canonicalize` answers a Windows path in its `\\?\` verbatim form; Node's `realpathSync.native` does not, and a rule or a key built from
+-/// the verbatim form would name a path the engine never sees.
+-/// The prefix is ASCII, so it is matched on the path's own code units and the rest keeps its exact bytes: a path that is not Unicode is never
+-/// re-encoded, and one with no such prefix comes back untouched.
+-fn without_verbatim_prefix(path: PathBuf) -> PathBuf {
+-    if let Some(rest) = strip_ascii_prefix(&path, r"\\?\UNC\") {
+-        let mut out = OsString::from(r"\\");
+-        out.push(rest);
+-        return PathBuf::from(out);
+-    }
+-    match strip_ascii_prefix(&path, r"\\?\") {
+-        Some(rest) => PathBuf::from(rest),
+-        None => path,
+-    }
+-}
+-
+-#[cfg(unix)]
+-fn strip_ascii_prefix(path: &Path, prefix: &str) -> Option<OsString> {
+-    use std::os::unix::ffi::{OsStrExt, OsStringExt};
+-    path.as_os_str().as_bytes().strip_prefix(prefix.as_bytes()).map(|rest| OsString::from_vec(rest.to_vec()))
+-}
+-
+-#[cfg(windows)]
+-fn strip_ascii_prefix(path: &Path, prefix: &str) -> Option<OsString> {
+-    use std::os::windows::ffi::{OsStrExt, OsStringExt};
+-    let units: Vec<u16> = path.as_os_str().encode_wide().collect();
+-    let head: Vec<u16> = prefix.encode_utf16().collect();
+-    units.strip_prefix(head.as_slice()).map(OsString::from_wide)
+-}
++pub use loom_fspath::*;
+ 
+ /// `path.join(base, rest)` as Node computes it: separators repeated or mixed collapse, `.` goes, `..` folds into the segment before it (a rooted
+ /// path cannot climb past its root, a drive or a UNC share), and a relative path stays relative. Windows treats `\` and `/` as separators and
+@@ -162,121 +59,10 @@ fn split_unc(path: &str) -> Option<(String, &str)> {
+     Some((format!("//{host}/{share}"), tail))
+ }
+ 
+-/// `path.resolve(dir).replace(/\\/g, "/")`: the key `~/.claude.json` files a project under. `None` for a path that is not valid UTF-8: a lossy
+-/// key would trust a directory that does not exist.
+-pub fn project_key(dir: &Path) -> Option<String> {
+-    slash_key(&resolve(dir))
+-}
+-
+-/// `path` with its backslashes as forward slashes; `None` when it is not valid UTF-8.
+-pub fn slash_key(path: &Path) -> Option<String> {
+-    path.to_str().map(|text| text.replace('\\', "/"))
+-}
+-
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+ 
+-    #[cfg(unix)]
+-    #[test]
+-    fn dot_dot_and_dot_fold_away_and_the_root_is_never_climbed_past() {
+-        assert_eq!(resolve(Path::new("/a/b/../c/./d/")), Path::new("/a/c/d"));
+-        assert_eq!(resolve(Path::new("/../../x")), Path::new("/x"));
+-        assert_eq!(project_key(Path::new("/a/b/..")).as_deref(), Some("/a"));
+-    }
+-
+-    #[cfg(unix)]
+-    #[test]
+-    fn a_path_that_is_not_utf8_has_no_key_rather_than_a_lossy_one() {
+-        use std::os::unix::ffi::OsStrExt;
+-        let bad = Path::new(std::ffi::OsStr::from_bytes(b"/v/caf\xE9"));
+-        assert_eq!(project_key(bad), None);
+-        assert_eq!(slash_key(bad), None);
+-    }
+-
+-    #[cfg(windows)]
+-    #[test]
+-    fn a_windows_path_folds_and_keys_with_forward_slashes_keeping_the_drive_letters_case() {
+-        assert_eq!(resolve(Path::new(r"C:\a\b\..\c\")), Path::new(r"C:\a\c"));
+-        assert_eq!(project_key(Path::new(r"C:\Users\Me\.loom\w")).as_deref(), Some("C:/Users/Me/.loom/w"));
+-        assert_eq!(project_key(Path::new(r"c:\users\me")).as_deref(), Some("c:/users/me"));
+-    }
+-
+-    /// Compared as strings: `PathBuf` equality ignores drive case, trailing separators and interior `.`, so it could not tell these spellings apart.
+-    #[cfg(windows)]
+-    #[test]
+-    fn a_windows_path_keeps_the_trailing_dots_and_spaces_of_its_segments_as_node_does() {
+-        let text = |p: &str| resolve(Path::new(p)).to_string_lossy().into_owned();
+-        assert_eq!(text(r"C:\data\loom."), r"C:\data\loom.");
+-        assert_eq!(text(r"C:\data\loom "), r"C:\data\loom ");
+-        assert_eq!(text(r"C:\data\a. \..\loom.."), r"C:\data\loom..");
+-        assert_eq!(text("c:/data/x../"), r"c:\data\x..");
+-        assert_eq!(text(r"\\server\share\a\..\..\b"), r"\\server\share\b");
+-        assert_eq!(text(r"\\?\C:\x\..\.loom"), r"\\?\C:\.loom");
+-        assert_eq!(text("//server/share/a"), r"\\server\share\a");
+-        assert_eq!(text("//./C:/x"), r"\\.\C:\x");
+-        let cwd = std::env::current_dir().unwrap().to_string_lossy().into_owned();
+-        assert_eq!(text("loom."), format!(r"{}\loom.", cwd.trim_end_matches('\\')), "a relative name keeps its dot");
+-        assert!(text(r"\rooted. ").ends_with(r":\rooted. "), "a rooted path takes the current drive and keeps its spelling");
+-        let relative = text(r"C:rel.\..\z.");
+-        assert!(relative.to_ascii_lowercase().starts_with("c:\\") && relative.ends_with(r"\z."), "{relative}");
+-    }
+-
+-    #[test]
+-    fn the_verbatim_prefix_is_stripped_for_a_drive_and_for_a_unc_path_and_nothing_else_changes() {
+-        assert_eq!(without_verbatim_prefix(PathBuf::from(r"\\?\C:\x\y")), PathBuf::from(r"C:\x\y"));
+-        assert_eq!(without_verbatim_prefix(PathBuf::from(r"\\?\UNC\srv\share")), PathBuf::from(r"\\srv\share"));
+-        assert_eq!(without_verbatim_prefix(PathBuf::from("/a/b")), PathBuf::from("/a/b"));
+-    }
+-
+-    #[test]
+-    fn an_existing_path_canonicalizes_to_a_stable_real_dir_and_a_missing_one_keeps_its_resolved_spelling() {
+-        let tmp = crate::testing::Tmp::new();
+-        let missing = tmp.join("nope/../nope2");
+-        assert_eq!(canonical_or_resolved(&missing), resolve(&missing));
+-        let real = canonical_or_resolved(tmp.path());
+-        assert!(real.is_dir());
+-        assert_eq!(canonical_or_resolved(&real), real);
+-        assert!(!real.to_string_lossy().starts_with(r"\\?\"), "{}", real.display());
+-    }
+-
+-    #[cfg(unix)]
+-    #[test]
+-    fn a_symlink_alias_canonicalizes_to_its_target() {
+-        let tmp = crate::testing::Tmp::new();
+-        let target = tmp.join("real");
+-        std::fs::create_dir(&target).unwrap();
+-        std::os::unix::fs::symlink(&target, tmp.join("alias")).unwrap();
+-        assert_eq!(canonical_or_resolved(&tmp.join("alias")), canonical_or_resolved(&target));
+-        assert_ne!(canonical_or_resolved(&tmp.join("alias")), tmp.join("alias"));
+-    }
+-
+-    #[cfg(unix)]
+-    #[test]
+-    fn a_path_that_is_not_unicode_keeps_its_bytes_through_the_prefix_strip_and_without_a_prefix() {
+-        use std::os::unix::ffi::{OsStrExt, OsStringExt};
+-        let bytes = |text: &[u8]| PathBuf::from(std::ffi::OsString::from_vec(text.to_vec()));
+-        assert_eq!(without_verbatim_prefix(bytes(b"\\\\?\\C:\\caf\xE9")), bytes(b"C:\\caf\xE9"));
+-        assert_eq!(without_verbatim_prefix(bytes(b"\\\\?\\UNC\\srv\\caf\xE9")), bytes(b"\\\\srv\\caf\xE9"));
+-        assert_eq!(without_verbatim_prefix(bytes(b"/v/caf\xE9")).as_os_str().as_bytes(), b"/v/caf\xE9");
+-    }
+-
+-    #[cfg(windows)]
+-    #[test]
+-    fn a_path_with_a_lone_surrogate_keeps_its_units_through_the_prefix_strip() {
+-        use std::os::windows::ffi::{OsStrExt, OsStringExt};
+-        let wide = |text: &str, tail: &[u16]| {
+-            let mut units: Vec<u16> = text.encode_utf16().collect();
+-            units.extend_from_slice(tail);
+-            PathBuf::from(std::ffi::OsString::from_wide(&units))
+-        };
+-        let stripped = without_verbatim_prefix(wide(r"\\?\C:\x", &[0xD800]));
+-        assert_eq!(
+-            stripped.as_os_str().encode_wide().collect::<Vec<u16>>(),
+-            wide(r"C:\x", &[0xD800]).as_os_str().encode_wide().collect::<Vec<u16>>()
+-        );
+-    }
+-
+     #[test]
+     fn a_posix_join_folds_dots_and_repeated_separators_the_way_node_does_and_never_makes_a_path_absolute() {
+         let posix = |base: &str| join_normalized(base, "projects", EnvPlatform::Posix);
+@@ -312,10 +98,4 @@ mod tests {
+         assert_eq!(join_normalized("", "projects", EnvPlatform::Posix), "projects");
+         assert_eq!(join_normalized("", "projects", EnvPlatform::Windows), "projects");
+     }
+-
+-    #[test]
+-    fn a_relative_path_resolves_against_the_working_directory() {
+-        let resolved = resolve(Path::new("some/where"));
+-        assert!(resolved.is_absolute() && resolved.ends_with("some/where"), "{}", resolved.display());
+-    }
+ }
+diff --git a/crates/loom-fspath/src/lib.rs b/crates/loom-fspath/src/lib.rs
+new file mode 100644
+index 000000000..5f4ac2394
+--- /dev/null
++++ b/crates/loom-fspath/src/lib.rs
+@@ -0,0 +1,254 @@
++//! `path.resolve` and the forward-slash project key built from it.
++
++use std::ffi::OsString;
++use std::path::{Component, Path, PathBuf};
++
++/// Node's `path.resolve(path)`: absolute against the working directory, with `.` and `..` folded away lexically and no trailing separator.
++/// `std::path::absolute` leaves `..` in place on POSIX, so the fold is done here for both platforms.
++pub fn resolve(path: &Path) -> PathBuf {
++    let mut out = PathBuf::new();
++    for component in anchored(path).components() {
++        match component {
++            Component::CurDir => {}
++            Component::ParentDir => {
++                if matches!(out.components().next_back(), Some(Component::Normal(_))) {
++                    out.pop();
++                }
++            }
++            other => out.push(other.as_os_str()),
++        }
++    }
++    out
++}
++
++#[cfg(not(windows))]
++fn anchored(path: &Path) -> PathBuf {
++    std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf())
++}
++
++/// Node's win32 `path.resolve` keeps a trailing dot or space in a segment (`C:\data\loom.` stays), but `std::path::absolute` is
++/// `GetFullPathNameW`, which strips them. So the OS is asked only for the head a path lacks (the working directory, a drive's working
++/// directory, or the current drive) and every segment is appended as written. @decision 2bac6209 — never call `absolute` on a whole path here.
++#[cfg(windows)]
++fn anchored(path: &Path) -> PathBuf {
++    use std::path::Component;
++    let mut rest = path.components().peekable();
++    let mut head = PathBuf::new();
++    let prefixed = matches!(rest.peek(), Some(Component::Prefix(_)));
++    if prefixed {
++        head.push(rest.next().map(|c| backslashed(c.as_os_str())).unwrap_or_default());
++    }
++    let rooted = matches!(rest.peek(), Some(Component::RootDir));
++    if rooted {
++        head.push(Component::RootDir.as_os_str());
++        rest.next();
++    }
++    if !(prefixed && rooted) {
++        let base = if head.as_os_str().is_empty() { std::env::current_dir() } else { std::path::absolute(&head) };
++        if let Ok(base) = base {
++            head = base;
++        }
++    }
++    head.extend(rest);
++    head
++}
++
++/// A UNC or device prefix written with `/` (`//server/share`, `//./C:`): `path.win32.resolve` answers it with `\`.
++#[cfg(windows)]
++fn backslashed(prefix: &std::ffi::OsStr) -> OsString {
++    match prefix.to_str() {
++        Some(text) => OsString::from(text.replace('/', "\\")),
++        None => prefix.to_owned(),
++    }
++}
++
++/// `fs.realpathSync.native(path)`, or `path.resolve(path)` when it fails (TS `canonicalizeExistingPath`): a junction or symlink alias collapses
++/// to the real directory, and a path that does not exist yet keeps its own spelling. Blocking: the spawn path runs it on the blocking pool.
++pub fn canonical_or_resolved(path: &Path) -> PathBuf {
++    real_path(path).unwrap_or_else(|_| resolve(path))
++}
++
++/// `fs.realpathSync.native(path)`: every link and junction followed, Node's spelling on Windows (no `\\?\` prefix), and the failure itself when the
++/// path cannot be resolved. Blocking.
++#[expect(clippy::disallowed_methods, reason = "the one blocking realpath, run on the blocking pool")]
++pub fn real_path(path: &Path) -> std::io::Result<PathBuf> {
++    std::fs::canonicalize(path).map(without_verbatim_prefix)
++}
++
++/// Rust's `canonicalize` answers a Windows path in its `\\?\` verbatim form; Node's `realpathSync.native` does not, and a rule or a key built from
++/// the verbatim form would name a path the engine never sees.
++/// The prefix is ASCII, so it is matched on the path's own code units and the rest keeps its exact bytes: a path that is not Unicode is never
++/// re-encoded, and one with no such prefix comes back untouched.
++fn without_verbatim_prefix(path: PathBuf) -> PathBuf {
++    if let Some(rest) = strip_ascii_prefix(&path, r"\\?\UNC\") {
++        let mut out = OsString::from(r"\\");
++        out.push(rest);
++        return PathBuf::from(out);
++    }
++    match strip_ascii_prefix(&path, r"\\?\") {
++        Some(rest) => PathBuf::from(rest),
++        None => path,
++    }
++}
++
++#[cfg(unix)]
++fn strip_ascii_prefix(path: &Path, prefix: &str) -> Option<OsString> {
++    use std::os::unix::ffi::{OsStrExt, OsStringExt};
++    path.as_os_str().as_bytes().strip_prefix(prefix.as_bytes()).map(|rest| OsString::from_vec(rest.to_vec()))
++}
++
++#[cfg(windows)]
++fn strip_ascii_prefix(path: &Path, prefix: &str) -> Option<OsString> {
++    use std::os::windows::ffi::{OsStrExt, OsStringExt};
++    let units: Vec<u16> = path.as_os_str().encode_wide().collect();
++    let head: Vec<u16> = prefix.encode_utf16().collect();
++    units.strip_prefix(head.as_slice()).map(OsString::from_wide)
++}
++
++/// `path.resolve(dir).replace(/\\/g, "/")`: the key `~/.claude.json` files a project under. `None` for a path that is not valid UTF-8: a lossy
++/// key would trust a directory that does not exist.
++pub fn project_key(dir: &Path) -> Option<String> {
++    slash_key(&resolve(dir))
++}
++
++/// `path` with its backslashes as forward slashes; `None` when it is not valid UTF-8.
++pub fn slash_key(path: &Path) -> Option<String> {
++    path.to_str().map(|text| text.replace('\\', "/"))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    /// A temp directory removed on drop: `std::env::temp_dir()` plus the process id and a counter, the pattern the workspace's other tests use.
++    struct Tmp(PathBuf);
++
++    impl Tmp {
++        fn new() -> Self {
++            static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
++            let dir = std::env::temp_dir().join(format!("lfp-{}-{}", std::process::id(), NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst)));
++            std::fs::create_dir_all(&dir).unwrap();
++            Tmp(dir)
++        }
++
++        fn path(&self) -> &Path {
++            &self.0
++        }
++
++        fn join(&self, rest: &str) -> PathBuf {
++            self.0.join(rest)
++        }
++    }
++
++    impl Drop for Tmp {
++        fn drop(&mut self) {
++            let _ = std::fs::remove_dir_all(&self.0);
++        }
++    }
++
++    #[cfg(unix)]
++    #[test]
++    fn dot_dot_and_dot_fold_away_and_the_root_is_never_climbed_past() {
++        assert_eq!(resolve(Path::new("/a/b/../c/./d/")), Path::new("/a/c/d"));
++        assert_eq!(resolve(Path::new("/../../x")), Path::new("/x"));
++        assert_eq!(project_key(Path::new("/a/b/..")).as_deref(), Some("/a"));
++    }
++
++    #[cfg(unix)]
++    #[test]
++    fn a_path_that_is_not_utf8_has_no_key_rather_than_a_lossy_one() {
++        use std::os::unix::ffi::OsStrExt;
++        let bad = Path::new(std::ffi::OsStr::from_bytes(b"/v/caf\xE9"));
++        assert_eq!(project_key(bad), None);
++        assert_eq!(slash_key(bad), None);
++    }
++
++    #[cfg(windows)]
++    #[test]
++    fn a_windows_path_folds_and_keys_with_forward_slashes_keeping_the_drive_letters_case() {
++        assert_eq!(resolve(Path::new(r"C:\a\b\..\c\")), Path::new(r"C:\a\c"));
++        assert_eq!(project_key(Path::new(r"C:\Users\Me\.loom\w")).as_deref(), Some("C:/Users/Me/.loom/w"));
++        assert_eq!(project_key(Path::new(r"c:\users\me")).as_deref(), Some("c:/users/me"));
++    }
++
++    /// Compared as strings: `PathBuf` equality ignores drive case, trailing separators and interior `.`, so it could not tell these spellings apart.
++    #[cfg(windows)]
++    #[test]
++    fn a_windows_path_keeps_the_trailing_dots_and_spaces_of_its_segments_as_node_does() {
++        let text = |p: &str| resolve(Path::new(p)).to_string_lossy().into_owned();
++        assert_eq!(text(r"C:\data\loom."), r"C:\data\loom.");
++        assert_eq!(text(r"C:\data\loom "), r"C:\data\loom ");
++        assert_eq!(text(r"C:\data\a. \..\loom.."), r"C:\data\loom..");
++        assert_eq!(text("c:/data/x../"), r"c:\data\x..");
++        assert_eq!(text(r"\\server\share\a\..\..\b"), r"\\server\share\b");
++        assert_eq!(text(r"\\?\C:\x\..\.loom"), r"\\?\C:\.loom");
++        assert_eq!(text("//server/share/a"), r"\\server\share\a");
++        assert_eq!(text("//./C:/x"), r"\\.\C:\x");
++        let cwd = std::env::current_dir().unwrap().to_string_lossy().into_owned();
++        assert_eq!(text("loom."), format!(r"{}\loom.", cwd.trim_end_matches('\\')), "a relative name keeps its dot");
++        assert!(text(r"\rooted. ").ends_with(r":\rooted. "), "a rooted path takes the current drive and keeps its spelling");
++        let relative = text(r"C:rel.\..\z.");
++        assert!(relative.to_ascii_lowercase().starts_with("c:\\") && relative.ends_with(r"\z."), "{relative}");
++    }
++
++    #[test]
++    fn the_verbatim_prefix_is_stripped_for_a_drive_and_for_a_unc_path_and_nothing_else_changes() {
++        assert_eq!(without_verbatim_prefix(PathBuf::from(r"\\?\C:\x\y")), PathBuf::from(r"C:\x\y"));
++        assert_eq!(without_verbatim_prefix(PathBuf::from(r"\\?\UNC\srv\share")), PathBuf::from(r"\\srv\share"));
++        assert_eq!(without_verbatim_prefix(PathBuf::from("/a/b")), PathBuf::from("/a/b"));
++    }
++
++    #[test]
++    fn an_existing_path_canonicalizes_to_a_stable_real_dir_and_a_missing_one_keeps_its_resolved_spelling() {
++        let tmp = Tmp::new();
++        let missing = tmp.join("nope/../nope2");
++        assert_eq!(canonical_or_resolved(&missing), resolve(&missing));
++        let real = canonical_or_resolved(tmp.path());
++        assert!(real.is_dir());
++        assert_eq!(canonical_or_resolved(&real), real);
++        assert!(!real.to_string_lossy().starts_with(r"\\?\"), "{}", real.display());
++    }
++
++    #[cfg(unix)]
++    #[test]
++    fn a_symlink_alias_canonicalizes_to_its_target() {
++        let tmp = Tmp::new();
++        let target = tmp.join("real");
++        std::fs::create_dir(&target).unwrap();
++        std::os::unix::fs::symlink(&target, tmp.join("alias")).unwrap();
++        assert_eq!(canonical_or_resolved(&tmp.join("alias")), canonical_or_resolved(&target));
++        assert_ne!(canonical_or_resolved(&tmp.join("alias")), tmp.join("alias"));
++    }
++
++    #[cfg(unix)]
++    #[test]
++    fn a_path_that_is_not_unicode_keeps_its_bytes_through_the_prefix_strip_and_without_a_prefix() {
++        use std::os::unix::ffi::{OsStrExt, OsStringExt};
++        let bytes = |text: &[u8]| PathBuf::from(std::ffi::OsString::from_vec(text.to_vec()));
++        assert_eq!(without_verbatim_prefix(bytes(b"\\\\?\\C:\\caf\xE9")), bytes(b"C:\\caf\xE9"));
++        assert_eq!(without_verbatim_prefix(bytes(b"\\\\?\\UNC\\srv\\caf\xE9")), bytes(b"\\\\srv\\caf\xE9"));
++        assert_eq!(without_verbatim_prefix(bytes(b"/v/caf\xE9")).as_os_str().as_bytes(), b"/v/caf\xE9");
++    }
++
++    #[cfg(windows)]
++    #[test]
++    fn a_path_with_a_lone_surrogate_keeps_its_units_through_the_prefix_strip() {
++        use std::os::windows::ffi::{OsStrExt, OsStringExt};
++        let wide = |text: &str, tail: &[u16]| {
++            let mut units: Vec<u16> = text.encode_utf16().collect();
++            units.extend_from_slice(tail);
++            PathBuf::from(std::ffi::OsString::from_wide(&units))
++        };
++        let stripped = without_verbatim_prefix(wide(r"\\?\C:\x", &[0xD800]));
++        assert_eq!(
++            stripped.as_os_str().encode_wide().collect::<Vec<u16>>(),
++            wide(r"C:\x", &[0xD800]).as_os_str().encode_wide().collect::<Vec<u16>>()
++        );
++    }
++
++    #[test]
++    fn a_relative_path_resolves_against_the_working_directory() {
++        let resolved = resolve(Path::new("some/where"));
++        assert!(resolved.is_absolute() && resolved.ends_with("some/where"), "{}", resolved.display());
++    }
++}
+EXIT=0

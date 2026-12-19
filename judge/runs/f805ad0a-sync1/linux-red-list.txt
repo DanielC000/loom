@@ -1,0 +1,72 @@
+[0] mainline-watermark-reset-and-commondir-repin
+             x reset -- expected {"reset":true} got {"reset":true,"adopted":{"branch":"master","sha":"41a00ebca704983ca701ded0c270af81331f9e41"}}
+[0] merge-forged-worker-base-trailer-never-reaches-git-as-an-option
+             x (3) control: the same trailers with the parent's own object id as the base read as merged, so the path-set digest used here is right -- [null,null]
+[0] mcp-inbox-pull-returns-and-clears-the-queued-messages-in-order-and-pulled-ones-never-reach-the-engine
+             x (T) the worker surface is exactly the seven depth-1 tools -- expected ["directive_status","gate_cancel","gate_queue","gate_status","my_context","run_gate","worker_report"] got ["directive_status","gate_cancel","gate_queu
+[0] contract-responses-tasks-board
+             x golden create -- contract-responses-tasks-board.create.json
+             x golden create-refused-nonconventional -- contract-responses-tasks-board.create-refused-nonconventional.json
+[0] contract-tools-list-platform
+             x golden platform -- contract-tools-list-platform.platform.json
+[1] manager-checkout-refuses-a-branch-with-no-trust-record-until-the-owner-adopts-it
+             x (RESET) the human reset route reports a reset -- expected [200,{"reset":true}] got [200,{"reset":true,"adopted":{"branch":"stray","sha":"4ed11966c0545d3d304b8ea9122fe084f2ee1297"}}]
+[1] connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest
+             x platform/loom-platform has no tool description that grants a connection capability -- host_create,host_remove
+[1] contract-tools-list-platform-dev
+             x golden platform -- contract-tools-list-platform-dev.platform.json
+[1] mcp-manager-surface
+             x golden manager-tool-names -- mcp-manager-surface.manager-tool-names.json
+[2] manager-checkout-refuses-everything-after-main-moves-outside-loom-and-files-one-alert-per-episode
+             x (DEDUPE-RESET) the human reset reports reset -- expected [200,{"reset":true}] got [200,{"reset":true,"adopted":{"branch":"master","sha":"3a4179402be4a94b03903af54cebae8ebeed1efd"}}]
+[2] mcp-end-user-lead-surface-is-the-dev-surface-minus-daemon-restart
+             x (1) the extra tools beyond the dev surface minus daemon_restart -- expected [] got ["host_create","host_doctor","host_job_define","host_job_list","host_job_remove","host_list","host_probe_key","host_remove","host_update"
+[2] contract-responses-platform
+             x golden task-create -- contract-responses-platform.task-create.json
+[2] contract-tools-list-manager-supervised
+             x golden orchestration -- contract-tools-list-manager-supervised.orchestration.json
+[2] mcp-conformance-suite
+             x golden loom-orchestration -- mcp-conformance-suite.loom-orchestration.json
+             x golden loom-platform -- mcp-conformance-suite.loom-platform.json
+[2] mcp-platform-surface
+             x golden tool-names -- mcp-platform-surface.tool-names.json
+[3] contract-tools-list-manager-linked
+             x golden orchestration -- contract-tools-list-manager-linked.orchestration.json
+[3] platform-adopt-orphaned-workers-refusals
+             x a stopped manager with no live workers is refused -- expected {"error":"manager b335e4c1 has no live workers to adopt"} got {"error":"manager b335e4c1 has no live workers (and no parked ones) to adopt"}
+[4] merge-quarantine-batch-raise
+             x the latch is named for the batch fast-forward and carries no op id -- expected ["/tmp/ljr-8rAt0U","(batch fast-forward)",null,"fast-forward merge could not be confirmed dead after a kill — on Windows this commonly happ
+             x a second batch is refused with the standing reason -- expected {"error":"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '/tmp/ljr-8rAt0U', latch id 
+[5] db-a-recycle-retires-a-second-live-session-bound-to-the-same-task
+[5] merge-confirm-behind-main-needs-a-git-identity
+             x the confirm is refused as a squash failure -- expected [false,true] got [true,null]
+             x the reason starts with the failing step and carries git's identity error --  ... 
+[5] merge-quarantine-batch-candidate-commit-raise
+             x a later batch is refused with the standing reason -- expected {"error":"canonical repo is QUARANTINED after an earlier operation's git process tree could not be confirmed dead (blocking repo '/tmp/ljr-VyaxNa', latch id '
+[6] db-recycling-a-worker-moves-its-scheduled-wakes-to-the-successor
+             x a manual resume of the retired session is allowed -- expected [200,"live"] got [409,null]
+[6] db-a-landing-retires-a-second-live-session-bound-to-the-same-worktree
+[6] rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head
+             x (E2) a registered repo's own key resets only that key -- expected [{"reset":true},null,true] got [{"reset":true,"adopted":{"branch":"master","sha":"ec53f0e292c74e80b4dc3674e63c5a88c92b2320"}},"{\"branch\":\"master\",\"sh
+             x (H) on a git repo the reset answers reset true and the event's adopted trust is the repo's real checked-out branch and tip -- expected [{"reset":true},{"branch":"master","sha":"3f0f29395645b1405b97cc488dbdcdf73b3b36ec"}]
+[6] contract-responses-orchestration-project
+             x golden events-search -- contract-responses-orchestration-project.events-search.json
+             x golden gate-queue -- contract-responses-orchestration-project.gate-queue.json
+[6] seq-finding-resume-ignores-the-task-holder
+             x the stopped worker resumes although the task is held -> HTTP 200 -- got 409: {"error":"cannot resume this worker: its task already has a live worker (8ee88e19-5637-4a81-ad86-2e3b942c5cf9); stop or recycle it before resum
+[7] contract-responses-orchestration-fleet-and-landing
+             x golden worker-list -- contract-responses-orchestration-fleet-and-landing.worker-list.json
+             x golden worker-status -- contract-responses-orchestration-fleet-and-landing.worker-status.json
+[8] contract-rest-project-reads
+             x golden board -- contract-rest-project-reads.board.json
+             x golden tasks -- contract-rest-project-reads.tasks.json
+[8] contract-tools-list-manager
+             x golden orchestration -- contract-tools-list-manager.orchestration.json
+[9] contract-tools-list-worker
+             x golden orchestration -- contract-tools-list-worker.orchestration.json
+[9] session-start-ready
+             x golden row-keys -- session-start-ready.row-keys.json
+[9] ws-fleet-deltas
+             x golden upsert-session-keys -- ws-fleet-deltas.upsert-session-keys.json
+[9] mcp-agent-surfaces-omit-human-only-tools
+             x golden worker-tool-names -- mcp-agent-surfaces-omit-human-only-tools.worker-tool-names.json

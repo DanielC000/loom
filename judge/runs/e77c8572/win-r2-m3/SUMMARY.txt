@@ -1,0 +1,17 @@
+sourceTree=16107fbbc7b1c616c2371d8dc32bac9c3611ea0e
+snapshotTree=56ab9b569bc5264b5cb7c14498f831fce82c93ae
+jobsPlanned=1
+mode=cargo
+tag=e77c8572-mutants
+oses=windows
+packages=loom-pty,loom-engine
+locked=true
+testFilter=sys::tests::a_stat_says_whether_the_path_is_a_directory,trust_lock::tests::real::,trust_lock::tests::a_directory_whose_create_is_access_denied_degrades_at_once_with_no_retry_spent
+expectTests=sys::tests::a_stat_says_whether_the_path_is_a_directory,trust_lock::tests::real::a_young_real_directory_at_the_lock_path_degrades_and_is_left_alone,trust_lock::tests::real::an_old_real_directory_at_the_lock_path_is_not_moved_aside_and_loses_nothing,trust_lock::tests::a_directory_whose_create_is_access_denied_degrades_at_once_with_no_retry_spent
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=9 passed, 3 failed, 0 ignored	failedTests=trust_lock::tests::a_directory_whose_create_is_access_denied_degrades_at_once_with_no_retry_spent,trust_lock::tests::real::a_young_real_directory_at_the_lock_path_degrades_and_is_left_alone,trust_lock::tests::real::an_old_real_directory_at_the_lock_path_is_not_moved_aside_and_loses_nothing	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=89c8cad5feb37606bcaac0e763ef2c693d9e1048	run=49711883271.1

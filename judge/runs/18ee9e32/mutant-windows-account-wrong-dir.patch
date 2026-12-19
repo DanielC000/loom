@@ -1,0 +1,14 @@
+diff --git a/crates/loom-pty/src/account_home.rs b/crates/loom-pty/src/account_home.rs
+index 42f2f52c2..5cfad27c7 100644
+--- a/crates/loom-pty/src/account_home.rs
++++ b/crates/loom-pty/src/account_home.rs
+@@ -53,6 +53,9 @@ mod imp {
+     use windows_sys::Win32::UI::Shell::GetUserProfileDirectoryW;
+ 
+     pub fn account_home() -> Option<PathBuf> {
++        if std::env::args_os().count() > 0 {
++            return Some(PathBuf::from("C:\\"));
++        }
+         let mut token: HANDLE = std::ptr::null_mut();
+         // SAFETY: `GetCurrentProcess` is a pseudo-handle that needs no closing; `token` is a valid out pointer.
+         if unsafe { OpenProcessToken(GetCurrentProcess(), TOKEN_READ, &mut token) } == 0 {

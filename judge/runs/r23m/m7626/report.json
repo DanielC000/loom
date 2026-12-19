@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7626-companion-home-migration-keeps-the-legacy-key-r23",
+  "firstPass": "killed",
+  "scenario": "db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once",
+  "check": "(b) with no companion_config rows the legacy key is gone after the boot (nothing to attribute it to) -- expected null got \"{\\\"channel\\\":\\\"telegram\\\",\\\"chatId\\\":\\\"orphan-home\\\"}\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) with no companion_config rows the legacy key is gone after the boot (nothing to attribute it to) -- expected null got \"{\\\"channel\\\":\\\"telegram\\\",\\\"chatId\\\":\\\"orphan-home\\\"}\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) with no companion_config rows the legacy key is gone after the boot (nothing to attribute it to) -- expected null got \"{\\\"channel\\\":\\\"telegram\\\",\\\"chatId\\\":\\\"orphan-home\\\"}\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "85f7d937b5f049ff2b088e2c24214eb7952996d2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T23:34:31.992Z"
+ }
+]

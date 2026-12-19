@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=2851244KB min=524288KB waited=0s at 2026-12-17T19:28:41.182Z
+judgebox run, commit 39a76de07cf22afe55852bdeab6fb62793c68eee tree 88fc7f10c0bcffe978de998686b2d3f82cf619c1 (card a2a7ad2a, leg mutant-clippy-m8433-clippy-allow-on-boot_locked-removed, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 162012920
+MEM MemAvailable: 11094032 kB
+patching file crates/loom-store/src/db_thread.rs
+    Checking loom-fspath v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/crates/loom-fspath)
+    Checking loom-sqlite-handle v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/crates/loom-sqlite-handle)
+    Checking loom-pty v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/crates/loom-pty)
+    Checking loom-authz v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/crates/loom)
+    Checking loom-contract v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/crates/loom-contract)
+    Checking xtask v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/xtask)
+    Checking loom-session v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/crates/loom-session)
+    Checking loom-store v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/crates/loom-store)
+    Checking loom-skills v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/crates/loom-skills)
+    Checking loom-keys v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/crates/loom-keys)
+    Checking loom-setup-host v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/crates/loom-setup-host)
+    Checking loom-engine v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed-6817/crates/loom-engine)
+error: use of a disallowed method `loom_store::no_opened_check`
+   --> crates/loom-store/src/db_thread.rs:117:96
+    |
+117 |         Self::boot_locked_guarded(lock, Arc::new(|_: &'static str| Ok(())), Arc::new(|| true), no_opened_check()).await
+    |                                                                                                ^^^^^^^^^^^^^^^
+    |
+    = note: accepts every opened handle: only an open with no home to compare against may use it; a runtime write asserts through HomeAssert (card a2a7ad2a)
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#disallowed_methods
+    = note: `-D clippy::disallowed-methods` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::disallowed_methods)]`
+
+error: could not compile `loom-store` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+EXIT-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed=101
+EXIT-leg-mutant-clippy-m8433-clippy-allow-on-boot_locked-removed=101
+EXIT=101

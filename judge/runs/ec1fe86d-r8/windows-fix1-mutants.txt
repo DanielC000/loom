@@ -1,0 +1,4 @@
+OK   m3078-the-workers-context-interrupt-discards-the-managers-queued-direction  exit=1  killed (rule-3 confirmed) by pty-worker-interrupt-is-delivered-ahead-of-the-managers-queued-direction-which-follows-as-its-own-later-turn: x the interrupt text reached the worker's terminal first and the manager's direction after it -- {"interrupt":471,"direction":-1}  416s
+OK   m3079-the-workers-context-interrupt-queues-behind-the-managers-direction  exit=1  killed (rule-3 confirmed) by pty-worker-interrupt-is-delivered-ahead-of-the-managers-queued-direction-which-follows-as-its-own-later-turn: x the interrupt text reached the worker's terminal first and the manager's direction after it -- {"interrupt":687,"direction":491}  185s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

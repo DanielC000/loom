@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7437-busy-lead-told-delivered-live",
+  "firstPass": "killed",
+  "scenario": "lead-parked-by-idle-report-is-woken",
+  "check": "the escalation of a busy Lead is queued, not delivered live -- expected \"queued\" got \"delivered-live\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the escalation of a busy Lead is queued, not delivered live -- expected \"queued\" got \"delivered-live\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the escalation of a busy Lead is queued, not delivered live -- expected \"queued\" got \"delivered-live\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2415b92266693a594dd9058a43ea9977489f3158",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T19:20:59.676Z"
+ }
+]

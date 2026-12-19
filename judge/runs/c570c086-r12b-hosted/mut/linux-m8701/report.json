@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8701-broken-spawn-holdoff-always-elapsed",
+  "firstPass": "killed",
+  "scenario": "mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it",
+  "check": "(2) (setup) at each inside edge the worker's pending queue held exactly one entry (its held kickoff) and the manager was not busy -- [{\"atS\":21.575,\"turnSeq\":0,\"established\":true,\"queue\":[{\"id\":\"87e373fc-a4d6-4e71-972c-627fc80f9ce5\",\"text\":\"## Worktree\\n- Edit only here (your cwd, on your assigned branch; never the main checkout): ",
+  "error": null,
+  "confirmation": {
+   "status": "unmutated-red",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) (setup) at each inside edge the worker's pending queue held exactly one entry (its held kickoff) and the manager was not busy -- [{\"atS\":21.583,\"turnSeq\":0,\"established\":true,\"queue\":[{\"id\":\"7197d5a4-6166-40e7-b499-361de2f05af5\",\"text\":\"## Worktree\\n- Edit only here (your cwd, on your assigned branch; never the main checkout): ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) (setup) at each inside edge the worker's pending queue held exactly one entry (its held kickoff) and the manager was not busy -- [{\"atS\":21.579,\"turnSeq\":0,\"established\":true,\"queue\":[{\"id\":\"41d627ba-6af7-4eca-8db3-6ef6aca922ca\",\"text\":\"## Worktree\\n- Edit only here (your cwd, on your assigned branch; never the main checkout): ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) (setup) at each inside edge the worker's pending queue held exactly one entry (its held kickoff) and the manager was not busy -- [{\"atS\":21.576,\"turnSeq\":0,\"established\":true,\"queue\":[{\"id\":\"471bebcc-b887-45f7-bbb7-f67002a0fa7c\",\"text\":\"## Worktree\\n- Edit only here (your cwd, on your assigned branch; never the main checkout): ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) (setup) at each inside edge the worker's pending queue held exactly one entry (its held kickoff) and the manager was not busy -- [{\"atS\":21.586,\"turnSeq\":0,\"established\":true,\"queue\":[{\"id\":\"2ef0b21b-52a0-4a3b-a60f-b283b737ebf2\",\"text\":\"## Worktree\\n- Edit only here (your cwd, on your assigned branch; never the main checkout): ",
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6ea29aa19c28b43061e50de2e4acadfd0d2f88ab",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T12:17:49.165Z"
+ }
+]

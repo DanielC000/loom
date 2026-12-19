@@ -1,0 +1,13 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -137,9 +137,3 @@
+             let mut task = tokio::spawn(async move { pass.tick(now_ms()).await });
+-            let outcome = tokio::select! {
+-                () = self.cancel.cancelled() => {
+-                    task.abort();
+-                    return;
+-                }
+-                outcome = &mut task => outcome,
+-            };
++            let outcome = (&mut task).await;
+             match outcome {

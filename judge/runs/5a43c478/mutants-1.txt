@@ -1,0 +1,96 @@
+RAM-GATE FreePhysicalMemory=6100440KB min=524288KB waited=0s at 2026-12-13T08:36:56.166Z
+judgebox run, commit b44d8f0c9c48325d536a9d10f245b5e9ee026a20 tree 564af64fad51cec99ed0fc06841add892e737ceb (card 5a43c478, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/5a43c478/mutants.json m7317 m7318 m7319 m7320 m7321 m7322 m7323 m7324 m7325 m7326
+MEM MemAvailable: 11194668 kB
+== control (unmutated): loom lib resume::tests::deploy_staleness::a_start_that_is_not_a_manager  ran=1 failed=0
+== m7317 staleness-read-for-every-role  file=crates/loom/src/resume/fresh_prompt.rs  filter=resume::tests::deploy_staleness::a_start_that_is_not_a_manager
+-  let deploy_note = if role == Some(SessionRole::Manager) {
++  let deploy_note = if true {
+m7317 KILLED ran=1 failed=1
+test resume::tests::deploy_staleness::a_start_that_is_not_a_manager_never_reads_staleness ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.16s
+thread 'resume::tests::deploy_staleness::a_start_that_is_not_a_manager_never_reads_staleness' (1032605) panicked at crates/loom/src/resume/tests/deploy_staleness.rs:75:5:
+  left: 1
+ right: 0
+== control (unmutated): loom lib resume::tests::deploy_staleness::a_stale_daemon  ran=1 failed=0
+== m7318 deploy-note-not-handed-to-the-composer  file=crates/loom/src/resume/fresh_prompt.rs  filter=resume::tests::deploy_staleness::a_stale_daemon
+-  deploy_note: &self.deploy_note,
++  deploy_note: "",
+m7318 KILLED ran=1 failed=1
+test resume::tests::deploy_staleness::a_stale_daemon_opens_a_manager_prompt_with_the_notice_before_the_where_things_live_block ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.17s
+thread 'resume::tests::deploy_staleness::a_stale_daemon_opens_a_manager_prompt_with_the_notice_before_the_where_things_live_block' (1033240) panicked at crates/loom/src/resume/tests/deploy_staleness.rs:51:5:
+== control (unmutated): loom lib a_throwing_read_degrades  ran=1 failed=0
+== m7319 failed-read-says-nothing  file=crates/loom/src/deploy_staleness/note.rs  filter=a_throwing_read_degrades
+-  Err(_) => DEPLOY_STALENESS_NOT_MEASURED_NOTICE.to_owned(),
++  Err(_) => String::new(),
+m7319 KILLED ran=1 failed=1
+test deploy_staleness::tests::a_throwing_read_degrades_to_not_measured_and_never_fails_the_start ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::a_throwing_read_degrades_to_not_measured_and_never_fails_the_start' (1033873) panicked at crates/loom/src/deploy_staleness/tests.rs:273:5:
+  left: ""
+ right: "[loom:deploy-staleness-not-measured] Deploy staleness was not measured at spawn. This does NOT claim the daemon is current or stale; check `served_status`'s `deployStaleness` for the live answer."
+== control (unmutated): loom lib a_throwing_read_on_a_packaged  ran=1 failed=0
+== m7320 packaged-failed-read-says-not-measured  file=crates/loom/src/deploy_staleness/note.rs  filter=a_throwing_read_on_a_packaged
+-  Err(_) if source.packaged() => String::new(),
++  Err(_) if false => String::new(),
+m7320 KILLED ran=1 failed=1
+test deploy_staleness::tests::a_throwing_read_on_a_packaged_install_stays_silent ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::a_throwing_read_on_a_packaged_install_stays_silent' (1034511) panicked at crates/loom/src/deploy_staleness/tests.rs:279:5:
+  left: "[loom:deploy-staleness-not-measured] Deploy staleness was not measured at spawn. This does NOT claim the daemon is current or stale; check `served_status`'s `deployStaleness` for the live answer."
+ right: ""
+== control (unmutated): loom lib deploy_staleness::tests::a_build_with_no_missing_commit_is_current  ran=1 failed=0
+== m7321 stale-without-a-missing-commit  file=crates/loom/src/deploy_staleness/compute.rs  filter=deploy_staleness::tests::a_build_with_no_missing_commit_is_current
+-  stale: commits_behind > 0 && !shipped_tree_identical,
++  stale: !shipped_tree_identical,
+m7321 KILLED ran=1 failed=1
+test deploy_staleness::tests::a_build_with_no_missing_commit_is_current ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::a_build_with_no_missing_commit_is_current' (1035149) panicked at crates/loom/src/deploy_staleness/tests.rs:101:5:
+== control (unmutated): loom lib deploy_staleness::tests::  ran=28 failed=0
+== m7322 history-read-not-scoped-to-the-daemon-paths  file=crates/loom/src/deploy_staleness/compute.rs  filter=deploy_staleness::tests::
+-  ["crates", "Cargo.toml", "Cargo.lock"];
++  [".", "Cargo.toml", "Cargo.lock"];
+m7322 KILLED ran=28 failed=2
+test deploy_staleness::tests::the_history_read_is_scoped_to_the_daemon_paths_and_counts_from_the_built_commit ... FAILED
+test deploy_staleness::tests::real_git_counts_only_the_daemon_commits_after_the_built_commit ... FAILED
+test result: FAILED. 26 passed; 2 failed; 0 ignored; 0 measured; 735 filtered out; finished in 0.21s
+thread 'deploy_staleness::tests::the_history_read_is_scoped_to_the_daemon_paths_and_counts_from_the_built_commit' (1035916) panicked at crates/loom/src/deploy_staleness/tests.rs:150:5:
+  left: ["rev-list", "--count", "1111111111111111111111111111111111111111..HEAD", "--", ".", "Cargo.toml", "Cargo.lock"]
+ right: ["rev-list", "--count", "1111111111111111111111111111111111111111..HEAD", "--", "crates", "Cargo.toml", "Cargo.lock"]
+thread 'deploy_staleness::tests::real_git_counts_only_the_daemon_commits_after_the_built_commit' (1035878) panicked at crates/loom/src/deploy_staleness/tests.rs:368:5:
+== control (unmutated): loom lib a_divergent_build_whose_shipped_paths_match  ran=1 failed=0
+== m7323 divergent-build-read-as-ancestor  file=crates/loom/src/deploy_staleness/compute.rs  filter=a_divergent_build_whose_shipped_paths_match
+-  Err(GitReadError { exit_status: Some(1), .. }) => false,
++  Err(GitReadError { exit_status: Some(1), .. }) => true,
+m7323 KILLED ran=1 failed=1
+test deploy_staleness::tests::a_divergent_build_whose_shipped_paths_match_is_not_stale_though_commits_differ ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::a_divergent_build_whose_shipped_paths_match_is_not_stale_though_commits_differ' (1036564) panicked at crates/loom/src/deploy_staleness/tests.rs:115:5:
+== control (unmutated): loom lib an_ancestor_build_never_reads_the_content_diff  ran=1 failed=0
+== m7324 ancestor-build-reads-the-content-diff  file=crates/loom/src/deploy_staleness/compute.rs  filter=an_ancestor_build_never_reads_the_content_diff
+-  let shipped_tree_identical = !is_ancestor && commits_behind > 0
++  let shipped_tree_identical = commits_behind > 0
+m7324 KILLED ran=1 failed=1
+test deploy_staleness::tests::an_ancestor_build_never_reads_the_content_diff ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::an_ancestor_build_never_reads_the_content_diff' (1037202) panicked at crates/loom/src/deploy_staleness/tests.rs:134:5:
+== control (unmutated): loom lib the_executable_replaced_after_the_start_is_carried  ran=1 failed=0
+== m7325 replaced-executable-not-carried  file=crates/loom/src/deploy_staleness/compute.rs  filter=the_executable_replaced_after_the_start_is_carried
+-  dist_ahead_of_process: facts.exe_replaced_after_start,
++  dist_ahead_of_process: false,
+m7325 KILLED ran=1 failed=1
+test deploy_staleness::tests::the_executable_replaced_after_the_start_is_carried_into_the_answer ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::the_executable_replaced_after_the_start_is_carried_into_the_answer' (1037841) panicked at crates/loom/src/deploy_staleness/tests.rs:108:5:
+== control (unmutated): loom lib an_executable_modified_after  ran=1 failed=0
+== m7326 executable-clock-comparison-inverted  file=crates/loom/src/deploy_staleness/source.rs  filter=an_executable_modified_after
+-  Ok(modified) => modified > self.started,
++  Ok(modified) => modified < self.started,
+m7326 KILLED ran=1 failed=1
+test deploy_staleness::tests::an_executable_modified_after_the_process_started_reads_as_ahead_of_the_process ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 762 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::an_executable_modified_after_the_process_started_reads_as_ahead_of_the_process' (1038480) panicked at crates/loom/src/deploy_staleness/tests.rs:319:5:
+EXIT-mutants=0
+EXIT=0

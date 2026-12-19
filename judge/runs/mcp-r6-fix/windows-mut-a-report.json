@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2440-close-keeps-the-trust-window-warm-for-a-grant-write",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-grant-changes-bind-the-live-companion-and-a-downgrade-cools-its-trust-window",
+  "check": "(B) the next decision proposes again instead of resolving on the stale window -- expected \"proposed\" got \"resolved\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) the next decision proposes again instead of resolving on the stale window -- expected \"proposed\" got \"resolved\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) the next decision proposes again instead of resolving on the stale window -- expected \"proposed\" got \"resolved\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ea90f5f534415468733759dc187d1912513abe49",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:20.100Z"
+ },
+ {
+  "id": "m2441-new-conversation-skips-the-trust-window-close-for-proposals",
+  "firstPass": "killed",
+  "scenario": "mcp-companion-new-conversation-drops-every-outstanding-proposal",
+  "check": "(1) the stale board_create code is not honoured: it only proposes anew -- {\"status\":\"created\",\"task\":{\"id\":\"3193eacd-99fc-469d-8dee-067d6e400e63\",\"title\":\"feat(judge): a stale proposal\",\"columnKey\":\"b",
+  "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the stale board_create code is not honoured: it only proposes anew -- {\"status\":\"created\",\"task\":{\"id\":\"b21e5498-5d8b-4c42-b12e-0db995904846\",\"title\":\"feat(judge): a stale proposal\",\"columnKey\":\"b",
+     "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the stale board_create code is not honoured: it only proposes anew -- {\"status\":\"created\",\"task\":{\"id\":\"fdc4bf54-d243-4aa2-9a58-64e71b634999\",\"title\":\"feat(judge): a stale proposal\",\"columnKey\":\"b",
+     "error": "Error: timed out waiting for a confirm request in the chat |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.code (fil<repo>/judge/lib/companion.mjs:38:15) |     at async Ob"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ea90f5f534415468733759dc187d1912513abe49",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:20.100Z"
+ }
+]

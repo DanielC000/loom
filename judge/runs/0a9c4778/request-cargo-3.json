@@ -1,0 +1,40 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom",
+    "loom-session"
+  ],
+  "testFilter": [
+    "tests_exit_write::",
+    "resume::tests::fleet::",
+    "start::tests::",
+    "the_stale_session_reconcile_runs_after_the_config_and_before_the_marker_and_the_bind",
+    "a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them",
+    "the_sources_the_real_builder_makes_get_their_version_only_from_the_boot_prewarm",
+    "the_claude_version_prewarm_follows_the_bind_and_the_first_run_and_precedes_the_serve"
+  ],
+  "expectTests": [
+    "tests_exit_write::wait_released_returns_when_the_exit_write_has_ended_and_not_before",
+    "resume::tests::fleet::an_exit_pending_refusal_is_retried_after_the_id_is_released_and_then_resumes",
+    "resume::tests::fleet::the_retry_stops_at_the_attempt_limit_and_the_entry_is_failed",
+    "resume::tests::fleet::the_retry_stops_at_the_wall_clock_deadline_when_the_id_is_never_released",
+    "resume::tests::fleet::a_stop_during_the_wait_interrupts_the_entry_and_it_is_not_a_failure",
+    "resume::tests::fleet::a_stop_before_an_entry_leaves_it_and_the_rest_unattempted",
+    "resume::tests::fleet::a_live_duplicate_and_an_ordinary_refusal_are_failures_tried_once",
+    "resume::tests::fleet::a_spawn_or_recycle_in_flight_refusal_is_transient_and_a_live_holder_is_not",
+    "resume::tests::fleet::a_worker_refused_by_the_task_claim_is_skipped_never_failed_and_any_other_role_is_a_failure",
+    "resume::tests::fleet::the_boot_resume_starts_through_the_registry_so_the_task_claim_refuses_a_second_worker_of_the_task",
+    "resume::tests::fleet::an_entry_that_cannot_be_resumed_is_failed_and_the_pass_goes_on_to_the_next",
+    "start::tests::a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes",
+    "the_stale_session_reconcile_runs_after_the_config_and_before_the_marker_and_the_bind",
+    "a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them",
+    "resume::tests::fleet::a_stop_that_lands_during_an_attempt_starts_no_new_one_even_when_the_release_is_ready",
+    "resume::tests::fleet::an_attempt_refused_as_closed_after_a_stop_is_interrupted_and_before_a_stop_is_a_failure"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

@@ -1,0 +1,65 @@
+RAM-GATE FreePhysicalMemory=7436672KB min=524288KB waited=0s at 2026-12-13T00:55:11.792Z
+judgebox run, commit a823808275a17823f0754864a6e55ece02006c85 tree b290557547144385d2a2883fa3e88ef6cb4eee58 (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7242 m7243 m7244 m7245 m7246 m7214
+MEM MemAvailable: 10565740 kB
+== control (unmutated): loom-store lib a_remint_of_a_record_resolved_since  ran=1 failed=0
+== m7242 a re-mint appends the successor's record although the old one is already resolved  file=crates/loom-store/src/queued_messages.rs  filter=a_remint_of_a_record_resolved_since
+-  if is_delivered(tx, old)? {
++  if false && is_delivered(tx, old)? {
+m7242 KILLED ran=1 failed=1
+test queued_messages::tests::a_remint_of_a_record_resolved_since_it_was_read_appends_nothing_and_says_so ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 974 filtered out; finished in 0.05s
+thread 'queued_messages::tests::a_remint_of_a_record_resolved_since_it_was_read_appends_nothing_and_says_so' (4060061) panicked at crates/loom-store/src/queued_messages/tests.rs:237:5:
+  left: Some(Reminted { msg_id: "48af5b0c-1b08-44f9-82de-7510c49921d1" })
+ right: None
+== control (unmutated): loom recycle_carry a_record_resolved_between_the_read_and_the_re_mint  ran=1 failed=0
+== m7243 a record the re-mint skipped as already resolved is not reported as not carried  file=crates/loom/src/recover/late/shared.rs  filter=a_record_resolved_between_the_read_and_the_re_mint
+-  Ok(Some(_)) => {}
++  Ok(Some(_)) | Ok(None) => {}
+m7243 KILLED ran=1 failed=1
+test a_record_resolved_between_the_read_and_the_re_mint_is_not_carried_and_is_reported ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.23s
+thread 'a_record_resolved_between_the_read_and_the_re_mint_is_not_carried_and_is_reported' (4067508) panicked at crates/loom/tests/recycle_carry.rs:315:5:
+  left: (false, [])
+ right: (true, ["80145a42-b210-44c3-87b3-465c375da9c1"])
+== control (unmutated): loom recycle_carry the_hand_back_re_mints  ran=1 failed=0
+== m7244 the hand-back carries nothing  file=crates/loom/src/recycle/carry.rs  filter=the_hand_back_re_mints
+-  Ok(carry_between(store, from_box, to_box, from, to, flushed, records).await)
++  { drop((flushed, records)); Ok(Vec::new()) }
+m7244 KILLED ran=1 failed=1
+test the_hand_back_re_mints_the_dead_successors_unresolved_records_onto_the_predecessor_with_no_stale_purge ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.23s
+thread 'the_hand_back_re_mints_the_dead_successors_unresolved_records_onto_the_predecessor_with_no_stale_purge' (4068934) panicked at crates/loom/tests/recycle_carry.rs:371:5:
+  left: []
+ right: ["[loom:context] you are at 80% of your context", "worker w1 reported done"]
+== control (unmutated): loom recycle_carry a_durable_entry_with_no_record_even_after  ran=1 failed=0
+== m7245 a durable entry with no record is not reported as failed  file=crates/loom/src/recycle/carry.rs  filter=a_durable_entry_with_no_record_even_after
+-  failed.push(if entry.logical_id.is_empty() { format!("durable:{index}") } else { entry.logical_id.clone() });
++  let _ = index;
+m7245 KILLED ran=1 failed=1
+test a_durable_entry_with_no_record_even_after_the_re_read_is_re_armed_on_the_predecessor_and_reported ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.23s
+thread 'a_durable_entry_with_no_record_even_after_the_re_read_is_re_armed_on_the_predecessor_and_reported' (4070364) panicked at crates/loom/tests/recycle_carry.rs:328:5:
+  left: (false, [])
+ right: (true, ["no-such-root"])
+== m7246 a durable entry with no record is not re-armed on the predecessor  file=crates/loom/src/recycle/carry.rs  filter=a_durable_entry_with_no_record_even_after
+-  if from_box.put(entry).await == Put::Refused {
++  if { drop(entry); false } {
+m7246 KILLED ran=1 failed=1
+test a_durable_entry_with_no_record_even_after_the_re_read_is_re_armed_on_the_predecessor_and_reported ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.22s
+thread 'a_durable_entry_with_no_record_even_after_the_re_read_is_re_armed_on_the_predecessor_and_reported' (4071080) panicked at crates/loom/tests/recycle_carry.rs:329:5:
+  left: []
+ right: ["orphan"]
+== control (unmutated): loom recycle_carry a_durable_message_whose_remint_failed_goes_back  ran=1 failed=0
+== m7214 a durable message whose re-mint failed is not re-armed on the live predecessor  file=crates/loom/src/recycle/carry.rs  filter=a_durable_message_whose_remint_failed_goes_back
+-  match from_box.put(held.remove(position)).await {
++  match { drop(held.remove(position)); Put::Queued } {
+m7214 KILLED ran=1 failed=1
+test a_durable_message_whose_remint_failed_goes_back_to_the_live_predecessor_with_its_delivery_marker ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.22s
+thread 'a_durable_message_whose_remint_failed_goes_back_to_the_live_predecessor_with_its_delivery_marker' (4072520) panicked at crates/loom/tests/recycle_carry.rs:263:5:
+  left: []
+ right: ["a worker report"]
+EXIT-mutants=0
+EXIT=0

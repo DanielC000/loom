@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2095-a-crashed-worker-loses-its-wakes",
+  "firstPass": "killed",
+  "scenario": "db-a-ending-a-worker-on-purpose-cancels-its-wakes-and-a-crash-does-not",
+  "check": "a crash: the wake is kept and no worker_retired event is filed -- expected [1,0] got [0,0]",
+  "error": "Error: timed out waiting for a new engine boot of 32734207-64f0-4f1c-9e08-6f3ad6926029 |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async own.own [as run] (fil<repo>/judge/scenarios",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a crash: the wake is kept and no worker_retired event is filed -- expected [1,0] got [0,0]",
+     "error": "Error: timed out waiting for a new engine boot of e39e4ef7-5b17-4a02-b812-eb85f843f1ac |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async own.own [as run] (fil<repo>/judge/scenarios"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a crash: the wake is kept and no worker_retired event is filed -- expected [1,0] got [0,0]",
+     "error": "Error: timed out waiting for a new engine boot of c91d28e8-1873-40f2-9728-8aa408a60d22 |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async own.own [as run] (fil<repo>/judge/scenarios"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:36:13.303Z"
+ }
+]

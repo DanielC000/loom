@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-4150a64bddd6a748a5395ecfbe7918bb34c83d46-12938fc3-lane2/packages/daemon/.judge-mutant-m7604-solo-advance-files-the-seeded-stray-notice-before-its-repopath-guard-r40/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  landing-files-no-seeded-stray-notice-when-the-project-is-rebound-during-its-held-resolver-read-and-the-default-branch-disagrees  a first landing whose origin/HEAD read is held, with a declined default branch and the project PATCHed to another repo meanwhile, seeds nothing and files no seeded-stray event or nudge  (10 checks, 32545ms)
+        x no watermark under the key that now names the other repo, no mainline event of any kind, no mainline nudge on the manager's stdin -- expected [null,0,0] got [null,1,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2397294) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] landing-files-no-seeded-stray-notice-when-the-project-is-rebound-during-its-held-resolver-read-and-the-default-branch-disagrees: kept <home>/loom-judge/r-4150a64bddd6a748a5395ecfbe7918bb34c83d46-12938fc3/out-kept-failures-linux-m7604-solo-advance-files-the-seeded-stray-notice-before-its-repopath-guard/landing-files-no-seeded-stray-notice-when-the-project-is-rebound-during-its-held-1797444003288.log
+
+EXIT=1

@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=3860472KB min=2621440KB waited=137s at 2026-12-03T00:59:45.521Z
+OK   m4225-the-drift-flag-compares-the-store-text-byte-for-byte  exit=1  killed (rule-3 confirmed) by skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag: x (drift) the skill is bundled and a line-ending and trailing-newline difference reads unedited -- expected [true,false] got [true,true]  21s
+OK   m4226-the-publish-leaves-the-base-behind  exit=1  killed (rule-3 confirmed) by skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag: x (publish) the flag is clear -- expected false got true  14s
+OK   m4227-the-publish-mints-an-asset-directory-for-a-user-skill  exit=1  killed (rule-3 confirmed) by skill-publish-writes-the-store-text-over-a-bundled-asset-only-and-publish-and-reset-clear-the-drift-flag: x (local) publishing it answers 404 no bundled version and mints no asset directory -- expected [404,{"error":"no bundled version for this skill"},fal  13s
+OK   m4228-control-identity-fsgit-r13-publish-scenario  exit=0  (control: must be green)  5s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

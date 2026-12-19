@@ -1,0 +1,81 @@
+RAM-GATE FreePhysicalMemory=6625412KB min=524288KB waited=0s at 2026-12-15T21:02:35.422Z
+judgebox run, commit f08cd90dba37f42e8c046551b693e9918506084c tree c9f92131dc7dd6af8d4c7fde2c982cc3a85fb1bc (card 8d661ee4 round 3, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11132796 kB
+Diff in <home>/loom-judge/8d661ee4-r3-fmt-648/crates/loom/src/crash_watch/exit.rs:16:
+ /// parked on a usage limit. Never fails: a store fault is logged and answers `false` (the caller's report path must not be disturbed).
+ pub async fn record_undelivered_report(store: &Store, manager_id: &str, reporting_worker: &str, task_id: Option<&str>) -> bool {
+     let roles = RECOVERABLE_ROLES.iter().map(|role| (*role).to_owned()).collect();
+-    let filed = store.crash_record_undelivered_report(manager_id.to_owned(), reporting_worker.to_owned(), task_id.map(str::to_owned), roles).await;
++    let filed =
++        store.crash_record_undelivered_report(manager_id.to_owned(), reporting_worker.to_owned(), task_id.map(str::to_owned), roles).await;
+     filed.unwrap_or_else(|error| {
+         tracing::warn!("[crash-recovery-watcher] the undelivered report to {manager_id} could not be recorded: {error}");
+         false
+Diff in <home>/loom-judge/8d661ee4-r3-fmt-648/crates/loom/src/resume/tests/recycle_settle/halted.rs:288:
+ async fn a_reattempt_does_not_wait_for_the_receipt_of_its_handoff_note_and_its_stop_ends_the_wait() {
+     let (rig, _old, fresh, reattempt) = reattempted_over("reattempt-silent", Arc::new(Silent::default())).await;
+     tokio::time::timeout(Duration::from_secs(20), reattempt.stop()).await.expect("a stop ends the task that still waits for the receipt");
+-    assert!(events_of(&rig, "recycle_reattempt_handoff_undelivered", &fresh).await.is_empty(), "a stopped wait files nothing into the closing store");
++    assert!(
++        events_of(&rig, "recycle_reattempt_handoff_undelivered", &fresh).await.is_empty(),
++        "a stopped wait files nothing into the closing store"
++    );
+ }
+ 
+ /// TS files `recycle_reattempt_handoff_undelivered` only when nothing landed, not even durably.
+Diff in <home>/loom-judge/8d661ee4-r3-fmt-648/crates/loom/src/resume/tests/recycle_settle/halted.rs:299:
+     assert!(events_of(&rig, "recycle_reattempt_handoff_undelivered", &fresh).await.is_empty(), "a recorded note is the sink's now");
+ 
+     let (rig, _old, fresh, reattempt) = reattempted_over("reattempt-lost", Arc::new(Answering(Dispatch::NotDispatched))).await;
+-    until("the undelivered handoff is filed", || async { !events_of(&rig, "recycle_reattempt_handoff_undelivered", &fresh).await.is_empty() }).await;
++    until("the undelivered handoff is filed", || async {
++        !events_of(&rig, "recycle_reattempt_handoff_undelivered", &fresh).await.is_empty()
++    })
++    .await;
+     assert_eq!(
+         events_of(&rig, "recycle_reattempt_handoff_undelivered", &fresh).await,
+         [serde_json::json!({ "successorId": fresh, "handoffNote": "note" })]
+Diff in <home>/loom-judge/8d661ee4-r3-fmt-648/crates/loom/src/session_recorder.rs:114:
+ fn log_filed(id: &str, filed: ExitFiled) {
+     match filed {
+         ExitFiled::Died => tracing::info!("[crash-recovery-watcher] {id} died unexpectedly: recorded for recovery"),
+-        ExitFiled::EpisodeClosed => tracing::info!("[crash-recovery-watcher] {id} was stopped on purpose: its open recovery episode is closed"),
++        ExitFiled::EpisodeClosed => {
++            tracing::info!("[crash-recovery-watcher] {id} was stopped on purpose: its open recovery episode is closed")
++        }
+         ExitFiled::Nothing => {}
+     }
+ }
+Diff in <home>/loom-judge/8d661ee4-r3-fmt-648/crates/loom-store/src/crash_recovery/tests.rs:125:
+     record_exit(&conn, "w", false, &ROLES).unwrap();
+     let read_at = last_seq_of(&conn, "w").unwrap();
+     conn.execute("UPDATE sessions SET process_state = 'live' WHERE id = 'w'", []).unwrap();
+-    assert!(!file_attempt(&conn, &input("session_resume_attempt", "w"), read_at, "exited").unwrap(), "a human resumed it: the row is no longer exited");
++    assert!(
++        !file_attempt(&conn, &input("session_resume_attempt", "w"), read_at, "exited").unwrap(),
++        "a human resumed it: the row is no longer exited"
++    );
+     conn.execute("UPDATE sessions SET process_state = 'exited' WHERE id = 'w'", []).unwrap();
+     append(&conn, &input("session_resumed_by_a_human", "w").as_new()).unwrap();
+-    assert!(!file_attempt(&conn, &input("session_resume_attempt", "w"), read_at, "exited").unwrap(), "a resume and a stop left a newer event behind");
++    assert!(
++        !file_attempt(&conn, &input("session_resume_attempt", "w"), read_at, "exited").unwrap(),
++        "a resume and a stop left a newer event behind"
++    );
+     assert_eq!(kinds(&conn, "w"), ["session_died", "session_resumed_by_a_human"]);
+     let now = last_seq_of(&conn, "w").unwrap();
+     assert!(file_attempt(&conn, &input("session_resume_attempt", "w"), now, "exited").unwrap());
+Diff in <home>/loom-judge/8d661ee4-r3-fmt-648/crates/loom-store/src/session_exit.rs:216:
+         live_worker(&conn);
+         conn.execute_batch(NO_BUSY_WRITE).unwrap();
+         assert!(record_exit_filing(&conn, "w1", None, &filing(false)).is_err());
+-        assert_eq!((kinds(&conn), session_column(&conn, "w1", "process_state").as_deref().map(str::to_owned)), (Vec::new(), Some("live".to_owned())));
++        assert_eq!(
++            (kinds(&conn), session_column(&conn, "w1", "process_state").as_deref().map(str::to_owned)),
++            (Vec::new(), Some("live".to_owned()))
++        );
+     }
+ 
+     #[test]
+EXIT-fmt=1
+EXIT=1

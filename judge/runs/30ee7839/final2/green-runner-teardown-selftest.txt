@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=3081476KB min=2621440KB waited=84s at 2026-12-09T12:53:01.255Z
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-ghfeCi\rt-red-check-1796820782937.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-ghfeCi\rt-thrown-1796820782949.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-ghfeCi\rt-no-checks-1796820782961.log
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-ghfeCi\rt-red-check-1796820784668.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-ghfeCi\rt-thrown-1796820784675.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-ghfeCi\rt-no-checks-1796820784685.log
+[diag] rt-teardown-only: kept <home>\AppData\Local\Temp\rts-ghfeCi\rt-teardown-only-1796820784698.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-ghfeCi\rt-leak-1796820788106.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-ghfeCi\rt-leak-1796820789802.log
+runner teardown selftest green
+EXIT=0

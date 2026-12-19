@@ -1,0 +1,168 @@
+RAM-GATE FreePhysicalMemory=2947308KB min=524288KB waited=0s at 2026-12-06T10:09:55.181Z
+# MemAvailable=10681424kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): d893f782e8d8f44b6677cc1dde55be98dacb2c8f
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 63d260817a2295d1f385da7c1f034b904556a808
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 7c9cba87b97cb3d311f521e77add47497d1ba74cb66d966c644f26af94f6f982
+== control (unmutated): loom-mcp setup_tools::tests::skills::  ran=15 failed=0
+== m5500 skill-write-skips-the-confirm-gate  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  if a.confirm != Some(true) {
++  if false {
+m5500 KILLED ran=15 failed=3
+test setup_tools::tests::skills::a_missing_or_false_confirm_is_refused_with_the_attestation_text_and_writes_nothing ... FAILED
+test setup_tools::tests::skills::each_skill_call_takes_the_store_lock_exactly_once_and_a_refused_write_never_takes_it ... FAILED
+test setup_tools::tests::skills::the_refusals_run_in_the_reference_order ... FAILED
+test result: FAILED. 12 passed; 3 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.14s
+thread 'setup_tools::tests::skills::a_missing_or_false_confirm_is_refused_with_the_attestation_text_and_writes_nothing' (1655464) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:46:5:
+  left: Object {"ok": Bool(true), "name": String("note"), "bundled": Bool(false), "skill": Object {"name": String("note"), "description": String("a note skill"), "bundled": Bool(false), "provenance": String("agent")}}
+ right: Object {"error": String("skill_write requires confirm:true — first show the user the skill name + full content and get their explicit confirmation, then retry with confirm:true.")}
+thread 'setup_tools::tests::skills::each_skill_call_takes_the_store_lock_exactly_once_and_a_refused_write_never_takes_it' (1655496) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:204:5:
+  left: 1
+ right: 0
+thread 'setup_tools::tests::skills::the_refusals_run_in_the_reference_order' (1655511) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:88:5:
+  left: String("invalid skill name (kebab-case: a-z, 0-9, -, ≤64 chars)")
+ right: "skill_write requires confirm:true — first show the user the skill name + full content and get their explicit confirmation, then retry with confirm:true."
+== m5501 a-missing-confirm-is-accepted  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  if a.confirm != Some(true) {
++  if a.confirm == Some(false) {
+m5501 KILLED ran=15 failed=3
+test setup_tools::tests::skills::a_missing_or_false_confirm_is_refused_with_the_attestation_text_and_writes_nothing ... FAILED
+test setup_tools::tests::skills::each_skill_call_takes_the_store_lock_exactly_once_and_a_refused_write_never_takes_it ... FAILED
+test setup_tools::tests::skills::the_refusals_run_in_the_reference_order ... FAILED
+test result: FAILED. 12 passed; 3 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.12s
+thread 'setup_tools::tests::skills::a_missing_or_false_confirm_is_refused_with_the_attestation_text_and_writes_nothing' (1655826) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:46:5:
+  left: Object {"ok": Bool(true), "name": String("note"), "bundled": Bool(false), "skill": Object {"name": String("note"), "description": String("a note skill"), "bundled": Bool(false), "provenance": String("agent")}}
+ right: Object {"error": String("skill_write requires confirm:true — first show the user the skill name + full content and get their explicit confirmation, then retry with confirm:true.")}
+thread 'setup_tools::tests::skills::each_skill_call_takes_the_store_lock_exactly_once_and_a_refused_write_never_takes_it' (1655852) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:204:5:
+  left: 1
+ right: 0
+thread 'setup_tools::tests::skills::the_refusals_run_in_the_reference_order' (1655866) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:88:5:
+  left: String("invalid skill name (kebab-case: a-z, 0-9, -, ≤64 chars)")
+ right: "skill_write requires confirm:true — first show the user the skill name + full content and get their explicit confirmation, then retry with confirm:true."
+== m5502 the-name-check-is-skipped  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  if !is_valid_skill_name(&a.name) {
++  if false {
+m5502 KILLED ran=15 failed=3
+test setup_tools::tests::skills::an_invalid_name_is_refused_with_its_text_and_writes_nothing ... FAILED
+test setup_tools::tests::skills::each_skill_call_takes_the_store_lock_exactly_once_and_a_refused_write_never_takes_it ... FAILED
+test setup_tools::tests::skills::the_refusals_run_in_the_reference_order ... FAILED
+test result: FAILED. 12 passed; 3 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.14s
+thread 'setup_tools::tests::skills::an_invalid_name_is_refused_with_its_text_and_writes_nothing' (1656206) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:55:9:
+  left: Object {"error": String("failed to write \"Bad Name\" — could not record its provenance stamp, so nothing was written; try again")}
+ right: Object {"error": String("invalid skill name (kebab-case: a-z, 0-9, -, ≤64 chars)")}
+thread 'setup_tools::tests::skills::each_skill_call_takes_the_store_lock_exactly_once_and_a_refused_write_never_takes_it' (1656213) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:204:5:
+  left: 1
+ right: 0
+thread 'setup_tools::tests::skills::the_refusals_run_in_the_reference_order' (1656229) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:90:5:
+  left: String("skill_write/skill_edit refused: this content carries a frontmatter `hooks:` registration (hooks) — an agent-written skill may not grant tools, register hooks, or run shell commands outside the normal permission classifier. Remove it and resubmit, or ask a human to add it through the 
+ right: "invalid skill name (kebab-case: a-z, 0-9, -, ≤64 chars)"
+== m5503 the-permission-widening-refusal-is-skipped  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  if let Some(error) = permission_widening_refusal_error(&a.content) {
++  if let Some(error) = permission_widening_refusal_error(&a.content).filter(|_| false) {
+m5503 KILLED ran=15 failed=2
+test setup_tools::tests::skills::content_that_widens_permissions_is_refused_naming_the_vector_and_writes_nothing ... FAILED
+test setup_tools::tests::skills::the_refusals_run_in_the_reference_order ... FAILED
+test result: FAILED. 13 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.15s
+thread 'setup_tools::tests::skills::content_that_widens_permissions_is_refused_naming_the_vector_and_writes_nothing' (1656567) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:65:5:
+  left: Object {"ok": Bool(true), "name": String("note"), "bundled": Bool(false), "skill": Object {"name": String("note"), "description": String("d"), "bundled": Bool(false), "provenance": String("agent"), "permissionWidening": Array [String("hooks")]}}
+ right: Object {"error": String("skill_write/skill_edit refused: this content carries a frontmatter `hooks:` registration (hooks) — an agent-written skill may not grant tools, register hooks, or run shell commands outside the normal permission classifier. Remove it and resubmit, or ask a human to ad
+thread 'setup_tools::tests::skills::the_refusals_run_in_the_reference_order' (1656584) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:91:5:
+  left: String("\"worker\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI.")
+ right: "skill_write/skill_edit refused: this content carries a frontmatter `hooks:` registration (hooks) — an agent-written skill may not grant tools, register hooks, or run shell commands outside the normal permission classifier. Remove it and resubmit, or ask a human to add it through the Skills 
+== m5504 the-bundled-name-is-not-refused  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  if store.bundled_names().contains(name) {
++  if false && store.bundled_names().contains(name) {
+m5504 KILLED ran=15 failed=3
+test setup_tools::tests::skills::a_bundled_name_is_refused_with_its_text_and_the_bundled_copy_is_untouched ... FAILED
+test setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them ... FAILED
+test setup_tools::tests::skills::the_refusals_run_in_the_reference_order ... FAILED
+test result: FAILED. 12 passed; 3 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.11s
+thread 'setup_tools::tests::skills::a_bundled_name_is_refused_with_its_text_and_the_bundled_copy_is_untouched' (1656895) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:77:5:
+  left: Object {"ok": Bool(true), "name": String("worker"), "bundled": Bool(false), "skill": Object {"name": String("worker"), "description": String("a worker skill"), "bundled": Bool(true), "customized": Bool(true), "updateAvailable": Bool(false), "mdCustomized": Bool(true), "mdUpdateAvailable": Bo
+ right: Object {"error": String("\"worker\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI.")}
+thread 'setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them' (1656931) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:255:5:
+  left: Null
+ right: "\"note\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI."
+thread 'setup_tools::tests::skills::the_refusals_run_in_the_reference_order' (1656935) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:92:5:
+  left: Null
+ right: "\"worker\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI."
+== m5505 the-write-carries-no-agent-provenance  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  Some(Provenance::Agent)
++  None
+m5505 KILLED ran=15 failed=2
+test setup_tools::tests::skills::a_confirmed_clean_write_answers_the_row_stamps_agent_and_a_second_write_replaces_it ... FAILED
+test setup_tools::tests::skills::a_write_whose_provenance_stamp_fails_answers_the_failure_text_and_writes_nothing ... FAILED
+test result: FAILED. 13 passed; 2 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'setup_tools::tests::skills::a_confirmed_clean_write_answers_the_row_stamps_agent_and_a_second_write_replaces_it' (1657239) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:113:5:
+  left: Object {"name": String("note"), "description": String("a note skill"), "bundled": Bool(false), "provenance": Null}
+ right: Object {"name": String("note"), "description": String("a note skill"), "bundled": Bool(false), "provenance": String("agent")}
+thread 'setup_tools::tests::skills::a_write_whose_provenance_stamp_fails_answers_the_failure_text_and_writes_nothing' (1657254) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:99:5:
+  left: Object {"ok": Bool(true), "name": String("note"), "bundled": Bool(false), "skill": Object {"name": String("note"), "description": String("a note skill"), "bundled": Bool(false), "provenance": Null}}
+ right: Object {"error": String("failed to write \"note\" — could not record its provenance stamp, so nothing was written; try again")}
+== m5506 editable-is-inverted  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  let editable = row.get("bundled").and_then(Value::as_bool) != Some(true);
++  let editable = row.get("bundled").and_then(Value::as_bool) == Some(true);
+m5506 KILLED ran=15 failed=7
+test setup_tools::tests::skills::a_missing_or_false_confirm_is_refused_with_the_attestation_text_and_writes_nothing ... FAILED
+test setup_tools::tests::skills::a_null_confirm_is_invalid_params_like_the_reference_schema_and_writes_nothing ... FAILED
+test setup_tools::tests::skills::a_spill_that_cannot_be_written_is_a_tool_error_as_a_thrown_handler_is_in_the_reference ... FAILED
+test setup_tools::tests::skills::an_invalid_name_is_refused_with_its_text_and_writes_nothing ... FAILED
+test setup_tools::tests::skills::content_that_widens_permissions_is_refused_naming_the_vector_and_writes_nothing ... FAILED
+test setup_tools::tests::skills::skill_list_inlines_at_exactly_the_budget_and_spills_one_unit_over ... FAILED
+test setup_tools::tests::skills::skill_list_marks_a_bundled_skill_read_only_without_content_and_a_user_skill_editable_with_it ... FAILED
+test result: FAILED. 8 passed; 7 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'setup_tools::tests::skills::a_missing_or_false_confirm_is_refused_with_the_attestation_text_and_writes_nothing' (1657595) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:48:5:
+thread 'setup_tools::tests::skills::a_null_confirm_is_invalid_params_like_the_reference_schema_and_writes_nothing' (1657596) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:194:5:
+thread 'setup_tools::tests::skills::a_spill_that_cannot_be_written_is_a_tool_error_as_a_thrown_handler_is_in_the_reference' (1657602) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:227:5:
+thread 'setup_tools::tests::skills::an_invalid_name_is_refused_with_its_text_and_writes_nothing' (1657609) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:57:5:
+thread 'setup_tools::tests::skills::content_that_widens_permissions_is_refused_naming_the_vector_and_writes_nothing' (1657614) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:69:5:
+thread 'setup_tools::tests::skills::skill_list_inlines_at_exactly_the_budget_and_spills_one_unit_over' (1657621) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:161:5:
+  left: 446
+ right: 48000
+thread 'setup_tools::tests::skills::skill_list_marks_a_bundled_skill_read_only_without_content_and_a_user_skill_editable_with_it' (1657627) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:130:5:
+  left: (Bool(true), Bool(true))
+ right: (Bool(true), Bool(false))
+== m5507 a-user-skills-content-is-not-listed  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  members.insert("content".into(), json!(content));
++  let _ = &content;
+m5507 KILLED ran=15 failed=3
+test setup_tools::tests::skills::a_spill_that_cannot_be_written_is_a_tool_error_as_a_thrown_handler_is_in_the_reference ... FAILED
+test setup_tools::tests::skills::skill_list_inlines_at_exactly_the_budget_and_spills_one_unit_over ... FAILED
+test setup_tools::tests::skills::skill_list_marks_a_bundled_skill_read_only_without_content_and_a_user_skill_editable_with_it ... FAILED
+test result: FAILED. 12 passed; 3 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'setup_tools::tests::skills::a_spill_that_cannot_be_written_is_a_tool_error_as_a_thrown_handler_is_in_the_reference' (1657948) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:227:5:
+thread 'setup_tools::tests::skills::skill_list_inlines_at_exactly_the_budget_and_spills_one_unit_over' (1657963) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:161:5:
+  left: 355
+ right: 48000
+thread 'setup_tools::tests::skills::skill_list_marks_a_bundled_skill_read_only_without_content_and_a_user_skill_editable_with_it' (1657969) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:132:5:
+  left: ["name", "description", "bundled", "provenance", "editable"]
+ right: ["name", "description", "bundled", "provenance", "editable", "content"]
+== control (unmutated): loom-mcp spill::  ran=6 failed=0
+== m5508 the-spill-threshold-is-off-by-one  file=crates/loom-mcp/src/spill.rs  filter=spill::
+-  if chars <= cap_units {
++  if chars < cap_units {
+m5508 KILLED ran=6 failed=2
+test spill::tests::text_at_the_cap_stays_inline_and_writes_nothing ... FAILED
+test spill::tests::the_cap_counts_utf16_units_not_scalars_or_bytes ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 119 filtered out; finished in 0.00s
+thread 'spill::tests::text_at_the_cap_stays_inline_and_writes_nothing' (1658608) panicked at crates/loom-mcp/src/spill/tests.rs:20:5:
+  left: Ok(File { file: "<home>/loom-judge/r-b658b1e6-r5/t/loom-mcp-spill-1658605-1/s1/d/k", chars: 10 })
+ right: Ok(Inline)
+thread 'spill::tests::the_cap_counts_utf16_units_not_scalars_or_bytes' (1658610) panicked at crates/loom-mcp/src/spill/tests.rs:39:5:
+  left: Ok(File { file: "<home>/loom-judge/r-b658b1e6-r5/t/loom-mcp-spill-1658605-4/s1/d/k", chars: 4 })
+ right: Ok(Inline)
+== m5509 the-spill-note-text-drifts  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-   skill_read a specific name instead if you only need one.
++   skill_read a specific name.
+m5509 KILLED ran=15 failed=1
+test setup_tools::tests::skills::skill_list_inlines_at_exactly_the_budget_and_spills_one_unit_over ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.09s
+thread 'setup_tools::tests::skills::skill_list_inlines_at_exactly_the_budget_and_spills_one_unit_over' (1658935) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:175:5:
+  left: String("3 skills are 48001 chars — too large to inline safely, so they were written to <home>/loom-judge/r-b658b1e6-r5/t/loom-mcp-setup-1658908-10/home/tmp/scratch/s/skill-list-spills/skills as NDJSON (one skill per line, real line breaks, UTF-8) — page it with Read or grep it for a na
+ right: String("3 skills are 48001 chars — too large to inline safely, so they were written to <home>/loom-judge/r-b658b1e6-r5/t/loom-mcp-setup-1658908-10/home/tmp/scratch/s/skill-list-spills/skills as NDJSON (one skill per line, real line breaks, UTF-8) — page it with Read or grep it for a na
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 63d260817a2295d1f385da7c1f034b904556a808
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 7c9cba87b97cb3d311f521e77add47497d1ba74cb66d966c644f26af94f6f982
+EXIT=0

@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\83bb2162aa1c\packages\daemon\.judge-mutant-m8755-the-settle-notice-is-enqueued-twice\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  pty-merge-done-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor  a manager recycles while its worker's merge gate is held; when the gate passes the successor is handed the merge-done notice once and the predecessor none  (7 checks, 65391ms)
+        x the successor is handed [loom:merge-done] once and no other settle notice, and none is recorded as queued for the dead predecessor -- expected [1,0,0] got [2,0,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 66 s wall
+
+--- stderr ---
+(node:25444) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-merge-done-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor: kept <home>\AppData\Local\Temp\judge-failures\pty-merge-done-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-1797681246557.log
+
+EXIT=1

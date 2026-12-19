@@ -1,0 +1,38 @@
+RAM-GATE FreePhysicalMemory=2052116KB min=524288KB waited=1s at 2026-12-13T09:50:46.446Z
+judgebox run, commit 5663597adff83c499291d8da7179f0c24e9c0d71 tree ac08036832e53cbd5129d8e63bf3e3575f781a60 (card 5a43c478, leg mutants-fix1, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/5a43c478/mutants-fix1.json m7360 m7361 m7362
+MEM MemAvailable: 9226068 kB
+== control (unmutated): loom build_script a_commit_after_pack_refs_changes  ran=1 failed=0
+== m7360 head-reflog-not-watched  file=crates/loom/build.rs  filter=a_commit_after_pack_refs_changes
+-  ["HEAD", "packed-refs", "logs/HEAD"]
++  ["HEAD", "packed-refs"]
+m7360 KILLED ran=1 failed=1
+test build_script::a_commit_after_pack_refs_changes_a_file_the_script_watched ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.40s
+thread 'build_script::a_commit_after_pack_refs_changes_a_file_the_script_watched' (1395961) panicked at crates/loom/tests/build_script.rs:165:9:
+  left: [Some((2791, SystemTime { tv_sec: 1797155555, tv_nsec: 952021700 })), Some((21, SystemTime { tv_sec: 1797155560, tv_nsec: 826124498 })), Some((103, SystemTime { tv_sec: 1797155560, tv_nsec: 840363477 }))]
+ right: [Some((2791, SystemTime { tv_sec: 1797155555, tv_nsec: 952021700 })), Some((21, SystemTime { tv_sec: 1797155560, tv_nsec: 826124498 })), Some((103, SystemTime { tv_sec: 1797155560, tv_nsec: 840363477 }))]
+== control (unmutated): loom build_script a_tree_that_is_no_checkout_bakes_unknown  ran=1 failed=0
+== m7361 git-search-ceiling-dropped-from-the-test  file=crates/loom/tests/build_script.rs  filter=a_tree_that_is_no_checkout_bakes_unknown
+-  command.env("GIT_CEILING_DIRECTORIES", ceiling);
++  let _ = ceiling;
+m7361 KILLED ran=1 failed=1
+test build_script::a_tree_that_is_no_checkout_bakes_unknown_and_the_build_does_not_fail ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.63s
+thread 'build_script::a_tree_that_is_no_checkout_bakes_unknown_and_the_build_does_not_fail' (1397485) panicked at crates/loom/tests/build_script.rs:189:9:
+  left: Some("cf510798c8cbfdfaef786883ecee05cf8beaaab4")
+ right: Some("unknown")
+== control (unmutated): loom lib deploy_staleness::tests::real_git  ran=6 failed=0
+== m7362 failed-git-exit-read-as-an-answer  file=crates/loom/src/deploy_staleness/git.rs  filter=deploy_staleness::tests::real_git
+-  Some(0) => Ok(ran.stdout),
++  _ if ran.stdout.is_empty() || true => Ok(ran.stdout),
+m7362 KILLED ran=6 failed=2
+test deploy_staleness::tests::real_git_reports_an_unknown_built_sha_as_could_not_measure ... FAILED
+test deploy_staleness::tests::real_git_reads_a_divergent_build_with_the_same_shipped_tree_as_current ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 761 filtered out; finished in 0.30s
+thread 'deploy_staleness::tests::real_git_reports_an_unknown_built_sha_as_could_not_measure' (1399359) panicked at crates/loom/src/deploy_staleness/tests.rs:499:5:
+thread 'deploy_staleness::tests::real_git_reads_a_divergent_build_with_the_same_shipped_tree_as_current' (1399333) panicked at crates/loom/src/deploy_staleness/tests.rs:484:5:
+  left: (true, 1)
+ right: (false, 1)
+EXIT-mutants-fix1=0
+EXIT=0

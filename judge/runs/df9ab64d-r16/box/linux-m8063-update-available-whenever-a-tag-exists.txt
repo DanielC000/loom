@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10889200KB min=2621440KB waited=0s at 2026-12-17T09:51:30.367Z
+OK   m8063-update-available-whenever-a-tag-exists  exit=1  killed (rule-3 confirmed) by rest-update-status-follows-the-registry-dist-tag-of-the-persisted-channel: x (b) a stable tag equal to the installed version is served and is no update -- expected ["0.32.0",false] got ["0.32.0",true]  88s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

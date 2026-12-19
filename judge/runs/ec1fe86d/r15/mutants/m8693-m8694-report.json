@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m8693-a-flush-on-a-clean-composer-goes-on-to-press-enter",
+  "firstPass": "killed",
+  "scenario": "pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine",
+  "check": "the flush on the clean composer answers exactly composer-empty, resumable, with no earlier flush attributed -- expected {\"ok\":false,\"reason\":\"composer-empty\",\"resumability\":\"resumable\",\"lastFlushAttribution\":null} got {\"ok\":true,\"confirmed\":true,\"recovered\":false,\"resumability\":\"resumable\",\"lastFlushAttributio",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the flush on the clean composer answers exactly composer-empty, resumable, with no earlier flush attributed -- expected {\"ok\":false,\"reason\":\"composer-empty\",\"resumability\":\"resumable\",\"lastFlushAttribution\":null} got {\"ok\":true,\"confirmed\":true,\"recovered\":false,\"resumability\":\"resumable\",\"lastFlushAttributio",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the flush on the clean composer answers exactly composer-empty, resumable, with no earlier flush attributed -- expected {\"ok\":false,\"reason\":\"composer-empty\",\"resumability\":\"resumable\",\"lastFlushAttribution\":null} got {\"ok\":true,\"confirmed\":true,\"recovered\":false,\"resumability\":\"resumable\",\"lastFlushAttributio",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "67be9ea591183d1c4d6c4720b6b9add353e34573",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T08:46:25.432Z"
+ },
+ {
+  "id": "m8694-a-flush-on-a-clean-composer-presses-enter-and-still-answers-composer-empty",
+  "firstPass": "killed",
+  "scenario": "pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine",
+  "check": "everything the engine received between the flush and the anchor's first byte is empty once paste markers are removed -- expected \"\" got \"\\r\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "everything the engine received between the flush and the anchor's first byte is empty once paste markers are removed -- expected \"\" got \"\\r\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "everything the engine received between the flush and the anchor's first byte is empty once paste markers are removed -- expected \"\" got \"\\r\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "67be9ea591183d1c4d6c4720b6b9add353e34573",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T08:46:25.432Z"
+ }
+]

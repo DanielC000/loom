@@ -1,0 +1,62 @@
+RAM-GATE FreePhysicalMemory=29792376KB min=524288KB waited=0s at 2026-12-19T09:53:04.892Z
+# source sha (git get-tar-commit-id of the uploaded archive): fe924677ef1a704d0c1f568adc41e481e2106305
+# leg: mutant-loom  args: m8723-boot-passes-a-constant-retry-limit.patch the_key_write
+DISK-FREE-KB 108995088
+MEM MemAvailable: 11071048 kB
+   Compiling tokio v1.54.1
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-sqlite-handle)
+   Compiling regex-syntax v0.8.11
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom)
+   Compiling sysinfo v0.40.5
+   Compiling regex-automata v0.4.18
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-setup-host)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-keys)
+   Compiling matchers v0.2.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling hyper v1.12.0
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-pty)
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling hyper-util v0.1.21
+   Compiling rmcp v3.10.0
+   Compiling loom-store v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-store)
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-engine)
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-session v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-session)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/7333f094-r4/tree-mutant/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 26s
+     Running unittests src/lib.rs (<home>/loom-judge/7333f094-mutant-target/debug/deps/loom-bcff52a59a79df69)
+
+running 1 test
+test boot::tests::the_key_write_is_retried_as_often_as_the_environments_retry_limit ... FAILED
+
+failures:
+
+---- boot::tests::the_key_write_is_retried_as_often_as_the_environments_retry_limit stdout ----
+
+thread 'boot::tests::the_key_write_is_retried_as_often_as_the_environments_retry_limit' (527111) panicked at crates/loom/src/boot.rs:661:9:
+assertion `left == right` failed: the retry limit of the environment did not reach the key write
+  left: 13
+ right: 4
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    boot::tests::the_key_write_is_retried_as_often_as_the_environments_retry_limit
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1333 filtered out; finished in 8.08s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-loom-m8723-boot-passes-a-constant-retry-limit.patch=101
+EXIT=101
+EXIT=0

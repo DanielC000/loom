@@ -1,0 +1,17 @@
+sourceTree=31ce304a8c43f89286ed44ce187bb5705f3b64fc
+snapshotTree=ba12df710982fa473f94bac680865d1966f98a1c
+jobsPlanned=1
+mode=cargo
+tag=d19b16a8-fix
+oses=windows
+packages=loom-fspath,loom-setup-host
+locked=true
+testFilter=a_drive_like_segment,a_dotdot_above_a_verbatim_unc_share,a_windows_path_keeps_the_trailing_dots,resolve_is_node_win32_path_resolve_as_a_string
+expectTests=tests::a_dotdot_above_a_verbatim_unc_share_resolves_as_node_does,tests::a_drive_like_segment_stays_a_name_and_verbatim_forward_slashes_fold_as_node_does,tests::a_drive_like_segment_is_resolved_under_its_own_directory_and_reaches_nothing_else,tests::a_windows_path_keeps_the_trailing_dots_and_spaces_of_its_segments_as_node_does,project_validate::paths::tests::windows::a_drive_like_segment_stays_a_name_in_resolve_and_the_containment_walk,project_validate::paths::tests::windows::resolve_is_node_win32_path_resolve_as_a_string
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=5 passed, 1 failed, 0 ignored	failedTests=tests::a_dotdot_above_a_verbatim_unc_share_resolves_as_node_does	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=8384e73c0c71ad8b8d3cd69c41db72b7d904456a	run=49810417536.1

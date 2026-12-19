@@ -1,0 +1,21 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 8217ms)
+        x golden orchestration -- contract-tools-list-manager-supervised.orchestration.json
+golden 1699 lines, actual 1699 lines; first difference at line 215
+      {
+        "name": "daemon_restart",
+  -     "description": "SELF-HOSTING ONLY (orchestrating Loom with Loom): rebuild + restart the Loom daemon so merged daemon-`src` code goes LIVE in the running process. Us...
+  +     "description": "SELF-HOSTING ONLY (orchestrating Loom with Loom): rebuild and restart the Loom daemon so merged daemon-`src` code goes LIVE in the running process. ...
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:9136) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-tools-list-manager-supervised: kept <home>\AppData\Local\Temp\judge-failures\contract-tools-list-manager-supervised-1796418651713.log
+
+EXIT=1

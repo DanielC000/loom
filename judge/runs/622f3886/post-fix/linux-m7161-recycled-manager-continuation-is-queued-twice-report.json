@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7161-recycled-manager-continuation-is-queued-twice",
+  "firstPass": "killed",
+  "scenario": "session-kickoff-once-never-on-resume-and-handoff-on-recycle",
+  "check": "the successor got the continuation exactly once -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor got the continuation exactly once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor got the continuation exactly once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3a27709759d97b5db1113c82da18db9c0c060567",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T18:26:09.014Z"
+ }
+]

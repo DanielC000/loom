@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-37daa46768a420d1d9e659335d0ca7894252deaa-84df6128-lane1/packages/daemon/.judge-mutant-m6236-the-owed-landing-commit-gets-no-fallback-identity/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r27-owed.mjs:24<-runner.mjs:280 merge_batch: answered 1642ms
+FAIL  merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity  the owed-landing commit of a held branch on a host with no git identity is made under Loom's fallback identity as author and committer  (7 checks, 46655ms)
+        x the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,"build gate failed",true] got [false,"late-range union of main into the worktree failed: Author identity unknown",true]
+        x the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected ["47d8ab34b7d1660164cd9eddfcbb22e6c269298d","14a2f79a9bf7fe6bd7f936f2c4a2c8e5d7b834b9"] got ["9d073c96c169d6a4a940341a8a4ddf9fd55d0720"]
+        x the owed-landing commit's author and committer -- expected ["Loom <loom@localhost>","Loom <loom@localhost>"] got ["judge <judge@loom.test>","judge <judge@loom.test>"]
+        x the worktree holds the late commit and main's work -- expected [true,true] got [true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2717570) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity: kept <home>/loom-judge/r-37daa46768a420d1d9e659335d0ca7894252deaa-84df6128/t/judge-failures/merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-1796720573256.log
+
+EXIT=1

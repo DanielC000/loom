@@ -1,0 +1,7 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -118,3 +118,3 @@
+         Err(error) => Err(error),
+-        Ok(meta) if meta.is_dir() => Err(io::Error::other(format!("{} is a directory and is not removed", path.display()))),
++        Ok(meta) if meta.is_dir() => fs::remove_dir_all(path),
+         Ok(_) => match fs::remove_file(path) {

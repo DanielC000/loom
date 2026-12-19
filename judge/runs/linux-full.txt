@@ -1,0 +1,413 @@
+# Full WSL (Ubuntu-22.04) judge on tree sha b24d918dfaaae35d09e492520470e80ca657dfc4 (the sha is added here; the run's own first line lost it). Note: the run's last line reads EXIT=128 although the judge can only exit 0, 1 or 2 and printed 228/228 green. That 128 is a capture artifact: the run was started from an inline `wsl ... bash -lc '...'` string through Git Bash, which mangled the shell (an empty `$(git rev-parse HEAD)` and a wrong `$?`); the same chain run from a script file exits correctly. The later full runs on newer trees were killed for low memory (see linux-full-partial.txt).
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+   ╭──────────────────────────────────────────╮
+   │                                          │
+   │   Update available! 10.6.4 → 12.21.0.    │
+   │   Changelog: https://pnpm.io/v/12.21.0   │
+   │     To update, run: pnpm add -g pnpm     │
+   │                                          │
+   ╰──────────────────────────────────────────╯
+
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.1s using pnpm v10.6.4
+
+> loom@0.32.0 build ~/loom-rust
+> turbo build stamp skills-sync
+
+• turbo 2.9.14
+
+   • Packages in scope: @loom/daemon, @loom/shared, @loom/web
+   • Running build, stamp, skills-sync in 3 packages
+   • Remote caching disabled
+
+@loom/web:clean: cache bypass, force executing 87da059a1970e0c9
+@loom/shared:build: cache hit, replaying logs a5dc1ec395e5bd3c
+@loom/shared:build: 
+@loom/shared:build: > @loom/shared@0.0.0 build ~/loom-rust/packages/shared
+@loom/shared:build: > node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json
+@loom/shared:build: 
+@loom/shared:build: [prune-orphan-dist] ~/loom-rust/packages/shared: 0 files pruned
+@loom/daemon:build: cache hit, replaying logs 803108e8c85a7c77
+@loom/daemon:build: 
+@loom/daemon:build: > @loom/daemon@0.0.0 build ~/loom-rust/packages/daemon
+@loom/daemon:build: > node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json && node ../../scripts/sync-claude-skills.mjs
+@loom/daemon:build: 
+@loom/daemon:build: [prune-orphan-dist] ~/loom-rust/packages/daemon: 4 files pruned
+@loom/daemon:build: [prune-orphan-dist]   - dist/mcp/operator.d.ts
+@loom/daemon:build: [prune-orphan-dist]   - dist/mcp/operator.d.ts.map
+@loom/daemon:build: [prune-orphan-dist]   - dist/mcp/operator.js
+@loom/daemon:build: [prune-orphan-dist]   - dist/mcp/operator.js.map
+@loom/daemon:build: [sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+@loom/daemon:skills-sync: cache bypass, force executing 78b3c2eef8bd1f97
+@loom/daemon:stamp: cache bypass, force executing 3b1f7ad89d828a36
+@loom/web:clean: 
+@loom/web:clean: > @loom/web@0.0.0 clean ~/loom-rust/packages/web
+@loom/web:clean: > node -e "require('fs').rmSync('dist',{recursive:true,force:true})"
+@loom/web:clean: 
+@loom/daemon:skills-sync: 
+@loom/daemon:skills-sync: > @loom/daemon@0.0.0 skills-sync ~/loom-rust/packages/daemon
+@loom/daemon:skills-sync: > node ../../scripts/sync-claude-skills.mjs
+@loom/daemon:skills-sync: 
+@loom/daemon:stamp: 
+@loom/daemon:stamp: > @loom/daemon@0.0.0 stamp ~/loom-rust/packages/daemon
+@loom/daemon:stamp: > node ../../scripts/write-build-info.mjs packages/daemon/dist
+@loom/daemon:stamp: 
+@loom/web:build: cache hit, replaying logs 0ed04edd5963745f
+@loom/web:build: 
+@loom/web:build: > @loom/web@0.0.0 build ~/loom-rust/packages/web
+@loom/web:build: > node test/run-all.mjs && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.e2e.json --noEmit && vite build
+@loom/web:build: 
+@loom/web:build: Running 80 test file(s) in ~/loom-rust/packages/web/test
+@loom/web:build: PASS attention-query-gates.mjs
+@loom/web:build: PASS archive-invalidate.mjs
+@loom/web:build: PASS atlas-project-overview.mjs
+@loom/web:build: PASS attention-dismiss.mjs
+@loom/web:build: PASS bottom-dock-clearance.mjs
+@loom/web:build: PASS capability-provisioning.mjs
+@loom/web:build: PASS column-desired.mjs
+@loom/web:build: PASS column-drift.mjs
+@loom/web:build: PASS column-sort.mjs
+@loom/web:build: PASS companion-manage-sections.mjs
+@loom/web:build: PASS companion-multi.mjs
+@loom/web:build: PASS companion-terminal-guard.mjs
+@loom/web:build: PASS companionChat.mjs
+@loom/web:build: PASS card-worker.mjs
+@loom/web:build: PASS credential-verify.mjs
+@loom/web:build: PASS deep-link-query.mjs
+@loom/web:build: PASS attachment-text-cap.mjs
+@loom/web:build: PASS atlas-board-rollup.mjs
+@loom/web:build: PASS atlas-quick-start.mjs
+@loom/web:build: PASS diff.mjs
+@loom/web:build: PASS draft-submit.mjs
+@loom/web:build: PASS atlas-agents-bay.mjs
+@loom/web:build: PASS endpoint-allowlist.mjs
+@loom/web:build: PASS eventLabels.mjs
+@loom/web:build: PASS fleet-archived-tier.mjs
+@loom/web:build: PASS fleetSocket.mjs
+@loom/web:build: PASS form-sync.mjs
+@loom/web:build: PASS fleet.mjs
+@loom/web:build: PASS credential-reattach-edge.mjs
+@loom/web:build: PASS companion-manage.mjs
+@loom/web:build: PASS image-paste.mjs
+@loom/web:build: PASS lane-overflow.mjs
+@loom/web:build: PASS lineDiff.mjs
+@loom/web:build: PASS lane-reorder.mjs
+@loom/web:build: PASS companion.mjs
+@loom/web:build: PASS mcp-activity.mjs
+@loom/web:build: PASS merge-gate.mjs
+@loom/web:build: PASS needs-you-split.mjs
+@loom/web:build: PASS ms-units.mjs
+@loom/web:build: PASS orchestration-page-removed.mjs
+@loom/web:build: PASS palette-commands.mjs
+@loom/web:build: PASS pass-env.mjs
+@loom/web:build: PASS pending-bindings-grant-add-one.mjs
+@loom/web:build: PASS profile-grant-reach.mjs
+@loom/web:build: PASS project-order.mjs
+@loom/web:build: PASS gateway-credential.mjs
+@loom/web:build: PASS loopback-credential.mjs
+@loom/web:build: PASS loopback-token-link.mjs
+@loom/web:build: PASS questions.mjs
+@loom/web:build: PASS queue-drafts.mjs
+@loom/web:build: PASS questionsSync.mjs
+@loom/web:build: PASS released-skills.mjs
+@loom/web:build: PASS mcp-call-record.mjs
+@loom/web:build: PASS run-label-copy.mjs
+@loom/web:build: PASS platform-edition.mjs
+@loom/web:build: PASS orchEvents.mjs
+@loom/web:build: PASS sessions-order.mjs
+@loom/web:build: PASS sessions.mjs
+@loom/web:build: PASS socket-close-wiring.mjs
+@loom/web:build: PASS task-filter.mjs
+@loom/web:build: PASS task-hierarchy.mjs
+@loom/web:build: PASS project-usage.mjs
+@loom/web:build: PASS markdown-external-images.mjs
+@loom/web:build: PASS terminal-chrome.mjs
+@loom/web:build: PASS task-relations-edit.mjs
+@loom/web:build: PASS taskless-guarded-paths.mjs
+@loom/web:build: PASS terminal-layout.mjs
+@loom/web:build: PASS theme-contrast.mjs
+@loom/web:build: PASS transcript-tail.mjs
+@loom/web:build: PASS theme-pref.mjs
+@loom/web:build: PASS usage-consumption-wording.mjs
+@loom/web:build: PASS turn-cause.mjs
+@loom/web:build: PASS vault-asset.mjs
+@loom/web:build: PASS rate-limit-backoff.mjs
+@loom/web:build: PASS socket-reconnect.mjs
+@loom/web:build: PASS uiPropForwarding.mjs
+@loom/web:build: PASS vite-proxy-target.mjs
+@loom/web:build: PASS worker-lanes.mjs
+@loom/web:build: PASS workspace-sessions.mjs
+@loom/web:build: PASS query-abort-signal.mjs
+@loom/web:build: 
+@loom/web:build: All 80 test file(s) passed
+@loom/web:build: vite v6.4.2 building for production...
+@loom/web:build: transforming...
+@loom/web:build: ✓ 554 modules transformed.
+@loom/web:build: rendering chunks...
+@loom/web:build: computing gzip size...
+@loom/web:build: dist/index.html                                                       1.54 kB │ gzip:   0.77 kB
+@loom/web:build: dist/.vite/manifest.json                                              2.12 kB │ gzip:   0.36 kB
+@loom/web:build: dist/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2     11.14 kB
+@loom/web:build: dist/assets/geist-mono-latin-ext-wght-normal-Bwz-egvJ.woff2          14.70 kB
+@loom/web:build: dist/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2              23.13 kB
+@loom/web:build: dist/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2         30.09 kB
+@loom/web:build: dist/assets/index-B66Gyq4n.css                                       92.08 kB │ gzip:  16.41 kB
+@loom/web:build: dist/assets/index-BXnBf4_e.js                                     2,026.81 kB │ gzip: 565.85 kB
+@loom/web:build: 
+@loom/web:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@loom/web:build: - Using dynamic import() to code-split the application
+@loom/web:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+@loom/web:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@loom/web:build: ✓ built in 4.38s
+@loom/web:stamp: cache bypass, force executing d7528daf8b995791
+@loom/daemon:skills-sync: [sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+@loom/web:stamp: 
+@loom/web:stamp: > @loom/web@0.0.0 stamp ~/loom-rust/packages/web
+@loom/web:stamp: > node ../../scripts/write-build-info.mjs packages/web/dist
+@loom/web:stamp: 
+
+ Tasks:    7 successful, 7 total
+Cached:    3 cached, 7 total
+  Time:    737ms 
+
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[shard 1] PASS  board-column-order  PUT columns/order reorders the columns by key, refuses a stale or malformed list, and an unknown project is 404  (9 checks, 1297ms)
+[shard 0] PASS  project-rename-archive-restore  PATCH renames a project, archive hides it into the archived list, restore brings it back, and unknown ids are 404  (16 checks, 1302ms)
+[shard 0] PASS  project-links-lifecycle  a link joins two distinct existing projects once, is listed, and deleting it is idempotent  (11 checks, 63ms)
+[shard 0] PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 19ms)
+[shard 1] PASS  setup-home-templates-and-init  the setup home is the reserved project, templates list their agents and board seed, init creates a project under the workspace, and apply seeds a project  (20 checks, 146ms)
+[shard 1] PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 14ms)
+[shard 1] PASS  schedule-cron-preview  preview answers valid with a summary and the next three fire times for a good cron, and valid:false (not an error) for an empty or bad one  (7 checks, 39ms)
+[shard 1] PASS  merge-gate-status-and-gate-next  the merge-gate status reports cadence and counters, gate-next marks the next landing as gated, and unknown projects or repos are 404  (9 checks, 31ms)
+[shard 1] PASS  audit-and-card-policy-reads  audit timelines and card-policy views answer 404 for unknown ids and an empty shape for a card with no policy, and waivers validate their body  (13 checks, 44ms)
+[shard 1] PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 85ms)
+[shard 1] PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 38ms)
+[shard 1] PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 4ms)
+[shard 0] PASS  event-triggers-crud  an event trigger needs a known event kind, a mode and its matching target, can be edited and disabled, and is deleted idempotently  (19 checks, 4360ms)
+[shard 0] PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 20ms)
+[shard 0] PASS  merge-quarantine-internal-routes  the loopback quarantine routes validate their bodies, report nothing quarantined on a clean repo, and list no entries  (13 checks, 41ms)
+[shard 0] PASS  delivered-credentials-views  delivered credentials list empty for a project, an unknown project is 404, and revoking validates the reason and the id  (4 checks, 26ms)
+[shard 0] PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 59ms)
+[shard 0] PASS  shell-terminals-lifecycle  a plain shell terminal needs a project, is listed alive, and deleting it removes it from the list; the default shell is reported  (9 checks, 33ms)
+[shard 0] PASS  project-purge-archived-only-and-confirmed  an archived project can be purged only with its exact name, after a preview, and an active or unknown one is refused  (10 checks, 53ms)
+[shard 1] PASS  session-adopt-orphaned-workers-refusals  the human adopt route needs a newManagerId and refuses unknown sessions and the same session  (4 checks, 4346ms)
+[shard 1] PASS  audit-list-sessions-and-transcripts  list_sessions lists sessions across projects as bounded summaries with scope, state and project filters, and transcript_read pages a live or archived transcript and refuses a short prefix and a path escape  (21 checks, 13708ms)
+[shard 0] PASS  audit-surface-and-role-gate  an auditor session mounts exactly the audit tools, and no other role reaches the audit router  (12 checks, 22950ms)
+[shard 1] PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (14 checks, 13634ms)
+[shard 0] PASS  audit-repo-reads  repo_read_file, repo_grep and repo_glob read the source repo with bounds and refuse paths that leave it, binary files and bad patterns  (20 checks, 4647ms)
+[shard 0] PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 7421ms)
+[shard 0] PASS  board-columns-stale-save-protocol  a stale column editor gets a 409 naming added and removed keys with the current layout and moves nothing, a clean save re-homes removed columns' cards, and baseKeys is validated  (21 checks, 90ms)
+[shard 0] PASS  companion-auto-recycle-flag-rules  the auto-recycle flag defaults off, persists both ways, refuses non-booleans, unknown, non-companion and unconfigured targets, and the ordinary config PUT can neither set nor clear it  (18 checks, 4361ms)
+[shard 0] PASS  companion-config-heartbeat-prompt-and-home  the masked config reports a raw null heartbeatPrompt beside the resolved default, round-trips a real override, and a non-companion session cannot be configured  (7 checks, 4442ms)
+[shard 0] PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 66ms)
+[shard 0] PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 42ms)
+[shard 1] PASS  audit-file-finding-on-the-dev-platform-home  audit_file_finding files a severity-tagged card onto the reserved Platform board once per title, refuses nothing it should accept, and an end_me with no scan report files its own low-severity finding  (11 checks, 17472ms)
+[shard 1] PASS  board-explicit-columns-override-the-default  a project's explicit column layout replaces the platform default and a fresh project still reads the default  (4 checks, 63ms)
+[shard 1] PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 9313ms)
+[shard 1] PASS  companion-session-state-scope-and-order  sessions_status state live equals the default, exited and all stay inside the granted project, and an exited page is capped newest first with a true total  (15 checks, 26601ms)
+[shard 1] PASS  connections-api-key-limits-and-no-tool-surface  an API-key create refuses missing and over-long fields without writing a row, and no MCP surface exposes a connection tool  (13 checks, 9002ms)
+[shard 0] PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 82723ms)
+[shard 1] PASS  worker-run-gate-result-detail-and-manager-surface  run_gate results carry timing, steps and the op id for pass and fail, a failing run records its exit status and output, the op shows in the manager's gate history, and run_gate is not on the manager surface  (8 checks, 41201ms)
+[shard 0] fatal: unknown rev --write-tree
+[shard 0] PARTIAL  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (1 checks, 1 SKIPPED, 4698ms)
+[shard 0]         ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+[shard 1] PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 43316ms)
+[shard 0] PASS  orch-gate-history-fields-opid-scope-and-surface  gate_history rows carry duration, cap, concurrency, the op id that gate_status resolves and gateRan, are scoped to the caller's own project, and the tool is absent from a worker's surface  (12 checks, 64118ms)
+[shard 0] PASS  orch-worker-set-mode-validation-and-audit  worker_set_mode refuses bypassPermissions, unknown modes, plan for a worker and a worker that is not the caller's, and every accepted call files a set_worker_mode event under the manager  (11 checks, 16976ms)
+[shard 0] PASS  orch-manager-writes-stay-inside-its-own-project  a manager's agent, schedule and profile writes refuse a foreign project's agent or schedule, name the blocking foreign or archived reference on profile_delete, and leave the foreign state untouched  (25 checks, 6198ms)
+[shard 1] PASS  session-kickoff-once-never-on-resume-and-handoff-on-recycle  a worker's kickoff reaches its engine exactly once, a resume delivers nothing new, and a recycled manager's successor receives its continuation exactly once  (8 checks, 44544ms)
+[shard 1] PASS  orch-concurrent-spawns-get-distinct-worktrees-and-kill-latches-the-pause  two worker_spawn calls fired together get distinct sessions, worktrees and branches, and the kill switch latches the global pause until resume  (7 checks, 6054ms)
+[shard 1] PASS  orch-escalation-appends-links-and-never-clobbers  a re-escalation appends dated detail beside the original and a Lead's triage note, a retitled follow-up links both ways when exactly one card is open and lists candidates when several are, and a severity bump appends its payload  (15 checks, 4698ms)
+[shard 0] PASS  orch-worker-advisories-short-hold-redirect-count-and-idle  worker_message carries no advisory on an idle delivery or a short hold, and worker_redirect's advisory names the exact discarded count and the re-send remedy only when something was discarded  (8 checks, 23259ms)
+[shard 0] PASS  platform-cross-project-task-defaults-guards-and-paging  project_task_create lands on the default lane, refuses an unknown project, project_task_get and project_task_update refuse a card of another project, and list_all_tasks pages with a stable envelope  (9 checks, 6146ms)
+[shard 1] PASS  event-triggers-watermark-seed-allowlist-and-atomic-edits  an event trigger's watermark is seeded to the bus max on create and re-enable and not on a no-op enable, rate_limit_bailed is allowed while its siblings are not, rejected edits change nothing, and target normalisation follows the mode  (21 checks, 24904ms)
+[shard 0] PASS  platform-lead-recycle-guards-lineage-and-chain  recycle_me refuses a blank continuation without tearing anything down, a second recycle of the same Lead, hands over a gen+1 successor that inherits the warm-up and the handoff, chains to gen+2, and a second Lead cannot be spawned beside the successor  (17 checks, 18702ms)
+[shard 1] PASS  orch-worker-message-idle-delivers-and-busy-queues-at-position-one  a message to an idle worker is delivered at once, a message to a busy worker is queued at position 1  (2 checks, 22862ms)
+[shard 1] PASS  platform-list-all-sessions-summary-full-paging-and-state  list_all_sessions returns bounded summaries newest first, full:true restores the heavy fields, limit and offset page one stable order, and state selects live, exited or all  (12 checks, 18875ms)
+[shard 1] PASS  platform-git-branch-name-shape-and-pathspec-refusals  git_checkout and git_create_branch refuse unsafe names, pathspec lookalikes never touch a dirty tracked file or detach HEAD, and the branch set never grows from a refusal  (24 checks, 6095ms)
+[shard 0] PASS  orch-gate-history-cancelled-outcome-and-failing-test  a cancelled worker gate reads outcome cancelled and never reject, and a rejected row recovers the failing test name from the gate output  (9 checks, 53228ms)
+[shard 0] PASS  companion-config-create-needs-a-token-and-a-chat  creating a companion config without a bot token or without an allowed chat id is refused with a 400 naming the missing field, and nothing is stored  (5 checks, 152ms)
+[shard 0] PASS  requests-amend-lead-surface-and-foreign-refusal  the Platform Lead amends its own ask and a project manager cannot amend the Lead's  (5 checks, 10234ms)
+[shard 0] PASS  connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest  no agent surface (worker, assistant, setup, platform) exposes a connection or host-key tool, and a stored connection secret appears nowhere in the daemon's data directory  (14 checks, 14961ms)
+[shard 0] PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 5893ms)
+[shard 0] PASS  connections-are-not-a-project-config-field  a project config PATCH carrying a connections key is refused with a 400 and stores nothing  (3 checks, 35ms)
+[shard 1] PASS  merge-gate-interval-owed-state-last-failure-and-gate-next  a red periodic gate refuses the landing without advancing the counter and leaves a gate owed and the failure on the status route, the owed gate runs on the next landing and clears both, and gate-next owes the next landing a gate under a wide interval  (14 checks, 65120ms)
+[shard 0] PASS  orch-worker-message-delivery-itself-arms-busy  a worker_message that starts a long turn makes the very next worker_message queue at position 1, with no separate REST turn in between  (2 checks, 22269ms)
+[shard 1] PASS  requests-amend-successor-lineage-and-empty-patch  a second session of the same agent can amend the ask the first filed, and an amend naming no field is refused  (5 checks, 9253ms)
+[shard 1] PASS  setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role  a human template apply onto the reserved setup home succeeds with its manager-role Orchestrator agent  (3 checks, 1234ms)
+[shard 0] PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 9286ms)
+[shard 0] PASS  requests-stale-flag-follows-the-routing-session  a pending ask whose routing session is live reads stale:false, once that session exits it reads stale:true, and an answered ask is never stale  (5 checks, 9284ms)
+[shard 0] PASS  setup-templates-roster-board-seed-and-apply-effects  the bundled presets have exactly their documented names, rosters and starter card, apply creates those agents and that card, and a refused apply writes nothing  (13 checks, 39ms)
+[shard 0] PASS  session-spawn-disallowed-tools-platform-lead  the Platform Lead spawns with the task-tracking tools disallowed and nothing else, before --strict-mcp-config  (2 checks, 5532ms)
+[shard 1] PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 22954ms)
+[shard 0] PASS  tasks-title-type-guard-create-update-override  a type-shaped title with an unrecognised type is refused on create and update unless allowNonConventionalType, while prose, valid types and field-only patches pass  (10 checks, 4391ms)
+[shard 0] PASS  board-column-layout-contract  PUT columns validates the layout, rejects a stale editor with 409 and the current layout, and applies a rename  (9 checks, 44ms)
+[shard 1] PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 4828ms)
+[shard 0] PASS  companion-tools-appear-with-their-grant  a companion's MCP surface is its base tools until a capability is granted, each capability adds exactly its own tools, read mode withholds the act tools, and revoking a grant removes them again  (17 checks, 4985ms)
+[shard 1] PASS  setup-templates-agent-surface-refuses-a-field-carrying-profile-collision  through the setup assistant's tool a template apply is refused when a profile of a bundled name carries vaultWrite, and nothing is written  (4 checks, 5919ms)
+[shard 1] PASS  session-spawn-disallowed-tools-run-role  a run started through a project key and an endpoint agent spawns with only the human-prompt tools disallowed, before --strict-mcp-config  (6 checks, 269ms)
+[shard 1] PASS  requests-typed-ask-and-pull-contract  an ask defaults to a decision, an input ask drops options, a permission ask stores its payload and needs an action, a pull reports lapsed expiries and fulfilment states, and a credential pull is an ack naming its env var  (29 checks, 5210ms)
+[shard 1] PASS  setup-templates-bind-bundled-profiles-and-gate-collisions  applied template agents are bound to the existing bundled profiles with their roles, a human apply is allowed a field-carrying profile collision but never an elevated role, and a refused apply writes nothing  (13 checks, 3851ms)
+[shard 0] PASS  companion-decision-resolve-confirm-flow  decision_resolve needs the owner's own turn, proposes a confirm code the owner must type back, then resolves the request as the owner's answer, stays warm for ordinary decisions, and refuses an option, a note or a project it was not given  (22 checks, 35518ms)
+[shard 1] PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-mcp-config, and a resumed session keeps it  (15 checks, 25486ms)
+[shard 1] PASS  tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap  decisions_for verifies sha: anchors against real history, refuses a path escape, reads the adr and investigations stores, resolves a symbol to its file, and names a file too large to scan  (15 checks, 7708ms)
+[shard 1] PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 5152ms)
+[shard 1] PASS  task-blockers-resolve-when-done  a blocker is reported unresolved until its card reaches the terminal column, identically over REST and MCP  (7 checks, 4896ms)
+[shard 0] PASS  companion-session-levers-and-transcripts  session_message, session_steer, session_stop, session_resume and transcript_read act on sessions of act- or read-granted projects only, frame what they send as the owner's, and session_spawn always confirms and only mints a manager or plain session  (28 checks, 36469ms)
+[shard 1] PASS  companion-read-levers-are-scoped-to-granted-projects  sessions_status, decisions_list, decision_get, board_list, board_get and vault_lookup read only the granted projects, track what the owner was already told, and refuse an ungranted project, a notice and secret-shaped notes  (33 checks, 18656ms)
+[shard 0] PASS  companion-provision-config-and-status  provisioning makes a companion with an in-app route, config reads mask the token, edits validate and keep the stored token, status lists it, and deleting the config retires the session  (22 checks, 4573ms)
+[shard 0] PASS  companion-capability-grants  grants are per capability and project, validate the capability, mode and project, warn when co-granted risky levers, update only what exists, and delete by capability  (17 checks, 4721ms)
+[shard 0] PASS  companion-lifecycle-flags-and-logs  restricted tools, lead mode and auto-recycle are boolean switches set per companion, recycle needs an exhausted context, upgrade answers the session, and the conversation logs start empty  (22 checks, 7873ms)
+[shard 0] PASS  connections-api-key-crud-and-validation  a bearer connection is created, listed, edited and deleted with field validation, and the secret is never returned  (20 checks, 109ms)
+[shard 0] PASS  connections-ssh-create-edit-and-guards  an SSH connection needs a parseable key and a pinned fingerprint, edits are validated, and a re-pin refuses a stale or unreadable fingerprint  (32 checks, 191ms)
+[shard 1] PASS  companion-board-writes-confirm-and-authored-content  board_create and board_update act only on act-granted projects from the owner's own turn with the owner's own words, confirm once then stay warm, authored_content_grant lets one write author its own text, and board_relocate always confirms  (27 checks, 18490ms)
+[shard 0] PASS  requests-input-and-note-only-answers  an input ask takes a free-text note, a decision with options also accepts a note alone, and an option on an option-less ask is refused  (7 checks, 5661ms)
+[shard 0] PASS  requests-question-resolve-uses-the-owners-words  question_resolve records the owner's own latest message as the answer, refuses without one, and never for an option that was not offered; clear-ssh-approval refuses a non-ssh request  (8 checks, 9675ms)
+[shard 0] PASS  requests-acknowledge-read-and-notices  a pending request can be snoozed and un-snoozed, marked read in a batch, and a notice is terminal until the human dismisses it  (19 checks, 4694ms)
+[shard 0] PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 28ms)
+[shard 0] PASS  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 62ms)
+[shard 0] PASS  profiles-edit-reset-and-adopt-guards  a bundled profile edit is validated and marks it customized, reset restores it, and bundled-only operations refuse a user profile  (21 checks, 1451ms)
+[shard 1] PASS  companion-media-and-git-levers  send_media delivers only files inside the configured roots, git_commit commits the granted repo with the owner's own message, and git_push confirms first and publishes the branch to its remote  (24 checks, 23002ms)
+[shard 0] PASS  mcp-auth-required  an MCP mount refuses missing, wrong and cross-session tokens  (5 checks, 8578ms)
+[shard 1] PASS  companion-bindings-senders-home-pairing  a chat binding needs a companion, a channel, a numeric DM chat id and a scope, a route binds once, allowed senders and pairing codes validate, and a home needs a live binding  (33 checks, 4408ms)
+[shard 1] PASS  companion-prompt-skills-memory-reminders  a companion's prompt is editable with a length cap and the base brief shown, and its skills, memory and reminders list empty with 404 for a name that is not there  (16 checks, 4348ms)
+[shard 1] PASS  ws-companion-in-app-chat  an authenticated in-app chat socket records a user message in the companion log, and an unauthenticated upgrade is refused  (3 checks, 50ms)
+[shard 1] PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 27ms)
+[shard 0] PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 8685ms)
+[shard 1] PASS  requests-decision-ask-answer-pull  a decision ask is listed, the human's answer is validated against the offered options, and the manager's pull returns it once  (22 checks, 4820ms)
+[shard 0] PASS  mcp-memory-roundtrip  project memory write/read is visible over REST and updates are version-gated  (5 checks, 4587ms)
+[shard 1] PASS  requests-permission-and-credential-answers  a permission answer is validated and records scope and expiry, and a credential answer is acknowledged without ever echoing the secret  (15 checks, 5066ms)
+[shard 1] PASS  requests-cancel-amend-and-dismiss  a manager amends then cancels its own pending ask, the human dismisses another, and neither can clobber an answer  (16 checks, 4670ms)
+[shard 0] PASS  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 9174ms)
+[shard 1] PASS  requests-attachments-serve-and-track-opens  a file attached to an ask is served with a sandbox policy, HEAD answers headers only, ids are shape-checked, and the first open is stamped once  (20 checks, 4643ms)
+[shard 1] PASS  preset-suggestions-dedupe-adopt-dismiss  a suggestion is deduped against presets and other suggestions, adopting mints a preset once, dismissing hides it, and stale ids conflict  (18 checks, 20ms)
+[shard 0] PASS  mcp-setup-surface  a setup session mounts loom-setup with its documented tool set  (4 checks, 4295ms)
+[shard 1] PASS  skills-bundled-edit-and-reset  editing a bundled skill marks it customized, reset restores the shipped text, and its update diff is readable  (9 checks, 1292ms)
+[shard 1] PASS  mcp-initialize-and-tools  loom-tasks answers initialize and lists exactly its documented tool set  (5 checks, 4324ms)
+[shard 1] PASS  mcp-rest-board-parity  REST and MCP read and write the same task store, including a column move  (4 checks, 4360ms)
+[shard 1] PASS  mcp-tool-errors  unknown tools and invalid arguments are reported as errors, not crashes  (4 checks, 4362ms)
+[shard 1] PASS  mcp-engine-driven-tool-call  a prompt typed into the engine PTY drives a real MCP tool call that lands on the REST board  (3 checks, 4606ms)
+[shard 1] PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 4348ms)
+[shard 0] PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 25469ms)
+[shard 0] PASS  orch-events-search-and-idle-report  events_search filters by kind and session, validates kinds, and idle_report records a snooze  (8 checks, 4740ms)
+[shard 0] PASS  orch-project-update-and-archive  project_update renames the manager's own project and refuses another; project_archive archives it  (7 checks, 4646ms)
+[shard 0] PASS  orch-board-column-tools  board_column_create/rename/delete edit the project's lanes, refusing duplicate and missing keys  (8 checks, 4638ms)
+[shard 0] PASS  orch-deploy-runs-the-human-set-command  deploy exists only while a human has set orchestration.deployCommand, runs it, reports success or the failing exit code with its output tail, is rate limited per manager and settles in gate_status  (12 checks, 5395ms)
+[shard 0] PASS  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 9ms)
+[shard 0] PASS  orch-companion-memory  a companion's durable memory writes, overwrites, lists, reads and removes entries in a store no other companion shares  (9 checks, 344ms)
+[shard 0] PASS  orch-peer-message-tools  peer tools appear only once the owner links two projects; a manager messages its linked peer, cannot reach an unlinked, unknown or own project, and reads delivery status only for its own messages  (12 checks, 13740ms)
+[shard 1] PASS  main-moved-outside-loom-files-a-high-alert-at-the-next-landing  a commit made on main outside Loom after a landing leaves the next landing in place but files one high mainline_moved_outside_loom alert naming the branch  (7 checks, 43246ms)
+[shard 1] PASS  orch-gate-observability-and-intents  gate_queue, gate_status, gate_history and gate_cancel report an empty gate, and a declared gate intent shows in the queue until it is withdrawn  (15 checks, 4744ms)
+[shard 1] PASS  orch-agent-and-profile-admin  a manager lists, reads, edits, profiles and deletes agents in its own project, and refuses the unsafe cases  (18 checks, 4761ms)
+[shard 1] PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 4706ms)
+[shard 1] PASS  orch-escalation-and-refusals  platform_escalate files a card on the Platform board and escalation_status tracks it; inbox_pull, resume_doc_check and recycle_reattempt answer or refuse as documented  (9 checks, 4730ms)
+[shard 1] PASS  orch-served-status-matches-deploy-status  served_status is always registered and returns the same field set as the unprivileged GET /api/deploy-status  (6 checks, 5227ms)
+[shard 1] PASS  orch-companion-surface-and-skills  an enabled companion's orchestration mount carries the companion tools and no manager tools, and its self-authored skills create, refine in place, list, read and remove  (13 checks, 4972ms)
+[shard 1] PASS  orch-companion-chat-reply-and-notify-lead  chat_reply reaches a connected in-app chat and says so when nobody is listening; notify_lead files a durable message for the lead  (7 checks, 8769ms)
+[shard 0] PASS  merge-gate-interval-and-ungated-landing-check  with a merge-gate interval N the first N landings skip the gate and the next runs it; the ungated-landing safety net can refuse an ungated landing without spending its turn  (9 checks, 65182ms)
+[shard 0] PASS  orch-worker-self-check-gate  run_gate runs the project's gate command in the worker's worktree and records it; without a gate command it says nothing ran; gate_status, gate_history, gate_queue and gate_cancel read it back  (19 checks, 41408ms)
+[shard 1] PASS  merge-gate-runs-refuses-red-and-can-be-switched-off  a confirmed merge runs the project's gate command and lands only on green; a red gate leaves main and the worktree untouched; with the human-only merge gate off the landing is recorded as ungated  (6 checks, 63308ms)
+[shard 0] PASS  orch-worker-reads-and-recovery  a manager reads a worker's transcript and filed reports and runs the recovery levers on it, and cannot reach another project's worker  (23 checks, 30983ms)
+[shard 1] PASS  gate-concurrency-is-bounded-by-the-cap  worker self-check gates from different workers never run more at once than gate_queue's cap  (1 checks, 67245ms)
+[shard 0] PASS  orch-manager-end-and-recycle  end_me refuses while the manager has live workers and stops it otherwise; recycle_me hands the seat to a successor and closes the old session  (6 checks, 52343ms)
+[shard 0] PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 11646ms)
+[shard 1] fatal: unknown rev --write-tree
+[shard 0] PASS  worker-done-refused-while-direction-queued  a worker cannot report done while manager direction is unconsumed; the queue is visible over REST and drains once the turn ends  (8 checks, 28894ms)
+[shard 1] PARTIAL  orch-merge-batch  merge_batch lands several reviewed worker branches in one pass with one commit each, runs the gate once, and refuses an empty or single-branch batch  (6 checks, 1 SKIPPED, 59930ms)
+[shard 1]         ~ SKIPPED the two-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+[shard 0] PASS  worker-message-drain-sender-and-bounds  queued agent messages from one sender coalesce into one turn up to a count and a byte bound; a different sender's message always gets its own turn  (6 checks, 34032ms)
+[shard 0] PASS  manager-checkout-refuses-unsafe-branches  project_checkout_branch refuses option-like, range, ref-path and reflog branch names, absent branches, and creation before a landing has established trust  (9 checks, 5019ms)
+[shard 1] PASS  orch-worker-recycle-and-revive  worker_recycle hands a worker's worktree to a fresh generation, and worker_revive forks a merged worker onto a follow-up card; bad targets are refused  (11 checks, 41752ms)
+[shard 0] PASS  persist-crash-recovers-in-flight-worker  after a daemon crash the manager and its in-flight worker are resumed by boot reconcile and the worker is back in worker_list  (5 checks, 26133ms)
+[shard 0] PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 1122ms)
+[shard 1] PASS  worker-spawn-report-merge  a manager spawns a worker on a card; its done report moves the card to review; the confirmed merge lands one conventional commit and retires the worker  (18 checks, 24064ms)
+[shard 0] PASS  platform-lead-manages-projects-agents-and-cards  the Platform Lead creates and edits projects, agents, cards, profiles and schedules over MCP and REST sees every change  (47 checks, 5841ms)
+[shard 0] PASS  platform-project-init-archive-and-templates  project_init builds a project under the sanctioned base, project_archive soft-archives it and refuses the reserved home, template_apply stands up a template once  (24 checks, 5678ms)
+[shard 0] PASS  platform-cross-project-reads  list_all_schedules, events_search, agent_prompt_search, project_memory_search and gate_queue read across projects with their filters and refusals  (22 checks, 10165ms)
+[shard 1] PASS  worker-merge-subject-is-coerced  a card title that is not a conventional commit is coerced to chore: and the review says so  (3 checks, 23935ms)
+[shard 0] PASS  platform-lead-own-lifecycle  idle_report snoozes, resume_doc_check contains its paths, recycle_me hands the seat to a successor and end_me stops the Lead  (14 checks, 17343ms)
+[shard 0] PASS  platform-git-and-vault-writes  git_create_branch, git_checkout, git_commit and git_push act on the project's repo and refuse unsafe input; vault_write confines itself to the vault and commits  (27 checks, 6524ms)
+[shard 1] PASS  worker-redirect-flushes-queue  worker_redirect discards superseded queued direction and leaves exactly one authoritative entry  (3 checks, 24033ms)
+[shard 0] PASS  platform-adopt-orphaned-workers-refusals  session_adopt_orphaned_workers refuses an unknown session, the same session twice, a manager that is still live and a stopped manager with no live workers  (7 checks, 6467ms)
+[shard 0] PASS  rest-unknown-route-404  unknown route returns 404 JSON error  (2 checks, 16ms)
+[shard 0] PASS  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 48ms)
+[shard 0] PASS  rest-agent-crud  agent create/rename/duplicate-name/delete  (9 checks, 52ms)
+[shard 0] PASS  rest-task-crud  task create/get/move/validation/delete  (10 checks, 57ms)
+[shard 0] PASS  rest-profiles-seeded  bundled profiles are seeded with stable names and roles  (2 checks, 14ms)
+[shard 0] PASS  rest-skills-seeded  bundled skills are seeded and readable by name  (7 checks, 32ms)
+[shard 0] PASS  rest-project-config-override  project config PATCH deep-merges, unsets, validates and is history-tracked  (11 checks, 62ms)
+[shard 0] PASS  rest-schedules-crud  schedule create/list/delete and unknown-delete is idempotent  (9 checks, 65ms)
+[shard 0] PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 12ms)
+[shard 0] PASS  session-transcript-and-paging  a session's transcript is its turns in order, offset and limit page it with a continuation, bad paging is a 400 and an unknown session has no turns  (7 checks, 4363ms)
+[shard 1] PASS  orchestration-pause-resume-kill  pause blocks worker spawns fleet-wide, resume reopens them, kill stops every live worker  (7 checks, 6312ms)
+[shard 0] PASS  session-rest-merge-lands-worker-branch  the human merge route lands a worker's commit on the project repo, and refuses a session that is not a worker or does not exist  (6 checks, 10842ms)
+[shard 1] PASS  session-manager-and-worker-role-guards  a second live manager on one agent is a 409, and a worker cannot be ended by the human composer route  (5 checks, 9644ms)
+[shard 1] PASS  persist-restart-keeps-state  projects, agents, tasks and config survive a graceful daemon restart  (4 checks, 2281ms)
+[shard 0] PASS  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 4249ms)
+[shard 1] PASS  persist-crash-keeps-session-resumable  after a crash (kill, no graceful handlers) the session and its engine id survive and a manual resume relaunches the engine  (6 checks, 8102ms)
+[shard 1] PASS  platform-git-checkout-refuses-unsafe-names  the Platform Lead's git_checkout refuses option-like, reflog and ref-path branch names itself and leaves HEAD where it was  (5 checks, 5615ms)
+[shard 1] PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 5854ms)
+[shard 1] PASS  platform-session-levers  the Lead spawns plain and manager sessions, reads their transcript, messages, stops and reaps them, and refuses the roles it may never mint  (27 checks, 6844ms)
+[shard 1] PASS  platform-schedules-and-requests  schedule_update validates and applies edits, and the Lead's question tools ask, amend, resolve with the owner's words, cancel and pull  (25 checks, 10303ms)
+[shard 1] PASS  platform-skill-tools  skill_list, skill_write and skill_edit manage user skills behind the confirm gate and refuse bundled skills on a non-dev install  (22 checks, 6082ms)
+[shard 1] PASS  rest-version  GET /api/version reports a semver string  (3 checks, 11ms)
+[shard 1] PASS  rest-loopback-write-guard  writes need the loopback bearer secret; reads do not  (4 checks, 13ms)
+[shard 1] PASS  rest-project-lifecycle  project create/list/archive/restore/delete lifecycle  (7 checks, 65ms)
+[shard 1] PASS  rest-board-defaults  a fresh project's board has the default columns and roles  (2 checks, 38ms)
+[shard 1] PASS  rest-task-relations  task parent/blockedBy relations are validated and reported  (3 checks, 53ms)
+[shard 1] PASS  rest-profile-crud  profile create/get/delete round-trip  (4 checks, 16ms)
+[shard 1] PASS  rest-platform-config  platform config resolves defaults and records overrides with history  (4 checks, 18ms)
+[shard 1] PASS  rest-preset-prompts-crud  preset prompt create/list/delete  (6 checks, 13ms)
+[shard 1] PASS  rest-git-readonly  git log/branches read-only views reflect the repo  (6 checks, 52ms)
+[shard 1] PASS  rest-vault-write-read  vault file write/read/list round trip within the project vault  (4 checks, 175ms)
+[shard 0] PASS  queue-human-entries-edit-reorder-delete  the human's queued composer messages can be edited, reordered and deleted while the session is busy, and edits of missing things say so  (19 checks, 44390ms)
+[shard 1] PASS  session-diff-of-worker-branch  a worker's diff shows its committed change as a patch, a session with no branch is 404, and an unknown session is 404  (7 checks, 4797ms)
+[shard 0] PASS  session-archive-list-restore-and-delete  a stopped session is archived, listed globally and per project with its snapshot flag, restorable, and only an archived one can be permanently deleted  (19 checks, 8790ms)
+[shard 1] PASS  session-grant-drift-and-repin  grant drift and re-pin are for manager, worker and lead sessions only: a plain session is a 409, an unknown one a 404, and a manager reports no drift and re-pins  (8 checks, 8982ms)
+[shard 1] PASS  agent-connection-grant  granting a connection to an agent adds it once, reports whether it was new, and refuses a bad body, an unknown agent or an unknown connection  (8 checks, 54ms)
+[shard 0] PASS  session-fork-resumes-a-copy  fork starts a second session for the same agent that resumes the source's engine conversation  (5 checks, 4454ms)
+[shard 0] PASS  session-start-ready  a session boots the external engine, captures its engine id via the hook and reaches ready  (5 checks, 4391ms)
+[shard 0] PASS  session-spawn-env-scrub-and-disallowed-tools  the engine's env drops the daemon's inherited Claude and Anthropic variables, and each role gets its own --disallowedTools set  (12 checks, 10511ms)
+[shard 1] PASS  queue-agent-entries-are-read-only  a manager's queued direction cannot be edited, reordered or deleted by the human  (5 checks, 22323ms)
+[shard 1] PASS  session-wake-roundtrip  wake_me schedules a one-shot wake that REST lists and can cancel, and bad input is refused  (7 checks, 4392ms)
+[shard 0] PASS  session-stop-escalates-and-reaps-descendants  a graceful stop of an engine that ignores Ctrl-C escalates to a hard kill, and no process of the session survives  (7 checks, 11135ms)
+[shard 1] PASS  session-mcp-call-audit  every MCP tool call a session makes is recorded and readable over REST with its router, tool and outcome  (3 checks, 4396ms)
+[shard 0] PASS  session-input-busy-cycle  composer input reaches the engine and the hook-driven busy flag cycles true -> false  (4 checks, 4620ms)
+[shard 0] PASS  session-unknown-ids  unknown session ids are refused cleanly across session routes  (3 checks, 18ms)
+[shard 0] PASS  ws-fleet-deltas  /ws/fleet says hello then pushes session upserts as sessions start  (3 checks, 249ms)
+[shard 0] PASS  setup-project-configure-update-archive  project_configure merges and guards the agent config tier, project_update is atomic, and project_archive refuses the reserved home  (27 checks, 326ms)
+[shard 1] PASS  session-spawn-recipe  the engine is spawned interactively with the load-bearing flag set (never headless)  (9 checks, 4368ms)
+[shard 0] PASS  setup-templates-and-end-me  template_list and template_apply stand up a template in a user project once and refuse the reserved home; end_me stops the calling session  (12 checks, 8703ms)
+[shard 0] PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 10144ms)
+[shard 0] PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 4546ms)
+[shard 1] PASS  session-kickoff-delivered-after-ready  a worker's kickoff reaches the engine as its first prompt after the SessionStart hook, never on argv  (6 checks, 22221ms)
+[shard 0] PASS  tasks-memory-curation-and-wakes  memory_list shows every note with its live annotations, memory_history keeps the prior texts of an edit, memory_forget is idempotent and takes the history with it, and wake_cancel cancels one pending wake  (22 checks, 4440ms)
+[shard 1] PASS  session-hook-token-required  POST /internal/hook refuses a missing or wrong per-session token  (3 checks, 4367ms)
+[shard 1] PASS  session-stop-resume  graceful stop leaves a resumable session; resume restarts the engine with --resume <engine id>  (4 checks, 4652ms)
+[shard 1] PASS  ws-term-attach  /ws/term streams the engine's PTY bytes and control frames to an authenticated viewer  (3 checks, 4351ms)
+[shard 0] PASS  tasks-vault-write-grant  vault_write appears only under a profile that grants it, writes and commits a note inside the project's vault, and refuses escapes, backslashes, directories and a project with no vault  (15 checks, 13399ms)
+[shard 1] PASS  setup-project-create-init-and-reads  project_create and project_init bind a project through the agent validator and refuse bad paths and human-only config; project_get and list_all_projects read it back  (18 checks, 4716ms)
+[shard 1] PASS  setup-agents-profiles-and-reads  agent_create, agent_update, profile_create, profile_update and profile_assign build rigs inside the least-privilege envelope; the list and get reads page and resolve prefixes  (53 checks, 787ms)
+[shard 1] PASS  setup-skill-tools  skill_list and skill_write manage user skills behind the confirm gate and refuse bundled skill names  (9 checks, 5631ms)
+[shard 1] PASS  rest-parameterless-reads-answer  every parameterless GET route in the reference inventory answers without a server error, with a pinned status and body kind  (3 checks, 401ms)
+[shard 1] PASS  tasks-defer-items-handoff  tasks_defer_item records a hand-off that the receiving card sees as incoming until it is acknowledged, declined or reopened  (12 checks, 4385ms)
+[shard 0] PASS  tasks-ssh-exec-guards  ssh_exec appears only once an SSH connection is granted, refuses shell syntax, non-read verbs and an ungranted connection before anything is sent, holds a risky command for owner approval, and reports an unreachable host  (15 checks, 13259ms)
+[shard 0] PASS  internal-routes-need-loopback-secret  every /internal route except the hook relay refuses a caller without the loopback secret, reads included, and the secret opens the read-only quarantine list  (13 checks, 20ms)
+[shard 1] PASS  tasks-requests-reads-and-decision-index  task_requests_list and task_request_get read a card's Requests without consuming them and scope by task and project, and decisions_for indexes the anchors and records in the project's own repo  (19 checks, 9241ms)
+[shard 0] PASS  mcp-mounts-follow-session-role  each session can reach exactly the MCP mounts its role was given, and no other router  (34 checks, 14744ms)
+[shard 1] PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 8633ms)
+[shard 1] PASS  hook-token-bound-to-session  a hook credential drives only its own session, is not an MCP credential, and is never logged  (11 checks, 378ms)
+[shard 1] PASS  rest-write-tier-sweep  every REST write route in the reference inventory is default-denied without the loopback secret  (6 checks, 4362ms)
+[shard 0] PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 14842ms)
+[shard 0] PASS  vault-write-tree-raw-and-guards  vault files are created, overwritten, read, served raw under a sandbox policy and deleted, each write commits to the vault's git, and escapes and gaps are refused  (26 checks, 539ms)
+[shard 1] PASS  mcp-credentials-do-not-cross-sessions  a session credential opens only its own mount: not another project's manager, not its own manager's, not a worker's  (10 checks, 9786ms)
+[shard 1] PASS  config-tiers-human-elevated-agent  human-only config keys are accepted over REST, refused to the elevated platform agent, and unreachable to managers  (6 checks, 10295ms)
+[shard 1] PASS  git-writes-branch-checkout-commit-push  the human git writes create and switch branches, commit the working tree and push to a remote, and report a refusal as ok:false rather than an HTTP error  (21 checks, 513ms)
+
+228/228 scenarios green, 2686 checks, 2 skipped (2 shards)
+EXIT=128

@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=2062212KB min=524288KB waited=0s at 2026-12-13T04:32:11.470Z
+collected 39 files into judge/runs/fsgit-r37/m
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c8abe16beb400c48ddd1d37b5e638d741aa513c0	run=unset.unset
+linux-m7258-first-mcp-call-no-longer-delivers-r37	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c8abe16beb400c48ddd1d37b5e638d741aa513c0	run=unset.unset
+linux-m7259-resumed-claim-never-marks-delivered-r37	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c8abe16beb400c48ddd1d37b5e638d741aa513c0	run=unset.unset
+linux-m7260-resumed-manager-told-twice-r37	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c8abe16beb400c48ddd1d37b5e638d741aa513c0	run=unset.unset
+linux-m7261-defer-event-at-every-streak-from-threshold-r37	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c8abe16beb400c48ddd1d37b5e638d741aa513c0	run=unset.unset
+linux-m7262-defer-notice-loses-its-remedy-sentence-r37	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=c8abe16beb400c48ddd1d37b5e638d741aa513c0	run=unset.unset
+EXIT=0

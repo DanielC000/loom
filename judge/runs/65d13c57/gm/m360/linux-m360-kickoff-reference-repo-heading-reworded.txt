@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14961276KB min=2621440KB waited=0s at 2026-12-18T12:20:37.542Z
+OK   m360-kickoff-reference-repo-heading-reworded  exit=1  killed (rule-3 confirmed) by contract-worker-kickoff-full-text: x golden kickoff -- contract-worker-kickoff-full-text.kickoff.txt  148s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

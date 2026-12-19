@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent  a manager's worker_message to an idle worker is delivered with no mint-time stamp, one held behind only the worker's sleeping turn is delivered as the next turn with none, one held behind the sleeping turn and one more turn of another sender is delivered with exactly one stamp whose time lies inside the window the send call ran in, and a worker_redirect held for an interrupt carries a stamp inside its own window  (12 checks, 95051ms)
+        x the message delivered on its own first write was delivered once and carries no stamp -- expected [1,0] got [1,1]
+        x the message held behind only the sleeping turn was delivered once, as the next turn, and carries no stamp -- expected [1,0] got [1,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:45672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent: kept <home>\AppData\Local\Temp\judge-failures\pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and--1796001692140.log
+
+EXIT=1

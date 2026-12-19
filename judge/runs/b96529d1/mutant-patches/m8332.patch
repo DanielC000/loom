@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/session_write.rs b/crates/loom-store/src/session_write.rs
+index dfdc2a09a..bec2ba2a9 100644
+--- a/crates/loom-store/src/session_write.rs
++++ b/crates/loom-store/src/session_write.rs
+@@ -75,7 +75,7 @@ pub(crate) fn set_busy_edge(conn: &Connection, id: &str, busy: bool) -> Result<b
+             params![iso_now(), id],
+         )?;
+         if rose {
+-            clear_context_exhausted_on_resume(tx, id)?;
++            let _ = ();
+         }
+         Ok(rose)
+     })

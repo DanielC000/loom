@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-996211f39321f82e8e3a52e878775b838f437612-d37b3bd6-lane2/packages/daemon/.judge-mutant-m6502-the-diverted-batch-refusal-carries-no-fallback-list/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r28-watermark-pin.mjs:31<-runner.mjs:280 merge_batch: answered 942ms
+FAIL  merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-branch-as-expected  a canonical checkout switched to a stray branch by hand before the batch is dispatched refuses the batch, with the watermark's branch as the expected one and the stray branch as the observed one  (8 checks, 63563ms)
+        x the batch is refused as a branch divert, landing nothing and starting no fallback -- expected [false,true,[],true] got [false,true,[],false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:3929663) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-branch-as-expected: kept <home>/loom-judge/r-996211f39321f82e8e3a52e878775b838f437612-d37b3bd6/t/judge-failures/merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-br-1796743768015.log
+
+EXIT=1

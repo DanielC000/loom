@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m00-control-identity\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  boot-removes-the-worktree-and-deletes-the-branch-of-a-worker-whose-landing-is-already-recorded-when-nothing-retains-them  after a restart, a clean worktree and branch left behind by a worker whose solo landing is recorded are removed and deleted, without a second merge_done or a retirement  (8 checks, 39671ms)
+PASS  boot-pass-b-leaves-the-worktree-of-a-project-deleted-during-pass-a-and-removes-the-clean-worktree-of-a-project-kept  after a restart, with the boot's first git read of one project held while that project is deleted, its stopped worker's clean worktree is left on disk and another project's clean worktree is removed  (7 checks, 39287ms)
+PASS  human-git-checkout-branch-and-commit-hold-one-vault-pause-lease-while-their-locked-git-call-runs-and-leave-none  each human git write route (checkout, create branch, commit) holds exactly one vault-pause lease while its locked git call is held and no lease file once it answers  (12 checks, 10629ms)
+        > callSettled b1-fsgit-r41-locked-residue.mjs:13<-b1-fsgit-r41-locked-residue.mjs:36 worker_merge_confirm: answered 3504ms
+        > callSettled b1-fsgit-r41-locked-residue.mjs:13<-b1-fsgit-r41-locked-residue.mjs:44 worker_merge_confirm: answered 3451ms
+FAIL  forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory  worker_merge_confirm with forceRemoveWorktree removes a locked dirty worktree with its admin record so the path can be added again, removes a plain dirty one, and removes a directory git does not know  (12 checks, 70495ms)
+        ! Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false worktree remove --force <home>\AppData\Local\Temp\lj-dbcyaU\h-worktrees\0ddbd7e2-5af0-4f4e-9fdd-8ff6c1be7559\c7667a3fa8af | error: failed to delete '<home>/AppData/Local/Temp/lj-dbcyaU/h-worktrees/0ddbd7e2-5af0-4f4e-9fdd-8ff6c1be7559/c7667a3fa8af': Permission denied |  |     at genericNodeError (node:internal/errors:983:15)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+3/4 scenarios green (stopped at first red: --bail), 39 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1396) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory: kept D:\a\loom\loom\out-kept-failures-windows-m00-control-identity\forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-di-1797457225402.log
+
+EXIT=1

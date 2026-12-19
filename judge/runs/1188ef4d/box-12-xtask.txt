@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=27497056KB min=524288KB waited=0s at 2026-12-19T12:25:04.647Z
+judgebox run, commit 6e564784fee1ba78af4dfa53c205631305c6fcc1 tree 00da9463e8aec8786ba2304ab2ee20993840321b (card 1188ef4d, leg xtask, fresh git archive via box-cargo-leg.sh, --locked, nice 10, foreground)
+DISK-FREE-KB 92154144
+MEM MemAvailable: 10165028 kB
+xtask check: ok
+EXIT-xtask=0
+EXIT-leg-xtask=0
+EXIT=0

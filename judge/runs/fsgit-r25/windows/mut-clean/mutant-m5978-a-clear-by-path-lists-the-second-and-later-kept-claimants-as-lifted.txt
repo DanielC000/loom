@@ -1,0 +1,29 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m5978-a-clear-by-path-lists-the-second-and-later-kept-claimants-as-lifted\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn json latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 5773ms)
+        x (clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected ["<home>\\AppData\\Local\\Temp\\ljr-x5uSNv\\c"] got ["<home>\\AppData\\Local\\Temp\\ljr-x5uSNv\\c","<home>\\AppData\\Local\\Temp\\ljr-x5uSNv\\b"]
+FAIL  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 5884ms)
+        x (clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected ["<home>\\AppData\\Local\\Temp\\ljr-6nKSVH\\c"] got ["<home>\\AppData\\Local\\Temp\\ljr-6nKSVH\\c","<home>\\AppData\\Local\\Temp\\ljr-6nKSVH\\b"]
+FAIL  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 5536ms)
+        x (clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected ["<home>\\AppData\\Local\\Temp\\ljr-cy2f7F\\c"] got ["<home>\\AppData\\Local\\Temp\\ljr-cy2f7F\\c","<home>\\AppData\\Local\\Temp\\ljr-cy2f7F\\b"]
+PASS  merge-quarantine-clear-by-path-of-the-last-of-2-missing-folders-sharing-torn-json+tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 2 missing folders sharing torn json+tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 5479ms)
+FAIL  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json+tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn json+tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 6126ms)
+        x (clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected ["<home>\\AppData\\Local\\Temp\\ljr-DHVYS8\\c"] got ["<home>\\AppData\\Local\\Temp\\ljr-DHVYS8\\c","<home>\\AppData\\Local\\Temp\\ljr-DHVYS8\\b"]
+PASS  merge-quarantine-clear-by-path-of-the-last-of-2-missing-folders-sharing-torn-json+safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 2 missing folders sharing torn json+safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 6441ms)
+FAIL  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json+safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn json+safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 6742ms)
+        x (clear last alone) the whole liftedRepoPaths is the cleared folder alone -- expected ["<home>\\AppData\\Local\\Temp\\ljr-eN8Jus\\c"] got ["<home>\\AppData\\Local\\Temp\\ljr-eN8Jus\\c","<home>\\AppData\\Local\\Temp\\ljr-eN8Jus\\b"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/7 scenarios green, 56 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:16332) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-jso-1796674952277.log
+[diag] merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-tmp-latch-files-keeps-them-and-all-return-on-a-restart: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-tmp-1796674958175.log
+[diag] merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-saf-1796674963707.log
+[diag] merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json+tmp-latch-files-keeps-them-and-all-return-on-a-restart: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-jso-1796674975320.log
+[diag] merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json+safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-jso-1796674988502.log
+
+EXIT=1

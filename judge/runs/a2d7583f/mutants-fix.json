@@ -1,0 +1,6 @@
+[
+  {"id":"m6623","name":"the-codex-and-assistant-refusals-apply-on-a-resume-again","file":"crates/loom/src/spawn/resolve.rs","old":"let fresh_mint = check.is_fresh_mint();","new":"let fresh_mint = true;","crate":"loom","filter":"a_resume_or_a_recycle_resolves_a_codex_worker"},
+  {"id":"m6624","name":"check-spawn-no-longer-ignores-the-profile-under-force-plain","file":"crates/loom/src/spawn/resolve.rs","old":"let profile = profile.filter(|_| !force_plain);","new":"let profile = profile;","crate":"loom","filter":"a_forced_plain_spawn_ignores_a_profile_it_is_handed"},
+  {"id":"m6625","name":"an-empty-string-profile-harness-counts-as-set","file":"crates/loom/src/spawn/resolve/harness.rs","old":"harness.is_some_and(|harness| !harness.as_str().is_empty())","new":"harness.is_some()","crate":"loom","filter":"an_empty_string_profile_harness"},
+  {"id":"m6626","name":"a-failed-profile-read-is-swallowed","file":"crates/loom/src/spawn/resolve.rs","old":"Some(id) => store.profile_get(id.to_owned()).await.map_err(ResolveError::Store)?,","new":"Some(id) => store.profile_get(id.to_owned()).await.unwrap_or_default(),","crate":"loom","test":"resolve_spawn","filter":"a_profile_read_that_fails"}
+]

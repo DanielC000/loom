@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=1638688KB min=524288KB waited=1s at 2026-12-11T00:26:13.875Z
+judgebox run, commit 48325c2cd181c9e6b13da0821833f87977b1fe08 tree ced4064215574837ce77c2ca6c58a91ef8b5d3ed (card e9ba867f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/e9ba867f/mutants.json m6946 m6947 m6948
+MEM MemAvailable: 11283036 kB
+== control (unmutated): loom lib resume::tests::fresh::two_simultaneous_manager_starts  ran=1 failed=0
+== m6946 fresh-start-does-not-take-the-gate  file=crates/loom/src/resume/fresh.rs  filter=resume::tests::fresh::two_simultaneous_manager_starts
+-  let _held = self.inner.gate.lock().await;
++  let _held = ();
+m6946 KILLED ran=1 failed=1
+test resume::tests::fresh::two_simultaneous_manager_starts_of_one_agent_spawn_exactly_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 572 filtered out; finished in 0.33s
+thread 'resume::tests::fresh::two_simultaneous_manager_starts_of_one_agent_spawn_exactly_one' (2040805) panicked at crates/loom/src/resume/tests/fresh.rs:150:28:
+== control (unmutated): loom lib resume::tests::fresh::a_start_that_forces_a_codex_manager  ran=1 failed=0
+== m6947 fresh-start-does-not-file-the-role-forced-event  file=crates/loom/src/resume/fresh.rs  filter=resume::tests::fresh::a_start_that_forces_a_codex_manager
+-  events.push(("harness_role_forced_claude", detail));
++  let _ = detail;
+m6947 KILLED ran=1 failed=1
+test resume::tests::fresh::a_start_that_forces_a_codex_manager_to_claude_files_its_audit_event ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 572 filtered out; finished in 0.16s
+thread 'resume::tests::fresh::a_start_that_forces_a_codex_manager_to_claude_files_its_audit_event' (2041596) panicked at crates/loom/src/resume/tests/fresh.rs:182:5:
+  left: 0
+ right: 1
+== control (unmutated): loom lib resume::tests::fresh::a_rolled_back_fresh_start  ran=1 failed=0
+== m6948 fresh-rollback-words-a-store-fault-as-a-resume  file=crates/loom/src/resume/error.rs  filter=resume::tests::fresh::a_rolled_back_fresh_start
+-  (ResumeError::Store(_), super::Door::Start) => START_STORE_FAULT.to_owned(),
++  (ResumeError::Store(_), super::Door::Start) => self.to_string(),
+m6948 KILLED ran=1 failed=1
+test resume::tests::fresh::a_rolled_back_fresh_start_never_words_its_error_as_a_resume ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 572 filtered out; finished in 0.17s
+thread 'resume::tests::fresh::a_rolled_back_fresh_start_never_words_its_error_as_a_resume' (2042245) panicked at crates/loom/src/resume/tests/fresh.rs:199:5:
+  left: "the session could not be resumed: its record could not be read or written"
+ right: "the session could not be started: its record could not be read or written"
+EXIT-mutants=0
+EXIT=0

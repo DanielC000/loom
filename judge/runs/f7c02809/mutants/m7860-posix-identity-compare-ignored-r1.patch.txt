@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/real_home.rs b/crates/loom/src/real_home.rs
+index 4ec6d063d..1d24b46b8 100644
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -287,7 +287,7 @@ impl HomePin {
+ #[allow(clippy::disallowed_methods, reason = "blocking by contract: the boot runs this on the blocking pool")]
+ fn opened_in_home(_home: &Path, pinned: FileIdentity, opened: &OpenedDb<'_>) -> bool {
+     let dir = opened.path().ok().and_then(Path::parent).and_then(|dir| file_stat(dir).ok());
+-    dir.is_some_and(|dir| dir.is_dir && dir.identity == pinned)
++    dir.is_some_and(|dir| dir.is_dir && (dir.identity == pinned || true))
+ }
+ 
+ #[cfg(windows)]

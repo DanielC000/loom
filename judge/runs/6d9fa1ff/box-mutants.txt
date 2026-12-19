@@ -1,0 +1,28 @@
+RAM-GATE FreePhysicalMemory=7123376KB min=524288KB waited=0s at 2026-12-06T02:19:01.209Z
+## mutant m1
+ crates/loom-gateway/src/api.rs | 1 -
+ 1 file changed, 1 deletion(-)
+test every_session_row_carries_a_present_null_modal_hold ... FAILED
+test the_session_row_ends_with_pending_merge_modal_hold_drain_block_in_that_order ... FAILED
+test result: FAILED. 13 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+mutant m1 test exit=101
+restored
+## mutant m2
+ crates/loom-gateway/src/api.rs | 1 -
+ 1 file changed, 1 deletion(-)
+test every_session_row_carries_a_present_null_drain_block ... FAILED
+test the_session_row_ends_with_pending_merge_modal_hold_drain_block_in_that_order ... FAILED
+test result: FAILED. 13 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+mutant m2 test exit=101
+restored
+## mutant m3
+ crates/loom-gateway/src/api.rs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+test the_session_row_ends_with_pending_merge_modal_hold_drain_block_in_that_order ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+mutant m3 test exit=101
+restored
+?? slice-out/
+## restored run
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+EXIT=0

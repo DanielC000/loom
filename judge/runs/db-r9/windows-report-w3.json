@@ -1,0 +1,662 @@
+[
+ {
+  "id": "m2485-the-upgrade-rebinds-the-profile-but-leaves-the-prompt",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile",
+  "check": "and replaces its prompt with the lead prompt -- Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator ide",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "and replaces its prompt with the lead prompt -- Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator ide",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "and replaces its prompt with the lead prompt -- Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator ide",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2486-the-upgrade-never-marks-itself-done",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile",
+  "check": "it is pinned as the lead, the upgrade is marked done, and no upgrade card was filed -- expected [\"bbe749fb-44f3-462e-bc4c-e5244c7ace7c\",true,0] got [\"bbe749fb-44f3-462e-bc4c-e5244c7ace7c\",false,0]",
+  "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it is pinned as the lead, the upgrade is marked done, and no upgrade card was filed -- expected [\"f4766996-fb73-4ded-adcb-d5edbf9238b3\",true,0] got [\"f4766996-fb73-4ded-adcb-d5edbf9238b3\",false,0]",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it is pinned as the lead, the upgrade is marked done, and no upgrade card was filed -- expected [\"5b70743c-5d24-49cd-8da6-e7cd94815bab\",true,0] got [\"5b70743c-5d24-49cd-8da6-e7cd94815bab\",false,0]",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2469-a-dev-boot-upgrades-the-setup-assistant-operator",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile",
+  "check": "(dev) the operator runs the Setup Assistant profile and neither the upgrade marker nor a lead pin exists -- expected [true,null,null] got [false,\"2026-11-23T23:17:28.421Z\",\"49e65f9a-e6d4-4e21-9195-f4d",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(dev) the operator runs the Setup Assistant profile and neither the upgrade marker nor a lead pin exists -- expected [true,null,null] got [false,\"2026-11-23T23:17:43.317Z\",\"b0970752-1153-467a-93fd-180",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(dev) the operator runs the Setup Assistant profile and neither the upgrade marker nor a lead pin exists -- expected [true,null,null] got [false,\"2026-11-23T23:17:58.521Z\",\"9478807c-1811-43a5-a64b-74b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2470-the-upgrade-leaves-the-operator-on-the-setup-assistant-profile",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile",
+  "check": "the non-dev boot rebinds the operator to the platform-lead profile -- expected \"b5fb3aef-c312-4ebb-9faa-b186d4336fe3\" got \"76c04375-74fc-45c2-8af5-bad68e1fbe07\"",
+  "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"} |     at Ctx.",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the non-dev boot rebinds the operator to the platform-lead profile -- expected \"13bddf78-6c25-4eeb-ac40-0777434c49e6\" got \"e71e940e-6824-41eb-b8ce-bfb9058e929c\"",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"} |     at Ctx."
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the non-dev boot rebinds the operator to the platform-lead profile -- expected \"b075bfbe-3eb7-48a5-bc41-32ffae50282b\" got \"615f82d8-ea28-4ea5-9a44-070f8d704591\"",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"} |     at Ctx."
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2471-the-upgrade-runs-again-on-every-boot",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile",
+  "check": "a later boot does not upgrade it again: it is still the Setup Assistant profile with its old prompt -- expected [\"0ae7e8b7-03ee-4eff-b87c-bb6fb667ffc4\",\"Load your **/setup-assistant** doctrine skill f",
+  "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a later boot does not upgrade it again: it is still the Setup Assistant profile with its old prompt -- expected [\"df7e9bbf-a13a-4dee-a4a0-351f0590a9aa\",\"Load your **/setup-assistant** doctrine skill f",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a later boot does not upgrade it again: it is still the Setup Assistant profile with its old prompt -- expected [\"d1a3d819-b46b-48fc-93f8-bc8a5088c3f0\",\"Load your **/setup-assistant** doctrine skill f",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2472-an-edited-operator-is-upgraded-anyway",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-offers-a-card-once-for-an-edited-operator-and-never-rewrites-it",
+  "check": "the operator keeps its edited prompt and its Setup Assistant profile -- expected [\"Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curate",
+  "error": "TypeError: Cannot read properties of undefined (reading 'body') |     at own.own [as run] (fil<repo>/judge/scenarios/b1-db-r9-lead.mjs:65:92) |     at process.processTicksAndRejections (node:internal/",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the operator keeps its edited prompt and its Setup Assistant profile -- expected [\"Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curate",
+     "error": "TypeError: Cannot read properties of undefined (reading 'body') |     at own.own [as run] (fil<repo>/judge/scenarios/b1-db-r9-lead.mjs:65:92) |     at process.processTicksAndRejections (node:internal/"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the operator keeps its edited prompt and its Setup Assistant profile -- expected [\"Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curate",
+     "error": "TypeError: Cannot read properties of undefined (reading 'body') |     at own.own [as run] (fil<repo>/judge/scenarios/b1-db-r9-lead.mjs:65:92) |     at process.processTicksAndRejections (node:internal/"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2473-no-card-is-filed-for-an-edited-operator",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-offers-a-card-once-for-an-edited-operator-and-never-rewrites-it",
+  "check": "exactly one upgrade card was filed and the lead pin names the operator -- expected [1,\"acf05a5b-9ab4-4d35-a8fb-1ddaf42866fd\"] got [0,\"acf05a5b-9ab4-4d35-a8fb-1ddaf42866fd\"]",
+  "error": "TypeError: Cannot read properties of undefined (reading 'body') |     at own.own [as run] (fil<repo>/judge/scenarios/b1-db-r9-lead.mjs:65:92) |     at process.processTicksAndRejections (node:internal/",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one upgrade card was filed and the lead pin names the operator -- expected [1,\"38b61acb-9e6d-4f1c-80c0-5033d990b804\"] got [0,\"38b61acb-9e6d-4f1c-80c0-5033d990b804\"]",
+     "error": "TypeError: Cannot read properties of undefined (reading 'body') |     at own.own [as run] (fil<repo>/judge/scenarios/b1-db-r9-lead.mjs:65:92) |     at process.processTicksAndRejections (node:internal/"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one upgrade card was filed and the lead pin names the operator -- expected [1,\"26f34e07-0b42-429f-af64-44593bc6617e\"] got [0,\"26f34e07-0b42-429f-af64-44593bc6617e\"]",
+     "error": "TypeError: Cannot read properties of undefined (reading 'body') |     at own.own [as run] (fil<repo>/judge/scenarios/b1-db-r9-lead.mjs:65:92) |     at process.processTicksAndRejections (node:internal/"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2474-no-card-is-filed-when-no-operator-resolves",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-files-a-generic-card-when-no-operator-resolves-and-a-hand-rebind-of-the-renamed-agent-is-found-and-pinned",
+  "check": "one card was filed and it names no agent -- expected [1,false,true] got [0,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one card was filed and it names no agent -- expected [1,false,true] got [0,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one card was filed and it names no agent -- expected [1,false,true] got [0,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2475-the-lead-guard-accepts-any-agent-while-a-lead-is-pinned",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile",
+  "check": "a Lead start on another agent of the home is refused -- expected [500,\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"] got [500,\"a live Platform Lead sessi",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a Lead start on another agent of the home is refused -- expected [500,\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"] got [500,\"a live Platform Lead sessi",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a Lead start on another agent of the home is refused -- expected [500,\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"] got [500,\"a live Platform Lead sessi",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2476-the-lead-guard-ignores-the-agent-s-profile",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-rebinds-a-pristine-operator-once-and-the-lead-guard-accepts-only-that-agent-while-it-runs-the-lead-profile",
+  "check": "the pin still names it, yet a Lead start on it is refused while its profile is not the platform one -- expected [\"4865fa15-c97f-4834-b721-3e20ff8042fa\",[500,\"platform-role sessions are restricted to t",
+  "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the pin still names it, yet a Lead start on it is refused while its profile is not the platform one -- expected [\"8de99005-6529-4b2f-ac6b-015b9bc2910d\",[500,\"platform-role sessions are restricted to t",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the pin still names it, yet a Lead start on it is refused while its profile is not the platform one -- expected [\"8f5454ce-6d4c-4d5d-bec1-e9d906d07099\",[500,\"platform-role sessions are restricted to t",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2477-the-lead-is-not-found-by-the-one-platform-agent-of-the-home",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-upgrade-files-a-generic-card-when-no-operator-resolves-and-a-hand-rebind-of-the-renamed-agent-is-found-and-pinned",
+  "check": "the home now reports the renamed agent as the platform lead -- expected {\"agentId\":\"e8fdfc8d-b60e-4629-8ff8-18c38c0a4504\",\"role\":\"platform\"} got {\"agentId\":null,\"role\":null}",
+  "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"} |     at Ctx.",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the home now reports the renamed agent as the platform lead -- expected {\"agentId\":\"5beaeafd-b753-4025-9e74-1b154e6cc9a1\",\"role\":\"platform\"} got {\"agentId\":null,\"role\":null}",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"} |     at Ctx."
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the home now reports the renamed agent as the platform lead -- expected {\"agentId\":\"ff20d9e6-259d-4cfb-96bb-41d1360225d2\",\"role\":\"platform\"} got {\"agentId\":null,\"role\":null}",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"} |     at Ctx."
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2478-a-resume-skips-the-lead-guard",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-resume-and-recycle-are-refused-after-the-agent-leaves-the-platform-profile-and-a-second-live-lead-blocks-a-resume",
+  "check": "a resume of the stopped Lead is refused while the agent is off the platform profile -- expected [500,\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"] got [",
+  "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a resume of the stopped Lead is refused while the agent is off the platform profile -- expected [500,\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"] got [",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a resume of the stopped Lead is refused while the agent is off the platform profile -- expected [500,\"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\"] got [",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2479-a-recycle-skips-the-lead-guard",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-resume-and-recycle-are-refused-after-the-agent-leaves-the-platform-profile-and-a-second-live-lead-blocks-a-resume",
+  "check": "the Lead's recycle is refused with the guard's reason -- expected \"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\" got undefined",
+  "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's recycle is refused with the guard's reason -- expected \"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\" got undefined",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's recycle is refused with the guard's reason -- expected \"platform-role sessions are restricted to the seeded end-user Platform Lead on this install\" got undefined",
+     "error": "Error: session start failed 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"a live Platform Lead session already exists — only one may run at a time on this install\"} |     at Ctx.st"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2480-a-resume-ignores-a-second-live-lead",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-resume-and-recycle-are-refused-after-the-agent-leaves-the-platform-profile-and-a-second-live-lead-blocks-a-resume",
+  "check": "a resume of the first Lead while the second is live is refused -- expected [[500,\"a live Platform Lead session already exists — only one may run at a time on this install\"],\"live\",\"exited\"] got [[200,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a resume of the first Lead while the second is live is refused -- expected [[500,\"a live Platform Lead session already exists — only one may run at a time on this install\"],\"live\",\"exited\"] got [[200,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a resume of the first Lead while the second is live is refused -- expected [[500,\"a live Platform Lead session already exists — only one may run at a time on this install\"],\"live\",\"exited\"] got [[200,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ },
+ {
+  "id": "m2481-a-dangling-lead-pin-is-not-moved-to-the-rebound-agent",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-lead-pin-of-a-deleted-operator-is-repaired-onto-the-one-agent-the-owner-rebinds",
+  "check": "a Lead start on it works and the pin moves to it -- expected [\"platform\",\"8c30e3e3-f2c4-4ca7-822c-7736691f96b0\"] got [\"platform\",\"dc82646e-7191-4f81-baea-6ce1976d5519\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a Lead start on it works and the pin moves to it -- expected [\"platform\",\"63264568-a160-4ad2-ab44-a00cc4de4f61\"] got [\"platform\",\"d56b597d-2927-448d-a09e-418b12607ec6\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a Lead start on it works and the pin moves to it -- expected [\"platform\",\"751d6b6e-c3bc-4389-9f72-6db1b412355b\"] got [\"platform\",\"e4f7550e-021d-4226-9668-2413a8acebfe\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1cc9baf2529c511104b13ed139456753fe68ae4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ }
+]

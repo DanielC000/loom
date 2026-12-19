@@ -1,0 +1,33 @@
+RAM-GATE FreePhysicalMemory=3762340KB min=524288KB waited=0s at 2026-12-10T02:17:08.365Z
+judgebox run, commit 39815d1a9ce42f38b2c1826ef501e10658fdba6f tree 8842afea6d66f74792cef61d8130f2eeb74e4050 (card 5e4b0230, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/5e4b0230/mutate.mjs judge/runs/5e4b0230/mutants-r6.json m6697 m6698 m6699
+MEM MemAvailable: 11131080 kB
+== control (unmutated): loom a_slow_kill  ran=2 failed=0
+== m6697 end-all-stops-the-sessions-one-after-another  file=crates/loom-session/src/registry.rs  filter=a_slow_kill
+-  tokio::spawn(async move {
++  let _ = handle.clone().stop(how).await; tokio::spawn(async move {
+m6697 KILLED ran=2 failed=1
+test start::tests::a_slow_kill_does_not_keep_the_other_sessions_from_ending_and_no_run_files_outlive_the_registry ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 380 filtered out; finished in 0.45s
+thread 'start::tests::a_slow_kill_does_not_keep_the_other_sessions_from_ending_and_no_run_files_outlive_the_registry' (1093990) panicked at crates/loom/src/start/tests.rs:460:5:
+== m6698 neither-the-shared-flag-nor-a-gone-registry-is-a-shutdown  file=crates/loom-session/src/registry.rs  filter=a_slow_kill
+-  self.closed.load(Ordering::SeqCst) || self.inner.strong_count() == 0
++  false
+m6698 KILLED ran=2 failed=2
+test spawn::run_end::tests::a_slow_kill_that_outlives_the_registry_still_ends_the_run_and_writes_no_row ... FAILED
+test start::tests::a_slow_kill_does_not_keep_the_other_sessions_from_ending_and_no_run_files_outlive_the_registry ... FAILED
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 380 filtered out; finished in 20.49s
+thread 'spawn::run_end::tests::a_slow_kill_that_outlives_the_registry_still_ends_the_run_and_writes_no_row' (1094714) panicked at crates/loom/src/spawn/run_end.rs:131:9:
+thread 'start::tests::a_slow_kill_does_not_keep_the_other_sessions_from_ending_and_no_run_files_outlive_the_registry' (1094715) panicked at crates/loom/src/start/tests.rs:157:65:
+== control (unmutated): loom-store the_scan_lists_exclude_archived  ran=1 failed=0
+== m6699 the-scan-lists-include-archived-rows  file=crates/loom-store/src/session_lists.rs  filter=the_scan_lists_exclude_archived
+-  WHERE s.archived_at IS NULL AND {condition}
++  WHERE 1 = 1 AND {condition}
+m6699 KILLED ran=1 failed=1
+test session_lists::tests::the_scan_lists_exclude_archived_and_orphan_rows_and_list_the_newest_activity_first ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 918 filtered out; finished in 0.05s
+thread 'session_lists::tests::the_scan_lists_exclude_archived_and_orphan_rows_and_list_the_newest_activity_first' (1097969) panicked at crates/loom-store/src/session_lists/tests.rs:94:5:
+  left: ["archived-manager", "new", "old"]
+ right: ["new", "old"]
+EXIT-mutants=0
+EXIT=0

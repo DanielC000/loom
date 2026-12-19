@@ -1,0 +1,34 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one  a skill written over REST carries a permissionWidening array on the list and single reads naming each hazard its content holds, in the detector's order, for every shape of the detector table (an allowed-tools or hooks key, quoted, flow and explicit keys, a misshapen fence, inline and fenced shell, a leading byte-order mark), the key is absent rather than an empty array for a clean skill and for each near miss, the field follows an edit in both directions, and no bundled skill is flagged for its fence  (140 checks, 3612ms)
+        x (A) L72: the single read answers 200 with the written content and the vectors ["allowed-tools"] -- expected [200,"pw-72","---\nname: x\nallowed-tools: Bash(*)\n---\nbody\n",["allowed-tools"]] got [200,"pw-72","---\nname: x\nallowed-tools: Bash(*)\n---\nbody\n","ABSENT"]
+        x (A) L72: the list row carries the same vectors -- expected ["allowed-tools"] got "ABSENT"
+        x (A) L84: the single read answers 200 with the written content and the vectors ["allowed-tools","hooks","shell-inline","shell-fenced"] -- expected [200,"pw-84","---\nname: x\nallowed-tools: Bash(*)\nhooks:\n  Stop: []\n---\nRun: !`node a.js`\n\n```!\nnode b.js\n```\n",["allowed-tools","hooks","shell-inline","shell-fenced"]] got [200,"pw-84","---\nname: x\nallowed-tools: Bash(*)\nhooks:\n  Stop: []\n---\nRun: !`node a.js`\n\n```!\nnode b.js\n```\n",["hooks","shell-inline","shell-fenced"]]
+        x (A) L84: the list row carries the same vectors -- expected ["allowed-tools","hooks","shell-inline","shell-fenced"] got ["hooks","shell-inline","shell-fenced"]
+        x (A) L86: the single read answers 200 with the written content and the vectors ["allowed-tools","shell-inline","shell-fenced"] -- expected [200,"pw-86","---\r\nname: x\r\nallowed-tools: Bash(*)\r\n---\r\nRun: !`node a.js`\r\n\r\n```!\r\nnode b.js\r\n```\r\n",["allowed-tools","shell-inline","shell-fenced"]] got [200,"pw-86","---\r\nname: x\r\nallowed-tools: Bash(*)\r\n---\r\nRun: !`node a.js`\r\n\r\n```!\r\nnode b.js\r\n```\r\n",["shell-inline","shell-fenced"]]
+        x (A) L86: the list row carries the same vectors -- expected ["allowed-tools","shell-inline","shell-fenced"] got ["shell-inline","shell-fenced"]
+        x (A) L89: the single read answers 200 with the written content and the vectors ["allowed-tools"] -- expected [200,"pw-89","---\nname: x\nAllowed-Tools: Bash(*)\n---\nbody\n",["allowed-tools"]] got [200,"pw-89","---\nname: x\nAllowed-Tools: Bash(*)\n---\nbody\n","ABSENT"]
+        x (A) L89: the list row carries the same vectors -- expected ["allowed-tools"] got "ABSENT"
+        x (A) L94: the single read answers 200 with the written content and the vectors ["allowed-tools"] -- expected [200,"pw-94","---  \nname: x\nallowed-tools: Bash(*)\n---\nbody\n",["allowed-tools"]] got [200,"pw-94","---  \nname: x\nallowed-tools: Bash(*)\n---\nbody\n","ABSENT"]
+        x (A) L94: the list row carries the same vectors -- expected ["allowed-tools"] got "ABSENT"
+        x (A) L102: the single read answers 200 with the written content and the vectors ["allowed-tools","frontmatter-unrecognized"] -- expected [200,"pw-102","---\nname: x\n\"allowed-tools\": Bash(*)\n---\nbody\n",["allowed-tools","frontmatter-unrecognized"]] got [200,"pw-102","---\nname: x\n\"allowed-tools\": Bash(*)\n---\nbody\n",["frontmatter-unrecognized"]]
+        x (A) L102: the list row carries the same vectors -- expected ["allowed-tools","frontmatter-unrecognized"] got ["frontmatter-unrecognized"]
+        x (A) L106: the single read answers 200 with the written content and the vectors ["allowed-tools"] -- expected [200,"pw-106","---\nname: x\nallowed-tools : Bash(*)\n---\nbody\n",["allowed-tools"]] got [200,"pw-106","---\nname: x\nallowed-tools : Bash(*)\n---\nbody\n","ABSENT"]
+        x (A) L106: the list row carries the same vectors -- expected ["allowed-tools"] got "ABSENT"
+        x (A) L108: the single read answers 200 with the written content and the vectors ["allowed-tools","frontmatter-unrecognized"] -- expected [200,"pw-108","---\n{allowed-tools: Bash(*), name: x}\n---\nbody\n",["allowed-tools","frontmatter-unrecognized"]] got [200,"pw-108","---\n{allowed-tools: Bash(*), name: x}\n---\nbody\n",["frontmatter-unrecognized"]]
+        x (A) L108: the list row carries the same vectors -- expected ["allowed-tools","frontmatter-unrecognized"] got ["frontmatter-unrecognized"]
+        x (A) L112: the single read answers 200 with the written content and the vectors ["allowed-tools","frontmatter-unrecognized"] -- expected [200,"pw-112","---\n{name: x, 'allowed-tools': Bash}\n---\nbody\n",["allowed-tools","frontmatter-unrecognized"]] got [200,"pw-112","---\n{name: x, 'allowed-tools': Bash}\n---\nbody\n",["frontmatter-unrecognized"]]
+        x (A) L112: the list row carries the same vectors -- expected ["allowed-tools","frontmatter-unrecognized"] got ["frontmatter-unrecognized"]
+        x (A) L186: the single read answers 200 with the written content and the vectors ["allowed-tools"] -- expected [200,"pw-186","---\nallowed-tools: Bash\n---",["allowed-tools"]] got [200,"pw-186","---\nallowed-tools: Bash\n---","ABSENT"]
+        x (A) L186: the list row carries the same vectors -- expected ["allowed-tools"] got "ABSENT"
+        x (B) the clean skill omits the key and the allowed-tools skill carries it -- expected ["ABSENT",["allowed-tools"]] got ["ABSENT","ABSENT"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 140 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:15700) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-omits-the-key-for-a-clean-one: kept <home>\AppData\Local\Temp\judge-failures\rest-skill-permission-widening-lists-each-hazard-vector-of-a-written-skill-and-o-1795793424401.log
+
+EXIT=1

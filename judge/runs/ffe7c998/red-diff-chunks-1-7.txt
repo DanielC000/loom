@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=3406104KB min=2621440KB waited=0s at 2026-12-13T12:49:01.885Z
+linux: 1143 scenarios on the tip (991 red), 1143 on the baseline (991 red)
+windows: 1143 scenarios on the tip (996 red), 1143 on the baseline (996 red)
+EXIT=0

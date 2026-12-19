@@ -1,0 +1,14 @@
+sourceTree=e4e2cec4ca8dea7941543fd0213ab29043146eb0
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d178d55e5fb7a072858cbf808e245382a5d5125b	run=unset.unset
+linux-m7610-own-row-cleanup-only-path-passes-no-expected-branch-tip-r41	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d178d55e5fb7a072858cbf808e245382a5d5125b	run=unset.unset
+linux-m7611-own-row-cleanup-only-path-runs-only-when-the-worktree-is-gone-r41	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d178d55e5fb7a072858cbf808e245382a5d5125b	run=unset.unset
+linux-m7612-git-writer-lease-wrapper-never-resumes-the-lease-r41	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d178d55e5fb7a072858cbf808e245382a5d5125b	run=unset.unset
+linux-m7613-git-writer-checkout-runs-without-the-lease-wrapper-r41	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d178d55e5fb7a072858cbf808e245382a5d5125b	run=unset.unset
+linux-m7614-git-writer-createbranch-runs-without-the-lease-wrapper-r41	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d178d55e5fb7a072858cbf808e245382a5d5125b	run=unset.unset
+linux-m7615-git-writer-commit-runs-without-the-lease-wrapper-r41	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d178d55e5fb7a072858cbf808e245382a5d5125b	run=unset.unset
+linux-m7616-remove-worktree-no-longer-unlocks-before-it-prunes-r41	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d178d55e5fb7a072858cbf808e245382a5d5125b	run=unset.unset
+linux-m7617-boot-pass-b-reuses-pass-a-s-project-map-r41	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d178d55e5fb7a072858cbf808e245382a5d5125b	run=unset.unset

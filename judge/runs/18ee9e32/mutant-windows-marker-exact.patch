@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/real_home.rs b/crates/loom/src/real_home.rs
+index 80b8eb884..427a7ed61 100644
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -45,7 +45,7 @@ fn marker_is_set(env: &Env, name: &str) -> bool {
+     env.inherited
+         .0
+         .iter()
+-        .any(|(key, value)| key.to_str().is_some_and(|key| env_names_match(key, name, platform)) && value != OsStr::new(""))
++        .any(|(key, value)| key.to_str().is_some_and(|key| key == name || platform == EnvPlatform::Posix && env_names_match(key, name, platform)) && value != OsStr::new(""))
+ }
+ 
+ /// The boot step. Blocking: it resolves paths, so `prepare` runs it on the blocking pool.

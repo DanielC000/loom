@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it  wake_me refuses a delay of ten seconds, one of twenty-five hours, a blank note, no note, a call with neither a delay nor a time, one with both, and an eleventh pending wake of one session, each by its own message and scheduling nothing, accepts a reason in place of a note and lets an explicit delay win over minutes, and a wake of one session cannot be cancelled by another but is by its own  (15 checks, 13574ms)
+        x each fire time is exactly its delay after the time the daemon recorded the wake at and the call returned the listed fire time -- expected [[3600000,true],[3601000,true],[3602000,true],[3603000,true],[3604000,true],[3605000,true],[3606000,true],[3607000,true],[3608000,true],[3609000,true]] got [[3600200,true],[3601200,true],[3602200,true],[3603200,true],[3604200,true],[3605200,true],[3606200,true],[3607200,true],[3608200,true],[3609200,true]]
+        x an explicit delay of ninety seconds wins over five minutes -- expected 90000 got 90200
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:50304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it: kept <home>\AppData\Local\Temp\judge-failures\pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note--1796043071291.log
+
+EXIT=1

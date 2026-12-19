@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index cf98ca5ac..46f2e8b46 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -193,7 +193,7 @@ fn remove_entry(path: &Path) -> io::Result<()> {
+ /// deduplicated file (also reparse points) is read normally. A dangling link is held too.
+ #[cfg(windows)]
+ fn is_link(path: &Path) -> io::Result<bool> {
+-    Ok(fs::symlink_metadata(path)?.file_type().is_symlink())
++    Ok(fs::symlink_metadata(path)?.file_type().is_symlink() && false)
+ }
+ 
+ #[cfg(not(windows))]

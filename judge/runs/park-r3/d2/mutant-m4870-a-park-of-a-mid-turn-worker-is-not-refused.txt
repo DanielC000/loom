@@ -1,0 +1,15 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-busy-worker-a-stopped-worker-and-every-bad-wake-window  worker_park refuses a worker of another manager with not your worker, a mid-turn worker with busy, a stopped worker with retired, and every bad wake window with an error, whole and with nothing changed: the worker stays live, files no event and no wake, and the busy worker parks once its turn is over  (11 checks, 60092ms)
+        x a park of a mid-turn worker is refused busy, whole, and changes nothing -- expected [false,{"parked":false,"refused":true,"reason":"busy","message":"the worker is mid-turn; wait for it to go idle (or worker_redirect it first), or have it call park_me"},{"listed":true,"processState":"live","parked":false,"parkedWakeAt":null,"wakes":[],"events":[],"boots":1,"archived":false}] got [false,{"parked":true,"workerSessionId":"e633d634-232f-48b7-a1a2-29a00db8c7d5","wakeId":"fdd37b39-1352-4a2e-96a0-46427266a1e2","wakeAt":"2026-12-06T08:17:05.268Z"},{"listed":true,"processState":"live","parked":true,"parkedWakeAt":"2026-12-06T08:17:05.268Z","wakes":["fdd37b39-1352-4a2e-96a0-46427266a
+        x (control) the same worker, idle and with nothing else in flight, parks -- expected [true,null] got [true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:53692) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-busy-worker-a-stopped-worker-and-every-bad-wake-window: kept <home>\AppData\Local\Temp\judge-failures\worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-bu-1796485049927.log
+
+EXIT=1

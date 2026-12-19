@@ -1,0 +1,18 @@
+sourceTree=e4504bbaedc811d80ab3c2bd65dfab7a68332df4
+snapshotTree=a2299c08f269037d615f9cf10cdcd35bee053771
+jobsPlanned=2
+mode=cargo
+tag=a2a7ad2a-r3-cargo
+oses=windows,linux
+packages=loom
+locked=true
+testFilter=a_permanent_delete_over_a_swapped_home,boot::pin_tests::backup_guard::
+expectTests=a_permanent_delete_over_a_swapped_home_is_refused_by_the_boots_pin_and_deletes_nothing,boot::pin_tests::backup_guard::a_periodic_tick_after_the_home_went_away_and_back_copies_and_rotates_nothing,boot::pin_tests::backup_guard::a_periodic_tick_while_the_home_leads_elsewhere_is_refused_at_the_first_assertion,boot::pin_tests::backup_guard::a_periodic_tick_after_the_store_closed_is_refused_as_a_released_pin,boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_home_went_away_and_back_is_refused_and_writes_nothing,boot::pin_tests::backup_guard::a_claim_taken_before_the_store_closed_keeps_the_home_locked_until_it_is_dropped
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=8 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=332e0e397fa2f3ddfbd24a2adac53da501fb86ae	run=50173797871.1
+windows-cargo	EXIT=0	tests=6 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=332e0e397fa2f3ddfbd24a2adac53da501fb86ae	run=50173797871.1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7723-the-leads-linked-fixes-scan-reads-escalations-of-every-board",
+  "firstPass": "killed",
+  "scenario": "pty-manager-idle-nudge-carries-no-linked-fixes-line-for-a-landed-fix-escalation-relocated-onto-its-board",
+  "check": "the Lead's last nudge ends with one linked-fixes line naming only the escalation that stayed on the Platform board -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: ae7a22cc.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 0ba8d91d, ae7a22cc.\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming only the escalation that stayed on the Platform board -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 59366549.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: 0df68bc4, 59366549.\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's last nudge ends with one linked-fixes line naming only the escalation that stayed on the Platform board -- expected \"[loom:linked-fixes] 1 Platform card has a linked fix merged: 2faa8730.\" got \"[loom:linked-fixes] 2 Platform cards have linked fixes merged: f79234bf, 2faa8730.\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "454441025cd9c7356b2fafa8c95caa6234412d23",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T05:27:56.814Z"
+ }
+]

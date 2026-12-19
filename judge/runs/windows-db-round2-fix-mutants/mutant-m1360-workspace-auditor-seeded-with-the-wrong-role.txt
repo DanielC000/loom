@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-profile-roles-and-the-seeded-setup-and-workspace-auditor-rigs  the profile roles a human can save include setup and exclude auditor and unknown ones; a fresh home seeds the Setup Assistant (setup role, not browser capable) and the Workspace Auditor (workspace-auditor role, no skills, an icon) plus the Platform lead without the dev-only Platform audit, and resetting a tampered Setup Assistant restores its bundled description and icon  (11 checks, 3218ms)
+        x the Workspace Auditor is seeded with its role, no skills, an icon and a description -- expected [1,"workspace-auditor",null,"string",true] got [1,"setup",null,"string",true]
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped
+
+--- stderr ---
+(node:5988) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

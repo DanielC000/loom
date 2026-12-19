@@ -1,0 +1,591 @@
+RAM-GATE FreePhysicalMemory=13801396KB min=2621440KB waited=3s at 2026-12-10T04:26:13.824Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded aead v0.5.2
+  Downloaded pin-project-lite v0.2.17
+  Downloaded futures-executor v0.3.34
+  Downloaded getrandom v0.4.3
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded idna v1.1.0
+  Downloaded async-trait v0.1.92
+  Downloaded atomic-waker v1.1.2
+  Downloaded cfg-if v1.0.5
+  Downloaded chacha20 v0.10.2
+  Downloaded chrono v0.4.45
+  Downloaded block-buffer v0.12.1
+  Downloaded anyhow v1.0.104
+  Downloaded aes v0.8.4
+  Downloaded equivalent v1.0.3
+  Downloaded aho-corasick v1.1.5
+  Downloaded bytes v1.12.1
+  Downloaded base64 v0.22.1
+  Downloaded rand_chacha v0.9.0
+  Downloaded axum-core v0.5.6
+  Downloaded base64 v0.23.1
+  Downloaded cipher v0.4.4
+  Downloaded synstructure v0.14.0
+  Downloaded tinystr v0.8.5
+  Downloaded cc v1.11.2
+  Downloaded autocfg v1.5.1
+  Downloaded aes-gcm v0.10.3
+  Downloaded cpufeatures v0.2.17
+  Downloaded fallible-iterator v0.3.0
+  Downloaded lazy_static v1.5.1
+  Downloaded indexmap v2.14.2
+  Downloaded ghash v0.5.1
+  Downloaded potential_utf v0.1.6
+  Downloaded hyper-util v0.1.21
+  Downloaded block-buffer v0.10.4
+  Downloaded dyn-clone v1.0.20
+  Downloaded http-body v1.1.0
+  Downloaded itoa v1.0.19
+  Downloaded sync_wrapper v1.0.2
+  Downloaded digest v0.10.7
+  Downloaded futures-sink v0.3.34
+  Downloaded thread_local v1.1.10
+  Downloaded thiserror v2.0.21
+  Downloaded crypto-common v0.2.2
+  Downloaded futures-task v0.3.34
+  Downloaded httpdate v1.0.3
+  Downloaded schemars_derive v1.2.3
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded tower-service v0.3.3
+  Downloaded tokio-macros v2.7.2
+  Downloaded http-body-util v0.1.5
+  Downloaded mime v0.3.18
+  Downloaded cpufeatures v0.3.1
+  Downloaded crypto-common v0.1.7
+  Downloaded inout v0.1.4
+  Downloaded matchers v0.2.0
+  Downloaded form_urlencoded v1.2.2
+  Downloaded rustls-pki-types v1.16.0
+  Downloaded serde v1.0.229
+  Downloaded windows-strings v0.5.1
+  Downloaded pkg-config v0.3.34
+  Downloaded generic-array v0.14.7
+  Downloaded futures-core v0.3.34
+  Downloaded futures-macro v0.3.34
+  Downloaded idna_adapter v1.2.2
+  Downloaded percent-encoding v2.3.2
+  Downloaded quote v1.0.47
+  Downloaded sha1 v0.10.7
+  Downloaded subtle v2.6.1
+  Downloaded universal-hash v0.5.1
+  Downloaded windows-result v0.4.1
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded foldhash v0.2.0
+  Downloaded futures-io v0.3.34
+  Downloaded rand_core v0.9.5
+  Downloaded opaque-debug v0.3.1
+  Downloaded pastey v0.2.3
+  Downloaded polyval v0.6.2
+  Downloaded displaydoc v0.2.7
+  Downloaded ctr v0.9.2
+  Downloaded getrandom v0.2.17
+  Downloaded ppv-lite86 v0.2.21
+  Downloaded tower-layer v0.3.3
+  Downloaded windows-collections v0.3.2
+  Downloaded windows-threading v0.2.1
+  Downloaded const-oid v0.10.3
+  Downloaded data-encoding v2.11.1
+  Downloaded find-msvc-tools v0.1.15
+  Downloaded futures v0.3.34
+  Downloaded getrandom v0.3.4
+  Downloaded hybrid-array v0.4.15
+  Downloaded litemap v0.8.3
+  Downloaded once_cell v1.21.4
+  Downloaded bitflags v2.13.2
+  Downloaded icu_provider v2.4.0
+  Downloaded matchit v0.8.4
+  Downloaded proc-macro2 v1.0.107
+  Downloaded digest v0.11.3
+  Downloaded futures-channel v0.3.34
+  Downloaded hashlink v0.12.2
+  Downloaded windows-link v0.2.1
+  Downloaded httparse v1.10.1
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded untrusted v0.9.0
+  Downloaded version_check v0.9.5
+  Downloaded icu_locale_core v2.4.0
+  Downloaded log v0.4.35
+  Downloaded num-traits v0.2.19
+  Downloaded ref-cast v1.0.27
+  Downloaded serde_urlencoded v0.7.1
+  Downloaded memchr v2.8.3
+  Downloaded rand v0.9.5
+  Downloaded windows-numerics v0.3.1
+  Downloaded thiserror-impl v2.0.21
+  Downloaded tokio-tungstenite v0.29.0
+  Downloaded icu_collections v2.4.0
+  Downloaded rand v0.10.4
+  Downloaded tokio-stream v0.1.19
+  Downloaded mio v1.2.5
+  Downloaded http v1.5.0
+  Downloaded windows-interface v0.59.3
+  Downloaded zerofrom v0.1.8
+  Downloaded hashbrown v0.17.1
+  Downloaded ref-cast-impl v1.0.27
+  Downloaded tracing-log v0.2.0
+  Downloaded axum v0.8.9
+  Downloaded tokio-rustls v0.26.6
+  Downloaded sha2 v0.11.1
+  Downloaded windows-implement v0.60.2
+  Downloaded icu_properties v2.4.0
+  Downloaded futures-util v0.3.34
+  Downloaded icu_properties_data v2.4.0
+  Downloaded utf8_iter v1.1.0
+  Downloaded hyper v1.12.0
+  Downloaded serde_derive_internals v0.30.0
+  Downloaded slab v0.4.12
+  Downloaded ntapi v0.4.3
+  Downloaded zmij v1.0.23
+  Downloaded windows-future v0.3.2
+  Downloaded ryu v1.0.23
+  Downloaded serde_core v1.0.229
+  Downloaded yoke-derive v0.8.4
+  Downloaded writeable v0.6.4
+  Downloaded zeroize v1.9.2
+  Downloaded zerovec-derive v0.11.7
+  Downloaded icu_normalizer v2.4.0
+  Downloaded regex-automata v0.4.18
+  Downloaded libc v0.2.191
+  Downloaded rand_core v0.10.1
+  Downloaded unicode-ident v1.0.27
+  Downloaded utf_types v1.0.0
+  Downloaded serde_derive v1.0.229
+  Downloaded yoke v0.8.4
+  Downloaded serde_path_to_error v0.1.20
+  Downloaded unicode-general-category v1.1.0
+  Downloaded sse-stream v0.2.6
+  Downloaded smallvec v1.16.5
+  Downloaded tracing-attributes v0.1.31
+  Downloaded shlex v2.0.1
+  Downloaded socket2 v0.6.5
+  Downloaded rustls-webpki v0.103.17
+  Downloaded tracing-core v0.1.36
+  Downloaded windows-core v0.62.2
+  Downloaded tungstenite v0.29.0
+  Downloaded sharded-slab v0.1.7
+  Downloaded url v2.5.8
+  Downloaded uuid v1.29.2
+  Downloaded zerotrie v0.2.5
+  Downloaded schemars v1.2.3
+  Downloaded tower v0.5.3
+  Downloaded typenum v1.20.1
+  Downloaded zerovec v0.11.9
+  Downloaded rusqlite v0.43.0
+  Downloaded serde_json v1.0.154
+  Downloaded tokio-util v0.7.20
+  Downloaded tracing-subscriber v0.3.23
+  Downloaded vcpkg v0.2.15
+  Downloaded syn v2.0.119
+  Downloaded sysinfo v0.40.5
+  Downloaded syn v3.0.10
+  Downloaded zerocopy v0.8.66
+  Downloaded libsqlite3-sys v0.40.0
+  Downloaded rustls v0.23.47
+  Downloaded regex-syntax v0.8.11
+  Downloaded tracing v0.1.44
+  Downloaded rmcp v3.10.0
+  Downloaded tokio v1.54.1
+  Downloaded winapi v0.3.9
+  Downloaded ring v0.17.14
+  Downloaded windows-sys v0.61.2
+  Downloaded windows v0.62.2
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling windows-link v0.2.1
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling typenum v1.20.1
+   Compiling itoa v1.0.19
+   Compiling bytes v1.12.1
+   Compiling stable_deref_trait v1.2.1
+   Compiling version_check v0.9.5
+   Compiling windows-sys v0.61.2
+   Compiling generic-array v0.14.7
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling futures-core v0.3.34
+   Compiling socket2 v0.6.5
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling mio v1.2.5
+   Compiling foldhash v0.2.0
+   Compiling once_cell v1.21.4
+   Compiling hashbrown v0.17.1
+   Compiling crypto-common v0.1.7
+   Compiling utf_types v1.0.0
+   Compiling serde v1.0.229
+   Compiling writeable v0.6.4
+   Compiling find-msvc-tools v0.1.15
+   Compiling litemap v0.8.3
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.2
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling synstructure v0.14.0
+   Compiling zmij v1.0.23
+   Compiling icu_normalizer_data v2.4.0
+   Compiling tracing-core v0.1.36
+   Compiling serde_json v1.0.154
+   Compiling equivalent v1.0.3
+   Compiling thiserror v2.0.21
+   Compiling tracing-attributes v0.1.31
+   Compiling indexmap v2.14.2
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive v1.0.229
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling thiserror-impl v2.0.21
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling futures-channel v0.3.34
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling tracing v0.1.44
+   Compiling futures-macro v0.3.34
+   Compiling futures-io v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling futures-util v0.3.34
+   Compiling idna_adapter v1.2.2
+   Compiling cpufeatures v0.2.17
+   Compiling getrandom v0.3.4
+   Compiling idna v1.1.0
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling zerocopy v0.8.66
+   Compiling getrandom v0.4.3
+   Compiling subtle v2.6.1
+   Compiling rand_core v0.10.1
+   Compiling url v2.5.8
+   Compiling autocfg v1.5.1
+   Compiling cpufeatures v0.3.1
+   Compiling httparse v1.10.1
+   Compiling zeroize v1.9.2
+   Compiling num-traits v0.2.19
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling ring v0.17.14
+   Compiling tower-service v0.3.3
+   Compiling const-oid v0.10.3
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling digest v0.11.3
+   Compiling libsqlite3-sys v0.40.0
+   Compiling rand_core v0.9.5
+   Compiling http-body-util v0.1.5
+   Compiling windows-interface v0.59.3
+   Compiling ppv-lite86 v0.2.21
+   Compiling windows-implement v0.60.2
+   Compiling block-buffer v0.10.4
+   Compiling inout v0.1.4
+   Compiling windows-result v0.4.1
+   Compiling windows-strings v0.5.1
+   Compiling log v0.4.35
+   Compiling ref-cast v1.0.27
+   Compiling windows-core v0.62.2
+   Compiling cipher v0.4.4
+   Compiling digest v0.10.7
+   Compiling rand_chacha v0.9.0
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling universal-hash v0.5.1
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling base64 v0.23.1
+   Compiling unicode-general-category v1.1.0
+   Compiling opaque-debug v0.3.1
+   Compiling untrusted v0.9.0
+   Compiling polyval v0.6.2
+   Compiling schemars_derive v1.2.3
+   Compiling chrono v0.4.45
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling futures-executor v0.3.34
+   Compiling rustls-pki-types v1.16.0
+   Compiling chacha20 v0.10.2
+   Compiling hashlink v0.12.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling dyn-clone v1.0.20
+   Compiling atomic-waker v1.1.2
+   Compiling winapi v0.3.9
+   Compiling sync_wrapper v1.0.2
+   Compiling data-encoding v2.11.1
+   Compiling rustls v0.23.47
+   Compiling httpdate v1.0.3
+   Compiling tower-layer v0.3.3
+   Compiling bitflags v2.13.2
+   Compiling rmcp v3.10.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling tungstenite v0.29.0
+   Compiling hyper v1.12.0
+   Compiling rusqlite v0.43.0
+   Compiling schemars v1.2.3
+   Compiling rustls-webpki v0.103.17
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling aead v0.5.2
+   Compiling windows-threading v0.2.1
+   Compiling ryu v1.0.23
+   Compiling regex-syntax v0.8.11
+   Compiling pastey v0.2.3
+   Compiling ntapi v0.4.3
+   Compiling libc v0.2.191
+   Compiling mime v0.3.18
+   Compiling axum-core v0.5.6
+   Compiling serde_urlencoded v0.7.1
+   Compiling regex-automata v0.4.18
+   Compiling windows-future v0.3.2
+   Compiling aes-gcm v0.10.3
+   Compiling loom-store v0.0.0 (D:\a\loom\loom\crates\loom-store)
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (D:\a\loom\loom\crates\loom-skills)
+   Compiling windows-collections v0.3.2
+   Compiling windows-numerics v0.3.1
+   Compiling loom-setup-host v0.0.0 (D:\a\loom\loom\crates\loom-setup-host)
+   Compiling loom-pty v0.0.0 (D:\a\loom\loom\crates\loom-pty)
+   Compiling lazy_static v1.5.1
+   Compiling anyhow v1.0.104
+   Compiling matchit v0.8.4
+   Compiling base64 v0.22.1
+   Compiling axum v0.8.9
+   Compiling loom-mcp v0.0.0 (D:\a\loom\loom\crates\loom-mcp)
+   Compiling sharded-slab v0.1.7
+   Compiling windows v0.62.2
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-keys v0.0.0 (D:\a\loom\loom\crates\loom-keys)
+   Compiling tracing-log v0.2.0
+   Compiling nu-ansi-term v0.50.3
+   Compiling thread_local v1.1.10
+   Compiling loom-authz v0.0.0 (D:\a\loom\loom\crates\loom-authz)
+   Compiling loom-gateway v0.0.0 (D:\a\loom\loom\crates\loom-gateway)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-engine v0.0.0 (D:\a\loom\loom\crates\loom-engine)
+   Compiling loom-session v0.0.0 (D:\a\loom\loom\crates\loom-session)
+   Compiling sysinfo v0.40.5
+   Compiling loom v0.0.0 (D:\a\loom\loom\crates\loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 43s
+     Running unittests src\lib.rs (target\debug\deps\loom-a303a1e18b1b0633.exe)
+
+running 107 tests
+test mcp_tokens::tests::an_unknown_session_and_an_empty_token_are_refused ... ok
+test mcp_tokens::tests::a_fixed_entry_never_answers_for_a_session_with_a_run_offer ... ok
+test mcp_tokens::tests::the_fixed_file_is_read_in_test_mode_only ... ok
+test resume::tests::a_failed_spawn_leaves_the_row_exited_with_the_error_and_archived_again ... ok
+test resume::tests::a_codex_or_assistant_row_is_refused_before_anything_is_written ... ok
+test resume::tests::a_failed_spawn_of_a_session_that_was_not_archived_does_not_archive_it ... ok
+test resume::tests::a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_and_its_bookkeeping_done ... ok
+test resume::tests::a_manager_in_a_barred_project_is_refused_and_the_refusal_is_filed ... ok
+test resume::tests::a_missing_transcript_stamps_the_row_dead ... ok
+test resume::tests::a_missing_working_directory_stamps_the_row_dead ... ok
+test resume::tests::a_probe_that_panics_refuses_without_stamping_the_row_dead ... ok
+test resume::tests::a_restore_of_a_dead_session_only_shows_it_again ... ok
+test resume::tests::a_platform_session_of_an_agent_that_is_not_the_lead_is_refused_off_a_dev_install ... ok
+test resume::tests::a_recycled_session_is_refused_to_an_automatic_caller_and_resumed_for_a_human ... ok
+test resume::tests::a_restore_of_a_resumable_session_resumes_it_with_the_human_override ... ok
+test resume::tests::a_resume_flips_the_row_live_spawns_with_the_engine_id_and_clears_what_it_must ... ok
+test resume::tests::a_resume_inside_the_exit_window_is_the_already_alive_no_op_and_writes_nothing ... ok
+test resume::tests::a_resume_held_before_its_start_is_refused_once_the_daemon_is_stopping_and_the_store_closes ... ok
+test resume::tests::a_resumed_session_carries_a_token_its_mounts_verify_until_its_exit_is_recorded ... ok
+test resume::tests::a_resume_whose_spawn_fails_leaves_no_token_that_verifies ... ok
+test resume::tests::a_retired_recycle_successor_is_resumed_by_a_human_only ... ok
+test resume::tests::a_resume_that_arrives_while_the_first_is_still_starting_is_the_already_alive_no_op ... ok
+test resume::tests::a_second_live_manager_of_the_agent_is_refused_naming_the_holder ... ok
+test resume::tests::a_second_live_setup_session_of_the_agent_is_refused ... ok
+test resume::tests::a_retired_worker_needs_a_human_who_then_files_the_lift_only_after_the_spawn ... ok
+test resume::tests::a_second_resume_of_a_session_mints_its_own_token_and_the_first_stays_refused ... ok
+test resume::tests::a_session_that_is_already_live_is_returned_without_a_second_spawn ... ok
+test resume::tests::a_session_with_no_engine_id_is_refused_and_not_stamped_dead ... ok
+test resume::tests::a_start_refused_because_another_start_holds_the_id_does_not_write_the_row ... ok
+test resume::tests::a_worker_whose_task_is_held_by_a_live_worker_is_refused_and_its_row_is_untouched ... ok
+test resume::tests::an_unknown_session_is_not_found ... ok
+test resume::tests::the_service_answers_the_gateway_with_the_failure_each_error_maps_to ... ok
+test spawn::mcp_servers::tests::a_capability_that_could_not_be_resolved_is_skipped_and_never_fails_the_spawn ... ok
+test spawn::mcp_servers::tests::a_catalog_row_cannot_take_a_reserved_name_and_the_legacy_grants_keep_theirs ... ok
+test spawn::mcp_servers::tests::a_codescape_mount_and_a_third_party_http_mcp_mount_are_not_first_party ... ok
+test spawn::mcp_servers::tests::a_codescape_that_is_down_or_has_no_id_is_a_clean_skip_with_no_stdio_fallback ... ok
+test spawn::mcp_servers::tests::a_dropped_pass_through_entry_logs_its_name_part_and_never_a_pasted_secret ... ok
+test spawn::mcp_servers::tests::a_legacy_grant_that_names_another_key_and_a_mount_that_is_not_an_object_are_skipped ... ok
+test spawn::mcp_servers::tests::a_map_of_first_party_mounts_without_a_token_stays_off_the_file_and_a_token_sends_it_there ... ok
+test spawn::mcp_servers::tests::a_map_with_one_wrong_first_party_mount_or_no_first_party_mount_is_refused ... ok
+test spawn::mcp_servers::tests::a_mount_with_no_type_field_is_a_subprocess_too_and_gets_the_blank ... ok
+test spawn::mcp_servers::tests::a_pass_through_name_that_is_reserved_is_dropped_and_any_other_is_kept ... ok
+test spawn::mcp_servers::tests::a_run_session_never_mounts_the_task_server ... ok
+test spawn::mcp_servers::tests::a_session_id_that_is_not_a_plain_token_names_no_route ... ok
+test spawn::mcp_servers::tests::a_subprocess_mount_with_no_command_string_is_refused_never_emitted_unwrapped ... ok
+test spawn::mcp_servers::tests::a_subprocess_without_a_launcher_is_refused_and_so_is_a_malformed_args_field ... ok
+test spawn::mcp_servers::tests::an_empty_id_is_no_id_and_an_empty_worktree_id_is_the_unscoped_route ... ok
+test spawn::mcp_servers::tests::an_empty_repository_path_is_no_repository_and_the_supervisor_is_never_walked ... ok
+test spawn::mcp_servers::tests::an_id_or_a_worktree_id_that_is_not_a_plain_token_skips_the_mount ... ok
+test spawn::mcp_servers::tests::every_role_mounts_the_servers_the_reference_gives_it_at_the_reference_urls ... ok
+test spawn::mcp_servers::tests::every_subprocess_mount_is_wrapped_and_has_its_token_blanked_and_an_http_mount_is_left_alone ... ok
+test spawn::mcp_servers::tests::no_token_and_an_empty_token_add_no_header_at_all ... ok
+test spawn::mcp_servers::tests::only_the_companion_preloads_its_orchestration_tools ... ok
+test spawn::mcp_servers::tests::the_codescape_mount_is_an_http_url_without_the_session_token_scoped_to_its_worktree ... ok
+test spawn::mcp_servers::tests::the_first_party_check_passes_the_token_the_map_was_built_for_and_nothing_else ... ok
+test spawn::mcp_servers::tests::the_launcher_allows_the_names_a_server_declares_but_never_the_tokens_own_name ... ok
+test spawn::mcp_servers::tests::the_mount_order_is_the_reference_insertion_order ... ok
+test spawn::mcp_servers::tests::the_supervisor_check_runs_only_after_every_cheap_gate_holds ... ok
+test spawn::mcp_servers::tests::the_token_rides_a_header_as_a_placeholder_where_it_rides_the_environment_and_as_the_value_where_it_does_not ... ok
+test spawn::run_end::tests::a_slow_kill_that_outlives_the_registry_still_ends_the_run_and_writes_no_row ... ok
+test spawn::run_end::tests::the_spawn_failure_write_is_skipped_exactly_when_the_exit_row_is ... ok
+test spawn::runs::tests::a_failed_start_withdraws_its_own_token_and_never_a_later_starts ... ok
+test spawn::runs::tests::a_file_already_gone_is_not_an_error ... ok
+test spawn::runs::tests::a_hook_token_verifies_only_for_its_own_session_and_only_while_the_run_lives ... ok
+test spawn::runs::tests::a_late_own_of_run_one_leaves_the_files_and_the_token_of_run_two ... ok
+test spawn::runs::tests::a_ready_and_a_session_start_seen_before_own_are_applied_when_it_comes ... ok
+test spawn::runs::tests::a_refused_start_that_withdraws_cannot_remove_a_live_runs_token ... ok
+test spawn::runs::tests::a_session_start_after_ready_removes_the_settings_file_that_ready_kept ... ok
+test spawn::runs::tests::a_session_start_before_ready_removes_nothing ... ok
+test spawn::runs::tests::an_event_for_an_ended_run_does_not_bring_it_back ... ok
+test spawn::runs::tests::an_exit_before_own_removes_the_offered_files_and_token_and_the_own_after_it_only_drops_state ... ok
+test spawn::runs::tests::an_mcp_token_verifies_for_its_own_session_only_and_not_as_the_hook_token ... ok
+test spawn::runs::tests::exit_removes_both_whether_or_not_the_session_ever_got_ready ... ok
+test spawn::runs::tests::nothing_is_removed_while_the_session_boots ... ok
+test resume::tests::the_halted_partner_of_a_recycle_may_run_beside_its_predecessor_but_not_a_third_manager ... ok
+test spawn::runs::tests::ready_after_session_start_removes_both ... ok
+test spawn::runs::tests::only_the_named_runs_files_are_touched_and_a_repeat_or_unknown_run_is_harmless ... ok
+test spawn::runs::tests::ready_without_session_start_removes_the_mcp_config_and_keeps_the_settings_file ... ok
+test spawn::runs::tests::the_exit_of_a_run_never_removes_the_offer_another_run_has_bound ... ok
+test spawn::runs::tests::the_tombstones_are_bounded ... ok
+test spawn::runs::tests::the_exit_of_run_one_leaves_the_files_and_the_token_of_run_two ... ok
+test resume::tests::two_concurrent_resumes_of_one_session_start_it_once_and_leave_the_row_live ... ok
+test resume::tests::two_managers_of_one_agent_resumed_together_start_exactly_one ... ok
+test start::tests::a_caller_that_stops_waiting_before_the_spawn_fails_still_withdraws_its_offer ... ok
+test start::tests::a_caller_that_stops_waiting_mid_start_still_has_its_started_session_owned ... ok
+test start::tests::a_child_that_exited_before_the_launch_leaves_no_file_and_no_token ... ok
+test start::tests::a_failed_spawn_withdraws_its_token_and_leaves_no_file ... ok
+test start::tests::a_failed_start_and_a_refused_duplicate_leave_the_token_of_no_run_but_the_live_one ... ok
+test start::tests::a_mount_build_failure_refuses_the_start_instead_of_building_header_less_mounts ... ok
+test start::tests::a_prepare_that_failed_before_the_skill_delivery_never_scans_the_working_directory ... ok
+test start::tests::a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes ... ok
+test start::tests::a_session_start_hook_makes_the_session_ready_and_removes_both_files ... ok
+test start::tests::a_slow_kill_does_not_keep_the_other_sessions_from_ending_and_no_run_files_outlive_the_registry ... ok
+test start::tests::a_spawn_world_that_cannot_be_read_refuses_the_spawn_before_anything_is_written ... ok
+test start::tests::a_start_mints_one_token_per_run_and_the_exit_ends_it ... ok
+test start::tests::a_start_task_that_fails_after_the_session_started_reports_it_started ... ok
+test start::tests::a_start_task_that_fails_before_any_session_exists_reports_the_join_error ... ok
+test start::tests::a_start_task_that_fails_while_another_run_holds_the_id_does_not_report_that_run_as_its_own ... ok
+test start::tests::a_start_the_registry_refuses_cannot_replace_a_live_runs_token ... ok
+test start::tests::a_started_session_owns_its_files_and_token_until_its_exit_row_is_written ... ok
+test start::tests::a_stop_of_the_daemon_ends_every_runs_token ... ok
+test start::tests::a_workers_start_files_the_skill_warning_for_a_skill_it_did_not_place ... ok
+test start::tests::an_input_that_does_not_carry_the_minted_token_is_refused_before_anything_starts ... ok
+test start::tests::an_input_whose_mounts_were_built_for_no_token_is_refused_though_its_field_carries_the_token ... ok
+test start::tests::the_boot_built_context_starts_a_session_over_the_environments_directories ... ok
+test start::tests::the_boot_built_sources_resolve_from_the_boot_environment_and_store ... ok
+test start::tests::the_boot_built_token_check_reads_the_fixed_file_in_test_mode_only ... ok
+
+test result: ok. 107 passed; 0 failed; 0 ignored; 0 measured; 285 filtered out; finished in 69.26s
+
+     Running unittests src\main.rs (target\debug\deps\loom-37c23dc2e4de3000.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\boot_order.rs (target\debug\deps\boot_order-c47f4459eb3a2f47.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.00s
+
+     Running tests\cap_drain_registry.rs (target\debug\deps\cap_drain_registry-3b4a7b318ae5aae0.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests\claim_builder.rs (target\debug\deps\claim_builder-c8b81a8da2b37913.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests\env_manifest.rs (target\debug\deps\env_manifest-9a4ea14f37c2ec05.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests\failed_boot_release.rs (target\debug\deps\failed_boot_release-dbdb8e839ad63ab1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests\fleet_signals.rs (target\debug\deps\fleet_signals-96843da01119388c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests\gitignore.rs (target\debug\deps\gitignore-85359eb9e244fb19.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests\resolve_spawn.rs (target\debug\deps\resolve_spawn-7a7b4c8ade8b4b89.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests\session_recorder.rs (target\debug\deps\session_recorder-2446c0d6f7b0b3b9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests\skill_warning.rs (target\debug\deps\skill_warning-201a1d1001589358.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests\spawn_world.rs (target\debug\deps\spawn_world-811a98d35876ffca.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

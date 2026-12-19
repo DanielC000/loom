@@ -1,0 +1,26 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-store"],
+  "testFilter": [
+    "spawn::start_env::tests::",
+    "credential_sources::tests::"
+  ],
+  "expectTests": [
+    "spawn::start_env::tests::session_env_keeps_string_entries_and_drops_the_rest_naming_only_the_key",
+    "spawn::start_env::tests::a_project_less_start_reads_no_credentials_even_for_an_empty_project_id",
+    "spawn::start_env::tests::delivered_credentials_arrive_decrypted_with_the_newest_rotation_winning",
+    "spawn::start_env::tests::a_revoked_credential_a_reserved_name_and_a_corrupt_blob_are_not_delivered",
+    "spawn::start_env::tests::no_log_line_and_no_debug_carries_a_credential_value",
+    "spawn::start_env::tests::the_async_entry_resolves_on_a_blocking_thread",
+    "credential_sources::tests::rows_come_oldest_delivered_first_and_a_tie_breaks_by_id",
+    "credential_sources::tests::a_revoked_row_and_another_projects_row_are_not_sources",
+    "credential_sources::tests::a_row_is_marked_once_and_files_exactly_one_event",
+    "credential_sources::tests::marking_a_row_that_does_not_exist_files_nothing",
+    "credential_sources::tests::a_failed_append_leaves_the_row_unmarked_and_a_later_call_retries_both_halves",
+    "credential_sources::tests::a_source_row_prints_no_blob",
+    "credential_sources::tests::the_store_methods_read_and_mark_over_the_db_thread"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

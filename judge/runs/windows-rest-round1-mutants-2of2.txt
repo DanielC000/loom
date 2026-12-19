@@ -1,0 +1,4 @@
+OK   m1015-fleet-connection-cap-raised  exit=1  killed by ws-fleet-refuses-a-connection-past-the-cap: x the connection past the cap is closed 1013 with the reason -- expected {"code":1013,"reason":"too many fleet connections"} got null  11s
+OK   m1016-ws-frame-size-cap-raised  exit=1  killed by ws-frame-size-cap-closes-an-oversized-frame-with-1009: x an over-cap /ws/term frame is closed with 1009 -- expected 1009 got undefined  43s
+
+2/2 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

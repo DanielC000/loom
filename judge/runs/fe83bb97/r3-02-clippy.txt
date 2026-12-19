@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=3185388KB min=524288KB waited=0s at 2026-12-06T15:11:04.613Z
+# MemAvailable kB at start: 11463408
+# TMPDIR: <home>/loom-judge/fe83bb97/tmp
+# command: nice -n 10 cargo clippy --workspace --all-targets --locked -- -D warnings
+   Compiling ring v0.17.14
+    Checking loom-contract v0.0.0 (<home>/loom-judge/fe83bb97/src/crates/loom-contract)
+    Checking loom-authz v0.0.0 (<home>/loom-judge/fe83bb97/src/crates/loom-authz)
+    Checking loom-pty v0.0.0 (<home>/loom-judge/fe83bb97/src/crates/loom-pty)
+    Checking xtask v0.0.0 (<home>/loom-judge/fe83bb97/src/xtask)
+    Checking loom-store v0.0.0 (<home>/loom-judge/fe83bb97/src/crates/loom-store)
+    Checking loom-skills v0.0.0 (<home>/loom-judge/fe83bb97/src/crates/loom-skills)
+    Checking loom-keys v0.0.0 (<home>/loom-judge/fe83bb97/src/crates/loom-keys)
+   Compiling rustls v0.23.47
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/fe83bb97/src/crates/loom-mcp)
+    Checking rustls-webpki v0.103.17
+    Checking rcgen v0.14.11
+    Checking tokio-rustls v0.26.6
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/fe83bb97/src/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/fe83bb97/src/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 11.29s
+EXIT=0

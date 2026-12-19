@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11329812KB min=2621440KB waited=0s at 2026-12-16T18:50:11.928Z
+OK   m7609-checkmainlinemove-does-not-wait-for-its-head-read-on-the-divert-scenarios-r40  exit=1  killed (rule-3 confirmed) by db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event: x a checkout moved off the watermark's branch while down files ONE high boot event: divert evidence, both branches, stray tip as suspect, no manager -  380s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

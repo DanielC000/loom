@@ -1,0 +1,10 @@
+--- a/crates/loom-engine/src/fspath.rs
++++ b/crates/loom-engine/src/fspath.rs
+@@ -34,6 +34,7 @@
+ #[cfg(windows)]
+ fn anchored(path: &Path) -> PathBuf {
+     use std::path::Component;
++    return std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf());
+     let mut rest = path.components().peekable();
+     let mut head = PathBuf::new();
+     let prefixed = matches!(rest.peek(), Some(Component::Prefix(_)));

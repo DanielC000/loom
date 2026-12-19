@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-engine"],
+  "expectTests": [
+    "text16::tests::js_whitespace_has_the_bom_and_not_the_next_line_character",
+    "screen::tests::the_recorded_pty_bytes_read_as_the_ts_reads_them",
+    "screen::tests::the_real_claude_2_1_322_repaints_read_as_their_own_mode",
+    "signature::tests::the_echo_corpus_shows_what_the_ts_shows",
+    "signature::tests::the_hash_and_length_are_over_utf16_code_units",
+    "signature::tests::a_lone_surrogate_changes_the_hash_and_the_json_escape",
+    "signature::tests::content_debug_prints_the_redacted_form_and_never_the_units",
+    "signature::tests::a_remainder_over_eighty_units_is_cut_and_ellipsised_before_it_is_measured",
+    "signature::tests::only_the_signature_module_builds_the_redacted_display",
+    "wrap::tests::the_full_wrap_parses_its_id_and_body",
+    "dialog::tests::the_real_workspace_trust_dialog_is_named_by_both_detectors",
+    "mismatch::tests::one_dropped_unit_inside_the_wrap_is_named_with_its_place",
+    "classify::tests::debug_of_a_verdict_never_carries_the_text",
+    "classify::tests::the_wrap_near_misses_are_reported_only_for_an_unrecognized_wrap",
+    "classify::tests::a_replayed_generation_gates_the_identical_entry_reads_in_the_same_tick",
+    "classify::tests::a_suppressed_echo_still_carries_the_diagnostics_the_ts_logs_before_the_gate"
+  ],
+  "tag": "e04dc5a8-cargo-r3",
+  "retention_days": 7
+}

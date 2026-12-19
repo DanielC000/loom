@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=3098016KB min=2621440KB waited=0s at 2026-12-03T00:14:46.419Z
+OK   m4211-a-hollow-skill-directory-is-not-reseeded  exit=1  killed (rule-3 confirmed) by skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md: x (hollow) the empty directory got the shipped SKILL.md -- expected "---\nname: hollow-a\ndescription: hollow-a desc\n---\n\n# hollow-a\n\nShipped.\n"  21s
+OK   m4212-control-identity-fsgit-r13-scenarios  exit=0  (control: must be green)  22s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

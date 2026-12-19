@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=5669700KB min=2621440KB waited=0s at 2026-12-01T09:21:08Z
+OK   m3779-the-qualified-tool-form-is-never-flagged  exit=1  killed (rule-3 confirmed) by mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block: x lead agent_create: the mcp__ form names the same bare tool in the warning -- expected [null,"startupPrompt names tool(s) not on this agent's resolve  61s
+OK   m3780-the-lead-agent-update-drops-the-prompt-warning  exit=1  killed (rule-3 confirmed) by mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block: x lead agent_update: switching back to the worker profile warns about the same stored prompt -- expected [null,"startupPrompt names tool(s) not on thi  35s
+OK   m3781-a-warned-setup-agent-create-answers-an-error-instead-of-the-agent  exit=1  killed (rule-3 confirmed) by mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block: x setup agent_create: the bare name of a tool a worker cannot call is warned about, whole, and the agent is saved with its prompt -- expected [null,"s  37s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

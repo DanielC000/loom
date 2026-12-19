@@ -1,0 +1,316 @@
+RAM-GATE FreePhysicalMemory=2986972KB min=524288KB waited=0s at 2026-12-06T07:45:02.222Z
+judgebox run, commit 55e8738363ceae1dc955c68f748374f10d43620a tree 52bc7c2969c4ceb86a3c0b782630b3d1737df4a2 (card 76b538da, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11429812 kB
+== control (unmutated): loom-mcp setup_tools::tests  ran=61 failed=0
+== p07 update-key-check-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  if let Some(error) = agent_profile_key_error(&patch) {
++  if let Some(error) = agent_profile_key_error(&patch).filter(|_| false) {
+p07 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::profile_update_checks_the_current_role_before_the_patch_and_the_keys_before_validation ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.35s
+thread 'setup_tools::tests::profiles::profile_update_checks_the_current_role_before_the_patch_and_the_keys_before_validation' (1084318) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:43:5:
+  left: "invalid profile: (root): Unrecognized key: \"bogus\""
+ right: "vaultWrite may not be set via an agent MCP tool — it grants write access into a human-reviewed vault corpus (human-only, via the Profiles UI / REST)"
+== p08 update-merged-id-kept  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  merged.shift_remove("id");
++  let _ = &merged;
+p08 KILLED ran=61 failed=9
+test setup_tools::tests::profiles::a_locked_resulting_role_is_refused_and_a_skills_subset_on_one_names_the_skills_rule_first ... FAILED
+test setup_tools::tests::profile_update_refuses_a_locked_profile_and_an_unknown_one ... FAILED
+test setup_tools::tests::profiles::a_manager_profile_already_bound_in_a_reserved_home_stays_editable_for_other_fields ... FAILED
+thread 'setup_tools::tests::profiles::a_locked_resulting_role_is_refused_and_a_skills_subset_on_one_names_the_skills_rule_first' (1084762) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:100:5:
+thread 'setup_tools::tests::profile_update_refuses_a_locked_profile_and_an_unknown_one' (1084760) panicked at crates/loom-mcp/src/setup_tools/tests.rs:387:5:
+  left: Null
+ right: "manager"
+== p09 update-patch-not-merged  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  merged.extend(members.clone());
++  let _ = members;
+p09 KILLED ran=61 failed=10
+test setup_tools::tests::profiles::a_locked_resulting_role_is_refused_and_a_skills_subset_on_one_names_the_skills_rule_first ... FAILED
+test setup_tools::tests::profiles::a_manager_profile_already_bound_in_a_reserved_home_stays_editable_for_other_fields ... FAILED
+test setup_tools::tests::profile_update_refuses_a_locked_profile_and_an_unknown_one ... FAILED
+thread 'setup_tools::tests::profiles::a_locked_resulting_role_is_refused_and_a_skills_subset_on_one_names_the_skills_rule_first' (1085240) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:100:5:
+thread 'setup_tools::tests::profiles::a_manager_profile_already_bound_in_a_reserved_home_stays_editable_for_other_fields' (1085244) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:148:5:
+  left: String("rig rig-manager")
+ right: "Still"
+== p10 update-previous-role-not-passed-to-validator  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let check = ProfileCheck { previous_role: role_of(&existing), patch: Some(&patch) };
++  let check = ProfileCheck { previous_role: None, patch: Some(&patch) };
+p10 SURVIVED ran=61
+== p11 update-patch-not-passed-to-validator  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let check = ProfileCheck { previous_role: role_of(&existing), patch: Some(&patch) };
++  let check = ProfileCheck { previous_role: role_of(&existing), patch: None };
+p11 SURVIVED ran=61
+== p12 update-bound-agents-unfiltered  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let bound: Vec<Agent> = all.iter().filter(|i| i.agent.profile_id.as_deref() == Some(profile_id)).map(|i| i.agent.clone()).collect();
++  let bound: Vec<Agent> = all.iter().map(|i| i.agent.clone()).collect();
+p12 SURVIVED ran=61
+== p13 update-capability-carryover-leg-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let refused = role_change_capability_carryover_error(role_of(&existing), new_role, &existing)
++  let refused = None
+p13 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::a_role_change_is_refused_while_the_stored_profile_carries_a_human_set_capability ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.35s
+thread 'setup_tools::tests::profiles::a_role_change_is_refused_while_the_stored_profile_carries_a_human_set_capability' (1087169) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:72:5:
+== p14 update-bound-grant-leg-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  .or_else(|| bound_agent_credential_grant_role_change_error(&bound, &before, &after))
++  .or_else(|| None)
+p14 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::a_role_change_or_a_relaxed_restriction_is_refused_while_a_bound_agent_carries_its_own_grant ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.36s
+thread 'setup_tools::tests::profiles::a_role_change_or_a_relaxed_restriction_is_refused_while_a_bound_agent_carries_its_own_grant' (1087651) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:82:5:
+== p15 update-locked-skills-leg-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  .or_else(|| agent_locked_role_skills_error(&patch, new_role))
++  .or_else(|| None)
+p15 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::a_locked_resulting_role_is_refused_and_a_skills_subset_on_one_names_the_skills_rule_first ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.33s
+thread 'setup_tools::tests::profiles::a_locked_resulting_role_is_refused_and_a_skills_subset_on_one_names_the_skills_rule_first' (1088118) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:100:5:
+== p16 update-skills-carryover-leg-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  .or_else(|| role_change_locked_skills_carryover_error(role_of(&existing), new_role, valid.skills.as_deref()))
++  .or_else(|| None)
+p16 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::a_locked_resulting_role_is_refused_and_a_skills_subset_on_one_names_the_skills_rule_first ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::profiles::a_locked_resulting_role_is_refused_and_a_skills_subset_on_one_names_the_skills_rule_first' (1088596) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:110:5:
+== p17 update-resulting-role-leg-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  .or_else(|| setup_role_error(new_role));
++  .or_else(|| None);
+p17 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::a_locked_resulting_role_is_refused_and_a_skills_subset_on_one_names_the_skills_rule_first ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.35s
+thread 'setup_tools::tests::profiles::a_locked_resulting_role_is_refused_and_a_skills_subset_on_one_names_the_skills_rule_first' (1089075) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:115:5:
+== p18 update-manager-flip-check-never-runs  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  if existing.role != Some(SessionRole::Manager) && valid.role == Some(SessionRole::Manager) {
++  if false {
+p18 KILLED ran=61 failed=2
+test setup_tools::tests::profiles::flipping_a_profile_to_manager_is_refused_while_an_agent_of_it_lives_where_no_manager_can_start ... FAILED
+test setup_tools::tests::profiles::profile_update_is_one_database_job_so_no_agent_can_be_bound_between_its_checks_and_its_write ... FAILED
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::profiles::flipping_a_profile_to_manager_is_refused_while_an_agent_of_it_lives_where_no_manager_can_start' (1089575) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:131:9:
+thread 'setup_tools::tests::profiles::profile_update_is_one_database_job_so_no_agent_can_be_bound_between_its_checks_and_its_write' (1089599) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:250:5:
+== p19 update-manager-flip-check-runs-for-a-profile-already-manager  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  if existing.role != Some(SessionRole::Manager) && valid.role == Some(SessionRole::Manager) {
++  if valid.role == Some(SessionRole::Manager) {
+p19 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::a_manager_profile_already_bound_in_a_reserved_home_stays_editable_for_other_fields ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.33s
+thread 'setup_tools::tests::profiles::a_manager_profile_already_bound_in_a_reserved_home_stays_editable_for_other_fields' (1090041) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:148:5:
+  left: Null
+ right: "Still"
+== p20 update-checks-split-from-the-write-by-an-extra-job  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let home = self.home.clone();
++  let home = self.home.clone(); let _ = self.store.agents_list_all().await.map_err(|e| store_error(&e))?;
+p20 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::profile_update_is_one_database_job_so_no_agent_can_be_bound_between_its_checks_and_its_write ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::profiles::profile_update_is_one_database_job_so_no_agent_can_be_bound_between_its_checks_and_its_write' (1090553) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:252:5:
+  left: (2, 2)
+ right: (1, 1)
+== p21 update-reach-event-not-filed  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let audit = reach.as_ref().map(|reach| profile_reach_event(profile_id, &valid.name, "setup", reach));
++  let audit = None;
+p21 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count' (1091006) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:165:5:
+  left: 0
+ right: 1
+== p22 update-reach-event-source-wrong  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let audit = reach.as_ref().map(|reach| profile_reach_event(profile_id, &valid.name, "setup", reach));
++  let audit = reach.as_ref().map(|reach| profile_reach_event(profile_id, &valid.name, "rest", reach));
+p22 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.32s
+thread 'setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count' (1091484) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:166:5:
+  left: (Some("rest"), Some("rig-worker"))
+ right: (Some("setup"), Some("rig-worker"))
+== p23 update-reply-omits-the-reach  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  .insert("grantReach".into(), serde_json::to_value(setup_visible_grant_reach(reach, &live)).unwrap_or(Value::Null));
++  .insert("grantReach".into(), Value::Null);
+p23 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.37s
+thread 'setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count' (1091963) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:161:5:
+  left: Null
+ right: Array [String("role")]
+== p24 update-reply-reach-not-narrowed-to-live-projects  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  serde_json::to_value(setup_visible_grant_reach(reach, &live))
++  serde_json::to_value(reach)
+p24 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count' (1092446) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:163:5:
+  left: ["gone-agent", "live-agent"]
+ right: ["live-agent"]
+== p25 update-live-list-includes-an-archived-project  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let live = live_projects.into_iter().map(|p| p.id).collect();
++  let live = live_projects.into_iter().map(|p| p.id).chain(["gone".to_owned()]).collect();
+p25 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.39s
+thread 'setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count' (1092925) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:163:5:
+  left: ["gone-agent", "live-agent"]
+ right: ["live-agent"]
+== p26 stranded-home-leg-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  projects.iter().filter(|project| project.reserved || home.is_loom_home_or_ancestor(&project.repo_path)).find_map(|project| {
++  projects.iter().filter(|project| project.reserved).find_map(|project| {
+p26 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::flipping_a_profile_to_manager_is_refused_while_an_agent_of_it_lives_where_no_manager_can_start ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.37s
+thread 'setup_tools::tests::profiles::flipping_a_profile_to_manager_is_refused_while_an_agent_of_it_lives_where_no_manager_can_start' (1093413) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:131:9:
+== p27 stranded-reserved-leg-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  projects.iter().filter(|project| project.reserved || home.is_loom_home_or_ancestor(&project.repo_path)).find_map(|project| {
++  projects.iter().filter(|project| home.is_loom_home_or_ancestor(&project.repo_path)).find_map(|project| {
+p27 KILLED ran=61 failed=2
+test setup_tools::tests::profiles::flipping_a_profile_to_manager_is_refused_while_an_agent_of_it_lives_where_no_manager_can_start ... FAILED
+test setup_tools::tests::profiles::profile_update_is_one_database_job_so_no_agent_can_be_bound_between_its_checks_and_its_write ... FAILED
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.32s
+thread 'setup_tools::tests::profiles::flipping_a_profile_to_manager_is_refused_while_an_agent_of_it_lives_where_no_manager_can_start' (1093891) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:131:9:
+thread 'setup_tools::tests::profiles::profile_update_is_one_database_job_so_no_agent_can_be_bound_between_its_checks_and_its_write' (1093915) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:250:5:
+== p28 stranded-names-the-first-agent-not-the-bound-one  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let agent = agents.iter().find(|a| a.profile_id.as_deref() == Some(profile_id))?;
++  let agent = agents.first()?;
+p28 KILLED ran=61 failed=2
+test setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count ... FAILED
+test setup_tools::tests::profiles::flipping_a_profile_to_manager_is_refused_while_an_agent_of_it_lives_where_no_manager_can_start ... FAILED
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count' (1094359) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:161:5:
+  left: Null
+ right: Array [String("role")]
+thread 'setup_tools::tests::profiles::flipping_a_profile_to_manager_is_refused_while_an_agent_of_it_lives_where_no_manager_can_start' (1094369) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:131:9:
+== p29 assign-untouchable-check-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  if let Some(error) = agent_untouchable(facts, &agent) {
++  if let Some(error) = agent_untouchable(facts, &agent).filter(|_| false) {
+p29 KILLED ran=61 failed=2
+test setup_tools::tests::a_reserved_project_and_its_agent_resolve_by_prefix_and_then_get_the_reserved_refusal ... FAILED
+test setup_tools::tests::an_agent_write_refuses_a_standing_agent_a_reserved_home_and_unknown_ids ... FAILED
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::a_reserved_project_and_its_agent_resolve_by_prefix_and_then_get_the_reserved_refusal' (1094720) panicked at crates/loom-mcp/src/setup_tools/tests.rs:558:9:
+thread 'setup_tools::tests::an_agent_write_refuses_a_standing_agent_a_reserved_home_and_unknown_ids' (1094767) panicked at crates/loom-mcp/src/setup_tools/tests.rs:409:13:
+== p30 assign-unknown-profile-message-changed  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let assigned = facts.profile(&profile_id).ok_or_else(|| "profile not found".to_owned())?;
++  let assigned = facts.profile(&profile_id).ok_or_else(|| "no such profile".to_owned())?;
+p30 KILLED ran=61 failed=1
+test setup_tools::tests::an_agent_write_refuses_a_standing_agent_a_reserved_home_and_unknown_ids ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.35s
+thread 'setup_tools::tests::an_agent_write_refuses_a_standing_agent_a_reserved_home_and_unknown_ids' (1095246) panicked at crates/loom-mcp/src/setup_tools/tests.rs:418:5:
+  left: "no such profile"
+ right: "profile not found"
+== p31 assign-assignable-check-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  if let Some(error) = setup_assignable_profile_error(&assigned) {
++  if let Some(error) = setup_assignable_profile_error(&assigned).filter(|_| false) {
+p31 KILLED ran=61 failed=1
+test setup_tools::tests::a_profile_carrying_a_locked_role_or_a_human_only_field_is_never_assignable ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.38s
+thread 'setup_tools::tests::a_profile_carrying_a_locked_role_or_a_human_only_field_is_never_assignable' (1095675) panicked at crates/loom-mcp/src/setup_tools/tests.rs:594:9:
+  left: ("", "cannot assign profile: role \"assistant\" is elevated/locked — it may not be bound via this tool (human-only, via the Profiles UI / REST)")
+ right: ("cannot assign profile: role \"assistant\" is elevated/locked — it may not be bound via this tool (human-only, via the Profiles UI / REST)", "cannot assign profile: role \"assistant\" is elevated/locked — it may not be bound via this tool (human-only, via the Profiles UI / REST)")
+== p32 untouchable-rig-role-ignored  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  setup_may_touch_agent_error(facts.project(&agent.project_id).as_ref(), rig.as_ref().and_then(role_of))
++  setup_may_touch_agent_error(facts.project(&agent.project_id).as_ref(), None)
+p32 KILLED ran=61 failed=2
+test setup_tools::tests::agents::a_locked_agent_is_refused_before_its_prompt_edit_is_judged ... FAILED
+test setup_tools::tests::an_agent_write_refuses_a_standing_agent_a_reserved_home_and_unknown_ids ... FAILED
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::agents::a_locked_agent_is_refused_before_its_prompt_edit_is_judged' (1096164) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:191:5:
+thread 'setup_tools::tests::an_agent_write_refuses_a_standing_agent_a_reserved_home_and_unknown_ids' (1096202) panicked at crates/loom-mcp/src/setup_tools/tests.rs:409:13:
+== p33 untouchable-project-ignored  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  setup_may_touch_agent_error(facts.project(&agent.project_id).as_ref(), rig.as_ref().and_then(role_of))
++  setup_may_touch_agent_error(None, rig.as_ref().and_then(role_of))
+p33 KILLED ran=61 failed=2
+test setup_tools::tests::a_reserved_project_and_its_agent_resolve_by_prefix_and_then_get_the_reserved_refusal ... FAILED
+test setup_tools::tests::an_agent_write_refuses_a_standing_agent_a_reserved_home_and_unknown_ids ... FAILED
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::a_reserved_project_and_its_agent_resolve_by_prefix_and_then_get_the_reserved_refusal' (1096632) panicked at crates/loom-mcp/src/setup_tools/tests.rs:558:9:
+thread 'setup_tools::tests::an_agent_write_refuses_a_standing_agent_a_reserved_home_and_unknown_ids' (1096687) panicked at crates/loom-mcp/src/setup_tools/tests.rs:409:13:
+== p34 rebind-old-profile-unread  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let old = agent.profile_id.as_deref().and_then(|id| facts.profile(id));
++  let old: Option<loom_contract::agent::Profile> = None;
+p34 KILLED ran=61 failed=3
+test setup_tools::tests::agents::a_refused_call_answers_its_refusal_even_when_the_stored_prompt_is_too_large_to_inline ... FAILED
+test setup_tools::tests::agents::agent_update_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant_and_reports_the_reach_otherwise ... FAILED
+test setup_tools::tests::profiles::profile_assign_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant ... FAILED
+thread 'setup_tools::tests::agents::a_refused_call_answers_its_refusal_even_when_the_stored_prompt_is_too_large_to_inline' (1097129) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:226:5:
+  left: Null
+ right: "rig-worker"
+thread 'setup_tools::tests::agents::agent_update_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant_and_reports_the_reach_otherwise' (1097154) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:90:5:
+== p35 rebind-new-profile-unread  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  Maybe::Value(id) => facts.profile(id),
++  Maybe::Value(_) => None,
+p35 KILLED ran=61 failed=2
+test setup_tools::tests::agents::a_refused_call_answers_its_refusal_even_when_the_stored_prompt_is_too_large_to_inline ... FAILED
+test setup_tools::tests::profiles::profile_assign_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant ... FAILED
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.35s
+thread 'setup_tools::tests::agents::a_refused_call_answers_its_refusal_even_when_the_stored_prompt_is_too_large_to_inline' (1097607) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:226:5:
+  left: Null
+ right: "rig-worker"
+thread 'setup_tools::tests::profiles::profile_assign_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant' (1097734) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:180:5:
+== p36 rebind-grant-refusal-dropped  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  if let Some(error) = agent_credential_grant_role_change_on_rebind_error(agent, &before, &after) {
++  if let Some(error) = agent_credential_grant_role_change_on_rebind_error(agent, &before, &after).filter(|_| false) {
+p36 KILLED ran=61 failed=3
+test setup_tools::tests::agents::a_refused_call_answers_its_refusal_even_when_the_stored_prompt_is_too_large_to_inline ... FAILED
+test setup_tools::tests::agents::agent_update_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant_and_reports_the_reach_otherwise ... FAILED
+test setup_tools::tests::profiles::profile_assign_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant ... FAILED
+thread 'setup_tools::tests::agents::a_refused_call_answers_its_refusal_even_when_the_stored_prompt_is_too_large_to_inline' (1098085) panicked at crates/loom-mcp/src/setup_tools/tests.rs:145:22:
+thread 'setup_tools::tests::agents::agent_update_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant_and_reports_the_reach_otherwise' (1098110) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:85:5:
+thread 'setup_tools::tests::profiles::profile_assign_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant' (1098213) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:180:5:
+  left: ""
+== p37 rebind-audit-source-wrong  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let (reach, audit) = facts.rebind_audit(agent, &patch, "setup");
++  let (reach, audit) = facts.rebind_audit(agent, &patch, "rest");
+p37 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::profile_assign_reports_a_widening_rebind_files_its_event_and_demotes_the_agents_human_schedules ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::profiles::profile_assign_reports_a_widening_rebind_files_its_event_and_demotes_the_agents_human_schedules' (1098694) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:211:5:
+  left: (Some("rest"), Some("plain"))
+ right: (Some("setup"), Some("plain"))
+== p38 rebind-event-dropped-from-the-plan  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let (reach, audit) = facts.rebind_audit(agent, &patch, "setup");
++  let (reach, _audit) = facts.rebind_audit(agent, &patch, "setup"); let audit = None;
+p38 KILLED ran=61 failed=1
+test setup_tools::tests::profiles::profile_assign_reports_a_widening_rebind_files_its_event_and_demotes_the_agents_human_schedules ... FAILED
+test result: FAILED. 60 passed; 1 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.33s
+thread 'setup_tools::tests::profiles::profile_assign_reports_a_widening_rebind_files_its_event_and_demotes_the_agents_human_schedules' (1099171) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:210:5:
+  left: 0
+ right: 1
+== p39 rebind-reach-dropped-from-the-reply  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let (reach, audit) = facts.rebind_audit(agent, &patch, "setup");
++  let (_reach, audit) = facts.rebind_audit(agent, &patch, "setup"); let reach = None;
+p39 KILLED ran=61 failed=2
+test setup_tools::tests::agents::agent_update_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant_and_reports_the_reach_otherwise ... FAILED
+test setup_tools::tests::profiles::profile_assign_reports_a_widening_rebind_files_its_event_and_demotes_the_agents_human_schedules ... FAILED
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.33s
+thread 'setup_tools::tests::agents::agent_update_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant_and_reports_the_reach_otherwise' (1099545) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:93:5:
+  left: Null
+ right: Array [String("role")]
+thread 'setup_tools::tests::profiles::profile_assign_reports_a_widening_rebind_files_its_event_and_demotes_the_agents_human_schedules' (1099655) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:208:5:
+== p40 rebind-leaves-the-human-schedules  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  let plan = UpdatePlan { agent_id: agent.id.clone(), patch, audit, mark_bindings: None, reset_human_schedules: true };
++  let plan = UpdatePlan { agent_id: agent.id.clone(), patch, audit, mark_bindings: None, reset_human_schedules: false };
+p40 KILLED ran=61 failed=2
+test setup_tools::tests::agents::agent_update_rebind_demotes_the_agents_human_schedules_and_no_bystanders ... FAILED
+test setup_tools::tests::profiles::profile_assign_reports_a_widening_rebind_files_its_event_and_demotes_the_agents_human_schedules ... FAILED
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.34s
+thread 'setup_tools::tests::agents::agent_update_rebind_demotes_the_agents_human_schedules_and_no_bystanders' (1100015) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:122:5:
+  left: [("s-other", "human"), ("s-own", "human")]
+ right: [("s-other", "human"), ("s-own", "agent")]
+thread 'setup_tools::tests::profiles::profile_assign_reports_a_widening_rebind_files_its_event_and_demotes_the_agents_human_schedules' (1100136) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:221:5:
+== p41 rebind-reach-not-inserted-in-the-reply  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  members.insert("rebindReach".into(), serde_json::to_value(reach).unwrap_or(json!(null)));
++  let _ = (members, reach);
+p41 KILLED ran=61 failed=2
+test setup_tools::tests::agents::agent_update_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant_and_reports_the_reach_otherwise ... FAILED
+test setup_tools::tests::profiles::profile_assign_reports_a_widening_rebind_files_its_event_and_demotes_the_agents_human_schedules ... FAILED
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 39 filtered out; finished in 0.39s
+thread 'setup_tools::tests::agents::agent_update_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant_and_reports_the_reach_otherwise' (1100508) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:93:5:
+  left: Null
+ right: Array [String("role")]
+thread 'setup_tools::tests::profiles::profile_assign_reports_a_widening_rebind_files_its_event_and_demotes_the_agents_human_schedules' (1100613) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:208:5:
+== p42 rename-scope-forgets-the-agents-own-name  file=crates/loom-mcp/src/setup_tools/profile_writers.rs  filter=setup_tools::tests
+-  RenameScope { agent_id: agent.id.clone(), current_name: agent.name.clone(), scope: facts.new_name_scope(&agent.project_id) }
++  RenameScope { agent_id: String::new(), current_name: agent.name.clone(), scope: facts.new_name_scope(&agent.project_id) }
+p42 SURVIVED ran=61
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,7 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -93,3 +93,3 @@
+         if role == Some("manager") {
+-            self.host.drain_cap_queue(id);
++            let _ = id;
+         }

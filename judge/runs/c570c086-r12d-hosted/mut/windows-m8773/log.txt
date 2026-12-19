@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13507196KB min=2621440KB waited=3s at 2026-12-19T15:27:25.646Z
+BAD  m8773-boot-resends-the-escalation-notice-but-still-nudges-the-worker  exit=1  ORDER-DEPENDENT (first pass killed by mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice: x (4) and sent no second notice -- expected 1 got 2)  532s
+
+0/1 mutants killed (rule-3 confirmed) [0 confirmed, 0 unconfirmed, 1 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

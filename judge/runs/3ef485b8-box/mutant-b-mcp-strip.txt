@@ -1,0 +1,11 @@
+MemAvailable=11167576
+--- diff
+110c110
+<     let scanned = m.shift_remove("mergedStampSource").is_some_and(|source| !source.is_null());
+---
+>     let scanned = m.get("mergedStampSource").cloned().is_some_and(|source| !source.is_null());
+test tasks::tests::the_stamp_source_never_reaches_a_task_tool_row ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-mcp --lib`
+TEST-EXIT=101
+restored

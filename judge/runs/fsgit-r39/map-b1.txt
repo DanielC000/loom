@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=5303520KB min=2621440KB waited=1s at 2026-12-13T10:24:07.044Z
+(node:12096) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/79193176150c/judge/traceability/b1-rounds.mjs:41
+      const next = { status: r[col.row_status], scenarios: r[col.row_scenarios] === "-" ? [] : r[col.row_scenarios].split(","), note: r[col.row_note], disposition: r[col.disposition] ?? "", file, round, family };
+                                                                                                                    ^
+
+TypeError: Cannot read properties of undefined (reading 'split')
+    at loadRoundRows (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/79193176150c/judge/traceability/b1-rounds.mjs:41:117)
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/79193176150c/judge/traceability/map-b1.mjs:129:16
+
+Node.js v22.16.0
+EXIT=1

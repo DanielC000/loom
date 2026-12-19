@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran  a worker's gate that settles while the worker is idle hands the completion notice over at once and cancels the wake the worker set after the gate started, while the wake set before it started stays pending  (7 checks, 37699ms)
+        x only the wake set before the gate started is left -- expected ["wake before the gate"] got []
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:83053) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran: kept /tmp/judge-failures/db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set--1795914622427.log
+
+EXIT=1

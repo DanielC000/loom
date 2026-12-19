@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/deny_rules.rs b/crates/loom-engine/src/deny_rules.rs
+index 99c1b15d2..43d1ff33c 100644
+--- a/crates/loom-engine/src/deny_rules.rs
++++ b/crates/loom-engine/src/deny_rules.rs
+@@ -165,7 +165,7 @@ pub fn loom_home_write_deny_rules(
+         };
+         for candidate in candidates.into_iter().filter(|c| !c.as_os_str().is_empty()) {
+             let real = text(&canonicalize(candidate));
+-            if comparison_key(&real, platform) != comparison_key(&text(loom_home_real), platform) {
++            if comparison_key(&real, platform) != comparison_key(&home, platform) {
+                 let rebound = real.replace('\\', "/");
+                 let label = if entry.platform_root == PlatformRoot::RepoPath { "Platform repo path" } else { "Platform vault path" };
+                 assert_glob_safe_root(label, &[&text(candidate), &real], platform, allow_unsafe)?;

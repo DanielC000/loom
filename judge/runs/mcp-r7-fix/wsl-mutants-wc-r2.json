@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2674-solo-landing-stamps-no-gated-head",
+  "firstPass": "killed",
+  "scenario": "mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row",
+  "check": "(G) the gated head is a full 40-hex sha -- null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) the gated head is a full 40-hex sha -- null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) the gated head is a full 40-hex sha -- null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T11:33:41.018Z"
+ }
+]

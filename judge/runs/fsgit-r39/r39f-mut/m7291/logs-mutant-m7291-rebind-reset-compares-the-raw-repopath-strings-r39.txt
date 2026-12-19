@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7291-rebind-reset-compares-the-raw-repopath-strings-r39\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs  a landing that began after a no-op PATCH to the trailing-separator spelling, whose project is PATCHed back to the plain repo while its gate runs, merges and advances the watermark  (10 checks, 58770ms)
+        x (setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,"<home>\\AppData\\Local\\Temp\\ljr-Lq1OCz\\",{"branch":"master","sha":"93980dd5fe1324cee37907f92f4b409905df3da8"},0] got [200,"<home>\\AppData\\Local\\Temp\\ljr-Lq1OCz\\",null,1]
+        x while the gate was still held the tip had not moved, the watermark was the seed tip and no mainline alert was filed -- expected [true,{"branch":"master","sha":"93980dd5fe1324cee37907f92f4b409905df3da8"},0] got [true,null,1]
+        x no mainline alert was filed by the end of the landing -- expected 0 got 1
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:9100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs: kept D:\a\loom\loom\out-kept-failures\landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-sp-1797166430192.log
+
+EXIT=1

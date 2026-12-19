@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  a-parked-worker-whose-engine-transcript-is-gone-is-dead-and-no-longer-holds-its-task-so-a-spawn-on-it-is-accepted  PLANTED: while a worker is parked a spawn on its task is refused naming it; after the scenario deletes the parked worker's engine transcript (no product route removes it) a human resume fails on it and marks the row resumability dead, the park no longer holds the task and the same spawn is accepted  (6 checks, 25110ms)
+        x the spawn on the dead parked worker's task is no longer refused as parked -- {"error":"worker_spawn taskId 'c72594e9-82bd-4a6d-8009-89d2b03863d9' has a PARKED worker (84fe827a-68d8-49c7-8224-9f5308758c8c); worker_unpark or worker_stop it first"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2805588) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] a-parked-worker-whose-engine-transcript-is-gone-is-dead-and-no-longer-holds-its-task-so-a-spawn-on-it-is-accepted: kept <home>/loom-judge/r-a4ddcf13addac516d5b16cc60bd73f3aa3f3da93-9fafb465/t/judge-failures/a-parked-worker-whose-engine-transcript-is-gone-is-dead-and-no-longer-holds-its--1796503658337.log
+
+EXIT=1

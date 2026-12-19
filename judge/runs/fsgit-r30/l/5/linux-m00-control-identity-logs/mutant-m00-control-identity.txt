@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-0b43c0c0aa8f3f080c28878f68e4e83710f436da-0e5da5ea/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  boot-sweep-finalizes-a-worker-landed-on-the-mainline-branch-and-keeps-one-landed-only-on-the-branch-the-checkout-was-diverted-to  after a restart, a worker whose trailer commit is on the mainline branch is finalized, while one whose trailer commit is only on a stray branch the canonical checkout sits on keeps its worktree and card and has no merge done event  (5 checks, 64557ms)
+PASS  boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event  after a restart, a worker whose trailer commit is on main keeps its worktree and card when the stored watermark names a deleted branch, and the sweep files one withheld event naming that branch, while another project's worker is finalized  (9 checks, 87492ms)
+PASS  boot-sweep-keeps-a-worker-landed-on-main-while-the-watermark-row-is-unreadable-and-finalizes-it-once-the-row-is-repaired  after a restart over a corrupt watermark row, a worker whose trailer commit is on main keeps its worktree and card and the sweep files a withheld event; after a second restart over a repaired row it is finalized  (6 checks, 91509ms)
+PASS  boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark-row-exists  after a restart over a daemon database whose watermark row for the project was removed while it was stopped, a worker whose trailer commit is on main is finalized and no withheld event is filed   (5 checks, 89251ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/4 scenarios green, 25 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2010488) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

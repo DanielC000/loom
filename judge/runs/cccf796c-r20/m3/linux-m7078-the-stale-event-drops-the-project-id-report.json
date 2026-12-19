@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7078-the-stale-event-drops-the-project-id",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one",
+  "check": "(S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expected [\"344d4273-9c11-4724-90ca-465e05d44ac2\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-39611d4e/t/ljr-jEMy4X\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-3961",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expected [\"795c9ace-32a8-4ef6-b6e8-be0daa509032\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-39611d4e/t/ljr-OKGUpu\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-3961",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expected [\"bdf8b23b-1bdd-42c9-ae9c-49774d7adf96\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-39611d4e/t/ljr-y74Y8H\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-3961",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e37da2722ae6b18c06d32d41c345c1a1f1e39cca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T09:41:14.113Z"
+ }
+]

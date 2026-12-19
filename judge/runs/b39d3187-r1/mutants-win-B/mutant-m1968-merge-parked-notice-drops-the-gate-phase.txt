@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-idle-r2-parks.mjs:129<-runner.mjs:278 worker_merge_confirm: answered
+FAIL  idle-notice-for-a-worker-whose-merge-waits-for-the-gate-lane-names-the-queued-phase  a worker idle while its branch's merge gate waits behind another gate for the lane draws the fyi merge notice with the queued phase, not the running one  (8 checks, 64551ms)
+        x it names the merge op and its queued phase -- [loom:worker-idle] worker 4c349116-0620-4180-b863-ec9f777fd639 (task 97ac3fd7-ece4-4e83-b0ed-13d006d2c070) is idle while its merge gate ecd55848-d22b-4bf9-bd99-748c079cb717 runs on its own branch — no action needed; it will settle on its own and you'll get a 
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:45744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] idle-notice-for-a-worker-whose-merge-waits-for-the-gate-lane-names-the-queued-phase: kept <home>\AppData\Local\Temp\judge-failures\idle-notice-for-a-worker-whose-merge-waits-for-the-gate-lane-names-the-queued-ph-1796068108236.log
+
+EXIT=1

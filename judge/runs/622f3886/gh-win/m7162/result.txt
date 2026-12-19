@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13608792KB min=2621440KB waited=2s at 2026-12-12T18:45:41.556Z
+OK   m7162-first-run-launch-on-an-install-with-a-project-comes-late  exit=1  killed (rule-3 confirmed) by db-first-run-launch-needs-an-install-with-no-ordinary-project: x a boot with a project present launches nothing and leaves the marker unset -- expected [null,0,true] got [null,0,false]  48s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

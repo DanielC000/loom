@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=26193832KB min=524288KB waited=0s at 2026-12-19T16:29:18.106Z
+# source sha (git get-tar-commit-id of the uploaded archive): 2094b9d379bac1f8c0fb53dc04c1b7a03ae0e8fd
+# leg: df  args: 
+# /dev/nvme0n1p2  468G  338G  107G  76% /
+# MemAvailable=11354140kB
+EXIT=0
+EXIT=0

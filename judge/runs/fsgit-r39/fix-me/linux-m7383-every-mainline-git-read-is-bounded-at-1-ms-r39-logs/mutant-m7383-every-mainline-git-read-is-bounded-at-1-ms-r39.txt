@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-56fcdcd2d06da8b74e41a1c13a3ba397c4f538f2-32dfa7ce-lane1/packages/daemon/.judge-mutant-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:229<-b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:69 merge_batch: answered 5605ms
+FAIL  merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch  a first batch whose origin/HEAD read is held, with the checkout moved to another branch and the human reset answered meanwhile, leaves that reset's watermark and not its own  (3 checks, 70946ms)
+        x (setup) the stand-in held the symbolic-ref read in flight -- expected true got false
+        ! Error: the symbolic-ref read was never held |     at Object.wait (file://<home>/loom-judge/r-56fcdcd2d06da8b74e41a1c13a3ba397c4f538f2-32dfa7ce-lane1/judge/scenarios/b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:46:24) |     at async landingHeld (file://<home>/loom-judge/r-56fcdcd2d06da8b74e41a1c13a3ba397c4f538f2-32dfa7ce-lane1/judge/scenarios/b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:73:3) |     at async Object.run (file://<home>/loom-judge/r-56fcdcd2d06da8b74e41a1c13a3ba397c4f538f2-32dfa7ce-lane1/judge/scenarios/b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:229:25)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1842681) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch: kept <home>/loom-judge/r-56fcdcd2d06da8b74e41a1c13a3ba397c4f538f2-32dfa7ce/out-kept-failures/merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-h-1797162457601.log
+
+EXIT=1

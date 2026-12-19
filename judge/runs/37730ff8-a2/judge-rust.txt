@@ -1,0 +1,52 @@
+# card 37730ff8 judgebox, commit c47e1495885719be50ff6130982cd15f1384a69e tree 24a6ab2b297c6a8993cb1d37426e4f4e2756818f, MemAvailable kB at start: 11506200
+## pnpm install --frozen-lockfile
+INSTALL-EXIT=0
+## pnpm build (the TS reference the judge and the slice compare drive)
+BUILD-TS-EXIT=0
+## cargo build -p loom
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-37730ff8-a2/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-37730ff8-a2/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 15.01s
+BUILD-RUST-EXIT=0
+## judge, filtered, against the Rust binary (JUDGE_TARGET=rust)
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+(node:1710403) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  gateway-tokens-lifecycle  a gateway token is minted with its plaintext once, listed without a secret, paused, rotated and hard-deleted  (17 checks, 261ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 17 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+JUDGE-EXIT=0
+## slice compare of the session-free gateway-token calls, reference TS daemon vs the Rust binary
+RAW-EQUAL   GET list (fresh) -> 200
+RAW-EQUAL   HEAD list
+RAW-EQUAL   POST create, name 5 -> 400
+RAW-EQUAL   POST create, name null -> 400
+RAW-EQUAL   POST create, no secret -> 401
+RAW-EQUAL   POST create, wrong secret -> 401
+RAW-EQUAL   POST create -> 201
+RAW-EQUAL   POST create, unnamed -> 201
+RAW-EQUAL   GET list -> 200
+RAW-EQUAL   POST edit, pause and rename -> 200
+RAW-EQUAL   POST edit, unknown status -> 400
+RAW-EQUAL   POST edit, status null -> 400
+RAW-EQUAL   POST edit, status Active -> 400
+RAW-EQUAL   POST edit, name 5 -> 200
+RAW-EQUAL   POST edit, empty body -> 200
+RAW-EQUAL   POST edit, unknown id -> 404
+RAW-EQUAL   POST edit, unknown id and bad status -> 404
+RAW-EQUAL   POST edit, no secret -> 401
+RAW-EQUAL   POST rotate -> 200
+RAW-EQUAL   POST rotate, unknown id -> 404
+RAW-EQUAL   POST edit, active again -> 200
+RAW-EQUAL   POST edit, revoked -> 200
+RAW-EQUAL   GET list (after the edits) -> 200
+RAW-EQUAL   DELETE, no secret -> 401
+RAW-EQUAL   DELETE -> 200
+RAW-EQUAL   DELETE again -> 404
+RAW-EQUAL   DELETE unknown id -> 404
+RAW-EQUAL   GET list (after the delete) -> 200
+compared 28 rows (reference TS daemon vs candidate, same fixture DB): 28 equal,  differ
+SLICE-EXIT=0
+done

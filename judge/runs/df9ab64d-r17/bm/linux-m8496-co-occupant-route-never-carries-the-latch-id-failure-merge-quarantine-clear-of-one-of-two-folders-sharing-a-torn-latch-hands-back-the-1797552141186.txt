@@ -1,0 +1,89 @@
+scenario merge-quarantine-clear-of-one-of-two-folders-sharing-a-torn-latch-hands-back-the-other-with-a-route-by-the-latch-id-and-following-it-lifts-it
+error 
+daemon pid=2592321 exited=null startedAt=1797552140352
+--- fake engine events (t = epoch ms)
+{"t":1797552140996,"pid":2592341,"ev":"version-probe"}
+{"t":1797552140997,"pid":2592341,"ev":"engine-exit","code":0}
+--- daemon output (epoch ms, stream, text)
+1797552139923 out [boot] seeded global skill(s): codescape, ideate, loom-doc-hygiene, loom-pickup, loom-session-end, loom-shadcn, loom-task-start, orchestrate, platform-audit, platform-lead, research, setup-assistant, web-design, worker, workspace-audit
+1797552139972 err [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+1797552139973 out [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead
+1797552139974 out [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+1797552139974 out [boot] seeded capability catalog row(s): github, image-gen, shadcn
+1797552139978 out [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+1797552139980 out [boot] seeded workspace auditor agent: Workspace Auditor
+1797552139981 out [boot] seeded companion agent: Companion
+1797552139983 out [boot] gate semaphore cap=1
+1797552140023 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797552140033 out [gateway] serving web viewport from <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/packages/web/dist (single-process mode)
+1797552140098 out Loom daemon v0.32.0 listening on http://127.0.0.1:39761
+1797552140098 out [gateway] local access: open http://127.0.0.1:39761/?token=<secret>, where <secret> is the contents of <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/lj-OxVHkF/h/gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797552140098 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797552140100 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797552140101 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797552140101 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797552140102 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797552140102 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797552140102 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797552140103 out [boot] wake-up ticker on (tick 60000ms)
+1797552140103 out [boot] poll ticker on (tick 60000ms)
+1797552140103 out [boot] event-trigger dispatcher on
+1797552140103 out [boot] input-queue reconcile on (tick 10000ms)
+1797552140103 out [boot] periodic transcript-snapshot on (tick 420000ms)
+1797552140103 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797552140103 out [boot] mid-turn context sampler on (tick 60000ms)
+1797552140103 out [boot] idle-manager watcher on (tick 60000ms)
+1797552140103 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797552140103 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797552140103 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797552140104 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797552140104 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797552140104 out [boot] db-backup ticker on (every 60m, keep 48)
+1797552140104 out [boot] memory-dedup report ticker on
+1797552140124 err [vault-versioner] project bdb707a7-0622-4ff1-b814-c26dd3ed443c vault (<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/lj-OxVHkF/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797552140124 out [boot] vault auto-committer on (0 unique vault(s))
+1797552140124 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797552140126 out [boot] first-run: auto-launch suppressed (LOOM_SUPPRESS_FIRST_RUN_LAUNCH=1)
+1797552140301 out [shutdown] graceful stop (POST /internal/shutdown)
+1797552140948 out [db-backup] snapshot (boot) -> <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/lj-OxVHkF/h/backups/auto/loom-2026-12-18T00-02-20.922Z.db
+1797552140960 out [boot] gate semaphore cap=1
+1797552140977 err [merge-quarantine] boot-time latch 408bb9b984a21811369b7f92.json is CORRUPT/unparsable (Expected property name or '}' in JSON at position 1 (line 1 column 2)) but its filename hash matches 2 unresolvable registered repo(s) sharing this degraded key (<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/a, <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/b) — deferring fail-closed handling for EACH of them until every file this boot has been read.
+1797552140977 err [merge-quarantine] boot-time latch 408bb9b984a21811369b7f92.json is CORRUPT/unparsable and its filename hash matches registered repo <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/a, but <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/a does not currently resolve on disk — leaving the corrupt latch file AS WRITTEN rather than risk writing/arming it under a degraded, walked-up key; deferring to a lazy re-resolve on first query.
+1797552140977 err [merge-quarantine] boot-time latch 408bb9b984a21811369b7f92.json is CORRUPT/unparsable and its filename hash matches registered repo <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/b, but <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/b does not currently resolve on disk — leaving the corrupt latch file AS WRITTEN rather than risk writing/arming it under a degraded, walked-up key; deferring to a lazy re-resolve on first query.
+1797552140978 err [boot] canonical repo <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/a is QUARANTINED (branch '(unknown — corrupt boot-time latch)', entered 1797552140977): boot found a CORRUPT/unparsable quarantine latch (408bb9b984a21811369b7f92.json) matching this repo's hash, while <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/a did not currently resolve — fail-closed rather than risk discarding a real quarantine, but not armed under any walked-up key — re-armed after this restart; merges/batches/worktree-creates against it will refuse until a human clears it: POST /internal/merge-quarantine/clear
+1797552140978 err [boot] canonical repo <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/b is QUARANTINED (branch '(unknown — corrupt boot-time latch)', entered 1797552140977): boot found a CORRUPT/unparsable quarantine latch (408bb9b984a21811369b7f92.json) matching this repo's hash, while <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/b did not currently resolve — fail-closed rather than risk discarding a real quarantine, but not armed under any walked-up key — re-armed after this restart; merges/batches/worktree-creates against it will refuse until a human clears it: POST /internal/merge-quarantine/clear
+1797552141002 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797552141012 out [gateway] serving web viewport from <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/packages/web/dist (single-process mode)
+1797552141079 out Loom daemon v0.32.0 listening on http://127.0.0.1:36479
+1797552141079 out [gateway] local access: open http://127.0.0.1:36479/?token=<secret>, where <secret> is the contents of <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/lj-OxVHkF/h/gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797552141079 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797552141081 out [reconcile] branch-ref sweep starting for 2 repo(s)
+1797552141085 err [git] resolveMainlineBranch failed for <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/a: Cannot use simple-git on a directory that does not exist
+1797552141085 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797552141085 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797552141086 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797552141086 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797552141087 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797552141087 out [boot] wake-up ticker on (tick 60000ms)
+1797552141087 out [boot] poll ticker on (tick 60000ms)
+1797552141087 out [boot] event-trigger dispatcher on
+1797552141087 out [boot] input-queue reconcile on (tick 10000ms)
+[boot] periodic transcript-snapshot on (tick 420000ms)
+1797552141087 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797552141088 out [boot] mid-turn context sampler on (tick 60000ms)
+1797552141088 out [boot] idle-manager watcher on (tick 60000ms)
+1797552141088 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797552141088 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797552141088 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797552141088 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797552141088 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797552141088 out [boot] db-backup ticker on (every 60m, keep 48)
+1797552141088 out [boot] memory-dedup report ticker on
+1797552141090 err [mainline-watch] check skipped (fail-open): Cannot use simple-git on a directory that does not exist
+1797552141090 err [git] resolveMainlineBranch failed for <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/b: Cannot use simple-git on a directory that does not exist
+1797552141098 err [reconcile] branch-ref sweep permanently inert for 2 repo(s) — no 'origin' remote / no resolvable origin/HEAD (e.g. a project_init'd git-init-only repo). Their loom/* branches will never be automatically reclaimed until an origin remote is added and its HEAD is set (git remote add origin <url> && git remote set-head origin -a).
+1797552141099 err [mainline-watch] check skipped (fail-open): Cannot use simple-git on a directory that does not exist
+1797552141107 err [vault-versioner] project bdb707a7-0622-4ff1-b814-c26dd3ed443c vault (<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/lj-OxVHkF/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797552141107 out [boot] vault auto-committer on (0 unique vault(s))
+1797552141107 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+--- no crash.log

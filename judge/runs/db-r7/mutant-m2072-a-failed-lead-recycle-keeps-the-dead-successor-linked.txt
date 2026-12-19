@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-platform-lead-recycle-that-throws-keeps-the-old-lead-live-and-archives-the-dead-successor  a Platform Lead recycle whose successor cannot start answers an error, leaves the old Lead live, leaves the dead successor exited, unlinked and archived with the failed-start error, files one recycle_failed event under the old Lead, leaves the old Lead's own wake in place, and a second recycle once the engine launches succeeds  (7 checks, 66873ms)
+        x the dead successor is exited, archived, unlinked and carries the failed-start error -- expected ["exited","string",null,true] got ["exited","string","a74edf91-8317-41a4-b508-3a195ec2e172",true]
+        x a second recycle is not refused as already superseded and answers a successor -- {"error":"this Lead has already been recycled — its successor is live"}
+        ! Error: timed out waiting for the retried successor row |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/lib/client.mjs:30:9) |     at async Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/scenarios/b1-db-r7-spawnfail.mjs:49:18) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/lib/runner.mjs:228:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:34404) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

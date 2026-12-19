@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision  when F's own latch is read before the ghost claim, or the ghost is read after both, whichever of the three entered first, Y stays held alone at its own latch id and the key of F stays held at F's own latch id, with no entry carrying both  (18 checks, 5299ms)
+        x (yfz-y) Y is held alone: one entry at its own path with its own latch id only -- expected [["<home>\\AppData\\Local\\Temp\\ljr-BWoqis"],[["79a881d4d5078d36349bd2ac"]]] got [["<home>\\AppData\\Local\\Temp\\ljr-BWoqis"],[["79a881d4d5078d36349bd2ac","b4e5c18407ba831c7b8d79a6"]]]
+        x (yfz-y) the key of F is held by one entry carrying F's latch id only -- expected [1,[["b4e5c18407ba831c7b8d79a6"]]] got [1,[["79a881d4d5078d36349bd2ac","b4e5c18407ba831c7b8d79a6"]]]
+        x (yfz-f) Y is held alone: one entry at its own path with its own latch id only -- expected [["<home>\\AppData\\Local\\Temp\\ljr-bY22gH"],[["aaf08507d6bc587d9aa86a33"]]] got [["<home>\\AppData\\Local\\Temp\\ljr-qn0pPM"],[["aaf08507d6bc587d9aa86a33","c31f3e8d6dcefe78acbb632c"]]]
+        x (yfz-f) the key of F is held by one entry carrying F's latch id only -- expected [1,[["c31f3e8d6dcefe78acbb632c"]]] got [1,[["aaf08507d6bc587d9aa86a33","c31f3e8d6dcefe78acbb632c"]]]
+        x (yfz-z) Y is held alone: one entry at its own path with its own latch id only -- expected [["<home>\\AppData\\Local\\Temp\\ljr-u6Ezrl"],[["72cdbe674e1a5d315130aae4"]]] got [["<home>\\AppData\\Local\\Temp\\judge-r9-ghost-uRim5h\\yfz-z"],[["72cdbe674e1a5d315130aae4","79a438481b727c27216293dc"]]]
+        x (yfz-z) the key of F is held by one entry carrying F's latch id only -- expected [1,[["79a438481b727c27216293dc"]]] got [1,[["72cdbe674e1a5d315130aae4","79a438481b727c27216293dc"]]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:37972) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghos-1795903012467.log
+
+EXIT=1

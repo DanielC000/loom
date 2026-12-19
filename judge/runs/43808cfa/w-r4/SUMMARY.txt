@@ -1,0 +1,18 @@
+sourceTree=d50478b16c67a9c6f552c8bac5ba6e03fdb034ed
+snapshotTree=9e7f3bea2df1f42677913a62509265dcc76da74e
+jobsPlanned=2
+mode=cargo
+tag=43808cfa-cargo-4
+oses=windows,linux
+packages=loom-engine,loom
+locked=true
+testFilter=claude_usage::tests::,rate_limit::tests::,usage::tests::
+expectTests=claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file,claude_usage::tests::a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched,claude_usage::tests::only_a_record_that_cannot_be_read_or_is_a_link_refuses_a_new_record,claude_usage::tests::a_hit_beyond_the_time_range_is_refused_and_the_record_is_left_as_it_was,rate_limit::tests::a_stop_aborts_a_pass_that_is_hung_in_the_host_once_the_grace_is_over,rate_limit::tests::a_stop_lets_a_pass_that_is_slow_but_finishing_complete_within_the_grace,rate_limit::tests::a_stop_during_a_pass_starts_no_further_session_and_lets_the_one_in_flight_finish,rate_limit::tests::the_first_pass_comes_one_interval_after_the_start_the_rest_no_sooner_and_a_cancel_ends_it
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=78 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e050ac3afdae50f9f1cc6d1ee67c2d421aa4771c	run=49898100919.1
+windows-cargo	EXIT=0	tests=73 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e050ac3afdae50f9f1cc6d1ee67c2d421aa4771c	run=49898100919.1

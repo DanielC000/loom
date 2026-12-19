@@ -1,0 +1,49 @@
+chunk 10/12: 22 of 266 scenarios
+merge-quarantine-internal-routes
+audit-repo-reads
+connections-create-name-collisions-across-kinds
+orch-worker-advisories-short-hold-redirect-count-and-idle
+setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role
+requests-stale-flag-follows-the-routing-session
+companion-decision-resolve-confirm-flow
+connections-ssh-create-edit-and-guards
+contract-responses-tasks-board
+contract-tools-list-workspace-auditor
+skills-user-skill-lifecycle
+mcp-setup-surface
+merge-quarantine-git-writer-raise
+orch-companion-memory
+worker-worktree-is-provisioned-per-worktree-without-secrets
+platform-lead-manages-projects-agents-and-cards
+rest-unknown-route-404
+rest-project-config-override
+queue-human-entries-edit-reorder-delete
+session-input-busy-cycle
+tasks-update-guards-and-versioning
+mcp-agent-surfaces-omit-human-only-tools
+
+PASS  merge-quarantine-internal-routes  the loopback quarantine routes validate their bodies, report nothing quarantined on a clean repo, and list no entries  (13 checks, 1689ms)
+PASS  audit-repo-reads  repo_read_file, repo_grep and repo_glob read the source repo with bounds and refuse paths that leave it, binary files and bad patterns  (20 checks, 5553ms)
+PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 99ms)
+PASS  orch-worker-advisories-short-hold-redirect-count-and-idle  worker_message carries no advisory on an idle delivery or a short hold, and worker_redirect's advisory names the exact discarded count and the re-send remedy only when something was discarded  (8 checks, 26690ms)
+PASS  setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role  a human template apply onto the reserved setup home succeeds with its manager-role Orchestrator agent  (3 checks, 1744ms)
+PASS  requests-stale-flag-follows-the-routing-session  a pending ask whose routing session is live reads stale:false, once that session exits it reads stale:true, and an answered ask is never stale  (5 checks, 11663ms)
+PASS  companion-decision-resolve-confirm-flow  decision_resolve needs the owner's own turn, proposes a confirm code the owner must type back, then resolves the request as the owner's answer, stays warm for ordinary decisions, and refuses an option, a note or a project it was not given  (22 checks, 36028ms)
+PASS  connections-ssh-create-edit-and-guards  an SSH connection needs a parseable key and a pinned fingerprint, edits are validated, and a re-pin refuses a stale or unreadable fingerprint  (32 checks, 118ms)
+PASS  contract-responses-tasks-board  tasks_create, tasks_get, tasks_list and tasks_update answer with their full pinned response shapes  (8 checks, 5225ms)
+PASS  contract-tools-list-workspace-auditor  a workspace auditor's mounts are pinned in full  (7 checks, 5119ms)
+PASS  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 166ms)
+PASS  mcp-setup-surface  a setup session mounts loom-setup with its documented tool set  (4 checks, 4993ms)
+PASS  merge-quarantine-git-writer-raise  an unconfirmed kill of the human git commit latches the repo: the commit is refused, later git writes are refused by the latch, and once the held process is gone the latch lifts and the commit lands  (11 checks, 38666ms)
+PASS  orch-companion-memory  a companion's durable memory writes, overwrites, lists, reads and removes entries in a store no other companion shares  (9 checks, 995ms)
+PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 20004ms)
+PASS  platform-lead-manages-projects-agents-and-cards  the Platform Lead creates and edits projects, agents, cards, profiles and schedules over MCP and REST sees every change  (47 checks, 7083ms)
+PASS  rest-unknown-route-404  unknown route returns 404 JSON error  (2 checks, 11ms)
+PASS  rest-project-config-override  project config PATCH deep-merges, unsets, validates and is history-tracked  (11 checks, 172ms)
+PASS  queue-human-entries-edit-reorder-delete  the human's queued composer messages can be edited, reordered and deleted while the session is busy, and edits of missing things say so  (19 checks, 45060ms)
+PASS  session-input-busy-cycle  composer input reaches the engine and the hook-driven busy flag cycles true -> false  (4 checks, 5477ms)
+PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 5320ms)
+PASS  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 17575ms)
+
+22/22 scenarios green, 332 checks, 0 skipped
+CHUNK 10/12 EXIT=0

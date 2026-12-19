@@ -1,0 +1,14 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows"],
+  "target": "ts",
+  "scenarios": [
+    "rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-class",
+    "rest-remote-listener-stays-closed-when-a-precondition-fails-and-loopback-stays-plain-http",
+    "rest-update-status-follows-the-registry-dist-tag-of-the-persisted-channel",
+    "rest-update-status-of-a-from-source-daemon-never-asks-the-registry",
+    "rest-a-session-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives"
+  ],
+  "tag": "r16-scenarios",
+  "retention_days": 7
+}

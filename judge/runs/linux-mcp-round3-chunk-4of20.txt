@@ -1,0 +1,57 @@
+chunk 4/20: 25 of 500 scenarios
+capability-catalog-crud
+audit-requests-list
+db-legacy-usage-samples-task-id-column-and-index
+db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys
+db-idle-nudge-columns-are-added-to-an-old-sessions-table-with-watching-defaults
+merge-leftover-merge-state-is-cleared-and-unstaged-work-is-never-touched
+mcp-connection-plain-http-opt-in-is-for-private-hosts-only
+mcp-agent-config-writes-are-additive-for-rotation-markers
+mcp-card-repo-key-is-checked-against-the-project-registry-on-every-write-and-set-only-by-a-manager
+platform-lead-recycle-guards-lineage-and-chain
+requests-amend-ownership-state-lineage-and-event
+rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused
+rest-credential-ask-validates-its-env-var-name-and-provision-target
+session-spawn-disallowed-tools-per-role
+connections-oauth-create-and-consent-url
+contract-tools-list-plain
+e2e-companion-heartbeat-default
+e2e-terminal-pinned-geometry
+mcp-project-scoping
+merge-quarantine-corrupt-latch-still-refuses-after-a-restart
+orch-worker-reads-and-recovery
+platform-cross-project-reads
+rest-project-config-override
+session-fork-resumes-a-copy
+tasks-update-guards-and-versioning
+
+(node:10990) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 866ms)
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (14 checks, 13823ms)
+PASS  db-legacy-usage-samples-task-id-column-and-index  a usage-samples table without task_id opens in place: the old sample keeps its numbers with a null task, the task index exists once on the right table, and a further boot adds neither twice  (5 checks, 3143ms)
+PASS  db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys  permanently deleting a project that has landed commits succeeds and removes its ledger rows and every mainline app_meta key it owns (watermark, trust, branch-gone boundary), while a sibling project's rows and a project that never landed are untouched  (6 checks, 2176ms)
+PASS  db-idle-nudge-columns-are-added-to-an-old-sessions-table-with-watching-defaults  a sessions table without the four idle-nudge columns opens in place: each is added once, the old row reads the watching policy, zero unanswered nudges and no snooze or nudge time, its other fields are untouched, and a further boot adds nothing twice  (6 checks, 9354ms)
+PASS  merge-leftover-merge-state-is-cleared-and-unstaged-work-is-never-touched  a merge left conflicted in the canonical checkout (with or without MERGE_HEAD) is cleared by the next confirm, which still lands its branch, while an unrelated unstaged edit survives untouched  (12 checks, 47645ms)
+PASS  mcp-connection-plain-http-opt-in-is-for-private-hosts-only  a connection's plain-http opt-in defaults off, is accepted only for a private or loopback host form without a default port or a scheme, rejects a public literal or a non-boolean on create and on edit, and no agent tool surface can manage connections  (17 checks, 14515ms)
+PASS  mcp-agent-config-writes-are-additive-for-rotation-markers  a manager's and the Setup Assistant's config writes can add rotation markers and raise the live-commitments floor but cannot drop a marker, lower the floor, or clear or repoint the heading, and the stored array stays clamped at 200, while the human route may replace and clear them  (39 checks, 22997ms)
+PASS  mcp-card-repo-key-is-checked-against-the-project-registry-on-every-write-and-set-only-by-a-manager  tasks_create, tasks_update, the Lead's project_task_create and project_task_update and the human routes round-trip a registered repoKey, store null for primary or null, refuse an unknown key whole (nothing created or changed), and a worker may name a repoKey when creating a card but not set or clear one  (35 checks, 27038ms)
+PASS  platform-lead-recycle-guards-lineage-and-chain  recycle_me refuses a blank continuation without tearing anything down, a second recycle of the same Lead, hands over a gen+1 successor that inherits the warm-up and the handoff, chains to gen+2, and a second Lead cannot be spawned beside the successor  (17 checks, 18273ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 9483ms)
+PASS  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (20 checks, 489ms)
+PASS  rest-credential-ask-validates-its-env-var-name-and-provision-target  a manager's credential ask is refused with the reserved-names text when its env-var name is a load-bearing, injection, proxy, billing or registry name (case-insensitive, by exact name or prefix), and accepted for a name that merely contains one, for the documented exact-name carve-outs and trimmed; a provisioning target needs a non-blank name and host  (12 checks, 6662ms)
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-mcp-config, and a resumed session keeps it  (15 checks, 23740ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 22ms)
+PASS  contract-tools-list-plain  a plain session's loom-tasks tools/list is pinned in full  (4 checks, 4558ms)
+PASS  e2e-companion-heartbeat-default  an unset heartbeat prompt reads back as raw null beside the resolved default and an explicit one is stored and clearable; a token is stored masked while the companion stays disabled  (11 checks, 250ms)
+PASS  e2e-terminal-pinned-geometry  a viewer attached to a session is told the project's resolved pty grid, and a project override changes what the next attach is told  (4 checks, 8911ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 8842ms)
+PASS  merge-quarantine-corrupt-latch-still-refuses-after-a-restart  a latch file truncated to zero bytes while the daemon is down still quarantines that repo at the next boot (fail closed), and a human clear lifts it  (4 checks, 56523ms)
+PASS  orch-worker-reads-and-recovery  a manager reads a worker's transcript and filed reports and runs the recovery levers on it, and cannot reach another project's worker  (23 checks, 30912ms)
+PASS  platform-cross-project-reads  list_all_schedules, events_search, agent_prompt_search, project_memory_search and gate_queue read across projects with their filters and refusals  (22 checks, 9966ms)
+PASS  rest-project-config-override  project config PATCH deep-merges, unsets, validates and is history-tracked  (11 checks, 39ms)
+PASS  session-fork-resumes-a-copy  fork starts a second session for the same agent that resumes the source's engine conversation  (5 checks, 4583ms)
+PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 4778ms)
+
+25/25 scenarios green, 372 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 4/20 EXIT=0

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10665128KB min=2621440KB waited=0s at 2026-12-17T10:01:54.981Z
+OK   m8060-wildcard-bind-needs-no-allowed-hosts  exit=1  killed (rule-3 confirmed) by rest-remote-listener-stays-closed-when-a-precondition-fails-and-loopback-stays-plain-http: x (C) the wildcard port refuses connections -- expected true got false  39s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

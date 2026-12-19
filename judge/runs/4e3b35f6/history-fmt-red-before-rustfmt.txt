@@ -1,0 +1,51 @@
+RAM-GATE FreePhysicalMemory=2991188KB min=524288KB waited=0s at 2026-12-15T05:18:59.161Z
+# card 4e3b35f6 leg=fmt commit=13272bdf29663aca85e647dd16d73b1af8bb70ad tree=882e3dc4592cf8dda6ca1b5b8b98dc527531f168
+MemAvailable=10576500 kB (needs >= 6815744)
+Diff in <home>/loom-judge/4e3b35f6-r1/crates/loom-store/src/lib.rs:69:
+ mod run_events;
+ mod run_usage;
+ mod runs;
+-mod sealed;
+ mod schedules;
++mod sealed;
+ mod seed;
+ mod session_archive;
+ mod session_cwds;
+Diff in <home>/loom-judge/4e3b35f6-r1/crates/loom-store/src/pending_gate_ops.rs:145:
+ 
+ /// Pending rows minted strictly before `before_instant` that a caller was told about: the boot sweep owes each a synthetic failure nudge.
+ pub(crate) fn list_surfaced_pending(conn: &Connection, before_instant: &str) -> Result<Vec<PendingGateOpRow>, StoreError> {
+-    query_all(conn, "SELECT * FROM pending_gate_ops WHERE surfaced_pending = 1 AND state = 'pending' AND started_at < ?1", [before_instant], op)
++    query_all(
++        conn,
++        "SELECT * FROM pending_gate_ops WHERE surfaced_pending = 1 AND state = 'pending' AND started_at < ?1",
++        [before_instant],
++        op,
++    )
+ }
+ 
+ /// The complement: pending rows nobody was told about, which are owed no nudge.
+Diff in <home>/loom-judge/4e3b35f6-r1/crates/loom-store/src/pending_gate_ops.rs:152:
+ pub(crate) fn list_unsurfaced_pending(conn: &Connection, before_instant: &str) -> Result<Vec<PendingGateOpRow>, StoreError> {
+-    query_all(conn, "SELECT * FROM pending_gate_ops WHERE surfaced_pending = 0 AND state = 'pending' AND started_at < ?1", [before_instant], op)
++    query_all(
++        conn,
++        "SELECT * FROM pending_gate_ops WHERE surfaced_pending = 0 AND state = 'pending' AND started_at < ?1",
++        [before_instant],
++        op,
++    )
+ }
+ 
+ /// An exact op id always wins; otherwise a reference of at least eight characters resolves when exactly one candidate starts with it. The scope
+Diff in <home>/loom-judge/4e3b35f6-r1/crates/loom-store/src/schedules/tests.rs:28:
+ #[test]
+ fn a_schedule_round_trips_and_an_unknown_id_reads_nothing() {
+     let conn = db();
+-    let stored = ScheduleRow { prompt: Some("  keep spacing  ".to_owned()), kind: "auditor".to_owned(), ..row("s1", "2026-12-02T09:00:00.000Z") };
++    let stored =
++        ScheduleRow { prompt: Some("  keep spacing  ".to_owned()), kind: "auditor".to_owned(), ..row("s1", "2026-12-02T09:00:00.000Z") };
+     insert(&conn, &stored).unwrap();
+     assert_eq!(get(&conn, "s1").unwrap(), Some(stored), "a non-blank prompt is stored verbatim, not trimmed");
+     assert_eq!(get(&conn, "missing").unwrap(), None);
+LEG-EXIT=1
+EXIT=0

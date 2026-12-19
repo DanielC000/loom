@@ -1,0 +1,21 @@
+sourceTree=b75963d4e8f3414a9ceba395e935e67101d552a3
+snapshotTree=a4d95100764be04eebacb1def80e3b59c539866e
+jobsPlanned=9
+mode=mutants
+tag=r37f-mut
+oses=windows
+mutantsRun=m00-control-identity,m7258-first-mcp-call-no-longer-delivers-r37,m7259-resumed-claim-never-marks-delivered-r37,m7260-resumed-manager-told-twice-r37,m7261-defer-event-at-every-streak-from-threshold-r37,m7262-defer-notice-loses-its-remedy-sentence-r37,m7263-boot-resume-delivers-before-any-mcp-call-r37,m7264-defer-notice-gets-the-generic-bypass-tail-r37,m7265-generic-tail-resumed-r37
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=3aeabbdcb52fd7a63748d7db9cf99eb58e20c1f7	run=49073652290.1
+windows-m7258-first-mcp-call-no-longer-delivers-r37	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=3aeabbdcb52fd7a63748d7db9cf99eb58e20c1f7	run=49073652290.1
+windows-m7259-resumed-claim-never-marks-delivered-r37	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=3aeabbdcb52fd7a63748d7db9cf99eb58e20c1f7	run=49073652290.1
+windows-m7260-resumed-manager-told-twice-r37	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=3aeabbdcb52fd7a63748d7db9cf99eb58e20c1f7	run=49073652290.1
+windows-m7261-defer-event-at-every-streak-from-threshold-r37	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=3aeabbdcb52fd7a63748d7db9cf99eb58e20c1f7	run=49073652290.1
+windows-m7262-defer-notice-loses-its-remedy-sentence-r37	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=3aeabbdcb52fd7a63748d7db9cf99eb58e20c1f7	run=49073652290.1
+windows-m7263-boot-resume-delivers-before-any-mcp-call-r37	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=3aeabbdcb52fd7a63748d7db9cf99eb58e20c1f7	run=49073652290.1
+windows-m7264-defer-notice-gets-the-generic-bypass-tail-r37	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=3aeabbdcb52fd7a63748d7db9cf99eb58e20c1f7	run=49073652290.1
+windows-m7265-generic-tail-resumed-r37	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=3aeabbdcb52fd7a63748d7db9cf99eb58e20c1f7	run=49073652290.1

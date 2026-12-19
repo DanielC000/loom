@@ -1,0 +1,15 @@
+sourceTree=3f9603b45f7cd8efac61c8e58a94b74910a3ed9b
+snapshotTree=80a302b0bad763e1771bef1ee762a3a1786248d7
+jobsPlanned=2
+mode=scenarios
+tag=r41b-scn
+oses=windows,linux
+target=ts
+scenarios=boot-removes-the-worktree-and-deletes-the-branch-of-a-worker-whose-landing-is-already-recorded-when-nothing-retains-them,human-git-checkout-branch-and-commit-hold-one-vault-pause-lease-while-their-locked-git-call-runs-and-leave-none,boot-pass-b-leaves-the-worktree-of-a-project-deleted-during-pass-a-and-removes-the-clean-worktree-of-a-project-kept,forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=242b85786d0c20f3692cd3dddd0ec31f7207c59b	run=49918772867.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=242b85786d0c20f3692cd3dddd0ec31f7207c59b	run=49918772867.1

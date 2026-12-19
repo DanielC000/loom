@@ -1,0 +1,47 @@
+chunk 2/20: 19 of 381 scenarios
+project-links-lifecycle
+audit-repo-reads
+db-legacy-schedules-created-by-reads-null-not-human
+mcp-manager-events-search-is-scoped-to-its-own-project
+merge-gate-interval-counter-resets-after-a-green-periodic-gate
+merge-gate-skips-a-docs-only-landing-but-not-a-code-one
+rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable
+ws-term-survives-malformed-and-mistyped-frames
+companion-lifecycle-flags-and-logs
+contract-manager-startup-text
+e2e-board-bulk-hold-priority
+e2e-settings-project-config-merge-unset-mask
+mcp-initialize-and-tools
+merge-quarantine-batch-raise
+gate-concurrency-is-bounded-by-the-cap
+platform-git-checkout-refuses-unsafe-names
+rest-profile-crud
+queue-agent-entries-are-read-only
+setup-skill-tools
+
+(node:10093) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-links-lifecycle  a link joins two distinct existing projects once, is listed, and deleting it is idempotent  (11 checks, 1231ms)
+PASS  audit-repo-reads  repo_read_file, repo_grep and repo_glob read the source repo with bounds and refuse paths that leave it, binary files and bad patterns  (20 checks, 4846ms)
+PASS  db-legacy-schedules-created-by-reads-null-not-human  a schedules table without created_by opens in place: the old schedule keeps its name, cron, kind and enabled flag, its author reads null and is never invented, and a schedule created afterwards records its author  (7 checks, 3165ms)
+PASS  mcp-manager-events-search-is-scoped-to-its-own-project  events_search on the manager surface returns only the caller's project, has no projectId argument, and cannot be steered to another project's rows by kind, session or task filters  (14 checks, 9912ms)
+PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 82059ms)
+PASS  merge-gate-skips-a-docs-only-landing-but-not-a-code-one  under a red gate command a landing that changes only files under docs/ is let through without running the gate, while a landing that changes code is refused  (3 checks, 43121ms)
+PASS  rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable  a REST profile with role workspace-auditor or auditor is refused 400 while manager, worker, platform, setup and a null role are accepted, and the Setup Assistant's profile_create refuses workspace-auditor, auditor, platform and setup but allows manager and worker  (15 checks, 5500ms)
+PASS  ws-term-survives-malformed-and-mistyped-frames  a /ws/term viewer that sends non-object JSON, stdin with a missing, null or non-string data field, or resize frames with bad dimensions keeps its socket and nothing malformed reaches the engine, while the next valid stdin frame does  (17 checks, 6562ms)
+PASS  companion-lifecycle-flags-and-logs  restricted tools, lead mode and auto-recycle are boolean switches set per companion, recycle needs an exhausted context, upgrade answers the session, and the conversation logs start empty  (22 checks, 7743ms)
+PASS  contract-manager-startup-text  the startup prompt a manager's engine receives when its session starts is pinned in full  (1 checks, 9002ms)
+PASS  e2e-board-bulk-hold-priority  bulk hold/release and priority writes persist per card, stamp heldBy, and a refused write leaves the rest alone  (17 checks, 74ms)
+PASS  e2e-settings-project-config-merge-unset-mask  project config PATCH: deep merge by default, unset/replace grammar, blank clears, sessionEnv masked on read with untouched secrets kept, collisions refused  (40 checks, 91ms)
+PASS  mcp-initialize-and-tools  loom-tasks answers initialize and lists exactly its documented tool set  (5 checks, 4557ms)
+PARTIAL  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a clear the same batch is a real attempt that lands  (1 checks, 1 SKIPPED, 5787ms)
+        ~ SKIPPED the batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  gate-concurrency-is-bounded-by-the-cap  worker self-check gates from different workers never run more at once than gate_queue's cap  (1 checks, 67415ms)
+PASS  platform-git-checkout-refuses-unsafe-names  the Platform Lead's git_checkout refuses option-like, reflog and ref-path branch names itself and leaves HEAD where it was  (5 checks, 5564ms)
+PASS  rest-profile-crud  profile create/get/delete round-trip  (4 checks, 11ms)
+PASS  queue-agent-entries-are-read-only  a manager's queued direction cannot be edited, reordered or deleted by the human  (5 checks, 22685ms)
+PASS  setup-skill-tools  skill_list and skill_write manage user skills behind the confirm gate and refuse bundled skill names  (9 checks, 5560ms)
+
+19/19 scenarios green, 198 checks, 1 skipped
+CHUNK 2/20 EXIT=0
+SCRIPT_EXIT=0

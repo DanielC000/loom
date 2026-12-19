@@ -1,0 +1,13 @@
+diff --git a/xtask/src/authz.rs b/xtask/src/authz.rs
+index 8e3690d73..87942619a 100644
+--- a/xtask/src/authz.rs
++++ b/xtask/src/authz.rs
+@@ -54,7 +54,7 @@ fn store_test_hooks(packages: &[Package]) -> Vec<String> {
+         }
+     }
+     for p in packages.iter().filter(|p| p.name != STORE) {
+-        for d in p.deps.iter().filter(|d| d.name == STORE && d.kind != Kind::Dev) {
++        for d in p.deps.iter().filter(|d| d.name == STORE) {
+             for f in d.features.iter().filter(|f| hooks.contains(f)) {
+                 found.push(format!("{}: enables {STORE}/{f} outside dev-dependencies", p.name));
+             }

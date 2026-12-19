@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-a-folder-two-levels-below-it-once-it-is-a-repository-of-its-own  a torn final latch at the key of an unregistered repository Y is held for the registered folder two levels below Y that is missing at the first boot, and still after it is mounted as a repository of its own; an unrelated repository is never held  (8 checks, 7206ms)
+        x (boot 2, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [1,[[true,true]],null] got [2,[[true,true]],{"id":"e890f8bba6a0208db3527c8f","ids":["e890f8bba6a0208db3527c8f"],"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-236Py0","branch":"(unknown — boot could not resolve which repo/branch this protects)","reason":"boot found 1 CORRUPT/unparsable quarantine latch(es) matching N
+        x (boot 2, folders mounted) the torn file is left as written and is the only file -- expected ["{",["80aa5879a6bed38d7bf4e7e3.json"]] got ["{",["80aa5879a6bed38d7bf4e7e3.json","e890f8bba6a0208db3527c8f.json","faaa1b0578da6ad6c98ab27d.json"]]
+        x (boot 3, folders mounted) every claiming folder is listed once as a placeholder bound to its project, the unrelated repository is not held, and nothing else is listed -- expected [1,[[true,true]],null] got [2,[[true,true]],{"id":"e890f8bba6a0208db3527c8f","ids":["e890f8bba6a0208db3527c8f"],"repoPath":"<home>\\AppData\\Local\\Temp\\ljr-236Py0","branch":"(unknown — boot could not resolve which repo/branch this protects)","reason":"boot found 1 CORRUPT/unparsable quarantine latch(es) matching N
+        x (boot 3, folders mounted) the torn file is left as written and is the only file -- expected ["{",["80aa5879a6bed38d7bf4e7e3.json"]] got ["{",["80aa5879a6bed38d7bf4e7e3.json","e890f8bba6a0208db3527c8f.json","faaa1b0578da6ad6c98ab27d.json"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:30688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-held-for-a-folder-two-levels-below-it-once-it-is-a-repository-of-its-own: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-keeps-a-torn-latch-at-an-unregistered-repository-s-key-hel-1795970117513.log
+
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2590-a-refused-spawn-is-not-redirected-to-the-live-manager",
+  "firstPass": "killed",
+  "scenario": "db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one",
+  "check": "a spawn redirect is on record under the live manager, from the event trigger, for its agent -- expected [\"event-trigger\",\"446f0ed9-cc08-48e9-b93d-b646f96a7107\"] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a spawn redirect is on record under the live manager, from the event trigger, for its agent -- expected [\"event-trigger\",\"625553d9-c65f-4a7c-8611-9111cec55648\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a spawn redirect is on record under the live manager, from the event trigger, for its agent -- expected [\"event-trigger\",\"c7fa37b8-34f8-4334-9a32-f55a6fa97122\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0720662441c9bdb5f9d838049281e74ffbeb470b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ }
+]

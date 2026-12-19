@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-merge-gate-interval-is-human-only-bounded-and-clears-a-gate-owed-on-a-cadence-change  mergeGateInterval accepts 1..1000 integers over the human PATCH and refuses 0, 1001, 1.5, a string and null without changing the stored value, neither operator surface may set it or clear it by unset, prefix or replace, the status reports the resulting cadence, and a human cadence change (but not a no-op or an interval edit while the gate is on) clears a gate-next owed  (23 checks, 11481ms)
+        x the Lead refuses to set it, naming the key -- {"ok":true,"projectId":"e930d227-f105-4499-80af-c0f2988365b7","config":{"orchestration":{"mergeGateInterval":9}}}
+        x the Lead refuses to unset it
+        x and the prefix that holds it
+        x and a replace that would drop it
+        x none of the refusals changed the stored orchestration config -- expected "{\"mergeGateInterval\":5}" got undefined
+        ! TypeError: Cannot read properties of undefined (reading 'mergeGateInterval') |     at Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/5bd5c5582621/judge/scenarios/b1-rest-r1-human-only.mjs:85:115) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/5bd5c5582621/judge/lib/runner.mjs:202:9)
+
+0/1 scenarios green (stopped at first red: --bail), 23 checks, 0 skipped
+
+--- stderr ---
+(node:2104) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

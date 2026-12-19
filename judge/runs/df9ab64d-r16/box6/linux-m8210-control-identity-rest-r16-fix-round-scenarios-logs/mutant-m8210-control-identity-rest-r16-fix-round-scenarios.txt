@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-6e43554c4bf7cdfee0b832b9554651bc4f005878-97d084ff-lane1/packages/daemon/.judge-mutant-m8210-control-identity-rest-r16-fix-round-scenarios/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  rest-a-terminal-stop-on-a-codex-agent-session-is-refused-and-a-real-shell-still-stops  DELETE /api/terminals/<id> on a live codex-harness agent session answers ok but leaves the session and its engine alive, while the same route stops a real host shell and the ordinary session stop still stops the codex session  (13 checks, 3074ms)
+PASS  rest-a-host-shell-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives  when the daemon's logs directory is replaced by a file, a host shell started afterwards is still accepted and stays listed alive, the daemon stays up and answers, it reports the failed log, and a shell started with the logs directory back gets its log file (the shell leg of the TS test, which spawns a shell, where the agent scenario below drives an agent session)  (8 checks, 1284ms)
+PASS  rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-class  with remote access enabled on a loopback-range bind, a gateway token and a TLS pair, the daemon opens a second listener on its own port that speaks TLS only (the loopback listener stays plain HTTP), where a request without a token is refused with the token-required body even from a loopback peer, a write is Tier-0 forbidden even with a token, the browser origin must be the listener's own, and a WebSocket upgrade is forwarded  (14 checks, 3041ms)
+PASS  rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body  the plan-usage poll, reached through a judge-owned proxy standing in for the constant endpoint and sent a planted fake token, reports a clean unavailable status for a 302 (the redirect target is never contacted and the token never reaches it), for an endpoint that never answers (settled on the daemon's own timeout) and for a body past the byte cap, each with its own reason  (14 checks, 19389ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/4 scenarios green, 49 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1282055) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

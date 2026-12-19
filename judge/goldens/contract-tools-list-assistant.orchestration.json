@@ -1,0 +1,272 @@
+[
+  {
+    "name": "chat_reply",
+    "description": "Reply to the user talking to you over the Loom Companion chat channel (e.g. Telegram). Pass the reply `text`; it is delivered VERBATIM back to the chat you're bound to. This is your ONLY way to reach that user — on an ordinary turn, the incoming chat message was injected as this turn, and calling chat_reply is how your answer gets OUT (it does NOT loop back in as a new turn). IT ALSO WORKS on a PROACTIVE turn you did NOT receive an incoming message for (a heartbeat, a reminder, or an `[loom:alert]` push) — the daemon resolves the SAME bound channel for that turn too, so there is nothing to wait for: if something in a proactive turn is worth surfacing, call chat_reply with it directly instead of holding it back for the user to message first. A `{delivered:false}` result (e.g. `no-target`) means there genuinely is no channel to reach right now — that's the only case to hold back and wait. A `route-flagged-non-private` reason is DIFFERENT and PERMANENT: this route was flagged because it does not confirm as a private chat, and Loom will deliberately withhold every reply to it until a human re-binds it — retrying chat_reply here will never succeed, so if you're bound to another channel, tell the user there instead; otherwise there is nothing more to do this turn. A `route-unbound` reason is ALSO PERMANENT for this attempt: the route has no live binding at all (it was never bound, or its binding was revoked) — if this is your configured HOME route, the fix is for a human to change it (not re-bind), so just like `route-flagged-non-private`, tell the user on another channel if you're bound to one, otherwise there is nothing more to do. A `timeout` reason is DIFFERENT from all of the above: it means the send did not CONFIRM within the bound, but it may still have reached the chat (a late response can land after the cutoff) — treat it as UNKNOWN, never as a confirmed failure. Do NOT automatically resend the same text on a `timeout` — if the original did land late, a resend duplicates it for the user; instead wait for the user's own next message, and only speak again if they indicate they didn't receive it. Mirrors worker_report: emit one clean, final reply. Optional `voice:true` asks to SPEAK this reply instead of texting it — it only has effect when the user's voice-reply setting is 'auto' (their own on/off choice always wins otherwise); omit it (or pass false) to send plain text.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "voice": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "memory_list",
+    "description": "List YOUR OWN durable memory entries as compact {name, description, pinned} entries. Consult this to see what you already remember before authoring a new entry or answering from memory.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "memory_read",
+    "description": "Read the FULL MEMORY.md of one of YOUR OWN durable memory entries by name. Returns {name, content}, or {error} if there's no such entry. Above ~48000 chars content spills to a scratch file instead of inlining, and the response becomes {name, contentFile, contentChars, note}.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "memory_remove",
+    "description": "Remove one of YOUR OWN durable memory entries by name (curation/dedup). Returns the updated compact memory list, or {error} if there's no such entry.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "memory_write",
+    "description": "Author or REFINE one of YOUR OWN durable memory entries (a fact worth remembering across conversations, private to you). `content` is the FULL MEMORY.md (frontmatter `name`/`description`/`pinned` + body). Authoring an EXISTING `name` REWRITES it in place — supply the whole refined content (no appending, keep it bounded and self-consistent). A NEW name that closely duplicates an existing memory is REJECTED with a note telling you to refine the existing one instead. Returns the updated compact memory list, or {error}.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "my_context",
+    "description": "Read YOUR OWN context occupancy (no args — server-derived from your session). Returns {loomSessionId, engineSessionId, ctxInputTokens, contextWindow, pct, model, measuredAt, ctxMidTurn, gateCommand}: pct is your measured context size as a percentage of your model's window. `ctxMidTurn` is true only while `ctxInputTokens`/`pct` were measured DURING the still-running turn (Loom's mid-turn sampler); false means you're idle (the reading is your last completed turn's, accurate while idle) or the current turn hasn't been re-sampled yet (may be stale). APPROXIMATE: other writes (an error, a process-state change, an engine-session-id rotation, a capability patch) also bump the same `lastActivity`, so one `false` is not proof the reading is stale; it self-corrects on the next sampler tick. Use it at a clean seam to self-assess — a manager to decide whether to recycle_me, a worker to worker_report that it's getting heavy. `loomSessionId` is the id the DAEMON uses for you (what managers, event rows and peer frames name you by); state it when SELF-IDENTIFYING in a report. `engineSessionId` is the SEPARATE id the engine assigns (your own scratchpad/transcript/tool-results paths are namespaced under it); explicit `null` (never an absent key) until the SessionStart hook has captured it. Both are v4 uuids that look alike: an id read off the ENGINE's transcript path or harness tool-results directory is ALWAYS the engine one, and reporting it as \"my session\" silently fails to match Loom-stamped rows. Loom's OWN scratch dir (`LOOM_SCRATCH_DIR`, where a spilled `rowsFile` lands) is keyed by the LOOM session id, a second legitimate route. Prefer `loomSessionId` unless you mean the engine's id. If not yet measured (no completed turn), pct is null and `measured:false` is set explicitly — contextWindow/model then reflect your CONFIGURED profile model, not a fake reading. `mergeGate` (READ-ONLY — cadence and interval are HUMAN-only) is {cadence: \"every\"|\"interval\"|\"never\", interval: number|null, ungatedSinceLastPass, nextLandingGated, gateOwed}: `every` = every merge runs the gate; `interval` = gate off but every N-th landing still runs it (ungatedSinceLastPass counts branches landed WITHOUT a passing gate since the last pass); `never` = gate off, no interval (ungatedSinceLastPass is the \"unverified on main\" figure). `nextLandingGated` is whether the NEXT landing of ONE branch will run the gate; `gateOwed` means a periodic gate failed (or a human asked) so every landing is gated until one passes. `gateCommand` is the project's RESOLVED build/DoD gate, READ-ONLY: {configured:true, command, timeoutMs} when set, else {configured:false, command:null, note, timeoutMs} — when unconfigured, ASK THE OWNER to set one (a human-only action); never hand-roll a gate command into a worker's DoD. `timeoutMs` is the RESOLVED gate timeout (what the gate enforces); never guess or carry an inherited figure. Margin facts: (1) a step is auto-extended past `timeoutMs` while it keeps producing output, so exceeding it does NOT by itself mean failure; (2) the merge gate's retry-after-timeout runs with NO extension, so first attempt = timeoutMs + one extension (~2x) while a retry is a HARD timeout — state (1) and (2) together or the margin is computed against the wrong ceiling; (3) the extension is refused if the child has been idle for a while; (4) a retry fires only for a non-genuine failure — a timeout is retry-eligible, a clean non-zero exit (real test failure) never retries. `composerDirtyLen` is a count of characters possibly still sitting UNSUBMITTED in YOUR OWN composer from an earlier delivery that never confirmed (null when not live in this process; 0 means genuinely clean, NOT unknown) — non-zero with no turn progressing MAY mean your last message never landed; one Enter in your terminal (or worker_flush, if you're a worker) recovers a genuinely stranded one. `composerDirtyLenBelieved` (same null-vs-0 discipline) is the OPTIMISTIC counterpart: `composerDirtyLen` never assumes a defensive clear-prefix landed, `composerDirtyLenBelieved` always does. Read them TOGETHER: equal means nothing to doubt; Believed LOWER means a clear was attempted and is unresolved, the gap being how many characters are in doubt. ⚠️ NOT decisive alone: a GIVE-UP SUPPRESSED mark (Loom believed your turn started because output followed its final Enter) has no automatic clear path on its own generation and can read non-zero indefinitely with nothing stranded; it clears when a LATER unrelated delivery confirms. Pressing Enter (or worker_flush) is the free disambiguator. `unconfirmedDeliveryMs` is an EARLIER signal: milliseconds since your CURRENT generation's Enter was written, while it stays unconfirmed — null (an ABSENT signal, not a measured zero) when nothing is outstanding or the session isn't live in this process; a number the INSTANT a write is outstanding. It does NOT distinguish 'still within the retry budget' from 'already gave up, outcome unknown' (giving up never resets it). Cross-check composerDirtyLen: zero there while this is non-null means genuinely in-flight and never given up; non-zero is ambiguous (this generation's give-up, or stale residue from an earlier one). If you are a Companion (chat_reply is on your tool list), the response ALSO includes `companion`: {bindings: [{channel, voiceReplies}], lastDelivery: {channel, text, viaVoice, sentAt} | null} — your OWN bound channel(s) + effective voice-reply mode, and the last reply you delivered (`text` IS the clip's transcript when `viaVoice` is true). `columns` is your project's RESOLVED board layout — the SAME array the `board_column_create/rename/delete` tools return, readable without a mutating call. Each entry carries at least {key, label, role, excludeFromIdleWatchdog}; role and excludeFromIdleWatchdog are OPTIONAL and ABSENT when not set (today's default: unroled / not discounted from the idle watchdog), never a measured `false`.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "notify_lead",
+    "description": "Relay a message to YOUR OWN project's live manager/lead — the one bounded escalation lever an owner-facing non-manager (assistant-role) session has. There is no target param: this always reaches your own project's manager, never any other session or project. Delivers to the LIVE manager session ONLY (never a worker or other role there); if no manager is live right now, the message is durably BOARDED as a task on your project's OWN board instead of being dropped — its manager will see it next time it attaches. Returns `deliveryStatus` (delivered-live | queued | boarded) plus `taskId` when boarded. Rate-limited per session. The message is framed and delivered as a SUBORDINATE RELAY, not an owner-authored instruction — the manager treats it as a claim to weigh/verify (same treatment class as a worker_report), even when you're relaying something the owner told you to pass along. Use this instead of writing 'lead, take note' into shared memory or any other workaround — this is the sanctioned channel.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "reminder_cancel",
+    "description": "Cancel one of YOUR OWN recurring reminders by id (scoped — can never touch another session's reminder). Returns {cancelled}.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "reminderId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reminderId"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "reminder_create",
+    "description": "Create a RECURRING reminder that fires a proactive [loom:reminder] turn into YOUR OWN session on a cron schedule (5-field cron expression) — distinct from the one-shot wake_me. `prompt` is what you'll be re-prompted with EVERY time it fires; `label` is an optional human-facing name. The reply route is captured SERVER-SIDE from your current turn (you never pass one), so a later fire can chat_reply back to the SAME chat. Starts armed immediately. Returns {reminderId, nextFireAt}, or {error} on an invalid cron expression.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "cron": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "cron",
+        "prompt"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "reminder_list",
+    "description": "List YOUR OWN recurring reminders (any enabled state) as {id, cron, prompt, label, enabled, nextFireAt}.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "skill_author",
+    "description": "Author or REFINE one of YOUR OWN personal skills (a reusable playbook, private to you and isolated from Loom's shared skills). `content` is the FULL SKILL.md (frontmatter `name`/`description` + body). Authoring an EXISTING `name` REWRITES it in place — supply the whole improved content (no appending, keep it bounded and self-consistent). A NEW name that closely duplicates an existing skill is REJECTED with a note telling you to refine the existing one instead. Returns the updated compact skill list, or {error}.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "skill_list",
+    "description": "List YOUR OWN personal skills as compact {name, description} entries. Consult this when a request may match something you've learned before, then skill_read the one that fits to load it in full.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "skill_read",
+    "description": "Read the FULL SKILL.md of one of YOUR OWN personal skills by name — the on-demand full load. Use it after skill_list identifies a relevant skill, to load its steps before acting. Returns {name, content}, or {error} if there's no such skill. Above ~48000 chars content spills to a scratch file instead of inlining, and the response becomes {name, contentFile, contentChars, note}.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "skill_remove",
+    "description": "Remove one of YOUR OWN personal skills by name (curation/dedup). Returns the updated compact skill list, or {error} if there's no such skill.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  }
+]

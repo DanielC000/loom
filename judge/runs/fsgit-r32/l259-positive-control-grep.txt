@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=6612552KB min=2621440KB waited=0s at 2026-12-10T08:49:22.990Z
+packages/daemon/src/gateway/server.ts:82:import { getWorkerDiffCached, resolveWorkerBranchInfo } from "../git/worktrees.js";
+packages/daemon/src/gateway/server.ts:5571:      const worker = await resolveWorkerBranchInfo(p.repoPath, loomBranches, taskMap, { goneBranchLedger: deps.db.getGoneBranchLedgerFacts(p.id, "primary") });
+packages/daemon/src/git/worktrees.ts:9713:/** One entry of the Git tab's worker-branch enrichment — see {@link resolveWorkerBranchInfo}. */
+packages/daemon/src/git/worktrees.ts:9736:export async function resolveWorkerBranchInfo(
+EXIT=0

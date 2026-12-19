@@ -1,0 +1,111 @@
+RAM-GATE FreePhysicalMemory=3400612KB min=524288KB waited=0s at 2026-12-10T08:42:39.707Z
+judgebox run, commit 7efa8ceb2ddf7fda9af6aa1c4e6fa9e9f8c877b7 tree 7a14e28bcce5bc448f6c1ca7ca65610ace2fd74d (card 717db802, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/717db802/mutants.json 
+MEM MemAvailable: 11302160 kB
+== control (unmutated): loom boot_order the_early_settle_reconcile_runs_before_the_stale_reconcile  ran=1 failed=0
+== m6752 the-early-recycle-reconciles-run-after-the-stale-reconcile  file=crates/loom/src/boot.rs  filter=the_early_settle_reconcile_runs_before_the_stale_reconcile
+-      let recycle_settle_early =
+        reconcile_recycle_settles_early(&store, &probes).await.context("reconciling the recycle settles the last run lost")?;
+    let halted_recycle_early =
+        reconcile_halted_recycle_early(&store, &probes).await.context("reconciling the halted recycles the last run left")?;
+    trace.push(Step::ReconcileRecycleEarly);
+
+    // Runs before any session registry exists, so nothing live can be flipped. TS notifies the fleet feed per row, but its listeners are installed
+    // only when the gateway is built (server.ts:958, 974), after this step, so there is nothing to notify.
+    let recovered = store.session_recover_stale().await.context("marking the previous run's sessions exited")?;
+
++      let recovered = store.session_recover_stale().await.context("marking the previous run's sessions exited")?;
+    let recycle_settle_early =
+        reconcile_recycle_settles_early(&store, &probes).await.context("reconciling the recycle settles the last run lost")?;
+    let halted_recycle_early =
+        reconcile_halted_recycle_early(&store, &probes).await.context("reconciling the halted recycles the last run left")?;
+    trace.push(Step::ReconcileRecycleEarly);
+
+m6752 BAD-SPEC old occurs 0 times
+== control (unmutated): loom boot_order the_archive_backstop_spares_a_parked_worker  ran=1 failed=0
+== m6753 the-backfills-run-after-the-stale-reconcile  file=crates/loom/src/boot.rs  filter=the_archive_backstop_spares_a_parked_worker
+-      backfill_sessions(&store).await;
+    trace.push(Step::BackfillSessions);
+
+    let probes: Arc<dyn Probes> = Arc::new(FsProbes::new(claude_dirs(env).projects_root()));
+    // @decision 08c81809 — the early recycle reconciles run BEFORE the stale reconcile and the derivations: afterwards a reparent moves zero rows
+    // and is invisible to the derivation, which reads the rows the reconcile returns.
+    let recycle_settle_early =
+        reconcile_recycle_settles_early(&store, &probes).await.context("reconciling the recycle settles the last run lost")?;
+    let halted_recycle_early =
+        reconcile_halted_recycle_early(&store, &probes).await.context("reconciling the halted recycles the last run left")?;
+    trace.push(Step::ReconcileRecycleEarly);
+
+    // Runs before any session registry exists, so nothing live can be flipped. TS notifies the fleet feed per row, but its listeners are installed
+    // only when the gateway is built (server.ts:958, 974), after this step, so there is nothing to notify.
+    let recovered = store.session_recover_stale().await.context("marking the previous run's sessions exited")?;
+
++      trace.push(Step::BackfillSessions);
+
+    let probes: Arc<dyn Probes> = Arc::new(FsProbes::new(claude_dirs(env).projects_root()));
+    let recycle_settle_early =
+        reconcile_recycle_settles_early(&store, &probes).await.context("reconciling the recycle settles the last run lost")?;
+    let halted_recycle_early =
+        reconcile_halted_recycle_early(&store, &probes).await.context("reconciling the halted recycles the last run left")?;
+    trace.push(Step::ReconcileRecycleEarly);
+
+    let recovered = store.session_recover_stale().await.context("marking the previous run's sessions exited")?;
+    backfill_sessions(&store).await;
+
+m6753 BAD-SPEC old occurs 0 times
+== control (unmutated): loom boot_order the_derivation_keeps_exactly  ran=1 failed=0
+== m6754 the-derivation-keeps-a-worker-whose-task-landed  file=crates/loom/src/recover/orphans.rs  filter=the_derivation_keeps_exactly
+-          if column_key_for_role(&columns, "terminal") == Some(task.column_key.as_str()) {
++          if false && column_key_for_role(&columns, "terminal") == Some(task.column_key.as_str()) {
+m6754 KILLED ran=1 failed=1
+test recovery::the_derivation_keeps_exactly_the_workers_and_managers_a_crash_recovery_may_resume ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 4.78s
+thread 'recovery::the_derivation_keeps_exactly_the_workers_and_managers_a_crash_recovery_may_resume' (2498940) panicked at crates/loom/tests/boot_order.rs:729:9:
+  left: [("blocked", "M", Some(Blocked), true), ("dead-healed", "M", None, false), ("landed", "M", None, false), ("ok", "M", Some(Done), true)]
+ right: [("blocked", "M", Some(Blocked), true), ("dead-healed", "M", None, false), ("ok", "M", Some(Done), true)]
+== control (unmutated): loom boot_order each_pending_settle_lands_in_its_own_bucket  ran=1 failed=0
+== m6755 is-durably-resumable-ignores-a-missing-working-directory  file=crates/loom/src/resume/durable.rs  filter=each_pending_settle_lands_in_its_own_bucket
+-          && probes.cwd_exists(&session.cwd)
+}
++          && (probes.cwd_exists(&session.cwd) || true)
+}
+m6755 BAD-SPEC old occurs 0 times
+== m6756 the-derivation-keeps-a-parked-worker  file=crates/loom/src/recover/orphans.rs  filter=the_derivation_keeps_exactly
+-          if store.session_is_worker_parked(w.id.clone()).await? {
++          if false && store.session_is_worker_parked(w.id.clone()).await? {
+m6756 KILLED ran=1 failed=1
+test recovery::the_derivation_keeps_exactly_the_workers_and_managers_a_crash_recovery_may_resume ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 9.29s
+thread 'recovery::the_derivation_keeps_exactly_the_workers_and_managers_a_crash_recovery_may_resume' (2502704) panicked at crates/loom/tests/boot_order.rs:729:9:
+  left: [("blocked", "M", Some(Blocked), true), ("dead-healed", "M", None, false), ("ok", "M", Some(Done), true), ("parked", "M", None, false)]
+ right: [("blocked", "M", Some(Blocked), true), ("dead-healed", "M", None, false), ("ok", "M", Some(Done), true)]
+== m6757 the-derivation-keeps-a-worker-with-a-recycle-successor  file=crates/loom/src/recover/orphans.rs  filter=the_derivation_keeps_exactly
+-          if store.session_has_successor(w.id.clone()).await? {
++          if false && store.session_has_successor(w.id.clone()).await? {
+m6757 KILLED ran=1 failed=1
+test recovery::the_derivation_keeps_exactly_the_workers_and_managers_a_crash_recovery_may_resume ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 3.98s
+thread 'recovery::the_derivation_keeps_exactly_the_workers_and_managers_a_crash_recovery_may_resume' (2504677) panicked at crates/loom/tests/boot_order.rs:729:9:
+  left: [("blocked", "M", Some(Blocked), true), ("dead-healed", "M", None, false), ("ok", "M", Some(Done), true), ("superseded", "M", None, false)]
+ right: [("blocked", "M", Some(Blocked), true), ("dead-healed", "M", None, false), ("ok", "M", Some(Done), true)]
+== control (unmutated): loom lib the_latest_done_or_blocked_report_awaits_review  ran=1 failed=0
+== m6758 a-blocked-report-does-not-await-review  file=crates/loom/src/recover/awaiting.rs  filter=the_latest_done_or_blocked_report_awaits_review
+-          Some("blocked") => ReportedState::Blocked,
++          Some("blocked") => return NOT_AWAITING,
+m6758 KILLED ran=1 failed=1
+test recover::awaiting::tests::the_latest_done_or_blocked_report_awaits_review ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 422 filtered out; finished in 0.00s
+thread 'recover::awaiting::tests::the_latest_done_or_blocked_report_awaits_review' (2508612) panicked at crates/loom/src/recover/awaiting.rs:77:9:
+  left: (None, false)
+ right: (Some(Blocked), true)
+== m6759 the-archive-backstop-archives-a-parked-worker  file=crates/loom/src/recover/archive.rs  filter=the_archive_backstop_spares_a_parked_worker
+-                  Ok(true) => continue,
++                  Ok(true) => {}
+m6759 KILLED ran=1 failed=1
+test recovery::the_archive_backstop_spares_a_parked_worker_and_a_run_and_the_backfill_never_touches_a_session_about_to_be_recovered ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 0.31s
+thread 'recovery::the_archive_backstop_spares_a_parked_worker_and_a_run_and_the_backfill_never_touches_a_session_about_to_be_recovered' (2509276) panicked at crates/loom/tests/boot_order.rs:775:9:
+  left: Some("2026-12-10T08:45:30.576Z")
+ right: None
+EXIT-mutants=0
+EXIT=0

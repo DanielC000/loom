@@ -1,0 +1,183 @@
+RAM-GATE FreePhysicalMemory=5146300KB min=524288KB waited=0s at 2026-12-17T01:41:54.108Z
+# MemAvailable=11358968kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): c2ebc651c579aad0fff56d1bd7889b531465bc34
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): c44adf7b47c3fb982e7d618e9395da719c637e05
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 6b1fc3d8dc7c28144f3a8cf55c0dc0a34451efad47332aabe46e7ddbb0757a2a
++ git apply --check <home>/loom-judge/r-4deac1f1-r20/m7681.patch
++ git apply <home>/loom-judge/r-4deac1f1-r20/m7681.patch
+ crates/loom/src/rate_limit/decide.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ nice -n 10 cargo test -j 4 --locked -p loom --no-fail-fast -- --test-threads=4 rate_limit::decide
+   Compiling loom v0.0.0 (<home>/loom-judge/r-4deac1f1-r20/tree/crates/loom)
+warning: unused variable: `ceiling_seconds`
+   --> crates/loom/src/rate_limit/decide.rs:243:9
+    |
+243 |     let ceiling_seconds = now_ms / 1000.0 + MAX_PLAUSIBLE_RESET_MS / 1000.0;
+    |         ^^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_ceiling_seconds`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (lib) generated 1 warning (run `cargo fix --lib -p loom` to apply 1 suggestion)
+warning: `loom` (lib test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.24s
+     Running unittests src/lib.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/loom-9574401243ffe6d6)
+
+running 19 tests
+test rate_limit::decide::tests::a_bailed_cap_still_arms_the_global_reset ... ok
+test rate_limit::decide::tests::a_known_reset_parks_to_the_reset_plus_the_buffer_with_a_grace_deadline_and_none_to_the_default_backoff ... ok
+test rate_limit::decide::tests::a_near_exhausted_weekly_window_does_not_override_a_hook_reset_but_does_without_one ... ok
+test rate_limit::decide::tests::a_billing_error_is_never_a_rate_limit_and_the_error_text_is_a_backstop ... ok
+test rate_limit::decide::tests::a_status_window_with_a_passed_or_missing_reset_is_not_a_reset ... ok
+test rate_limit::decide::tests::a_tripped_backoff_never_shortens_a_known_reset ... ok
+test rate_limit::decide::tests::a_reset_is_read_from_the_three_places_a_hook_may_carry_it ... ok
+test rate_limit::decide::tests::c5_a_nine_day_reset_arms_no_global_reset_and_a_seven_day_one_does ... ok
+test rate_limit::decide::tests::a_type_label_is_a_short_token_and_never_free_text ... ok
+test rate_limit::decide::tests::consecutive_quick_re_caps_escalate_the_backoff_and_the_third_bails ... ok
+test rate_limit::decide::tests::h1_a_bogus_hook_reset_is_ignored_and_the_status_weekly_reset_wins ... ok
+test rate_limit::decide::tests::h2_a_bogus_hook_reset_with_no_status_is_no_reset ... ok
+test rate_limit::decide::tests::h3_a_plausible_weekly_hook_reset_still_wins_the_max ... ok
+test rate_limit::decide::tests::h4_the_global_reset_and_the_park_follow_the_weekly_status_reset ... ok
+test rate_limit::decide::tests::only_a_stop_failure_can_be_a_usage_limit ... ok
+test rate_limit::decide::tests::the_backoff_is_capped_at_the_ceiling ... ok
+test rate_limit::decide::tests::the_first_cap_and_a_slow_re_cap_reset_the_streak ... ok
+test rate_limit::decide::tests::the_global_reset_is_armed_only_inside_the_window_floor_and_the_ceiling ... ok
+test rate_limit::decide::tests::the_quick_gap_is_inclusive ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 1207 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/loom-9d27f2d4b73a7dfc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/boot_order-6ccc0bf1469a935d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/build_script-4aef3b6931208e34)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/cap_drain_registry-9a77594fdc329cc6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/claim_builder-eb5a662eb9510931)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/close_releases_home-b7402239d85aa374)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/crash_surface-c3c170c80aed5073)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/env_manifest-bceea7952c0cfc0d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/failed_boot_release-352ad2def4253bbb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/fleet_signals-3262a801f31a8bb7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/gitignore-093d69c6a2ee9db9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/home_normalised_once-436de64ec0704996)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/real_home_precheck-5216592bea0aa5d9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/recycle_carry-c3a8577c4575260a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/recycle_late-7dcc8b386c0d33ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/resolve_spawn-3194b8ce2145c389)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/scheduler_surface-0a6a51b91d524bb1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/session_recorder-2366eadc2a9edddf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/skill_warning-e2a6aef22c7c3e07)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/spawn_world-43da5e581063d092)
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): c44adf7b47c3fb982e7d618e9395da719c637e05
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 6b1fc3d8dc7c28144f3a8cf55c0dc0a34451efad47332aabe46e7ddbb0757a2a
+GIT-DIFF-LINES=0
+EXIT=0

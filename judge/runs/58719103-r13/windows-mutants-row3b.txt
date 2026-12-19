@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=4841988KB min=2621440KB waited=0s at 2026-12-01T09:31:52Z
+OK   m3786-the-roster-read-never-carries-a-mid-turn-verdict  exit=1  killed (rule-3 confirmed) by mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads: x (setup) the planted reading is the one read back while the worker is idle -- expected ["2026-12-01T10:32:10.364Z",false] got [null,false]  91s
+OK   m3787-worker-status-never-reads-mid-turn  exit=1  killed (rule-3 confirmed) by mcp-ctx-mid-turn-is-true-only-while-busy-with-a-reading-at-or-after-the-turn-start-on-all-three-reads: x a busy worker with a reading an hour after its last activity reads true on all three reads -- expected [true,true,true] got [true,false,true]  57s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

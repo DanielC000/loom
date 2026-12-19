@@ -1,0 +1,27 @@
+card a937bcbb: box-job.sh exports TMPDIR/TMP/TEMP under the run dir; isolated proof on judgebox
+tip under test: c7565b8ac8331599232f405fa3baa76da0382feb (tree 6bd32fab31b142ec452970a85e7f31c2e08b9e13), box-job.sh export at line 23 (landed by 905f06fd0)
+leg: ssh-run --host judgebox --scenarios session-start-ready,session-stop-escalates-and-reaps-descendants, through gated-run --remote judgebox
+result: EXIT=0, 2/2 scenarios green, 12 checks (logs: linux-scenarios.txt, linux-scenarios-provenance.txt, SUMMARY.txt)
+
+method (box side, read-only outside ~/loom-judge):
+  1. stamp file created inside the judge work area (~/loom-judge), existence checked
+  2. before: user-owned top-level entries in /tmp = 3140; of those newer than the stamp = 0
+  3. leg runs; mid-run `ls <run dir>/t` sampled over ssh
+  4. after: user-owned top-level entries in /tmp = 3140; newer than the stamp = 0
+  5. run dirs left for this tree after the leg = 0; the stamp file was then removed
+
+mid-run listing of <run dir>/t (names only, run dir path scrubbed):
+  gated-run-XXXXXX
+  jg-XXXXXX
+  lj-empty-gitconfig
+  lj-XXXXXX      (engine dirs, three seen)
+  ljr-XXXXXX     (two seen)
+  node-compile-cache
+
+before/after: /tmp unchanged (3140 -> 3140, 0 newer than the stamp); the judge, reference daemon and fake-engine temp all landed in <run dir>/t and went with the run dir.
+
+notes:
+  - an earlier identical leg (same tip, same two scenarios, EXIT=0, 2/2 green) had a stamp that failed to be created (a pipe cut the ssh command short), so its /tmp comparison was invalid and is not claimed; its mid-run listing showed the same lj-XXXXXX dirs under <run dir>/t.
+  - other seats' runs (their own work dirs under ~/loom-judge, own TMPDIR) were live on the box during the leg; none writes to /tmp by its own export, and 0 new user-owned /tmp entries appeared, but a /tmp write by them would also have shown, so the 0 covers the whole user's /tmp, not only this run.
+  - not covered: /tmp entries owned by other users, nested dirs under existing /tmp entries, and entries removed within the window (find sees only what exists after the leg).
+privacy: categories only (box home, box user and address never written here).

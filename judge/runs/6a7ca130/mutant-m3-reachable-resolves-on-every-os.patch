@@ -1,0 +1,9 @@
+--- a/crates/loom-setup-host/src/project_validate/probe.rs
++++ b/crates/loom-setup-host/src/project_validate/probe.rs
+@@ -46,5 +46,5 @@
+     );
+-    if verbatim {
++    if verbatim || true {
+         super::paths::resolve(path).into()
+     } else {
+         path.into()

@@ -1,0 +1,486 @@
+[
+ {
+  "id": "m4137-memory-read-lists-eleven-mentions",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(9) a note citing twelve shared cards lists the first ten, in text order, and says it was cut: mentions, whole -- expected [[{\"kind\":\"card\",\"id\":\"41f94acb\"},{\"kind\":\"card\",\"id\":\"dd70b289\"},{\"kind\":\"card\",\"id\":\"a34a72dd\"},{\"kind\":\"card\",\"id\":\"1c95f66d\"},{\"kind\":\"card\",\"id\":\"913643fa\"},{\"kind\":\"card\",\"id\":\"c23707b1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(9) a note citing twelve shared cards lists the first ten, in text order, and says it was cut: mentions, whole -- expected [[{\"kind\":\"card\",\"id\":\"2b8a808b\"},{\"kind\":\"card\",\"id\":\"14d952ba\"},{\"kind\":\"card\",\"id\":\"2e4341ed\"},{\"kind\":\"card\",\"id\":\"9f991c7d\"},{\"kind\":\"card\",\"id\":\"2e56b34f\"},{\"kind\":\"card\",\"id\":\"c309f45e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(9) a note citing twelve shared cards lists the first ten, in text order, and says it was cut: mentions, whole -- expected [[{\"kind\":\"card\",\"id\":\"b70b292c\"},{\"kind\":\"card\",\"id\":\"f6ed4ac3\"},{\"kind\":\"card\",\"id\":\"87fb4740\"},{\"kind\":\"card\",\"id\":\"f6341963\"},{\"kind\":\"card\",\"id\":\"280ec2cf\"},{\"kind\":\"card\",\"id\":\"53a7ae66",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4138-a-card-only-one-note-cites-is-a-mention",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(2) a card that resolves to a real task but that no other note cites is not a mention: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"25196d44\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) a card that resolves to a real task but that no other note cites is not a mention: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"ee526a83\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) a card that resolves to a real task but that no other note cites is not a mention: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"3fb85998\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4139-an-expired-note-lists-its-mentions",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(6) the expired note itself lists nothing: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"cd2a3a36\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) the expired note itself lists nothing: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"b0b6f750\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) the expired note itself lists nothing: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"36085ca2\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4140-an-expired-note-connects-a-live-note",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(6) a live note whose only sharer has expired is not connected: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"39b9e4fc\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) a live note whose only sharer has expired is not connected: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"3b8f6d24\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) a live note whose only sharer has expired is not connected: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"f8ddf189\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4141-a-wikilinked-id-is-not-masked-out-of-the-card-mentions",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(7) an id inside a wikilink is masked out, so the bare citation elsewhere has no sharer: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"9035bec0\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) an id inside a wikilink is masked out, so the bare citation elsewhere has no sharer: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"c08a68b4\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) an id inside a wikilink is masked out, so the bare citation elsewhere has no sharer: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"29df5c70\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4142-an-id-inside-a-decision-anchor-is-also-a-card-mention",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(7) an id inside an anchor is a decision mention and never also a card mention: mentions, whole -- expected [[{\"kind\":\"decision\",\"id\":\"e4395af1\"}],false] got [[{\"kind\":\"card\",\"id\":\"e4395af1\"},{\"kind\":\"decision\",\"id\":\"e4395af1\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) an id inside an anchor is a decision mention and never also a card mention: mentions, whole -- expected [[{\"kind\":\"decision\",\"id\":\"b19cd8f4\"}],false] got [[{\"kind\":\"card\",\"id\":\"b19cd8f4\"},{\"kind\":\"decision\",\"id\":\"b19cd8f4\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) an id inside an anchor is a decision mention and never also a card mention: mentions, whole -- expected [[{\"kind\":\"decision\",\"id\":\"1576d20e\"}],false] got [[{\"kind\":\"card\",\"id\":\"1576d20e\"},{\"kind\":\"decision\",\"id\":\"1576d20e\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4143-a-bare-ratio-is-a-path-mention",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(4) two notes sharing only a bare ratio and a one-letter pair are not connected: mentions, whole -- expected [[],false] got [[{\"kind\":\"path\",\"id\":\"3/3\"},{\"kind\":\"path\",\"id\":\"a/b\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) two notes sharing only a bare ratio and a one-letter pair are not connected: mentions, whole -- expected [[],false] got [[{\"kind\":\"path\",\"id\":\"3/3\"},{\"kind\":\"path\",\"id\":\"a/b\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) two notes sharing only a bare ratio and a one-letter pair are not connected: mentions, whole -- expected [[],false] got [[{\"kind\":\"path\",\"id\":\"3/3\"},{\"kind\":\"path\",\"id\":\"a/b\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4144-an-unresolvable-hex-token-is-a-card-mention",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(3) a hex token that resolves to no task is not a card mention even when two notes cite it: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"1234abcd\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) a hex token that resolves to no task is not a card mention even when two notes cite it: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"1234abcd\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) a hex token that resolves to no task is not a card mention even when two notes cite it: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"1234abcd\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4145-mentions-are-not-capped",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(9) a note citing twelve shared cards lists the first ten, in text order, and says it was cut: mentions, whole -- expected [[{\"kind\":\"card\",\"id\":\"bccaa8e1\"},{\"kind\":\"card\",\"id\":\"072b3f1e\"},{\"kind\":\"card\",\"id\":\"56d21c03\"},{\"kind\":\"card\",\"id\":\"1570bf2e\"},{\"kind\":\"card\",\"id\":\"08956ed3\"},{\"kind\":\"card\",\"id\":\"6978aa23",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(9) a note citing twelve shared cards lists the first ten, in text order, and says it was cut: mentions, whole -- expected [[{\"kind\":\"card\",\"id\":\"0c390f19\"},{\"kind\":\"card\",\"id\":\"4fe33e7e\"},{\"kind\":\"card\",\"id\":\"086d6299\"},{\"kind\":\"card\",\"id\":\"d025e308\"},{\"kind\":\"card\",\"id\":\"0fb6a616\"},{\"kind\":\"card\",\"id\":\"df044822",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(9) a note citing twelve shared cards lists the first ten, in text order, and says it was cut: mentions, whole -- expected [[{\"kind\":\"card\",\"id\":\"eb770bae\"},{\"kind\":\"card\",\"id\":\"e6d0ba2b\"},{\"kind\":\"card\",\"id\":\"e6fde9c4\"},{\"kind\":\"card\",\"id\":\"f133451c\"},{\"kind\":\"card\",\"id\":\"cdfbf9f5\"},{\"kind\":\"card\",\"id\":\"81f64b40",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4146-a-hex-run-longer-than-eight-yields-a-card-candidate",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(8) an eight-hex prefix inside a longer hex run is not a card mention: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"bcee8023\"}],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(8) an eight-hex prefix inside a longer hex run is not a card mention: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"017c6a20\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(8) an eight-hex prefix inside a longer hex run is not a card mention: mentions, whole -- expected [[],false] got [[{\"kind\":\"card\",\"id\":\"0715f5c3\"}],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4147-a-card-id-keeps-its-case",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path",
+  "check": "(8) an uppercase id is the same card, listed lowercase: mentions, whole -- expected [[{\"kind\":\"card\",\"id\":\"11842a22\"}],false] got [[],false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(8) an uppercase id is the same card, listed lowercase: mentions, whole -- expected [[{\"kind\":\"card\",\"id\":\"8df841b1\"}],false] got [[],false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(8) an uppercase id is the same card, listed lowercase: mentions, whole -- expected [[{\"kind\":\"card\",\"id\":\"64c7a717\"}],false] got [[],false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fce33405a495fda056a5d0336d6917c256665bd0",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ }
+]

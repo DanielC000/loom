@@ -1,0 +1,16 @@
+Rust std on Windows, `Path::metadata` and `fs::canonicalize`, for the same directory `<dir>\repo` (with `repo\sub`) and its trailing-dot alias in every prefix kind.
+Throwaway binary built with `rustc -O p.rs` outside the repo, run as `p.exe <dir>`; labels and results only, no paths. Compare with node-prefix-kinds-measurement.txt.
+
+plain repo.          metadata_is_dir=Ok(true) canonicalize_ok=true
+device repo          metadata_is_dir=Ok(true) canonicalize_ok=true
+device repo.         metadata_is_dir=Ok(true) canonicalize_ok=true
+device repo. sub     metadata_is_dir=Ok(true) canonicalize_ok=true
+verbatim repo        metadata_is_dir=Ok(true) canonicalize_ok=true
+verbatim repo.       metadata_is_dir=Err(NotFound) canonicalize_ok=false
+verbatimUNC repo     metadata_is_dir=Ok(true) canonicalize_ok=true
+verbatimUNC repo.    metadata_is_dir=Err(NotFound) canonicalize_ok=false
+UNC repo             metadata_is_dir=Ok(true) canonicalize_ok=true
+UNC repo.            metadata_is_dir=Ok(true) canonicalize_ok=true
+plain x.\..\repo     metadata_is_dir=Ok(true) canonicalize_ok=true
+
+Reading: plain and UNC aliases are FOUND by Rust while Node reports them missing, so the refusal is needed there; device aliases are found by both; verbatim aliases are missing for both.

@@ -1,0 +1,10 @@
+--- a/crates/loom-setup-host/src/project_validate/probe.rs
++++ b/crates/loom-setup-host/src/project_validate/probe.rs
+@@ -41,6 +41,6 @@
+ fn reachable(path: &str) -> std::borrow::Cow<'_, str> {
+-    if super::WINDOWS && !path.is_empty() {
++    if super::WINDOWS {
+         super::paths::resolve(path).into()
+     } else {
+         path.into()
+     }

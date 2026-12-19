@@ -1,0 +1,36 @@
+RAM-GATE FreePhysicalMemory=3434412KB min=524288KB waited=1s at 2026-12-16T14:48:18.294Z
+judgebox run, commit de484624a7ff020f5a957534487dc940124af12f tree 3528bb482c7cd6a0de50902b529546e1a8674fbe (card 9b812231, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11249196 kB
+Diff in <home>/loom-judge/9b812231-fmt-2979/crates/loom/src/boot.rs:296:
+ 
+ async fn check_lock_at_home(env: &Env, lock: &HomeLock) -> Result<()> {
+     let (checked, held) = (env.clone(), lock.clone());
+-    tokio::task::spawn_blocking(move || real_home::lock_is_at_home(&held, &checked)).await.context("checking the home lock against the home")??;
++    tokio::task::spawn_blocking(move || real_home::lock_is_at_home(&held, &checked))
++        .await
++        .context("checking the home lock against the home")??;
+     Ok(())
+ }
+ 
+Diff in <home>/loom-judge/9b812231-fmt-2979/crates/loom/src/boot.rs:489:
+         std::fs::remove_dir_all(&scratch.0).unwrap_or_default();
+         let env = agent_env(&scratch.0, &scratch.0.join("home"), &scratch.0.join("real").join(".loom"));
+         let progress = BootProgress::default();
+-        let prepared = prepare_with(&env, &progress, || {}, || {}).await.unwrap_or_else(|e| unreachable!("a plain home was refused: {e:#}"));
++        let prepared =
++            prepare_with(&env, &progress, || {}, || {}).await.unwrap_or_else(|e| unreachable!("a plain home was refused: {e:#}"));
+         assert!(prepared.trace.contains(&Step::OpenStore) && progress.home_cleared(), "the boot went through the check to an open store");
+         prepared.store.close().await;
+     }
+Diff in <home>/loom-judge/9b812231-fmt-2979/crates/loom/src/boot.rs:506:
+         }
+         let env = agent_env(&scratch.0, &x.join(".loom"), &scratch.0.join("real").join(".loom"));
+         let progress = BootProgress::default();
+-        let prepared = prepare_with(&env, &progress, || {}, || {}).await.unwrap_or_else(|e| unreachable!("a linked home was refused: {e:#}"));
++        let prepared =
++            prepare_with(&env, &progress, || {}, || {}).await.unwrap_or_else(|e| unreachable!("a linked home was refused: {e:#}"));
+         assert!(progress.home_cleared(), "a linked home that never changed is cleared");
+         prepared.store.close().await;
+         assert!(target.join(".loom").join("daemon.lock").is_file(), "the claim landed behind the link");
+EXIT-fmt=1
+EXIT=1

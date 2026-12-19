@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11239140KB min=2621440KB waited=0s at 2026-12-13T22:26:42.282Z
+OK   m87-claude-code-env-reaches-engine  exit=1  killed (rule-3 confirmed) by session-spawn-env-scrub-and-disallowed-tools: x inherited CLAUDECODE, CLAUDE_CODE_*, ANTHROPIC_* and the Bedrock bearer never reach the engine -- expected [] got ["CLAUDECODE","CLAUDE_CODE_JUDGE_P  51s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

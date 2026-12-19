@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=6505436KB min=2621440KB waited=0s at 2026-12-13T17:33:32.962Z
+{"include":[{"os":"windows","runner":"windows-2025","kind":"scenarios","target":"rust","ids":["contract-tools-list-manager","contract-tools-list-manager-supervised","contract-tools-list-manager-linked","mcp-conformance-suite"],"name":"windows-scenarios","timeoutMinutes":180},{"os":"linux","runner":"ubuntu-24.04","kind":"scenarios","target":"rust","ids":["contract-tools-list-manager","contract-tools-list-manager-supervised","contract-tools-list-manager-linked","mcp-conformance-suite"],"name":"linux-scenarios","timeoutMinutes":180}]}
+EXIT=0

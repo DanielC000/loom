@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8027-a-verdict-reusing-merge-confirm-leaves-the-workers-queued-idle-notice-in-place",
+  "firstPass": "killed",
+  "scenario": "pty-worker-idle-while-its-verdict-reusing-merge-confirm-is-in-flight-never-has-its-merge-parked-notice-reach-the-manager",
+  "check": "the manager's turns carry no idle notice for the merged worker -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's turns carry no idle notice for the merged worker -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's turns carry no idle notice for the merged worker -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2912dc63506a9eef6bbfb2769135b5917862e3d4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T10:40:18.243Z"
+ }
+]

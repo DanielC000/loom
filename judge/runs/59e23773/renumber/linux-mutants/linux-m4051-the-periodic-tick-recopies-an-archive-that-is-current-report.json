@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4051-the-periodic-tick-recopies-an-archive-that-is-current",
+  "firstPass": "killed",
+  "scenario": "periodic-snapshot-tick-leaves-an-archive-that-is-already-current-alone",
+  "check": "(no-op) the same tick left the current archive as it was -- expected \"a sentinel the tick must not overwrite\\n\" got \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"a881b79f-9dc7-4ec9-8050-be7935943b47\\\",\\\"timestamp\\\":\\\"2026-12-05T05:09:54.938Z\\\",\\\"sessionId\\\":\\\"dc5eca5b-58cc-4",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(no-op) the same tick left the current archive as it was -- expected \"a sentinel the tick must not overwrite\\n\" got \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"7b7f18e5-6c82-4621-90f5-f9a83a48c649\\\",\\\"timestamp\\\":\\\"2026-12-05T05:10:11.155Z\\\",\\\"sessionId\\\":\\\"0309d576-2fb7-4",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(no-op) the same tick left the current archive as it was -- expected \"a sentinel the tick must not overwrite\\n\" got \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"40ef82c9-b484-40be-981d-b6ea97b3e0f2\\\",\\\"timestamp\\\":\\\"2026-12-05T05:10:27.349Z\\\",\\\"sessionId\\\":\\\"f63aae3e-b571-4",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "86c8eb92d9b6279c3f50a3d10d7d7819d9c183a6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T05:09:00.119Z"
+ }
+]

@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib project_routes::
+diff --git a/a/crates/loom-gateway/src/project_routes.rs b/b/crates/loom-gateway/src/project_routes.rs
+index 81faea8..f41caa1 100644
+--- a/a/crates/loom-gateway/src/project_routes.rs
++++ b/b/crates/loom-gateway/src/project_routes.rs
+@@ -163,7 +163,7 @@ pub async fn purge(State(state): State<AppState>, Path(id): Path<String>, header
+     };
+     let typed = given.as_ref().and_then(|b| b.get("confirmName")).and_then(Value::as_str).map(str::to_owned);
+     let action = ProjectAction::Purge;
+-    let confirm = || Confirm::Name(typed.clone());
++    let confirm = || Confirm::NotAsked;
+     precheck(&state, &id, action, confirm()).await?;
+     let rows = state.store.project_purge_preview(id.clone()).await.map_err(|e| failed(&e))?;
+     let done = backed_up_delete(&state, &id, action, confirm()).await?;

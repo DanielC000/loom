@@ -1,0 +1,276 @@
+RAM-GATE FreePhysicalMemory=4984424KB min=524288KB waited=0s at 2026-12-16T18:41:21.683Z
+# MemAvailable=11140408kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 52c715b290a3ac3ad20c7169edc4a6bfe1de47f9
+# leg: tests  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ nice -n 10 cargo test -j 4 --locked -p loom --no-fail-fast -- --test-threads=4 kill_in_flight kill_all crash_watch claim_builder wake fleet fresh
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-store)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-2f667dc3-r12/tree/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.25s
+     Running unittests src/lib.rs (target/debug/deps/loom-7e97d2b12a6204a2)
+
+running 122 tests
+test crash_watch::judge::tests::a_recovery_in_the_same_millisecond_as_the_trigger_but_after_it_in_the_log_resolves_it ... ok
+test crash_watch::judge::tests::a_live_session_with_no_attempt_is_timed_from_its_death ... ok
+test crash_watch::judge::tests::a_live_session_is_recovered_only_once_it_has_stayed_up_since_its_last_attempt ... ok
+test crash_watch::judge::tests::a_starting_session_settles_on_a_later_tick ... ok
+test crash_watch::judge::tests::a_trigger_after_the_recovery_in_the_log_opens_a_new_episode_even_at_the_same_millisecond ... ok
+test crash_watch::judge::tests::an_attempt_counts_by_its_place_in_the_log_even_when_the_clock_stepped_back_or_tied ... ok
+test crash_watch::judge::tests::attempts_and_abandonment_count_from_the_last_recovery_only ... ok
+test crash_watch::judge::tests::no_trigger_means_no_candidate ... ok
+test canonical_git::tests::every_call_gets_fresh_unused_graft_and_shallow_sentinels_and_the_repo_parent_as_the_ceiling ... ok
+test crash_watch::tests::a_recovery_is_filed_against_the_events_it_was_judged_on_and_left_for_the_next_tick_when_the_store_refuses_it ... ok
+test crash_watch::tests::a_manager_with_no_live_worker_and_no_replayed_work_resumes_silently_and_one_with_a_stake_is_told ... ok
+test crash_watch::tests::a_session_that_stayed_live_is_recovered_its_counter_resets_and_its_banner_clears ... ok
+test crash_watch::tests::a_resumed_manager_is_told_unless_its_wake_has_nothing_to_recheck_and_a_stranded_report_points_at_the_review ... ok
+test crash_watch::tests::a_resumed_worker_is_told_what_its_last_report_allows ... ok
+test crash_watch::tests::a_structural_refusal_or_a_pause_skips_the_candidate_before_any_attempt_is_filed ... ok
+test crash_watch::tests::at_the_cap_it_gives_up_once_with_an_event_a_banner_and_a_notice_to_the_live_manager ... ok
+test crash_watch::tests::an_attempt_refused_by_a_halt_is_taken_back_and_never_walks_the_worker_to_a_false_give_up ... ok
+test crash_watch::tests::no_attempt_is_filed_and_nothing_is_resumed_when_a_human_acted_on_the_session_after_the_read ... ok
+test crash_watch::tests::the_attempt_is_filed_before_the_resume_and_counts_even_when_the_resume_fails ... ok
+test crash_watch::tests::the_resume_decides_at_the_kill_epoch_read_when_the_candidate_is_picked_not_later ... ok
+test gitignore::tests::a_fresh_file_gets_every_entry ... ok
+test recycle::settle::tests::a_dead_successor_hands_the_fleet_back_and_the_marker_is_cleared_after ... ok
+test crash_watch::tests::a_tick_that_panics_ends_only_that_tick_and_the_next_one_runs ... ok
+test resume::tests::fleet::a_codex_row_is_refused_by_name_never_retried_and_never_listed_as_a_plain_failure ... ok
+test crash_watch::tests::a_stop_waits_for_the_tick_that_is_mid_call_and_no_call_starts_after_it ... ok
+test resume::tests::fleet::a_live_duplicate_and_an_ordinary_refusal_are_failures_tried_once ... ok
+test resume::tests::fleet::a_spawn_or_recycle_in_flight_refusal_is_transient_and_a_live_holder_is_not ... ok
+test resume::tests::fleet::a_stop_before_an_entry_leaves_it_and_the_rest_unattempted ... ok
+test resume::tests::fleet::a_stop_during_the_wait_interrupts_the_entry_and_it_is_not_a_failure ... ok
+test resume::tests::fleet::a_stop_that_lands_during_an_attempt_starts_no_new_one_even_when_the_release_is_ready ... ok
+test resume::tests::fleet::a_worker_refused_by_the_task_claim_is_skipped_never_failed_and_any_other_role_is_a_failure ... ok
+test resume::tests::fleet::an_attempt_refused_as_closed_after_a_stop_is_interrupted_and_before_a_stop_is_a_failure ... ok
+test resume::tests::crash_episode::a_stop_the_human_asked_for_ends_the_episode_so_the_watcher_does_not_resume_it_and_a_new_crash_starts_a_fresh_cap ... ok
+test resume::tests::fleet::an_exit_pending_refusal_is_retried_after_the_id_is_released_and_then_resumes ... ok
+test resume::tests::fleet::a_crash_recovery_over_the_real_service_resumes_manager_then_worker_and_never_waits_on_a_hook ... ok
+test resume::tests::fleet::the_retry_stops_at_the_attempt_limit_and_the_entry_is_failed ... ok
+test resume::tests::fleet::the_retry_stops_at_the_wall_clock_deadline_when_the_id_is_never_released ... ok
+test current_plan::tests::through_the_entry_point_with_real_git_a_plan_edited_after_the_commit_arrives_fresh_with_head_and_mtime ... ok
+test resume::tests::fleet::an_entry_that_cannot_be_resumed_is_failed_and_the_pass_goes_on_to_the_next ... ok
+test resume::tests::fleet::the_boot_resume_starts_through_the_registry_so_the_task_claim_refuses_a_second_worker_of_the_task ... ok
+test resume::tests::fresh::a_failed_spawn_leaves_the_row_exited_with_its_error ... ok
+test resume::tests::fresh::a_manager_start_in_a_barred_project_is_refused_and_a_plain_one_is_not ... ok
+test resume::tests::fresh::a_manager_start_inserts_a_live_row_and_spawns_a_fresh_claude ... ok
+test resume::tests::fresh::a_manager_start_of_a_worker_profile_with_a_human_grant_is_allowed ... ok
+test resume::tests::fresh::a_plain_start_enforces_the_check_and_a_worker_profile_with_a_human_grant_carries_nothing_onto_it ... ok
+test resume::tests::fresh::a_plain_start_forces_plain_and_an_auto_start_follows_the_profile ... ok
+test resume::tests::fresh::a_start_error_maps_to_the_failure_the_route_answers ... ok
+test resume::tests::fresh::a_profile_derived_manager_is_refused_beside_a_live_manager_too ... ok
+test resume::tests::fresh::a_rolled_back_fresh_start_never_words_its_error_as_a_resume ... ok
+test resume::tests::fresh::a_second_live_manager_of_the_agent_is_refused_naming_the_holder_and_writes_nothing ... ok
+test resume::tests::fresh::a_start_that_forces_a_codex_manager_to_claude_files_its_audit_event ... ok
+test resume::tests::fresh::an_agent_driven_manager_start_of_a_worker_profile_with_a_human_grant_is_refused ... ok
+test resume::tests::fresh::an_unknown_agent_is_refused_before_anything_is_written ... ok
+test resume::tests::fresh::two_simultaneous_manager_starts_of_one_agent_spawn_exactly_one ... ok
+test resume::tests::fresh::an_agent_driven_manager_start_is_a_manager_start_in_every_other_way ... ok
+test resume::tests::kickoff::a_fresh_session_is_named_for_its_role_and_a_worker_for_its_agent ... ok
+test resume::tests::kill_all::a_failed_park_check_is_logged_and_neither_the_live_workers_nor_the_other_parked_ones_are_missed ... ok
+test resume::tests::kill_all::a_failed_retirement_is_logged_the_worker_is_still_stopped_and_every_later_worker_is_still_handled ... ok
+test resume::tests::kill_all::a_held_row_that_cannot_be_read_is_retried_then_decided_from_its_claim_and_otherwise_left_alone_and_reported ... ok
+test resume::tests::kill_all::a_live_worker_is_retired_before_its_stop_is_requested ... ok
+test resume::tests::kill_all::a_worker_only_the_registry_holds_is_retired_then_stopped_once_after_the_live_rows_and_before_the_parked_ones ... ok
+test resume::tests::kill_all::the_registry_is_swept_even_when_the_worker_rows_cannot_be_listed_and_the_error_is_still_answered ... ok
+test resume::tests::kill_all::the_kill_stops_and_counts_live_workers_only_and_retires_parked_ones_too ... ok
+test resume::tests::kill_in_flight::a_boot_or_crash_recovery_pass_that_decided_before_a_kill_skips_the_worker_and_never_counts_a_crash ... ok
+test resume::tests::kill_in_flight::a_boot_pass_with_no_pause_check_of_its_own_is_held_by_the_pause_at_the_claim ... ok
+test resume::tests::kill_in_flight::a_boot_recovery_that_began_before_a_kill_resumes_its_manager_and_skips_its_worker ... ok
+test resume::tests::kill_in_flight::a_fresh_worker_start_that_decided_before_a_kill_is_refused_at_its_claim_and_its_worker_is_retired ... ok
+test resume::tests::kill_in_flight::a_crash_recovery_the_kill_refused_closes_its_episode_so_no_later_tick_gives_up ... ok
+test resume::tests::kill_in_flight::a_human_resume_decided_before_the_kill_is_refused_and_one_decided_after_it_starts ... ok
+test resume::tests::kill_in_flight::a_kill_refused_start_whose_retirement_cannot_be_filed_fails_closed_and_its_wake_is_dropped ... ok
+test resume::tests::kill_in_flight::a_non_worker_the_registry_holds_survives_the_kill ... ok
+test resume::tests::kill_in_flight::a_park_wake_in_flight_when_the_whole_kill_ran_is_dropped_by_the_retirement_the_walk_filed ... ok
+test resume::tests::kill_in_flight::a_park_wake_is_held_by_a_pause_latched_after_its_own_check_and_a_plain_wake_is_not ... ok
+test resume::tests::kill_in_flight::a_park_wake_that_passed_its_pause_check_is_deferred_when_a_kill_lands_before_its_claim ... ok
+test resume::tests::kill_in_flight::a_restore_clicked_before_the_kill_is_refused_even_when_it_first_runs_after_the_kill ... ok
+test resume::tests::kill_in_flight::a_restore_decided_before_the_kill_is_refused_too ... ok
+test resume::tests::kill_in_flight::a_start_whose_slot_is_in_place_is_retired_and_stopped_the_moment_it_is_up_even_with_an_archived_row_the_count_leaves_out ... ok
+test resume::tests::kill_in_flight::a_wake_of_an_unparked_worker_that_a_kill_refused_is_deferred_once_and_the_next_tick_never_resumes_it ... ok
+test resume::tests::kill_in_flight::an_unattended_resume_that_decided_before_a_kill_is_refused_at_its_claim_even_after_the_pause_is_lifted ... ok
+test resume::tests::kill_in_flight::an_unattended_resume_that_passed_its_own_pause_check_is_held_by_a_pause_latched_before_its_claim ... ok
+test resume::tests::kill_in_flight::the_crash_recoverer_reads_the_real_epoch_and_carries_the_epoch_it_was_given_to_the_claim ... ok
+test resume::tests::park_wake::a_due_wake_of_a_parked_worker_with_a_free_seat_brings_it_back_and_ends_the_park ... ok
+test resume::tests::park_wake::a_failure_no_later_tick_can_fix_drops_the_wake_and_tells_the_manager ... ok
+test resume::tests::park_wake::a_full_cap_defers_the_wake_and_tells_the_manager_once_per_episode ... ok
+test resume::tests::park_wake::a_pause_holds_the_wake_before_the_cap_is_even_looked_at ... ok
+test resume::tests::park_wake::a_wake_for_a_session_that_cannot_be_resumed_at_all_is_dropped_without_a_manager_note ... ok
+test resume::tests::park_wake::a_wake_that_is_not_for_a_parked_worker_reads_no_plan ... ok
+test resume::tests::park_wake::the_current_plan_of_a_timed_wake_is_read_after_the_resume_and_queued_alone ... ok
+test resume::tests::park_wake::the_episode_ends_when_the_worker_resumes_so_a_later_full_cap_tells_the_manager_again ... ok
+test resume::tests::recycle_settle::a_ready_successor_owns_the_fleet_and_the_predecessor_is_then_stopped_and_the_marker_cleared ... ok
+test resume::tests::recycle_settle::a_successor_that_dies_before_ready_hands_the_fleet_back_and_is_retired ... ok
+test resume::tests::stop::stopping_a_worker_cancels_its_wakes_and_files_the_retirement_before_the_answer ... ok
+test resume::tests::recycle_settle::halted::the_watchs_reclaim_queues_behind_an_actor_that_is_inside_its_move_and_then_hands_the_fleet_back_wholly ... ok
+test resume::tests::unpark::a_resume_of_a_parked_worker_ends_the_park_and_deletes_its_own_wake_and_no_other ... ok
+test resume::tests::recycle_settle::halted::owed::every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert ... ok
+test spawn::resolve::tests::a_resume_or_a_recycle_resolves_a_codex_worker_and_a_fresh_mint_is_refused ... ok
+test spawn::resolve::tests::the_assistant_role_is_refused_on_a_fresh_mint_whether_explicit_or_from_the_profile ... ok
+test spawn::spawn_log::tests::a_fresh_spawn_names_the_session_and_its_arguments_with_the_resume_marker_none ... ok
+test usage::tests::a_fresh_hit_with_no_reset_is_limited_and_a_stale_one_is_not ... ok
+test usage::tests::a_reset_exactly_now_is_still_limited_and_one_millisecond_past_is_clear_even_for_a_fresh_hit ... ok
+test wake::park::tests::only_a_failure_that_clears_by_waiting_defers_a_park_wake ... ok
+test resume::tests::unpark::a_resume_of_a_worker_that_is_not_parked_files_no_unpark_and_deletes_no_wake ... ok
+test resume::tests::unpark::a_resume_that_fails_leaves_the_worker_parked_with_its_wake ... ok
+test wake::tests::a_deferred_wake_is_put_back_whole_and_fires_on_a_later_tick ... ok
+test resume::tests::unpark::at_a_full_cap_a_park_wake_defers_a_managers_resume_is_refused_and_a_plain_resume_is_not_counted ... ok
+test wake::tests::a_deferred_wake_that_cannot_be_put_back_is_recorded_as_lost ... ok
+test wake::tests::a_forged_frame_in_a_wake_note_is_escaped_and_loom_own_prefix_stays_live ... ok
+test wake::tests::a_frame_free_wake_note_is_delivered_verbatim ... ok
+test wake::tests::a_due_wake_for_a_live_session_is_claimed_and_delivered_as_its_own_turn ... ok
+test wake::tests::a_forged_frame_in_a_stored_wake_note_reaches_the_session_escaped ... ok
+test wake::tests::a_due_wake_waits_while_the_real_usage_record_holds_the_account_and_fires_once_it_is_stale ... ok
+test wake::tests::a_session_with_no_process_is_resumed_after_the_claim_and_before_its_note ... ok
+test wake::tests::a_stop_ends_the_pass_between_wakes_and_leaves_the_rest_unclaimed ... ok
+test wake::tests::a_wake_note_loses_its_variation_selector_and_control_chars ... ok
+test wake::tests::a_usage_hold_defers_a_wake_that_needs_a_resume_but_not_one_for_a_live_session ... ok
+test wake::tests::a_tick_that_panics_does_not_end_the_scheduler ... ok
+test wake::tests::a_wake_another_path_removed_after_the_read_is_not_acted_on ... ok
+test wake::tests::a_wake_that_cannot_be_delivered_stays_gone_and_says_why ... ok
+test wake::tests::the_pause_latch_answers_the_wake_seam_exactly_as_it_answers_itself ... ok
+test wake::tests::a_wake_that_is_not_yet_due_is_left_alone ... ok
+test wake::tests::a_wake_with_a_companion_route_is_never_claimed ... ok
+test wake::tests::an_unknown_recency_window_skips_the_whole_pass_and_claims_nothing ... ok
+
+test result: ok. 122 passed; 0 failed; 0 ignored; 0 measured; 985 filtered out; finished in 4.52s
+
+     Running unittests src/main.rs (target/debug/deps/loom-6167d446405e40b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-6e02216551898abe)
+
+running 4 tests
+test a_boot_refused_on_a_fresh_home_creates_no_directory ... ok
+test a_fleet_socket_connected_across_the_stop_is_closed_by_it_and_the_store_still_closes ... ok
+test recovery::the_archive_backstop_refreshes_an_older_snapshot_and_leaves_a_newer_one ... ok
+test recovery::the_recheck_reads_the_task_the_manager_and_the_stop_fresh ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.37s
+
+     Running tests/build_script.rs (target/debug/deps/build_script-23b3fc6e3e2cbc27)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-83b9fa32bba051b1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-95799a592d93a5b3)
+
+running 3 tests
+test a_live_gate_refuses_a_managers_resume_even_for_a_taskless_worker_but_never_a_park_wake ... ok
+test a_manager_resume_and_a_park_wake_carry_the_rows_own_manager_as_cap_and_seat ... ok
+test every_worker_claim_refuses_a_start_held_by_the_pause_or_decided_before_a_kill_all ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.23s
+
+     Running tests/close_releases_home.rs (target/debug/deps/close_releases_home-c81f965bc275560b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (target/debug/deps/crash_surface-fd74c6d9259742b6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-2dcada994a72046a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-046353ea06782cf5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-bdb30dc8eb19433a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-22de2397a2bf8dfe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (target/debug/deps/home_normalised_once-5a760239ade3af81)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (target/debug/deps/real_home_precheck-6bf082adf94a69e6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (target/debug/deps/recycle_carry-a854efa4e5961340)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-799ce869bfcc3cdf)
+
+running 2 tests
+test only_the_exact_halted_banner_is_cleared_never_another_orphaned_fleet_banner ... ok
+test a_platform_predecessor_is_told_only_about_its_wakes_and_questions ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.29s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-4bb67218b15d9558)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (target/debug/deps/scheduler_surface-75fd500ca80903f8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-16f64ac80c7c967a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-0c5c1e91dbf8c6df)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-91fec64270efd707)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0
+EXIT=0

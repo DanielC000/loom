@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15079536KB min=2621440KB waited=0s at 2026-12-19T04:10:10.823Z
+OK   m3026-hook-session-start-live-id-never-moves  exit=1  killed (rule-3 confirmed) by hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript: x (4) the context is read from the rotated-to transcript, input plus cache read, not the abandoned one -- expected 150010 got 1000  64s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

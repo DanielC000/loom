@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=3503088KB min=524288KB waited=0s at 2026-12-13T12:22:46.771Z
+judgebox run, commit 1b9bb8a9b2cdeb38f827ced4fc7dd3b6dcb197ed tree 00f4747f652f5ca73c91e6ca9dbafabeacfcb42f (card b9cb561b, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11197632 kB
+Diff in <home>/loom-judge/b9cb561b-fmt-30953/crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:375:
+     let boot = recycler(&rig);
+     boot.spawn_boot_finish(None);
+     // Ends on the alert OR on the finisher's own end, so a finisher that closes the pair is decided by the asserts below, not by this wait.
+-    until("the one alert", || async { events_of(&rig, "recycle_fleet_unresolved", &old.id).await.len() == 1 || boot.settles_running() == 0 }).await;
++    until("the one alert", || async {
++        events_of(&rig, "recycle_fleet_unresolved", &old.id).await.len() == 1 || boot.settles_running() == 0
++    })
++    .await;
+     assert_eq!(events_of(&rig, "recycle_fleet_unresolved", &old.id).await.len(), 1, "the archived predecessor's pair is alerted once");
+     assert_eq!(boot.finishers_running(), 1, "the finisher outlives the alert and keeps waiting for the predecessor");
+     assert_eq!(rig.store.recycle_list_unfinished().await.unwrap().len(), 1, "the archived predecessor's pair is still owed");
+EXIT-fmt=1
+EXIT=1

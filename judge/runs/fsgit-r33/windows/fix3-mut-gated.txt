@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=3595956KB min=2621440KB waited=1s at 2026-12-10T15:48:32.838Z
+OK   m6840-the-boot-gc-never-reads-a-dirty-worktree-as-work-r33  exit=1  killed (rule-3 confirmed) by boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise: x the retained list names exactly the uncommitted-only and the unmerged-commit workers -- expected ["05675d19-06cc-45bf-aa69-421822eba09d","eb3eec18-e  961s
+OK   m6841-the-injected-skills-subtree-counts-as-work-r33  exit=1  killed (rule-3 confirmed) by boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise: x the three landed workers, noisy ones included, are finalized: worktree and branch gone, card done, one merge_done each -- expected {"landed":[[false  369s
+OK   m6842-neither-doctrine-filter-clause-skips-an-untracked-skill-file-r33  exit=1  killed (rule-3 confirmed) by boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise: x the three landed workers, noisy ones included, are finalized: worktree and branch gone, card done, one merge_done each -- expected {"landed":[[false  373s
+OK   m6779-control-identity-fsgit-r33-keep-work  exit=0  (control: must be green)  123s
+OK   m6839-a-diverted-batch-verdict-is-served-from-the-cache-r33  exit=1  killed (rule-3 confirmed) by merge-batch-refused-by-a-divert-in-its-gate-starts-no-fallback-files-one-event-and-lands-on-a-second-call-after-the-restore: x the second call, with the same workers, ran the gate again (two runs in all), not a replay of the divert verdict -- expected [false,2] got [false,1]  421s
+OK   m6882-control-identity-fsgit-r33-batch-divert  exit=0  (control: must be green)  88s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

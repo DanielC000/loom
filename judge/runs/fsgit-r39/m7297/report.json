@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7297-solo-guard-normalises-only-the-callers-path-on-the-noop-order-alone-r39",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "9f9257ad4a2e4a0b2df9c754ff000db60490fda7",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T10:19:30.907Z"
+ }
+]

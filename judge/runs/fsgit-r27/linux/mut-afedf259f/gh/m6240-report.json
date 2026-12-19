@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6240-the-solo-squash-merges-the-bare-branch-name",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit",
+  "check": "the confirm merges and main carries the worker's file and not the tag's -- expected [true,true,false] got [true,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the confirm merges and main carries the worker's file and not the tag's -- expected [true,true,false] got [true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the confirm merges and main carries the worker's file and not the tag's -- expected [true,true,false] got [true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f244c5ca5c7ab89ad9fcb91ce73f4c59bc6fdfc6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T08:05:16.714Z"
+ }
+]

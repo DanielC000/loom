@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11273868KB min=2621440KB waited=0s at 2026-12-06T20:37:07.579Z
+OK   m4077-a-signal-record-of-the-marker-is-never-replaced  exit=1  killed (rule-3 confirmed) by shutdown-marker-is-overwritten-by-a-stop-request-sent-while-an-earlier-signal-is-held-up-by-a-merge-in-flight: x (request) the marker was replaced by the intentional record of the same daemon, with no signal -- expected ["intentional","POST /internal/shutdown",  152s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

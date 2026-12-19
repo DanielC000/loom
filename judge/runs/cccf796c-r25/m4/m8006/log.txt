@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10632520KB min=2621440KB waited=0s at 2026-12-17T09:40:33.668Z
+OK   m8006-lang-write-resets-voice-replies-r25  exit=1  killed (rule-3 confirmed) by db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed: x (2) a later /lang is answered and replaces both languages, keeps voice replies on and leaves one row (TS L106 to L109 and L129) -- expected [["✅ Lan  34s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

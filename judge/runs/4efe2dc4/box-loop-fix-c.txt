@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=6499168KB min=524288KB waited=0s at 2026-12-16T07:51:34.466Z
+judgebox run, commit af4c96ed44ab03c5afeb9b7808cf8f73aa913d12 (card 4efe2dc4, leg loop par 12, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11312280 kB
+run 1 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.89s
+run 2 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.00s
+run 3 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.14s
+run 4 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.49s
+run 5 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.27s
+run 6 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.52s
+run 7 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.50s
+run 8 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.91s
+run 9 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.89s
+run 10 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.05s
+run 11 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.13s
+run 12 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.30s
+REDS=0 of 12 mode=par
+EXIT-loop=0
+EXIT=0

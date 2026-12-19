@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1400-taskless-guard-matches-case-sensitively",
+  "firstPass": "killed",
+  "scenario": "merge-taskless-guarded-paths-refuse-a-taskless-landing-only",
+  "check": "(B3) the guard Secret/** matches secret/b3.md case-insensitively -- expected [false,\"taskless-guarded-paths\",false] got [true,null,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B3) the guard Secret/** matches secret/b3.md case-insensitively -- expected [false,\"taskless-guarded-paths\",false] got [true,null,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B3) the guard Secret/** matches secret/b3.md case-insensitively -- expected [false,\"taskless-guarded-paths\",false] got [true,null,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:10:19.768Z"
+ }
+]

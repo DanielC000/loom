@@ -1,0 +1,294 @@
+RAM-GATE FreePhysicalMemory=5070664KB min=524288KB waited=0s at 2026-12-07T05:26:25.828Z
+judgebox run, commit dfd828bf70ba6ca047a205b9f49686e0f18f35f6 tree d932219f72f0037b4b594ace3e8b3fc071400f69 (card e04dc5a8, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/e04dc5a8/mutants.json 
+MEM MemAvailable: 10500680 kB
+== control (unmutated): loom-engine lib text16::tests  ran=5 failed=0
+== m6021 js-whitespace-set-loses-the-bom  file=crates/loom-engine/src/text16.rs  filter=text16::tests
+-  | 0x3000 | 0xFEFF)
++  | 0x3000)
+m6021 KILLED ran=5 failed=2
+test text16::tests::js_whitespace_has_the_bom_and_not_the_next_line_character ... FAILED
+test text16::tests::trim_uses_the_javascript_set_on_both_ends ... FAILED
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 162 filtered out; finished in 0.00s
+thread 'text16::tests::js_whitespace_has_the_bom_and_not_the_next_line_character' (366268) panicked at crates/loom-engine/src/text16/tests.rs:10:5:
+thread 'text16::tests::trim_uses_the_javascript_set_on_both_ends' (366269) panicked at crates/loom-engine/src/text16/tests.rs:22:5:
+  left: "\u{feff} \t body \r\n\u{85}"
+ right: "body \r\n\u{85}"
+== control (unmutated): loom-engine lib screen::tests  ran=11 failed=0
+== m6022 footer-collapse-keeps-charset-escapes  file=crates/loom-engine/src/screen.rs  filter=screen::tests
+-  drop_js_space(&strip_other(&strip_csi(&units(s))))
++  drop_js_space(&strip_csi(&units(s)))
+m6022 KILLED ran=11 failed=1
+test screen::tests::collapse_uses_the_javascript_whitespace_set ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 156 filtered out; finished in 0.01s
+thread 'screen::tests::collapse_uses_the_javascript_whitespace_set' (366741) panicked at crates/loom-engine/src/screen/tests.rs:147:5:
+  left: "pl\u{1b}(Ban\u{1b}=mode"
+ right: "planmode"
+== m6023 footer-label-first-occurrence-wins  file=crates/loom-engine/src/screen.rs  filter=screen::tests
+-  best.is_none_or(|(_, _, at)| idx > at)
++  best.is_none_or(|(_, _, at)| idx < at)
+m6023 KILLED ran=11 failed=4
+test screen::tests::a_label_wins_over_the_hint_and_the_last_label_wins ... FAILED
+test screen::tests::the_footer_label_names_the_mode ... FAILED
+test screen::tests::the_real_claude_2_1_322_repaints_read_as_their_own_mode ... FAILED
+thread 'screen::tests::a_label_wins_over_the_hint_and_the_last_label_wins' (367005) panicked at crates/loom-engine/src/screen/tests.rs:83:5:
+  left: Plan
+ right: Auto
+thread 'screen::tests::the_footer_label_names_the_mode' (367009) panicked at crates/loom-engine/src/screen/tests.rs:63:9:
+== m6024 manual-mode-label-not-recognized  file=crates/loom-engine/src/screen.rs  filter=screen::tests
+-  (LandedMode::Default, "manualmodeon"),
++  (LandedMode::Default, "manualmodeoff"),
+m6024 KILLED ran=11 failed=2
+test screen::tests::the_footer_label_names_the_mode ... FAILED
+test screen::tests::the_real_claude_2_1_322_repaints_read_as_their_own_mode ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 156 filtered out; finished in 0.01s
+thread 'screen::tests::the_footer_label_names_the_mode' (367255) panicked at crates/loom-engine/src/screen/tests.rs:63:9:
+  left: "unknown"
+ right: "default"
+thread 'screen::tests::the_real_claude_2_1_322_repaints_read_as_their_own_mode' (367257) panicked at crates/loom-engine/src/screen/tests.rs:93:9:
+== m6025 cycle-hint-tolerates-two-dropped-characters-not-three  file=crates/loom-engine/src/screen.rs  filter=screen::tests
+-  && (0..=3).any(|k| {
++  && (0..=2).any(|k| {
+m6025 KILLED ran=11 failed=2
+test screen::tests::the_cycle_hint_tolerates_up_to_three_dropped_characters ... FAILED
+test screen::tests::the_synthetic_screens_read_as_the_ts_reads_them ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 156 filtered out; finished in 0.01s
+thread 'screen::tests::the_cycle_hint_tolerates_up_to_three_dropped_characters' (367590) panicked at crates/loom-engine/src/screen/tests.rs:71:9:
+  left: Unknown
+ right: Default
+thread 'screen::tests::the_synthetic_screens_read_as_the_ts_reads_them' (367598) panicked at crates/loom-engine/src/screen/tests.rs:10:5:
+== m6026 since-reader-accepts-a-hint-with-nothing-before-it  file=crates/loom-engine/src/screen.rs  filter=screen::tests
+-  if !before.is_empty() && !has_label_residue(before)
++  if !has_label_residue(before)
+m6026 KILLED ran=11 failed=1
+test screen::tests::the_since_reader_needs_a_complete_unlabelled_footer_for_default ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 156 filtered out; finished in 0.01s
+thread 'screen::tests::the_since_reader_needs_a_complete_unlabelled_footer_for_default' (367892) panicked at crates/loom-engine/src/screen/tests.rs:126:9:
+  left: Default
+ right: Unknown
+== m6027 notice-says-more-permissive-for-an-equal-mode  file=crates/loom-engine/src/screen.rs  filter=screen::tests
+-  if lp > tp =>
++  if lp >= tp =>
+m6027 KILLED ran=11 failed=1
+test screen::tests::the_notice_names_the_direction_of_the_miss ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 156 filtered out; finished in 0.01s
+thread 'screen::tests::the_notice_names_the_direction_of_the_miss' (368306) panicked at crates/loom-engine/src/screen/tests.rs:168:5:
+== control (unmutated): loom-engine lib classify::tests  ran=16 failed=0
+== m6028 offset-omission-bound-three  file=crates/loom-engine/src/mismatch.rs  filter=classify::tests
+-  pub const OFFSET_OMISSION_MAX_TAIL_CHARS: usize = 2;
++  pub const OFFSET_OMISSION_MAX_TAIL_CHARS: usize = 3;
+m6028 KILLED ran=16 failed=1
+test classify::tests::small_offsets_are_benign_and_record_only_but_an_empty_report_is_not ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.00s
+thread 'classify::tests::small_offsets_are_benign_and_record_only_but_an_empty_report_is_not' (368800) panicked at crates/loom-engine/src/classify/tests.rs:222:9:
+  left: FallbackBenignOffsetOmission
+ right: FallbackUnrecognized
+== control (unmutated): loom-engine lib boot_mode::tests  ran=13 failed=0
+== m6029 press-count-for-an-unreachable-mode-is-one  file=crates/loom-engine/src/boot_mode.rs  filter=boot_mode::tests
+-  .position(|&mode| mode == target).unwrap_or(0)
++  .position(|&mode| mode == target).unwrap_or(1)
+m6029 KILLED ran=13 failed=1
+test boot_mode::tests::the_press_count_inverts_the_cycle_walk ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 154 filtered out; finished in 0.00s
+thread 'boot_mode::tests::the_press_count_inverts_the_cycle_walk' (369355) panicked at crates/loom-engine/src/boot_mode.rs:162:9:
+  left: 1
+ right: 0
+== control (unmutated): loom-engine lib dialog::tests  ran=6 failed=0
+== m6030 mcp-prompt-needs-only-one-pattern  file=crates/loom-engine/src/dialog.rs  filter=dialog::tests
+-  has(flat, MCP_SERVER) && has(flat, REJECT_ALL)
++  has(flat, MCP_SERVER) || has(flat, REJECT_ALL)
+m6030 KILLED ran=6 failed=2
+test dialog::tests::the_mcp_prompt_needs_both_of_its_patterns ... FAILED
+test dialog::tests::the_newest_dialog_wins_by_position_not_priority ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 161 filtered out; finished in 0.00s
+thread 'dialog::tests::the_mcp_prompt_needs_both_of_its_patterns' (369911) panicked at crates/loom-engine/src/dialog/tests.rs:38:5:
+thread 'dialog::tests::the_newest_dialog_wins_by_position_not_priority' (369912) panicked at crates/loom-engine/src/dialog/tests.rs:62:5:
+  left: Some("mcp-server-enable")
+ right: Some("workspace-trust")
+== m6031 newest-dialog-is-the-earliest  file=crates/loom-engine/src/dialog.rs  filter=dialog::tests
+-  best.is_none_or(|(_, at)| pos > at)
++  best.is_none_or(|(_, at)| pos < at)
+m6031 KILLED ran=6 failed=1
+test dialog::tests::the_newest_dialog_wins_by_position_not_priority ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 161 filtered out; finished in 0.00s
+thread 'dialog::tests::the_newest_dialog_wins_by_position_not_priority' (370123) panicked at crates/loom-engine/src/dialog/tests.rs:57:5:
+  left: Some("workspace-trust")
+ right: Some("external-imports")
+== m6032 new-trust-wording-not-recognized  file=crates/loom-engine/src/dialog.rs  filter=dialog::tests
+-  const TRUST_NEW: &str = "isthisaprojectyoucreatedoroneyoutrust";
++  const TRUST_NEW: &str = "isthisaprojectyoucreatedoroneyouXtrust";
+m6032 KILLED ran=6 failed=2
+test dialog::tests::both_trust_wordings_and_the_priority_order ... FAILED
+test dialog::tests::the_real_workspace_trust_dialog_is_named_by_both_detectors ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 161 filtered out; finished in 0.00s
+thread 'dialog::tests::both_trust_wordings_and_the_priority_order' (370448) panicked at crates/loom-engine/src/dialog/tests.rs:22:9:
+  left: None
+ right: Some("workspace-trust")
+thread 'dialog::tests::the_real_workspace_trust_dialog_is_named_by_both_detectors' (370452) panicked at crates/loom-engine/src/dialog/tests.rs:14:5:
+== control (unmutated): loom-engine lib signature::tests  ran=10 failed=0
+== m6033 hash-over-the-low-byte-of-each-unit  file=crates/loom-engine/src/signature.rs  filter=signature::tests
+-  (h ^ u32::from(c)).wrapping_mul(FNV_PRIME)
++  (h ^ (u32::from(c) & 0xff)).wrapping_mul(FNV_PRIME)
+m6033 KILLED ran=10 failed=1
+test signature::tests::the_echo_corpus_shows_what_the_ts_shows ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 157 filtered out; finished in 0.00s
+thread 'signature::tests::the_echo_corpus_shows_what_the_ts_shows' (370898) panicked at crates/loom-engine/src/signature/tests.rs:30:9:
+  left: "<redacted len=37 hash=b9229e47>"
+ right: "<redacted len=37 hash=f49e5847>"
+== m6034 hash-threshold-counts-characters-not-units  file=crates/loom-engine/src/signature.rs  filter=signature::tests
+-  if u.len() < REDACTED_EXCERPT_MIN_HASH_LEN {
++  if excerpt.chars().count() < REDACTED_EXCERPT_MIN_HASH_LEN {
+m6034 KILLED ran=10 failed=1
+test signature::tests::the_hash_shows_from_eight_units_not_eight_characters ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 157 filtered out; finished in 0.00s
+thread 'signature::tests::the_hash_shows_from_eight_units_not_eight_characters' (371105) panicked at crates/loom-engine/src/signature/tests.rs:72:5:
+  left: "<redacted len=8>"
+ right: "<redacted len=8 hash=a441c555>"
+== m6035 hash-threshold-seven  file=crates/loom-engine/src/signature.rs  filter=signature::tests
+-  pub const REDACTED_EXCERPT_MIN_HASH_LEN: usize = 8;
++  pub const REDACTED_EXCERPT_MIN_HASH_LEN: usize = 7;
+m6035 KILLED ran=10 failed=1
+test signature::tests::the_hash_shows_from_eight_units_not_eight_characters ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 157 filtered out; finished in 0.00s
+thread 'signature::tests::the_hash_shows_from_eight_units_not_eight_characters' (371317) panicked at crates/loom-engine/src/signature/tests.rs:68:5:
+  left: "<redacted len=7 hash=63ae7927>"
+ right: "<redacted len=7>"
+== m6036 short-excerpt-shown-raw  file=crates/loom-engine/src/signature.rs  filter=signature::tests
+-  return format!("<redacted len={}>", u.len());
++  return excerpt.to_owned();
+m6036 KILLED ran=10 failed=3
+test signature::tests::the_default_display_never_carries_the_text ... FAILED
+test signature::tests::the_echo_corpus_shows_what_the_ts_shows ... FAILED
+test signature::tests::the_hash_shows_from_eight_units_not_eight_characters ... FAILED
+thread 'signature::tests::the_default_display_never_carries_the_text' (371523) panicked at crates/loom-engine/src/signature/tests.rs:85:9:
+thread 'signature::tests::the_echo_corpus_shows_what_the_ts_shows' (371524) panicked at crates/loom-engine/src/signature/tests.rs:30:9:
+  left: "short"
+ right: "<redacted len=5>"
+== m6037 opt-in-opens-for-true  file=crates/loom-engine/src/signature.rs  filter=signature::tests
+-  if value == Some("1") {
++  if value == Some("1") || value == Some("true") {
+m6037 KILLED ran=10 failed=1
+test signature::tests::only_the_exact_value_one_opens_the_opt_in ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 157 filtered out; finished in 0.00s
+thread 'signature::tests::only_the_exact_value_one_opens_the_opt_in' (371858) panicked at crates/loom-engine/src/signature/tests.rs:105:9:
+  left: On
+ right: Off
+== control (unmutated): loom-engine lib wrap::tests  ran=7 failed=0
+== m6038 wrap-id-takes-any-graphic-character  file=crates/loom-engine/src/wrap.rs  filter=wrap::tests
+-  is_ok_and(|b| b.is_ascii_alphanumeric())
++  is_ok_and(|b| b.is_ascii_graphic())
+m6038 KILLED ran=7 failed=5
+test wrap::tests::a_late_echo_matches_by_raw_unwrapped_or_escaped_signature ... FAILED
+test wrap::tests::a_wrap_is_recognized_for_the_text_trimmed_or_escaped ... FAILED
+test wrap::tests::the_bare_wrap_is_the_corpus_wrapped_text ... FAILED
+thread 'wrap::tests::a_late_echo_matches_by_raw_unwrapped_or_escaped_signature' (372452) panicked at crates/loom-engine/src/wrap/tests.rs:113:5:
+  left: None
+ right: Some(TextSignature { len: 27, hash: "9368ee0b" })
+thread 'wrap::tests::a_wrap_is_recognized_for_the_text_trimmed_or_escaped' (372453) panicked at crates/loom-engine/src/wrap/tests.rs:89:9:
+== m6039 nested-closing-tag-not-escaped  file=crates/loom-engine/src/wrap.rs  filter=wrap::tests
+-  let name = i + 1 + usize::from(slash);
++  let name = i + 1;
+m6039 KILLED ran=7 failed=1
+test wrap::tests::the_escape_puts_a_backslash_after_the_angle_bracket ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 160 filtered out; finished in 0.00s
+thread 'wrap::tests::the_escape_puts_a_backslash_after_the_angle_bracket' (372774) panicked at crates/loom-engine/src/wrap/tests.rs:70:5:
+  left: "</pasted_content id=\"x\">"
+ right: "<\\/pasted_content id=\"x\">"
+== control (unmutated): loom-engine lib mismatch::tests  ran=15 failed=0
+== m6040 single-char-deficit-index-off-by-one  file=crates/loom-engine/src/mismatch.rs  filter=mismatch::tests
+-  .then(|| (i, intended[i]))
++  .then(|| (i + 1, intended[i]))
+m6040 KILLED ran=15 failed=1
+test mismatch::tests::one_dropped_unit_inside_the_wrap_is_named_with_its_place ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.00s
+thread 'mismatch::tests::one_dropped_unit_inside_the_wrap_is_named_with_its_place' (373249) panicked at crates/loom-engine/src/mismatch/tests.rs:145:5:
+  left: Some((2, 101))
+ right: Some((1, 101))
+== m6041 small-excess-accepts-three-units  file=crates/loom-engine/src/mismatch.rs  filter=mismatch::tests
+-  if excess_len != 1 && excess_len != 2 {
++  if excess_len != 1 && excess_len != 2 && excess_len != 3 {
+m6041 KILLED ran=15 failed=1
+test mismatch::tests::one_or_two_extra_units_inside_the_wrap_are_named_or_declined_with_a_reason ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.00s
+thread 'mismatch::tests::one_or_two_extra_units_inside_the_wrap_are_named_or_declined_with_a_reason' (373511) panicked at crates/loom-engine/src/mismatch/tests.rs:165:9:
+  left: Found { excess_index: 0, excess_chars: [88, 89, 90] }
+ right: Declined(ExcessLenOutOfRange { wrap_id_len: 2, inner_len: 8, excess_len: 3 })
+== m6042 accumulation-confirmed-by-length-alone  file=crates/loom-engine/src/mismatch.rs  filter=mismatch::tests
+-  confirmed: concatenated_hash == reported_hash,
++  confirmed: true,
+m6042 KILLED ran=15 failed=1
+test mismatch::tests::accumulation_needs_the_length_sum_and_the_hash ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.00s
+thread 'mismatch::tests::accumulation_needs_the_length_sum_and_the_hash' (373977) panicked at crates/loom-engine/src/mismatch/tests.rs:47:5:
+  left: Some((true, [2, 3]))
+ right: Some((false, [2, 3]))
+== m6043 framing-explained-substring-loses-its-preference  file=crates/loom-engine/src/mismatch.rs  filter=mismatch::tests
+-  if is_pure_wrap_framing_of_entry(reported, &entry.text) {
++  if false {
+m6043 KILLED ran=15 failed=1
+test mismatch::tests::a_substring_hit_names_the_newest_unless_an_older_one_is_the_framing ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.00s
+thread 'mismatch::tests::a_substring_hit_names_the_newest_unless_an_older_one_is_the_framing' (374313) panicked at crates/loom-engine/src/mismatch/tests.rs:78:5:
+  left: Some(2)
+ right: Some(1)
+== m6044 wrap-replay-needs-no-tag-on-the-current-text  file=crates/loom-engine/src/mismatch.rs  filter=mismatch::tests
+-  if stripped.len() == current_intended.len() {
++  if false {
+m6044 KILLED ran=15 failed=1
+test mismatch::tests::a_wrapped_prior_write_needs_the_inner_and_the_stripped_current_to_match_one_entry ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.00s
+thread 'mismatch::tests::a_wrapped_prior_write_needs_the_inner_and_the_stripped_current_to_match_one_entry' (374703) panicked at crates/loom-engine/src/mismatch/tests.rs:204:5:
+== m6045 unrecognized-arm-is-record-only  file=crates/loom-engine/src/classify.rs  filter=classify::tests
+-  matches!(self, Self::ConfirmedAnsiStrip | Self::FallbackBenignOffsetInsertion | Self::FallbackBenignOffsetOmission)
++  matches!(self, Self::ConfirmedAnsiStrip | Self::FallbackBenignOffsetInsertion | Self::FallbackBenignOffsetOmission | Self::FallbackUnrecognized)
+m6045 KILLED ran=16 failed=3
+test classify::tests::a_disqualifying_control_character_or_a_recognized_write_keeps_a_small_echo_loud ... FAILED
+test classify::tests::an_unmatchable_echo_is_unrecognized_and_small_ones_record_only ... FAILED
+test classify::tests::the_arm_names_and_the_record_only_list_are_fixed ... FAILED
+thread 'classify::tests::a_disqualifying_control_character_or_a_recognized_write_keeps_a_small_echo_loud' (375106) panicked at crates/loom-engine/src/classify/tests.rs:200:9:
+thread 'classify::tests::an_unmatchable_echo_is_unrecognized_and_small_ones_record_only' (375112) panicked at crates/loom-engine/src/classify/tests.rs:170:5:
+  left: (FallbackUnrecognized, true, Some(1), false, true)
+ right: (FallbackUnrecognized, true, Some(1), false, false)
+== m6046 small-bucket-ignores-the-control-character  file=crates/loom-engine/src/classify.rs  filter=classify::tests
+-  && !has_disqualifying_control_char
++  && true
+m6046 KILLED ran=16 failed=1
+test classify::tests::a_disqualifying_control_character_or_a_recognized_write_keeps_a_small_echo_loud ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.00s
+thread 'classify::tests::a_disqualifying_control_character_or_a_recognized_write_keeps_a_small_echo_loud' (375393) panicked at crates/loom-engine/src/classify/tests.rs:200:9:
+== m6047 fusion-ignores-a-verbatim-replay  file=crates/loom-engine/src/classify.rs  filter=classify::tests
+-  let confirmed_fusion = if replayed.is_none() && accumulation_confirmed {
++  let confirmed_fusion = if accumulation_confirmed {
+m6047 KILLED ran=16 failed=1
+test classify::tests::a_confirmed_accumulation_is_a_fusion_unless_the_text_is_a_replay ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.00s
+thread 'classify::tests::a_confirmed_accumulation_is_a_fusion_unless_the_text_is_a_replay' (375596) panicked at crates/loom-engine/src/classify/tests.rs:78:5:
+  left: ConfirmedFusion
+ right: FallbackReplayAwaitingResolution
+== m6048 empty-report-omission-is-record-only  file=crates/loom-engine/src/classify.rs  filter=classify::tests
+-  arm == Arm::FallbackBenignOffsetOmission && reported.is_empty();
++  arm == Arm::FallbackBenignOffsetOmission && false;
+m6048 KILLED ran=16 failed=1
+test classify::tests::small_offsets_are_benign_and_record_only_but_an_empty_report_is_not ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.00s
+thread 'classify::tests::small_offsets_are_benign_and_record_only_but_an_empty_report_is_not' (375821) panicked at crates/loom-engine/src/classify/tests.rs:225:5:
+  left: (FallbackBenignOffsetOmission, true, true)
+ right: (FallbackBenignOffsetOmission, true, false)
+== m6049 stale-placeholder-prefix-ignores-the-rest  file=crates/loom-engine/src/classify.rs  filter=classify::tests
+-  if prefix > 0 && reported[prefix..] == *intended {
++  if prefix > 0 {
+m6049 KILLED ran=16 failed=1
+test classify::tests::explained_echoes_are_suppressed ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.00s
+thread 'classify::tests::explained_echoes_are_suppressed' (376133) panicked at crates/loom-engine/src/classify/tests.rs:250:9:
+  left: Some(StalePlaceholderPrefix)
+ right: None
+== m6050 bare-wrap-ambiguity-ignores-an-earlier-identical-entry  file=crates/loom-engine/src/classify.rs  filter=classify::tests
+-  let bare_ambiguous = is_bare_wrap && (identical_bare.is_some() || replayed.is_some());
++  let bare_ambiguous = is_bare_wrap && replayed.is_some();
+m6050 KILLED ran=16 failed=1
+test classify::tests::a_wrapped_echo_of_the_current_text_is_confirmed_unless_an_earlier_entry_is_identical ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.00s
+thread 'classify::tests::a_wrapped_echo_of_the_current_text_is_confirmed_unless_an_earlier_entry_is_identical' (376461) panicked at crates/loom-engine/src/classify/tests.rs:53:41:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2678-aliased-review-spawn-stamps-the-reviewed-tip",
+  "firstPass": "killed",
+  "scenario": "mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing",
+  "check": "(7) and stamps no base, since its branch is the author's own -- expected null got \"72fa90fd62a910027d787755c87920c5a834a5c1\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(7) and stamps no base, since its branch is the author's own -- expected null got \"087e880512cef9a7d68a2f941a89d2615b0ce6e9\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(7) and stamps no base, since its branch is the author's own -- expected null got \"ae6167153c181fb73e711f0b1886edbf23a89314\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T07:08:09.058Z"
+ }
+]

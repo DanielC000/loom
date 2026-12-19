@@ -1,0 +1,14 @@
+sourceTree=08518a2134fe56dc43c6311437c9624d404ae74f
+snapshotTree=7c76247438dfb3f64d5eee37d896af29639d4ebe
+jobsPlanned=1
+mode=scenarios
+tag=r17-scenarios
+oses=windows
+target=ts
+scenarios=cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port,cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists,cli-start-detach-keys-the-start-guard-on-the-long-spelling-of-an-8dot3-short-home,rest-git-log-answers-a-commitless-repository-with-an-empty-list-under-a-foreign-host-locale,merge-quarantine-clear-of-one-of-two-folders-sharing-a-torn-latch-hands-back-the-other-with-a-route-by-the-latch-id-and-following-it-lifts-it,merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it,merge-quarantine-clear-of-a-latch-no-orphan-references-reports-no-kept-latch-and-no-reason,ws-companion-reply-in-a-daemon-started-heartbeat-turn-is-tagged-proactive-in-the-frame-and-the-history-and-an-owner-turn-reply-is-not
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-scenarios	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=18bdb7497fa775cdac57cfeaea693f799469603c	run=50194839093.1

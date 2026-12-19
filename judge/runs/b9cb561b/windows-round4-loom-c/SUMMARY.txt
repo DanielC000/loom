@@ -1,0 +1,17 @@
+sourceTree=07f7be75f96294b52dc7a07c90865a0f14790229
+snapshotTree=fefc221ec177af276e1fe0bcb8f3b1222daf931c
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom
+locked=true
+testFilter=recycle_settle::halted::owed
+expectTests=resume::tests::recycle_settle::halted::owed::a_refusal_is_worded_as_a_count_only_once_it_is_durable,resume::tests::recycle_settle::halted::owed::the_recycle_after_the_bound_proceeds_only_once_its_episode_boundary_is_durable,resume::tests::recycle_settle::halted::owed::the_fourth_recycle_proceeds_only_once_its_alert_is_durable,resume::tests::recycle_settle::halted::owed::two_faulting_owed_pairs_are_each_refused_and_counted_on_their_own,resume::tests::recycle_settle::halted::owed::an_unreadable_log_files_the_alert_and_the_recycle_proceeds,resume::tests::recycle_settle::halted::owed::an_alert_for_an_unreadable_owed_list_names_no_pair,resume::tests::recycle_settle::halted::owed::an_unreadable_log_and_an_unwritable_alert_refuse_and_say_both,resume::tests::recycle_settle::halted::owed::every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert,resume::tests::recycle_settle::halted::owed::an_alert_filed_while_another_pair_refuses_does_not_reset_the_count,resume::tests::recycle_settle::halted::owed::a_proceed_whose_start_fails_resets_the_count,resume::tests::recycle_settle::halted::owed::a_refusal_stamped_earlier_than_the_marker_but_appended_after_it_is_counted,resume::tests::recycle_settle::halted::owed::the_nudge_of_a_reopened_pair_names_the_lost_replacement,resume::tests::recycle_settle::halted::owed::the_nudge_of_a_pair_the_halted_reconcile_reopened_names_the_lost_replacement,resume::tests::recycle_settle::halted::owed::the_nudge_of_a_pair_reopened_twice_names_the_latest_replacement,resume::tests::recycle_settle::halted::owed::a_pre_boot_pair_whose_timestamp_is_later_than_the_boot_still_gets_the_boot_scope
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=15 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=89eb4c23b6ccf4b7a7a28da2020bc96d04736c9c	run=49135345791.1

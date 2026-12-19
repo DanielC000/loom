@@ -1,0 +1,13 @@
+diff --git a/crates/loom-session/src/actor.rs b/crates/loom-session/src/actor.rs
+index a4a3e7287..cbbbc2dd0 100644
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -338,7 +338,7 @@ impl Actor {
+     /// the barrier covers it, and takes its effect from the card that wires the consumer.
+     fn apply_hook(&mut self, kind: HookKind) {
+         match kind {
+-            HookKind::Stop | HookKind::StopFailure { rate_limited: false } => {
++            HookKind::Stop => {
+                 self.set_busy(false);
+                 if let Err(error) = self.drain() {
+                     tracing::warn!(session = %self.id, %error, "the drain after a Stop hook was refused");

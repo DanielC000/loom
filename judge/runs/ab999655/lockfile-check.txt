@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=3216300KB min=524288KB waited=0s at 2026-12-07T03:54:49.898Z
+judgebox run, commit d5e17aa89ec3227b36f10cb14ab0f52670d8e205 tree 66a327bc9303b263be2bc91f5004f4d113928a13 (card ab999655, leg lock, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo metadata --locked --format-version 1 >/dev/null && echo METADATA-LOCKED-OK && cargo update -p loom-session --locked && echo UPDATE-LOCKED-OK && cp Cargo.lock Cargo.lock.committed && cargo generate-lockfile --offline && echo GENERATED && grep -A2 loom-session Cargo.lock.committed && echo --- && grep -A2 loom-session Cargo.lock && diff Cargo.lock.committed Cargo.lock && echo LOCK-IDENTICAL
+MEM MemAvailable: 10977372 kB
+METADATA-LOCKED-OK
+     Locking 0 packages to highest compatible versions
+note: pass `--verbose` to see 26 unchanged dependencies behind latest
+UPDATE-LOCKED-OK
+error: failed to select a version for the requirement `pin-project-lite = "^0.2.11"`
+  version 0.2.17 is yanked
+location searched: crates.io index
+required by package `tokio v1.54.1`
+    ... which satisfies dependency `tokio = "^1"` of package `loom v0.0.0 (<home>/loom-judge/ab999655-lock-6336/crates/loom)`
+note: offline mode (via `--offline`) can sometimes cause surprising resolution failures
+help: if this error is too confusing you may wish to retry without `--offline`
+EXIT-lock=101
+EXIT=101

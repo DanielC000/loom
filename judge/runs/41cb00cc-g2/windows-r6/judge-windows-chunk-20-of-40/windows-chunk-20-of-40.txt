@@ -1,0 +1,67 @@
+RAM-GATE FreePhysicalMemory=13739792KB min=2621440KB waited=27s at 2026-12-03T09:35:12.923Z
+chunk 20/40: 28 of 1118 scenarios
+mainline-watermark-reset-and-commondir-repin
+db-legacy-capability-rows-are-rewritten-only-when-pristine
+db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark
+db-delivered-credentials-outlive-their-asking-session-and-agent-but-not-their-project
+db-control-bytes-in-card-and-agent-text-are-stripped-at-the-write-and-the-title-guards-see-the-stripped-title
+db-a-a-worker-recycle-successor-that-dies-before-session-start-is-unlinked-and-reported-to-its-manager
+merge-forged-worker-base-trailer-never-reaches-git-as-an-option
+vault-routes-refuse-git-and-obsidian-segment-aliases-and-write-nothing
+merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks
+merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix
+worker-turn-end-without-a-report-draws-a-reminder-written-to-the-worker-after-two-minutes-and-not-for-a-reported-parked-or-taskless-worker
+mcp-operator-project-reads-mask-session-env-and-alert-webhook
+mcp-tools-reject-an-unknown-argument-before-running
+mcp-lead-and-setup-full-agent-and-session-lists-carry-exactly-the-documented-key-sets
+mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing
+pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent
+pty-worktree-vanished-notices-reach-the-worker-and-its-manager-once-per-damaged-worktree
+pty-worker-spawn-that-outlasts-the-synchronous-wait-and-succeeds-draws-no-spawn-failed-notice
+cli-update-refuses-while-a-daemon-with-no-pid-record-will-not-stop
+cli-update-stops-a-daemon-with-no-pid-record-through-the-hook-and-goes-on-to-the-install
+rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json
+rest-project-and-agent-delete-are-blocked-while-a-session-is-live-then-take-their-own-rows-and-spare-a-sibling
+ws-companion-in-app-chat
+e2e-board-stale-save-and-defer-release
+mcp-auth-required
+orch-worker-self-check-gate
+rest-skills-seeded
+surfaces-reserved-home-and-elevated-rig-asymmetry
+
+(node:8676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 4135ms)
+PASS  db-legacy-capability-rows-are-rewritten-only-when-pristine  at boot a github capability row still on the old npx shape moves to the managed binary, an image-gen row on the old npx shape moves to the pinned npm install, a hand-customised or differently-kinded row is left byte for byte as it was, and a second boot changes nothing  (7 checks, 15406ms)
+PASS  db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark  a human commit on main with no more than the cap of loom branches at the new tip files nothing and moves the watermark, and the same commit with more than the cap of them files one low unverifiable event naming the skip and moves the watermark too  (8 checks, 9908ms)
+PASS  db-delivered-credentials-outlive-their-asking-session-and-agent-but-not-their-project  a delivered credential keeps delivering, unrevoked and byte-for-byte the same sealed value, after the session or the agent that asked for it is deleted (its Request goes, the delivery stays); deleting the whole project removes it  (13 checks, 20532ms)
+PASS  db-control-bytes-in-card-and-agent-text-are-stripped-at-the-write-and-the-title-guards-see-the-stripped-title  a card or agent written over REST or the task tools has its ESC, C0 and C1 bytes stripped from title, body and startup prompt while tab, newline and carriage return survive and a clean text is untouched, a control byte hidden inside a bogus conventional type, inside an HTML entity or as the whole title is refused on create and on update with the row left alone, and a UUID broken by an escape byte is stripped before the duplicate detector reads it  (25 checks, 8709ms)
+PASS  db-a-a-worker-recycle-successor-that-dies-before-session-start-is-unlinked-and-reported-to-its-manager  a worker recycle successor whose engine dies before SessionStart is unlinked from its predecessor, and one recycle failure is filed under the manager, the successor and the task, naming the predecessor and the death before SessionStart, while worker_list still lists the predecessor's unmerged work as dangling and the successor not at all  (8 checks, 29489ms)
+PASS  merge-forged-worker-base-trailer-never-reaches-git-as-an-option  a commit on main whose Loom-Worker-Base trailer is shaped like a git option names a task's branch, and reading that task's merged state writes no file at the option's path and still reads as not merged, while a genuine landing's card carries its commit's sha  (8 checks, 34953ms)
+PASS  vault-routes-refuse-git-and-obsidian-segment-aliases-and-write-nothing  the vault write, create and delete routes refuse a path through .git or .obsidian in any case, trailing-dot or trailing-space or 8.3 or stream alias form, and any name with a trailing dot or space, with a traversal refusal and nothing written, while an ordinary nested write still lands  (3 checks, 999ms)
+PASS  merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks  a branch landed by hand that then gains a commit on a new path still runs the gate and is not a gate-skipped finish, and one that gains a new edit of a landed path is not finished as already landed, with its branch and worktree untouched  (3 checks, 64458ms)
+PASS  merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix  two leftover temp latches of one repository, one holding a shared and a foreign token and one holding only the shared token, are folded at boot into one final latch holding the union of their tokens with no temp left, whichever of the two sorts first, while a lone temp whose suffix is not hex is neither armed nor touched and a different repository's record under a hex suffix is armed  (8 checks, 4717ms)
+PASS  worker-turn-end-without-a-report-draws-a-reminder-written-to-the-worker-after-two-minutes-and-not-for-a-reported-parked-or-taskless-worker  a worker whose turn ended on an in-progress card with no report is told by Loom itself, once and not through its manager, two minutes later to call worker_report, while a worker that reported done, one parked after a progress report and a taskless one are told nothing  (13 checks, 210434ms)
+PASS  mcp-operator-project-reads-mask-session-env-and-alert-webhook  project_get, project_update and list_all_projects on the Platform Lead and the Setup Assistant return sessionEnv as same-length filler and the alert webhook url as a scheme-only placeholder, never touch the stored values, and leave siblings and bare projects alone  (37 checks, 14302ms)
+PASS  mcp-tools-reject-an-unknown-argument-before-running  memory_write, wake_me and the Lead's session_message reject an unknown argument with a schema error naming it and a real parameter, and run nothing (no memory written, no wake scheduled, no message queued), while the same call without it still works  (14 checks, 17824ms)
+PASS  mcp-lead-and-setup-full-agent-and-session-lists-carry-exactly-the-documented-key-sets  the Lead's and the Setup Assistant's list_all_agents and list_all_sessions with full:true answer rows with exactly the documented keys (a worker session row also names its project and agent), while the default rows stay summaries  (10 checks, 37373ms)
+PASS  mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing  neither the Lead's nor the Setup Assistant's project_create, project_init and project_update advertise a repos key, a call carrying a repos array with a per-entry noGateByDesign is refused naming repos, no project is created and a co-supplied rename of an existing project is not applied either, while the same call without repos still works  (18 checks, 13619ms)
+PASS  pty-message-delivered-on-its-own-first-write-carries-no-late-delivery-stamp-and-one-held-behind-two-turns-carries-the-time-it-was-sent  a manager's worker_message to an idle worker is delivered with no mint-time stamp, one held behind only the worker's sleeping turn is delivered as the only turn of its text with none, one held behind the sleeping turn and one more turn of another sender is delivered with exactly one stamp lying between the daemon's last event before the send and the event its own call filed, and a worker_redirect held for an interrupt carries a stamp between the same two bounds  (12 checks, 94441ms)
+PASS  pty-worktree-vanished-notices-reach-the-worker-and-its-manager-once-per-damaged-worktree  a worker whose worktree lost its git pointer file or whose pointer names a git directory that is gone is told to stop and report blocked, its manager is told to check it and recycle or re-dispatch, one worktree_vanished event with the reason and path is recorded, nothing repeats on later ticks, and a worker whose worktree is intact hears nothing  (14 checks, 28458ms)
+PASS  pty-worker-spawn-that-outlasts-the-synchronous-wait-and-succeeds-draws-no-spawn-failed-notice  a worker spawn held past 12 s answers pending with an op id, and when it then starts the manager gets no [loom:spawn-failed] notice  (5 checks, 22128ms)
+PASS  cli-update-refuses-while-a-daemon-with-no-pid-record-will-not-stop  loom update against a daemon that answers on the port, has no PID record and ignores the shutdown hook exits 1 refusing to update and naming the still-running daemon, never reaches the npm install step and never signals the daemon  (6 checks, 239ms)
+PASS  cli-update-stops-a-daemon-with-no-pid-record-through-the-hook-and-goes-on-to-the-install  loom update against a daemon that answers on the port, has no PID record and honours the shutdown hook stops it through the hook alone, says so, then reaches the npm install step with the channel's package spec; the install stand-in fails, so update exits 1 saying the daemon was not restarted, and nothing is listening afterwards and no PID record was written  (9 checks, 444ms)
+PASS  rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json  with a built web dist the daemon serves its index shell at the root, a built asset with the javascript content type and its exact bytes, the shell again for an unknown client route and a nested deep link, a JSON 404 (never the shell) for an unknown /api path, and a registered API route still answers beside it  (10 checks, 1912ms)
+PASS  rest-project-and-agent-delete-are-blocked-while-a-session-is-live-then-take-their-own-rows-and-spare-a-sibling  archive, permanent delete and agent delete each refuse with the stop-the-fleet text naming the live count while a session is live and remove nothing, and once it is stopped the archive reports its work dir, the agent delete reports its session count, the permanent delete reports its backup and takes the project and its session while a sibling project keeps its agent, session and card  (16 checks, 27777ms)
+PASS  ws-companion-in-app-chat  an authenticated in-app chat socket records a user message in the companion log, and an unauthenticated upgrade is refused  (3 checks, 3094ms)
+PASS  e2e-board-stale-save-and-defer-release  a title/body save with a stale baseVersion is a 409 carrying the current row; hold/defer state persists and releases  (15 checks, 326ms)
+PASS  mcp-auth-required  an MCP mount refuses missing, wrong and cross-session tokens  (5 checks, 13514ms)
+PASS  orch-worker-self-check-gate  run_gate runs the project's gate command in the worker's worktree and records it; without a gate command it says nothing ran; gate_status, gate_history, gate_queue and gate_cancel read it back  (19 checks, 48102ms)
+PASS  rest-skills-seeded  bundled skills are seeded and readable by name  (7 checks, 59ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 13135ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 335 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 20/40 EXIT=0
+EXIT=0

@@ -1,0 +1,9 @@
+--- a/crates/loom-skills/src/store.rs
++++ b/crates/loom-skills/src/store.rs
+@@ -123,6 +123,5 @@
+     /// `writeSkill`: create or overwrite `SKILL.md`. `Ok(false)` for an invalid name or when an agent write cannot downgrade the stamp first.
+     pub fn write_skill(&self, name: &str, content: &str, provenance: Option<Provenance>) -> Result<bool, GuardError> {
+-        self.home().admit()?;
+         if !is_valid_skill_name(name) {
+             return Ok(false);
+         }

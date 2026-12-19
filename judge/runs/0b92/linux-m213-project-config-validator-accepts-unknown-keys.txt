@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10681820KB min=2621440KB waited=0s at 2026-12-13T22:01:26.037Z
+OK   m213-project-config-validator-accepts-unknown-keys  exit=1  killed (rule-3 confirmed) by connections-are-not-a-project-config-field: x the PATCH is refused naming the key -- {"id":"97320e8a-c4b0-46a5-8c01-9f027b9ae251","name":"p-3030043-mxme1x9c-1","repoPath":"<home>/loom-judge/r-fc  61s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

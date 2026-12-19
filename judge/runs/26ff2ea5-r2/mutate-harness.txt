@@ -1,0 +1,54 @@
+// Round 2 (m5100-m5104) of the mutant harness of card 26ff2ea5 (a .txt copy: run it as `node mutate-harness-r2.mjs <repo root> [m5100 ...]`).
+// Each mutant is built from a scratch copy of judge/ (made from the working tree at the committed tip): the copy's file is edited (find -> replace, on LF text), the edit is
+// printed as a unified diff, and each test file named is run in the copy; a mutant must make every named test FAIL by an assertion. The first row is an unmutated control.
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const repo = process.argv[2];
+const judge = path.join(repo, "judge");
+const SCRUB = "tools/scrub-selftest.mjs";
+const CI = "ci/selftest.mjs";
+const WHOLE = "const wholeName = (n) => `(?<![A-Za-z])${escapeRe(n)}(?![A-Za-z])`;";
+const M = [
+  { id: "control-unmutated", file: null, tests: [SCRUB, CI] },
+  { id: "m5100-a-name-is-matched-as-a-raw-pattern", file: "lib/scrub.mjs", find: WHOLE, replace: "const wholeName = (n) => `(?<![A-Za-z])${n}(?![A-Za-z])`;", tests: [SCRUB] },
+  { id: "m5101-only-a-dot-of-a-name-is-escaped", file: "lib/scrub.mjs", find: WHOLE, replace: 'const wholeName = (n) => `(?<![A-Za-z])${n.replaceAll(".", "[.]")}(?![A-Za-z])`;', tests: [SCRUB] },
+  { id: "m5102-the-tree-scan-reads-only-utf8", file: "ci/check-public.mjs", find: "if (!viewsOf(fs.readFileSync(f)).some((v) => nameRe.test(v))) continue;", replace: 'if (!nameRe.test(fs.readFileSync(f).toString("utf8").toLowerCase())) continue;', tests: [CI] },
+  { id: "m5103-a-hex-only-name-is-accepted", file: "lib/scrub.mjs", find: " && !/^[a-f]+$/i.test(n);", replace: ";", tests: [SCRUB] },
+  { id: "m5104-the-hex-only-refusal-is-case-sensitive", file: "lib/scrub.mjs", find: "!/^[a-f]+$/i.test(n)", replace: "!/^[a-f]+$/.test(n)", tests: [SCRUB] },
+];
+
+const only = process.argv.slice(3);
+for (const m of M.filter((x) => !only.length || only.includes(x.id.slice(0, 5)) || (only.includes("control") && x.file === null))) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ljmut-"));
+  try {
+    const copy = path.join(tmp, "judge");
+    fs.cpSync(judge, copy, { recursive: true, filter: (s) => !/[\\/](runs|slice-runs|goldens|conformance)$/.test(s) });
+    fs.cpSync(path.join(repo, "xtask", "src", "paths.rs"), path.join(tmp, "xtask", "src", "paths.rs"));
+    fs.cpSync(path.join(repo, ".github", "workflows"), path.join(tmp, ".github", "workflows"), { recursive: true });
+    for (const a of JSON.parse(fs.readFileSync(path.join(judge, "ci", "privacy-allowances.json"), "utf8"))) {
+      fs.mkdirSync(path.dirname(path.join(tmp, a.path)), { recursive: true });
+      fs.cpSync(path.join(repo, a.path), path.join(tmp, a.path));
+    }
+    if (m.file) {
+      const file = path.join(copy, m.file);
+      const src = fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n");
+      if (!src.includes(m.find)) { console.log(`${m.id}: FIND NOT FOUND in ${m.file}`); continue; }
+      fs.writeFileSync(file + ".orig", src);
+      fs.writeFileSync(file, src.replace(m.find, () => m.replace));
+      const diff = spawnSync("diff", ["-u", file + ".orig", file], { encoding: "utf8" }).stdout.split("\n").filter((l) => /^[-+][^-+]/.test(l));
+      fs.rmSync(file + ".orig");
+      console.log(`${m.id}: edit of ${m.file}`);
+      for (const l of diff) console.log(`  ${l.slice(0, 200)}`);
+    }
+    for (const test of m.tests) {
+      const r = spawnSync(process.execPath, [path.join(copy, test)], { encoding: "utf8", cwd: tmp, timeout: 540000 });
+      const fails = `${r.stdout}${r.stderr}`.split("\n").filter((l) => /^FAIL/.test(l));
+      const verdict = m.file === null ? (r.status === 0 && !fails.length ? "green as expected" : "<-- CONTROL NOT GREEN") : fails.length ? "killed by an assertion" : "<-- NOT KILLED BY AN ASSERTION";
+      console.log(`${m.id} -> ${test}: exit ${r.status}, ${fails.length} FAIL line(s), ${verdict}`);
+      for (const f of fails.slice(0, 4)) console.log(`    ${f.slice(0, 200)}`);
+    }
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}

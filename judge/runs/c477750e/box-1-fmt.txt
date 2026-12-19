@@ -1,0 +1,84 @@
+RAM-GATE FreePhysicalMemory=28165176KB min=524288KB waited=0s at 2026-12-18T13:08:11.811Z
+judgebox run, commit aedda5f4442ed3d47654f5c5bd111e275bf484ed tree bea00754e681b5687552572f3b2178c18a64a6a2 (card c477750e, leg fmt, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 151436040
+MEM MemAvailable: 11099284 kB
+Diff in <home>/loom-judge/c477750e-fmt-8950/crates/loom/src/boot/pin_tests/usage_guard.rs:41:
+     std::fs::write(&other, OTHER).unwrap();
+ 
+     let moves = shape.moves(&scene);
+-    assert!((moves.away)() && std::fs::metadata(scene.x.join(".loom").join(REACH)).is_ok(), "the home path does not lead away: this test proved nothing");
++    assert!(
++        (moves.away)() && std::fs::metadata(scene.x.join(".loom").join(REACH)).is_ok(),
++        "the home path does not lead away: this test proved nothing"
++    );
+     let recorded = usage.record(HIT_2_MS, None);
+-    let Err(RecordError::HomeRefused(refused)) = recorded else { unreachable!("a record while the home led elsewhere was accepted: {recorded:?}") };
++    let Err(RecordError::HomeRefused(refused)) = recorded else {
++        unreachable!("a record while the home led elsewhere was accepted: {recorded:?}")
++    };
+     assert_runtime_text(&refused.to_string());
+     let resolved = usage.clear_if_resolved(NOW_MS, Some(HIT_2), WINDOW_MS);
+     let Err(refused) = resolved else { unreachable!("a resume clear while the home led elsewhere was accepted: {resolved:?}") };
+Diff in <home>/loom-judge/c477750e-fmt-8950/crates/loom/src/boot/pin_tests/usage_guard.rs:54:
+     assert_eq!(std::fs::read_to_string(&other).unwrap(), OTHER, "a refused writer touched the other home's record");
+     assert!(progress.home_refused(), "a swap found at runtime must stop the shutdown marker");
+ 
+-    assert!((moves.back)() && std::fs::metadata(scene.x.join(".loom").join(REACH)).is_err(), "the home path did not come back: this test proved nothing");
++    assert!(
++        (moves.back)() && std::fs::metadata(scene.x.join(".loom").join(REACH)).is_err(),
++        "the home path did not come back: this test proved nothing"
++    );
+     assert_eq!(std::fs::read_to_string(&claimed).unwrap(), at_home, "a refusal changed the claimed home's record");
+     assert!(usage.record(HIT_2_MS, None).is_ok(), "control: a record after the home came back was refused");
+     assert!(std::fs::read_to_string(&claimed).unwrap().contains(HIT_2), "control: the record did not land in the claimed home");
+Diff in <home>/loom-judge/c477750e-fmt-8950/crates/loom/src/rate_limit/tests/home_check.rs:11:
+ fn switched(home: &Arc<AtomicBool>) -> impl FnOnce(&std::path::Path) -> ClaudeUsageFile {
+     let home = Arc::clone(home);
+     move |dir| {
+-        let check: Arc<loom_engine::HomeCheck> = Arc::new(move |_stage| {
+-            if home.load(Ordering::SeqCst) {
+-                Ok(Box::new(()) as HomeShare)
+-            } else {
+-                Err(HomeRefusal("the home moved".into()))
+-            }
+-        });
++        let check: Arc<loom_engine::HomeCheck> =
++            Arc::new(
++                move |_stage| {
++                    if home.load(Ordering::SeqCst) {
++                        Ok(Box::new(()) as HomeShare)
++                    } else {
++                        Err(HomeRefusal("the home moved".into()))
++                    }
++                },
++            );
+         ClaudeUsageFile::guarded(dir, 12, check)
+     }
+ }
+Diff in <home>/loom-judge/c477750e-fmt-8950/crates/loom/src/rate_limit/tests/home_check.rs:56:
+ #[tokio::test]
+ async fn a_resume_in_a_refused_home_leaves_the_record_and_files_no_clear_but_still_resumes() {
+     assert_eq!(resumed_with_home(true, "hc-watch-open").await, (false, 1), "control: the same resume in the right home clears and says so");
+-    assert_eq!(resumed_with_home(false, "hc-watch-moved").await, (true, 0), "a refused clear removed the record or was said to have cleared");
++    assert_eq!(
++        resumed_with_home(false, "hc-watch-moved").await,
++        (true, 0),
++        "a refused clear removed the record or was said to have cleared"
++    );
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/c477750e-fmt-8950/crates/loom/src/real_home/tests.rs:303:
+ }
+ 
+ fn at_runtime(kind: RefusalKind) -> String {
+-    RealHomeRefused { marker: "LOOM_WORKTREE", home: "X".to_owned(), kind, stage: Some("a runtime write"), runtime: false }.at_runtime().to_string()
++    RealHomeRefused { marker: "LOOM_WORKTREE", home: "X".to_owned(), kind, stage: Some("a runtime write"), runtime: false }
++        .at_runtime()
++        .to_string()
+ }
+ 
+ #[test]
+EXIT-fmt=1
+EXIT-leg-fmt=1
+EXIT=1

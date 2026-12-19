@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-project-config-history-names-the-writer-and-only-real-changes  every config writer is recorded as itself (the owner's REST patch, a manager's project_update, the Platform Lead's and the Setup Assistant's project_configure, the Setup Assistant's project_update, and a column re-key through the Lead), a write that changes nothing or is refused records nothing, a multi-key write names its changed keys sorted, the second change to a key records the first as its prior, and the route lists newest first and answers an empty list for a fresh project and 404 for an unknown one  (31 checks, 18048ms)
+        x (human) a patch that changes nothing records nothing -- expected 1 got 2
+        x (human) a refused patch records nothing -- expected 1 got 2
+        x (human) the multi-key write is one entry naming both keys sorted, newest first, and docLint's prior is the earlier value -- expected [2,["docLint","sessionEnv"],true,false,true] got [3,["docLint","sessionEnv"],true,false,true]
+        x (human) an untouched sibling key is not named as changed -- expected ["sessionEnv"] got ["docLint","sessionEnv"]
+
+0/1 scenarios green (stopped at first red: --bail), 31 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:22432) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

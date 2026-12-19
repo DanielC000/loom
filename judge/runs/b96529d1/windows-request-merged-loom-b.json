@@ -1,0 +1,19 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["an_edge_", "a_rising_edge_", "a_committed_edge", "a_turn_that_starts", "busy_edge"],
+  "expectTests": [
+    "an_edge_is_on_the_writer_before_record_busy_returns",
+    "an_edge_the_writer_refuses_signals_nothing",
+    "an_edge_on_a_starting_row_is_written",
+    "a_rising_edge_that_lands_after_the_exit_row_does_not_leave_the_session_busy",
+    "a_rising_edge_whose_exhaustion_clear_fails_leaves_the_column_idle",
+    "a_committed_edge_signals_the_session_and_a_refused_one_signals_nothing",
+    "a_turn_that_starts_clears_the_context_exhaustion_mark_and_one_that_ends_leaves_it",
+    "resume::tests::busy_edge::a_row_a_crash_left_busy_reads_idle_after_its_resume_until_a_turn_starts",
+    "resume::tests::busy_edge::a_turn_that_starts_before_the_resume_has_finished_its_bookkeeping_reads_busy"
+  ],
+  "tag": "b96529d1-merged-b",
+  "retention_days": 7
+}

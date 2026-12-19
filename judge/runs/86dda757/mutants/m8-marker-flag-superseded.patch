@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/stopping.rs b/crates/loom/src/stopping.rs
+index 74b7d3f6e..e0109b1a6 100644
+--- a/crates/loom/src/stopping.rs
++++ b/crates/loom/src/stopping.rs
+@@ -133,7 +133,7 @@ impl<S: MarkerSink> Coordinator<S> {
+             biased;
+             prepared = &mut prepare => prepared.map(Some),
+             Some(reason) = requests.recv() => {
+-                if progress.home_locked() && progress.home_cleared() && !progress.home_refused() {
++                if progress.home_locked() && progress.home_cleared() {
+                     self.record(&reason).await;
+                     tracing::info!("[shutdown] stop during boot ({reason})");
+                 } else {

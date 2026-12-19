@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13491444KB min=2621440KB waited=3s at 2026-12-13T22:48:21.175Z
+OK   m1803-spawn-env-session-env-never-wins-over-the-pager  exit=1  killed (rule-3 confirmed) by pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins: x the sessionEnv values win for the variables it names -- expected [["more"],"1","/overridden","cp1252","0"] got [["cat"],"1","/overridden","cp1252","  50s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

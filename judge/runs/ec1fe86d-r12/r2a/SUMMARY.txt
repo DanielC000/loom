@@ -1,0 +1,10 @@
+sourceTree=58926a26c509084d95bddcffc2a3b8613cf06e51
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=aabe0c1d78d91203aca3c4543ebaf5ae4835cba7	run=unset.unset
+linux-m7721-a-manager-idle-nudge-takes-the-lead-branch-of-the-nudge-text	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=aabe0c1d78d91203aca3c4543ebaf5ae4835cba7	run=unset.unset
+linux-m7722-the-linked-fixes-line-reaches-a-managers-idle-nudge-through-both-gat	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=aabe0c1d78d91203aca3c4543ebaf5ae4835cba7	run=unset.unset
+linux-m7723-the-leads-linked-fixes-scan-reads-escalations-of-every-board	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=aabe0c1d78d91203aca3c4543ebaf5ae4835cba7	run=unset.unset
+linux-m7727-a-message-sent-to-a-parked-idle-session-is-typed-at-once	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=aabe0c1d78d91203aca3c4543ebaf5ae4835cba7	run=unset.unset

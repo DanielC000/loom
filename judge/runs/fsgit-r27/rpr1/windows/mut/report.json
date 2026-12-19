@@ -1,0 +1,278 @@
+[
+ {
+  "id": "m6236-the-owed-landing-commit-gets-no-fallback-identity",
+  "firstPass": "killed",
+  "scenario": "merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity",
+  "check": "the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,\"build gate failed\",true] got [false,\"late-range union of main into the worktree failed: Author identity unknown\",true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,\"build gate failed\",true] got [false,\"late-range union of main into the worktree failed: Author identity unknown\",true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,\"build gate failed\",true] got [false,\"late-range union of main into the worktree failed: Author identity unknown\",true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a1235d6e9ede87fb642327962fc7e316417d2139",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T06:34:30.994Z"
+ },
+ {
+  "id": "m6237-the-owed-landing-commit-keeps-the-ambient-transport-variables",
+  "firstPass": "killed",
+  "scenario": "merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variable",
+  "check": "the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,\"build gate failed\",true] got [false,\"late-range union of main into the worktree failed: Use of \\\"GIT_ASKPASS\\\" is not permitted without enabling allowUnsafeAskPass\",true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,\"build gate failed\",true] got [false,\"late-range union of main into the worktree failed: Use of \\\"GIT_ASKPASS\\\" is not permitted without enabling allowUnsafeAskPass\",true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,\"build gate failed\",true] got [false,\"late-range union of main into the worktree failed: Use of \\\"GIT_ASKPASS\\\" is not permitted without enabling allowUnsafeAskPass\",true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a1235d6e9ede87fb642327962fc7e316417d2139",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T06:34:30.994Z"
+ },
+ {
+  "id": "m6238-the-owed-landing-commit-has-its-parents-swapped",
+  "firstPass": "killed",
+  "scenario": "merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity",
+  "check": "the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected [\"8ec5c0acb9819248a764583665e67fa5dc2c1c98\",\"6e75f591ace796a6486e3b1a5a2d00618a40ac0e\"] got [\"6e75f591ace796a6486e3b1a5a2d00618a40ac0e\",\"8ec5c0acb9819248a764583665e67fa5dc2c1c98\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected [\"f8e29860167ef314935f36b1a35d46d2b369f869\",\"cb9af6e96f89f19bf7a1e29ea2edcf58f28620b9\"] got [\"cb9af6e96f89f19bf7a1e29ea2edcf58f28620b9\",\"f8e29860167ef314935f36b1a35d46d2b369f869\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected [\"6476098480596b8b194bf070154232e77f2c7b7d\",\"2c4673a1365c22a0011ddab1aab7a87eb2ebf912\"] got [\"2c4673a1365c22a0011ddab1aab7a87eb2ebf912\",\"6476098480596b8b194bf070154232e77f2c7b7d\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a1235d6e9ede87fb642327962fc7e316417d2139",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T06:34:30.994Z"
+ },
+ {
+  "id": "m6240-the-solo-squash-merges-the-bare-branch-name",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit",
+  "check": "(PLANTED tag) the confirm merges and main carries the worker's file and not the tag's -- expected [true,true,false] got [true,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(PLANTED tag) the confirm merges and main carries the worker's file and not the tag's -- expected [true,true,false] got [true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(PLANTED tag) the confirm merges and main carries the worker's file and not the tag's -- expected [true,true,false] got [true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a1235d6e9ede87fb642327962fc7e316417d2139",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T06:34:30.994Z"
+ },
+ {
+  "id": "m6329-the-batch-lands-the-bare-branch-name",
+  "firstPass": "killed",
+  "scenario": "merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit",
+  "check": "(PLANTED tag) the batch lands both candidates and main carries the tagged one's file and not the tag's -- expected [true,2,true,true,false] got [true,2,false,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(PLANTED tag) the batch lands both candidates and main carries the tagged one's file and not the tag's -- expected [true,2,true,true,false] got [true,2,false,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(PLANTED tag) the batch lands both candidates and main carries the tagged one's file and not the tag's -- expected [true,2,true,true,false] got [true,2,false,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a1235d6e9ede87fb642327962fc7e316417d2139",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T06:34:30.994Z"
+ },
+ {
+  "id": "m6330-a-merged-worker-with-a-lingering-worktree-directory-is-not-idempotent",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "a1235d6e9ede87fb642327962fc7e316417d2139",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T06:34:30.994Z"
+ },
+ {
+  "id": "m6331-the-batch-does-not-skip-a-policy-blocked-candidate",
+  "firstPass": "killed",
+  "scenario": "merge-batch-lands-the-unblocked-candidates-and-reports-the-policy-blocked-one-not-started-until-its-policy-is-met",
+  "check": "the unblocked candidates landed and the blocked one did not -- expected [[\"loom/3ecb52f4619f\",\"loom/bc7cef9f61da\"],false,true,true] got [[\"loom/3ecb52f4619f\",\"loom/bc7cef9f61da\",\"loom/c7d243ac953d\"],true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the unblocked candidates landed and the blocked one did not -- expected [[\"loom/bf4752baf8d8\",\"loom/e6cec3408c6c\"],false,true,true] got [[\"loom/4c339f5f1259\",\"loom/bf4752baf8d8\",\"loom/e6cec3408c6c\"],true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the unblocked candidates landed and the blocked one did not -- expected [[\"loom/402134956a55\",\"loom/5a64f4eb71f9\"],false,true,true] got [[\"loom/402134956a55\",\"loom/5a64f4eb71f9\",\"loom/a0b412eef421\"],true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a1235d6e9ede87fb642327962fc7e316417d2139",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T06:34:30.994Z"
+ }
+]

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-peer-message-held-for-a-recycled-manager-reaches-the-successor-labelled-as-inherited  a peer message held for a busy manager that recycles before reading it is stored again for the successor with the sender unchanged, led by an inherited-by-recycle label naming the predecessor with the original peer frame intact behind it, while a plain manager direction held for a recycled worker is carried without any label  (14 checks, 49968ms)
+        x the worker's successor holds the direction without an inherited label -- expected [1,false,true] got [1,true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:66438) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-peer-message-held-for-a-recycled-manager-reaches-the-successor-labelled-as-inherited: kept /tmp/judge-failures/db-a-peer-message-held-for-a-recycled-manager-reaches-the-successor-labelled-as--1795913447238.log
+
+EXIT=1

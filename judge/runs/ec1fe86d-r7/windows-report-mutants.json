@@ -1,0 +1,310 @@
+[
+ {
+  "id": "m3066-a-slow-spawn-that-succeeds-draws-a-spawn-failed-notice",
+  "firstPass": "killed",
+  "scenario": "pty-worker-spawn-that-outlasts-the-synchronous-wait-and-succeeds-draws-no-spawn-failed-notice",
+  "check": "(ok) the success drew no notice -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(ok) the success drew no notice -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(ok) the success drew no notice -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96e53ea91de91b52ac311884805561ea7ccde9ef",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3067-the-spawn-failed-notice-names-the-manager-in-place-of-the-op",
+  "firstPass": "killed",
+  "scenario": "pty-worker-spawn-that-outlasts-the-synchronous-wait-and-fails-draws-one-spawn-failed-notice-naming-its-op",
+  "check": "(fail) it names the task, then the op id the pending answer carried, then the start error -- [loom:spawn-failed] task 5cf911ea-d399-4faf-9617-98f34511a8c1 [op 67732b0d-79f7-413a-9bb9-fdd058ff9874]: Fi",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(fail) it names the task, then the op id the pending answer carried, then the start error -- [loom:spawn-failed] task edcab267-f1fb-4874-bef0-7ab4249a36ec [op fe35d3bb-65e7-43dd-bc42-6f2c68c59189]: Fi",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(fail) it names the task, then the op id the pending answer carried, then the start error -- [loom:spawn-failed] task dab2b2af-4732-45c9-a160-be24baf545fd [op 29552f08-b97b-4641-840d-fd85756aaf59]: Fi",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96e53ea91de91b52ac311884805561ea7ccde9ef",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3068-the-spawn-failed-notice-no-longer-says-to-call-worker-spawn-again",
+  "firstPass": "killed",
+  "scenario": "pty-worker-spawn-that-outlasts-the-synchronous-wait-and-fails-draws-one-spawn-failed-notice-naming-its-op",
+  "check": "(fail) it ends by telling the manager to call worker_spawn again, with no predecessor attribution -- [loom:spawn-failed] task 269cd481-8c37-4212-81cd-077bcb7176e0 [op 7748ccf2-5ba8-4eee-a480-93b50133c",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(fail) it ends by telling the manager to call worker_spawn again, with no predecessor attribution -- [loom:spawn-failed] task 5a5c343d-8849-46ec-96fc-c25d618c514f [op 027c120a-cc5b-4019-aec3-6c590228d",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(fail) it ends by telling the manager to call worker_spawn again, with no predecessor attribution -- [loom:spawn-failed] task 82df89f9-7d46-4b06-852b-18f8b6fbd69c [op 26fe3ba7-99f7-489d-8384-4c14acd49",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96e53ea91de91b52ac311884805561ea7ccde9ef",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3069-the-spawn-failed-notice-carries-no-start-error",
+  "firstPass": "killed",
+  "scenario": "pty-worker-spawn-that-outlasts-the-synchronous-wait-and-fails-draws-one-spawn-failed-notice-naming-its-op",
+  "check": "(fail) it names the task, then the op id the pending answer carried, then the start error -- [loom:spawn-failed] task 056da771-38d5-4166-b25a-3a877fb6c01c [op b9a41a78-705b-4534-b2d1-69990b38b26e]: ; ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(fail) it names the task, then the op id the pending answer carried, then the start error -- [loom:spawn-failed] task 411f11f9-039f-40ea-af0d-02386a1d8853 [op f06ea441-a898-4d25-98e2-5a7655f96d18]: ; ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(fail) it names the task, then the op id the pending answer carried, then the start error -- [loom:spawn-failed] task 8b14eed5-6f34-466a-ac7e-fb358286db20 [op 09221f89-85eb-48d0-9120-7225ac294823]: ; ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96e53ea91de91b52ac311884805561ea7ccde9ef",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3074-the-busy-worker-watcher-flags-an-idle-worker-too",
+  "firstPass": "killed",
+  "scenario": "pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none",
+  "check": "(advisory) the idle sibling is named in nothing the first manager received",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(advisory) the idle sibling is named in nothing the first manager received",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(advisory) the idle sibling is named in nothing the first manager received",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96e53ea91de91b52ac311884805561ea7ccde9ef",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3075-a-held-fyi-notice-no-longer-supersedes-its-own-earlier-copy",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-of-a-still-idle-worker-is-superseded-by-the-watchers-renudge-not-added-to",
+  "check": "(supersede) its block counts ONE held notice and ends at its closing tag with the turn's own text after it -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational o",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(supersede) its block counts ONE held notice and ends at its closing tag with the turn's own text after it -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational o",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(supersede) its block counts ONE held notice and ends at its closing tag with the turn's own text after it -- [loom:fyi, no action needed] 2 background notice(s) held until this turn — informational o",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96e53ea91de91b52ac311884805561ea7ccde9ef",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ },
+ {
+  "id": "m3076-the-idle-watchers-renudge-enqueues-no-notice",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-of-a-still-idle-worker-is-superseded-by-the-watchers-renudge-not-added-to",
+  "check": "(supersede) that one line is still the wake-parked copy, now naming the second wake's time -- - [loom:worker-idle] worker 0faeaac0-e72e-4f12-bde7-782e4c5f3fac (task de490cfd-000f-4c27-b1f4-752ec55d7fd",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(supersede) that one line is still the wake-parked copy, now naming the second wake's time -- - [loom:worker-idle] worker 5404a028-0ead-4c92-9121-0d2a746be7c4 (task 9fb9f34c-093e-4d5c-8a8a-b4abc281dbe",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(supersede) that one line is still the wake-parked copy, now naming the second wake's time -- - [loom:worker-idle] worker c80a1e5e-b3c8-4ce7-8ba9-977a6008ce28 (task ac878d22-547d-4c65-83e5-b86367e57aa",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96e53ea91de91b52ac311884805561ea7ccde9ef",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T17:49:37.707Z"
+ }
+]

@@ -1,0 +1,39 @@
+RAM-GATE FreePhysicalMemory=26972188KB min=524288KB waited=0s at 2026-12-19T14:49:25.245Z
+judgebox run, commit 63e7f2998065325ad51d3474a738302d2da4ec0c tree 457a883ee664d60ba5fa4e274b73b0b0f6e68a57 (card d2651e9e, leg clippy, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 103265164
+MEM MemAvailable: 11327192 kB
+    Checking loom-fspath v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-fspath)
+    Checking loom-pty v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-pty)
+    Checking loom-sqlite-handle v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-sqlite-handle)
+    Checking loom-authz v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom)
+    Checking loom-contract v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-contract)
+    Checking xtask v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/xtask)
+    Checking loom-session v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-session)
+    Checking loom-store v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-store)
+    Checking loom-skills v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-skills)
+    Checking loom-keys v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-keys)
+    Checking loom-setup-host v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-setup-host)
+    Checking loom-engine v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-engine)
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/d2651e9e-clippy-13235/crates/loom-gateway)
+error: calls to `std::mem::drop` with a value that implements `Copy` does nothing
+   --> crates/loom/src/boot/pin_tests/usage_gate.rs:119:5
+    |
+119 |     drop(read);
+    |     ^^^^^----^
+    |          |
+    |          argument has type `{closure@crates/loom/src/boot/pin_tests/usage_gate.rs:106:16: 106:18}`
+    |
+    = note: `-D dropping-copy-types` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(dropping_copy_types)]`
+help: use `let _ = ...` to ignore the expression or result
+    |
+119 -     drop(read);
+119 +     let _ = read;
+    |
+
+error: could not compile `loom` (lib test) due to 1 previous error
+EXIT-clippy=101
+EXIT-leg-clippy=101
+EXIT=101

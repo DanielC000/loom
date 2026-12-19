@@ -1,0 +1,51 @@
+RAM-GATE FreePhysicalMemory=27178152KB min=524288KB waited=0s at 2026-12-19T12:28:07.803Z
+# source sha (git get-tar-commit-id of the uploaded archive): 0d89a7826e5f89e3b8fbfa9add345e9e3af863c5
+# leg: mutant-loom  args: m8758-opt-out-warn-deleted.patch spawn::prepare::tests::unsafe_roots
+DISK-FREE-KB 89998732
+MEM MemAvailable: 10790788 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-sqlite-handle)
+   Compiling loom v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-session)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-skills)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/86cf53d9-r5/tree-mutant/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 02s
+     Running unittests src/lib.rs (<home>/loom-judge/86cf53d9-mutant-target/debug/deps/loom-bcff52a59a79df69)
+
+running 7 tests
+test spawn::prepare::tests::unsafe_roots::a_home_with_a_glob_character_refuses_by_its_own_label ... ok
+test spawn::prepare::tests::unsafe_roots::a_settings_directory_with_a_glob_character_refuses_before_trust_skills_or_any_file ... ok
+test spawn::prepare::tests::unsafe_roots::a_safe_root_spawns_without_the_opt_out ... ok
+test spawn::prepare::tests::unsafe_roots::a_project_repo_path_with_a_glob_character_still_spawns ... ok
+test spawn::prepare::tests::unsafe_roots::the_context_production_builds_refuses_an_unsafe_home_and_the_environments_opt_out_lets_it_through ... ok
+test spawn::prepare::tests::unsafe_roots::the_opt_out_spawns_and_the_rule_is_emitted_unescaped ... ok
+test spawn::prepare::tests::unsafe_roots::the_opt_out_warns_with_its_name_the_path_and_the_fail_open_cost ... FAILED
+
+failures:
+
+---- spawn::prepare::tests::unsafe_roots::the_opt_out_warns_with_its_name_the_path_and_the_fail_open_cost stdout ----
+
+thread 'spawn::prepare::tests::unsafe_roots::the_opt_out_warns_with_its_name_the_path_and_the_fail_open_cost' (800165) panicked at crates/loom/src/spawn/prepare/tests/unsafe_roots.rs:88:5:
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::prepare::tests::unsafe_roots::the_opt_out_warns_with_its_name_the_path_and_the_fail_open_cost
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 1345 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-loom-m8758-opt-out-warn-deleted.patch=101
+EXIT=101
+EXIT=0

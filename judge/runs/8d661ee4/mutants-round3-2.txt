@@ -1,0 +1,48 @@
+RAM-GATE FreePhysicalMemory=6648696KB min=524288KB waited=0s at 2026-12-15T21:58:45.816Z
+judgebox run, commit 22e44f57185cf0c265788278af6b3dac22cb79e5 tree 29e87675e8e37c34e2e30d026a1a89778b039760 (card 8d661ee4 round 3, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11232216 kB
+== control (unmutated): loom lib a_watcher_read_never_sees_an_intended_stop_exited  ran=1 failed=0
+== m8d6305 the-intended-stop-is-filed-in-a-job-after-the-exit-row  file=crates/loom/src/session_recorder.rs  filter=a_watcher_read_never_sees_an_intended_stop_exited
+-              let write = match filing {
+                None => store.session_record_exit(id.clone(), failure).await,
+                Some(filing) => store.session_record_exit_filing(id.clone(), failure, filing).await.map(|(write, filed)| {
+                    log_filed(&id, filed);
+                    write
+                }),
+            }
+            .map_err(|e| RecordError(e.to_string()))?;
+            #[cfg(test)]
+            if let Some(pause) = &pause {
+                pause().await;
+            }
++              let split = filing.clone();
+            let write = store.session_record_exit(id.clone(), failure).await.map_err(|e| RecordError(e.to_string()))?;
+            #[cfg(test)]
+            if let Some(pause) = &pause {
+                pause().await;
+            }
+            if let Some(split) = split {
+                let _ = store.session_record_exit_filing(id.clone(), None, split).await;
+            }
+m8d6305 KILLED ran=1 failed=1
+test resume::tests::crash_episode::a_watcher_read_never_sees_an_intended_stop_exited_with_its_episode_still_open ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 944 filtered out; finished in 0.32s
+thread 'resume::tests::crash_episode::a_watcher_read_never_sees_an_intended_stop_exited_with_its_episode_still_open' (2071947) panicked at crates/loom/src/resume/tests/crash_episode.rs:165:5:
+== control (unmutated): loom lib an_unexpected_exit_of_a_session_the_boot_built_context_runs_files  ran=1 failed=0
+== m8d6306 the-boot-built-recorder-does-not-file-the-crash  file=crates/loom/src/start.rs  filter=an_unexpected_exit_of_a_session_the_boot_built_context_runs_files
+-      let exits = StoreRecorder::with_signals(store.clone(), Arc::clone(&signals)).with_crash_filing(draining);
++      let exits = { let _ = &draining; StoreRecorder::with_signals(store.clone(), Arc::clone(&signals)) };
+m8d6306 KILLED ran=1 failed=1
+test start::tests::an_unexpected_exit_of_a_session_the_boot_built_context_runs_files_the_death_the_watcher_acts_on ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 944 filtered out; finished in 20.67s
+thread 'start::tests::an_unexpected_exit_of_a_session_the_boot_built_context_runs_files_the_death_the_watcher_acts_on' (2072653) panicked at crates/loom/src/start/tests.rs:325:9:
+== control (unmutated): loom lib an_exit_after_the_draining_token_the_boot_built_context_was_given  ran=1 failed=0
+== m8d6307 the-boot-built-recorder-ignores-the-draining-token  file=crates/loom/src/start.rs  filter=an_exit_after_the_draining_token_the_boot_built_context_was_given
+-      let exits = StoreRecorder::with_signals(store.clone(), Arc::clone(&signals)).with_crash_filing(draining);
++      let exits = StoreRecorder::with_signals(store.clone(), Arc::clone(&signals)).with_crash_filing({ let _ = &draining; tokio_util::sync::CancellationToken::new() });
+m8d6307 KILLED ran=1 failed=1
+test start::tests::an_exit_after_the_draining_token_the_boot_built_context_was_given_fires_files_no_death ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 944 filtered out; finished in 0.17s
+thread 'start::tests::an_exit_after_the_draining_token_the_boot_built_context_was_given_fires_files_no_death' (2073443) panicked at crates/loom/src/start/tests.rs:344:5:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-dc83787e3156c174dc6e945fcc5947ac09ba3058-a905f25e-lane2/packages/daemon/.judge-mutant-m8006-lang-write-resets-voice-replies-r25/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed  the owner's /lang and /voice in the in-app chat answer an acknowledgement and write one preference row that the read route lists, a later command keeps the other field, a malformed command answers its usage line and writes nothing, and an unknown /word is still sent to the companion as a turn  (13 checks, 4912ms)
+        x (2) a later /lang is answered and replaces both languages, keeps voice replies on and leaves one row (TS L106 to L109 and L129) -- expected [["✅ Language set to en.","🪪 Channel: in-app\nChat: ef5ded76-8e17-49ea-ad85-8f880a0e5e17"],[{"channel":"in-app","chatId":"ef5ded76-8e17-49ea-ad85-8f880a0e5e17","senderId":null,"sttLang":"en","ttsLang":"en","voiceReplies":"on"}]] got [["✅ Language set to en.","🪪 Channel: in-app\nChat: ef5ded76-8e17-49ea-ad85-8f880a0e5e17"],[{"channel":"in-app","chatId":"ef5ded76-8e17-49ea-ad85-8f880a0e5e17","senderId":null,"sttLang":"en","ttsLang":"en","voiceReplies":"off"}]]
+        x (2) a malformed /voice or /lang answers its usage line each and leaves the row as it was (TS L134, L137 and L140) -- expected [["Usage: /voice on|off|auto","Usage: /lang <code> — e.g. /lang en, /lang pt-BR","Usage: /lang <code> — e.g. /lang en, /lang pt-BR","🪪 Channel: in-app\nChat: ef5ded76-8e17-49ea-ad85-8f880a0e5e17"],[{"channel":"in-app","chatId":"ef5ded76-8e17-49ea-ad85-8f880a0e5e17","senderId":null,"sttLang":"en","t got [["Usage: /voice on|off|auto","Usage: /lang <code> — e.g. /lang en, /lang pt-BR","Usage: /lang <code> — e.g. /lang en, /lang pt-BR","🪪 Channel: in-app\nChat: ef5ded76-8e17-49ea-ad85-8f880a0e5e17"],[{"channel":"in-app","chatId":"ef5ded76-8e17-49ea-ad85-8f880a0e5e17","senderId":null,"sttLang":"en","t
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:573721) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed: kept <home>/loom-judge/r-dc83787e3156c174dc6e945fcc5947ac09ba3058-a905f25e/out-kept-failures-linux-m8006-lang-write-resets-voice-replies-r25/db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-eac-1797499710548.log
+
+EXIT=1

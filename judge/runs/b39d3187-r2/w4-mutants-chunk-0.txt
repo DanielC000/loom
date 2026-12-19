@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=2859084KB min=2621440KB waited=0s at 2026-12-01T13:07:58.770Z
+OK   m99-ungated-landing-check-skipped  exit=1  killed (rule-3 confirmed) by merge-gate-interval-and-ungated-landing-check: x a red safety-net check refuses the ungated landing -- expected [false,true,false] got [true,null,false]  428s
+OK   m188-batch-lands-on-a-red-gate  exit=1  killed (rule-3 confirmed) by batch-merge-red-gate-conflict-drop-order-and-authorship: x a red gate does not land the batch -- {"pending":false,"opId":"12798aaf-008e-4b9a-a68d-76906bc7111f","verdict":{"ok":true,"opId":"12798aaf-008e-4b9a  653s
+OK   m252-batch-stamps-the-trailer-on-every-landed-commit  exit=1  killed (rule-3 confirmed) by batch-merge-red-gate-conflict-drop-order-and-authorship: x only the branch's tip commit carries its Loom-Worker-Branch trailer -- expected [true,false] got [true,true]  406s
+OK   m253-batch-lands-newest-work-first  exit=1  killed (rule-3 confirmed) by batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves: x the older work is on main first although it was named second -- expected [2,"feat(judge): landing older","feat(judge): landing newer"] got [2,"feat(  1178s
+OK   m254-batch-ignores-main-moving-during-the-gate  exit=1  killed (rule-3 confirmed) by batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves: x the settle note says the batch landed nothing, routes both candidates to a per-branch re-gate and names main advancing as each one's reason -- expec  710s
+
+5/5 mutants killed (rule-3 confirmed) [5 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

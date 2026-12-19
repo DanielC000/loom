@@ -1,0 +1,12 @@
+--- a/crates/loom-store/src/question_inbox.rs
++++ b/crates/loom-store/src/question_inbox.rs
+@@ -64,7 +64,8 @@ pub(crate) fn audit(conn: &Connection, filter: &AuditFilter) -> Result<Vec<QuestionAudit>, StoreError> {
+     if let Some(state) = present(&filter.state) {
+         clauses.push("q.state = ?");
+         params.push(state);
+-    } else if filter.exclude_consumed {
++    }
++    if filter.exclude_consumed {
+         clauses.push(NOT_TERMINAL_OR_UNDISMISSED_NOTICE);
+     }
+     if let Some(kind) = present(&filter.kind) {

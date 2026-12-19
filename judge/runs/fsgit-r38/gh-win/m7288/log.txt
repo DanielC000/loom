@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13594900KB min=2621440KB waited=3s at 2026-12-13T07:54:57.506Z
+OK   m7288-batch-guard-normalises-only-the-callers-path-r38  exit=1  killed (rule-3 confirmed) by merge-batch-advances-the-watermark-when-the-callers-repopath-has-a-trailing-separator-and-the-project-stores-the-plain-repo: x the watermark advanced from the seed tip to the landed tip -- expected [true,true,{"branch":"master","sha":"87950976ea84035b418716661207fa4cbb29263c  409s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

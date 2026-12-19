@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7073-the-ticker-never-checks-for-a-cleared-lock",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one",
+  "check": "(S) B's stale lock filed one stale event and, once removed, one cleared event naming the project and the repository -- expected [1,1,\"3e0b484c-7e8d-46a6-9d15-a1393f7e2f35\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-YS0Itr\"] got [1,0,null,\"<path>\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) B's stale lock filed one stale event and, once removed, one cleared event naming the project and the repository -- expected [1,1,\"79c00783-8ce6-4874-b25b-8bbf44532b7b\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-fN4jtB\"] got [1,0,null,\"<path>\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) B's stale lock filed one stale event and, once removed, one cleared event naming the project and the repository -- expected [1,1,\"735c7be0-f01b-4919-8c48-05e423a3aea2\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-yQhr6R\"] got [1,0,null,\"<path>\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7e59ffbe8ff60c79a1ff0758ece12059688e06fe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T13:18:45.834Z"
+ }
+]

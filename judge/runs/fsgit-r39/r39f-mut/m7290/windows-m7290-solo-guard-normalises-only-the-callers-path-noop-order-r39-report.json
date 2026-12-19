@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7290-solo-guard-normalises-only-the-callers-path-noop-order-r39",
+  "firstPass": "killed",
+  "scenario": "landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs",
+  "check": "(setup) the seeding landing merges and stores the watermark at the tip -- expected [true,\"9cb50d419d881227937088eed34821ea5ce5192b\"] got [true,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the seeding landing merges and stores the watermark at the tip -- expected [true,\"9d591e3358469a9a7d46cea9ba30ed57b85d6b6e\"] got [true,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the seeding landing merges and stores the watermark at the tip -- expected [true,\"cf69423b5cd3f94da620c5f14595daa24f56e585\"] got [true,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6153824084f41aa7a5b43ef4693836831b229974",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T12:52:35.416Z"
+ }
+]

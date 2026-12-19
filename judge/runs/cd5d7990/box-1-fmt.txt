@@ -1,0 +1,24 @@
+RAM-GATE FreePhysicalMemory=3290528KB min=524288KB waited=1s at 2026-12-18T12:10:21.811Z
+judgebox run, commit 56d516586cf98148c50e8305efad551862a7f378 tree a5099aaa113a75194eee65521c944c9db2b60824 (card cd5d7990, leg fmt, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 163862500
+MEM MemAvailable: 11166932 kB
+Diff in <home>/loom-judge/cd5d7990-fmt-64/crates/loom/src/boot/pin_tests.rs:827:
+ async fn store_refused(shape: Shape, name: &str) {
+     let Some((scene, _)) = aba_refused(shape, name, STORE_STAGES).await else { return };
+     nothing_written_to(&scene.t2_home, &[]);
+-assert!(std::fs::metadata(scene.claimed.join("loom.db")).is_ok_and(|meta| meta.len() == 0), "the claimed home's loom.db was written");
++    assert!(std::fs::metadata(scene.claimed.join("loom.db")).is_ok_and(|meta| meta.len() == 0), "the claimed home's loom.db was written");
+ }
+ 
+ async fn backup_refused(shape: Shape, name: &str) {
+Diff in <home>/loom-judge/cd5d7990-fmt-64/crates/loom/src/boot.rs:473:
+     let home = env.home.to_string_lossy().into_owned();
+     let walked = home.clone();
+     let walks = held(&share, move || {
+-
+         let walk = RealProbe.trusted_toplevel(&walked);
+         Walks::from([(walked, walk)])
+     })
+EXIT-fmt=1
+EXIT-leg-fmt=1
+EXIT=1

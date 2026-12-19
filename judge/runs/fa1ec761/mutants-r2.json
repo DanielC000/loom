@@ -1,0 +1,5 @@
+[
+  {"id":"m6467","name":"a-unc-host-with-repeated-separators-falls-through-to-a-plain-rooted-path","file":"crates/loom-engine/src/fspath.rs","old":"let after_host = after_host.trim_start_matches(is_sep);","new":"let after_host = after_host; if after_host.starts_with(is_sep) { return None; }","crate":"loom-engine","filter":"fspath::tests"},
+  {"id":"m6467","name":"a-unc-host-with-repeated-separators-falls-through-to-a-plain-rooted-path","file":"crates/loom-engine/src/fspath.rs","old":"let after_host = after_host.trim_start_matches(is_sep);","new":"let after_host = after_host; if after_host.starts_with(is_sep) { return None; }","crate":"loom-engine","filter":"deny_rules::tests"},
+  {"id":"m6468","name":"an-empty-join-base-is-not-guarded","file":"crates/loom-engine/src/fspath.rs","old":"if base.is_empty() {","new":"if false {","crate":"loom-engine","filter":"fspath::tests"}
+]

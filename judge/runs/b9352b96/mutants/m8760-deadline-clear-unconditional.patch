@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/session_limits.rs b/crates/loom-store/src/session_limits.rs
+index af0814aec..2bf90b087 100644
+--- a/crates/loom-store/src/session_limits.rs
++++ b/crates/loom-store/src/session_limits.rs
+@@ -93,7 +93,7 @@ pub(crate) fn clear_rate_limit_deadline(conn: &Connection, id: &str) -> Result<b
+ /// covers the gap between them). A cap's later writes re-arm the deadline, so clearing it in that gap strands nothing. True only when both writes
+ /// matched, so the caller files a recovery only for an episode it really ended (@decision b9352b96).
+ pub(crate) fn end_rate_limit_episode(conn: &Connection, id: &str, expected_cap_at: Option<&str>) -> Result<bool, StoreError> {
+-    let deadline = changed(conn, "UPDATE sessions SET rate_limit_deadline = NULL WHERE id = ? AND rate_limited_until IS NULL", [id])?;
++    let deadline = changed(conn, "UPDATE sessions SET rate_limit_deadline = NULL WHERE id = ?", [id])?;
+     let breaker = changed(
+         conn,
+         "UPDATE sessions SET rate_limit_loop_last_cap_at = NULL, rate_limit_loop_recap_count = 0, rate_limit_loop_last_resumed_at = NULL WHERE id = ? AND rate_limited_until IS NULL AND rate_limit_loop_last_cap_at IS ?",

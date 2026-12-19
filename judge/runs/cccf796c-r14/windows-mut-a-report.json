@@ -1,0 +1,234 @@
+[
+ {
+  "id": "m2926-the-transfer-failed-event-is-filed-under-another-kind",
+  "firstPass": "killed",
+  "scenario": "db-recycle-a-wake-step-that-fails-once-is-retried-and-the-recycle-completes-clean",
+  "check": "(control) the same read sees one transfer-failed event under a second manager's successor once the permanent plant makes its wake step fail, and still none under the first successor -- expected [1,0] ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) the same read sees one transfer-failed event under a second manager's successor once the permanent plant makes its wake step fail, and still none under the first successor -- expected [1,0] ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) the same read sees one transfer-failed event under a second manager's successor once the permanent plant makes its wake step fail, and still none under the first successor -- expected [1,0] ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5a282b47a7121dedb319f463f96738420ab46ca8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m2927-a-second-merge-batch-attaches-to-nothing-in-flight",
+  "firstPass": "killed",
+  "scenario": "merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result",
+  "check": "(held) the op the raw call attached to while the gate was held is the one both callers' verdict carries -- expected [true,true] got [true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "unconfirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(held) a raw second call answers pending under the in-flight op's id, the one merge op row is that op and still unsettled, and the gate has run once -- expected [\"pending\",\"string\",[[true,true]],1] go",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5a282b47a7121dedb319f463f96738420ab46ca8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3170-a-solo-merge-finalize-keeps-the-confirming-manager-after-a-recycle",
+  "firstPass": "killed",
+  "scenario": "db-a-solo-merge-confirm-whose-manager-recycled-mid-gate-is-finished-under-the-successor",
+  "check": "exactly one merge_done event is filed and it is attributed to the successor -- expected [1,\"09b644d7-c1f5-4333-b14f-dcdafd016f0d\"] got [1,\"29d66afd-0826-4f19-99ac-4b7eea3c203a\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one merge_done event is filed and it is attributed to the successor -- expected [1,\"74997e3b-32d5-4ef9-9060-0219986758b1\"] got [1,\"7c1492ea-2753-4d97-bc1e-ea64c84834dd\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one merge_done event is filed and it is attributed to the successor -- expected [1,\"04c05939-3bce-47f0-9c01-e8490f819825\"] got [1,\"c1031ec4-8ff1-44a5-a2f6-9865a7441042\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5a282b47a7121dedb319f463f96738420ab46ca8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3171-the-lineage-owner-adopts-any-parent-of-the-worker",
+  "firstPass": "killed",
+  "scenario": "db-a-solo-merge-confirm-whose-worker-moved-to-an-unrelated-manager-mid-gate-keeps-the-confirming-manager",
+  "check": "exactly one merge_done event is filed and it keeps the confirming manager -- expected [1,\"b3f09390-4ece-48f9-a123-0fd90db4d011\"] got [1,\"ae3ecaa1-41e9-4af3-b6b7-c9b91471d772\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one merge_done event is filed and it keeps the confirming manager -- expected [1,\"c67d8bd8-8a4b-4ccd-b727-62469e8b0671\"] got [1,\"4cb92878-a066-4145-8d8e-c66d66ab8f2e\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one merge_done event is filed and it keeps the confirming manager -- expected [1,\"3522c59f-2108-403f-9d4a-714af769e0c5\"] got [1,\"17d4791d-2ee9-4d69-aa9c-12645bc747a7\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5a282b47a7121dedb319f463f96738420ab46ca8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3172-a-gate-settle-notice-targets-the-originating-worker-after-a-recycle",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-a-gate-completion-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake",
+  "check": null,
+  "error": "Error: timed out waiting for the gate's completion notice reaching the successor |     at waitFor (fil<repo>/judge/lib/client.mjs:30:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-db-r14-w",
+  "confirmation": null,
+  "judgeSha": "5a282b47a7121dedb319f463f96738420ab46ca8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ },
+ {
+  "id": "m3173-the-settle-wake-reap-takes-every-wake-of-the-session",
+  "firstPass": "killed",
+  "scenario": "db-a-gate-completion-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake",
+  "check": "only the wake set before the gate started is left, on the successor -- expected [[\"wake before the gate\"],[]] got [[],[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left, on the successor -- expected [[\"wake before the gate\"],[]] got [[],[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "only the wake set before the gate started is left, on the successor -- expected [[\"wake before the gate\"],[]] got [[],[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "5a282b47a7121dedb319f463f96738420ab46ca8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T15:23:03.466Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m189-worker-gate-result-drops-duration",
+  "firstPass": "killed",
+  "scenario": "worker-run-gate-result-detail-and-manager-surface",
+  "check": "it carries a duration too -- {\"ran\":true,\"passed\":false,\"reason\":\"build gate failed\",\"opId\":\"6204b0ea-2a2c-41e0-baad-2efb34ea614b\",\"validatedHead\":\"f4146876ecc8f588c57e724178b5eb4117993689\",\"headCurrent\":true,\"steps\":[{\"step\":\"no",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it carries a duration too -- {\"ran\":true,\"passed\":false,\"reason\":\"build gate failed\",\"opId\":\"cc0fdc94-5b40-4f90-8e3e-635d65fbceec\",\"validatedHead\":\"c38c05bd85cceda0a2a03f786d31c9324f5f650b\",\"headCurrent\":true,\"steps\":[{\"step\":\"no",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it carries a duration too -- {\"ran\":true,\"passed\":false,\"reason\":\"build gate failed\",\"opId\":\"aebd5707-52b8-43ef-97fd-0b13e3df67e4\",\"validatedHead\":\"0b6ea4d1d8c47cbc947c3ce9d24f42fa2911fd4e\",\"headCurrent\":true,\"steps\":[{\"step\":\"no",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:36:13.303Z"
+ }
+]

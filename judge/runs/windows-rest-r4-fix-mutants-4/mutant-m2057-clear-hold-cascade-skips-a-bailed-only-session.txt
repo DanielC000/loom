@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes  a live session whose loop breaker abandoned auto-resume reads parked-by-bail (no park, a bailed marker, one rate_limit_bailed event), and the per-session clear route and the global clear-hold cascade each clear the marker, resume it and replay its held turn, and a never-parked session's clear answers 200  (14 checks, 65272ms)
+        x (B) the global clear-hold answers 200 and counts the bailed live session as resumed -- expected [200,true] got [200,false]
+        x (B) the cascade cleared the bailed-only session's marker and its park columns -- expected [null,null,null] got ["2026-11-22T01:55:19.311Z",null,null]
+        ! Error: timed out waiting for the held turn is re-submitted by the cascade |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/5bd5c5582621/judge/lib/client.mjs:30:9) |     at async S.own [as run] (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/5bd5c5582621/judge/scenarios/b1-rest-r4-ratelimit.mjs:47:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/5bd5c5582621/judge/lib/runner.mjs:228:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:26852) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

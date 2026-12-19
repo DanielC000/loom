@@ -1,0 +1,6 @@
+sourceTree=adee3852d6475c3337f886c2c3f77ba86e5a7483
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=1988 passed, 1 failed, 0 ignored	failedTests=the_boot_seeds_the_profiles_and_homes_and_a_second_boot_adds_nothing_in_both_dev_states	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=90fbc4415937a7a0cb4f689d8c8269dbead4da80	run=47626879136.1

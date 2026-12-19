@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2321-default-park-window-shrinks",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- 2026-11-23T15:07:11.356Z vs 2026-11-23T19:07:11.353Z..2026-11-23",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- 2026-11-23T15:07:49.731Z vs 2026-11-23T19:07:49.731Z..2026-11-23",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the text-matched failure parks the session for the five-hour default from the hook, to within a second of the window of the call -- 2026-11-23T15:08:28.151Z vs 2026-11-23T19:08:28.150Z..2026-11-23",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa733eac1bb05c8ce45ada9586cfc0e3126b6996",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2322-park-drops-the-reset-buffer",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(3) it parks the session until exactly the reset plus the ten second buffer -- expected \"2026-11-23T16:10:35.000Z\" got \"2026-11-23T16:10:25.000Z\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) it parks the session until exactly the reset plus the ten second buffer -- expected \"2026-11-23T16:11:13.000Z\" got \"2026-11-23T16:11:03.000Z\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) it parks the session until exactly the reset plus the ten second buffer -- expected \"2026-11-23T16:11:51.000Z\" got \"2026-11-23T16:11:41.000Z\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa733eac1bb05c8ce45ada9586cfc0e3126b6996",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2323-cap-arms-no-latch",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(2) the latch is armed and the file records a hit time but no reset -- expected [true,\"string\",false] got [false,\"undefined\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the latch is armed and the file records a hit time but no reset -- expected [true,\"string\",false] got [false,\"undefined\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the latch is armed and the file records a hit time but no reset -- expected [true,\"string\",false] got [false,\"undefined\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa733eac1bb05c8ce45ada9586cfc0e3126b6996",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ },
+ {
+  "id": "m2324-latch-drops-the-reset",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(4) the latch file now records that far reset, exactly, and the latch is armed -- expected [\"2026-11-23T22:14:17.000Z\",true] got [null,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) the latch file now records that far reset, exactly, and the latch is armed -- expected [\"2026-11-23T22:14:56.000Z\",true] got [null,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) the latch file now records that far reset, exactly, and the latch is armed -- expected [\"2026-11-23T22:15:34.000Z\",true] got [null,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fa733eac1bb05c8ce45ada9586cfc0e3126b6996",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T12:58:02.849Z"
+ }
+]

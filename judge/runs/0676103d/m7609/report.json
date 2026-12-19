@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7609-checkmainlinemove-does-not-wait-for-its-head-read-on-the-divert-scenarios-r40",
+  "firstPass": "killed",
+  "scenario": "db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event",
+  "check": "a checkout moved off the watermark's branch while down files ONE high boot event: divert evidence, both branches, stray tip as suspect, no manager -- expected [1,\"high\",\"boot\",[\"branch-diverted\"],\"master\",\"judge-stray-branch\",[\"63d3c4d85cc2e53396f580e30b67360e17354c03\"],\"63d3c4d85cc2e53396f580e30b67360e17354c03\",\"\"] got [0,null,null,null,null,null,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a checkout moved off the watermark's branch while down files ONE high boot event: divert evidence, both branches, stray tip as suspect, no manager -- expected [1,\"high\",\"boot\",[\"branch-diverted\"],\"master\",\"judge-stray-branch\",[\"e43899d0646d388cd89378ea50311d64c9f1719e\"],\"e43899d0646d388cd89378ea50311d64c9f1719e\",\"\"] got [0,null,null,null,null,null,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a checkout moved off the watermark's branch while down files ONE high boot event: divert evidence, both branches, stray tip as suspect, no manager -- expected [1,\"high\",\"boot\",[\"branch-diverted\"],\"master\",\"judge-stray-branch\",[\"83651a8b4674f44854d7402b1aeb451dc58e8f23\"],\"83651a8b4674f44854d7402b1aeb451dc58e8f23\",\"\"] got [0,null,null,null,null,null,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ce71f1966dd5e94f99b673d904e050c3cb338363",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T18:49:41.663Z"
+ }
+]

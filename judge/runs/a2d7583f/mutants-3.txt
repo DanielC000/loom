@@ -1,0 +1,40 @@
+RAM-GATE FreePhysicalMemory=2255076KB min=524288KB waited=0s at 2026-12-08T22:41:56.127Z
+judgebox run, commit 713486b783e3e9d51b4d6553e260deaec908ac5d tree c97a251dcaee039312fe45f553020ba701b90983 (card a2d7583f, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/a2d7583f/mutants-fix.json m6623 m6624 m6625 m6626
+MEM MemAvailable: 11790616 kB
+== control (unmutated): loom lib a_resume_or_a_recycle_resolves_a_codex_worker  ran=1 failed=0
+== m6623 the-codex-and-assistant-refusals-apply-on-a-resume-again  file=crates/loom/src/spawn/resolve.rs  filter=a_resume_or_a_recycle_resolves_a_codex_worker
+-  let fresh_mint = check.is_fresh_mint();
++  let fresh_mint = true;
+m6623 KILLED ran=1 failed=1
+test spawn::resolve::tests::a_resume_or_a_recycle_resolves_a_codex_worker_and_a_fresh_mint_is_refused ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 277 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::a_resume_or_a_recycle_resolves_a_codex_worker_and_a_fresh_mint_is_refused' (1227567) panicked at crates/loom/src/spawn/resolve/tests.rs:100:23:
+== control (unmutated): loom lib a_forced_plain_spawn_ignores_a_profile_it_is_handed  ran=1 failed=0
+== m6624 check-spawn-no-longer-ignores-the-profile-under-force-plain  file=crates/loom/src/spawn/resolve.rs  filter=a_forced_plain_spawn_ignores_a_profile_it_is_handed
+-  let profile = profile.filter(|_| !force_plain);
++  let profile = profile;
+m6624 KILLED ran=1 failed=1
+test spawn::resolve::tests::a_forced_plain_spawn_ignores_a_profile_it_is_handed_and_judges_the_grants_without_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 277 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::a_forced_plain_spawn_ignores_a_profile_it_is_handed_and_judges_the_grants_without_it' (1228170) panicked at crates/loom/src/spawn/resolve/tests.rs:100:23:
+== control (unmutated): loom lib an_empty_string_profile_harness  ran=1 failed=0
+== m6625 an-empty-string-profile-harness-counts-as-set  file=crates/loom/src/spawn/resolve/harness.rs  filter=an_empty_string_profile_harness
+-  harness.is_some_and(|harness| !harness.as_str().is_empty())
++  harness.is_some()
+m6625 KILLED ran=1 failed=1
+test spawn::resolve::tests::an_empty_string_profile_harness_is_no_harness_and_the_default_applies ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 277 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::an_empty_string_profile_harness_is_no_harness_and_the_default_applies' (1228773) panicked at crates/loom/src/spawn/resolve/tests.rs:388:5:
+  left: Some(Other(""))
+ right: None
+== control (unmutated): loom resolve_spawn a_profile_read_that_fails  ran=1 failed=0
+== m6626 a-failed-profile-read-is-swallowed  file=crates/loom/src/spawn/resolve.rs  filter=a_profile_read_that_fails
+-  Some(id) => store.profile_get(id.to_owned()).await.map_err(ResolveError::Store)?,
++  Some(id) => store.profile_get(id.to_owned()).await.unwrap_or_default(),
+m6626 KILLED ran=1 failed=1
+test a_profile_read_that_fails_refuses_the_spawn_and_a_forced_plain_spawn_never_makes_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.15s
+thread 'a_profile_read_that_fails_refuses_the_spawn_and_a_forced_plain_spawn_never_makes_it' (1229747) panicked at crates/loom/tests/resolve_spawn.rs:82:5:
+EXIT-mutants-fix=0
+EXIT=0

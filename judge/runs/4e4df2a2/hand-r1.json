@@ -1,0 +1,4 @@
+[
+  {"id":"hand-flag","name":"a-failed-engine-id-write-is-not-flagged","file":"crates/loom/src/spawn/hook_consumer.rs","old":"self.flagged.flag(id, \"the engine session id was not recorded\");","new":"let _ = id;","crate":"loom","filter":"hook_consumer"},
+  {"id":"hand-shown","name":"a-refused-engine-id-is-logged-whole","file":"crates/loom/src/spawn/hook_consumer.rs","old":"    if is_engine_session_id(id) {","new":"    if true {","crate":"loom","filter":"hook_consumer"}
+]

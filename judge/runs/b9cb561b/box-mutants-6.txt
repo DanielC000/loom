@@ -1,0 +1,72 @@
+RAM-GATE FreePhysicalMemory=4117040KB min=524288KB waited=1s at 2026-12-13T10:31:00.253Z
+judgebox run, commit 5febb753948f008703ec71a257bf1796eb5c88b3 tree 5691e45b42f5eb4db0f543f2d43377360798ba4d (card b9cb561b, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b9cb561b/mutants.json m7327 m7328 m7329 m7330 m7331 m7332 m7333
+MEM MemAvailable: 11181460 kB
+== control (unmutated): loom-store lib a_recovered_event_naming_the_successor_finishes_it  ran=1 failed=0
+== m7327 a completion event of ANOTHER successor finishes this one's hand-back (the key ignores the successor it names)  file=crates/loom-store/src/recycle_finish.rs  filter=a_recovered_event_naming_the_successor_finishes_it
+-  AND d.kind IN (?3, ?4, ?5, ?6) AND json_extract(d.detail_json, '$.deadSuccessorId') = r.worker_session_id)
++  AND d.kind IN (?3, ?4, ?5, ?6))
+m7327 KILLED ran=1 failed=1
+test recycle_finish::tests::a_recovered_event_naming_the_successor_finishes_it_and_another_successors_does_not ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 996 filtered out; finished in 0.07s
+thread 'recycle_finish::tests::a_recovered_event_naming_the_successor_finishes_it_and_another_successors_does_not' (1608938) panicked at crates/loom-store/src/recycle_finish/tests.rs:42:5:
+  left: []
+ right: [("pred", "fresh")]
+== control (unmutated): loom-store lib a_resolved_lineage_is_not_owed  ran=1 failed=0
+== m7328 a resolved lineage is owed a finish (the key drops the resolved exclusion)  file=crates/loom-store/src/recycle_finish.rs  filter=a_resolved_lineage_is_not_owed
+-  AND s.kind = ?7 AND json_extract(s.detail_json, '$.successorId') = r.worker_session_id)
++  AND s.kind = ?7 AND 0)
+m7328 KILLED ran=1 failed=1
+test recycle_finish::tests::a_resolved_lineage_is_not_owed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 996 filtered out; finished in 0.05s
+thread 'recycle_finish::tests::a_resolved_lineage_is_not_owed' (1609765) panicked at crates/loom-store/src/recycle_finish/tests.rs:60:5:
+== control (unmutated): loom lib a_live_successor_is_never_retired_by_a_finish  ran=1 failed=0
+== m7329 a finish runs over a successor that is alive (the live-successor skip is removed)  file=crates/loom/src/recycle/finish.rs  filter=a_live_successor_is_never_retired_by_a_finish
+-  if settler.alive_now(fresh) {
++  if false {
+m7329 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_live_successor_is_never_retired_by_a_finish ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 0.26s
+thread 'resume::tests::recycle_settle::halted::finish::a_live_successor_is_never_retired_by_a_finish' (1623134) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:124:5:
+  left: Done
+ right: SuccessorLive
+== control (unmutated): loom lib a_finish_queues_behind_an_actor  ran=1 failed=0
+== m7330 a finish takes no lock on its lineage  file=crates/loom/src/recycle/finish.rs  filter=a_finish_queues_behind_an_actor
+-  let _lineage = self.lineages.hold(predecessor).await;
++  let _lineage = ();
+m7330 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_finish_queues_behind_an_actor_that_is_inside_its_move ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 6.64s
+thread 'resume::tests::recycle_settle::halted::finish::a_finish_queues_behind_an_actor_that_is_inside_its_move' (1624955) panicked at crates/loom/src/resume/tests/recycle_settle/halted.rs:448:5:
+  left: 1
+ right: 2
+== control (unmutated): loom lib a_dead_predecessor_is_never_resurrected  ran=1 failed=0
+== m7331 a dead predecessor's owed pair is alerted on every trigger (the open-alert dedupe is removed)  file=crates/loom-store/src/recycle_guard.rs  filter=a_dead_predecessor_is_never_resurrected
+-  if open_successor_died_alert(&for_session(tx, predecessor_id)?, fresh_id).is_some() {
++  if false {
+m7331 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_dead_predecessor_is_never_resurrected_and_the_pair_is_alerted_once_across_triggers ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 54.23s
+thread 'resume::tests::recycle_settle::halted::finish::a_dead_predecessor_is_never_resurrected_and_the_pair_is_alerted_once_across_triggers' (1629869) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:148:5:
+  left: [Object {"deadSuccessorId": String("5c77ad93-ba95-4150-9e82-22b17ced67af"), "oldStillLive": Bool(false), "reason": String("successor-died")}, Object {"deadSuccessorId": String("5c77ad93-ba95-4150-9e82-22b17ced67af"), "oldStillLive": Bool(false), "reason": String("successor-died")}, Object {"
+ right: [Object {"deadSuccessorId": String("5c77ad93-ba95-4150-9e82-22b17ced67af"), "oldStillLive": Bool(false), "reason": String("successor-died")}]
+== control (unmutated): loom lib a_reattempt_finishes_its_own_retired_but_unrecovered  ran=1 failed=0
+== m7332 a reattempt never recognises its own retired but unrecovered successor  file=crates/loom/src/recycle/finish.rs  filter=a_reattempt_finishes_its_own_retired_but_unrecovered
+-  for owed in self.store.recycle_unfinished_for(predecessor.to_owned()).await? {
++  for owed in Vec::<loom_store::Unfinished>::new() {
+m7332 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_reattempt_finishes_its_own_retired_but_unrecovered_successor_and_answers_a_reclaim ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 61.61s
+thread 'resume::tests::recycle_settle::halted::finish::a_reattempt_finishes_its_own_retired_but_unrecovered_successor_and_answers_a_reclaim' (1643572) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:343:5:
+== control (unmutated): loom lib a_reattempt_that_faults_after_its_claim  ran=1 failed=0
+== m7333 a reattempt whose reclaim faulted starts no finisher  file=crates/loom/src/recycle/reattempt.rs  filter=a_reattempt_that_faults_after_its_claim
+-  self.spawn_finisher(predecessor.to_owned(), successor.id.clone(), Workers::Live);
++  ();
+m7333 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_reattempt_that_faults_after_its_claim_is_finished_by_the_background_finisher_once_the_fault_lifts ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 6.09s
+thread 'resume::tests::recycle_settle::halted::finish::a_reattempt_that_faults_after_its_claim_is_finished_by_the_background_finisher_once_the_fault_lifts' (1657452) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:367:5:
+  left: 0
+ right: 1
+EXIT-mutants=0
+EXIT=0

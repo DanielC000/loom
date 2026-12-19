@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-157c13bff5f1106f4d616b910b7f152ebb4ea50f-f2352876-lane1/packages/daemon/.judge-mutant-m8063-update-available-whenever-a-tag-exists/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-update-status-follows-the-registry-dist-tag-of-the-persisted-channel  a packaged daemon asks the registry for the loomctl dist-tags at boot and serves them at /api/update-status: the stable channel reads the latest tag and the beta channel (persisted in update-config.json) the beta tag, an update is available only when that tag is newer than the installed version, and a registry that fails leaves the status packaged with no latest and no check time  (7 checks, 7043ms)
+        x (b) a stable tag equal to the installed version is served and is no update -- expected ["0.32.0",false] got ["0.32.0",true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:647939) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-update-status-follows-the-registry-dist-tag-of-the-persisted-channel: kept <home>/loom-judge/r-157c13bff5f1106f4d616b910b7f152ebb4ea50f-f2352876/out-kept-failures-linux-m8063-update-available-whenever-a-tag-exists/rest-update-status-follows-the-registry-dist-tag-of-the-persisted-channel-1797501679479.log
+
+EXIT=1

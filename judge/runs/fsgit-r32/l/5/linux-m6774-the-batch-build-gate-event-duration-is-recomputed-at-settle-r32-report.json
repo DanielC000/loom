@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6774-the-batch-build-gate-event-duration-is-recomputed-at-settle-r32",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it",
+  "check": "the row and the settled op carry the first attempt's own time read while the retry was held, and the total span is longer (TS L233-L235) -- expected [true,true,true,true] got [false,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the row and the settled op carry the first attempt's own time read while the retry was held, and the total span is longer (TS L233-L235) -- expected [true,true,true,true] got [false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the row and the settled op carry the first attempt's own time read while the retry was held, and the total span is longer (TS L233-L235) -- expected [true,true,true,true] got [false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "92b9ba316650ca3052d7d154ef084c0627b7dd0c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T10:28:54.239Z"
+ }
+]

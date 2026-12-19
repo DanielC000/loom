@@ -1,0 +1,54 @@
+RAM-GATE FreePhysicalMemory=3128408KB min=524288KB waited=0s at 2026-12-06T05:44:21.225Z
+judgebox run, commit e86df739ea900d3fc7973bd9a7edc8e5ef05687c tree 39ce8c83c028401d7f0dcdcc5e767054d2942ba8 (card ff6a862a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11296668 kB
+== control (unmutated): loom-gateway connection_routes::tests  ran=17 failed=0
+== k25 a-create-fault-logs-the-error-text  file=crates/loom-gateway/src/connection_routes.rs  filter=connection_routes::tests
+-          Ok(CreateOutcome::SealFailed(_)) => {
+            tracing::error!("encrypting a connection secret failed");
++          Ok(CreateOutcome::SealFailed(e)) => {
+            tracing::error!(error = %e, "encrypting a connection secret failed");
+k25 KILLED ran=17 failed=1
+test connection_routes::tests::a_key_file_that_cannot_be_used_answers_the_fixed_500_and_neither_the_answer_nor_the_log_names_its_path ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.17s
+thread 'connection_routes::tests::a_key_file_that_cannot_be_used_answers_the_fixed_500_and_neither_the_answer_nor_the_log_names_its_path' (295437) panicked at crates/loom-gateway/src/connection_routes/tests.rs:282:5:
+== k10 create-has-no-name-409  file=crates/loom-gateway/src/connection_routes.rs  filter=connection_routes::tests
+-          Ok(Some(_)) => return ApiError::new(ErrorKind::Conflict, "a connection with that name already exists").into_response(),
++          Ok(Some(_)) => {}
+k10 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-store connections::tests  ran=16 failed=0
+== k41 create-checks-the-name-then-seals-then-inserts-in-three-store-calls  file=crates/loom-store/src/connections.rs  filter=connections::tests
+-          self.call(move |conn| create_if_name_free(conn, new, seal)).await
+
++          if self.connection_get_by_name(new.name.clone()).await?.is_some() {
+            return Ok(CreateOutcome::NameTaken);
+        }
+        match self.call(move |_| Ok(seal())).await? {
+            Err(fault) => Ok(CreateOutcome::SealFailed(fault)),
+            Ok(sealed) => {
+                let mut new = new;
+                new.secret_blob = sealed;
+                self.connection_create(new).await.map(CreateOutcome::Created)
+            }
+        }
+
+k41 KILLED ran=16 failed=1
+test connections::tests::concurrent_creates_of_one_name_make_one_row_because_the_check_and_the_insert_are_one_transaction ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 562 filtered out; finished in 0.88s
+thread 'connections::tests::concurrent_creates_of_one_name_make_one_row_because_the_check_and_the_insert_are_one_transaction' (301966) panicked at crates/loom-store/src/connections.rs:616:9:
+  left: (12, 0)
+ right: (1, 11)
+== k42 create-has-no-name-check-in-the-store  file=crates/loom-store/src/connections.rs  filter=connections::tests
+-          if get_by_name(tx, &new.name)?.is_some() {
+            return Ok(CreateOutcome::NameTaken);
++          if false {
+            return Ok(CreateOutcome::NameTaken);
+k42 KILLED ran=16 failed=2
+test connections::tests::a_taken_name_is_refused_before_the_seal_runs_and_a_seal_fault_stores_nothing ... FAILED
+test connections::tests::concurrent_creates_of_one_name_make_one_row_because_the_check_and_the_insert_are_one_transaction ... FAILED
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 562 filtered out; finished in 0.85s
+thread 'connections::tests::a_taken_name_is_refused_before_the_seal_runs_and_a_seal_fault_stores_nothing' (302527) panicked at crates/loom-store/src/connections.rs:627:9:
+thread 'connections::tests::concurrent_creates_of_one_name_make_one_row_because_the_check_and_the_insert_are_one_transaction' (302539) panicked at crates/loom-store/src/connections.rs:606:9:
+  left: (12, 0)
+ right: (1, 11)
+EXIT-mutants=0
+EXIT=0

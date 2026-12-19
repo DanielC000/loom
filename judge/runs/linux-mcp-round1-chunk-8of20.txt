@@ -1,0 +1,39 @@
+chunk 8/20: 17 of 330 scenarios
+platform-housekeeping-routes
+companion-auto-recycle-flag-rules
+mcp-operators-refuse-the-human-only-commit-trailer-keys
+orch-escalation-appends-links-and-never-clobbers
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+companion-read-levers-are-scoped-to-granted-projects
+contract-responses-workspace-auditor
+contract-tools-list-auditor
+e2e-gateway-token-gate-and-tiers
+requests-acknowledge-read-and-notices
+merge-quarantine-clear-by-id-and-by-path
+internal-update-refused-for-a-from-source-daemon
+manager-checkout-refuses-unsafe-branches
+rest-project-create-validation
+session-rate-limit-clear-and-modal-hold
+setup-project-configure-update-archive
+vault-write-tree-raw-and-guards
+
+PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 880ms)
+PASS  companion-auto-recycle-flag-rules  the auto-recycle flag defaults off, persists both ways, refuses non-booleans, unknown, non-companion and unconfigured targets, and the ordinary config PUT can neither set nor clear it  (18 checks, 4653ms)
+PASS  mcp-operators-refuse-the-human-only-commit-trailer-keys  the Lead and the Setup Assistant refuse orchestration.commitTrailers and commitLogBody, the Lead cannot clear a stored value by unset, prefix unset or replace, and sibling keys stay writable and clearable with both values surviving  (15 checks, 9989ms)
+PASS  orch-escalation-appends-links-and-never-clobbers  a re-escalation appends dated detail beside the original and a Lead's triage note, a retitled follow-up links both ways when exactly one card is open and lists candidates when several are, and a severity bump appends its payload  (15 checks, 5044ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 5882ms)
+PASS  companion-read-levers-are-scoped-to-granted-projects  sessions_status, decisions_list, decision_get, board_list, board_get and vault_lookup read only the granted projects, track what the owner was already told, and refuse an ungranted project, a notice and secret-shaped notes  (33 checks, 14379ms)
+PASS  contract-responses-workspace-auditor  the workspace auditor's session, skill and agent-prompt reads answer with their full pinned response shapes  (5 checks, 5533ms)
+PASS  contract-tools-list-auditor  an auditor's loom-tasks and loom-audit tools/list are pinned in full  (7 checks, 4615ms)
+PASS  e2e-gateway-token-gate-and-tiers  a remote request needs a valid gateway token (absent and wrong look identical), Tier-0 routes stay refused to a token holder, and the host must be the trusted one  (23 checks, 2358ms)
+PASS  requests-acknowledge-read-and-notices  a pending request can be snoozed and un-snoozed, marked read in a batch, and a notice is terminal until the human dismisses it  (19 checks, 4892ms)
+PASS  merge-quarantine-clear-by-id-and-by-path  a latch is cleared by its id or by its recorded repo path (never by a wrong one), each answer names what was lifted, and a later raise on the same repo latches and clears again  (15 checks, 89218ms)
+PASS  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 9ms)
+PASS  manager-checkout-refuses-unsafe-branches  project_checkout_branch refuses option-like, range, ref-path and reflog branch names, absent branches, and creation before a landing has established trust  (9 checks, 5224ms)
+PASS  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 48ms)
+PASS  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 4569ms)
+PASS  setup-project-configure-update-archive  project_configure merges and guards the agent config tier, project_update is atomic, and project_archive refuses the reserved home  (27 checks, 4775ms)
+PASS  vault-write-tree-raw-and-guards  vault files are created, overwritten, read, served raw under a sandbox policy and deleted, each write commits to the vault's git, and escapes and gaps are refused  (26 checks, 387ms)
+
+17/17 scenarios green, 255 checks, 0 skipped
+CHUNK 8/20 EXIT=0

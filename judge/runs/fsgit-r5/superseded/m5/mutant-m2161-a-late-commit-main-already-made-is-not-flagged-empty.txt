@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-batch-retained-branch-late-commit-main-changed-is-refused-by-name-and-one-main-already-made-lands-nothing  when main edited the file a retained branch's late commit deletes, the review shows no late range and names the commit that does not apply, and the confirm is refused by name with main and the branch unchanged; when main itself deleted that file the review lists the late commit as empty on main with no diff and the confirm lands nothing  (13 checks, 116177ms)
+        x (empty) the review lists the one late commit as empty on main, with no diff -- expected [[["feat(judge): late-revert",true]],0] got [[["feat(judge): late-revert",false]],0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:22296) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,14 @@
+diff --git a/crates/loom-gateway/src/gateway_token_routes.rs b/crates/loom-gateway/src/gateway_token_routes.rs
+index 94ac5f778..68e9711c5 100644
+--- a/crates/loom-gateway/src/gateway_token_routes.rs
++++ b/crates/loom-gateway/src/gateway_token_routes.rs
+@@ -131,9 +131,6 @@ pub async fn delete(State(state): State<AppState>, Path(token_id): Path<String>,
+         Ok(None) => return not_found(),
+         Err(e) => return failed(&e),
+     }
+-    if let Err(e) = state.store.gateway_token_delete(token_id.clone()).await {
+-        return failed(&e);
+-    }
+     state.token_sockets.close_all(&token_id, TokenChange::Deleted);
+     Json(json!({ "ok": true })).into_response()
+ }

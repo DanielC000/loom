@@ -1,0 +1,35 @@
+RAM-GATE FreePhysicalMemory=2556640KB min=524288KB waited=0s at 2026-12-07T19:23:43.409Z
+1 target keptReasonForRefsTestOnly in daemon+shared src (expect the definition only):
+packages/daemon/src/git/merge-quarantine.ts:4402:export function keptReasonForRefsTestOnly(refs: string[], sha
+2 CONTROL same dirs, keptReasonForRefs word (expect 4 hits: def, TestOnly wrapper, :9527, :10383):
+packages/daemon/src/git/merge-quarantine.ts:4396:function keptReasonForRefs(refs
+packages/daemon/src/git/merge-quarantine.ts:4402:export function keptReasonForRe
+packages/daemon/src/git/merge-quarantine.ts:9527:    const keptReason = [keptRea
+packages/daemon/src/git/merge-quarantine.ts:10383:              ? [keptReasonFor
+3 gateway: files naming TestOnly exports of merge-quarantine:
+none
+3c CONTROL gateway names merge-quarantine routes:
+2
+4 mcp routers: any import or call of merge-quarantine:
+none
+4c CONTROL mcp has worker_report:
+packages/daemon/src/mcp/orchestration.ts
+packages/daemon/src/mcp/server.ts
+5 event-detail writers / tool result objects naming the function:
+none
+5c CONTROL same tree, a known name (clearMergeQuarantineReporting):
+packages/daemon/src/gateway/server.ts
+packages/daemon/src/git/merge-quarantine.ts
+6 watchers/tickers: files with setInterval that import merge-quarantine:
+packages/daemon/src/index.ts
+packages/daemon/src/sessions/service.ts
+packages/daemon/src/vault/versioner.ts
+6c CONTROL files with setInterval:
+25
+7 env knobs: quarantine in shared config.ts:
+0
+7c CONTROL resolveConfig in config.ts:
+42
+8 namespace import of merge-quarantine anywhere:
+none
+EXIT=0

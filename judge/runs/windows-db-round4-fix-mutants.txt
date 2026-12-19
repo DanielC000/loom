@@ -1,0 +1,15 @@
+OK   m1673-second-cron-edit-ratchets-off-the-first-result  exit=1  killed by db-schedule-update-recomputes-the-next-fire-from-now-only-on-a-cron-change: x a second cron change lands exactly on the next seven-minute mark after its own moment, not after the first result -- expected [true,"*/7 * * * *"] g  8s
+OK   m1674-worker-exit-event-is-filed-under-no-manager  exit=1  killed by db-worker-dying-in-progress-is-recorded-and-the-manager-told-but-a-reported-or-stopped-worker-is-not: x the event is found when the search names the manager's own session, so it is filed under that manager -- expected true got false  69s
+
+2/2 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+BAD  m1675-TEMP-list-workers-keeps-archived-rows  exit=0  SURVIVED  67s
+
+0/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+OK   m1647-card-create-keeps-control-bytes-in-the-title  exit=1  killed by db-control-bytes-in-card-and-agent-text-are-stripped-at-the-write-and-the-title-guards-see-the-stripped-title: x a card created over REST has ESC stripped from its title and C1 from its body -- expected ["BadTitle","Bad  Body"] got ["Bad\u001bTitle","Bad  Body"  9s
+OK   m1648-card-create-keeps-control-bytes-in-the-body  exit=1  killed by db-control-bytes-in-card-and-agent-text-are-stripped-at-the-write-and-the-title-guards-see-the-stripped-title: x a card created over REST has ESC stripped from its title and C1 from its body -- expected ["BadTitle","Bad  Body"] got ["BadTitle","Bad  Body"]  8s
+OK   m1649-card-update-keeps-control-bytes-in-the-title  exit=1  killed by db-control-bytes-in-card-and-agent-text-are-stripped-at-the-write-and-the-title-guards-see-the-stripped-title: x a title-only update strips C0 and leaves the body alone -- expected ["UpdatedTitle","Bad  Body"] got ["Updated\u0007Title","Bad  Body"]  8s
+OK   m1650-card-update-keeps-control-bytes-in-the-body  exit=1  killed by db-control-bytes-in-card-and-agent-text-are-stripped-at-the-write-and-the-title-guards-see-the-stripped-title: x a body update strips ESC and keeps the text -- {"id":"1c271153-7c7d-4017-808c-91d0976eb21a","projectId":"36e47d3c-f6d1-48c0-b503-0d6543394c14","titl  8s
+OK   m1651-agent-create-keeps-control-bytes-in-the-prompt  exit=1  killed by db-control-bytes-in-card-and-agent-text-are-stripped-at-the-write-and-the-title-guards-see-the-stripped-title: x is stored stripped, with the newline kept -- expected "You are helpful.\nDo X." got "You are helpful.\u001b\nDo X."  8s
+OK   m1652-agent-update-keeps-control-bytes-in-the-prompt  exit=1  killed by db-control-bytes-in-card-and-agent-text-are-stripped-at-the-write-and-the-title-guards-see-the-stripped-title: x is stored stripped -- expected "Revised with a  byte." got "Revised with a  byte."  8s
+
+6/6 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

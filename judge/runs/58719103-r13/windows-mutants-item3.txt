@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3401860KB min=2621440KB waited=0s at 2026-12-01T09:06:41Z
+OK   m3772-a-session-reap-answers-an-empty-kill-list-without-reaping  exit=1  killed (rule-3 confirmed) by mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one: x session_reap: the prefix call answers without an error, names the stray child rooted in the worker's worktree among the pids it killed and leaves th  212s
+OK   m3773-a-session-reap-also-kills-a-process-named-by-the-judge-marker-outside-the-worktree  exit=1  killed (rule-3 confirmed) by mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one: x session_reap: the prefix call answers without an error, names the stray child rooted in the worker's worktree among the pids it killed and leaves th  101s
+OK   m3774-a-worktree-reap-names-the-pid-without-killing-it  exit=1  killed (rule-3 confirmed) by mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one: x session_reap: the prefix call answers without an error, names the stray child rooted in the worker's worktree among the pids it killed and leaves th  149s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

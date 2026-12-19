@@ -1,0 +1,233 @@
+RAM-GATE FreePhysicalMemory=13645232KB min=2621440KB waited=3s at 2026-12-08T11:14:49.683Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded equivalent v1.0.3
+  Downloaded displaydoc v0.2.7
+  Downloaded fallible-iterator v0.3.0
+  Downloaded bitflags v2.13.2
+  Downloaded itoa v1.0.19
+  Downloaded cfg-if v1.0.5
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded form_urlencoded v1.2.2
+  Downloaded percent-encoding v2.3.2
+  Downloaded windows-link v0.2.1
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded zerofrom v0.1.8
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded potential_utf v0.1.6
+  Downloaded tokio-macros v2.7.2
+  Downloaded yoke-derive v0.8.4
+  Downloaded idna_adapter v1.2.2
+  Downloaded synstructure v0.14.0
+  Downloaded foldhash v0.2.0
+  Downloaded utf8_iter v1.1.0
+  Downloaded shlex v2.0.1
+  Downloaded thiserror v2.0.21
+  Downloaded thiserror-impl v2.0.21
+  Downloaded pin-project-lite v0.2.17
+  Downloaded find-msvc-tools v0.1.15
+  Downloaded pkg-config v0.3.34
+  Downloaded tinystr v0.8.5
+  Downloaded utf_types v1.0.0
+  Downloaded serde_path_to_error v0.1.20
+  Downloaded writeable v0.6.4
+  Downloaded once_cell v1.21.4
+  Downloaded tracing-attributes v0.1.31
+  Downloaded unicode-general-category v1.1.0
+  Downloaded zmij v1.0.23
+  Downloaded hashlink v0.12.2
+  Downloaded unicode-ident v1.0.27
+  Downloaded yoke v0.8.4
+  Downloaded zerovec-derive v0.11.7
+  Downloaded smallvec v1.16.5
+  Downloaded icu_provider v2.4.0
+  Downloaded getrandom v0.4.3
+  Downloaded tracing-core v0.1.36
+  Downloaded serde_derive v1.0.229
+  Downloaded proc-macro2 v1.0.107
+  Downloaded socket2 v0.6.5
+  Downloaded serde_core v1.0.229
+  Downloaded icu_locale_core v2.4.0
+  Downloaded litemap v0.8.3
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded bytes v1.12.1
+  Downloaded quote v1.0.47
+  Downloaded uuid v1.29.2
+  Downloaded zerotrie v0.2.5
+  Downloaded serde v1.0.229
+  Downloaded memchr v2.8.3
+  Downloaded icu_collections v2.4.0
+  Downloaded indexmap v2.14.2
+  Downloaded mio v1.2.5
+  Downloaded url v2.5.8
+  Downloaded zerovec v0.11.9
+  Downloaded idna v1.1.0
+  Downloaded cc v1.11.2
+  Downloaded icu_properties v2.4.0
+  Downloaded hashbrown v0.17.1
+  Downloaded icu_properties_data v2.4.0
+  Downloaded serde_json v1.0.154
+  Downloaded rusqlite v0.43.0
+  Downloaded vcpkg v0.2.15
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded tracing v0.1.44
+  Downloaded icu_normalizer v2.4.0
+  Downloaded tokio v1.54.1
+  Downloaded windows-sys v0.61.2
+  Downloaded libsqlite3-sys v0.40.0
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling foldhash v0.2.0
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling hashbrown v0.17.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling syn v3.0.10
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling zmij v1.0.23
+   Compiling windows-link v0.2.1
+   Compiling windows-sys v0.61.2
+   Compiling libsqlite3-sys v0.40.0
+   Compiling getrandom v0.4.3
+   Compiling equivalent v1.0.3
+   Compiling itoa v1.0.19
+   Compiling serde_json v1.0.154
+   Compiling percent-encoding v2.3.2
+   Compiling serde v1.0.229
+   Compiling form_urlencoded v1.2.2
+   Compiling indexmap v2.14.2
+   Compiling syn v2.0.119
+   Compiling synstructure v0.14.0
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling pin-project-lite v0.2.17
+   Compiling thiserror v2.0.21
+   Compiling icu_provider v2.4.0
+   Compiling unicode-general-category v1.1.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.3
+   Compiling once_cell v1.21.4
+   Compiling tracing-core v0.1.36
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling tracing-attributes v0.1.31
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling hashlink v0.12.2
+   Compiling fallible-iterator v0.3.0
+   Compiling bytes v1.12.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling bitflags v2.13.2
+   Compiling tracing v0.1.44
+   Compiling rusqlite v0.43.0
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling tokio v1.54.1
+   Compiling uuid v1.29.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (D:\a\loom\loom\crates\loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 52.16s
+     Running unittests src\lib.rs (target\debug\deps\loom_store-9f35bb38f67852b7.exe)
+
+running 46 tests
+test task_write::tests::a_backfilled_stamp_is_written_with_its_marker_and_touches_neither_the_update_time_nor_the_version ... ok
+test task_write::tests::a_blocker_fill_stamps_only_a_card_with_no_sha_and_says_whether_it_did ... ok
+test task_write::tests::a_deferred_item_is_appended_open_without_a_version_bump_and_an_unknown_card_has_none ... ok
+test task_write::tests::a_definitive_negative_drops_a_backfill_whole_and_a_tier_only_stamp_keeps_its_sha ... ok
+test task_write::tests::a_definitive_negative_never_drops_a_real_landing_or_touches_an_unstamped_card ... ok
+test task_write::tests::a_delete_says_whether_a_request_names_the_card ... ok
+test task_write::tests::a_deleted_card_frees_its_children_and_edges_but_leaves_the_alias_edge_it_was_blocking_dangling ... ok
+test task_write::tests::a_blocker_fill_split_into_a_read_job_and_a_write_job_clobbers_a_landing_queued_between_them ... ok
+test task_write::tests::a_blocker_fill_queued_before_a_landing_runs_first_and_the_landing_is_the_last_word ... ok
+test task_write::tests::a_dropped_stamp_loses_everything_and_a_tier_drop_keeps_the_landing ... ok
+test task_write::tests::a_field_only_patch_moves_the_update_time_and_keeps_the_version ... ok
+test task_write::tests::a_field_only_write_does_not_stale_a_pending_title_edit ... ok
+test task_write::tests::a_malformed_item_column_reads_as_empty_and_the_next_append_replaces_it ... ok
+test task_write::tests::a_new_card_with_blockers_writes_the_alias_edges_and_reads_back_a_bare_id_or_an_array ... ok
+test task_write::tests::a_patch_field_that_is_absent_keeps_null_clears_and_a_value_replaces ... ok
+test task_write::tests::a_patch_naming_the_deferral_blockers_replaces_them_and_an_absent_one_leaves_them ... ok
+test task_write::tests::a_blocker_fill_split_into_a_read_then_a_write_lets_every_racer_believe_it_may_stamp ... ok
+test task_write::tests::a_patch_that_does_not_name_the_sha_carries_the_marker_forward ... ok
+test task_write::tests::a_real_landing_write_after_a_backfill_clears_the_marker ... ok
+test task_write::tests::a_relocated_card_takes_its_requests_and_alias_edges_and_sheds_its_children_and_other_edges ... ok
+test task_write::tests::a_relocation_with_no_request_to_move_says_so ... ok
+test task_write::tests::a_scan_fills_a_card_with_no_stamp_and_leaves_an_equal_stamp_alone ... ok
+test task_write::tests::a_deletion_that_fails_at_the_row_delete_leaves_children_and_edges_alone ... ok
+test task_write::tests::a_scan_never_overwrites_a_real_landing_with_a_different_sha ... ok
+test task_write::tests::a_scan_of_the_landed_sha_fills_only_the_tier_and_a_later_scan_refreshes_it ... ok
+test task_write::tests::a_scan_queued_before_a_landing_runs_first_and_the_landing_is_the_last_word ... ok
+test task_write::tests::a_scan_that_decides_on_one_read_and_writes_in_another_clobbers_a_landing_in_between ... ok
+test task_write::tests::a_scan_split_into_a_read_job_and_a_write_job_clobbers_a_landing_queued_between_them ... ok
+test task_write::tests::a_title_or_body_patch_advances_the_version_by_one_and_strips_control_bytes ... ok
+test task_write::tests::an_item_status_change_keeps_the_item_s_other_keys_and_reports_the_misses ... ok
+test task_write::tests::an_unknown_card_is_not_updated ... ok
+test task_write::tests::naming_the_sha_as_null_is_still_a_landing_write_and_clears_the_marker ... ok
+test task_write::tests::a_relocation_that_fails_at_its_last_step_leaves_nothing_moved ... ok
+test task_write::tests::racing_blocker_fills_stamp_a_card_once_and_exactly_one_racer_wrote_it ... ok
+test task_write::tests::an_append_split_into_a_read_then_a_write_loses_every_item_but_the_last ... ok
+test task_write::tests::racing_appends_to_one_card_all_land ... ok
+test task_write::tests::a_status_change_split_into_a_read_then_a_write_keeps_only_the_last_flip ... ok
+test task_write::tests::the_checked_update_refuses_a_stale_or_omitted_base_and_applies_the_stored_one ... ok
+test task_write::tests::racing_checked_updates_of_one_base_apply_exactly_one_and_the_rest_see_the_winner ... ok
+test task_write::tests::the_marker_is_never_a_verification_tier ... ok
+test task_write::tests::the_prefix_count_is_one_range_probe_per_prefix_inside_the_project ... ok
+test task_write::tests::scans_racing_a_landing_never_clobber_it ... ok
+test task_write::tests::the_update_signals_the_inbox_only_when_the_title_or_column_changed_and_a_request_names_the_card ... ok
+test task_write::tests::the_checked_update_split_into_a_read_then_a_write_lets_every_racer_overwrite_the_others ... ok
+test task_write::tests::racing_status_changes_on_different_items_all_survive ... ok
+test task_write::tests::the_store_methods_reach_the_free_functions ... ok
+
+test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 838 filtered out; finished in 12.36s
+
+     Running tests\home_lock_fork.rs (target\debug\deps\home_lock_fork-c9fa8f4bd351631f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\home_reclaim.rs (target\debug\deps\home_reclaim-4dc844b824cabe08.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests\two_process.rs (target\debug\deps\two_process-7d95fc13c50e1e85.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

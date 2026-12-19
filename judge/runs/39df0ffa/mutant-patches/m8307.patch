@@ -1,0 +1,7 @@
+--- a/crates/loom-store/src/session_limits.rs
++++ b/crates/loom-store/src/session_limits.rs
+@@ -45,3 +45,3 @@
+     let Some(until_ms) = until.and_then(parse_iso_ms) else { return base.to_owned() };
+-    let floor = until_ms + if grace_ms.is_finite() { grace_ms } else { 0.0 };
++    let floor = if grace_ms.is_finite() { until_ms + grace_ms } else { f64::MIN };
+     match parse_iso_ms(base) {

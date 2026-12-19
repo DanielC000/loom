@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m8540-boot-escalation-then-continuation-nudge",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "14eb3953888a3c58ce43d43dff89812ee5653817",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T03:03:19.366Z"
+ }
+]

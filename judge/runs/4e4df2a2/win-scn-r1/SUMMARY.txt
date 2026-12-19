@@ -1,0 +1,15 @@
+sourceTree=92282e3633e74ab8c9c12cc351b4375ed7abae4a
+snapshotTree=41bc383e1b98884c4ef87ed66a8b664d9f1e72f8
+jobsPlanned=2
+mode=scenarios
+tag=4e4d-scn-r1
+oses=windows,linux
+target=rust
+scenarios=session-start-ready
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=3aa0bcd85c614b328f8516957b0ad728303c71f9	run=48964735073.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=3aa0bcd85c614b328f8516957b0ad728303c71f9	run=48964735073.1

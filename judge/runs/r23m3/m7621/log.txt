@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10854488KB min=2621440KB waited=0s at 2026-12-16T23:54:53.847Z
+OK   m7621-platform-prompt-migration-refreshes-any-row-r23  exit=1  killed (rule-3 confirmed) by db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice: x (b) the user-edited Auditor prompt is left as it was -- expected "Load your **/platform-audit** doctrine skill first — it is your operating manual (  17s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

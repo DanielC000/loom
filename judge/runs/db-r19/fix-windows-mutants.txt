@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=3019820KB min=2621440KB waited=21s at 2026-12-12T05:11:07.490Z
+OK   m00-control-identity  exit=0  (control: must be green)  7s
+OK   m7024-a-home-on-a-flagged-binding-is-accepted  exit=1  killed (rule-3 confirmed) by db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others: x setting each row's chat as its home is refused naming the flag for the two flagged rows and accepted for the positive dm row and the group-scope row  38s
+OK   m7025-a-flagged-binding-is-not-a-blocked-route  exit=1  killed (rule-3 confirmed) by db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others: x setting each row's chat as its home is refused naming the flag for the two flagged rows and accepted for the positive dm row and the group-scope row  20s
+OK   m7026-a-group-scope-binding-is-not-exempt  exit=1  killed (rule-3 confirmed) by db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others: x setting each row's chat as its home is refused naming the flag for the two flagged rows and accepted for the positive dm row and the group-scope row  19s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

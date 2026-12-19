@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13552256KB min=2621440KB waited=3s at 2026-12-18T00:46:03.448Z
+OK   m8495-resolvable-head-is-taken-as-commitless  exit=1  killed (rule-3 confirmed) by rest-git-log-answers-a-commitless-repository-with-an-empty-list-under-a-foreign-host-locale: x (3) a registered repository with one commit answers 200 and lists exactly that commit's message -- expected [200,1,"init"] got [200,0,null]  17s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

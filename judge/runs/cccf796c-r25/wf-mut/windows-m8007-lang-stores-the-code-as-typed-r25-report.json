@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8007-lang-stores-the-code-as-typed-r25",
+  "firstPass": "killed",
+  "scenario": "db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed",
+  "check": "(2) /lang pt-br is answered with the normalized code (TS L106 to L109 and L129) -- expected [\"✅ Language set to pt-BR.\",\"🪪 Channel: in-app\\nChat: 9f0dbab1-931c-4d58-afd7-0fb1e931f86e\"] got [\"✅ Language set to pt-br.\",\"🪪 Channel: in-app\\nChat: 9f0dbab1-931c-4d58-afd7-0fb1e931f86e\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) /lang pt-br is answered with the normalized code (TS L106 to L109 and L129) -- expected [\"✅ Language set to pt-BR.\",\"🪪 Channel: in-app\\nChat: 64461411-205a-468a-a38e-4d8998ccb62a\"] got [\"✅ Language set to pt-br.\",\"🪪 Channel: in-app\\nChat: 64461411-205a-468a-a38e-4d8998ccb62a\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) /lang pt-br is answered with the normalized code (TS L106 to L109 and L129) -- expected [\"✅ Language set to pt-BR.\",\"🪪 Channel: in-app\\nChat: 0dac6ccd-5330-44ad-9a5a-11a3dbc5fd7a\"] got [\"✅ Language set to pt-br.\",\"🪪 Channel: in-app\\nChat: 0dac6ccd-5330-44ad-9a5a-11a3dbc5fd7a\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cf370942a79242ff5fa49f83ff0ef33d53445f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T17:18:35.063Z"
+ }
+]

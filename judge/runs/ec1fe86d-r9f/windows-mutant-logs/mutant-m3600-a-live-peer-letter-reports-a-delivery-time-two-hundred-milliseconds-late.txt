@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-peer-letter-of-a-recycled-managers-successor-says-none-for-its-session-and-the-predecessors-delivery-time-for-its-project  a manager that has had a peer's letter delivered live and then recycles has a successor whose first letter to that peer carries last-inbound none for its own session and, for its project, the time of the event the predecessor's delivery filed  (6 checks, 20271ms)
+        x the project's time is the time of the event the predecessor's live delivery filed -- expected [1,"2026-11-30T13:27:05.667Z"] got [1,"2026-11-30T13:27:05.867Z"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:42740) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-peer-letter-of-a-recycled-managers-successor-says-none-for-its-session-and-the-predecessors-delivery-time-for-its-project: kept <home>\AppData\Local\Temp\judge-failures\pty-peer-letter-of-a-recycled-managers-successor-says-none-for-its-session-and-t-1796045227539.log
+
+EXIT=1

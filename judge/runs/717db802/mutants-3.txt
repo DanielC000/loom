@@ -1,0 +1,65 @@
+RAM-GATE FreePhysicalMemory=4752768KB min=524288KB waited=0s at 2026-12-10T09:40:56.882Z
+judgebox run, commit 0a7a1891f1e0781b3e8dc39e018491b9accda3a9 tree b9f5ddcef1db6e41f8f08ec62fa9125c59345ae1 (card 717db802, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/717db802/mutants-fix.json m6780 m6781 m6782 m6783 m6784 m6785
+MEM MemAvailable: 10405332 kB
+== control (unmutated): loom boot_order a_halted_marker_left_by_a_prior_boot  ran=1 failed=0
+== m6780 a-halted-marker-is-stale-only-when-its-predecessor-has-a-current-successor  file=crates/loom/src/recover/halted.rs  filter=a_halted_marker_left_by_a_prior_boot
+-      Ok(latest_halt.is_some_and(|e| e.manager_session_id != pending.fresh_id))
++      Ok(latest_halt.is_some_and(|e| e.manager_session_id != pending.fresh_id) && false)
+m6780 KILLED ran=1 failed=1
+test recovery::a_halted_marker_left_by_a_prior_boot_is_continued_and_a_stale_one_is_cleared ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 47 filtered out; finished in 4.81s
+thread 'recovery::a_halted_marker_left_by_a_prior_boot_is_continued_and_a_stale_one_is_cleared' (2823623) panicked at crates/loom/tests/boot_order.rs:693:9:
+  left: [Moved { predecessor_id: "PM", fresh_id: "FM", reparented_workers: 0 }, Moved { predecessor_id: "PC", fresh_id: "FC", reparented_workers: 0 }, Moved { predecessor_id: "PA", fresh_id: "FA", reparented_workers: 0 }]
+ right: [Moved { predecessor_id: "PM", fresh_id: "FM", reparented_workers: 0 }, Moved { predecessor_id: "PA", fresh_id: "FA", reparented_workers: 0 }]
+== control (unmutated): loom boot_order the_halted_event_pass_sorts_each_lineage  ran=1 failed=0
+== m6781 a-resumable-halted-successor-is-pending-resolution-without-an-open-alert  file=crates/loom/src/recover/halted.rs  filter=the_halted_event_pass_sorts_each_lineage
+-          if open_unresolved_alert(&events, &fresh.id) {
++          if open_unresolved_alert(&events, &fresh.id) || true {
+m6781 KILLED ran=1 failed=1
+test recovery::the_halted_event_pass_sorts_each_lineage_and_leaves_an_ordinary_recycle_alone ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 47 filtered out; finished in 0.94s
+thread 'recovery::the_halted_event_pass_sorts_each_lineage_and_leaves_an_ordinary_recycle_alone' (2825912) panicked at crates/loom/tests/boot_order.rs:642:9:
+  left: [Pair { predecessor_id: "PC", fresh_id: "FC" }, Pair { predecessor_id: "PE", fresh_id: "FE" }, Pair { predecessor_id: "PF", fresh_id: "FF" }, Pair { predecessor_id: "PG", fresh_id: "FG" }]
+ right: [Pair { predecessor_id: "PC", fresh_id: "FC" }]
+== m6782 a-stale-halted-marker-is-marked-handled  file=crates/loom/src/recover/halted.rs  filter=a_halted_marker_left_by_a_prior_boot
+-      if marker_is_stale(store, pending).await? {
++      if marker_is_stale(store, pending).await? && handled.insert(predecessor_id.clone()) {
+m6782 KILLED ran=1 failed=1
+test recovery::a_halted_marker_left_by_a_prior_boot_is_continued_and_a_stale_one_is_cleared ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 47 filtered out; finished in 0.68s
+thread 'recovery::a_halted_marker_left_by_a_prior_boot_is_continued_and_a_stale_one_is_cleared' (2828738) panicked at crates/loom/tests/boot_order.rs:693:9:
+  left: [Moved { predecessor_id: "PM", fresh_id: "FM", reparented_workers: 0 }]
+ right: [Moved { predecessor_id: "PM", fresh_id: "FM", reparented_workers: 0 }, Moved { predecessor_id: "PA", fresh_id: "FA", reparented_workers: 0 }]
+== control (unmutated): loom-store lib an_event_naming_the_session_only_as_the_manager  ran=1 failed=0
+== m6783 a-halt-filed-by-the-session-for-another-seat-counts-as-its-own-halt  file=crates/loom-store/src/lineage.rs  filter=an_event_naming_the_session_only_as_the_manager
+-          .find(|event| HALT_KINDS.contains(&event.kind.as_str()) && event.worker_session_id.as_deref() == Some(session_id));
++          .find(|event| HALT_KINDS.contains(&event.kind.as_str()));
+m6783 KILLED ran=1 failed=1
+test lineage::tests::an_event_naming_the_session_only_as_the_manager_is_not_a_halt_of_its_own_lineage ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 928 filtered out; finished in 0.05s
+thread 'lineage::tests::an_event_naming_the_session_only_as_the_manager_is_not_a_halt_of_its_own_lineage' (2835168) panicked at crates/loom-store/src/lineage/tests.rs:85:5:
+  left: None
+ right: Some("fresh")
+== control (unmutated): loom boot_order a_codex_worker_with_a_dead_stamp  ran=1 failed=0
+== m6784 a-codex-worker-with-a-dead-stamp-is-re-verified-with-the-claude-probe  file=crates/loom/src/recover/orphans.rs  filter=a_codex_worker_with_a_dead_stamp
+-          if w.resumability == "dead" && row_refusal(w).is_ok() {
++          if w.resumability == "dead" {
+m6784 KILLED ran=1 failed=1
+test recovery::a_codex_worker_with_a_dead_stamp_is_derived_and_keeps_its_stamp ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 47 filtered out; finished in 0.69s
+thread 'recovery::a_codex_worker_with_a_dead_stamp_is_derived_and_keeps_its_stamp' (2837512) panicked at crates/loom/tests/boot_order.rs:841:9:
+  left: []
+ right: ["cdx"]
+== control (unmutated): loom boot_order the_archive_backstop_snapshots_each_recovered_transcript  ran=1 failed=0
+== m6785 the-archive-backstop-takes-no-transcript-snapshot  file=crates/loom/src/recover/archive.rs  filter=the_archive_backstop_snapshots_each_recovered_transcript
+-  snapshot_transcript(&dirs, &archives, &session)).await {
++  false && snapshot_transcript(&dirs, &archives, &session)).await {
+m6785 KILLED ran=1 failed=1
+test recovery::the_archive_backstop_snapshots_each_recovered_transcript_a_parked_worker_included_and_a_failed_copy_aborts_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 47 filtered out; finished in 1.06s
+thread 'recovery::the_archive_backstop_snapshots_each_recovered_transcript_a_parked_worker_included_and_a_failed_copy_aborts_nothing' (2838947) panicked at crates/loom/tests/boot_order.rs:872:9:
+  left: None
+ right: Some("{}")
+EXIT-mutants-fix=0
+EXIT=0

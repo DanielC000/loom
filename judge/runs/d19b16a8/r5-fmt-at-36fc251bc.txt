@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=2868060KB min=524288KB waited=0s at 2026-12-16T14:49:55.857Z
+judgebox run, commit 36fc251bcf1625c7bdb377bd454c04a2ff389fd8 tree c140152292a5be6e129eeee614d43a71a209a21f (card d19b16a8, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11218712 kB
+Diff in <home>/loom-judge/d19b16a8-fmt-3262/crates/loom-fspath/src/lib.rs:318:
+         let base = resolve(tmp.path());
+         let drive_like = resolve(&PathBuf::from(format!(r"{}\x\D:\repo", base.display())));
+         assert!(drive_like.starts_with(&base), "the D: segment kept its place under the directory it was written under");
+-        assert!(!drive_like.exists(), "no directory is there (does not discriminate: a drive-relative D:repo would not exist either; the starts_with above does)");
++        assert!(
++            !drive_like.exists(),
++            "no directory is there (does not discriminate: a drive-relative D:repo would not exist either; the starts_with above does)"
++        );
+         let relative = resolve(&PathBuf::from(format!(r"{}\D:repo", base.display())));
+         assert!(relative.starts_with(&base), "a drive-relative spelling after a name is a name too");
+     }
+EXIT-fmt=1
+EXIT=1

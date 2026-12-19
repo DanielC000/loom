@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/project_work_dir.rs b/crates/loom-engine/src/project_work_dir.rs
+index 441e44b89..db05cae4e 100644
+--- a/crates/loom-engine/src/project_work_dir.rs
++++ b/crates/loom-engine/src/project_work_dir.rs
+@@ -28,7 +28,7 @@ fn is_plain_id(id: &str) -> bool {
+ /// one names the directory the daemon made. @decision 126a7013
+ pub fn project_work_dir(root: &Path, project_id: &str) -> Result<PathBuf, ProjectIdRefused> {
+     if is_plain_id(project_id) {
+-        Ok(resolve(&root.join(project_id)))
++        Ok(root.join(project_id))
+     } else {
+         Err(ProjectIdRefused)
+     }

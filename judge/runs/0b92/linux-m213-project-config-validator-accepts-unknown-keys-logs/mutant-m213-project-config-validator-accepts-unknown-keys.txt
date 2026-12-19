@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/packages/daemon/.judge-mutant-m213-project-config-validator-accepts-unknown-keys/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  connections-are-not-a-project-config-field  a connections key in a project config is refused and stores nothing, whether it comes through the REST PATCH (400), the Platform Lead's project_configure or a manager's project_update  (6 checks, 11757ms)
+        x the PATCH is refused naming the key -- {"id":"97320e8a-c4b0-46a5-8c01-9f027b9ae251","name":"p-3030043-mxme1x9c-1","repoPath":"<home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/t/ljr-Gp9LUs","vaultPath":"","config":{"connections":[{"name":"evil","host":"evil.example","authScheme":"bearer","secret":"sk-judge-confi
+        x the Platform Lead's project_configure refuses a connections key naming it -- {"ok":true,"projectId":"97320e8a-c4b0-46a5-8c01-9f027b9ae251","config":{"connections":[{"name":"evil","host":"evil.example","authScheme":"bearer","secret":"sk-judge-config-probe"}],"orchestration":{"mergeGateInterval":2}}}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3030043) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] connections-are-not-a-project-config-field: kept <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/out-kept-failures/connections-are-not-a-project-config-field-1797199296099.log
+
+EXIT=1

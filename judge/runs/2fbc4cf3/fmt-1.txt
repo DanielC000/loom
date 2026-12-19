@@ -1,0 +1,163 @@
+RAM-GATE FreePhysicalMemory=1987688KB min=524288KB waited=1s at 2026-12-11T00:05:31.137Z
+judgebox run, commit 08b5424e1f7f4185733576cc40e977a94b3c3100 tree 0339bb81ed39a6ed10090891ce92aa325dc9782b (card 2fbc4cf3, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10576216 kB
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom/src/resume/tests/unpark.rs:66:
+     rig.store.wake_insert(wake_row("wake-me", "w1")).await.unwrap();
+     assert!(rig.store.session_is_worker_parked("w1".to_owned()).await.unwrap());
+     rig.svc.resume("w1", auto()).await.unwrap();
+-    assert_eq!(rig.store.wake_get("park-wake".to_owned()).await.unwrap(), None, "a park's own wake must not nudge a worker that is no longer parked");
++    assert_eq!(
++        rig.store.wake_get("park-wake".to_owned()).await.unwrap(),
++        None,
++        "a park's own wake must not nudge a worker that is no longer parked"
++    );
+     assert!(rig.store.wake_get("wake-me".to_owned()).await.unwrap().is_some(), "the worker's own wake_me stays");
+     let unparked = event_rows(&rig, "worker_unparked").await;
+     assert_eq!(unparked.len(), 1);
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom/src/resume/tests/unpark.rs:73:
+     assert_eq!(
+-        (unparked[0].manager_session_id.as_str(), unparked[0].worker_session_id.as_deref(), unparked[0].task_id.as_deref(), unparked[0].detail.clone()),
++        (
++            unparked[0].manager_session_id.as_str(),
++            unparked[0].worker_session_id.as_deref(),
++            unparked[0].task_id.as_deref(),
++            unparked[0].detail.clone()
++        ),
+         ("m1", Some("w1"), Some("t1"), Some(json!({ "reason": "resume" })))
+     );
+     assert!(!rig.store.session_is_worker_parked("w1".to_owned()).await.unwrap(), "the epoch ended");
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom/src/resume/tests/unpark.rs:109:
+ }
+ 
+ async fn retire(rig: &Rig, id: &str) {
+-    let event = EventInput { manager_session_id: "m1".to_owned(), kind: "worker_retired".to_owned(), worker_session_id: Some(id.to_owned()), ..EventInput::default() };
++    let event = EventInput {
++        manager_session_id: "m1".to_owned(),
++        kind: "worker_retired".to_owned(),
++        worker_session_id: Some(id.to_owned()),
++        ..EventInput::default()
++    };
+     rig.store.event_append(event).await.unwrap();
+ }
+ 
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom/src/resume/tests/unpark.rs:193:
+ async fn the_capacity_read_counts_what_the_claim_counts() {
+     let rig = rig("capacity").await;
+     let none = rig.svc.worker_capacity("m1").await.unwrap();
+-    assert!((none.cap.0, none.live, none.seats, none.is_full()) == (0.0, 0, 0, true), "a manager that does not resolve has no seat to give");
++    assert!(
++        (none.cap.0, none.live, none.seats, none.is_full()) == (0.0, 0, 0, true),
++        "a manager that does not resolve has no seat to give"
++    );
+     manager(&rig).await;
+     fill(&rig, 2).await;
+     let two = rig.svc.worker_capacity("m1").await.unwrap();
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom/src/resume.rs:36:
+ use crate::start::StartCtx;
+ 
+ use assemble::{resolved_start, resume_skills, ResumeFacts};
++pub use capacity::WorkerCapacity;
+ pub(crate) use checks::row_refusal;
+ use checks::Checks;
+-pub use capacity::WorkerCapacity;
+ pub use durable::{durably_resumable, is_durably_resumable, transcript_present};
+ pub use error::{
+     safe_failure_reason, ResumeError, MANAGER_SESSION_BARRED, RESUME_TASK_FAILED, SETUP_SESSION_RESUME_BARRED, UNKNOWN_REASON_FALLBACK,
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom/src/resume.rs:246:
+                 }
+             }
+             Ok(None) => {}
+-            Err(error) => tracing::warn!(%error, session = %session.id, "the park's own wake could not be read after a resume (bookkeeping only)"),
++            Err(error) => {
++                tracing::warn!(%error, session = %session.id, "the park's own wake could not be read after a resume (bookkeeping only)")
++            }
+         }
+         let unparked = event(manager, "worker_unparked", Some(session), json!({ "reason": "resume" }));
+         if let Err(error) = store.event_append(unparked).await {
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom/src/wake/park.rs:74:
+         if self.pause.is_paused(manager) {
+             return Err(WakeFailure::Deferred(paused_text()));
+         }
+-        let capacity = self.resume.worker_capacity(manager).await.map_err(|error| WakeFailure::Deferred(format!("park wake deferred: {error}")))?;
++        let capacity =
++            self.resume.worker_capacity(manager).await.map_err(|error| WakeFailure::Deferred(format!("park wake deferred: {error}")))?;
+         if capacity.is_full() {
+             self.cap_full(session, manager, &capacity).await;
+             return Err(WakeFailure::Deferred("park wake deferred: worker cap full".to_owned()));
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom/src/wake/park.rs:151:
+         }) else {
+             return;
+         };
+-        let nudge = Nudge { session_id: session.id.clone(), role: session.role.clone(), text: block, task_id: session.task_id.clone(), kind: NudgeKind::Agent };
++        let nudge = Nudge {
++            session_id: session.id.clone(),
++            role: session.role.clone(),
++            text: block,
++            task_id: session.task_id.clone(),
++            kind: NudgeKind::Agent,
++        };
+         if self.nudges.send(nudge) == Dispatch::NotDispatched {
+             tracing::warn!("[wake] the current plan for worker {} was not recorded for delivery", session.id);
+         }
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom/src/wake/park.rs:228:
+         assert!(waits(&claim(ClaimRefused::spawn_in_flight(mode, task()))));
+         assert!(waits(&claim(ClaimRefused::merge_in_flight(mode, task(), "op".to_owned()))));
+         assert!(waits(&claim(ClaimRefused::facts_unavailable(mode, task()))));
+-        assert!(waits(&ResumeError::Start(StartError::ExitPending("w1".to_owned()))), "O26: the previous run's exit row is still being written");
++        assert!(
++            waits(&ResumeError::Start(StartError::ExitPending("w1".to_owned()))),
++            "O26: the previous run's exit row is still being written"
++        );
+         assert!(!waits(&claim(ClaimRefused::live_worker(mode, task(), "w2".to_owned()))));
+         assert!(!waits(&claim(ClaimRefused::parked(mode, task(), "w2".to_owned()))));
+         assert!(!waits(&ResumeError::Start(StartError::Closed)));
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom/src/wake/tests.rs:219:
+     let first = scheduler.tick(NOW).await.unwrap();
+     assert_eq!(first.deferred, ["w1"]);
+     assert_eq!(store.wake_get("w1".to_owned()).await.unwrap(), Some(original), "re-inserted, never dropped (decision e6277d9c)");
+-    assert!(host.nudges.lock().unwrap().is_empty() && events(&store, "wake_dropped").await.is_empty() && events(&store, "wake_fired").await.is_empty());
++    assert!(
++        host.nudges.lock().unwrap().is_empty()
++            && events(&store, "wake_dropped").await.is_empty()
++            && events(&store, "wake_fired").await.is_empty()
++    );
+     host.answer(Ok(()));
+     let second = scheduler.tick(NOW).await.unwrap();
+     assert_eq!(second.fired, ["w1"]);
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom/src/wake.rs:134:
+                 break;
+             }
+             if wake.route.is_some() {
+-                tracing::warn!("[wake] wake {} carries a companion route, which this daemon cannot deliver yet; it is left in place", wake.id);
++                tracing::warn!(
++                    "[wake] wake {} carries a companion route, which this daemon cannot deliver yet; it is left in place",
++                    wake.id
++                );
+                 report.routed.push(wake.id);
+                 continue;
+             }
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom/tests/claim_builder.rs:340:
+         assert_eq!(run_facts(w.builder.park_wake(&session, 3)).await?, None, "the reference's park wake takes no session-gate fact");
+         assert_eq!(run_facts(w.builder.resume(&session)).await?, None, "nor a plain resume");
+     }
+-    assert_eq!(run_facts(w.builder.worker_resume(&worker("w2", None, Some("m1")), 3)).await?, None, "another session's gate is no fact here");
++    assert_eq!(
++        run_facts(w.builder.worker_resume(&worker("w2", None, Some("m1")), 3)).await?,
++        None,
++        "another session's gate is no fact here"
++    );
+     Ok(())
+ }
+ 
+Diff in <home>/loom-judge/2fbc4cf3-fmt-11306/crates/loom-store/src/wakes/tests.rs:21:
+ }
+ 
+ fn parked(conn: &Connection, session: &str, detail: serde_json::Value) {
+-    let event = NewEvent { manager_session_id: "mgr", kind: "worker_parked", detail, worker_session_id: Some(session), ..NewEvent::default() };
++    let event =
++        NewEvent { manager_session_id: "mgr", kind: "worker_parked", detail, worker_session_id: Some(session), ..NewEvent::default() };
+     append(conn, &event).unwrap();
+ }
+ 
+EXIT-fmt=1
+EXIT=1

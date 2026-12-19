@@ -1,0 +1,28 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6140-m5976-run-against-the-round-23-and-24-scenarios\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-keeps-the-file-and-both-return-on-a-restart  a clear by path of one of two missing folders sharing a torn tmp latch file answers that the file is kept for the other, and both folders are listed again after a restart  (8 checks, 5186ms)
+        x (clear w2 alone) the answer says the shared file is kept and names the other folder as still referencing it -- expected [true,true,["<home>\\AppData\\Local\\Temp\\ljr-qa7jym\\a"]] got [true,null,null]
+        x (clear w2 alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming the other folder (the shared-file mark) -- expected "this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 1 other pending claimant(s) (<home>\\AppData\\Local\\Temp\\ljr-qa7jym\\a) — the file stays on disk, so this identity MAY RE-DIVERT from that shared latch on the next rest got undefined
+        x (clear w2 alone) the shared file survives on disk, the other folder is still listed and the cleared one is not -- expected ["{",[[true,true]],[]] got [null,[[true,true]],[]]
+        x (after a restart) both folders are listed again: one clear of one claimant does not outlive a restart -- expected [[[true,true]],[[true,true]]] got [[],[]]
+        x (after a restart) each folder is listed with the same whole reason and the file is unchanged -- expected ["boot found a CORRUPT/unparsable torn-write quarantine latch (cfd641997d1cfd8dd7ae2a25.json.tmp-4242-ab12) matching this repo's hash, while <home>\\AppData\\Local\\Temp\\ljr-qa7jym\\a did not currently resolve — fail-closed rather than risk discarding a real quarantine, but not armed unde got [null,null,null]
+FAIL  merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-latch-keeps-the-file-and-both-return-on-a-restart  a clear by path of one of two missing folders sharing a torn safety-tmp latch file answers that the file is kept for the other, and both folders are listed again after a restart  (8 checks, 5695ms)
+        x (clear w2 alone) the answer says the shared file is kept and names the other folder as still referencing it -- expected [true,true,["<home>\\AppData\\Local\\Temp\\ljr-KA2X6r\\a"]] got [true,null,null]
+        x (clear w2 alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming the other folder (the shared-file mark) -- expected "this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 1 other pending claimant(s) (<home>\\AppData\\Local\\Temp\\ljr-KA2X6r\\a) — the file stays on disk, so this identity MAY RE-DIVERT from that shared latch on the next rest got undefined
+        x (clear w2 alone) the shared file survives on disk, the other folder is still listed and the cleared one is not -- expected ["{",[[true,true]],[]] got [null,[[true,true]],[]]
+        x (after a restart) both folders are listed again: one clear of one claimant does not outlive a restart -- expected [[[true,true]],[[true,true]]] got [[],[]]
+        x (after a restart) each folder is listed with the same whole reason and the file is unchanged -- expected ["boot found a CORRUPT/unreadable SAFETY-TMP residue (44ee30baaef798ef99e2f222.json.tmp-safety-4242-ab12cd34) matching this repo's hash, while <home>\\AppData\\Local\\Temp\\ljr-KA2X6r\\a did not currently resolve — fail-closed rather than risk discarding a real quarantine, but not armed un got [null,null,null]
+PASS  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn tmp latch file lists only that folder as lifted, never the one that still holds the file  (1 checks, 4315ms)
+PASS  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn safety-tmp latch file lists only that folder as lifted, never the one that still holds the file  (1 checks, 4181ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/4 scenarios green, 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21092) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-keeps-the-file-and-both-return-on-a-restart: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-tmp-latch-ke-1796675070577.log
+[diag] merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-latch-keeps-the-file-and-both-return-on-a-restart: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-l-1796675076262.log
+
+EXIT=1

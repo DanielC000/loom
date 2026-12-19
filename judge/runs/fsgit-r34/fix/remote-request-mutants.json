@@ -1,0 +1,7 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": ["m6906*", "m6907*", "m6908*", "m6909*", "m6910*"],
+  "tag": "r34fix-mut",
+  "retention_days": 7
+}

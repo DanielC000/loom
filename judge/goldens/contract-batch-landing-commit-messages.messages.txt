@@ -1,0 +1,15 @@
+--- feat(judge): batch A first
+
+--- feat(judge): batch A second
+
+Loom-Worker-Branch: loom/<branch>
+Loom-Worker-Base: <sha>
+Loom-Worker-PathSet: 4a4b55c4493035ec0bed03691db731c90689849117999f82d4bcb9a66eb5846e
+
+--- fix(judge): batch B only
+
+Loom-Worker-Branch: loom/<branch>
+Loom-Worker-Base: <sha>
+Loom-Worker-PathSet: fdf352cf9bcd55ccaefc89468d92124e2e7849929e28372307f819d141843a2e
+
+

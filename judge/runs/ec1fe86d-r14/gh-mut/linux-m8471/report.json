@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8471-the-cited-reserve-may-fill-the-whole-token-cap",
+  "firstPass": "killed",
+  "scenario": "pty-kickoff-memory-cited-reserve-stops-at-half-the-token-cap-and-a-note-past-it-keeps-its-rotation-place",
+  "check": "the first cited note is moved to the front and the second stays behind the first uncited note -- expected [\"frcc0\",\"frca0\",\"frcc1\",\"frca1\"] got [\"frcc0\",\"frcc1\",\"frca0\",\"frca1\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first cited note is moved to the front and the second stays behind the first uncited note -- expected [\"frcc0\",\"frca0\",\"frcc1\",\"frca1\"] got [\"frcc0\",\"frcc1\",\"frca0\",\"frca1\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first cited note is moved to the front and the second stays behind the first uncited note -- expected [\"frcc0\",\"frca0\",\"frcc1\",\"frca1\"] got [\"frcc0\",\"frcc1\",\"frca0\",\"frca1\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "80902dc695ee1dd66b51940957349791aa05c1a1",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T23:23:43.321Z"
+ }
+]

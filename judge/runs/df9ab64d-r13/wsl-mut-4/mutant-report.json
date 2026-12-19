@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3988-media-with-no-viewer-is-a-failed-send",
+  "firstPass": "killed",
+  "scenario": "ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded",
+  "check": "(1) a send_media that ran with no viewer attached is reported sent -- expected [{\"status\":\"sent\"}] got [{\"error\":\"couldn't deliver the file (send-failed)\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a send_media that ran with no viewer attached is reported sent -- expected [{\"status\":\"sent\"}] got [{\"error\":\"couldn't deliver the file (send-failed)\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a send_media that ran with no viewer attached is reported sent -- expected [{\"status\":\"sent\"}] got [{\"error\":\"couldn't deliver the file (send-failed)\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:30:47.888Z"
+ },
+ {
+  "id": "m3989-media-with-no-viewer-is-recorded-to-history",
+  "firstPass": "killed",
+  "scenario": "ws-companion-send-media-with-no-viewer-attached-reports-sent-pushes-nothing-and-is-not-replayed-or-recorded",
+  "check": "(3) neither media delivery is recorded: the chat history holds only the owner's three lines -- expected [[\"user\",\"FAKE:SLEEP 4000\"],[\"user\",\"FAKE:MCP loom-orchestration send_media {\\\"pathOrName\\\":\\\"first.png\\\"}\"],[\"user\",\"FAKE:MCP loom-orchestration send_media {\\\"pathOrName\\\":\\\"second.png\\\"}\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) neither media delivery is recorded: the chat history holds only the owner's three lines -- expected [[\"user\",\"FAKE:SLEEP 4000\"],[\"user\",\"FAKE:MCP loom-orchestration send_media {\\\"pathOrName\\\":\\\"first.png\\\"}\"],[\"user\",\"FAKE:MCP loom-orchestration send_media {\\\"pathOrName\\\":\\\"second.png\\\"}\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) neither media delivery is recorded: the chat history holds only the owner's three lines -- expected [[\"user\",\"FAKE:SLEEP 4000\"],[\"user\",\"FAKE:MCP loom-orchestration send_media {\\\"pathOrName\\\":\\\"first.png\\\"}\"],[\"user\",\"FAKE:MCP loom-orchestration send_media {\\\"pathOrName\\\":\\\"second.png\\\"}\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:30:47.888Z"
+ },
+ {
+  "id": "m3990-recycles-are-not-serialized",
+  "firstPass": "killed",
+  "scenario": "rest-companion-recycle-of-an-exhausted-companion-posted-twice-together-recycles-once-and-refuses-the-second-as-not-exhausted",
+  "check": "(1) one of the two is a 200 for the companion's session and the other the whole 409 not-exhausted text -- expected [[200,409],\"dcdc5447-ec6b-4582-ab88-e457eae84410\",{\"error\":\"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)\"}] go",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) one of the two is a 200 for the companion's session and the other the whole 409 not-exhausted text -- expected [[200,409],\"7359a21d-00bc-484d-be7b-11062ab3b496\",{\"error\":\"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)\"}] go",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) one of the two is a 200 for the companion's session and the other the whole 409 not-exhausted text -- expected [[200,409],\"bf7cbd51-5bf9-4c2d-942b-b5d9100c39dd\",{\"error\":\"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)\"}] go",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:30:47.888Z"
+ },
+ {
+  "id": "m3992-term-stdin-reaches-a-companion",
+  "firstPass": "killed",
+  "scenario": "ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written",
+  "check": "(1) the stdin frame itself never reached the companion's engine, and its socket is still open -- expected [0,null] got [1,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the stdin frame itself never reached the companion's engine, and its socket is still open -- expected [0,null] got [1,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the stdin frame itself never reached the companion's engine, and its socket is still open -- expected [0,null] got [1,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:30:47.888Z"
+ }
+]

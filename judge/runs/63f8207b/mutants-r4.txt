@@ -1,0 +1,29 @@
+RAM-GATE FreePhysicalMemory=2799496KB min=524288KB waited=0s at 2026-12-10T04:19:14.637Z
+judgebox run, commit ee74d8c231e0a8886c5a1480fe88545a82a4723b tree 41661ad06c5a949c680e8fb63b18d786160419ba (card 63f8207b, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/63f8207b/mutate.mjs judge/runs/63f8207b/mutants-4.json 
+MEM MemAvailable: 11305804 kB
+== control (unmutated): loom a_map_with_one_wrong_first_party_mount  ran=1 failed=0
+== m6725 one-right-first-party-mount-is-enough  file=crates/loom/src/spawn/mcp_servers.rs  filter=a_map_with_one_wrong_first_party_mount
+-  first_party.iter().all(|mount| mount.get("headers") == expected.as_ref())
++  first_party.iter().any(|mount| mount.get("headers") == expected.as_ref())
+m6725 KILLED ran=1 failed=1
+test spawn::mcp_servers::tests::a_map_with_one_wrong_first_party_mount_or_no_first_party_mount_is_refused ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 398 filtered out; finished in 0.00s
+thread 'spawn::mcp_servers::tests::a_map_with_one_wrong_first_party_mount_or_no_first_party_mount_is_refused' (1466818) panicked at crates/loom/src/spawn/mcp_servers/tests.rs:335:5:
+== m6726 a-map-with-no-first-party-mount-passes  file=crates/loom/src/spawn/mcp_servers.rs  filter=a_map_with_one_wrong_first_party_mount
+-  !first_party.is_empty() && first_party.iter()
++  first_party.iter()
+m6726 KILLED ran=1 failed=1
+test spawn::mcp_servers::tests::a_map_with_one_wrong_first_party_mount_or_no_first_party_mount_is_refused ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 398 filtered out; finished in 0.00s
+thread 'spawn::mcp_servers::tests::a_map_with_one_wrong_first_party_mount_or_no_first_party_mount_is_refused' (1467124) panicked at crates/loom/src/spawn/mcp_servers/tests.rs:336:5:
+== control (unmutated): loom a_codescape_mount_and_a_third_party_http_mcp_mount  ran=1 failed=0
+== m6727 every-mount-counts-as-first-party  file=crates/loom/src/spawn/mcp_servers.rs  filter=a_codescape_mount_and_a_third_party_http_mcp_mount
+-  .filter(|(id, _)| FIRST_PARTY_SERVER_IDS.contains(&id.as_str()))
++  .filter(|(_, _)| true)
+m6727 KILLED ran=1 failed=1
+test spawn::mcp_servers::tests::a_codescape_mount_and_a_third_party_http_mcp_mount_are_not_first_party ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 398 filtered out; finished in 0.00s
+thread 'spawn::mcp_servers::tests::a_codescape_mount_and_a_third_party_http_mcp_mount_are_not_first_party' (1467736) panicked at crates/loom/src/spawn/mcp_servers/tests.rs:348:5:
+EXIT-mutants=0
+EXIT=0

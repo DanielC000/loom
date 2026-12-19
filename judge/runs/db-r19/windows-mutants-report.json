@@ -1,0 +1,530 @@
+[
+ {
+  "id": "m7012-a-same-route-rebind-drops-the-runtime-flag",
+  "firstPass": "killed",
+  "scenario": "db-companion-a-same-route-rebind-keeps-a-planted-non-private-flag-and-a-changed-route-clears-it",
+  "check": "a same-chat same-scope re-bind answers the flag still set and the binding read agrees -- expected [201,[\"123123123\",\"dm\",true],[\"123123123\",\"dm\",true]] got [201,[\"123123123\",\"dm\",false],[\"123123123\",\"dm\",false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a same-chat same-scope re-bind answers the flag still set and the binding read agrees -- expected [201,[\"123123123\",\"dm\",true],[\"123123123\",\"dm\",true]] got [201,[\"123123123\",\"dm\",false],[\"123123123\",\"dm\",false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a same-chat same-scope re-bind answers the flag still set and the binding read agrees -- expected [201,[\"123123123\",\"dm\",true],[\"123123123\",\"dm\",true]] got [201,[\"123123123\",\"dm\",false],[\"123123123\",\"dm\",false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1e675f01eb365c2e64febd3eff4def672ad7ddba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:24:28.375Z"
+ },
+ {
+  "id": "m7013-a-rebind-to-another-chat-keeps-the-flag",
+  "firstPass": "killed",
+  "scenario": "db-companion-a-same-route-rebind-keeps-a-planted-non-private-flag-and-a-changed-route-clears-it",
+  "check": "a re-bind of the flagged binding to another chat clears the flag -- expected [201,[\"999999999\",\"dm\",false],[\"999999999\",\"dm\",false]] got [201,[\"999999999\",\"dm\",true],[\"999999999\",\"dm\",true]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a re-bind of the flagged binding to another chat clears the flag -- expected [201,[\"999999999\",\"dm\",false],[\"999999999\",\"dm\",false]] got [201,[\"999999999\",\"dm\",true],[\"999999999\",\"dm\",true]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a re-bind of the flagged binding to another chat clears the flag -- expected [201,[\"999999999\",\"dm\",false],[\"999999999\",\"dm\",false]] got [201,[\"999999999\",\"dm\",true],[\"999999999\",\"dm\",true]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1e675f01eb365c2e64febd3eff4def672ad7ddba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:24:28.375Z"
+ },
+ {
+  "id": "m7014-a-rebind-to-another-scope-keeps-the-flag",
+  "firstPass": "killed",
+  "scenario": "db-companion-a-same-route-rebind-keeps-a-planted-non-private-flag-and-a-changed-route-clears-it",
+  "check": "a re-bind of the flagged binding to the same chat with scope group clears the flag -- expected [201,[\"999999999\",\"group\",false],[\"999999999\",\"group\",false]] got [201,[\"999999999\",\"group\",true],[\"999999999\",\"group\",true]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a re-bind of the flagged binding to the same chat with scope group clears the flag -- expected [201,[\"999999999\",\"group\",false],[\"999999999\",\"group\",false]] got [201,[\"999999999\",\"group\",true],[\"999999999\",\"group\",true]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a re-bind of the flagged binding to the same chat with scope group clears the flag -- expected [201,[\"999999999\",\"group\",false],[\"999999999\",\"group\",false]] got [201,[\"999999999\",\"group\",true],[\"999999999\",\"group\",true]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1e675f01eb365c2e64febd3eff4def672ad7ddba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:24:28.375Z"
+ },
+ {
+  "id": "m7015-a-rebind-is-never-flagged-by-its-shape",
+  "firstPass": "killed",
+  "scenario": "db-companion-a-dm-binding-of-a-group-shaped-chat-id-is-flagged-on-every-write-and-a-real-fix-clears-it",
+  "check": "(A2) a dm re-bind over that clean binding to a negative chat id is flagged in the same write -- expected [201,\"-1009998887776\",\"dm\",true,true] got [201,\"-1009998887776\",\"dm\",false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A2) a dm re-bind over that clean binding to a negative chat id is flagged in the same write -- expected [201,\"-1009998887776\",\"dm\",true,true] got [201,\"-1009998887776\",\"dm\",false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A2) a dm re-bind over that clean binding to a negative chat id is flagged in the same write -- expected [201,\"-1009998887776\",\"dm\",true,true] got [201,\"-1009998887776\",\"dm\",false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1e675f01eb365c2e64febd3eff4def672ad7ddba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:24:28.375Z"
+ },
+ {
+  "id": "m7016-a-group-scope-binding-is-flagged-by-its-shape",
+  "firstPass": "killed",
+  "scenario": "db-companion-a-dm-binding-of-a-group-shaped-chat-id-is-flagged-on-every-write-and-a-real-fix-clears-it",
+  "check": "(A5) re-binding the same chat with scope group clears the flag -- expected [201,\"-1001234567890\",\"group\",false,false] got [201,\"-1001234567890\",\"group\",true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A5) re-binding the same chat with scope group clears the flag -- expected [201,\"-1001234567890\",\"group\",false,false] got [201,\"-1001234567890\",\"group\",true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A5) re-binding the same chat with scope group clears the flag -- expected [201,\"-1001234567890\",\"group\",false,false] got [201,\"-1001234567890\",\"group\",true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1e675f01eb365c2e64febd3eff4def672ad7ddba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:24:28.375Z"
+ },
+ {
+  "id": "m7017-every-telegram-chat-id-counts-as-group-shaped",
+  "firstPass": "killed",
+  "scenario": "db-companion-a-dm-binding-of-a-group-shaped-chat-id-is-flagged-on-every-write-and-a-real-fix-clears-it",
+  "check": "(A3 setup) a dm re-bind to a positive chat id is unflagged -- expected [201,\"111222333\",\"dm\",false,false] got [201,\"111222333\",\"dm\",true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A3 setup) a dm re-bind to a positive chat id is unflagged -- expected [201,\"111222333\",\"dm\",false,false] got [201,\"111222333\",\"dm\",true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A3 setup) a dm re-bind to a positive chat id is unflagged -- expected [201,\"111222333\",\"dm\",false,false] got [201,\"111222333\",\"dm\",true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1e675f01eb365c2e64febd3eff4def672ad7ddba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:24:28.375Z"
+ },
+ {
+  "id": "m7018-an-unflagged-same-route-rebind-gains-the-flag",
+  "firstPass": "killed",
+  "scenario": "db-companion-a-same-route-rebind-keeps-a-planted-non-private-flag-and-a-changed-route-clears-it",
+  "check": "(control) an unflagged binding re-bound to the same route stays unflagged -- expected [false,201,[\"444444444\",\"dm\",false],[\"444444444\",\"dm\",false]] got [false,201,[\"444444444\",\"dm\",true],[\"444444444\",\"dm\",true]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) an unflagged binding re-bound to the same route stays unflagged -- expected [false,201,[\"444444444\",\"dm\",false],[\"444444444\",\"dm\",false]] got [false,201,[\"444444444\",\"dm\",true],[\"444444444\",\"dm\",true]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) an unflagged binding re-bound to the same route stays unflagged -- expected [false,201,[\"444444444\",\"dm\",false],[\"444444444\",\"dm\",false]] got [false,201,[\"444444444\",\"dm\",true],[\"444444444\",\"dm\",true]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1e675f01eb365c2e64febd3eff4def672ad7ddba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:24:28.375Z"
+ },
+ {
+  "id": "m7019-the-boot-pass-flags-in-memory-only",
+  "firstPass": "killed",
+  "scenario": "db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others",
+  "check": "(setup) the boot pass over the legacy rows has run",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the boot pass over the legacy rows has run",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the boot pass over the legacy rows has run",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1e675f01eb365c2e64febd3eff4def672ad7ddba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:24:28.375Z"
+ },
+ {
+  "id": "m7020-the-boot-pass-flags-a-group-scope-binding",
+  "firstPass": "killed",
+  "scenario": "db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others",
+  "check": "the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,true,true] got [false,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,true,true] got [false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,true,true] got [false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1e675f01eb365c2e64febd3eff4def672ad7ddba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:24:28.375Z"
+ },
+ {
+  "id": "m7021-the-boot-pass-misses-a-negative-chat-id",
+  "firstPass": "killed",
+  "scenario": "db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others",
+  "check": "the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,true,true] got [false,false,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,true,true] got [false,false,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,true,true] got [false,false,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1e675f01eb365c2e64febd3eff4def672ad7ddba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:24:28.375Z"
+ },
+ {
+  "id": "m7022-the-boot-pass-misses-a-non-numeric-chat-id",
+  "firstPass": "killed",
+  "scenario": "db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others",
+  "check": "(setup) the boot pass over the legacy rows has run",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the boot pass over the legacy rows has run",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the boot pass over the legacy rows has run",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1e675f01eb365c2e64febd3eff4def672ad7ddba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:24:28.375Z"
+ },
+ {
+  "id": "m7023-the-boot-pass-flags-every-dm-binding",
+  "firstPass": "killed",
+  "scenario": "db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others",
+  "check": "the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,true,true] got [true,false,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,true,true] got [true,false,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,true,true] got [true,false,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "1e675f01eb365c2e64febd3eff4def672ad7ddba",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:24:28.375Z"
+ }
+]

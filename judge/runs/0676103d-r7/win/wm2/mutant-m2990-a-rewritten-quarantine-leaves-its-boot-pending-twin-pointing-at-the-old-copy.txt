@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-lists-a-missing-repository-once-when-its-latch-and-a-torn-copy-of-the-same-latch-are-both-read  a latch of a repository that does not exist, filed at the key of a real registered repository, and a torn temp copy of the same latch are read at boot as ONE quarantine of the missing repository, listed once with the token of both files in no second item, on the boot and on two later boots, whichever file entered first  (6 checks, 6880ms)
+        x (boot, jsonolder) the missing repository is one item with the earlier file's reason and time, and the host is not listed -- expected [1,[["x-branch","X's latch (jsonolder-json)",1795792798797,[],false,false]],false] got [2,[["x-branch","X's latch (jsonolder-json)",1795792798797,[],false,false],["x-branch","X's latch (jsonolder-json)",1795792798797,[],false,false]],false]
+        x (boot, tmpolder) the missing repository is one item with the earlier file's reason and time, and the host is not listed -- expected [1,[["x-branch","X's latch (tmpolder-tmp)",1795792738797,[],false,false]],false] got [2,[["x-branch","X's latch (tmpolder-tmp)",1795792738797,[],false,false],["x-branch","X's latch (tmpolder-json)",1795792888797,[],false,false]],false]
+        x (reboot 1, jsonolder) the missing repository is one item with the earlier file's reason and time, and the host is not listed -- expected [1,[["x-branch","X's latch (jsonolder-json)",1795792798797,[],false,false]],false] got [2,[["x-branch","X's latch (jsonolder-json)",1795792798797,[],false,false],["x-branch","X's latch (jsonolder-json)",1795792798797,[],false,false]],false]
+        x (reboot 1, tmpolder) the missing repository is one item with the earlier file's reason and time, and the host is not listed -- expected [1,[["x-branch","X's latch (tmpolder-tmp)",1795792738797,[],false,false]],false] got [2,[["x-branch","X's latch (tmpolder-tmp)",1795792738797,[],false,false],["x-branch","X's latch (tmpolder-json)",1795792888797,[],false,false]],false]
+        x (reboot 2, jsonolder) the missing repository is one item with the earlier file's reason and time, and the host is not listed -- expected [1,[["x-branch","X's latch (jsonolder-json)",1795792798797,[],false,false]],false] got [2,[["x-branch","X's latch (jsonolder-json)",1795792798797,[],false,false],["x-branch","X's latch (jsonolder-json)",1795792798797,[],false,false]],false]
+        x (reboot 2, tmpolder) the missing repository is one item with the earlier file's reason and time, and the host is not listed -- expected [1,[["x-branch","X's latch (tmpolder-tmp)",1795792738797,[],false,false]],false] got [2,[["x-branch","X's latch (tmpolder-tmp)",1795792738797,[],false,false],["x-branch","X's latch (tmpolder-json)",1795792888797,[],false,false]],false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:12148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-lists-a-missing-repository-once-when-its-latch-and-a-torn-copy-of-the-same-latch-are-both-read: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-lists-a-missing-repository-once-when-its-latch-and-a-torn--1795792923510.log
+
+EXIT=1

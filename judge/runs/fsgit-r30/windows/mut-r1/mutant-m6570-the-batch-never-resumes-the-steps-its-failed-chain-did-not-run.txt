@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6570-the-batch-never-resumes-the-steps-its-failed-chain-did-not-run\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-retry.mjs:72<-runner.mjs:280 merge_batch: answered 7439ms
+FAIL  merge-batch-resumes-only-the-steps-its-failed-chain-never-ran-after-a-passing-retry-and-lands-both  a three-step gate failing on its second step is retried for that file, then the third step alone is run, and only then are both branches landed  (5 checks, 55307ms)
+        x the steps ran once each, in order (the resume ran the third step alone), and the retry ran once -- expected [["1","2","3"],["--only=flaky-batch-mid"]] got [["1","2"],["--only=flaky-batch-mid"]]
+        x the settled op's steps are all three configured steps, in order -- expected ["node \"<home>/AppData/Local/Temp/lj3-HeiFAp/step.cjs\" \"<home>/AppData/Local/Temp/lj3-HeiFAp\" 1","node \"<home>/AppData/Local/Temp/lj3-HeiFAp/step.cjs\" \"<home>/AppData/Local/Temp/lj3-HeiFAp\" 2 \"FAIL  flaky-batch-mid  (exit 1)\"","node \"<home>/AppData/ got ["node \"<home>/AppData/Local/Temp/lj3-HeiFAp/step.cjs\" \"<home>/AppData/Local/Temp/lj3-HeiFAp\" 1","node \"<home>/AppData/Local/Temp/lj3-HeiFAp/step.cjs\" \"<home>/AppData/Local/Temp/lj3-HeiFAp\" 2 \"FAIL  flaky-batch-mid  (exit 1)\""]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:28524) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-resumes-only-the-steps-its-failed-chain-never-ran-after-a-passing-retry-and-lands-both: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-resumes-only-the-steps-its-failed-chain-never-ran-after-a-passing-re-1796767596133.log
+
+EXIT=1

@@ -1,0 +1,236 @@
+RAM-GATE FreePhysicalMemory=2392240KB min=524288KB waited=0s at 2026-12-07T05:05:26.456Z
+judgebox run, commit fd36a2aa1525f8e5f27356343dc13c8062512356 tree 4c984e1c029538f9090b4b15b306687e044d8f30 (card 916002c3, leg fmt, fresh git archive, --locked except the lock leg, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11358680 kB
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/actor.rs:39:
+ type Reply<T> = oneshot::Sender<Result<T, SessionError>>;
+ 
+ pub(crate) enum Command {
+-    Enqueue { message: Box<Queued>, head_insert: bool, reply: Reply<EnqueueOutcome> },
+-    TurnCompleted { reply: Reply<()> },
+-    Drain { reply: Reply<()> },
+-    MarkReady { reply: Reply<()> },
+-    Hold { change: HoldChange, reply: Reply<()> },
+-    DrainBlock { reply: oneshot::Sender<Option<DrainBlock>> },
+-    Stop { how: KillMode, reply: oneshot::Sender<Option<StopReport>> },
++    Enqueue {
++        message: Box<Queued>,
++        head_insert: bool,
++        reply: Reply<EnqueueOutcome>,
++    },
++    TurnCompleted {
++        reply: Reply<()>,
++    },
++    Drain {
++        reply: Reply<()>,
++    },
++    MarkReady {
++        reply: Reply<()>,
++    },
++    Hold {
++        change: HoldChange,
++        reply: Reply<()>,
++    },
++    DrainBlock {
++        reply: oneshot::Sender<Option<DrainBlock>>,
++    },
++    Stop {
++        how: KillMode,
++        reply: oneshot::Sender<Option<StopReport>>,
++    },
+     #[cfg(test)]
+     Panic,
+     /// Holds the actor still: it says it has stopped, then waits for the release.
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/actor.rs:52:
+     #[cfg(test)]
+-    Park { parked: oneshot::Sender<()>, release: oneshot::Receiver<()> },
++    Park {
++        parked: oneshot::Sender<()>,
++        release: oneshot::Receiver<()>,
++    },
+ }
+ 
+ impl Command {
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/lib.rs:13:
+ pub mod plan_drain;
+ pub mod plan_insert;
+ mod registry;
+-pub mod text;
+ #[cfg(test)]
+ mod tests;
++pub mod text;
+ 
+ pub use actor::{HoldChange, COMMAND_QUEUE};
+ pub use api::{
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/phase.rs:47:
+ pub enum Phase {
+     /// Spawned and not yet ready.
+     Booting,
+-    Ready { turn: Turn, holds: Holds },
++    Ready {
++        turn: Turn,
++        holds: Holds,
++    },
+     /// A stop of either mode is in flight; what the session was doing is kept because the viewer's order still names it.
+-    Stopping { turn: Turn, holds: Holds, how: KillMode },
++    Stopping {
++        turn: Turn,
++        holds: Holds,
++        how: KillMode,
++    },
+     Exited(ExitInfo),
+ }
+ 
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/phase.rs:306:
+         let phase = ready(Holds { context_exhausted: true, ..Holds::default() });
+         assert_eq!(drain_block(NOW, &phase, &[slot(Some("w"))]), Some(DrainBlock::ContextExhausted));
+         assert_eq!(drain_block(NOW, &phase, &[slot(Some("w")), slot(Some(HUMAN_COMPOSER_SENDER_ID))]), None);
+-        assert_eq!(drain_block(NOW, &phase, &[slot(Some("w")), held(slot(Some(HUMAN_COMPOSER_SENDER_ID)))]), Some(DrainBlock::ContextExhausted));
++        assert_eq!(
++            drain_block(NOW, &phase, &[slot(Some("w")), held(slot(Some(HUMAN_COMPOSER_SENDER_ID)))]),
++            Some(DrainBlock::ContextExhausted)
++        );
+     }
+ 
+     /// A read for a viewer must never change delivery state; only the actor's clear does.
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/phase.rs:356:
+             assert!(!one(holds, Turn::Idle), "{holds:?}");
+         }
+         assert!(one(Holds { human_submit_held_until_ms: Some(NOW), ..Holds::default() }, Turn::Idle));
+-        for phase in [Phase::Booting, Phase::Stopping { turn: Turn::Idle, holds: Holds::default(), how: KillMode::Hard }, Phase::Exited(ExitInfo { code: 0 })] {
++        for phase in [
++            Phase::Booting,
++            Phase::Stopping { turn: Turn::Idle, holds: Holds::default(), how: KillMode::Hard },
++            Phase::Exited(ExitInfo { code: 0 }),
++        ] {
+             assert!(!idle_eligible(NOW, &phase, Some("w"), false), "{phase:?}");
+         }
+     }
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/phase.rs:376:
+     fn the_phase_maps_to_the_planners_gates() {
+         assert_eq!(Phase::Booting.gates(), Gates { alive: true, ..Gates::default() });
+         assert_eq!(Phase::Exited(ExitInfo { code: 1 }).gates(), Gates::default());
+-        let g = Phase::Stopping { turn: Turn::Busy, holds: Holds { modal_write_blocked: true, ..Holds::default() }, how: KillMode::Graceful }.gates();
++        let g =
++            Phase::Stopping { turn: Turn::Busy, holds: Holds { modal_write_blocked: true, ..Holds::default() }, how: KillMode::Graceful }
++                .gates();
+         assert!(g.alive && g.ready && g.busy && g.stopping && g.blocked_on_boot_dialog);
+     }
+ }
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/plan_drain.rs:1:
+ //! Which queued messages drain this turn. Ported from the reference `drainPending` (`pty/host.ts` 13362-13493); everything it does after the
+ //! split (the submit, `onDeliver`, the give-up bookkeeping, held-FYI bundling) belongs to the actor.
+ 
+-use crate::entry::{exhaustion_hold_applies_to, Entry, Kind, DRAIN_SEPARATOR_LEN};
+ #[cfg(test)]
+ use crate::entry::HUMAN_COMPOSER_SENDER_ID;
++use crate::entry::{exhaustion_hold_applies_to, Entry, Kind, DRAIN_SEPARATOR_LEN};
+ 
+ pub const DEFAULT_MAX_COUNT: usize = 5;
+ pub const DEFAULT_MAX_BYTES: usize = 20_000;
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/plan_drain.rs:122:
+ /// [`plan_drain`] with `written_len` asked per entry, at the moment the run reaches it, as TS asks `projectedWrittenLength`: the actor computes it
+ /// from the message text then, so it is never stored between plans (card f41d6617) and an entry the run never reaches is never projected (projecting
+ /// resolves a delivery tail, which must wait for the entry's own delivery, decision ea77f71d). The closure gets an index into `queue`.
+-pub fn plan_drain_with(now_ms: u64, gates: &Gates, queue: &[Entry], cfg: &DrainConfig, written_len: &mut dyn FnMut(usize) -> usize) -> DrainPlan {
++pub fn plan_drain_with(
++    now_ms: u64,
++    gates: &Gates,
++    queue: &[Entry],
++    cfg: &DrainConfig,
++    written_len: &mut dyn FnMut(usize) -> usize,
++) -> DrainPlan {
+     if let Some(reason) = hold_reason(now_ms, gates, queue.len()) {
+         return DrainPlan::Hold(reason);
+     }
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/registry.rs:77:
+     }
+ 
+     /// Spawns the backend's child (on a blocking thread) and starts its actor.
+-    pub async fn start(&self, session_id: &str, backend: Arc<dyn PtyBackend>, spec: SpawnSpec, cfg: SessionConfig, start_epoch_ms: u64) -> Result<SessionHandle, StartError> {
++    pub async fn start(
++        &self,
++        session_id: &str,
++        backend: Arc<dyn PtyBackend>,
++        spec: SpawnSpec,
++        cfg: SessionConfig,
++        start_epoch_ms: u64,
++    ) -> Result<SessionHandle, StartError> {
+         if self.get(session_id).is_some() {
+             return Err(StartError::Duplicate(session_id.to_owned()));
+         }
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/registry.rs:165:
+         let _ = tokio::task::spawn_blocking(move || tree.kill(KillMode::Hard)).await;
+         registry.recorder.record_exit(&s.id, record);
+         s.snapshot.send_modify(|snapshot| {
+-            *snapshot = Snapshot { alive: false, ready: false, busy: false, stopping: false, queued: 0, submit_generation: snapshot.submit_generation, exit: Some(record) };
++            *snapshot = Snapshot {
++                alive: false,
++                ready: false,
++                busy: false,
++                stopping: false,
++                queued: 0,
++                submit_generation: snapshot.submit_generation,
++                exit: Some(record),
++            };
+         });
+     }
+     {
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/text.rs:87:
+ 
+ /// Decision 21a281b6: the mint-time stamp rides an ordinary message once, at drain time. Gate 2 leaves a re-delivery (`give_up_gen`) alone and
+ /// gate 1 leaves a message's own first write alone, so a resend still content-matches the original.
+-fn annotate_mint_stamp(text: String, give_up_gen: Option<u64>, minted_at_gen: Option<u64>, current_gen: u64, minted_at_wall_ms: Option<i64>) -> String {
++fn annotate_mint_stamp(
++    text: String,
++    give_up_gen: Option<u64>,
++    minted_at_gen: Option<u64>,
++    current_gen: u64,
++    minted_at_wall_ms: Option<i64>,
++) -> String {
+     let Some(minted_ms) = minted_at_wall_ms else {
+         return text;
+     };
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/text.rs:172:
+         assert_eq!(framed, "[loom:possible-duplicate root:0123abcd] body");
+         assert_eq!(frame_possible_duplicate(&framed, "99999999-x"), "[loom:possible-duplicate root:99999999] body");
+         assert_eq!(strip_possible_duplicate_frame(&framed), "body");
+-        assert_eq!(strip_possible_duplicate_frame("[loom:possible-duplicate root:0123ABCD] body"), "[loom:possible-duplicate root:0123ABCD] body");
+-        assert_eq!(strip_possible_duplicate_frame("[loom:possible-duplicate root:0123abc] body"), "[loom:possible-duplicate root:0123abc] body");
++        assert_eq!(
++            strip_possible_duplicate_frame("[loom:possible-duplicate root:0123ABCD] body"),
++            "[loom:possible-duplicate root:0123ABCD] body"
++        );
++        assert_eq!(
++            strip_possible_duplicate_frame("[loom:possible-duplicate root:0123abc] body"),
++            "[loom:possible-duplicate root:0123abc] body"
++        );
+         assert_eq!(strip_possible_duplicate_frame("plain"), "plain");
+     }
+ 
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/text.rs:230:
+         m.minted_at_gen = Some(2);
+         assert_eq!(annotated_message_text(&mut m, 2), "[loom:paste-recovery]   resend this");
+         let one = annotated_message_text(&mut m, 3);
+-        assert_eq!(one, "[loom:paste-recovery] [this refers to an EARLIER message (1 submit generation ago), not your most recent one.] resend this");
++        assert_eq!(
++            one,
++            "[loom:paste-recovery] [this refers to an EARLIER message (1 submit generation ago), not your most recent one.] resend this"
++        );
+         let many = annotated_message_text(&mut m, 5);
+         assert!(many.contains("(3 submit generations ago)"), "{many}");
+         m.minted_at_wall_ms = Some(0);
+Diff in <home>/loom-judge/916002c3-fmt-1931/crates/loom-session/src/text.rs:245:
+         m.give_up_gen = Some(1);
+         m.minted_at_gen = Some(0);
+         let text = annotated_message_text(&mut m, 4);
+-        assert!(text.starts_with("[loom:possible-duplicate root:0123abcd] [loom:paste-recovery] [this refers to an EARLIER message (4 "), "{text}");
++        assert!(
++            text.starts_with("[loom:possible-duplicate root:0123abcd] [loom:paste-recovery] [this refers to an EARLIER message (4 "),
++            "{text}"
++        );
+     }
+ 
+     #[test]
+EXIT-fmt=1
+EXIT=1

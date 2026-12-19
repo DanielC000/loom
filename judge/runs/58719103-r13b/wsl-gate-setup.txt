@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=2772256KB min=2621440KB waited=90s at 2026-12-01T10:44:57Z
+wsl: Unbekannter Schlüssel „wsl2.pageReporting“ in <home>\.wslconfig:6
+SETUP-OK
+EXIT=0

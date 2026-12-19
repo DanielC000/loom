@@ -1,0 +1,84 @@
+RAM-GATE FreePhysicalMemory=5852748KB min=524288KB waited=0s at 2026-12-13T10:46:15.435Z
+judgebox run, commit 5febb753948f008703ec71a257bf1796eb5c88b3 tree 5691e45b42f5eb4db0f543f2d43377360798ba4d (card b9cb561b, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b9cb561b/mutants.json m7371 m7372 m7373 m7374 m7375 m7376 m7377 m7378
+MEM MemAvailable: 11019224 kB
+== control (unmutated): loom lib a_boot_finish_moves_the_exited_workers_too  ran=1 failed=0
+== m7371 G1: the boot finish moves only the live workers (the live-only reparent)  file=crates/loom/src/recycle/settle.rs  filter=a_boot_finish_moves_the_exited_workers_too
+-  let ids = self.store.session_reparent_all_children(from, to).await?;
++  let ids = self.store.session_reparent_live_workers(from, to).await?;
+m7371 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_boot_finish_moves_the_exited_workers_too_and_its_nudge_says_how_many_came_back_live_and_exited ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 10.74s
+thread 'resume::tests::recycle_settle::halted::finish::a_boot_finish_moves_the_exited_workers_too_and_its_nudge_says_how_many_came_back_live_and_exited' (1710811) panicked at crates/loom/src/resume/tests/recycle_settle.rs:51:9:
+== control (unmutated): loom lib a_finisher_waits_for_a_dead_predecessor  ran=1 failed=0
+== m7372 G2: the finisher ends when the predecessor is dead  file=crates/loom/src/recycle/finish.rs  filter=a_finisher_waits_for_a_dead_predecessor
+-  Ok(Finish::PredecessorGone) => {
++  Ok(Finish::PredecessorGone) if false => {
+m7372 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_finisher_waits_for_a_dead_predecessor_and_finishes_once_it_is_live_again ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 2.51s
+thread 'resume::tests::recycle_settle::halted::finish::a_finisher_waits_for_a_dead_predecessor_and_finishes_once_it_is_live_again' (1712150) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:171:5:
+  left: 0
+ right: 1
+== control (unmutated): loom lib the_died_alert_is_deduped_by_its_own_reason  ran=1 failed=0
+== m7373 G3: the died alert is deduped against an open alert of any reason  file=crates/loom-store/src/recycle_guard.rs  filter=the_died_alert_is_deduped_by_its_own_reason
+-  if open_successor_died_alert(&for_session(tx, predecessor_id)?, fresh_id).is_some() {
++  if open_unresolved_fleet_alert(&for_session(tx, predecessor_id)?, fresh_id).is_some() {
+m7373 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::the_died_alert_is_deduped_by_its_own_reason_and_filed_once_by_concurrent_paths ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 7.99s
+thread 'resume::tests::recycle_settle::halted::finish::the_died_alert_is_deduped_by_its_own_reason_and_filed_once_by_concurrent_paths' (1718086) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:194:5:
+  left: ["timeout"]
+ right: ["timeout", "successor-died"]
+== control (unmutated): loom lib a_recycle_finishes_what_is_owed_first  ran=1 failed=0
+== m7374 G4: recycle_manager takes no lineage lock and finishes nothing owed  file=crates/loom/src/recycle.rs  filter=a_recycle_finishes_what_is_owed_first
+-          let _lineage = self.lineages.hold(old_id).await;
+        self.refuse_while_owed(old_id).await?;
++          let _lineage = ();
+m7374 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_recycle_finishes_what_is_owed_first_and_refuses_while_a_step_still_fails ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 0.29s
+thread 'resume::tests::recycle_settle::halted::finish::a_recycle_finishes_what_is_owed_first_and_refuses_while_a_step_still_fails' (1721611) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:282:75:
+== control (unmutated): loom lib a_pair_is_claimed_once_and_given_back  ran=1 failed=0
+== m7375 G5: the pair is not given back when its holder panics (no drop guard)  file=crates/loom/src/recycle/finish.rs  filter=a_pair_is_claimed_once_and_given_back
+-  self.finishers.running.lock().unwrap_or_else(PoisonError::into_inner).remove(&self.pair);
++  ();
+m7375 KILLED ran=1 failed=1
+test recycle::finish::tests::a_pair_is_claimed_once_and_given_back_when_its_holder_panics ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 0.00s
+thread 'recycle::finish::tests::a_pair_is_claimed_once_and_given_back_when_its_holder_panics' (1723217) panicked at crates/loom/src/recycle/finish/tests.rs:14:9:
+thread 'recycle::finish::tests::a_pair_is_claimed_once_and_given_back_when_its_holder_panics' (1723217) panicked at crates/loom/src/recycle/finish/tests.rs:17:5:
+  left: 1
+ right: 0
+== control (unmutated): loom-store lib a_claim_for_a_successor_with_no_row  ran=1 failed=0
+== m7376 G6: a claim for a successor with no row clears the settle marker  file=crates/loom-store/src/recycle_guard.rs  filter=a_claim_for_a_successor_with_no_row
+-  if !exists(tx, "SELECT 1 FROM sessions WHERE id = ?", [fresh_id])? {
++  if !exists(tx, "SELECT 1 FROM sessions WHERE id = ?", [fresh_id])? { tx.execute("UPDATE sessions SET recycle_settle_pending_for = NULL WHERE id = ?", [predecessor_id])?;
+m7376 KILLED ran=1 failed=1
+test recycle_guard::tests::a_claim_for_a_successor_with_no_row_retires_nothing_and_keeps_the_marker ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 996 filtered out; finished in 0.05s
+thread 'recycle_guard::tests::a_claim_for_a_successor_with_no_row_retires_nothing_and_keeps_the_marker' (1727321) panicked at crates/loom-store/src/recycle_guard/tests.rs:107:5:
+  left: None
+ right: Some("ghost")
+== control (unmutated): loom lib a_planted_pair_whose_predecessor  ran=1 failed=0
+== m7377 G10: an obsolete pair goes on to hand the fleet back and nudge  file=crates/loom/src/recycle/finish.rs  filter=a_planted_pair_whose_predecessor
+-  return Ok(Finish::Obsolete);
++  ();
+m7377 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_planted_pair_whose_predecessor_is_archived_or_superseded_is_resolved_obsolete_once ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 0.75s
+thread 'resume::tests::recycle_settle::halted::finish::a_planted_pair_whose_predecessor_is_archived_or_superseded_is_resolved_obsolete_once' (1731007) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:329:9:
+  left: 1
+ right: 0
+== control (unmutated): loom lib a_reattempt_finishes_every_owed_pair  ran=1 failed=0
+== m7378 G9: a reattempt finishes only the first of several owed pairs  file=crates/loom/src/recycle/finish.rs  filter=a_reattempt_finishes_every_owed_pair
+-  for owed in self.store.recycle_unfinished_for(predecessor.to_owned()).await? {
++  for owed in self.store.recycle_unfinished_for(predecessor.to_owned()).await?.into_iter().take(1) {
+m7378 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::finish::a_reattempt_finishes_every_owed_pair_of_its_predecessor ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 0.67s
+thread 'resume::tests::recycle_settle::halted::finish::a_reattempt_finishes_every_owed_pair_of_its_predecessor' (1733379) panicked at crates/loom/src/resume/tests/recycle_settle/halted/finish.rs:272:5:
+  left: 1
+ right: 2
+EXIT-mutants=0
+EXIT=0

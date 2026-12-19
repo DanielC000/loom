@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=2792896KB min=524288KB waited=0s at 2026-12-05T23:18:18.355Z
+tip=dcc94fbb37db5dec991b1482319ff9f8430ea462; command: nice cargo test -p loom-gateway -j 4
+     Running unittests src/lib.rs (<home>/loom-judge/r-c605b94c-d1/target/debug/deps/loom_gateway-5edb6d02a7fe6856)
+test error::tests::each_kind_maps_to_its_status ... ok
+test error::tests::each_refusal_code_has_its_own_status_and_an_unknown_one_is_a_conflict ... ok
+test result: ok. 300 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.42s
+     Running tests/gateway.rs (<home>/loom-judge/r-c605b94c-d1/target/debug/deps/gateway-f44e9555d3066e5d)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST-EXIT=0
+EXIT=0

@@ -1,0 +1,63 @@
+RAM-GATE FreePhysicalMemory=3104416KB min=524288KB waited=1s at 2026-12-06T03:35:22.552Z
+judgebox run, commit 335832e717d4d0432fd30e0ec87b94d14f51f99a tree e273fca21f3285c62a42d879f24330211939ade9 (card 1d07d071, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10609632 kB
+Diff in <home>/loom-judge/1d07d071-fmt-1829/crates/loom-store/src/migrate/tests.rs:280:
+ #[test]
+ fn the_shared_telegram_predicate_agrees_with_the_migrations_former_finiteness_check() {
+     let inputs = [
+-        "", "  ", "\u{FEFF}5", "\u{85}5", "5\u{85}", "0x1A", "0X", "0b", "0B1", "0o7", "0O", "1e309", "-1e309", "Infinity", "-Infinity", "inf", "nan", "NaN",
+-        "-12", "12.5", "+5", ".5", "5.", "1_000", "1e3", "1E3", "-0", "+0x10", "0x-1", "- 5", "5 5", "\u{2003}7\u{2028}", "\u{A0}7", "\u{1680}7", "\u{180E}7",
+-        "\u{200B}7", "@chan", "12abc", "0xg", "٣", "１２", "1,5", "--5", "e5", "1e", "0x1.8", "00012", "9007199254740993",
++        "",
++        "  ",
++        "\u{FEFF}5",
++        "\u{85}5",
++        "5\u{85}",
++        "0x1A",
++        "0X",
++        "0b",
++        "0B1",
++        "0o7",
++        "0O",
++        "1e309",
++        "-1e309",
++        "Infinity",
++        "-Infinity",
++        "inf",
++        "nan",
++        "NaN",
++        "-12",
++        "12.5",
++        "+5",
++        ".5",
++        "5.",
++        "1_000",
++        "1e3",
++        "1E3",
++        "-0",
++        "+0x10",
++        "0x-1",
++        "- 5",
++        "5 5",
++        "\u{2003}7\u{2028}",
++        "\u{A0}7",
++        "\u{1680}7",
++        "\u{180E}7",
++        "\u{200B}7",
++        "@chan",
++        "12abc",
++        "0xg",
++        "٣",
++        "１２",
++        "1,5",
++        "--5",
++        "e5",
++        "1e",
++        "0x1.8",
++        "00012",
++        "9007199254740993",
+     ];
+     for text in inputs {
+         assert_eq!(!is_non_numeric_telegram_chat_id("telegram", text), legacy_js_number_is_finite(text), "{text:?}");
+EXIT-fmt=1
+EXIT=1

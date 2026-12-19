@@ -1,0 +1,7 @@
+m6681: retry a scenario that had a failed check (teardownOnlyFailure ignores okBeforeTeardown)
+diff --git a/judge/lib/teardown-retry.mjs b/judge/lib/teardown-retry.mjs
+--- a/judge/lib/teardown-retry.mjs
++++ b/judge/lib/teardown-retry.mjs
+@@ -12 +12 @@ export const teardownRetries = () => retries.length;
+-export const teardownOnlyFailure = (res, okBeforeTeardown) => (okBeforeTeardown && !res.ok ? res.error : null);
++export const teardownOnlyFailure = (res, okBeforeTeardown) => (!res.ok ? res.error : null);

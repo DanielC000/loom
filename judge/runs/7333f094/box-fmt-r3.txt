@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=27687976KB min=524288KB waited=0s at 2026-12-19T09:15:42.943Z
+# source sha (git get-tar-commit-id of the uploaded archive): d59afa787eba75d35cd9a8fbb577db53cd64c255
+# leg: fmt  args: 
+DISK-FREE-KB 87862316
+MEM MemAvailable: 11036480 kB
+Diff in <home>/loom-judge/7333f094-r3/tree-fmt/crates/loom-gateway/src/lib.rs:76:
+ pub use project_dirs::{GateProbe, NoGates, NoNotifier, ProjectContext, ProjectDirs, RegistryNotifier};
+ pub use rate_limit::{Clock, SystemClock};
+ pub use remote_guard::{RemoteEndpoint, RemoteWall};
+-pub use secret::LoopbackSecret;
+ #[cfg(feature = "test-hooks")]
+ pub use secret::test_hooks as loopback_secret_hooks;
++pub use secret::LoopbackSecret;
+ pub use secret_key_health::observe_secret_key_health;
+ pub use session_control::{ControlFuture, KillOutcome, NoSessionControl, ResumeFailure, SessionControl, StartFailure, StartKind, StopMode};
+ pub use session_feed::{SessionFeed, DIRTY_FLUSH};
+EXIT-fmt=1
+EXIT=1
+EXIT=0

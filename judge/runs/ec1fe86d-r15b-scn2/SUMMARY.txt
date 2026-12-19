@@ -1,0 +1,14 @@
+sourceTree=373f004d99e5d50b33ac5f8ade6cc5b96fab1ded
+snapshotTree=4beeeef6a41ae319d44e99a042879cfce94924b1
+jobsPlanned=1
+mode=scenarios
+tag=ec1fe86d-r15b-scen-rep2
+oses=linux
+target=ts
+scenarios=pty-merge-done-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor,pty-merge-rejected-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor,pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine,pty-platform-lead-first-turn-carries-the-dev-addendum-exactly-once-under-loom-dev-at-spawn-and-at-recycle,pty-platform-lead-first-turn-carries-no-dev-addendum-without-loom-dev-at-spawn-and-at-recycle,pty-message-queued-behind-a-human-draft-is-not-released-by-a-lone-esc-an-arrow-key-or-a-multi-line-paste-only-by-ctrl-c
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=7f775b0eda62b0e3821a346e9063480d0cdfd018	run=50494439999.1

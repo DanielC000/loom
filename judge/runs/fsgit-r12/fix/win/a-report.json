@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m4049-the-resume-doc-prune-cuts-from-directory-order",
+  "firstPass": "killed",
+  "scenario": "resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone",
+  "check": "(retain) twenty stay: the boot's own and the nineteen planted copies that sort last by code unit -- expected [20,[\"auto-2000-_11.md\",\"auto-2000-_12.md\",\"auto-2000-_13.md\",\"auto-2000-_14.md\",\"auto-2000-a00.md\",\"auto-2000-a01.md\",\"auto-2000-a02.md\",\"auto-2000-a03.md\",\"auto-2000-a04.md\",\"auto-2000-a05.",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(retain) twenty stay: the boot's own and the nineteen planted copies that sort last by code unit -- expected [20,[\"auto-2000-_11.md\",\"auto-2000-_12.md\",\"auto-2000-_13.md\",\"auto-2000-_14.md\",\"auto-2000-a00.md\",\"auto-2000-a01.md\",\"auto-2000-a02.md\",\"auto-2000-a03.md\",\"auto-2000-a04.md\",\"auto-2000-a05.",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(retain) twenty stay: the boot's own and the nineteen planted copies that sort last by code unit -- expected [20,[\"auto-2000-_11.md\",\"auto-2000-_12.md\",\"auto-2000-_13.md\",\"auto-2000-_14.md\",\"auto-2000-a00.md\",\"auto-2000-a01.md\",\"auto-2000-a02.md\",\"auto-2000-a03.md\",\"auto-2000-a04.md\",\"auto-2000-a05.",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "087f25d5748c66f1f9f5c6fbcd1a96917ce7fc79",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T06:26:10.194Z"
+ },
+ {
+  "id": "m4050-a-transcript-five-seconds-newer-than-its-archive-counts-as-archived",
+  "firstPass": "killed",
+  "scenario": "periodic-snapshot-copies-a-live-session-s-engine-transcript-to-the-archive-and-refreshes-it-when-the-transcript-grows",
+  "check": "(growth) the archive caught up with the longer transcript -- 564 vs 644",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(growth) the archive caught up with the longer transcript -- 564 vs 644",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(growth) the archive caught up with the longer transcript -- 564 vs 644",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "087f25d5748c66f1f9f5c6fbcd1a96917ce7fc79",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T06:26:10.194Z"
+ },
+ {
+  "id": "m4051-the-periodic-tick-recopies-an-archive-that-is-current",
+  "firstPass": "killed",
+  "scenario": "periodic-snapshot-tick-leaves-an-archive-that-is-already-current-alone",
+  "check": "(no-op) the same tick left the current archive as it was -- expected \"a sentinel the tick must not overwrite\\n\" got \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"1af69001-1760-47de-a391-ed79be19cf2d\\\",\\\"timestamp\\\":\\\"2026-12-02T09:08:57.309Z\\\",\\\"sessionId\\\":\\\"59ed974d-b63e-4",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(no-op) the same tick left the current archive as it was -- expected \"a sentinel the tick must not overwrite\\n\" got \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"690ba205-a078-4290-87fc-ca428629dacf\\\",\\\"timestamp\\\":\\\"2026-12-02T09:09:09.499Z\\\",\\\"sessionId\\\":\\\"4692bb2e-02fa-4",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(no-op) the same tick left the current archive as it was -- expected \"a sentinel the tick must not overwrite\\n\" got \"{\\\"type\\\":\\\"user\\\",\\\"uuid\\\":\\\"d8fa9d93-b1a6-44d0-8c18-8d93df617c92\\\",\\\"timestamp\\\":\\\"2026-12-02T09:09:21.671Z\\\",\\\"sessionId\\\":\\\"d3bcdfb3-398e-4",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "087f25d5748c66f1f9f5c6fbcd1a96917ce7fc79",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T06:26:10.194Z"
+ },
+ {
+  "id": "m4052-the-boot-snapshot-finds-no-platform-lead-resume-doc",
+  "firstPass": "killed",
+  "scenario": "resume-doc-boot-snapshot-also-copies-every-platform-lead-resume-doc-in-the-project-vault-and-nothing-that-only-resembles-one",
+  "check": "(base) the base Lead doc has one copy of it -- expected [1,\"the base Lead doc\\n\"] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(base) the base Lead doc has one copy of it -- expected [1,\"the base Lead doc\\n\"] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(base) the base Lead doc has one copy of it -- expected [1,\"the base Lead doc\\n\"] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "087f25d5748c66f1f9f5c6fbcd1a96917ce7fc79",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T06:26:10.194Z"
+ },
+ {
+  "id": "m4053-a-name-containing-the-lead-doc-name-counts-as-a-lead-doc",
+  "firstPass": "killed",
+  "scenario": "resume-doc-boot-snapshot-also-copies-every-platform-lead-resume-doc-in-the-project-vault-and-nothing-that-only-resembles-one",
+  "check": "(resembling) the look-alike names got no archive folder -- expected [\"PLATFORM-LEAD-RESUME-lin1.archive\",\"PLATFORM-LEAD-RESUME.archive\"] got [\"NOT-PLATFORM-LEAD-RESUME.archive\",\"PLATFORM-LEAD-RESUME-lin1.archive\",\"PLATFORM-LEAD-RESUME.archive\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(resembling) the look-alike names got no archive folder -- expected [\"PLATFORM-LEAD-RESUME-lin1.archive\",\"PLATFORM-LEAD-RESUME.archive\"] got [\"NOT-PLATFORM-LEAD-RESUME.archive\",\"PLATFORM-LEAD-RESUME-lin1.archive\",\"PLATFORM-LEAD-RESUME.archive\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(resembling) the look-alike names got no archive folder -- expected [\"PLATFORM-LEAD-RESUME-lin1.archive\",\"PLATFORM-LEAD-RESUME.archive\"] got [\"NOT-PLATFORM-LEAD-RESUME.archive\",\"PLATFORM-LEAD-RESUME-lin1.archive\",\"PLATFORM-LEAD-RESUME.archive\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "087f25d5748c66f1f9f5c6fbcd1a96917ce7fc79",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T06:26:10.194Z"
+ }
+]

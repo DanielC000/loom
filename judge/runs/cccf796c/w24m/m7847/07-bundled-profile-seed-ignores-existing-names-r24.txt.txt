@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13322496KB min=2621440KB waited=2s at 2026-12-17T07:18:08.009Z
+OK   m7847-bundled-profile-seed-ignores-existing-names-r24  exit=1  killed (rule-3 confirmed) by db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once: x (a) a second boot keeps the one agent row and (c) seeds no duplicate profile (TS L81 and L228) -- expected [1,15,15] got [1,29,15]  17s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

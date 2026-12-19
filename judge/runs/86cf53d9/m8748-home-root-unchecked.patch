@@ -1,0 +1,12 @@
+diff --git a/crates/loom-engine/src/deny_rules.rs b/crates/loom-engine/src/deny_rules.rs
+index 362f88cd6..4a696bc8e 100644
+--- a/crates/loom-engine/src/deny_rules.rs
++++ b/crates/loom-engine/src/deny_rules.rs
+@@ -149,7 +149,6 @@ pub fn loom_home_write_deny_rules(
+     platform: EnvPlatform,
+     allow_unsafe: bool,
+ ) -> Result<Vec<String>, UnsafeDenyRoot> {
+-    assert_glob_safe_root("LOOM_HOME", &[&text(loom_home_raw), &text(loom_home_real)], platform, allow_unsafe)?;
+     let home = text(loom_home_real).replace('\\', "/");
+     let mut rules = Vec::new();
+     for entry in WRITE_DENY_REGISTRY {

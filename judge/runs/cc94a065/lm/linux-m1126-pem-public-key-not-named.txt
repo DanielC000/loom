@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10183432KB min=2621440KB waited=0s at 2026-12-10T05:30:43.243Z
+OK   m1126-pem-public-key-not-named  exit=1  killed (rule-3 confirmed) by rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text: x public key (SPKI 'BEGIN PUBLIC KEY' PEM): 400 with the fixed refusal text -- expected [400,{"error":"that is a public key; paste the PRIVATE key fil  13s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

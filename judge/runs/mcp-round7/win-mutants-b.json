@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2677-review-spawn-stamps-no-base",
+  "firstPass": "killed",
+  "scenario": "mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing",
+  "check": "(1) a review of the task is taskless and stamps the reviewed tip as its base -- expected [null,\"2cea520cbab302a1eb37d6ab291de02b2572b2ce\"] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a review of the task is taskless and stamps the reviewed tip as its base -- expected [null,\"fad5eba4c4e7336ef1161335d800cbb46e8a2c0d\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a review of the task is taskless and stamps the reviewed tip as its base -- expected [null,\"6b66b0c631e7d3a6265982d8935d116373e5f00a\"] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7a5ab9fa69c590dd6858d6c63319feb5c4a5a873",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ },
+ {
+  "id": "m2679-review-refusal-drops-the-never-merge-sentence",
+  "firstPass": "killed",
+  "scenario": "mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing",
+  "check": "(6) the refusal counts one commit ahead of the reviewed tip, names it, and says never to merge -- worker_report(done) REFUSED — you reported noChanges:true, but your assigned branch 'loom/1575726248b5",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) the refusal counts one commit ahead of the reviewed tip, names it, and says never to merge -- worker_report(done) REFUSED — you reported noChanges:true, but your assigned branch 'loom/97ff87281b46",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) the refusal counts one commit ahead of the reviewed tip, names it, and says never to merge -- worker_report(done) REFUSED — you reported noChanges:true, but your assigned branch 'loom/d3c8e7881db5",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7a5ab9fa69c590dd6858d6c63319feb5c4a5a873",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:40:29.437Z"
+ }
+]

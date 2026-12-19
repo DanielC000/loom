@@ -1,0 +1,15 @@
+Written before the mutant runs of fix round 3 (tip 6263cbb4d). The assertion each mutant should die on (rule 3: an assert, never a deadline, a timeout or a bare unwrap/expect).
+New mutants (m7407-m7417):
+m7407 Q1a alert append failure swallowed        -> the_fourth_recycle_proceeds_only_once_its_alert_is_durable: the assert that the refusal text names the unfiled alert (the recycle is Ok, so `refused`'s matches! assert fails)
+m7408 Q1b refusal count failure swallowed       -> a_refusal_is_worded_as_a_count_only_once_it_is_durable: `message.contains("could not be counted")`
+m7409 Q1d only the first faulting pair counted  -> two_faulting_owed_pairs_are_each_refused_and_counted_on_their_own: the `named == expected` assert_eq
+m7410 Q1d finish_owed stops at the first fault  -> same test, same assert_eq (the second pair is never tried, so never counted)
+m7411 Q11 unreadable log refuses                -> an_unreadable_log_files_the_alert_and_the_recycle_proceeds: `assert!(proceeded.is_ok())`
+m7412 Q12 count ignores the episode             -> a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert: the `refused` matches! assert of the first reopened recycle (it proceeds instead)
+m7413 Q1c alert dedupe dropped                  -> same test: the final `len() == 1` assert_eq on the alerts
+m7414 Q2 nudge never names the replacement      -> the_nudge_of_a_reopened_pair_names_the_lost_replacement: `assert!(reopened.is_some())` (the test was reshaped from an expect to an assert)
+m7415 Q3 live successor logged as finished      -> only_a_real_finish_is_logged_as_finished: the `starts_with("was finished")` count assert_eq
+m7416 Q4 boot scope by wall clock               -> a_pre_boot_pair_whose_timestamp_is_later_than_the_boot_still_gets_the_boot_scope: `assert!(recovered[0].get("exitedWorkers").is_some())`
+m7417 Q12 bound off by one                      -> a_faulting_owed_pair_refuses_three_recycles_and_the_fourth_proceeds_with_an_alert: `assert!(fourth.is_ok())`
+Re-specified round-1/2 mutants (new spec text at this tip): m7327 m7328 m7332 m7333 m7347 m7350 m7378 m7388 m7389 m7390 m7394 m7397 (m7350 is the order mutant: its assertion is the rowid comparison in assert_finished_once).
+Every other card mutant is re-run unchanged. m7349 (the 10 s timeout around a stop) and m7371 (a wait with a deadline) are the known instrument-not-assertion cases of round 2.

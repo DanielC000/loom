@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9129284KB min=2621440KB waited=0s at 2026-12-08T19:35:14.597Z
+OK   m6527-control-identity-fsgit-r29-fix-round-scenarios  exit=0  (control: must be green)  89s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

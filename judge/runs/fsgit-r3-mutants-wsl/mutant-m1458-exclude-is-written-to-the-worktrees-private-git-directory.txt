@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skills-a-skill-added-mid-session-is-hidden-from-a-later-workers-worktree-and-git-never-stages-claudes-local-settings  a user skill made after the manager started is delivered into a later worker's linked worktree and excluded through the repository's shared exclude file (the worktree has none of its own), the exclude file also names the local-settings file and the quarantine directory whatever skills exist, a file under that directory is ignored by git, and a local-settings file written afterwards is neither listed as untracked nor staged by git add -A while the repo's tracked settings file is left alone  (11 checks, 6076ms)
+        x and git lists no untracked file under .claude/skills there -- expected [] got ["?? .claude/skills/judge-late-2915-mwopw8rg-3/SKILL.md"]
+        x the repository's shared exclude file carries the late skill, the local-settings file and the quarantine directory -- expected [] got ["/.claude/skills/judge-late-2915-mwopw8rg-3"]
+        x the worker's private git directory has no exclude file of its own -- expected false got true
+        x git add -A stages no file under .claude -- expected [] got [".claude/skills/judge-late-2915-mwopw8rg-3/SKILL.md"]
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:2915) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

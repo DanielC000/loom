@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10929648KB min=2621440KB waited=0s at 2026-12-08T03:49:20.574Z
+OK   m6223-the-by-project-kept-text-at-the-reporting-call-site-is-replaced  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-project-of-one-of-two-registered-repositories-naming-an-unmatched-corrupt-latch-file-keeps-the-file-for-the-other: x (clear A by project) the whole reason SAYS A will not re-divert (the same text as the by-path clear; false in this state: see the restart check) --   28s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

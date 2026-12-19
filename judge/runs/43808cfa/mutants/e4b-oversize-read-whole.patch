@@ -1,0 +1,17 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -131,3 +131,3 @@
+         Ok(meta) if !meta.is_file() => return Snapshot::Held(Hold::NotRegular),
+-        Ok(meta) if meta.len() > MAX_RECORD_BYTES => return Snapshot::Held(Hold::Oversize),
++        Ok(meta) if false && meta.len() > MAX_RECORD_BYTES => return Snapshot::Held(Hold::Oversize),
+         Ok(_) => {}
+@@ -142,3 +142,3 @@
+         Ok(meta) if !meta.is_file() => return Snapshot::Held(Hold::NotRegular),
+-        Ok(meta) if meta.len() > MAX_RECORD_BYTES => return Snapshot::Held(Hold::Oversize),
++        Ok(meta) if false && meta.len() > MAX_RECORD_BYTES => return Snapshot::Held(Hold::Oversize),
+         Ok(_) => {}
+@@ -150,3 +150,3 @@
+     }
+-    if bytes.len() as u64 > MAX_RECORD_BYTES {
++    if false && bytes.len() as u64 > MAX_RECORD_BYTES {
+         return Snapshot::Held(Hold::Oversize);

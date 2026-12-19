@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=5599100KB min=524288KB waited=0s at 2026-12-12T10:30:54.103Z
+judgebox run, commit eb8c1ab2258176f734b32e451859d2999c488fbe tree 3f412d3a3f08bbb7aeb886b300f7219deea3473b (card 4e4df2a2, leg hand-r1, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/4e4df2a2/hand-r1.json 
+MEM MemAvailable: 11216760 kB
+== control (unmutated): loom lib hook_consumer  ran=13 failed=0
+== hand-flag a-failed-engine-id-write-is-not-flagged  file=crates/loom/src/spawn/hook_consumer.rs  filter=hook_consumer
+-  self.flagged.flag(id, "the engine session id was not recorded");
++  let _ = id;
+hand-flag KILLED ran=13 failed=1
+test spawn::hook_consumer::tests::a_failed_engine_id_write_flags_the_session_and_it_still_becomes_ready ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 636 filtered out; finished in 0.75s
+thread 'spawn::hook_consumer::tests::a_failed_engine_id_write_flags_the_session_and_it_still_becomes_ready' (1824351) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:343:5:
+  left: 0
+ right: 1
+== hand-shown a-refused-engine-id-is-logged-whole  file=crates/loom/src/spawn/hook_consumer.rs  filter=hook_consumer
+-      if is_engine_session_id(id) {
++      if true {
+hand-shown KILLED ran=13 failed=1
+test spawn::hook_consumer::tests::a_refused_engine_id_is_shown_by_its_length_only ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 636 filtered out; finished in 0.75s
+thread 'spawn::hook_consumer::tests::a_refused_engine_id_is_shown_by_its_length_only' (1824736) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:304:5:
+EXIT-hand-r1=0
+EXIT=0

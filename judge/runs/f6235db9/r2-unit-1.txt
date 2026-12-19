@@ -1,0 +1,84 @@
+RAM-GATE FreePhysicalMemory=1990140KB min=524288KB waited=0s at 2026-12-08T06:11:13.720Z
+judgebox run, commit 27f324b3503a78929c62451a5d3da0e949d115d8 tree b7ca1f5b0e7787e685f2aceaeea3acca263c705a (card f6235db9, leg unit, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: LOOM_TEST_NO_SKIP=1 nice -n 10 cargo test -p loom-session -p loom-pty --locked -j 4 --no-fail-fast
+MEM MemAvailable: 11194204 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cfg_aliases v0.1.1
+   Compiling thiserror v1.0.69
+   Compiling nix v0.28.0
+   Compiling anyhow v1.0.104
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling bitflags v2.13.2
+   Compiling once_cell v1.21.4
+   Compiling thiserror v2.0.21
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling tracing-core v0.1.36
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling serial2 v0.2.39
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling downcast-rs v1.2.1
+   Compiling shell-words v1.1.1
+   Compiling log v0.4.35
+   Compiling memchr v2.8.3
+   Compiling sysinfo v0.40.5
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling thiserror-impl v1.0.69
+   Compiling tracing-attributes v0.1.31
+   Compiling tokio v1.54.1
+   Compiling filedescriptor v0.8.3
+   Compiling portable-pty v0.9.0
+   Compiling tracing v0.1.44
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/f6235db9-unit-34411/crates/loom-pty)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/f6235db9-unit-34411/crates/loom-session)
+error[E0164]: expected tuple struct or tuple variant, found struct variant `Slot::Starting`
+   --> crates/loom-session/src/registry.rs:147:18
+    |
+147 |             Some(Slot::Starting(_)) | None => None,
+    |                  ^^^^^^^^^^^^^^^^^ not a tuple struct or tuple variant
+    |
+help: add the names to match a struct variant's fields
+    |
+147 -             Some(Slot::Starting(_)) | None => None,
+147 +             Some(Slot::Starting { held: _, replaces: _ }) | None => None,
+    |
+
+error[E0164]: expected tuple struct or tuple variant, found struct variant `Slot::Starting`
+   --> crates/loom-session/src/registry.rs:263:18
+    |
+263 |             Some(Slot::Starting(_)) | None => None,
+    |                  ^^^^^^^^^^^^^^^^^ not a tuple struct or tuple variant
+    |
+help: add the names to match a struct variant's fields
+    |
+263 -             Some(Slot::Starting(_)) | None => None,
+263 +             Some(Slot::Starting { held: _, replaces: _ }) | None => None,
+    |
+
+For more information about this error, try `rustc --explain E0164`.
+error: could not compile `loom-session` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error[E0063]: missing field `pending_write` in initializer of `actor::ActorParts`
+   --> crates/loom-session/src/actor.rs:588:32
+    |
+588 |         let actor = Actor::new(ActorParts {
+    |                                ^^^^^^^^^^ missing `pending_write`
+
+error[E0063]: missing field `pending_write` in initializer of `actor::ActorParts`
+    --> crates/loom-session/src/actor.rs:1111:36
+     |
+1111 |         let mut actor = Actor::new(ActorParts {
+     |                                    ^^^^^^^^^^ missing `pending_write`
+
+Some errors have detailed explanations: E0063, E0164.
+For more information about an error, try `rustc --explain E0063`.
+error: could not compile `loom-session` (lib test) due to 4 previous errors
+EXIT-unit=101
+EXIT=101

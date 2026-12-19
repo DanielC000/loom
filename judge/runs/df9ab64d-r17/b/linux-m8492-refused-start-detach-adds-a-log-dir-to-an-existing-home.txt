@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11150656KB min=2621440KB waited=0s at 2026-12-18T00:21:49.589Z
+OK   m8492-refused-start-detach-adds-a-log-dir-to-an-existing-home  exit=1  killed (rule-3 confirmed) by cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists: x (2) the refused launch into the existing home wrote nothing into it -- expected [[],[]] got [["logs"],[]]  9s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

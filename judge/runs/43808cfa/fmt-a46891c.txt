@@ -1,0 +1,124 @@
+RAM-GATE FreePhysicalMemory=3967128KB min=524288KB waited=0s at 2026-12-16T18:05:52.891Z
+# MemAvailable=10722620kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): a46891c8b73078b967748003752430ef5ae84751
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-43808cfa-r4/tree/crates/loom/src/rate_limit/tests.rs:412:
+     fx.cancel.cancel();
+     tokio::time::timeout(Duration::from_secs(30), task).await.expect("the ticker ignored the cancel").unwrap();
+     let at = fx.host.pass_at.lock().unwrap().clone();
+-    assert!(at[0] - started >= interval, "the first pass came {:?} after the start, under the {interval:?} interval (TS: setInterval)", at[0] - started);
++    assert!(
++        at[0] - started >= interval,
++        "the first pass came {:?} after the start, under the {interval:?} interval (TS: setInterval)",
++        at[0] - started
++    );
+     for pair in at.windows(2) {
+         assert!(pair[1] - pair[0] >= interval, "two passes {:?} apart, under the {interval:?} interval", pair[1] - pair[0]);
+     }
+Diff in <home>/loom-judge/r-43808cfa-r4/tree/crates/loom-engine/src/claude_usage/tests.rs:35:
+ fn a_record_writes_the_exact_text_node_writes() {
+     let home = Tmp::new();
+     let usage = file(&home);
+-    usage.record(HIT_MS,Some(RESET_S)).unwrap();
++    usage.record(HIT_MS, Some(RESET_S)).unwrap();
+     assert_eq!(
+         text(&usage),
+         "{\n  \"lastRateLimitAt\": \"2026-12-15T09:00:00.000Z\",\n  \"lastResetsAt\": \"2026-12-15T12:00:00.000Z\"\n}",
+Diff in <home>/loom-judge/r-43808cfa-r4/tree/crates/loom-engine/src/claude_usage/tests.rs:47:
+ fn a_record_with_no_reset_writes_only_the_hit() {
+     let home = Tmp::new();
+     let usage = file(&home);
+-    usage.record(HIT_MS,None).unwrap();
++    usage.record(HIT_MS, None).unwrap();
+     assert_eq!(text(&usage), "{\n  \"lastRateLimitAt\": \"2026-12-15T09:00:00.000Z\"\n}");
+ }
+ 
+Diff in <home>/loom-judge/r-43808cfa-r4/tree/crates/loom-engine/src/claude_usage/tests.rs:55:
+ fn a_hit_with_no_reset_keeps_the_reset_the_record_already_had() {
+     let home = Tmp::new();
+     let usage = file(&home);
+-    usage.record(HIT_MS,Some(RESET_S)).unwrap();
++    usage.record(HIT_MS, Some(RESET_S)).unwrap();
+     usage.record(HIT_2_MS, None).unwrap();
+     let state = members(&usage);
+     assert_eq!(state["lastRateLimitAt"], HIT_2, "the hit is always the newest");
+Diff in <home>/loom-judge/r-43808cfa-r4/tree/crates/loom-engine/src/claude_usage/tests.rs:66:
+ fn a_hit_with_a_reset_replaces_the_reset() {
+     let home = Tmp::new();
+     let usage = file(&home);
+-    usage.record(HIT_MS,Some(RESET_S)).unwrap();
++    usage.record(HIT_MS, Some(RESET_S)).unwrap();
+     usage.record(HIT_2_MS, Some(RESET_2_S)).unwrap();
+     let state = members(&usage);
+     assert_eq!((state["lastRateLimitAt"].as_str(), state["lastResetsAt"].as_str()), (Some(HIT_2), Some(RESET_2)));
+Diff in <home>/loom-judge/r-43808cfa-r4/tree/crates/loom-engine/src/claude_usage/tests.rs:77:
+     let home = Tmp::new();
+     let usage = file(&home);
+     home.write("tmp/claude-usage.json", r#"{"note":1,"lastRateLimitAt":"old","z":true}"#);
+-    usage.record(HIT_MS,None).unwrap();
++    usage.record(HIT_MS, None).unwrap();
+     assert_eq!(text(&usage), "{\n  \"note\": 1,\n  \"lastRateLimitAt\": \"2026-12-15T09:00:00.000Z\",\n  \"z\": true\n}");
+ }
+ 
+Diff in <home>/loom-judge/r-43808cfa-r4/tree/crates/loom-engine/src/claude_usage/tests.rs:87:
+         let home = Tmp::new();
+         let usage = file(&home);
+         home.write("tmp/claude-usage.json", old);
+-        usage.record(HIT_MS,None).unwrap();
++        usage.record(HIT_MS, None).unwrap();
+         assert_eq!(text(&usage), "{\n  \"lastRateLimitAt\": \"2026-12-15T09:00:00.000Z\"\n}", "over {old:?}");
+     }
+ }
+Diff in <home>/loom-judge/r-43808cfa-r4/tree/crates/loom-engine/src/claude_usage/tests.rs:97:
+     let home = Tmp::new();
+     let usage = file(&home);
+     assert!(!home.join("tmp").exists());
+-    usage.record(HIT_MS,Some(RESET_S)).unwrap();
++    usage.record(HIT_MS, Some(RESET_S)).unwrap();
+     let names: Vec<_> = fs::read_dir(home.join("tmp")).unwrap().map(|entry| entry.unwrap().file_name().into_string().unwrap()).collect();
+     assert_eq!(names, ["claude-usage.json"]);
+ }
+Diff in <home>/loom-judge/r-43808cfa-r4/tree/crates/loom-engine/src/claude_usage/tests.rs:107:
+     let home = Tmp::new();
+     let usage = file(&home);
+     fs::create_dir_all(usage.path()).unwrap();
+-    assert!(usage.record(HIT_MS,None).is_err());
++    assert!(usage.record(HIT_MS, None).is_err());
+     assert!(usage.path().is_dir());
+     assert_eq!(fs::read_dir(home.join("tmp")).unwrap().count(), 1, "only the directory is left in tmp");
+ }
+Diff in <home>/loom-judge/r-43808cfa-r4/tree/crates/loom-engine/src/claude_usage/tests.rs:126:
+                 std::thread::spawn(move || {
+                     start.wait();
+                     for _ in 0..4 {
+-                        usage.record(HIT_MS,(n == 0).then_some(RESET_S)).unwrap();
++                        usage.record(HIT_MS, (n == 0).then_some(RESET_S)).unwrap();
+                     }
+                 })
+             })
+Diff in <home>/loom-judge/r-43808cfa-r4/tree/crates/loom-engine/src/claude_usage/tests.rs:145:
+ fn clear_removes_the_record_and_a_legacy_temp_and_nothing_else() {
+     let home = Tmp::new();
+     let usage = file(&home);
+-    usage.record(HIT_MS,Some(RESET_S)).unwrap();
++    usage.record(HIT_MS, Some(RESET_S)).unwrap();
+     home.write("tmp/claude-usage.json.tmp", "{}");
+     home.write("tmp/other.json", "{}");
+     usage.clear().unwrap();
+Diff in <home>/loom-judge/r-43808cfa-r4/tree/crates/loom-engine/src/claude_usage/tests.rs:375:
+     assert_eq!(error.kind(), io::ErrorKind::InvalidInput);
+     assert_eq!(text(&usage), before);
+     usage.record(HIT_2_MS, Some(8.64e12)).unwrap();
+-    assert_eq!(members(&usage)["lastResetsAt"], "+275760-09-13T00:00:00.000Z", "the last representable instant is written, in the form the reader parses");
++    assert_eq!(
++        members(&usage)["lastResetsAt"],
++        "+275760-09-13T00:00:00.000Z",
++        "the last representable instant is written, in the form the reader parses"
++    );
+ }
+ 
+ #[test]
+EXIT=1
+EXIT=0

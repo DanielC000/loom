@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2785-the-failed-handoff-nudge-carries-a-different-notice-tag",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-wake-that-cannot-change-owner-halts-the-handoff-and-leaves-the-predecessor-live-with-its-wake",
+  "check": "the predecessor is nudged that its handoff failed and names the stranded wake -- undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the predecessor is nudged that its handoff failed and names the stranded wake -- undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the predecessor is nudged that its handoff failed and names the stranded wake -- undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e9f9a7a09df55c11eaba646376a8cf835d44d9c1",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T11:44:20.139Z"
+ },
+ {
+  "id": "m2786-a-halted-successor-may-recycle-itself",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-halted-successor-cannot-recycle-itself-until-its-predecessor-resolves-the-handoff",
+  "check": "the first self-recycle attempt is refused with the unresolved-handoff text and files exactly one blocked event naming the successor and the live channel -- expected [[\"string\",true,true],1,\"a4121393-1",
+  "error": "TypeError: Cannot read properties of null (reading 'error') |     at Object.run (fil<repo>/judge/scenarios/b1-db-r11-halted.mjs:84:88) |     at process.processTicksAndRejections (node:internal/process",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first self-recycle attempt is refused with the unresolved-handoff text and files exactly one blocked event naming the successor and the live channel -- expected [[\"string\",true,true],1,\"5e9cd1b5-5",
+     "error": "TypeError: Cannot read properties of null (reading 'error') |     at Object.run (fil<repo>/judge/scenarios/b1-db-r11-halted.mjs:84:88) |     at process.processTicksAndRejections (node:internal/process"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first self-recycle attempt is refused with the unresolved-handoff text and files exactly one blocked event naming the successor and the live channel -- expected [[\"string\",true,true],1,\"19182abf-e",
+     "error": "TypeError: Cannot read properties of null (reading 'error') |     at Object.run (fil<repo>/judge/scenarios/b1-db-r11-halted.mjs:84:88) |     at process.processTicksAndRejections (node:internal/process"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e9f9a7a09df55c11eaba646376a8cf835d44d9c1",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T11:44:20.139Z"
+ },
+ {
+  "id": "m2787-a-repeated-blocked-self-recycle-files-another-event",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-halted-successor-cannot-recycle-itself-until-its-predecessor-resolves-the-handoff",
+  "check": "the repeat attempt filed no further blocked event: still the one, naming the successor -- expected [1,\"93451066-46ff-407b-b9e9-80a67e1269b6\"] got [2,\"93451066-46ff-407b-b9e9-80a67e1269b6\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the repeat attempt filed no further blocked event: still the one, naming the successor -- expected [1,\"3beb3463-c120-4a60-b27e-cf83d431bc82\"] got [2,\"3beb3463-c120-4a60-b27e-cf83d431bc82\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the repeat attempt filed no further blocked event: still the one, naming the successor -- expected [1,\"76a26ee9-9459-4188-8fa0-69e07988fb89\"] got [2,\"76a26ee9-9459-4188-8fa0-69e07988fb89\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e9f9a7a09df55c11eaba646376a8cf835d44d9c1",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T11:44:20.139Z"
+ }
+]

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10068012KB min=2621440KB waited=0s at 2026-12-10T22:39:29.383Z
+OK   m6908-a-non-timeout-dirty-tree-read-failure-reads-as-no-work-r34  exit=1  killed (rule-3 confirmed) by boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-whose-gitdir-is-corrupt: x the retained list names the corrupt-gitdir worker (the hung worker's entry is classified again when read, and that read finds it clean) -- expected   588s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

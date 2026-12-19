@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13675728KB min=2621440KB waited=3s at 2026-12-13T22:48:36.492Z
+OK   m1884-exited-worker-note-is-sent-twice  exit=1  killed (rule-3 confirmed) by db-worker-dying-in-progress-is-recorded-and-the-manager-told-but-a-reported-or-stopped-worker-is-not: x the worker that reported done before exiting recorded no event, and its manager's only nudge is for the lost worker -- expected [0,1,true] got [0,2,  358s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

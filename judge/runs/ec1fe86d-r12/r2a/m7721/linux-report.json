@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7721-a-manager-idle-nudge-takes-the-lead-branch-of-the-nudge-text",
+  "firstPass": "killed",
+  "scenario": "pty-idle-manager-is-nudged-with-its-board-and-escalated-once-after-two-unanswered-nudges",
+  "check": "it carries the board-delta line saying no board read was recorded, and the hint not to re-pull the board -- [loom:idle] You've been idle ~0 min with no live workers and 1 actionable task(s): ac6b9f6b feat(judge): open card (held:false, deferred:false). Why are you idle? If you simply dropped the orchestrati",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it carries the board-delta line saying no board read was recorded, and the hint not to re-pull the board -- [loom:idle] You've been idle ~0 min with no live workers and 1 actionable task(s): 10d99f52 feat(judge): open card (held:false, deferred:false). Why are you idle? If you simply dropped the orchestrati",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it carries the board-delta line saying no board read was recorded, and the hint not to re-pull the board -- [loom:idle] You've been idle ~0 min with no live workers and 1 actionable task(s): a052f0f0 feat(judge): open card (held:false, deferred:false). Why are you idle? If you simply dropped the orchestrati",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "265ab018db5fb6fdb3da46b25d258088a03ef22b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T06:14:53.194Z"
+ }
+]

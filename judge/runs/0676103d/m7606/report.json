@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7606-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-batch-r40",
+  "firstPass": "killed",
+  "scenario": "merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch",
+  "check": "(setup) no defer streak row exists while the resolver read is held, before the reset or PATCH is sent -- expected null got \"1\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) no defer streak row exists while the resolver read is held, before the reset or PATCH is sent -- expected null got \"1\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) no defer streak row exists while the resolver read is held, before the reset or PATCH is sent -- expected null got \"1\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "81253c7c237eac67c70682eda4366c8394b5d7c4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T17:57:10.062Z"
+ }
+]

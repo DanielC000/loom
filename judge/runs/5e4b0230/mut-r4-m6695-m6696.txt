@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=3131216KB min=524288KB waited=0s at 2026-12-10T00:35:04.469Z
+judgebox run, commit 978e338adf7ce55123561357d8dc141c82c2a3a0 tree baedb54a4f02bb36b230065ff6f6252b535618b2 (card 5e4b0230, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/5e4b0230/mutate.mjs judge/runs/5e4b0230/mutants-r4.json m6695 m6696
+MEM MemAvailable: 11618780 kB
+== control (unmutated): loom a_resume_held_before_its_start_is_refused_once_the_daemon_is_stopping  ran=1 failed=0
+== m6695 the-closed-flag-does-not-refuse-a-start  file=crates/loom-session/src/registry.rs  filter=a_resume_held_before_its_start_is_refused_once_the_daemon_is_stopping
+-  if self.inner.closed.load(Ordering::SeqCst) {
++  if false {
+m6695 KILLED ran=1 failed=1
+test resume::tests::a_resume_held_before_its_start_is_refused_once_the_daemon_is_stopping_and_the_store_closes ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 377 filtered out; finished in 0.17s
+thread 'resume::tests::a_resume_held_before_its_start_is_refused_once_the_daemon_is_stopping_and_the_store_closes' (771931) panicked at crates/loom/src/resume/tests.rs:709:41:
+== control (unmutated): loom a_resume_inside_the_exit_window_is_the_already_alive_no_op  ran=1 failed=0
+== m6696 the-already-alive-no-op-ignores-a-dead-run-in-its-exit-window  file=crates/loom/src/resume.rs  filter=a_resume_inside_the_exit_window_is_the_already_alive_no_op
+-  if inner.start.registry().is_live_or_starting(&session.id) {
++  if inner.start.registry().is_reachable(&session.id) {
+m6696 KILLED ran=1 failed=1
+test resume::tests::a_resume_inside_the_exit_window_is_the_already_alive_no_op_and_writes_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 377 filtered out; finished in 0.16s
+thread 'resume::tests::a_resume_inside_the_exit_window_is_the_already_alive_no_op_and_writes_nothing' (772740) panicked at crates/loom/src/resume/tests.rs:673:5:
+EXIT-mutants=0
+EXIT=0

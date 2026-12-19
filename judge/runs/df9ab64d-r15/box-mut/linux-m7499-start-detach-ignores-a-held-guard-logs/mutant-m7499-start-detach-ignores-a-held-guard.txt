@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-d2b06855ca2f0b88e96c1699bf1a07b0f6cc9e47-2fc1220e-lane1/packages/daemon/.judge-mutant-m7499-start-detach-ignores-a-held-guard/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port  loom start --detach exits 0 saying a start is already in progress, never reaching the daemon entry and leaving nothing listening or recorded, while the guard is held for the same home and port, and a guard held for another port or another home does not refuse it  (6 checks, 1020ms)
+        x (1) with the guard held for this home and port, start --detach exits 0 with exactly the refusal line and nothing on stderr -- expected [false,0,"loom: a start for this LOOM_HOME/port is already in progress.",""] got [false,1,"","loom: daemon entry not found at <home>/loom-judge/r-d2b06855ca2f0b88e96c1699bf1a07b0f6cc9e47-2fc1220e-lane1/dist/index.js\nThis package looks incomplete (was it built/assembled with scripts/build-npm-package.mjs?).\n"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3329258) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-same-home-and-port: kept <home>/loom-judge/r-d2b06855ca2f0b88e96c1699bf1a07b0f6cc9e47-2fc1220e/out-kept-failures/cli-start-detach-refuses-while-another-launcher-holds-the-start-guard-for-the-sa-1797230863593.log
+
+EXIT=1

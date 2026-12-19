@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-worker-list-dangling-placeholder-of-a-stopped-worker-follows-its-managers-recycle-to-the-successor-and-never-reaches-another-manager  a stopped worker's dangling placeholder is listed by its own manager, still listed by that manager's recycle successor, never by a second manager of the project, while the second manager lists the placeholder of its own stopped worker and the successor does not  (8 checks, 74961ms)
+        x (control) before any recycle the first manager lists its own placeholder and not the second manager's -- expected ["loom/a9668bf4e910",null] got ["loom/a9668bf4e910",{"workerSessionId":"6e05cb39-8a1d-4dc4-ab44-426a5b2633cb","taskId":"e7057a20-13ee-41d3-ae0a-cad943fcafe4","processState":"dangling","busy":false,"branch":"loom/3133acf3c9c5","ctxInputTokens":null,"ctxPct":null,"ctxMeasuredAt":null,"ctxMidTurn":null,"contextTelemetry":null,"never
+        x (control) and the second manager lists its own and not the first manager's -- expected ["loom/3133acf3c9c5",null] got ["loom/3133acf3c9c5",{"workerSessionId":"905749f9-f531-49eb-b01c-e2228dfc3b87","taskId":"b56e5a51-47bb-425e-bca7-a5cf22960682","processState":"dangling","busy":false,"branch":"loom/a9668bf4e910","ctxInputTokens":null,"ctxPct":null,"ctxMeasuredAt":null,"ctxMidTurn":null,"contextTelemetry":null,"never
+        x (G) and not the second manager's placeholder -- expected null got {"workerSessionId":"6e05cb39-8a1d-4dc4-ab44-426a5b2633cb","taskId":"e7057a20-13ee-41d3-ae0a-cad943fcafe4","processState":"dangling","busy":false,"branch":"loom/3133acf3c9c5","ctxInputTokens":null,"ctxPct":null,"ctxMeasuredAt":null,"ctxMidTurn":null,"contextTelemetry":null,"neverCompletedTurn":null,"
+        x (H) the second manager still lists its own placeholder and not the first manager's, recycle or no recycle -- expected ["loom/3133acf3c9c5",null] got ["loom/3133acf3c9c5",{"workerSessionId":"905749f9-f531-49eb-b01c-e2228dfc3b87","taskId":"b56e5a51-47bb-425e-bca7-a5cf22960682","processState":"dangling","busy":false,"branch":"loom/a9668bf4e910","ctxInputTokens":null,"ctxPct":null,"ctxMeasuredAt":null,"ctxMidTurn":null,"contextTelemetry":null,"never
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21868) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-worker-list-dangling-placeholder-of-a-stopped-worker-follows-its-managers-recycle-to-the-successor-and-never-reaches-another-manager: kept <home>\AppData\Local\Temp\judge-failures\mcp-worker-list-dangling-placeholder-of-a-stopped-worker-follows-its-managers-re-1795891884759.log
+
+EXIT=1

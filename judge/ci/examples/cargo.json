@@ -1,0 +1,16 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-gateway"],
+  "testFilter": [
+    "an_ipv6_bind_host_is_dual_stack_so_an_ipv4_client_reaches_it",
+    "a_bind_failure_is_a_refusal_naming_the_address",
+    "a_header_block_that_is_not_finished_in_10_seconds_is_cut"
+  ],
+  "expectTests": [
+    "an_ipv6_bind_host_is_dual_stack_so_an_ipv4_client_reaches_it",
+    "a_header_block_that_is_not_finished_in_10_seconds_is_cut"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

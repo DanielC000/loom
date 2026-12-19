@@ -1,0 +1,16 @@
+diff --git a/crates/loom-gateway/src/remote_tier.rs b/crates/loom-gateway/src/remote_tier.rs
+index e409dec38..b5b1871a8 100644
+--- a/crates/loom-gateway/src/remote_tier.rs
++++ b/crates/loom-gateway/src/remote_tier.rs
+@@ -59,6 +59,11 @@ const TIER_ONE: &[(&str, &str)] = &[
+     ("GET", "/ws/term/{sessionId}"),
+     ("GET", "/ws/companion/{sessionId}"),
+     ("GET", "/ws/fleet"),
++    ("GET", "/api/gateway-tokens"),
++    ("POST", "/api/gateway-tokens"),
++    ("POST", "/api/gateway-tokens/{token_id}"),
++    ("POST", "/api/gateway-tokens/{token_id}/rotate"),
++    ("DELETE", "/api/gateway-tokens/{token_id}"),
+     // reads a remote read-only UI needs
+     ("GET", "/api/version"),
+     ("GET", "/api/update-status"),

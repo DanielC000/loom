@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-platform-lead-recycle-that-throws-keeps-the-old-lead-live-and-archives-the-dead-successor  a Platform Lead recycle whose successor cannot start answers an error, leaves the old Lead live, leaves the dead successor exited, unlinked and archived with the failed-start error, files one recycle_failed event under the old Lead, leaves the old Lead's own wake in place, and a second recycle once the engine launches succeeds  (8 checks, 7568ms)
+        x one recycle_failed event is filed under the old Lead and carries the error -- expected [1,"dd03398a-7049-4b37-ab73-3fc5e145b263","string"] got [1,"ab4fa767-6c84-4b0b-99e7-3879993afc7d","string"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:32032) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-163301ded52e864715b544ff4935992efd450246-3520e0e6-lane1/packages/daemon/.judge-mutant-m7261-defer-event-at-every-streak-from-threshold-r37/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-first-sight-defer-event-fires-once-at-the-threshold-while-an-unrelated-undelivered-marker-holds-the-slot  five deferred boots with a foreign undelivered marker on the boot-alert slot file exactly one defer event, at the third, and leave that marker exactly as planted  (3 checks, 5831ms)
+        x with a foreign undelivered marker (PLANTED) on the slot, the defer events after each of five deferred boots are 0, 0, 1, 1, 1 -- expected [0,0,1,1,1] got [0,0,1,2,3]
+        x exactly one defer event exists after five boots and it is the low-severity first-sight-resolve-deferred one -- expected [1,"low",["first-sight-resolve-deferred"]] got [3,"low",["first-sight-resolve-deferred"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:430166) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-first-sight-defer-event-fires-once-at-the-threshold-while-an-unrelated-undelivered-marker-holds-the-slot: kept <home>/loom-judge/r-163301ded52e864715b544ff4935992efd450246-3520e0e6/out-kept-failures/boot-first-sight-defer-event-fires-once-at-the-threshold-while-an-unrelated-unde-1797139884197.log
+
+EXIT=1

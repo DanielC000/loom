@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=2199324KB min=524288KB waited=0s at 2026-12-08T19:55:45.548Z
+judgebox run, commit a7f91def83326a8a3b129cc19c06a58664379e81 tree 0552d654d9bbdbe842add521a22c53a78ad936d7 (card f11011ce, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f11011ce/mutants-fix.json m6560
+MEM MemAvailable: 11262044 kB
+== control (unmutated): loom lib a_child_that_exited_before_the_launch  ran=1 failed=0
+== m6560 the-actor-runs-before-the-live-slot-is-inserted  file=crates/loom-session/src/registry.rs  filter=a_child_that_exited_before_the_launch
+-          self.inner.sessions.write().unwrap_or_else(PoisonError::into_inner).insert(
+            reservation.session_id.clone(),
+            Slot::Live(Registered { handle: handle.clone(), token, held: reservation.held.clone() }),
+        );
+        drop(reservation);
+        // The slot is live BEFORE the actor can run: a child that has already exited reaches the recorder, which looks the run up here.
+        let join = tokio::spawn(actor.run(commands, output, exit));
++          let join = tokio::spawn(actor.run(commands, output, exit));
+        self.inner.sessions.write().unwrap_or_else(PoisonError::into_inner).insert(
+            reservation.session_id.clone(),
+            Slot::Live(Registered { handle: handle.clone(), token, held: reservation.held.clone() }),
+        );
+        drop(reservation);
+m6560 SURVIVED ran=1
+EXIT-mutants-fix=0
+EXIT=0

@@ -1,0 +1,20 @@
+# DELIBERATE UNDER-LOAD run, 24 burners; selftest=judge\tools\reap-engines-selftest.mjs; started 2026-12-01T04:09:15.993Z; FreePhysicalMemory=3019952 KB
+burner pids: 16344,4688,27340,29924,38536,42292,26632,39284,11764,35408,10364,23444,25828,32316,12060,48456,36160,2188,28812,16836,35160,4940,50152,38048
+--- selftest output ---
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: the cmd shim started a node engine
+    at realEngine (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/88a388b4632f/judge/tools/reap-engines-selftest.mjs:42:10)
+    at async file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/88a388b4632f/judge/tools/reap-engines-selftest.mjs:161:18 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v22.16.0
+--- end ---
+exit=1 elapsed=331s burners left alive=0

@@ -1,0 +1,12 @@
+diff --git a/crates/loom-gateway/src/pause_latch.rs b/crates/loom-gateway/src/pause_latch.rs
+index 6dedb8243..febe7e83d 100644
+--- a/crates/loom-gateway/src/pause_latch.rs
++++ b/crates/loom-gateway/src/pause_latch.rs
+@@ -44,7 +44,6 @@ impl PauseLatch {
+     pub fn kill(&self) {
+         let _sequenced = self.sequencing.lock().unwrap_or_else(PoisonError::into_inner);
+         self.insert(GLOBAL_SCOPE);
+-        self.kills.fetch_add(1, Ordering::SeqCst);
+         self.notify();
+     }
+ 

@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-audit-timelines-and-diff-replay-a-planted-recycled-wave  the audit reads number a session's events in time order with an actor map, union a wave's manager and worker events including a cross-tree send, diff the current wave against its predecessor by outcome-bearing signature with per-kind deltas, resolve the predecessor when b is omitted, and refuse unknown or missing ids  (19 checks, 6862ms)
+        x (model) the wave holds the manager's 7 events plus the worker-keyed send, once each -- expected ["wave","au-m1",8,1] got ["wave","au-m1",7,0]
+        x (model) the wave's actor map spans the manager, both workers and the sender, and its seq is dense and ordered -- expected [true,true,true] got [false,true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 19 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:10183) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

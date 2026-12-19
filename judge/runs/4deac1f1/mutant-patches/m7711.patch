@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/spawn/hook_consumer.rs b/crates/loom/src/spawn/hook_consumer.rs
+index 5ac2d2548..ece3347de 100644
+--- a/crates/loom/src/spawn/hook_consumer.rs
++++ b/crates/loom/src/spawn/hook_consumer.rs
+@@ -285,7 +285,7 @@ impl HookConsumer for SessionHooks {
+         let mut detection = None;
+         let kind = kind_of(&event.hook, || {
+             let found = detect_usage_limit(&event.hook);
+-            let limited = found.limited;
++            let limited = false && found.limited;
+             detection = Some(found);
+             limited
+         });

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11248860KB min=2621440KB waited=0s at 2026-12-18T02:03:31.926Z
+OK   m8502-identity-clear-never-reports-a-kept-latch  exit=1  killed (rule-3 confirmed) by merge-quarantine-identity-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so-and-clearing-the-orphan-directly-lifts-it: x (1) the clear lifts A and reports the latch kept -- expected [true,true,["<home>/loom-judge/r-e7f30a4bf22da610e63ae59be1fc95cc1de94357-2d560c8a/t/lj  16s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

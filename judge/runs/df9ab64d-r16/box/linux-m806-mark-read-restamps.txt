@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10594720KB min=2621440KB waited=0s at 2026-12-17T09:49:29.618Z
+OK   m806-mark-read-restamps  exit=1  killed (rule-3 confirmed) by db-legacy-questions-columns-migrate-in-place: x marking it again reports nothing updated -- expected {"updated":[]} got {"updated":["9abc590a-d682-4d10-912f-e270fef302a3"]}  120s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

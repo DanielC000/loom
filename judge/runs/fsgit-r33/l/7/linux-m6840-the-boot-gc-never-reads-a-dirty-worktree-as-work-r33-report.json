@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6840-the-boot-gc-never-reads-a-dirty-worktree-as-work-r33",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise",
+  "check": "the retained list names exactly the uncommitted-only and the unmerged-commit workers -- expected [\"939d2d3f-b081-457c-a29b-fc52ad39b34b\",\"cff24798-fdd9-403b-9d99-53c49b7e8432\"] got [\"939d2d3f-b081-457c-a29b-fc52ad39b34b\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the retained list names exactly the uncommitted-only and the unmerged-commit workers -- expected [\"bd32f661-7e72-4705-bfab-dc3ae9a5bc24\",\"c92a5a4f-69cc-4cfa-a647-67763e888af2\"] got [\"bd32f661-7e72-4705-bfab-dc3ae9a5bc24\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the retained list names exactly the uncommitted-only and the unmerged-commit workers -- expected [\"2857e3f9-42fc-49bd-8f43-bb5a60e06aca\",\"cdd7ed1f-9ead-43fa-adc3-502de204124f\"] got [\"cdd7ed1f-9ead-43fa-adc3-502de204124f\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bcf8d0f337ed0ec090163450d56a95f68f34fbb7",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T15:49:29.048Z"
+ }
+]

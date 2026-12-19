@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/rate_limit/cap.rs b/crates/loom/src/rate_limit/cap.rs
+index 00e6b50d8..07138d1e8 100644
+--- a/crates/loom/src/rate_limit/cap.rs
++++ b/crates/loom/src/rate_limit/cap.rs
+@@ -117,7 +117,6 @@ impl<H: RateLimitHost> CapHandler<H> {
+         let decision = match self.decide(session_id, detail, now_ms).await {
+             Ok(decided) => decided,
+             Err(error) => {
+-                self.arm_without_the_store(session_id, detail, now_ms).await;
+                 return Err(error);
+             }
+         };

@@ -1,0 +1,46 @@
+chunk 10/20: 19 of 381 scenarios
+merge-quarantine-internal-routes
+companion-config-heartbeat-prompt-and-home
+db-legacy-projects-columns-migrate-in-place
+mcp-operators-refuse-the-human-only-commit-trailer-keys
+orch-escalation-appends-links-and-never-clobbers
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused
+board-column-layout-contract
+contract-responses-platform
+contract-tools-list-manager-supervised
+e2e-fleet-status-push
+requests-permission-and-credential-answers
+mcp-platform-surface
+orch-schedule-tools
+worker-merge-subject-is-coerced
+platform-skill-tools
+rest-vault-write-read
+session-kickoff-delivered-after-ready
+tasks-authenticated-request
+
+(node:30195) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  merge-quarantine-internal-routes  the loopback quarantine routes validate their bodies, report nothing quarantined on a clean repo, and list no entries  (13 checks, 891ms)
+PASS  companion-config-heartbeat-prompt-and-home  the masked config reports a raw null heartbeatPrompt beside the resolved default, round-trips a real override, and a non-companion session cannot be configured  (7 checks, 4618ms)
+PASS  db-legacy-projects-columns-migrate-in-place  a projects table without no_gate_by_design, deny_globs, repos, reference_repos and vault_only opens in place: defaults backfill, vault_only is derived once from equal repo and vault paths and then left alone, everything else survives  (9 checks, 3304ms)
+PASS  mcp-operators-refuse-the-human-only-commit-trailer-keys  the Lead and the Setup Assistant refuse orchestration.commitTrailers and commitLogBody, the Lead cannot clear a stored value by unset, prefix unset or replace, and sibling keys stay writable and clearable with both values surviving  (15 checks, 9858ms)
+PASS  orch-escalation-appends-links-and-never-clobbers  a re-escalation appends dated detail beside the original and a Lead's triage note, a retitled follow-up links both ways when exactly one card is open and lists candidates when several are, and a severity bump appends its payload  (15 checks, 5003ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 5919ms)
+PASS  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (18 checks, 507ms)
+PASS  board-column-layout-contract  PUT columns validates the layout, rejects a stale editor with 409 and the current layout, and applies a rename  (9 checks, 41ms)
+PASS  contract-responses-platform  the platform lead's list, project, task, template, skill and config tools answer with their full pinned response shapes  (14 checks, 5643ms)
+PASS  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 5731ms)
+PASS  e2e-fleet-status-push  /ws/fleet pushes a status frame on each pause/resume that equals GET /api/orchestration/status  (7 checks, 1189ms)
+PASS  requests-permission-and-credential-answers  a permission answer is validated and records scope and expiry, and a credential answer is acknowledged without ever echoing the secret  (15 checks, 4901ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 4563ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 4986ms)
+PASS  worker-merge-subject-is-coerced  a card title that is not a conventional commit is coerced to chore: and the review says so  (3 checks, 23852ms)
+PASS  platform-skill-tools  skill_list, skill_write and skill_edit manage user skills behind the confirm gate and refuse bundled skills on a non-dev install  (22 checks, 5735ms)
+PASS  rest-vault-write-read  vault file write/read/list round trip within the project vault  (4 checks, 141ms)
+PASS  session-kickoff-delivered-after-ready  a worker's kickoff reaches the engine as its first prompt after the SessionStart hook, never on argv  (6 checks, 22356ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 8949ms)
+
+19/19 scenarios green, 211 checks, 0 skipped
+CHUNK 10/20 EXIT=0
+SCRIPT_EXIT=0

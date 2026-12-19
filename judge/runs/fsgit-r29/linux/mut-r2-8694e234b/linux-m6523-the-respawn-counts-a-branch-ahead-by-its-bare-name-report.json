@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6523-the-respawn-counts-a-branch-ahead-by-its-bare-name",
+  "firstPass": "killed",
+  "scenario": "respawn-onto-a-branch-with-unmerged-work-keeps-it-when-a-tag-named-like-the-branch-points-at-main",
+  "check": "the unmerged file survives the respawn -- expected \"important work not yet landed\\n\" got null",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the unmerged file survives the respawn -- expected \"important work not yet landed\\n\" got null",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the unmerged file survives the respawn -- expected \"important work not yet landed\\n\" got null",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "894419592c15f3d325d0684b2b2f5f1dd2a0f36d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T18:22:08.931Z"
+ }
+]

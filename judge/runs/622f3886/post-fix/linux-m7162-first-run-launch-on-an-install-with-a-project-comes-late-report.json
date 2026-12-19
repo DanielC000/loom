@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7162-first-run-launch-on-an-install-with-a-project-comes-late",
+  "firstPass": "killed",
+  "scenario": "db-first-run-launch-needs-an-install-with-no-ordinary-project",
+  "check": "a boot with a project present launches nothing and leaves the marker unset -- expected [null,0,true] got [null,0,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a boot with a project present launches nothing and leaves the marker unset -- expected [null,0,true] got [null,0,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a boot with a project present launches nothing and leaves the marker unset -- expected [null,0,true] got [null,0,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3a27709759d97b5db1113c82da18db9c0c060567",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T18:26:14.111Z"
+ }
+]

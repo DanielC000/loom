@@ -1,0 +1,23 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7992-agents-table-never-gains-profile-id-r25\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once  a database holding only an old topics table and a profiles table with a startup_prompt column opens in place with the topic as an agent, the prompt as the profile's description and a null profile on the agent, a second boot changes nothing, and the bundled profiles carry their roles and opt-in flags without duplicates  (1 checks, 3233ms)
+        ! Error: daemon exited early ({"code":1,"sig":null}): [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault | [vault-versioner] project f2c64fb9-5ce4-4715-987b-1f9401ce9aa3 vault (<home>\AppData\Local\Temp\lj-GyyOh7\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault. | Loom daemon failed to start: SqliteError: no such column: profile_id |     at Database.prepare (D:\a\loom\loom\node_modules\.pnpm\better-sqlite3@11.10.0\node_modules\better-sqlite3\lib\methods\wrappers.js:5:21)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 1 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:7812) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once: the daemon exited (code 1, signal null); stderr tail: 
+    at sqliteTransaction (D:\a\loom\loom\node_modules\.pnpm\better-sqlite3@11.10.0\node_modules\better-sqlite3\lib\methods\transaction.js:65:24)
+    at Db.backfillProfileCredentialGrantsToAgentsOnce (file:///D:/a/loom/loom/packages/daemon/.judge-mutant-m7992-agents-table-never-gains-profile-id-r25/db.js:3019:11)
+    at new Db (file:///D:/a/loom/loom/packages/daemon/.judge-mutant-m7992-agents-table-never-gains-profile-id-r25/db.js:2673:14)
+    at main (file:///D:/a/loom/loom/packages/daemon/.judge-mutant-m7992-agents-table-never-gains-profile-id-r25/index.js:176:16) {
+  code: 'SQLITE_ERROR'
+}
+
+[diag] db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once: kept D:\a\loom\loom\out-kept-failures-windows-m7992-agents-table-never-gains-profile-id-r25\db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-1797501187192.log
+
+EXIT=1

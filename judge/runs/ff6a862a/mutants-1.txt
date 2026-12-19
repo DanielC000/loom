@@ -1,0 +1,321 @@
+RAM-GATE FreePhysicalMemory=2820800KB min=524288KB waited=0s at 2026-12-06T04:42:39.722Z
+judgebox run, commit 9e5e4cf9fe4e8cc3705bab25a1236b70fee43f3e tree 78c50cdfafd3568948a099beaea51b0a6e4840e5 (card ff6a862a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11536592 kB
+== control (unmutated): loom-contract connection::  ran=32 failed=0
+== k01 the-view-carries-the-ciphertext  file=crates/loom-contract/src/connection/view.rs  filter=connection::
+-      put(&mut view, "createdAt", row.created_at.as_str());
+
++      put(&mut view, "createdAt", row.created_at.as_str());
+    put(&mut view, "secret", row.secret_blob.as_str());
+
+k01 KILLED ran=32 failed=5
+test connection::view::tests::a_header_and_the_plain_http_flag_show_only_on_the_schemes_that_use_them ... FAILED
+test connection::view::tests::an_api_key_view_is_the_six_base_keys_and_never_the_secret ... FAILED
+test connection::view::tests::an_oauth2_view_adds_its_non_secret_state ... FAILED
+thread 'connection::view::tests::a_header_and_the_plain_http_flag_show_only_on_the_schemes_that_use_them' (4123699) panicked at crates/loom-contract/src/connection/view/tests.rs:53:5:
+  left: ["id", "name", "host", "authScheme", "projectId", "createdAt", "secret", "allowPlainHttp"]
+ right: ["id", "name", "host", "authScheme", "projectId", "createdAt", "allowPlainHttp"]
+thread 'connection::view::tests::an_api_key_view_is_the_six_base_keys_and_never_the_secret' (4123701) panicked at crates/loom-contract/src/connection/view/tests.rs:15:5:
+== k02 create-drops-the-host-check  file=crates/loom-contract/src/connection/new.rs  filter=connection::
+-      validate_connection_host(Some(input.host), if plain { HostKind::Http } else { HostKind::Https }, reserved_ports)?;
+
++      let _ = (reserved_ports, HostKind::Http, validate_connection_host);
+
+k02 KILLED ran=32 failed=2
+test connection::new::tests::the_refusals_come_in_the_reference_order ... FAILED
+test connection::new::tests::allow_plain_http_must_be_a_boolean_even_null_and_it_selects_the_host_form ... FAILED
+test result: FAILED. 30 passed; 2 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::new::tests::the_refusals_come_in_the_reference_order' (4124020) panicked at crates/loom-contract/src/connection/new/tests.rs:34:5:
+thread 'connection::new::tests::allow_plain_http_must_be_a_boolean_even_null_and_it_selects_the_host_form' (4124019) panicked at crates/loom-contract/src/connection/new/tests.rs:67:37:
+== k03 a-plain-http-flip-does-not-recheck-the-stored-host  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-  None if flag_changed => validate_connection_host(Some(&row.host), host_kind, env.reserved_ports).map_err(refuse)?,
++  None if flag_changed => {}
+k03 KILLED ran=32 failed=1
+test connection::edit::tests::flipping_the_plain_http_flag_revalidates_the_stored_host_under_the_new_form ... FAILED
+test result: FAILED. 31 passed; 1 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::edit::tests::flipping_the_plain_http_flag_revalidates_the_stored_host_under_the_new_form' (4124332) panicked at crates/loom-contract/src/connection/edit/tests.rs:21:18:
+== k04 an-edited-host-shape-refusal-is-dropped  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-                  if host != row.host || flag_changed {
++                  if false {
+k04 KILLED ran=32 failed=2
+test connection::edit::tests::a_legacy_invalid_host_may_be_resent_unchanged_unless_the_flag_flips ... FAILED
+test connection::edit::tests::the_refusals_come_in_the_reference_order ... FAILED
+test result: FAILED. 30 passed; 2 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::edit::tests::a_legacy_invalid_host_may_be_resent_unchanged_unless_the_flag_flips' (4124656) panicked at crates/loom-contract/src/connection/edit/tests.rs:21:18:
+thread 'connection::edit::tests::the_refusals_come_in_the_reference_order' (4124664) panicked at crates/loom-contract/src/connection/edit/tests.rs:107:5:
+== control (unmutated): loom-store connections::tests  ran=13 failed=0
+== k05 a-failed-audit-append-is-swallowed  file=crates/loom-store/src/connections.rs  filter=connections::tests
+-              events::append(tx, &event.as_new())?;
++              let _ = events::append(tx, &event.as_new());
+k05 KILLED ran=13 failed=1
+test connections::tests::a_failing_event_append_rolls_the_patch_back ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 454 filtered out; finished in 0.47s
+thread 'connections::tests::a_failing_event_append_rolls_the_patch_back' (4126480) panicked at crates/loom-store/src/connections.rs:503:9:
+== k06 an-unchanged-edit-is-audited  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-          if self.changed_fields.is_empty() && !self.secret_rotated {
++          if false {
+k06 KILLED ran=32 failed=1
+test connection::edit::tests::the_audit_detail_names_fields_only_and_a_no_op_has_none ... FAILED
+test result: FAILED. 31 passed; 1 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::edit::tests::the_audit_detail_names_fields_only_and_a_no_op_has_none' (4126805) panicked at crates/loom-contract/src/connection/edit/tests.rs:68:5:
+  left: Some(Object {"connectionId": String("c1"), "fields": Array [], "secretRotated": Bool(false)})
+ right: None
+== k07 the-audit-detail-carries-a-value  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-  "secretRotated": self.secret_rotated }))
++  "secretRotated": self.secret_rotated, "host": self.patch.as_ref().and_then(|p| p.host.clone()) }))
+k07 KILLED ran=32 failed=2
+test connection::edit::tests::a_secret_only_edit_still_writes_and_is_audited ... FAILED
+test connection::edit::tests::the_audit_detail_names_fields_only_and_a_no_op_has_none ... FAILED
+test result: FAILED. 30 passed; 2 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::edit::tests::a_secret_only_edit_still_writes_and_is_audited' (4127122) panicked at crates/loom-contract/src/connection/edit/tests.rs:59:5:
+  left: Some(Object {"connectionId": String("c1"), "fields": Array [], "secretRotated": Bool(true), "host": Null})
+ right: Some(Object {"connectionId": String("c1"), "fields": Array [], "secretRotated": Bool(true)})
+thread 'connection::edit::tests::the_audit_detail_names_fields_only_and_a_no_op_has_none' (4127127) panicked at crates/loom-contract/src/connection/edit/tests.rs:66:5:
+== k08 an-unknown-auth-scheme-on-edit-is-read-as-unchanged  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-              _ => return Err(refuse("authScheme must be 'api-key' or 'bearer'")),
++              _ => row.auth_scheme.clone(),
+k08 KILLED ran=32 failed=1
+test connection::edit::tests::the_refusals_come_in_the_reference_order ... FAILED
+test result: FAILED. 31 passed; 1 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::edit::tests::the_refusals_come_in_the_reference_order' (4127457) panicked at crates/loom-contract/src/connection/edit/tests.rs:92:5:
+  left: "allowPlainHttp, when given, must be a boolean"
+ right: "authScheme must be 'api-key' or 'bearer'"
+== control (unmutated): loom-gateway connection_routes::tests  ran=14 failed=0
+== k09 create-does-not-look-the-scope-project-up  file=crates/loom-gateway/src/connection_routes.rs  filter=connection_routes::tests
+-              Ok(None) => Err(refusal()),
++              Ok(None) => Ok(Some(id.clone())),
+k09 KILLED ran=14 failed=1
+test connection_routes::tests::a_create_is_refused_in_the_reference_order_with_the_reference_text ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.14s
+thread 'connection_routes::tests::a_create_is_refused_in_the_reference_order_with_the_reference_text' (4131126) panicked at crates/loom-gateway/src/connection_routes/tests.rs:63:46:
+== k10 create-has-no-name-409  file=crates/loom-gateway/src/connection_routes.rs  filter=connection_routes::tests
+-          Ok(Some(_)) => return ApiError::new(ErrorKind::Conflict, "a connection with that name already exists").into_response(),
++          Ok(Some(_)) => {}
+k10 KILLED ran=14 failed=1
+test connection_routes::tests::a_duplicate_name_is_a_409_on_create_and_on_rename ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.11s
+thread 'connection_routes::tests::a_duplicate_name_is_a_409_on_create_and_on_rename' (4131513) panicked at crates/loom-gateway/src/connection_routes/tests.rs:63:46:
+== k11 rename-has-no-name-409  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-              if (env.name_owner)(&name)?.is_some_and(|owner| owner != row.id) {
++              if false {
+k11 KILLED ran=32 failed=2
+test connection::edit::tests::a_rename_onto_another_connections_name_is_a_409_and_onto_its_own_is_fine ... FAILED
+test connection::edit::tests::a_failed_read_or_encryption_is_a_fault_not_a_refusal ... FAILED
+test result: FAILED. 30 passed; 2 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::edit::tests::a_rename_onto_another_connections_name_is_a_409_and_onto_its_own_is_fine' (4131846) panicked at crates/loom-contract/src/connection/edit/tests.rs:120:48:
+thread 'connection::edit::tests::a_failed_read_or_encryption_is_a_fault_not_a_refusal' (4131844) panicked at crates/loom-contract/src/connection/edit/tests.rs:187:92:
+== k12 create-stores-the-secret-untrimmed  file=crates/loom-contract/src/connection/new.rs  filter=connection::
+-          secret: js_trim(input.secret).to_owned(),
++          secret: input.secret.to_owned(),
+k12 KILLED ran=32 failed=1
+test connection::new::tests::a_valid_create_is_stored_trimmed ... FAILED
+test result: FAILED. 31 passed; 1 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::new::tests::a_valid_create_is_stored_trimmed' (4132194) panicked at crates/loom-contract/src/connection/new/tests.rs:12:5:
+  left: NewFields { name: "gh", host: "api.github.com", secret: " tok\n", allow_plain_http: false, api_key_header: None }
+ right: NewFields { name: "gh", host: "api.github.com", secret: "tok", allow_plain_http: false, api_key_header: None }
+== k13 a-blank-secret-on-edit-rotates  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-              if !js_trim(text).is_empty() {
++              if true {
+k13 KILLED ran=32 failed=1
+test connection::edit::tests::an_empty_patch_or_one_that_repeats_the_stored_values_writes_nothing ... FAILED
+test result: FAILED. 31 passed; 1 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::edit::tests::an_empty_patch_or_one_that_repeats_the_stored_values_writes_nothing' (4132506) panicked at crates/loom-contract/src/connection/edit/tests.rs:31:62:
+== k14 edit-encrypts-the-secret-untrimmed  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-  (env.encrypt)(js_trim(text))?
++  (env.encrypt)(text)?
+k14 KILLED ran=32 failed=1
+test connection::edit::tests::a_change_names_its_fields_in_order_and_a_rotation_is_flagged_without_the_value ... FAILED
+test result: FAILED. 31 passed; 1 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::edit::tests::a_change_names_its_fields_in_order_and_a_rotation_is_flagged_without_the_value' (4132830) panicked at crates/loom-contract/src/connection/edit/tests.rs:49:5:
+  left: (Some("other"), Some(Bearer), Some("new.example.com"), Some("ENC( fresh )"))
+ right: (Some("other"), Some(Bearer), Some("new.example.com"), Some("ENC(fresh)"))
+== k15 the-forbidden-header-name-list-is-dropped  file=crates/loom-contract/src/connection/header.rs  filter=connection::
+-      if FORBIDDEN.contains(&lower.as_str()) || FORBIDDEN_PREFIXES
++      if FORBIDDEN_PREFIXES
+k15 KILLED ran=32 failed=4
+test connection::edit::tests::the_refusals_come_in_the_reference_order ... FAILED
+test connection::header::tests::a_header_name_is_trimmed_and_a_forbidden_one_is_refused_whatever_its_case ... FAILED
+test connection::new::tests::the_refusals_come_in_the_reference_order ... FAILED
+thread 'connection::edit::tests::the_refusals_come_in_the_reference_order' (4133201) panicked at crates/loom-contract/src/connection/edit/tests.rs:101:5:
+thread 'connection::header::tests::a_header_name_is_trimmed_and_a_forbidden_one_is_refused_whatever_its_case' (4133202) panicked at crates/loom-contract/src/connection/header/tests.rs:17:57:
+thread 'connection::new::tests::the_refusals_come_in_the_reference_order' (4133215) panicked at crates/loom-contract/src/connection/new/tests.rs:29:5:
+thread 'connection::view::tests::the_optional_flags_are_present_only_when_set_and_in_the_reference_order' (4133222) panicked at crates/loom-contract/src/connection/view/tests.rs:26:5:
+== k16 the-forbidden-header-prefixes-are-dropped  file=crates/loom-contract/src/connection/header.rs  filter=connection::
+-   || FORBIDDEN_PREFIXES.iter().any(|p| lower.starts_with(p))
++  
+k16 KILLED ran=32 failed=1
+test connection::header::tests::a_header_name_is_trimmed_and_a_forbidden_one_is_refused_whatever_its_case ... FAILED
+test result: FAILED. 31 passed; 1 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::header::tests::a_header_name_is_trimmed_and_a_forbidden_one_is_refused_whatever_its_case' (4133537) panicked at crates/loom-contract/src/connection/header/tests.rs:17:57:
+== k17 a-public-ip-is-accepted-for-plain-http  file=crates/loom-contract/src/connection/lan.rs  filter=connection::
+-  && classify_address(&hostname) == AddressClass::Other {
++  && false {
+k17 KILLED ran=32 failed=5
+test connection::edit::tests::flipping_the_plain_http_flag_revalidates_the_stored_host_under_the_new_form ... FAILED
+test connection::host::tests::the_plain_http_form_adds_the_lan_rules_and_the_https_form_does_not ... FAILED
+test connection::lan::tests::a_plain_http_host_is_refused_for_a_public_ip_or_the_daemons_own_port_only ... FAILED
+thread 'connection::edit::tests::flipping_the_plain_http_flag_revalidates_the_stored_host_under_the_new_form' (4133873) panicked at crates/loom-contract/src/connection/edit/tests.rs:21:18:
+thread 'connection::host::tests::the_plain_http_form_adds_the_lan_rules_and_the_https_form_does_not' (4133883) panicked at crates/loom-contract/src/connection/host/tests.rs:64:36:
+thread 'connection::lan::tests::a_plain_http_host_is_refused_for_a_public_ip_or_the_daemons_own_port_only' (4133885) panicked at crates/loom-contract/src/connection/lan/tests.rs:41:60:
+thread 'connection::new::tests::allow_plain_http_must_be_a_boolean_even_null_and_it_selects_the_host_form' (4133889) panicked at crates/loom-contract/src/connection/new/tests.rs:67:37:
+== k18 the-daemon-self-port-is-not-refused  file=crates/loom-contract/src/connection/lan.rs  filter=connection::
+-      if loopback && reserved_ports.contains(&port) {
++      if false {
+k18 KILLED ran=32 failed=4
+test connection::host::tests::the_plain_http_form_adds_the_lan_rules_and_the_https_form_does_not ... FAILED
+test connection::lan::tests::a_plain_http_host_is_refused_for_a_public_ip_or_the_daemons_own_port_only ... FAILED
+test connection::new::tests::allow_plain_http_must_be_a_boolean_even_null_and_it_selects_the_host_form ... FAILED
+thread 'connection::host::tests::the_plain_http_form_adds_the_lan_rules_and_the_https_form_does_not' (4134226) panicked at crates/loom-contract/src/connection/host/tests.rs:66:5:
+  left: Ok(())
+ right: Err("refused: the host points at this daemon's own port")
+thread 'connection::lan::tests::a_plain_http_host_is_refused_for_a_public_ip_or_the_daemons_own_port_only' (4134228) panicked at crates/loom-contract/src/connection/lan/tests.rs:44:9:
+== k19 a-443-port-is-accepted  file=crates/loom-contract/src/connection/host.rs  filter=connection::
+-  ("443", HostKind::Https | HostKind::Ssh)
++  ("4431", HostKind::Https | HostKind::Ssh)
+k19 KILLED ran=32 failed=1
+test connection::host::tests::every_refusal_has_its_reference_text_in_the_reference_order ... FAILED
+test result: FAILED. 31 passed; 1 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::host::tests::every_refusal_has_its_reference_text_in_the_reference_order' (4134554) panicked at crates/loom-contract/src/connection/host/tests.rs:47:9:
+  left: Err("use the canonical host form (lowercase ASCII, compressed IPv6, dotted-decimal IPv4)")
+ right: Err("drop ':443' — requests use https, whose default port is 443")
+== k20 the-immutable-key-sweep-is-dropped  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-          if editable.contains(&key.as_str()) {
++          if true {
+k20 KILLED ran=32 failed=2
+test connection::edit::tests::an_oauth2_row_takes_name_and_host_only ... FAILED
+test connection::edit::tests::the_refusals_come_in_the_reference_order ... FAILED
+test result: FAILED. 30 passed; 2 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::edit::tests::an_oauth2_row_takes_name_and_host_only' (4134873) panicked at crates/loom-contract/src/connection/edit/tests.rs:21:18:
+thread 'connection::edit::tests::the_refusals_come_in_the_reference_order' (4134877) panicked at crates/loom-contract/src/connection/edit/tests.rs:75:5:
+  left: "name must be a non-empty string of at most 200 characters"
+ right: "provider cannot be changed on a api-key connection (immutable; editable: name, host, authScheme, secret, allowPlainHttp, apiKeyHeader) — delete and re-create the connection to change it"
+== k21 an-ssh-row-is-editable-here  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-      if row.auth_scheme == ConnectionAuthScheme::Ssh {
++      if false {
+k21 KILLED ran=32 failed=1
+test connection::edit::tests::the_refusals_come_in_the_reference_order ... FAILED
+test result: FAILED. 31 passed; 1 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::edit::tests::the_refusals_come_in_the_reference_order' (4135206) panicked at crates/loom-contract/src/connection/edit/tests.rs:21:18:
+== k23 auto-provisioned-is-always-false  file=crates/loom-contract/src/connection/view.rs  filter=connection::
+-  put(&mut view, "autoProvisioned", auto_provisioned);
++  put(&mut view, "autoProvisioned", false);
+k23 SURVIVED ran=32
+== k24 delete-404s-an-unknown-id  file=crates/loom-gateway/src/connection_routes.rs  filter=connection_routes::tests
+-      match state.store.connection_delete(id).await {
++      if let Ok(None) = state.store.connection_get(id.clone()).await {
+        return ApiError::not_found("no connection with that id").into_response();
+    }
+    match state.store.connection_delete(id).await {
+k24 KILLED ran=14 failed=1
+test connection_routes::tests::a_connection_is_created_listed_edited_and_deleted_and_no_answer_carries_the_secret ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.11s
+thread 'connection_routes::tests::a_connection_is_created_listed_edited_and_deleted_and_no_answer_carries_the_secret' (4136638) panicked at crates/loom-gateway/src/connection_routes/tests.rs:146:5:
+  left: (404, Object {"error": String("no connection with that id")})
+ right: (200, Object {"ok": Bool(true)})
+== k25 a-create-fault-logs-the-error-text  file=crates/loom-gateway/src/connection_routes.rs  filter=connection_routes::tests
+-          _ => {
+            tracing::error!("encrypting a connection secret failed");
++          Ok(Err(e)) => {
+            tracing::error!(error = %e, "encrypting a connection secret failed");
+            return save_failed();
+        }
+        _ => {
+            tracing::error!("encrypting a connection secret failed");
+k25 KILLED ran=14 failed=1
+test connection_routes::tests::a_key_file_that_cannot_be_used_answers_the_fixed_500_and_neither_the_answer_nor_the_log_names_its_path ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.11s
+thread 'connection_routes::tests::a_key_file_that_cannot_be_used_answers_the_fixed_500_and_neither_the_answer_nor_the_log_names_its_path' (4137040) panicked at crates/loom-gateway/src/connection_routes/tests.rs:281:5:
+== k26 the-invalid-host-flag-is-never-set  file=crates/loom-contract/src/connection/view.rs  filter=connection::
+-      if let Err(reason) = validate_connection_host(Some(&row.host), host_kind(row), reserved_ports) {
++      if let Some(reason) = None::<&str> {
+k26 KILLED ran=32 failed=2
+test connection::view::tests::a_stored_host_is_judged_under_the_connections_own_form ... FAILED
+test connection::view::tests::the_optional_flags_are_present_only_when_set_and_in_the_reference_order ... FAILED
+test result: FAILED. 30 passed; 2 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::view::tests::a_stored_host_is_judged_under_the_connections_own_form' (4137397) panicked at crates/loom-contract/src/connection/view/tests.rs:65:14:
+thread 'connection::view::tests::the_optional_flags_are_present_only_when_set_and_in_the_reference_order' (4137402) panicked at crates/loom-contract/src/connection/view/tests.rs:26:5:
+  left: ["id", "name", "host", "authScheme", "projectId", "createdAt", "allowPlainHttp", "apiKeyHeader", "invalidApiKeyHeader", "invalidApiKeyHeaderReason"]
+ right: ["id", "name", "host", "authScheme", "projectId", "createdAt", "invalidHost", "invalidHostReason", "allowPlainHttp", "apiKeyHeader", "invalidApiKeyHeader", "invalidApiKeyHeaderReason"]
+== k27 the-view-writes-created-at-before-project-id  file=crates/loom-contract/src/connection/view.rs  filter=connection::
+-      put(&mut view, "projectId", row.project_id.clone());
+    put(&mut view, "createdAt", row.created_at.as_str());
+
++      put(&mut view, "createdAt", row.created_at.as_str());
+    put(&mut view, "projectId", row.project_id.clone());
+
+k27 KILLED ran=32 failed=3
+test connection::view::tests::a_header_and_the_plain_http_flag_show_only_on_the_schemes_that_use_them ... FAILED
+test connection::view::tests::an_api_key_view_is_the_six_base_keys_and_never_the_secret ... FAILED
+test connection::view::tests::the_optional_flags_are_present_only_when_set_and_in_the_reference_order ... FAILED
+thread 'connection::view::tests::a_header_and_the_plain_http_flag_show_only_on_the_schemes_that_use_them' (4137747) panicked at crates/loom-contract/src/connection/view/tests.rs:53:5:
+  left: ["id", "name", "host", "authScheme", "createdAt", "projectId", "allowPlainHttp"]
+ right: ["id", "name", "host", "authScheme", "projectId", "createdAt", "allowPlainHttp"]
+thread 'connection::view::tests::an_api_key_view_is_the_six_base_keys_and_never_the_secret' (4137749) panicked at crates/loom-contract/src/connection/view/tests.rs:15:5:
+== k28 the-delete-route-is-a-public-route  file=crates/loom-gateway/src/lib.rs  filter=connection_routes::tests
+-  .route(Tier::Human, Verb::Delete, "/api/connections/{id}", connection_routes::delete)
++  .route(Tier::Public, Verb::Delete, "/api/connections/{id}", connection_routes::delete)
+k28 KILLED ran=14 failed=14
+test connection_routes::tests::a_bad_body_is_the_frameworks_answer_on_every_write ... FAILED
+test connection_routes::tests::a_create_has_no_auto_provisioned_member_and_a_list_row_is_flagged_by_a_provisioning_question ... FAILED
+test connection_routes::tests::a_connection_is_created_listed_edited_and_deleted_and_no_answer_carries_the_secret ... FAILED
+thread 'connection_routes::tests::a_bad_body_is_the_frameworks_answer_on_every_write' (4139654) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'connection_routes::tests::a_create_has_no_auto_provisioned_member_and_a_list_row_is_flagged_by_a_provisioning_question' (4139656) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'connection_routes::tests::a_connection_is_created_listed_edited_and_deleted_and_no_answer_carries_the_secret' (4139655) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'connection_routes::tests::a_create_is_refused_in_the_reference_order_with_the_reference_text' (4139657) panicked at crates/loom-gateway/src/tier.rs:162:9:
+== k29 the-create-route-is-a-public-route  file=crates/loom-gateway/src/lib.rs  filter=connection_routes::tests
+-  .route(Tier::Human, Verb::Post, "/api/connections", connection_routes::create)
++  .route(Tier::Public, Verb::Post, "/api/connections", connection_routes::create)
+k29 KILLED ran=14 failed=14
+test connection_routes::tests::a_bad_body_is_the_frameworks_answer_on_every_write ... FAILED
+test connection_routes::tests::a_connection_is_created_listed_edited_and_deleted_and_no_answer_carries_the_secret ... FAILED
+test connection_routes::tests::a_create_is_refused_in_the_reference_order_with_the_reference_text ... FAILED
+thread 'connection_routes::tests::a_bad_body_is_the_frameworks_answer_on_every_write' (4140368) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'connection_routes::tests::a_connection_is_created_listed_edited_and_deleted_and_no_answer_carries_the_secret' (4140369) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'connection_routes::tests::a_create_is_refused_in_the_reference_order_with_the_reference_text' (4140371) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'connection_routes::tests::a_create_has_no_auto_provisioned_member_and_a_list_row_is_flagged_by_a_provisioning_question' (4140370) panicked at crates/loom-gateway/src/tier.rs:162:9:
+== k30 the-connection-list-joins-the-remote-tier-one-list  file=crates/loom-gateway/src/remote_tier.rs  filter=connection_routes::tests
+-  const TIER_ONE: &[(&str, &str)] = &[
+
++  const TIER_ONE: &[(&str, &str)] = &[
+    ("GET", "/api/connections"),
+
+k30 BAD-SPEC old occurs 0 times
+== k31 a-patch-echoing-another-scope-is-accepted  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-              (Some(Value::String(sent)), Some(own)) => sent == own,
++              (Some(Value::String(_)), Some(_)) => true,
+k31 SURVIVED ran=32
+== k32 create-accepts-a-non-boolean-plain-http-flag  file=crates/loom-contract/src/connection/new.rs  filter=connection::
+-          Some(_) => return Err("allowPlainHttp, when given, must be a boolean"),
++          Some(_) => false,
+k32 KILLED ran=32 failed=2
+test connection::new::tests::allow_plain_http_must_be_a_boolean_even_null_and_it_selects_the_host_form ... FAILED
+test connection::new::tests::the_refusals_come_in_the_reference_order ... FAILED
+test result: FAILED. 30 passed; 2 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::new::tests::allow_plain_http_must_be_a_boolean_even_null_and_it_selects_the_host_form' (4141373) panicked at crates/loom-contract/src/connection/new/tests.rs:63:5:
+  left: Ok(NewFields { name: "gh", host: "api.github.com", secret: "tok", allow_plain_http: false, api_key_header: None })
+ right: Err("allowPlainHttp, when given, must be a boolean")
+thread 'connection::new::tests::the_refusals_come_in_the_reference_order' (4141374) panicked at crates/loom-contract/src/connection/new/tests.rs:32:5:
+== k33 a-bearer-create-may-carry-an-api-key-header  file=crates/loom-contract/src/connection/new.rs  filter=connection::
+-              if *input.auth_scheme != ConnectionAuthScheme::ApiKey {
++              if false {
+k33 KILLED ran=32 failed=1
+test connection::new::tests::a_null_or_blank_header_is_none_a_non_string_one_is_refused_and_only_api_key_may_carry_one ... FAILED
+test result: FAILED. 31 passed; 1 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::new::tests::a_null_or_blank_header_is_none_a_non_string_one_is_refused_and_only_api_key_may_carry_one' (4141806) panicked at crates/loom-contract/src/connection/new/tests.rs:53:5:
+  left: Ok(NewFields { name: "gh", host: "api.github.com", secret: "tok", allow_plain_http: false, api_key_header: Some("X-Plex-Token") })
+ right: Err("apiKeyHeader applies to an api-key connection only")
+== k34 a-swap-to-bearer-keeps-the-stored-header  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-      if scheme != ConnectionAuthScheme::ApiKey && row.api_key_header.is_some() && next.api_key_header.is_absent() {
++      if false {
+k34 KILLED ran=32 failed=1
+test connection::edit::tests::the_api_key_header_is_set_cleared_and_dropped_with_a_swap_to_bearer ... FAILED
+test result: FAILED. 31 passed; 1 failed; 1 ignored; 0 measured; 95 filtered out; finished in 0.00s
+thread 'connection::edit::tests::the_api_key_header_is_set_cleared_and_dropped_with_a_swap_to_bearer' (4142192) panicked at crates/loom-contract/src/connection/edit/tests.rs:142:5:
+  left: ["authScheme"]
+ right: ["authScheme", "apiKeyHeader"]
+== k35 the-remote-access-proxy-port-is-not-reserved  file=crates/loom-gateway/src/connection_routes.rs  filter=connection_routes::tests
+-              ports.push(port as u16);
++              let _ = port;
+k35 SURVIVED ran=14
+EXIT-mutants=0
+EXIT=0

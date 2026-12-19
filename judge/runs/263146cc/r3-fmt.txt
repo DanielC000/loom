@@ -1,0 +1,29 @@
+RAM-GATE FreePhysicalMemory=2326012KB min=524288KB waited=1s at 2026-12-08T11:49:21.791Z
+judgebox run, commit 1beff76eb5c3cefd117ee81d4b9b952039742818 tree dfef600cb78e0235ddcf1d1029a0d4d47607cfc8 (card 263146cc, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11122528 kB
+Diff in <home>/loom-judge/263146cc-fmt-12866/crates/loom/tests/session_recorder.rs:106:
+         })
+         .await
+     });
+-    tokio::task::spawn_blocking(move || entered_rx.recv_timeout(BOUND)).await?.map_err(|e| format!("the DB thread never entered the holder: {e}"))?;
++    tokio::task::spawn_blocking(move || entered_rx.recv_timeout(BOUND))
++        .await?
++        .map_err(|e| format!("the DB thread never entered the holder: {e}"))?;
+     Ok(Blocker { release: release_tx })
+ }
+ 
+Diff in <home>/loom-judge/263146cc-fmt-12866/crates/loom/tests/session_recorder.rs:231:
+     fake.exit(0);
+     until_a_job_is_queued(&store).await;
+     until_row(&handle, ExitRow::Failed).await;
+-    assert!(matches!(registry.adopt("s1", fake_child().0, session_config()), Err(StartError::ExitPending(_))), "settled as failed, not yet written");
++    assert!(
++        matches!(registry.adopt("s1", fake_child().0, session_config()), Err(StartError::ExitPending(_))),
++        "settled as failed, not yet written"
++    );
+     holder.release()?;
+     start_again_when_free(&registry, "s1").await?;
+     assert_eq!(column(&store, "s1", "process_state").await?.as_deref(), Some("exited"), "the queued write ran before the id was free");
+EXIT-fmt=1
+EXIT=1

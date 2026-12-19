@@ -1,0 +1,46 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-388d6927713fc1c96ab8de2d773e2dcb2430c28f-df118928/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert  a clear by path of one of two registered repositories that both name an unmatched corrupt latch file keeps the file and says the cleared one may re-divert, which a restart shows  (6 checks, 3049ms)
+PASS  merge-quarantine-clear-by-project-of-one-of-two-registered-repositories-naming-an-unmatched-corrupt-latch-file-keeps-the-file-for-the-other  a clear by project of one of two registered repositories that both name an unmatched corrupt latch file keeps the file, names the other as kept and says the cleared one may re-divert, which a restart shows  (5 checks, 3258ms)
+PASS  rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text  creating an SSH connection from a pasted public key (OpenSSH line or SPKI PEM) is a 400 with the fixed public-key text, and from a malformed envelope or another PEM type a 400 with a clean error, none of them echoing any part of what was submitted, naming an exception or a stack, or storing a row; a real private key still creates, and a wrong-length secret key is a 409 SECRET_KEY_UNREADABLE naming no path  (46 checks, 1950ms)
+PASS  contract-responses-orchestration-project  the manager's agent, board column, schedule, request, escalation, event and gate-read tools answer with their full pinned response shapes  (15 checks, 5580ms)
+PASS  contract-tools-list-plain  a plain session's loom-tasks tools/list is pinned in full  (4 checks, 7372ms)
+PASS  contract-tools-list-manager  a manager session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 6761ms)
+PASS  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 6890ms)
+PASS  contract-tools-list-platform  a platform lead's loom-tasks and loom-platform tools/list are pinned in full  (7 checks, 6700ms)
+PASS  contract-tools-list-platform-dev  a platform lead's loom-platform tools/list on a dev daemon (LOOM_DEV=1), with its dev-gated tools, is pinned in full  (7 checks, 5423ms)
+PASS  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 5447ms)
+PASS  contract-tools-list-manager-linked  a manager of a project linked to another project also gets the peer tools; its loom-orchestration tools/list is pinned in full  (9 checks, 6814ms)
+PASS  contract-tools-list-setup  a setup operator's loom-tasks and loom-setup tools/list are pinned in full  (7 checks, 6645ms)
+PASS  contract-tools-list-auditor  an auditor's loom-tasks and loom-audit tools/list are pinned in full  (7 checks, 6635ms)
+PASS  contract-tools-list-workspace-auditor  a workspace auditor's mounts are pinned in full  (7 checks, 6543ms)
+PASS  contract-tools-list-assistant  a Companion (assistant role) session's mounts, its own loom-tasks list included, are pinned in full  (7 checks, 2512ms)
+PASS  contract-tools-list-run  a run session's loom-run mount is pinned in full  (9 checks, 2529ms)
+FAIL  mcp-conformance-suite  the pinned MCP conformance suite's per-check results against each router mount match the recorded baseline  (9 checks, 23895ms)
+        x golden loom-orchestration -- mcp-conformance-suite.loom-orchestration.json
+golden 147 lines, actual 147 lines; first difference at line 24
+      "json-schema-2020-12/json-schema-2020-12-tool-found": [
+        "FAILURE",
+  -     "Tool 'json_schema_2020_12_tool' not found. Available tools: <60 tools>"
+  +     "Tool 'json_schema_2020_12_tool' not found. Available tools: <61 tools>"
+      ],
+      "logging-set-level/logging-set-level": [
+        x golden loom-platform -- mcp-conformance-suite.loom-platform.json
+golden 147 lines, actual 147 lines; first difference at line 24
+      "json-schema-2020-12/json-schema-2020-12-tool-found": [
+        "FAILURE",
+  -     "Tool 'json_schema_2020_12_tool' not found. Available tools: <70 tools>"
+  +     "Tool 'json_schema_2020_12_tool' not found. Available tools: <71 tools>"
+      ],
+      "logging-set-level/logging-set-level": [
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+16/17 scenarios green (stopped at first red: --bail), 166 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1694746) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-conformance-suite: kept <home>/loom-judge/r-388d6927713fc1c96ab8de2d773e2dcb2430c28f-df118928/t/judge-failures/mcp-conformance-suite-1796880409445.log
+
+EXIT=1

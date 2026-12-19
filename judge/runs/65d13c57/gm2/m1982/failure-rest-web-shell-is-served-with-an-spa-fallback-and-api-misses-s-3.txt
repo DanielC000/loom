@@ -1,0 +1,46 @@
+scenario rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json
+error 
+daemon pid=3959 exited=null startedAt=1797653440335
+--- fake engine events (t = epoch ms)
+--- daemon output (epoch ms, stream, text)
+1797653440958 out [boot] seeded global skill(s): codescape, ideate, loom-doc-hygiene, loom-pickup, loom-session-end, loom-shadcn, loom-task-start, orchestrate, platform-audit, platform-lead, research, setup-assistant, web-design, worker, workspace-audit
+1797653440997 err [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+1797653440997 out [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead
+1797653440998 out [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+1797653440999 out [boot] seeded capability catalog row(s): github, image-gen, shadcn
+1797653441002 out [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+1797653441004 out [boot] seeded workspace auditor agent: Workspace Auditor
+1797653441005 out [boot] seeded companion agent: Companion
+1797653441007 out [boot] gate semaphore cap=1
+1797653441050 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797653441060 out [gateway] serving web viewport from /tmp/ljw-UYmBW0 (single-process mode)
+1797653441129 out Loom daemon v0.32.0 listening on http://127.0.0.1:42511
+[gateway] local access: open http://127.0.0.1:42511/?token=<secret>, where <secret> is the contents of /tmp/lj-66ivy5/h/gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797653441129 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797653441131 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797653441137 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797653441137 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797653441138 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797653441138 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797653441142 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797653441142 out [boot] wake-up ticker on (tick 60000ms)
+1797653441143 out [boot] poll ticker on (tick 60000ms)
+1797653441143 out [boot] event-trigger dispatcher on
+1797653441143 out [boot] input-queue reconcile on (tick 10000ms)
+[boot] periodic transcript-snapshot on (tick 420000ms)
+1797653441143 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797653441143 out [boot] mid-turn context sampler on (tick 60000ms)
+[boot] idle-manager watcher on (tick 60000ms)
+1797653441143 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+[boot] worktree-vanished watchdog on (tick 60000ms)
+[boot] resume-doc-size watcher on (tick 60000ms)
+1797653441144 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797653441144 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797653441144 out [boot] db-backup ticker on (every 60m, keep 48)
+1797653441144 out [boot] memory-dedup report ticker on
+1797653441157 err [vault-versioner] project b077ae5a-fe0f-416f-bb24-5a240c412c72 vault (/tmp/lj-66ivy5/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797653441157 out [boot] vault auto-committer on (0 unique vault(s))
+1797653441157 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797653441159 out [boot] first-run: auto-launch suppressed (LOOM_SUPPRESS_FIRST_RUN_LAUNCH=1)
+1797653441174 out [session-files-gc] retention=30d logs: scanned 0 sessions, removed 0 files (0 sessions), skipped live=0 protected=0 young=0 no-row-young=0 wedged-before=0 changed=0, deferred=0, wedged=0, errors=0; scratch: scanned 0 dirs, reaped 0 (0 by age), skipped live=0 wedged-before=0, deferred=0, wedged=0
+--- no crash.log

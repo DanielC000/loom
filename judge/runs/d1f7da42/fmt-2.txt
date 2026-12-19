@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=2140472KB min=524288KB waited=0s at 2026-12-09T09:37:45.692Z
+judgebox run, commit f1f101a1090d42ec196f17d232eb151abb4df912 tree 905a5128e31ed40990d80ac0411b6baf72df1e61 (card d1f7da42, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11700816 kB
+Diff in <home>/loom-judge/d1f7da42-fmt-63513/crates/loom/tests/boot_order.rs:847:
+     let fleet = std::sync::Arc::new(FleetSignals::new(hub.clone(), feed));
+     let recorder = StoreRecorder::with_signals(store.clone(), fleet.clone());
+     let stop = Stop::default();
+-    let state = wiring::app_state(&env, prepared.store, prepared.skills, prepared.secret, stop, facts(&home), Live { hooks: quiet_hooks(), fleet: hub });
++    let state = wiring::app_state(
++        &env,
++        prepared.store,
++        prepared.skills,
++        prepared.secret,
++        stop,
++        facts(&home),
++        Live { hooks: quiet_hooks(), fleet: hub },
++    );
+ 
+     let mut socket = state.fleet.connect().ok_or("under the connection cap")?;
+     async fn next(socket: &mut loom_gateway::Connection) -> Result<Value, Box<dyn std::error::Error>> {
+EXIT-fmt=1
+EXIT=1

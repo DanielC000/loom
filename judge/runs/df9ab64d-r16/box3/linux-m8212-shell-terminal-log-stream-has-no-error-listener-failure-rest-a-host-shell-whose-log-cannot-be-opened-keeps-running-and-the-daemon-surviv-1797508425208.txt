@@ -1,0 +1,87 @@
+scenario rest-a-host-shell-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives
+error TypeError: fetch failed |     at node:internal/deps/undici/undici:15456:13 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async globalThis.fetch (file://<home>/loom-judge/r-48f0a1bff8182ff0e43db4d798f020f08574e4f3-aafc6068-lane1/judge/lib/coverage.mjs:34:17)
+daemon pid=958446 exited={"code":1,"sig":null} startedAt=1797508409241
+--- fake engine events (t = epoch ms)
+--- daemon output (epoch ms, stream, text)
+1797508409845 out [boot] seeded global skill(s): codescape, ideate, loom-doc-hygiene, loom-pickup, loom-session-end, loom-shadcn, loom-task-start, orchestrate, platform-audit, platform-lead, research, setup-assistant, web-design, worker, workspace-audit
+1797508409887 err [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+1797508409888 out [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead
+1797508409889 out [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+1797508409889 out [boot] seeded capability catalog row(s): github, image-gen, shadcn
+1797508409893 out [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+1797508409895 out [boot] seeded workspace auditor agent: Workspace Auditor
+1797508409896 out [boot] seeded companion agent: Companion
+1797508409898 out [boot] gate semaphore cap=1
+1797508409940 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797508409952 out [gateway] serving web viewport from <home>/loom-judge/r-48f0a1bff8182ff0e43db4d798f020f08574e4f3-aafc6068-lane1/packages/web/dist (single-process mode)
+1797508410016 out Loom daemon v0.32.0 listening on http://127.0.0.1:45297
+1797508410016 out [gateway] local access: open http://127.0.0.1:45297/?token=<secret>, where <secret> is the contents of <home>/loom-judge/r-48f0a1bff8182ff0e43db4d798f020f08574e4f3-aafc6068/t/lj-42wDwC/h/gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797508410016 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797508410018 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797508410019 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797508410019 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797508410020 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797508410020 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797508410020 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797508410020 out [boot] wake-up ticker on (tick 60000ms)
+1797508410021 out [boot] poll ticker on (tick 60000ms)
+1797508410021 out [boot] event-trigger dispatcher on
+1797508410021 out [boot] input-queue reconcile on (tick 10000ms)
+[boot] periodic transcript-snapshot on (tick 420000ms)
+1797508410021 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797508410021 out [boot] mid-turn context sampler on (tick 60000ms)
+1797508410021 out [boot] idle-manager watcher on (tick 60000ms)
+1797508410021 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797508410021 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797508410021 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797508410022 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797508410022 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797508410022 out [boot] db-backup ticker on (every 60m, keep 48)
+1797508410022 out [boot] memory-dedup report ticker on
+1797508410043 err [vault-versioner] project 3c6fa2d7-329e-4eaf-8e17-586cbe388015 vault (<home>/loom-judge/r-48f0a1bff8182ff0e43db4d798f020f08574e4f3-aafc6068/t/lj-42wDwC/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797508410043 out [boot] vault auto-committer on (0 unique vault(s))
+1797508410043 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797508410045 out [boot] first-run: auto-launch suppressed (LOOM_SUPPRESS_FIRST_RUN_LAUNCH=1)
+1797508410113 out [pty] spawnShell c11f37e9-83f6-495f-b38a-e82345c7005f bin=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node cwd=<home>/loom-judge/r-48f0a1bff8182ff0e43db4d798f020f08574e4f3-aafc6068/t/ljr-CPvwkw
+1797508410118 err [crashlog] fatal uncaughtException: [Error: ENOTDIR: not a directory, open '<home>/loom-judge/r-48f0a1bff8182ff0e43db4d798f020f08574e4f3-aafc6068/t/lj-42wDwC/h/logs/c11f37e9-83f6-495f-b38a-e82345c7005f.log'] {
+  errno: -20,
+  code: 'ENOTDIR',
+  syscall: 'open',
+  path: '<home>/loom-judge/r-48f0a1bff8182ff0e43db4d798f020f08574e4f3-aafc6068/t/lj-42wDwC/h/logs/c11f37e9-83f6-495f-b38a-e82345c7005f.log'
+}
+--- crash.log of the daemon's home
+{
+  "ts": "2026-12-17T11:53:30.118Z",
+  "kind": "uncaughtException",
+  "signal": null,
+  "exitCode": null,
+  "error": {
+    "name": "Error",
+    "message": "ENOTDIR: not a directory, open '<home>/loom-judge/r-48f0a1bff8182ff0e43db4d798f020f08574e4f3-aafc6068/t/lj-42wDwC/h/logs/c11f37e9-83f6-495f-b38a-e82345c7005f.log'",
+    "stack": "Error: ENOTDIR: not a directory, open '<home>/loom-judge/r-48f0a1bff8182ff0e43db4d798f020f08574e4f3-aafc6068/t/lj-42wDwC/h/logs/c11f37e9-83f6-495f-b38a-e82345c7005f.log'"
+  },
+  "activeFsWatcherCount": 1,
+  "activeResourceCounts": {
+    "FSReqCallback": 1,
+    "PipeWrap": 2,
+    "TCPServerWrap": 1,
+    "FSEventWrap": 1,
+    "TCPSocketWrap": 2,
+    "TTYWrap": 1,
+    "Timeout": 19
+  },
+  "openFdCount": 31,
+  "memory": {
+    "rss": 197881856,
+    "heapTotal": 111513600,
+    "heapUsed": 79541896,
+    "external": 21130396,
+    "arrayBuffers": 498439
+  },
+  "uptimeSeconds": 0.875498248,
+  "pid": 958446,
+  "ppid": 958388,
+  "platform": "linux",
+  "nodeVersion": "v22.23.5"
+}
+

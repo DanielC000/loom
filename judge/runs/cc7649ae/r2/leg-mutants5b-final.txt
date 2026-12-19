@@ -1,0 +1,371 @@
+RAM-GATE FreePhysicalMemory=2977904KB min=524288KB waited=1s at 2026-12-05T20:42:39.747Z
+# MemAvailable=10828320kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): e146e99579f4c8cb2e48428133205a177de70022
+# leg: mutants5b  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): cd60d1cfb426e26e43862e7bc35db35e32a7c416
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 66efcb6986c10e2308d1c364c6b2c6d135ff0b165edf7ea19109543a1aa72067
+== control (unmutated): loom-gateway project_write_routes  ran=34 failed=0
+== m80 a-missing-name-is-not-refused-first  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  js_falsy(b.get("name")) || (repo_path.is_none() && vault_path.is_none())
++  (repo_path.is_none() && vault_path.is_none())
+m80 KILLED ran=34 failed=1
+test project_write_routes::tests::a_create_refusal_names_the_field_and_stores_nothing ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.22s
+thread 'project_write_routes::tests::a_create_refusal_names_the_field_and_stores_nothing' (2778779) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:245:9:
+  left: (400, "name must be a string")
+ right: (400, "name required, plus at least one of repoPath or vaultPath")
+== m81 a-non-text-path-is-treated-as-absent  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  Some(_) => Err(bad(format!("{name} must be a string"))),
++  Some(_) => Ok(None),
+m81 KILLED ran=34 failed=1
+test project_write_routes::tests::an_input_that_would_throw_in_the_reference_is_a_400_here ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.23s
+thread 'project_write_routes::tests::an_input_that_would_throw_in_the_reference_is_a_400_here' (2779341) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:287:9:
+  left: (400, "name required, plus at least one of repoPath or vaultPath")
+ right: (400, "repoPath must be a string")
+== m82 a-non-text-name-is-called-missing  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  return Err(bad("name must be a string"))
++  return Err(bad("name required, plus at least one of repoPath or vaultPath"))
+m82 KILLED ran=34 failed=1
+test project_write_routes::tests::an_input_that_would_throw_in_the_reference_is_a_400_here ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.20s
+thread 'project_write_routes::tests::an_input_that_would_throw_in_the_reference_is_a_400_here' (2779872) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:291:9:
+  left: (400, "name required, plus at least one of repoPath or vaultPath")
+ right: (400, "name must be a string")
+== m83 a-vault-only-create-asks-for-a-repo  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  p.is_dir(&v)
++  p.is_git_repo(&v)
+m83 KILLED ran=34 failed=3
+test project_write_routes::tests::a_repo_rebind_that_unpairs_a_vault_only_project_clears_the_fact ... FAILED
+test project_write_routes::tests::a_vault_only_project_binds_the_vault_as_its_repo_and_says_so ... FAILED
+test project_write_routes::tests::a_vault_only_project_cannot_unbind_or_unpair_its_vault_but_can_move_both ... FAILED
+thread 'project_write_routes::tests::a_repo_rebind_that_unpairs_a_vault_only_project_clears_the_fact' (2780275) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:524:37:
+thread 'project_write_routes::tests::a_vault_only_project_binds_the_vault_as_its_repo_and_says_so' (2780282) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:163:5:
+  left: 400
+ right: 201
+== m84 a-code-create-asks-only-for-a-directory  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  p.is_git_repo(&repo)
++  p.is_dir(&repo)
+m84 KILLED ran=34 failed=1
+test project_write_routes::tests::a_create_refusal_names_the_field_and_stores_nothing ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.24s
+thread 'project_write_routes::tests::a_create_refusal_names_the_field_and_stores_nothing' (2780682) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:131:46:
+== m85 a-vault-only-create-is-not-an-intentional-pairing  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  pairing_is_intentional: vault_only,
++  pairing_is_intentional: false,
+m85 KILLED ran=34 failed=1
+test project_write_routes::tests::a_vault_only_project_may_be_a_git_repository_itself ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.23s
+thread 'project_write_routes::tests::a_vault_only_project_may_be_a_git_repository_itself' (2781243) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:173:5:
+  left: 400
+ right: 201
+== m86 create-pins-no-registry-entry  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  pinned.extend(paths_of(&checked.repos));
++  let _ = &checked.repos;
+m86 KILLED ran=34 failed=1
+test project_write_routes::tests::a_registry_entry_is_pinned_at_create_and_when_a_patch_adds_it ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.23s
+thread 'project_write_routes::tests::a_registry_entry_is_pinned_at_create_and_when_a_patch_adds_it' (2781659) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:681:5:
+  left: (1, 0)
+ right: (1, 1)
+== m87 create-walks-no-primary-repo  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  let mut pinned = vec![final_repo.clone()];
++  let mut pinned: Vec<String> = Vec::new();
+m87 KILLED ran=34 failed=4
+test project_write_routes::tests::a_path_pinned_to_another_toplevel_refuses_the_create_with_a_409_and_stores_nothing ... FAILED
+test project_write_routes::tests::a_path_with_no_walk_is_a_failed_walk_that_pins_nothing_but_still_binds ... FAILED
+test project_write_routes::tests::a_rebind_onto_a_path_pinned_elsewhere_is_a_409_and_writes_nothing ... FAILED
+thread 'project_write_routes::tests::a_path_pinned_to_another_toplevel_refuses_the_create_with_a_409_and_stores_nothing' (2782088) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:304:5:
+  left: 201
+ right: 409
+thread 'project_write_routes::tests::a_path_with_no_walk_is_a_failed_walk_that_pins_nothing_but_still_binds' (2782089) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:330:5:
+== m88 create-answers-200  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  Ok((StatusCode::CREATED, Json(body)).into_response())
++  Ok((StatusCode::OK, Json(body)).into_response())
+m88 KILLED ran=34 failed=26
+test project_write_routes::tests::a_create_applies_the_human_only_fields_and_surfaces_a_gate_warning ... FAILED
+test project_write_routes::tests::a_code_project_is_created_with_every_default_and_listed ... FAILED
+test project_write_routes::tests::a_code_project_with_a_vault_keeps_both_and_is_not_vault_only ... FAILED
+thread 'project_write_routes::tests::a_create_applies_the_human_only_fields_and_surfaces_a_gate_warning' (2782513) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:204:5:
+  left: 200
+ right: 201
+thread 'project_write_routes::tests::a_code_project_is_created_with_every_default_and_listed' (2782511) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:144:5:
+== m89 a-pin-conflict-is-a-400  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  ApiError::new(ErrorKind::Conflict, text).into()
++  ApiError::new(ErrorKind::Invalid, text).into()
+m89 KILLED ran=34 failed=2
+test project_write_routes::tests::a_path_pinned_to_another_toplevel_refuses_the_create_with_a_409_and_stores_nothing ... FAILED
+test project_write_routes::tests::a_rebind_onto_a_path_pinned_elsewhere_is_a_409_and_writes_nothing ... FAILED
+test result: FAILED. 32 passed; 2 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.23s
+thread 'project_write_routes::tests::a_path_pinned_to_another_toplevel_refuses_the_create_with_a_409_and_stores_nothing' (2783012) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:304:5:
+  left: 400
+ right: 409
+thread 'project_write_routes::tests::a_rebind_onto_a_path_pinned_elsewhere_is_a_409_and_writes_nothing' (2783019) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:572:5:
+== m90 a-reserved-project-may-be-rebound  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  if p.reserved {
++  if false {
+m90 KILLED ran=34 failed=1
+test project_write_routes::tests::a_repo_rebind_is_refused_for_a_reserved_project_a_non_repo_and_live_worktree_sessions ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.24s
+thread 'project_write_routes::tests::a_repo_rebind_is_refused_for_a_reserved_project_a_non_repo_and_live_worktree_sessions' (2783521) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:547:5:
+  left: (400, "cannot rebind repoPath while 1 live worktree session(s) exist for this project — stop them first (wt1)")
+ right: (400, "cannot rebind the repoPath of a reserved/system project (your platform home board)")
+== m91 a-blank-name-or-repo-is-accepted  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  Some(Value::String(s)) if !non_blank || !js_trim(s).is_empty() => Ok(Some(s)),
++  Some(Value::String(s)) => Ok(Some(s)),
+m91 KILLED ran=34 failed=1
+test project_write_routes::tests::a_patch_field_of_the_wrong_type_is_refused_with_its_own_message ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.22s
+thread 'project_write_routes::tests::a_patch_field_of_the_wrong_type_is_refused_with_its_own_message' (2783923) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:131:46:
+== m92 a-patched-name-is-not-trimmed  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  .map(|n| js_trim(n).to_owned())
++  .map(|n| n.to_owned())
+m92 KILLED ran=34 failed=1
+test project_write_routes::tests::a_rename_trims_the_name_and_answers_the_project_with_an_empty_stale_prompt_list ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.27s
+thread 'project_write_routes::tests::a_rename_trims_the_name_and_answers_the_project_with_an_empty_stale_prompt_list' (2784426) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:404:5:
+  left: (String("  new name  "), Array [])
+ right: (String("new name"), Array [])
+== m93 an-echoed-registry-meets-the-live-guard  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  if serde_json::to_string(&checked.value).ok() != serde_json::to_string(&p.repos).ok() {
++  if true {
+m93 KILLED ran=34 failed=1
+test project_write_routes::tests::an_echoed_registry_is_a_no_op_that_neither_nudges_nor_meets_the_live_worktree_guard ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.26s
+thread 'project_write_routes::tests::an_echoed_registry_is_a_no_op_that_neither_nudges_nor_meets_the_live_worktree_guard' (2784987) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:617:5:
+  left: 400
+ right: 200
+== m94 a-registry-edit-ignores-live-worktrees  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  check_live_worktree_sessions(&live).map_err(refused)?;
++  let _ = &live;
+m94 KILLED ran=34 failed=1
+test project_write_routes::tests::an_echoed_registry_is_a_no_op_that_neither_nudges_nor_meets_the_live_worktree_guard ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.35s
+thread 'project_write_routes::tests::an_echoed_registry_is_a_no_op_that_neither_nudges_nor_meets_the_live_worktree_guard' (2785699) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:620:5:
+  left: 200
+ right: 400
+== m95 the-leads-are-not-told  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  .chain(leads.iter().map(|s| (s, &lead_note)))
++  
+m95 KILLED ran=34 failed=1
+test project_write_routes::tests::a_registry_edit_is_stored_and_a_real_change_nudges_live_managers_and_leads_best_effort ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.42s
+thread 'project_write_routes::tests::a_registry_edit_is_stored_and_a_real_change_nudges_live_managers_and_leads_best_effort' (2786761) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:598:55:
+== m96 the-lead-note-does-not-name-the-project  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  compose_repo_registry_change_note(diff, Some(project_name))
++  compose_repo_registry_change_note(diff, None)
+m96 KILLED ran=34 failed=1
+test project_write_routes::tests::a_registry_edit_is_stored_and_a_real_change_nudges_live_managers_and_leads_best_effort ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.25s
+thread 'project_write_routes::tests::a_registry_edit_is_stored_and_a_real_change_nudges_live_managers_and_leads_best_effort' (2787487) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:600:5:
+== m97 a-failed-nudge-fails-the-write  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  tracing::warn!(session = %session.id, %error, "the repo registry note was not delivered");
++  return Err(bad(error));
+m97 KILLED ran=34 failed=1
+test project_write_routes::tests::a_registry_edit_is_stored_and_a_real_change_nudges_live_managers_and_leads_best_effort ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.25s
+thread 'project_write_routes::tests::a_registry_edit_is_stored_and_a_real_change_nudges_live_managers_and_leads_best_effort' (2787956) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:594:5:
+  left: 400
+ right: 200
+== m98 every-rename-tells-the-viewport  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  if w.name.is_some() && state.store.project_has_questions(id.clone()).await? {
++  if w.name.is_some() {
+m98 KILLED ran=34 failed=1
+test project_write_routes::tests::a_rename_tells_the_viewport_only_when_the_project_has_questions ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.22s
+thread 'project_write_routes::tests::a_rename_tells_the_viewport_only_when_the_project_has_questions' (2788519) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:434:5:
+== m99 every-patch-of-a-project-with-questions-tells-the-viewport  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  if w.name.is_some() && state.store.project_has_questions(id.clone()).await? {
++  if state.store.project_has_questions(id.clone()).await? {
+m99 KILLED ran=34 failed=1
+test project_write_routes::tests::a_rename_tells_the_viewport_only_when_the_project_has_questions ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.22s
+thread 'project_write_routes::tests::a_rename_tells_the_viewport_only_when_the_project_has_questions' (2788996) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:438:5:
+== m100 a-rebind-is-not-rechecked-against-the-registry  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  if (w.repo_path.is_some() || vault.is_some()) && !p.repos.is_empty() {
++  if false {
+m100 KILLED ran=34 failed=1
+test project_write_routes::tests::a_registry_entry_that_aliases_the_primary_is_refused_and_so_is_a_rebind_that_creates_the_alias ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.24s
+thread 'project_write_routes::tests::a_registry_entry_that_aliases_the_primary_is_refused_and_so_is_a_rebind_that_creates_the_alias' (2789483) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:635:5:
+  left: 200
+ right: 400
+== m101 the-patch-triple-check-never-runs  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  if w.repo_path.is_some() || vault.is_some() || registry.value.is_some() {
++  if false {
+m101 KILLED ran=34 failed=3
+test project_write_routes::tests::a_vault_patch_that_lands_inside_a_registered_repo_is_refused_though_the_vault_field_alone_looks_fine ... FAILED
+test project_write_routes::tests::a_vault_path_patch_is_validated_unbound_and_kept_out_of_the_repo ... FAILED
+test project_write_routes::tests::a_vault_that_is_another_projects_repo_is_refused_at_patch ... FAILED
+thread 'project_write_routes::tests::a_vault_patch_that_lands_inside_a_registered_repo_is_refused_though_the_vault_field_alone_looks_fine' (2790177) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:648:5:
+  left: 200
+ right: 400
+thread 'project_write_routes::tests::a_vault_path_patch_is_validated_unbound_and_kept_out_of_the_repo' (2790180) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:488:5:
+== m102 the-patch-drops-the-registry  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-          repos: registry.value.clone(),
++          repos: None,
+m102 KILLED ran=34 failed=5
+test project_write_routes::tests::a_registry_edit_is_stored_and_a_real_change_nudges_live_managers_and_leads_best_effort ... FAILED
+test project_write_routes::tests::a_registry_entry_is_pinned_at_create_and_when_a_patch_adds_it ... FAILED
+test project_write_routes::tests::a_registry_entry_that_aliases_the_primary_is_refused_and_so_is_a_rebind_that_creates_the_alias ... FAILED
+thread 'project_write_routes::tests::a_registry_edit_is_stored_and_a_real_change_nudges_live_managers_and_leads_best_effort' (2790584) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:595:5:
+  left: Array []
+ right: Array [Object {"key": String("web"), "path": String("/code/reg-web")}]
+thread 'project_write_routes::tests::a_registry_entry_is_pinned_at_create_and_when_a_patch_adds_it' (2790593) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:685:5:
+== m103 the-patch-drops-the-vault  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-          vault_path: vault.clone(),
++          vault_path: None,
+m103 KILLED ran=34 failed=1
+test project_write_routes::tests::a_vault_path_patch_is_validated_unbound_and_kept_out_of_the_repo ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.22s
+thread 'project_write_routes::tests::a_vault_path_patch_is_validated_unbound_and_kept_out_of_the_repo' (2791220) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:483:5:
+  left: (200, String(""))
+ right: (200, String("/notes/v"))
+== m104 the-patch-drops-the-repo  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-          repo_path: w.repo_path.clone(),
++          repo_path: None,
+m104 KILLED ran=34 failed=4
+test project_write_routes::tests::a_path_another_project_holds_with_the_same_toplevel_binds_at_create_and_at_rebind ... FAILED
+test project_write_routes::tests::a_rebind_onto_a_path_pinned_elsewhere_is_a_409_and_writes_nothing ... FAILED
+test project_write_routes::tests::a_repo_rebind_with_no_live_session_moves_the_repo_and_its_pin ... FAILED
+thread 'project_write_routes::tests::a_path_another_project_holds_with_the_same_toplevel_binds_at_create_and_at_rebind' (2791916) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:697:5:
+  left: (200, String("/code/sh-own"))
+ right: (200, String("/code/sh-held"))
+thread 'project_write_routes::tests::a_rebind_onto_a_path_pinned_elsewhere_is_a_409_and_writes_nothing' (2791931) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:572:5:
+== m105 the-patch-drops-noGateByDesign  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-          no_gate_by_design: no_gate,
++          no_gate_by_design: None,
+m105 KILLED ran=34 failed=1
+test project_write_routes::tests::the_human_only_fields_are_stored_by_a_patch ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.21s
+thread 'project_write_routes::tests::the_human_only_fields_are_stored_by_a_patch' (2792476) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:464:5:
+  left: (Array [String("/code/hf-ref")], Bool(false), Array [String("a/**")])
+ right: (Array [String("/code/hf-ref")], Bool(true), Array [String("a/**")])
+== m106 the-patch-drops-denyGlobs  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-          deny_globs,
++          deny_globs: None,
+m106 KILLED ran=34 failed=1
+test project_write_routes::tests::the_human_only_fields_are_stored_by_a_patch ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.24s
+thread 'project_write_routes::tests::the_human_only_fields_are_stored_by_a_patch' (2792931) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:464:5:
+  left: (Array [String("/code/hf-ref")], Bool(true), Array [String("mockups/**")])
+ right: (Array [String("/code/hf-ref")], Bool(true), Array [String("a/**")])
+== m107 the-patch-drops-referenceRepos  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-          reference_repos,
++          reference_repos: None,
+m107 KILLED ran=34 failed=1
+test project_write_routes::tests::the_human_only_fields_are_stored_by_a_patch ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.20s
+thread 'project_write_routes::tests::the_human_only_fields_are_stored_by_a_patch' (2793389) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:464:5:
+  left: (Array [], Bool(true), Array [String("a/**")])
+ right: (Array [String("/code/hf-ref")], Bool(true), Array [String("a/**")])
+== m108 a-rebind-is-not-walked  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  let mut pinned: Vec<String> = w.repo_path.iter().cloned().collect();
++  let mut pinned: Vec<String> = Vec::new();
+m108 KILLED ran=34 failed=1
+test project_write_routes::tests::a_path_another_project_holds_with_the_same_toplevel_binds_at_create_and_at_rebind ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.21s
+thread 'project_write_routes::tests::a_path_another_project_holds_with_the_same_toplevel_binds_at_create_and_at_rebind' (2793746) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:697:5:
+  left: (409, Null)
+ right: (200, String("/code/sh-held"))
+== m109 the-stale-prompt-list-is-always-empty  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  body["staleStartupPrompts"] = Value::Array(stale);
++  body["staleStartupPrompts"] = Value::Array(Vec::new());
+m109 KILLED ran=34 failed=1
+test project_write_routes::tests::a_rename_names_the_agents_whose_prompt_still_quotes_the_old_name ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.21s
+thread 'project_write_routes::tests::a_rename_names_the_agents_whose_prompt_still_quotes_the_old_name' (2794243) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:453:5:
+  left: Array []
+ right: Array [Object {"agentId": String("ag-l"), "agentName": String("lead"), "staleFields": Array [String("name")]}]
+== m110 the-patch-drops-the-warning  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  body["warning"] = Value::String(warning);
++  let _ = warning;
+m110 KILLED ran=34 failed=1
+test project_write_routes::tests::a_registry_edit_that_draws_a_gate_warning_answers_it ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.22s
+thread 'project_write_routes::tests::a_registry_edit_that_draws_a_gate_warning_answers_it' (2794775) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:212:48:
+== m111 the-create-drops-the-warning  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  project_response(&project, checked.warning)
++  project_response(&project, None)
+m111 KILLED ran=34 failed=1
+test project_write_routes::tests::a_create_applies_the_human_only_fields_and_surfaces_a_gate_warning ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.23s
+thread 'project_write_routes::tests::a_create_applies_the_human_only_fields_and_surfaces_a_gate_warning' (2795360) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:212:48:
+== m112 a-vault-only-patch-is-not-an-intentional-pairing  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  (state.projects.probe.clone(), p.vault_only);
++  (state.projects.probe.clone(), false);
+m112 KILLED ran=34 failed=1
+test project_write_routes::tests::a_vault_only_project_cannot_unbind_or_unpair_its_vault_but_can_move_both ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 367 filtered out; finished in 0.21s
+thread 'project_write_routes::tests::a_vault_only_project_cannot_unbind_or_unpair_its_vault_but_can_move_both' (2795994) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:514:5:
+  left: (400, Null)
+ right: (200, Bool(true))
+== control (unmutated): loom-gateway tier::tests  ran=17 failed=0
+== m113 project-create-needs-no-human-secret  file=crates/loom-gateway/src/lib.rs  filter=tier::tests
+-  Tier::Human, Verb::Post, "/api/projects", project_write_routes::create
++  Tier::Public, Verb::Post, "/api/projects", project_write_routes::create
+m113 KILLED ran=17 failed=10
+test remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier ... FAILED
+test remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted ... FAILED
+test remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both ... FAILED
+thread 'remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier' (2796759) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted' (2796761) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both' (2796760) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first' (2796769) panicked at crates/loom-gateway/src/tier.rs:162:9:
+== m114 project-patch-needs-no-human-secret  file=crates/loom-gateway/src/lib.rs  filter=tier::tests
+-  Tier::Human, Verb::Patch, "/api/projects/{id}", project_write_routes::update
++  Tier::Public, Verb::Patch, "/api/projects/{id}", project_write_routes::update
+m114 KILLED ran=17 failed=10
+test remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier ... FAILED
+test remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted ... FAILED
+test remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both ... FAILED
+thread 'remote_tier::tests::every_registered_row_is_tier_zero_remotely_unless_listed_and_a_head_never_inherits_its_gets_tier' (2797099) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::the_config_gets_are_public_on_loopback_and_refused_remotely_and_only_two_heads_are_admitted' (2797101) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'remote_tier::tests::every_tier_one_row_is_a_registered_route_or_a_named_unported_one_and_never_both' (2797100) panicked at crates/loom-gateway/src/tier.rs:162:9:
+thread 'tier::tests::a_method_a_route_does_not_answer_is_the_apps_json_404_and_is_never_guarded_first' (2797109) panicked at crates/loom-gateway/src/tier.rs:162:9:
+== control (unmutated): loom-gateway project_validate::probe  ran=12 failed=0
+== m115 a-symlinked-dot-git-is-a-toplevel  file=crates/loom-gateway/src/project_validate/probe.rs  filter=project_validate::probe
+-  if meta.file_type().is_symlink() {
++  if false {
+m115 KILLED ran=12 failed=1
+test project_validate::probe::tests::a_symlinked_dot_git_is_refused ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 389 filtered out; finished in 0.04s
+thread 'project_validate::probe::tests::a_symlinked_dot_git_is_refused' (2797778) panicked at crates/loom-gateway/src/project_validate/probe/tests.rs:150:5:
+== m116 a-dot-git-file-is-a-toplevel  file=crates/loom-gateway/src/project_validate/probe.rs  filter=project_validate::probe
+-  if !meta.is_dir() {
++  if false {
+m116 KILLED ran=12 failed=1
+test project_validate::probe::tests::a_dot_git_file_is_a_pointer_not_a_toplevel ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 389 filtered out; finished in 0.04s
+thread 'project_validate::probe::tests::a_dot_git_file_is_a_pointer_not_a_toplevel' (2798109) panicked at crates/loom-gateway/src/project_validate/probe/tests.rs:115:32:
+== m117 a-commondir-file-is-ignored  file=crates/loom-gateway/src/project_validate/probe.rs  filter=project_validate::probe
+-  if git.join("commondir").exists() {
++  if false {
+m117 KILLED ran=12 failed=1
+test project_validate::probe::tests::a_dot_git_directory_with_its_own_commondir_is_refused ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 389 filtered out; finished in 0.04s
+thread 'project_validate::probe::tests::a_dot_git_directory_with_its_own_commondir_is_refused' (2798564) panicked at crates/loom-gateway/src/project_validate/probe/tests.rs:125:32:
+== m118 the-toplevel-walk-never-goes-up  file=crates/loom-gateway/src/project_validate/probe.rs  filter=project_validate::probe
+-  Some(parent) if fold(&parent.to_string_lossy()) != fold(&current.to_string_lossy()) => current = parent.to_path_buf(),
++  Some(_) => return Err(refuse("stopped".to_owned())),
+m118 KILLED ran=12 failed=2
+test project_validate::probe::tests::a_walk_that_reaches_the_filesystem_root_finds_no_toplevel ... FAILED
+test project_validate::probe::tests::the_trusted_toplevel_is_the_first_directory_up_that_holds_a_plain_dot_git ... FAILED
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 389 filtered out; finished in 0.04s
+thread 'project_validate::probe::tests::a_walk_that_reaches_the_filesystem_root_finds_no_toplevel' (2798947) panicked at crates/loom-gateway/src/project_validate/probe/tests.rs:138:5:
+thread 'project_validate::probe::tests::the_trusted_toplevel_is_the_first_directory_up_that_holds_a_plain_dot_git' (2798953) panicked at crates/loom-gateway/src/project_validate/probe/tests.rs:99:5:
+  left: Err("canonicalGit: refusing — stopped (docs/decisions/3a5c5d4a).")
+ right: Ok("<home>/loom-judge/r-cc7649ae-f1/t/loom-gw-probe-trusted-2798939-10/repo")
+== m119 a-missing-start-resolves-to-itself  file=crates/loom-gateway/src/project_validate/probe.rs  filter=project_validate::probe
+-  .map_err(|_| refuse(format!("\"{start}\" does not resolve to a real, existing directory")))?;
++  .unwrap_or_else(|_| resolved.clone());
+m119 KILLED ran=12 failed=1
+test project_validate::probe::tests::a_path_that_is_not_a_real_directory_has_no_trusted_toplevel ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 389 filtered out; finished in 0.04s
+thread 'project_validate::probe::tests::a_path_that_is_not_a_real_directory_has_no_trusted_toplevel' (2799289) panicked at crates/loom-gateway/src/project_validate/probe/tests.rs:106:5:
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): cd60d1cfb426e26e43862e7bc35db35e32a7c416
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 66efcb6986c10e2308d1c364c6b2c6d135ff0b165edf7ea19109543a1aa72067
+EXIT=0

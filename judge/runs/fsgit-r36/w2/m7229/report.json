@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7229-exclude-forgets-injected-skills-r36",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status",
+  "check": "setup (PLANTED): the daemon-form status (-z, default untracked mode, not filtered) of the empty, tracked-edit and settings workers -- expected [\"\",\" M shared.txt\\u0000\",\"?? .claude/settings.local.json\\u0000\"] got [\"?? .claude/skills/\\u0000\",\" M shared.txt\\u0000?? .claude/skills/\\u0000\",\"?? .claude/settings.local.json\\u0000?? .claude",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "setup (PLANTED): the daemon-form status (-z, default untracked mode, not filtered) of the empty, tracked-edit and settings workers -- expected [\"\",\" M shared.txt\\u0000\",\"?? .claude/settings.local.json\\u0000\"] got [\"?? .claude/skills/\\u0000\",\" M shared.txt\\u0000?? .claude/skills/\\u0000\",\"?? .claude/settings.local.json\\u0000?? .claude",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "setup (PLANTED): the daemon-form status (-z, default untracked mode, not filtered) of the empty, tracked-edit and settings workers -- expected [\"\",\" M shared.txt\\u0000\",\"?? .claude/settings.local.json\\u0000\"] got [\"?? .claude/skills/\\u0000\",\" M shared.txt\\u0000?? .claude/skills/\\u0000\",\"?? .claude/settings.local.json\\u0000?? .claude",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4b9e7692d3390d8157f92c5f79f5f1306e019d78",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T01:24:13.905Z"
+ }
+]

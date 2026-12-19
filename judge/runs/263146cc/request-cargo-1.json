@@ -1,0 +1,30 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-session", "loom-store"],
+  "testFilter": [
+    "tests_intended::",
+    "tests_exit_write::",
+    "session_exit::tests::",
+    "a_call_whose_actor_dies",
+    "every_handle_call_answers",
+    "a_later_session_of_the_same_id",
+    "a_stop_clears_the_queue"
+  ],
+  "expectTests": [
+    "tests_intended::an_exit_after_kill_tree_is_intended",
+    "tests_intended::a_kill_tree_of_a_root_with_no_pid_files_no_spawn_failure",
+    "tests_intended::only_a_refusal_that_passes_is_transient",
+    "tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended",
+    "tests::a_call_whose_actor_dies_before_it_answers_gets_the_exited_answer_per_method",
+    "tests::every_handle_call_answers_a_gone_session_as_an_exited_actor_does",
+    "tests::a_stop_clears_the_queue_kills_the_tree_and_ends_the_session",
+    "actor::tests::a_stop_clears_the_queue_and_holds_every_later_drain",
+    "registry::tests::a_later_session_of_the_same_id_neither_inherits_nor_loses_census_rows",
+    "session_exit::tests::the_exit_row_and_the_busy_clear_commit_in_one_transaction",
+    "session_exit::tests::the_last_error_and_the_event_commit_in_one_transaction",
+    "session_exit::tests::a_spawn_failure_sets_the_last_error_and_files_the_event_under_the_parent"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

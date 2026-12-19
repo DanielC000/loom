@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4221-a-binary-file-gets-a-base-snapshot",
+  "firstPass": "killed",
+  "scenario": "skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one",
+  "check": "(binary) a binary file is byte for byte as it was, with no base snapshot and no backup -- expected [0,false,false] got [0,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(binary) a binary file is byte for byte as it was, with no base snapshot and no backup -- expected [0,false,false] got [0,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(binary) a binary file is byte for byte as it was, with no base snapshot and no backup -- expected [0,false,false] got [0,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-03T00:54:13.796Z"
+ }
+]

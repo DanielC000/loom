@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7228-settings-local-json-is-work-r36\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status  after a restart, stopped workers with a tracked edit, a mixed tree or a tracked .claude edit keep their worktree; a clean one, a staged skill file or an untracked .claude path do not  (9 checks, 195748ms)
+        x the boot's worktree pass finished: the four clean workers' worktrees and then their merged branches are gone -- expected true got false
+        x the clean worker, the staged skill file worker and the two untracked .claude path workers lose their directory and their branch -- expected [[false,false,false,false],[true,true,true,true]] got [[false,false,false,true],[true,true,true,false]]
+        x the retained list names exactly the three kept workers -- expected ["3a362c1a-bd83-4746-a4a6-d6558064aeaa","6e921724-88af-4b88-9559-936eba076a65","f33f7640-1fd9-46e4-bf1b-211b60d78a6e"] got ["3a362c1a-bd83-4746-a4a6-d6558064aeaa","6e921724-88af-4b88-9559-936eba076a65","86f72fd1-f9b6-4ac6-902c-377518038b87","f33f7640-1fd9-46e4-bf1b-211b60d78a6e"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:6260) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status: kept D:\a\loom\loom\out-kept-failures\boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status-1797125312392.log
+
+EXIT=1

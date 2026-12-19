@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=2716364KB min=2621440KB waited=0s at 2026-12-01T15:09:02.737Z
+OK   m3604-an-event-trigger-advances-its-watermark-only-past-its-first-match  exit=1  killed (rule-3 confirmed) by pty-event-trigger-wakes-or-spawns-with-the-matched-events-whole-once-for-a-burst-and-skips-another-project-a-disabled-trigger-an-unrelated-kind-and-history: x on that later tick no matched trigger fired or was throttled for the same three reports again, and none was woken or started twice -- expected [0,[1  617s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

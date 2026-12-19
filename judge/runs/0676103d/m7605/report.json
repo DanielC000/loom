@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7605-checkmainlinemove-does-not-wait-for-its-head-read-on-the-landing-alone-r40",
+  "firstPass": "killed",
+  "scenario": "landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read",
+  "check": "(setup) the seeding landing merges, stores the watermark at the tip and files no mainline event -- expected [true,\"86cda8f7fb1e019536a05aaaea219a214233969b\",[]] got [true,null,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the seeding landing merges, stores the watermark at the tip and files no mainline event -- expected [true,\"024f51495e4cb0ad762ec19c2ed40b08fa05fd04\",[]] got [true,null,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the seeding landing merges, stores the watermark at the tip and files no mainline event -- expected [true,\"3c6173da6f181fa8ce5c7489780a7effe8247876\",[]] got [true,null,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "81253c7c237eac67c70682eda4366c8394b5d7c4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T17:56:35.524Z"
+ }
+]

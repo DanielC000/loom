@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=5369008KB min=2621440KB waited=0s at 2026-12-08T13:17:24.607Z
+(node:27996) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\dist\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+[diag] two-solo-merges-into-one-repository-each-land-their-own-commit-with-their-own-content: kept <home>\AppData\Local\Temp\judge-failures\two-solo-merges-into-one-repository-each-land-their-own-commit-with-their-own-co-1796735952496.log
+TypeError: fetch failed
+    at node:internal/deps/undici/undici:13510:13
+    at async globalThis.fetch (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/79193176150c/judge/lib/coverage.mjs:34:17)
+    at async Api.req (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/79193176150c/judge/lib/client.mjs:11:15)
+    at async soloVerdictOfOp (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/79193176150c/judge/lib/verdict-of-op.mjs:13:13)
+EXIT=1

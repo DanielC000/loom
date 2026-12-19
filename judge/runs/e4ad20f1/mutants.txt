@@ -1,0 +1,70 @@
+RAM-GATE FreePhysicalMemory=1558844KB min=524288KB waited=1s at 2026-12-08T02:18:40.470Z
+judgebox run, commit e2933db0d108b57e789534bee09d996f894a9492 tree 40cbbf4a8469eb2107911b70863322223df22d70 (card e4ad20f1, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/e4ad20f1/mutants.json m6214 m6215 m6216 m6217 m6218 m6219 m6220 m6221 m6222
+MEM MemAvailable: 11453000 kB
+== control (unmutated): loom-engine lib modal::tests::  ran=32 failed=0
+== m6214 u201c-is-not-a-quote-char  file=crates/loom-engine/src/modal.rs  filter=modal::tests::
+-  0x60 | 0x201c | 0x201d
++  0x60 | 0x201d
+m6214 KILLED ran=32 failed=1
+test modal::tests::a_closing_left_double_quote_quotes_the_footer ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::a_closing_left_double_quote_quotes_the_footer' (1624986) panicked at crates/loom-engine/src/modal/tests.rs:428:5:
+== m6215 u2018-is-not-a-quote-char  file=crates/loom-engine/src/modal.rs  filter=modal::tests::
+-  0x201d | 0x2018 | 0x2019
++  0x201d | 0x2019
+m6215 KILLED ran=32 failed=1
+test modal::tests::a_closing_left_single_quote_quotes_the_footer ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::a_closing_left_single_quote_quotes_the_footer' (1625309) panicked at crates/loom-engine/src/modal/tests.rs:433:5:
+== m6216 u2019-is-not-a-quote-char  file=crates/loom-engine/src/modal.rs  filter=modal::tests::
+-  0x2018 | 0x2019)
++  0x2018)
+m6216 KILLED ran=32 failed=1
+test modal::tests::a_closing_right_single_quote_quotes_the_footer ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::a_closing_right_single_quote_quotes_the_footer' (1625639) panicked at crates/loom-engine/src/modal/tests.rs:438:5:
+== m6217 echo-context-is-25  file=crates/loom-engine/src/modal.rs  filter=modal::tests::
+-  const ECHO_CONTEXT_UNITS: usize = 24;
++  const ECHO_CONTEXT_UNITS: usize = 25;
+m6217 KILLED ran=32 failed=1
+test modal::tests::an_echo_holding_exactly_the_context_width_is_a_fragment ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::an_echo_holding_exactly_the_context_width_is_a_fragment' (1625974) panicked at crates/loom-engine/src/modal/tests.rs:453:5:
+== m6218 echo-context-is-31  file=crates/loom-engine/src/modal.rs  filter=modal::tests::
+-  const ECHO_CONTEXT_UNITS: usize = 24;
++  const ECHO_CONTEXT_UNITS: usize = 31;
+m6218 KILLED ran=32 failed=1
+test modal::tests::an_echo_holding_exactly_the_context_width_is_a_fragment ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::an_echo_holding_exactly_the_context_width_is_a_fragment' (1626304) panicked at crates/loom-engine/src/modal/tests.rs:453:5:
+== m6219 echo-context-is-23  file=crates/loom-engine/src/modal.rs  filter=modal::tests::
+-  const ECHO_CONTEXT_UNITS: usize = 24;
++  const ECHO_CONTEXT_UNITS: usize = 23;
+m6219 KILLED ran=32 failed=1
+test modal::tests::an_echo_one_unit_short_of_the_context_width_is_not_a_fragment ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::an_echo_one_unit_short_of_the_context_width_is_not_a_fragment' (1626634) panicked at crates/loom-engine/src/modal/tests.rs:459:5:
+== m6220 echo-context-is-16  file=crates/loom-engine/src/modal.rs  filter=modal::tests::
+-  const ECHO_CONTEXT_UNITS: usize = 24;
++  const ECHO_CONTEXT_UNITS: usize = 16;
+m6220 KILLED ran=32 failed=1
+test modal::tests::an_echo_one_unit_short_of_the_context_width_is_not_a_fragment ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::an_echo_one_unit_short_of_the_context_width_is_not_a_fragment' (1626956) panicked at crates/loom-engine/src/modal/tests.rs:459:5:
+== m6221 fragment-minimum-is-inclusive  file=crates/loom-engine/src/modal.rs  filter=modal::tests::
+-  if footer.start - from < ECHO_MIN_UNITS {
++  if footer.start - from <= ECHO_MIN_UNITS {
+m6221 KILLED ran=32 failed=1
+test modal::tests::sixteen_units_of_context_pass_the_fragment_minimum ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::sixteen_units_of_context_pass_the_fragment_minimum' (1627298) panicked at crates/loom-engine/src/modal/tests.rs:465:5:
+== m6222 fragment-minimum-is-fifteen  file=crates/loom-engine/src/modal.rs  filter=modal::tests::
+-  if footer.start - from < ECHO_MIN_UNITS {
++  if footer.start - from < ECHO_MIN_UNITS - 1 {
+m6222 KILLED ran=32 failed=1
+test modal::tests::fifteen_units_of_context_fail_the_fragment_minimum ... FAILED
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::fifteen_units_of_context_fail_the_fragment_minimum' (1627650) panicked at crates/loom-engine/src/modal/tests.rs:471:5:
+EXIT-mutants=0
+EXIT=0

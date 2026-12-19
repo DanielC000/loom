@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/lib.rs b/crates/loom-gateway/src/lib.rs
+index ae2c9f53b..73217692d 100644
+--- a/crates/loom-gateway/src/lib.rs
++++ b/crates/loom-gateway/src/lib.rs
+@@ -175,7 +175,7 @@ pub fn gateway(state: AppState) -> Result<Gateway, String> {
+         .route(Tier::Human, Verb::Post, "/api/sessions/{id}/restore", session_routes::restore)
+         .route(Tier::Public, Verb::Get, "/api/sessions/{id}/wakes", event_routes::wakes)
+         .route(Tier::Public, Verb::Get, "/api/orchestration/events", event_routes::events)
+-        .route(Tier::Human, Verb::Post, "/api/orchestration/pause", orchestration_routes::pause)
++        .route(Tier::Public, Verb::Post, "/api/orchestration/pause", orchestration_routes::pause)
+         .route(Tier::Human, Verb::Post, "/api/orchestration/resume", orchestration_routes::resume)
+         .route(Tier::Public, Verb::Get, "/api/orchestration/status", orchestration_routes::status)
+         .route(Tier::Public, Verb::Get, "/api/archived-sessions", archive_routes::all_archived)

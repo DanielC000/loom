@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7848-rest-merge-route-bypasses-the-tracked-confirm-r24",
+  "firstPass": "killed",
+  "scenario": "db-a-merge-through-the-rest-route-leaves-one-settled-pass-row-for-the-workers-merge-key",
+  "check": "(row) exactly one row exists under the worker's merge key, settled with a pass verdict (TS L109 to L111) -- expected [{\"key\":\"merge:55f041d8-d08d-4a2a-b03b-11c76c94924f\",\"state\":\"settled\",\"verdict\":\"pass\"}] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(row) exactly one row exists under the worker's merge key, settled with a pass verdict (TS L109 to L111) -- expected [{\"key\":\"merge:c047759b-995a-44d2-a67d-9d9ee0165b9c\",\"state\":\"settled\",\"verdict\":\"pass\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(row) exactly one row exists under the worker's merge key, settled with a pass verdict (TS L109 to L111) -- expected [{\"key\":\"merge:056e9eb2-f22d-41ee-9281-d06d1b9a13e3\",\"state\":\"settled\",\"verdict\":\"pass\"}] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a56a2cbea23c7e72fe2e547383b209a0c89b8582",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T07:18:12.434Z"
+ }
+]

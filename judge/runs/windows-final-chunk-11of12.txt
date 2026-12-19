@@ -1,0 +1,49 @@
+chunk 11/12: 22 of 266 scenarios
+audit-and-card-policy-reads
+audit-requests-list
+worker-run-gate-result-detail-and-manager-surface
+orch-worker-message-idle-delivers-and-busy-queues-at-position-one
+connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest
+setup-templates-bind-bundled-profiles-and-gate-collisions
+companion-board-writes-confirm-and-authored-content
+contract-internal-routes
+contract-responses-tasks-memory-wake
+contract-tools-list-assistant
+skills-bundled-edit-and-reset
+main-moved-outside-loom-files-a-high-alert-at-the-next-landing
+orch-gate-observability-and-intents
+orch-companion-chat-reply-and-notify-lead
+worker-merge-subject-is-coerced
+platform-git-checkout-refuses-unsafe-names
+rest-loopback-write-guard
+rest-preset-prompts-crud
+queue-agent-entries-are-read-only
+session-stop-resume
+tasks-defer-items-handoff
+config-tiers-human-elevated-agent
+
+PASS  audit-and-card-policy-reads  audit timelines and card-policy views answer 404 for unknown ids and an empty shape for a card with no policy, and waivers validate their body  (13 checks, 1675ms)
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (14 checks, 16736ms)
+PASS  worker-run-gate-result-detail-and-manager-surface  run_gate results carry timing, steps and the op id for pass and fail, a failing run records its exit status and output, the op shows in the manager's gate history, and run_gate is not on the manager surface  (8 checks, 47448ms)
+PASS  orch-worker-message-idle-delivers-and-busy-queues-at-position-one  a message to an idle worker is delivered at once, a message to a busy worker is queued at position 1  (2 checks, 25896ms)
+PASS  connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest  no agent surface (worker, assistant, setup, platform) exposes a connection or host-key tool, and a stored connection secret appears nowhere in the daemon's data directory  (32 checks, 22761ms)
+PASS  setup-templates-bind-bundled-profiles-and-gate-collisions  applied template agents are bound to the existing bundled profiles with their roles, a human apply is allowed a field-carrying profile collision but never an elevated role, and a refused apply writes nothing  (13 checks, 2037ms)
+PASS  companion-board-writes-confirm-and-authored-content  board_create and board_update act only on act-granted projects from the owner's own turn with the owner's own words, confirm once then stay warm, authored_content_grant lets one write author its own text, and board_relocate always confirms  (27 checks, 17207ms)
+PASS  contract-internal-routes  the loopback internal routes answer with their full pinned status and body (update refusal, quarantine list/clear, shutdown without credentials, hook refusals)  (10 checks, 6397ms)
+PASS  contract-responses-tasks-memory-wake  the project memory tools, the wake timers, the card's requests and the decision lookup answer with their full pinned response shapes  (13 checks, 5215ms)
+PASS  contract-tools-list-assistant  a Companion (assistant role) session's mounts, its own loom-tasks list included, are pinned in full  (7 checks, 784ms)
+PASS  skills-bundled-edit-and-reset  editing a bundled skill marks it customized, reset restores the shipped text, and its update diff is readable  (9 checks, 1909ms)
+PASS  main-moved-outside-loom-files-a-high-alert-at-the-next-landing  a commit made on main outside Loom after a landing leaves the next landing in place but files one high mainline_moved_outside_loom alert naming the branch  (7 checks, 52888ms)
+PASS  orch-gate-observability-and-intents  gate_queue, gate_status, gate_history and gate_cancel report an empty gate, and a declared gate intent shows in the queue until it is withdrawn  (15 checks, 6097ms)
+PASS  orch-companion-chat-reply-and-notify-lead  chat_reply reaches a connected in-app chat and says so when nobody is listening; notify_lead files a durable message for the lead  (7 checks, 9615ms)
+PASS  worker-merge-subject-is-coerced  a card title that is not a conventional commit is coerced to chore: and the review says so  (3 checks, 29154ms)
+PASS  platform-git-checkout-refuses-unsafe-names  the Platform Lead's git_checkout refuses option-like, reflog and ref-path branch names itself and leaves HEAD where it was  (5 checks, 6708ms)
+PASS  rest-loopback-write-guard  writes need the loopback bearer secret; reads do not  (4 checks, 10ms)
+PASS  rest-preset-prompts-crud  preset prompt create/list/delete  (6 checks, 13ms)
+PASS  queue-agent-entries-are-read-only  a manager's queued direction cannot be edited, reordered or deleted by the human  (5 checks, 24655ms)
+PASS  session-stop-resume  graceful stop leaves a resumable session; resume restarts the engine with --resume <engine id>  (4 checks, 6481ms)
+PASS  tasks-defer-items-handoff  tasks_defer_item records a hand-off that the receiving card sees as incoming until it is acknowledged, declined or reopened  (12 checks, 5145ms)
+PASS  config-tiers-human-elevated-agent  human-only config keys are accepted over REST, refused to the elevated platform agent, and unreachable to managers  (6 checks, 12214ms)
+
+22/22 scenarios green, 222 checks, 0 skipped
+CHUNK 11/12 EXIT=0

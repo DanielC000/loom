@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-c92841049ee2fb5520e8e1c4c9441c6765959d04-d7ca1c8b-lane1/packages/daemon/.judge-mutant-m7627-companion-home-migration-accepts-any-parsed-blob-r23/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once  a legacy global home key planted beside no companion, one companion, a corrupt or wrong-shape blob and two companions: the daemon boots every time, the key is removed every time, the home reads back only for the single companion with a valid blob, and a further boot changes nothing  (14 checks, 44380ms)
+        x (d, added, not a TS row) no value is stored under the companion's own home key (the home read hides a malformed one) -- expected null got "{}"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3429715) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once: kept <home>/loom-judge/r-c92841049ee2fb5520e8e1c4c9441c6765959d04-d7ca1c8b/out-kept-failures-linux-m7627-companion-home-migration-accepts-any-parsed-blob-r23/db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dr-1797467593512.log
+
+EXIT=1

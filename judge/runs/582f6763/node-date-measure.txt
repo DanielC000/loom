@@ -1,0 +1,46 @@
+Measurement of Node's `new Date(x)` over every shape a claude-usage.json timestamp member can take (card 582f6763).
+Spec for crates/loom/src/usage: TS `isLikelyNearClaudeUsageLimit` (orchestration/usage-awareness.ts:85) reads `lastRateLimitAt`/`lastResetsAt` with `!x` and `new Date(x)`.
+Produced by running a small script over the list below with Node v22.16.0. Block A: TZ=UTC. Block B: the host's own zone (Windows Node ignores a named TZ, so this is the host zone, one hour east of UTC); only the shapes that differ are shown.
+
+Block A (TZ=UTC)
+"2026-12-15T10:00:00Z"	truthy=true	ms=1797328800000
+"2026-12-15T10:00:00.123Z"	truthy=true	ms=1797328800123
+"2026-12-15T10:00:00.123456Z"	truthy=true	ms=1797328800123
+"2026-12-15T10:00:00+01:00"	truthy=true	ms=1797325200000
+"2026-12-15T10:00:00-05:30"	truthy=true	ms=1797348600000
+"2026-12-15T10:00Z"	truthy=true	ms=1797328800000
+"2026-12-15"	truthy=true	ms=1797292800000
+"2026-12"	truthy=true	ms=1796083200000
+"2026"	truthy=true	ms=1767225600000
+"2026-12-15T10:00:00"	truthy=true	ms=1797328800000
+"2026-12-15T10:00"	truthy=true	ms=1797328800000
+"2026-12-15 10:00:00"	truthy=true	ms=1797328800000
+"2026-12-15 10:00:00Z"	truthy=true	ms=1797328800000
+"2026-12-15T10:00:00+0100"	truthy=true	ms=1797325200000
+"2026-12-15t10:00:00z"	truthy=true	ms=1797328800000
+"Dec 15 2026"	truthy=true	ms=1797292800000
+"2026-1-5"	truthy=true	ms=1767571200000
+""	truthy=false	ms=NaN
+" "	truthy=true	ms=NaN
+"not a date"	truthy=true	ms=NaN
+"2026-13-01T00:00:00Z"	truthy=true	ms=NaN
+1765792800000	truthy=true	ms=1765792800000
+0	truthy=false	ms=0
+true	truthy=true	ms=1
+false	truthy=false	ms=0
+null	truthy=false	ms=0
+[]	truthy=true	ms=NaN
+{}	truthy=true	ms=NaN
+JSON.parse with a leading BOM: throws
+JSON.parse with CRLF whitespace: {"lastRateLimitAt":"2026-12-15T10:00:00Z"}
+
+Block B (host zone, UTC+1): the shapes that carry no offset move with the zone
+"2026-12-15T10:00:00"	truthy=true	ms=1797325200000
+"2026-12-15T10:00"	truthy=true	ms=1797325200000
+"2026-12-15 10:00:00"	truthy=true	ms=1797325200000
+"Dec 15 2026"	truthy=true	ms=1797289200000
+"2026-1-5"	truthy=true	ms=1767567600000
+
+What the Rust read matches (crates/loom-contract/src/iso_date.rs `parse_iso_ms`, already measured against Node by its own tests): a full ISO date-time with Z or a colon offset, date-only/year-month/year (UTC), fractions (first three digits).
+What it does NOT match, named gaps: a date-time with no offset (Node reads it as LOCAL time, so the answer depends on the host zone), a space instead of T, an offset without its colon, lowercase t/z, legacy spellings (`Dec 15 2026`, `2026-1-5`). Each is None in Rust, so a `lastResetsAt` of that shape is treated as unparsable (falls to the recency arm) where Node would read it as a reset time. Loom's own writer only ever wrote `toISOString()` (`Z`, three-digit fraction).
+JSON number members: Node reads a number as epoch milliseconds (truthy unless 0). Rust matches that for a finite number inside the ECMAScript range. `true` (ms=1), arrays and objects are NOT matched: Rust reads them as absent/unparsable (named gap; the writer never writes them).

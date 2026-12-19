@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-boot-fans-the-grants-of-a-profile-out-to-its-agents-once-keeping-only-what-each-project-reaches  a database that still holds credential grants on its profiles and none on its agents is migrated at boot so each agent holds its profile's connections and capabilities united with its own, minus connections scoped to another project and with a capability's cross-project binding stripped but its slug kept, the summary records the moved, dropped, stripped and dangling grants and the orphan profile, a null-role profile's fanned-out grants are recorded as exempt, and a second boot changes nothing  (23 checks, 3330ms)
+        x a project-two agent keeps the capability by slug with its project-one binding stripped, and loses project one's connection -- expected [["c5ac3ed1-ea7f-4629-b4b5-355ecc720d64","5b6f875f-1b95-4c79-bf1e-8629d7c06b14","conn-ghost-deleted"],[{"slug":"cap-x"},{"slug":"cap-y"}]] got [["c5ac3ed1-ea7f-4629-b4b5-355ecc720d64","5b6f875f-1b95-4c79-bf1e-8629d7c06b14","conn-ghost-deleted"],[{"slug":"cap-x","connectionId":"990a56aa-db2a-4a06-b7b2-9b86f677093b"},{"slug":"cap-y"}]]
+        x the summary records the project-two agent's dropped connection and stripped capability binding -- expected [[{"kind":"connection","connectionId":"990a56aa-db2a-4a06-b7b2-9b86f677093b"}],[{"slug":"cap-x","connectionId":"990a56aa-db2a-4a06-b7b2-9b86f677093b"}]] got [[{"kind":"connection","connectionId":"990a56aa-db2a-4a06-b7b2-9b86f677093b"}],[]]
+        x the notice names a moved connection by its name and reports a stripped capability binding as kept with the connection removed -- expected [true,true,false] got [true,false,false]
+
+0/1 scenarios green (stopped at first red: --bail), 23 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:7809) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

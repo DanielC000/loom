@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m1646-an-exited-manager-is-never-archived\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-manager-exiting-with-live-workers-stays-listed-with-an-alert-and-a-childless-one-is-archived  a manager whose engine exits while two of its workers are still live is not archived: it stays on the live list with an orphaned-fleet notice naming the count and one alert event listing both worker ids, while a manager with no workers, or whose only worker already ended, is archived with no alert, and so is a worker that exits  (12 checks, 87179ms)
+        x a worker that exits is archived and raises no fleet alert -- expected [true,0] got [false,0]
+        x a manager with no workers is archived with no alert -- expected [true,0] got [false,0]
+        x a manager whose only worker already ended is archived with no alert -- expected [true,0] got [false,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3240) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-manager-exiting-with-live-workers-stays-listed-with-an-alert-and-a-childless-one-is-archived: kept D:\a\loom\loom\out-kept-failures\db-manager-exiting-with-live-workers-stays-listed-with-an-alert-and-a-childless--1797202169404.log
+
+EXIT=1

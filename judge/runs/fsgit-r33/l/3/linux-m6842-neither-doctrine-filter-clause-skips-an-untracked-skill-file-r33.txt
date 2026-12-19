@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9962520KB min=2621440KB waited=0s at 2026-12-10T13:33:50.683Z
+OK   m6842-neither-doctrine-filter-clause-skips-an-untracked-skill-file-r33  exit=1  killed (rule-3 confirmed) by boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise: x the two landed workers (the second with an untracked injected skill file) are finalized: worktree and branch gone, card done, one merge_done each --  452s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

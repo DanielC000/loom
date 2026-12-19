@@ -1,0 +1,80 @@
+RAM-GATE MemAvailable=14873040KB min=2621440KB waited=0s at 2026-12-10T06:11:07.862Z
+chunk 30/40: 32 of 1272 scenarios
+audit-suggest-preset-and-end-me
+db-platform-home-marker-names-it-after-a-fresh-boot-survives-a-rename-and-a-lost-marker-is-stamped-back-by-name
+db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event
+db-scheduler-fires-a-due-schedule-only-when-enabled
+db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed
+db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none
+merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first
+manager-checkout-refuses-while-a-worker-branch-is-unmerged-even-when-its-name-is-shadowed
+merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart
+merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit
+merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it
+merge-quarantine-boot-migrates-a-latch-filed-under-a-stale-subfolder-key-so-a-clear-removes-it-for-good
+merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-not-registered-to-the-missing-folder-inside-it-and-holds-no-unrelated-repository
+report-nudge-carried-to-a-recycled-managers-successor-is-dropped-when-the-successor-reads-the-report
+mcp-memory-an-expired-note-still-counts-as-a-near-duplicate-and-a-new-key-near-it-is-flagged
+mcp-agent-config-writes-are-additive-for-rotation-markers
+mcp-tasks-list-default-rows-are-bodyless-summaries-with-room-for-a-hundred-inline
+merge-review-diff-green-cleanup-and-conflict-path
+worker-kill-route-retires-a-parked-worker-cancels-its-wake-and-no-later-unpause-or-tick-resumes-it
+pty-idle-nudge-digests-the-board-since-the-managers-own-last-read
+pty-batch-landing-past-the-sync-budget-queues-one-batch-done-note-naming-every-branch-and-no-per-branch-already-merged-note
+mcp-lead-host-create-refuses-key-material-and-creates-nothing
+rest-internal-update-is-refused-through-the-trusted-proxy-listener
+rest-platform-config-validates-the-remote-access-block-and-no-project-config-can-set-it
+rest-agent-create-refuses-colliding-and-reserved-names-and-writes-nothing
+rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home
+contract-responses-tasks-memory-wake
+e2e-profile-document-conversion-and-agent-connection-grant
+merge-quarantine-batch-present-index-lock
+persist-graceful-shutdown-exit
+session-rate-limit-clear-and-modal-hold
+vault-write-tree-raw-and-guards
+
+(node:3701) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 8053ms)
+PASS  db-platform-home-marker-names-it-after-a-fresh-boot-survives-a-rename-and-a-lost-marker-is-stamped-back-by-name  on a dev install the Loom Platform home's id marker names it after the first boot, a boot after the owner renames it mints no second home and keeps its agents, a home stored without its marker is found by its name and gets the marker back, and a later rename after that still mints no second home  (9 checks, 2895ms)
+PASS  db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event  a canonical checkout moved to another branch while the daemon is down gives one high boot event with the divert evidence and no watermark change, a nudge to the live manager that names both branches and the remedies, no second event at the next boot, and then a solo landing is refused with nothing moved while the stray branch's new tip files one more event  (13 checks, 54148ms)
+PASS  db-scheduler-fires-a-due-schedule-only-when-enabled  with the scheduler enabled a schedule that falls due while the daemon is up is fired: a schedule_fired event names it and a manager of its agent is started, flagged as scheduled and linked to that event, and when that manager recycles itself the successor keeps the scheduled flag  (9 checks, 26674ms)
+PASS  db-repin-session-grants-rewrites-the-live-row-only-and-names-what-changed  re-pinning a live manager's grants writes every changed grant onto its row at once without restarting its engine and answers a diff of exactly the changed fields, a second call with nothing changed answers an empty diff, narrowing the agent and profile again empties the row, a worker's re-pin is filed under its parent manager, and a recycled-away or archived session refuses with a 409 that names its successor  (34 checks, 24500ms)
+        > callSettled b1-db-r8-merge.mjs:39<-runner.mjs:281 merge_batch: answered 1272ms
+PASS  db-a-a-batch-landing-files-one-merge-done-per-worker-and-confirming-a-landed-one-again-adds-none  workers landed together by merge_batch each have exactly one merge_done event naming the landed commit, and confirming one of them again answers already merged and adds none  (5 checks, 42007ms)
+PASS  merge-quarantine-boot-unions-a-registered-repository-latch-and-an-unresolvable-path-latch-that-both-claim-the-key-of-a-third-registered-repository-when-the-registered-one-is-read-first  the latch of a registered repository x that names the key of another registered repository sub as a secondary, and the latch of a path that never resolves whose recorded key is sub's key too, read second, are joined at boot into one entry holding both tokens, which is of unknown provenance: a clear by id is refused, a clear by x's path lifts it, every latch file of it goes, and a later boot holds nothing  (6 checks, 2211ms)
+PASS  manager-checkout-refuses-while-a-worker-branch-is-unmerged-even-when-its-name-is-shadowed  project_checkout_branch refuses to switch while a worker's branch is unmerged, naming that worker and pointing at worker_merge_confirm, also when a same-named tag or a refs/remotes/<name>/HEAD ref hides the branch from git's short names, and the same call succeeds once the worker has landed  (14 checks, 45177ms)
+PASS  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-and-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn json-and-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 2209ms)
+        > callSettled b1-fsgit-r27-tag-ambiguity.mjs:43<-runner.mjs:281 merge_batch: answered 1257ms
+PASS  merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit  a tag with a candidate branch's exact name pointing at an unrelated commit does not change what merge_batch lands: the candidate's own file lands and the tag's file does not  (2 checks, 43200ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:86<-runner.mjs:281 merge_batch: answered 2190ms
+PASS  merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it  with one gate slot, a merge from a second project that queues while the batch's first gate run holds the slot is not admitted into the gap before the batch's retry: the retry runs first and the batch lands  (7 checks, 66279ms)
+PASS  merge-quarantine-boot-migrates-a-latch-filed-under-a-stale-subfolder-key-so-a-clear-removes-it-for-good  a latch a daemon filed under the hash of a subfolder-bound project's own folder is read at boot with its own fields, re-filed under the hash of the repository's top level with the stale file removed, lifted by a clear by its new id, and not brought back by a later boot  (6 checks, 2176ms)
+PASS  merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-not-registered-to-the-missing-folder-inside-it-and-holds-no-unrelated-repository  a torn latch file named at the key of a real repository Y that is not registered is attributed at boot to the registered folder X of Y that is missing, listed as a placeholder for X, and an unrelated registered repository Z is not held  (2 checks, 1464ms)
+PASS  report-nudge-carried-to-a-recycled-managers-successor-is-dropped-when-the-successor-reads-the-report  a done report held behind a sleeping manager that then recycles follows it to the successor, and the successor reading that report with worker_report_get drops the carried copy from its queue and marks its stored message handed off  (12 checks, 135130ms)
+PASS  mcp-memory-an-expired-note-still-counts-as-a-near-duplicate-and-a-new-key-near-it-is-flagged  memory_write of a new key whose text nearly repeats a note whose expiresAt is past answers a nearDuplicateStatus naming that expired note  (3 checks, 6718ms)
+PASS  mcp-agent-config-writes-are-additive-for-rotation-markers  a manager's and the Setup Assistant's config writes can add rotation markers and raise the live-commitments floor but cannot drop a marker, lower the floor, or clear or repoint the heading, and the stored array stays clamped at 200, while the human route may replace and clear them  (39 checks, 24111ms)
+PASS  mcp-tasks-list-default-rows-are-bodyless-summaries-with-room-for-a-hundred-inline  tasks_list with no arguments over 50 cards with 131-character titles answers bare newline-delimited rows with every card and no body, each row small enough that at least 100 of them fit inside the 48000-character inline budget  (5 checks, 6611ms)
+PASS  merge-review-diff-green-cleanup-and-conflict-path  worker_merge reports the branch's files and diff, a green confirm removes the worktree and moves the card to done, and a conflicting branch is refused with the repo clean, nothing landed and the worktree kept  (12 checks, 44135ms)
+PASS  worker-kill-route-retires-a-parked-worker-cancels-its-wake-and-no-later-unpause-or-tick-resumes-it  POST /api/orchestration/kill answers the number of live workers it stopped, retires the parked worker too (one worker_retired event, its wake cancelled) and after the pause is lifted and a later tick has run the parked worker is still not booted  (6 checks, 95781ms)
+PASS  pty-idle-nudge-digests-the-board-since-the-managers-own-last-read  the nudge of a manager that never read its board says the delta was not computed, the nudge of one that read it with tasks_list and then had a card created names that card as created since its last read, and after a second read the next nudge says zero changes  (9 checks, 25954ms)
+PASS  pty-batch-landing-past-the-sync-budget-queues-one-batch-done-note-naming-every-branch-and-no-per-branch-already-merged-note  with the manager busy, a merge_batch of three branches whose gate outlasts the synchronous wait answers pending, and when it lands the manager's queue holds exactly one note, the batch-done note, naming each branch, its task and the op id and never calling a branch already merged, with no already-merged note for any branch, and all three files are on main  (8 checks, 77445ms)
+PASS  mcp-lead-host-create-refuses-key-material-and-creates-nothing  the Lead's host_create refuses a privateKey or a passphrase argument as an unknown key before anything runs and creates no host and no connection, while the same call without one registers the host and answers only the public key line  (19 checks, 5149ms)
+PASS  rest-internal-update-is-refused-through-the-trusted-proxy-listener  POST /internal/update reaching the daemon through the trusted-proxy listener, with a gateway token or with the loopback secret, is refused 403 and starts nothing, while the same POST from the loopback surface with the secret is still the from-source 409  (3 checks, 1448ms)
+PASS  rest-platform-config-validates-the-remote-access-block-and-no-project-config-can-set-it  the platform config accepts a loopback IP, a tailnet host name and an IPv6 literal as the remote bind host and refuses a space, a URL, a leading hyphen and an empty one, accepts a well-formed rate-limit block and refuses its out-of-range and old-shaped forms, each refusal leaving the stored block unchanged, while a project's config refuses remoteAccess, allowedHosts and port outright  (30 checks, 792ms)
+PASS  rest-agent-create-refuses-colliding-and-reserved-names-and-writes-nothing  a human agent create trims the name and refuses an empty name, a case-insensitive duplicate, a slug twin and a reserved setup-home name with a 400 and no row, while the same name in another project and an ordinary setup-home name are fine  (11 checks, 772ms)
+PASS  rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home  PUT /api/companion/home and the config routes' home field refuse an in-app chat owned by another session with the same 400 text and leave the stored home as it was, while the session's own chat, an unbound telegram chat and a non-numeric telegram id keep their own messages  (15 checks, 805ms)
+PASS  contract-responses-tasks-memory-wake  the project memory tools, the wake timers, the card's requests and the decision lookup answer with their full pinned response shapes  (13 checks, 6638ms)
+PASS  e2e-profile-document-conversion-and-agent-connection-grant  documentConversion reads back on the profile after a PUT and clears again, and a connection grant is stored on the AGENT row while the bound profile gains nothing  (13 checks, 52ms)
+        > callSettled merge-quarantine.mjs:284<-runner.mjs:281 merge_batch: answered 398ms
+        > callSettled merge-quarantine.mjs:290<-runner.mjs:281 merge_batch: answered 1235ms
+PASS  merge-quarantine-batch-present-index-lock  a real .git/index.lock in the canonical repo refuses a batch before anything is assembled, raises no latch, and the same batch lands both branches once the lock is gone  (6 checks, 43563ms)
+PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 721ms)
+PASS  session-rate-limit-clear-and-modal-hold  clearing a rate limit answers the session row, releasing a modal hold needs a held session, and both refuse an unknown session  (6 checks, 6517ms)
+PASS  vault-write-tree-raw-and-guards  vault files are created, overwritten, read, served raw under a sandbox policy and deleted, each write commits to the vault's git, and escapes and gaps are refused  (26 checks, 325ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+32/32 scenarios green, 363 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 30/40 EXIT=0
+EXIT=0

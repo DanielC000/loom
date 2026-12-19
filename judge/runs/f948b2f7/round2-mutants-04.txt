@@ -1,0 +1,24 @@
+RAM-GATE FreePhysicalMemory=2559412KB min=524288KB waited=0s at 2026-12-15T15:16:50.242Z
+# MemAvailable=10881524kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 25cd2fc3a5f6a86e8935bba2676ebe318c7a2b65
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): da5ac46350c315d771260502664a2b3601eb451a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 529d087abeaffa9ca60f2df1aa3365730da0209a8eaf2dd816319eae1742a852
++ node judge/tools/scheduler-mutate.mjs gate-claims-unreadable-columns,gate-claims-a-read-fault,gate-ignores-the-review-lane,gate-counts-a-held-card,gate-ignores-a-stuck-deferral,gate-counts-a-terminal-card,gate-ignores-an-excluded-column,gate-prefix-without-a-dash,gate-any-length-is-a-prefix
+RED       gate-claims-unreadable-columns  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_board_that_cannot_be_read_or_a_missing_project_never_gates
+RED       gate-claims-a-read-fault  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_card_list_that_cannot_be_read_never_gates
+RED       gate-ignores-the-review-lane  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_card_in_the_review_lane_is_always_actionable
+RED       gate-counts-a-held-card  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_pending_request_gates_an_empty_board_and_a_board_of_only_waiting_cards
+RED       gate-ignores-a-stuck-deferral  [predicted-killer-failed] <- scheduler::owner_gate::tests::one_actionable_card_keeps_the_project_open_and_a_stuck_deferral_counts_as_actionable
+RED       gate-counts-a-terminal-card  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_pending_request_gates_an_empty_board_and_a_board_of_only_waiting_cards
+RED       gate-ignores-an-excluded-column  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_column_excluded_from_the_idle_watchdog_holds_no_actionable_card
+RED       gate-prefix-without-a-dash  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_card_with_its_own_pending_request_is_waiting_and_a_legacy_prefix_link_matches_on_a_dash_boundary
+RED       gate-any-length-is-a-prefix  [predicted-killer-failed] <- scheduler::owner_gate::tests::a_card_with_its_own_pending_request_is_waiting_and_a_legacy_prefix_link_matches_on_a_dash_boundary
+EXIT=0
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): da5ac46350c315d771260502664a2b3601eb451a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 529d087abeaffa9ca60f2df1aa3365730da0209a8eaf2dd816319eae1742a852
+GIT-DIFF-LINES=0
+EXIT=0

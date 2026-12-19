@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/boot.rs b/crates/loom/src/boot.rs
+index 76e84ffd6..d96d61cf3 100644
+--- a/crates/loom/src/boot.rs
++++ b/crates/loom/src/boot.rs
+@@ -408,7 +408,6 @@ async fn run(
+     let skills = SkillStore::new(env.home.clone(), discover::asset_skills(env).await).with_package_assets(discover::hook_assets().await);
+     let (seeding, stage) = (skills.clone(), guard.clone());
+     let seeded = held(&lock, move || {
+-        stage("SeedGlobalSkills").map_err(refused_error)?;
+         seeding.lock().run(|| seeding.seed_global_skills()).context("copying a bundled skill or its base snapshot into the store")
+     })
+     .await

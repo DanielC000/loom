@@ -1,0 +1,17 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": [
+    "m7072-the-ticker-never-checks-for-a-stale-lock",
+    "m7073-the-ticker-never-checks-for-a-cleared-lock",
+    "m7074-a-still-standing-lock-is-reported-cleared",
+    "m7075-the-alert-marker-survives-the-clear",
+    "m7076-a-fresh-lock-counts-as-stale",
+    "m7077-the-alert-removes-the-lock",
+    "m7078-the-stale-event-drops-the-project-id",
+    "m7079-the-alert-marker-is-never-written",
+    "m7080-the-ticker-interval-env-is-ignored"
+  ],
+  "tag": "db-r20-vault-mutants",
+  "retention_days": 7
+}

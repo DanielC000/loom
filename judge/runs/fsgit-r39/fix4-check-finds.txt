@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=2868504KB min=2621440KB waited=104s at 2026-12-13T14:01:27.026Z
+12 mutant(s): every find matches exactly once
+EXIT=0

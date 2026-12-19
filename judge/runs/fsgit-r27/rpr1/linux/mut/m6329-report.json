@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6329-the-batch-lands-the-bare-branch-name",
+  "firstPass": "killed",
+  "scenario": "merge-batch-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit",
+  "check": "(PLANTED tag) the batch lands both candidates and main carries the tagged one's file and not the tag's -- expected [true,2,true,true,false] got [true,2,false,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(PLANTED tag) the batch lands both candidates and main carries the tagged one's file and not the tag's -- expected [true,2,true,true,false] got [true,2,false,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(PLANTED tag) the batch lands both candidates and main carries the tagged one's file and not the tag's -- expected [true,2,true,true,false] got [true,2,false,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "841d0c2d74c68d011fb62311f42761d965cfb0f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T09:01:30.440Z"
+ }
+]

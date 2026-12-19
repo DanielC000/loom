@@ -1,0 +1,155 @@
+RAM-GATE FreePhysicalMemory=3208408KB min=524288KB waited=1s at 2026-12-06T16:04:40.893Z
+judgebox run, commit 7907af2d283b5bda56dcbfbf579b6b61111a046f tree fae1897c5efb38628b2c33614860ebf579888c19 (card 02a608a9, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11414852 kB
+== control (unmutated): loom-store lib seed::lead_upgrade::tests  ran=26 failed=0
+== m5545 the-one-shot-stamp-is-ignored  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  if dev || is_set(conn, MIGRATION_MARKER)? {
++  if dev {
+m5545 KILLED ran=26 failed=1
+test seed::lead_upgrade::tests::a_second_boot_writes_nothing_and_a_hand_reverted_agent_is_not_touched_again ... FAILED
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 712 filtered out; finished in 1.01s
+thread 'seed::lead_upgrade::tests::a_second_boot_writes_nothing_and_a_hand_reverted_agent_is_not_touched_again' (2497441) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:99:5:
+  left: LeadUpgrade { migrated: true, offered: false }
+ right: LeadUpgrade { migrated: false, offered: false }
+== m5546 a-customized-prompt-is-overwritten  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  if profile.is_some_and(|p| p.name == SETUP_PROFILE) && is_pristine_assistant_prompt(&agent.startup_prompt) {
++  if profile.is_some_and(|p| p.name == SETUP_PROFILE) {
+m5546 KILLED ran=26 failed=7
+test seed::lead_upgrade::tests::a_customized_operator_the_resolver_could_not_see_is_pinned_by_the_upgrade_itself ... FAILED
+test seed::lead_upgrade::tests::a_deleted_offer_card_is_not_filed_again ... FAILED
+test seed::lead_upgrade::tests::a_customized_prompt_is_never_rewritten_and_gets_one_offer_card_with_the_marker_pinned ... FAILED
+thread 'seed::lead_upgrade::tests::a_customized_operator_the_resolver_could_not_see_is_pinned_by_the_upgrade_itself' (2497776) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:172:5:
+  left: LeadUpgrade { migrated: true, offered: false }
+ right: LeadUpgrade { migrated: false, offered: true }
+thread 'seed::lead_upgrade::tests::a_deleted_offer_card_is_not_filed_again' (2497778) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:142:5:
+== m5547 the-dev-gate-is-ignored  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  if dev || is_set(conn, MIGRATION_MARKER)? {
++  if is_set(conn, MIGRATION_MARKER)? {
+m5547 KILLED ran=26 failed=3
+test seed::lead_upgrade::tests::a_dev_install_writes_and_stamps_nothing_and_a_later_non_dev_boot_upgrades_it ... FAILED
+test seed::lead_upgrade::tests::a_failed_upgrade_warns_and_the_boot_goes_on ... FAILED
+test seed::lead_upgrade::tests::the_boot_upgrades_a_pristine_install_once_and_reports_it ... FAILED
+thread 'seed::lead_upgrade::tests::a_dev_install_writes_and_stamps_nothing_and_a_later_non_dev_boot_upgrades_it' (2498127) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:111:5:
+  left: LeadUpgrade { migrated: true, offered: false }
+ right: LeadUpgrade { migrated: false, offered: false }
+thread 'seed::lead_upgrade::tests::a_failed_upgrade_warns_and_the_boot_goes_on' (2498130) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:418:5:
+== m5548 the-upgrade-runs-without-one-transaction  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  in_tx(conn, |tx| upgrade_operator(tx))
++  upgrade_operator(conn)
+m5548 KILLED ran=26 failed=2
+test seed::lead_upgrade::tests::a_failed_stamp_rolls_back_the_rebind_and_the_resolvers_backfill ... FAILED
+test seed::lead_upgrade::tests::a_failed_card_insert_leaves_no_offer_marker_no_pin_and_no_stamp ... FAILED
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 712 filtered out; finished in 1.00s
+thread 'seed::lead_upgrade::tests::a_failed_stamp_rolls_back_the_rebind_and_the_resolvers_backfill' (2498477) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:369:5:
+  left: (Some("f1a3a25d-2b72-42e2-8a08-b8e0d0355698"), "Load your **/platform-lead** doctrine skill first — it is your operating manual (identity, the full platform tool surface, the safety posture, and your operating loop). This prompt adds only the specifics on top of it.\n\nYou are your workspace
+ right: (Some("d5ebd680-498d-4307-90c1-d428e5f0dcb7"), "Load your **/setup-assistant** doctrine skill first — it is your operating manual (your operator identity, the curated loom-setup tool surface, the confirm-first posture, and what you are NOT). This prompt adds only the specifics on top of it.\
+thread 'seed::lead_upgrade::tests::a_failed_card_insert_leaves_no_offer_marker_no_pin_and_no_stamp' (2498476) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:381:5:
+== m5549 a-missing-lead-profile-still-stamps  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  let Some(lead_profile) = first_profile_id_named(conn, LEAD_PROFILE)? else { return Ok(LeadUpgrade::default()) };
++  let Some(lead_profile) = first_profile_id_named(conn, LEAD_PROFILE)? else { meta::set(conn, MIGRATION_MARKER, &iso_now())?; return Ok(LeadUpgrade::default()) };
+m5549 KILLED ran=26 failed=1
+test seed::lead_upgrade::tests::a_missing_lead_profile_stamps_nothing_keeps_the_resolvers_backfill_and_a_later_boot_upgrades ... FAILED
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 712 filtered out; finished in 1.03s
+thread 'seed::lead_upgrade::tests::a_missing_lead_profile_stamps_nothing_keeps_the_resolvers_backfill_and_a_later_boot_upgrades' (2498830) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:236:5:
+  left: Some("2026-12-06T16:05:38.792Z")
+ right: None
+== m5550 the-name-lookup-runs-before-the-resolver  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  let agent = match resolve_home_lead_agent(conn, false)? {
++  let agent = match agents::list(conn, &home.id)?.into_iter().find(|a| a.name == OPERATOR_NAME).map_or_else(|| resolve_home_lead_agent(conn, false), |a| Ok(Some(a)))? {
+m5550 KILLED ran=26 failed=2
+test seed::lead_upgrade::tests::a_missing_lead_profile_stamps_nothing_keeps_the_resolvers_backfill_and_a_later_boot_upgrades ... FAILED
+test seed::lead_upgrade::tests::the_resolver_decides_before_the_name_lookup ... FAILED
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 712 filtered out; finished in 1.05s
+thread 'seed::lead_upgrade::tests::a_missing_lead_profile_stamps_nothing_keeps_the_resolvers_backfill_and_a_later_boot_upgrades' (2499178) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:238:5:
+  left: None
+ right: Some("1fd36add-af23-42b2-bdca-0af23411b780")
+thread 'seed::lead_upgrade::tests::the_resolver_decides_before_the_name_lookup' (2499202) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:296:5:
+== m5551 a-platform-bound-agent-is-rewritten  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  Some(agent) if binds_platform_role(conn, agent)? => pin_lead_marker(conn, &agent.id)?,
++  Some(agent) if false && binds_platform_role(conn, agent)? => pin_lead_marker(conn, &agent.id)?,
+m5551 KILLED ran=26 failed=3
+test seed::lead_upgrade::tests::a_fresh_non_dev_install_is_already_the_lead_so_the_upgrade_only_stamps_its_one_shot ... FAILED
+test seed::lead_upgrade::tests::an_agent_already_bound_to_a_platform_role_profile_only_has_its_marker_stamped ... FAILED
+test seed::lead_upgrade::tests::the_resolver_decides_before_the_name_lookup ... FAILED
+thread 'seed::lead_upgrade::tests::a_fresh_non_dev_install_is_already_the_lead_so_the_upgrade_only_stamps_its_one_shot' (2499524) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:282:5:
+  left: LeadUpgrade { migrated: false, offered: true }
+ right: LeadUpgrade { migrated: false, offered: false }
+thread 'seed::lead_upgrade::tests::an_agent_already_bound_to_a_platform_role_profile_only_has_its_marker_stamped' (2499530) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:268:5:
+== m5552 the-last-same-named-lead-profile-is-bound  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  first_profile_id_named(conn, LEAD_PROFILE)?
++  crate::seed::homes::last_profile_id_named(conn, LEAD_PROFILE)?
+m5552 KILLED ran=26 failed=1
+test seed::lead_upgrade::tests::the_first_of_two_same_named_lead_profiles_is_the_one_bound ... FAILED
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 712 filtered out; finished in 1.04s
+thread 'seed::lead_upgrade::tests::the_first_of_two_same_named_lead_profiles_is_the_one_bound' (2499886) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:254:5:
+  left: Some("twin")
+ right: Some("3540649d-4c05-42ae-b85e-227ed30912a0")
+== m5553 the-offer-marker-is-ignored  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  if is_set(conn, OFFER_MARKER)? {
++  if false {
+m5553 KILLED ran=26 failed=2
+test seed::lead_upgrade::tests::a_deleted_offer_card_is_not_filed_again ... FAILED
+test seed::lead_upgrade::tests::an_offer_marker_already_set_files_no_card_but_the_migration_still_stamps_and_pins ... FAILED
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 712 filtered out; finished in 1.04s
+thread 'seed::lead_upgrade::tests::a_deleted_offer_card_is_not_filed_again' (2500214) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:146:5:
+  left: LeadUpgrade { migrated: false, offered: true }
+ right: LeadUpgrade { migrated: false, offered: false }
+thread 'seed::lead_upgrade::tests::an_offer_marker_already_set_files_no_card_but_the_migration_still_stamps_and_pins' (2500228) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:158:5:
+== m5554 the-customized-branch-does-not-pin-the-lead-marker  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  done.offered = file_offer_once(conn, &home, Some(agent))?;
++  done.offered = file_offer_once(conn, &home, Some(agent))?; return meta::set(conn, MIGRATION_MARKER, &iso_now()).map(|()| done);
+m5554 KILLED ran=26 failed=1
+test seed::lead_upgrade::tests::a_customized_operator_the_resolver_could_not_see_is_pinned_by_the_upgrade_itself ... FAILED
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 712 filtered out; finished in 1.02s
+thread 'seed::lead_upgrade::tests::a_customized_operator_the_resolver_could_not_see_is_pinned_by_the_upgrade_itself' (2500560) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:173:5:
+  left: None
+ right: Some("11973bee-d298-4200-9ba6-f760e9bc1c20")
+== m5555 no-home-stamps-the-one-shot  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  let Some(home) = setup_home(conn)? else { return Ok(LeadUpgrade::default()) };
++  let Some(home) = setup_home(conn)? else { meta::set(conn, MIGRATION_MARKER, &iso_now())?; return Ok(LeadUpgrade::default()) };
+m5555 KILLED ran=26 failed=1
+test seed::lead_upgrade::tests::with_no_setup_home_nothing_is_written_and_nothing_stamped ... FAILED
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 712 filtered out; finished in 1.04s
+thread 'seed::lead_upgrade::tests::with_no_setup_home_nothing_is_written_and_nothing_stamped' (2500944) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:224:5:
+  left: 7
+ right: 6
+== m5556 a-prior-shipped-prompt-is-not-pristine  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  prompt == assistant.current || assistant.prior.iter().any(|prior| prior == prompt)
++  prompt == assistant.current
+m5556 KILLED ran=26 failed=1
+test seed::lead_upgrade::tests::every_prior_assistant_prompt_counts_as_pristine ... FAILED
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 712 filtered out; finished in 0.93s
+thread 'seed::lead_upgrade::tests::every_prior_assistant_prompt_counts_as_pristine' (2501281) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:85:9:
+  left: LeadUpgrade { migrated: false, offered: true }
+ right: LeadUpgrade { migrated: true, offered: false }
+== m5557 an-archived-home-is-no-home  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  let Some(home) = setup_home(conn)? else { return Ok(LeadUpgrade::default()) };
++  let Some(home) = crate::reserved_home::live_setup_home(conn)? else { return Ok(LeadUpgrade::default()) };
+m5557 KILLED ran=26 failed=2
+test seed::lead_upgrade::tests::a_customized_operator_the_resolver_could_not_see_is_pinned_by_the_upgrade_itself ... FAILED
+test seed::lead_upgrade::tests::an_archived_home_still_upgrades_its_operator_by_name ... FAILED
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 712 filtered out; finished in 1.01s
+thread 'seed::lead_upgrade::tests::a_customized_operator_the_resolver_could_not_see_is_pinned_by_the_upgrade_itself' (2501604) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:172:5:
+  left: LeadUpgrade { migrated: false, offered: false }
+ right: LeadUpgrade { migrated: false, offered: true }
+thread 'seed::lead_upgrade::tests::an_archived_home_still_upgrades_its_operator_by_name' (2501619) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:307:5:
+== m5558 the-offer-card-lands-in-a-hardcoded-column  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  &landing_column(&home.config)?
++  "backlog"
+m5558 KILLED ran=26 failed=1
+test seed::lead_upgrade::tests::the_offer_card_lands_in_the_homes_own_default_landing_column_and_a_null_board_is_the_default_one ... FAILED
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 712 filtered out; finished in 1.01s
+thread 'seed::lead_upgrade::tests::the_offer_card_lands_in_the_homes_own_default_landing_column_and_a_null_board_is_the_default_one' (2501977) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:321:5:
+  left: "backlog"
+ right: "inbox"
+== m5559 the-generic-offer-names-an-agent  file=crates/loom-store/src/seed/lead_upgrade.rs  filter=seed::lead_upgrade::tests
+-  || "your workspace operator agent".to_owned()
++  || "\"x\"".to_owned()
+m5559 KILLED ran=26 failed=1
+test seed::lead_upgrade::tests::the_offer_bodies_are_the_reference_text_byte_for_byte ... FAILED
+test result: FAILED. 25 passed; 1 failed; 0 ignored; 0 measured; 712 filtered out; finished in 1.06s
+thread 'seed::lead_upgrade::tests::the_offer_bodies_are_the_reference_text_byte_for_byte' (2502323) panicked at crates/loom-store/src/seed/lead_upgrade/tests.rs:347:5:
+  left: "Platform can now run as a full, human-equivalent Platform Lead with cross-project capability — not just the curated setup surface. We couldn't identify your workspace operator agent (it may have been renamed or removed), so nothing was changed automatically.\n\nTo opt in:\n1. On the Agents 
+ right: "Platform can now run as a full, human-equivalent Platform Lead with cross-project capability — not just the curated setup surface. We couldn't identify your workspace operator agent (it may have been renamed or removed), so nothing was changed automatically.\n\nTo opt in:\n1. On the Agents 
+EXIT-mutants=0
+EXIT=0

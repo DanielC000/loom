@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent  at boot a bare rewind of main, a watermark naming no commit and a porcelain-looking move onto a loom branch's own commit each file one high alert naming their evidence and leave the watermark alone, while a forward commit, a porcelain reset and an amend file nothing and move the watermark  (13 checks, 22367ms)
+        x a watermark naming no commit files ONE high boot event with the missing-watermark evidence, the tip as its only suspect and the reason -- expected [1,"high","boot",["watermark-missing"],"0123456789abcdef0123456789abcdef01234567","2e998eb0e2fd286d61dce689c9208bd42dad1a1b","",["2e998eb0e2fd286d61dce689c9208bd42dad1a1b"],"watermark commit no longer resolvable (possible reflog expire/prune or force-rewrite)"] got [0,null,null,null,null,null,null,null,null]
+        x and the boot leaves that watermark in place -- expected "0123456789abcdef0123456789abcdef01234567" got "2e998eb0e2fd286d61dce689c9208bd42dad1a1b"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:15696) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-1796011185862.log
+
+EXIT=1

@@ -1,0 +1,9 @@
+sourceTree=2111d972f897a844b48733e516868908513140d8
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=cd2b2670da8009c63d422aed47c73bb3e3b13b61	run=unset.unset
+linux-m6061-control-identity-fsgit-r24-kept-referencer-check	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=cd2b2670da8009c63d422aed47c73bb3e3b13b61	run=unset.unset
+linux-m6062-the-clear-no-longer-sees-an-active-entry-that-names-a-corrupt-file	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=cd2b2670da8009c63d422aed47c73bb3e3b13b61	run=unset.unset
+linux-m6063-a-kept-file-with-no-graduated-claimant-gets-the-shared-file-wording	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=cd2b2670da8009c63d422aed47c73bb3e3b13b61	run=unset.unset

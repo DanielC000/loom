@@ -1,0 +1,87 @@
+RAM-GATE FreePhysicalMemory=3996088KB min=524288KB waited=0s at 2026-12-06T02:12:50.895Z
+## MemAvailable kB: 10554924
+## cargo fmt --check
+fmt exit=0
+## cargo clippy --workspace --all-targets --locked -- -D warnings
+    Checking powerfmt v0.2.1
+    Checking winnow v1.0.5
+    Checking pem v4.0.0
+    Checking toml_datetime v1.1.3+spec-1.1.0
+    Checking toml_parser v1.1.7+spec-1.1.0
+    Checking serde_spanned v1.1.3
+    Checking toml v1.2.3+spec-1.1.0
+    Checking time v0.3.55
+    Checking xtask v0.0.0 (<home>/loom-judge/r-6d9fa1ff-17797/xtask)
+    Checking yasna v0.6.0
+    Checking rcgen v0.14.11
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/r-6d9fa1ff-17797/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-6d9fa1ff-17797/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/r-6d9fa1ff-17797/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 36.04s
+clippy exit=0
+## cargo test --workspace --locked
+   Compiling thiserror v2.0.21
+   Compiling serde_path_to_error v0.1.20
+   Compiling thiserror v1.0.69
+test env::tests::a_loom_value_that_is_not_unicode_is_an_error_and_other_names_are_skipped ... ok
+test env::tests::the_home_falls_back_to_the_user_home_then_the_os_and_errors_without_either ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test config::schema::tests::null_is_a_type_error_unless_the_field_is_nullable ... ok
+test error::tests::a_refusal_keeps_its_code_and_differs_from_a_fault_and_from_another_code ... ok
+test result: ok. 90 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test bearer::tests::a_store_error_is_a_500_for_both_kinds_while_a_malformed_token_is_still_a_401 ... ok
+test error::tests::each_kind_maps_to_its_status ... ok
+test error::tests::each_refusal_code_has_its_own_status_and_an_unknown_one_is_a_conflict ... ok
+test listener::drain::tests::a_failed_shutdown_still_reads_what_the_peer_sends_until_it_closes ... ok
+test listener::tests::a_client_error_is_a_bare_status_and_a_header_timeout_sends_nothing ... ok
+test project_validate::create::tests::the_config_error_is_prefixed_and_a_card_policy_id_that_matches_no_card_is_refused ... ok
+test project_validate::paths::tests::unix::an_unsafe_form_is_an_error_naming_the_path_and_never_compared ... ok
+test project_write_routes::tests::a_path_with_no_walk_is_a_failed_walk_that_pins_nothing_but_still_binds ... ok
+test remote_guard::tests::a_store_error_is_a_500_that_counts_as_no_failure_and_a_missing_token_never_reads_the_store ... ok
+test result: ok. 422 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.38s
+test a_tool_call_answers_plain_json_and_a_success_carries_no_is_error_key ... ok
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test credential_env::tests::a_failed_audit_write_still_drops_the_row_and_still_delivers_siblings ... ok
+test envelope::tests::a_key_path_that_cannot_be_created_is_an_error ... ok
+test envelope::tests::a_wrong_length_key_file_is_an_error_not_a_new_key ... ok
+test credential_env::tests::a_failed_read_delivers_nothing_and_does_not_panic ... ok
+test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test handler::tests::a_success_has_no_is_error_key_and_a_refusal_has_it_true ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.29s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test agents::tests::a_failed_agent_delete_rolls_everything_back ... ok
+test backup::tests::a_failed_copy_leaves_no_partial_and_no_snapshot ... ok
+test event_reads::tests::an_empty_detail_is_no_detail_and_a_malformed_one_is_an_error_as_json_parse_throws ... ok
+test event_reads::tests::failed_successor_ids_and_retained_branches_are_distinct_and_skip_the_unnamed ... ok
+test mainline::tests::a_failed_boundary_seed_takes_the_ledger_row_with_it ... ok
+test mainline::tests::a_failed_event_append_rolls_the_reset_and_the_repoint_back ... ok
+test merge_gate_state::tests::a_column_of_the_wrong_type_reads_as_ts_number_or_zero_and_never_errors ... ok
+test project_links::tests::linking_a_project_that_does_not_exist_is_an_error_not_a_no_op ... ok
+test project_write::tests::a_duplicate_id_is_an_error_and_pins_nothing_new ... ok
+test project_links::tests::racing_declarations_of_one_pair_have_exactly_one_winner_and_no_error ... ok
+test project_write::tests::a_failed_event_append_rolls_back_the_row_the_pins_and_the_baseline_reset ... ok
+test project_write::tests::a_failed_pin_write_takes_the_inserted_row_and_the_earlier_pins_with_it ... ok
+test project_links::tests::the_split_check_then_insert_has_losers_that_error ... ok
+test projects::tests::an_error_from_post_rolls_back_the_config_write_and_the_history_row ... ok
+test recycle::tests::a_failed_marker_clear_leaves_no_completion_event ... ok
+test recycle::tests::a_failed_marker_write_rolls_the_whole_halted_reparent_back ... ok
+test session_archive::tests::a_failed_archive_backfill_leaves_no_marker_and_the_next_call_retries ... ok
+test session_lifecycle::tests::a_failed_session_delete_rolls_the_cascade_back ... ok
+test session_limits::tests::a_park_stamps_until_and_error_and_the_on_exit_clear_leaves_the_error_alone ... ok
+test session_limits::tests::a_resume_clear_split_into_read_then_write_erases_an_error_written_in_between ... ok
+test exit=0
+## cargo xtask ci
+git ls-files failed: fatal: not a git repository (or any of the parent directories): .git
+xtask exit=1
+EXIT=0

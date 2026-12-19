@@ -1,0 +1,7 @@
+[
+  {"id":"m5721","name":"the-guard-compares-names-exactly","file":"crates/loom-skills/src/agent_guard.rs","old":"bundled.iter().find(|b| b.eq_ignore_ascii_case(name))","new":"bundled.iter().find(|b| b.as_str() == name)","crate":"loom-skills","filter":"agent_guard::"},
+  {"id":"m5722","name":"only-the-requested-name-is-lowercased","file":"crates/loom-skills/src/agent_guard.rs","old":"bundled.iter().find(|b| b.eq_ignore_ascii_case(name))","new":"bundled.iter().find(|b| b.as_str() == name.to_ascii_lowercase())","crate":"loom-skills","filter":"agent_guard::"},
+  {"id":"m5723","name":"only-the-bundled-name-is-lowercased","file":"crates/loom-skills/src/agent_guard.rs","old":"bundled.iter().find(|b| b.eq_ignore_ascii_case(name))","new":"bundled.iter().find(|b| b.to_ascii_lowercase() == name)","crate":"loom-skills","filter":"agent_guard::"},
+  {"id":"m5724","name":"the-case-insensitive-match-is-a-prefix-match","file":"crates/loom-skills/src/agent_guard.rs","old":"bundled.iter().find(|b| b.eq_ignore_ascii_case(name))","new":"bundled.iter().find(|b| b.to_ascii_lowercase().starts_with(&name.to_ascii_lowercase()))","crate":"loom-skills","filter":"agent_guard::"},
+  {"id":"m5725","name":"a-case-variant-passes-the-guard","file":"crates/loom-skills/src/agent_guard.rs","old":"Some(found) => Err(AgentWriteRefusal::Bundled(found.clone())),","new":"Some(found) if found == name => Err(AgentWriteRefusal::Bundled(found.clone())),\n                Some(_) => Ok(()),","crate":"loom-skills","filter":"agent_guard::"}
+]

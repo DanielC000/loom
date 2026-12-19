@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13580180KB min=2621440KB waited=3s at 2026-12-17T17:19:32.724Z
+OK   m8010-unknown-slash-word-is-swallowed-r25  exit=1  killed (rule-3 confirmed) by db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed: x (4) an unknown /word is not answered as a command (TS L144 and L145) -- expected ["🪪 Channel: in-app\nChat: 14b3e3ec-0666-47c7-bad8-1f2061a735ca"]   233s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

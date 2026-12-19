@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/pause_latch.rs b/crates/loom-gateway/src/pause_latch.rs
+index 168dfd922..6448017e2 100644
+--- a/crates/loom-gateway/src/pause_latch.rs
++++ b/crates/loom-gateway/src/pause_latch.rs
+@@ -49,7 +49,7 @@ impl PauseLatch {
+ 
+     /// The global scope itself, whatever any manager's own scope says.
+     pub fn is_globally_paused(&self) -> bool {
+-        self.scopes.lock().unwrap_or_else(PoisonError::into_inner).iter().any(|held| held == GLOBAL_SCOPE)
++        !self.scopes.lock().unwrap_or_else(PoisonError::into_inner).is_empty()
+     }
+ 
+     pub fn paused_scopes(&self) -> Vec<String> {

@@ -1,0 +1,1 @@
+{"boot_failures":0,"boots":32,"duration_s":14401,"final_sample":{"descendants":0,"free_mem_mb":5793,"handles":129,"rss_kb":10316,"threads":1},"min_free_mem_mb_observed":3438,"not_exited":0,"os":"windows","pause_episodes":0,"sessions":4,"stops":32,"survivors":0}

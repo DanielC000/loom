@@ -1,0 +1,9 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -106,3 +106,5 @@
+         }
+-        noted.clone_from(&held);
++        if held.is_some() {
++            noted.clone_from(&held);
++        }
+         held

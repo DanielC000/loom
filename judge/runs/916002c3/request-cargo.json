@@ -1,0 +1,35 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-session", "loom-pty", "loom-gateway"],
+  "testFilter": [
+    "fake::tests",
+    "actor::tests",
+    "phase::tests",
+    "text::tests",
+    "tests::a_",
+    "tests::the_",
+    "an_mcp_call_to_a_session_with_no_live_process",
+    "a_setup_session_with_no_live_process"
+  ],
+  "expectTests": [
+    "fake::tests::output_writes_and_exit_cross_the_fake",
+    "fake::tests::a_hard_kill_ends_the_child_and_says_so",
+    "tests::a_panic_in_one_actor_ends_that_session_and_nothing_else",
+    "tests::a_stop_clears_the_queue_kills_the_tree_and_ends_the_session",
+    "tests::the_command_channel_holds_exactly_its_bound_and_a_caller_waits_for_room",
+    "tests::the_reconcile_tick_drains_a_queue_whose_hold_expired_by_the_clock",
+    "tests::a_second_actor_for_one_id_is_refused_and_its_child_is_released",
+    "tests::start_spawns_through_the_backend_on_a_blocking_thread",
+    "actor::tests::the_byte_bound_is_measured_at_plan_time_not_at_enqueue",
+    "actor::tests::the_plan_and_the_write_use_the_generation_before_the_submit_increments_it",
+    "actor::tests::a_stop_clears_the_queue_and_holds_every_later_drain",
+    "phase::tests::the_viewer_names_the_first_gate_in_its_own_order",
+    "text::tests::the_iso_form_matches_javascript",
+    "text::tests::the_hash_is_fnv1a_over_utf16_units",
+    "text::tests::trim_start_follows_javascript_whitespace",
+    "setup_mount::tests::a_setup_session_with_no_live_process_is_refused_before_the_role_gate_on_every_method"
+  ],
+  "tag": "916002c3-cargo",
+  "retention_days": 7
+}

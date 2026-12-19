@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13606548KB min=2621440KB waited=3s at 2026-12-16T18:37:37.116Z
+OK   m7604-solo-advance-files-the-seeded-stray-notice-before-its-repopath-guard-r40  exit=1  killed (rule-3 confirmed) by landing-files-no-seeded-stray-notice-when-the-project-is-rebound-during-its-held-resolver-read-and-the-default-branch-disagrees: x no watermark under the key that now names the other repo, no mainline event of any kind, no mainline nudge on the manager's stdin -- expected [null,  211s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

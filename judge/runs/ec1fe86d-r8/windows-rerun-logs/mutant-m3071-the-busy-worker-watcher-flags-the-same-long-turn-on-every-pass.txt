@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none  with a one-minute window a worker that stays in one turn draws the busy-long advisory in its manager's next turn naming the worker, its card and the minutes, and one worker_stuck event, once however many passes follow, while an idle sibling and a worker of a project whose window is 0 draw nothing  (18 checks, 197445ms)
+        x (advisory) exactly one advisory for the worker reached its manager, however many watcher passes followed -- expected 1 got 8
+        x (event) one worker_stuck event, for the long-turn worker, filed under its manager, with the reason, the minutes and the context -- expected [["065e7b32-2f29-437f-b99f-fecd8fe23aae","324d59e2-fbea-47b7-9d84-77c6abe2189a","busy_no_progress",true,true]] got [["065e7b32-2f29-437f-b99f-fecd8fe23aae","324d59e2-fbea-47b7-9d84-77c6abe2189a","busy_no_progress",false,true],["065e7b32-2f29-437f-b99f-fecd8fe23aae","324d59e2-fbea-47b7-9d84-77c6abe2189a","busy_no_progress",false,true],["065e7b32-2f29-437f-b99f-fecd8fe23aae","324d59e2-fbea-47b7-9d84-77c6abe2189a",
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:39580) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none: kept <home>\AppData\Local\Temp\judge-failures\pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-1795899244352.log
+
+EXIT=1

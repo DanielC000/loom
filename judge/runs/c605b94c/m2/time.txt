@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=1051060KB min=524288KB waited=1s at 2026-12-05T22:48:08.919Z
+mutant time: file=crates/loom-gateway/src/listener/drain.rs filter=listener:: fleet::
+find:    tokio::time::timeout(grace, discarding).await.unwrap_or(Ended::Time)
+replace: discarding.await
+find-count=1
+warning: unused variable: `grace`
+test listener::drain::tests::a_peer_that_never_closes_is_cut_off_at_the_grace ... FAILED
+test listener::drain::tests::a_dropped_connection_ends_its_write_side_then_is_let_go_at_the_grace ... FAILED
+test listener::drain::tests::a_real_peer_that_never_closes_is_dropped_at_the_grace_and_not_before ... FAILED
+thread 'listener::drain::tests::a_peer_that_never_closes_is_cut_off_at_the_grace' (2924390) panicked at crates/loom-gateway/src/listener/drain.rs:175:72:
+thread 'listener::drain::tests::a_dropped_connection_ends_its_write_side_then_is_let_go_at_the_grace' (2924386) panicked at crates/loom-gateway/src/listener/drain.rs:283:9:
+thread 'listener::drain::tests::a_real_peer_that_never_closes_is_dropped_at_the_grace_and_not_before' (2924392) panicked at crates/loom-gateway/src/listener/drain.rs:364:10:
+test result: FAILED. 58 passed; 3 failed; 0 ignored; 0 measured; 240 filtered out; finished in 5.03s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+CARGO-EXIT=101
+restored-diff=none
+EXIT=0

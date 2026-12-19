@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/db_thread.rs b/crates/loom-store/src/db_thread.rs
+index d86f38359..fdf82db9f 100644
+--- a/crates/loom-store/src/db_thread.rs
++++ b/crates/loom-store/src/db_thread.rs
+@@ -110,7 +110,7 @@ impl Store {
+                 }
+                 let (home, permit) = home.unzip();
+                 if permit.is_some_and(|permit| !catch_unwind(AssertUnwindSafe(|| (*permit)())).unwrap_or(false)) {
+-                    std::mem::forget(conn);
++                    drop(conn);
+                 } else {
+                     drop(conn);
+                 }

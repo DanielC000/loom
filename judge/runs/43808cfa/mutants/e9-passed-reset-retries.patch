@@ -1,0 +1,7 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -223,3 +223,3 @@
+     if let Stamp::At(reset) = reset {
+-        return (now_ms <= reset).then_some(reset);
++        return Some(reset);
+     }

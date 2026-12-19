@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=3172132KB min=524288KB waited=0s at 2026-12-06T15:09:41.609Z
+# MemAvailable kB at start: 11468800
+# TMPDIR: <home>/loom-judge/fe83bb97/tmp
+# mutant m5597 in crates/loom-contract/src/config/kanban.rs: None | Some(Value::Null) => Ok(default_kanban_columns()),  ->  None => Ok(default_kanban_columns()),
+33:        None => Ok(default_kanban_columns()),
+# command: nice -n 10 cargo test -p loom-store --locked an_explicit_null_kanban_columns_files
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/fe83bb97/mut-m5597/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/fe83bb97/mut-m5597/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.12s
+     Running unittests src/lib.rs (<home>/loom-judge/fe83bb97/target/debug/deps/loom_store-5e6a83adb296e1ab)
+
+running 1 test
+test seed::notice::tests::an_explicit_null_kanban_columns_files_the_card_in_the_default_landing_column ... FAILED
+
+failures:
+
+---- seed::notice::tests::an_explicit_null_kanban_columns_files_the_card_in_the_default_landing_column stdout ----
+
+thread 'seed::notice::tests::an_explicit_null_kanban_columns_files_the_card_in_the_default_landing_column' (2229566) panicked at crates/loom-store/src/seed/notice/tests.rs:159:54:
+called `Result::unwrap()` on an `Err` value: Unsupported("a project whose board columns do not parse")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    seed::notice::tests::an_explicit_null_kanban_columns_files_the_card_in_the_default_landing_column
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 696 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+EXIT=101

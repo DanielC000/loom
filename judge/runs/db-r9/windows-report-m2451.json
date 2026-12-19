@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2451-the-lead-operator-is-bound-to-the-setup-assistant-profile",
+  "firstPass": "killed",
+  "scenario": "db-setup-home-seeds-one-reserved-platform-home-with-its-lead-operator-and-checklist-and-a-reboot-adds-nothing",
+  "check": "the home holds one operator agent named Platform, bound to the platform-lead profile with role platform -- expected [1,\"Platform-lead\",\"platform\"] got [1,\"Setup Assistant\",\"setup\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the home holds one operator agent named Platform, bound to the platform-lead profile with role platform -- expected [1,\"Platform-lead\",\"platform\"] got [1,\"Setup Assistant\",\"setup\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the home holds one operator agent named Platform, bound to the platform-lead profile with role platform -- expected [1,\"Platform-lead\",\"platform\"] got [1,\"Setup Assistant\",\"setup\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c023175377f80394353fabdb6cd2708b1c6f840b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:31.752Z"
+ }
+]

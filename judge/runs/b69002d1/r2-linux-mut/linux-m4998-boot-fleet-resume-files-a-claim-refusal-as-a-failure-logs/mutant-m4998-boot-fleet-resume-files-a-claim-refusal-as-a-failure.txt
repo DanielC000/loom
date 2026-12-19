@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  db-task-claim-a-boot-fleet-resume-skips-a-worker-whose-task-another-resumed-worker-holds-without-filing-it-as-a-failure  a restart intent that names a worker and the exited, unretired worker whose task it was given to resumes the holder and skips the exited one without filing it as a failed resume, while a worker whose resume truly fails in the same boot is the one failure the fleet_resume_failed event names  (7 checks, 46393ms)
+        x the one failure the boot filed names the third worker only, not the exited worker held back by the claim -- expected ["1492b1f9-b875-452d-b4f1-ac05cf3d3ae7"] got ["a30d8d96-d5a9-4d5f-bf7c-dfb8bf67c414","1492b1f9-b875-452d-b4f1-ac05cf3d3ae7"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1979064) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-task-claim-a-boot-fleet-resume-skips-a-worker-whose-task-another-resumed-worker-holds-without-filing-it-as-a-failure: kept <home>/loom-judge/r-6c85c770024ca35073f309dfa4d787298b203dee-6ac284c9/t/judge-failures/db-task-claim-a-boot-fleet-resume-skips-a-worker-whose-task-another-resumed-work-1796475153462.log
+
+EXIT=1

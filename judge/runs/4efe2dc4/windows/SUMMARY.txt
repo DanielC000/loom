@@ -1,0 +1,18 @@
+sourceTree=d3b44a31a1e61dcb8cb7d99f09cfe6973c00db19
+snapshotTree=72f7e9957df13c39bc79b88d1307ec5c2aed992a
+jobsPlanned=2
+mode=cargo
+tag=4efe2dc4-cargo-1
+oses=windows,linux
+packages=loom-store,loom
+locked=true
+testFilter=home_lock::tests::,boot::tests::,db_thread::tests::the_lock_outlives,a_boot_on_a_dotdot_home
+expectTests=home_lock::tests::a_claim_that_is_never_released_fails_at_the_bound_naming_the_attempts,home_lock::tests::a_claim_released_meanwhile_is_taken,home_lock::tests::a_second_holder_on_the_same_home_is_refused,boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens,db_thread::tests::the_lock_outlives_the_last_handle_until_the_thread_closes_the_connection,a_boot_on_a_dotdot_home_makes_the_folded_directory_and_no_stray_one
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=9 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=736721353c7e28ed439c0cd673f3dd2888389814	run=49750629270.1
+windows-cargo	EXIT=0	tests=9 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=736721353c7e28ed439c0cd673f3dd2888389814	run=49750629270.1

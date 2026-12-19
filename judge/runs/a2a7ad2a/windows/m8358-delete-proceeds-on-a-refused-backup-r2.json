@@ -1,0 +1,20 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom-gateway"
+  ],
+  "testFilter": [
+    "a_pre_delete_backup_the_home_guard_refuses"
+  ],
+  "expectTests": [
+    "project_routes::tests::a_pre_delete_backup_the_home_guard_refuses_refuses_the_delete_and_deletes_nothing"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "a2a7ad2a-r2-m8358",
+  "retention_days": 7
+}

@@ -1,0 +1,17 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-fspath", "loom-setup-host"],
+  "testFilter": ["a_drive_like_segment", "a_dotdot_above_a_verbatim_unc_share_stops","a_windows_path_keeps_the_trailing_dots", "resolve_is_node_win32_path_resolve_as_a_string"],
+  "expectTests": [
+    "tests::a_dotdot_above_a_verbatim_unc_share_stops_at_the_share_root_unlike_node",
+    "tests::a_drive_like_segment_stays_a_name_and_verbatim_forward_slashes_fold_as_node_does",
+    "tests::a_drive_like_segment_is_resolved_under_its_own_directory_and_reaches_nothing_else",
+    "tests::a_windows_path_keeps_the_trailing_dots_and_spaces_of_its_segments_as_node_does",
+    "project_validate::paths::tests::windows::a_drive_like_segment_stays_a_name_in_resolve_and_the_containment_walk",
+    "project_validate::paths::tests::windows::resolve_is_node_win32_path_resolve_as_a_string"
+  ],
+  "expectOses": ["windows"],
+  "tag": "d19b16a8-fix",
+  "retention_days": 7
+}

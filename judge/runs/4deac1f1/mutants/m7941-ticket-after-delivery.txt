@@ -1,0 +1,173 @@
+RAM-GATE FreePhysicalMemory=4024716KB min=524288KB waited=0s at 2026-12-17T08:04:40.544Z
+# MemAvailable=10963108kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 66ed2dedda39d0fc5da455443e196f75b8bbdd92
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): b2460958b986ff8df887cc532fffcdf3f641461f
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 2f705370f546396e853386fffd02c206ee58afa834bf5f08ef6cc96254ee63de
++ git apply -C1 --ignore-whitespace --check <home>/loom-judge/r-4deac1f1-r9/m7941.patch
++ git apply -C1 --ignore-whitespace <home>/loom-judge/r-4deac1f1-r9/m7941.patch
+ crates/loom/src/spawn/hook_consumer.rs | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
++ nice -n 10 cargo test -j 4 --locked -p loom --no-fail-fast -- --test-threads=4 spawn::hook_consumer::tests::the_cap_ticket
+   Compiling loom v0.0.0 (<home>/loom-judge/r-4deac1f1-r9/tree/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 40s
+     Running unittests src/lib.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/loom-9574401243ffe6d6)
+
+running 1 test
+test spawn::hook_consumer::tests::the_cap_ticket_is_taken_before_the_hold_is_delivered has been running for over 60 seconds
+test spawn::hook_consumer::tests::the_cap_ticket_is_taken_before_the_hold_is_delivered ... FAILED
+
+failures:
+
+---- spawn::hook_consumer::tests::the_cap_ticket_is_taken_before_the_hold_is_delivered stdout ----
+
+thread 'spawn::hook_consumer::tests::the_cap_ticket_is_taken_before_the_hold_is_delivered' (383114) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:445:5:
+assertion `left == right` failed: the ticket is taken while the session does not yet read rate-limited
+  left: [true]
+ right: [false]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    spawn::hook_consumer::tests::the_cap_ticket_is_taken_before_the_hold_is_delivered
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1252 filtered out; finished in 72.68s
+
+error: test failed, to rerun pass `-p loom --lib`
+     Running unittests src/main.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/loom-9d27f2d4b73a7dfc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/boot_order-6ccc0bf1469a935d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/build_script-4aef3b6931208e34)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/cap_drain_registry-9a77594fdc329cc6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/claim_builder-eb5a662eb9510931)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/close_releases_home-b7402239d85aa374)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/crash_surface-c3c170c80aed5073)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/env_manifest-bceea7952c0cfc0d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/failed_boot_release-352ad2def4253bbb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/fleet_signals-3262a801f31a8bb7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/gitignore-093d69c6a2ee9db9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/home_normalised_once-436de64ec0704996)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/real_home_precheck-5216592bea0aa5d9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/recycle_carry-c3a8577c4575260a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/recycle_late-7dcc8b386c0d33ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/resolve_spawn-3194b8ce2145c389)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/scheduler_surface-0a6a51b91d524bb1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/session_recorder-2366eadc2a9edddf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/skill_warning-e2a6aef22c7c3e07)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (<home>/loom-judge/r-4deac1f1-target/debug/deps/spawn_world-43da5e581063d092)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom --lib`
+EXIT=101
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): b2460958b986ff8df887cc532fffcdf3f641461f
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 2f705370f546396e853386fffd02c206ee58afa834bf5f08ef6cc96254ee63de
+GIT-DIFF-LINES=0
+EXIT=0

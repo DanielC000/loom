@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-4f063fa1287762096b7592416e606edf7b2baed9-e751589f-lane1/packages/daemon/.judge-mutant-m8105-pending-field-always-null/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  mcp-large-held-kickoff-reads-pending-on-worker-list-and-status-and-an-ordinary-one-does-not  a worker whose large kickoff is unconfirmed reads kickoffConfirmPending with its size and the floor-plus-scaled window on worker_list and worker_status, an ordinary-sized held kickoff reads null, and the field is null once the first turn ran  (11 checks, 56738ms)
+        x (1) worker_list reads kickoffConfirmPending as an object carrying the kickoff size -- null
+        x (2) its window is the flat floor plus the scaled extra for exactly that size -- expected null got undefined
+        x (4) the large kickoff was read well inside the 60 s floor, so the ordinary one's null is its size and not its age -- null
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1100978) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-large-held-kickoff-reads-pending-on-worker-list-and-status-and-an-ordinary-one-does-not: kept <home>/loom-judge/r-4f063fa1287762096b7592416e606edf7b2baed9-e751589f/out-kept-failures-linux-m8105-pending-field-always-null/mcp-large-held-kickoff-reads-pending-on-worker-list-and-status-and-an-ordinary-o-1797512037226.log
+
+EXIT=1

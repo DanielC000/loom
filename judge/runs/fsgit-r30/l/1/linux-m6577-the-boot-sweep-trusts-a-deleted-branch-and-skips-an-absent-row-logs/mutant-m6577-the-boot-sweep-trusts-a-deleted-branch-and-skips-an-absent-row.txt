@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c-lane2/packages/daemon/.judge-mutant-m6577-the-boot-sweep-trusts-a-deleted-branch-and-skips-an-absent-row/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event  after a restart, a worker whose trailer commit is on main keeps its worktree and card when the stored watermark names a deleted branch, and the sweep files one withheld event naming that branch, while another project's worker is finalized  (9 checks, 88499ms)
+        x the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the deleted branch -- expected [{"projectId":"aa95cf45-046f-493f-a18e-81d1627d97a8","repoKey":"primary","cause":"ref-unresolvable","branch":"ghost-r30"}] got []
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1852028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event: kept <home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/t/judge-failures/boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that--1796780930742.log
+
+EXIT=1

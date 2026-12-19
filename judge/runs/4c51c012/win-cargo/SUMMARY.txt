@@ -1,0 +1,18 @@
+sourceTree=efa0f1a2c4ad027a5c021b4aa0f861f9b40531a0
+snapshotTree=347f59fa3fb1a5139e35dd37b2670266d833e292
+jobsPlanned=2
+mode=cargo
+tag=cargo
+oses=windows,linux
+packages=loom-mcp,loom-gateway
+locked=true
+testFilter=orchestration::tests::,completion_complete_answers_method_not_found_as_the_reference_sdk_does,orchestration_mount::tests::,setup_tools::tests::every_setup_input_schema_keeps_the_reference_key_sequence
+expectTests=orchestration::tests::every_input_schema_opens_with_the_dollar_schema_key_as_the_reference_emits_it,orchestration::tests::no_description_carries_an_unset_interpolation_and_worker_spawn_names_the_real_recall_window,completion_complete_answers_method_not_found_as_the_reference_sdk_does,orchestration_mount::tests::a_link_to_another_project_shows_the_peer_tools_from_either_side,setup_tools::tests::every_setup_input_schema_keeps_the_reference_key_sequence
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=21 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=9bfc650cd592de59965f2b4677478c6635a20846	run=49518907943.1
+windows-cargo	EXIT=0	tests=21 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9bfc650cd592de59965f2b4677478c6635a20846	run=49518907943.1

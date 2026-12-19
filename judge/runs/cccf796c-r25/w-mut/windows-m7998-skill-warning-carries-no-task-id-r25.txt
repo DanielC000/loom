@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13569064KB min=2621440KB waited=3s at 2026-12-17T09:53:03.821Z
+OK   m7998-skill-warning-carries-no-task-id-r25  exit=1  killed (rule-3 confirmed) by db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields: x exactly one warning for the worker, filed under its manager and its task, naming its role and the scanned folder (TS PART2-1 to PART2-3) -- expected  47s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

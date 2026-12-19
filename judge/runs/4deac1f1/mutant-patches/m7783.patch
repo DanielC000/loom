@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/producer.rs b/crates/loom/src/rate_limit/producer.rs
+index 313746135..00b86e128 100644
+--- a/crates/loom/src/rate_limit/producer.rs
++++ b/crates/loom/src/rate_limit/producer.rs
+@@ -44,7 +44,7 @@ impl CapProducer {
+                 let handler = Arc::clone(&handler);
+                 let session = cap.session_id.clone();
+                 let handled = tokio::spawn(async move {
+-                    let _mark = cap.ticket;
++                    drop(cap.ticket);
+                     handler.handle(&cap.session_id, &cap.detail, cap.now_ms).await
+                 });
+                 match handled.await {

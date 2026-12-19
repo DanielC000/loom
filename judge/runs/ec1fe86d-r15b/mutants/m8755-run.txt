@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=30697812KB min=2621440KB waited=1s at 2026-12-19T11:53:01.468Z
+OK   m8755-the-settle-notice-is-enqueued-twice  exit=1  killed (rule-3 confirmed) by pty-merge-done-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor: x the successor is handed [loom:merge-done] once and no other settle notice, and none is recorded as queued for the dead predecessor -- expected [1,0,  331s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7022-the-boot-pass-misses-a-non-numeric-chat-id",
+  "firstPass": "killed",
+  "scenario": "db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others",
+  "check": "(setup) the boot pass over the legacy rows has run",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the boot pass over the legacy rows has run",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the boot pass over the legacy rows has run",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "12a3f6d31c206ca7631155e3b55d30f054e2b9dd",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-11T23:36:27.189Z"
+ }
+]

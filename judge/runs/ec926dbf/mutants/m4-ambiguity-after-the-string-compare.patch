@@ -1,0 +1,15 @@
+--- a/crates/loom/src/real_home.rs
++++ b/crates/loom/src/real_home.rs
+@@ -104,9 +104,9 @@
+     let refused = |kind| RealHomeRefused { marker, home: env.home_raw.to_string_lossy().into_owned(), kind };
+-    if let Some(reason) = physical::ambiguity(&env.home_raw) {
+-        return Some(refused(RefusalKind::Ambiguous(reason)));
+-    }
+     let home = canonical(&env.home_raw);
+     if protected.iter().any(|real| canonical(real) == home) {
+         return Some(refused(RefusalKind::RealHome));
+     }
++    if let Some(reason) = physical::ambiguity(&env.home_raw) {
++        return Some(refused(RefusalKind::Ambiguous(reason)));
++    }
+     let identity_of = identity?;

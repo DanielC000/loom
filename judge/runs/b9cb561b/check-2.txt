@@ -1,0 +1,94 @@
+RAM-GATE FreePhysicalMemory=8036824KB min=2621440KB waited=1s at 2026-12-13T08:54:29.536Z
+    Checking loom-store v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\056237858f46\crates\loom-store)
+    Checking ref-cast v1.0.27
+    Checking chrono v0.4.45
+    Checking rand v0.9.5
+    Checking ghash v0.5.1
+    Checking sha1 v0.10.7
+    Checking ctr v0.9.2
+    Checking aes v0.8.4
+    Checking chacha20 v0.10.2
+    Checking rustls-pki-types v1.16.0
+    Checking futures-executor v0.3.34
+    Checking aead v0.5.2
+    Checking httpdate v1.0.3
+    Checking dyn-clone v1.0.20
+   Compiling rmcp v3.10.0
+   Compiling rustls v0.23.47
+    Checking tower-layer v0.3.3
+    Checking data-encoding v2.11.1
+    Checking sync_wrapper v1.0.2
+    Checking atomic-waker v1.1.2
+   Compiling winapi v0.3.9
+    Checking hyper v1.12.0
+    Checking tungstenite v0.29.0
+    Checking schemars v1.2.3
+    Checking aes-gcm v0.10.3
+    Checking futures v0.3.34
+    Checking rustls-webpki v0.103.17
+    Checking rand v0.10.4
+    Checking sse-stream v0.2.6
+    Checking tokio-util v0.7.20
+    Checking loom-pty v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\056237858f46\crates\loom-pty)
+    Checking tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+    Checking windows-threading v0.2.1
+   Compiling libc v0.2.191
+    Checking regex-syntax v0.8.11
+   Compiling pastey v0.2.3
+    Checking ryu v1.0.23
+    Checking mime v0.3.18
+   Compiling ntapi v0.4.3
+    Checking axum-core v0.5.6
+    Checking serde_urlencoded v0.7.1
+    Checking regex-automata v0.4.18
+    Checking windows-future v0.3.2
+    Checking loom-keys v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\056237858f46\crates\loom-keys)
+    Checking tokio-tungstenite v0.29.0
+    Checking hyper-util v0.1.21
+    Checking tower v0.5.3
+    Checking loom-skills v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\056237858f46\crates\loom-skills)
+    Checking windows-collections v0.3.2
+    Checking windows-numerics v0.3.1
+    Checking loom-setup-host v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\056237858f46\crates\loom-setup-host)
+   Compiling anyhow v1.0.104
+    Checking lazy_static v1.5.1
+    Checking base64 v0.22.1
+    Checking matchit v0.8.4
+    Checking axum v0.8.9
+    Checking loom-mcp v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\056237858f46\crates\loom-mcp)
+    Checking sharded-slab v0.1.7
+    Checking windows v0.62.2
+    Checking tokio-rustls v0.26.6
+    Checking matchers v0.2.0
+    Checking loom-engine v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\056237858f46\crates\loom-engine)
+    Checking tracing-log v0.2.0
+    Checking nu-ansi-term v0.50.3
+    Checking thread_local v1.1.10
+    Checking loom-authz v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\056237858f46\crates\loom-authz)
+    Checking loom-gateway v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\056237858f46\crates\loom-gateway)
+    Checking tracing-subscriber v0.3.23
+    Checking loom-session v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\056237858f46\crates\loom-session)
+    Checking sysinfo v0.40.5
+    Checking loom v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\056237858f46\crates\loom)
+warning: unused import: `AtomicBool`
+ --> crates\loom\tests\boot_order.rs:9:25
+  |
+9 | use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+  |                         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (test "boot_order") generated 1 warning (run `cargo fix --test "boot_order" -p loom` to apply 1 suggestion)
+error[E0583]: file not found for module `tests`
+   --> crates\loom\src\recycle\finish.rs:160:1
+    |
+160 | mod tests;
+    | ^^^^^^^^^^
+    |
+    = help: to create the module `tests`, create file "crates\loom\src\recycle\finish\tests.rs" or "crates\loom\src\recycle\finish\tests\mod.rs"
+    = note: if there is a `mod tests` elsewhere in the crate already, import it with `use crate::...` instead
+
+For more information about this error, try `rustc --explain E0583`.
+error: could not compile `loom` (lib test) due to 1 previous error
+EXIT=101

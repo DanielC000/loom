@@ -1,0 +1,11 @@
+sourceTree=c9bcac4be27f98211827ea76466e840becdfe107
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f79e18748e6be45536c252d25d3119b5256052cc	run=unset.unset
+linux-m7142-the-context-renudge-ignores-the-cadence	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f79e18748e6be45536c252d25d3119b5256052cc	run=unset.unset
+linux-m7143-the-context-watcher-never-escalates	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f79e18748e6be45536c252d25d3119b5256052cc	run=unset.unset
+linux-m7144-an-escalation-leaves-the-nudge-policy-watching	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f79e18748e6be45536c252d25d3119b5256052cc	run=unset.unset
+linux-m7145-the-emergency-interrupt-fires-again-in-a-later-turn	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f79e18748e6be45536c252d25d3119b5256052cc	run=unset.unset
+linux-m7168-the-escalation-also-nudges-in-the-same-tick	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f79e18748e6be45536c252d25d3119b5256052cc	run=unset.unset

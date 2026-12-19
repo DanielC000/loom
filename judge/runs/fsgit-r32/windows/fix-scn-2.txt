@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=4099160KB min=2621440KB waited=0s at 2026-12-10T10:24:35.741Z
+(node:5444) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\dist\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  boot-sweep-keeps-a-second-worker-read-against-main-after-another-project-read-the-same-repository-against-the-checked-out-branch  after a restart, two projects on one repository path and three stray-landed workers visited as project 1's, project 2's, project 1's again, the repeat read against main still keeps project 1's second worker (TS L258, L259)  (7 checks, 158252ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 1 distinct pids judged, 1 reused
+  reused pid 10072 via=cmdline cmd=git -C <home>\.loom\tmp\scratch\d7739401-0a6f-49bf-9ae2-17211e99e862/repoA status --porcelain
+
+1/1 scenarios green, 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+EXIT=0

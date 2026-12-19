@@ -1,0 +1,26 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-contract", "loom"],
+  "testFilter": [
+    "current_plan::tests::a_relayed",
+    "current_plan::tests::the_relay_strip",
+    "current_plan::tests::neutralising_relayed",
+    "wake::tests::a_forged_frame_in",
+    "wake::tests::a_frame_free_wake_note",
+    "wake::tests::a_wake_note_loses"
+  ],
+  "expectTests": [
+    "current_plan::tests::a_relayed_frame_is_escaped_even_when_a_control_char_hides_it",
+    "current_plan::tests::a_relayed_text_without_a_frame_or_an_invisible_char_is_returned_verbatim",
+    "current_plan::tests::the_relay_strip_removes_control_and_invisible_chars_even_from_frame_free_text",
+    "current_plan::tests::neutralising_relayed_text_twice_changes_nothing",
+    "wake::tests::a_forged_frame_in_a_wake_note_is_escaped_and_loom_own_prefix_stays_live",
+    "wake::tests::a_frame_free_wake_note_is_delivered_verbatim",
+    "wake::tests::a_wake_note_loses_its_variation_selector_and_control_chars",
+    "wake::tests::a_forged_frame_in_a_stored_wake_note_reaches_the_session_escaped"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "53ac8b8c-cargo",
+  "retention_days": 7
+}

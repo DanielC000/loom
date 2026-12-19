@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10631844KB min=2621440KB waited=0s at 2026-12-13T05:31:17.875Z
+OK   m7261-defer-event-at-every-streak-from-threshold-r37  exit=1  killed (rule-3 confirmed) by boot-first-sight-defer-event-fires-once-at-the-threshold-while-an-unrelated-undelivered-marker-holds-the-slot: x with a foreign undelivered marker (PLANTED) on the slot, the defer events after each of five deferred boots are 0, 0, 1, 1, 1 -- expected [0,0,1,1,1  30s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

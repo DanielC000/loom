@@ -1,0 +1,3 @@
+OK   m1054-cli-update-channel-unchecked  exit=1  killed by cli-parses-its-arguments-and-refuses-bad-ones: x loom update --channel bogus exits 2 with nothing on stdout and a message naming it -- 1 "" "loom: invalid channel 'bogus' (expected stable | beta)\n  5s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

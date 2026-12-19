@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/cap.rs b/crates/loom/src/rate_limit/cap.rs
+index 4beb69843..833a4bc36 100644
+--- a/crates/loom/src/rate_limit/cap.rs
++++ b/crates/loom/src/rate_limit/cap.rs
+@@ -50,7 +50,7 @@ async fn arm_record(usage: &Arc<ClaudeUsageFile>, now_ms: i64, reset: Option<f64
+ fn armed_detail(global_resets_at_seconds: Option<f64>, armed: &Result<Option<i64>, RecordError>) -> Value {
+     let mut detail = Map::new();
+     if let Some(seconds) = global_resets_at_seconds {
+-        detail.insert("resetsAtSeconds".to_owned(), js_json_round_trip(&Value::from(seconds)));
++        detail.insert("resetsAtSeconds".to_owned(), Value::from(seconds));
+     }
+     match armed {
+         Ok(Some(merged)) => {

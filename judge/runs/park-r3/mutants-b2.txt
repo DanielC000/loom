@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=3395324KB min=2621440KB waited=33s at 2026-12-05T13:21:11.697Z
+judge source sha: a43e8ea89fd11671433c569f4a0fde24a41205d3
+OK   m4911-parking-resolves-a-report-awaiting-review  exit=1  killed (rule-3 confirmed) by worker-park-is-no-unexpected-exit-and-does-not-resolve-an-awaiting-review-report-while-a-stop-resolves-it: x parking left the done report awaiting review, and the parked worker is exited and unarchived -- expected ["done",true,"exited",false] got [null,fals  478s
+OK   m4912-park-me-parks-the-worker-mid-turn  exit=1  killed (rule-3 confirmed) by worker-park-me-needs-a-wake-schedules-it-at-once-and-parks-the-worker-only-when-its-turn-ends: x while the turn still runs the worker is live, not parked and has filed no park event -- expected [true,"live",false,0] got [true,"live",true,1]  184s
+OK   m4913-a-refusal-at-the-idle-edge-still-parks-the-worker  exit=1  killed (rule-3 confirmed) by worker-park-me-with-manager-direction-queued-is-refused-at-the-call-and-a-gate-at-the-turn-end-leaves-the-worker-live-with-its-wake: x the park was refused at the idle edge: one deferral event names the gate, the worker is live and not parked, and its wake is kept -- expected [[{"ph  526s
+OK   m4914-adoption-ignores-parked-workers  exit=1  killed (rule-3 confirmed) by platform-adopt-orphaned-workers-takes-a-stopped-managers-parked-workers-and-the-new-manager-can-unpark-and-resume-them: x the adoption is accepted and names the parked worker -- expected [null,["46dc77e0-1599-4b12-82c0-8b60906d71ac"],1] got ["manager 4ec09c7f has no liv  295s
+OK   m4915-boot-collection-does-not-protect-a-parked-workers-worktree  exit=1  killed (rule-3 confirmed) by worker-boot-recovery-after-a-crash-resumes-a-cut-off-worker-but-leaves-a-parked-one-parked-and-its-timed-wake-still-resumes-it: x the timed wake unparked the second worker after the restart  1073s
+OK   m4916-the-exit-of-a-parked-worker-archives-it  exit=1  killed (rule-3 confirmed) by worker-park-timed-wake-resumes-the-same-engine-session-delivers-its-note-and-clears-the-park: x the park holds: process gone, parked, unarchived and no second boot -- expected ["exited",true,false,1] got ["dangling",null,true,1]  360s
+OK   m4919-control-identity-park-r2-scenarios  exit=0  (control: must be green)  860s
+
+6/6 mutants killed (rule-3 confirmed) [6 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

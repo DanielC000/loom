@@ -1,0 +1,3 @@
+OK   m3400-new-never-sends-the-engine-clear  exit=1  killed (rule-3 confirmed) by ws-companion-new-and-reset-archive-the-conversation-across-channels-clear-the-engine-and-ack-after-a-cleared-frame-while-an-unknown-command-stays-a-turn: x (2) the engine was typed /clear exactly once and the command word itself never reached it -- expected [1,0] got [0,0]  61s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8065-session-log-error-has-no-listener",
+  "firstPass": "killed",
+  "scenario": "rest-a-session-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives",
+  "check": "(2, premise) the failure was induced: the daemon reports it disabled that session's on-disk log -- cfa925adb4431abf47ce190400-cc8ac01c/t/lj-USgmSk/h/logs/ae8dbb65-905f-4f64-bfd4-f888be04de48.log'] {",
+  "error": "TypeError: fetch failed |     at node:internal/deps/undici/undici:15456:13 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async globalThis.fetch (fil<rep",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2, premise) the failure was induced: the daemon reports it disabled that session's on-disk log -- cfa925adb4431abf47ce190400-cc8ac01c/t/lj-UStyem/h/logs/8aeac616-c177-4fcf-8b3b-b76baed51a66.log'] {",
+     "error": "TypeError: fetch failed |     at node:internal/deps/undici/undici:15456:13 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async globalThis.fetch (fil<rep"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2, premise) the failure was induced: the daemon reports it disabled that session's on-disk log -- cfa925adb4431abf47ce190400-cc8ac01c/t/lj-oT9fdS/h/logs/64bfd2c9-ee46-4e54-87a6-cf4fc4c54f10.log'] {",
+     "error": "TypeError: fetch failed |     at node:internal/deps/undici/undici:15456:13 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async globalThis.fetch (fil<rep"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d40915cde7b633b992e92a7e3c048b520ee707b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:41:34.874Z"
+ }
+]

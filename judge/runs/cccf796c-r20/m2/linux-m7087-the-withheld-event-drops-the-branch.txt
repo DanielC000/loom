@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10558624KB min=2621440KB waited=0s at 2026-12-12T09:05:24.296Z
+OK   m7087-the-withheld-event-drops-the-branch  exit=1  killed (rule-3 confirmed) by db-boot-sweep-files-one-finalize-withheld-event-and-nudge-per-break-not-per-worker-or-boot-and-files-again-after-a-repair: x boot 4 (row naming a deleted branch PLANTED): a SECOND event, ref-unresolvable, naming the branch -- expected [{"projectId":"6928848a-f504-42d2-b8a7  1119s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

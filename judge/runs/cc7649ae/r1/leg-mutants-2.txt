@@ -1,0 +1,26 @@
+RAM-GATE FreePhysicalMemory=2327168KB min=524288KB waited=1s at 2026-12-05T18:00:52.859Z
+# MemAvailable=10083076kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 5bd933fc845d4f08d4f5eff819839fdfca601cd3
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): a5f3d9bf8914fad666c84bafa3a0f453e9008c99
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 0f4d514f2272deb49a4ad090a65ddbdf8c665392e038b5a796f27e540c3aa077
+== control (unmutated): loom-gateway project_validate::vault_path  ran=16 failed=0
+== m50 the-foreign-vault-check-of-the-repos-is-skipped  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  check_repo_foreign_vault_containment(probe, &all_repos(), foreign)
++  Ok(())
+m50 SURVIVED ran=16
+== m52 a-vault-only-project-may-unbind-its-vault  file=crates/loom-gateway/src/project_validate/vault_path.rs  filter=project_validate::vault_path
+-  if project.vault_only {
++  if false {
+m52 KILLED ran=16 failed=1
+test project_validate::vault_path::tests::an_update_leaves_an_omitted_vault_alone_unbinds_a_blank_one_and_refuses_that_for_a_vault_only_project ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.00s
+thread 'project_validate::vault_path::tests::an_update_leaves_an_omitted_vault_alone_unbinds_a_blank_one_and_refuses_that_for_a_vault_only_project' (2296550) panicked at crates/loom-gateway/src/project_validate/vault_path/tests.rs:254:5:
+  left: Ok(Some(""))
+ right: Err("cannot unbind the vault of a vault-only project (it has no separate repoPath) — archive it instead")
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): a5f3d9bf8914fad666c84bafa3a0f453e9008c99
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 0f4d514f2272deb49a4ad090a65ddbdf8c665392e038b5a796f27e540c3aa077
+EXIT=0

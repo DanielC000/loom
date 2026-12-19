@@ -1,0 +1,18 @@
+sourceTree=91458ce3c7aa429c752dee087a409b221779ecb1
+snapshotTree=72353379a583cc3ae3e48932f6b6a03a5dd1493d
+jobsPlanned=2
+mode=cargo
+tag=4deac1f1-engine
+oses=windows,linux
+packages=loom-engine
+locked=true
+testFilter=claude_usage::tests
+expectTests=claude_usage::tests::a_directory_link_at_the_path_is_removed_and_its_target_survives,claude_usage::tests::a_directory_symlink_at_the_path_is_removed_and_its_target_survives_on_windows,claude_usage::tests::a_held_directory_link_reads_as_held_and_the_clear_lifts_it_on_windows,claude_usage::tests::a_symlink_at_the_path_is_held_on_windows_even_when_it_points_at_a_regular_file,claude_usage::tests::a_dangling_symlink_is_held_on_windows_and_a_record_over_a_symlink_is_refused_and_its_target_untouched,claude_usage::tests::a_symlink_at_the_path_is_kept_by_the_compare_and_clear_and_its_target_untouched,claude_usage::tests::an_empty_directory_at_the_record_path_is_removed_by_the_clear,claude_usage::tests::a_directory_with_contents_is_refused_with_a_message_that_says_so_and_nothing_is_removed,claude_usage::tests::a_record_has_a_hit_only_when_it_carries_one_and_a_held_record_counts
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=65 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=194013ad240121b13854fb8312359cb70897da01	run=49971283673.1
+windows-cargo	EXIT=0	tests=63 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=194013ad240121b13854fb8312359cb70897da01	run=49971283673.1

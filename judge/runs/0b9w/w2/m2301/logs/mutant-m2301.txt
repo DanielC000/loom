@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m2301-a-gate-notice-cancels-only-the-wakes-set-before-the-gate\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake  a worker's gate that settles while the worker is mid-turn holds the completion notice and still cancels the wake the worker set after the gate started, while the wake set before it started stays pending  (9 checks, 80668ms)
+        x only the wake set before the gate started is left -- expected ["wake before the gate"] got ["fallback wake for the gate"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:9740) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake: kept D:\a\loom\loom\out-kept-failures\db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-w-1797202873464.log
+
+EXIT=1

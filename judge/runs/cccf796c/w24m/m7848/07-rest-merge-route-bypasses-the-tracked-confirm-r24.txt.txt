@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13555528KB min=2621440KB waited=3s at 2026-12-17T07:18:39.427Z
+OK   m7848-rest-merge-route-bypasses-the-tracked-confirm-r24  exit=1  killed (rule-3 confirmed) by db-a-merge-through-the-rest-route-leaves-one-settled-pass-row-for-the-workers-merge-key: x (row) exactly one row exists under the worker's merge key, settled with a pass verdict (TS L109 to L111) -- expected [{"key":"merge:55f041d8-d08d-4a  157s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

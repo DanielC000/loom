@@ -1,0 +1,11 @@
+--- a/crates/loom-store/src/session_limits.rs
++++ b/crates/loom-store/src/session_limits.rs
+@@ -154,7 +154,7 @@
+     changed(
+         conn,
+         "UPDATE sessions SET rate_limited_until = ?, rate_limit_deadline = ?, last_error = ?, rate_limit_loop_last_cap_at = ? WHERE id = ?",
+-        params![until, deadline, last_error, cap_at, successor],
++        params![until, deadline, last_error, None::<String>, successor],
+     )
+ }
+ 

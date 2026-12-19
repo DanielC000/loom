@@ -1,0 +1,11 @@
+[
+  {"id":"m6214","name":"u201c-is-not-a-quote-char","file":"crates/loom-engine/src/modal.rs","old":"0x60 | 0x201c | 0x201d","new":"0x60 | 0x201d","crate":"loom-engine","filter":"modal::tests::"},
+  {"id":"m6215","name":"u2018-is-not-a-quote-char","file":"crates/loom-engine/src/modal.rs","old":"0x201d | 0x2018 | 0x2019","new":"0x201d | 0x2019","crate":"loom-engine","filter":"modal::tests::"},
+  {"id":"m6216","name":"u2019-is-not-a-quote-char","file":"crates/loom-engine/src/modal.rs","old":"0x2018 | 0x2019)","new":"0x2018)","crate":"loom-engine","filter":"modal::tests::"},
+  {"id":"m6217","name":"echo-context-is-25","file":"crates/loom-engine/src/modal.rs","old":"const ECHO_CONTEXT_UNITS: usize = 24;","new":"const ECHO_CONTEXT_UNITS: usize = 25;","crate":"loom-engine","filter":"modal::tests::"},
+  {"id":"m6218","name":"echo-context-is-31","file":"crates/loom-engine/src/modal.rs","old":"const ECHO_CONTEXT_UNITS: usize = 24;","new":"const ECHO_CONTEXT_UNITS: usize = 31;","crate":"loom-engine","filter":"modal::tests::"},
+  {"id":"m6219","name":"echo-context-is-23","file":"crates/loom-engine/src/modal.rs","old":"const ECHO_CONTEXT_UNITS: usize = 24;","new":"const ECHO_CONTEXT_UNITS: usize = 23;","crate":"loom-engine","filter":"modal::tests::"},
+  {"id":"m6220","name":"echo-context-is-16","file":"crates/loom-engine/src/modal.rs","old":"const ECHO_CONTEXT_UNITS: usize = 24;","new":"const ECHO_CONTEXT_UNITS: usize = 16;","crate":"loom-engine","filter":"modal::tests::"},
+  {"id":"m6221","name":"fragment-minimum-is-inclusive","file":"crates/loom-engine/src/modal.rs","old":"if footer.start - from < ECHO_MIN_UNITS {","new":"if footer.start - from <= ECHO_MIN_UNITS {","crate":"loom-engine","filter":"modal::tests::"},
+  {"id":"m6222","name":"fragment-minimum-is-fifteen","file":"crates/loom-engine/src/modal.rs","old":"if footer.start - from < ECHO_MIN_UNITS {","new":"if footer.start - from < ECHO_MIN_UNITS - 1 {","crate":"loom-engine","filter":"modal::tests::"}
+]

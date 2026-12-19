@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": ["spawn::"],
+  "expectTests": [
+    "spawn::attribution::tests::the_matcher_is_the_one_the_reference_builds_from_its_own_table",
+    "spawn::attribution::tests::the_matcher_is_byte_equal_to_the_literal_read_off_the_reference",
+    "spawn::trust_pause::tests::the_pause_reaches_both_bounds_and_never_leaves_them",
+    "spawn::trust_pause::tests::every_pause_in_the_range_is_reachable",
+    "spawn::session_files::tests::a_session_start_after_ready_removes_the_settings_file_that_ready_kept",
+    "spawn::session_files::tests::ready_without_session_start_removes_the_mcp_config_and_keeps_the_settings_file",
+    "spawn::session_files::tests::exit_removes_both_whether_or_not_the_session_ever_got_ready",
+    "spawn::session_files::tests::ready_after_session_start_removes_both",
+    "spawn::session_files::tests::a_file_already_gone_is_not_an_error",
+    "spawn::session_files::tests::a_removal_that_failed_early_is_tried_again_at_exit",
+    "spawn::settings_gc::tests::a_name_reads_as_the_session_ids_it_could_belong_to",
+    "spawn::settings_gc::tests::an_orphaned_file_of_either_kind_is_reaped_and_a_live_sessions_file_is_not",
+    "spawn::settings_gc::tests::a_dotted_session_id_keeps_its_settings_file_whichever_way_the_name_reads",
+    "spawn::settings_gc::tests::stale_atomic_write_temps_of_both_kinds_are_reaped_unless_their_session_is_live",
+    "spawn::settings_gc::tests::a_file_that_is_not_ours_and_a_directory_are_left_alone"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

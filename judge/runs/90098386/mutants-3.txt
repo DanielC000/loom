@@ -1,0 +1,76 @@
+RAM-GATE FreePhysicalMemory=5504672KB min=524288KB waited=0s at 2026-12-06T06:22:06.006Z
+judgebox run, commit 5f8802d60aa03f6af08093d14f6b8a1892f16162 tree c3764fa03f06104c8dfe6252102e545f1b48d4a3 (card 90098386, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11298148 kB
+== control (unmutated): loom-gateway agent_routes::tests  ran=34 failed=0
+== a23 non-text-prompt-tolerated  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  Some(_) => Err(Box::new(unhandled(None, "text.replace is not a function"))),
++  Some(_) => Ok(String::new()),
+a23 KILLED ran=34 failed=1
+test agent_routes::tests::a_start_up_prompt_that_is_not_text_is_a_500_after_the_name_checks_and_writes_nothing ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.30s
+thread 'agent_routes::tests::a_start_up_prompt_that_is_not_text_is_a_500_after_the_name_checks_and_writes_nothing' (433484) panicked at crates/loom-gateway/src/agent_routes/tests.rs:170:5:
+  left: (201, Object {"id": String("bbfc9e96-4080-4c8f-94b3-05d69e558231"), "projectId": String("p"), "name": String("A"), "startupPrompt": String(""), "position": Number(0), "profileId": Null, "endpoint": Bool(false), "ioSchema": Null, "connections": Array [], "capabilities": Array []})
+ right: (500, Object {"statusCode": Number(500), "error": String("Internal Server Error"), "message": String("text.replace is not a function")})
+== a26 delete-body-refusal-ignored  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  if let Err(refusal) = object_body(&headers, body).await {
++  if let (Err(refusal), true) = (object_body(&headers, body).await, false) {
+a26 KILLED ran=34 failed=3
+test agent_routes::tests::a_delete_with_a_malformed_json_body_is_a_400_and_the_agent_stays ... FAILED
+test agent_routes::tests::a_delete_with_an_empty_body_that_says_it_is_json_is_a_400_and_the_agent_stays ... FAILED
+test agent_routes::tests::a_delete_with_an_unsupported_content_type_is_a_415_and_the_agent_stays ... FAILED
+thread 'agent_routes::tests::a_delete_with_a_malformed_json_body_is_a_400_and_the_agent_stays' (434144) panicked at crates/loom-gateway/src/agent_routes/tests.rs:533:5:
+thread 'agent_routes::tests::a_delete_with_an_empty_body_that_says_it_is_json_is_a_400_and_the_agent_stays' (434147) panicked at crates/loom-gateway/src/agent_routes/tests.rs:533:5:
+thread 'agent_routes::tests::a_delete_with_an_unsupported_content_type_is_a_415_and_the_agent_stays' (434155) panicked at crates/loom-gateway/src/agent_routes/tests.rs:533:5:
+== a27 foreign-key-refusal-unmapped  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  Err(e) if e.is_foreign_key_violation() =>
++  Err(e) if e.is_foreign_key_violation() && false =>
+a27 KILLED ran=34 failed=1
+test agent_routes::tests::a_delete_of_an_agent_a_poll_job_trigger_or_webhook_still_names_is_the_foreign_key_400_and_rolls_back ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.27s
+thread 'agent_routes::tests::a_delete_of_an_agent_a_poll_job_trigger_or_webhook_still_names_is_the_foreign_key_400_and_rolls_back' (434596) panicked at crates/loom-gateway/src/agent_routes/tests.rs:582:9:
+  left: (500, Object {"error": String("internal error")})
+ right: (400, Object {"error": String("FOREIGN KEY constraint failed")})
+== control (unmutated): loom-contract agent  ran=50 failed=0
+== a28 io-schema-numbers-not-normalised  file=crates/loom-contract/src/agent_patch.rs  filter=agent
+-  Maybe::Value(js_json_round_trip(schema))
++  Maybe::Value(schema.clone())
+a28 KILLED ran=50 failed=1
+test agent_patch::tests::an_io_schema_number_is_kept_as_javascript_writes_it ... FAILED
+test result: FAILED. 49 passed; 1 failed; 0 ignored; 0 measured; 142 filtered out; finished in 0.00s
+thread 'agent_patch::tests::an_io_schema_number_is_kept_as_javascript_writes_it' (435906) panicked at crates/loom-contract/src/agent_patch/tests.rs:62:5:
+  left: Value(Object {"a": Number(1.0), "b": Number(100.0), "c": Number(-0.0), "d": Array [Number(2.5), Object {"e": Number(1e+21)}], "f": Number(0.1)})
+ right: Value(Object {"a": Number(1), "b": Number(100), "c": Number(0), "d": Array [Number(2.5), Object {"e": Number(1e+21)}], "f": Number(0.1)})
+== a29 reach-inserted-before-the-fresh-spawn-note  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-      if notes.fresh_spawn_note {
+        row.insert("connectionsFreshSpawnNote".into(), Value::from(FRESH_SPAWN_NOTE));
+    }
+    if let Some(reach) = notes.rebind_reach {
+        row.insert("rebindReach".into(), serde_json::to_value(reach).unwrap_or(Value::Null));
+    }
+
++      if let Some(reach) = notes.rebind_reach {
+        row.insert("rebindReach".into(), serde_json::to_value(reach).unwrap_or(Value::Null));
+    }
+    if notes.fresh_spawn_note {
+        row.insert("connectionsFreshSpawnNote".into(), Value::from(FRESH_SPAWN_NOTE));
+    }
+
+a29 BAD-SPEC old occurs 0 times
+== a30 rebind-event-filed-after-the-write  file=crates/loom-store/src/agent_writes.rs  filter=agent_routes::tests
+-              if let Some(event) = &plan.audit {
+                if let Err(e) = events::append(conn, &event.as_new()) {
+                    tracing::warn!(error = %e, agent = %plan.agent_id, "the agent rebind event was not recorded");
+                }
+            }
+            let name_changed = agents::update(conn, &plan.agent_id, &plan.patch)?;
+
++              let name_changed = agents::update(conn, &plan.agent_id, &plan.patch)?;
+            if let Some(event) = &plan.audit {
+                if let Err(e) = events::append(conn, &event.as_new()) {
+                    tracing::warn!(error = %e, agent = %plan.agent_id, "the agent rebind event was not recorded");
+                }
+            }
+
+a30 BAD-SPEC old occurs 0 times
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,5 @@
+mem=3121408
+BAD  m3125-promoting-a-temp-latch-overwrites-the-other-key-it-records-with-its-own  exit=0  SURVIVED  7s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

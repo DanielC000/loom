@@ -1,0 +1,20 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-store"],
+  "testFilter": [
+    "lineage::tests::the_replacement_of_a_pair",
+    "lineage::tests::a_halt_of_the_pair_itself",
+    "event_reads::tests::the_per_actor_reads",
+    "recycle_finish::tests::owed_pairs_are_listed"
+  ],
+  "expectTests": [
+    "lineage::tests::the_replacement_of_a_pair_is_the_latest_successor_named_after_its_retirement_by_either_route",
+    "lineage::tests::the_replacement_of_a_pair_reopened_twice_is_the_latest_successor",
+    "lineage::tests::a_halt_of_the_pair_itself_or_of_another_predecessor_or_one_before_its_retirement_names_no_replacement",
+    "event_reads::tests::the_per_actor_reads_are_scoped_and_the_session_read_is_in_log_order",
+    "recycle_finish::tests::owed_pairs_are_listed_in_the_order_they_were_retired_whatever_their_stamps"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

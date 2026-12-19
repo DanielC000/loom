@@ -1,0 +1,336 @@
+RAM-GATE FreePhysicalMemory=13384776KB min=2621440KB waited=3s at 2026-12-15T09:45:22.507Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded pkg-config v0.3.34
+  Downloaded thiserror v2.0.21
+  Downloaded utf_types v1.0.0
+  Downloaded form_urlencoded v1.2.2
+  Downloaded equivalent v1.0.3
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded potential_utf v0.1.6
+  Downloaded utf8_iter v1.1.0
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded tokio-macros v2.7.2
+  Downloaded windows-link v0.2.1
+  Downloaded cfg-if v1.0.5
+  Downloaded percent-encoding v2.3.2
+  Downloaded idna_adapter v1.2.2
+  Downloaded itoa v1.0.19
+  Downloaded zerofrom v0.1.8
+  Downloaded yoke-derive v0.8.4
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded yoke v0.8.4
+  Downloaded shlex v2.0.1
+  Downloaded find-msvc-tools v0.1.15
+  Downloaded foldhash v0.2.0
+  Downloaded writeable v0.6.4
+  Downloaded tinystr v0.8.5
+  Downloaded fallible-iterator v0.3.0
+  Downloaded displaydoc v0.2.7
+  Downloaded synstructure v0.14.0
+  Downloaded thiserror-impl v2.0.21
+  Downloaded zerovec-derive v0.11.7
+  Downloaded zmij v1.0.23
+  Downloaded litemap v0.8.3
+  Downloaded once_cell v1.21.4
+  Downloaded pin-project-lite v0.2.17
+  Downloaded unicode-general-category v1.1.0
+  Downloaded hashlink v0.12.2
+  Downloaded serde_path_to_error v0.1.20
+  Downloaded unicode-ident v1.0.27
+  Downloaded quote v1.0.47
+  Downloaded tracing-attributes v0.1.31
+  Downloaded icu_provider v2.4.0
+  Downloaded tracing-core v0.1.36
+  Downloaded getrandom v0.4.3
+  Downloaded socket2 v0.6.5
+  Downloaded proc-macro2 v1.0.107
+  Downloaded tinyvec v1.13.3
+  Downloaded serde_core v1.0.229
+  Downloaded serde_derive v1.0.229
+  Downloaded smallvec v1.16.5
+  Downloaded bitflags v2.13.2
+  Downloaded bytes v1.12.1
+  Downloaded icu_locale_core v2.4.0
+  Downloaded uuid v1.29.2
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded url v2.5.8
+  Downloaded zerotrie v0.2.5
+  Downloaded icu_collections v2.4.0
+  Downloaded memchr v2.8.3
+  Downloaded serde v1.0.229
+  Downloaded indexmap v2.14.2
+  Downloaded mio v1.2.5
+  Downloaded zerovec v0.11.9
+  Downloaded icu_properties v2.4.0
+  Downloaded unicode-normalization v0.1.24
+  Downloaded cc v1.11.2
+  Downloaded hashbrown v0.17.1
+  Downloaded idna v1.1.0
+  Downloaded serde_json v1.0.154
+  Downloaded icu_properties_data v2.4.0
+  Downloaded rusqlite v0.43.0
+  Downloaded vcpkg v0.2.15
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded tracing v0.1.44
+  Downloaded icu_normalizer v2.4.0
+  Downloaded tokio v1.54.1
+  Downloaded windows-sys v0.61.2
+  Downloaded libsqlite3-sys v0.40.0
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling zmij v1.0.23
+   Compiling unicode-general-category v1.1.0
+   Compiling percent-encoding v2.3.2
+   Compiling syn v3.0.10
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling itoa v1.0.19
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling memchr v2.8.3
+   Compiling tinyvec v1.13.3
+   Compiling unicode-normalization v0.1.24
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.2
+   Compiling vcpkg v0.2.15
+   Compiling windows-link v0.2.1
+   Compiling pkg-config v0.3.34
+   Compiling synstructure v0.14.0
+   Compiling windows-sys v0.61.2
+   Compiling getrandom v0.4.3
+   Compiling syn v2.0.119
+   Compiling libsqlite3-sys v0.40.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling zerofrom v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerovec v0.11.9
+   Compiling potential_utf v0.1.6
+   Compiling tinystr v0.8.5
+   Compiling zerotrie v0.2.5
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling serde_derive v1.0.229
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling cfg-if v1.0.5
+   Compiling thiserror v2.0.21
+   Compiling once_cell v1.21.4
+   Compiling pin-project-lite v0.2.17
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling tracing-core v0.1.36
+   Compiling url v2.5.8
+   Compiling tracing-attributes v0.1.31
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling hashlink v0.12.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling bytes v1.12.1
+   Compiling fallible-iterator v0.3.0
+   Compiling bitflags v2.13.2
+   Compiling tokio v1.54.1
+   Compiling rusqlite v0.43.0
+   Compiling tracing v0.1.44
+   Compiling uuid v1.29.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (D:\a\loom\loom\crates\loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 01s
+     Running unittests src\lib.rs (target\debug\deps\loom_contract-a4b215ad9066342c.exe)
+
+running 6 tests
+test worktree_identity::tests::a_path_without_an_extended_prefix_is_not_touched ... ok
+test worktree_identity::tests::an_extended_prefix_folds_to_the_ordinary_form_in_any_case ... ok
+test worktree_identity::tests::the_identity_key_is_the_comparison_form ... ok
+test worktree_identity::tests::windows::a_drive_root_loses_its_separator ... FAILED
+test worktree_identity::tests::windows::case_and_separator_variants_of_one_directory_share_a_key ... FAILED
+test worktree_identity::tests::windows::an_extended_length_form_and_its_plain_twin_share_a_key ... FAILED
+
+failures:
+
+---- worktree_identity::tests::windows::a_drive_root_loses_its_separator stdout ----
+
+thread 'worktree_identity::tests::windows::a_drive_root_loses_its_separator' (3640) panicked at crates\loom-contract\src\worktree_identity.rs:140:13:
+assertion `left == right` failed
+  left: "C:"
+ right: "c:"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- worktree_identity::tests::windows::case_and_separator_variants_of_one_directory_share_a_key stdout ----
+
+thread 'worktree_identity::tests::windows::case_and_separator_variants_of_one_directory_share_a_key' (8432) panicked at crates\loom-contract\src\worktree_identity.rs:126:13:
+assertion `left == right` failed
+  left: "C:\\Users\\Dev\\Wt\\abc"
+ right: "c:\\users\\dev\\wt\\abc"
+
+---- worktree_identity::tests::windows::an_extended_length_form_and_its_plain_twin_share_a_key stdout ----
+
+thread 'worktree_identity::tests::windows::an_extended_length_form_and_its_plain_twin_share_a_key' (9240) panicked at crates\loom-contract\src\worktree_identity.rs:134:13:
+assertion `left == right` failed
+  left: "C:\\Wt\\a"
+ right: "c:\\wt\\A"
+
+
+failures:
+    worktree_identity::tests::windows::a_drive_root_loses_its_separator
+    worktree_identity::tests::windows::an_extended_length_form_and_its_plain_twin_share_a_key
+    worktree_identity::tests::windows::case_and_separator_variants_of_one_directory_share_a_key
+
+test result: FAILED. 3 passed; 3 failed; 0 ignored; 0 measured; 425 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-contract --lib`
+     Running tests\config_tiers.rs (target\debug\deps\config_tiers-3b3703ad05f410e2.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests\config_vectors.rs (target\debug\deps\config_vectors-7a230616994ee298.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests\obsidian_auto_start.rs (target\debug\deps\obsidian_auto_start-3fe696dfab7a479c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests\validator_vectors.rs (target\debug\deps\validator_vectors-23ebd7bf6762352a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\loom_store-61883b8d2dbd3fbd.exe)
+
+running 54 tests
+test merge_reconcile_wedges::tests::a_first_sighting_creates_the_entry_and_a_repeat_bumps_it_replacing_the_context ... ok
+test merge_reconcile_wedges::tests::a_repeat_keeps_the_escalated_flag_and_moves_the_entry_to_the_end ... ok
+test merge_reconcile_wedges::tests::escalating_is_one_shot_and_needs_a_tracked_session ... ok
+test merge_reconcile_wedges::tests::clearing_drops_the_session_and_an_untracked_clear_writes_nothing ... ok
+test merge_reconcile_wedges::tests::a_row_of_the_wrong_shape_is_dropped_and_a_missing_context_reads_as_none ... ok
+test merge_reconcile_wedges::tests::the_stored_blob_has_the_reference_keys_and_null_for_an_absent_context ... ok
+test meta_blob::tests::a_missing_empty_malformed_or_non_array_blob_reads_as_no_rows ... ok
+test meta_blob::tests::a_row_that_fails_its_shape_is_dropped_and_the_next_write_removes_it ... ok
+test meta_blob::tests::a_transform_that_answers_no_list_writes_nothing ... ok
+test meta_blob::tests::an_update_inside_an_open_transaction_is_refused ... ok
+test stale_generation::tests::a_first_content_sighting_is_attempt_one_and_a_repeat_keeps_the_first_time_and_the_flag ... ok
+test stale_generation::tests::a_row_with_content_fields_and_no_kind_is_a_legacy_definitive_row ... ok
+test stale_generation::tests::a_row_with_only_some_content_fields_or_an_unknown_kind_or_a_malformed_watermark_is_dropped ... ok
+test stale_generation::tests::a_watermark_only_row_stores_no_content_keys ... ok
+test stale_generation::tests::a_watermark_sighting_counts_on_its_own_and_leaves_the_content_tracker_alone ... ok
+test stale_generation::tests::a_write_drops_the_rows_a_read_would_have_dropped ... ok
+test stale_generation::tests::escalating_one_tracker_never_touches_the_other ... ok
+test stale_generation::tests::escalating_the_content_check_needs_a_content_sighting_and_is_one_shot ... ok
+test stale_generation::tests::escalating_the_watermark_needs_a_watermark_tracker ... ok
+test stale_generation::tests::marking_a_watermark_only_row_for_content_escalation_writes_nothing ... ok
+test merge_reconcile_wedges::tests::racing_attempts_on_distinct_sessions_are_all_kept ... ok
+test merge_reconcile_wedges::tests::racing_escalations_have_exactly_one_flipper ... ok
+test merge_reconcile_wedges::tests::racing_attempts_on_one_session_are_all_counted ... ok
+test stale_generation::tests::racing_content_escalations_have_exactly_one_flipper ... ok
+test stale_generation::tests::racing_content_sightings_are_all_counted ... ok
+test stale_generation::tests::the_default_kind_is_written_back_by_the_next_write_that_touches_the_row ... ok
+test stale_generation::tests::the_first_content_sighting_on_a_watermark_only_row_is_attempt_one_and_carries_the_watermark ... ok
+test stale_generation::tests::the_stored_row_is_flat_for_the_content_check_and_nested_for_the_watermark ... ok
+test watermark_finalize_skip::tests::a_changed_cause_or_branch_updates_the_marker_but_keeps_its_times_and_is_not_new ... ok
+test watermark_finalize_skip::tests::a_marker_of_the_wrong_shape_reads_as_absent_so_the_next_record_is_new ... ok
+test watermark_finalize_skip::tests::a_repeat_of_the_same_cause_and_branch_is_not_new_and_writes_nothing ... ok
+test watermark_finalize_skip::tests::an_unreadable_marker_has_no_branch_key ... ok
+test watermark_finalize_skip::tests::clearing_re_arms_the_marker ... ok
+test watermark_finalize_skip::tests::pending_lists_only_this_projects_never_nudged_markers_with_their_raw_text ... ok
+test stale_generation::tests::racing_watermark_escalations_have_exactly_one_flipper ... ok
+test stale_generation::tests::racing_sightings_of_distinct_sessions_are_all_kept ... ok
+test watermark_finalize_skip::tests::the_first_sighting_creates_a_marker_and_says_it_is_new ... ok
+test worktree_wedges::tests::a_blob_a_reference_daemon_wrote_reads_back ... ok
+test worktree_wedges::tests::a_first_sighting_creates_the_entry_and_a_repeat_bumps_it_keeping_the_first_time ... ok
+test worktree_wedges::tests::a_fold_prefers_the_first_listed_entry_on_equal_times ... ok
+test worktree_wedges::tests::a_read_folds_a_duplicate_pair_fail_closed_with_the_earliest_provenance ... ok
+test worktree_wedges::tests::a_repeat_never_unparks_an_entry ... ok
+test worktree_wedges::tests::a_write_replaces_every_raw_row_of_the_identity ... ok
+test worktree_wedges::tests::a_directory_that_differs_only_in_case_or_separator_is_the_same_one_on_windows ... FAILED
+test worktree_wedges::tests::parking_an_already_parked_pair_still_heals_the_duplicate_and_says_nothing_flipped ... ok
+test worktree_wedges::tests::clearing_drops_every_spelling_and_an_untracked_clear_writes_nothing ... ok
+test worktree_wedges::tests::parking_flips_once_and_an_untracked_directory_writes_nothing ... ok
+test stale_generation::tests::racing_watermark_sightings_are_all_counted ... ok
+test watermark_finalize_skip::tests::racing_records_have_exactly_one_new ... ok
+test worktree_wedges::tests::the_stored_blob_has_the_reference_keys ... ok
+test worktree_wedges::tests::two_spellings_of_one_directory_are_one_entry_that_keeps_its_first_spelling ... ok
+test worktree_wedges::tests::racing_attempts_on_distinct_directories_are_all_kept ... ok
+test worktree_wedges::tests::racing_attempts_on_one_directory_are_all_counted ... ok
+test worktree_wedges::tests::racing_parkings_have_exactly_one_flipper ... ok
+
+failures:
+
+---- worktree_wedges::tests::a_directory_that_differs_only_in_case_or_separator_is_the_same_one_on_windows stdout ----
+
+thread 'worktree_wedges::tests::a_directory_that_differs_only_in_case_or_separator_is_the_same_one_on_windows' (1228) panicked at crates\loom-store\src\worktree_wedges\tests.rs:95:5:
+assertion `left == right` failed
+  left: (1, "c:/wt/a/")
+ right: (2, "C:\\Wt\\A")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    worktree_wedges::tests::a_directory_that_differs_only_in_case_or_separator_is_the_same_one_on_windows
+
+test result: FAILED. 53 passed; 1 failed; 0 ignored; 0 measured; 985 filtered out; finished in 8.44s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+     Running tests\home_lock_fork.rs (target\debug\deps\home_lock_fork-cec8fe4b8ef10c46.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\home_reclaim.rs (target\debug\deps\home_reclaim-f4d228129627b184.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests\two_process.rs (target\debug\deps\two_process-a2d690aeea9ca0c2.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 2 targets failed:
+    `-p loom-contract --lib`
+    `-p loom-store --lib`
+EXIT=101

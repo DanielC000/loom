@@ -1,0 +1,67 @@
+RAM-GATE FreePhysicalMemory=4793772KB min=524288KB waited=0s at 2026-12-16T16:16:38.470Z
+judgebox run, commit 491b4c9c86a2e5c71516fdb676e13f5fb9af0979 (card 478f1246, leg mutant-m6320 idle 100, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  349G   96G  79% /
+MEM MemAvailable: 10374288 kB
+1
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cfg_aliases v0.1.1
+   Compiling thiserror v1.0.69
+   Compiling nix v0.28.0
+   Compiling cfg-if v1.0.5
+   Compiling anyhow v1.0.104
+   Compiling once_cell v1.21.4
+   Compiling thiserror v2.0.21
+   Compiling pin-project-lite v0.2.17
+   Compiling bitflags v2.13.2
+   Compiling tracing-core v0.1.36
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling serial2 v0.2.39
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling log v0.4.35
+   Compiling downcast-rs v1.2.1
+   Compiling shell-words v1.1.1
+   Compiling thiserror-impl v1.0.69
+   Compiling tracing-attributes v0.1.31
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling tracing v0.1.44
+   Compiling filedescriptor v0.8.3
+   Compiling portable-pty v0.9.0
+   Compiling tokio v1.54.1
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/478f1246-box/crates/loom-pty)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/478f1246-box/crates/loom-session)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 36.18s
+     Running tests/start_with.rs (target/debug/deps/start_with-99c12d65182e45a4)
+
+running 1 test
+test an_abandoned_successful_start_releases_its_child_on_a_blocking_thread ... FAILED
+
+failures:
+
+---- an_abandoned_successful_start_releases_its_child_on_a_blocking_thread stdout ----
+
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (1987684) panicked at crates/loom-session/tests/start_with.rs:591:5:
+assertion `left != right` failed: and not on the async thread that dropped the start
+  left: Some(ThreadId(2))
+ right: Some(ThreadId(2))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    an_abandoned_successful_start_releases_its_child_on_a_blocking_thread
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-session --test start_with`
+EXIT-mutant-m6320=101
+EXIT=101

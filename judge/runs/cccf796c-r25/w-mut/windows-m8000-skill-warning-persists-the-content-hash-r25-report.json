@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8000-skill-warning-persists-the-content-hash-r25",
+  "firstPass": "killed",
+  "scenario": "db-a-worker-spawned-over-skills-with-permission-frontmatter-gets-one-warning-naming-exactly-those-skills-and-fields",
+  "check": "the event carries no content hash, no isRepeat and no truncation or incomplete mark (TS PART2-3b and PART2-3c) -- expected [true,false,null,null] got [false,false,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the event carries no content hash, no isRepeat and no truncation or incomplete mark (TS PART2-3b and PART2-3c) -- expected [true,false,null,null] got [false,false,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the event carries no content hash, no isRepeat and no truncation or incomplete mark (TS PART2-3b and PART2-3c) -- expected [true,false,null,null] got [false,false,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "03ff2e12e442d9f5313bb2a5b636fdb099a86b10",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:55:23.656Z"
+ }
+]

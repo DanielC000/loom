@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13553904KB min=2621440KB waited=3s at 2026-12-13T02:30:10.046Z
+OK   m7109-status-read-bound-is-two-secs-r35  exit=1  killed (rule-3 confirmed) by boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-read: x the control's merged branch was reclaimed only after the last hung status call's own time bound had passed (a lower bound, as in the TS test) -- exp  283s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

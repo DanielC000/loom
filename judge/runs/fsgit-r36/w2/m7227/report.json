@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7227-live-manager-told-twice-r36",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "4b9e7692d3390d8157f92c5f79f5f1306e019d78",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T01:24:40.854Z"
+ }
+]

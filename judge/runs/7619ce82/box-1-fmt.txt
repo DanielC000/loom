@@ -1,0 +1,71 @@
+RAM-GATE FreePhysicalMemory=27589524KB min=524288KB waited=0s at 2026-12-19T12:25:22.067Z
+judgebox run, commit a4aec9a02ad0e87399dec24560b700783dd9fd96 tree 1c34c86523d2e16e7d1f480e0a075ecd28689f05 (card 7619ce82, leg fmt, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 94690864
+MEM MemAvailable: 11183868 kB
+Diff in <home>/loom-judge/7619ce82-fmt-63128/crates/loom/src/boot/pin_tests/skills_guard.rs:66:
+     let progress = BootProgress::default();
+     let (prepared, assets) = booted_with_assets(&scene, &progress).await;
+     let store = prepared.skills.clone();
+-    assert!(scene.claimed.join("skills").join("b").join("SKILL.md").exists(), "premise: the boot seeded the bundled skill into the claimed home");
++    assert!(
++        scene.claimed.join("skills").join("b").join("SKILL.md").exists(),
++        "premise: the boot seeded the bundled skill into the claimed home"
++    );
+     assert!(call(&store, |s| s.write_skill("mine", &skill("mine", "claimed"), None)).unwrap());
+     let other = scene.t2_home.join("skills").join("mine").join("SKILL.md");
+     std::fs::create_dir_all(other.parent().unwrap()).unwrap();
+Diff in <home>/loom-judge/7619ce82-fmt-63128/crates/loom/src/boot/pin_tests/skills_guard.rs:92:
+         "the home path did not come back: this test proved nothing"
+     );
+     assert_eq!(tree(&scene.claimed), claimed_before, "a refusal changed the claimed home");
+-    assert!(call(&store, |s| s.write_skill("mine", &skill("mine", "back"), None)).unwrap(), "control: a write after the home came back was refused");
+-    assert!(std::fs::read_to_string(scene.claimed.join("skills/mine/SKILL.md")).unwrap().contains("back"), "control: the write missed the claimed home");
++    assert!(
++        call(&store, |s| s.write_skill("mine", &skill("mine", "back"), None)).unwrap(),
++        "control: a write after the home came back was refused"
++    );
++    assert!(
++        std::fs::read_to_string(scene.claimed.join("skills/mine/SKILL.md")).unwrap().contains("back"),
++        "control: the write missed the claimed home"
++    );
+     assert_eq!(call(&store, |s| s.seed_global_skills()).unwrap(), ["c"], "control: the seed after the home came back did not seed");
+     assert!(call(&store, |s| s.delete_skill("mine")).unwrap());
+     assert_eq!(tree(&scene.t2_home), other_before, "a writer after the home came back touched the other home");
+Diff in <home>/loom-judge/7619ce82-fmt-63128/crates/loom-gateway/src/skills_routes/tests.rs:462:
+     let body = json!({ "content": md("n", "text") }).to_string();
+     let (status, answer) = r.call("PUT", "/api/skills/n", &body).await;
+     assert_eq!((status, error(&answer)), (StatusCode::INTERNAL_SERVER_ERROR, loom_skills::fs_guard::HOME_REFUSED_CLIENT_TEXT));
+-    assert!(!answer.to_string().contains(SECRET_HOME) && !answer.to_string().contains("REFUSING"), "the client was told where the home is: {answer}");
++    assert!(
++        !answer.to_string().contains(SECRET_HOME) && !answer.to_string().contains("REFUSING"),
++        "the client was told where the home is: {answer}"
++    );
+     assert!(!r.state.skills.store.skills_dir().join("n").exists(), "a refused write created the skill");
+ 
+     home.0.store(false, std::sync::atomic::Ordering::SeqCst);
+Diff in <home>/loom-judge/7619ce82-fmt-63128/crates/loom-mcp/src/setup_tools/skill_tools.rs:3:
+ //! USER skills only: a bundled name is refused and nothing here reaches the bundled asset set. Each store call runs as ONE job under the store's lock
+ //! on the blocking pool, so the bundled-name check and the write cannot be separated by a seed or an adopt (the reference ran each in one tick).
+ 
++use loom_skills::fs_guard::{GuardError, HOME_REFUSED_CLIENT_TEXT};
+ use loom_skills::permission_guard::permission_widening_refusal_error;
+ use loom_skills::text::is_valid_skill_name;
+-use loom_skills::fs_guard::{GuardError, HOME_REFUSED_CLIENT_TEXT};
+ use loom_skills::{Provenance, SkillStore};
+ use rmcp::ErrorData as McpError;
+ use serde_json::{json, Value};
+Diff in <home>/loom-judge/7619ce82-fmt-63128/crates/loom-skills/src/home_root_tests.rs:79:
+     home.shut();
+     assert!(matches!(guarded(store.home(), &[".."]), Err(GuardError::Home(_))), "a bad component was named before the home was asked");
+     home.reopen();
+-    assert!(matches!(guarded(store.home(), &[".."]), Err(GuardError::BadComponent(_))), "control: the bad component is refused with the home open");
++    assert!(
++        matches!(guarded(store.home(), &[".."]), Err(GuardError::BadComponent(_))),
++        "control: the bad component is refused with the home open"
++    );
+ }
+ 
+ /// A user's working directory and a plain path are not under the pin, by design.
+EXIT-fmt=1
+EXIT-leg-fmt=1
+EXIT=1

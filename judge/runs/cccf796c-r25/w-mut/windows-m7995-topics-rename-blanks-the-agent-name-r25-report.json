@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7995-topics-rename-blanks-the-agent-name-r25",
+  "firstPass": "killed",
+  "scenario": "db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once",
+  "check": "(a) the legacy profile's prompt moved into description and the legacy topic survived as an agent with a null profile (TS L71, L75 and L77) -- expected [\"old prompt text\",[{\"id\":\"legacyAgent\",\"name\":\"Legacy\",\"prompt\":\"legacy prompt\",\"profileId\":null}]] got [\"old prompt text\",[{\"id\":\"legacyAgent\",\"name\":\"Renamed\",\"prompt\":\"legacy prompt\",\"pro",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the legacy profile's prompt moved into description and the legacy topic survived as an agent with a null profile (TS L71, L75 and L77) -- expected [\"old prompt text\",[{\"id\":\"legacyAgent\",\"name\":\"Legacy\",\"prompt\":\"legacy prompt\",\"profileId\":null}]] got [\"old prompt text\",[{\"id\":\"legacyAgent\",\"name\":\"Renamed\",\"prompt\":\"legacy prompt\",\"pro",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the legacy profile's prompt moved into description and the legacy topic survived as an agent with a null profile (TS L71, L75 and L77) -- expected [\"old prompt text\",[{\"id\":\"legacyAgent\",\"name\":\"Legacy\",\"prompt\":\"legacy prompt\",\"profileId\":null}]] got [\"old prompt text\",[{\"id\":\"legacyAgent\",\"name\":\"Renamed\",\"prompt\":\"legacy prompt\",\"pro",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "03ff2e12e442d9f5313bb2a5b636fdb099a86b10",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:52:04.617Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m11-done-allowed-with-queued-direction",
+  "firstPass": "killed",
+  "scenario": "worker-done-refused-while-direction-queued",
+  "check": "done is refused and names the queued direction -- {\"reported\":true,\"deliveryStatus\":\"delivered-live\",\"autoRetired\":true}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "done is refused and names the queued direction -- {\"reported\":true,\"deliveryStatus\":\"delivered-live\",\"autoRetired\":true}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "done is refused and names the queued direction -- {\"reported\":true,\"deliveryStatus\":\"delivered-live\",\"autoRetired\":true}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T03:56:01.156Z"
+ }
+]

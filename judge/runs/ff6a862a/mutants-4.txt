@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=3694704KB min=524288KB waited=0s at 2026-12-06T04:56:24.345Z
+judgebox run, commit 97a9177dfec529d51f963af90758c7c1b51c451d tree 056d73697cf22469b6f603b1d51cc901d8d947dc (card ff6a862a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11464200 kB
+== control (unmutated): loom-gateway connection_routes::tests  ran=16 failed=0
+== k36 an-array-patch-body-reads-as-empty  file=crates/loom-gateway/src/connection_routes.rs  filter=connection_routes::tests
+-          Some(Value::Array(items)) => items.into_iter().next().map(|first| Map::from_iter([("0".to_owned(), first)])).unwrap_or_default(),
+
++          Some(Value::Array(_)) => Map::new(),
+
+k36 KILLED ran=16 failed=1
+test connection_routes::tests::an_array_or_text_body_has_the_own_key_zero_which_no_edit_may_name ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.11s
+thread 'connection_routes::tests::an_array_or_text_body_has_the_own_key_zero_which_no_edit_may_name' (17288) panicked at crates/loom-gateway/src/connection_routes/tests.rs:64:46:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb-lane2/packages/daemon/.judge-mutant-m3173-the-settle-wake-reap-takes-every-wake-of-the-session/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-a-gate-completion-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake  a worker recycled while its own gate runs hands both wakes to the successor, and the gate's completion notice lands on the successor once, never on the retired worker, and reaps only the wake set after the gate started  (9 checks, 54974ms)
+        x only the wake set before the gate started is left, on the successor -- expected [["wake before the gate"],[]] got [[],[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3043853) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-gate-completion-notice-after-a-mid-gate-worker-recycle-lands-on-the-successor-and-reaps-only-its-fallback-wake: kept <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/out-kept-failures/db-a-gate-completion-notice-after-a-mid-gate-worker-recycle-lands-on-the-success-1797199888158.log
+
+EXIT=1

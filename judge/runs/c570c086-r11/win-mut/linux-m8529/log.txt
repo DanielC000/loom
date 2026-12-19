@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m8529-completed-turn-guard-dropped-alone/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  mcp-large-held-message-after-a-completed-turn-and-a-resume-reads-no-pending-field-and-no-stop-warning  a resumed worker that completed a turn before its stop, and whose engine holds back a large message, reads no kickoffConfirmPending on worker_list and worker_status while its composer is marked large, and its stop carries no warning  (9 checks, 33626ms)
+        x (1) worker_list reads no pending field: the worker has a completed turn -- expected null got {"composerDirtyLen":12065,"windowMs":100650,"sinceMs":8969}
+        x (1) and worker_status reads none either -- expected null got {"composerDirtyLen":12065,"windowMs":100650,"sinceMs":8980}
+        x (2) and carries no warning key although the size is large -- {"stopped":true,"kickoffConfirmPendingWarning":"this worker's turn-1 kickoff (12065 chars) had not yet confirmed and was still inside its plausible confirm window (up to ~101s for a kickoff this size) when you stopped it — a real confirmation can still land after the stop (watch for [loom:redelivery-confirmed]); this is advisory only and did not block the stop."}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3594) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-large-held-message-after-a-completed-turn-and-a-resume-reads-no-pending-field-and-no-stop-warning: kept <home>/work/loom/loom/out-kept-failures-linux-m8529-completed-turn-guard-dropped-alone/mcp-large-held-message-after-a-completed-turn-and-a-resume-reads-no-pending-fiel-1797562937830.log
+
+EXIT=1

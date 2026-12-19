@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2582-a-human-resume-is-an-automatic-one",
+  "firstPass": "killed",
+  "scenario": "db-resume-lets-a-human-force-a-retired-recycle-successor-once-and-the-next-automatic-wake-refuses-it-again",
+  "check": "a human resume of the retired successor succeeds once the predecessor is stopped -> HTTP 200 -- got 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"session was administratively retir",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a human resume of the retired successor succeeds once the predecessor is stopped -> HTTP 200 -- got 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"session was administratively retir",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a human resume of the retired successor succeeds once the predecessor is stopped -> HTTP 200 -- got 500: {\"statusCode\":500,\"error\":\"Internal Server Error\",\"message\":\"session was administratively retir",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0720662441c9bdb5f9d838049281e74ffbeb470b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T09:37:01.117Z"
+ }
+]

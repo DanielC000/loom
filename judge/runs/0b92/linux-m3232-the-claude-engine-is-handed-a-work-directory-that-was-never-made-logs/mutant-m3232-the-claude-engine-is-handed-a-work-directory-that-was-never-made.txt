@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb-lane1/packages/daemon/.judge-mutant-m3232-the-claude-engine-is-handed-a-work-directory-that-was-never-made/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another  a claude engine started for a project gets LOOM_PROJECT_WORK_DIR set to a directory named by that project's id beside the daemon's home, the directory exists on disk once the engine has booted (read after the boot record, so a directory made later than the boot but before the read is not told apart), and an engine of a second project is handed that project's own, different, existing directory  (2 checks, 3425ms)
+        x both directories exist on disk and they are two different ones -- expected [true,true,true] got [false,false,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3056322) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another: kept <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/out-kept-failures/pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-s-1797200321142.log
+
+EXIT=1

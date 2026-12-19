@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=3345516KB min=2621440KB waited=0s at 2026-12-08T17:27:54.202Z
+OK   m6517-the-batch-lands-branches-in-the-order-they-were-given  exit=1  killed (rule-3 confirmed) by merge-batch-lands-each-branchs-own-commits-contiguously-in-order-of-the-earliest-author-date: x main gained the four commits in author-date order, the two-commit branch's together -- expected ["sortB","sortA-1","sortA-2","sortC"] got ["sortC","  388s
+OK   m6518-the-batch-lands-a-branch-whose-commit-is-already-in-its-tree  exit=1  killed (rule-3 confirmed) by merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree: x one drop event names the mixed branch with the same reason, not a conflict -- expected [1,"loom/d674d8ef1161: cherry-pick of f2596d9 produced an emp  422s
+OK   m6519-the-batch-never-finds-a-test-file-to-retry  exit=1  killed (rule-3 confirmed) by merge-batch-lands-both-branches-after-a-passing-single-file-retry-and-says-it-was-a-weaker-pass: x the batch landed both branches, naming its op -- expected [true,2,"string"] got [false,0,"string"]  308s
+OK   m6520-the-batch-records-its-retry-as-passed-whatever-it-did  exit=1  killed (rule-3 confirmed) by merge-batch-refuses-and-gates-each-branch-alone-when-its-single-file-retry-fails-too: x the answer records the retry as failed with the failed-retry warning for 2 branches -- expected ["flaky-batch-fail",false,"⚠ RETRY ALSO FAILED: the   304s
+OK   m6521-the-batch-ignores-a-failed-resumed-step  exit=1  killed (rule-3 confirmed) by merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails: x the batch is refused although its retry passed, naming its op, and records the retry as passed -- expected [false,"string","flaky-batch-mid2",true]   289s
+OK   m6522-the-batch-op-says-it-landed-after-a-forfeit  exit=1  killed (rule-3 confirmed) by merge-batch-forfeits-a-passing-retry-when-main-advanced-during-the-gate-and-claims-no-landing: x the settled op keeps the assembled count, says nothing landed as a batch, and its warning is the weaker-pass one with NO batch clause -- expected [2  322s
+BAD  m6523-the-respawn-counts-a-branch-ahead-by-its-bare-name  exit=1  NOT KILLED (crash/error only): ! Error: ENOENT: no such file or directory, open '<home>\AppData\Local\Temp\lj-aRD7Lu\h-worktrees\7177667c-9025-495d-8479-ceb12cbfee55\1a760a875071\re  13s
+BAD  m6524-the-boot-sweep-scans-the-checked-out-branch  exit=0  SURVIVED  78s
+OK   m6525-control-identity-fsgit-r29-new-scenarios  exit=0  (control: must be green)  706s
+
+6/8 mutants killed (rule-3 confirmed) [6 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

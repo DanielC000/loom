@@ -1,0 +1,87 @@
+[
+  {
+    "id": "m7398",
+    "name": "L1: the store recorder files a failed exit as TWO separate writes, the failure last (the wrong implementation the trait default used to supply)",
+    "file": "crates/loom/src/session_recorder.rs",
+    "old": "self.write_exit(session_id, Some(failure_write(exit.code, info)))",
+    "new": "{ let row = self.write_exit(session_id, None); let (store, id, last_error) = (self.store.clone(), session_id.to_owned(), failure_write(exit.code, info).last_error); Box::pin(async move { row.await?; store.session_set_last_error(id, Some(last_error)).await.map_err(|e| RecordError(e.to_string()))?; Ok(()) }) }",
+    "crate": "loom",
+    "test": "session_recorder",
+    "filter": "production_recorder_chain"
+  },
+  {
+    "id": "m7399",
+    "name": "L1: the run-end recorder does not forward a failed exit (it hands the inner recorder a plain exit)",
+    "file": "crates/loom/src/spawn/run_end.rs",
+    "old": "self.end_run_then(session_id, move |inner, id| inner.record_exit_failed(id, exit, info))",
+    "new": "self.end_run_then(session_id, move |inner, id| { let _ = info; inner.record_exit(id, exit) })",
+    "crate": "loom",
+    "test": "session_recorder",
+    "filter": "production_recorder_chain"
+  },
+  {
+    "id": "m7400",
+    "name": "L2: the savepoint is only released on failure, never rolled back (ROLLBACK TO dropped)",
+    "file": "crates/loom-store/src/repo.rs",
+    "old": "conn.execute_batch(&format!(\"ROLLBACK TO {name}; RELEASE {name}\"))?;",
+    "new": "conn.execute_batch(&format!(\"RELEASE {name}\"))?;",
+    "crate": "loom-store",
+    "filter": "a_refused_"
+  },
+  {
+    "id": "m7401",
+    "name": "L2: no savepoint around the archive, its error is only logged",
+    "file": "crates/loom-store/src/exit_archive.rs",
+    "old": "best_effort(conn, \"exit_archive\", &what, |conn| archive_on_exit(conn, id))",
+    "new": "{ if let Err(error) = archive_on_exit(conn, id) { tracing::error!(%error, \"{what}\"); } Ok(()) }",
+    "crate": "loom-store",
+    "filter": "a_refused_"
+  },
+  {
+    "id": "m7402",
+    "name": "L5: the archive runs before the failure's event while the banner stays the last write (only the event order is swapped)",
+    "file": "crates/loom-store/src/session_exit.rs",
+    "old": "write_spawn_failure(tx, id, failure)?;",
+    "new": "tx.execute(\"UPDATE sessions SET last_error = ?1 WHERE id = ?2\", rusqlite::params![failure.last_error, id])?; archive_on_exit_isolated(tx, id)?; write_spawn_failure_event(tx, id, failure)?; return Ok(state);",
+    "crate": "loom-store",
+    "filter": "whose_spawn_failed",
+    "predict": "KILLED by exactly one test, the events-order one; the banner test and the worker test stay green (the first spec of this id also dropped the lastError write, so the worker test fell too: box8-mutants-store.txt)"
+  },
+  {
+    "id": "m7403",
+    "name": "L6 (spare): only the spawn failure's lastError write is back under ?, the event stays best-effort",
+    "file": "crates/loom-store/src/session_exit.rs",
+    "old": "fn write_spawn_failure(conn: &Connection, id: &str, failure: &SpawnFailureWrite) -> Result<(), StoreError> {",
+    "new": "fn write_spawn_failure(conn: &Connection, id: &str, failure: &SpawnFailureWrite) -> Result<(), StoreError> { conn.execute(\"UPDATE sessions SET last_error = ?1 WHERE id = ?2\", rusqlite::params![failure.last_error, id])?; best_effort(conn, \"exit_spawn_event\", \"m\", |conn| write_spawn_failure_event(conn, id, failure))?; return Ok(());",
+    "crate": "loom-store",
+    "filter": "a_refused_"
+  },
+  {
+    "id": "m7405",
+    "name": "L6: the whole spawn-failure write (lastError and event) is back under ? inside the exit transaction",
+    "file": "crates/loom-store/src/session_exit.rs",
+    "old": "fn write_spawn_failure(conn: &Connection, id: &str, failure: &SpawnFailureWrite) -> Result<(), StoreError> {",
+    "new": "fn write_spawn_failure(conn: &Connection, id: &str, failure: &SpawnFailureWrite) -> Result<(), StoreError> { conn.execute(\"UPDATE sessions SET last_error = ?1 WHERE id = ?2\", rusqlite::params![failure.last_error, id])?; write_spawn_failure_event(conn, id, failure)?; return Ok(());",
+    "crate": "loom-store",
+    "filter": "a_refused_"
+  },
+  {
+    "id": "m7406",
+    "name": "L9: an exited, unarchived worker (the archive failed) is published to the hub as a remove",
+    "file": "crates/loom-gateway/src/session_feed.rs",
+    "old": "Ok(Some(Ok(session))) => Some(json!({ \"t\": \"session:upsert\", \"session\": session })),",
+    "new": "Ok(Some(Ok(session))) if session[\"role\"] == \"worker\" && session[\"processState\"] == \"exited\" => Some(json!({ \"t\": \"session:remove\", \"id\": id })), Ok(Some(Ok(session))) => Some(json!({ \"t\": \"session:upsert\", \"session\": session })),",
+    "crate": "loom",
+    "test": "boot_order",
+    "filter": "the_recorder_signals_reach"
+  },
+  {
+    "id": "m7369",
+    "name": "F1 re-spec as a MOVE: with a spawn failure the archive decision runs BEFORE the failure write (no extra archive)",
+    "file": "crates/loom-store/src/session_exit.rs",
+    "old": "write_spawn_failure(tx, id, failure)?;",
+    "new": "archive_on_exit_isolated(tx, id)?; write_spawn_failure(tx, id, failure)?; return Ok(state);",
+    "crate": "loom-store",
+    "filter": "whose_spawn_failed"
+  }
+]

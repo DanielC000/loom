@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=5170692KB min=524288KB waited=0s at 2026-12-08T21:30:11.955Z
+# source sha: db6d68f08124f60951806095745e5ca2c69f6a4e
+# MemAvailable kB: 10796436
+EXIT=0
+EXIT=0

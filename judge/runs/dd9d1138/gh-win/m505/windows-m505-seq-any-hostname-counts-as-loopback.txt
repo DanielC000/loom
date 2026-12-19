@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13748016KB min=2621440KB waited=3s at 2026-12-04T21:10:33.256Z
+OK   m505-seq-any-hostname-counts-as-loopback  exit=1  killed (rule-3 confirmed) by mcp-conformance-suite: x golden loom-tasks -- mcp-conformance-suite.loom-tasks.json  149s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

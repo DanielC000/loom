@@ -1,0 +1,3 @@
+OK   m2166-a-batch-candidate-cut-from-another-lineage-is-not-set-aside-before-assembly  exit=1  killed (rule-3 confirmed) by merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest: x (D) the stray is left to its own confirm with a reason naming the divergence, that recycling cannot clear it, and a fresh worker -- [{"workerSession  374s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

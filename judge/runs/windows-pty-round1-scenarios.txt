@@ -1,0 +1,15 @@
+PASS  db-manual-spawn-reuses-a-live-setup-session-and-a-non-dev-install-refuses-a-second-live-lead  spawning the Setup Assistant on an agent that alre
+PASS  db-manual-spawn-mints-a-fresh-lead-or-auditor-each-time-on-a-dev-install  with the dev flag a second Platform Lead spawn while the first is live
+PASS  mcp-session-boot-reflects-the-project-permission-mode-and-role-pins  a plain session in a project whose human-set mode is plan or default (with 
+PASS  pty-boot-mode-is-written-to-the-settings-and-the-argv-alike-and-a-worker-is-pinned-to-auto  the permission mode in the engine's settings file is
+PASS  pty-allowlist-keeps-the-task-board-baseline-for-a-custom-allow-and-a-fork  a project whose own permission.allow omits the task board gets mcp__l
+PASS  pty-resume-and-fork-of-a-plain-session-are-not-widened-by-the-agents-profile-and-a-live-resume-starts-nothing  a session started plain on an age
+PASS  pty-worker-session-names-stay-clean-across-a-recycle-and-only-a-real-collision-gets-a-suffix  a lone worker's engine session name is loom-<proje
+PASS  pty-settings-file-carries-the-fixed-keys-and-the-role-scoped-ones  the settings file every engine is started with carries skipAutoPermissionProm
+PASS  pty-settings-file-denies-the-loom-home-files-and-the-transcripts-by-role  every engine's settings file denies edits of exactly the registered LO
+PASS  pty-spawn-env-carries-the-safety-recipe-and-a-project-override-wins  an engine started by a daemon whose own environment carries GIT_PAGER and P
+PASS  session-spawn-disallowed-tools-run-role  a run started through a project key and an endpoint agent spawns with only the human-prompt tools disal
+PASS  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-m
+PASS  session-spawn-disallowed-tools-platform-lead  the Platform Lead spawns with the task-tracking tools disallowed and nothing else, before --strict
+16/16 scenarios green, 248 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck

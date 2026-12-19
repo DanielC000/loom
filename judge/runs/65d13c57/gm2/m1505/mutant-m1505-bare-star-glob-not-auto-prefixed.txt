@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m1505-bare-star-glob-not-auto-prefixed/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss  worker_merge's review scoped by a bare leading-star pathGlob matches a nested file and its patch, a zero-match glob answers with a hint naming the pattern and every changed file, a slash-containing glob stays literal, a double-star glob matches, and a files miss carries no hint  (14 checks, 25749ms)
+        x (A) a bare *service.ts matches the one nested file -- []
+        x (A) the patch holds that file's change and not the root file's
+        x (A) a real match carries no hint -- "pathGlob `*service.ts` matched 0 of 2 changed file(s). Note: a bare `*name` pattern with no `/` is auto-matched anywhere (as `**/*name`), but any pattern containing `/` scopes to that literal directory structure and won't match elsewhere. Changed files: packages/daemon/src/sessions/service.ts, root.txt. The `files` substring filter matches nested paths reliably as an alternative."
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3662) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-miss: kept <home>/work/loom/loom/out-kept-failures-linux-m1505-bare-star-glob-not-auto-prefixed/mcp-merge-review-pathglob-crosses-directories-for-a-bare-star-and-hints-on-a-mis-1797653446000.log
+
+EXIT=1

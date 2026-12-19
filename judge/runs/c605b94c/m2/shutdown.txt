@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=1364204KB min=524288KB waited=0s at 2026-12-05T22:48:41.752Z
+mutant shutdown: file=crates/loom-gateway/src/listener/drain.rs filter=listener:: fleet::
+find:    let _ = stream.shutdown().await;
+replace: let _ = ();
+find-count=1
+test listener::drain::tests::a_dropped_connection_ends_its_write_side_then_is_let_go_at_the_grace ... FAILED
+test listener::tests::a_peer_that_never_finishes_the_tls_handshake_is_dropped_after_10_seconds ... FAILED
+test listener::drain::tests::a_runtime_shutting_down_does_not_wait_for_a_drain_that_is_in_progress ... FAILED
+test listener::drain::tests::a_real_peer_that_never_closes_is_dropped_at_the_grace_and_not_before ... FAILED
+thread 'listener::drain::tests::a_dropped_connection_ends_its_write_side_then_is_let_go_at_the_grace' (2928676) panicked at crates/loom-gateway/src/listener/drain.rs:276:9:
+thread 'listener::tests::a_peer_that_never_finishes_the_tls_handshake_is_dropped_after_10_seconds' (2928700) panicked at crates/loom-gateway/src/listener/tests.rs:192:5:
+thread 'listener::drain::tests::a_runtime_shutting_down_does_not_wait_for_a_drain_that_is_in_progress' (2928684) panicked at crates/loom-gateway/src/listener/drain.rs:305:13:
+thread 'listener::drain::tests::a_real_peer_that_never_closes_is_dropped_at_the_grace_and_not_before' (2928683) panicked at crates/loom-gateway/src/listener/drain.rs:357:9:
+test result: FAILED. 57 passed; 4 failed; 0 ignored; 0 measured; 240 filtered out; finished in 4.22s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+CARGO-EXIT=101
+restored-diff=none
+EXIT=0

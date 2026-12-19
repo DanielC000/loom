@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-fresh-home-seeds-the-companion-profile-and-agent-once  a fresh home carries one Companion profile (assistant role, restricted tools, a description and an icon) and one Companion agent in the Platform home bound to it with a light persona prompt and listed after the operator, with no session or companion config created; a further boot seeds neither again and keeps a customised profile and agent prompt  (11 checks, 3126ms)
+        x exactly one Companion profile, with the assistant role and restricted tools -- expected [1,"assistant",true] got [1,"assistant",false]
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped
+
+--- stderr ---
+(node:18904) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8536-stale-request-scan-includes-cancelled",
+  "firstPass": "killed",
+  "scenario": "stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only-and-a-cancelled-one-never",
+  "check": "(3) the planted cancelled Request, as old as any, drew no event -- expected 0 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the planted cancelled Request, as old as any, drew no event -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the planted cancelled Request, as old as any, drew no event -- expected 0 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "14eb3953888a3c58ce43d43dff89812ee5653817",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T02:58:20.253Z"
+ }
+]

@@ -1,0 +1,11 @@
+sourceTree=4f063fa1287762096b7592416e606edf7b2baed9
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=7b197e37908bbc69431e1ce459306f280ffe067a	run=unset.unset
+linux-m8253-first-turn-started-guard-dropped	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=7b197e37908bbc69431e1ce459306f280ffe067a	run=unset.unset
+linux-m8254-turn-seq-guard-dropped	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=7b197e37908bbc69431e1ce459306f280ffe067a	run=unset.unset
+linux-m8255-both-turn-guards-dropped	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=7b197e37908bbc69431e1ce459306f280ffe067a	run=unset.unset
+linux-m8256-window-without-floor-stop-only	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=7b197e37908bbc69431e1ce459306f280ffe067a	run=unset.unset
+linux-m8257-control-size	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=7b197e37908bbc69431e1ce459306f280ffe067a	run=unset.unset

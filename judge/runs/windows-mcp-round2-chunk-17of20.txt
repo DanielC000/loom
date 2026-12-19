@@ -1,0 +1,45 @@
+chunk 17/20: 19 of 382 scenarios
+oauth-callback-refuses-bad-requests
+db-legacy-credential-requests-backfill-deliveries
+db-legacy-tasks-oldest-shape-backfills-and-keeps-cas
+mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects
+mcp-session-env-cannot-override-the-minted-mcp-token
+orch-worker-advisories-short-hold-redirect-count-and-idle
+setup-templates-agent-surface-refuses-a-field-carrying-profile-collision
+companion-session-levers-and-transcripts
+contract-rest-project-reads
+contract-tools-list-run
+e2e-gateway-per-token-rate-limit
+preset-suggestions-dedupe-adopt-dismiss
+merge-quarantine-latch-survives-a-restart
+orch-companion-surface-and-skills
+session-manager-and-worker-role-guards
+rest-project-lifecycle
+session-diff-of-worker-branch
+ws-term-attach
+mcp-credentials-do-not-cross-sessions
+
+(node:11132) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 1498ms)
+PASS  db-legacy-credential-requests-backfill-deliveries  answered and consumed credential Requests with no delivery rows are backfilled into deliveries once at boot (pending, provisioned and cancelled ones are not), keep their sealed bytes and answer time, a further boot adds none, and a table without undeliverable_notified_at or the provisioning columns opens in place  (15 checks, 13195ms)
+PASS  db-legacy-tasks-oldest-shape-backfills-and-keeps-cas  a tasks table with none of the migrated columns opens in place: version backfills to 1 and gates edits by compare-and-set, merge and deferral provenance read null and are never invented, a hold gains a human holder, and deferred defaults off and survives omitted patches  (19 checks, 8143ms)
+PASS  mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects  worker_spawn refuses an omitted, unknown, manager-role or platform-role agent, an unknown, foreign-project or done-lane task, and a held card (alone or also deferred), creating no session each time, while a deferred card spawns and agent names, slugs and task id prefixes resolve  (60 checks, 11361ms)
+PASS  mcp-session-env-cannot-override-the-minted-mcp-token  a project sessionEnv that names the MCP token variable cannot replace the token minted for the session, which still opens the session's MCP mounts  (4 checks, 765ms)
+PASS  orch-worker-advisories-short-hold-redirect-count-and-idle  worker_message carries no advisory on an idle delivery or a short hold, and worker_redirect's advisory names the exact discarded count and the re-send remedy only when something was discarded  (8 checks, 26652ms)
+PASS  setup-templates-agent-surface-refuses-a-field-carrying-profile-collision  through the setup assistant's tool a template apply is refused when a profile of a bundled name carries vaultWrite, and nothing is written  (4 checks, 6787ms)
+PASS  companion-session-levers-and-transcripts  session_message, session_steer, session_stop, session_resume and transcript_read act on sessions of act- or read-granted projects only, frame what they send as the owner's, and session_spawn always confirms and only mints a manager or plain session  (28 checks, 34325ms)
+PASS  contract-rest-project-reads  one project's REST reads (board, tasks, a task, agents, memory, config history, merge gate, git log, an agent's sessions, a session transcript) answer with their full pinned shapes  (10 checks, 5129ms)
+PASS  contract-tools-list-run  a run session's loom-run mount is pinned in full  (9 checks, 861ms)
+PASS  e2e-gateway-per-token-rate-limit  a remote token past its per-minute cap gets 429 with a Retry-After in 1..60s while other tokens and the loopback surface are untouched  (7 checks, 63309ms)
+PASS  preset-suggestions-dedupe-adopt-dismiss  a suggestion is deduped against presets and other suggestions, adopting mints a preset once, dismissing hides it, and stale ids conflict  (18 checks, 45ms)
+PASS  merge-quarantine-latch-survives-a-restart  a latch outlives a daemon restart with the same fields and is cleared only by a human  (7 checks, 75655ms)
+PASS  orch-companion-surface-and-skills  an enabled companion's orchestration mount carries the companion tools and no manager tools, and its self-authored skills create, refine in place, list, read and remove  (13 checks, 6658ms)
+PASS  session-manager-and-worker-role-guards  a second live manager on one agent is a 409, and a worker cannot be ended by the human composer route  (5 checks, 12478ms)
+PASS  rest-project-lifecycle  project create/list/archive/restore/delete lifecycle  (7 checks, 191ms)
+PASS  session-diff-of-worker-branch  a worker's diff shows its committed change as a patch, a session with no branch is 404, and an unknown session is 404  (7 checks, 6840ms)
+PASS  ws-term-attach  /ws/term streams the engine's PTY bytes and control frames to an authenticated viewer  (3 checks, 5005ms)
+PASS  mcp-credentials-do-not-cross-sessions  a session credential opens only its own mount: not another project's manager, not its own manager's, not a worker's  (10 checks, 12956ms)
+
+19/19 scenarios green, 239 checks, 0 skipped
+CHUNK 17/20 EXIT=0

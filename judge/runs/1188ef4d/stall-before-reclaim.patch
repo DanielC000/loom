@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs b/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
+index cc807d7f0..e60ae9691 100644
+--- a/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
++++ b/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
+@@ -182,6 +182,7 @@ async fn every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_sec
+         assert_eq!(markers_of(&rig, &old.id).await, episode, "one marker per proceeded episode");
+         assert_eq!(events_of(&rig, "recycle_fleet_unresolved", &old.id).await.len(), 1, "one open alert per pair");
+         // PLANTED: the successor that superseded the pair loses its link, as a reclaim of it does.
++        tokio::time::sleep(std::time::Duration::from_millis(300)).await;
+         rig.store.recycle_claim_reclaim(old.id.clone(), later, "retired".to_owned()).await.unwrap();
+     }
+     recycling.stop().await;

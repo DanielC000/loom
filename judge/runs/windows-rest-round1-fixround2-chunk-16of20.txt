@@ -1,0 +1,45 @@
+chunk 16/20: 19 of 389 scenarios
+shell-terminals-lifecycle
+db-legacy-connections-columns-migrate-in-place
+db-legacy-tasks-deferral-columns-keep-their-rows
+mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets
+platform-list-all-sessions-summary-full-paging-and-state
+session-spawn-disallowed-tools-run-role
+rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused
+tasks-title-type-guard-create-update-override
+contract-solo-landing-commit-message
+contract-tools-list-platform
+e2e-fleet-event-push-and-resync
+requests-decision-ask-answer-pull
+mcp-engine-driven-tool-call
+orch-agent-and-profile-admin
+worker-spawn-report-merge
+platform-schedules-and-requests
+rest-git-readonly
+session-spawn-recipe
+tasks-requests-reads-and-decision-index
+
+(node:5500) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  shell-terminals-lifecycle  a plain shell terminal needs a project, is listed alive, and deleting it removes it from the list; the default shell is reported  (9 checks, 2104ms)
+PASS  db-legacy-connections-columns-migrate-in-place  a connections table without its oauth, project scope, ssh, plain-http and api-key-header columns opens in place: the old row keeps its name, host and sealed secret bytes, reads as a global non-oauth non-ssh row, an http host is flagged and not rewritten, and new scoped, header and plain-http rows work  (17 checks, 6582ms)
+PASS  db-legacy-tasks-deferral-columns-keep-their-rows  a tasks table without deferred_items and deferred_until_event opens in place: every populated column survives, the new ones read [] and null, appended hand-offs and a set trigger persist, and a corrupt stored trigger reads as null  (14 checks, 9856ms)
+PASS  mcp-operator-masked-echo-is-refused-and-configure-responses-never-echo-secrets  project_configure answers with sessionEnvKeys lengths (no value-shaped sessionEnv) and a masked webhook, and feeding a masked read back in as a write is refused with the echo wording on merge and replace while the real secret survives  (19 checks, 12269ms)
+PASS  platform-list-all-sessions-summary-full-paging-and-state  list_all_sessions returns bounded summaries newest first, full:true restores the heavy fields, limit and offset page one stable order, and state selects live, exited or all  (12 checks, 23139ms)
+PASS  session-spawn-disallowed-tools-run-role  a run started through a project key and an endpoint agent spawns with only the human-prompt tools disallowed, before --strict-mcp-config  (6 checks, 1141ms)
+PASS  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (17 checks, 1400ms)
+PASS  tasks-title-type-guard-create-update-override  a type-shaped title with an unrecognised type is refused on create and update unless allowNonConventionalType, while prose, valid types and field-only patches pass  (10 checks, 5530ms)
+PASS  contract-solo-landing-commit-message  a solo-landed worker branch becomes one squash commit whose full message (card title subject, worker-commit body, reserved trailers) is pinned  (3 checks, 34058ms)
+PASS  contract-tools-list-platform  a platform lead's loom-tasks and loom-platform tools/list are pinned in full  (7 checks, 5023ms)
+PASS  e2e-fleet-event-push-and-resync  /ws/fleet pushes each orchestration event as it is appended, the frame equals the REST row, and a reconnect resyncs missed events from REST  (15 checks, 6328ms)
+PASS  requests-decision-ask-answer-pull  a decision ask is listed, the human's answer is validated against the offered options, and the manager's pull returns it once  (22 checks, 6191ms)
+PASS  mcp-engine-driven-tool-call  a prompt typed into the engine PTY drives a real MCP tool call that lands on the REST board  (3 checks, 5540ms)
+PASS  orch-agent-and-profile-admin  a manager lists, reads, edits, profiles and deletes agents in its own project, and refuses the unsafe cases  (18 checks, 6569ms)
+PASS  worker-spawn-report-merge  a manager spawns a worker on a card; its done report moves the card to review; the confirmed merge lands one conventional commit and retires the worker  (18 checks, 33395ms)
+PASS  platform-schedules-and-requests  schedule_update validates and applies edits, and the Lead's question tools ask, amend, resolve with the owner's words, cancel and pull  (25 checks, 13619ms)
+PASS  rest-git-readonly  git log/branches read-only views reflect the repo  (6 checks, 358ms)
+PASS  session-spawn-recipe  the engine is spawned interactively with the load-bearing flag set (never headless)  (9 checks, 5095ms)
+PASS  tasks-requests-reads-and-decision-index  task_requests_list and task_request_get read a card's Requests without consuming them and scope by task and project, and decisions_for indexes the anchors and records in the project's own repo  (19 checks, 12583ms)
+
+19/19 scenarios green, 249 checks, 0 skipped
+CHUNK 16/20 EXIT=0

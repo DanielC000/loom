@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m1227-forged-base-reaches-git-as-a-flag",
+  "firstPass": "killed",
+  "scenario": "merge-forged-worker-base-trailer-never-reaches-git-as-an-option",
+  "check": "(2) no file lands at or under the marker path -- expected [] got [\"direct.marker..23b7554aa347c2b77239fc32f7ebf5c7ab44a4ab\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) no file lands at or under the marker path -- expected [] got [\"direct.marker..13cb287736f7c0c8d210152cd2931ba3c61e0093\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) no file lands at or under the marker path -- expected [] got [\"direct.marker..73e1ef9a47133409da7a32ec15a24926320618b3\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6442b2dbf1572ea0992b7d5bb5107cb5f3c5d43c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T17:50:41.179Z"
+ }
+]

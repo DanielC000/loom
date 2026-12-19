@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-card-policy-waivers-are-scoped-to-the-project-they-were-given-in  a card-policy waiver clears only the project it was granted in: a card that moves to another project with a same-named policy is unmet there, moving back finds the waiver again, a waiver granted or revoked in the second project leaves the first project's row alone, a legacy waiver is carried once under the card's project at that boot and a later boot does not re-derive it for the card's new project  (14 checks, 9444ms)
+        x revoking while the card is in B removes B's row only -- expected [{"ok":true,"removed":true},[],["owner ok"],[["p1","approved-request","unmet"]]] got [{"ok":true,"removed":true},[],[],[["p1","approved-request","unmet"]]]
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped
+
+--- stderr ---
+(node:16468) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

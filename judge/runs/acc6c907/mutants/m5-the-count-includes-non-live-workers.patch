@@ -1,0 +1,8 @@
+diff --git a/crates/loom/src/session_stop.rs b/crates/loom/src/session_stop.rs
+--- a/crates/loom/src/session_stop.rs
++++ b/crates/loom/src/session_stop.rs
+@@ -108,3 +108,3 @@
+     }
+-    Ok(live.len())
++    Ok(host.workers().await?.len())
+ }

@@ -1,0 +1,29 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "spawn::mcp_servers::tests::",
+    "spawn::spawn_log::tests::"
+  ],
+  "expectTests": [
+    "spawn::mcp_servers::tests::a_session_id_that_is_not_a_plain_token_names_no_route",
+    "spawn::mcp_servers::tests::the_codescape_mount_is_an_http_url_without_the_session_token_scoped_to_its_worktree",
+    "spawn::mcp_servers::tests::the_supervisor_check_runs_only_after_every_cheap_gate_holds",
+    "spawn::mcp_servers::tests::a_codescape_that_is_down_or_has_no_id_is_a_clean_skip_with_no_stdio_fallback",
+    "spawn::mcp_servers::tests::an_empty_repository_path_is_no_repository_and_the_supervisor_is_never_walked",
+    "spawn::mcp_servers::tests::an_empty_id_is_no_id_and_an_empty_worktree_id_is_the_unscoped_route",
+    "spawn::mcp_servers::tests::an_id_or_a_worktree_id_that_is_not_a_plain_token_skips_the_mount",
+    "spawn::mcp_servers::tests::a_dropped_pass_through_entry_logs_its_name_part_and_never_a_pasted_secret",
+    "spawn::spawn_log::tests::the_settings_path_and_a_file_mcp_config_path_never_print",
+    "spawn::spawn_log::tests::an_inline_mcp_config_prints_as_given_since_it_names_no_path",
+    "spawn::spawn_log::tests::a_wrapped_servers_command_and_arguments_print_without_their_absolute_paths_in_either_spelling",
+    "spawn::spawn_log::tests::every_string_leaf_is_elided_not_only_command_and_args",
+    "spawn::spawn_log::tests::an_http_url_is_kept_and_a_url_that_is_a_path_or_not_http_is_elided",
+    "spawn::spawn_log::tests::text_that_is_not_a_whole_path_prints_as_it_is",
+    "spawn::spawn_log::tests::a_config_that_is_not_a_json_object_prints_as_a_marker_and_never_as_itself",
+    "spawn::spawn_log::tests::the_elision_runs_before_the_secrets_are_redacted_and_both_hold"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

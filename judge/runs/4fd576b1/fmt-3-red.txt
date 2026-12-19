@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=1773212KB min=524288KB waited=1s at 2026-12-06T10:34:26.845Z
+judgebox run, commit 1f8a79701073cf15e2832eeab2444c2266d103bd tree 81bf096f5768fdbc7d2c7c2f83de3609f7d88a46 (card 4fd576b1, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11602300 kB
+Diff in <home>/loom-judge/4fd576b1-fmt-2775/crates/loom-store/src/seed/capabilities/tests.rs:157:
+             r#"{"kind":"bundled","command":"node","args":["-y","mcp-imagenate@0.2.1"],"outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#,
+         ),
+         ("bundled", r#"{"kind":"bundled","command":"npx","args":["mcp-imagenate@0.2.1"],"outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#),
+-        (
+-            "bundled",
+-            r#"{"kind":"command","command":"npx","args":["-y","mcp-imagenate@0.2.1"],"outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#,
+-        ),
++        ("bundled", r#"{"kind":"command","command":"npx","args":["-y","mcp-imagenate@0.2.1"],"outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#),
+         ("bundled", "{"),
+         ("npm-pinned", LEGACY_IMAGE_GEN),
+     ];
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=3423080KB min=524288KB waited=1s at 2026-12-10T12:50:17.221Z
+judgebox run, commit 9ac1d2f1135ae433e4077ef8dbd92481a48fceee tree 2735ce0391a21ae7b1a9328257c36f7e7f093677 (card 579bb935, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10262944 kB
+Diff in <home>/loom-judge/579bb935-fmt-14970/crates/loom/tests/boot_order.rs:525:
+             worker("W4", "t-merged"),
+             worker("W5", "t-open"),
+             worker("W6", "t-open"),
+-            session("S6", &[("role", "worker"), ("parent_session_id", "M"), ("process_state", "exited"), ("recycled_from", "W6"), ("cwd", &dir)]),
++            session(
++                "S6",
++                &[("role", "worker"), ("parent_session_id", "M"), ("process_state", "exited"), ("recycled_from", "W6"), ("cwd", &dir)],
++            ),
+             event(2, "worker_parked", "M", "W5", "{}"),
+             "INSERT INTO tasks (id, project_id, title, column_key, position, created_at, updated_at, merged_sha) VALUES
+               ('t-merged', 'p', 'merged', 'in_progress', 3, '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z', 'abc');"
+Diff in <home>/loom-judge/579bb935-fmt-14970/crates/loom/tests/boot_order.rs:541:
+         assert_eq!(store.worker_bar("W1", "M").await, None, "a live manager and an open task bar nothing");
+         let reason = |id: &'static str| async move { store.worker_bar(id, "M").await.unwrap_or_default() };
+         assert!(reason("W2").await.contains("task"), "a task in the done lane");
+-        assert_eq!(store.worker_bar("W4", "M").await, None, "merged_sha is sticky: a merged task outside the done lane is resumed (TS decides by the column)");
++        assert_eq!(
++            store.worker_bar("W4", "M").await,
++            None,
++            "merged_sha is sticky: a merged task outside the done lane is resumed (TS decides by the column)"
++        );
+         assert!(reason("W3").await.contains("stopped"), "a worker retired by a human stop");
+         assert!(reason("W5").await.contains("parked"), "a worker parked since the crash");
+         assert!(reason("W6").await.contains("recycled"), "a worker with a recycle successor");
+EXIT-fmt=1
+EXIT=1

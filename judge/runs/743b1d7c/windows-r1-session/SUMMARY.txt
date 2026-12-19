@@ -1,0 +1,17 @@
+sourceTree=f3c24b1586346c0ff51f3f4295d8a0c4e544c04b
+snapshotTree=37663f5fd960439a45e630688261a50feef8d636
+jobsPlanned=1
+mode=cargo
+tag=743b1d7c-session
+oses=windows
+packages=loom-session
+locked=true
+testFilter=started_with_the_hold
+expectTests=actor::tests::an_actor_started_with_the_hold_queues_every_input_until_the_resume
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=1 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=19eaae859fe066c69d03a6b242413d23afeb8ac7	run=50038629358.1

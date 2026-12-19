@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-wake-filed-inside-a-stop-window-is-refused-at-its-due-time-because-the-worker-is-retired  a wake filed through the worker's own wake_me while its engine still ignores the graceful stop survives the stop's wake cancellation, and when it falls due the retired worker is not resumed: one wake_dropped event, the wake gone, no engine boot  (7 checks, 101050ms)
+        x the dropped wake names the retirement as its reason (TS worker-park-and-resume.mjs:199-201) -- expected [true] got [false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2688813) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-wake-filed-inside-a-stop-window-is-refused-at-its-due-time-because-the-worker-is-retired: kept <home>/loom-judge/r-597368ab5b4ae5c620d5501c588b328a5e816d83-3e9a40eb/t/judge-failures/worker-wake-filed-inside-a-stop-window-is-refused-at-its-due-time-because-the-wo-1796500856349.log
+
+EXIT=1

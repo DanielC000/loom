@@ -1,0 +1,53 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  mcp-conformance-suite  the pinned MCP conformance suite's per-check results against each router mount match the recorded baseline  (9 checks, 31707ms)
+        x golden loom-tasks -- mcp-conformance-suite.loom-tasks.json
+golden 147 lines, actual 147 lines; first difference at line 7
+      ],
+      "dns-rebinding-protection/localhost-host-rebinding-rejected": [
+  -     "SUCCESS",
+  -     null
+  +     "FAILURE",
+  +     "Expected HTTP 4xx for invalid Host/Origin headers, got 200"
+      ],
+      "dns-rebinding-protection/localhost-host-valid-accepted": [
+        x golden loom-orchestration -- mcp-conformance-suite.loom-orchestration.json
+golden 147 lines, actual 147 lines; first difference at line 7
+      ],
+      "dns-rebinding-protection/localhost-host-rebinding-rejected": [
+  -     "SUCCESS",
+  -     null
+  +     "FAILURE",
+  +     "Expected HTTP 4xx for invalid Host/Origin headers, got 200"
+      ],
+      "dns-rebinding-protection/localhost-host-valid-accepted": [
+        x golden loom-platform -- mcp-conformance-suite.loom-platform.json
+golden 147 lines, actual 147 lines; first difference at line 7
+      ],
+      "dns-rebinding-protection/localhost-host-rebinding-rejected": [
+  -     "SUCCESS",
+  -     null
+  +     "FAILURE",
+  +     "Expected HTTP 4xx for invalid Host/Origin headers, got 200"
+      ],
+      "dns-rebinding-protection/localhost-host-valid-accepted": [
+        x golden loom-setup -- mcp-conformance-suite.loom-setup.json
+golden 147 lines, actual 147 lines; first difference at line 7
+      ],
+      "dns-rebinding-protection/localhost-host-rebinding-rejected": [
+  -     "SUCCESS",
+  -     null
+  +     "FAILURE",
+  +     "Expected HTTP 4xx for invalid Host/Origin headers, got 200"
+      ],
+      "dns-rebinding-protection/localhost-host-valid-accepted": [
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:6856) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-conformance-suite: kept <home>\AppData\Local\Temp\judge-failures\mcp-conformance-suite-1796418665714.log
+
+EXIT=1

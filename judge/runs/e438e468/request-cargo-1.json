@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "expectOses": ["windows"],
+  "packages": ["loom-engine", "loom-contract", "loom"],
+  "testFilter": [
+    "cmd_exe_scan",
+    "spawn::prepare::tests::a_cmd_claude_with",
+    "spawn::prepare::tests::the_same_model",
+    "profile::validate::tests"
+  ],
+  "expectTests": [
+    "cmd_exe_scan::tests::the_line_the_conpty_spawn_composes_is_the_line_that_is_scanned",
+    "cmd_exe_scan::tests::the_hit_carries_no_argument_text_and_the_message_never_echoes_a_value",
+    "cmd_exe_scan::tests::a_spaced_value_keeps_its_operators_inert_and_an_unspaced_one_does_not",
+    "cmd_exe_scan::tests::a_pnpm_shaped_payload_is_refused_as_the_last_argument_and_passes_when_spaced",
+    "cmd_exe_scan::tests::a_real_argv_with_a_hostile_model_is_refused_on_a_cmd_and_not_on_an_exe",
+    "cmd_exe_scan::tests::the_nul_check_runs_before_the_cmd_exe_scan_and_the_scan_before_the_length_check",
+    "spawn::prepare::tests::a_cmd_claude_with_a_cmd_exe_operator_in_its_model_is_refused_by_name_and_removes_its_files",
+    "spawn::prepare::tests::the_same_model_on_a_native_claude_exe_is_not_refused",
+    "profile::validate::tests::a_model_with_a_space_a_quote_a_shell_character_or_a_non_ascii_letter_is_refused"
+  ],
+  "tag": "e438e468",
+  "retention_days": 7
+}

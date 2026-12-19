@@ -1,0 +1,22 @@
+diff --git a/crates/loom-engine/src/permission_rules.rs b/crates/loom-engine/src/permission_rules.rs
+index b56bc22bc..6f20cb115 100644
+--- a/crates/loom-engine/src/permission_rules.rs
++++ b/crates/loom-engine/src/permission_rules.rs
+@@ -118,7 +118,7 @@ pub fn loom_home_unsafe_deny_root_boot_line(paths: &[&str], platform: EnvPlatfor
+         Some(if allow_unsafe {
+             format!("[boot] LOOM_HOME \"{path}\" contains {reason}; {env_var}=1 is set, so sessions will spawn but the LOOM_HOME deny rules may not match (the deny may fail open)")
+         } else {
+-            format!("[boot] LOOM_HOME \"{path}\" contains {reason}; every agent session spawn will be REFUSED, because its LOOM_HOME deny rules would silently fail to match. Move LOOM_HOME to a path without glob characters, or start the daemon with {env_var}=1 to spawn anyway (the deny may then fail open)")
++            format!("[boot] LOOM_HOME \"{path}\" contains {reason}; every agent session spawn will be REFUSED, because its LOOM_HOME deny rules would silently fail to match. Move LOOM_HOME to a path without glob characters, or start the daemon with {env_var}=1 to spawn anyway (the deny may fail open)")
+         })
+     })
+ }
+@@ -132,7 +132,7 @@ pub fn claude_config_dir_unsafe_deny_root_boot_line(config_dir: Option<&str>, pl
+     Some(if allow_unsafe {
+         format!("[boot] CLAUDE_CONFIG_DIR \"{dir}\" contains {reason}; {env_var}=1 is set, so sessions will spawn but the transcript deny rules may not match (the deny may fail open)")
+     } else {
+-        format!("[boot] CLAUDE_CONFIG_DIR \"{dir}\" contains {reason}; every spawn of a transcript-deny role (the Platform Lead included) will be REFUSED, because its transcript deny rules would silently fail to match. Move it to a path without glob characters, or start the daemon with {env_var}=1 to spawn anyway (the deny may then fail open)")
++        format!("[boot] CLAUDE_CONFIG_DIR \"{dir}\" contains {reason}; every spawn of a transcript-deny role (the Platform Lead included) will be REFUSED, because its transcript deny rules would silently fail to match. Move it to a path without glob characters, or start the daemon with {env_var}=1 to spawn anyway (the deny may fail open)")
+     })
+ }
+ 

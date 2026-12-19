@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10823260KB min=2621440KB waited=0s at 2026-12-17T09:26:20.467Z
+OK   m8022-the-weekly-cap-sentinel-ignores-the-reset-clock-time  exit=1  killed (rule-3 confirmed) by pty-weekly-limit-prose-without-a-reset-clock-time-is-an-ordinary-reply-and-its-queue-drains: x the follow-up reached the engine and left the queue -- expected [true,false] got [false,true]  177s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

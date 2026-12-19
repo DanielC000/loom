@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/permission_rules.rs b/crates/loom-engine/src/permission_rules.rs
+index a562f7fa4..af72c7138 100644
+--- a/crates/loom-engine/src/permission_rules.rs
++++ b/crates/loom-engine/src/permission_rules.rs
+@@ -68,7 +68,7 @@ pub fn unsafe_glob_root_reason(abs_path: &str, platform: EnvPlatform) -> Option<
+         EnvPlatform::Windows => forward_slashed(abs_path),
+         EnvPlatform::Posix => abs_path.to_owned(),
+     };
+-    if let Some(bad) = normalized.chars().find(|c| matches!(c, '[' | ']' | '*' | '?' | '\\')) {
++    if let Some(bad) = normalized.chars().find(|c| matches!(c, ']' | '*' | '?' | '\\')) {
+         return Some(format!("the character '{bad}'"));
+     }
+     normalized.split('/').find_map(|segment| {

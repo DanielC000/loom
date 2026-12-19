@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/host.rs b/crates/loom/src/rate_limit/host.rs
+index 3f2f898a1..d33ababd6 100644
+--- a/crates/loom/src/rate_limit/host.rs
++++ b/crates/loom/src/rate_limit/host.rs
+@@ -44,7 +44,7 @@ impl RateLimitHost for RegistryHost {
+     }
+ 
+     fn is_held(&self, session_id: &str) -> bool {
+-        self.session(session_id).is_some_and(|handle| handle.snapshot().rate_limited)
++        self.session(session_id).is_some_and(|handle| handle.snapshot().alive && false)
+     }
+ 
+     /// One command to the actor, which finishes the whole step itself: dropping this future at any await changes nothing or leaves the actor to

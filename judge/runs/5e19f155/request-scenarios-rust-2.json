@@ -1,0 +1,11 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "rust",
+  "scenarios": [
+    "rest-secret-key-status-reports-the-missing-key-episode-and-clears-it-when-the-key-returns",
+    "rest-secret-key-fresh-refuses-until-the-key-is-missing-over-sealed-rows-then-keeps-every-row"
+  ],
+  "tag": "scenarios",
+  "retention_days": 7
+}

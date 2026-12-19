@@ -1,0 +1,79 @@
+RAM-GATE FreePhysicalMemory=768596KB min=524288KB waited=1s at 2026-12-17T19:04:46.539Z
+judgebox run, commit 39a76de07cf22afe55852bdeab6fb62793c68eee tree 88fc7f10c0bcffe978de998686b2d3f82cf619c1 (card a2a7ad2a, leg mutant-gw-m8358-delete-proceeds-on-a-refused-backup, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 163665676
+MEM MemAvailable: 11093484 kB
+patching file crates/loom-gateway/src/project_routes.rs
+   Compiling tokio v1.54.1
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-gw-m8358-delete-proceeds-on-a-refused-backup-5926/crates/loom-fspath)
+   Compiling powerfmt v0.2.1
+   Compiling time-core v0.1.9
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-gw-m8358-delete-proceeds-on-a-refused-backup-5926/crates/loom-contract)
+   Compiling num-conv v0.2.2
+   Compiling deranged v0.5.9
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-gw-m8358-delete-proceeds-on-a-refused-backup-5926/crates/loom-sqlite-handle)
+   Compiling pem v4.0.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling time v0.3.55
+   Compiling yasna v0.6.0
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-gw-m8358-delete-proceeds-on-a-refused-backup-5926/crates/loom-authz)
+   Compiling rcgen v0.14.11
+   Compiling tokio-stream v0.1.19
+   Compiling tokio-util v0.7.20
+   Compiling hyper v1.12.0
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-gw-m8358-delete-proceeds-on-a-refused-backup-5926/crates/loom-keys)
+   Compiling hyper-util v0.1.21
+   Compiling loom-store v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-gw-m8358-delete-proceeds-on-a-refused-backup-5926/crates/loom-store)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-gw-m8358-delete-proceeds-on-a-refused-backup-5926/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-gw-m8358-delete-proceeds-on-a-refused-backup-5926/crates/loom-setup-host)
+   Compiling rmcp v3.10.0
+   Compiling tower v0.5.3
+   Compiling tokio-tungstenite v0.29.0
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-gw-m8358-delete-proceeds-on-a-refused-backup-5926/crates/loom-pty)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-gw-m8358-delete-proceeds-on-a-refused-backup-5926/crates/loom-engine)
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-gw-m8358-delete-proceeds-on-a-refused-backup-5926/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-gw-m8358-delete-proceeds-on-a-refused-backup-5926/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 35.12s
+     Running unittests src/lib.rs (<home>/loom-judge/a2a7ad2a-mutant-target/debug/deps/loom_gateway-e30281437748ade0)
+
+running 18 tests
+test project_routes::tests::a_body_the_reference_refuses_is_refused_before_archive_restore_or_a_permanent_delete_acts ... ok
+test project_routes::tests::a_permanent_delete_never_reaches_the_sibling_a_symlink_before_dotdot_leads_the_os_to ... ok
+test project_routes::tests::a_snapshot_that_cannot_be_taken_refuses_the_delete_and_deletes_nothing ... ok
+test project_routes::tests::an_archive_reports_the_bytes_of_the_folded_work_directory_of_a_dotdot_work_root ... ok
+test project_routes::tests::a_permanent_delete_removes_the_folded_work_directory_of_a_dotdot_work_root ... ok
+test project_routes::tests::a_permanent_delete_is_refused_in_the_route_order_before_any_snapshot ... ok
+test project_routes::tests::a_pre_delete_backup_the_home_guard_refuses_refuses_the_delete_and_deletes_nothing ... FAILED
+test project_routes::tests::a_purge_needs_an_archived_idle_project_and_the_exact_name ... ok
+test project_routes::tests::a_gate_that_starts_during_the_snapshot_refuses_with_a_409_and_keeps_the_snapshot ... ok
+test project_routes::tests::a_permanent_delete_snapshots_first_then_removes_every_row_and_both_directories_of_that_project_only ... ok
+test project_routes::tests::a_purge_removes_the_project_and_reports_what_the_preview_counted ... ok
+test project_routes::tests::a_delete_that_removed_a_question_tells_the_viewport_and_one_that_removed_none_does_not ... ok
+test project_routes::tests::archiving_is_refused_for_an_unknown_reserved_or_running_project ... ok
+test project_routes::tests::restoring_clears_the_stamp_and_answers_the_masked_project ... ok
+test project_routes::tests::every_write_is_human_only_and_the_preview_needs_no_secret_on_loopback ... ok
+test project_routes::tests::the_lists_hold_live_and_archived_projects_apart_and_mask_the_delivered_secrets ... ok
+test project_routes::tests::archiving_keeps_every_row_and_the_work_directory_and_reports_its_size ... ok
+test project_routes::tests::the_purge_preview_lists_the_fifteen_kinds_for_an_archived_project_only ... ok
+
+failures:
+
+---- project_routes::tests::a_pre_delete_backup_the_home_guard_refuses_refuses_the_delete_and_deletes_nothing stdout ----
+
+thread 'project_routes::tests::a_pre_delete_backup_the_home_guard_refuses_refuses_the_delete_and_deletes_nothing' (2142397) panicked at crates/loom-gateway/src/project_routes/tests.rs:37:46:
+no error in {"ok":true,"backup":"","deleted":{"project":"0f8fad5b-d9cb-469f-a165-70867728950e","agents":true,"sessions":0}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    project_routes::tests::a_pre_delete_backup_the_home_guard_refuses_refuses_the_delete_and_deletes_nothing
+
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 686 filtered out; finished in 0.13s
+
+error: test failed, to rerun pass `-p loom-gateway --lib`
+error: 1 target failed:
+    `-p loom-gateway --lib`
+EXIT-mutant-gw-m8358-delete-proceeds-on-a-refused-backup=101
+EXIT-leg-mutant-gw-m8358-delete-proceeds-on-a-refused-backup=101
+EXIT=101

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2101-a-resume-of-a-worker-without-a-project-lifts-the-retirement",
+  "firstPass": "killed",
+  "scenario": "db-a-resume-that-throws-does-not-lift-a-workers-retirement-and-a-resume-that-succeeds-does",
+  "check": "the resume that found no project filed no retirement lift and the worker stays archived -- expected [0,\"string\"] got [1,\"string\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the resume that found no project filed no retirement lift and the worker stays archived -- expected [0,\"string\"] got [1,\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the resume that found no project filed no retirement lift and the worker stays archived -- expected [0,\"string\"] got [1,\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7cd63fa033230093ab19c11edc05e34a3851d9f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:48:04.085Z"
+ }
+]

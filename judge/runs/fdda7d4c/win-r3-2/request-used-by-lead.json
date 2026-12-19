@@ -1,0 +1,16 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-store"],
+  "testFilter": [
+    "task_write::tests::"
+  ],
+  "expectTests": [
+    "task_write::tests::a_scan_queued_before_a_landing_runs_first_and_the_landing_is_the_last_word",
+    "task_write::tests::a_scan_split_into_a_read_job_and_a_write_job_clobbers_a_landing_queued_between_them",
+    "task_write::tests::a_blocker_fill_queued_before_a_landing_runs_first_and_the_landing_is_the_last_word",
+    "task_write::tests::a_blocker_fill_split_into_a_read_job_and_a_write_job_clobbers_a_landing_queued_between_them"
+  ],
+  "tag": "cargo-fdda7d4c-r3-2",
+  "retention_days": 7
+}

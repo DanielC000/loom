@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3108432KB min=2621440KB waited=0s at 2026-12-14T01:54:08.609Z
+PASS job-a: exactly its own dump is published under its name
+PASS job-b: exactly its own dump is published under its name
+PASS no dump is published under a name other than the two jobs'
+PASS no kept-failures dir is left beside out
+run-job-selftest: all passed
+EXIT=0

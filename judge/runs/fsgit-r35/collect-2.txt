@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3060972KB min=524288KB waited=0s at 2026-12-12T15:13:22.742Z
+collect: 4 destination path(s) over 200 characters, which a GitHub Windows checkout cannot hold; collect outside the repository, then re-home the logs under a short folder (e.g. <run>/gh-win/m<num>/) with a mapping README:
+  judge/runs/fsgit-r35/l/2/linux-m6908-a-non-timeout-dirty-tree-read-failure-reads-as-no-work-r34-failure-boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-r-1797087792498.txt (202 characters)
+  judge/runs/fsgit-r35/l/2/linux-m6909-the-outer-time-bound-on-the-dirty-tree-read-is-lifted-r34-failure-boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-r-1797088011756.txt (201 characters)
+  judge/runs/fsgit-r35/l/2/linux-m6909-the-outer-time-bound-on-the-dirty-tree-read-is-lifted-r34-failure-boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-r-1797088114900.txt (201 characters)
+  judge/runs/fsgit-r35/l/2/linux-m6909-the-outer-time-bound-on-the-dirty-tree-read-is-lifted-r34-failure-boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-r-1797088217922.txt (201 characters)
+EXIT=1

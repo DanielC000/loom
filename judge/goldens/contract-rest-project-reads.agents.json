@@ -1,0 +1,17 @@
+{
+  "status": 200,
+  "body": [
+    {
+      "id": "<id:1>",
+      "projectId": "<id:2>",
+      "name": "Contract REST Agent",
+      "startupPrompt": "",
+      "position": 0,
+      "profileId": null,
+      "endpoint": false,
+      "ioSchema": null,
+      "connections": [],
+      "capabilities": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+# card 365045b7 round 2 mutants (all), commit cbb4b0276464acb6f8abd410c2c821ee1cf351cf
+# box MemAvailable:    9240832 kB
+RED       hash-drops-the-separator  <- token::tests::hashes_match_the_reference_for_every_salt_and_secret, token::tests::verify_agrees_with_the_reference_on_every_stored_variant
+RED       hash-drops-the-salt  <- token::tests::a_wrong_secret_or_salt_never_verifies_and_an_empty_stored_hash_never_passes, token::tests::hashes_match_the_reference_for_every_salt_and_secret, token::tests::verify_agrees_with_the_reference_on_every_stored_variant
+RED       verify-accepts-a-truncated-hash  <- token::tests::a_wrong_secret_or_salt_never_verifies_and_an_empty_stored_hash_never_passes, token::tests::verify_agrees_with_the_reference_on_every_stored_variant, token::tests::verify_secret_compares_through_ct_eq_only
+RED       verify-uses-plain-equality  <- token::tests::verify_secret_compares_through_ct_eq_only
+RED       verify-always-true  <- auth::tests::a_gateway_token_follows_the_same_order, auth::tests::a_wrong_secret_answers_bad_secret_whatever_the_status_so_status_is_never_revealed, token::tests::a_wrong_secret_or_salt_never_verifies_and_an_empty_stored_hash_never_passes (+2)
+RED       parse-splits-at-the-last-dot  <- token::tests::parse_agrees_with_the_reference_for_every_kind
+RED       parse-allows-an-empty-id  <- token::tests::parse_agrees_with_the_reference_for_every_kind
+RED       parse-allows-an-empty-secret  <- token::tests::parse_agrees_with_the_reference_for_every_kind
+RED       gateway-prefix-is-the-api-key-prefix  <- auth::tests::a_gateway_token_follows_the_same_order, auth::tests::the_two_credential_kinds_cannot_authorize_each_others_surface, token::tests::a_token_of_one_kind_never_parses_as_another (+2)
+RED       pairing-prefix-is-wrong  <- token::tests::minted_shapes_match_the_reference, token::tests::parse_agrees_with_the_reference_for_every_kind
+RED       salt-is-8-bytes  <- token::tests::minted_shapes_match_the_reference
+RED       secret-is-16-bytes  <- token::tests::minted_shapes_match_the_reference
+RED       secret-is-padded-standard-base64  <- token::tests::minted_shapes_match_the_reference
+RED       auth-malformed-reported-as-unknown  <- auth::tests::malformed_and_unknown_are_told_apart_and_lookup_is_not_called_for_a_malformed_token, auth::tests::the_two_credential_kinds_cannot_authorize_each_others_surface
+RED       auth-unknown-reported-as-malformed  <- auth::tests::malformed_and_unknown_are_told_apart_and_lookup_is_not_called_for_a_malformed_token
+RED       auth-never-verifies-the-secret  <- auth::tests::a_gateway_token_follows_the_same_order, auth::tests::a_wrong_secret_answers_bad_secret_whatever_the_status_so_status_is_never_revealed
+RED       auth-status-checked-before-the-secret  <- auth::tests::a_gateway_token_follows_the_same_order, auth::tests::a_wrong_secret_answers_bad_secret_whatever_the_status_so_status_is_never_revealed
+NOMATCH   auth-revoked-passes  (pattern not found in crates/loom-keys/src/auth.rs)
+RED       auth-paused-passes  <- auth::tests::a_gateway_token_follows_the_same_order, auth::tests::a_revoked_or_paused_key_with_the_right_secret_names_its_status
+RED       auth-bad-secret-reason-renamed  <- auth::tests::reasons_are_the_reference_strings
+RED       envelope-version-tag-changed  <- credential_env::tests::an_undecryptable_blob_drops_only_its_own_row, envelope::tests::a_non_utf8_plaintext_is_read_lossily_like_node, envelope::tests::a_wrong_length_key_file_is_an_error_not_a_new_key (+7)
+RED       envelope-iv-is-constant  <- envelope::tests::the_same_plaintext_yields_a_different_blob_each_time
+RED       envelope-tag-length-unchecked  <- envelope::tests::refusals_carry_the_matching_reference_kind
+RED       envelope-decrypt-uses-a-zero-key  <- credential_env::tests::a_failed_audit_write_still_drops_the_row_and_still_delivers_siblings, credential_env::tests::a_reserved_name_is_dropped_and_marked_once_without_blocking_its_siblings, credential_env::tests::an_undecryptable_blob_drops_only_its_own_row (+10)
+RED       envelope-key-length-unchecked  <- envelope::tests::a_wrong_length_key_file_is_an_error_not_a_new_key
+RED       envelope-key-file-is-world-readable  <- envelope::tests::a_created_key_file_is_owner_only, envelope::tests::a_filesystem_without_hard_links_falls_back_to_an_in_place_create_with_the_same_result
+RED       envelope-plaintext-not-lossy  <- envelope::tests::a_non_utf8_plaintext_is_read_lossily_like_node
+RED       envelope-byte-length-off-by-one  <- envelope::tests::blobs_sealed_here_round_trip_and_carry_the_reference_shape, envelope::tests::byte_length_refuses_exactly_what_the_reference_refuses, envelope::tests::reference_blobs_decrypt_here_and_report_their_length
+RED       envelope-extra-part-accepted  <- envelope::tests::byte_length_refuses_exactly_what_the_reference_refuses, envelope::tests::every_reference_refusal_is_a_refusal_here, envelope::tests::refusals_carry_the_matching_reference_kind
+RED       envelope-existing-key-not-reused  <- envelope::tests::an_existing_key_in_a_read_only_directory_still_encrypts_and_decrypts
+RED       envelope-an-existing-key-is-overwritten  <- credential_env::tests::a_failed_audit_write_still_drops_the_row_and_still_delivers_siblings, credential_env::tests::a_reserved_name_is_dropped_and_marked_once_without_blocking_its_siblings, credential_env::tests::an_undecryptable_blob_drops_only_its_own_row (+9)
+RED       envelope-hard-link-failure-has-no-fallback  <- envelope::tests::a_filesystem_without_hard_links_falls_back_to_an_in_place_create_with_the_same_result, envelope::tests::the_fallback_keeps_a_key_another_writer_created_first
+RED       envelope-fallback-errors-on-a-lost-race  <- envelope::tests::the_fallback_keeps_a_key_another_writer_created_first
+RED       envelope-temp-file-left-behind  <- envelope::tests::a_filesystem_without_hard_links_falls_back_to_an_in_place_create_with_the_same_result, envelope::tests::the_key_is_created_on_first_use_and_then_reused
+RED       envelope-key-created-world-readable-at-open  <- envelope::tests::the_key_file_is_created_exclusively_and_owner_only_at_open_time
+RED       envelope-key-created-without-create-new  <- envelope::tests::the_key_file_is_created_exclusively_and_owner_only_at_open_time, envelope::tests::the_fallback_keeps_a_key_another_writer_created_first
+RED       auth-unknown-status-passes  <- auth::tests::a_gateway_token_follows_the_same_order, auth::tests::a_revoked_or_paused_key_with_the_right_secret_names_its_status, auth::tests::a_status_outside_the_three_is_refused_as_revoked_unlike_the_reference
+RED       auth-case-variant-status-passes  <- auth::tests::a_status_outside_the_three_is_refused_as_revoked_unlike_the_reference
+RED       codec-base64-skips-instead-of-stopping-at-padding  <- codec::tests::base64_decode_matches_node_on_every_probe
+RED       codec-base64-rejects-the-url-alphabet  <- codec::tests::encoders_round_trip, codec::tests::base64_decode_matches_node_on_every_probe, envelope::tests::every_reference_refusal_is_a_refusal_here
+RED       codec-hex-skips-a-bad-pair-instead-of-stopping  <- codec::tests::hex_decode_matches_node_on_every_probe
+RED       codec-ignores-the-low-byte-rule  <- codec::tests::base64_decode_matches_node_on_every_probe, codec::tests::hex_decode_matches_node_on_every_probe
+RED       env-comspec-removed-from-the-deny-list  <- credential_env::tests::every_probe_name_gets_the_reference_verdict, credential_env::tests::the_owner_rulings_hold, credential_env::tests::the_lists_equal_the_reference_lists
+RED       env-codex-prefix-removed  <- credential_env::tests::every_probe_name_gets_the_reference_verdict, credential_env::tests::the_owner_rulings_hold, credential_env::tests::the_lists_equal_the_reference_lists
+RED       env-allow-name-removed  <- credential_env::tests::every_probe_name_gets_the_reference_verdict, credential_env::tests::the_lists_equal_the_reference_lists
+RED       env-name-shape-allows-a-dash  <- credential_env::tests::every_probe_name_gets_the_reference_verdict, credential_env::tests::the_name_shape_is_absolute
+RED       env-name-compare-is-case-sensitive  <- credential_env::tests::every_probe_name_gets_the_reference_verdict, credential_env::tests::the_owner_rulings_hold
+RED       env-reserved-name-is-delivered  <- credential_env::tests::a_failed_audit_write_still_drops_the_row_and_still_delivers_siblings, credential_env::tests::a_reserved_name_is_dropped_and_marked_once_without_blocking_its_siblings
+RED       env-oldest-delivery-wins  <- credential_env::tests::valid_rows_are_decrypted_into_the_env_and_the_newest_of_a_name_wins
+RED       env-read-failure-panics-instead-of-failing-closed  <- credential_env::tests::a_failed_read_delivers_nothing_and_does_not_panic
+restored tree: cargo test exit=0
+mutants run: 50, not red: 1
+EXIT=0

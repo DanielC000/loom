@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m6840-the-boot-gc-never-reads-a-dirty-worktree-as-work-r33",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise",
+  "check": "the retained list names exactly the uncommitted-only and the unmerged-commit workers -- expected [\"05675d19-06cc-45bf-aa69-421822eba09d\",\"eb3eec18-e87f-4229-b86b-8b9476790d3b\"] got [\"05675d19-06cc-45bf-aa69-421822eba09d\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the retained list names exactly the uncommitted-only and the unmerged-commit workers -- expected [\"e4204e62-2aaa-41fb-9060-11e3e36a21b3\",\"fa3d6e7c-ef79-4475-bf87-390ba8252db6\"] got [\"fa3d6e7c-ef79-4475-bf87-390ba8252db6\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the retained list names exactly the uncommitted-only and the unmerged-commit workers -- expected [\"3ec78a11-333d-4018-8778-8c8129f51b18\",\"90b672a4-862b-46c9-8979-129957818677\"] got [\"90b672a4-862b-46c9-8979-129957818677\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bac486ab47bc169038589592321f628ddb4409df",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T12:30:42.965Z"
+ },
+ {
+  "id": "m6841-the-injected-skills-subtree-counts-as-work-r33",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise",
+  "check": "the three landed workers, noisy ones included, are finalized: worktree and branch gone, card done, one merge_done each -- expected {\"landed\":[[false,false],[false,false],[false,false]],\"landedColumns\":[\"done\",\"done\",\"done\"],\"landedMergeDone\":[1,1,1]} got {\"landed\":[[false,false],[false,false],[true,true]],\"landedColumns\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the three landed workers, noisy ones included, are finalized: worktree and branch gone, card done, one merge_done each -- expected {\"landed\":[[false,false],[false,false],[false,false]],\"landedColumns\":[\"done\",\"done\",\"done\"],\"landedMergeDone\":[1,1,1]} got {\"landed\":[[false,false],[false,false],[true,true]],\"landedColumns\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the three landed workers, noisy ones included, are finalized: worktree and branch gone, card done, one merge_done each -- expected {\"landed\":[[false,false],[false,false],[false,false]],\"landedColumns\":[\"done\",\"done\",\"done\"],\"landedMergeDone\":[1,1,1]} got {\"landed\":[[false,false],[false,false],[true,true]],\"landedColumns\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bac486ab47bc169038589592321f628ddb4409df",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T12:30:42.965Z"
+ },
+ {
+  "id": "m6842-neither-doctrine-filter-clause-skips-an-untracked-skill-file-r33",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise",
+  "check": "the three landed workers, noisy ones included, are finalized: worktree and branch gone, card done, one merge_done each -- expected {\"landed\":[[false,false],[false,false],[false,false]],\"landedColumns\":[\"done\",\"done\",\"done\"],\"landedMergeDone\":[1,1,1]} got {\"landed\":[[false,false],[true,true],[true,true]],\"landedColumns\":[",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the three landed workers, noisy ones included, are finalized: worktree and branch gone, card done, one merge_done each -- expected {\"landed\":[[false,false],[false,false],[false,false]],\"landedColumns\":[\"done\",\"done\",\"done\"],\"landedMergeDone\":[1,1,1]} got {\"landed\":[[false,false],[true,true],[true,true]],\"landedColumns\":[",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the three landed workers, noisy ones included, are finalized: worktree and branch gone, card done, one merge_done each -- expected {\"landed\":[[false,false],[false,false],[false,false]],\"landedColumns\":[\"done\",\"done\",\"done\"],\"landedMergeDone\":[1,1,1]} got {\"landed\":[[false,false],[true,true],[true,true]],\"landedColumns\":[",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bac486ab47bc169038589592321f628ddb4409df",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T12:30:42.965Z"
+ },
+ {
+  "id": "m6839-a-diverted-batch-verdict-is-served-from-the-cache-r33",
+  "firstPass": "killed",
+  "scenario": "merge-batch-refused-by-a-divert-in-its-gate-starts-no-fallback-files-one-event-and-lands-on-a-second-call-after-the-restore",
+  "check": "the second call, with the same workers, ran the gate again (two runs in all), not a replay of the divert verdict -- expected [false,2] got [false,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the second call, with the same workers, ran the gate again (two runs in all), not a replay of the divert verdict -- expected [false,2] got [false,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the second call, with the same workers, ran the gate again (two runs in all), not a replay of the divert verdict -- expected [false,2] got [false,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bac486ab47bc169038589592321f628ddb4409df",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T12:30:42.965Z"
+ }
+]

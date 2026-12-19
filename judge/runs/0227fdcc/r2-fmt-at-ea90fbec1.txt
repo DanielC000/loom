@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=2343528KB min=524288KB waited=0s at 2026-12-16T05:12:35.402Z
+judgebox run, commit ea90fbec18f36b6c79cac48afa87af0945e9394b tree 6102cce5ea5b301efbfab0cdabec8265aa8b3fc2 (card 0227fdcc, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11226092 kB
+Diff in <home>/loom-judge/0227fdcc-fmt-2376/crates/loom-store/src/commondir/tests.rs:387:
+ fn an_empty_path_keeps_the_empty_key_and_never_shares_one_with_the_working_directory() {
+     assert!(literal_repo_path_key("").is_empty(), "an empty path keeps the empty key");
+     let cwd = std::env::current_dir().unwrap();
+-    assert!(literal_repo_path_key("") != literal_repo_path_key(&cwd.to_string_lossy()), "an empty key must not equal the working directory's");
++    assert!(
++        literal_repo_path_key("") != literal_repo_path_key(&cwd.to_string_lossy()),
++        "an empty key must not equal the working directory's"
++    );
+ }
+ 
+ /// The expected strings are `path.win32.resolve` of each spelling, lower-cased (judge/runs/0227fdcc/node-measurement.txt).
+EXIT-fmt=1
+EXIT=1

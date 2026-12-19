@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=27291752KB min=524288KB waited=1s at 2026-12-19T12:27:57.802Z
+judgebox run, commit 0a40fe5ecb4f02b0e713ab9c226c8413551226a4 tree 055491c2762dfe029adab65c5ace1b6321608101 (card b9352b96, leg fmt, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 83397156
+MEM MemAvailable: 10214132 kB
+Diff in <home>/loom-judge/b9352b96-fmt-63444/crates/loom-store/src/session_limits/tests.rs:161:
+ 
+     seed_session(&conn, "newer", &fields);
+     assert!(!end_rate_limit_episode(&conn, "newer", Some("older")).unwrap());
+-    assert_eq!(loop_breaker_state(&conn, "newer").unwrap().unwrap().last_cap_at.as_deref(), Some("cap"), "a newer cap instant keeps its counters");
++    assert_eq!(
++        loop_breaker_state(&conn, "newer").unwrap().unwrap().last_cap_at.as_deref(),
++        Some("cap"),
++        "a newer cap instant keeps its counters"
++    );
+ 
+     seed_session(&conn, "none", &[("rate_limit_deadline", "d")]);
+     assert!(end_rate_limit_episode(&conn, "none", None).unwrap(), "no cap instant on either side is a match");
+EXIT-fmt=1
+EXIT-leg-fmt=1
+EXIT=1

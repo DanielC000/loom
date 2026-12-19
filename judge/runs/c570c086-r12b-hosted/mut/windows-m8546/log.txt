@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13492012KB min=2621440KB waited=3s at 2026-12-19T12:13:15.703Z
+OK   m8546-control-boot-rearm  exit=0  (control: must be green)  102s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,213 @@
+RAM-GATE FreePhysicalMemory=5161524KB min=524288KB waited=0s at 2026-12-06T16:34:08.556Z
+judgebox run, commit 4cf98f8d60ac3d81008e0310c0ba5ff4ebd72563 tree c95cf6d1674816055a23dae923863d1ffe1156f8 (card 82301263, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11301020 kB
+== control (unmutated): loom-mcp lib setup_tools::tests  ran=127 failed=0
+== m5677 recheck-ignores-the-repo-path  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  &fresh.repo_path,
++  &judged.repo_path,
+m5677 KILLED ran=127 failed=1
+test setup_tools::tests::project_update::a_project_that_moves_on_a_judged_fact_between_the_checks_and_the_write_is_refused_and_nothing_is_written ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.11s
+thread 'setup_tools::tests::project_update::a_project_that_moves_on_a_judged_fact_between_the_checks_and_the_write_is_refused_and_nothing_is_written' (2650923) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:201:9:
+  left: Null
+ right: "the project's repoPath, vaultPath, vault-only flag or repo registry changed while this update was being checked — read the project again and retry"
+== m5678 recheck-ignores-the-vault-path  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  &fresh.vault_path,
++  &judged.vault_path,
+m5678 KILLED ran=127 failed=1
+test setup_tools::tests::project_update::a_project_that_moves_on_a_judged_fact_between_the_checks_and_the_write_is_refused_and_nothing_is_written ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.06s
+thread 'setup_tools::tests::project_update::a_project_that_moves_on_a_judged_fact_between_the_checks_and_the_write_is_refused_and_nothing_is_written' (2651609) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:201:9:
+  left: Null
+ right: "the project's repoPath, vaultPath, vault-only flag or repo registry changed while this update was being checked — read the project again and retry"
+== m5679 recheck-ignores-the-vault-only-flag  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  fresh.vault_only,
++  judged.vault_only,
+m5679 KILLED ran=127 failed=1
+test setup_tools::tests::project_update::a_project_that_moves_on_a_judged_fact_between_the_checks_and_the_write_is_refused_and_nothing_is_written ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.10s
+thread 'setup_tools::tests::project_update::a_project_that_moves_on_a_judged_fact_between_the_checks_and_the_write_is_refused_and_nothing_is_written' (2652293) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:201:9:
+  left: Null
+ right: "the project's repoPath, vaultPath, vault-only flag or repo registry changed while this update was being checked — read the project again and retry"
+== m5680 recheck-ignores-the-repo-registry  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  &fresh.repos)
++  &judged.repos)
+m5680 KILLED ran=127 failed=1
+test setup_tools::tests::project_update::a_project_that_moves_on_a_judged_fact_between_the_checks_and_the_write_is_refused_and_nothing_is_written ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.08s
+thread 'setup_tools::tests::project_update::a_project_that_moves_on_a_judged_fact_between_the_checks_and_the_write_is_refused_and_nothing_is_written' (2652978) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:201:9:
+  left: Null
+ right: "the project's repoPath, vaultPath, vault-only flag or repo registry changed while this update was being checked — read the project again and retry"
+== m5681 update-config-replaces-instead-of-merging  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  Some(merged_patch(&fresh.config, &valid)?)
++  Some(valid)
+m5681 KILLED ran=127 failed=2
+test setup_tools::tests::project_update::a_human_set_permission_mode_is_never_changed_through_an_update ... FAILED
+test setup_tools::tests::project_update::the_config_is_judged_by_the_agent_validator_merged_into_the_stored_one_and_never_loosens_a_human_mode ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.12s
+thread 'setup_tools::tests::project_update::a_human_set_permission_mode_is_never_changed_through_an_update' (2653658) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:132:5:
+  left: ""
+ right: "invalid config: permission.mode is \"bypassPermissions\" (human-set); agents may not change or remove it — use the REST config PATCH / Settings UI"
+thread 'setup_tools::tests::project_update::the_config_is_judged_by_the_agent_validator_merged_into_the_stored_one_and_never_loosens_a_human_mode' (2653694) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:117:5:
+== m5682 update-history-actor-not-the-session  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  format!("setup:{session_id}")
++  "human".to_owned()
+m5682 KILLED ran=127 failed=1
+test setup_tools::tests::project_update::a_config_and_a_name_land_together_with_one_history_row ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.07s
+thread 'setup_tools::tests::project_update::a_config_and_a_name_land_together_with_one_history_row' (2654348) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:163:5:
+  left: "human"
+ right: "setup:s"
+== m5683 update-reply-is-the-raw-project  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  ProjectEdited::Written(project) => data(&project_fields(&project)),
++  ProjectEdited::Written(project) => data(&serde_json::to_value(&*project).unwrap_or_default()),
+m5683 KILLED ran=127 failed=1
+test setup_tools::tests::project_update::a_rename_answers_the_project_fields_with_the_session_env_masked_and_stores_only_the_name ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.09s
+thread 'setup_tools::tests::project_update::a_rename_answers_the_project_fields_with_the_session_env_masked_and_stores_only_the_name' (2655060) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:27:5:
+  left: Object {"id": String("upd"), "name": String("Renamed"), "repoPath": String("/r/upd"), "vaultPath": String("/v/upd"), "config": Object {"sessionEnv": Object {"TOKEN": String("s3cr3t")}, "codescape": Object {"enabled": Bool(true)}}, "createdAt": String("2026-01-01T00:00:00.000Z"), "archivedAt"
+ right: Object {"id": String("upd"), "name": String("Renamed"), "repoPath": String("/r/upd"), "vaultPath": String("/v/upd"), "referenceRepos": Array [], "repos": Array [], "config": Object {"sessionEnv": Object {"TOKEN": String("••••••")}, "codescape": Object {"enabled": Bool(true)}}, "createdAt": S
+== m5684 update-not-found-text-changed  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  ProjectEdited::NotFound => refusal("project not found"),
++  ProjectEdited::NotFound => refusal("no such project"),
+m5684 KILLED ran=127 failed=1
+test setup_tools::tests::project_update::a_project_deleted_between_the_checks_and_the_write_is_not_found ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.12s
+thread 'setup_tools::tests::project_update::a_project_deleted_between_the_checks_and_the_write_is_not_found' (2655742) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:226:5:
+  left: "no such project"
+ right: "project not found"
+== m5685 update-name-never-written  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  Ok(ProjectEdit { name, vault_path: vault, config: merged })
++  Ok(ProjectEdit { name: None, vault_path: vault, config: merged })
+m5685 KILLED ran=127 failed=4
+test setup_tools::tests::project_update::a_config_and_a_name_land_together_with_one_history_row ... FAILED
+test setup_tools::tests::project_update::a_project_that_moves_on_a_fact_the_checks_never_read_is_updated ... FAILED
+test setup_tools::tests::project_update::a_rename_answers_the_project_fields_with_the_session_env_masked_and_stores_only_the_name ... FAILED
+thread 'setup_tools::tests::project_update::a_config_and_a_name_land_together_with_one_history_row' (2656424) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:160:5:
+  left: (Some("project upd"), Object {"codescape": Object {"enabled": Bool(true)}})
+ right: (Some("Both"), Object {"codescape": Object {"enabled": Bool(true)}})
+thread 'setup_tools::tests::project_update::a_project_that_moves_on_a_fact_the_checks_never_read_is_updated' (2656441) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:210:5:
+== m5686 template-project-not-found-text-changed  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-  "project not found".to_owned()
++  "no project".to_owned()
+m5686 KILLED ran=127 failed=2
+test setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else ... FAILED
+test setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.12s
+thread 'setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else' (2656949) panicked at crates/loom-mcp/src/setup_tools/tests.rs:500:9:
+  left: "no project"
+ right: "project not found"
+thread 'setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2657234) panicked at crates/loom-mcp/src/setup_tools/tests/templates.rs:81:9:
+== m5687 template-reserved-project-allowed  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-  if let Some(refused) = setup_may_touch_project_error(&project) {
++  if let Some(refused) = setup_may_touch_project_error(&project).filter(|_| false) {
+m5687 KILLED ran=127 failed=2
+test setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else ... FAILED
+test setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 125 passed; 2 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.09s
+thread 'setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else' (2657635) panicked at crates/loom-mcp/src/setup_tools/tests.rs:491:9:
+thread 'setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2657921) panicked at crates/loom-mcp/src/setup_tools/tests/templates.rs:74:5:
+== m5688 template-unknown-text-changed  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-  return Err(format!("unknown workflow template: \"{}\"", a.template_name));
++  return Err(format!("unknown template: \"{}\"", a.template_name));
+m5688 KILLED ran=127 failed=1
+test setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.08s
+thread 'setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2658608) panicked at crates/loom-mcp/src/setup_tools/tests/templates.rs:81:9:
+  left: "unknown template: \"no such \"template\"\""
+ right: "unknown workflow template: \"no such \"template\"\""
+== m5689 template-profile-pre-check-dropped  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-  if let Some(error) = template_assignable_profile_error(template, &profiles) {
++  if let Some(error) = template_assignable_profile_error(template, &profiles).filter(|_| false) {
+m5689 KILLED ran=127 failed=1
+test setup_tools::tests::templates::every_agents_profile_is_judged_before_any_is_planned_with_the_pre_checks_own_text ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.06s
+thread 'setup_tools::tests::templates::every_agents_profile_is_judged_before_any_is_planned_with_the_pre_checks_own_text' (2659296) panicked at crates/loom-mcp/src/setup_tools/tests/templates.rs:93:5:
+  left: "applyWorkflowTemplate: unknown bundled profile \"Orchestrator\" for agent \"Orchestrator\""
+ right: "agent \"Dev\" — cannot assign profile: role \"platform\" is elevated/locked — it may not be bound via this tool (human-only, via the Profiles UI / REST)"
+== m5690 template-applied-as-a-human  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-  ApplyOpts { human_authorized: false }
++  ApplyOpts { human_authorized: true }
+m5690 KILLED ran=127 failed=1
+test setup_tools::tests::templates::a_manager_profile_is_never_bound_in_a_project_no_manager_session_can_start_in ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.09s
+thread 'setup_tools::tests::templates::a_manager_profile_is_never_bound_in_a_project_no_manager_session_can_start_in' (2659967) panicked at crates/loom-mcp/src/setup_tools/tests/templates.rs:114:5:
+  left: ""
+ right: "applyWorkflowTemplate: agent \"Orchestrator\" — cannot bind a manager-role profile to an agent in a project a manager session can never start in (a reserved/system project, or one whose repoPath is the workspace home or an ancestor of it) — only a human may do this."
+== m5691 template-home-guard-ignored  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-  repo_is_loom_home_or_ancestor: home.is_loom_home_or_ancestor(&project.repo_path),
++  repo_is_loom_home_or_ancestor: false,
+m5691 KILLED ran=127 failed=1
+test setup_tools::tests::templates::a_manager_profile_is_never_bound_in_a_project_no_manager_session_can_start_in ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.13s
+thread 'setup_tools::tests::templates::a_manager_profile_is_never_bound_in_a_project_no_manager_session_can_start_in' (2660653) panicked at crates/loom-mcp/src/setup_tools/tests/templates.rs:114:5:
+  left: ""
+ right: "applyWorkflowTemplate: agent \"Orchestrator\" — cannot bind a manager-role profile to an agent in a project a manager session can never start in (a reserved/system project, or one whose repoPath is the workspace home or an ancestor of it) — only a human may do this."
+== m5692 template-list-keeps-the-board-seed  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-  template.shift_remove("boardSeed");
++  let _ = &template;
+m5692 KILLED ran=127 failed=1
+test setup_tools::tests::templates::the_list_is_every_template_with_its_roster_and_no_board_seed_or_prompt ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.11s
+thread 'setup_tools::tests::templates::the_list_is_every_template_with_its_roster_and_no_board_seed_or_prompt' (2661366) panicked at crates/loom-mcp/src/setup_tools/tests/templates.rs:48:5:
+  left: Array [Object {"name": String("Software team (orchestrated)"), "description": String("A full orchestrated team: an Orchestrator plans and delegates to four specialist workers (Dev, Bugfix, QA Tester, Web Designer) and a no-commit Code Reviewer."), "agents": Array [Object {"name": String("Orc
+ right: Array [Object {"name": String("Software team (orchestrated)"), "description": String("A full orchestrated team: an Orchestrator plans and delegates to four specialist workers (Dev, Bugfix, QA Tester, Web Designer) and a no-commit Code Reviewer."), "agents": Array [Object {"name": String("Orc
+== control (unmutated): loom-contract lib workflow_template  ran=15 failed=0
+== m5693 pre-check-judges-the-first-profile-of-a-name  file=crates/loom-contract/src/workflow_template.rs  filter=workflow_template
+-  profiles.iter().rev().find(|p| p.name == spec.profile_name)?;
++  profiles.iter().find(|p| p.name == spec.profile_name)?;
+m5693 KILLED ran=15 failed=1
+test workflow_template::tests::the_assignable_pre_check_names_the_first_offending_agent_without_the_apply_prefix_and_leaves_an_unknown_profile_to_the_plan ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 275 filtered out; finished in 0.00s
+thread 'workflow_template::tests::the_assignable_pre_check_names_the_first_offending_agent_without_the_apply_prefix_and_leaves_an_unknown_profile_to_the_plan' (2662458) panicked at crates/loom-contract/src/workflow_template/tests.rs:310:5:
+== m5694 pre-check-text-carries-the-apply-prefix  file=crates/loom-contract/src/workflow_template.rs  filter=workflow_template
+-  format!("agent \"{}\" — {error}", spec.name)
++  format!("applyWorkflowTemplate: agent \"{}\" — {error}", spec.name)
+m5694 KILLED ran=15 failed=1
+test workflow_template::tests::the_assignable_pre_check_names_the_first_offending_agent_without_the_apply_prefix_and_leaves_an_unknown_profile_to_the_plan ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 275 filtered out; finished in 0.00s
+thread 'workflow_template::tests::the_assignable_pre_check_names_the_first_offending_agent_without_the_apply_prefix_and_leaves_an_unknown_profile_to_the_plan' (2662770) panicked at crates/loom-contract/src/workflow_template/tests.rs:301:5:
+  left: Some("applyWorkflowTemplate: agent \"Dev\" — cannot assign profile: role \"platform\" is elevated/locked — it may not be bound via this tool (human-only, via the Profiles UI / REST)")
+ right: Some("agent \"Dev\" — cannot assign profile: role \"platform\" is elevated/locked — it may not be bound via this tool (human-only, via the Profiles UI / REST)")
+== m5695 pre-check-judged-as-a-human  file=crates/loom-contract/src/workflow_template.rs  filter=workflow_template
+-  agent_assignable_profile_error(profile, AssignOpts::default()).map(
++  agent_assignable_profile_error(profile, AssignOpts { human_authorized: true, ..AssignOpts::default() }).map(
+m5695 KILLED ran=15 failed=1
+test workflow_template::tests::the_assignable_pre_check_names_the_first_offending_agent_without_the_apply_prefix_and_leaves_an_unknown_profile_to_the_plan ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 275 filtered out; finished in 0.00s
+thread 'workflow_template::tests::the_assignable_pre_check_names_the_first_offending_agent_without_the_apply_prefix_and_leaves_an_unknown_profile_to_the_plan' (2663082) panicked at crates/loom-contract/src/workflow_template/tests.rs:314:5:
+== control (unmutated): loom-store lib project_config_safe  ran=6 failed=0
+== m5696 edit-refusal-reported-as-not-found  file=crates/loom-store/src/project_write.rs  filter=project_config_safe
+-  Err(refusal) => return Ok(ProjectEdited::Refused(refusal)),
++  Err(_) => return Ok(ProjectEdited::NotFound),
+m5696 KILLED ran=6 failed=1
+test project_config_safe::tests::an_edit_reads_the_row_it_decides_on_and_an_unknown_project_never_reaches_the_decision ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 721 filtered out; finished in 0.44s
+thread 'project_config_safe::tests::an_edit_reads_the_row_it_decides_on_and_an_unknown_project_never_reaches_the_decision' (2664583) panicked at crates/loom-store/src/project_config_safe.rs:183:9:
+  left: NotFound
+ right: Refused("p1:{\"docLint\":true}")
+== m5697 edit-fields-not-written-with-the-config  file=crates/loom-store/src/project_write.rs  filter=project_config_safe
+-  |tx, _, _, ()| update_in_tx(tx, &id, &patch, &Walks::new()).map(drop),
++  |_, _, _, ()| Ok(()),
+m5697 KILLED ran=6 failed=1
+test project_config_safe::tests::an_edit_writes_the_config_and_the_fields_together_or_neither_and_records_one_history_row ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 721 filtered out; finished in 0.50s
+thread 'project_config_safe::tests::an_edit_writes_the_config_and_the_fields_together_or_neither_and_records_one_history_row' (2664926) panicked at crates/loom-store/src/project_config_safe.rs:216:9:
+  left: ("p1", "/v", Object {"docLint": Bool(true)})
+ right: ("renamed", "/v2", Object {"docLint": Bool(true)})
+== m5698 edit-fields-not-written-without-a-config  file=crates/loom-store/src/project_write.rs  filter=project_config_safe
+-                      update_in_tx(tx, &id, &patch, &Walks::new())?;
++                      let _ = &patch;
+m5698 KILLED ran=6 failed=1
+test project_config_safe::tests::an_edit_writes_the_config_and_the_fields_together_or_neither_and_records_one_history_row ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 721 filtered out; finished in 0.44s
+thread 'project_config_safe::tests::an_edit_writes_the_config_and_the_fields_together_or_neither_and_records_one_history_row' (2665268) panicked at crates/loom-store/src/project_config_safe.rs:225:9:
+== m5699 edit-refused-config-reported-as-corrupt  file=crates/loom-store/src/project_write.rs  filter=project_config_safe
+-  ConfigReplace::Refused(SafeRefusal::Invalid(text)) => return Ok(ProjectEdited::Invalid(text)),
++  ConfigReplace::Refused(SafeRefusal::Invalid(_)) => return Ok(ProjectEdited::Corrupt),
+m5699 KILLED ran=6 failed=1
+test project_config_safe::tests::an_edit_writes_the_config_and_the_fields_together_or_neither_and_records_one_history_row ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 721 filtered out; finished in 0.49s
+thread 'project_config_safe::tests::an_edit_writes_the_config_and_the_fields_together_or_neither_and_records_one_history_row' (2665604) panicked at crates/loom-store/src/project_config_safe.rs:202:9:
+EXIT-mutants=0
+EXIT=0

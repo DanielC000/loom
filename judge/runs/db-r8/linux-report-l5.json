@@ -1,0 +1,102 @@
+[
+ {
+  "id": "m2302-a-redrive-delivered-at-the-recipients-next-turn-leaves-the-stored-message-unresolved",
+  "firstPass": "killed",
+  "scenario": "db-a-a-held-message-redriven-into-an-idle-resumed-manager-is-resolved-at-once-and-not-redriven-by-the-next-boot",
+  "check": "after the first restart the manager has the report once and its stored copy is marked delivered once -- expected [1,1] got [1,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "after the first restart the manager has the report once and its stored copy is marked delivered once -- expected [1,1] got [1,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "after the first restart the manager has the report once and its stored copy is marked delivered once -- expected [1,1] got [1,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2303-a-replayed-finalize-files-a-second-merge-done",
+  "firstPass": "killed",
+  "scenario": "db-a-a-landed-worker-confirmed-again-files-no-second-merge-done",
+  "check": "and the worker still has one merge_done event -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "and the worker still has one merge_done event -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "and the worker still has one merge_done event -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ },
+ {
+  "id": "m2304-the-merge-done-event-names-no-landed-commit",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "9c9141a45e8874dc34fab4b9537d1722f59aeffe",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T03:33:59.880Z"
+ }
+]

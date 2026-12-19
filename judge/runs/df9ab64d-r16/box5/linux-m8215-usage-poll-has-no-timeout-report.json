@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8215-usage-poll-has-no-timeout",
+  "firstPass": "killed",
+  "scenario": "rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body",
+  "check": "(2a) the daemon gave up within 20 s of the request (the production bound is 8 s; only the upper bound is pinned) -- 40088",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2a) the daemon gave up within 20 s of the request (the production bound is 8 s; only the upper bound is pinned) -- 40015",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2a) the daemon gave up within 20 s of the request (the production bound is 8 s; only the upper bound is pinned) -- 39999",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0d10417f45c0f888570774f87226607656aaa4bc",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T12:38:54.734Z"
+ }
+]

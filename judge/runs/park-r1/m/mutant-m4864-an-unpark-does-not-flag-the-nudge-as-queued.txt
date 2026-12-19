@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-unpark-resumes-the-same-engine-session-cancels-the-park-wake-and-queues-the-nudge-and-a-second-unpark-or-an-unpark-of-a-stopped-worker-is-refused  worker_unpark of a parked worker answers resumed with its engine session id, task, branch and worktree, wasParked true and nudgeQueued true, boots the engine again on the same engine session id, delivers the nudge text, cancels the park wake and files worker_unparked; a second unpark is refused already-live and an unpark of a stopped worker is refused not-parked, each with nothing changed  (7 checks, 61956ms)
+        x worker_unpark answers resumed, naming the engine session, task, branch and worktree, parked and not retired, the nudge queued and the capacity -- expected [false,{"resumed":true,"workerSessionId":"f98369e0-441e-4c02-8513-538c28388632","engineSessionId":"6269b46d-b1f1-432a-a9fe-173f35d5d1dc","taskId":"3c52c164-13ac-41c3-92cc-b4c575153e83","branch":"loom/0686546c9d98","worktreePath":"<home>\\AppData\\Local\\Temp\\lj-PKcBBg\\h-worktrees\\600596 got [false,{"resumed":true,"workerSessionId":"f98369e0-441e-4c02-8513-538c28388632","engineSessionId":"6269b46d-b1f1-432a-a9fe-173f35d5d1dc","taskId":"3c52c164-13ac-41c3-92cc-b4c575153e83","branch":"loom/0686546c9d98","worktreePath":"<home>\\AppData\\Local\\Temp\\lj-PKcBBg\\h-worktrees\\600596
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:45716) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-unpark-resumes-the-same-engine-session-cancels-the-park-wake-and-queues-the-nudge-and-a-second-unpark-or-an-unpark-of-a-stopped-worker-is-refused: kept <home>\AppData\Local\Temp\judge-failures\worker-unpark-resumes-the-same-engine-session-cancels-the-park-wake-and-queues-t-1796432911599.log
+
+EXIT=1

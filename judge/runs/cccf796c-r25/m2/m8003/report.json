@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8003-pristine-refresh-treats-a-short-prompt-as-stale-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-seeded-platform-prompts-refresh-to-the-current-text-from-every-earlier-shipped-value-and-an-edited-or-foreign-prompt-is-left-alone",
+  "check": "(2) a from-scratch prompt is left untouched (TS L149) -- expected \"A prompt the user wrote from scratch.\" got \"Load your **/platform-lead** doctrine skill first — it is your operating manual (identity, the full platform tool surface, the safety posture, and",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) a from-scratch prompt is left untouched (TS L149) -- expected \"A prompt the user wrote from scratch.\" got \"Load your **/platform-lead** doctrine skill first — it is your operating manual (identity, the full platform tool surface, the safety posture, and",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) a from-scratch prompt is left untouched (TS L149) -- expected \"A prompt the user wrote from scratch.\" got \"Load your **/platform-lead** doctrine skill first — it is your operating manual (identity, the full platform tool surface, the safety posture, and",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "735dfc5a4e4b122ae6228952f742346fd6bbbeaa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:03:31.623Z"
+ }
+]

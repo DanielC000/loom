@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=3791436KB min=524288KB waited=0s at 2026-12-07T20:02:47.083Z
+judgebox run, commit 94863053947dbf7bcc9f903428fd4ee27ad40f0b tree 1e4d26c710384bee9af3576a1ba0fad8eb550612 (card 964ca6a4, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/964ca6a4/mutants.json m6117
+MEM MemAvailable: 9982780 kB
+== control (unmutated): loom-engine lib modal::tests  ran=25 failed=0
+== m6117 the-echo-is-never-removed  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  (lossy(&remove_all(&units(&flat), &echo)), echo)
++  (flat, echo)
+m6117 KILLED ran=25 failed=2
+test modal::tests::the_echo_is_removed_from_sixteen_code_units ... FAILED
+test modal::tests::the_sessions_own_echoed_prompt_is_not_matched ... FAILED
+test result: FAILED. 23 passed; 2 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::the_echo_is_removed_from_sixteen_code_units' (1240108) panicked at crates/loom-engine/src/modal/tests.rs:140:5:
+  left: Some("unknown-modal")
+ right: None
+thread 'modal::tests::the_sessions_own_echoed_prompt_is_not_matched' (1240114) panicked at crates/loom-engine/src/modal/tests.rs:132:5:
+EXIT-mutants=0
+EXIT=0

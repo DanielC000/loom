@@ -1,0 +1,5 @@
+SKIP m3040-a-batch-landing-no-longer-drops-the-landed-workers-queued-report-copies  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 1 skipped (requirement)
+NOTHING RAN: every selected mutant was skipped for platform or a host requirement (exit 3)
+EXIT=3

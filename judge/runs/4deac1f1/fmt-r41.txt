@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=5428188KB min=524288KB waited=0s at 2026-12-17T04:17:38.528Z
+# MemAvailable=10580740kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 588f8cdc42824f1076956f395f60eac63b000f71
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+EXIT=0
+EXIT=0

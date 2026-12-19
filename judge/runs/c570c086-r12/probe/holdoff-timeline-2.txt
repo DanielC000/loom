@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=26425856KB min=2621440KB waited=0s at 2026-12-19T09:40:28.135Z
+(node:17220) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\039f51dfe346\packages\daemon\dist\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+[diag] probe-r12-holdoff-timeline: kept <home>\AppData\Local\Temp\judge-failures\probe-r12-holdoff-timeline-1797673439286.log
+FAIL  probe-r12-holdoff-timeline  probe  (3 checks, 211034ms)
+        x probe timeline -- 0s {"busy":true,"turn":0,"eng":false,"mgr":[],"wk":[],"evs":[]} | 2s {"busy":true,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":[]} | 22s {"busy":false,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":[]} | 34s {"busy":true,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":[]} | 38s {"busy":false,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":["reminted"]} | 44s {"busy":true,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":["reminted"]} | 48s {"busy":false,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":["reminted"]} | 54s {"busy":true,"turn":0,"eng":true,"mgr":[],"wk":[],"evs":["reminted"]} | 58s {"busy":false,"turn":0,"eng":true,"mgr":["[loom:kickoff-confirm-pending]","[loom:redelivery-confirmed]","[loom:worker-spawn-broken]"],"wk":[],"evs":["reminted","parked"]} | 60s {"busy":false,"turn":0,"eng":true,"mgr":["[loom:kickoff-confirm-pending]","[loom:redelivery-confirmed]","[loom:worker-spawn-broken]","[loom:worker-spawn-broken]","[loom:redelivery-confirmed]"],"wk":[],"evs":["reminted","parked"]}
+        x probe notices -- [" notice on its own via a one-shot timed check — this now survives a daemon restart too (card b03e636c re-arms it at boot-reconcile from the durable record of this park). VERIFY FIRST via worker_transcript before acting on this notice alone — do NOT worker_message or worker_merge it yet."," worker a7a6cad8-b746-4656-bc91-06f860eae28a (task 6f8bfaed-a0a0-42ad-bce9-e62699f75024) went idle WITHOUT ever starting a turn (~60s since this pty last (re)started): an engine session WAS established but never ran a turn — a stranded-composer candidate, not a missing session. Engine confirmation is NOT bounded to seconds — across 177 give-up-driven confirmations measured on this fleet, 90% landed within ~46s but th"]
+        x probe escalations -- ["2026-12-19T09:41:37.762Z {\"rootMsgId\":\"68cb3cb2-8fbe-41af-ab26-4c2c50adc578\",\"source\":\"timer\"}"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 211 s wall
+EXIT=1

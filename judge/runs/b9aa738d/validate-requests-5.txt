@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=2954452KB min=2621440KB waited=52s at 2026-12-13T13:54:42.023Z
+request-cargo.json: valid
+request-cargo-3.json: valid
+request-scenarios.json: valid
+EXIT=0

@@ -1,0 +1,334 @@
+RAM-GATE FreePhysicalMemory=3142276KB min=524288KB waited=1s at 2026-12-06T02:24:32.762Z
+# MemAvailable=11223924kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): e0fe7855be5ace78d2603181da1799a24c8b480b
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): f20e7a6eb187b6faeeb415e2cf82284eac16f51d
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 8b0c38fa49d7140eb3884015115926d2ec83ff0a2f77406e627fb6d4a751d172
+== control (unmutated): loom-skills seed::tests  ran=14 failed=0
+== sk01 a-customized-skill-advances-at-boot  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  if !v.customized() && v.update_available() {
++  if v.update_available() {
+sk01 KILLED ran=14 failed=3
+test seed::tests::a_customized_skill_is_never_advanced_at_boot_and_keeps_waiting_for_an_adopt ... FAILED
+test seed::tests::a_customized_skill_md_does_not_hold_back_a_pristine_reference_file_and_an_edited_file_does_not_hold_back_the_others ... FAILED
+test seed::tests::a_legacy_customized_skill_with_no_base_reads_customized_with_no_update_until_a_newer_asset_ships ... FAILED
+thread 'seed::tests::a_customized_skill_is_never_advanced_at_boot_and_keeps_waiting_for_an_adopt' (3385182) panicked at crates/loom-skills/src/seed/tests.rs:58:5:
+  left: "---\nname: w\ndescription: w skill\n---\n\nv2\n"
+ right: "---\nname: w\ndescription: w skill\n---\n\nmy own v1\n"
+thread 'seed::tests::a_customized_skill_md_does_not_hold_back_a_pristine_reference_file_and_an_edited_file_does_not_hold_back_the_others' (3385183) panicked at crates/loom-skills/src/seed/tests.rs:72:5:
+== sk02 the-retire-removes-a-still-bundled-name  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  if bundled.contains(name) {
++  if false {
+sk02 KILLED ran=14 failed=1
+test seed::tests::only_a_pristine_allowlisted_name_that_is_no_longer_bundled_is_retired ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 66 filtered out; finished in 0.01s
+thread 'seed::tests::only_a_pristine_allowlisted_name_that_is_no_longer_bundled_is_retired' (3385430) panicked at crates/loom-skills/src/seed/tests.rs:158:5:
+  left: ["pickup", "task-start", "research"]
+ right: ["pickup", "task-start"]
+== sk03 the-retire-removes-a-customized-dir  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  if normalize_for_compare(&mine) != normalize_for_compare(&base) {
++  if false {
+sk03 KILLED ran=14 failed=1
+test seed::tests::only_a_pristine_allowlisted_name_that_is_no_longer_bundled_is_retired ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 66 filtered out; finished in 0.04s
+thread 'seed::tests::only_a_pristine_allowlisted_name_that_is_no_longer_bundled_is_retired' (3385662) panicked at crates/loom-skills/src/seed/tests.rs:158:5:
+  left: ["pickup", "doc-hygiene", "task-start"]
+ right: ["pickup", "task-start"]
+== sk04 a-missing-base-proves-a-dir-pristine-and-it-is-retired  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  let (Some(mine), Some(base)) = (read_text(&self.skill_md(name)), read_text(&self.base_file(name))) else { continue };
++  let (Some(mine), base) = (read_text(&self.skill_md(name)), read_text(&self.base_file(name))) else { continue };
+            let base = base.unwrap_or_else(|| mine.clone());
+sk04 KILLED ran=14 failed=1
+test seed::tests::only_a_pristine_allowlisted_name_that_is_no_longer_bundled_is_retired ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 66 filtered out; finished in 0.01s
+thread 'seed::tests::only_a_pristine_allowlisted_name_that_is_no_longer_bundled_is_retired' (3385894) panicked at crates/loom-skills/src/seed/tests.rs:158:5:
+  left: ["pickup", "session-end", "task-start"]
+ right: ["pickup", "task-start"]
+== sk05 the-seed-overwrites-a-present-skill-md  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  copy_tree(&src, self.home(), &[SKILLS, &name], false)
++  copy_tree(&src, self.home(), &[SKILLS, &name], true)
+sk05 KILLED ran=14 failed=4
+test seed::tests::a_customized_skill_md_does_not_hold_back_a_pristine_reference_file_and_an_edited_file_does_not_hold_back_the_others ... FAILED
+test seed::tests::a_customized_skill_is_never_advanced_at_boot_and_keeps_waiting_for_an_adopt ... FAILED
+test seed::tests::a_legacy_customized_skill_with_no_base_reads_customized_with_no_update_until_a_newer_asset_ships ... FAILED
+thread 'seed::tests::a_customized_skill_md_does_not_hold_back_a_pristine_reference_file_and_an_edited_file_does_not_hold_back_the_others' (3386125) panicked at crates/loom-skills/src/seed/tests.rs:72:5:
+  left: "---\nname: w\ndescription: w skill\n---\n\nv2\n"
+ right: "my own text"
+thread 'seed::tests::a_customized_skill_is_never_advanced_at_boot_and_keeps_waiting_for_an_adopt' (3386124) panicked at crates/loom-skills/src/seed/tests.rs:58:5:
+== sk06 a-hollow-directory-counts-as-seeded  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  if self.skill_md(&name).exists() {
++  if self.skills_dir().join(&name).exists() {
+sk06 KILLED ran=14 failed=1
+test seed::tests::an_existing_skill_md_is_never_overwritten_but_a_new_asset_file_is_backfilled_and_a_hollow_dir_is_reseeded ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 66 filtered out; finished in 0.01s
+thread 'seed::tests::an_existing_skill_md_is_never_overwritten_but_a_new_asset_file_is_backfilled_and_a_hollow_dir_is_reseeded' (3386363) panicked at crates/loom-skills/src/seed/tests.rs:121:5:
+  left: []
+ right: ["hollow"]
+== sk07 an-unstamped-collision-is-moved-aside  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  if self.skill_provenance(name) != Some(Provenance::Agent) {
++  if self.skill_provenance(name) == Some(Provenance::Human) {
+sk07 KILLED ran=14 failed=6
+test seed::tests::a_customized_skill_md_does_not_hold_back_a_pristine_reference_file_and_an_edited_file_does_not_hold_back_the_others ... FAILED
+test seed::tests::a_human_stamped_or_unstamped_collision_is_never_moved ... FAILED
+test seed::tests::a_customized_skill_is_never_advanced_at_boot_and_keeps_waiting_for_an_adopt ... FAILED
+thread 'seed::tests::a_customized_skill_md_does_not_hold_back_a_pristine_reference_file_and_an_edited_file_does_not_hold_back_the_others' (3386596) panicked at crates/loom-skills/src/seed/tests.rs:72:5:
+  left: "---\nname: w\ndescription: w skill\n---\n\nv2\n"
+ right: "my own text"
+thread 'seed::tests::a_human_stamped_or_unstamped_collision_is_never_moved' (3386599) panicked at crates/loom-skills/src/seed/tests.rs:194:5:
+== sk08 a-failed-stamp-clear-reads-as-cleared  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  return Some(RenameAside { new_name: None, stamp_cleared: cleared });
++  return Some(RenameAside { new_name: None, stamp_cleared: true });
+sk08 KILLED ran=14 failed=1
+test seed::tests::a_dangling_agent_stamp_with_no_directory_is_cleared_and_a_failed_clear_skips_the_seed_for_that_boot ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 66 filtered out; finished in 0.01s
+thread 'seed::tests::a_dangling_agent_stamp_with_no_directory_is_cleared_and_a_failed_clear_skips_the_seed_for_that_boot' (3386829) panicked at crates/loom-skills/src/seed/tests.rs:218:5:
+  left: Some(RenameAside { new_name: None, stamp_cleared: true })
+ right: Some(RenameAside { new_name: None, stamp_cleared: false })
+== sk09 a-present-base-snapshot-is-overwritten  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  if self.base_file(&name).exists() {
++  if false {
+sk09 KILLED ran=14 failed=2
+test seed::tests::a_customized_skill_is_never_advanced_at_boot_and_keeps_waiting_for_an_adopt ... FAILED
+test seed::tests::a_legacy_customized_skill_with_no_base_reads_customized_with_no_update_until_a_newer_asset_ships ... FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 66 filtered out; finished in 0.01s
+thread 'seed::tests::a_customized_skill_is_never_advanced_at_boot_and_keeps_waiting_for_an_adopt' (3387059) panicked at crates/loom-skills/src/seed/tests.rs:60:5:
+  left: (Bool(true), Bool(false))
+ right: (Bool(true), Bool(true))
+thread 'seed::tests::a_legacy_customized_skill_with_no_base_reads_customized_with_no_update_until_a_newer_asset_ships' (3387064) panicked at crates/loom-skills/src/seed/tests.rs:91:5:
+== sk10 the-rename-aside-may-pick-a-bundled-name  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-   && !bundled.contains(&candidate))
++  )
+sk10 KILLED ran=14 failed=1
+test seed::tests::the_rename_aside_picks_a_free_numbered_name_and_never_a_bundled_one ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 66 filtered out; finished in 0.01s
+thread 'seed::tests::the_rename_aside_picks_a_free_numbered_name_and_never_a_bundled_one' (3387309) panicked at crates/loom-skills/src/seed/tests.rs:207:5:
+  left: RenameAside { new_name: Some("w-agent-renamed-2"), stamp_cleared: true }
+ right: RenameAside { new_name: Some("w-agent-renamed-3"), stamp_cleared: true }
+== control (unmutated): loom-skills store::tests  ran=16 failed=0
+== sk11 the-adopt-leaves-the-base-unadvanced  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  self.write_base(name, &v.shipped)?;
++  
+sk11 KILLED ran=16 failed=2
+test store::tests::a_failed_stamp_leaves_the_update_retryable_and_the_content_adopted ... FAILED
+test store::tests::adopting_writes_the_text_stamps_human_advances_base_and_the_pristine_reference_file ... FAILED
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.01s
+thread 'store::tests::a_failed_stamp_leaves_the_update_retryable_and_the_content_adopted' (3387771) panicked at crates/loom-skills/src/store/tests.rs:150:5:
+thread 'store::tests::adopting_writes_the_text_stamps_human_advances_base_and_the_pristine_reference_file' (3387776) panicked at crates/loom-skills/src/store/tests.rs:135:5:
+== sk12 the-adopt-writes-the-base-before-the-human-stamp  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  if !self.stamp_skill_provenance_human(name) {
+            return Ok(AdoptOutcome::StampFailed);
+        }
+        self.write_base(name, &v.shipped)?;
++  self.write_base(name, &v.shipped)?;
+        if !self.stamp_skill_provenance_human(name) {
+            return Ok(AdoptOutcome::StampFailed);
+        }
+sk12 SURVIVED ran=16
+== sk13 an-agent-write-lands-without-its-stamp-first  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  if provenance == Some(Provenance::Agent) && !self.stamp_skill_provenance_agent(name) {
++  if false {
+sk13 KILLED ran=16 failed=2
+test store::tests::an_agent_write_stamps_first_and_lands_no_content_when_the_stamp_fails ... FAILED
+test store::tests::the_list_sorts_by_name_shapes_each_row_and_skips_a_directory_without_a_skill_md ... FAILED
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.01s
+thread 'store::tests::an_agent_write_stamps_first_and_lands_no_content_when_the_stamp_fails' (3388245) panicked at crates/loom-skills/src/store/tests.rs:95:5:
+thread 'store::tests::the_list_sorts_by_name_shapes_each_row_and_skips_a_directory_without_a_skill_md' (3388251) panicked at crates/loom-skills/src/store/tests.rs:43:5:
+  left: "{\"name\":\"agent-made\",\"description\":\"agent-made skill\",\"bundled\":false,\"provenance\":null}"
+ right: "{\"name\":\"agent-made\",\"description\":\"agent-made skill\",\"bundled\":false,\"provenance\":\"agent\"}"
+== sk14 a-delete-keeps-the-stamp  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  if map.remove(name) {
++  if false {
+sk14 KILLED ran=16 failed=1
+test store::tests::reading_writing_and_deleting_follow_the_name_rule_and_the_stamp ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.01s
+thread 'store::tests::reading_writing_and_deleting_follow_the_name_rule_and_the_stamp' (3388489) panicked at crates/loom-skills/src/store/tests.rs:86:5:
+== sk15 a-stale-shipped-hash-resolves  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  if expected_hash != current {
++  if false {
+sk15 KILLED ran=16 failed=1
+test store::tests::resolving_keeps_mine_or_takes_shipped_and_refuses_a_stale_hash_skill_md_and_a_synced_file ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.04s
+thread 'store::tests::resolving_keeps_mine_or_takes_shipped_and_refuses_a_stale_hash_skill_md_and_a_synced_file' (3388724) panicked at crates/loom-skills/src/store/tests.rs:198:106:
+== sk16 skill-md-resolves-per-file  file=crates/loom-skills/src/store.rs  filter=store::tests
+-          if rel == "SKILL.md" {
+            return Ok(Err(Invalid(
++          if false {
+            return Ok(Err(Invalid(
+sk16 KILLED ran=16 failed=1
+test store::tests::resolving_keeps_mine_or_takes_shipped_and_refuses_a_stale_hash_skill_md_and_a_synced_file ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.01s
+thread 'store::tests::resolving_keeps_mine_or_takes_shipped_and_refuses_a_stale_hash_skill_md_and_a_synced_file' (3388965) panicked at crates/loom-skills/src/store/tests.rs:221:5:
+== sk17 keep-mine-takes-the-shipped-file  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  Take::Mine => self.write_file_base(name, rel, &v.shipped)?,
++  Take::Mine => self.advance_extra_file(name, rel, &v.shipped)?,
+sk17 KILLED ran=16 failed=1
+test store::tests::resolving_keeps_mine_or_takes_shipped_and_refuses_a_stale_hash_skill_md_and_a_synced_file ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.01s
+thread 'store::tests::resolving_keeps_mine_or_takes_shipped_and_refuses_a_stale_hash_skill_md_and_a_synced_file' (3389199) panicked at crates/loom-skills/src/store/tests.rs:208:5:
+  left: "ref v2"
+ right: "my edit"
+== sk18 a-reset-leaves-the-old-store-directory-in-place  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  remove_tree(self.home(), &[SKILLS, name])?;
+        copy_tree(&src,
++  copy_tree(&src,
+sk18 KILLED ran=16 failed=1
+test store::tests::a_reset_restores_the_shipped_directory_rebases_every_file_and_stamps_human ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.03s
+thread 'store::tests::a_reset_restores_the_shipped_directory_rebases_every_file_and_stamps_human' (3389425) panicked at crates/loom-skills/src/store/tests.rs:235:5:
+== sk19 a-publish-of-an-unbundled-name-writes-an-asset  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  if !fs::metadata(&dest).is_ok_and(|m| m.is_dir()) {
++  if false {
+sk19 KILLED ran=16 failed=1
+test store::tests::publishing_writes_the_store_text_over_the_asset_only_and_makes_it_the_base ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.01s
+thread 'store::tests::publishing_writes_the_store_text_over_the_asset_only_and_makes_it_the_base' (3389672) panicked at crates/loom-skills/src/store/tests.rs:262:5:
+  left: Published
+ right: NotBundled
+== sk20 the-list-sorts-descending  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  rows.sort_by(|a, b| a.0.cmp(&b.0));
++  rows.sort_by(|a, b| b.0.cmp(&a.0));
+sk20 KILLED ran=16 failed=2
+test store::tests::a_listed_skill_with_a_hazard_carries_the_permission_field_and_a_clean_one_does_not ... FAILED
+test store::tests::the_list_sorts_by_name_shapes_each_row_and_skips_a_directory_without_a_skill_md ... FAILED
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.07s
+thread 'store::tests::a_listed_skill_with_a_hazard_carries_the_permission_field_and_a_clean_one_does_not' (3389899) panicked at crates/loom-skills/src/store/tests.rs:58:5:
+  left: Null
+ right: Array [String("hooks")]
+thread 'store::tests::the_list_sorts_by_name_shapes_each_row_and_skips_a_directory_without_a_skill_md' (3389910) panicked at crates/loom-skills/src/store/tests.rs:42:5:
+== sk21 a-reference-file-alone-is-no-update  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  v.update_available() || self.extra_files_state(name).1
++  v.update_available()
+sk21 KILLED ran=16 failed=1
+test store::tests::an_update_is_available_for_a_bundled_skill_only_and_a_reference_file_alone_is_enough ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 64 filtered out; finished in 0.01s
+thread 'store::tests::an_update_is_available_for_a_bundled_skill_only_and_a_reference_file_alone_is_enough' (3390146) panicked at crates/loom-skills/src/store/tests.rs:122:5:
+== control (unmutated): loom-skills tracked::tests  ran=9 failed=0
+== sk22 customized-compares-raw-text  file=crates/loom-skills/src/tracked.rs  filter=tracked::tests
+-  normalize_for_compare(&self.mine) != normalize_for_compare(&self.base)
++  self.mine != self.base
+sk22 SURVIVED ran=9
+== sk23 the-binary-sniff-reads-the-whole-buffer  file=crates/loom-skills/src/tracked.rs  filter=tracked::tests
+-  buf[..n].contains(&0)
++  buf.contains(&0)
+sk23 KILLED ran=9 failed=4
+test tracked::tests::a_missing_base_reads_as_shipped_for_skill_md_and_as_mine_for_every_other_file ... FAILED
+test tracked::tests::a_binary_file_one_with_no_shipped_counterpart_and_one_with_no_store_copy_are_not_tracked ... FAILED
+test tracked::tests::the_per_file_base_backfill_records_mine_once_and_skips_binary_and_unshipped_files ... FAILED
+thread 'tracked::tests::a_missing_base_reads_as_shipped_for_skill_md_and_as_mine_for_every_other_file' (3390836) panicked at crates/loom-skills/src/tracked/tests.rs:38:59:
+thread 'tracked::tests::a_binary_file_one_with_no_shipped_counterpart_and_one_with_no_store_copy_are_not_tracked' (3390833) panicked at crates/loom-skills/src/tracked/tests.rs:51:5:
+thread 'tracked::tests::the_per_file_base_backfill_records_mine_once_and_skips_binary_and_unshipped_files' (3390841) panicked at crates/loom-skills/src/tracked/tests.rs:64:5:
+  left: []
+== sk24 a-missing-file-base-reads-as-shipped  file=crates/loom-skills/src/tracked.rs  filter=tracked::tests
+-  let base = read_text(&self.file_base_path(name, rel)).unwrap_or_else(|| mine.clone());
++  let base = read_text(&self.file_base_path(name, rel)).unwrap_or_else(|| shipped.clone());
+sk24 KILLED ran=9 failed=1
+test tracked::tests::a_missing_base_reads_as_shipped_for_skill_md_and_as_mine_for_every_other_file ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+thread 'tracked::tests::a_missing_base_reads_as_shipped_for_skill_md_and_as_mine_for_every_other_file' (3391063) panicked at crates/loom-skills/src/tracked/tests.rs:39:5:
+  left: ("ref shipped v2", true, false)
+ right: ("ref old seed", false, true)
+== sk25 the-backup-is-rewritten-every-advance  file=crates/loom-skills/src/tracked.rs  filter=tracked::tests
+-  if !backup.exists() {
++  if true {
+sk25 KILLED ran=9 failed=1
+test tracked::tests::an_advance_backs_the_overwritten_file_up_once_ever ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+thread 'tracked::tests::an_advance_backs_the_overwritten_file_up_once_ever' (3391292) panicked at crates/loom-skills/src/tracked/tests.rs:82:5:
+  left: "v2"
+ right: "v1"
+== sk26 a-customized-extra-file-advances  file=crates/loom-skills/src/tracked.rs  filter=tracked::tests
+-  if v.customized() || !v.update_available() {
++  if !v.update_available() {
+sk26 KILLED ran=9 failed=1
+test tracked::tests::only_a_pristine_out_of_date_file_advances_and_each_file_is_judged_alone ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+thread 'tracked::tests::only_a_pristine_out_of_date_file_advances_and_each_file_is_judged_alone' (3391527) panicked at crates/loom-skills/src/tracked/tests.rs:101:5:
+  left: ["references/edited.md", "references/pristine.md"]
+ right: ["references/pristine.md"]
+== sk27 any-path-is-a-tracked-file  file=crates/loom-skills/src/tracked.rs  filter=tracked::tests
+-  (rel == "SKILL.md" || self.extra_file_rel_paths(name).iter().any(|p| p == rel))
++  true
+sk27 KILLED ran=9 failed=1
+test tracked::tests::a_tracked_file_is_one_the_live_walk_finds_and_nothing_a_caller_can_spell ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+thread 'tracked::tests::a_tracked_file_is_one_the_live_walk_finds_and_nothing_a_caller_can_spell' (3391752) panicked at crates/loom-skills/src/tracked/tests.rs:137:9:
+== control (unmutated): loom-skills fs_guard::tests  ran=9 failed=0
+== sk28 a-link-component-is-followed-by-a-write  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-  Ok(m) if is_link(&m) => return Err(GuardError::Link(p)),
++  Ok(m) if false && is_link(&m) => return Err(GuardError::Link(p)),
+sk28 KILLED ran=9 failed=2
+test fs_guard::tests::a_directory_link_inside_a_root_is_refused_for_a_write_and_never_followed ... FAILED
+test fs_guard::tests::a_parent_that_is_a_link_stops_a_delete_below_it ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+thread 'fs_guard::tests::a_directory_link_inside_a_root_is_refused_for_a_write_and_never_followed' (3392211) panicked at crates/loom-skills/src/fs_guard/tests.rs:35:72:
+thread 'fs_guard::tests::a_parent_that_is_a_link_stops_a_delete_below_it' (3392213) panicked at crates/loom-skills/src/fs_guard/tests.rs:64:5:
+== sk29 a-link-at-the-tmp-path-is-written-through  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-  if is_link_path(&tmp) {
++  if false {
+sk29 KILLED ran=9 failed=1
+test fs_guard::tests::a_link_sitting_at_the_tmp_path_is_refused_rather_than_written_through ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+thread 'fs_guard::tests::a_link_sitting_at_the_tmp_path_is_refused_rather_than_written_through' (3392439) panicked at crates/loom-skills/src/fs_guard/tests.rs:85:5:
+== sk30 a-separator-is-a-usable-component  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-  c.contains(['/', '\0'])
++  c.contains(['\0'])
+sk30 KILLED ran=9 failed=1
+test fs_guard::tests::a_component_with_a_separator_or_a_dot_segment_is_refused ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+thread 'fs_guard::tests::a_component_with_a_separator_or_a_dot_segment_is_refused' (3392670) panicked at crates/loom-skills/src/fs_guard/tests.rs:10:9:
+== sk31 a-dotdot-is-a-usable-component  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-   || c == ".."
++  
+sk31 KILLED ran=9 failed=1
+test fs_guard::tests::a_component_with_a_separator_or_a_dot_segment_is_refused ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+thread 'fs_guard::tests::a_component_with_a_separator_or_a_dot_segment_is_refused' (3392897) panicked at crates/loom-skills/src/fs_guard/tests.rs:10:9:
+== sk32 a-link-leaf-delete-follows-the-link  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-  Ok(m) if is_link(&m) => fs::remove_file(&p).or_else(|_| fs::remove_dir(&p))?,
+        Ok(m) if m.is_dir() => fs::remove_dir_all(&p)?,
++  Ok(m) if m.is_dir() => fs::remove_dir_all(&p)?,
+        Ok(m) if is_link(&m) => fs::remove_file(&p).or_else(|_| fs::remove_dir(&p))?,
+sk32 SURVIVED ran=9
+== sk33 a-parent-link-no-longer-stops-a-delete  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-  let p = guarded(root, parents)?;
++  let p = root.join(parents.join("/"));
+sk33 KILLED ran=9 failed=1
+test fs_guard::tests::a_parent_that_is_a_link_stops_a_delete_below_it ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+thread 'fs_guard::tests::a_parent_that_is_a_link_stops_a_delete_below_it' (3393362) panicked at crates/loom-skills/src/fs_guard/tests.rs:64:5:
+== sk34 the-copy-follows-a-source-link-by-the-path-check  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::tests
+-  if ty.is_symlink() || is_link_path(&entry.path()) {
++  if false {
+sk34 SURVIVED ran=9
+== control (unmutated): loom-skills text::tests  ran=6 failed=0
+== sk35 the-name-limit-is-65  file=crates/loom-skills/src/text.rs  filter=text::tests
+-  b.len() <= 64
++  b.len() <= 65
+sk35 KILLED ran=6 failed=1
+test text::tests::a_name_is_a_lowercase_kebab_slug_of_at_most_64_characters ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 74 filtered out; finished in 0.00s
+thread 'text::tests::a_name_is_a_lowercase_kebab_slug_of_at_most_64_characters' (3394043) panicked at crates/loom-skills/src/text/tests.rs:9:9:
+== sk36 a-tab-is-not-trailing-space  file=crates/loom-skills/src/text.rs  filter=text::tests
+-  .trim_end_matches([' ', '\t'])
++  .trim_end_matches([' '])
+sk36 KILLED ran=6 failed=1
+test text::tests::the_comparison_ignores_line_endings_trailing_blanks_and_final_newlines_only ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 74 filtered out; finished in 0.00s
+thread 'text::tests::the_comparison_ignores_line_endings_trailing_blanks_and_final_newlines_only' (3394268) panicked at crates/loom-skills/src/text/tests.rs:16:5:
+  left: "a \t\nb"
+ right: "a\nb"
+== sk37 the-hash-is-fifteen-digits  file=crates/loom-skills/src/text.rs  filter=text::tests
+-  [..16].to_owned()
++  [..15].to_owned()
+sk37 KILLED ran=6 failed=1
+test text::tests::the_hash_is_the_first_sixteen_hex_digits_of_the_sha256_of_the_bytes ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 74 filtered out; finished in 0.00s
+thread 'text::tests::the_hash_is_the_first_sixteen_hex_digits_of_the_sha256_of_the_bytes' (3394502) panicked at crates/loom-skills/src/text/tests.rs:43:5:
+  left: "ba7816bf8f01cfe"
+ right: "ba7816bf8f01cfea"
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): f20e7a6eb187b6faeeb415e2cf82284eac16f51d
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 8b0c38fa49d7140eb3884015115926d2ec83ff0a2f77406e627fb6d4a751d172
+EXIT=0

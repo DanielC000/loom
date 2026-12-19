@@ -1,0 +1,43 @@
+RAM-GATE FreePhysicalMemory=29920120KB min=524288KB waited=0s at 2026-12-19T11:59:21.427Z
+judgebox run, commit 2dd7c8277ba42eb713b35964912aa7cbe7125b74 tree d3a8f1c4c9fa32b19a2429e60109cd28d6ce3463 (card 1188ef4d, leg red-owed-shown, fresh git archive via box-cargo-leg.sh, --locked, nice 10, foreground)
+DISK-FREE-KB 77678848
+MEM MemAvailable: 10498960 kB
+patching file crates/loom/src/resume/tests.rs
+patching file crates/loom/src/resume/tests/recycle_settle.rs
+patching file crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
+patching file crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
+patching file crates/loom/src/env.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-pty)
+   Compiling loom v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-session)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-skills)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-2dd7c8277ba4-tree/crates/loom-gateway)
+warning: constant `SETTLE_TIMEOUT_MARGIN_MS` is never used
+   --> crates/loom/src/env.rs:125:7
+    |
+125 | const SETTLE_TIMEOUT_MARGIN_MS: f64 = 10_000.0;
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 04s
+     Running unittests src/lib.rs (<home>/loom-judge/1188ef4d-target/debug/deps/loom-bcff52a59a79df69)
+
+running 1 test
+test resume::tests::recycle_settle::halted::owed::every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1344 filtered out; finished in 0.34s
+
+EXIT-red-owed-shown=0
+EXIT-leg-red-owed-shown=0
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6224-the-pending-branch-kept-text-is-replaced",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert",
+  "check": "(clear A) the whole reason SAYS A will not re-divert (the daemon's text for a kept file, false in this state: see the restart check) -- expected \"this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>/loo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear A) the whole reason SAYS A will not re-divert (the daemon's text for a kept file, false in this state: see the restart check) -- expected \"this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>/loo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear A) the whole reason SAYS A will not re-divert (the daemon's text for a kept file, false in this state: see the restart check) -- expected \"this identity's own quarantine is lifted and will NOT itself re-divert, but a latch file it referenced is still needed by 1 other claimant(s) that still structurally depend on it (<home>/loo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "73ef6b5e53f016d1b39350286a06e9851fa44835",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T03:49:14.735Z"
+ }
+]

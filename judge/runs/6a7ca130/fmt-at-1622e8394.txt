@@ -1,0 +1,39 @@
+RAM-GATE FreePhysicalMemory=3337080KB min=524288KB waited=0s at 2026-12-16T04:02:25.038Z
+judgebox run, commit 1622e839456cafc1a85c040688e351ca5b2bfe31 tree bf1d9eff24925859771c54d6eb2e5a9036c926d5 (card 6a7ca130, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10100412 kB
+Diff in <home>/loom-judge/6a7ca130-fmt-3652/crates/loom-setup-host/src/project_validate/probe/tests.rs:212:
+     std::os::unix::fs::symlink(&sub, s.0.join("link")).unwrap();
+     let (via, probe) = (format!("{}/link/..", text(&s.0)), RealProbe);
+     assert!(probe.is_dir(&via), "is_dir");
+-    assert_eq!(probe.realpath(&via), probe.realpath(&text(&s.0.join("real"))), "link/.. is the link target's parent, not the link's own parent");
++    assert_eq!(
++        probe.realpath(&via),
++        probe.realpath(&text(&s.0.join("real"))),
++        "link/.. is the link target's parent, not the link's own parent"
++    );
+     assert_ne!(probe.realpath(&via), probe.realpath(&text(&s.0)));
+ }
+ 
+Diff in <home>/loom-judge/6a7ca130-fmt-3652/crates/loom-setup-host/src/project_validate/probe/tests.rs:228:
+     let root = root_of(&plain[..2], &plain[3..]);
+     let known_good = format!(r"{root}\repo");
+     if !std::fs::metadata(&known_good).is_ok_and(|m| m.is_dir()) {
+-        loom_contract::test_support::skip(&format!("6a7ca130-unreachable-skip: the {kind} spelling of a real directory is not reachable on this host"));
++        loom_contract::test_support::skip(&format!(
++            "6a7ca130-unreachable-skip: the {kind} spelling of a real directory is not reachable on this host"
++        ));
+         return;
+     }
+     let probe = RealProbe;
+Diff in <home>/loom-judge/6a7ca130-fmt-3652/crates/loom-setup-host/src/project_validate/probe/tests.rs:235:
+     let want = probe.realpath(&known_good);
+-    assert!(probe.is_dir(&known_good) && probe.is_git_repo(&known_good) && want.is_some(), "{kind}: the unfolded spelling is the real repo (control)");
++    assert!(
++        probe.is_dir(&known_good) && probe.is_git_repo(&known_good) && want.is_some(),
++        "{kind}: the unfolded spelling is the real repo (control)"
++    );
+     assert!(want.as_deref().is_some_and(|w| !w.starts_with(r"\\?\")), "{kind}: realpath drops the prefix");
+     for tail in [r"x.\..\repo", r"repo\.", r"repo\.\"] {
+         let folded = format!(r"{root}\{tail}");
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,26 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": ["spawn::prepare::tests::", "spawn::canonical_root::tests::"],
+  "expectTests": [
+    "spawn::prepare::tests::a_spawn_trusts_the_directory_writes_both_files_and_returns_the_spec",
+    "spawn::prepare::tests::a_missing_claude_executable_refuses_before_anything_is_written",
+    "spawn::prepare::tests::a_secret_in_the_map_alone_forces_the_file_whether_it_is_an_env_value_or_a_header",
+    "spawn::prepare::tests::a_world_read_for_another_role_is_refused_before_anything_is_written",
+    "spawn::prepare::tests::the_skills_the_session_claims_are_carried_for_the_permission_scan",
+    "spawn::prepare::tests::skills::a_capability_bound_skill_reaches_only_a_granted_session_in_its_own_worktree",
+    "spawn::prepare::tests::skills::the_obsidian_fragment_follows_the_sessions_own_env_and_never_the_daemons",
+    "spawn::prepare::tests::env::the_session_env_autostart_flag_hands_the_session_the_preflight_script",
+    "spawn::prepare::tests::deny::a_worker_is_denied_every_other_projects_transcripts_and_the_reserved_homes_are_among_them",
+    "spawn::prepare::tests::deny::a_rebound_platform_home_is_denied_at_its_own_root_for_a_role_that_is_not_exempt",
+    "spawn::canonical_root::tests::a_linked_worktree_answers_the_main_checkout_not_itself",
+    "spawn::canonical_root::tests::a_common_dir_not_named_dot_git_is_returned_as_it_is",
+    "spawn::canonical_root::tests::the_resolver_the_trust_write_takes_is_this_walk",
+    "spawn::canonical_root::tests::the_gitdir_line_is_found_on_any_line_and_trimmed",
+    "spawn::canonical_root::tests::a_submodule_answers_its_own_toplevel_not_its_private_git_dir",
+    "spawn::canonical_root::tests::a_common_dir_that_holds_its_own_dot_git_answers_the_worktree_toplevel"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

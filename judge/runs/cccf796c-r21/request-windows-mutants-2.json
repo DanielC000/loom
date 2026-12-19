@@ -1,0 +1,13 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": [
+    "m7142-the-context-renudge-ignores-the-cadence",
+    "m7143-the-context-watcher-never-escalates",
+    "m7144-an-escalation-leaves-the-nudge-policy-watching",
+    "m7145-the-emergency-interrupt-fires-again-in-a-later-turn",
+    "m7168-the-escalation-also-nudges-in-the-same-tick"
+  ],
+  "tag": "db-r21-mutants-2",
+  "retention_days": 7
+}

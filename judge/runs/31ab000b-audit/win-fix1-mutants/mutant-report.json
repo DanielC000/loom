@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3313-solo-landing-advances-the-watermark-to-the-pre-landing-tip",
+  "firstPass": "killed",
+  "scenario": "merge-solo-landing-commit-message-follows-the-two-project-switches",
+  "check": "(1) both on: the mainline watermark, read as the start of a created branch, is the landed sha on the landed branch -- expected [true,\"6ac6a4582732598b252437d67fbc29399f995487\",\"master\"] got [false,nul",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) both on: the mainline watermark, read as the start of a created branch, is the landed sha on the landed branch -- expected [true,\"a6c6fe04de51b1e3434cd52915dd09782bb4110b\",\"master\"] got [false,nul",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) both on: the mainline watermark, read as the start of a created branch, is the landed sha on the landed branch -- expected [true,\"ac873c0d45e5d1aef21dc0ed567d6c292f6fdd54\",\"master\"] got [false,nul",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7f3df328f1f081db597ce48ea86f0c6ea49e23d8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:21:41.892Z"
+ },
+ {
+  "id": "m3314-solo-landing-does-not-advance-the-watermark",
+  "firstPass": "killed",
+  "scenario": "merge-solo-landing-commit-message-follows-the-two-project-switches",
+  "check": "(1) both on: the mainline watermark, read as the start of a created branch, is the landed sha on the landed branch -- expected [true,\"917bfac6e98b6cca1ec8fae2e412079c9e2cf101\",\"master\"] got [false,nul",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) both on: the mainline watermark, read as the start of a created branch, is the landed sha on the landed branch -- expected [true,\"4f64ffdc824d8675c2e6bc4cf3723e5182d3ff1a\",\"master\"] got [false,nul",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) both on: the mainline watermark, read as the start of a created branch, is the landed sha on the landed branch -- expected [true,\"bf822ea0df3cebbe7e6803a734433949f6e7d832\",\"master\"] got [false,nul",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7f3df328f1f081db597ce48ea86f0c6ea49e23d8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:21:41.892Z"
+ }
+]

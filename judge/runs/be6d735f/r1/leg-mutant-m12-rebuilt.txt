@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=3104980KB min=524288KB waited=1s at 2026-12-05T14:01:27.078Z
+# command: nice -n 10 cargo test -j 4 --locked <filter> per mutant
+# source sha: 83a79697decdf562fd385b55ff2c587849f38564
+TREE BEFORE 27ebf0b403fcdcd4 04f0052d2108c986
+m12 measuring-follows-links KILLED exit=101 file=crates/loom-gateway/src/project_dirs.rs
+   test project_dirs::tests::measuring_never_follows_a_link ... FAILED
+   > thread 'project_dirs::tests::measuring_never_follows_a_link' (2082524) panicked at crates/loom-gateway/src/project_dirs/tests.rs:183:5:
+   > assertion `left == right` failed
+   >   left: 1008
+   >  right: 8
+TREE AFTER 04f0052d2108c986
+A  .cargo/config.toml
+A  .gitattributes
+A  .github/ISSUE_TEMPLATE/bug_report.md
+A  .github/ISSUE_TEMPLATE/config.yml
+A  .github/ISSUE_TEMPLATE/feature_request.md
+A  .github/PULL_REQUEST_TEMPLATE.md
+A  .github/workflows/ci.yml
+A  .github/workflows/judge-remote.yml
+A  .github/workflows/pages.yml
+A  .github/workflows/release.yml
+DONE
+EXIT=0

@@ -1,0 +1,10 @@
+diff --git a/crates/loom-gateway/src/orchestration_routes.rs b/crates/loom-gateway/src/orchestration_routes.rs
+--- a/crates/loom-gateway/src/orchestration_routes.rs
++++ b/crates/loom-gateway/src/orchestration_routes.rs
+@@ -87,5 +87,3 @@
+ pub async fn kill(State(state): State<AppState>, headers: HeaderMap, body: axum::body::Body) -> Response {
+-    if let Err(refusal) = object_body(&headers, body).await {
+-        return *refusal;
+-    }
++    let _ = (&headers, body);
+     state.orchestration.pause.pause(GLOBAL_SCOPE);

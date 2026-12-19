@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-harness-switch-now-nudges-no-worker-and-refuses-an-unknown-project-and-a-codex-fleet-default  the harness switch-now write answers an empty result when only workers drift and never nudges a worker, is a 404 for an unknown project and a 400 for a non-string one, and refuses with a 409 that names the project when a stored default is codex with fleet scope  (7 checks, 9878ms)
+        x (1) a fleet call answers 200 with nobody nudged, skipped or blocked -- expected [200,[],[],[],0] got [200,[],["f3d28622-a002-44ce-b8d3-d478e6463f7c"],[],0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:23080) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

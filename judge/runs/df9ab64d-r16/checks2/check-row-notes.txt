@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=3492548KB min=2621440KB waited=11s at 2026-12-17T12:13:46.031Z
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 826 pinned rows checked, 103 incomplete (0 in strict rounds)
+EXIT=0

@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6225-the-stamped-path-set-digest-joins-paths-with-a-space\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-solo-landing-runs-the-commit-msg-hook-once-and-stamps-base-and-path-set-trailers  a commit-msg hook fires exactly once for a solo landing, its trailer survives onto the one landed commit beside Loom-Worker-Base and Loom-Worker-PathSet, and the stamped path-set digest equals an independent digest of the landed change, for a plain landing and for one onto a path main renamed  (6 checks, 55787ms)
+        x (plain) the stamped path-set digest equals the independent digest of the landed change -- expected "e79741f82e6b71a49b37a0e2f4411ecd25585142f7fdcc0d599218add8d99c2c" got "eaa174369472e7237d00479134b4ee6ff372533206ee9d93a73de634cced1865"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:19796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-solo-landing-runs-the-commit-msg-hook-once-and-stamps-base-and-path-set-trailers: kept <home>\AppData\Local\Temp\judge-failures\merge-solo-landing-runs-the-commit-msg-hook-once-and-stamps-base-and-path-set-tr-1796698130912.log
+
+EXIT=1

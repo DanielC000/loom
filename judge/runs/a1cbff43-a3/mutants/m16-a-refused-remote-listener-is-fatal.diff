@@ -1,0 +1,12 @@
+diff --git a/crates/loom-gateway/src/listener/mod.rs b/crates/loom-gateway/src/listener/mod.rs
+index 339e3db78..532d2e890 100644
+--- a/crates/loom-gateway/src/listener/mod.rs
++++ b/crates/loom-gateway/src/listener/mod.rs
+@@ -281,6 +281,7 @@ pub async fn serve_listening(
+     if hook_active {
+         match bind_remote(&cfg, token_exists, loopback_port).await {
+             Ok(bound) => remote = Some(bound),
++            Err(refusal) if !refusal.reasons.is_empty() => return Err(io::Error::other("remote listener refused")),
+             Err(refusal) => tracing::warn!(
+                 "[gateway] remoteAccess.enabled with bindHost={} but {} — NOT opening a remote listener. The daemon is loopback-only: plain HTTP on 127.0.0.1:{loopback_port}.",
+                 cfg.bind_host,

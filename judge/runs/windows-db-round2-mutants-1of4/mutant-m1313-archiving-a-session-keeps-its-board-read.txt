@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-board-read-snapshots-are-purged-with-their-session  a retired session's board-read snapshots never outlive it, whichever way it goes: archived when its engine exits, permanently deleted from the archive, or taken by an agent or project delete; a live session's snapshot survives all four  (12 checks, 30103ms)
+        x archiving it purged its snapshot -- expected [] got ["board_read:eef58a01-4d17-403e-af80-67f9ab084523:5dfe902d-5eac-4cc3-b1a3-1129b223e27a"]
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped
+
+--- stderr ---
+(node:14032) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

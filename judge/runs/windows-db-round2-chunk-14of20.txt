@@ -1,0 +1,51 @@
+chunk 14/20: 22 of 445 scenarios
+project-git-log-routes
+connections-api-key-limits-and-no-tool-surface
+db-legacy-sessions-columns-migrate-in-place
+db-scheduler-off-leaves-a-due-schedule-alone
+mcp-manager-question-notice-advisory-and-bounded-pull
+mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands
+mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking
+merge-gate-interval-owed-state-last-failure-and-gate-next
+rest-git-writes-refuse-the-operational-home-and-leave-it-alone
+rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads
+board-column-layout-contract
+contract-responses-platform
+contract-tools-list-manager-supervised
+e2e-fleet-status-push
+requests-permission-and-credential-answers
+mcp-platform-surface
+orch-schedule-tools
+worker-merge-subject-is-coerced
+platform-skill-tools
+rest-vault-write-read
+session-kickoff-delivered-after-ready
+tasks-authenticated-request
+
+(node:16936) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 1937ms)
+PASS  connections-api-key-limits-and-no-tool-surface  an API-key create refuses missing and over-long fields without writing a row, and no MCP surface exposes a connection tool  (13 checks, 10808ms)
+PASS  db-legacy-sessions-columns-migrate-in-place  a sessions table without context_exhausted_at, rate_limit_bailed_at, turn_seq, halted_recycle_pending_for and cut_base_sha opens in place: the new columns read null or 0 on the old rows, nothing else on them changes, a worker spawned afterwards records its cut base, and a further boot adds no column twice  (12 checks, 13113ms)
+PASS  db-scheduler-off-leaves-a-due-schedule-alone  with the scheduler off (the judge's default) the status reports it, and a schedule that falls due while the daemon is up is neither fired nor given a manager nor rescheduled over two tick intervals after it fell due (the enabled sibling scenario, same cadence, fires it)  (3 checks, 39001ms)
+PASS  mcp-manager-question-notice-advisory-and-bounded-pull  a notice that carries action or fulfillmentTarget is filed with a non-blocking advisory (other shapes get none), and question_pull returns an oldest-first prefix within its size budget with a remaining count, consuming only what it returned  (17 checks, 6679ms)
+PASS  mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands  a card deferred behind one blocker card stays deferred until the blocker's branch lands on main, then clears once (persisted, nulling the blocker id, with no further write on later reads, from a list read as well as a get), a held flag survives the clear, a dangling blocker leaves it deferred, a plain deferral never clears, and a re-deferral after the clear sticks  (21 checks, 7614ms)
+PASS  mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking  worker_merge's review warns, naming the file, when a branch adds a file under the project's deny glob (also a non-ASCII name), records it on the merge request event, and stays silent for a non-matching add, a modified file, a rename into the folder and a folder that only shares a prefix  (27 checks, 124074ms)
+PASS  merge-gate-interval-owed-state-last-failure-and-gate-next  a red periodic gate refuses the landing without advancing the counter and leaves a gate owed and the failure on the status route, the owed gate runs on the next landing and clears both, and gate-next owes the next landing a gate under a wide interval  (14 checks, 86213ms)
+PASS  rest-git-writes-refuse-the-operational-home-and-leave-it-alone  the human git routes (checkout, branch, commit, push) refuse a project whose repo is Loom's own data directory or lives inside a git repo rooted there, naming the operational home, creating no branch, staging nothing and keeping HEAD, while an ordinary project's writes work  (18 checks, 3089ms)
+PASS  rest-sessionenv-is-masked-on-the-platform-and-setup-home-reads  the reserved homes' GET /api/platform/home and /api/setup/home mask a stored sessionEnv at the same length and keep the other config verbatim  (15 checks, 3231ms)
+PASS  board-column-layout-contract  PUT columns validates the layout, rejects a stale editor with 409 and the current layout, and applies a rename  (9 checks, 178ms)
+PASS  contract-responses-platform  the platform lead's list, project, task, template, skill and config tools answer with their full pinned response shapes  (14 checks, 7037ms)
+PASS  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 7463ms)
+PASS  e2e-fleet-status-push  /ws/fleet pushes a status frame on each pause/resume that equals GET /api/orchestration/status  (7 checks, 1676ms)
+PASS  requests-permission-and-credential-answers  a permission answer is validated and records scope and expiry, and a credential answer is acknowledged without ever echoing the secret  (15 checks, 6044ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 4952ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 6207ms)
+PASS  worker-merge-subject-is-coerced  a card title that is not a conventional commit is coerced to chore: and the review says so  (3 checks, 29488ms)
+PASS  platform-skill-tools  skill_list, skill_write and skill_edit manage user skills behind the confirm gate and refuse bundled skills on a non-dev install  (22 checks, 7604ms)
+PASS  rest-vault-write-read  vault file write/read/list round trip within the project vault  (4 checks, 651ms)
+PASS  session-kickoff-delivered-after-ready  a worker's kickoff reaches the engine as its first prompt after the SessionStart hook, never on argv  (6 checks, 24819ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 9912ms)
+
+22/22 scenarios green, 261 checks, 0 skipped
+CHUNK 14/20 EXIT=0

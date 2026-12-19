@@ -1,0 +1,32 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "spawn::runs::tests::",
+    "start::tests::",
+    "spawn::skill_scan::tests::",
+    "spawn::spawn_log::tests::",
+    "spawn::prepare::tests::a_command_line_over"
+  ],
+  "expectTests": [
+    "spawn::runs::tests::an_own_that_comes_after_the_exit_removes_the_files_and_the_token_at_once",
+    "spawn::runs::tests::the_exit_of_run_one_leaves_the_files_and_the_token_of_run_two",
+    "spawn::runs::tests::the_exit_of_a_run_never_removes_a_token_offered_for_the_next_start",
+    "spawn::runs::tests::a_ready_and_a_session_start_seen_before_own_are_applied_when_it_comes",
+    "start::tests::a_started_session_owns_its_files_and_token_until_its_exit_row_is_written",
+    "start::tests::a_failed_spawn_withdraws_its_token_and_leaves_no_file",
+    "start::tests::a_start_the_registry_refuses_cannot_replace_a_live_runs_token",
+    "start::tests::a_spawn_world_that_cannot_be_read_refuses_the_spawn_before_anything_is_written",
+    "start::tests::a_session_start_hook_makes_the_session_ready_and_removes_both_files",
+    "start::tests::a_workers_start_files_the_skill_warning_for_a_skill_it_did_not_place",
+    "spawn::skill_scan::tests::a_skill_directory_with_no_skill_file_is_silent_and_an_unreadable_one_makes_the_scan_incomplete",
+    "spawn::skill_scan::tests::a_skill_directory_name_cannot_forge_a_log_line",
+    "spawn::skill_scan::tests::a_read_bytes_truncation_carries_the_files_mtime_as_a_fraction_of_a_millisecond_float",
+    "spawn::spawn_log::tests::a_secret_that_json_would_escape_is_redacted_from_the_argument_it_sits_in",
+    "spawn::spawn_log::tests::a_secret_that_contains_another_is_redacted_whole_whatever_the_list_order",
+    "spawn::prepare::tests::a_command_line_over_the_windows_limit_is_refused_and_removes_its_files"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

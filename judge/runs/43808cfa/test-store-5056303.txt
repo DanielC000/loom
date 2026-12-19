@@ -1,0 +1,111 @@
+RAM-GATE FreePhysicalMemory=3723592KB min=524288KB waited=0s at 2026-12-16T18:57:22.516Z
+# MemAvailable=10695904kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 50563035ebf3a541f2b2fa3647b8e25bd9883d1f
+# leg: tests  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ nice -n 10 cargo test -j 4 --locked -p loom-store --no-fail-fast -- --test-threads=4 time
+   Compiling libc v0.2.191
+   Compiling getrandom v0.4.3
+   Compiling indexmap v2.14.2
+   Compiling syn v2.0.119
+   Compiling rusqlite v0.43.0
+   Compiling serde_json v1.0.154
+   Compiling errno v0.3.15
+   Compiling socket2 v0.6.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling uuid v1.29.2
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-contract)
+   Compiling tokio v1.54.1
+   Compiling serde_path_to_error v0.1.20
+   Compiling tracing-attributes v0.1.31
+   Compiling tracing v0.1.44
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-43808cfa-r5/tree/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.97s
+     Running unittests src/lib.rs (target/debug/deps/loom_store-c0b840a2b4cf39f8)
+
+running 43 tests
+test backup::tests::equal_modified_times_keep_the_larger_names ... ok
+test backup::tests::rotation_keeps_the_newest_by_modified_time_and_touches_nothing_else ... ok
+test api_keys::tests::rotation_replaces_salt_and_hash_of_the_same_row_and_stamps_the_time ... ok
+test companion_bindings::tests::a_rebind_updates_in_place_keeps_the_creation_time_and_a_second_channel_coexists ... ok
+test companion_bindings::tests::a_same_route_rebind_keeps_a_runtime_flag_and_a_change_of_chat_or_scope_recomputes_it ... ok
+test companion_bindings::tests::the_global_list_orders_by_creation_time_then_insertion ... ok
+test companion_config::tests::the_list_orders_by_creation_time_then_insertion ... ok
+test companion_config::tests::an_update_keeps_the_creation_time_the_counters_and_the_auto_recycle_opt_in_and_rewrites_the_rest ... ok
+test companion_grants::tests::a_re_upsert_keeps_the_id_and_creation_time_and_an_omitted_mode_or_config_keeps_what_is_stored ... ok
+test companion_messages::tests::the_latest_user_time_reads_only_the_owners_rows_of_that_channel ... ok
+test companion_messages::tests::a_prune_ties_on_time_by_insertion_order ... ok
+test companion_senders::tests::a_re_add_keeps_the_id_and_creation_time_and_replaces_the_label ... ok
+test companion_senders::tests::the_list_orders_by_creation_time_then_insertion ... ok
+test delivered_credentials::tests::an_identical_timestamp_is_broken_by_id_the_way_the_spawn_read_orders_it ... ok
+test exit_archive::tests::a_worker_is_archived_by_its_exit_at_the_time_of_the_exit ... ok
+test lineage::tests::the_event_only_half_matches_the_latest_timeout_alert_naming_the_successor_whatever_its_readiness ... ok
+test lineage::tests::an_unresolved_timeout_alert_names_the_successor_until_the_latest_fleet_event_or_its_readiness_says_otherwise ... ok
+test mainline::tests::the_dedupe_reads_match_their_own_source_scope_and_time_window ... ok
+test project_write::tests::archive_stamps_the_time_and_restore_clears_it ... ok
+test question_insert::tests::a_filed_request_reads_back_with_its_ask_time_columns_and_empty_answer_columns ... ok
+test queued_messages::tests::the_hand_off_time_is_the_earliest_reasonless_marker ... ok
+test runs::tests::a_failed_timed_out_or_cancelled_run_does_not_hold_its_idempotency_pair ... ok
+test runs::tests::a_failure_leaves_a_completed_timed_out_or_cancelled_run_alone_and_overwrites_a_failed_one ... ok
+test schedules::tests::schedules_list_by_creation_time ... ok
+test seed::tests::seeding_the_profiles_twice_adds_nothing_the_second_time ... ok
+test session_archive::tests::archiving_stamps_the_time_and_drops_the_board_read_snapshots_and_restoring_clears_it ... ok
+test session_archive::tests::the_archive_backfill_stamps_the_real_end_time_skips_runs_and_runs_once ... ok
+test session_nudge::tests::a_merge_into_an_empty_target_is_a_move_and_a_time_that_does_not_parse_never_wins ... ok
+test session_nudge::tests::a_merge_keeps_the_target_when_only_the_target_time_is_unparseable ... ok
+test session_nudge::tests::the_first_owner_message_keeps_its_excerpt_and_time_and_later_ones_only_count ... ok
+test stale_generation::tests::a_first_content_sighting_is_attempt_one_and_a_repeat_keeps_the_first_time_and_the_flag ... ok
+test task_edges::tests::a_parent_change_touches_neither_the_update_time_nor_the_version ... ok
+test task_write::tests::a_backfilled_stamp_is_written_with_its_marker_and_touches_neither_the_update_time_nor_the_version ... ok
+test task_write::tests::a_field_only_patch_moves_the_update_time_and_keeps_the_version ... ok
+test time::tests::an_iso_string_reads_back_to_its_instant_and_anything_else_reads_as_none ... ok
+test time::tests::known_instants_match_javascript ... ok
+test time::tests::now_has_the_shape_of_a_javascript_iso_string ... ok
+test watermark_finalize_skip::tests::a_changed_cause_or_branch_updates_the_marker_but_keeps_its_times_and_is_not_new ... ok
+test worktree_wedges::tests::a_first_sighting_creates_the_entry_and_a_repeat_bumps_it_keeping_the_first_time ... ok
+test worktree_wedges::tests::a_fold_prefers_the_first_listed_entry_on_equal_times ... ok
+test first_run::tests::the_stamp_is_a_parseable_time_under_the_marker_key ... ok
+test agent_writes::tests::an_add_one_adds_once_and_the_second_time_says_it_was_not_added ... ok
+test recycle::tests::a_halted_reparent_never_overwrites_a_link_re_pointed_at_the_same_time ... ok
+
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 1165 filtered out; finished in 3.43s
+
+     Running tests/home_lock_fork.rs (target/debug/deps/home_lock_fork-c2c4a7dd2e0eab9f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/home_reclaim.rs (target/debug/deps/home_reclaim-6249538debd2e988)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/question_api_names.rs (target/debug/deps/question_api_names-7c2a35ae8b978a92)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/question_inbox_api_names.rs (target/debug/deps/question_inbox_api_names-e665e6a0cf856872)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-66854138489145ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0
+EXIT=0

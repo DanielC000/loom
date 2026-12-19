@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8217-usage-poll-takes-a-redirect-as-a-response",
+  "firstPass": "killed",
+  "scenario": "rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body",
+  "check": "(1a) a 302 is a clean unavailable status naming the refused redirect and its code -- expected [false,\"usage endpoint refused a redirect (HTTP 302)\"] got [false,\"usage endpoint returned 302\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1a) a 302 is a clean unavailable status naming the refused redirect and its code -- expected [false,\"usage endpoint refused a redirect (HTTP 302)\"] got [false,\"usage endpoint returned 302\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1a) a 302 is a clean unavailable status naming the refused redirect and its code -- expected [false,\"usage endpoint refused a redirect (HTTP 302)\"] got [false,\"usage endpoint returned 302\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "249c2cec1222297fdae4845ef134eea5a774a872",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T12:04:35.306Z"
+ }
+]

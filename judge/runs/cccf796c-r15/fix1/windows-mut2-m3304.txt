@@ -1,0 +1,4 @@
+OK   m3304-a-delivered-marker-is-read-as-unread-at-a-rebind  exit=1  killed (rule-3 confirmed) by db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low: x the rebind over a delivered marker stays low with no discarded alert, and the marker is deleted -- expected [1,"low",null,null] got [1,"high",{"bran  33s
+OK   m3305-only-the-primary-repo-key-resets-at-a-path-change  exit=1  killed (rule-3 confirmed) by db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline: x the repath resets x only and files one event naming x and the new path -- expected [null,"b13425e198915f443bab5ac6e06a52b70d2f5d5c",1,"x","<home>\\A  30s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

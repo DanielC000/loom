@@ -1,0 +1,82 @@
+chunk 4/8: 32 of 255 scenarios
+capability-catalog-crud
+delivered-credentials-views
+audit-surface-and-role-gate
+companion-auto-recycle-flag-rules
+merge-gate-interval-counter-resets-after-a-green-periodic-gate
+orch-manager-writes-stay-inside-its-own-project
+orch-gate-history-cancelled-outcome-and-failing-test
+worker-run-gate-pins-the-test-concurrency-env
+requests-amend-ownership-state-lineage-and-event
+tasks-title-type-guard-create-update-override
+companion-session-levers-and-transcripts
+connections-api-key-crud-and-validation
+contract-responses-auditor
+contract-worker-kickoff-text
+contract-tools-list-setup
+requests-cancel-amend-and-dismiss
+mcp-initialize-and-tools
+mcp-platform-surface
+orch-schedule-tools
+orch-companion-chat-reply-and-notify-lead
+orch-worker-recycle-and-revive
+orchestration-pause-resume-kill
+platform-git-checkout-refuses-unsafe-names
+platform-skill-tools
+rest-board-defaults
+rest-preset-prompts-crud
+session-grant-drift-and-repin
+session-mcp-call-audit
+session-stop-resume
+setup-skill-tools
+tasks-authenticated-request
+config-tiers-human-elevated-agent
+
+PASS  capability-catalog-crud  an owner capability is created, validated, edited for passEnv only, listed after the builtins and deleted idempotently  (21 checks, 1623ms)
+PASS  delivered-credentials-views  delivered credentials list empty for a project, an unknown project is 404, and revoking validates the reason and the id  (4 checks, 235ms)
+PASS  audit-surface-and-role-gate  an auditor session mounts exactly the audit tools, and no other role reaches the audit router  (12 checks, 24645ms)
+PASS  companion-auto-recycle-flag-rules  the auto-recycle flag defaults off, persists both ways, refuses non-booleans, unknown, non-companion and unconfigured targets, and the ordinary config PUT can neither set nor clear it  (18 checks, 5633ms)
+PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 105471ms)
+PASS  orch-manager-writes-stay-inside-its-own-project  a manager's agent, schedule and profile writes refuse a foreign project's agent or schedule, name the blocking foreign or archived reference on profile_delete, and leave the foreign state untouched  (25 checks, 7995ms)
+PASS  orch-gate-history-cancelled-outcome-and-failing-test  a cancelled worker gate reads outcome cancelled and never reject, and a rejected row recovers the failing test name from the gate output  (9 checks, 59900ms)
+PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 27192ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 11730ms)
+PASS  tasks-title-type-guard-create-update-override  a type-shaped title with an unrecognised type is refused on create and update unless allowNonConventionalType, while prose, valid types and field-only patches pass  (10 checks, 5111ms)
+PASS  companion-session-levers-and-transcripts  session_message, session_steer, session_stop, session_resume and transcript_read act on sessions of act- or read-granted projects only, frame what they send as the owner's, and session_spawn always confirms and only mints a manager or plain session  (28 checks, 34425ms)
+PASS  connections-api-key-crud-and-validation  a bearer connection is created, listed, edited and deleted with field validation, and the secret is never returned  (20 checks, 39ms)
+FAIL  contract-responses-auditor  the auditor's session, request, repo and transcript reads answer with their full pinned response shapes  (7 checks, 15607ms)
+        x golden repo-grep-no-match -- contract-responses-auditor.repo-grep-no-match.json
+golden 9 lines, actual 9 lines; first difference at line 5
+        "capped": false,
+        "matches": [],
+  -     "timedOut": false
+  +     "timedOut": true
+      },
+      "isError": false
+FAIL  contract-worker-kickoff-text  the kickoff a spawned worker's engine receives (daemon preamble plus the manager's kickoffPrompt) is pinned in full  (1 checks, 24008ms)
+        x golden kickoff -- contract-worker-kickoff-text.kickoff.txt
+golden 2 lines, actual 2 lines; first difference at line 1
+  - ...re (your cwd, on your assigned branch; never the main checkout): `<home>-worktrees/<id:1>/f5c89913a2a9`- Project work dir (shared, survives the session; `$LOOM_PROJECT_WORK_DIR`): ...
+  + ...re (your cwd, on your assigned branch; never the main checkout): `<home>-worktrees/<id:1>/<branch>`- Project work dir (shared, survives the session; `$LOOM_PROJECT_WORK_DIR`): `<ho...
+    
+PASS  contract-tools-list-setup  a setup operator's loom-tasks and loom-setup tools/list are pinned in full  (6 checks, 4987ms)
+PASS  requests-cancel-amend-and-dismiss  a manager amends then cancels its own pending ask, the human dismisses another, and neither can clobber an answer  (16 checks, 6050ms)
+PASS  mcp-initialize-and-tools  loom-tasks answers initialize and lists exactly its documented tool set  (5 checks, 4992ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 4923ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 6094ms)
+PASS  orch-companion-chat-reply-and-notify-lead  chat_reply reaches a connected in-app chat and says so when nobody is listening; notify_lead files a durable message for the lead  (7 checks, 9595ms)
+PASS  orch-worker-recycle-and-revive  worker_recycle hands a worker's worktree to a fresh generation, and worker_revive forks a merged worker onto a follow-up card; bad targets are refused  (11 checks, 49809ms)
+PASS  orchestration-pause-resume-kill  pause blocks worker spawns fleet-wide, resume reopens them, kill stops every live worker  (7 checks, 8559ms)
+PASS  platform-git-checkout-refuses-unsafe-names  the Platform Lead's git_checkout refuses option-like, reflog and ref-path branch names itself and leaves HEAD where it was  (5 checks, 6979ms)
+PASS  platform-skill-tools  skill_list, skill_write and skill_edit manage user skills behind the confirm gate and refuse bundled skills on a non-dev install  (22 checks, 7917ms)
+PASS  rest-board-defaults  a fresh project's board has the default columns and roles  (2 checks, 163ms)
+PASS  rest-preset-prompts-crud  preset prompt create/list/delete  (6 checks, 17ms)
+PASS  session-grant-drift-and-repin  grant drift and re-pin are for manager, worker and lead sessions only: a plain session is a 409, an unknown one a 404, and a manager reports no drift and re-pins  (8 checks, 10651ms)
+PASS  session-mcp-call-audit  every MCP tool call a session makes is recorded and readable over REST with its router, tool and outcome  (3 checks, 5060ms)
+PASS  session-stop-resume  graceful stop leaves a resumable session; resume restarts the engine with --resume <engine id>  (4 checks, 6477ms)
+PASS  setup-skill-tools  skill_list and skill_write manage user skills behind the confirm gate and refuse bundled skill names  (9 checks, 7097ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 9757ms)
+PASS  config-tiers-human-elevated-agent  human-only config keys are accepted over REST, refused to the elevated platform agent, and unreachable to managers  (6 checks, 12461ms)
+
+30/32 scenarios green, 316 checks, 0 skipped
+CHUNK 4/8 EXIT=1

@@ -1,0 +1,3 @@
+[
+  {"id":"m6465","name":"the-registry-treats-a-dead-session-with-a-pending-write-as-free","file":"crates/loom-session/src/registry.rs","old":"return Err(StartError::ExitPending(session_id.to_owned()))","new":"{}","crate":"loom","test":"session_recorder","filter":"a_start_of_the_id_is_exit_pending_while_its_exit_write_is_still_queued"}
+]

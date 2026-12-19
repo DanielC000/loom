@@ -1,0 +1,3 @@
+WSL2 Ubuntu-22.04, node v22.22.1, git 2.34.1
+source tip c5839c4792f4a09d7b4ee6c251f472a7cdef45ba, tree 2a76110eaab9bd002886fa96be559eb2e8f91d1a
+git -c core.autocrlf=false -c core.eol=lf archive, extracted into a new directory; text files carrying a CR right after extraction (before install and build): 7

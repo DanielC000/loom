@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8004-rest-merge-route-answers-merged-false-r25",
+  "firstPass": "killed",
+  "scenario": "db-a-merge-through-the-rest-route-leaves-one-settled-pass-row-for-the-workers-merge-key",
+  "check": "(row) the REST confirm answers merged (TS L105 and L106) -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(row) the REST confirm answers merged (TS L105 and L106) -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(row) the REST confirm answers merged (TS L105 and L106) -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "735dfc5a4e4b122ae6228952f742346fd6bbbeaa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:00:08.219Z"
+ }
+]

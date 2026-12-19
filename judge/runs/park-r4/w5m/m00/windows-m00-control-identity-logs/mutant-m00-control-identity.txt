@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m00-control-identity\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  worker-park-wake-is-deferred-by-a-latched-global-pause-and-by-the-managers-own-pause-and-released-by-unpausing  a due park wake under a global pause and then under the parent manager's own pause stays deferred (kept as the same wake, worker parked, exited and not booted, no wake dropped) across a later tick, and unpausing lets the next tick resume the same engine session  (11 checks, 142701ms)
+PASS  a-parked-worker-whose-engine-transcript-is-gone-is-dead-and-no-longer-holds-its-task-so-a-spawn-on-it-is-accepted  PLANTED: while a worker is parked a spawn on its task is refused naming it; after the scenario deletes the parked worker's engine transcript (no product route removes it) a human resume fails on it and marks the row resumability dead, the park no longer holds the task and the same spawn is accepted  (6 checks, 29146ms)
+PASS  a-recycled-predecessor-resumed-by-a-human-and-then-parked-is-never-read-as-parked-and-its-task-is-released  the opposite order to the recycle refusal: worker_recycle W gives W2, W2 is stopped, a human resume brings W back (the successor does not hold the task while stopped), worker_park W is accepted, and at its exit W is archived and not parked (the successor clause of the park epoch), so worker_list does not show it parked and a spawn on the task is accepted  (6 checks, 52406ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+3/3 scenarios green, 23 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

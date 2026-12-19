@@ -1,0 +1,33 @@
+chunk 37/40: 13 of 523 scenarios
+db-legacy-connections-columns-migrate-in-place
+db-event-triggers-keep-their-scope-and-target-and-list-edit-and-delete-them
+manager-checkout-refuses-a-trusted-branch-whose-tip-moved-by-any-route-and-names-the-mismatch-even
+mcp-wake-me-echoes-the-server-clock
+orch-gate-history-fields-opid-scope-and-surface
+cli-parses-its-arguments-and-refuses-bad-ones
+rest-remote-tier-wall-classifies-every-route
+contract-responses-orchestration-fleet-and-landing
+e2e-gateway-remote-terminal-is-view-only
+merge-quarantine-clear-by-id-and-by-path
+manager-checkout-refuses-unsafe-branches
+session-transcript-and-paging
+mcp-mounts-follow-session-role
+
+(node:18440) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  db-legacy-connections-columns-migrate-in-place  a connections table without its oauth, project scope, ssh, plain-http and api-key-header columns opens in place: the old row keeps its name, host and sealed secret bytes, reads as a global non-oauth non-ssh row, an http host is flagged and not rewritten, and new scoped, header and plain-http rows work  (17 checks, 6369ms)
+PASS  db-event-triggers-keep-their-scope-and-target-and-list-edit-and-delete-them  an event trigger's accepted event kinds are listed by the refusal of an unknown one (non-empty, no duplicates, no card-lifecycle kind, the abandoned-recovery failure in and its sibling mechanics out); a wake trigger keeps its project scope and target session, a spawn trigger with no project keeps a null scope and its agent, a disabled one is still listed, an edit flips enabled, switches to a spawn shape and clears the project scope, and a delete removes it from the list  (18 checks, 6522ms)
+PASS  manager-checkout-refuses-a-trusted-branch-whose-tip-moved-by-any-route-and-names-the-mismatch-even  (the even-numbered routes of ten) after a trusted branch's tip is moved outside Loom by delete and recreate, branch -f onto a descendant or an unrelated commit, a forged porcelain-looking update-ref message, a commit made through a parked worktree or a commit carrying a forged Loom trailer, project_checkout_branch refuses the switch and files a HIGH alert whose evidence names untrusted-tip-mismatch, also when canonical was already checked out on the moved branch, while an untouched trusted branch switches  (20 checks, 195229ms)
+PASS  mcp-wake-me-echoes-the-server-clock  wake_me keeps its wake id and UTC time, adds a local rendering of the wake time and the server's own now stamp (UTC and local) that matches the moment of the call, and rejects a wake in the past with an error that carries the same stamp  (7 checks, 5139ms)
+PASS  orch-gate-history-fields-opid-scope-and-surface  gate_history rows carry duration, cap, concurrency, the op id that gate_status resolves and gateRan, are scoped to the caller's own project, and the tool is absent from a worker's surface  (12 checks, 73603ms)
+PASS  cli-parses-its-arguments-and-refuses-bad-ones  loom --help and -h list the commands, --version and -v print the daemon's version, and an unknown command or flag, a port outside 1-65535 or not a number, and an unknown or empty update channel exit 2 with a message naming the problem and nothing on stdout  (33 checks, 1852ms)
+PASS  rest-remote-tier-wall-classifies-every-route  through the trusted-proxy listener every route of the reference's route table is Tier 0 (403 forbidden even with a valid token, and with none) unless it is on the Tier-1 allowlist (401 without a token, past the wall with one), the webhook ingress is not reachable there, and an unmatched write or a spoofed X-Forwarded-For does not get past it  (17 checks, 3589ms)
+PASS  contract-responses-orchestration-fleet-and-landing  worker_spawn, worker_list, worker_status, the merge review, worker_merge_confirm and the worker's own run_gate, gate_status, worker_report and directive_status answer with their full pinned response shapes  (17 checks, 33180ms)
+PASS  e2e-gateway-remote-terminal-is-view-only  a remote /ws/term viewer is told readOnly first, its stdin never reaches the engine while a loopback viewer's does, and host shells are refused outright  (10 checks, 8599ms)
+PASS  merge-quarantine-clear-by-id-and-by-path  a latch is cleared by its id or by its recorded repo path (never by a wrong one), each answer names what was lifted, and a later raise on the same repo latches and clears again  (15 checks, 105846ms)
+PASS  manager-checkout-refuses-unsafe-branches  project_checkout_branch refuses option-like, range, ref-path and reflog branch names, absent branches, and creation before a landing has established trust  (9 checks, 6721ms)
+PASS  session-transcript-and-paging  a session's transcript is its turns in order, offset and limit page it with a continuation, bad paging is a 400 and an unknown session has no turns  (7 checks, 5055ms)
+PASS  mcp-mounts-follow-session-role  each session can reach exactly the MCP mounts its role was given, and no other router  (34 checks, 17407ms)
+
+13/13 scenarios green, 216 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 37/40 EXIT=0

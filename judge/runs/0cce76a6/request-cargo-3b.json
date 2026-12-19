@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "park_wake::",
+    "kill_in_flight::",
+    "wake::tests::",
+    "orchestration::tests::",
+    "background::tests::"
+  ],
+  "expectTests": [
+    "resume::tests::park_wake::a_wake_decided_after_a_kill_all_that_was_lifted_resumes_a_parked_worker_and_a_plain_one",
+    "resume::tests::park_wake::a_pause_that_lands_while_a_park_wake_waits_for_the_resume_lock_stops_it_spawning",
+    "resume::tests::park_wake::the_gateways_pause_latch_holds_a_parked_workers_wake_and_the_resume_releases_it",
+    "resume::tests::park_wake::a_park_wake_that_lost_the_resume_lock_to_another_start_queues_no_plan_and_is_superseded",
+    "resume::tests::kill_in_flight::a_park_wake_is_held_by_a_pause_latched_after_its_own_check_and_a_plain_wake_is_not",
+    "resume::tests::kill_in_flight::a_park_wake_that_passed_its_pause_check_is_deferred_when_a_kill_lands_before_its_claim",
+    "orchestration::tests::the_wake_ticker_ends_after_the_schedule_runner",
+    "orchestration::tests::the_lifecycle_and_the_claim_builder_read_the_latch_a_kill_sets",
+    "background::tests::the_background_ends_tickers_then_recovery_then_watcher_then_nudges_then_recycler"
+  ],
+  "tag": "0cce76a6-3b",
+  "retention_days": 7
+}

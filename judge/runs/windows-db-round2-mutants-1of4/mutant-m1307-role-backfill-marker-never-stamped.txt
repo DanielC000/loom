@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  db-board-columns-carry-only-what-the-request-sends  the atomic column-layout PUT stores accentColor, wipLimit and excludeFromIdleWatchdog only when the request carries them: omitting one drops it, a round-tripped one survives a label edit and a key rename (its card following), an explicit false stays false, and the request-only prevKey is never stored  (13 checks, 2291ms)
+PASS  db-board-column-lifecycle-never-orphans-a-card  a column layout change never leaves a card on a column that does not exist: a removed lane's cards go to the default landing lane with a warning that names the lane by label, a renamed key carries its cards while a label edit moves none, the guards refuse a layout with no, two or a lost landing or terminal column, a swept orphan, and accent/wip persist  (23 checks, 4513ms)
+FAIL  db-board-columns-boot-backfills-roles-once-without-moving-cards  a board stored with no column roles gets them at the first boot over it, with no card moving: the legacy keys map to their roles, a custom board gets default landing on its first lane and terminal on its last, an override-less board stays unwritten, and the one-shot marker stops a later boot from touching another role-less board  (5 checks, 5184ms)
+        x a later boot leaves another role-less board role-less (the backfill is one-shot) -- expected {} got {"backlog":"defaultLanding","todo":"workReady","in_progress":"active","done":"terminal"}
+
+2/3 scenarios green (stopped at first red: --bail), 41 checks, 0 skipped
+
+--- stderr ---
+(node:20020) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

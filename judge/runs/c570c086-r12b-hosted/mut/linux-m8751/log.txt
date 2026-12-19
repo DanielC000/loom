@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15012924KB min=2621440KB waited=0s at 2026-12-19T12:18:41.695Z
+BAD  m8751-recheck-timer-records-its-escalation-as-immediate  exit=1  UNMUTATED-RED (first pass killed by mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it: x (2) (setup) at each inside edge the worker's pending queue held exactly one entry (its held kickoff) and the manager was not busy -- [{"atS":21.576,)  418s
+
+0/1 mutants killed (rule-3 confirmed) [0 confirmed, 0 unconfirmed, 0 order-dependent, 1 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

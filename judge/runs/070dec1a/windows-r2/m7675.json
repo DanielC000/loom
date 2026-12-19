@@ -1,0 +1,23 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "boot::pin_tests::",
+    "shutdown_marker::",
+    "stopping::"
+  ],
+  "expectTests": [
+    "boot::pin_tests::a_teardown_stop_on_an_unswapped_home_writes_the_marker_and_the_close_removes_the_wal",
+    "boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "070dec1a-m7675",
+  "retention_days": 7
+}

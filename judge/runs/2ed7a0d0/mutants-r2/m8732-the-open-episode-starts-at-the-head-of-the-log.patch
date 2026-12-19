@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/crash_recovery.rs b/crates/loom-store/src/crash_recovery.rs
+index a0a761408..bc8b36d93 100644
+--- a/crates/loom-store/src/crash_recovery.rs
++++ b/crates/loom-store/src/crash_recovery.rs
+@@ -72,7 +72,7 @@ pub fn open_episode(events: &[OrchestrationEvent]) -> Option<&[OrchestrationEven
+     if recovered.is_some_and(|recovered| recovered > trigger) {
+         return None;
+     }
+-    Some(&events[recovered.map_or(0, |recovered| recovered + 1)..])
++    Some(&events[..])
+ }
+ 
+ fn manager_of(session: &Session) -> String {

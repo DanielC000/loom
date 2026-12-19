@@ -1,0 +1,7 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": ["m7258*", "m7259*", "m7260*", "m7261*", "m7262*"],
+  "tag": "r37-mut",
+  "retention_days": 7
+}

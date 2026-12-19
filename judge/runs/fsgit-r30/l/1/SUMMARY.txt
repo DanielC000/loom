@@ -1,0 +1,18 @@
+sourceTree=597e3f5759ad45b0f1e42bda04b99fd22a6fc51a
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset
+linux-m6567-the-stale-branch-is-landed-though-its-content-is-already-on-main	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset
+linux-m6568-the-batch-has-no-empty-stage-probe	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset
+linux-m6569-the-batch-retry-is-never-engaged-so-an-unparseable-name-is-not-decli	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset
+linux-m6570-the-batch-never-resumes-the-steps-its-failed-chain-did-not-run	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset
+linux-m6571-the-batch-op-says-it-landed-after-a-clean-gate-forfeit	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset
+linux-m6572-the-boot-sweep-scans-the-checked-out-branch-at-every-site-alone	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset
+linux-m6573-control-identity-fsgit-r30-single-scenario-mutants	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset
+linux-m6574-the-batch-retry-is-never-engaged-so-the-pending-answer-reads-a-refus	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset
+linux-m6575-the-retry-warnings-lose-the-two-file-and-timeout-wordings	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset
+linux-m6576-the-batch-retry-gives-up-its-gate-slot-between-attempts	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset
+linux-m6577-the-boot-sweep-trusts-a-deleted-branch-and-skips-an-absent-row	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset
+linux-m6578-control-identity-fsgit-r30-new-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=616566c093ebbb7ac35c4ecc742db2bbe6a273ec	run=unset.unset

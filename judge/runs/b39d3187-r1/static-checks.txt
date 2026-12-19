@@ -1,0 +1,351 @@
+### node judge/tools/check-row-notes.mjs
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 655 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+### node judge/traceability/map-b1.mjs --check
+(node:1664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 733, covered-by 82, candidate 0, not yet 773, dropped 35; reviewed 923, round rows 688
+exit=0
+### node judge/traceability/build-matrix.mjs --check
+(node:46448) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+TRACEABILITY.md is current
+superseded (information): worker-idle-wake-parked.mjs: scenario (b1-idle-round1.tsv, round 1) -> scenario (b1-idle-round2.tsv, round 2)
+superseded (information): worker-idle-background-park.mjs: scenario (b1-idle-round1.tsv, round 1) -> scenario (b1-idle-round2.tsv, round 2)
+superseded (information): operational-home-manager-profile-guard.mjs: not yet (b1-mcp-round1.tsv, round 1) -> scenario (b1-mcp-round2.tsv, round 2)
+superseded (information): ws-term-slow-viewer.mjs: not yet (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): gateway-token-socket-ignore-close.mjs: not yet (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): ws-field-type-hardening.mjs: scenario (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): cli-update-no-pid-record.mjs: scenario (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): sessionenv-redact-read-routes.mjs: scenario (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): merge-gate-interval-config.mjs: scenario (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): worker-idle-mid-first-turn.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round3.tsv, round 3)
+superseded (information): worker-idle-merge-parked.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round3.tsv, round 3)
+superseded (information): role-less-taskless-idle-worker.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round3.tsv, round 3)
+superseded (information): idle-worker-watcher.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round4.tsv, round 4)
+superseded (information): fork-point-ancestry.mjs: scenario (b1-fsgit-round4.tsv, round 4) -> scenario (b1-fsgit-round5.tsv, round 5)
+superseded (information): worker-report-nudge.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round5.tsv, round 5)
+superseded (information): idle-worker-nudge-race.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round5.tsv, round 5)
+superseded (information): worker-capacity.mjs: scenario (b1-mcp-round3.tsv, round 3) -> scenario (b1-mcp-round5.tsv, round 5)
+superseded (information): resume-mode-cycles.mjs: not yet (b1-pty-round4.tsv, round 4) -> scenario (b1-pty-round5.tsv, round 5)
+superseded (information): merge-reject-notify-suppress.mjs: scenario (b1-pty-round3.tsv, round 3) -> scenario (b1-pty-round5.tsv, round 5)
+superseded (information): recycle-purges-stale-context-nudge.mjs: not yet (b1-pty-round4.tsv, round 4) -> not yet (b1-pty-round5.tsv, round 5)
+superseded (information): ws-fleet-subscription-cap.mjs: not yet (b1-rest-round1.tsv, round 1) -> not yet (b1-rest-round5.tsv, round 5)
+superseded (information): worker-spawn-prespawn-throw-marks-exited.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): worker-spawn-phantom-stop-honesty.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): session-resume-prespawn-throw-marks-exited.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): session-resume-prespawn-throw-restores-archive-state.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): session-resume-prespawn-throw-preserves-recycled-from.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): worker-recycle-prespawn-throw-marks-exited.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): worker-recycle-retry-after-prespawn-failure.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): manager-recycle-prespawn-throw-unlinks-predecessor.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): session-startmanager-prespawn-throw-marks-exited.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): profile-update-non-clobber.mjs: not yet (b1-db-round2.tsv, round 2) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): sibling-session-sweep.mjs: not yet (b1-db-round2.tsv, round 2) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): platform-lead-recycle-prespawn-throw-restores-old.mjs: not yet (b1-db-round4.tsv, round 4) -> not yet (b1-db-round6.tsv, round 6)
+superseded (information): resume-retirement-lift-after-spawn-success.mjs: not yet (b1-db-round4.tsv, round 4) -> not yet (b1-db-round6.tsv, round 6)
+superseded (information): reconcile-failed-spawn-kills-live-orphan.mjs: not yet (b1-db-round4.tsv, round 4) -> not yet (b1-db-round6.tsv, round 6)
+superseded (information): createpty-throw-reconciles-live-flip-spawn-sites.mjs: not yet (b1-db-round4.tsv, round 4) -> not yet (b1-db-round6.tsv, round 6)
+superseded (information): batch-merge-late-range-landing.mjs: scenario (b1-fsgit-round5.tsv, round 5) -> scenario (b1-fsgit-round6.tsv, round 6)
+superseded (information): vault-commit-index-lock.mjs: scenario (b1-fsgit-round4.tsv, round 4) -> scenario (b1-fsgit-round6.tsv, round 6)
+superseded (information): worker-idle-merge-parked.mjs: scenario (b1-idle-round3.tsv, round 3) -> scenario (b1-idle-round6.tsv, round 6)
+superseded (information): idle-worker-nudge-race.mjs: scenario (b1-idle-round5.tsv, round 5) -> scenario (b1-idle-round6.tsv, round 6)
+superseded (information): idle-worker-watcher.mjs: scenario (b1-idle-round4.tsv, round 4) -> scenario (b1-idle-round6.tsv, round 6)
+superseded (information): worker-idle-spawn-broken-contradiction.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round6.tsv, round 6)
+superseded (information): recycle-purges-stale-context-nudge.mjs: not yet (b1-pty-round5.tsv, round 5) -> scenario (b1-pty-round6.tsv, round 6)
+superseded (information): platform-lead-recycle-prespawn-throw-restores-old.mjs: not yet (b1-db-round6.tsv, round 6) -> scenario (b1-db-round7.tsv, round 7)
+superseded (information): createpty-throw-reconciles-live-flip-spawn-sites.mjs: not yet (b1-db-round6.tsv, round 6) -> scenario (b1-db-round7.tsv, round 7)
+superseded (information): resume-retirement-lift-after-spawn-success.mjs: not yet (b1-db-round6.tsv, round 6) -> scenario (b1-db-round7.tsv, round 7)
+superseded (information): orchestration-fields-projection.mjs: scenario (b1-mcp-round5.tsv, round 5) -> scenario (b1-mcp-round7.tsv, round 7)
+superseded (information): repo-entry-no-gate-by-design.mjs: scenario (b1-mcp-round6.tsv, round 6) -> scenario (b1-mcp-round7.tsv, round 7)
+superseded (information): worker-report-nudge-purge.mjs: scenario (b1-pty-round3.tsv, round 3) -> scenario (b1-pty-round8.tsv, round 8)
+superseded (information): worker-report-nudge-purge-on-merge.mjs: scenario (b1-pty-round3.tsv, round 3) -> scenario (b1-pty-round8.tsv, round 8)
+superseded (information): worktree-retained-backlog.mjs: scenario (b1-rest-round6.tsv, round 6) -> scenario (b1-rest-round8.tsv, round 8)
+superseded (information): worker-report-nudge-purge-on-merge.mjs: scenario (b1-pty-round8.tsv, round 8) -> scenario (b1-pty-round9.tsv, round 9)
+superseded (information): redirect-worker-context-interrupt.mjs: not yet (b1-pty-round5.tsv, round 5) -> scenario (b1-pty-round9.tsv, round 9)
+superseded (information): recycle-purges-stale-context-nudge.mjs: scenario (b1-pty-round6.tsv, round 6) -> scenario (b1-pty-round9.tsv, round 9)
+superseded (information): setup-home.mjs: scenario (b1-db-round9.tsv, round 9) -> scenario (b1-db-round10.tsv, round 10)
+superseded (information): resume-refuses-retired-recycle-successor.mjs: not yet (b1-db-round9.tsv, round 9) -> scenario (b1-db-round10.tsv, round 10)
+superseded (information): recycle-halted-successor-self-recycles.mjs: not yet (b1-db-round9.tsv, round 9) -> not yet (b1-db-round10.tsv, round 10)
+superseded (information): project-init-decision-record-store.mjs: scenario (b1-fsgit-round9.tsv, round 9) -> scenario (b1-fsgit-round10.tsv, round 10)
+superseded (information): merge-quarantine-e7652e06-boot-freshness-discriminator.mjs: scenario (b1-fsgit-round8.tsv, round 8) -> scenario (b1-fsgit-round10.tsv, round 10)
+superseded (information): merge-quarantine-pass1-degraded-key-writes.mjs: scenario (b1-fsgit-round7.tsv, round 7) -> scenario (b1-fsgit-round10.tsv, round 10)
+superseded (information): recycle-halted-successor-self-recycles.mjs: not yet (b1-db-round10.tsv, round 10) -> scenario (b1-db-round11.tsv, round 11)
+superseded (information): card-policy-waiver-route.mjs: scenario (b1-rest-round4.tsv, round 4) -> scenario (b1-rest-round11.tsv, round 11)
+superseded (information): recycle-halted-successor-self-recycles.mjs: scenario (b1-db-round11.tsv, round 11) -> scenario (b1-db-round12.tsv, round 12)
+superseded (information): task-requests-legacy-prefix.mjs: not yet (b1-mcp-round1.tsv, round 1) -> scenario (b1-mcp-round12.tsv, round 12)
+superseded (information): recycle-halted-successor-self-recycles.mjs: scenario (b1-db-round12.tsv, round 12) -> scenario (b1-db-round13.tsv, round 13)
+superseded (information): wake-survives-failed-delivery.mjs: not yet (b1-db-round13.tsv, round 13) -> scenario (b1-db-round14.tsv, round 14)
+superseded (information): recycle-reattempt-watch-standdown.mjs: not yet (b1-db-round13.tsv, round 13) -> scenario (b1-db-round14.tsv, round 14)
+superseded (information): mainline-watch-rebind-reset.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-boot-dedupe.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-first-sight-no-stray-seed.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-ff-unverified.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-ledger-landed-tip-migration.mjs: not yet (b1-db-round1.tsv, round 1) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): wake-auto-cancel-on-settle.mjs: scenario (b1-db-round14.tsv, round 14) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): recycle-manager-halted-successor-dies.mjs: scenario (b1-db-round14.tsv, round 14) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): merge-done-crash-recovery.mjs: scenario (b1-db-round7.tsv, round 7) -> scenario (b1-db-round15.tsv, round 15)
+round rows: 688 rows reproduce in b1-tests.tsv
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 733, covered-by 82, candidate 0, not yet 773, dropped 35; reviewed 923, round rows 688
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 655 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+### node judge/mutants/run-mutants.mjs --check-finds --only m3561-,m3562-,m3563-,m3564-,m3565-,m3566-
+6 mutant(s): every find matches exactly once
+exit=0
+### timeout 300 node judge/tools/verdict-of-op-selftest.mjs
+PASS  the helpers satisfy every case
+PASS  a variant that calls the mutating tool again is caught (15 cases fail)
+PASS  a batch-only re-caller is caught by the batch cases alone
+PASS  a solo-only re-caller is caught by the solo cases alone
+PASS  a variant that ignores the op id gate_status names is caught
+PASS  callSettled, callUntilSettled and batchResultOfLanded satisfy every case
+PASS  the old callSettled (a second call after a pending answer) is caught by the callSettled cases alone
+PASS  a batch reader that replays any settled verdict is caught by the landed cases alone
+PASS  a callUntilSettled that calls again after a pending answer is caught by the until cases alone
+exit=0
+### timeout 300 node judge/tools/check-row-notes-selftest.mjs
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  note grammar: a nested parenthesis is dropped whole
+PASS  note grammar: a semicolon and a sentence stop inside a parenthesis do not split the clause
+PASS  note grammar: a semicolon after the closing parenthesis still splits
+PASS  note grammar: an unclosed parenthesis is a loud error
+PASS  note grammar: a stray closing parenthesis is a loud error
+PASS  note grammar: parentheses closed in the wrong order are a loud error
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+check-row-notes self-test passed
+exit=0
+### timeout 300 node judge/tools/mutant-verdict-selftest.mjs
+PASS  fixtures are real shapes: the stale-anchor output has a FAIL [STRICT] header and no scenario line
+PASS  fixtures are real shapes: the boot crash has a scenario FAIL line and a ! line only
+PASS  a real assertion kill (m335) is killed and ok
+PASS  a real assertion kill keeps its golden reason
+PASS  viaGolden: the real m335 kill counts
+PASS  viaGolden: a kill whose first failing check is not a golden is killed but not counted
+PASS  a real stale-anchor notes failure is NOT killed
+PASS  a real notes-selftest failure is NOT killed
+PASS  a real boot crash is NOT killed and is its own class
+PASS  a real boot crash with a shard prefix is NOT killed
+PASS  a boot-crash x line (daemon exited early) is NOT a kill
+PASS  a kill needs run.mjs's summary line
+PASS  exit 1 with empty output is NOT killed
+PASS  exit 2 (harness error) is NOT killed
+PASS  exit 0 survives
+PASS  a control at exit 0 is ok, at exit 1 is not
+PASS  a noop at exit 0 is ok, at exit 1 with only a notes failure is not
+
+mutant verdict selftest green
+exit=0
+### timeout 300 node judge/tools/run-mutants-cli-selftest.mjs
+PASS  an unknown flag exits 2 with the usage on stderr
+PASS  an unknown flag runs nothing
+PASS  --help prints the usage on stdout and exits 0
+PASS  --only with no value is an error
+PASS  the known flags parse
+PASS  --confirm defaults on; =off turns it off; a bad value is an error; --report takes a value
+PASS  --confirm on / off (space form) parses like =on / =off, and a missing or bad value is an error
+PASS  --confirm=off still prints its banner only on a non-dry run: --check-finds output is unchanged
+PASS  a mutant without platforms runs everywhere
+PASS  a platforms-marked mutant runs only on a listed platform
+PASS  m1191- is marked win32-only with a reason
+PASS  m765- is marked win32-only with a reason
+PASS  m1062- is marked win32-only with a reason
+PASS  m766- is marked linux,darwin-only with a reason
+PASS  a run that ran nothing exits 3, distinct from all-green (0) and a bad mutant (1)
+PASS  a mutant whose id contains "control" is counted, and only a control-flagged row is the control
+PASS  a run with no control-flagged row reads NOT green / not run, even when an id says control
+PASS  an empty selection exits 3 with a NOTHING RAN message and a '0 skipped (platform)' summary
+PASS  the usage documents exit 3
+PASS  a requirement is met by a newer or equal git and unmet by an older one
+PASS  a mutant without requires has none unmet
+PASS  a malformed requirement is a problem, a well-formed one and none are not
+PASS  every mutant in the real corpus has a well-formed requirement
+PASS  the host git is read from `git --version` output
+PASS  JUDGE_HOST_GIT replaces the probe and is flagged as a simulation
+PASS  a failed probe throws instead of reading as no git
+PASS  unparseable probe output throws
+PASS  an empty or unparseable JUDGE_HOST_GIT throws
+PASS  m188- requires git >=2.38
+PASS  m242- requires git >=2.38
+PASS  m245- requires git >=2.38
+PASS  m252- requires git >=2.38
+PASS  m316- requires git >=2.38
+PASS  m317- requires git >=2.38
+PASS  m1232- requires git >=2.41
+PASS  m1242- requires git >=2.38
+PASS  m1372- requires git >=2.38
+PASS  the candidates refuted by reading their scenarios carry no requirement
+PASS  the fixture is a real duplicate: the old first-match check (includes) accepts it, two sites match
+PASS  a find matching twice is a problem naming the mutant and the count
+PASS  a find anchored to its function matches once and is no problem
+PASS  a find that matches nothing is a problem with count 0
+PASS  each edit of a multi-edit mutant is checked: the one that matches twice is named by its index
+PASS  a later edit sees the text an earlier edit produced, so an earlier edit can make a later find unique
+PASS  a control mutant has no find to check
+PASS  every registered mutant's find matches exactly once in the built dist
+PASS  --check-finds exits 0 on the corpus and runs no judge
+PASS  overlapping matches are counted: "aa" occurs twice in "aaa"
+PASS  a duplicated find is refused on unscoped: exit 2, NON-UNIQUE FIND naming the mutant and count, nothing copied or run
+PASS  a duplicated find is refused on --only: exit 2, NON-UNIQUE FIND naming the mutant and count, nothing copied or run
+PASS  a duplicated find is refused on --check-finds: exit 2, NON-UNIQUE FIND naming the mutant and count, nothing copied or run
+PASS  a unique find passes --check-finds with exit 0
+PASS  a multi-edit mutant whose every find is unique passes --check-finds with exit 0
+PASS  a multi-edit mutant with one duplicated edit is refused naming the edit index
+PASS  a mutant of a fixture other than fake-claude.mjs is refused with exit 2 naming it, nothing copied or run
+PASS  the same refusal applies to one edit of a multi-edit mutant
+PASS  control: a mutant of fixtures/fake-claude.mjs is not refused (--check-finds passes)
+PASS  on an old git the requirement-marked mutants read SKIPPED (requirement), run nothing, and exit 3
+PASS  a simulated host that would run a real mutant exits 2 naming it, runs and copies nothing
+PASS  an empty JUDGE_HOST_GIT exits 2 before any mutant runs
+PASS  an unparseable JUDGE_HOST_GIT exits 2 before any mutant runs
+PASS  a real host with no runnable git exits 2 instead of skipping
+exit=0
+### timeout 300 node judge/tools/scrub-selftest.mjs
+PASS  scrubbed: spelling #0 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #0
+PASS  scrubbed: spelling #1 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #1
+PASS  scrubbed: spelling #2 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #2
+PASS  scrubbed: spelling #3 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #3
+PASS  scrubbed: spelling #4 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #4
+PASS  scrubbed: spelling #5 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #5
+PASS  scrubbed: spelling #6 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #6
+PASS  scrubbed: spelling #7 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #7
+PASS  scrubbed: spelling #8 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #8
+PASS  scrubbed: spelling #9 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #9
+PASS  scrubbed: spelling #10 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #10
+PASS  scrubbed: spelling #11 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #11
+PASS  a POSIX home given as the home dir is scrubbed
+PASS  the placeholder replaces only the path
+PASS  text without the path is unchanged
+PASS  a longer user name sharing the prefix is not partly scrubbed
+PASS  a path at the end of a sentence still scrubs
+PASS  a differently cased spelling is scrubbed when case-insensitive
+PASS  a differently cased spelling is left alone when case-sensitive
+PASS  a regex metacharacter in the name is matched literally
+PASS  an empty home and user scrub nothing
+PASS  a short-name profile path is scrubbed (native)
+PASS  a short-name profile path is scrubbed (lower case, forward slash, ~12)
+PASS  a short-name profile path is scrubbed (escaped, MSYS, WSL, URL-encoded)
+PASS  a short name is left alone off Windows
+PASS  another profile's short name is left alone
+PASS  an 8.3-safe name gets no short form
+PASS  a short name followed by a name character is not scrubbed
+PASS  control: a per-chunk scrub leaks a path split across chunk boundaries
+PASS  a path split across chunk boundaries is scrubbed, because lines are re-assembled first
+PASS  run.mjs: ran to its normal end with real scrubbing
+PASS  run.mjs: no spelling of the home path survives
+PASS  run.mjs: a placeholder stands in for the path
+PASS  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-chunk.mjs: ran to its normal end with real scrubbing
+PASS  run-chunk.mjs: no spelling of the home path survives
+PASS  run-chunk.mjs: a placeholder stands in for the path
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  a synchronous throw: ran to its normal end with real scrubbing
+PASS  a synchronous throw: no spelling of the home path survives
+PASS  a synchronous throw: a placeholder stands in for the path
+PASS  control (a synchronous throw): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  an unhandled rejection: ran to its normal end with real scrubbing
+PASS  an unhandled rejection: no spelling of the home path survives
+PASS  an unhandled rejection: a placeholder stands in for the path
+PASS  control (an unhandled rejection): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (stdout): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (stdout): no spelling of the home path survives
+PASS  run-mutants.mjs (stdout): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (stdout)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (log file): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (log file): no spelling of the home path survives
+PASS  run-mutants.mjs (log file): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  scrubOwnOutput called twice prints a fatal trace once
+PASS  a Buffer write passes through byte-exact and unscrubbed
+PASS  every leaked line keeps its marker and tail after scrubbing (run.mjs)
+PASS  a golden recorded from home-path-bearing values holds no spelling of the home path
+PASS  a golden shows the placeholder where the home path was
+PASS  control (golden): with the scrubber stubbed out the same write leaks
+PASS  the mcp-conformance log is written through scrubHome (source check, not a run)
+scrub selftest ok
+exit=0
+### timeout 300 node judge/tools/confirm-selftest.mjs
+PASS  a genuine kill (red 2/2 on the same label, green 2/2 unmutated) is confirmed
+PASS  a flaky kill (passes alone against the mutant) is NOT confirmed: order-dependent, never survived
+PASS  a kill that reproduces 1 of 2 is unconfirmed
+PASS  a label mismatch is unconfirmed
+PASS  the label ignores the ` -- ` detail, so a changed value does not mismatch
+PASS  a non-assertion red alone (boot failure) is unconfirmed
+PASS  an unmutated red is unmutated-red even when the mutated runs reproduce
+PASS  an unmutated red wins over order-dependent
+PASS  all four runs always happen, serially, and are recorded
+PASS  decide with missing runs is unconfirmed, not confirmed
+PASS  decideFromRuns confirms a linux-wsl red with linux-wsl controls
+PASS  decideFromRuns confirms runs with no host field (win32)
+PASS  a win32 green never validates a linux-wsl red
+PASS  a win32 control that is red does not condemn a linux-wsl kill
+PASS  --confirm defaults on, =off turns it off, anything else is an error
+PASS  the corpus has an id that is a substring of another (so the substring filter can over-select)
+PASS  negative control: --filter over-selects on that id
+PASS  --scenario-id selects exactly that scenario
+PASS  --scenario-id with an unknown id exits 2
+PASS  --scenario-id and --filter together exit 2
+PASS  a trailing --scenario-id with no value exits 2 (never selects everything)
+PASS  run-independent: --scenario-groups with --scenario-id exits 2
+PASS  run-independent: --scenario-id with --scenarios exits 2, and a trailing --scenario-id exits 2
+PASS  run-mutants.mjs: the baseline copy is removed at start, before it is first copied
+PASS  run-mutants.mjs: negative control: the same scan fails once the start-up removal is gone
+PASS  run-independent.mjs: the baseline copy is removed at start, before it is first copied
+PASS  run-independent.mjs: negative control: the same scan fails once the start-up removal is gone
+PASS  git ignores the baseline copy path
+
+confirm selftest green
+exit=0
+### node judge/mutants/run-mutants.mjs --check-finds (all mutants)
+2383 mutant(s): every find matches exactly once
+exit=0

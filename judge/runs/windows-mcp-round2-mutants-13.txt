@@ -1,0 +1,20 @@
+OK   m705-harness-refusal-advertises-harness-as-valid  exit=1  killed by mcp-lead-cannot-set-or-clear-the-human-only-harness-default: x and the refusal's valid-key list leaves harness out but keeps an ordinary key -- ["kanbanColumns","permission","pty","sessionEnv","orchestration","d  13s
+OK   m729-manager-assign-profile-allows-restricted-tools-removal  exit=1  killed by mcp-operators-cannot-widen-a-grant-carrying-agent-by-dropping-restricted-tools: x and refuses it for a grant-free restricted agent too (the restriction axis stands alone) -- {"id":"f43dafa6-a983-4eb4-9f48-e5f4f5aa2c39","projectId"  23s
+OK   m731-redact-drops-whole-base64-forms  exit=1  killed by mcp-authenticated-request-redacts-the-secret-in-every-echoed-encoding: x the redaction marker replaces the whole echo (not a fragment of it) -- expected "pre [REDACTED] post" got "pre [REDACTED]Q== post"  59s
+OK   m742-scoped-connection-grantable-to-any-project  exit=1  killed by mcp-scoped-connections-reach-only-their-own-project: x project B's agent cannot be granted A's scoped connection -- 200 {"id":"aa49027a-552f-4aa8-b487-eb754275e606","projectId":"99940d83-2242-41cf-b8cb-f  15s
+OK   m743-connection-name-never-resolves  exit=1  killed by mcp-scoped-connections-reach-only-their-own-project: x and by name  14s
+OK   m744-manager-barred-predicate-ignores-the-operational-home-path  exit=1  killed by mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home: x A1-exact: agent_update refuses a manager-role profile on an agent of a project whose repo is the operational home itself -- {"id":"23cb3e3f-d7ec-4d9  17s
+OK   m746-git-write-guard-off-on-both-layers  exit=1  killed by mcp-lead-git-writes-refuse-a-project-whose-repo-is-the-operational-home: x git_checkout is refused naming the operational home directory -- {"ok":true,"branch":"main","sha":"75eab2596cc45ba3d928bcb6f4db070a89ca7943"}  13s
+OK   m751-review-numstat-not-nul-separated  exit=1  killed by mcp-merge-review-flags-files-added-under-a-deny-glob-without-blocking: x (A) an added mockup file raises a DENY-GLOB warning -- {"filesChanged":1,"insertions":1,"deletions":0,"files":[{"file":"mockups/schedules-history/di  129s
+OK   m774-single-blocker-list-not-collapsed  exit=1  killed by mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands: x (control) a re-deferral behind a new open blocker stays deferred and names it -- [true,["64a22275-727b-408a-90b1-44014317532c"]]  11s
+OK   m787-tool-arguments-not-strict  exit=1  killed by mcp-tools-reject-an-unknown-argument-before-running: x memory_write with an extra argument is a hard rejection -- {"id":"93f3e3af-bcc5-4812-b35f-245b0ecf2a8c","projectId":"24bf048c-b34a-41c9-8d16-d1618b9  19s
+
+10/10 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+OK   m774-single-blocker-list-not-collapsed  exit=1  killed by mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands: x (control) a re-deferral behind a new open blocker stays deferred and names it -- [true,["2e4ff27c-a224-4631-9b9a-3c7ca4d3ffec"]]  18s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+FAIL  mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands  a card deferred behind one blocker card stays deferred until the blocker's branch lands on main, then clears once (persisted, nulling the blocker id, with no further write on later reads, from a list read as well as a get), a held f
+        x (control) a re-deferral behind a new open blocker stays deferred and names it -- [true,["2e4ff27c-a224-4631-9b9a-3c7ca4d3ffec"]]
+FAIL  mcp-deferral-behind-several-blockers-needs-all-of-them  a card deferred behind a list of blockers stays deferred until every one has landed, a dangling or zero-commit-closed blocker marks it stuck even with a healthy sibling, two open blockers are not stuck, a one-element or duplicated list co
+        x (5) a one-element list collapses to a bare id on the ack and in the stored row -- ["36e5c1c8-c5d3-4a27-a7e3-64b435105aa6"]
+        x (5) a list of the same id twice collapses too -- expected "36e5c1c8-c5d3-4a27-a7e3-64b435105aa6" got ["36e5c1c8-c5d3-4a27-a7e3-64b435105aa6"]

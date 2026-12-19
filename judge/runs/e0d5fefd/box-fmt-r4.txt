@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=26761864KB min=524288KB waited=1s at 2026-12-19T16:29:03.450Z
+# source sha (git get-tar-commit-id of the uploaded archive): 7798ec1d753cf01547532676867a92a05921bd48
+# leg: fmt  args: 
+DISK-FREE-KB 112392000
+MEM MemAvailable: 11137952 kB
+Diff in <home>/loom-judge/e0d5fefd-r4/tree-fmt/crates/loom-engine/src/deny_rules/tests/relocated_root.rs:179:
+             std::fs::create_dir_all(&root).unwrap();
+             let real = canonical_or_resolved(&root);
+             let unsafe_reason = crate::permission_rules::unsafe_glob_root_reason(&real.to_string_lossy(), host());
+-            assert!(unsafe_reason.is_none(), "the temp dir {real:?} holds {unsafe_reason:?}: run these tests with TMPDIR or TEMP on a plain path");
++            assert!(
++                unsafe_reason.is_none(),
++                "the temp dir {real:?} holds {unsafe_reason:?}: run these tests with TMPDIR or TEMP on a plain path"
++            );
+             Self(real)
+         }
+ 
+EXIT-fmt=1
+EXIT=1
+EXIT=0

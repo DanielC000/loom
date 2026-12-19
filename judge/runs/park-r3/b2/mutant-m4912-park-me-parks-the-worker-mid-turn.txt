@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-me-needs-a-wake-schedules-it-at-once-and-parks-the-worker-only-when-its-turn-ends  a worker's park_me without a wake is an error that schedules nothing, with a wake answers parkScheduled with the wake and leaves the worker live and unparked while its turn runs, and once that turn ends parks it (process gone, parked by itself, wake kept with the worker's own note)  (5 checks, 32124ms)
+        x while the turn still runs the worker is live, not parked and has filed no park event -- expected [true,"live",false,0] got [true,"live",true,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:31460) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-me-needs-a-wake-schedules-it-at-once-and-parks-the-worker-only-when-its-turn-ends: kept <home>\AppData\Local\Temp\judge-failures\worker-park-me-needs-a-wake-schedules-it-at-once-and-parks-the-worker-only-when--1796477383822.log
+
+EXIT=1

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10119012KB min=2621440KB waited=0s at 2026-12-03T01:25:03.469Z
+OK   m4219-the-adopt-guard-ignores-a-pending-reference-update  exit=1  killed (rule-3 confirmed) by skill-reset-refreshes-the-base-of-every-file-and-adopt-is-allowed-when-only-a-reference-file-has-an-update: x (adopt) POST /adopt is allowed -> HTTP 200 -- got 409: {"error":"no update available"}  16s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-a-profile-spawn-never-confers-the-workspace-auditor-role  the seeded Workspace Auditor profile can be bound to an agent over REST, but the session a default spawn of that agent starts is a plain one: no role, none of the loom-user-audit surface, the same MCP mounts as an unprofiled agent, while a worker-role profile's session keeps its role  (12 checks, 3153ms)
+        x control: a worker-role profile's session keeps its role -- expected "worker" got null
+        x and its MCP mounts are not a plain session's: the role reached the spawn, not only the row -- loom-tasks vs loom-tasks
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped
+
+--- stderr ---
+(node:18712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

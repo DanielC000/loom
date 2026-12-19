@@ -1,0 +1,10 @@
+--- a/crates/loom-store/src/question_insert.rs
++++ b/crates/loom-store/src/question_insert.rs
+@@ -51,6 +51,6 @@ pub(crate) fn insert(conn: &Connection, q: &NewQuestion) -> Result<(), StoreError> {
+             "@env_var": q.credential_env_var, "@provision": q.provision_target_json, "@fulfillment": q.fulfillment_target_json,
+             "@state": q.state, "@created": q.created_at, "@answered": q.answered_at,
+-            "@attachments": attachments_json,
++            "@attachments": None::<String>,
+         },
+     )?;
+     Ok(())

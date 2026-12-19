@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10174468KB min=2621440KB waited=0s at 2026-12-07T06:10:21.099Z
+OK   m6058-control-identity-fsgit-r24-lifted-rearm-scenarios  exit=0  (control: must be green)  15s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

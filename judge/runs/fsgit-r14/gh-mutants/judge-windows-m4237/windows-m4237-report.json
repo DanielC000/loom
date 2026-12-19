@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4237-the-snapshot-copies-the-main-file-and-leaves-the-write-ahead-log-behind",
+  "firstPass": "killed",
+  "scenario": "db-backup-a-boot-snapshots-an-existing-database-with-the-data-a-crash-left-in-the-write-ahead-log-and-a-fresh-install-writes-none",
+  "check": "(boot) the snapshot opens as a database with the rows the crashed daemon had committed -- expected [2,8] got [\"unreadable\",\"unreadable\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the snapshot opens as a database with the rows the crashed daemon had committed -- expected [2,8] got [\"unreadable\",\"unreadable\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the snapshot opens as a database with the rows the crashed daemon had committed -- expected [2,8] got [\"unreadable\",\"unreadable\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2bc41944950d877c047ee6a4f2e4f3b02902c229",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-03T05:49:02.770Z"
+ }
+]

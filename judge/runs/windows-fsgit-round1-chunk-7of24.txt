@@ -1,0 +1,41 @@
+chunk 7/24: 17 of 403 scenarios
+schedule-cron-preview
+companion-session-state-scope-and-order
+db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp
+mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup
+mcp-schedule-tools-echo-the-local-fire-time-and-the-server-clock
+merge-gate-interval-counter-resets-after-a-green-periodic-gate
+setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role
+companion-read-levers-are-scoped-to-granted-projects
+contract-rest-global-reads
+e2e-board-relation-edits-and-released-edges
+e2e-terminal-pinned-geometry
+mcp-manager-surface
+orch-deploy-runs-the-human-set-command
+persist-crash-recovers-in-flight-worker
+rest-profiles-seeded
+session-fork-resumes-a-copy
+tasks-vault-write-grant
+
+(node:5712) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  schedule-cron-preview  preview answers valid with a summary and the next three fire times for a good cron, and valid:false (not an error) for an empty or bad one  (7 checks, 1498ms)
+PASS  companion-session-state-scope-and-order  sessions_status state live equals the default, exited and all stay inside the granted project, and an exited page is capped newest first with a true total  (15 checks, 29326ms)
+PASS  db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp  method: hand-written CREATE. A tasks table written by a release before deferral stamps, that has deferred but no deferred_at, deferred_reason, deferred_stuck or version, opens in place: a card that was deferred stays deferred and its stamp and reason read null, never a time or reason made up  (8 checks, 8371ms)
+PASS  mcp-skill-write-refuses-permission-widening-content-on-lead-and-setup  skill_write and skill_edit on the Platform Lead and skill_write on the Setup Assistant refuse allowed-tools, hooks, inline shell and fenced shell content (and their spelling variants) naming the vector and writing nothing, while a clean skill is written and confirm is still required  (18 checks, 12077ms)
+PASS  mcp-schedule-tools-echo-the-local-fire-time-and-the-server-clock  a manager's schedule_create and schedule_update keep every stored field of the schedule as it is, and add the local rendering of the next fire time and the server's own now stamp (UTC and local), with no local last-fired time while the schedule has never fired  (9 checks, 5938ms)
+PASS  merge-gate-interval-counter-resets-after-a-green-periodic-gate  with interval 2 the first two landings are ungated, the third runs the real gate, and the counter then restarts so the fourth is ungated again  (1 checks, 104349ms)
+PASS  setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role  a human template apply onto the reserved setup home succeeds with its manager-role Orchestrator agent  (3 checks, 1605ms)
+PASS  companion-read-levers-are-scoped-to-granted-projects  sessions_status, decisions_list, decision_get, board_list, board_get and vault_lookup read only the granted projects, track what the owner was already told, and refuse an ungranted project, a notice and secret-shaped notes  (33 checks, 17294ms)
+PASS  contract-rest-global-reads  the workspace-wide REST reads (projects, profiles, skills, setup, platform, gates, events, schedules, version) answer with their full pinned shapes on a fresh daemon  (19 checks, 2044ms)
+PASS  e2e-board-relation-edits-and-released-edges  relation sets are whole-set replaces: edges clear on edit, a released edge stays history and is never re-declared  (19 checks, 230ms)
+PASS  e2e-terminal-pinned-geometry  a viewer attached to a session is told the project's resolved pty grid, and a project override changes what the next attach is told  (4 checks, 9722ms)
+PASS  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 10850ms)
+PASS  orch-deploy-runs-the-human-set-command  deploy exists only while a human has set orchestration.deployCommand, runs it, reports success or the failing exit code with its output tail, is rate limited per manager and settles in gate_status  (12 checks, 8197ms)
+PASS  persist-crash-recovers-in-flight-worker  after a daemon crash the manager and its in-flight worker are resumed by boot reconcile and the worker is back in worker_list  (5 checks, 29851ms)
+PASS  rest-profiles-seeded  bundled profiles are seeded with stable names and roles  (2 checks, 1597ms)
+PASS  session-fork-resumes-a-copy  fork starts a second session for the same agent that resumes the source's engine conversation  (5 checks, 5290ms)
+PASS  tasks-vault-write-grant  vault_write appears only under a profile that grants it, writes and commits a note inside the project's vault, and refuses escapes, backslashes, directories and a project with no vault  (15 checks, 15385ms)
+
+17/17 scenarios green, 180 checks, 0 skipped
+CHUNK 7/24 EXIT=0

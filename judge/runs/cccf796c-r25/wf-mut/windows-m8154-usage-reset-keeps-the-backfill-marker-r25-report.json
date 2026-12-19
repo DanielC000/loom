@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8154-usage-reset-keeps-the-backfill-marker-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset",
+  "check": "(5) a boot after the reset marker is gone clears the stale sample and re-seeds one whole-cumulative sample per session with usage (TS L7, L12, L13) -- expected {\"8939411b-69fe-4e8e-8e92-5d9985cfc218\":[1,1350,540,260,130],\"8d5ef1d1-63fa-45ac-b9b6-8264822bf4b6\":[1,800,350,0,0]} got {}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) a boot after the reset marker is gone clears the stale sample and re-seeds one whole-cumulative sample per session with usage (TS L7, L12, L13) -- expected {\"68962e50-f341-4843-a798-83bd14856593\":[1,1350,540,260,130],\"3301e473-9606-464e-b2b0-51ee3da24b47\":[1,800,350,0,0]} got {}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) a boot after the reset marker is gone clears the stale sample and re-seeds one whole-cumulative sample per session with usage (TS L7, L12, L13) -- expected {\"0a407129-8f13-4e25-8610-79a5f878ed81\":[1,1350,540,260,130],\"e147a35e-28fc-4250-9e50-98949c221297\":[1,800,350,0,0]} got {}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cf370942a79242ff5fa49f83ff0ef33d53445f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T17:22:49.446Z"
+ }
+]

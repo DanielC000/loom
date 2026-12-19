@@ -1,0 +1,102 @@
+RAM-GATE FreePhysicalMemory=2823812KB min=524288KB waited=1s at 2026-12-08T02:41:27.261Z
+judgebox run, commit 4dc5fa27c83ba61d3b996f99b41b74e7bebf7e9a tree 02858c7b83546e1963af2e91cded2da00da24050 (card 0b2e34db, leg new, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: LOOM_TEST_NO_SKIP=1 nice -n 10 cargo test --locked -j 4 --no-fail-fast -p loom-store --test home_reclaim --test home_lock_fork -- --test-threads=4 --nocapture
+MEM MemAvailable: 11011860 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling libc v0.2.191
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling syn v3.0.10
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling zmij v1.0.23
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling itoa v1.0.19
+   Compiling serde_json v1.0.154
+   Compiling percent-encoding v2.3.2
+   Compiling libsqlite3-sys v0.40.0
+   Compiling getrandom v0.4.3
+   Compiling equivalent v1.0.3
+   Compiling serde v1.0.229
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling synstructure v0.14.0
+   Compiling thiserror v2.0.21
+   Compiling once_cell v1.21.4
+   Compiling memchr v2.8.3
+   Compiling pin-project-lite v0.2.17
+   Compiling unicode-general-category v1.1.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling tracing-core v0.1.36
+   Compiling signal-hook-registry v1.4.8
+   Compiling hashlink v0.12.2
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling bytes v1.12.1
+   Compiling bitflags v2.13.2
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/0b2e34db-new-600/crates/loom-contract)
+   Compiling rusqlite v0.43.0
+   Compiling tracing v0.1.44
+   Compiling tokio v1.54.1
+   Compiling uuid v1.29.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (<home>/loom-judge/0b2e34db-new-600/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.06s
+     Running tests/home_lock_fork.rs (target/debug/deps/home_lock_fork-c2ea1a0a594beb7e)
+
+running 1 test
+test a_child_holding_the_description_keeps_the_home_claimed_after_the_guard_drops ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/home_reclaim.rs (target/debug/deps/home_reclaim-474834f8ca914201)
+
+running 4 tests
+test the_lock_is_released_when_its_holder_drops ... ok
+test a_failed_boot_under_a_held_lock_releases_it ... ok
+test a_store_booted_under_a_held_lock_keeps_that_lock_until_close ... ok
+test the_lock_is_free_the_moment_close_returns ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+
+EXIT-new=0
+EXIT=0

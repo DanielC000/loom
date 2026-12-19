@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-merged-card-lands-on-the-merge-landing-column-or-falls-back-to-done  a solo landing moves the card to the board's merge-landing column when the layout has one and to the terminal column when it does not, and removes the worker's worktree either way  (5 checks, 63161ms)
+        x on that board the card goes to the terminal lane and the worktree is removed -- expected [true,"done",false] got [true,"merged",false]
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped
+
+--- stderr ---
+(node:20840) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

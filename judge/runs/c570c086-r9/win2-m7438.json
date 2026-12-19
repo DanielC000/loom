@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7438-stale-age-check-dropped",
+  "firstPass": "killed",
+  "scenario": "stale-request-escalation-planted",
+  "check": "no other Request was escalated: not the answered one, the 1400-minute one or the fresh one -- expected [] got [\"f91d6dbe-2fed-4da6-837e-ede27bbe6d4a\",\"dba803f5-7bae-4b5c-980e-a497c9d20b7e\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no other Request was escalated: not the answered one, the 1400-minute one or the fresh one -- expected [] got [\"ba8e4bba-53a3-43a4-9f89-07aa76dfe191\",\"4594280e-522d-4391-8255-376a914baaa9\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no other Request was escalated: not the answered one, the 1400-minute one or the fresh one -- expected [] got [\"deddefdd-5894-43d8-91c8-9602c920b2a8\",\"c1fee05d-0920-443f-bdc3-1f305346de57\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "652b4ab18afd01a2657d8378b3a365763115f663",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T19:20:59.676Z"
+ }
+]

@@ -1,0 +1,8 @@
+sourceTree=2dfb03a606157c02c5ee7740a3ecb0af7ca86c48
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e6b7adb3a0fbf3852cb98754aceb561918d286f4	run=unset.unset
+linux-m10-hook-token-is-mcp-token	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e6b7adb3a0fbf3852cb98754aceb561918d286f4	run=unset.unset
+linux-m11-done-allowed-with-queued-direction	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e6b7adb3a0fbf3852cb98754aceb561918d286f4	run=unset.unset

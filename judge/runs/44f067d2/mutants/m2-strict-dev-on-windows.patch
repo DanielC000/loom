@@ -1,0 +1,11 @@
+--- a/crates/loom/src/real_home/identity.rs
++++ b/crates/loom/src/real_home/identity.rs
+@@ -51,7 +51,7 @@
+         if !windows {
+             return self.id.dev == other.id.dev;
+         }
+-        self.id.dev == other.id.dev || self.id.dev == 0 || other.id.dev == 0 || self.unc || other.unc
++        self.id.dev == other.id.dev
+     }
+ }
+

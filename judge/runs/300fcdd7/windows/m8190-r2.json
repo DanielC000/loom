@@ -1,0 +1,13 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["boot::pin_tests::home_guard::"],
+  "expectTests": [
+    "boot::pin_tests::home_guard::a_held_lock_moved_along_with_a_retargeted_home_refuses_the_shared_guard_by_the_boots_pin",
+    "boot::pin_tests::home_guard::a_swap_to_another_plain_home_after_the_boot_refuses_the_shared_guard"
+  ],
+  "expectOses": ["windows"],
+  "tag": "300fcdd7-m8190-r2",
+  "retention_days": 7
+}

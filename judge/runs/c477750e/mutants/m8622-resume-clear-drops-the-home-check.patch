@@ -1,0 +1,12 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 7e1c64e70..b03db59f5 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -208,7 +208,6 @@ impl ClaudeUsageFile {
+     /// non-JSON oversize file too (`unparseable`); it would clear a followed Windows symlink, a FIFO (after blocking) and an oversize file of valid JSON. The human clear routes use [`Self::clear`], which is unconditional.
+     /// @decision c075805d — TS `clearClaudeRateLimitIfResolved` after primary 991fc98c8 and 002172660; the held keep is a deliberate fail-closed deviation.
+     pub fn clear_if_resolved(&self, now_ms: f64, parked_cap_at: Option<&str>, window_ms: f64) -> io::Result<ClearOutcome> {
+-        let _home = self.admit(CLEAR_STAGE).map_err(refused_clear)?;
+         let _write = WRITE_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
+         let reason = match self.read() {
+             Snapshot::Missing => ClearReason::NoRecord,

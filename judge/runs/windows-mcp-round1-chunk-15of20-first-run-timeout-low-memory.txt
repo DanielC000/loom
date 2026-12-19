@@ -1,0 +1,38 @@
+chunk 15/20: 16 of 330 scenarios
+mainline-watermark-reset-and-commondir-repin
+connections-create-name-collisions-across-kinds
+mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects
+platform-lead-recycle-guards-lineage-and-chain
+requests-amend-ownership-state-lineage-and-event
+companion-capability-grants
+contract-worker-kickoff-text
+e2e-board-hierarchy-rollups
+e2e-requests-linked-card-and-filer
+mcp-initialize-and-tools
+merge-quarantine-batch-raise
+gate-concurrency-is-bounded-by-the-cap
+platform-git-checkout-refuses-unsafe-names
+rest-profile-crud
+session-mcp-call-audit
+tasks-defer-items-handoff
+
+PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 1807ms)
+PASS  connections-create-name-collisions-across-kinds  a connection name collides across api-key, ssh and oauth creates and after trimming, nothing is persisted by a refusal, and names are case-sensitive  (21 checks, 106ms)
+PASS  mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects  worker_spawn refuses an omitted, unknown, manager-role or platform-role agent, an unknown, foreign-project or done-lane task, and a held card (alone or also deferred), creating no session each time, while a deferred card spawns and agent names, slugs and task id prefixes resolve  (59 checks, 11771ms)
+PASS  platform-lead-recycle-guards-lineage-and-chain  recycle_me refuses a blank continuation without tearing anything down, a second recycle of the same Lead, hands over a gen+1 successor that inherits the warm-up and the handoff, chains to gen+2, and a second Lead cannot be spawned beside the successor  (17 checks, 20553ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 12088ms)
+PASS  companion-capability-grants  grants are per capability and project, validate the capability, mode and project, warn when co-granted risky levers, update only what exists, and delete by capability  (17 checks, 5504ms)
+PASS  contract-worker-kickoff-text  the kickoff a spawned worker's engine receives (daemon preamble plus the manager's kickoffPrompt) is pinned in full  (3 checks, 25025ms)
+PASS  e2e-board-hierarchy-rollups  parent/child rollups on the board and single-task routes, reverse edges and derived resolved flags  (22 checks, 362ms)
+FAIL  e2e-requests-linked-card-and-filer  a request carries its filer and a linked taskId enriched with the card's current title and column; a deleted card leaves a dangling id and null enrichment; an unknown card is refused at the ask  (0 checks, 21978ms)
+        ! Error: timed out waiting for session 826907ac-2d48-40ba-ba7b-7852cbf896ec ready |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8c9a1034043a/judge/lib/client.mjs:30:9) |     at async Ctx.session (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8c9a1034043a/judge/lib/runner.mjs:105:17) |     at async Ctx.manager (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8c9a1034043a/judge/lib/runner.mjs:142:18)
+PASS  mcp-initialize-and-tools  loom-tasks answers initialize and lists exactly its documented tool set  (5 checks, 5054ms)
+PASS  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a clear the same batch is a real attempt that lands  (12 checks, 115325ms)
+PASS  gate-concurrency-is-bounded-by-the-cap  worker self-check gates from different workers never run more at once than gate_queue's cap  (1 checks, 74652ms)
+PASS  platform-git-checkout-refuses-unsafe-names  the Platform Lead's git_checkout refuses option-like, reflog and ref-path branch names itself and leaves HEAD where it was  (5 checks, 8082ms)
+PASS  rest-profile-crud  profile create/get/delete round-trip  (4 checks, 25ms)
+PASS  session-mcp-call-audit  every MCP tool call a session makes is recorded and readable over REST with its router, tool and outcome  (3 checks, 5334ms)
+PASS  tasks-defer-items-handoff  tasks_defer_item records a hand-off that the receiving card sees as incoming until it is acknowledged, declined or reopened  (12 checks, 5302ms)
+
+15/16 scenarios green, 204 checks, 0 skipped
+CHUNK 15/20 EXIT=1

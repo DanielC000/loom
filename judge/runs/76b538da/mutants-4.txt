@@ -1,0 +1,210 @@
+RAM-GATE FreePhysicalMemory=3146044KB min=524288KB waited=0s at 2026-12-06T07:48:07.300Z
+judgebox run, commit 55e8738363ceae1dc955c68f748374f10d43620a tree 52bc7c2969c4ceb86a3c0b782630b3d1737df4a2 (card 76b538da, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11535292 kB
+== control (unmutated): loom-contract rebind_guard  ran=5 failed=0
+== r01 rebind-role-axis-never-moves  file=crates/loom-contract/src/profile/rebind_guard.rs  filter=rebind_guard
+-  if before.role != after.role {
++  if false {
+r01 KILLED ran=5 failed=3
+test profile::rebind_guard::tests::a_rebind_under_a_carried_grant_is_refused_with_the_reference_text ... FAILED
+test profile::rebind_guard::tests::a_profile_edit_is_refused_while_any_bound_agent_carries_a_grant ... FAILED
+test profile::rebind_guard::tests::the_axes_are_a_role_change_and_a_restriction_removed ... FAILED
+thread 'profile::rebind_guard::tests::a_rebind_under_a_carried_grant_is_refused_with_the_reference_text' (1122992) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:44:5:
+  left: None
+ right: Some("cannot rebind: this agent carries its own connections, capabilities grant, and this rebind would change its resolved role from \"worker\" to \"null\" — ask the human to rebind this agent's profile in the Profiles/Agents UI")
+thread 'profile::rebind_guard::tests::a_profile_edit_is_refused_while_any_bound_agent_carries_a_grant' (1122990) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:74:5:
+== r02 rebind-restriction-axis-moves-on-any-change  file=crates/loom-contract/src/profile/rebind_guard.rs  filter=rebind_guard
+-  if before.restricted_tools && !after.restricted_tools {
++  if before.restricted_tools != after.restricted_tools {
+r02 KILLED ran=5 failed=1
+test profile::rebind_guard::tests::the_axes_are_a_role_change_and_a_restriction_removed ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 257 filtered out; finished in 0.00s
+thread 'profile::rebind_guard::tests::the_axes_are_a_role_change_and_a_restriction_removed' (1123295) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:33:5:
+== r03 rebind-null-role-spelled-differently  file=crates/loom-contract/src/profile/rebind_guard.rs  filter=rebind_guard
+-  fields.role.as_ref().map_or("null", |r| r.as_str())
++  fields.role.as_ref().map_or("none", |r| r.as_str())
+r03 KILLED ran=5 failed=1
+test profile::rebind_guard::tests::a_rebind_under_a_carried_grant_is_refused_with_the_reference_text ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 257 filtered out; finished in 0.00s
+thread 'profile::rebind_guard::tests::a_rebind_under_a_carried_grant_is_refused_with_the_reference_text' (1123589) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:44:5:
+  left: Some("cannot rebind: this agent carries its own connections, capabilities grant, and this rebind would change its resolved role from \"worker\" to \"none\" — ask the human to rebind this agent's profile in the Profiles/Agents UI")
+ right: Some("cannot rebind: this agent carries its own connections, capabilities grant, and this rebind would change its resolved role from \"worker\" to \"null\" — ask the human to rebind this agent's profile in the Profiles/Agents UI")
+== r04 rebind-axes-joined-with-a-comma  file=crates/loom-contract/src/profile/rebind_guard.rs  filter=rebind_guard
+-  parts.join(" and ")
++  parts.join(", ")
+r04 KILLED ran=5 failed=1
+test profile::rebind_guard::tests::a_rebind_under_a_carried_grant_is_refused_with_the_reference_text ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 257 filtered out; finished in 0.00s
+thread 'profile::rebind_guard::tests::a_rebind_under_a_carried_grant_is_refused_with_the_reference_text' (1123891) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:58:5:
+== r05 rebind-connections-grant-inverted  file=crates/loom-contract/src/profile/rebind_guard.rs  filter=rebind_guard
+-  if !agent.connections.is_empty() {
++  if agent.connections.is_empty() {
+r05 KILLED ran=5 failed=3
+test profile::rebind_guard::tests::a_profile_edit_is_free_when_no_bound_agent_carries_a_grant_or_nothing_widens ... FAILED
+test profile::rebind_guard::tests::a_rebind_under_a_carried_grant_is_refused_with_the_reference_text ... FAILED
+test profile::rebind_guard::tests::a_rebind_is_free_without_a_grant_or_without_a_widening_axis ... FAILED
+thread 'profile::rebind_guard::tests::a_profile_edit_is_free_when_no_bound_agent_carries_a_grant_or_nothing_widens' (1124190) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:88:5:
+  left: Some("cannot remove the tool restriction: at least one agent bound to this profile carries its own human-set connections/capabilities grant, and this change would remove its tool restriction (restrictedTools) — ask the human to do it in the Profiles UI")
+ right: None
+thread 'profile::rebind_guard::tests::a_rebind_under_a_carried_grant_is_refused_with_the_reference_text' (1124193) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:44:5:
+== r06 rebind-capabilities-grant-inverted  file=crates/loom-contract/src/profile/rebind_guard.rs  filter=rebind_guard
+-  if !agent.capabilities.is_empty() {
++  if agent.capabilities.is_empty() {
+r06 KILLED ran=5 failed=3
+test profile::rebind_guard::tests::a_profile_edit_is_free_when_no_bound_agent_carries_a_grant_or_nothing_widens ... FAILED
+test profile::rebind_guard::tests::a_rebind_is_free_without_a_grant_or_without_a_widening_axis ... FAILED
+test profile::rebind_guard::tests::a_rebind_under_a_carried_grant_is_refused_with_the_reference_text ... FAILED
+thread 'profile::rebind_guard::tests::a_profile_edit_is_free_when_no_bound_agent_carries_a_grant_or_nothing_widens' (1124492) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:88:5:
+  left: Some("cannot remove the tool restriction: at least one agent bound to this profile carries its own human-set connections/capabilities grant, and this change would remove its tool restriction (restrictedTools) — ask the human to do it in the Profiles UI")
+ right: None
+thread 'profile::rebind_guard::tests::a_rebind_is_free_without_a_grant_or_without_a_widening_axis' (1124494) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:63:5:
+== r07 rebind-refuses-an-agent-with-no-grant  file=crates/loom-contract/src/profile/rebind_guard.rs  filter=rebind_guard
+-  if carried.is_empty() {
++  if false {
+r07 KILLED ran=5 failed=1
+test profile::rebind_guard::tests::a_rebind_is_free_without_a_grant_or_without_a_widening_axis ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 257 filtered out; finished in 0.00s
+thread 'profile::rebind_guard::tests::a_rebind_is_free_without_a_grant_or_without_a_widening_axis' (1124796) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:63:5:
+  left: Some("cannot rebind: this agent carries its own  grant, and this rebind would change its resolved role from \"worker\" to \"null\" and remove its tool restriction (restrictedTools) — ask the human to rebind this agent's profile in the Profiles/Agents UI")
+ right: None
+== r08 rebind-no-widening-still-refuses  file=crates/loom-contract/src/profile/rebind_guard.rs  filter=rebind_guard
+-  if axes.is_empty() {
++  if false {
+r08 KILLED ran=5 failed=1
+test profile::rebind_guard::tests::a_rebind_is_free_without_a_grant_or_without_a_widening_axis ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 257 filtered out; finished in 0.00s
+thread 'profile::rebind_guard::tests::a_rebind_is_free_without_a_grant_or_without_a_widening_axis' (1125098) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:67:5:
+  left: Some("cannot rebind: this agent carries its own connections grant, and this rebind would  — ask the human to rebind this agent's profile in the Profiles/Agents UI")
+ right: None
+== r09 bound-refuses-when-any-agent-has-no-grant  file=crates/loom-contract/src/profile/rebind_guard.rs  filter=rebind_guard
+-  if axes.is_empty() || bound.iter().all(|a| carried_grants(a).is_empty()) {
++  if axes.is_empty() || bound.iter().any(|a| carried_grants(a).is_empty()) {
+r09 KILLED ran=5 failed=2
+test profile::rebind_guard::tests::a_profile_edit_is_free_when_no_bound_agent_carries_a_grant_or_nothing_widens ... FAILED
+test profile::rebind_guard::tests::a_profile_edit_is_refused_while_any_bound_agent_carries_a_grant ... FAILED
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 257 filtered out; finished in 0.00s
+thread 'profile::rebind_guard::tests::a_profile_edit_is_free_when_no_bound_agent_carries_a_grant_or_nothing_widens' (1125398) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:89:5:
+  left: Some("cannot remove the tool restriction: at least one agent bound to this profile carries its own human-set connections/capabilities grant, and this change would remove its tool restriction (restrictedTools) — ask the human to do it in the Profiles UI")
+ right: None
+thread 'profile::rebind_guard::tests::a_profile_edit_is_refused_while_any_bound_agent_carries_a_grant' (1125399) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:74:5:
+== r10 bound-names-the-wrong-verb  file=crates/loom-contract/src/profile/rebind_guard.rs  filter=rebind_guard
+-  let what = if axes.contains(&WideningAxis::Role) { "change role" } else { "remove the tool restriction" };
++  let what = if !axes.contains(&WideningAxis::Role) { "change role" } else { "remove the tool restriction" };
+r10 KILLED ran=5 failed=1
+test profile::rebind_guard::tests::a_profile_edit_is_refused_while_any_bound_agent_carries_a_grant ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 257 filtered out; finished in 0.00s
+thread 'profile::rebind_guard::tests::a_profile_edit_is_refused_while_any_bound_agent_carries_a_grant' (1125701) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:74:5:
+  left: Some("cannot remove the tool restriction: at least one agent bound to this profile carries its own human-set connections/capabilities grant, and this change would change its resolved role from \"worker\" to \"manager\" — ask the human to do it in the Profiles UI")
+ right: Some("cannot change role: at least one agent bound to this profile carries its own human-set connections/capabilities grant, and this change would change its resolved role from \"worker\" to \"manager\" — ask the human to do it in the Profiles UI")
+== control (unmutated): loom-contract agent_prompt_edit  ran=5 failed=0
+== e01 prompt-edit-allows-two-modes  file=crates/loom-contract/src/agent_prompt_edit.rs  filter=agent_prompt_edit
+-  if given > 1 {
++  if given > 2 {
+e01 KILLED ran=5 failed=1
+test agent_prompt_edit::tests::more_than_one_mode_is_refused ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 257 filtered out; finished in 0.00s
+thread 'agent_prompt_edit::tests::more_than_one_mode_is_refused' (1126307) panicked at crates/loom-contract/src/agent_prompt_edit/tests.rs:50:49:
+== e02 prompt-append-to-empty-keeps-the-separator  file=crates/loom-contract/src/agent_prompt_edit.rs  filter=agent_prompt_edit
+-  return Ok(Some(if current.is_empty() { appended.clone() } else { format!("{current}\n\n{appended}") }));
++  return Ok(Some(format!("{current}\n\n{appended}")));
+e02 KILLED ran=5 failed=1
+test agent_prompt_edit::tests::append_joins_with_a_blank_line_unless_the_current_prompt_is_empty ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 257 filtered out; finished in 0.00s
+thread 'agent_prompt_edit::tests::append_joins_with_a_blank_line_unless_the_current_prompt_is_empty' (1126608) panicked at crates/loom-contract/src/agent_prompt_edit/tests.rs:18:5:
+  left: Ok(Some("\n\nmore"))
+ right: Ok(Some("more"))
+== e03 prompt-replace-accepts-an-empty-old  file=crates/loom-contract/src/agent_prompt_edit.rs  filter=agent_prompt_edit
+-  if old.is_empty() {
++  if false {
+e03 KILLED ran=5 failed=1
+test agent_prompt_edit::tests::a_replace_that_matches_nothing_or_names_nothing_is_refused_with_the_reference_text ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 257 filtered out; finished in 0.00s
+thread 'agent_prompt_edit::tests::a_replace_that_matches_nothing_or_names_nothing_is_refused_with_the_reference_text' (1126909) panicked at crates/loom-contract/src/agent_prompt_edit/tests.rs:40:5:
+  left: "agent_update: replaceInStartupPrompt.old is not unique — it occurs more than once in the current startupPrompt; supply more surrounding context so it matches exactly once — no write made"
+ right: "agent_update: replaceInStartupPrompt.old must not be empty"
+== e04 prompt-replace-accepts-a-repeated-old  file=crates/loom-contract/src/agent_prompt_edit.rs  filter=agent_prompt_edit
+-  if current[first + old.len()..].contains(old.as_str()) {
++  if false {
+e04 KILLED ran=5 failed=1
+test agent_prompt_edit::tests::a_replace_edits_exactly_one_clause ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 257 filtered out; finished in 0.00s
+thread 'agent_prompt_edit::tests::a_replace_edits_exactly_one_clause' (1127210) panicked at crates/loom-contract/src/agent_prompt_edit/tests.rs:24:70:
+== e05 prompt-replace-drops-the-surrounding-text  file=crates/loom-contract/src/agent_prompt_edit.rs  filter=agent_prompt_edit
+-  Ok(Some(format!("{}{new}{}", &current[..first], &current[first + old.len()..])))
++  Ok(Some(new.clone()))
+e05 KILLED ran=5 failed=1
+test agent_prompt_edit::tests::a_replace_edits_exactly_one_clause ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 257 filtered out; finished in 0.00s
+thread 'agent_prompt_edit::tests::a_replace_edits_exactly_one_clause' (1127512) panicked at crates/loom-contract/src/agent_prompt_edit/tests.rs:23:5:
+  left: Ok(Some("BB"))
+ right: Ok(Some("a BB c"))
+== control (unmutated): loom-mcp a_replace_with_an_empty_or_a_repeated_old  ran=1 failed=0
+== e06 prompt-replace-accepts-an-empty-old-through-the-tool  file=crates/loom-contract/src/agent_prompt_edit.rs  filter=a_replace_with_an_empty_or_a_repeated_old
+-  if old.is_empty() {
++  if false {
+e06 KILLED ran=1 failed=1
+test setup_tools::tests::agents::a_replace_with_an_empty_or_a_repeated_old_text_is_refused_and_writes_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 99 filtered out; finished in 0.02s
+thread 'setup_tools::tests::agents::a_replace_with_an_empty_or_a_repeated_old_text_is_refused_and_writes_nothing' (1130724) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:199:5:
+  left: "agent_update: replaceInStartupPrompt.old is not unique — it occurs more than once in the current startupPrompt; supply more surrounding context so it matches exactly once — no write made"
+ right: "agent_update: replaceInStartupPrompt.old must not be empty"
+== e07 prompt-replace-accepts-a-repeated-old-through-the-tool  file=crates/loom-contract/src/agent_prompt_edit.rs  filter=a_replace_with_an_empty_or_a_repeated_old
+-  if current[first + old.len()..].contains(old.as_str()) {
++  if false {
+e07 KILLED ran=1 failed=1
+test setup_tools::tests::agents::a_replace_with_an_empty_or_a_repeated_old_text_is_refused_and_writes_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 99 filtered out; finished in 0.02s
+thread 'setup_tools::tests::agents::a_replace_with_an_empty_or_a_repeated_old_text_is_refused_and_writes_nothing' (1131526) panicked at crates/loom-mcp/src/setup_tools/tests/agents.rs:204:5:
+== control (unmutated): loom-contract grant_reach  ran=20 failed=0
+== s01 setup-reach-keeps-agents-of-archived-projects  file=crates/loom-contract/src/profile/grant_reach.rs  filter=grant_reach
+-  reach.agents.retain(|a| live_project_ids.contains(&a.project_id));
++  reach.agents.retain(|_| true);
+s01 KILLED ran=20 failed=1
+test profile::grant_reach::tests::the_setup_view_narrows_the_listed_agents_to_live_projects_and_keeps_the_true_count ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 242 filtered out; finished in 0.00s
+thread 'profile::grant_reach::tests::the_setup_view_narrows_the_listed_agents_to_live_projects_and_keeps_the_true_count' (1132162) panicked at crates/loom-contract/src/profile/grant_reach/tests.rs:255:5:
+  left: ["1", "2", "3"]
+ right: ["1", "3"]
+== control (unmutated): loom-store agent_writes  ran=19 failed=0
+== s02 store-plan-demotes-only-when-not-asked  file=crates/loom-store/src/agent_writes.rs  filter=agent_writes
+-  if plan.reset_human_schedules {
++  if !plan.reset_human_schedules {
+s02 KILLED ran=19 failed=2
+test agent_writes::tests::a_rebind_plan_demotes_the_agents_human_schedules_and_no_one_elses_before_the_patch_lands ... FAILED
+test agent_writes::tests::an_edit_that_is_not_a_rebind_leaves_a_human_schedule_human ... FAILED
+test result: FAILED. 17 passed; 2 failed; 0 ignored; 0 measured; 599 filtered out; finished in 1.15s
+thread 'agent_writes::tests::a_rebind_plan_demotes_the_agents_human_schedules_and_no_one_elses_before_the_patch_lands' (1133678) panicked at crates/loom-store/src/agent_writes/tests.rs:145:5:
+  left: [("s1", Some("human")), ("s2", Some("agent")), ("s3", Some("human")), ("s4", None)]
+ right: [("s1", Some("agent")), ("s2", Some("agent")), ("s3", Some("human")), ("s4", None)]
+thread 'agent_writes::tests::an_edit_that_is_not_a_rebind_leaves_a_human_schedule_human' (1133697) panicked at crates/loom-store/src/agent_writes/tests.rs:169:5:
+== s03 store-rebind-audit-fires-on-an-untouched-binding  file=crates/loom-store/src/agent_writes.rs  filter=agent_writes
+-  if patch.profile_id.is_absent() {
++  if false {
+s03 SURVIVED ran=19
+== control (unmutated): loom-store profiles  ran=11 failed=0
+== s04 store-profile-patch-never-clears-restricted-tools  file=crates/loom-store/src/profiles.rs  filter=profiles
+-  restricted_tools: Some(restricted_tools),
++  restricted_tools: Some(false),
+s04 SURVIVED ran=11
+== s05 store-profile-patch-moves-the-harness-when-none  file=crates/loom-store/src/profiles.rs  filter=profiles
+-  harness: harness.map_or(Maybe::Absent, Maybe::Value),
++  harness: harness.map_or(Maybe::Null, Maybe::Value),
+s05 SURVIVED ran=11
+== s06 store-reach-event-kind-wrong  file=crates/loom-store/src/profiles.rs  filter=profiles
+-  kind: "profile_grant_reach".into(),
++  kind: "profile_grant_reach_x".into(),
+s06 SURVIVED ran=11
+== control (unmutated): loom-mcp setup_tools::tests  ran=61 failed=0
+== s07 store-profile-edit-never-written  file=crates/loom-store/src/agent_writes.rs  filter=setup_tools::tests
+-  profiles::update(conn, &plan.profile_id, &plan.patch)?;
++  let _ = &plan.patch;
+s07 KILLED ran=61 failed=5
+test setup_tools::tests::profile_update_refuses_a_locked_profile_and_an_unknown_one ... FAILED
+test setup_tools::tests::profiles::a_manager_profile_already_bound_in_a_reserved_home_stays_editable_for_other_fields ... FAILED
+test setup_tools::tests::profiles::flipping_a_profile_to_manager_is_refused_while_an_agent_of_it_lives_where_no_manager_can_start ... FAILED
+thread 'setup_tools::tests::profile_update_refuses_a_locked_profile_and_an_unknown_one' (1137032) panicked at crates/loom-mcp/src/setup_tools/tests.rs:388:5:
+  left: String("rig rig-plain")
+ right: "Renamed"
+thread 'setup_tools::tests::profiles::a_manager_profile_already_bound_in_a_reserved_home_stays_editable_for_other_fields' (1137037) panicked at crates/loom-mcp/src/setup_tools/tests/profiles.rs:148:5:
+EXIT-mutants=0
+EXIT=0

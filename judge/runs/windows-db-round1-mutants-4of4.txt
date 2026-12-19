@@ -1,0 +1,16 @@
+OK   m830-task-merge-stamp-backfills-a-value  exit=1  killed by db-legacy-tasks-oldest-shape-backfills-and-keeps-cas: x the merge ship-state reads null on all four fields -- expected [null,null,null,null] got ["abc1234",null,null,null]  19s
+OK   m831-tasks-backfill-deferred-on  exit=1  killed by db-legacy-tasks-oldest-shape-backfills-and-keeps-cas: x the deferral provenance and flags read null and false -- expected [null,null,false,false,null,null] got [null,null,false,true,null,null]  19s
+OK   m832-task-repo-key-backfills-a-value  exit=1  killed by db-legacy-tasks-oldest-shape-backfills-and-keeps-cas: x a repo key that was stored when the column was dropped reads null: the primary repo -- expected null got "secondary"  18s
+OK   m833-question-fulfillment-target-backfills-a-value  exit=1  killed by db-legacy-questions-columns-migrate-in-place: x a permission row from before the column reads fulfillmentTarget null and fulfillment unknown, never not_yet_done -- expected [null,"unknown",null] g  28s
+OK   m834-question-snooze-backfills-a-date  exit=1  killed by db-legacy-questions-columns-migrate-in-place: x a never-snoozed row reads acknowledgedUntil null and keeps escalatedAt, state and body -- expected [null,"2026-01-02T00:00:00.000Z","pending","pure   27s
+OK   m835-question-filer-backfills-a-session  exit=1  killed by db-legacy-questions-columns-migrate-in-place: x a row filed before the column existed reads filedBySessionId null and keeps its session -- expected [null,"692b861a-c623-4808-86d4-08f5c209db1d"] go  27s
+OK   m836-question-read-stamp-backfills-a-date  exit=1  killed by db-legacy-questions-columns-migrate-in-place: x a never-read row reads readAt null and keeps its snooze, state and body -- expected [null,"2099-01-01T00:00:00.000Z","pending","pure blocker, no opt  28s
+OK   m837-old-projects-skip-the-build-gate-warning  exit=1  killed by db-legacy-projects-columns-migrate-in-place: x the dropped flag and lists read their defaults, not the values they held -- expected [false,["mockups/**"],[],[]] got [true,["mockups/**"],[],[]]  6s
+OK   m838-old-projects-gain-a-reference-repo  exit=1  killed by db-legacy-projects-columns-migrate-in-place: x the dropped flag and lists read their defaults, not the values they held -- expected [false,["mockups/**"],[],[]] got [false,["mockups/**"],[],["/ma  6s
+OK   m839-old-projects-gain-a-registered-repo  exit=1  killed by db-legacy-projects-columns-migrate-in-place: x the dropped flag and lists read their defaults, not the values they held -- expected [false,["mockups/**"],[],[]] got [false,["mockups/**"],[{"key":  6s
+OK   m840-session-rate-limit-bail-backfills-a-date  exit=1  killed by db-legacy-sessions-columns-migrate-in-place: x the exhaustion and rate-limit bail stamps read null on both -- expected [null,null,null,null] got [null,"2026-01-01T00:00:00.000Z",null,null]  14s
+OK   m841-session-context-exhaustion-backfills-a-date  exit=1  killed by db-legacy-sessions-columns-migrate-in-place: x the exhaustion and rate-limit bail stamps read null on both -- expected [null,null,null,null] got ["2026-01-01T00:00:00.000Z",null,"2026-01-01T00:00  14s
+BAD  m842-old-connections-gain-a-provider  exit=0  SURVIVED  7s
+BAD  m843-old-connections-gain-a-header-name  exit=0  SURVIVED  7s
+
+12/14 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=3188352KB min=2621440KB waited=1s at 2026-12-02T14:30:51.946Z
+OK   m4040-a-ctrl-c-clear-arms-a-hold-and-drains-nothing  exit=1  killed (rule-3 confirmed) by pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it: x the message queued behind a Ctrl-C-cleared draft was delivered once, after the engine had seen the Ctrl-C byte, though the hold bound is five minute  944s
+OK   m4043-the-human-submit-hold-bound-never-holds  exit=1  killed (rule-3 confirmed) by pty-message-queued-behind-a-human-turn-whose-hook-never-confirms-is-delivered-once-the-hold-bound-expires: x the message sent behind the unconfirmed Enter is not delivered at once, with the hold bound at 4 s -- expected false got true  305s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

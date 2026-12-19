@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2346-successor-idle-note-names-the-retired-worker",
+  "firstPass": "killed",
+  "scenario": "pty-recycling-a-worker-drops-its-queued-idle-note-and-no-one-elses-while-its-successor-draws-its-own",
+  "check": "the successor's own idle note does not name the retired worker anywhere in its text -- expected [false] got [true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor's own idle note does not name the retired worker anywhere in its text -- expected [false] got [true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor's own idle note does not name the retired worker anywhere in its text -- expected [false] got [true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-23T12:02:55.421Z"
+ }
+]

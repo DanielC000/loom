@@ -1,0 +1,8 @@
+Windows, tip f28a28c3, mutants m232 m235 m236 m238, free RAM KB 3238124
+OK   m232-clear-by-id-drops-the-id  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-id-and-by-path: x clearing an id nothing is latched under lifts nothing and echoes the id -- expected [200,{"ok":true,"wasQuarantined":false,"id":"0000000000000000000  536s
+OK   m235-cleanup-retry-failure-not-transient  exit=1  killed (rule-3 confirmed) by merge-quarantine-solo-transient: x the confirm was rejected as a transient squash failure -- expected ["ea9dee03-0bf4-4845-ad06-c24a8c582fbf","solo_merge_transient"] got ["ea9dee03-0b  460s
+OK   m236-leaked-lock-never-removed  exit=1  killed (rule-3 confirmed) by merge-quarantine-leaked-index-lock-removed-and-retried: x the confirm was rejected as an ordinary merge failure, not a transient one or a quarantine -- expected ["a78fdbce-8896-45e4-b806-ba6491cac1fa","merg  363s
+OK   m238-held-process-death-never-auto-clears  exit=1  killed (rule-3 confirmed) by merge-quarantine-auto-clears-when-the-held-process-dies: x the latch lifted itself once the held process was gone -- expected [true,0] got [false,1]  486s
+
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

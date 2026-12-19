@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=5516196KB min=524288KB waited=0s at 2026-12-15T21:47:41.273Z
+# MemAvailable=10165624kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 3152756b5b7fb08a28d6c94ff9f8e3a8b0b6adac
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): e1c4febbba69256445a4538ee86d843dc7200a46
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 7719ec819151725694eda8d5a7f809f44b0b6e16469bfbb4f8f71ef0b15aeb4f
++ node judge/tools/scheduler-mutate.mjs authority-read-in-a-second-job-schedule-first,schedule-of-another-agent-vouches,stop-checked-before-the-gates-read,stop-not-checked-before-the-claim,gates-not-rechecked-before-the-claim --detail
+RED       authority-read-in-a-second-job-schedule-first  [predicted-killer-failed] <- resume::tests::scheduled::a_rebind_and_demotion_that_land_between_the_start_reads_never_hand_the_new_profile_the_humans_authority
+          panicked at crates/loom/src/resume/tests/scheduled.rs:197:5: | the session carries the profile the agent had when its schedule was read, not the one bound after
+RED       schedule-of-another-agent-vouches  [predicted-killer-failed] <- resume::tests::scheduled::a_schedule_of_another_agent_vouches_for_nobody
+          panicked at crates/loom/src/resume/tests/scheduled.rs:136:93: | the schedule is not this agent's: Session { id: "12896c22-f32c-4863-941c-741514c0b1ac", project_id: "p", agent_id: "bound", engine_session_id: None, title: None, reached_ready_at: None, cwd: "<home>/loom-judge/r-f948b2f7-r3b/t/spawn-scheduled-authority-other-agent-2027179/work", process_state: "live", resumability: "unknown", busy: false, created_at: "2026-12-15T21:49:52.061Z", last_activity: "2026-12-15T21:49:52.061Z", last_error: None, role: Some("manager"), browser_testing: false, document_conversion: false, restricted_tools: false, no_commit: false, skills: None, connections: [], vault_write: true, companion_lead_mode: false, scheduled_spawn: true, capabilities: [], harness: None, codex_provider: None, parent_session_id: None, task_id: None, worktree_path: None, branch: None, review_base_sha: None, cut_base_sha: None, review_of_task_id: None, repo_key: None, gen: 0, recycled_from: None, ctx_input_tokens: None, ctx_turns: None, turn_seq: 0, ctx_updated_at: None, model: None, rate_limited_until: None, rate_limit_deadline: None, rate_limit_bailed_at: None, context_exhausted_at: None, archived_at: None, forced_plain: None }
+RED       stop-checked-before-the-gates-read  [predicted-killer-failed] <- scheduler::tests::a_stop_that_begins_during_the_usage_read_before_a_claim_claims_nothing
+          panicked at crates/loom/src/scheduler/tests.rs:598:5: | assertion `left == right` failed
+RED       stop-not-checked-before-the-claim  [predicted-killer-failed] <- scheduler::tests::a_stop_during_a_pass_starts_no_further_schedule
+          panicked at crates/loom/src/scheduler/tests.rs:585:5: | assertion `left == right` failed
+RED       gates-not-rechecked-before-the-claim  [predicted-killer-failed] <- scheduler::tests::a_pause_that_begins_during_a_pass_holds_the_schedules_behind_it
+          panicked at crates/loom/src/scheduler/tests.rs:609:5: | assertion `left == right` failed
+EXIT=0
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): e1c4febbba69256445a4538ee86d843dc7200a46
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 7719ec819151725694eda8d5a7f809f44b0b6e16469bfbb4f8f71ef0b15aeb4f
+GIT-DIFF-LINES=0
+EXIT=0

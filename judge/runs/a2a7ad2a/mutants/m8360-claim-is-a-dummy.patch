@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/home_guard.rs b/crates/loom/src/home_guard.rs
+index 7c7bbac0a..94ada61b3 100644
+--- a/crates/loom/src/home_guard.rs
++++ b/crates/loom/src/home_guard.rs
+@@ -48,7 +48,7 @@ impl HomeAssert for HomeGuard {
+     /// A clone of the boot's pin, which holds a share of the home claim; `None` once the store's close released it. A runtime write moves it into its own
+     /// blocking job (`loom_store::run_in_home`), so the home stays claimed until that job returns. @decision a2a7ad2a
+     fn claim(&self) -> Option<HomeClaim> {
+-        self.progress.pin().map(|pin| Box::new(pin) as HomeClaim)
++        self.progress.pin().map(|_| Box::new(()) as HomeClaim)
+     }
+ 
+     fn assert(&self, stage: &'static str) -> Result<(), GuardRefused> {

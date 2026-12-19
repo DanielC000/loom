@@ -1,0 +1,4 @@
+[
+  {"id":"m6802","name":"the-snapshot-mtime-guard-is-deleted","file":"crates/loom/src/recover/snapshot.rs","old":"        if have >= from {","new":"        if false {","crate":"loom","test":"boot_order","filter":"the_archive_backstop_refreshes_an_older_snapshot"},
+  {"id":"m6803","name":"the-snapshot-mtime-guard-is-flipped","file":"crates/loom/src/recover/snapshot.rs","old":"        if have >= from {","new":"        if have <= from {","crate":"loom","test":"boot_order","filter":"the_archive_backstop_refreshes_an_older_snapshot"}
+]

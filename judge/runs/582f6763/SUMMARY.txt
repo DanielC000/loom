@@ -1,0 +1,59 @@
+Card 582f6763 (the Rust pause latch, its routes and the Claude usage-limit read): the box legs, one row per log in this folder.
+Every log is a judgebox run through judge/runs/582f6763/box.sh and legs.sh (git archive of the named commit, --locked, scrubbed by gated-run). EXIT= is the leg's own last line.
+
+Tip tested for the code: 6b486ffa6 (fmt red on one assertion's wrapping) and b25504f6b (that wrapping fixed, nothing else). fmt and clippy are green at b25504f6b; the full
+test and xtask legs ran at 6b486ffa6, and the only change since is the whitespace of one assertion in crates/loom/tests/boot_order.rs (git diff --stat 6b486ffa6 b25504f6b).
+
+leg                                   commit      EXIT  note
+fmt-red-52be304.txt                   52be304     1     rustfmt diffs in the new tests (RED, fixed by the rustfmt patch)
+clippy-red-97adbbf.txt                97adbbf     101   disallowed std::fs::read, redundant guard (RED, fixed)
+test-red-b1345cb.txt                  b1345cb     101   3 gateway table tests (remote_tier x2, tier) name the new routes (RED, the tables were updated)
+gateway-green-5af1f8d.txt             5af1f8d     0     loom-gateway: 677 lib tests + the integration targets
+fmt-red-6b486ff.txt                   6b486ff     1     one assertion in boot_order.rs (RED, fixed at b25504f)
+clippy-green-6b486ff.txt              6b486ff     0     cargo clippy --workspace --all-targets -- -D warnings
+test-green-6b486ff.txt                6b486ff     0     cargo test --workspace, LOOM_TEST_NO_SKIP=1: 5082 passed, 0 failed
+xtask-green-6b486ff.txt               6b486ff     0     cargo xtask ci
+fmt-green-b25504f.txt                 b25504f     0     cargo fmt --all --check
+clippy-green-b25504f.txt              b25504f     0     cargo clippy --workspace --all-targets -- -D warnings
+
+Mutants (b25504f6b, each patch in mutants/, applied on the box tree, the named tests run, the tree restored: TREE BEFORE and TREE AFTER hashes are equal and GIT-DIFF-LINES=0).
+A kill is a test that ran and FAILED on an assertion (a "panicked at" line), never a build error. The control is the green test run above, which contains each named test as ok.
+
+mutant                                          change                                                            killed by (test, assertion line)
+m1-reset-boundary                               reset `now <= reset` -> `<`                                       usage::tests::a_reset_exactly_now_is_still_limited_..., usage/tests.rs:48
+m2-recency-boundary                             recency `< window` -> `<=`                                        usage::tests::the_recency_window_is_strict_..., usage/tests.rs:37
+m3-reset-capped-to-recency                      a known reset also needs a fresh hit (decision 2110726d)          usage::tests::a_known_future_reset_is_authoritative_..., usage/tests.rs:43
+m7-malformed-record-holds                       an unparsable record answers limited                              usage::tests::a_missing_empty_malformed_or_non_object_record_is_not_limited, usage/tests.rs:131
+m6-window-not-live                              the window is a constant, not the platform config                 usage::tests::the_window_is_read_live_... (:246) and a_stored_window_decides_the_gate_end_to_end (:263)
+m13-unknown-window-releases                     an unreadable window answers not limited                          usage::tests::an_unreadable_window_holds_the_gate_closed_..., usage/tests.rs:226
+m8-recycler-reads-a-private-latch               Recovery gets a fresh latch, not Lifecycle.pause                  resume::tests::recycle_settle::halted::the_daemons_pause_latch_withdraws_...
+m10-no-status-broadcast-in-the-served-state     app_state does not install the fleet status listener              tests/boot_order.rs the_served_state_broadcasts_a_status_frame_when_the_shared_pause_latch_changes
+m4-global-ignored                               is_paused ignores the global scope                                pause_latch::tests::the_global_scope_pauses_every_manager_..., pause_latch/tests.rs:30
+m5-any-scope-is-global                          is_globally_paused is true for any scope                          pause_latch::tests::a_manager_scope_is_not_the_global_pause, pause_latch/tests.rs:37
+m12-empty-scope-is-global                       an empty-string scope reads as global (`||` instead of `??`)      orchestration_routes::tests::an_empty_string_scope_is_a_scope_of_its_own_..., orchestration_routes/tests.rs:38
+m9-pause-route-without-the-human-guard          POST /api/orchestration/pause registered Tier::Public             FAILED test orchestration_routes::tests::pause_and_resume_need_the_loopback_secret_..., but it panics in the gateway builder's own
+                                                                                                                  assertion (tier.rs:174, decision 9ccedbee: a non-GET /api route must be Tier::Human) before the 401/403 assertions run. So the
+                                                                                                                  kill is the builder's refusal, reached through the refusal test; the route test's own 401/403 assertions are not shown red.
+
+ROUND 2 (fix round; code tip b233e7266, merge of rust-port 637e32a20 already in the branch; every log below is a judgebox run via box.sh round r3, scrubbed by gated-run, EXIT= last line):
+fmt-r2-9a5e936.txt                    9a5e936     1     RED: one assertion's wrapping in usage/tests.rs:224 (fixed by b233e72, a new commit)
+fmt-r3-b233e72.txt                    b233e72     0     cargo fmt --all --check
+clippy-r3-b233e72.txt                 b233e72     0     cargo clippy --workspace --all-targets -- -D warnings
+test-r3-b233e72.txt                   b233e72     0     cargo test --workspace, LOOM_TEST_NO_SKIP=1: 5085 passed, 0 failed
+xtask-r3-b233e72.txt                  b233e72     0     cargo xtask ci
+
+m14-no-sequencing                               pause/resume do not take the sequencing lock                      pause_latch::tests::frames_leave_in_the_order_..., pause_latch/tests.rs:128 (last frame != final state); mutant-m14-no-sequencing.txt
+m15-unknown-window-holds-the-wake-pass          the wake tick holds (limited) instead of skipping on an unknown window   wake::tests::an_unknown_recency_window_skips_the_whole_pass_and_claims_nothing, wake/tests.rs:427; mutant-m15-unknown-window-holds-the-wake-pass.txt
+The mutants' patches are in mutants/; TREE BEFORE == TREE AFTER and GIT-DIFF-LINES=0 in both logs. The m14 test models the race with a listener that parks after its snapshot; it waits up to 200 ms for the second
+writer, so a mutant whose second writer is slower than that would survive that trial (a bounded wait, the assertion itself is the frame order).
+The round-2 Windows request is windows-cargo-request-r2.json (validated with validateRequest: no errors, 6 expectTests); the Lead pushed it.
+
+Windows + Linux verdicts (GitHub-hosted runners, collected by judge/ci/collect.mjs --snapshot, each folder has its own SUMMARY.txt):
+run          request                          snapshot                                  windows                          linux                            collected in
+r1  49705817150  windows-cargo-request.json     c3046fe2a7e1aff9ca36817dc3a17d11248e39b3  EXIT=0, 36 passed, expectok 4/4  EXIT=0, 36 passed, expectok 4/4  windows-r1/ (trial 9991cec4)
+r2  49711434673  windows-cargo-request-r2.json  45d564933b255961a69fad771b0f52819e86c8b8  EXIT=0, 38 passed, expectok 6/6  EXIT=0, 38 passed, expectok 6/6  windows-r2/ (trial 937e0f46 = rust-port ffb24d828 + tip b33fe43f1)
+The expectok counts are the Lead's report of the runs (the collected SUMMARY.txt files list the expectTests and the EXIT and passed counts, not an expectok line).
+Round 2 (the sequencing lock, the wake skip on an unknown window, scheduler_enabled=false) was also self-reviewed by the Lead.
+
+Not covered by any check here: the usage read against a real Node-written file other than the measured shapes
+(node-date-measure.txt); POST /api/orchestration/kill (card acc6c907) and the usage writers (card 43808cfa) do not exist; the wake ticker and the real gates in scheduler::boot are a later round.

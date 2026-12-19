@@ -1,0 +1,117 @@
+RAM-GATE FreePhysicalMemory=3522248KB min=524288KB waited=0s at 2026-12-06T05:29:06.353Z
+judgebox run, commit 10318b139b38e9ae11c012e258edeb26f817da97 tree 5bfbb18b1679ed17c5fe2b0ef1bb9a0c1b190455 (card 90098386, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11482400 kB
+== control (unmutated): loom-gateway agent_routes::tests  ran=27 failed=0
+== a13 add-one-checks-in-a-separate-job  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  let granted = match state.store.agent_add_connection_with(
++  let _ = state.store.connection_get(String::new()).await;
+    let granted = match state.store.agent_add_connection_with(
+a13 KILLED ran=27 failed=1
+test agent_routes::tests::each_write_is_one_database_job_so_no_check_can_be_split_from_its_write ... FAILED
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.20s
+thread 'agent_routes::tests::each_write_is_one_database_job_so_no_check_can_be_split_from_its_write' (229803) panicked at crates/loom-gateway/src/agent_routes/tests.rs:439:5:
+  left: (200, 2)
+ right: (200, 1)
+== control (unmutated): loom-store agent_writes::tests  ran=17 failed=0
+== a14 grant-never-satisfies-pending-bindings  file=crates/loom-store/src/agent_writes.rs  filter=agent_writes::tests
+-  let inbox_changed = match &plan.mark_bindings {
++  let inbox_changed = match &plan.mark_bindings.clone().filter(|_| false) {
+a14 KILLED ran=17 failed=1
+test agent_writes::tests::a_grant_satisfies_only_this_agents_pending_questions_for_that_connection ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 578 filtered out; finished in 0.98s
+thread 'agent_writes::tests::a_grant_satisfies_only_this_agents_pending_questions_for_that_connection' (231443) panicked at crates/loom-store/src/agent_writes/tests.rs:163:5:
+== a15 fresh-spawn-note-always  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  .any(|c| !existing.connections.contains(c));
++  .any(|_| true);
+a15 KILLED ran=27 failed=1
+test agent_routes::tests::the_fresh_spawn_note_is_present_only_when_an_id_was_added_and_sits_before_the_reach ... FAILED
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.20s
+thread 'agent_routes::tests::the_fresh_spawn_note_is_present_only_when_an_id_was_added_and_sits_before_the_reach' (232329) panicked at crates/loom-gateway/src/agent_routes/tests.rs:343:5:
+== a16 new-agent-position-constant  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  position: scope.siblings.len() as i64,
++  position: 0,
+a16 KILLED ran=27 failed=1
+test agent_routes::tests::a_created_agent_answers_201_with_the_reference_keys_and_a_position_after_its_siblings ... FAILED
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.20s
+thread 'agent_routes::tests::a_created_agent_answers_201_with_the_reference_keys_and_a_position_after_its_siblings' (232659) panicked at crates/loom-gateway/src/agent_routes/tests.rs:129:5:
+  left: (Some("Second"), Some("ab"), Some(0))
+ right: (Some("Second"), Some("ab"), Some(1))
+== a17 add-one-always-says-added  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  row.insert("added".into(), Value::Bool(granted.added));
++  row.insert("added".into(), Value::Bool(true));
+a17 KILLED ran=27 failed=1
+test agent_routes::tests::an_add_one_adds_once_and_says_so ... FAILED
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.21s
+thread 'agent_routes::tests::an_add_one_adds_once_and_says_so' (233141) panicked at crates/loom-gateway/src/agent_routes/tests.rs:404:5:
+  left: Bool(true)
+ right: false
+== a18 failed-audit-write-fails-the-edit  file=crates/loom-store/src/agent_writes.rs  filter=agent_writes::tests
+-  tracing::warn!(error = %e, agent = %plan.agent_id, "the agent rebind event was not recorded");
++  return Err(e);
+a18 KILLED ran=17 failed=1
+test agent_writes::tests::a_failed_audit_write_never_fails_an_edit_that_is_already_persisted ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 578 filtered out; finished in 0.97s
+thread 'agent_writes::tests::a_failed_audit_write_never_fails_an_edit_that_is_already_persisted' (233575) panicked at crates/loom-store/src/agent_writes/tests.rs:107:117:
+== a19 facts-fault-swallowed  file=crates/loom-store/src/agent_writes.rs  filter=agent_writes::tests
+-  self.fault.into_inner().map_or(Ok(()), Err)
++  Ok(())
+a19 KILLED ran=17 failed=1
+test agent_writes::tests::a_database_fault_in_a_fact_read_is_an_error_never_an_absent_row ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 578 filtered out; finished in 0.98s
+thread 'agent_writes::tests::a_database_fault_in_a_fact_read_is_an_error_never_an_absent_row' (233981) panicked at crates/loom-store/src/agent_writes/tests.rs:69:5:
+== control (unmutated): loom-store reserved_home::tests  ran=9 failed=0
+== a20 setup-marker-colliding-with-other-home-trusted  file=crates/loom-store/src/reserved_home.rs  filter=reserved_home::tests
+-  let collides_by_id = other_id.as_deref() == Some(marked_id.as_str());
++  let collides_by_id = false;
+a20 KILLED ran=9 failed=1
+test reserved_home::tests::a_marker_that_is_also_the_other_homes_marker_is_not_trusted_and_its_row_is_never_taken ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 586 filtered out; finished in 0.36s
+thread 'reserved_home::tests::a_marker_that_is_also_the_other_homes_marker_is_not_trusted_and_its_row_is_never_taken' (234660) panicked at crates/loom-store/src/reserved_home/tests.rs:66:5:
+  left: Some("p")
+ right: None
+== a21 name-fallback-never-backfills-the-marker  file=crates/loom-store/src/reserved_home.rs  filter=reserved_home::tests
+-  meta::set(conn, marker, &found.id)?;
++  let _ = (marker, &found.id);
+a21 KILLED ran=9 failed=2
+test reserved_home::tests::a_marker_on_a_row_that_is_gone_or_not_reserved_falls_back_to_the_name ... FAILED
+test reserved_home::tests::the_current_name_is_found_without_a_marker_and_backfills_it ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 586 filtered out; finished in 0.33s
+thread 'reserved_home::tests::a_marker_on_a_row_that_is_gone_or_not_reserved_falls_back_to_the_name' (234979) panicked at crates/loom-store/src/reserved_home/tests.rs:52:5:
+  left: Some("ghost")
+ right: Some("h")
+thread 'reserved_home::tests::the_current_name_is_found_without_a_marker_and_backfills_it' (234984) panicked at crates/loom-store/src/reserved_home/tests.rs:36:5:
+== a22 empty-name-is-not-name-required  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  .and_then(Value::as_str).filter(|n| !n.is_empty()) else
++  .and_then(Value::as_str) else
+a22 KILLED ran=27 failed=1
+test agent_routes::tests::a_create_refuses_in_the_reference_order ... FAILED
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.19s
+thread 'agent_routes::tests::a_create_refuses_in_the_reference_order' (235738) panicked at crates/loom-gateway/src/agent_routes/tests.rs:143:9:
+  left: (400, Object {"error": String("name must not be empty")})
+ right: (400, Object {"error": String("name required")})
+== a23 non-text-prompt-tolerated  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-  Some(_) => Err(ApiError::new(ErrorKind::Fault, "internal error")),
++  Some(_) => Ok(String::new()),
+a23 KILLED ran=27 failed=1
+test agent_routes::tests::a_start_up_prompt_that_is_not_text_is_a_500_after_the_name_checks_and_writes_nothing ... FAILED
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.19s
+thread 'agent_routes::tests::a_start_up_prompt_that_is_not_text_is_a_500_after_the_name_checks_and_writes_nothing' (236196) panicked at crates/loom-gateway/src/agent_routes/tests.rs:15:46:
+== a24 snapshot-removed-through-a-link-out  file=crates/loom-gateway/src/archive_routes.rs  filter=agent_routes::tests
+-  if exists(root, project_id, session_id) {
++  if true {
+a24 KILLED ran=27 failed=1
+test agent_routes::tests::a_snapshot_directory_that_links_outside_the_archives_is_not_followed ... FAILED
+test result: FAILED. 26 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.19s
+thread 'agent_routes::tests::a_snapshot_directory_that_links_outside_the_archives_is_not_followed' (236620) panicked at crates/loom-gateway/src/agent_routes/tests.rs:508:5:
+== control (unmutated): loom-contract agent  ran=49 failed=0
+== a25 unknown-profile-is-a-400  file=crates/loom-contract/src/agent_patch.rs  filter=agent
+-  PatchRefusal { not_found: true, error: "profile not found".into() }
++  PatchRefusal { not_found: false, error: "profile not found".into() }
+a25 KILLED ran=49 failed=1
+test agent_patch::tests::an_unknown_profile_is_a_404_and_a_wrong_type_a_400 ... FAILED
+test result: FAILED. 48 passed; 1 failed; 0 ignored; 0 measured; 142 filtered out; finished in 0.00s
+thread 'agent_patch::tests::an_unknown_profile_is_a_404_and_a_wrong_type_a_400' (237736) panicked at crates/loom-contract/src/agent_patch/tests.rs:45:5:
+  left: (false, "profile not found")
+ right: (true, "profile not found")
+EXIT-mutants=0
+EXIT=0

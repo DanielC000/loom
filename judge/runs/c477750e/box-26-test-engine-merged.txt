@@ -1,0 +1,164 @@
+RAM-GATE FreePhysicalMemory=27927788KB min=524288KB waited=0s at 2026-12-19T09:34:56.929Z
+judgebox run, commit 0b00f6b3b8a69b8f40a10176ca3b96be0cfd6244 tree 4e7d3f05fa5bd851de3bc0febc61e92124c4a4d6 (card c477750e, leg merged-engine, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 100071268
+MEM MemAvailable: 11304836 kB
+   Compiling stable_deref_trait v1.2.1
+   Compiling utf_types v1.0.0
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling cfg-if v1.0.5
+   Compiling thiserror v1.0.69
+   Compiling errno v0.3.15
+   Compiling hashbrown v0.17.1
+   Compiling percent-encoding v2.3.2
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.154
+   Compiling once_cell v1.21.4
+   Compiling bitflags v2.13.2
+   Compiling pin-project-lite v0.2.17
+   Compiling serde v1.0.229
+   Compiling nix v0.28.0
+   Compiling synstructure v0.14.0
+   Compiling tracing-core v0.1.36
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling signal-hook-registry v1.4.8
+   Compiling num-traits v0.2.19
+   Compiling filedescriptor v0.8.3
+   Compiling zmij v1.0.23
+   Compiling anyhow v1.0.104
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling serde_derive v1.0.229
+   Compiling yoke v0.8.4
+   Compiling tokio-macros v2.7.2
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling thiserror-impl v2.0.21
+   Compiling serial2 v0.2.39
+   Compiling socket2 v0.6.5
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling mio v1.2.5
+   Compiling icu_collections v2.4.0
+   Compiling tinyvec v1.13.3
+   Compiling memchr v2.8.3
+   Compiling iana-time-zone v0.1.65
+   Compiling downcast-rs v1.2.1
+   Compiling itoa v1.0.19
+   Compiling shell-words v1.1.1
+   Compiling foldhash v0.2.0
+   Compiling icu_provider v2.4.0
+   Compiling log v0.4.35
+   Compiling portable-pty v0.9.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tokio v1.54.1
+   Compiling chrono v0.4.45
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling unicode-normalization v0.1.24
+   Compiling tracing v0.1.44
+   Compiling thiserror v2.0.21
+   Compiling unicode-general-category v1.1.0
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/c477750e-merged-engine-37425/crates/loom-fspath)
+   Compiling base64 v0.23.1
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/c477750e-merged-engine-37425/crates/loom-contract)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/c477750e-merged-engine-37425/crates/loom-pty)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/c477750e-merged-engine-37425/crates/loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.66s
+     Running unittests src/lib.rs (<home>/loom-judge/c477750e-target/debug/deps/loom_engine-c6df2f5e6aec3901)
+
+running 74 tests
+test claude_usage::tests::a_binding_reset_still_ahead_is_kept_and_one_at_now_is_cleared ... ok
+test claude_usage::tests::a_corrupt_or_non_object_record_is_not_limited_but_is_armed_so_it_can_be_cleared ... ok
+test claude_usage::tests::a_directory_at_the_path_is_held ... ok
+test claude_usage::tests::a_held_record_is_limited_armed_and_has_no_retry_after ... ok
+test claude_usage::tests::a_cleared_record_is_removed_with_its_legacy_temp_and_a_kept_one_is_left_alone ... ok
+test claude_usage::tests::a_directory_link_at_the_path_is_removed_and_its_target_survives ... ok
+test claude_usage::tests::a_held_record_is_named_once_and_again_after_it_clears_or_changes_kind ... ok
+test claude_usage::tests::a_directory_with_contents_is_refused_with_a_message_that_says_so_and_nothing_is_removed ... ok
+test claude_usage::tests::a_missing_record_is_not_limited_armed_or_retrying ... ok
+test claude_usage::tests::a_file_with_no_home_check_writes_as_before ... ok
+test claude_usage::tests::a_limited_record_is_armed ... ok
+test claude_usage::tests::a_no_reset_hit_merged_under_an_earlier_reset_is_held_until_its_window_ends ... ok
+test claude_usage::tests::a_no_reset_record_is_cleared_only_for_the_sessions_own_hit_with_the_slack_inclusive ... ok
+test claude_usage::tests::a_missing_record_reads_as_missing ... ok
+test claude_usage::tests::a_fractional_reset_is_cut_to_whole_milliseconds_like_a_date ... ok
+test claude_usage::tests::a_passed_reset_has_no_retry_after_once_the_hits_window_has_ended_and_a_reset_at_now_still_holds ... ok
+test claude_usage::tests::a_record_has_a_hit_only_when_it_carries_one_and_a_held_record_counts ... ok
+test claude_usage::tests::a_path_that_cannot_be_inspected_is_held_not_missing ... ok
+test claude_usage::tests::a_fifo_at_the_path_is_held_and_the_read_returns ... ok
+test claude_usage::tests::a_hit_with_no_reset_keeps_a_still_future_reset_the_record_already_had ... ok
+test claude_usage::tests::a_human_clear_holds_the_share_until_the_record_is_removed ... ok
+test claude_usage::tests::a_hit_beyond_the_time_range_is_refused_and_the_record_is_left_as_it_was ... ok
+test claude_usage::tests::a_record_creates_the_missing_tmp_directory_and_leaves_no_temp_file_behind ... ok
+test claude_usage::tests::a_record_one_byte_over_the_cap_is_held_and_one_at_the_cap_is_read ... ok
+test claude_usage::tests::a_record_in_a_refused_home_leaves_an_existing_record_byte_for_byte ... ok
+test claude_usage::tests::a_record_in_a_refused_home_writes_nothing_and_says_so_and_a_clean_record_stays_absent ... ok
+test claude_usage::tests::a_human_clear_in_a_refused_home_removes_the_record_and_its_legacy_temp_file_never ... ok
+test claude_usage::tests::a_record_is_written_whole_and_drops_the_other_members_of_an_earlier_one ... ok
+test claude_usage::tests::a_record_with_no_hit_or_an_unusable_hit_has_no_retry_after ... ok
+test claude_usage::tests::a_hit_at_the_edge_of_the_time_range_drops_a_reset_the_range_cannot_hold ... ok
+test claude_usage::tests::a_record_over_a_directory_fails_and_leaves_the_directory_and_no_temp_file ... ok
+test claude_usage::tests::a_record_replaces_a_fifo_in_the_way ... ok
+test claude_usage::tests::a_reset_older_than_the_hit_is_ignored_by_every_reader ... ok
+test claude_usage::tests::a_later_reset_replaces_a_still_future_one ... ok
+test claude_usage::tests::a_reset_that_passed_inside_a_fresh_hits_window_no_longer_releases_it ... ok
+test claude_usage::tests::a_record_with_no_reset_writes_only_the_hit ... ok
+test claude_usage::tests::a_resume_clear_holds_the_share_until_the_record_is_removed ... ok
+test claude_usage::tests::a_record_holds_the_share_until_the_record_is_written ... ok
+test claude_usage::tests::a_stale_reset_is_ignored_and_the_no_reset_rule_decides ... ok
+test claude_usage::tests::a_record_replaces_an_oversize_file_in_the_way ... ok
+test claude_usage::tests::a_symlink_to_a_record_is_followed_like_node_does ... ok
+test claude_usage::tests::a_record_over_a_file_that_cannot_be_read_is_refused_and_the_known_reset_survives ... ok
+test claude_usage::tests::a_reset_beyond_the_time_range_is_ignored_like_any_reset_past_the_ceiling ... ok
+test claude_usage::tests::an_oversize_record_is_limited_and_armed_never_read_as_empty ... ok
+test claude_usage::tests::an_unknown_park_instant_or_an_unreadable_member_keeps_the_record ... ok
+test claude_usage::tests::a_passed_earlier_reset_is_dropped_so_the_new_hits_window_governs ... ok
+test claude_usage::tests::an_unusable_hit_leaves_a_binding_reset_deciding_alone ... ok
+test claude_usage::tests::an_unusable_reset_falls_to_the_recency_window_for_the_retry_after_too ... ok
+test claude_usage::tests::a_reset_beyond_the_ceiling_is_ignored_and_one_at_it_is_kept ... ok
+test claude_usage::tests::an_empty_directory_at_the_record_path_is_removed_by_the_clear ... ok
+test claude_usage::tests::a_record_that_cannot_be_read_within_bounds_is_kept_never_cleared ... ok
+test claude_usage::tests::a_record_writes_the_exact_text_node_writes ... ok
+test claude_usage::tests::an_earlier_reset_never_shortens_a_still_future_one ... ok
+test claude_usage::tests::an_unreadable_earlier_reset_is_dropped ... ok
+test claude_usage::tests::a_reset_that_is_not_a_finite_number_keeps_the_known_one_and_still_records_the_hit ... ok
+test claude_usage::tests::a_write_blocked_by_a_directory_is_named_held_because_the_directory_already_holds_the_account ... ok
+test claude_usage::tests::every_clear_reason_has_a_distinct_name_and_only_two_clear ... ok
+test claude_usage::tests::clear_refuses_a_directory_and_leaves_it_and_its_contents ... ok
+test claude_usage::tests::only_a_record_that_cannot_be_read_or_is_a_link_refuses_a_new_record ... ok
+test claude_usage::tests::clear_still_removes_the_legacy_temp_when_the_record_is_a_directory ... ok
+test claude_usage::tests::the_binding_reset_is_the_reset_unless_the_hit_is_strictly_newer ... ok
+test claude_usage::tests::the_retry_after_exists_exactly_when_a_record_with_a_hit_is_limited ... ok
+test claude_usage::tests::the_retry_after_is_the_later_of_the_binding_reset_and_the_end_of_the_hits_window ... ok
+test claude_usage::tests::opening_a_fifo_returns_without_a_writer ... ok
+test claude_usage::tests::clear_unlinks_a_fifo ... ok
+test claude_usage::tests::a_resume_clear_in_a_refused_home_removes_nothing_and_the_control_clears ... ok
+test claude_usage::tests::clear_of_nothing_is_fine ... ok
+test claude_usage::tests::each_writer_asks_the_home_check_once_before_touching_the_record ... ok
+test claude_usage::tests::an_earlier_reset_beyond_the_ceiling_is_ignored_by_the_merge ... ok
+test claude_usage::tests::clear_reports_the_record_removed_when_only_the_legacy_temp_cannot_be_removed ... ok
+test claude_usage::tests::clear_removes_the_record_and_a_legacy_temp_and_nothing_else ... ok
+test claude_usage::tests::no_record_is_a_no_op ... ok
+test claude_usage::tests::a_record_over_a_corrupt_or_non_object_file_starts_fresh ... ok
+test claude_usage::tests::concurrent_records_never_lose_a_reset ... ok
+
+test result: ok. 74 passed; 0 failed; 0 ignored; 0 measured; 465 filtered out; finished in 31.23s
+
+EXIT-merged-engine=0
+EXIT-leg-merged-engine=0
+EXIT=0

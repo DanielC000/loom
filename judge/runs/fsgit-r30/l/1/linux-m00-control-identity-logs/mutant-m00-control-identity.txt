@@ -1,0 +1,38 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:42<-runner.mjs:280 merge_batch: answered 4218ms
+PASS  merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree  a branch whose second commit repeats a file another branch already landed is dropped whole at assembly with an empty-commit reason, and its first commit does not reach the batch  (4 checks, 68806ms)
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:60<-runner.mjs:280 merge_batch: answered 3863ms
+PASS  merge-batch-drops-a-stale-branch-whose-content-main-already-holds-and-leaves-the-new-branch-untouched  a branch whose content main already holds under other commits, batched after a branch cut once main held it, is dropped at assembly with an empty-commit reason and the new branch's commit keeps its own trailer  (4 checks, 46753ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:59<-runner.mjs:280 merge_batch: answered 4113ms
+PASS  merge-batch-never-retries-a-failure-whose-name-cannot-be-a-test-file-and-records-why  a batch gate failing on a name that is a path, not a bare file name, is never retried, and the history row records that the name could not be parsed  (2 checks, 46976ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:72<-runner.mjs:280 merge_batch: answered 3009ms
+PASS  merge-batch-resumes-only-the-steps-its-failed-chain-never-ran-after-a-passing-retry-and-lands-both  a three-step gate failing on its second step is retried for that file, then the third step alone is run, and only then are both branches landed  (5 checks, 45965ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:132<-runner.mjs:280 merge_batch: answered 6321ms
+PASS  merge-batch-forfeits-a-clean-gate-when-main-advanced-during-it-and-keeps-the-batch-count  a batch whose gate passed at once, with main advanced by someone else during it, lands nothing, and the settled op keeps its branch count and has no retry warning  (5 checks, 49163ms)
+PASS  boot-sweep-finalizes-a-worker-landed-on-the-mainline-branch-and-keeps-one-landed-only-on-the-branch-the-checkout-was-diverted-to  after a restart, a worker whose trailer commit is on the mainline branch is finalized, while one whose trailer commit is only on a stray branch the canonical checkout sits on keeps its worktree and card and has no merge done event  (5 checks, 65652ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:18<-runner.mjs:280 merge_batch: went pending (op 8888e6fa-329a-4f7a-af07-46836168b358) 12151ms
+PASS  merge-batch-answer-read-from-the-settle-note-when-its-gate-outlasts-the-inline-wait  a batch whose first gate run takes longer than the daemon's 12 s inline wait answers pending, and the verdict read from the manager's settle note for that op says both branches landed after the retry  (5 checks, 59915ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:31<-runner.mjs:280 merge_batch: answered 2447ms
+PASS  merge-batch-retries-two-failing-files-together-in-one-retry-and-words-the-pass-for-both  a batch gate printing the failure line of two test files is retried for both together in one --only= retry, which passes and lands both branches with the two-file weaker-pass wording  (3 checks, 45145ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:42<-runner.mjs:280 merge_batch: answered 3117ms
+PASS  merge-batch-words-a-failed-two-file-retry-as-ruling-out-the-rest-of-the-suite-only  a batch whose two-file retry fails too lands nothing and its warning rules out pollution from the rest of the suite only, never among the two retried files  (3 checks, 45858ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:55<-runner.mjs:280 merge_batch: answered 2644ms
+PASS  merge-batch-words-a-passing-retry-of-a-file-killed-on-a-timeout-as-not-evidence-of-pollution  a batch gate whose output shows one file killed on a timeout, retried once and passing, lands both branches with the timeout wording, not the generic one  (4 checks, 45304ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:68<-runner.mjs:280 merge_batch: answered 4336ms
+PASS  merge-batch-words-a-failed-retry-of-a-file-killed-on-a-timeout-as-host-contention  a batch gate whose output shows one file killed on a timeout, whose retry fails too, lands nothing and its warning says host contention, never the reproduces-in-isolation claim  (3 checks, 47155ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:86<-runner.mjs:280 merge_batch: answered 5295ms
+PASS  merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it  with one gate slot, a merge from a second project that queues while the batch's first gate run holds the slot is not admitted into the gap before the batch's retry: the retry runs first and the batch lands  (7 checks, 70821ms)
+PASS  boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event  after a restart, a worker whose trailer commit is on main keeps its worktree and card when the stored watermark names a deleted branch, and the sweep files one withheld event naming that branch, while another project's worker is finalized  (9 checks, 87923ms)
+PASS  boot-sweep-keeps-a-worker-landed-on-main-while-the-watermark-row-is-unreadable-and-finalizes-it-once-the-row-is-repaired  after a restart over a corrupt watermark row, a worker whose trailer commit is on main keeps its worktree and card and the sweep files a withheld event; after a second restart over a repaired row it is finalized  (6 checks, 91630ms)
+PASS  boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark-row-exists  after a restart over a daemon database whose watermark row for the project was removed while it was stopped, a worker whose trailer commit is on main is finalized and no withheld event is filed (m6577's absent-skip edit does not kill it: whether the row is back by the time of the sweep is not read)  (4 checks, 89325ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+15/15 scenarios green, 69 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1810848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

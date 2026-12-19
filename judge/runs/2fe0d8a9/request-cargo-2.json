@@ -1,0 +1,34 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "recover::nul_scan::",
+    "recover::task::tests::a_scan_that_resolves_after_a_sleep",
+    "the_nul_scan_reads_the_worktree"
+  ],
+  "expectTests": [
+    "recover::nul_scan::sample::tests::a_file_named_with_leading_dots_is_inside",
+    "recover::nul_scan::sample::tests::a_junction_that_leaves_the_worktree_is_not_judged",
+    "recover::nul_scan::sample::tests::an_empty_file_and_a_directory_are_not_judged",
+    "recover::nul_scan::sample::tests::a_file_of_nothing_but_zero_bytes_is_nul_filled_and_one_other_byte_clears_it",
+    "recover::nul_scan::sample::tests::a_file_inside_the_root_is_judged_whatever_the_spelling_of_the_path_to_it",
+    "recover::nul_scan::prepass::tests::the_report_blames_the_budget_only_for_the_scans_it_cut_off_or_never_started",
+    "recover::nul_scan::prepass::tests::a_run_where_everything_answers_blames_nothing",
+    "recover::nul_scan::prepass::tests::a_scan_that_answered_nothing_or_panicked_is_absent_and_the_others_are_kept",
+    "recover::nul_scan::scan::tests::the_real_scan_bounds_its_git_call_by_the_shared_runner_timeout",
+    "recover::nul_scan::scan::tests::a_worktree_whose_dot_git_is_a_directory_with_a_commondir_redirect_is_refused",
+    "recover::nul_scan::scan::tests::a_linked_worktree_is_scanned_and_tracked_untracked_and_newly_added_files_are_told_apart",
+    "recover::nul_scan::scan::tests::a_directory_that_git_cannot_read_is_not_scanned_and_is_never_a_clean_scan",
+    "recover::nul_scan::scan::tests::the_scan_leaves_a_stat_stale_index_untouched_where_a_plain_status_rewrites_it",
+    "recover::task::tests::a_scan_that_resolves_after_a_sleep_is_still_awaited_and_its_finding_filed",
+    "recovery::the_nul_scan_reads_the_worktree_each_derived_workers_row_names_and_a_clean_stop_scans_nothing"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

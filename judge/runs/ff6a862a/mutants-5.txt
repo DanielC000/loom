@@ -1,0 +1,53 @@
+RAM-GATE FreePhysicalMemory=2823568KB min=524288KB waited=0s at 2026-12-06T05:11:15.499Z
+judgebox run, commit f4b99cf537f4bd89d52f8e05b804cea23e2967ff tree 3d621d2b5fa702d5ec7169c98fbe03a12831e1bb (card ff6a862a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10348384 kB
+== control (unmutated): loom-contract connection::  ran=34 failed=0
+== k22 a-host-change-skips-the-codex-binding-check  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-                  assert_host_keeps_codex_bindings(row, host, &scheme, env)?;
+
++  
+k22 KILLED ran=34 failed=2
+test connection::edit::tests::a_host_change_that_breaks_a_codex_provider_binding_is_refused_with_a_409 ... FAILED
+test connection::edit::tests::a_failed_read_or_encryption_is_a_fault_not_a_refusal ... FAILED
+test result: FAILED. 32 passed; 2 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.00s
+thread 'connection::edit::tests::a_host_change_that_breaks_a_codex_provider_binding_is_refused_with_a_409' (84977) panicked at crates/loom-contract/src/connection/edit/tests.rs:230:18:
+thread 'connection::edit::tests::a_failed_read_or_encryption_is_a_fault_not_a_refusal' (84976) panicked at crates/loom-contract/src/connection/edit/tests.rs:198:108:
+== control (unmutated): loom-store connections::tests  ran=14 failed=0
+== k37 an-archived-session-still-blocks-a-host-change  file=crates/loom-store/src/connections.rs  filter=connections::tests
+-   AND archived_at IS NULL AND resumability != 'dead'
++   AND resumability != 'dead'
+k37 KILLED ran=14 failed=1
+test connections::tests::codex_users_are_the_profiles_and_the_live_unarchived_sessions_pinned_to_the_connection ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 562 filtered out; finished in 0.60s
+thread 'connections::tests::codex_users_are_the_profiles_and_the_live_unarchived_sessions_pinned_to_the_connection' (91754) panicked at crates/loom-store/src/connections.rs:572:9:
+  left: ["live", "gone"]
+ right: ["live"]
+== k38 a-dead-session-still-blocks-a-host-change  file=crates/loom-store/src/connections.rs  filter=connections::tests
+-   AND archived_at IS NULL AND resumability != 'dead'
++   AND archived_at IS NULL
+k38 KILLED ran=14 failed=1
+test connections::tests::codex_users_are_the_profiles_and_the_live_unarchived_sessions_pinned_to_the_connection ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 562 filtered out; finished in 0.61s
+thread 'connections::tests::codex_users_are_the_profiles_and_the_live_unarchived_sessions_pinned_to_the_connection' (92196) panicked at crates/loom-store/src/connections.rs:572:9:
+  left: ["live", "dead"]
+ right: ["live"]
+== k39 every-codex-binding-counts-whatever-connection-it-names  file=crates/loom-store/src/connections.rs  filter=connections::tests
+-  cp.connection_id.as_deref() == Some(id)
++  cp.connection_id.is_some()
+k39 KILLED ran=14 failed=1
+test connections::tests::codex_users_are_the_profiles_and_the_live_unarchived_sessions_pinned_to_the_connection ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 562 filtered out; finished in 0.63s
+thread 'connections::tests::codex_users_are_the_profiles_and_the_live_unarchived_sessions_pinned_to_the_connection' (92696) panicked at crates/loom-store/src/connections.rs:571:9:
+  left: ["ann", "other", "zed"]
+ right: ["ann", "zed"]
+== k40 the-host-change-judges-the-old-host  file=crates/loom-contract/src/connection/edit.rs  filter=connection::
+-  let facts = ConnectionFacts { host: host.to_owned(),
++  let facts = ConnectionFacts { host: row.host.clone(),
+k40 KILLED ran=34 failed=1
+test connection::edit::tests::a_host_change_that_breaks_a_codex_provider_binding_is_refused_with_a_409 ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.00s
+thread 'connection::edit::tests::a_host_change_that_breaks_a_codex_provider_binding_is_refused_with_a_409' (93101) panicked at crates/loom-contract/src/connection/edit/tests.rs:225:13:
+  left: "host change refused: profile(s) \"ok\" use this connection as their codexProvider and the new host no longer matches the provider's baseUrl host — update or retire those first"
+ right: "host change refused: profile(s) \"zed\" and resumable session(s) 01234567 use this connection as their codexProvider and the new host no longer matches the provider's baseUrl host — update or retire those first"
+EXIT-mutants=0
+EXIT=0

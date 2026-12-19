@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m325-only-the-managers-tasks-list-differs",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-manager",
+  "check": "golden tasks -- contract-tools-list-plain.tasks.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden tasks -- contract-tools-list-plain.tasks.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden tasks -- contract-tools-list-plain.tasks.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b70027d8c0369dad28aa07a5fe7574958d0af04c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T21:09:22.954Z"
+ }
+]

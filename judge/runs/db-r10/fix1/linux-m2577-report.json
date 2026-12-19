@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2577-a-resume-ignores-the-retirement-marker",
+  "firstPass": "killed",
+  "scenario": "db-resume-refuses-a-retired-recycle-successor-to-an-event-trigger-wake-by-the-marker-alone-after-a-view-only-restore",
+  "check": "with no live predecessor the wake to the restored, still dead successor is refused: nothing fired for it, it was not redirected and has no new boot -- expected [0,0,0,\"exited\"] got [1,0,1,\"live\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "with no live predecessor the wake to the restored, still dead successor is refused: nothing fired for it, it was not redirected and has no new boot -- expected [0,0,0,\"exited\"] got [1,0,1,\"live\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "with no live predecessor the wake to the restored, still dead successor is refused: nothing fired for it, it was not redirected and has no new boot -- expected [0,0,0,\"exited\"] got [1,0,1,\"live\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ }
+]

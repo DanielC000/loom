@@ -1,0 +1,10 @@
+sourceTree=03215ee10edc6f3d0c1a158a4ed48641b6a5846a
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=115c000ceeb1dabda9ddc22ba0975eb7bc11610e	run=unset.unset
+linux-m8027-a-verdict-reusing-merge-confirm-leaves-the-workers-queued-idle-notic	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=115c000ceeb1dabda9ddc22ba0975eb7bc11610e	run=unset.unset
+linux-m8028-the-manager-idle-watcher-refreshes-the-linked-fixes-of-its-own-board	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=115c000ceeb1dabda9ddc22ba0975eb7bc11610e	run=unset.unset
+linux-m8029-every-parked-chain-has-its-notice-suppressed-as-a-duplicate	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=115c000ceeb1dabda9ddc22ba0975eb7bc11610e	run=unset.unset
+linux-m8030-a-newer-directive-never-supersedes-an-older-wedged-one	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=115c000ceeb1dabda9ddc22ba0975eb7bc11610e	run=unset.unset

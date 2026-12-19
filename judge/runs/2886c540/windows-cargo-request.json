@@ -1,0 +1,18 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "boot::tests::",
+    "stopping::tests::",
+    "at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked"
+  ],
+  "expectTests": [
+    "boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens",
+    "boot::tests::a_missing_home_created_between_the_check_and_the_claim_still_boots",
+    "stopping::tests::a_signal_during_the_recheck_window_writes_no_marker",
+    "at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked"
+  ],
+  "tag": "2886c540-cargo-2",
+  "retention_days": 7
+}

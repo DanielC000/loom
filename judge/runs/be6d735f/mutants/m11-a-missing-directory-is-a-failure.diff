@@ -1,0 +1,14 @@
+# test: -p loom-gateway --lib project_dirs::
+diff --git a/a/crates/loom-gateway/src/project_dirs.rs b/b/crates/loom-gateway/src/project_dirs.rs
+index bd72f9a..41ff5a8 100644
+--- a/a/crates/loom-gateway/src/project_dirs.rs
++++ b/b/crates/loom-gateway/src/project_dirs.rs
+@@ -95,7 +95,7 @@ async fn remove_with(
+     for attempt in 1..=attempts {
+         let (job_dir, job) = (dir.clone(), remove.clone());
+         let task = tokio::task::spawn_blocking(move || match job(&job_dir) {
+-            Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(()),
++            Err(e) if e.kind() == io::ErrorKind::Interrupted => Ok(()),
+             other => other,
+         });
+         match tokio::time::timeout(timeout, task).await {

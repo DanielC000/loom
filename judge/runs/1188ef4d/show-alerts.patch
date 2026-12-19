@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs b/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
+index c0f7723..af8f79a 100644
+--- a/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
++++ b/crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
+@@ -176,7 +176,8 @@ async fn every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_sec
+         }
+         let later = recycling.recycle_manager(&old.id, "the handoff").await.expect("the fourth proceeds").new_manager_session_id;
+         assert_eq!(markers_of(&rig, &old.id).await, episode, "one marker per proceeded episode");
+-        assert_eq!(events_of(&rig, "recycle_fleet_unresolved", &old.id).await.len(), 1, "one open alert per pair");
++        let alerts = events_of(&rig, "recycle_fleet_unresolved", &old.id).await;
++        assert_eq!(alerts.len(), 1, "one open alert per pair: {alerts:?}");
+         // PLANTED: the successor that superseded the pair loses its link, as a reclaim of it does.
+         rig.store.recycle_claim_reclaim(old.id.clone(), later, "retired".to_owned()).await.unwrap();
+     }

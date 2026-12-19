@@ -1,0 +1,11 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-engine"],
+  "testFilter": ["fspath::tests"],
+  "expectTests": [
+    "fspath::tests::a_path_with_a_lone_surrogate_keeps_its_units_through_the_prefix_strip"
+  ],
+  "tag": "fa1ec761-engine-win",
+  "retention_days": 7
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3960-a-missing-engine-transcript-still-counts-as-resumable",
+  "firstPass": "killed",
+  "scenario": "db-recycle-boot-a-silent-successor-and-a-predecessor-without-a-transcript-leaves-the-fleet-stranded-with-a-visible-banner",
+  "check": "the wake stays on the successor, which stays linked to the predecessor -- expected [[\"wake of the stranded lineage\"],0,\"df8dae7f-0ea6-4aad-9e09-adb341e6bacb\"] got [[],1,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the wake stays on the successor, which stays linked to the predecessor -- expected [[\"wake of the stranded lineage\"],0,\"99ef4e81-7af2-4f27-99ab-36ba0435a0cf\"] got [[],1,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the wake stays on the successor, which stays linked to the predecessor -- expected [[\"wake of the stranded lineage\"],0,\"8f6e4cc9-f04e-4a91-a75c-86dd1d74d7fd\"] got [[],1,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:13:05.510Z"
+ }
+]

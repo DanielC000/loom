@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10479288KB min=2621440KB waited=0s at 2026-12-07T06:09:52.477Z
+OK   m6055-a-clear-by-path-lists-the-kept-claimant-as-lifted  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-json-latch-reports-only-the-cleared-folder-as-lifted: x (clear w2 alone) the whole liftedRepoPaths is the cleared folder alone (the kept sibling is not reported lifted) -- expected ["<home>/loom-judge/r-7  27s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

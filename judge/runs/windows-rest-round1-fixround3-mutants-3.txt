@@ -1,0 +1,9 @@
+OK   m1085-field-only-task-move-bumps-the-version  exit=1  killed by rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite: x a field-only move with no baseVersion succeeds without advancing the version -- expected [200,3] got [200,4]  7s
+OK   m1086-task-content-save-never-bumps-the-version  exit=1  killed by rest-task-save-is-compare-and-swap-on-a-supplied-version-and-a-position-must-be-finite: x a save holding the current version succeeds and bumps it -- expected [200,2] got [200,1]  7s
+OK   m1087-cli-print-url-refusal-omits-the-allowed-hosts  exit=1  killed by cli-open-print-url-prints-the-credential-url-only-on-request: x --host "::1" exits 2 with nothing on stdout, the secret kept out of stderr, and a message that says only 127.0.0.1 or localhost are allowed -- 2 ""   5s
+OK   m1088-cli-print-url-accepts-odd-hosts  exit=1  killed by cli-open-print-url-prints-the-credential-url-only-on-request: x --host "a.com?x=1" exits 2 with nothing on stdout, the secret kept out of stderr, and a message that says only 127.0.0.1 or localhost are allowed --  5s
+OK   m1089-gateway-token-companion-sockets-not-tracked  exit=1  killed by e2e-gateway-token-lifecycle-closes-sockets: x revoked: /ws/companion is closed 1008 with the named reason -- expected {"code":1008,"reason":"gateway token revoked"} got null  49s
+OK   m1090-companion-socket-closes-on-a-malformed-frame  exit=1  killed by ws-companion-survives-malformed-frames: x after a bare null: the socket is open and the next chat frame is recorded -- {"code":1005,"reason":""}  23s
+OK   m1091-config-patch-never-stores-a-new-session-env  exit=1  killed by rest-project-write-and-read-responses-mask-session-env: x sessionEnv config PATCH: JUDGE_PROBE_ALPHA is present, the right length and not the value -- {"JUDGE_PROBE_ALPHA":"•••••••••••••••••••••••••••••","J  6s
+
+7/7 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

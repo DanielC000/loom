@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/packages/daemon/.judge-mutant-m8495-resolvable-head-is-taken-as-commitless/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-git-log-answers-a-commitless-repository-with-an-empty-list-under-a-foreign-host-locale  a daemon started under LC_ALL and LANG fr_FR.UTF-8 answers the project and registered-repo log routes of a commitless repository with 200 and an empty list, and a repository with a commit with that commit  (4 checks, 1257ms)
+        x (3) a registered repository with one commit answers 200 and lists exactly that commit's message -- expected [200,1,"init"] got [200,0,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2591740) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-git-log-answers-a-commitless-repository-with-an-empty-list-under-a-foreign-host-locale: kept <home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/out-kept-failures-linux-m8495-resolvable-head-is-taken-as-commitless/rest-git-log-answers-a-commitless-repository-with-an-empty-list-under-a-foreign--1797552129644.log
+
+EXIT=1

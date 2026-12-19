@@ -1,0 +1,527 @@
+RAM-GATE FreePhysicalMemory=8331496KB min=524288KB waited=0s at 2026-12-12T06:04:21.361Z
+judgebox run, commit abc940629ca07d6eedaf201078b05d2864cdd651 tree 5ee4a0cd2139f9b27f0953d46a90b9ee4332051d (card e438e468, leg filtered, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: LOOM_TEST_NO_SKIP=1 nice -n 10 cargo test -p loom -p loom-engine -p loom-contract -p loom-gateway -p loom-mcp --locked -j 4 --no-fail-fast -- cmd_exe_scan spawn::prepare profile_routes setup_tools::tests::profiles profile::validate cmdline
+MEM MemAvailable: 11131956 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling stable_deref_trait v1.2.1
+   Compiling pin-project-lite v0.2.17
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling typenum v1.20.1
+   Compiling syn v3.0.10
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling bytes v1.12.1
+   Compiling hashbrown v0.17.1
+   Compiling litemap v0.8.3
+   Compiling serde v1.0.229
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling zmij v1.0.23
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.154
+   Compiling indexmap v2.14.2
+   Compiling percent-encoding v2.3.2
+   Compiling errno v0.3.15
+   Compiling form_urlencoded v1.2.2
+   Compiling syn v2.0.119
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling synstructure v0.14.0
+   Compiling once_cell v1.21.4
+   Compiling unicode-general-category v1.1.0
+   Compiling tinyvec v1.13.3
+   Compiling futures-core v0.3.34
+   Compiling unicode-normalization v0.1.24
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio-macros v2.7.2
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling tokio v1.54.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling icu_provider v2.4.0
+   Compiling shlex v2.0.1
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling cc v1.11.2
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling tracing-core v0.1.36
+   Compiling url v2.5.8
+   Compiling thiserror v2.0.21
+   Compiling tracing-attributes v0.1.31
+   Compiling thiserror-impl v2.0.21
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/e438e468-filtered-980/crates/loom-contract)
+   Compiling tracing v0.1.44
+   Compiling crypto-common v0.1.7
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling futures-channel v0.3.34
+   Compiling futures-macro v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling futures-io v0.3.34
+   Compiling bitflags v2.13.2
+   Compiling slab v0.4.12
+   Compiling log v0.4.35
+   Compiling futures-util v0.3.34
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling base64 v0.23.1
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling subtle v2.6.1
+   Compiling cpufeatures v0.3.1
+   Compiling cpufeatures v0.2.17
+   Compiling autocfg v1.5.1
+   Compiling getrandom v0.3.4
+   Compiling num-traits v0.2.19
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling pkg-config v0.3.34
+   Compiling tower-service v0.3.3
+   Compiling zeroize v1.9.2
+   Compiling vcpkg v0.2.15
+   Compiling zerocopy v0.8.66
+   Compiling const-oid v0.10.3
+   Compiling digest v0.11.3
+   Compiling libsqlite3-sys v0.40.0
+   Compiling http-body-util v0.1.5
+   Compiling ring v0.17.14
+   Compiling ref-cast v1.0.27
+   Compiling httparse v1.10.1
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling chrono v0.4.45
+   Compiling schemars_derive v1.2.3
+   Compiling rand_core v0.9.5
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling block-buffer v0.10.4
+   Compiling inout v0.1.4
+   Compiling serde_path_to_error v0.1.20
+   Compiling hashlink v0.12.2
+   Compiling getrandom v0.2.17
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling cfg_aliases v0.1.1
+   Compiling dyn-clone v1.0.20
+   Compiling thiserror v1.0.69
+   Compiling fallible-iterator v0.3.0
+   Compiling untrusted v0.9.0
+   Compiling rmcp v3.10.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling schemars v1.2.3
+   Compiling rand_chacha v0.9.0
+   Compiling nix v0.28.0
+   Compiling cipher v0.4.4
+   Compiling digest v0.10.7
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling rustls-pki-types v1.16.0
+   Compiling universal-hash v0.5.1
+   Compiling tokio-stream v0.1.19
+   Compiling thiserror-impl v1.0.69
+   Compiling async-trait v0.1.92
+   Compiling pastey v0.2.3
+   Compiling opaque-debug v0.3.1
+   Compiling anyhow v1.0.104
+   Compiling polyval v0.6.2
+   Compiling rusqlite v0.43.0
+   Compiling sha1 v0.10.7
+   Compiling rand v0.9.5
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/e438e468-filtered-980/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/e438e468-filtered-980/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/e438e468-filtered-980/crates/loom-store)
+   Compiling sync_wrapper v1.0.2
+   Compiling rustls v0.23.47
+   Compiling httpdate v1.0.3
+   Compiling data-encoding v2.11.1
+   Compiling tower-layer v0.3.3
+   Compiling atomic-waker v1.1.2
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling ghash v0.5.1
+   Compiling filedescriptor v0.8.3
+   Compiling rustls-webpki v0.103.17
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling aead v0.5.2
+   Compiling serial2 v0.2.39
+   Compiling downcast-rs v1.2.1
+   Compiling shell-words v1.1.1
+   Compiling mime v0.3.18
+   Compiling regex-syntax v0.8.11
+   Compiling ryu v1.0.23
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling regex-automata v0.4.18
+   Compiling portable-pty v0.9.0
+   Compiling aes-gcm v0.10.3
+   Compiling tokio-tungstenite v0.29.0
+   Compiling hyper-util v0.1.21
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/e438e468-filtered-980/crates/loom-mcp)
+   Compiling tower v0.5.3
+   Compiling lazy_static v1.5.1
+   Compiling base64 v0.22.1
+   Compiling matchit v0.8.4
+   Compiling axum v0.8.9
+   Compiling sharded-slab v0.1.7
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/e438e468-filtered-980/crates/loom-keys)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/e438e468-filtered-980/crates/loom-pty)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/e438e468-filtered-980/crates/loom-authz)
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/e438e468-filtered-980/crates/loom-engine)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-session v0.0.0 (<home>/loom-judge/e438e468-filtered-980/crates/loom-session)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/e438e468-filtered-980/crates/loom-gateway)
+   Compiling sysinfo v0.40.5
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling deranged v0.5.9
+   Compiling powerfmt v0.2.1
+   Compiling pem v4.0.0
+   Compiling time v0.3.55
+   Compiling yasna v0.6.0
+   Compiling rcgen v0.14.11
+   Compiling loom v0.0.0 (<home>/loom-judge/e438e468-filtered-980/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 02s
+     Running unittests src/lib.rs (target/debug/deps/loom-9b36498080658b41)
+
+running 41 tests
+test spawn::prepare::tests::a_shape_failure_is_logged_without_the_context_that_names_the_file ... ok
+test spawn::prepare::tests::a_missing_claude_executable_refuses_before_anything_is_written ... ok
+test spawn::prepare::tests::a_trust_error_names_its_kind_and_never_its_path ... ok
+test spawn::prepare::tests::a_corrupt_engine_config_is_refused_once_after_one_pause_and_left_untouched ... ok
+test spawn::prepare::tests::a_world_read_for_another_project_is_refused_before_anything_is_written ... ok
+test spawn::prepare::tests::a_relative_hook_assets_directory_is_refused_and_leaves_no_settings_file ... ok
+test spawn::prepare::tests::a_world_read_for_another_role_is_refused_before_anything_is_written ... ok
+test spawn::prepare::tests::a_failing_mcp_config_write_removes_the_settings_file_already_written ... ok
+test spawn::prepare::tests::a_real_mcp_token_forces_the_file_even_with_no_capability_secret ... ok
+test spawn::prepare::tests::a_free_lock_reports_no_degrade ... ok
+test spawn::prepare::tests::a_config_that_heals_during_the_pause_lets_the_second_attempt_succeed ... ok
+test spawn::prepare::tests::a_spawn_trusts_the_directory_writes_both_files_and_returns_the_spec ... ok
+test spawn::prepare::tests::an_installed_claude_too_old_for_the_name_flag_gets_none ... ok
+test spawn::prepare::tests::a_cmd_claude_with_a_cmd_exe_operator_in_its_model_is_refused_by_name_and_removes_its_files ... ok
+test spawn::prepare::tests::a_world_read_for_the_spawns_own_project_is_accepted ... ok
+test spawn::prepare::tests::a_secret_in_the_map_alone_forces_the_file_whether_it_is_an_env_value_or_a_header ... ok
+test spawn::prepare::tests::deny::a_rebound_platform_home_is_denied_at_its_own_root_for_a_role_that_is_not_exempt ... ok
+test spawn::prepare::tests::deny::the_settings_directory_and_the_home_are_denied_to_every_role ... ok
+test spawn::prepare::tests::deny::a_settings_directory_that_is_a_symlink_is_denied_under_its_real_path_too ... ok
+test spawn::prepare::tests::deny::another_role_gets_no_other_project_rules ... ok
+test spawn::prepare::tests::deny::no_platform_home_adds_no_rebound_rule ... ok
+test spawn::prepare::tests::env::a_project_id_that_is_not_a_plain_token_is_refused ... ok
+test spawn::prepare::tests::deny::a_worker_is_denied_every_other_projects_transcripts_and_the_reserved_homes_are_among_them ... ok
+test spawn::prepare::tests::env::a_skills_failure_is_logged_without_a_path_reported_as_data_and_never_stops_the_spawn ... ok
+test spawn::prepare::tests::env::a_clean_skills_delivery_reports_nothing ... ok
+test spawn::prepare::tests::env::the_daemon_pinned_names_and_the_project_work_dir_are_set_after_the_merge ... ok
+test spawn::prepare::tests::missing_hook_assets_refuse_once_and_leave_no_settings_file ... ok
+test spawn::prepare::tests::env::the_env_scrub_warnings_are_logged_by_name_and_never_with_a_value ... ok
+test spawn::prepare::tests::env::an_empty_preflight_is_replaced_and_a_deliberate_one_wins ... ok
+test spawn::prepare::tests::env::the_session_env_autostart_flag_hands_the_session_the_preflight_script ... ok
+test spawn::prepare::tests::env::the_preflight_flag_is_read_from_the_built_env_so_the_session_env_overrides_the_daemons ... ok
+test spawn::prepare::tests::a_command_line_over_the_windows_limit_is_refused_and_removes_its_files ... ok
+test spawn::prepare::tests::the_boot_mode_the_disallow_list_and_the_name_flag_follow_their_inputs ... ok
+test spawn::prepare::tests::the_same_model_on_a_native_claude_exe_is_not_refused ... ok
+test spawn::prepare::tests::the_retry_pause_is_the_entropy_mapped_onto_150_to_400_milliseconds ... ok
+test spawn::prepare::tests::with_no_token_and_no_secret_the_servers_ride_the_command_line_and_a_stale_file_goes ... ok
+test spawn::prepare::tests::the_skills_the_session_claims_are_carried_for_the_permission_scan ... ok
+test spawn::prepare::tests::env::with_autostart_off_or_not_exactly_one_there_is_no_preflight_script ... ok
+test spawn::prepare::tests::skills::the_obsidian_fragment_follows_the_sessions_own_env_and_never_the_daemons ... ok
+test spawn::prepare::tests::skills::a_capability_bound_skill_reaches_only_a_granted_session_in_its_own_worktree ... ok
+test spawn::prepare::tests::a_lock_that_cannot_be_taken_is_reported_as_data_and_the_spawn_still_goes ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 592 filtered out; finished in 0.11s
+
+     Running unittests src/main.rs (target/debug/deps/loom-d7368061e51f8421)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-649e3210e7c223e6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-c591d7899359ac34)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-dbd6a55a4a2b8d98)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-2c7a992a90fb8a45)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-64d90fdaa9f8955c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-5e4693a4834b5454)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-dbbd3a4e2580a6c8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-11ccfcbc79b0fc98)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-85db941d906cb969)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-b3bb196ba3af5fb1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-f4286d68e61f129e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-56595016f5f0e17f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-5831fbf39e6938dc)
+
+running 17 tests
+test profile::validate::tests::a_model_that_is_not_text_is_refused ... ok
+test profile::validate::tests::an_empty_or_null_payload_fails_on_the_missing_name_and_defaults_fill_the_rest ... ok
+test profile::validate::tests::codex_is_refused_for_a_carried_forward_transcript_role_too ... ok
+test profile::validate::tests::a_provider_needs_the_codex_harness_and_a_well_formed_shape ... ok
+test profile::validate::tests::an_assistant_must_state_restricted_tools_when_it_becomes_one ... ok
+test profile::validate::tests::each_allowed_punctuation_character_is_refused_first_and_accepted_after_it ... ok
+test profile::validate::tests::a_validated_provider_serializes_in_id_base_url_connection_order_whatever_order_it_arrived_in ... ok
+test profile::validate::tests::a_model_is_empty_or_an_alphanumeric_start_then_the_allowed_punctuation ... ok
+test profile::validate::tests::a_model_with_a_space_a_quote_a_shell_character_or_a_non_ascii_letter_is_refused ... ok
+test profile::validate::tests::the_model_length_boundary_is_200_accepted_and_201_refused ... ok
+test profile::validate::tests::nullable_fields_accept_null_and_the_others_do_not ... ok
+test profile::validate::tests::the_patch_defaults_to_the_payload_when_the_caller_passes_none_or_null ... ok
+test profile::validate::tests::the_retired_credential_keys_are_refused_before_the_schema_runs ... ok
+test profile::validate::tests::codex_refuses_restricted_tools_first_then_the_stdio_flags_then_the_role ... ok
+test profile::validate::tests::the_auditor_roles_are_carry_forward_only ... ok
+test profile::validate::tests::the_post_answer_is_in_the_reference_key_order_with_a_present_null_provider_and_no_unset_harness ... ok
+test profile::validate::tests::the_schema_is_strict_and_reports_every_issue_joined_by_a_semicolon ... ok
+
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 382 filtered out; finished in 0.00s
+
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-b83ded200dc3063a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-beb28ee19e9aa660)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/obsidian_auto_start.rs (target/debug/deps/obsidian_auto_start-503d3a61a6bf0536)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-02dcf1d10efb85e5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_engine-3d3c4d2ecf543636)
+
+running 31 tests
+test cmd_exe_scan::tests::a_bang_is_never_refused_because_delayed_expansion_substitutes_and_never_executes ... ok
+test cmd_exe_scan::tests::a_program_path_with_an_operator_is_never_scanned ... ok
+test cmd_exe_scan::tests::a_later_variadic_value_a_boolean_flag_and_an_unknown_token_name_no_flag ... ok
+test cmd_exe_scan::tests::a_quote_a_percent_and_a_line_break_are_refused_anywhere_in_a_value ... ok
+test cmd_exe_scan::tests::a_clean_argv_passes ... ok
+test cmd_exe_scan::tests::a_pnpm_shaped_payload_is_refused_as_the_last_argument_and_passes_when_spaced ... ok
+test cmd_exe_scan::tests::a_spaced_path_holding_a_percent_or_a_quote_is_still_refused ... ok
+test cmd_exe_scan::tests::a_spaced_program_path_does_not_disturb_the_scan ... ok
+test cmd_exe_scan::tests::an_empty_argument_does_not_unbalance_the_quote_state ... ok
+test cmd_exe_scan::tests::an_exe_or_an_extensionless_program_is_never_refused_for_cmd_exe_text ... ok
+test cmd_exe_scan::tests::a_spaced_value_keeps_its_operators_inert_and_an_unspaced_one_does_not ... ok
+test cmd_exe_scan::tests::the_first_argument_is_number_one ... ok
+test cmd_exe_scan::tests::a_value_taking_flag_directly_before_the_argument_is_named ... ok
+test cmd_exe_scan::tests::only_a_cmd_or_bat_program_is_run_by_cmd_exe_in_any_case ... ok
+test cmd_exe_scan::tests::the_fixed_system_prompt_carries_no_cmd_metacharacter ... ok
+test cmd_exe_scan::tests::each_operator_outside_quotes_is_refused_with_its_class ... ok
+test cmd_exe_scan::tests::the_quote_state_carries_across_arguments ... ok
+test cmdline::tests::an_argument_with_a_nul_is_refused_with_its_index_and_a_later_clean_one_is_not ... ok
+test cmdline::tests::a_nul_in_the_program_path_is_refused ... ok
+test cmd_exe_scan::tests::the_hit_carries_no_argument_text_and_the_message_never_echoes_a_value ... ok
+test cmdline::tests::the_limit_is_the_measured_32766 ... ok
+test cmd_exe_scan::tests::the_inline_mcp_config_json_is_refused_on_a_cmd_and_fine_on_an_exe ... ok
+test cmdline::tests::the_overshoot_never_underflows ... ok
+test cmdline::tests::the_message_names_the_length_the_limit_the_overshoot_and_the_os_symptom ... ok
+test cmd_exe_scan::tests::a_real_argv_with_a_hostile_model_is_refused_on_a_cmd_and_not_on_an_exe ... ok
+test cmdline::tests::the_rust_line_leaves_a_program_without_a_space_bare_as_the_ts_line_does ... ok
+test cmdline::tests::an_oversized_argument_other_than_a_prompt_is_still_refused ... ok
+test cmdline::tests::a_non_bmp_argument_straddling_the_limit_is_accepted_at_it_and_refused_one_unit_over ... ok
+test cmdline::tests::a_line_of_exactly_the_limit_is_accepted_and_one_unit_more_is_refused ... ok
+test cmdline::tests::the_length_counts_utf16_units_not_bytes_or_chars ... ok
+test cmd_exe_scan::tests::the_nul_check_runs_before_the_cmd_exe_scan_and_the_scan_before_the_length_check ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 421 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-689d54abe3f54914)
+
+running 35 tests
+test profile_routes::tests::a_string_body_spreads_by_utf16_unit_so_one_astral_character_names_two_keys ... ok
+test profile_routes::tests::a_create_or_an_edit_with_a_cmd_exe_operator_in_the_model_is_refused_and_the_stored_model_stays ... ok
+test profile_routes::tests::a_validated_provider_round_trips_byte_identically_whatever_order_it_was_sent_in ... ok
+test profile_routes::tests::a_created_profile_answers_201_in_the_reference_order_and_reads_back_with_bundled_last ... ok
+test profile_routes::tests::a_delete_is_idempotent_and_a_plain_profile_answers_just_ok ... ok
+test profile_routes::tests::a_role_change_and_a_relaxed_restriction_are_reported_with_their_detail ... ok
+test profile_routes::tests::an_edit_cannot_clear_a_harness_but_null_clears_the_provider ... ok
+test profile_routes::tests::a_widening_edit_reports_who_it_reaches_and_files_one_event_after_the_save ... ok
+test profile_routes::tests::a_create_is_refused_in_order_and_stores_nothing ... ok
+test profile_routes::tests::an_agent_bound_during_the_save_is_in_the_reach_because_the_agents_are_read_after_the_write ... ok
+test profile_routes::tests::a_fault_reading_the_agents_aborts_the_delete_before_the_row_is_gone ... ok
+test profile_routes::tests::a_failed_audit_write_never_fails_a_save_that_is_already_persisted ... ok
+test profile_routes::tests::bundled::a_profile_created_through_rest_with_a_bundled_name_reads_as_bundled ... ok
+test profile_routes::tests::an_edit_checks_the_provider_binding_like_a_create ... ok
+test profile_routes::tests::bundled::a_malformed_body_is_refused_before_reset_or_adopt_look_at_the_profile ... ok
+test profile_routes::tests::an_edit_of_an_unknown_profile_is_404_and_a_read_row_can_be_sent_straight_back ... ok
+test profile_routes::tests::bundled::a_clean_adopt_answers_the_row_with_the_new_state_and_advances_the_snapshot ... ok
+test profile_routes::tests::an_edit_merges_over_the_stored_profile_and_null_clears_what_is_nullable ... ok
+test profile_routes::tests::bundled::a_read_carries_the_state_for_a_bundled_name_and_bundled_false_alone_for_any_other ... ok
+test profile_routes::tests::bundled::the_four_routes_are_not_on_the_remote_tier_one_list ... ok
+test profile_routes::tests::an_edit_is_refused_by_the_role_rules_the_codex_rules_and_a_bound_agent ... ok
+test profile_routes::tests::an_edit_that_widens_nothing_has_no_reach_and_files_nothing ... ok
+test profile_routes::tests::bundled::a_reset_answers_404_for_an_unknown_id_and_for_a_user_made_name_and_writes_nothing ... ok
+test profile_routes::tests::bundled::a_reset_restores_every_shipped_field_advances_the_snapshot_and_answers_pristine ... ok
+test profile_routes::tests::bundled::a_reset_that_narrows_files_no_reach ... ok
+test profile_routes::tests::bundled::a_conflict_adopts_the_chosen_side ... ok
+test profile_routes::tests::bundled::an_adopt_refuses_404_then_409_no_update_and_writes_nothing ... ok
+test profile_routes::tests::bundled::the_update_diff_is_a_404_for_an_unbundled_profile_and_lists_exactly_the_base_to_shipped_changes ... ok
+test profile_routes::tests::bundled::an_adopt_with_an_unresolved_conflict_names_the_field_and_writes_nothing ... ok
+test profile_routes::tests::deleting_a_profile_that_only_carries_grants_widens_nothing ... ok
+test profile_routes::tests::bundled::a_reset_that_re_adds_a_shipped_grant_reaches_the_bound_agents_and_files_the_event_as_a_reset ... ok
+test profile_routes::tests::bundled::a_snapshot_the_reference_throws_on_is_its_unhandled_500_and_a_primitive_one_reads_as_defaults ... ok
+test profile_routes::tests::bundled::the_merge_preview_refuses_in_order_404_then_409_then_answers_clean_or_with_conflicts ... ok
+test profile_routes::tests::bundled::an_adopt_that_widens_a_grant_files_the_event_as_an_adopt ... ok
+test profile_routes::tests::deleting_a_restricted_profile_reports_the_reach_and_files_the_event_after_the_delete ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 591 filtered out; finished in 0.24s
+
+     Running tests/gateway.rs (target/debug/deps/gateway-fc9017cf478cae02)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_mcp-6fdd307db6afd405)
+
+running 18 tests
+test setup_tools::tests::profiles::a_patch_that_would_make_a_profile_assistant_is_refused_by_the_validator_before_the_setup_role_rule ... ok
+test setup_tools::tests::profiles::a_role_change_is_refused_while_the_stored_profile_carries_a_human_set_capability ... ok
+test setup_tools::tests::profiles::profile_assign_of_a_missing_agent_names_it ... ok
+test setup_tools::tests::profiles::a_locked_resulting_role_is_refused_and_a_skills_subset_on_one_names_the_skills_rule_first ... ok
+test setup_tools::tests::profiles::profile_assign_refuses_a_rebind_that_would_widen_an_agent_carrying_its_own_grant ... ok
+test setup_tools::tests::profiles::a_manager_profile_already_bound_in_a_reserved_home_stays_editable_for_other_fields ... ok
+test setup_tools::tests::profiles::profile_create_and_profile_update_refuse_a_model_with_a_cmd_exe_operator_and_keep_the_stored_one ... ok
+test setup_tools::tests::profiles::a_role_change_or_a_relaxed_restriction_is_refused_while_a_bound_agent_carries_its_own_grant ... ok
+test setup_tools::tests::profiles::only_agents_bound_to_the_edited_profile_count_against_a_role_change ... ok
+test setup_tools::tests::profiles::a_role_change_files_a_setup_reach_event_and_the_reply_lists_only_live_projects_with_the_true_count ... ok
+test setup_tools::tests::profiles::profile_assign_reports_a_widening_rebind_files_its_event_and_demotes_the_agents_human_schedules ... ok
+test setup_tools::tests::profiles::flipping_a_profile_to_manager_is_refused_while_an_agent_of_it_lives_where_no_manager_can_start ... ok
+test setup_tools::tests::profiles::profile_create_answers_the_stored_row_under_the_id_it_minted ... ok
+test setup_tools::tests::profiles::profile_create_refuses_an_invalid_profile_before_the_role_check ... ok
+test setup_tools::tests::profiles::profile_create_checks_the_forbidden_keys_before_anything_else ... ok
+test setup_tools::tests::profiles::profile_update_drops_the_id_from_the_patch_and_never_touches_a_human_only_field ... ok
+test setup_tools::tests::profiles::profile_update_checks_the_current_role_before_the_patch_and_the_keys_before_validation ... ok
+test setup_tools::tests::profiles::profile_update_is_one_database_job_so_no_agent_can_be_bound_between_its_checks_and_its_write ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 167 filtered out; finished in 0.13s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_gateway
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-filtered=0
+EXIT=0

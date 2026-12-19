@@ -1,0 +1,49 @@
+RAM-GATE FreePhysicalMemory=4527412KB min=524288KB waited=1s at 2026-12-06T05:47:37.754Z
+judgebox run, commit 68b3a482a0e65c2208625d262f5c90fd3ff92ff4 tree 6ffe5e5d4a827bc81ff82d37254f80f0d4db0f31 (card ff6a862a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11094724 kB
+Diff in <home>/loom-judge/ff6a862a-fmt-3427/crates/loom-contract/src/connection/new/tests.rs:11:
+     let fields = validate_new(&input(&ConnectionAuthScheme::Bearer, None, None), &[]).unwrap();
+     assert_eq!(
+         fields,
+-        NewFields { name: "gh".into(), host: "api.github.com".into(), secret: Secret::from("tok"), allow_plain_http: false, api_key_header: None }
++        NewFields {
++            name: "gh".into(),
++            host: "api.github.com".into(),
++            secret: Secret::from("tok"),
++            allow_plain_http: false,
++            api_key_header: None
++        }
+     );
+ }
+ 
+Diff in <home>/loom-judge/ff6a862a-fmt-3427/crates/loom-gateway/src/connection_routes.rs:19:
+ use loom_contract::connection::view::{connection_view, connection_view_flagged};
+ use loom_contract::enums::ConnectionAuthScheme;
+ use loom_contract::error::ErrorKind;
+-use loom_keys::encrypt_secret;
+ use loom_contract::secret::Secret;
++use loom_keys::encrypt_secret;
+ use loom_store::{ConnectionEditPlan, CreateOutcome, EventInput, NewConnection};
+ use serde_json::{json, Map, Value};
+ 
+Diff in <home>/loom-judge/ff6a862a-fmt-3427/crates/loom-store/src/connections.rs:599:
+     #[tokio::test]
+     async fn concurrent_creates_of_one_name_make_one_row_because_the_check_and_the_insert_are_one_transaction() {
+         let (store, _home) = booted("conn-create-race").await;
+-        let outcomes =
+-            race(12, |_| store.connection_create_sealed(sealed_new("same"), || Ok::<_, ()>(Secret::from("SEALED")))).await;
++        let outcomes = race(12, |_| store.connection_create_sealed(sealed_new("same"), || Ok::<_, ()>(Secret::from("SEALED")))).await;
+         let created = outcomes.iter().filter(|o| matches!(o.as_ref().unwrap(), CreateOutcome::Created(_))).count();
+         let taken = outcomes.iter().filter(|o| matches!(o.as_ref().unwrap(), CreateOutcome::NameTaken)).count();
+         assert_eq!((created, taken), (1, 11));
+Diff in <home>/loom-judge/ff6a862a-fmt-3427/crates/loom-store/src/lib.rs:80:
+ pub use companion_voice::NewVoicePref;
+ pub use config_history::{ConfigHistoryEntry, HISTORY_LIMIT};
+ pub use config_read::{Before, ConfigRead, ConfigReplace};
+-pub use connections::{CodexUsersOf, CreateOutcome, ConnectionEditPlan, ConnectionPatch, EditReads, NameOwner, NewConnection};
++pub use connections::{CodexUsersOf, ConnectionEditPlan, ConnectionPatch, CreateOutcome, EditReads, NameOwner, NewConnection};
+ pub use db_thread::Store;
+ pub use db_thread::DB_FILE;
+ pub use error::StoreError;
+EXIT-fmt=1
+EXIT=1

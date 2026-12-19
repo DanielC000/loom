@@ -1,0 +1,4 @@
+[
+{"id":"m5671","name":"update-vault-path-check-dropped","file":"crates/loom-mcp/src/setup_tools/project_writers.rs","old":"check_vault_path_update(&project, vault_path.as_deref(), Host { home: &self.validator_env.home }) {","new":"check_vault_path_update(&project, None, Host { home: &self.validator_env.home }) {","crate":"loom-mcp","filter":"setup_tools::tests::project_update::the_vault_checks_run_in_the_references_order_and_a_refusal_writes_nothing"},
+{"id":"m5672","name":"update-triple-check-dropped","file":"crates/loom-mcp/src/setup_tools/project_writers.rs","old":"if let Some(vault) = &vault {","new":"if let Some(vault) = &vault.clone().filter(|_| false) {","crate":"loom-mcp","filter":"setup_tools::tests::project_update::the_vault_checks_run_in_the_references_order_and_a_refusal_writes_nothing"}
+]

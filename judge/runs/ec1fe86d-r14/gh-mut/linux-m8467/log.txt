@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m8467-the-merge-purge-never-drops-an-idle-notice-queued-behind-the-busy-manager/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-idle-notice-queued-behind-a-busy-manager-is-dropped-when-its-worker-merges-and-a-siblings-stays  with the manager asleep, the queued idle notices of two workers that reported progress are both held; merging one worker drops only its own notice from the manager's queue  (8 checks, 108079ms)
+        x the merged worker's queued idle notice left the manager's queue and the sibling's stayed -- expected [0,true] got [1,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3888) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-idle-notice-queued-behind-a-busy-manager-is-dropped-when-its-worker-merges-and-a-siblings-stays: kept <home>/work/loom/loom/out-kept-failures-linux-m8467-the-merge-purge-never-drops-an-idle-notice-queued-behind-the-busy-ma/pty-idle-notice-queued-behind-a-busy-manager-is-dropped-when-its-worker-merges-a-1797549960567.log
+
+EXIT=1

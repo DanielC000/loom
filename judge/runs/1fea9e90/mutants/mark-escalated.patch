@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/question_answer.rs b/crates/loom-store/src/question_answer.rs
+index 8922b654a..47a68af78 100644
+--- a/crates/loom-store/src/question_answer.rs
++++ b/crates/loom-store/src/question_answer.rs
+@@ -216,7 +216,7 @@ fn guarded_pending_edit(conn: &Connection, id: &str, sql: &str, params: impl rus
+ 
+ /// Stamps `escalated_at` once: false for a Request already answered or escalated, so the caller files the escalation event only for the winner.
+ pub(crate) fn mark_escalated(conn: &Connection, id: &str, at: &str) -> Result<bool, StoreError> {
+-    Ok(conn.execute("UPDATE questions SET escalated_at = ? WHERE id = ? AND state = 'pending' AND escalated_at IS NULL", [at, id])? > 0)
++    Ok(conn.execute("UPDATE questions SET escalated_at = ? WHERE id = ?", [at, id])? > 0)
+ }
+ 
+ /// A snooze, not a retirement: `state` is untouched and the write is unguarded by it. `None` clears it.

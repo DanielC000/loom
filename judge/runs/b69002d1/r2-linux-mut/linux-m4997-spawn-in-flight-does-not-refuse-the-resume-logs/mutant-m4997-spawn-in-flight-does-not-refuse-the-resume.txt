@@ -1,0 +1,16 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-spawn-on-its-task-is-in-flight-and-then-names-the-new-holder  a stopped worker cannot be resumed while a worker_spawn for its task is held inside its worktree reset (409, resume after it settles), and once that spawn completes the same resume is refused for the NEW live worker instead  (5 checks, 41249ms)
+        x the resume is refused with 409 and the whole spawn-in-flight reason -- expected [409,"cannot resume this worker: its task has a spawn or recycle in flight; resume after it settles"] got [200,null]
+        x the refused worker is still stopped with no engine started for it, and the spawn is still unsettled with no worker live on the task -- expected ["exited",1,false,[]] got ["live",1,false,["2c33bd0a-8b57-4265-b776-010e867cb4ff"]]
+        x once the spawn has settled the same resume is refused for the live worker it created, not for a spawn in flight -- expected [409,"cannot resume this worker: its task already has a live worker (7d864312-4d04-4450-bbff-9516873e08a0); stop or recycle it before resuming"] got [200,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1973869) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-spawn-on-its-task-is-in-flight-and-then-names-the-new-holder: kept <home>/loom-judge/r-6c85c770024ca35073f309dfa4d787298b203dee-6ac284c9/t/judge-failures/db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-spawn-on-its-task-is-1796474925954.log
+
+EXIT=1

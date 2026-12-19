@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb-lane2/packages/daemon/.judge-mutant-m1455-checkout-dedupe-ignores-the-owners-reset/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  manager-checkout-after-a-reset-made-while-main-is-detached-refuses-the-same-tip-again-and-files-a-fresh-alert  when the owner's reset runs while canonical is on a detached HEAD it adopts nothing, so after a hand commit on main and a reset the same switch to main is refused again with a message that the alert was just filed, and a second HIGH alert with the same from and to is on file  (7 checks, 27104ms)
+        x (EP3) the refusal says the alert was just filed, not that it already exists -- refusing: branch "master"'s live tip (3a204758) does not match its own trusted baseline (e12c609e) exactly — only an EXACT match to the trust record is adopted, never a descendant or any other move (a mainline_moved_outside_loom event already exists for this episode, HIGH severity). This ALSO fires after a perfectly ordinary manual `git commit` on "master" made outside Loom (e.g. by the owner directly in the canonical repo), or after a genuine Loom landing whose own trust stamp was skipped with no recoverable record of it (e.g. a crash between the squash and the ledger write, card aa7677fa round 20) — Loom cannot tell any of these apart from a forged move, by design (card f683a5ad). Ask the owner to review it, check out "master" THEMSELVES, and only then re-adopt that head with the Git page's "Re-adopt current head" button (human-only; the route behind it: POST /api/projects/:id/mainline-watermark/reset) — that route reads whatever is CURRENTLY checked out, so it must be called AFTER the checkout, never before — before retrying
+        x (EP5) the full ordered HIGH event list is precheck, human-reset carrying the discarded alert, precheck -- expected [["manager-checkout-precheck",null,null],["human-reset","e12c609ed773ac064a66289e074fa4d63d775823","3a204758016d28b82d0dc0713060bafcc692a562"],["manager-checkout-precheck",null,null]] got [["manager-checkout-precheck",null,null],["human-reset","e12c609ed773ac064a66289e074fa4d63d775823","3a204758016d28b82d0dc0713060bafcc692a562"]]
+        x (EP4) a second HIGH alert is on file with the same from and to as the first -- expected [2,true,true,"e12c609ed773ac064a66289e074fa4d63d775823","3a204758016d28b82d0dc0713060bafcc692a562"] got [1,false,false,"e12c609ed773ac064a66289e074fa4d63d775823","3a204758016d28b82d0dc0713060bafcc692a562"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2986005) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] manager-checkout-after-a-reset-made-while-main-is-detached-refuses-the-same-tip-again-and-files-a-fresh-alert: kept <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/out-kept-failures/manager-checkout-after-a-reset-made-while-main-is-detached-refuses-the-same-tip--1797197809250.log
+
+EXIT=1

@@ -1,0 +1,28 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-gateway", "loom"],
+  "testFilter": [
+    "session_feed::tests::",
+    "a_session_change_and_an_inbox_change_reach",
+    "a_batch_waiting_on_its_timer",
+    "the_recorder_signals_reach_a_socket",
+    "the_parts_start_build_makes",
+    "a_fleet_socket_connected_across_the_stop",
+    "the_boot_built_context_starts_a_session"
+  ],
+  "expectTests": [
+    "session_feed::tests::a_panicking_flush_leaves_the_next_mark_able_to_arm",
+    "session_feed::tests::shutdown_awaits_a_flush_that_is_reading_so_its_frames_are_broadcast",
+    "session_feed::tests::shutdown_drops_a_batch_that_only_waits_on_the_timer_and_a_later_mark_does_nothing",
+    "session_feed::tests::arming_a_closed_feed_spawns_no_timer",
+    "a_session_change_and_an_inbox_change_reach_a_connected_socket_as_their_frames",
+    "a_batch_waiting_on_its_timer_does_not_keep_the_store_open_past_the_teardown",
+    "the_recorder_signals_reach_a_socket_on_the_gateway_states_own_hub_and_the_teardown_closes_the_store",
+    "the_parts_start_build_makes_do_not_keep_the_store_open_once_they_are_dropped",
+    "a_fleet_socket_connected_across_the_stop_is_closed_by_it_and_the_store_still_closes",
+    "start::tests::the_boot_built_context_starts_a_session_over_the_environments_directories"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8024-a-rate-limit-clear-replays-the-last-prompt-into-a-busy-session",
+  "firstPass": "killed",
+  "scenario": "pty-rate-limit-clear-on-a-busy-session-that-was-never-parked-types-nothing-again",
+  "check": "the sleep line was typed once and the engine started one sleep -- expected [1,1] got [2,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the sleep line was typed once and the engine started one sleep -- expected [1,1] got [2,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the sleep line was typed once and the engine started one sleep -- expected [1,1] got [2,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "226434a327e90f359e3f3e33641a128aa5bbabb8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T11:54:57.569Z"
+ }
+]

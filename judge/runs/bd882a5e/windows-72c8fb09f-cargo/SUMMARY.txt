@@ -1,0 +1,17 @@
+sourceTree=f26ff89704b12d4ba6f9be68a28339111cdf1d17
+snapshotTree=90e00fe8a0dcc711a39ece733eba27f789ff7d74
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom,loom-mcp,loom-store
+locked=true
+testFilter=recycle::watch::tests,recycle::recovery::tests,recycle::text::tests,recycle_settle::halted,recycle_guard::tests,recycle_reattempt::tests
+expectTests=recycle::watch::tests::a_dead_successor_with_nothing_to_keep_is_reclaimed_at_once,recycle::watch::tests::the_slow_poll_after_the_alert_is_a_bounded_interval_not_a_spin,recycle::watch::tests::a_daemon_stop_ends_a_watching_task,recycle::recovery::tests::a_pause_refuses_unless_the_caller_ignores_it,recycle::text::tests::the_live_refusal_is_the_reference_text_in_full,resume::tests::recycle_settle::halted::a_halt_files_both_nudge_rows_whole_and_leaves_the_halted_marker_to_the_boot,resume::tests::recycle_settle::halted::a_clean_reattempt_resolves_hands_the_note_on_and_retires_the_predecessor,resume::tests::recycle_settle::halted::a_halted_successors_self_recycle_is_refused_once_per_channel_while_its_predecessor_is_live,resume::tests::recycle_settle::halted::a_dead_predecessors_handoff_is_settled_forward_from_the_successor_only_once_the_fault_is_gone,resume::tests::recycle_settle::halted::the_late_ready_cancel_spares_a_question_filed_before_the_alert,recycle_guard::tests::a_reattempt_and_a_watch_released_together_settle_the_lineage_exactly_one_way,recycle_guard::tests::the_guard_split_from_its_write_lets_both_paths_settle_the_same_lineage,recycle_guard::tests::a_resolved_lineage_is_never_reclaimed,recycle_reattempt::tests::a_resolved_reattempt_answers_the_workers_moved_and_the_successor,recycle_reattempt::tests::only_a_manager_may_reattempt
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=54 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=72c8fb09fbe174a189de86b0a37f8ad6f9cc053b	run=49056136866.1

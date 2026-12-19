@@ -1,0 +1,264 @@
+RAM-GATE MemAvailable=14768944KB min=2621440KB waited=0s at 2026-12-08T06:28:16.964Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded bitflags v2.13.2
+  Downloaded errno v0.3.15
+  Downloaded foldhash v0.2.0
+  Downloaded find-msvc-tools v0.1.15
+  Downloaded icu_provider v2.4.0
+  Downloaded hashlink v0.12.2
+  Downloaded yoke-derive v0.8.4
+  Downloaded cfg-if v1.0.5
+  Downloaded form_urlencoded v1.2.2
+  Downloaded idna_adapter v1.2.2
+  Downloaded yoke v0.8.4
+  Downloaded cc v1.11.2
+  Downloaded fallible-iterator v0.3.0
+  Downloaded getrandom v0.4.3
+  Downloaded unicode-general-category v1.1.0
+  Downloaded icu_locale_core v2.4.0
+  Downloaded icu_properties v2.4.0
+  Downloaded zerofrom v0.1.8
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded idna v1.1.0
+  Downloaded rusqlite v0.43.0
+  Downloaded zerotrie v0.2.5
+  Downloaded hashbrown v0.17.1
+  Downloaded icu_properties_data v2.4.0
+  Downloaded pkg-config v0.3.34
+  Downloaded signal-hook-registry v1.4.8
+  Downloaded once_cell v1.21.4
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded utf8_iter v1.1.0
+  Downloaded displaydoc v0.2.7
+  Downloaded percent-encoding v2.3.2
+  Downloaded pin-project-lite v0.2.17
+  Downloaded itoa v1.0.19
+  Downloaded tokio-macros v2.7.2
+  Downloaded zerovec-derive v0.11.7
+  Downloaded potential_utf v0.1.6
+  Downloaded serde_derive v1.0.229
+  Downloaded tracing-core v0.1.36
+  Downloaded quote v1.0.47
+  Downloaded serde_path_to_error v0.1.20
+  Downloaded shlex v2.0.1
+  Downloaded synstructure v0.14.0
+  Downloaded thiserror v2.0.21
+  Downloaded tinystr v0.8.5
+  Downloaded utf_types v1.0.0
+  Downloaded writeable v0.6.4
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded zmij v1.0.23
+  Downloaded thiserror-impl v2.0.21
+  Downloaded tracing-attributes v0.1.31
+  Downloaded unicode-ident v1.0.27
+  Downloaded equivalent v1.0.3
+  Downloaded smallvec v1.16.5
+  Downloaded bytes v1.12.1
+  Downloaded litemap v0.8.3
+  Downloaded proc-macro2 v1.0.107
+  Downloaded serde_core v1.0.229
+  Downloaded socket2 v0.6.5
+  Downloaded indexmap v2.14.2
+  Downloaded mio v1.2.5
+  Downloaded serde v1.0.229
+  Downloaded url v2.5.8
+  Downloaded uuid v1.29.2
+  Downloaded icu_collections v2.4.0
+  Downloaded memchr v2.8.3
+  Downloaded zerovec v0.11.9
+  Downloaded icu_normalizer v2.4.0
+  Downloaded serde_json v1.0.154
+  Downloaded vcpkg v0.2.15
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded tracing v0.1.44
+  Downloaded libc v0.2.191
+  Downloaded tokio v1.54.1
+  Downloaded libsqlite3-sys v0.40.0
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling serde_core v1.0.229
+   Compiling foldhash v0.2.0
+   Compiling smallvec v1.16.5
+   Compiling hashbrown v0.17.1
+   Compiling libc v0.2.191
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling equivalent v1.0.3
+   Compiling percent-encoding v2.3.2
+   Compiling serde v1.0.229
+   Compiling itoa v1.0.19
+   Compiling serde_json v1.0.154
+   Compiling form_urlencoded v1.2.2
+   Compiling indexmap v2.14.2
+   Compiling memchr v2.8.3
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling vcpkg v0.2.15
+   Compiling cc v1.11.2
+   Compiling pkg-config v0.3.34
+   Compiling getrandom v0.4.3
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling cfg-if v1.0.5
+   Compiling unicode-general-category v1.1.0
+   Compiling thiserror v2.0.21
+   Compiling pin-project-lite v0.2.17
+   Compiling once_cell v1.21.4
+   Compiling synstructure v0.14.0
+   Compiling libsqlite3-sys v0.40.0
+   Compiling tracing-core v0.1.36
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling tracing-attributes v0.1.31
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling signal-hook-registry v1.4.8
+   Compiling url v2.5.8
+   Compiling socket2 v0.6.5
+   Compiling loom-contract v0.0.0 (<home>/work/loom/loom/crates/loom-contract)
+   Compiling mio v1.2.5
+   Compiling hashlink v0.12.2
+   Compiling bytes v1.12.1
+   Compiling bitflags v2.13.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling tokio v1.54.1
+   Compiling tracing v0.1.44
+   Compiling uuid v1.29.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling rusqlite v0.43.0
+   Compiling loom-store v0.0.0 (<home>/work/loom/loom/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 38.02s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-fc3a7d0ef22e1285)
+
+running 4 tests
+test usage::tests::the_task_members_are_left_out_when_not_asked_for ... ok
+test usage::tests::a_whole_sum_prints_without_a_fraction_and_a_ratio_of_one_prints_one ... ok
+test usage::tests::the_ratio_is_none_unless_the_denominator_is_positive ... ok
+test usage::tests::a_breakdown_row_lists_its_own_members_before_the_measures ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 319 filtered out; finished in 0.00s
+
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-b4b0d68f3424e3a0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-29bbe34662d0be99)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-888aa8f22b5a7c7e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_store-f05095c67a277bda)
+
+running 41 tests
+test run_events::tests::events_list_newest_first_with_a_tie_listing_the_later_insert_first ... ok
+test run_events::tests::an_event_round_trips_with_its_detail_and_ids ... ok
+test run_events::tests::a_malformed_or_empty_detail_reads_as_null_where_ts_throws ... ok
+test run_events::tests::the_default_page_is_two_hundred ... ok
+test run_usage::tests::a_whole_sum_serializes_as_an_integer_and_a_row_lists_its_own_members_first ... ok
+test run_usage::tests::an_empty_window_is_all_zero_with_no_rows ... ok
+test run_usage::tests::breakdowns_rank_by_cost_and_carry_the_display_names_with_the_owning_project ... ok
+test run_usage::tests::one_project_scopes_the_window_and_all_or_none_is_every_project ... ok
+test run_usage::tests::the_totals_count_only_runs_with_a_snapshot_inside_the_window ... ok
+test runs::tests::a_failure_leaves_a_completed_timed_out_or_cancelled_run_alone_and_overwrites_a_failed_one ... ok
+test runs::tests::a_keys_sums_serialize_as_javascript_writes_them_for_the_cap_rejection_detail ... ok
+test runs::tests::a_keys_token_and_spend_sums_cover_its_retained_snapshots_from_the_cutoff_on ... ok
+test runs::tests::a_malformed_stored_json_column_reads_as_null ... ok
+test runs::tests::a_result_completes_the_run_and_a_failure_ends_it_with_the_given_status_and_error ... ok
+test runs::tests::a_run_is_found_by_its_session_and_a_project_lists_its_runs_newest_first ... ok
+test runs::tests::a_run_round_trips_every_field ... ok
+test runs::tests::a_run_without_both_a_key_and_an_idempotency_key_claims_nothing ... ok
+test runs::tests::a_second_live_run_for_a_pair_is_the_typed_conflict_and_a_failed_first_run_frees_the_pair ... ok
+test runs::tests::a_status_change_stamps_started_at_only_when_given ... ok
+test runs::tests::a_teardown_patch_changes_only_the_columns_it_names ... ok
+test runs::tests::an_absent_input_is_stored_as_json_null_and_an_absent_schema_result_and_usage_as_sql_null ... ok
+test runs::tests::in_flight_runs_are_the_queued_starting_and_running_ones_oldest_first ... ok
+test runs::tests::racing_claims_of_one_pair_insert_exactly_one_run_and_the_rest_read_it ... ok
+test runs::tests::a_failed_timed_out_or_cancelled_run_does_not_hold_its_idempotency_pair ... ok
+test runs::tests::the_claim_split_into_lookup_then_insert_lets_every_racer_believe_it_may_start_a_run ... ok
+test runs::tests::the_store_methods_reach_the_free_functions ... ok
+test session_usage::tests::a_platform_session_is_overhead_whatever_task_id_its_sample_carries ... ok
+test session_usage::tests::an_empty_window_is_all_zero_with_a_null_ratio_and_a_whole_sum_prints_as_an_integer ... ok
+test session_usage::tests::by_session_is_ranked_by_cost_and_capped_at_fifty ... ok
+test session_usage::tests::days_group_by_the_iso_date_ascending ... ok
+test session_usage::tests::one_project_scopes_every_breakdown_and_breakdown_rows_name_their_agent_project_and_session_role ... ok
+test session_usage::tests::the_task_partition_puts_every_sample_in_exactly_one_bucket ... ok
+test session_usage::tests::totals_sum_every_delta_in_the_window_and_carry_their_own_cache_hit_ratio ... ok
+test usage_samples::tests::a_sample_round_trips_into_its_columns ... ok
+test session_usage::tests::rows_of_equal_cost_rank_the_one_with_more_samples_first_in_every_breakdown ... ok
+test usage_samples::tests::a_sample_with_every_token_count_zero_is_activity_of_zero_and_not_none ... ok
+test usage_samples::tests::activity_is_none_without_a_sample_and_the_sum_of_every_token_kind_with_one ... ok
+test usage_samples::tests::the_window_filter_scopes_one_project_and_treats_none_and_all_as_every_project ... ok
+test usage_samples::tests::clearing_empties_the_table_and_counts_the_rows ... ok
+test usage_samples::tests::pruning_removes_the_samples_strictly_before_the_cutoff_and_counts_them ... ok
+test usage_samples::tests::the_persisted_totals_sum_each_sessions_samples ... ok
+
+test result: ok. 41 passed; 0 failed; 0 ignored; 0 measured; 778 filtered out; finished in 2.43s
+
+     Running tests/home_lock_fork.rs (target/debug/deps/home_lock_fork-c78161ed2795b064)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/home_reclaim.rs (target/debug/deps/home_reclaim-018d51d5c80384a4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-987385eec3917cee)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

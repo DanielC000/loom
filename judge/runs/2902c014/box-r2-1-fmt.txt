@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=29795260KB min=524288KB waited=0s at 2026-12-19T15:48:17.362Z
+judgebox run, commit 5f45fbf8fc1af2f8efe3bec81ce609e4f89954f9 tree 2155f90b6dcf856e2e035ed252b85060e1761305 (card 2902c014, leg fmt, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 114980740
+MEM MemAvailable: 11326024 kB
+Diff in <home>/loom-judge/2902c014-fmt-820/crates/loom-skills/src/inject/place/tests.rs:110:
+     let mut names = ["taken", "fresh"].into_iter().map(str::to_owned);
+     let probe = Probe::create_named(&HomeRoot::new(scratch.clone()), &mut || names.next().unwrap()).unwrap();
+     assert_eq!(probe.dir, scratch.join("tmp").join("loom-skill-wouldplace-fresh"));
+-    assert_eq!(read(&scratch.join("tmp").join("loom-skill-wouldplace-taken").join("planted")), "p", "the pre-existing directory is untouched");
++    assert_eq!(
++        read(&scratch.join("tmp").join("loom-skill-wouldplace-taken").join("planted")),
++        "p",
++        "the pre-existing directory is untouched"
++    );
+     drop(probe);
+     assert!(scratch.join("tmp").join("loom-skill-wouldplace-taken").exists(), "and is never removed by the probe's cleanup");
+     assert!(!scratch.join("tmp").join("loom-skill-wouldplace-fresh").exists());
+Diff in <home>/loom-judge/2902c014-fmt-820/crates/loom-skills/src/inject/testing.rs:77:
+     fs::create_dir_all(&worktrees).unwrap();
+     write(&tmp.path().join("fragment.md"), "FRAGMENT\n");
+     let (tracked, clock) = (Arc::new(FakeTracked::default()), Arc::new(FakeClock(AtomicU64::new(T0))));
+-    let mut env = InjectEnv::new(store.clone(), worktrees.clone(), tmp.path().join("fragment.md"), crate::fs_guard::HomeRoot::new(tmp.path().join("scratch")));
++    let mut env = InjectEnv::new(
++        store.clone(),
++        worktrees.clone(),
++        tmp.path().join("fragment.md"),
++        crate::fs_guard::HomeRoot::new(tmp.path().join("scratch")),
++    );
+     if !fail_closed {
+         env.tracked = tracked.clone();
+     }
+EXIT-fmt=1
+EXIT-leg-fmt=1
+EXIT=1

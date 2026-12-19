@@ -1,0 +1,322 @@
+[
+ {
+  "id": "m4900-a-timed-park-wake-does-not-resume-the-worker",
+  "firstPass": "killed",
+  "scenario": "worker-park-timed-wake-resumes-the-same-engine-session-delivers-its-note-and-clears-the-park",
+  "check": "the engine booted again on the same engine session: resume id, own id, no fork flag and the session row's id after the note -- expected [\"438ffde8-07aa-4d7a-9bdb-22c49ac25538\",\"438ffde8-07aa-4d7a-9bdb-22c49ac25538\",false,\"438ffde8-07aa-4d7a-9bdb-22c49ac25538\"] got [null,null,false,\"438ffde8-07aa-4d7a-9bdb-22c49ac25538\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the engine booted again on the same engine session: resume id, own id, no fork flag and the session row's id after the note -- expected [\"3a1a8941-e58f-40ca-bbb6-b511ae2d541f\",\"3a1a8941-e58f-40ca-bbb6-b511ae2d541f\",false,\"3a1a8941-e58f-40ca-bbb6-b511ae2d541f\"] got [null,null,false,\"3a1a8941-e58f-40ca-bbb6-b511ae2d541f\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the engine booted again on the same engine session: resume id, own id, no fork flag and the session row's id after the note -- expected [\"1b621c87-761b-4509-bcb4-0cc091754780\",\"1b621c87-761b-4509-bcb4-0cc091754780\",false,\"1b621c87-761b-4509-bcb4-0cc091754780\"] got [null,null,false,\"1b621c87-761b-4509-bcb4-0cc091754780\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4901-a-due-park-wake-ignores-a-full-worker-cap",
+  "firstPass": "killed",
+  "scenario": "worker-park-holds-no-cap-slot-and-a-due-wake-at-a-full-cap-is-deferred-kept-and-announced-to-the-manager-once-until-a-slot-frees",
+  "check": "exactly one deferral event names the full cap, and the deferred worker is still parked and exited -- expected [[{\"phase\":\"cap_full\",\"cap\":1,\"live\":1}],\"exited\",true] got [[],\"live\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one deferral event names the full cap, and the deferred worker is still parked and exited -- expected [[{\"phase\":\"cap_full\",\"cap\":1,\"live\":1}],\"exited\",true] got [[],\"live\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one deferral event names the full cap, and the deferred worker is still parked and exited -- expected [[{\"phase\":\"cap_full\",\"cap\":1,\"live\":1}],\"exited\",true] got [[],\"live\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4902-a-deferred-park-wake-notifies-the-manager-every-tick",
+  "firstPass": "killed",
+  "scenario": "worker-park-holds-no-cap-slot-and-a-due-wake-at-a-full-cap-is-deferred-kept-and-announced-to-the-manager-once-until-a-slot-frees",
+  "check": "exactly one deferral event names the full cap, and the deferred worker is still parked and exited -- expected [[{\"phase\":\"cap_full\",\"cap\":1,\"live\":1}],\"exited\",true] got [[{\"phase\":\"cap_full\",\"cap\":1,\"live\":1},{\"phase\":\"cap_full\",\"cap\":1,\"live\":1},{\"phase\":\"cap_full\",\"cap\":1,\"live\":1},{\"phase\":\"cap_f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one deferral event names the full cap, and the deferred worker is still parked and exited -- expected [[{\"phase\":\"cap_full\",\"cap\":1,\"live\":1}],\"exited\",true] got [[{\"phase\":\"cap_full\",\"cap\":1,\"live\":1},{\"phase\":\"cap_full\",\"cap\":1,\"live\":1},{\"phase\":\"cap_full\",\"cap\":1,\"live\":1},{\"phase\":\"cap_f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one deferral event names the full cap, and the deferred worker is still parked and exited -- expected [[{\"phase\":\"cap_full\",\"cap\":1,\"live\":1}],\"exited\",true] got [[{\"phase\":\"cap_full\",\"cap\":1,\"live\":1},{\"phase\":\"cap_full\",\"cap\":1,\"live\":1},{\"phase\":\"cap_full\",\"cap\":1,\"live\":1},{\"phase\":\"cap_f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4904-a-park-with-queued-direction-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-park-is-refused-while-manager-direction-is-queued-for-the-worker-and-nothing-changes",
+  "check": "the park is refused queued-direction, whole, and changes nothing, queue included -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"queued-direction\",\"message\":\"the worker has queued, unconsumed direction; let it drain and act on it first\"},{\"listed\":true,\"processState\":\"liv",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the park is refused queued-direction, whole, and changes nothing, queue included -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"queued-direction\",\"message\":\"the worker has queued, unconsumed direction; let it drain and act on it first\"},{\"listed\":true,\"processState\":\"liv",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the park is refused queued-direction, whole, and changes nothing, queue included -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"queued-direction\",\"message\":\"the worker has queued, unconsumed direction; let it drain and act on it first\"},{\"listed\":true,\"processState\":\"liv",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4905-a-park-during-a-batch-merge-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-park-is-refused-while-a-merge-batch-the-worker-is-a-candidate-of-is-in-flight-and-the-batch-lands-both-branches",
+  "check": "the park of a candidate is refused merge-in-flight, whole, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"merge-in-flight\",\"message\":\"a merge for this worker's task is in flight; park after it settles\"},{\"listed\":true,\"processState\":\"live\",\"parked\":",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the park of a candidate is refused merge-in-flight, whole, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"merge-in-flight\",\"message\":\"a merge for this worker's task is in flight; park after it settles\"},{\"listed\":true,\"processState\":\"live\",\"parked\":",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the park of a candidate is refused merge-in-flight, whole, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"merge-in-flight\",\"message\":\"a merge for this worker's task is in flight; park after it settles\"},{\"listed\":true,\"processState\":\"live\",\"parked\":",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4906-a-resume-during-a-merge-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-resume-of-a-stopped-worker-is-refused-while-its-merge-gate-is-held",
+  "check": "the resume is refused merge-in-flight, whole, and changes nothing -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"merge-in-flight\",\"message\":\"a merge or gate for that worker's task is in flight; retry after it settles\"},{\"listed\":true,\"processState\":\"dangl",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the resume is refused merge-in-flight, whole, and changes nothing -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"merge-in-flight\",\"message\":\"a merge or gate for that worker's task is in flight; retry after it settles\"},{\"listed\":true,\"processState\":\"dangl",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the resume is refused merge-in-flight, whole, and changes nothing -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"merge-in-flight\",\"message\":\"a merge or gate for that worker's task is in flight; retry after it settles\"},{\"listed\":true,\"processState\":\"dangl",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4907-a-park-at-the-pending-wake-maximum-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-park-at-the-pending-wake-maximum-is-refused-too-many-wakes-and-changes-nothing",
+  "check": "the park is refused too-many-wakes, whole, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"too-many-wakes\",\"message\":\"the worker already has the maximum number of pending wakes; cancel one (wake_cancel) before parking, since a park al",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the park is refused too-many-wakes, whole, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"too-many-wakes\",\"message\":\"the worker already has the maximum number of pending wakes; cancel one (wake_cancel) before parking, since a park al",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the park is refused too-many-wakes, whole, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"too-many-wakes\",\"message\":\"the worker already has the maximum number of pending wakes; cancel one (wake_cancel) before parking, since a park al",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4910-an-exit-of-a-parked-worker-is-reported-as-a-strand",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ }
+]

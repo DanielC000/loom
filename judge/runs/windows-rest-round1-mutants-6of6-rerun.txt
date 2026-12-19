@@ -1,0 +1,4 @@
+OK   m1039-instructions-loaded-dedupe-ignores-the-reason  exit=1  killed by hook-instructions-loaded-files-one-event-per-distinct-load: x the repeat filed nothing: one event per distinct (file, type, reason) -- expected ["/repo/CLAUDE.md|Project|compact","/repo/CLAUDE.md|Project|sessio  21s
+OK   m1040-instructions-loaded-dedupe-ignores-the-file  exit=1  killed by hook-instructions-loaded-files-one-event-per-distinct-load: x the repeat filed nothing: one event per distinct (file, type, reason) -- expected ["/repo/CLAUDE.md|Project|compact","/repo/CLAUDE.md|Project|sessio  22s
+
+2/2 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

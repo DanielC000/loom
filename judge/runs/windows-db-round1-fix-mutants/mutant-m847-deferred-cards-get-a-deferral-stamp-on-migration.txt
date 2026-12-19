@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp  method: hand-written CREATE. A tasks table written by a release before deferral stamps, that has deferred but no deferred_at, deferred_reason, deferred_stuck or version, opens in place: a card that was deferred stays deferred and its stamp and reason read null, never a time or reason made up  (8 checks, 8251ms)
+        x its deferral stamp and reason read null, never a made-up time or reason -- expected [null,null] got ["2026-01-01T00:00:00.000Z",null]
+        x the list read agrees -- expected [true,null,null] got [true,"2026-01-01T00:00:00.000Z",null]
+        x the reason is stored and a stamp is now recorded from this write, not before -- expected ["confirmed with the owner: still gated on the Q3 infra migration",true] got ["confirmed with the owner: still gated on the Q3 infra migration",false]
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped
+
+--- stderr ---
+(node:20708) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

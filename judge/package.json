@@ -1,0 +1,12 @@
+{
+  "name": "loom-judge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone black-box parity harness for a Loom daemon (TS today, Rust later). Zero dependencies; drives a daemon process over REST, WS, MCP and the hook endpoint only.",
+  "scripts": {
+    "judge": "node run.mjs",
+    "judge:mutants": "node mutants/run-mutants.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

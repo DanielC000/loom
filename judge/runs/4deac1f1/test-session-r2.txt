@@ -1,0 +1,93 @@
+RAM-GATE FreePhysicalMemory=2971232KB min=524288KB waited=1s at 2026-12-17T00:29:06.814Z
+# MemAvailable=10453664kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): ac6b14c2c05ecc4ba3c1b714b79c2cf89e57de7b
+# leg: tests  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ nice -n 10 cargo test -j 4 --locked -p loom-session --no-fail-fast -- --test-threads=4
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg_aliases v0.1.1
+   Compiling thiserror v1.0.69
+   Compiling nix v0.28.0
+   Compiling anyhow v1.0.104
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling once_cell v1.21.4
+   Compiling thiserror v2.0.21
+   Compiling bitflags v2.13.2
+   Compiling tracing-core v0.1.36
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling downcast-rs v1.2.1
+   Compiling log v0.4.35
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling serial2 v0.2.39
+   Compiling socket2 v0.6.5
+   Compiling shell-words v1.1.1
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling tokio v1.54.1
+   Compiling thiserror-impl v1.0.69
+   Compiling tracing-attributes v0.1.31
+   Compiling filedescriptor v0.8.3
+   Compiling tracing v0.1.44
+   Compiling portable-pty v0.9.0
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/r-4deac1f1-r2/tree/crates/loom-pty)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/r-4deac1f1-r2/tree/crates/loom-session)
+error[E0533]: expected value, found struct variant `EnqueueOutcome::Queued`
+    --> crates/loom-session/src/tests.rs:1037:69
+     |
+1037 |     assert_eq!(handle.enqueue(agent("w", "later"), false).await, Ok(EnqueueOutcome::Queued));
+     |                                                                     ^^^^^^^^^^^^^^^^^^^^^^ not a value
+     |
+help: you might have meant to create a new value of the struct
+     |
+1037 -     assert_eq!(handle.enqueue(agent("w", "later"), false).await, Ok(EnqueueOutcome::Queued));
+1037 +     assert_eq!(handle.enqueue(agent("w", "later"), false).await, Ok(EnqueueOutcome::Queued { position: /* value */, busy_for_ms: /* value */ });
+     |
+
+error[E0533]: expected value, found struct variant `EnqueueOutcome::Queued`
+    --> crates/loom-session/src/actor.rs:1095:66
+     |
+1095 |         assert_eq!(actor.enqueue(agent("w", "later"), false), Ok(EnqueueOutcome::Queued));
+     |                                                                  ^^^^^^^^^^^^^^^^^^^^^^ not a value
+     |
+help: you might have meant to create a new value of the struct
+     |
+1095 -         assert_eq!(actor.enqueue(agent("w", "later"), false), Ok(EnqueueOutcome::Queued));
+1095 +         assert_eq!(actor.enqueue(agent("w", "later"), false), Ok(EnqueueOutcome::Queued { position: /* value */, busy_for_ms: /* value */ });
+     |
+
+error[E0533]: expected value, found struct variant `EnqueueOutcome::Queued`
+    --> crates/loom-session/src/actor.rs:1114:66
+     |
+1114 |         assert_eq!(actor.enqueue(agent("w", "later"), false), Ok(EnqueueOutcome::Queued));
+     |                                                                  ^^^^^^^^^^^^^^^^^^^^^^ not a value
+     |
+help: you might have meant to create a new value of the struct
+     |
+1114 -         assert_eq!(actor.enqueue(agent("w", "later"), false), Ok(EnqueueOutcome::Queued));
+1114 +         assert_eq!(actor.enqueue(agent("w", "later"), false), Ok(EnqueueOutcome::Queued { position: /* value */, busy_for_ms: /* value */ });
+     |
+
+error[E0533]: expected value, found struct variant `EnqueueOutcome::Queued`
+    --> crates/loom-session/src/actor.rs:1148:65
+     |
+1148 |         assert_eq!(actor.enqueue(agent("w", "held"), false), Ok(EnqueueOutcome::Queued));
+     |                                                                 ^^^^^^^^^^^^^^^^^^^^^^ not a value
+     |
+help: you might have meant to create a new value of the struct
+     |
+1148 -         assert_eq!(actor.enqueue(agent("w", "held"), false), Ok(EnqueueOutcome::Queued));
+1148 +         assert_eq!(actor.enqueue(agent("w", "held"), false), Ok(EnqueueOutcome::Queued { position: /* value */, busy_for_ms: /* value */ });
+     |
+
+For more information about this error, try `rustc --explain E0533`.
+error: could not compile `loom-session` (lib test) due to 4 previous errors
+warning: build failed, waiting for other jobs to finish...
+EXIT=101
+EXIT=0

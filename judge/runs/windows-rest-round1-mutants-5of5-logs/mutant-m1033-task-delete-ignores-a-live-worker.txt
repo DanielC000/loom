@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-task-delete-refuses-a-card-with-a-live-worker  DELETE /api/tasks/:id removes a card and is idempotent on an unknown id, refuses with 400 and removes nothing while a live worker is bound to the card, and deletes it once that worker has stopped  (7 checks, 9667ms)
+        x a card with a live worker bound is refused -- expected [400,true] got [200,false]
+        x and survives -- expected 200 got 404
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped
+
+--- stderr ---
+(node:19036) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

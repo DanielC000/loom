@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4300-solo-squash-step-drops-the-fallback-identity",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-behind-main-needs-a-git-identity",
+  "check": "with no git identity the confirm lands anyway, not refused as a squash failure -- expected [true,null] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "with no git identity the confirm lands anyway, not refused as a squash failure -- expected [true,null] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "with no git identity the confirm lands anyway, not refused as a squash failure -- expected [true,null] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6442b2dbf1572ea0992b7d5bb5107cb5f3c5d43c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T17:50:11.252Z"
+ }
+]

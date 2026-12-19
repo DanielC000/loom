@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3667-a-settled-merge-op-still-parks-its-worker-while-it-is-retained",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one",
+  "check": "(f) one notice for the worker whose merge has just settled, the whole did-NOT-report copy and no merge-parked one -- expected [1,true] got [1,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(f) one notice for the worker whose merge has just settled, the whole did-NOT-report copy and no merge-parked one -- expected [1,true] got [1,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(f) one notice for the worker whose merge has just settled, the whole did-NOT-report copy and no merge-parked one -- expected [1,true] got [1,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1e6a6b585d2788e2f1740674f7fa74b9356744f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ },
+ {
+  "id": "m3668-a-settled-merge-op-is-never-evicted-from-the-workers-row",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one",
+  "check": "(e setup) the settled merge op is gone from the worker's row once its retention has passed",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(e setup) the settled merge op is gone from the worker's row once its retention has passed",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(e setup) the settled merge op is gone from the worker's row once its retention has passed",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1e6a6b585d2788e2f1740674f7fa74b9356744f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T02:20:23.591Z"
+ }
+]

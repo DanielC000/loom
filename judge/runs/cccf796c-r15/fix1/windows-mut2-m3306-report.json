@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3306-the-boot-pass-reads-a-projects-registry-keys-before-its-primary-repo",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "(setup) the pass read the project's primary repo before its registry key, the order every later boot read is anchored on -- expected [\"primary\",\"zz-tail\"] got [\"zz-tail\",\"primary\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the pass read the project's primary repo before its registry key, the order every later boot read is anchored on -- expected [\"primary\",\"zz-tail\"] got [\"zz-tail\",\"primary\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the pass read the project's primary repo before its registry key, the order every later boot read is anchored on -- expected [\"primary\",\"zz-tail\"] got [\"zz-tail\",\"primary\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47cddcbe11e5ffee5ffc6200f4159fc4213a4082",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:18:09.162Z"
+ }
+]

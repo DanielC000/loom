@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14968016KB min=2621440KB waited=0s at 2026-12-17T12:59:40.193Z
+OK   m8030-a-newer-directive-never-supersedes-an-older-wedged-one  exit=1  killed (rule-3 confirmed) by pty-wedged-message-superseded-by-a-newer-directive-parks-without-a-notice-while-the-newer-one-still-gets-its-own: x the older one's notice is suppressed as superseded and the newer one's carries no marker -- expected ["superseded-by-newer-directive",true,false] go  409s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

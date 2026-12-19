@@ -1,0 +1,78 @@
+RAM-GATE MemAvailable=14811496KB min=2621440KB waited=0s at 2026-12-10T06:11:06.525Z
+chunk 1/40: 32 of 1272 scenarios
+session-engine-runs-in-the-projects-pinned-pty-grid
+companion-lead-mode-flag-rules
+db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one
+db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again
+db-recycling-a-worker-moves-its-scheduled-wakes-to-the-successor
+db-a-landing-retires-a-second-live-session-bound-to-the-same-worktree
+db-setup-home-lead-upgrade-offers-a-card-once-for-an-edited-operator-and-never-rewrites-it
+graceful-stop-snapshots-a-live-session-s-engine-transcript-into-the-archive
+merge-taskless-guarded-paths-refuse-a-taskless-landing-only
+merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-and-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart
+merge-batch-lands-each-branchs-own-commits-contiguously-in-order-of-the-earliest-author-date
+merge-confirm-refuses-a-worker-cut-from-a-commit-the-checked-out-branch-never-incorporated
+merge-quarantine-boot-keeps-the-latch-of-a-plain-folder-untouched-when-a-missing-sibling-repository-of-the-same-enclosing-repository-has-a-torn-latch
+worker-merge-body-lists-at-most-twenty-of-twenty-five-worker-commits
+idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one
+mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory
+mcp-agent-config-writes-keep-a-human-set-permission-mode
+mcp-worker-context-percent-follows-the-stored-tokens-and-model-and-the-report-carries-it-or-says-unknown
+orch-worker-message-idle-delivers-and-busy-queues-at-position-one
+platform-list-all-sessions-summary-full-paging-and-state
+pty-restart-resume-is-one-coherent-turn-per-nudged-session-and-silent-for-the-rest
+pty-context-watcher-global-ratio-override-wins-over-every-projects-own-ratio-in-both-directions
+requests-typed-ask-and-pull-contract
+rest-archived-session-keeps-its-archived-at-when-a-fork-of-it-moves-its-last-activity
+rest-git-read-routes-name-the-cause-when-the-repository-is-broken
+rest-card-policy-waiver-routes-validate-record-audit-and-revoke
+board-column-layout-contract
+contract-tools-list-manager-supervised
+requests-permission-and-credential-answers
+orch-schedule-tools
+platform-skill-tools
+session-kickoff-delivered-after-ready
+
+(node:3705) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  session-engine-runs-in-the-projects-pinned-pty-grid  the engine's own terminal is the project's pinned cols x rows, a plain session and a worker alike, and a project without a pin gets the platform grid  (4 checks, 16148ms)
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 11207ms)
+PASS  db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one  an event trigger in spawn mode whose agent already has a live manager does not start a second manager: the matched events are sent to the live manager as its next prompt, the trigger is filed as fired under it and a spawn redirect is on record  (8 checks, 60942ms)
+PASS  db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again  a halted recycle whose successor was silent past the watch's timeout (one unresolved alert, the halted watch asleep) and then reached ready, with the daemon killed before anything resolved the alert, files exactly one resolved event naming the successor once the restarted daemon has resumed it and it is ready again, and reclaims nothing  (9 checks, 16076ms)
+PASS  db-recycling-a-worker-moves-its-scheduled-wakes-to-the-successor  when a manager recycles a worker, the wakes the worker had scheduled move to the successor with their notes, none is left on the retired session, and the owner can resume the retired session by hand only once the successor has stopped: while the successor is live the resume is refused with a 409 naming it  (10 checks, 23163ms)
+        > callSettled b1-db-r6-killedit.mjs:97<-runner.mjs:281 worker_merge_confirm: answered 1227ms
+PASS  db-a-landing-retires-a-second-live-session-bound-to-the-same-worktree  with a worker and a PLANTED role-less sibling session (as in the recycle scenario) live on one task and worktree, a confirmed landing removes the worktree and leaves no live session bound to it: the landed worker and the sibling are both exited  (10 checks, 24137ms)
+PASS  db-setup-home-lead-upgrade-offers-a-card-once-for-an-edited-operator-and-never-rewrites-it  a stored operator with an edited prompt is not rebound or rewritten by the upgrade boot, one card titled for the upgrade names it with the opt-in steps, the lead pin still lands on it, deleting the card and booting again files none, and after the owner rebinds it by hand a Lead start on it works  (7 checks, 6485ms)
+PASS  graceful-stop-snapshots-a-live-session-s-engine-transcript-into-the-archive  a graceful stop of the daemon archives the transcript of a session that was live and not yet archived, byte for byte  (2 checks, 5681ms)
+PASS  merge-taskless-guarded-paths-refuse-a-taskless-landing-only  with orchestration.tasklessGuardedPaths set, a worker spawned without a card is refused when its branch changes a guarded path (matched case-insensitively, a rename into or out of the path included) with a reason naming the path and the card remedy, an unguarded taskless worker lands, a carded worker on the same path lands, and clearing the list lets the refused worker land  (18 checks, 136251ms)
+PASS  merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-and-safety-tmp-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 3 missing folders sharing torn json-and-safety-tmp latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 2215ms)
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:81<-runner.mjs:281 merge_batch: answered 1797ms
+PASS  merge-batch-lands-each-branchs-own-commits-contiguously-in-order-of-the-earliest-author-date  three branches handed to merge_batch latest first land in order of each branch's earliest author date, a two-commit branch's commits stay together, and only its last commit carries its branch trailer  (4 checks, 61293ms)
+PASS  merge-confirm-refuses-a-worker-cut-from-a-commit-the-checked-out-branch-never-incorporated  a worker cut from the mainline tip is refused with forkPointDiverged, naming both remedies, once the canonical checkout is on an unrelated branch that diverged earlier, with nothing landed and the checkout untouched, while an ordinary worker whose main advanced and was merged into it three times still lands  (12 checks, 51836ms)
+PASS  merge-quarantine-boot-keeps-the-latch-of-a-plain-folder-untouched-when-a-missing-sibling-repository-of-the-same-enclosing-repository-has-a-torn-latch  a genuine latch of a plain folder T, filed at its enclosing repository's key, stays byte for byte as it was, listed with its own fields and tokens' owner, on the boot and on a later boot, when a registered repository X inside the same enclosing repository is missing and has a torn final latch or a torn temp latch of its own, which are left untouched on disk and listed separately as a placeholder for X  (14 checks, 2253ms)
+        > callSettled b1-git-vault-spill-survivors.mjs:116<-runner.mjs:281 worker_merge_confirm: answered 1094ms
+PASS  worker-merge-body-lists-at-most-twenty-of-twenty-five-worker-commits  a 25-commit worker branch lands with a squash body of exactly 20 bullet subjects, the oldest 20, and a visible omission line for the other five  (3 checks, 24082ms)
+PASS  idle-notice-for-a-worker-whose-merge-just-settled-or-was-evicted-is-the-did-not-report-copy-not-the-merge-parked-one  a worker that never reported, whose merge confirm has settled red, draws the did-NOT-report notice both at a turn end inside the retention window of that settled op and, after the op is gone, at a later turn end, never the merge-parked notice  (16 checks, 129601ms)
+PASS  mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory  memory_list on a project with two small notes answers two NDJSON lines and no pointer, and after enough two-thousand-character notes to pass the inline budget answers one pointer object whose file lies under the calling session's own scratch directory and holds one parseable line per note  (8 checks, 6814ms)
+PASS  mcp-agent-config-writes-keep-a-human-set-permission-mode  once a human has set permission.mode to default or plan, an unrelated patch keeps it through every agent route, writing acceptEdits over it is refused naming the stored mode, and the Lead may not unset the key, its prefix or replace it away, while a sibling unset works; with acceptEdits or nothing stored those are allowed  (54 checks, 19718ms)
+PASS  mcp-worker-context-percent-follows-the-stored-tokens-and-model-and-the-report-carries-it-or-says-unknown  after the judge stores a measured ctxInputTokens for two workers, worker_list and worker_status report ctxPct as the rounded share of the model's window (70 for 700000 on a 1M model, 75 for 150000 on the default 200k window), a worker with no measurement stays null, and each worker's own done report reaches the manager as a notification carrying ctx 70% or 75% with the token count or ctx unknown, with the same ctxInputTokens and ctxPct in the stored report event (null for the unmeasured worker)  (15 checks, 29110ms)
+PASS  orch-worker-message-idle-delivers-and-busy-queues-at-position-one  a message to an idle worker is delivered at once, a message to a busy worker is queued at position 1  (2 checks, 24441ms)
+PASS  platform-list-all-sessions-summary-full-paging-and-state  list_all_sessions returns bounded summaries newest first, full:true restores the heavy fields, limit and offset page one stable order, and state selects live, exited or all  (12 checks, 18446ms)
+PASS  pty-restart-resume-is-one-coherent-turn-per-nudged-session-and-silent-for-the-rest  a daemon restart that resumes a requester manager, its worker, a plain session and a bystander manager of another project with nothing to do gives the requester and the worker exactly one turn each, the daemon-restarted note carrying the file-read reset and the requester's code-is-live wording or the worker's continue wording and no bare-continue disclaimer, and gives the plain session and the bystander no turn  (7 checks, 32422ms)
+PASS  pty-context-watcher-global-ratio-override-wins-over-every-projects-own-ratio-in-both-directions  with the daemon's global recycle ratio forced to 0.7, a manager at 60% in a project whose own ratio is 0.2 is not nudged, and a manager at 75% in a project whose own ratio is 0.88 is nudged  (9 checks, 21149ms)
+PASS  requests-typed-ask-and-pull-contract  an ask defaults to a decision, an input ask drops options, a permission ask stores its payload and needs an action, a pull reports lapsed expiries and fulfilment states, and a credential pull is an ack naming its env var  (29 checks, 6801ms)
+PASS  rest-archived-session-keeps-its-archived-at-when-a-fork-of-it-moves-its-last-activity  an archived setup-role session whose pinned skills are dropped by a fork of it has its last activity moved by that fork while the archived list and the by-id read keep reporting the archive instant they reported before, so archivedAt is not the last activity  (13 checks, 5271ms)
+PASS  rest-git-read-routes-name-the-cause-when-the-repository-is-broken  when a project's primary, reference and registered repository directories are no longer git repositories, the primary log, primary branches, reference-repo log and registered-repo log routes each answer a non-200 whose JSON error names the real git failure (it mentions the repository) rather than the generic Internal Server Error  (2 checks, 87ms)
+PASS  rest-card-policy-waiver-routes-validate-record-audit-and-revoke  the human waiver routes refuse a bad body with a 400 and record nothing, a valid waiver flips the requirement to waived and files a waive event, a re-post updates in place, a revoke flips it back, files a revoke event and leaves the sibling kind waived, and a no-op revoke files nothing  (17 checks, 1514ms)
+PASS  board-column-layout-contract  PUT columns validates the layout, rejects a stale editor with 409 and the current layout, and applies a rename  (9 checks, 39ms)
+PASS  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 5210ms)
+PASS  requests-permission-and-credential-answers  a permission answer is validated and records scope and expiry, and a credential answer is acknowledged without ever echoing the secret  (15 checks, 6581ms)
+PASS  orch-schedule-tools  schedule_create validates its cron, and get/update/list round-trip the same schedule  (11 checks, 6594ms)
+PASS  platform-skill-tools  skill_list, skill_write and skill_edit manage user skills behind the confirm gate and refuse bundled skills on a non-dev install  (22 checks, 5481ms)
+PASS  session-kickoff-delivered-after-ready  a worker's kickoff reaches the engine as its first prompt after the SessionStart hook, never on argv  (6 checks, 24143ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+32/32 scenarios green, 376 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 1/40 EXIT=0
+EXIT=0

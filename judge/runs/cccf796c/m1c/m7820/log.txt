@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10498372KB min=2621440KB waited=0s at 2026-12-17T04:58:50.655Z
+OK   m7820-corrupt-legacy-companion-home-is-replaced-by-a-default-r24  exit=1  killed (rule-3 confirmed) by db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once: x (d) a corrupt legacy blob does not stop the boot, is not backfilled and its key is cleaned up -- expected [200,[200,null],null] got [200,[200,{"chan  138s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

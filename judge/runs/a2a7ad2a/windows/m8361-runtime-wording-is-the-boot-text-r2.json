@@ -1,0 +1,22 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "boot::pin_tests::backup_guard::",
+    "a_permanent_delete_over_a_swapped_home"
+  ],
+  "expectTests": [
+    "boot::pin_tests::backup_guard::a_periodic_tick_after_the_home_went_away_and_back_copies_and_rotates_nothing",
+    "boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_home_went_away_and_back_is_refused_and_writes_nothing"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "a2a7ad2a-r2-m8361",
+  "retention_days": 7
+}

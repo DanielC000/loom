@@ -1,0 +1,24 @@
+RAM-GATE FreePhysicalMemory=1245788KB min=524288KB waited=11s at 2026-12-15T15:12:32.064Z
+# MemAvailable=10299348kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 25cd2fc3a5f6a86e8935bba2676ebe318c7a2b65
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): da5ac46350c315d771260502664a2b3601eb451a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 529d087abeaffa9ca60f2df1aa3365730da0209a8eaf2dd816319eae1742a852
++ node judge/tools/scheduler-mutate.mjs cap-breaks-the-pass,no-in-tick-count,manager-cap-counts-auditors,gone-agent-stays-enabled,owner-gate-holds-auditors,owner-gate-never-asked,staleness-read-for-auditors,staleness-note-reaches-auditors,staleness-failure-says-nothing
+RED       cap-breaks-the-pass  [predicted-killer-failed] <- scheduler::tests::a_capped_manager_never_blocks_an_auditor_behind_it_and_the_auditor_budget_is_its_own
+RED       no-in-tick-count  [predicted-killer-failed] <- scheduler::tests::each_start_counts_against_the_budget_within_the_tick
+RED       manager-cap-counts-auditors  [predicted-killer-failed] <- scheduler::tests::the_manager_cap_defers_a_manager_and_records_the_deferral_on_a_transition_only
+RED       gone-agent-stays-enabled  [predicted-killer-failed] <- scheduler::tests::a_schedule_whose_agent_is_gone_is_disabled_silently_and_the_pass_goes_on
+RED       owner-gate-holds-auditors  [predicted-killer-failed] <- scheduler::tests::a_manager_schedule_on_a_board_gated_by_the_owner_is_deferred_and_an_auditor_is_not
+RED       owner-gate-never-asked  [predicted-killer-failed] <- scheduler::tests::a_manager_schedule_on_a_board_gated_by_the_owner_is_deferred_and_an_auditor_is_not
+RED       staleness-read-for-auditors  [predicted-killer-failed] <- scheduler::tests::the_staleness_is_read_once_per_tick_for_managers_only_and_a_failing_read_never_fails_a_fire
+RED       staleness-note-reaches-auditors  [predicted-killer-failed] <- scheduler::tests::the_staleness_is_read_once_per_tick_for_managers_only_and_a_failing_read_never_fails_a_fire
+RED       staleness-failure-says-nothing  [predicted-killer-failed] <- scheduler::tests::the_staleness_is_read_once_per_tick_for_managers_only_and_a_failing_read_never_fails_a_fire
+EXIT=0
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): da5ac46350c315d771260502664a2b3601eb451a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 529d087abeaffa9ca60f2df1aa3365730da0209a8eaf2dd816319eae1742a852
+GIT-DIFF-LINES=0
+EXIT=0

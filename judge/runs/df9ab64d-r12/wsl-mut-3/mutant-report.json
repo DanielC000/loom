@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3747-status-always-reads-voice-replies-off",
+  "firstPass": "killed",
+  "scenario": "ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command",
+  "check": "(/status) reads back what /voice and /lang set -- expected \"🔎 Voice replies: on · Language: pt-BR\" got \"🔎 Voice replies: off · Language: pt-BR\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(/status) reads back what /voice and /lang set -- expected \"🔎 Voice replies: on · Language: pt-BR\" got \"🔎 Voice replies: off · Language: pt-BR\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(/status) reads back what /voice and /lang set -- expected \"🔎 Voice replies: on · Language: pt-BR\" got \"🔎 Voice replies: off · Language: pt-BR\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T10:15:22.992Z"
+ },
+ {
+  "id": "m3748-whoami-adds-a-sender-line-in-a-dm",
+  "firstPass": "killed",
+  "scenario": "ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command",
+  "check": "(/whoami) names the in-app channel and this companion's own chat id and no sender line -- expected \"🪪 Channel: in-app\\nChat: 6f703198-6efa-4a1b-9a9d-e4f003af05a5\" got \"🪪 Channel: in-app\\nChat: 6f703198-6efa-4a1b-9a9d-e4f003af05a5\\nSender: judge\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(/whoami) names the in-app channel and this companion's own chat id and no sender line -- expected \"🪪 Channel: in-app\\nChat: 9b63f903-4151-4191-b8a4-7fff70cfcf34\" got \"🪪 Channel: in-app\\nChat: 9b63f903-4151-4191-b8a4-7fff70cfcf34\\nSender: judge\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(/whoami) names the in-app channel and this companion's own chat id and no sender line -- expected \"🪪 Channel: in-app\\nChat: 1205b5c6-1faf-40cd-abd7-b39f4578c392\" got \"🪪 Channel: in-app\\nChat: 1205b5c6-1faf-40cd-abd7-b39f4578c392\\nSender: judge\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T10:15:22.992Z"
+ },
+ {
+  "id": "m3749-export-count-always-plural",
+  "firstPass": "killed",
+  "scenario": "ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command",
+  "check": "(/export) one message reads singular -- expected \"📤 Conversation export (1 message):\" got \"📤 Conversation export (1 messages):\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(/export) one message reads singular -- expected \"📤 Conversation export (1 message):\" got \"📤 Conversation export (1 messages):\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(/export) one message reads singular -- expected \"📤 Conversation export (1 message):\" got \"📤 Conversation export (1 messages):\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-01T10:15:22.992Z"
+ }
+]

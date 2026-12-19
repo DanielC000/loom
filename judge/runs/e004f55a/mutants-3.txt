@@ -1,0 +1,67 @@
+RAM-GATE FreePhysicalMemory=3069920KB min=524288KB waited=0s at 2026-12-10T15:45:07.753Z
+judgebox run, commit be4240561a6eed84526bb54168ff615cc366c67b tree b1b2525e56945ff96a258a8075952bc09400a291 (card e004f55a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/e004f55a/mutants.json m6872 m6873 m6874 m6875 m6876 m6877
+MEM MemAvailable: 10680832 kB
+== control (unmutated): loom recycle_late will_not_resume  ran=2 failed=0
+== m6872 stranded-banner-drops-for-its-fleet  file=crates/loom/src/recover/late/settle.rs  filter=will_not_resume
+-  No automatic owner exists for its fleet; a human must intervene.",
++  No automatic owner exists; a human must intervene.",
+m6872 KILLED ran=2 failed=1
+test a_recovered_lineage_whose_predecessor_will_not_resume_is_stranded_visibly_and_the_successor_stays_retired ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 25 filtered out; finished in 0.31s
+thread 'a_recovered_lineage_whose_predecessor_will_not_resume_is_stranded_visibly_and_the_successor_stays_retired' (557100) panicked at crates/loom/tests/recycle_late.rs:323:5:
+  left: Some("[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor F never reached SessionStart, and this predecessor is also not resumable. No automatic owner exists; a human must intervene.")
+ right: Some("[loom:orphaned-fleet] A recycle settle for this session was lost to a daemon restart (card 08c81809) — its successor F never reached SessionStart, and this predecessor is also not resumable. No automatic owner exists for its fleet; a human must intervene.")
+== control (unmutated): loom recycle_late a_failed_reparent_write  ran=1 failed=0
+== m6873 deferred-successor-is-retired-only-after-the-lineage-writes  file=crates/loom/src/recover/late/settle.rs  filter=a_failed_reparent_write
+-      fin.retired.insert(fresh_id.to_owned());
+    if store.session_get
++      if store.session_get
+m6873 KILLED ran=1 failed=1
+test a_failed_reparent_write_in_the_deferred_hand_back_still_leaves_the_successor_retired ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.23s
+thread 'a_failed_reparent_write_in_the_deferred_hand_back_still_leaves_the_successor_retired' (558353) panicked at crates/loom/tests/recycle_late.rs:734:5:
+  left: {}
+ right: {"F"}
+== control (unmutated): loom-store lib recycle::tests::the_settle  ran=1 failed=0
+== m6874 settle-finish-never-clears-the-marker  file=crates/loom-store/src/recycle.rs  filter=recycle::tests::the_settle
+-          tx.execute(CLEAR_SETTLE, [predecessor_id])?;
++          ();
+m6874 KILLED ran=1 failed=1
+test recycle::tests::the_settle_event_and_the_marker_clear_land_together ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 948 filtered out; finished in 0.05s
+thread 'recycle::tests::the_settle_event_and_the_marker_clear_land_together' (561822) panicked at crates/loom-store/src/recycle/tests.rs:148:5:
+== control (unmutated): loom recycle_late a_platform_predecessor  ran=1 failed=0
+== m6875 settle-nudge-to-a-platform-lead-is-a-manager-kind  file=crates/loom/src/recover/late/settle.rs  filter=a_platform_predecessor
+-  if platform { NudgeKind::Platform } else { NudgeKind::Manager }
++  NudgeKind::Manager
+m6875 KILLED ran=1 failed=1
+test a_platform_predecessor_is_told_only_about_its_wakes_and_questions ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.42s
+thread 'a_platform_predecessor_is_told_only_about_its_wakes_and_questions' (563888) panicked at crates/loom/tests/recycle_late.rs:308:5:
+  left: Manager
+ right: Platform
+== control (unmutated): loom recycle_late a_stop_after_the_recovered  ran=1 failed=0
+== m6876 settle-deferred-loop-ignores-a-stop  file=crates/loom/src/recover/late/settle.rs  filter=a_stop_after_the_recovered
+-  for pair in early.deferred {
+        if cx.cancel.is_cancelled() {
++  for pair in early.deferred {
+        if false {
+m6876 KILLED ran=1 failed=1
+test a_stop_after_the_recovered_rows_leaves_the_deferred_and_stranded_ones_alone ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.23s
+thread 'a_stop_after_the_recovered_rows_leaves_the_deferred_and_stranded_ones_alone' (565329) panicked at crates/loom/tests/recycle_late.rs:768:5:
+  left: [("P1", true), ("F2", false)]
+ right: [("P1", true)]
+== control (unmutated): loom recycle_late a_stop_after_the_deferred  ran=1 failed=0
+== m6877 settle-stranded-loop-ignores-a-stop  file=crates/loom/src/recover/late/settle.rs  filter=a_stop_after_the_deferred
+-  for stranded in early.stranded {
+        if cx.cancel.is_cancelled() {
++  for stranded in early.stranded {
+        if false {
+m6877 KILLED ran=1 failed=1
+test a_stop_after_the_deferred_rows_leaves_the_stranded_ones_alone ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.36s
+thread 'a_stop_after_the_deferred_rows_leaves_the_stranded_ones_alone' (566695) panicked at crates/loom/tests/recycle_late.rs:797:5:
+EXIT-mutants=0
+EXIT=0

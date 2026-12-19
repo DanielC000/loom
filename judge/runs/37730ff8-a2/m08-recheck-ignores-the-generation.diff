@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/token_sockets.rs b/crates/loom-gateway/src/token_sockets.rs
+index 6696bf1eb..9153662de 100644
+--- a/crates/loom-gateway/src/token_sockets.rs
++++ b/crates/loom-gateway/src/token_sockets.rs
+@@ -118,7 +118,7 @@ impl TokenSockets {
+             Ok(None) => Err(Refused::Changed(TokenChange::Deleted)),
+             Ok(Some(token)) if token.status == KeyStatus::Paused => Err(Refused::Changed(TokenChange::Paused)),
+             Ok(Some(token)) if token.status != KeyStatus::Active => Err(Refused::Changed(TokenChange::Revoked)),
+-            Ok(Some(token)) if token.rotated_at.as_deref() != generation => Err(Refused::Changed(TokenChange::Rotated)),
++            Ok(Some(_)) if generation.is_none() && false => Err(Refused::Changed(TokenChange::Rotated)),
+             Ok(Some(_)) => Ok(registration),
+             Err(error) => {
+                 tracing::error!(%error, "re-reading a gateway token for a socket failed");

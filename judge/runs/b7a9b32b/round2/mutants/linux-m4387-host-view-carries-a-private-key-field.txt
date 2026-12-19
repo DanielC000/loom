@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11737948KB min=2621440KB waited=0s at 2026-12-04T22:02:26.963Z
+OK   m4387-host-view-carries-a-private-key-field  exit=1  killed (rule-3 confirmed) by mcp-lead-host-create-refuses-key-material-and-creates-nothing: x (control) the host view carries exactly the registered fields and no key field -- expected ["address","connectionId","createdAt","hostKeyFingerprint  28s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

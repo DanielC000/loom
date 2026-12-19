@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6577-the-boot-sweep-loses-its-unreadable-skip-and-ref-check\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event  after a restart, a worker whose trailer commit is on main keeps its worktree and card when the stored watermark names a deleted branch, and the sweep files one withheld event naming that branch, while another project's worker is finalized  (9 checks, 165976ms)
+        x the sweep filed one withheld event for the subject project, naming the primary repo, the cause and the deleted branch -- expected [{"projectId":"d362e58d-d8be-4405-a632-3bce9fa17912","repoKey":"primary","cause":"ref-unresolvable","branch":"ghost-r30"}] got []
+FAIL  boot-sweep-keeps-a-worker-landed-on-main-while-the-watermark-row-is-unreadable-and-finalizes-it-once-the-row-is-repaired  after a restart over a corrupt watermark row, a worker whose trailer commit is on main keeps its worktree and card and the sweep files a withheld event; after a second restart over a repaired row it is finalized  (6 checks, 113662ms)
+        x pass 1: the worker was not finalized: no merge done event, its card not done, its worktree and branch kept -- expected [0,false,true,true] got [1,true,false,false]
+PASS  boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark-row-exists  after a restart over a daemon database whose watermark row for the project was removed while it was stopped, a worker whose trailer commit is on main is finalized and no withheld event is filed   (5 checks, 108690ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/3 scenarios green, 20 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:33048) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event: kept <home>\AppData\Local\Temp\judge-failures\boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that--1796787679725.log
+[diag] boot-sweep-keeps-a-worker-landed-on-main-while-the-watermark-row-is-unreadable-and-finalizes-it-once-the-row-is-repaired: kept <home>\AppData\Local\Temp\judge-failures\boot-sweep-keeps-a-worker-landed-on-main-while-the-watermark-row-is-unreadable-a-1796787793395.log
+
+EXIT=1

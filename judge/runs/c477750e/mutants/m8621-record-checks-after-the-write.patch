@@ -1,0 +1,20 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 7e1c64e70..27f393ccb 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -175,7 +175,6 @@ impl ClaudeUsageFile {
+     /// A directory, FIFO or oversize file in the way is replaced (a directory fails to).
+     /// @decision c075805d — the merge is TS `recordClaudeRateLimit` after primary 71f33c042 and 002172660; do not restore the spread-over-old-record write.
+     pub fn record(&self, now_ms: i64, resets_at_seconds: Option<f64>) -> Result<Option<i64>, RecordError> {
+-        let _home = self.admit(RECORD_STAGE).map_err(RecordError::HomeRefused)?;
+         let hit_at = iso_in_range(now_ms).map_err(RecordError::Write)?;
+         let _write = WRITE_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
+         let snapshot = self.read();
+@@ -199,6 +198,7 @@ impl ClaudeUsageFile {
+                 RecordError::Write(error)
+             }
+         })?;
++        let _home = self.admit(RECORD_STAGE).map_err(RecordError::HomeRefused)?;
+         Ok(merged.map(|(ms, _)| (ms / 1000.0).floor() as i64))
+     }
+ 

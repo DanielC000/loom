@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/decide.rs b/crates/loom/src/rate_limit/decide.rs
+index e9726fd4b..0d101c7cc 100644
+--- a/crates/loom/src/rate_limit/decide.rs
++++ b/crates/loom/src/rate_limit/decide.rs
+@@ -218,7 +218,7 @@ fn step_loop_breaker(prev_recap_count: i64, last_resumed_at: Option<&str>, now_m
+     if recaps == 0 {
+         return (0, None, false);
+     }
+-    if recaps as f64 >= cfg.loop_breaker_max_recaps.0 {
++    if recaps as f64 > cfg.loop_breaker_max_recaps.0 {
+         return (recaps, None, true);
+     }
+     let backoff = (cfg.loop_breaker_backoff_base_ms.0 * 2f64.powi(i32::try_from(recaps - 1).unwrap_or(i32::MAX)))

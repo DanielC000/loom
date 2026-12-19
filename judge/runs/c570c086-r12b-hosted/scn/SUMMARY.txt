@@ -1,0 +1,15 @@
+sourceTree=32c086c0f491515aea200f894bda2b00288dbaba
+snapshotTree=0b944525194267c4081693cac13b3a476e4b2958
+jobsPlanned=2
+mode=scenarios
+tag=c570c086-r12b-scen
+oses=linux,windows
+target=ts
+scenarios=mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice,mcp-parked-large-kickoff-is-escalated-once-at-a-restart-intent-boot-and-nudged-only-at-the-next,mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it,lead-parked-by-idle-report-is-woken,stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only-and-a-cancelled-one-never
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=1	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=30d01b049b2e3a3349f1802105a6cf2fc3a8d3f3	run=50485405929.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=30d01b049b2e3a3349f1802105a6cf2fc3a8d3f3	run=50485405929.1

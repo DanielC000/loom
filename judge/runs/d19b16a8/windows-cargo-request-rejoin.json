@@ -1,0 +1,17 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-fspath", "loom-setup-host"],
+  "testFilter": ["a_drive_like_segment", "a_dotdot_above_a_verbatim_unc_share_stops", "a_verbatim_path_with_a_lone_surrogate"],
+  "expectTests": [
+    "tests::a_drive_like_segment_stays_a_name_and_verbatim_forward_slashes_fold_as_node_does",
+    "tests::a_drive_like_segment_is_resolved_under_its_own_directory_and_reaches_nothing_else",
+    "tests::a_dotdot_above_a_verbatim_unc_share_stops_at_the_share_root_unlike_node",
+    "tests::a_verbatim_path_with_a_lone_surrogate_keeps_its_unit_and_folds_its_slash",
+    "project_validate::paths::tests::windows::a_drive_like_segment_stays_a_name_in_resolve_and_the_containment_walk",
+    "project_validate::paths::tests::windows::a_drive_like_segment_in_the_missing_tail_is_rejoined_as_a_name"
+  ],
+  "expectOses": ["windows"],
+  "tag": "d19b16a8-rejoin",
+  "retention_days": 7
+}

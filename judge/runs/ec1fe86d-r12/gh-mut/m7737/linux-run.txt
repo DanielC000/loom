@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14743168KB min=2621440KB waited=0s at 2026-12-17T05:31:18.634Z
+OK   m7737-a-deleted-card-leaves-no-column-marker  exit=1  killed (rule-3 confirmed) by pty-escalation-notice-of-a-card-deleted-while-queued-is-still-delivered-and-says-the-column-is-unknown: x the notice is delivered with its title and the unknown-column marker and no read time -- expected [true,true,false] got [true,false,false]  132s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

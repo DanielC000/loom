@@ -1,0 +1,7 @@
+--- a/crates/loom-store/src/session_limits.rs
++++ b/crates/loom-store/src/session_limits.rs
+@@ -75,3 +75,3 @@
+     let next = match existing {
+-        Some(old) if later_than_new(&old) => old,
++        Some(old) if later_than_new(&old) && false => old,
+         _ => new_deadline.to_owned(),

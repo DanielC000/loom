@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-batch-holds-a-branch-that-moved-during-the-gate-until-a-real-confirm-lands-it  a merge_batch candidate whose branch gained a commit while the batch gate ran lands only its gated work, keeps its branch, worktree, card and late commit and is flagged branchAdvancedDuringGate, while an unmoved sibling is finalized; a later batch reports it held without assembling or confirming it, even after it moved again, and only a real worker_merge_confirm lands the late commits  (9 checks, 103489ms)
+        x (retain) exactly one batch_merge_branch_retained event names A, with its branch and both tips, and none names B -- expected [1,"loom/039c05a83e38","string","string",false] got [0,null,"undefined","undefined",false]
+        x (again) A is reported held, not started, its reason naming worker_merge and that its commits were never gated -- [{"workerSessionId":"c71da93c-417a-4b7f-be8e-0a4bfbd0e6a5","reason":"loom/039c05a83e38: cherry-pick of ce010e5 produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit","started":true}]
+        ! Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false log loom/039c05a83e38 --format=%s | fatal: ambiguous argument 'loom/039c05a83e38': unknown revision or path not in the working tree. | Use '--' to separate paths from revisions, like this: | 'git <command> [<revision>...] -- [<file>...]'
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:18768) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

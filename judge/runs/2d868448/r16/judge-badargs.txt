@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=4848844KB min=524288KB waited=0s at 2026-12-06T03:49:23.067Z
+# MemAvailable=11301976kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): e9260af0f12ad76f0854d9908b1362d609b06022
+# leg: judge  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+<home>/loom-judge/r-2d868448-r16/legs.sh: line 74: $1: unbound variable
+EXIT=1

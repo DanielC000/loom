@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\5bd5c5582621\packages\daemon\.judge-mutant-m7506-start-guard-home-walk-stops-at-the-first-missing-path\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists  with the guard held for a real directory's .loom, loom start --detach on the same home reached through a symlinked or junctioned ancestor is refused both while the .loom directory does not exist and once it does  (5 checks, 1843ms)
+        x (1) with the real home's guard held and the home absent, start --detach through the link is refused -- expected [false,0,"loom: a start for this LOOM_HOME/port is already in progress.",""] got [false,1,"","loom: daemon entry not found at <home>\\.loom-worktrees\\c36e8691-44d8-44ae-91ed-1bae3c632b33\\rust-port\\5bd5c5582621\\dist\\index.js\nThis package looks incomplete (was it built/assembled with scripts/build-npm-package.mjs?).\n"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:21128) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists: kept <home>\AppData\Local\Temp\judge-failures\cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ances-1797232974663.log
+
+EXIT=1

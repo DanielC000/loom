@@ -1,0 +1,4 @@
+OK   m2165-a-pass-gated-on-a-detached-worktree-is-landed-from-the-branch  exit=1  killed (rule-3 confirmed) by merge-confirm-refuses-a-pass-gated-on-a-worktree-detached-before-the-gate: x (D) the gate ran once and its PASS was refused: nothing merged -- expected [1,false] got [1,true]  174s
+OK   m2158-the-landed-sha-is-the-newest-trailer-commit  exit=1  killed (rule-3 confirmed) by merge-confirm-names-the-commit-that-introduced-the-content-when-a-later-main-commit-re-uses-the-branch-trailer: x (G) it finishes as already landed with no gate, and merge_done.landedSha is the commit that introduced the content -- expected [true,"already-landed  163s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

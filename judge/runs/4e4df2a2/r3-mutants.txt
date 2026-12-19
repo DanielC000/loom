@@ -1,0 +1,69 @@
+RAM-GATE FreePhysicalMemory=6094732KB min=524288KB waited=0s at 2026-12-12T13:44:04.390Z
+judgebox run, commit 01e98a4cf5211dd9e415a21d504ffd776d965696 tree a268522ecfb2c1830bf982e07477c85d48bff013 (card 4e4df2a2, leg mutants-r1, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/4e4df2a2/mutants-r1.json m7100 m7101 m7102 m7098 m7099 m7096
+MEM MemAvailable: 11011140 kB
+== control (unmutated): loom lib hook_consumer  ran=14 failed=0
+== m7100 an-engine-id-is-kept-raw-at-extraction  file=crates/loom/src/spawn/hook_consumer.rs  filter=hook_consumer
+-  Some(id) if is_engine_session_id(id) => EngineId::Kept(id.to_owned()),
++  Some(id) => EngineId::Kept(id.to_owned()),
+m7100 KILLED ran=14 failed=2
+test spawn::hook_consumer::tests::the_engine_id_is_validated_when_it_is_taken_off_the_hook_and_no_raw_refused_id_is_retained ... FAILED
+test spawn::hook_consumer::tests::an_engine_id_that_is_not_a_plain_token_is_never_recorded_and_the_session_still_becomes_ready ... FAILED
+test result: FAILED. 12 passed; 2 failed; 0 ignored; 0 measured; 636 filtered out; finished in 0.73s
+thread 'spawn::hook_consumer::tests::the_engine_id_is_validated_when_it_is_taken_off_the_hook_and_no_raw_refused_id_is_retained' (2030235) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:316:22:
+thread 'spawn::hook_consumer::tests::an_engine_id_that_is_not_a_plain_token_is_never_recorded_and_the_session_still_becomes_ready' (2030229) panicked at crates/loom/src/spawn/hook_consumer/tests.rs:292:9:
+  left: Some("--x")
+ right: Some("eng-1")
+== control (unmutated): loom-gateway lib hook_queue  ran=30 failed=0
+== m7101 a-shrunk-watched-hook-keeps-the-bare-tool-name  file=crates/loom-gateway/src/hook_queue.rs  filter=hook_queue
+-  kept.insert("tool_name".to_owned(), Value::from(tool));
++  kept.insert("tool_name".to_owned(), Value::from(tool.rsplit("__").next().map_or(String::new(), str::to_owned)));
+m7101 KILLED ran=30 failed=2
+test hook_queue::tests::a_shrunk_hook_keeps_only_what_the_consumer_reads_and_is_sized_by_it ... FAILED
+test hook_queue::tests::a_shrunk_watched_hook_keeps_the_qualified_table_name_and_nothing_for_a_foreign_server_or_a_bare_name ... FAILED
+test result: FAILED. 28 passed; 2 failed; 0 ignored; 0 measured; 608 filtered out; finished in 1.70s
+thread 'hook_queue::tests::a_shrunk_hook_keeps_only_what_the_consumer_reads_and_is_sized_by_it' (2032316) panicked at crates/loom-gateway/src/hook_queue.rs:578:9:
+  left: Some(Object {"hook_event_name": String("PreToolUse"), "tool_name": String("wake_me"), "agent_id": String("agent-1"), "tool_use_id": String("toolu_01")})
+ right: Some(Object {"hook_event_name": String("PreToolUse"), "tool_name": String("mcp__loom-tasks__wake_me"), "agent_id": String("agent-1"), "tool_use_id": String("toolu_01")})
+thread 'hook_queue::tests::a_shrunk_watched_hook_keeps_the_qualified_table_name_and_nothing_for_a_foreign_server_or_a_bare_name' (2032319) panicked at crates/loom-gateway/src/hook_queue.rs:595:9:
+== control (unmutated): loom-gateway lib hook  ran=51 failed=0
+== m7102 a-tiny-hook-is-charged-only-its-body  file=crates/loom-gateway/src/hook_queue.rs  filter=hook
+-  body_bytes.max(ENTRY_FLOOR)
++  body_bytes
+m7102 KILLED ran=51 failed=5
+test hook::tests::a_flood_of_tiny_never_dropped_hooks_past_the_charged_budget_is_all_admitted_and_flags_each_session ... FAILED
+test hook_queue::tests::a_flood_of_tiny_never_dropped_hooks_fills_the_budget_by_the_floor_and_is_then_shrunk ... FAILED
+test hook_queue::tests::a_hook_that_no_eviction_can_make_room_for_costs_nobody_else_a_hook_and_a_shrunk_one_that_still_does_not_fit_is_admitted_alone ... FAILED
+thread 'hook::tests::a_flood_of_tiny_never_dropped_hooks_past_the_charged_budget_is_all_admitted_and_flags_each_session' (2033071) panicked at crates/loom-gateway/src/hook.rs:430:9:
+  left: Queued
+ right: Shrunk
+thread 'hook_queue::tests::a_flood_of_tiny_never_dropped_hooks_fills_the_budget_by_the_floor_and_is_then_shrunk' (2033100) panicked at crates/loom-gateway/src/hook_queue.rs:632:9:
+== m7098 a-shrunk-hook-keeps-the-raw-tool-name-of-every-kind  file=crates/loom-gateway/src/hook_queue.rs  filter=hook_queue
+-          self.hook = Value::Object(kept);
++          if let Some(raw) = self.hook.get("tool_name") {
+            kept.insert("tool_name".to_owned(), raw.clone());
+        }
+        self.hook = Value::Object(kept);
+m7098 KILLED ran=30 failed=3
+test hook_queue::tests::a_shrunk_watched_hook_keeps_the_qualified_table_name_and_nothing_for_a_foreign_server_or_a_bare_name ... FAILED
+test hook_queue::tests::a_megabyte_tool_name_on_a_stop_hook_cannot_grow_the_queue_past_the_budget ... FAILED
+test hook_queue::tests::a_megabyte_server_name_on_a_watched_tool_hook_cannot_grow_the_queue_past_the_budget ... FAILED
+thread 'hook_queue::tests::a_shrunk_watched_hook_keeps_the_qualified_table_name_and_nothing_for_a_foreign_server_or_a_bare_name' (2033488) panicked at crates/loom-gateway/src/hook_queue.rs:601:9:
+  left: Some("mcp__loom-orchestration__memory_write")
+ right: None
+thread 'hook_queue::tests::a_megabyte_tool_name_on_a_stop_hook_cannot_grow_the_queue_past_the_budget' (2033476) panicked at crates/loom-gateway/src/hook_queue.rs:654:9:
+== m7099 a-shrunk-watched-hook-keeps-its-raw-tool-name  file=crates/loom-gateway/src/hook_queue.rs  filter=hook_queue
+-  kept.insert("tool_name".to_owned(), Value::from(tool));
++  let _ = tool;
+                    if let Some(raw) = self.hook.get("tool_name") {
+                        kept.insert("tool_name".to_owned(), raw.clone());
+                    }
+m7099 SURVIVED ran=30
+== m7096 a-capture-of-an-ended-run-still-writes  file=crates/loom/src/spawn/hook_consumer.rs  filter=hook_consumer
+-          if handle.snapshot().alive {
+            match engine_id {
++          if true {
+            match engine_id {
+m7096 BAD-SPEC old occurs 0 times
+EXIT-mutants-r1=0
+EXIT=0

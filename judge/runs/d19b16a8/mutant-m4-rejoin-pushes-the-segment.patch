@@ -1,0 +1,11 @@
+--- a/crates/loom-setup-host/src/project_validate/paths.rs
++++ b/crates/loom-setup-host/src/project_validate/paths.rs
+@@ -76,7 +76,7 @@
+         if let Some(real) = probe.realpath(&current) {
+             let mut joined = PathBuf::from(real);
+             for segment in tail.iter().rev() {
+-                loom_fspath::push_literal(&mut joined, std::ffi::OsStr::new(segment));
++                joined.push(segment);
+             }
+             return Ok(joined.to_string_lossy().into_owned());
+         }

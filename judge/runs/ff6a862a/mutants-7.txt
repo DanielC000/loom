@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=3183424KB min=524288KB waited=0s at 2026-12-06T05:46:22.641Z
+judgebox run, commit 68b3a482a0e65c2208625d262f5c90fd3ff92ff4 tree 6ffe5e5d4a827bc81ff82d37254f80f0d4db0f31 (card ff6a862a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11504304 kB
+== control (unmutated): loom-gateway connection_routes::tests  ran=17 failed=0
+== k10 create-answers-a-taken-name-as-a-fault  file=crates/loom-gateway/src/connection_routes.rs  filter=connection_routes::tests
+-          Ok(CreateOutcome::NameTaken) => ApiError::new(ErrorKind::Conflict, "a connection with that name already exists").into_response(),
++          Ok(CreateOutcome::NameTaken) => save_failed(),
+k10 KILLED ran=17 failed=1
+test connection_routes::tests::a_duplicate_name_is_a_409_on_create_and_on_rename ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.13s
+thread 'connection_routes::tests::a_duplicate_name_is_a_409_on_create_and_on_rename' (310720) panicked at crates/loom-gateway/src/connection_routes/tests.rs:216:5:
+  left: (500, "could not save the connection")
+ right: (409, "a connection with that name already exists")
+EXIT-mutants=0
+EXIT=0

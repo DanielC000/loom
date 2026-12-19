@@ -1,0 +1,31 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index c709b208c..e8c96d696 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -175,7 +175,7 @@ impl ClaudeUsageFile {
+     /// A directory, FIFO or oversize file in the way is replaced (a directory fails to).
+     /// @decision c075805d — the merge is TS `recordClaudeRateLimit` after primary 71f33c042 and 002172660; do not restore the spread-over-old-record write.
+     pub fn record(&self, now_ms: i64, resets_at_seconds: Option<f64>) -> Result<Option<i64>, RecordError> {
+-        let _home = self.admit(RECORD_STAGE).map_err(RecordError::HomeRefused)?;
++        let _ = self.admit(RECORD_STAGE).map_err(RecordError::HomeRefused)?;
+         let hit_at = iso_in_range(now_ms).map_err(RecordError::Write)?;
+         let _write = WRITE_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
+         let snapshot = self.read();
+@@ -208,7 +208,7 @@ impl ClaudeUsageFile {
+     /// non-JSON oversize file too (`unparseable`); it would clear a followed Windows symlink, a FIFO (after blocking) and an oversize file of valid JSON. The human clear routes use [`Self::clear`], which is unconditional.
+     /// @decision c075805d — TS `clearClaudeRateLimitIfResolved` after primary 991fc98c8 and 002172660; the held keep is a deliberate fail-closed deviation.
+     pub fn clear_if_resolved(&self, now_ms: f64, parked_cap_at: Option<&str>, window_ms: f64) -> io::Result<ClearOutcome> {
+-        let _home = self.admit(CLEAR_STAGE).map_err(refused_clear)?;
++        let _ = self.admit(CLEAR_STAGE).map_err(refused_clear)?;
+         let _write = WRITE_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
+         let reason = match self.read() {
+             Snapshot::Missing => ClearReason::NoRecord,
+@@ -227,7 +227,7 @@ impl ClaudeUsageFile {
+     /// is the record's: a legacy temp that cannot be removed is logged, not returned, since the record is what gates the account.
+     /// @decision 4deac1f1 — the clear never follows a link and never empties a directory.
+     pub fn clear(&self) -> io::Result<()> {
+-        let _home = self.admit(CLEAR_STAGE).map_err(refused_clear)?;
++        let _ = self.admit(CLEAR_STAGE).map_err(refused_clear)?;
+         let _write = WRITE_LOCK.lock().unwrap_or_else(PoisonError::into_inner);
+         self.clear_locked()
+     }

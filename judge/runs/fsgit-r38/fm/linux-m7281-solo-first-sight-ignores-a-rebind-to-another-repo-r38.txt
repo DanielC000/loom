@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9266076KB min=2621440KB waited=0s at 2026-12-13T07:26:44.139Z
+OK   m7281-solo-first-sight-ignores-a-rebind-to-another-repo-r38  exit=1  killed (rule-3 confirmed) by landing-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs: x no watermark was seeded -- expected null got {"branch":"master","sha":"86ea9ff8eb5af131fc3bdaf9a74ca2a0c171bc87"}  232s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

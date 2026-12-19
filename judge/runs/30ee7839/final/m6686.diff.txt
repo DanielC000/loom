@@ -1,0 +1,6 @@
+m6686: the retry step no longer refuses under --bail
+--- a/judge/lib/teardown-retry.mjs
++++ b/judge/lib/teardown-retry.mjs
+@@ -50 +50 @@
+-  if (!retryTeardown || bail) return results;
++  if (!retryTeardown) return results;

@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=4886084KB min=2621440KB waited=0s at 2026-12-04T07:29:45.368Z
+# card ef086d57 windows host leg, commit 2affa884746933ce9caefcb67e730b990d6870b6 tree f33d6f9118d707716e61033944e7033e2c1fa0c7
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+SKIPPED the file-symlink half of a_link_that_leaves_the_dist_is_not_followed: Dem Client fehlt ein erforderliches Recht. (os error 1314)
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.25s
+PASS  db-delivered-message-index-is-recreated-at-boot-once  the partial index over delivered message ids exists on a fresh DB, comes back at the next boot after it was dropped, and a further boot does
+FAIL  db-first-run-launch-is-suppressed-but-still-spends-the-install-s-one-attempt  on a fresh install with the suppress flag on the first boot stamps the first-run marker and starts no operator sessi
+        x the first boot stamped the marker although it launched nothing -- null
+FAIL  skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md  a boot restores the SKILL.md of an empty store directory, keeps an edited SKILL.
+        x (hollow) the empty directory got the shipped SKILL.md -- expected "---\nname: hollow-a\ndescription: hollow-a desc\n---\n\n# hollow-a\n\nShipped.\n" got undefined
+        x (stale) the script the bundle added reached the skill seeded before it -- expected "export const helper = 1;\n" got undefined
+PASS  daemon-home-gitignore-hides-the-key-and-certificate-files-and-keeps-what-the-user-already-listed  the daemon's home directory carries a .gitignore naming secret.key, *.key and *.pem after a firs
+FAIL  rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json  with a built web dist the daemon serves its index shell at the root, a built asset with the javascript content type and it
+        x a registered API route still answers 200 with a list beside the static serve -- expected [200,true] got [404,false]
+FAIL  rest-daemon-without-a-web-dist-still-serves-its-api  pointed at a web dist directory that does not exist the daemon still boots and answers its API, and the root is a plain 404 that is not a she
+        x GET /api/projects answers 200 with a list -- expected [200,true] got [404,false]
+PASS  rest-version-follows-the-package-and-the-runtime-override  GET /api/version answers 200 with a non-empty string version that equals the umbrella package.json version, and a daemon started with L
+PASS  rest-version-reads-the-environment-override-at-runtime  a daemon started with LOOM_VERSION set reports that value from GET /api/version, so the version is not a literal baked into the build  (1 
+PASS  rest-web-bundle-names-the-bundle-index-html-references  GET /api/web-bundle answers 200 with exactly {webBundle} naming the entry script the built index.html references (never the stylesheet, ne
+PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 456ms)
+PASS  rest-version  GET /api/version reports a semver string  (3 checks, 349ms)
+7/11 scenarios green, 44 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+WIN-DONE
+EXIT=0

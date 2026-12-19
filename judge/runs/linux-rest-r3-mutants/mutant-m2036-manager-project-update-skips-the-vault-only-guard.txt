@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-vault-only-pair-guard-runs-on-every-project-update-surface  a vaultPath-only move that would unpair a vault-only project is refused with the fact and path unchanged on the REST patch, the Platform Lead's, the Setup Assistant's and a manager's project_update, a repoPath-only rebind clears the fact on REST and on the Lead, a relocation of both paths keeps it on both, and a vaultPath-only move on a project that is not vault-only still succeeds  (8 checks, 19298ms)
+        x (A3) the manager's vaultPath-only unpair is refused naming the vault-only project, leaving the vault path and the fact alone -- expected [false,true,true,true] got [false,false,false,true]
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:12523) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

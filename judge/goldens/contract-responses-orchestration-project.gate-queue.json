@@ -1,0 +1,16 @@
+{
+  "isError": false,
+  "data": {
+    "cap": 1,
+    "activeCount": 0,
+    "queuedCount": 0,
+    "running": [],
+    "queued": [],
+    "repoGuardOnly": [],
+    "squashing": [],
+    "declarations": [],
+    "waitingOnSelfCheck": [],
+    "hosts": [],
+    "restartSafe": true
+  }
+}

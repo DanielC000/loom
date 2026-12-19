@@ -1,0 +1,20 @@
+pattern	status	reason
+* /internal/test/*	pruned	test-only seams, mounted only when the daemon runs with LOOM_TEST; the judge never sets it and asserts two of them are absent
+GET /api/companion/voice-prefs/:sessionId	deferred	M04 companion voice (STT/TTS). Owner (feature inventory): "port-later". Enabled but used once; the route has no web caller
+GET /api/companion/reminders/:sessionId	deferred	M06 companion reminders. Owner (feature inventory): "port-later". Dormant: 0 reminder rows
+DELETE /api/companion/reminders/:sessionId/:reminderId	deferred	M06 companion reminders. Owner (feature inventory): "port-later". Dormant: 0 reminder rows
+loom-orchestration:daemon_restart	untestable	registered only under the dev supervisor (LOOM_SUPERVISED plus a live supervisor ancestor); the judge runs the daemon bare
+loom-platform:daemon_restart	untestable	registered only when LOOM_DEV is set and under the supervisor; the judge runs the daemon bare
+loom-user-audit:*	deferred	U02 Workspace Auditor. Owner (feature inventory): "port-later". Rarely used: 2 sessions, last 2026-07-09. Its list_sessions and transcript_read are the helper loom-audit registers, which has scenarios
+loom-run:*	pruned	R01 agent runs API. Owner (feature inventory, row R01): "drop but document that it existed, in case we might need it later." It existed in v0.32.0 and is described in the vault note Design/Dropped Features (v0.32.0), section R01
+* /api/projects/:id/keys	pruned	R01 agent runs API (key admin). Owner: "drop but document that it existed, in case we might need it later." Described in Design/Dropped Features (v0.32.0), section R01
+* /api/keys/*	pruned	R01 agent runs API (key admin). Owner: "drop but document that it existed, in case we might need it later." Described in Design/Dropped Features (v0.32.0), section R01
+* /api/runs*	pruned	R01 agent runs API (public run API). Owner: "drop but document that it existed, in case we might need it later." Described in Design/Dropped Features (v0.32.0), section R01
+* /api/projects/:id/runs*	pruned	R01 agent runs API (run views). Owner: "drop but document that it existed, in case we might need it later." Described in Design/Dropped Features (v0.32.0), section R01
+GET /api/projects/:id/run-events	pruned	R01 agent runs API (run events). Owner: "drop but document that it existed, in case we might need it later." Described in Design/Dropped Features (v0.32.0), section R01
+* /api/poll-jobs*	pruned	C05 poll jobs. Owner: "drop. well implement it in rust when needed."
+* /api/webhook-endpoints*	pruned	C06 inbound webhooks. Owner: "drop. well implement it in rust when needed."
+POST /hooks/:endpointPath	pruned	C06 inbound webhooks (the public ingress). Owner: "drop. well implement it in rust when needed."
+* /api/harness/*	deferred	H03 default-harness drain view and switch-now. Owner: "port later with codex if needed"
+loom-operator:*	pruned	A06 operator role. The owner's mark is blank; the TS operator surface was already retired on main (card 7f6c1cbb), so there is nothing to port
+loom-orchestration:reminder_*	deferred	M06 companion reminders. Owner (feature inventory): "port-later". Dormant: 0 reminder rows

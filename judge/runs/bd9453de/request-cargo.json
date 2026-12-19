@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-engine", "loom-pty"],
+  "expectTests": [
+    "cmdline::tests::a_line_of_exactly_the_limit_is_accepted_and_one_unit_more_is_refused",
+    "cmdline::tests::an_argument_with_a_nul_is_refused_with_its_index_and_a_later_clean_one_is_not",
+    "cmdline::tests::a_nul_in_the_program_path_is_refused",
+    "env::tests::on_windows_every_case_variant_is_dropped_and_each_is_named",
+    "env::tests::on_windows_every_case_variant_of_a_daemon_only_var_is_scrubbed_and_named",
+    "env::tests::on_windows_a_session_entry_replaces_every_case_variant_of_an_inherited_name",
+    "env::tests::on_posix_a_session_entry_keeps_an_inherited_name_of_another_case",
+    "env::tests::on_windows_a_session_no_proxy_of_another_case_unions_with_the_inherited_one",
+    "env::tests::on_windows_two_case_variants_inside_session_env_keep_the_last_one",
+    "env::tests::a_session_env_real_home_opt_in_is_dropped_by_name_on_every_case_variant_on_windows_and_exactly_on_posix",
+    "env::tests::a_nul_in_a_session_env_name_or_value_drops_the_entry_and_names_it",
+    "env::tests::an_empty_exactly_equals_or_leading_equals_session_name_is_dropped_and_named",
+    "env::tests::a_dropped_keys_value_shaped_tail_never_reaches_any_note",
+    "env::tests::the_current_platform_follows_the_build_target",
+    "spec::tests::the_arg_and_env_entry_predicates_accept_and_refuse_in_isolation",
+    "spec::tests::a_nul_or_a_bad_environment_name_is_refused"
+  ],
+  "tag": "bd9453de-cargo",
+  "retention_days": 7
+}

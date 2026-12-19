@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/wake/park.rs b/crates/loom/src/wake/park.rs
+index f94001456..bae9066b8 100644
+--- a/crates/loom/src/wake/park.rs
++++ b/crates/loom/src/wake/park.rs
+@@ -165,7 +165,7 @@ impl ParkWakeHost {
+         let opts = ResumeOpts { decided_at: Some(decided_at), pause_exempt: true, ..ResumeOpts::default() };
+         match self.resume.resume(session_id, opts).await {
+             Ok(_) => Ok(()),
+-            Err(error) if error.is_halt() || matches!(error, ResumeError::Start(StartError::ExitPending(_))) => {
++            Err(error) if matches!(error, ResumeError::Start(StartError::ExitPending(_))) => {
+                 Err(WakeFailure::Deferred(format!("wake deferred: {error}")))
+             }
+             Err(error) => Err(WakeFailure::Dropped(error.to_string())),

@@ -1,0 +1,54 @@
+RAM-GATE FreePhysicalMemory=8985932KB min=524288KB waited=0s at 2026-12-10T06:15:11.849Z
+judgebox run, commit dcec350fa69d4dfd5cd54cd0bb822c6edfe4d1a3 tree 602113c98c95285359bfb503a0714fea3804c90c (card f02250c1, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f02250c1/mutants.json m6728 m6729 m6730 m6731 m6732 m6742
+MEM MemAvailable: 11315272 kB
+== control (unmutated): loom lib the_tree_kill_path_needs_an_absolute_system_root  ran=1 failed=0
+== m6728 a-relative-system-root-is-accepted-for-the-tree-kill  file=crates/loom/src/spawn/claude_version.rs  filter=the_tree_kill_path_needs_an_absolute_system_root
+-  .filter(|root| is_windows_absolute(root))
++  .filter(|root| !root.is_empty())
+m6728 KILLED ran=1 failed=1
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 404 filtered out; finished in 0.00s
+thread 'spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value' (1966520) panicked at crates/loom/src/spawn/claude_version/tests.rs:135:9:
+  left: Some("C:/System32/taskkill.exe")
+ right: None
+== m6729 a-rejected-system-root-no-longer-warns  file=crates/loom/src/spawn/claude_version.rs  filter=the_tree_kill_path_needs_an_absolute_system_root
+-  if absolute.is_none() {
++  if false {
+m6729 KILLED ran=1 failed=1
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 404 filtered out; finished in 0.00s
+thread 'spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value' (1967020) panicked at crates/loom/src/spawn/claude_version/tests.rs:137:9:
+  left: 0
+ right: 1
+== control (unmutated): loom lib a_cancel_ends_a_probe_in_flight  ran=1 failed=0
+== m6730 the-probe-ignores-the-cancel  file=crates/loom/src/spawn/claude_version.rs  filter=a_cancel_ends_a_probe_in_flight
+-  () = cancelled => None,
++  () = std::future::pending::<()>() => None,
+m6730 KILLED ran=1 failed=1
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 404 filtered out; finished in 8.02s
+thread 'spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child' (1968904) panicked at crates/loom/src/spawn/claude_version/tests.rs:173:53:
+== control (unmutated): loom lib the_boot_prewarm_returns_before_the_probe_ends  ran=1 failed=0
+== m6731 the-stop-does-not-wait-for-the-prewarm-task  file=crates/loom/src/spawn/sources.rs  filter=the_boot_prewarm_returns_before_the_probe_ends
+-  if tokio::time::timeout(bound, &mut self.task).await.is_err() {
++  if false {
+m6731 KILLED ran=1 failed=1
+test spawn::sources::tests::the_boot_prewarm_returns_before_the_probe_ends_and_a_stop_ends_the_probe_and_its_child ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 404 filtered out; finished in 26.46s
+thread 'spawn::sources::tests::the_boot_prewarm_returns_before_the_probe_ends_and_a_stop_ends_the_probe_and_its_child' (1974869) panicked at crates/loom/src/spawn/sources/tests.rs:68:5:
+== m6732 the-stop-never-sends-the-cancel  file=crates/loom/src/spawn/sources.rs  filter=the_boot_prewarm_returns_before_the_probe_ends
+-  self.version.cancel();
++  
+m6732 SURVIVED ran=1
+== m6742 a-unc-root-with-an-empty-share-is-accepted  file=crates/loom/src/spawn/claude_version.rs  filter=the_tree_kill_path_needs_an_absolute_system_root
+-  parts.next().is_some_and(|share| !share.is_empty())
++  parts.next().is_some()
+m6742 KILLED ran=1 failed=1
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 404 filtered out; finished in 0.00s
+thread 'spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value' (1978510) panicked at crates/loom/src/spawn/claude_version/tests.rs:135:9:
+  left: Some("\\\\server\\/System32/taskkill.exe")
+ right: None
+EXIT-mutants=0
+EXIT=0

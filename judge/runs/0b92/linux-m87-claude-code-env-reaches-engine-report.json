@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m87-claude-code-env-reaches-engine",
+  "firstPass": "killed",
+  "scenario": "session-spawn-env-scrub-and-disallowed-tools",
+  "check": "inherited CLAUDECODE, CLAUDE_CODE_*, ANTHROPIC_* and the Bedrock bearer never reach the engine -- expected [] got [\"CLAUDECODE\",\"CLAUDE_CODE_JUDGE_PROBE\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "inherited CLAUDECODE, CLAUDE_CODE_*, ANTHROPIC_* and the Bedrock bearer never reach the engine -- expected [] got [\"CLAUDECODE\",\"CLAUDE_CODE_JUDGE_PROBE\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "inherited CLAUDECODE, CLAUDE_CODE_*, ANTHROPIC_* and the Bedrock bearer never reach the engine -- expected [] got [\"CLAUDECODE\",\"CLAUDE_CODE_JUDGE_PROBE\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:35:55.563Z"
+ }
+]

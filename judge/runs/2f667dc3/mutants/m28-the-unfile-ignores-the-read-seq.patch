@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/crash_recovery.rs b/crates/loom-store/src/crash_recovery.rs
+index a802b767f..bc618dfda 100644
+--- a/crates/loom-store/src/crash_recovery.rs
++++ b/crates/loom-store/src/crash_recovery.rs
+@@ -242,7 +242,7 @@ fn retire_killed(conn: &Connection, id: &str, reason: &str) -> Result<bool, Stor
+ fn unfile_attempt(conn: &Connection, id: &str, last_seq: i64) -> Result<bool, StoreError> {
+     let removed = conn.execute(
+         "DELETE FROM orchestration_events WHERE seq = (SELECT MAX(seq) FROM orchestration_events \
+-         WHERE worker_session_id = ?1 AND kind = 'session_resume_attempt' AND seq > ?2)",
++         WHERE worker_session_id = ?1 AND kind = 'session_resume_attempt' AND ?2 >= 0)",
+         rusqlite::params![id, last_seq],
+     )?;
+     Ok(removed > 0)

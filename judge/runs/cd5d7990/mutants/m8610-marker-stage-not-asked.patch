@@ -1,0 +1,9 @@
+--- a/crates/loom/src/boot.rs
++++ b/crates/loom/src/boot.rs
+@@ -521,5 +521,5 @@
+     // @decision be79aea2 — read and delete the marker on every boot, whatever this boot does next; no marker means unclassified, not a crash.
+     let stage = after_open.clone();
+-    let read_marker = shutdown_marker::read_and_clear_job(&env.home, move || stage(MARKER_STAGE).map_err(refused_error));
++    let read_marker = shutdown_marker::read_and_clear_job(&env.home, move || { let _ = &stage; Ok::<(), anyhow::Error>(()) });
+     let shutdown_marker = held(&share, read_marker).await.context("reading the shutdown marker")??;
+     trace.push(Step::ReadShutdownMarker);

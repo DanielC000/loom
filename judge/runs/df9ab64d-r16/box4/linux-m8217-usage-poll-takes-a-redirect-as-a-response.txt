@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10489536KB min=2621440KB waited=0s at 2026-12-17T12:07:17.519Z
+OK   m8217-usage-poll-takes-a-redirect-as-a-response  exit=1  killed (rule-3 confirmed) by rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body: x (1a) a 302 is a clean unavailable status naming the refused redirect and its code -- expected [false,"usage endpoint refused a redirect (HTTP 302)"]  93s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

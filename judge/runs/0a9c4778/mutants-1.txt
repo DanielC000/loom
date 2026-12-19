@@ -1,0 +1,53 @@
+RAM-GATE FreePhysicalMemory=2395856KB min=524288KB waited=0s at 2026-12-10T05:41:25.183Z
+judgebox run, commit 3b5f48fbe84338a07bd44fc04956eb6d97110b69 tree 5644ea8281d31bfab5dddb211c17ce7a13f38e1a (card 0a9c4778, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/0a9c4778/mutants.json 
+MEM MemAvailable: 10793288 kB
+== control (unmutated): loom boot_order a_boot_marks_the_sessions_the_last_run_left_live_exited  ran=1 failed=0
+== m6734 the-boot-does-not-recover-stale-sessions  file=crates/loom/src/boot.rs  filter=a_boot_marks_the_sessions_the_last_run_left_live_exited
+-  let recovered = store.session_recover_stale().await.context("marking the previous run's sessions exited")?;
++  let recovered = Vec::new();
+m6734 KILLED ran=1 failed=1
+test a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.34s
+thread 'a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them' (1808887) panicked at crates/loom/tests/boot_order.rs:343:5:
+  left: []
+ right: [("s-live", "live", true), ("s-start", "starting", false)]
+== control (unmutated): loom boot_order the_stale_session_reconcile_runs  ran=1 failed=0
+== m6735 the-reconcile-step-is-not-ported  file=crates/loom/src/boot.rs  filter=the_stale_session_reconcile_runs
+-  (Step::ReconcileSessions, Port::Ported),
++  (Step::ReconcileSessions, Port::Later("P8-5")),
+m6735 KILLED ran=1 failed=1
+test the_stale_session_reconcile_runs_after_the_config_and_before_the_marker_and_the_bind ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'the_stale_session_reconcile_runs_after_the_config_and_before_the_marker_and_the_bind' (1810833) panicked at crates/loom/tests/boot_order.rs:320:5:
+  left: Some(Later("P8-5"))
+ right: Some(Ported)
+== control (unmutated): loom-session lib wait_released_returns_when_the_exit_write  ran=1 failed=0
+== m6736 a-release-does-not-wake-the-waiter  file=crates/loom-session/src/registry.rs  filter=wait_released_returns_when_the_exit_write
+-          self.released.notify_waiters();
++          let _ = &self.released;
+m6736 KILLED ran=1 failed=1
+test tests_exit_write::wait_released_returns_when_the_exit_write_has_ended_and_not_before ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 174 filtered out; finished in 0.00s
+thread 'tests_exit_write::wait_released_returns_when_the_exit_write_has_ended_and_not_before' (1812758) panicked at crates/loom-session/src/tests_exit_write.rs:139:66:
+== control (unmutated): loom lib the_retry_stops_at_the_attempt_limit  ran=0 failed=0
+   Compiling loom-session v0.0.0 (<home>/loom-judge/0a9c4778-mutants-42173/crates/loom-session)
+   Compiling loom v0.0.0 (<home>/loom-judge/0a9c4778-mutants-42173/crates/loom)
+error[E0599]: no method named `start_paused` found for struct `tokio::runtime::Builder` in the current scope
+  --> crates/loom/src/resume/tests/fleet.rs:90:5
+   |
+90 |     assert_eq!(resumer.calls(), 1, "no second try after a wait that ran out");
+   |     ^^^^^^^^^ private field, not a method
+
+error[E0599]: no method named `start_paused` found for struct `tokio::runtime::Builder` in the current scope
+   --> crates/loom/src/resume/tests/fleet.rs:106:5
+    |
+106 |     assert!(report.failed.is_empty(), "{report:?}");
+    |     ^^^^^^ private field, not a method
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `loom` (lib test) due to 2 previous errors
+
+CONTROL-FAILED
+EXIT-mutants=4
+EXIT=4

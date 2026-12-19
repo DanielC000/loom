@@ -1,0 +1,361 @@
+RAM-GATE FreePhysicalMemory=4085344KB min=524288KB waited=0s at 2026-12-06T03:03:59.594Z
+# MemAvailable=10814560kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 186634749f03d8c5b357ebf1b2ad9721c031ae29
+# leg: slice  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ pnpm install --frozen-lockfile
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.4s using pnpm v10.6.4
++ pnpm build
+
+> loom@0.32.0 build <home>/loom-judge/r-2d868448-r13/tree
+> turbo build stamp skills-sync
+
+• turbo 2.9.14
+
+   • Packages in scope: @loom/daemon, @loom/shared, @loom/web
+   • Running build, stamp, skills-sync in 3 packages
+   • Remote caching disabled
+
+@loom/web:clean: cache bypass, force executing 862590f73134f3b0
+@loom/shared:build: cache miss, executing 581c029a9d7542bc
+@loom/shared:build: 
+@loom/shared:build: > @loom/shared@0.0.0 build <home>/loom-judge/r-2d868448-r13/tree/packages/shared
+@loom/shared:build: > node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json
+@loom/shared:build: 
+@loom/web:clean: 
+@loom/web:clean: > @loom/web@0.0.0 clean <home>/loom-judge/r-2d868448-r13/tree/packages/web
+@loom/web:clean: > node -e "require('fs').rmSync('dist',{recursive:true,force:true})"
+@loom/web:clean: 
+@loom/shared:build: [prune-orphan-dist] <home>/loom-judge/r-2d868448-r13/tree/packages/shared: 0 files pruned (no dist/)
+@loom/daemon:build: cache miss, executing 290e3cbd300395c0
+@loom/web:build: cache miss, executing bc526c0cce11111c
+@loom/web:build: 
+@loom/web:build: > @loom/web@0.0.0 build <home>/loom-judge/r-2d868448-r13/tree/packages/web
+@loom/web:build: > node test/run-all.mjs && tsc -p tsconfig.json --noEmit && tsc -p tsconfig.e2e.json --noEmit && vite build
+@loom/web:build: 
+@loom/daemon:build: 
+@loom/daemon:build: > @loom/daemon@0.0.0 build <home>/loom-judge/r-2d868448-r13/tree/packages/daemon
+@loom/daemon:build: > node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json && node ../../scripts/sync-claude-skills.mjs
+@loom/daemon:build: 
+@loom/web:build: Running 82 test file(s) in <home>/loom-judge/r-2d868448-r13/tree/packages/web/test
+@loom/daemon:build: [prune-orphan-dist] <home>/loom-judge/r-2d868448-r13/tree/packages/daemon: 0 files pruned (no dist/)
+@loom/web:build: PASS attention-query-gates.mjs
+@loom/web:build: PASS archive-invalidate.mjs
+@loom/web:build: PASS atlas-project-overview.mjs
+@loom/web:build: PASS attention-dismiss.mjs
+@loom/web:build: PASS capability-provisioning.mjs
+@loom/web:build: PASS column-desired.mjs
+@loom/web:build: PASS bottom-dock-clearance.mjs
+@loom/web:build: PASS column-sort.mjs
+@loom/web:build: PASS column-drift.mjs
+@loom/web:build: PASS companion-manage-sections.mjs
+@loom/web:build: PASS companion-multi.mjs
+@loom/web:build: PASS companion-terminal-guard.mjs
+@loom/web:build: PASS companionChat.mjs
+@loom/web:build: PASS card-worker.mjs
+@loom/web:build: PASS credential-verify.mjs
+@loom/web:build: PASS atlas-board-rollup.mjs
+@loom/web:build: PASS deep-link-query.mjs
+@loom/web:build: PASS draft-submit.mjs
+@loom/web:build: PASS diff.mjs
+@loom/web:build: PASS companion-manage.mjs
+@loom/web:build: PASS attachment-text-cap.mjs
+@loom/web:build: PASS endpoint-allowlist.mjs
+@loom/web:build: PASS drainBlock.mjs
+@loom/web:build: PASS eventLabels.mjs
+@loom/web:build: PASS atlas-quick-start.mjs
+@loom/web:build: PASS fleetSocket.mjs
+@loom/web:build: PASS credential-reattach-edge.mjs
+@loom/web:build: PASS form-sync.mjs
+@loom/web:build: PASS fleet-archived-tier.mjs
+@loom/web:build: PASS fleet.mjs
+@loom/web:build: PASS companion.mjs
+@loom/web:build: PASS image-paste.mjs
+@loom/web:build: PASS lane-overflow.mjs
+@loom/web:build: PASS atlas-agents-bay.mjs
+@loom/web:build: PASS lane-reorder.mjs
+@loom/web:build: PASS merge-gate.mjs
+@loom/web:build: PASS mcp-activity.mjs
+@loom/web:build: PASS modalHold.mjs
+@loom/web:build: PASS lineDiff.mjs
+@loom/web:build: PASS needs-you-split.mjs
+@loom/web:build: PASS orchestration-page-removed.mjs
+@loom/web:build: PASS ms-units.mjs
+@loom/web:build: PASS palette-commands.mjs
+@loom/web:build: PASS pending-bindings-grant-add-one.mjs
+@loom/web:build: PASS pass-env.mjs
+@loom/web:build: PASS loopback-token-link.mjs
+@loom/web:build: PASS gateway-credential.mjs
+@loom/web:build: PASS profile-grant-reach.mjs
+@loom/web:build: PASS project-order.mjs
+@loom/web:build: PASS questions.mjs
+@loom/web:build: PASS loopback-credential.mjs
+@loom/web:build: PASS mcp-call-record.mjs
+@loom/web:build: PASS queue-drafts.mjs
+@loom/web:build: PASS questionsSync.mjs
+@loom/web:build: PASS run-label-copy.mjs
+@loom/web:build: PASS released-skills.mjs
+@loom/web:build: PASS sessions-order.mjs
+@loom/web:build: PASS sessions.mjs
+@loom/web:build: PASS markdown-external-images.mjs
+@loom/web:build: PASS socket-close-wiring.mjs
+@loom/web:build: PASS platform-edition.mjs
+@loom/web:build: PASS orchEvents.mjs
+@loom/web:build: PASS task-filter.mjs
+@loom/web:build: PASS task-hierarchy.mjs
+@loom/web:build: PASS project-usage.mjs
+@loom/web:build: PASS taskless-guarded-paths.mjs
+@loom/web:build: PASS terminal-chrome.mjs
+@loom/web:build: PASS task-relations-edit.mjs
+@loom/web:build: PASS turn-cause.mjs
+@loom/web:build: PASS terminal-layout.mjs
+@loom/web:build: PASS transcript-tail.mjs
+@loom/web:build: PASS theme-contrast.mjs
+@loom/web:build: PASS usage-consumption-wording.mjs
+@loom/web:build: PASS theme-pref.mjs
+@loom/web:build: PASS vault-asset.mjs
+@loom/web:build: PASS rate-limit-backoff.mjs
+@loom/web:build: PASS socket-reconnect.mjs
+@loom/web:build: PASS uiPropForwarding.mjs
+@loom/web:build: PASS vite-proxy-target.mjs
+@loom/web:build: PASS worker-lanes.mjs
+@loom/web:build: PASS workspace-sessions.mjs
+@loom/web:build: PASS query-abort-signal.mjs
+@loom/web:build: 
+@loom/web:build: All 82 test file(s) passed
+@loom/daemon:build: [sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+@loom/daemon:skills-sync: cache bypass, force executing 834785bbb643d849
+@loom/daemon:stamp: cache bypass, force executing ee945ed664466659
+@loom/daemon:skills-sync: 
+@loom/daemon:skills-sync: > @loom/daemon@0.0.0 skills-sync <home>/loom-judge/r-2d868448-r13/tree/packages/daemon
+@loom/daemon:skills-sync: > node ../../scripts/sync-claude-skills.mjs
+@loom/daemon:skills-sync: 
+@loom/daemon:stamp: 
+@loom/daemon:stamp: > @loom/daemon@0.0.0 stamp <home>/loom-judge/r-2d868448-r13/tree/packages/daemon
+@loom/daemon:stamp: > node ../../scripts/write-build-info.mjs packages/daemon/dist
+@loom/daemon:stamp: 
+@loom/daemon:stamp: fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+@loom/daemon:stamp: Use '--' to separate paths from revisions, like this:
+@loom/daemon:stamp: 'git <command> [<revision>...] -- [<file>...]'
+@loom/daemon:skills-sync: [sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+@loom/web:build: vite v6.4.2 building for production...
+@loom/web:build: transforming...
+@loom/web:build: ✓ 561 modules transformed.
+@loom/web:build: rendering chunks...
+@loom/web:build: computing gzip size...
+@loom/web:build: dist/index.html                                                       1.54 kB │ gzip:   0.77 kB
+@loom/web:build: dist/.vite/manifest.json                                              2.12 kB │ gzip:   0.36 kB
+@loom/web:build: dist/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2     11.14 kB
+@loom/web:build: dist/assets/geist-mono-latin-ext-wght-normal-Bwz-egvJ.woff2          14.70 kB
+@loom/web:build: dist/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2              23.13 kB
+@loom/web:build: dist/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2         30.09 kB
+@loom/web:build: dist/assets/index-B66Gyq4n.css                                       92.08 kB │ gzip:  16.41 kB
+@loom/web:build: dist/assets/index-D08WHj-I.js                                     2,062.72 kB │ gzip: 575.82 kB
+@loom/web:build: 
+@loom/web:build: (!) Some chunks are larger than 500 kB after minification. Consider:
+@loom/web:build: - Using dynamic import() to code-split the application
+@loom/web:build: - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+@loom/web:build: - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+@loom/web:build: ✓ built in 6.67s
+@loom/web:stamp: cache bypass, force executing 24f4e1f4fecf7424
+@loom/web:stamp: 
+@loom/web:stamp: > @loom/web@0.0.0 stamp <home>/loom-judge/r-2d868448-r13/tree/packages/web
+@loom/web:stamp: > node ../../scripts/write-build-info.mjs packages/web/dist
+@loom/web:stamp: 
+@loom/web:stamp: fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+@loom/web:stamp: Use '--' to separate paths from revisions, like this:
+@loom/web:stamp: 'git <command> [<revision>...] -- [<file>...]'
+
+ Tasks:    7 successful, 7 total
+Cached:    0 cached, 7 total
+  Time:    50.658s 
+
++ nice -n 10 cargo build -j 4 --locked -p loom
+   Compiling libc v0.2.191
+   Compiling tracing v0.1.44
+   Compiling ring v0.17.14
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/r-2d868448-r13/tree/crates/loom-skills)
+   Compiling tracing-subscriber v0.3.23
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling getrandom v0.3.4
+   Compiling tokio v1.54.1
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.9.5
+   Compiling uuid v1.29.2
+   Compiling rand_chacha v0.9.0
+   Compiling getrandom v0.2.17
+   Compiling rand v0.9.5
+   Compiling rand v0.10.4
+   Compiling tungstenite v0.29.0
+   Compiling rustls v0.23.47
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/r-2d868448-r13/tree/crates/loom-keys)
+   Compiling rustls-webpki v0.103.17
+   Compiling tokio-stream v0.1.19
+   Compiling tokio-util v0.7.20
+   Compiling hyper v1.12.0
+   Compiling rmcp v3.10.0
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-2d868448-r13/tree/crates/loom-store)
+   Compiling tokio-tungstenite v0.29.0
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-2d868448-r13/tree/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-2d868448-r13/tree/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-2d868448-r13/tree/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 27.58s
+== slice compare
++ nice -n 10 node judge/runs/2d868448/slice-compare-skills.mjs --candidate <home>/loom-judge/r-2d868448-r13/tree/target/debug/loom
+reference argv: ["node","index.js"]
+candidate argv: ["loom"]
+RAW-EQUAL   GET skills -> 200
+RAW-EQUAL   GET skills no secret -> 200
+RAW-EQUAL   GET skill alpha -> 200
+RAW-EQUAL   GET skill gamma -> 200
+RAW-EQUAL   GET skill nope -> 404
+RAW-EQUAL   GET skill Bad -> 404
+RAW-EQUAL   GET skill xxxxxxxxxxxx -> 404
+RAW-EQUAL   GET skill -lead -> 404
+RAW-EQUAL   GET skill a%2Fb -> 404
+RAW-EQUAL   GET skill ..%2Fx -> 404
+RAW-EQUAL   POST skill no name -> 400
+RAW-EQUAL   POST skill empty name -> 400
+RAW-EQUAL   POST skill upper -> 400
+RAW-EQUAL   POST skill number -> 500
+RAW-EQUAL   POST skill zero -> 400
+RAW-EQUAL   POST skill array -> 500
+RAW-EQUAL   POST skill null -> 400
+RAW-EQUAL   POST skill true -> 500
+RAW-EQUAL   POST skill object -> 400
+RAW-EQUAL   POST skill with the template -> 201
+RAW-EQUAL   GET the template -> 200
+RAW-EQUAL   POST skill duplicate -> 409
+RAW-EQUAL   POST skill over a bundled name -> 409
+RAW-EQUAL   POST skill with content -> 201
+RAW-EQUAL   POST skill with a hazard -> 201
+RAW-EQUAL   GET the hazard skill -> 200
+RAW-EQUAL   POST skill content a number -> 500
+RAW-EQUAL   POST skill content false -> 500
+RAW-EQUAL   POST skill content an array -> 500
+RAW-EQUAL   POST skill content a fraction -> 500
+RAW-EQUAL   POST skill content null -> 201
+RAW-EQUAL   POST skill content an object -> 500
+RAW-EQUAL   POST skill a-b (list order) -> 201
+RAW-EQUAL   POST skill ab (list order) -> 201
+RAW-EQUAL   POST skill a0 (list order) -> 201
+RAW-EQUAL   POST skill a- (list order) -> 201
+RAW-EQUAL   POST skill a--b (list order) -> 201
+RAW-EQUAL   POST skill 0a (list order) -> 201
+RAW-EQUAL   POST skill a9 (list order) -> 201
+RAW-EQUAL   POST skill 9 (list order) -> 201
+RAW-EQUAL   POST skill a-0 (list order) -> 201
+RAW-EQUAL   POST skill a0- (list order) -> 201
+RAW-EQUAL   POST skill zz (list order) -> 201
+RAW-EQUAL   POST skill z-z (list order) -> 201
+RAW-EQUAL   GET skills (after creates) -> 200
+RAW-EQUAL   PUT skill no content -> 400
+RAW-EQUAL   PUT skill number -> 400
+RAW-EQUAL   PUT skill null -> 400
+RAW-EQUAL   PUT skill empty -> 200
+RAW-EQUAL   PUT skill replace -> 200
+RAW-EQUAL   PUT skill invalid name -> 400
+RAW-EQUAL   PUT skill creates -> 200
+RAW-EQUAL   PUT bundled skill -> 200
+RAW-EQUAL   GET skills (customized beta) -> 200
+RAW-EQUAL   DELETE skill -> 200
+RAW-EQUAL   DELETE skill again -> 200
+RAW-EQUAL   DELETE skill invalid -> 400
+RAW-EQUAL   POST reset invalid -> 400
+RAW-EQUAL   POST reset unbundled -> 404
+RAW-EQUAL   POST reset bundled -> 200
+RAW-EQUAL   GET skills (after reset) -> 200
+RAW-EQUAL   GET update-diff -> 200
+RAW-EQUAL   GET update-diff unbundled -> 404
+RAW-EQUAL   GET update-diff invalid -> 400
+RAW-EQUAL   GET merge-preview no update -> 409
+RAW-EQUAL   POST adopt no update -> 409
+RAW-EQUAL   POST adopt unbundled -> 409
+RAW-EQUAL   POST adopt invalid -> 400
+RAW-EQUAL   GET file-diff no path -> 400
+RAW-EQUAL   GET file-diff empty path -> 400
+RAW-EQUAL   GET file-diff two paths -> 400
+RAW-EQUAL   GET file-diff SKILL.md -> 200
+RAW-EQUAL   GET file-diff reference -> 200
+RAW-EQUAL   GET file-diff untracked -> 404
+RAW-EQUAL   GET file-diff traversal -> 404
+RAW-EQUAL   GET file-diff absolute -> 404
+RAW-EQUAL   GET file-diff invalid name -> 400
+RAW-EQUAL   POST file-resolve no path -> 400
+RAW-EQUAL   POST file-resolve bad take -> 400
+RAW-EQUAL   POST file-resolve no hash -> 400
+RAW-EQUAL   POST file-resolve SKILL.md -> 400
+RAW-EQUAL   POST file-resolve untracked -> 400
+RAW-EQUAL   POST file-resolve in sync -> 409
+RAW-EQUAL   POST file-resolve invalid name -> 400
+RAW-EQUAL   POST publish when not dev -> 403
+RAW-EQUAL   POST skills, body [1] -> 400
+RAW-EQUAL   POST skills, body "x" -> 400
+RAW-EQUAL   POST skills, body null -> 400
+RAW-EQUAL   POST skills, body an empty body -> 400
+RAW-EQUAL   POST skills, body malformed JSON -> 400
+RAW-EQUAL   POST skills, text/plain -> 400
+RAW-EQUAL   DELETE skill no secret -> 401
+RAW-EQUAL   POST skills no secret -> 401
+RAW-EQUAL   DELETE skill mine -> 200
+RAW-EQUAL   GET skills (update pending) -> 200
+RAW-EQUAL   GET skill gamma (fast-forwarded) -> 200
+RAW-EQUAL   GET update-diff (pending) -> 200
+RAW-EQUAL   GET merge-preview clean -> 200
+RAW-EQUAL   GET file-diff customized reference -> 200
+RAW-EQUAL   POST file-resolve stale hash -> 409
+RAW-EQUAL   POST file-resolve take mine -> 200
+RAW-EQUAL   GET file-diff after keeping mine -> 200
+RAW-EQUAL   POST file-resolve take shipped -> 200
+RAW-EQUAL   POST file-resolve again (in sync) -> 409
+RAW-EQUAL   GET skill alpha reference after take shipped -> 200
+RAW-EQUAL   POST adopt merged -> 200
+RAW-EQUAL   GET skill alpha (adopted) -> 200
+RAW-EQUAL   GET skills (after adopt) -> 200
+RAW-EQUAL   POST adopt again -> 409
+RAW-EQUAL   PUT beta then publish -> 200
+RAW-EQUAL   POST publish bundled -> 200
+RAW-EQUAL   GET skills (after publish) -> 200
+RAW-EQUAL   POST publish unbundled -> 404
+RAW-EQUAL   POST publish invalid -> 400
+RAW-EQUAL   the published asset
+RAW-EQUAL   GET skills (conflict pending) -> 200
+RAW-EQUAL   GET merge-preview conflict -> 200
+RAW-EQUAL   POST adopt conflict without content -> 409
+RAW-EQUAL   POST adopt conflict with content -> 200
+RAW-EQUAL   POST adopt content empty string -> 409
+RAW-EQUAL   GET skills (end) -> 200
+RAW-EQUAL   POST reset gamma -> 200
+RAW-EQUAL   GET update-diff after the reset -> 200
+compared 123 rows (reference TS daemon vs candidate, same synthetic assets): all equal
+SLICE-EXIT=0
+== slice control: one candidate response perturbed, must exit 1
+CONTROL-EXIT=1
+{"name":"gamma","content":"---\nname: gamma\ndescription: gamma desc\n---\n\n# gamma\n\nGamma body CHANGED BY THE SHIP.\n"}
+
+### GET update-diff after the reset -> 200
+{"base":"---\nname: gamma\ndescription: gamma desc\n---\n\n# gamma\n\nGamma body CHANGED BY THE SHIP.\n","shipped":"---\nname: gamma\ndescription: gamma desc\n---\n\n# gamma\n\nGamma body CHANGED BY THE SHIP.\n","files":[{"path":"SKILL.md","customized":false,"updateAvailable":false},{"path":"references/note.md","customized":false,"updateAvailable":false}]}
+
+EXIT=0

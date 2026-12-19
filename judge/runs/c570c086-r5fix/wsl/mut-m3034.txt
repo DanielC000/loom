@@ -1,0 +1,4 @@
+OK   m3034-landing-a-worker-no-longer-drops-its-queued-report-copies  exit=1  killed (rule-3 confirmed) by report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker: x (a) both copies of the landed worker left the queue and the other worker's copy stayed -- expected [0,0,1] got [1,1,1]  545s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0 secs=545

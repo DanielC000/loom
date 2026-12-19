@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=3778836KB min=2621440KB waited=0s at 2026-12-15T10:50:19.036Z
+collected 2 files into judge/runs/b9cb561b/windows-round4-loom-b
+windows-cargo	EXIT=0	tests=17 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=89eb4c23b6ccf4b7a7a28da2020bc96d04736c9c	run=49135270256.1
+EXIT=0

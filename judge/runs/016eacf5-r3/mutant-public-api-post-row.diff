@@ -1,0 +1,13 @@
+warning: in the working copy of 'crates/loom-gateway/src/lib.rs', LF will be replaced by CRLF the next time Git touches it
+diff --git a/crates/loom-gateway/src/lib.rs b/crates/loom-gateway/src/lib.rs
+index c7d6a8e61..0c217be17 100644
+--- a/crates/loom-gateway/src/lib.rs
++++ b/crates/loom-gateway/src/lib.rs
+@@ -67,6 +67,7 @@ pub fn gateway(state: AppState) -> Result<Gateway, String> {
+         .route(Tier::Public, Verb::Get, "/api/platform/config/history", config_routes::platform_history)
+         .route(Tier::Human, Verb::Patch, "/api/projects/{id}/config", config_routes::project_patch)
+         .route(Tier::Public, Verb::Get, "/api/projects/{id}/config/history", config_routes::project_history)
++        .route(Tier::Public, Verb::Post, "/api/judge-mutant", api::version)
+         .route(Tier::Human, Verb::Post, "/internal/shutdown", api::shutdown)
+         .route(Tier::LoopbackHookToken, Verb::Post, "/internal/hook", hook::hook)
+         .route_if(test_routes, Tier::Human, Verb::Post, "/internal/test/seed", api::test_seed)

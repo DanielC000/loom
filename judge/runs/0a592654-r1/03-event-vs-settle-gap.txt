@@ -1,0 +1,17 @@
+Suspect 4 (judge/product race), scenario merge-quarantine-leaked-index-lock-removed-and-retried, rust-port 19f9a89e, judge run against the TS reference daemon (primary main 7166e73f, fork point 934382b4; not the frozen v0.32.0 tag).
+Mechanism read from the TS source: merge-confirm's sync wait is 12s; an op that outlasts it answers status:pending. A re-call while the op still runs attaches to it and gets its verdict.
+A re-call after settle starts a FRESH op: outcome squash-refused / solo-merge-transient / quarantined are in NEVER_CACHED_OUTCOMES (packages/daemon/src/orchestration/pending-ops.ts:77), and MERGE_OP_RETAIN_MS is 5s.
+The scenarios take the verdict from a re-call made after waitFor sees the merge_rejected event, so they pass only if the op is still running when that re-call attaches.
+
+== WSL (LF tree, patched scratch copy: a parallel callSettled waiter started 13s after the confirm, timestamps appended to a file) ==
+2026-11-29T17:40:51.528Z first call returned pending
+2026-11-29T17:41:13.032Z PARALLEL waiter saw op settle
+2026-11-29T17:41:13.126Z EVENT seen by waitFor (100ms poll)  -> event and settle are within one poll; the later re-call is a fresh op
+Unpatched WSL trace of every worker_merge_confirm call: 1st call 12083ms -> status pending; the re-call 33.6s after the first started took 1197ms and returned merged:true with a NEW opId and supersededBy:genuinely-new (a fresh merge), then 14ms later served from cache.
+
+== Windows (this worktree, same scenario, same instrumentation applied with Edit then reverted with git checkout) ==
+2026-11-29T17:48:42.404Z merge_rejected event row ts (waitFor saw it at 42.443)
+2026-11-29T17:48:43.498Z PARALLEL waiter saw op settle   -> the event precedes the op settling by about 1.05s on Windows
+Unpatched Windows run of the 4 scenarios: 4/4 green (02-windows-baseline.txt).
+
+Verdict: the settle-vs-event gap is platform timing (about 1.05s Windows, under 100ms Linux). Not CRLF, not host state. Not a product regression.

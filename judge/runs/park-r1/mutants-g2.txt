@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=4848828KB min=2621440KB waited=1s at 2026-12-05T03:39:12.605Z
+OK   m4892-a-resume-of-a-live-worker-is-refused-by-neither-liveness-guard  exit=1  killed (rule-3 confirmed) by worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task-a-missing-worktree-a-missing-branch-and-a-claimed-task-and-change-nothing: x a live worker: refused whole, and nothing changed -- expected [false,{"resumed":false,"refused":true,"reason":"already-live","message":"that worker   749s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

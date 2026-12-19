@@ -1,0 +1,22 @@
+### node judge/tools/check-row-notes.mjs
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 633 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+### node judge/traceability/map-b1.mjs --check
+(node:40196) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 716, covered-by 82, candidate 0, not yet 790, dropped 35; reviewed 934, round rows 677
+exit=0
+### node judge/traceability/build-matrix.mjs --check
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 716, covered-by 82, candidate 0, not yet 790, dropped 35; reviewed 934, round rows 677
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 633 pinned rows checked, 100 incomplete (0 in strict rounds)
+exit=0
+### node judge/mutants/run-mutants.mjs --check-finds
+2271 mutant(s): every find matches exactly once
+exit=0
+### node packages/daemon/test/working-tree-eol-guard.mjs
+FAIL  every tracked text file's WORKING-TREE bytes on disk, AND every untracked-but-present text file's (never added to git — see this file's header for why those are scanned too), match the line-en
+
+❌ 1 FAILURE(S).
+exit=1

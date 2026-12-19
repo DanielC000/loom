@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10155392KB min=2621440KB waited=0s at 2026-12-10T09:40:10.229Z
+OK   m6770-the-sweeps-merged-commit-scan-carries-a-grep-argument-r32  exit=1  killed (rule-3 confirmed) by boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-out-base-is-answered: x setup: the held call is the whole-history scan, its argv carries no --grep (so the branches read's own scan cannot be the held call) -- expected fal  264s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

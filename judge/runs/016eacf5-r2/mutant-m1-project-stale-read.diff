@@ -1,0 +1,21 @@
+diff --git a/crates/loom-gateway/src/config_routes.rs b/crates/loom-gateway/src/config_routes.rs
+index ea9cf5f26..d8266719f 100644
+--- a/crates/loom-gateway/src/config_routes.rs
++++ b/crates/loom-gateway/src/config_routes.rs
+@@ -117,6 +117,7 @@ pub async fn project_patch(State(state): State<AppState>, Path(id): Path<String>
+     let env = state.config.validator_env.clone();
+     let cadence = state.config.gate_owed.clone();
+     let (card_project, reply_project) = (id.clone(), id.clone());
++    let stale = state.store.project_get(id.clone()).await.ok().flatten().map(|p| p.config).unwrap_or_default();
+     let replaced = state
+         .store
+         .project_config_set_safe(
+@@ -124,7 +125,7 @@ pub async fn project_patch(State(state): State<AppState>, Path(id): Path<String>
+             "human".into(),
+             move |tx, before| -> Result<_, Refusal> {
+                 let task_ids = loom_store::project_task_ids(tx, &card_project).map_err(|e| Refusal::Fault(e.to_string()))?;
+-                let Plan { next, advisory } = plan(body.as_ref(), &before.config, &task_ids, &env).map_err(Refusal::Invalid)?;
++                let Plan { next, advisory } = plan(body.as_ref(), &stale, &task_ids, &env).map_err(Refusal::Invalid)?;
+                 Ok((next, advisory))
+             },
+             move |tx, before, next, advisory| -> Result<ProjectReply, StoreError> {

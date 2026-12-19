@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-5f43f96db49118c9f082e61812d48fcf3ba7cd3e-ede984a6-lane1/packages/daemon/.judge-mutant-m6051-a-failed-move-of-a-stale-latch-does-not-name-the-stale-file-as-needed/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-quarantine-failed-migrate-keeps-the-stale-latch-as-owned-so-a-clear-by-its-id-keeps-it-and-a-restart-moves-it  a stale-key latch whose move to the new key could not be written is still listed, a clear by the stale file's id keeps it and names the project, and a restart then moves it  (6 checks, 3634ms)
+        x (boot) the project is listed once, with the planted reason and the stale file named as one its entry still needs -- expected [1,"planted stale-key latch (s1)",["87bfd2832d5d8144fe368360.json"]] got [1,"planted stale-key latch (s1)",[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:697067) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-failed-migrate-keeps-the-stale-latch-as-owned-so-a-clear-by-its-id-keeps-it-and-a-restart-moves-it: kept <home>/loom-judge/r-5f43f96db49118c9f082e61812d48fcf3ba7cd3e-ede984a6/t/judge-failures/merge-quarantine-failed-migrate-keeps-the-stale-latch-as-owned-so-a-clear-by-its-1796627362470.log
+
+EXIT=1

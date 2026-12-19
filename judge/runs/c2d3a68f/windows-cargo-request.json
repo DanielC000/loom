@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "workspace": true,
+  "expectTests": [
+    "stopping::tests::a_write_stuck_on_the_blocking_pool_is_bounded_and_the_stop_still_goes_through",
+    "stopping::tests::a_request_that_arrives_during_a_write_is_recorded_after_it",
+    "stopping::tests::a_request_that_arrives_during_the_final_write_is_recorded_after_it",
+    "stopping::tests::requests_queued_while_the_stop_is_held_up_leave_the_newest_and_write_only_it",
+    "stopping::tests::a_route_a_signal_and_a_later_signal_leave_the_later_signals_marker",
+    "stopping::tests::a_route_stop_leaves_an_intentional_marker_and_a_signal_after_it_ends_the_wait_with_its_own_record",
+    "stopping::tests::two_signals_queued_at_once_leave_the_marker_of_the_last_one",
+    "stopping::tests::requests_that_keep_arriving_cannot_keep_the_final_flush_going",
+    "shutdown_marker::tests::a_write_that_runs_late_never_replaces_a_newer_record",
+    "shutdown_marker::tests::writes_waiting_behind_a_busy_file_leave_the_newest_whatever_order_the_pool_runs_them_in",
+    "shutdown_marker::tests::a_reader_never_sees_half_a_record_while_writers_replace_it",
+    "shutdown_marker::tests::a_read_that_runs_after_a_newer_write_leaves_that_record_alone",
+    "shutdown_marker::tests::a_write_that_runs_after_a_newer_read_leaves_no_record",
+    "runtime::tests::the_exit_does_not_wait_for_blocking_work_longer_than_the_bound",
+    "two_signals_in_a_row_through_the_daemons_stack_leave_the_later_ones_marker",
+    "a_stop_through_the_shutdown_route_leaves_an_intentional_marker_with_this_process_and_a_time_from_the_stop"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

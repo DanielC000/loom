@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=2312424KB min=524288KB waited=0s at 2026-12-12T07:46:28.846Z
+judgebox run, commit daf2e9ca71c0cde44fa22e5a154f423935d8f68e tree 48dae021af8f0318d81d5625e0fecf11e07898e1 (card f9e197c0, leg loop, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: sh judge/runs/f9e197c0/loop.sh 400 16 6
+MEM MemAvailable: 10120984 kB
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 52.50s
+  Executable tests/boot_order.rs (target/debug/deps/boot_order-43340e0cc5d20580)
+BIN=<home>/loom-judge/f9e197c0-loop-6374/target/debug/deps/boot_order-43340e0cc5d20580 iterations=400 test-threads=16 burners=6 filter=<whole binary>
+burner pids: 1351004 1351005 1351006 1351007 1351008 1351009
+BURST-CAP reached after 69 runs
+LOOP-DONE runs=69 failed=0 runs-that-waited-out-a-refusal=69 elapsed=542s
+EXIT-loop=0
+EXIT=0

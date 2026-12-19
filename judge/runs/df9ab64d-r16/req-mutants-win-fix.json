@@ -1,0 +1,16 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": [
+    "m8210-control-identity-rest-r16-fix-round-scenarios",
+    "m8211-remote-listener-honours-the-loopback-secret",
+    "m8212-shell-terminal-log-stream-has-no-error-listener",
+    "m8213-terminal-stop-runs-after-the-codex-dispatch",
+    "m8214-usage-poll-follows-redirects",
+    "m8215-usage-poll-has-no-timeout",
+    "m8216-usage-poll-has-no-size-cap",
+    "m8217-usage-poll-takes-a-redirect-as-a-response"
+  ],
+  "tag": "r16fix-mutants",
+  "retention_days": 7
+}

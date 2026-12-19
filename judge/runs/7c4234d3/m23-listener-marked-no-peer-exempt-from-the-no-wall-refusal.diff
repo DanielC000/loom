@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/guard.rs b/crates/loom-gateway/src/guard.rs
+index 7987dfefc..37cd8ce79 100644
+--- a/crates/loom-gateway/src/guard.rs
++++ b/crates/loom-gateway/src/guard.rs
+@@ -158,7 +158,7 @@ pub async fn request_guard(req: Request, next: Next) -> Response {
+             }
+         }
+         // An undeterminable peer with no wall keeps its pre-existing answer from the route's own guard (a test seam, and a 401 on a human route).
+-        let undeterminable = via == Via::Peer && req.extensions().get::<ConnectInfo<SocketAddr>>().is_none();
++        let undeterminable = req.extensions().get::<ConnectInfo<SocketAddr>>().is_none();
+         match &wall {
+             None if !undeterminable => {
+                 return if via == Via::Forwarded { forwarded_refusal(headers) } else { refuse(StatusCode::FORBIDDEN, "forbidden") };

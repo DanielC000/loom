@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 122ec8746..86d15a348 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -455,7 +455,7 @@ fn resolve_clear(text: &str, now_ms: f64, parked_cap_at: Option<&str>, window_ms
+                 return ClearReason::ResetInFuture;
+             }
+             let hit_ms = string_ms(hit_member);
+-            let foreign_hit = hit_ms.is_some_and(|hit| cap_ms.is_none_or(|cap| hit > cap + OWN_HIT_SLACK_MS));
++            let foreign_hit = hit_ms.is_some_and(|hit| cap_ms.is_none_or(|cap| hit >= cap + OWN_HIT_SLACK_MS));
+             if foreign_hit && hit_ms.is_some_and(|hit| hit + window_ms > now_ms) {
+                 return ClearReason::WindowAhead;
+             }

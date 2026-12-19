@@ -1,0 +1,98 @@
+RAM-GATE FreePhysicalMemory=5403064KB min=524288KB waited=0s at 2026-12-17T04:15:56.786Z
+# MemAvailable=10645920kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 0ff9aa5227d21846857671ce85bf81dfb8a3d8f5
+# leg: fmtfix  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all
+FMT-PATCH-BYTES=6057
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index cde9b0d..505ec6d 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -153,8 +153,13 @@ impl ClaudeUsageFile {
+             state.insert("lastResetsAt".to_owned(), Value::String(iso.clone()));
+         }
+         let text = serde_json::to_string_pretty(&Value::Object(state)).map_err(|error| RecordError::Write(io::Error::other(error)))?;
+-        write_file_atomic(&self.path, text.as_bytes(), None, self.retry_limit)
+-            .map_err(|error| if blocked { RecordError::Unreadable(error) } else { RecordError::Write(error) })?;
++        write_file_atomic(&self.path, text.as_bytes(), None, self.retry_limit).map_err(|error| {
++            if blocked {
++                RecordError::Unreadable(error)
++            } else {
++                RecordError::Write(error)
++            }
++        })?;
+         Ok(merged.map(|(ms, _)| (ms / 1000.0).floor() as i64))
+     }
+ 
+@@ -253,7 +258,9 @@ fn prior_reset(snapshot: Snapshot) -> Result<Option<f64>, RecordError> {
+             _ => None,
+         }),
+         Snapshot::Missing | Snapshot::Held(Hold::NotRegular | Hold::Oversize) => Ok(None),
+-        Snapshot::Held(Hold::Symlink) => Err(RecordError::Refused(io::Error::other("the usage record is a link, so it is not overwritten"))),
++        Snapshot::Held(Hold::Symlink) => {
++            Err(RecordError::Refused(io::Error::other("the usage record is a link, so it is not overwritten")))
++        }
+         Snapshot::Held(Hold::Unreadable(kind)) => {
+             Err(RecordError::Unreadable(io::Error::new(kind, "the usage record cannot be read, so it is not overwritten")))
+         }
+diff --git a/crates/loom-engine/src/claude_usage/tests.rs b/crates/loom-engine/src/claude_usage/tests.rs
+index 8563511..2f82c13 100644
+--- a/crates/loom-engine/src/claude_usage/tests.rs
++++ b/crates/loom-engine/src/claude_usage/tests.rs
+@@ -764,7 +764,10 @@ fn only_a_record_that_cannot_be_read_or_is_a_link_refuses_a_new_record() {
+     let link = prior_reset(Snapshot::Held(Hold::Symlink));
+     assert!(matches!(link, Err(RecordError::Refused(_))), "a link's target may carry a reset, and a retry cannot change a link: {link:?}");
+     let unreadable = prior_reset(Snapshot::Held(Hold::Unreadable(io::ErrorKind::PermissionDenied)));
+-    assert!(matches!(unreadable, Err(RecordError::Unreadable(ref error)) if error.kind() == io::ErrorKind::PermissionDenied), "{unreadable:?}");
++    assert!(
++        matches!(unreadable, Err(RecordError::Unreadable(ref error)) if error.kind() == io::ErrorKind::PermissionDenied),
++        "{unreadable:?}"
++    );
+     for replaced in [Snapshot::Missing, Snapshot::Held(Hold::NotRegular), Snapshot::Held(Hold::Oversize)] {
+         assert_eq!(prior_reset(replaced.clone()).unwrap(), None, "{replaced:?} starts a new record");
+     }
+diff --git a/crates/loom/src/rate_limit/cap.rs b/crates/loom/src/rate_limit/cap.rs
+index 4f44be1..00e6b50 100644
+--- a/crates/loom/src/rate_limit/cap.rs
++++ b/crates/loom/src/rate_limit/cap.rs
+@@ -99,7 +99,8 @@ impl<H: RateLimitHost> CapHandler<H> {
+         if let Err(error) = &armed {
+             tracing::error!(session = session_id, class = error.label(), %error, "[rate-limit] the usage record could not be armed after a store failure");
+         }
+-        let filed = self.store.event_append(event(session_id, "usage_latch_armed", armed_detail(fallback.global_resets_at_seconds, &armed))).await;
++        let filed =
++            self.store.event_append(event(session_id, "usage_latch_armed", armed_detail(fallback.global_resets_at_seconds, &armed))).await;
+         if let Err(error) = filed {
+             tracing::error!(session = session_id, %error, "[rate-limit] the armed record's event was not filed after a store failure");
+         }
+diff --git a/crates/loom/src/rate_limit/tests/cap.rs b/crates/loom/src/rate_limit/tests/cap.rs
+index 8df0785..35cacc4 100644
+--- a/crates/loom/src/rate_limit/tests/cap.rs
++++ b/crates/loom/src/rate_limit/tests/cap.rs
+@@ -168,8 +168,12 @@ async fn a_store_failure_before_the_park_still_arms_the_account_record() {
+         plant(&fx, &["w1"]).await;
+         fx.store.call(move |conn| Ok(conn.execute_batch(break_store)?)).await.unwrap();
+         handler(&fx).handle("w1", &cap(Some(seconds(weekly))), NOW_MS as i64).await.unwrap_err();
+-        let record = std::fs::read_to_string(fx.usage.path()).unwrap_or_else(|error| panic!("{tag}: the account record is not armed: {error}"));
+-        assert!(record.contains("lastRateLimitAt") && record.contains("lastResetsAt"), "{tag}: the hit and the hook's reset are on the record: {record}");
++        let record =
++            std::fs::read_to_string(fx.usage.path()).unwrap_or_else(|error| panic!("{tag}: the account record is not armed: {error}"));
++        assert!(
++            record.contains("lastRateLimitAt") && record.contains("lastResetsAt"),
++            "{tag}: the hit and the hook's reset are on the record: {record}"
++        );
+         assert!(row(&fx.store, "w1").await.rate_limited_until.is_none(), "{tag}: the park could not be written");
+     }
+ }
+@@ -196,7 +200,8 @@ async fn a_tick_inside_a_running_cap_handler_recovers_and_replays_nothing_and_th
+     let (entered_tx, entered_rx) = std::sync::mpsc::channel();
+     let (release_tx, release_rx) = std::sync::mpsc::channel();
+     let status = GateStatus { entered: std::sync::Mutex::new(entered_tx), release: std::sync::Mutex::new(release_rx) };
+-    let handler = CapHandler::new(fx.store.clone(), Handle(Arc::clone(&fx.host)), Arc::clone(&fx.usage), Arc::new(status), EnvLayer::default());
++    let handler =
++        CapHandler::new(fx.store.clone(), Handle(Arc::clone(&fx.host)), Arc::clone(&fx.usage), Arc::new(status), EnvLayer::default());
+     let producer = CapProducer::start(handler, &tokio::runtime::Handle::current(), fx.caps.clone());
+     let hook = json!({ "hook_event_name": "StopFailure", "error": "rate_limit" });
+     let ticket = producer.begin("w1");
+EXIT=0

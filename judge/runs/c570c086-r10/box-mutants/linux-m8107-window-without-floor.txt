@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9885904KB min=2621440KB waited=0s at 2026-12-17T10:42:29.368Z
+OK   m8107-window-without-floor  exit=1  killed (rule-3 confirmed) by mcp-large-held-kickoff-reads-pending-on-worker-list-and-status-and-an-ordinary-one-does-not: x (2) its window is the flat floor plus the scaled extra for exactly that size -- expected 105720 got 45720  342s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

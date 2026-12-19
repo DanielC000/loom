@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=3105488KB min=524288KB waited=1s at 2026-12-08T23:45:05.783Z
+judgebox run, commit 076b0aeed7d83e0a8b53cc921f1f80b39f0aaac7 tree b55bcffa9c74393e6c67439d5c732d8d17428f62 (card 310e1572, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/310e1572/mutants-r2.json m6642 m6643 m6644
+MEM MemAvailable: 10718988 kB
+== control (unmutated): loom lib windows_candidates_are_joined_as_path_win32_join_does  ran=1 failed=0
+== m6642 the-windows-candidate-is-built-with-path-join-again  file=crates/loom/src/spawn/claude_bin.rs  filter=windows_candidates_are_joined_as_path_win32_join_does
+-  PathBuf::from(format!("{dir}{separator}{file}"))
++  Path::new(&dir).join(file)
+m6642 KILLED ran=1 failed=1
+test spawn::claude_bin::tests::windows_candidates_are_joined_as_path_win32_join_does ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 306 filtered out; finished in 0.00s
+thread 'spawn::claude_bin::tests::windows_candidates_are_joined_as_path_win32_join_does' (1526522) panicked at crates/loom/src/spawn/claude_bin/tests.rs:82:5:
+  left: Some("d/claude.EXE")
+ right: Some("d\\claude.EXE")
+== control (unmutated): loom lib windows_path_entries_split_at_semicolons_in_order  ran=1 failed=0
+== m6643 the-windows-path-separator-is-a-colon  file=crates/loom/src/spawn/claude_bin.rs  filter=windows_path_entries_split_at_semicolons_in_order
+-  let separator = if windows { ';' } else { ':' };
++  let separator = ':';
+m6643 KILLED ran=1 failed=1
+test spawn::claude_bin::tests::windows_path_entries_split_at_semicolons_in_order_and_keep_their_drive_colons ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 306 filtered out; finished in 0.00s
+thread 'spawn::claude_bin::tests::windows_path_entries_split_at_semicolons_in_order_and_keep_their_drive_colons' (1527666) panicked at crates/loom/src/spawn/claude_bin/tests.rs:93:5:
+  left: None
+ right: Some("C:\\one\\claude.EXE")
+== control (unmutated): loom lib a_probe_that_floods_stdout_is_cut_at_once  ran=1 failed=0
+== m6644 the-output-cap-no-longer-ends-the-probe-early  file=crates/loom/src/spawn/claude_version.rs  filter=a_probe_that_floods_stdout_is_cut_at_once
+-  if out.len() as u64 > MAX_STDOUT_BYTES {
++  if false {
+m6644 KILLED ran=1 failed=1
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 306 filtered out; finished in 20.01s
+thread 'spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing' (1528932) panicked at crates/loom/src/spawn/claude_version/tests.rs:131:5:
+EXIT-mutants2=0
+EXIT=0

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=4034144KB min=2621440KB waited=0s at 2026-12-16T21:33:00.132Z
+collected 4 files into judge/runs/0cce76a6/r3b
+linux-cargo	EXIT=0	tests=68 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=391d14eaa509d7a7c5268cb99fc2dd5c57895f65	run=49897503855.1
+windows-cargo	EXIT=0	tests=68 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=391d14eaa509d7a7c5268cb99fc2dd5c57895f65	run=49897503855.1
+EXIT=0

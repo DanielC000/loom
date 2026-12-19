@@ -1,0 +1,9 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-session"],
+  "testFilter": ["started_with_the_hold"],
+  "expectTests": ["actor::tests::an_actor_started_with_the_hold_queues_every_input_until_the_resume"],
+  "tag": "743b1d7c-session",
+  "retention_days": 7
+}

@@ -1,0 +1,8 @@
+OK   m76-vault-write-traversal-unchecked  exit=1  killed by tasks-vault-write-grant: x a parent-directory escape is refused -- expected {"ok":false,"reason":"traversal"} got {"ok":false,"reason":"error"}  18s
+OK   m85-companion-status-scope-unchecked  exit=1  killed by companion-read-levers-are-scoped-to-granted-projects: x a project that is not granted is refused -- expected {"error":"project \"6676e9ff-4095-4394-9fe7-6d77c5c64e92\" is not in your granted scope"} got {  20s
+OK   m137-first-create-path-allows-duplicate-name  exit=1  killed by connections-create-name-collisions-across-kinds: x api-key: "dup-13572-mwo5gpfl-1 api-key" is refused as already existing -- {"id":"e9bfd33c-ac48-4fb1-99b8-c3c9838cc712","name":"dup-13572-mwo5gpfl-1   2s
+OK   m228-a-tool-description-grants-a-connection-capability  exit=1  killed by connections-store-no-tool-on-any-surface-and-no-plaintext-at-rest: x worker/loom-orchestration has no tool description that grants a connection capability -- gate_queue  23s
+OK   m329-setup-project-create-default-deny-glob-changed  exit=1  killed by contract-responses-setup: x golden project-create -- contract-responses-setup.project-create.json  7s
+OK   m330-auditor-escape-refusal-reworded  exit=1  killed by contract-responses-auditor: x golden repo-read-file-escape -- contract-responses-auditor.repo-read-file-escape.json  12s
+
+6/6 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

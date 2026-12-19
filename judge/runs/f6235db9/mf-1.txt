@@ -1,0 +1,85 @@
+RAM-GATE FreePhysicalMemory=2567676KB min=524288KB waited=1s at 2026-12-08T04:50:10.720Z
+judgebox run, commit 3fed316496b8d52db507235d54e6a6973d86e0aa tree b1b40d52d78738b056472c65422395d10f5fbad0 (card f6235db9, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f6235db9/mutants.json m6273 m6274 m6275 m6276 m6277 m6278 m6279 m6280 m6281
+MEM MemAvailable: 10912828 kB
+== control (unmutated): loom-session start_with _  ran=8 failed=0
+== m6273 a-start-in-progress-is-not-seen-by-the-in-flight-check  file=crates/loom-session/src/registry.rs  filter=_
+-  .any(|(_, slot)| matches!(slot, Slot::Starting(held) if held.task_id.as_deref() == Some(task)))
++  .any(|_| false)
+m6273 KILLED ran=8 failed=3
+test a_resume_is_refused_for_a_spawn_in_flight_and_then_for_the_live_holder ... FAILED
+test facts_run_after_the_slot_is_visible_and_a_refusal_there_frees_it ... FAILED
+test the_checks_run_in_the_order_the_reference_runs_them_for_each_path ... FAILED
+thread 'a_resume_is_refused_for_a_spawn_in_flight_and_then_for_the_live_holder' (2117685) panicked at crates/loom-session/tests/start_with.rs:111:18:
+thread 'facts_run_after_the_slot_is_visible_and_a_refusal_there_frees_it' (2117697) panicked at crates/loom-session/tests/start_with.rs:111:18:
+thread 'the_checks_run_in_the_order_the_reference_runs_them_for_each_path' (2117703) panicked at crates/loom-session/tests/start_with.rs:281:5:
+  left: LiveWorker
+== m6274 the-cap-does-not-count-a-start-in-progress  file=crates/loom-session/src/registry.rs  filter=_
+-  Slot::Starting(held) => Some(held),
++  Slot::Starting(_) => None,
+m6274 KILLED ran=8 failed=1
+test concurrent_starts_cannot_overshoot_the_cap ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.00s
+thread 'concurrent_starts_cannot_overshoot_the_cap' (2118180) panicked at crates/loom-session/tests/start_with.rs:111:18:
+== m6275 the-cap-counts-every-manager-and-taskless-slot  file=crates/loom-session/src/registry.rs  filter=_
+-  held.manager_id.as_deref() == Some(manager))).count()
++  held.manager_id.as_deref() == Some(manager) || true)).count()
+m6275 KILLED ran=8 failed=1
+test the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them' (2119250) panicked at crates/loom-session/tests/start_with.rs:250:5:
+== m6276 an-ended-session-with-its-row-pending-is-a-holder  file=crates/loom-session/src/registry.rs  filter=_
+-  Slot::Live(_) => None,
++  Slot::Live(registered) => Some(&registered.held),
+m6276 KILLED ran=8 failed=1
+test an_ended_session_with_its_row_pending_holds_neither_its_task_nor_a_cap_slot ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'an_ended_session_with_its_row_pending_holds_neither_its_task_nor_a_cap_slot' (2119625) panicked at crates/loom-session/tests/start_with.rs:202:5:
+== m6277 the-excluded-session-counts-as-a-holder  file=crates/loom-session/src/registry.rs  filter=_
+-  .filter(|(id, _)| Some(id.as_str()) != claim.exclude.as_deref())
++  .filter(|(_id, _)| true)
+m6277 KILLED ran=8 failed=1
+test the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them' (2120015) panicked at crates/loom-session/tests/start_with.rs:259:5:
+== m6278 a-resume-claims-nothing  file=crates/loom-session/src/registry.rs  filter=_
+-  if claim.mode == ClaimMode::Plain {
++  if claim.mode == ClaimMode::Plain || claim.mode == ClaimMode::Resume {
+m6278 KILLED ran=8 failed=2
+test a_resume_is_refused_for_a_spawn_in_flight_and_then_for_the_live_holder ... FAILED
+test the_checks_run_in_the_order_the_reference_runs_them_for_each_path ... FAILED
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'a_resume_is_refused_for_a_spawn_in_flight_and_then_for_the_live_holder' (2120388) panicked at crates/loom-session/tests/start_with.rs:111:18:
+thread 'the_checks_run_in_the_order_the_reference_runs_them_for_each_path' (2120404) panicked at crates/loom-session/tests/start_with.rs:111:18:
+== control (unmutated): loom-session lib tests  ran=160 failed=0
+== m6279 a-spawn-in-flight-is-not-transient  file=crates/loom-session/src/claim.rs  filter=tests
+-  Self { kind: ClaimRefusal::SpawnInFlight, mode, holder: None, task_id, transient: true }
++  Self { kind: ClaimRefusal::SpawnInFlight, mode, holder: None, task_id, transient: false }
+m6279 KILLED ran=160 failed=1
+test claim::tests::only_a_claim_that_clears_on_its_own_is_transient ... FAILED
+test result: FAILED. 159 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+thread 'claim::tests::only_a_claim_that_clears_on_its_own_is_transient' (2121307) panicked at crates/loom-session/src/claim.rs:252:9:
+== m6280 the-live-holder-is-not-named  file=crates/loom-session/src/claim.rs  filter=tests
+-  Self { kind: ClaimRefusal::LiveWorker, mode, holder: Some(holder), task_id, transient: false }
++  Self { kind: ClaimRefusal::LiveWorker, mode, holder: None, task_id, transient: false }
+m6280 KILLED ran=160 failed=2
+test claim::tests::a_resume_refused_for_a_live_holder_says_what_both_judge_scenarios_assert ... FAILED
+test claim::tests::every_refusal_carries_the_reference_wording_for_its_path ... FAILED
+test result: FAILED. 158 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+thread 'claim::tests::a_resume_refused_for_a_live_holder_says_what_both_judge_scenarios_assert' (2121866) panicked at crates/loom-session/src/claim.rs:200:9:
+  left: "cannot resume this worker: its task already has a live worker (); stop or recycle it before resuming"
+ right: "cannot resume this worker: its task already has a live worker (w2); stop or recycle it before resuming"
+thread 'claim::tests::every_refusal_carries_the_reference_wording_for_its_path' (2121867) panicked at crates/loom-session/src/claim.rs:246:13:
+== m6281 the-resume-refusal-prefix-is-reworded  file=crates/loom-session/src/claim.rs  filter=tests
+-  pub const TASK_CLAIM_RESUME_REFUSAL_PREFIX: &str = "cannot resume this worker: its task";
++  pub const TASK_CLAIM_RESUME_REFUSAL_PREFIX: &str = "cannot resume this worker: the task";
+m6281 KILLED ran=160 failed=3
+test claim::tests::a_resume_refused_for_a_live_holder_says_what_both_judge_scenarios_assert ... FAILED
+test claim::tests::every_refusal_carries_the_reference_wording_for_its_path ... FAILED
+test claim::tests::the_409_mapping_and_the_boot_skip_read_the_prefix_and_nothing_looser ... FAILED
+thread 'claim::tests::a_resume_refused_for_a_live_holder_says_what_both_judge_scenarios_assert' (2122384) panicked at crates/loom-session/src/claim.rs:200:9:
+  left: "cannot resume this worker: the task already has a live worker (w2); stop or recycle it before resuming"
+ right: "cannot resume this worker: its task already has a live worker (w2); stop or recycle it before resuming"
+thread 'claim::tests::every_refusal_carries_the_reference_wording_for_its_path' (2122386) panicked at crates/loom-session/src/claim.rs:246:13:
+EXIT-mutants=0
+EXIT=0

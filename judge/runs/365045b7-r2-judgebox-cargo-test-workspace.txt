@@ -1,0 +1,739 @@
+# card 365045b7 judgebox run, commit f34bc43b4aa4515b3566bd970f832d52030926a9
+# box MemAvailable:    9252716 kB
+## cargo test --workspace -j 4 -- --test-threads=2
+   Compiling pin-project-lite v0.2.17
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.3
+   Compiling itoa v1.0.19
+   Compiling bytes v1.12.1
+   Compiling serde_core v1.0.229
+   Compiling foldhash v0.2.0
+   Compiling once_cell v1.21.4
+   Compiling hashbrown v0.17.1
+   Compiling tracing-core v0.1.36
+   Compiling typenum v1.20.1
+   Compiling tracing v0.1.44
+   Compiling zerofrom v0.1.8
+   Compiling errno v0.3.15
+   Compiling mio v1.2.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling equivalent v1.0.3
+   Compiling stable_deref_trait v1.2.1
+   Compiling yoke v0.8.4
+   Compiling tokio v1.54.1
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+   Compiling indexmap v2.14.2
+   Compiling zmij v1.0.23
+   Compiling bitflags v2.13.2
+   Compiling zerovec v0.11.9
+   Compiling futures-core v0.3.34
+   Compiling smallvec v1.16.5
+   Compiling serde_json v1.0.154
+   Compiling rand_core v0.10.1
+   Compiling utf_types v1.0.0
+   Compiling tinystr v0.8.5
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling utf8_iter v1.1.0
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling getrandom v0.4.3
+   Compiling zerotrie v0.2.5
+   Compiling loom-contract v0.0.0 (~/loom-judge/r-365045b7-r3a0f8a6/crates/loom-contract)
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling uuid v1.29.2
+   Compiling futures-sink v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling hybrid-array v0.4.15
+   Compiling http v1.5.0
+   Compiling idna_adapter v1.2.2
+   Compiling futures-channel v0.3.34
+   Compiling slab v0.4.12
+   Compiling futures-io v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling http-body v1.1.0
+   Compiling subtle v2.6.1
+   Compiling cpufeatures v0.3.1
+   Compiling futures-util v0.3.34
+   Compiling libsqlite3-sys v0.40.0
+   Compiling idna v1.1.0
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling hashlink v0.12.2
+   Compiling fallible-iterator v0.3.0
+   Compiling const-oid v0.10.3
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling digest v0.11.3
+   Compiling url v2.5.8
+   Compiling rusqlite v0.43.0
+   Compiling unicode-general-category v1.1.0
+   Compiling tower-service v0.3.3
+   Compiling sha2 v0.11.1
+   Compiling http-body-util v0.1.5
+   Compiling log v0.4.35
+   Compiling base64 v0.23.1
+   Compiling loom-store v0.0.0 (~/loom-judge/r-365045b7-r3a0f8a6/crates/loom-store)
+   Compiling num-traits v0.2.19
+   Compiling ref-cast v1.0.27
+   Compiling anyhow v1.0.104
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling dyn-clone v1.0.20
+   Compiling futures v0.3.34
+   Compiling rand v0.10.4
+   Compiling sse-stream v0.2.6
+   Compiling chrono v0.4.45
+   Compiling tokio-stream v0.1.19
+   Compiling tokio-util v0.7.20
+   Compiling getrandom v0.3.4
+   Compiling httparse v1.10.1
+   Compiling sync_wrapper v1.0.2
+   Compiling schemars v1.2.3
+   Compiling httpdate v1.0.3
+   Compiling tower-layer v0.3.3
+   Compiling atomic-waker v1.1.2
+   Compiling hyper v1.12.0
+   Compiling mime v0.3.18
+   Compiling ryu v1.0.23
+   Compiling serde_urlencoded v0.7.1
+   Compiling rmcp v3.10.0
+   Compiling hyper-util v0.1.21
+   Compiling axum-core v0.5.6
+   Compiling generic-array v0.14.7
+   Compiling tower v0.5.3
+   Compiling loom-authz v0.0.0 (~/loom-judge/r-365045b7-r3a0f8a6/crates/loom-authz)
+   Compiling matchit v0.8.4
+   Compiling axum v0.8.9
+   Compiling crypto-common v0.1.7
+   Compiling regex-syntax v0.8.11
+   Compiling thiserror v1.0.69
+   Compiling lazy_static v1.5.1
+   Compiling sharded-slab v0.1.7
+   Compiling regex-automata v0.4.18
+   Compiling nix v0.28.0
+   Compiling matchers v0.2.0
+   Compiling filedescriptor v0.8.3
+   Compiling tracing-log v0.2.0
+   Compiling serial2 v0.2.39
+   Compiling thread_local v1.1.10
+   Compiling shell-words v1.1.1
+   Compiling nu-ansi-term v0.50.3
+   Compiling downcast-rs v1.2.1
+   Compiling portable-pty v0.9.0
+   Compiling tracing-subscriber v0.3.23
+   Compiling inout v0.1.4
+   Compiling sysinfo v0.40.5
+   Compiling cpufeatures v0.2.17
+   Compiling cipher v0.4.4
+   Compiling loom-pty v0.0.0 (~/loom-judge/r-365045b7-r3a0f8a6/crates/loom-pty)
+   Compiling universal-hash v0.5.1
+   Compiling opaque-debug v0.3.1
+   Compiling polyval v0.6.2
+   Compiling zeroize v1.9.2
+   Compiling aes v0.8.4
+   Compiling ghash v0.5.1
+   Compiling ctr v0.9.2
+   Compiling aead v0.5.2
+   Compiling winnow v1.0.5
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling aes-gcm v0.10.3
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling serde_spanned v1.1.3
+   Compiling loom-keys v0.0.0 (~/loom-judge/r-365045b7-r3a0f8a6/crates/loom-keys)
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling xtask v0.0.0 (~/loom-judge/r-365045b7-r3a0f8a6/xtask)
+   Compiling loom-mcp v0.0.0 (~/loom-judge/r-365045b7-r3a0f8a6/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (~/loom-judge/r-365045b7-r3a0f8a6/crates/loom-gateway)
+   Compiling loom v0.0.0 (~/loom-judge/r-365045b7-r3a0f8a6/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.31s
+     Running unittests src/lib.rs (target/debug/deps/loom-446231e75eaa9a65)
+
+running 24 tests
+test env::tests::a_loom_value_that_is_not_unicode_is_an_error_and_other_names_are_skipped ... ok
+test env::tests::a_numeric_knob_replaces_zero_blank_and_nan_and_keeps_a_real_value ... ok
+test env::tests::an_empty_env_has_the_ts_defaults_for_the_paths ... ok
+test env::tests::an_infinite_ms_value_is_the_longest_timer_and_an_infinite_count_stays_infinite ... ok
+test env::tests::a_text_override_is_none_when_empty_or_unset ... ok
+test env::tests::an_optional_interval_is_none_unless_it_is_a_nonzero_number ... ok
+test env::tests::finite_positive_reads_fall_back_on_zero_negative_and_infinity ... ok
+test env::tests::infinity_stays_for_a_tolerance_or_rate_and_clamps_for_a_timer_delay ... ok
+test env::tests::packaged_is_a_three_state ... ok
+test env::tests::port_zero_is_a_port_and_blank_is_the_default ... ok
+test env::tests::the_debug_output_names_inherited_variables_but_never_their_values ... ok
+test env::tests::the_home_falls_back_to_the_user_home_then_the_os_and_errors_without_either ... ok
+test env::tests::the_inherited_snapshot_keeps_every_variable_including_non_loom_ones ... ok
+test env::tests::the_integer_clamps_follow_their_ts_helpers ... ok
+test env::tests::the_npm_registry_defaults_and_loses_trailing_slashes ... ok
+test env::tests::the_prompt_mismatch_window_is_a_positive_timer_length ... ok
+test env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds ... ok
+test env::tests::unix_names_are_case_sensitive ... ok
+test env::tests::flags_accept_only_the_literal_one ... ok
+test gitignore::tests::a_fresh_file_gets_every_entry ... ok
+test gitignore::tests::bytes_that_are_not_utf8_do_not_hide_an_entry_or_a_line_end ... ok
+test gitignore::tests::crlf_lines_and_padding_count_as_present ... ok
+test env::tests::version_and_supervisor_iteration_follow_their_ts_reads ... ok
+test gitignore::tests::only_missing_entries_are_added_and_a_missing_final_newline_is_supplied ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/deps/loom-7fece2875a8d15f2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-49678596508904d8)
+
+running 4 tests
+test every_step_is_listed_once ... ok
+test the_home_gitignore_is_written_before_the_key_so_a_failure_to_write_it_leaves_no_key ... ok
+test the_ported_steps_run_in_the_documented_order ... ok
+test a_second_boot_on_the_same_home_is_refused_and_writes_no_key ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-3a617e8570fd1f9b)
+
+running 5 tests
+test a_later_or_dropped_row_cites_its_scope_row_or_porting_step ... ok
+test every_row_has_a_known_status_and_a_reason_and_names_are_unique ... ok
+test the_read_rows_are_exactly_the_variables_env_consults ... ok
+test the_scanner_finds_names_and_skips_prefix_fragments ... ok
+test the_manifest_names_exactly_the_loom_variables_in_the_ts_reference ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-ce902c6ad0fdab8e)
+
+running 3 tests
+test a_file_that_is_not_utf8_keeps_its_bytes_and_gets_the_entries_appended ... ok
+test a_gitignore_that_cannot_be_read_counts_as_empty_but_one_that_cannot_be_appended_to_fails ... ok
+test a_missing_file_is_created_with_every_entry ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_authz-185255d569f3ed7d)
+
+running 1 test
+test tests::a_stronger_witness_satisfies_a_weaker_requirement ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-e69728ea6484cc4b)
+
+running 33 tests
+test config::kanban::tests::an_override_that_does_not_parse_is_refused_not_replaced_by_the_default ... ok
+test config::kanban::tests::an_override_is_returned_verbatim_with_every_stored_key ... ok
+test config::kanban::tests::terminal_falls_back_to_the_last_column_and_a_role_less_column_is_fine ... ok
+test config::kanban::tests::terminal_is_the_role_column_when_present ... ok
+test config::types::tests::debug_output_masks_session_env_values_and_the_webhook_url ... ok
+test control_chars::tests::stripping_removes_every_class_and_keeps_whitespace_and_del ... ok
+test control_chars::tests::the_index_counts_utf16_units_not_chars ... ok
+test control_chars::tests::whitespace_and_del_are_clean_and_each_class_is_named ... ok
+test enums::tests::a_non_string_is_refused ... ok
+test enums::tests::an_unknown_literal_is_kept_verbatim_and_never_a_known_variant ... ok
+test enums::tests::the_loom_driven_roles_are_the_ts_list ... ok
+test enums::tests::every_variant_serializes_to_its_ts_literal_and_reads_back ... ok
+test error::tests::a_refusal_keeps_its_code_and_differs_from_a_fault_and_from_another_code ... ok
+test ids::tests::a_non_string_is_not_an_id ... ok
+test ids::tests::an_id_is_a_bare_string_on_the_wire ... ok
+test maybe::tests::map_keeps_the_state_and_changes_only_a_value ... ok
+test maybe::tests::null_and_absent_both_collapse_to_no_value ... ok
+test maybe::tests::the_three_states_read_apart ... ok
+test maybe::tests::the_three_states_write_apart ... ok
+test number::tests::a_non_finite_value_is_not_an_integer ... ok
+test number::tests::every_json_number_reads_back_and_a_string_does_not ... ok
+test number::tests::fractional_values_keep_their_fraction ... ok
+test number::tests::integral_values_have_no_fraction ... ok
+test number::tests::js_trim_follows_ecmascript_whitespace ... ok
+test number::tests::values_at_and_past_two_to_the_53_stay_floats ... ok
+test number::tests::number_of_text_follows_javascript ... ok
+test secret::tests::debug_never_shows_the_value_even_nested_in_a_derived_debug ... ok
+test task::tests::a_done_card_keeps_has_body_but_drops_its_body ... ok
+test task::tests::a_blocker_stops_blocking_once_in_the_terminal_lane ... ok
+test task::tests::an_id_resolves_exactly_or_by_an_unambiguous_prefix_of_eight_or_more ... ok
+test task::tests::a_released_edge_is_history_not_a_dependency ... ok
+test task::tests::children_count_toward_the_parent_roll_up ... ok
+test task::tests::ready_requires_the_lane_no_hold_and_no_open_blocker ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-5dd6bc2579e91bce)
+
+running 5 tests
+test a_stale_partial_gate_retry_in_a_project_override_still_parses ... ok
+test a_stored_card_policy_value_survives_untouched_even_when_ts_would_drop_it ... ok
+test the_default_values_equal_the_ts_platform_defaults_and_the_top_level_keys_keep_their_order ... ok
+test the_served_platform_config_keeps_the_ts_key_order ... ok
+test every_vector_case_resolves_like_the_ts_reference ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-49b88427ec9e885e)
+
+running 12 tests
+test error::tests::each_refusal_code_has_its_own_status_and_an_unknown_one_is_a_conflict ... ok
+test error::tests::each_kind_maps_to_its_status ... ok
+test guard::tests::a_log_line_passes_once_per_header_family_per_window ... ok
+test guard::tests::a_host_is_loopback_only_when_its_parsed_hostname_is ... ok
+test guard::tests::every_proxy_header_family_is_recognised_and_ordinary_headers_are_not ... ok
+test guard::tests::an_origin_must_parse_as_scheme_slash_slash_authority ... ok
+test guard::tests::leading_zero_and_file_spellings_are_refused ... ok
+test secret::tests::a_second_boot_reuses_the_secret_instead_of_rotating_it ... ok
+test secret::tests::an_empty_file_is_replaced_by_a_real_secret ... ok
+test secret::tests::the_secret_file_is_owner_only_not_world_readable ... ok
+test secret::tests::an_empty_file_that_was_world_readable_is_tightened_when_it_is_rewritten ... ok
+test secret::tests::the_written_secret_matches_and_nothing_else_does ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/gateway.rs (target/debug/deps/gateway-6a0afc279c22ca62)
+
+running 11 tests
+test a_board_read_that_needs_an_unbuilt_feature_is_refused_not_guessed ... ok
+test a_cross_site_fetch_without_an_origin_is_refused_on_api_routes_only ... ok
+test a_foreign_host_or_origin_is_refused_before_any_route_and_the_origin_check_comes_first ... ok
+test a_project_id_the_caller_supplies_is_ignored_in_favour_of_the_sessions_own_project ... ok
+test a_proxy_shaped_header_makes_a_loopback_request_remote_and_it_is_refused_with_the_reference_body ... ok
+test a_tool_call_answers_plain_json_and_a_success_carries_no_is_error_key ... ok
+test an_mcp_call_needs_the_sessions_own_token_on_a_known_session ... ok
+test an_mcp_session_reads_only_its_own_projects_cards ... ok
+test host_and_origin_are_parsed_as_the_reference_parses_them ... ok
+test the_public_reads_answer_from_the_fixture ... ok
+test shutdown_needs_the_loopback_secret_and_then_stops_the_server ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_keys-c6c1c977f04f95c9)
+
+running 49 tests
+test auth::tests::a_gateway_token_follows_the_same_order ... ok
+test auth::tests::a_revoked_or_paused_key_with_the_right_secret_names_its_status ... ok
+test auth::tests::a_status_outside_the_three_is_refused_as_revoked_unlike_the_reference ... ok
+test auth::tests::a_wrong_secret_answers_bad_secret_whatever_the_status_so_status_is_never_revealed ... ok
+test auth::tests::an_active_key_with_the_right_secret_authenticates_and_returns_the_public_key ... ok
+test auth::tests::malformed_and_unknown_are_told_apart_and_lookup_is_not_called_for_a_malformed_token ... ok
+test auth::tests::reasons_are_the_reference_strings ... ok
+test auth::tests::the_two_credential_kinds_cannot_authorize_each_others_surface ... ok
+test codec::tests::encoders_round_trip ... ok
+test codec::tests::base64_decode_matches_node_on_every_probe ... ok
+test codec::tests::hex_decode_matches_node_on_every_probe ... ok
+test credential_env::tests::a_failed_audit_write_still_drops_the_row_and_still_delivers_siblings ... ok
+test credential_env::tests::a_failed_read_delivers_nothing_and_does_not_panic ... ok
+test credential_env::tests::a_reserved_name_is_dropped_and_marked_once_without_blocking_its_siblings ... ok
+test credential_env::tests::an_undecryptable_blob_drops_only_its_own_row ... ok
+test credential_env::tests::the_delivered_env_never_prints_a_secret ... ok
+test credential_env::tests::every_probe_name_gets_the_reference_verdict ... ok
+test credential_env::tests::the_name_shape_is_absolute ... ok
+test credential_env::tests::the_owner_rulings_hold ... ok
+test credential_env::tests::valid_rows_are_decrypted_into_the_env_and_the_newest_of_a_name_wins ... ok
+test credential_env::tests::the_lists_equal_the_reference_lists ... ok
+test envelope::tests::a_created_key_file_is_owner_only ... ok
+test envelope::tests::a_key_path_that_cannot_be_created_is_an_error ... ok
+test envelope::tests::a_filesystem_without_hard_links_falls_back_to_an_in_place_create_with_the_same_result ... ok
+test envelope::tests::a_non_utf8_plaintext_is_read_lossily_like_node ... ok
+test envelope::tests::a_wrong_length_key_file_is_an_error_not_a_new_key ... ok
+test envelope::tests::a_wrong_key_does_not_decrypt ... ok
+test envelope::tests::an_existing_key_in_a_read_only_directory_still_encrypts_and_decrypts ... ok
+test envelope::tests::blobs_sealed_here_round_trip_and_carry_the_reference_shape ... ok
+test envelope::tests::byte_length_refuses_exactly_what_the_reference_refuses ... ok
+test envelope::tests::concurrent_first_use_converges_on_one_key ... ok
+test envelope::tests::decrypting_with_no_key_file_creates_one_as_the_reference_does ... ok
+test envelope::tests::flipping_any_one_byte_of_iv_tag_or_ciphertext_is_refused ... ok
+test envelope::tests::every_reference_refusal_is_a_refusal_here ... ok
+test envelope::tests::refusals_carry_the_matching_reference_kind ... ok
+test envelope::tests::reference_blobs_decrypt_here_and_report_their_length ... ok
+test envelope::tests::the_key_file_is_created_exclusively_and_owner_only_at_open_time ... ok
+test envelope::tests::the_fallback_keeps_a_key_another_writer_created_first ... ok
+test envelope::tests::the_key_is_created_on_first_use_and_then_reused ... ok
+test token::tests::a_token_of_one_kind_never_parses_as_another ... ok
+test token::tests::a_wrong_secret_or_salt_never_verifies_and_an_empty_stored_hash_never_passes ... ok
+test envelope::tests::the_same_plaintext_yields_a_different_blob_each_time ... ok
+test token::tests::minted_debug_never_shows_the_plaintext_salt_or_a_secret ... ok
+test token::tests::hashes_match_the_reference_for_every_salt_and_secret ... ok
+test token::tests::minted_shapes_match_the_reference ... ok
+test token::tests::two_mints_differ_and_a_given_id_is_kept ... ok
+test token::tests::parse_agrees_with_the_reference_for_every_kind ... ok
+test token::tests::verify_secret_compares_through_ct_eq_only ... ok
+test token::tests::verify_agrees_with_the_reference_on_every_stored_variant ... ok
+
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_mcp-3519da1548a138c6)
+
+running 5 tests
+test auth::tests::a_missing_file_refuses_everything ... ok
+test auth::tests::only_the_sessions_own_token_verifies ... ok
+test auth::tests::the_bearer_header_is_parsed_case_insensitively ... ok
+test handler::tests::a_success_has_no_is_error_key_and_a_refusal_has_it_true ... ok
+test handler::tests::the_recorded_definitions_are_exactly_the_two_served_tools_with_their_descriptions_and_schemas ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_pty-be8033e7b87d2071)
+
+running 16 tests
+test cmdline::tests::an_empty_environment_is_still_a_valid_block ... ok
+test cmdline::tests::backslashes_double_only_before_a_quote_or_the_closing_quote ... ok
+test cmdline::tests::plain_arguments_stay_bare_and_the_program_is_always_quoted ... ok
+test cmdline::tests::spaces_empty_and_quotes_are_quoted ... ok
+test cmdline::tests::the_environment_block_is_sorted_case_insensitively_and_double_terminated ... ok
+test dsr::tests::a_request_is_never_counted_twice_across_chunks ... ok
+test dsr::tests::a_request_split_at_every_byte_is_still_one ... ok
+test posix::tests::a_signal_is_refused_for_init_ourselves_and_our_own_group ... ok
+test posix::tests::waiting_on_a_process_that_is_not_our_child_fails_so_nothing_is_signalled ... ok
+test procfs::tests::a_command_name_with_spaces_and_parentheses_does_not_shift_the_fields ... ok
+test procfs::tests::a_truncated_line_is_not_a_process ... ok
+test pump::tests::the_reader_answers_each_request_and_forwards_every_byte ... ok
+test spec::tests::a_nul_or_a_bad_environment_name_is_refused ... ok
+test spec::tests::no_ctrl_c_goes_out_at_or_after_the_kill ... ok
+test spec::tests::the_default_schedule_is_ts_stage_one_then_the_retry_pair_then_the_kill_at_six_seconds ... ok
+test dsr::tests::recorded_engine_output_counts_the_same_at_any_chunk_size ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/containment.rs (target/debug/deps/containment-7d523ac202b3ee9f)
+
+running 10 tests
+test a_busy_root_that_exits_only_on_the_retry_pair_is_not_killed ... ok
+test a_graceful_stop_leaves_no_descendant ... ok
+test a_graceful_stop_escalates_when_the_tree_ignores_ctrl_c ... ok
+test a_nul_in_the_spec_is_refused_before_anything_starts ... ok
+test a_hard_kill_leaves_no_descendant ... ok
+test a_session_delivers_output_and_reports_its_exit ... ok
+test dropping_a_live_session_takes_its_whole_tree ... ok
+test posix_contains_with_a_process_group ... ok
+test the_root_stays_a_zombie_holding_its_pid_until_the_session_is_dropped ... ok
+test a_root_that_exits_on_its_own_takes_its_remaining_tree_down ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.24s
+
+     Running tests/windows_console_helper.rs (target/debug/deps/windows_console_helper-82d7a1ab2bd68309)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/windows_containment.rs (target/debug/deps/windows_containment-80e68578d1a36128)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_store-1fb18c855382eecc)
+
+running 181 tests
+test agents::tests::a_failed_agent_delete_rolls_everything_back ... ok
+test agents::tests::a_corrupt_json_column_degrades_to_its_default_and_never_fails_the_read ... ok
+test agents::tests::an_inserted_agent_reads_back_and_its_startup_prompt_loses_control_bytes ... ok
+test agents::tests::add_connection_is_idempotent_repairs_a_non_array_column_and_reports_a_missing_agent ... ok
+test agents::tests::an_update_writes_only_the_named_fields_and_null_clears ... ok
+test agents::tests::deleting_an_agent_removes_its_subtree_and_keeps_durable_audit_events_and_other_agents ... ok
+test agents::tests::lists_are_ordered_by_position_and_the_global_list_by_project_name_then_position ... ok
+test agents::tests::live_and_starting_sessions_count_and_exited_ones_do_not ... ok
+test agents::tests::the_endpoint_allowlist_names_the_first_agent_that_is_not_an_endpoint_of_the_project ... ok
+test agents::tests::racing_connection_adds_lose_nothing_and_have_one_winner_per_id ... ok
+test agents::tests::the_split_closure_add_loses_updates ... ok
+test api_keys::tests::a_created_key_keeps_its_secret_columns_out_of_the_public_shape ... ok
+test api_keys::tests::a_formatted_record_or_create_request_never_contains_the_secret_bytes ... ok
+test api_keys::tests::a_rotation_that_reports_a_key_had_written_before_the_delete_ran ... ok
+test api_keys::tests::an_unreadable_allowlist_reads_as_empty_and_a_null_status_as_active ... ok
+test api_keys::tests::a_created_key_was_valid_when_it_was_written_in_either_order ... ok
+test api_keys::tests::an_update_writes_only_the_named_fields_and_replaces_the_caps_as_a_set ... ok
+test api_keys::tests::create_and_update_refuse_an_allowlist_entry_that_is_not_an_endpoint_agent_and_write_nothing ... ok
+test api_keys::tests::keys_list_newest_first_per_project ... ok
+test api_keys::tests::rotation_replaces_salt_and_hash_of_the_same_row_and_stamps_the_time ... ok
+test api_keys::tests::rotating_a_key_that_is_already_gone_reports_none ... ok
+test api_keys::tests::the_split_rotation_reports_a_key_the_delete_had_already_removed ... ok
+test backup::tests::a_backup_job_that_does_not_return_is_abandoned_at_the_limit ... ok
+test backup::tests::a_crash_image_with_data_only_in_the_log_is_snapshotted_whole ... ok
+test backup::tests::a_destination_that_cannot_be_made_does_not_fail_and_leaves_the_source_intact ... ok
+test backup::tests::a_failed_copy_leaves_no_partial_and_no_snapshot ... ok
+test backup::tests::a_fresh_install_has_nothing_to_back_up_and_makes_no_directory ... ok
+test backup::tests::a_keep_of_zero_or_less_retains_everything ... ok
+test backup::tests::a_partial_file_never_counts_toward_keep ... ok
+test backup::tests::a_snapshot_completes_while_a_writer_holds_a_transaction_open ... ok
+test backup::tests::rotation_keeps_the_newest_by_modified_time_and_touches_nothing_else ... ok
+test api_keys::tests::the_split_validate_then_insert_writes_a_key_after_the_agent_was_demoted ... ok
+test backup::tests::the_file_name_has_no_colon ... ok
+test backup::tests::the_async_entry_takes_a_snapshot_and_rotates ... ok
+test capability_defs::tests::a_created_def_reads_back_by_slug_and_lists_in_creation_order ... ok
+test capability_defs::tests::a_pass_env_that_is_not_a_string_array_reads_as_empty ... ok
+test capability_defs::tests::provision_rewrite_and_pass_env_edit_touch_only_their_fields ... ok
+test cascade::tests::a_cascade_that_deletes_no_question_says_so ... ok
+test cascade::tests::every_session_keyed_column_in_the_schema_is_handled_or_named_with_a_reason ... ok
+test cascade::tests::every_table_that_references_a_session_by_foreign_key_is_deleted_or_nulled_never_left_to_a_reason ... ok
+test cascade::tests::the_durable_kinds_equal_the_reference_list_in_order ... ok
+test cascade::tests::the_cascade_removes_or_detaches_every_child_of_one_session_and_touches_no_other ... ok
+test config_history::tests::a_projects_secrets_are_masked_before_they_are_archived ... ok
+test config_history::tests::a_record_cannot_open_its_own_transaction_inside_the_callers ... ok
+test config_history::tests::a_write_that_changes_nothing_records_nothing ... ok
+test config_history::tests::only_the_keys_that_differ_are_recorded_with_their_prior_and_next_values ... ok
+test config_history::tests::an_emptied_session_env_is_a_change_with_nothing_to_show_on_that_side ... ok
+test config_history::tests::the_platform_ring_buffer_keeps_exactly_the_newest_rows ... ok
+test config_read::tests::a_blob_that_is_not_an_object_reads_as_empty_and_says_so ... ok
+test config_read::tests::a_clean_blob_reads_whole_and_names_nothing ... ok
+test config_read::tests::a_missing_required_field_names_the_struct ... ok
+test config_read::tests::a_struct_with_a_wrong_required_leaf_is_dropped_and_only_that_leaf_is_named ... ok
+test config_read::tests::a_valid_webhook_survives_an_unrelated_wrong_field ... ok
+test config_read::tests::a_wrong_optional_leaf_keeps_its_struct_with_that_leaf_defaulted ... ok
+test config_read::tests::a_wrong_required_leaf_of_tls_is_named_alone ... ok
+test config_read::tests::an_absent_or_empty_row_reads_as_an_empty_override ... ok
+test config_read::tests::names_use_original_array_indices_after_earlier_removals ... ok
+test config_read::tests::serde_words_a_missing_field_with_the_prefix_the_read_keys_on ... ok
+test config_read::tests::the_warning_is_logged_once_per_distinct_blob ... ok
+test config_read::tests::wrong_typed_fields_are_dropped_one_by_one_and_the_rest_survive ... ok
+test config_history::tests::the_project_ring_buffer_keeps_exactly_the_newest_rows_and_never_evicts_another_project ... ok
+test connections::tests::a_created_row_has_the_stored_defaults_and_reads_back ... ok
+test connections::tests::a_formatted_row_request_or_patch_never_contains_the_secret_bytes ... ok
+test connections::tests::an_ssh_row_keeps_its_own_fields ... ok
+test connections::tests::name_lookup_is_exact_case_sensitive_and_takes_the_oldest_row ... ok
+test connections::tests::only_an_explicit_zero_is_read_write_and_only_an_explicit_one_allows_plain_http ... ok
+test connections::tests::the_owner_edit_writes_named_fields_only_and_null_resets_the_header ... ok
+test db_thread::tests::a_closure_reads_through_the_thread ... ok
+test db_thread::tests::a_held_home_is_refused_before_the_database_is_created ... ok
+test db_thread::tests::a_panicking_closure_fails_only_its_own_call ... ok
+test db_thread::tests::the_connection_is_read_only ... ok
+test connections::tests::token_updates_clear_the_reauth_flag_and_a_secret_rotation_leaves_the_oauth_columns ... ok
+test gateway_tokens::tests::a_created_token_is_active_and_its_record_carries_salt_and_hash_only_internally ... ok
+test gateway_tokens::tests::a_formatted_record_never_contains_the_secret_bytes ... ok
+test gateway_tokens::tests::tokens_list_newest_first_and_an_unknown_status_is_kept_for_the_gate_to_refuse ... ok
+test db_thread::tests::the_lock_outlives_the_last_handle_until_the_thread_closes_the_connection ... ok
+test home_lock::tests::a_second_holder_on_the_same_home_is_refused ... ok
+test home_lock::tests::different_homes_do_not_contend ... ok
+test home_lock::tests::the_lock_is_released_when_its_holder_drops ... ok
+test gateway_tokens::tests::update_changes_name_and_status_only_and_rotation_replaces_the_secret_in_place ... ok
+test memory::tests::a_control_byte_is_rejected_by_field_and_nothing_is_written ... ok
+test memory::tests::a_new_note_starts_at_version_one_with_the_create_defaults ... ok
+test memory::tests::a_retrieval_touch_bumps_the_stamp_and_leaves_the_index_alone ... ok
+test memory::tests::an_empty_exclude_key_is_no_exclusion ... ok
+test memory::tests::an_explicit_empty_value_clears_a_field ... ok
+test memory::tests::an_update_bumps_the_version_and_an_omitted_field_survives ... ok
+test memory::tests::eviction_never_removes_pinned_or_the_row_just_written_and_a_zero_cap_disables_it ... ok
+test memory::tests::eviction_removes_never_retrieved_oldest_first_then_the_least_recently_retrieved ... ok
+test memory::tests::history_is_written_only_when_the_text_changes_and_forgetting_purges_it ... ok
+test memory::tests::history_keeps_the_newest_fifty_rows_per_key ... ok
+test memory::tests::notes_of_another_project_are_invisible ... ok
+test memory::tests::pinned_notes_skip_the_expired_and_come_newest_first ... ok
+test memory::tests::racing_creates_of_one_key_have_exactly_one_winner ... ok
+test memory::tests::racing_writes_from_one_base_version_have_exactly_one_winner ... ok
+test memory::tests::search_excludes_ordinary_pinned_and_expired_notes_but_keeps_a_triggered_pinned_one ... ok
+test memory::tests::search_matches_title_and_text_and_follows_edits_and_deletes ... ok
+test memory::tests::search_survives_fts_syntax_in_the_query_and_an_empty_query ... ok
+test memory::tests::the_near_duplicate_is_the_best_hit_with_its_token_coverage ... ok
+test memory::tests::tokens_follow_the_javascript_rules ... ok
+test memory::tests::tokens_match_the_javascript_tokenizer_on_marks_cjk_and_numbers ... ok
+test memory::tests::the_version_gate_has_four_outcomes ... ok
+test meta::tests::a_prefix_scan_treats_like_wildcards_in_the_prefix_literally ... ok
+test meta::tests::claim_wins_on_absent_or_different_and_loses_on_the_same_value ... ok
+test meta::tests::compare_and_set_needs_the_expected_value_and_never_creates_a_key ... ok
+test meta::tests::racing_claims_have_exactly_one_winner ... ok
+test meta::tests::racing_compare_and_sets_have_exactly_one_winner ... ok
+test meta::tests::set_get_delete_round_trip_and_an_unset_key_is_none ... ok
+test migrate::tests::a_fresh_database_gets_every_added_column_and_a_second_boot_changes_nothing ... ok
+test migrate::tests::a_history_side_is_masked_even_when_the_other_side_is_not_an_object ... ok
+test migrate::tests::a_legacy_companion_bindings_table_is_rebuilt_without_losing_rows ... ok
+test migrate::tests::a_refused_seed_that_already_has_a_binding_stays_seeded ... ok
+test migrate::tests::a_legacy_topics_table_is_renamed_to_agents_before_the_schema_runs ... ok
+test migrate::tests::a_refused_telegram_seed_is_narrowed_back_to_unseeded_only_when_the_column_is_added ... ok
+test migrate::tests::a_session_with_messages_gets_conversation_one_started_at_its_first_message ... ok
+test migrate::tests::a_single_companion_inherits_the_legacy_global_home ... ok
+test migrate::tests::an_unparseable_webhook_url_in_history_becomes_stars ... ok
+test migrate::tests::answered_credential_questions_become_delivered_credentials_once ... ok
+test migrate::tests::deferral_edges_are_copied_once_with_single_and_array_blockers ... ok
+test migrate::tests::dismissed_at_is_carried_from_read_at_only_when_the_column_is_added ... ok
+test migrate::tests::event_sequence_numbers_follow_rowids_and_the_counter_passes_the_maximum ... ok
+test migrate::tests::held_by_is_backfilled_only_on_the_boot_that_adds_it ... ok
+test migrate::tests::legacy_cleartext_session_env_and_alert_webhook_history_is_masked_idempotently ... ok
+test migrate::tests::number_finiteness_matches_javascript ... ok
+test migrate::tests::no_stored_schema_text_carries_a_carriage_return ... ok
+test migrate::tests::only_the_profiles_grants_are_filtered_by_slug_an_agents_are_carried_as_stored ... ok
+test migrate::tests::profile_grants_fan_out_onto_bound_agents_once ... ok
+test migrate::tests::the_fan_out_records_which_grants_a_role_less_profile_moved ... ok
+test migrate::tests::the_webhook_masker_matches_the_vectors_the_ts_masker_produced ... ok
+test migrate::tests::the_legacy_policy_tables_are_copied_into_their_v2_tables_once ... ok
+test migrate::tests::vault_only_is_backfilled_for_a_project_whose_repo_is_its_vault ... ok
+test platform_config::tests::a_refusal_from_the_closure_writes_nothing ... ok
+test platform_config::tests::a_replace_over_a_corrupt_row_is_refused_and_writes_nothing ... ok
+test platform_config::tests::a_retired_key_is_dropped_on_the_first_replace_and_never_recorded ... ok
+test platform_config::tests::a_row_that_is_not_an_object_is_corrupt_and_reads_empty ... ok
+test platform_config::tests::a_wrong_typed_stored_field_is_named_and_does_not_reset_the_rest ... ok
+test platform_config::tests::no_row_reads_as_an_empty_override_and_a_replace_round_trips ... ok
+test platform_config::tests::replacing_one_field_keeps_a_wrong_typed_field_it_cannot_read ... ok
+test platform_config::tests::concurrent_replaces_record_a_consistent_chain ... ok
+test platform_config::tests::the_closure_sees_the_config_without_the_retired_key_and_the_faithful_raw ... ok
+test profiles::tests::a_present_null_provider_field_is_malformed_not_absent ... ok
+test profiles::tests::a_profile_round_trips_and_skills_none_differs_from_an_empty_list ... ok
+test platform_config::tests::two_concurrent_merges_both_survive_and_a_split_read_loses_one ... ok
+test profiles::tests::an_unknown_role_and_harness_are_kept_verbatim ... ok
+test profiles::tests::an_update_writes_only_the_named_fields_and_null_clears_each_nullable_one ... ok
+test profiles::tests::delete_keeps_agents_that_name_the_profile_and_the_base_snapshot_stays_off_the_shape ... ok
+test profiles::tests::retiring_the_operator_role_demotes_session_rows_to_plain_and_counts_them ... ok
+test profiles::tests::unreadable_stored_json_fails_closed_and_never_fails_the_read ... ok
+test project_links::tests::a_link_is_stored_once_smaller_id_first_whichever_side_declared_it ... ok
+test project_links::tests::linking_a_project_that_does_not_exist_is_an_error_not_a_no_op ... ok
+test project_links::tests::racing_declarations_of_one_pair_have_exactly_one_winner_and_no_error ... ok
+test project_links::tests::the_split_check_then_insert_has_losers_that_error ... ok
+test projects::tests::a_replace_over_a_corrupt_blob_is_refused_and_writes_nothing ... ok
+test projects::tests::a_replace_writes_and_records_what_changed_in_one_step ... ok
+test projects::tests::a_duplicate_insert_has_exactly_one_winner ... ok
+test projects::tests::an_inserted_project_reads_back_whole ... ok
+test projects::tests::a_wrong_typed_stored_config_field_is_named_and_survives_a_round_trip ... ok
+test projects::tests::f_reads_in_the_transaction_and_post_sees_the_old_config_and_the_payload ... ok
+test projects::tests::malformed_json_columns_degrade_to_their_defaults ... ok
+test projects::tests::concurrent_replaces_record_a_consistent_chain ... ok
+test projects::tests::the_closure_sees_the_stored_config_and_a_refusal_writes_nothing ... ok
+test projects::tests::the_lists_split_picker_admin_and_archived ... ok
+test projects::tests::replacing_one_field_keeps_a_wrong_typed_field_it_cannot_read ... ok
+test projects::tests::the_post_write_step_shares_the_transaction_and_runs_before_the_after_read ... ok
+test sessions::tests::a_session_resolves_to_its_project_unless_it_is_a_run_session ... ok
+test tasks::tests::a_card_in_a_registered_repo_is_refused_even_when_the_primary_is_not_a_repository ... ok
+test tasks::tests::a_card_on_a_project_bound_to_a_path_that_exists_is_refused_because_merged_needs_git ... ok
+test tasks::tests::a_card_on_another_project_is_found_by_exact_id_or_an_eight_character_prefix ... ok
+test tasks::tests::a_path_that_does_not_exist_has_no_ship_state_to_scan ... ok
+test tasks::tests::a_plain_card_is_supported ... ok
+test tasks::tests::a_project_bound_to_a_subdirectory_of_a_repository_is_refused_because_git_walks_up ... ok
+test tasks::tests::a_project_override_replaces_the_columns_and_names_the_terminal_lane ... ok
+test tasks::tests::a_project_with_card_policies_refuses_every_card ... ok
+test projects::tests::two_concurrent_merges_both_survive_and_a_split_read_loses_one ... ok
+test tasks::tests::a_repo_registry_that_does_not_parse_is_refused_not_ignored ... ok
+test tasks::tests::an_unknown_project_has_no_context ... ok
+test tasks::tests::columns_that_do_not_parse_are_refused_rather_than_replaced_by_the_default ... ok
+test tasks::tests::board_columns_come_back_exactly_as_stored ... ok
+test tasks::tests::each_state_the_slice_cannot_resolve_is_refused ... ok
+test time::tests::known_instants_match_javascript ... ok
+test time::tests::now_has_the_shape_of_a_javascript_iso_string ... ok
+test tasks::tests::the_deferral_alias_is_a_bare_id_for_one_blocker_and_an_array_for_several ... ok
+
+test result: ok. 181 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.42s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-06dfe3d36a238fce)
+
+running 1 test
+test a_second_process_on_a_held_home_is_refused_until_the_holder_exits ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running unittests src/main.rs (target/debug/deps/xtask-2f33d1e4877bd5dc)
+
+running 53 tests
+test authz::tests::a_default_feature_that_mints_is_refused ... ok
+test authz::tests::a_dependents_own_feature_table_cannot_enable_a_mint_feature ... ok
+test authz::tests::a_receiver_is_allowed_only_in_the_witnesss_owner ... ok
+test authz::tests::a_renamed_dependency_is_caught_through_its_alias ... ok
+test authz::tests::comments_strings_and_longer_identifiers_are_not_mint_tokens ... ok
+test authz::tests::aliasing_or_redefining_a_witness_name_is_found_and_ordinary_uses_pass ... ok
+test authz::tests::dependents_are_the_members_that_name_loom_authz ... ok
+test authz::tests::loom_mcp_minting_a_human_is_refused ... ok
+test authz::tests::every_spelling_of_a_mint_token_is_found_with_its_receiver ... ok
+test authz::tests::testing_in_a_release_dependency_is_refused ... ok
+test authz::tests::testing_through_a_feature_table_is_refused ... ok
+test authz::tests::the_gateway_minting_an_agent_is_refused ... ok
+test authz::tests::the_owners_and_dev_testing_pass ... ok
+test cargo_runs::tests::a_clippy_config_warning_is_found_and_an_ordinary_line_is_not ... ok
+test authz::tests::the_scan_refuses_every_mint_token_outside_an_owned_witness_path ... ok
+test clippy_conf::tests::only_the_root_and_xtask_configs_pass ... ok
+test includes::tests::a_path_attribute_names_its_own_line ... ok
+test includes::tests::a_path_field_inside_another_attribute_passes ... ok
+test includes::tests::lookalikes_comments_and_strings_pass ... ok
+test includes::tests::path_attributes_and_include_are_found_wherever_they_hide ... ok
+test layers::tests::a_restricted_crate_outside_its_owner_is_refused ... ok
+test layers::tests::an_unknown_crate_and_a_dependency_on_the_tool_are_refused ... ok
+test layers::tests::an_unlisted_same_layer_edge_is_refused_and_a_listed_one_is_not ... ok
+test layers::tests::an_upward_dependency_is_refused ... ok
+test layers::tests::the_clean_workspace_passes ... ok
+test layers::tests::the_listed_same_layer_edges_of_the_store_consumers_pass ... ok
+test layers::tests::windows_sys_is_allowed_in_pty_and_git_only ... ok
+test layers::tests::windows_sys_needs_a_target_that_only_windows_satisfies_for_every_dependency_kind ... ok
+test source::tests::a_multi_line_string_cannot_fake_a_manifest_section ... ok
+test source::tests::a_symlink_is_refused_not_followed_even_when_it_loops ... ok
+test source::tests::a_target_dir_inside_the_root_is_skipped_and_one_outside_is_ignored ... ok
+test source::tests::an_escaped_quote_char_does_not_open_a_string ... ok
+test source::tests::comments_and_strings_are_blanked_and_code_stays ... ok
+test source::tests::every_char_literal_spelling_is_blanked_whole ... ok
+test source::tests::lifetimes_next_to_char_literals_stay ... ok
+test source::tests::only_the_roots_own_target_and_the_tool_fixtures_are_skipped ... ok
+test source::tests::raw_strings_of_every_prefix_are_blanked ... ok
+test source::tests::the_chain_from_a_member_to_the_root_includes_both_ends ... ok
+test source::tests::words_and_attributes_carry_their_lines ... ok
+test clippy_conf::tests::a_config_in_any_directory_between_a_member_and_the_root_is_found ... ok
+test targets::tests::a_missing_target_and_a_member_outside_the_root_are_refused ... ok
+test targets::tests::a_target_inside_the_member_passes_and_one_outside_it_is_refused ... ok
+test targets::tests::a_target_reached_through_a_symlink_that_leaves_the_member_is_refused ... ok
+test tests::the_job_limit_is_a_positive_number_after_j ... ok
+test unsafe_code::tests::a_relaxation_names_its_line ... ok
+test unsafe_code::tests::a_seeded_scratch_workspace_is_scanned_end_to_end ... ok
+test targets::tests::a_target_under_a_skipped_directory_is_refused ... ok
+test unsafe_code::tests::an_env_table_in_an_intermediate_cargo_config_is_found ... ok
+test unsafe_code::tests::deny_forbid_comments_strings_and_unrelated_attributes_pass ... ok
+test unsafe_code::tests::cargo_config_flags_that_lower_lints_are_found ... ok
+test unsafe_code::tests::every_spelling_of_a_relaxation_is_flagged ... ok
+test unsafe_code::tests::the_manifest_must_inherit_the_workspace_lints ... ok
+test unsafe_code::tests::the_workspace_must_say_deny_under_workspace_lints_rust ... ok
+
+test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_authz
+
+running 5 tests
+test crates/loom-authz/src/lib.rs - Authorizes (line 50) - compile fail ... ok
+test crates/loom-authz/src/lib.rs - Agent (line 42) - compile fail ... ok
+test crates/loom-authz/src/lib.rs - Elevated (line 34) - compile fail ... ok
+test crates/loom-authz/src/lib.rs - Human (line 22) - compile fail ... ok
+test crates/loom-authz/src/lib.rs - Human (line 26) - compile fail ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_gateway
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_keys
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_pty
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

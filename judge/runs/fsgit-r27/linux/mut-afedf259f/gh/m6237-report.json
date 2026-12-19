@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6237-the-owed-landing-commit-keeps-the-ambient-transport-variables",
+  "firstPass": "killed",
+  "scenario": "merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variable",
+  "check": "the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected [\"1f5f76b429d178db81623f3554b15d9bf9cec8c9\",\"512fb00e7116ab0624ebf8a920fd11c30fe05ed1\"] got [\"044872d918442643a703f3b568782d8459871f2c\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected [\"65b9edd8286eca8f13746f43b4c540177f3802ea\",\"86fd669392da7e282029a3e192ac8c6014837237\"] got [\"e98f902e3f7b84d346af423a156546f521160bb8\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected [\"03e95816b417e01bfcf9d63c99863d68397e0960\",\"d7007729177edc230287b00d5ee31556a68323b9\"] got [\"7c5b30a39639668fe724158b55e9130ae8f44ef0\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f244c5ca5c7ab89ad9fcb91ce73f4c59bc6fdfc6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T08:05:18.910Z"
+ }
+]

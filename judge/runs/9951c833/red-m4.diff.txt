@@ -1,0 +1,8 @@
+diff --git a/judge/lib/rejection-guard.mjs b/judge/lib/rejection-guard.mjs
+--- a/judge/lib/rejection-guard.mjs
++++ b/judge/lib/rejection-guard.mjs
+@@ -28,2 +28,2 @@ function onUncaught(err) {
+-  if (process.listenerCount("uncaughtException") > 1) process.stderr.write(line); // assumes the other listener exits (the output scrubber's, lib/scrub.mjs scrubOwnOutput, does)
+-  else process.stderr.write(line, () => process.exit(1));
++  process.stderr.write(line);
++  process.exit(1);

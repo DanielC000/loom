@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split  a halted manager recycle whose successor is still silent past the watch's timeout gets one unresolved alert and a nudge to the predecessor, and when the successor then reaches ready the watch files one resolved event and reclaims nothing: the predecessor stays live, the transferred worker stays on the successor, the successor stays linked and live, and the stranded wake stays put  (12 checks, 39892ms)
+        x exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{"successorId":"92da5b6d-0875-4f3e-9555-d78a4d700030"}] got [0,null]
+        x the successor is ready, live and still linked to the predecessor, which is live and was not re-booted -- expected [true,"live","5eaf3210-caed-4615-ab33-8fff8a3dc086","live",true] got [true,"live",null,"live",true]
+        x the worker stays on the successor and the stranded wake stays the predecessor's -- expected ["92da5b6d-0875-4f3e-9555-d78a4d700030",["c22df8c8-994f-4cca-9e37-46a1ac4c46c4"]] got ["5eaf3210-caed-4615-ab33-8fff8a3dc086",["c22df8c8-994f-4cca-9e37-46a1ac4c46c4"]]
+        x no fleet-recovered event and no retired-successor event exists -- expected [0,0] got [1,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1533) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split: kept /tmp/judge-failures/db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-ale-1796129871460.log
+
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7623-platform-prompt-migration-stamps-without-a-home-r23",
+  "firstPass": "killed",
+  "scenario": "db-platform-prompt-migration-leaves-no-mark-when-the-install-has-no-platform-home",
+  "check": "(b) the migration on an install with no platform home leaves its marker unset -- expected null got \"2026-12-17T00:33:01.549Z\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) the migration on an install with no platform home leaves its marker unset -- expected null got \"2026-12-17T00:33:11.082Z\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) the migration on an install with no platform home leaves its marker unset -- expected null got \"2026-12-17T00:33:14.472Z\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c4573686232f836abbeaa4500ea7c69fef156d1a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T00:23:10.491Z"
+ }
+]

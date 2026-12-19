@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2954-directive-status-matches-the-root-case-sensitively",
+  "firstPass": "killed",
+  "scenario": "mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root",
+  "check": "(3) the same label in capitals finds the same message -- expected [\"b334393c-0d7a-4051-b243-10bcd0a3707f\"] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the same label in capitals finds the same message -- expected [\"8a441e5e-83f8-4135-ab99-2a7a72acf254\"] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the same label in capitals finds the same message -- expected [\"614cdcc9-b259-4032-aa41-bc135211726e\"] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "115847ceb422c100f9616e9f6a5506e6352c24ad",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:06.710Z"
+ }
+]

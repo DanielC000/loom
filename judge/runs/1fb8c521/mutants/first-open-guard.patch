@@ -1,0 +1,12 @@
+--- a/crates/loom-store/src/question_attachments.rs
++++ b/crates/loom-store/src/question_attachments.rs
+@@ -77,9 +77,6 @@ pub(crate) fn mark_opened(
+     in_tx(conn, |tx| {
+         let Some(mut items) = stored_array(tx, question_id)? else { return Ok(None) };
+         let Some(item) = items.iter_mut().find(|a| has_id(a, attachment_id)) else { return Ok(None) };
+-        if item.get("openedAt").is_some_and(truthy) {
+-            return Ok(serde_json::from_value(item.clone()).ok());
+-        }
+         let Some(fields) = item.as_object_mut() else { return Ok(None) };
+         fields.insert("openedAt".to_owned(), Value::String(opened_at.to_owned()));
+         let Ok(stamped) = serde_json::from_value::<StoredAttachment>(item.clone()) else { return Ok(None) };

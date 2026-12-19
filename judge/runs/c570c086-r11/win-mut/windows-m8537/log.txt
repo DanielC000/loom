@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8537-stale-request-one-per-pass\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only-and-a-cancelled-one-never  three Requests planted as pending past the threshold while their asker is mid-turn each draw exactly one request_escalated event, all from one pass, a later marker Request escalates without re-firing them, and a planted cancelled Request of the same age draws none  (6 checks, 31327ms)
+        x (1) all three came from one pass of the watcher (one timestamp) -- expected 1 got 3
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:6212) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only-and-a-cancelled-one-never: kept D:\a\loom\loom\out-kept-failures-windows-m8537-stale-request-one-per-pass\stale-requests-of-a-busy-asker-escalate-as-one-event-each-in-one-pass-once-only--1797563183889.log
+
+EXIT=1

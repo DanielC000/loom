@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7113-untracked-claude-counts-as-work-r35",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status",
+  "check": "the boot's worktree pass finished: the four clean workers' worktrees and then their merged branches are gone -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the boot's worktree pass finished: the four clean workers' worktrees and then their merged branches are gone -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the boot's worktree pass finished: the four clean workers' worktrees and then their merged branches are gone -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "27a9e4c3b025ba3de175c2ac500a47936f9585ec",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T01:49:26.700Z"
+ }
+]

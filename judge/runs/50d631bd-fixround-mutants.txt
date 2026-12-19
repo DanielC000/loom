@@ -1,0 +1,49 @@
+Fix round mutants for card 50d631bd (each: one seeded bug, run the named tests, expect FAILED, then restore). Lines are the test runner's own result lines.
+
+== platring: platform ring-buffer prune DELETE neutralised
+test config_history::tests::the_platform_ring_buffer_keeps_exactly_the_newest_rows ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 114 filtered out; finished in 0.14s
+EXIT=101
+
+== projring: project ring buffer keeps one row too many (201)
+test config_history::tests::the_project_ring_buffer_keeps_exactly_the_newest_rows_and_never_evicts_another_project ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 114 filtered out; finished in 0.17s
+EXIT=101
+
+== nested: in_tx nested-transaction guard removed
+test config_history::tests::a_record_cannot_open_its_own_transaction_inside_the_callers ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 115 filtered out; finished in 0.06s
+EXIT=101
+
+== corrupt: replace over a corrupt blob treats it as empty
+test projects::tests::a_replace_over_a_corrupt_blob_is_refused_and_writes_nothing ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 113 filtered out; finished in 0.27s
+EXIT=101
+
+== tokenizer: tokenizer back to char::is_alphabetic
+test memory::tests::tokens_match_the_javascript_tokenizer_on_marks_cjk_and_numbers ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 115 filtered out; finished in 0.00s
+EXIT=101
+
+== timeout: backup timeout branch returns a path
+test backup::tests::a_backup_job_that_does_not_return_is_abandoned_at_the_limit ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 115 filtered out; finished in 0.05s
+EXIT=101
+
+== splitproject: project config replace split into 3 Store::calls
+test projects::tests::concurrent_replaces_record_a_consistent_chain ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 114 filtered out; finished in 0.47s
+EXIT=101
+
+== splitplatform: platform config replace split into 3 Store::calls
+test platform_config::tests::concurrent_replaces_record_a_consistent_chain ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 114 filtered out; finished in 0.49s
+EXIT=101
+
+== granularity: lenient read: a missing-field error counts against the leaf
+test config_read::tests::a_wrong_required_leaf_of_tls_is_named_alone ... FAILED
+test config_read::tests::a_missing_required_field_names_the_struct ... FAILED
+test config_read::tests::a_struct_with_a_wrong_required_leaf_is_dropped_and_only_that_leaf_is_named ... FAILED
+test config_read::tests::a_wrong_optional_leaf_keeps_its_struct_with_that_leaf_defaulted ... FAILED
+test result: FAILED. 5 passed; 4 failed; 0 ignored; 0 measured; 107 filtered out; finished in 0.00s
+EXIT=101

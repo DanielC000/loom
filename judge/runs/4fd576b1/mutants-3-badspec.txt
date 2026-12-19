@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=1624548KB min=524288KB waited=0s at 2026-12-06T10:39:52.621Z
+judgebox run, commit c90f2d331d496992374951a0c69028a4c09c2ade tree e3c69e21e83ea26d83b154ff15671aaf4a42def1 (card 4fd576b1, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11504420 kB
+== control (unmutated): loom-store lib seed::capabilities  ran=13 failed=0
+== m5531 the-github-match-ignores-the-recipe-kind  file=crates/loom-store/src/seed/capabilities.rs  filter=seed::capabilities
+-  fn is_legacy_npx_github(recipe: &Value) -> bool {
+    str_at(recipe, "kind") == Some("bundled")
++  fn is_legacy_npx_github(recipe: &Value) -> bool {
+    true
+m5531 BAD-SPEC old occurs 0 times
+== m5532 the-legacy-image-gen-match-ignores-the-recipe-kind  file=crates/loom-store/src/seed/capabilities.rs  filter=seed::capabilities
+-  fn is_legacy_npx_image_gen(recipe: &Value) -> bool {
+    str_at(recipe, "kind") == Some("bundled")
++  fn is_legacy_npx_image_gen(recipe: &Value) -> bool {
+    true
+m5532 BAD-SPEC old occurs 0 times
+== m5533 the-stale-pin-match-ignores-the-recipe-kind  file=crates/loom-store/src/seed/capabilities.rs  filter=seed::capabilities
+-  str_at(recipe, "kind") == Some("npm-pinned")
++  true
+m5533 KILLED ran=13 failed=1
+test seed::capabilities::tests::the_pin_bump_moves_only_the_exact_stale_npm_pinned_shape_and_never_the_allowlist ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 670 filtered out; finished in 1.39s
+thread 'seed::capabilities::tests::the_pin_bump_moves_only_the_exact_stale_npm_pinned_shape_and_never_the_allowlist' (1763435) panicked at crates/loom-store/src/seed/capabilities/tests.rs:205:9:
+EXIT-mutants=0
+EXIT=0

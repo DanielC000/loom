@@ -1,0 +1,27 @@
+RAM-GATE FreePhysicalMemory=3128124KB min=524288KB waited=0s at 2026-12-06T06:38:07.520Z
+judgebox run, commit 7f8e96bcde46fd686d16767d3a38f06231a631fa tree fbecc0c3761d55e045d30525272072b107b4aea1 (card d7e58e64, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11479604 kB
+== control (unmutated): loom-contract profile::customization  ran=20 failed=0
+== d07 the-name-joins-the-merge-set-in-place-of-the-icon  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-      "icon",
++      "name",
+d07 KILLED ran=20 failed=14
+test profile::customization::tests::a_clean_adopt_writes_every_field_and_keeps_the_users_edit ... FAILED
+test profile::customization::tests::a_field_that_differs_all_three_ways_conflicts_and_stays_at_mine ... FAILED
+test profile::customization::tests::a_conflict_takes_the_chosen_side_wholesale ... FAILED
+thread 'profile::customization::tests::a_clean_adopt_writes_every_field_and_keeps_the_users_edit' (547023) panicked at crates/loom-contract/src/profile/customization.rs:165:31:
+thread 'profile::customization::tests::a_field_that_differs_all_three_ways_conflicts_and_stays_at_mine' (547026) panicked at crates/loom-contract/src/profile/customization.rs:165:31:
+thread 'profile::customization::tests::a_conflict_takes_the_chosen_side_wholesale' (547024) panicked at crates/loom-contract/src/profile/customization.rs:165:31:
+thread 'profile::customization::tests::a_conflicting_adopt_names_each_unchosen_field_and_a_bad_choice_is_no_choice' (547025) panicked at crates/loom-contract/src/profile/customization.rs:165:31:
+== control (unmutated): loom-contract profile::bundled  ran=3 failed=0
+== d16 the-snapshot-writes-the-role-before-the-name  file=crates/loom-contract/src/profile/bundled.rs  filter=profile::bundled
+-  entry.insert("name".into(), json!(self.name));
++  entry.insert("role".into(), json!(self.role)); entry.insert("name".into(), json!(self.name));
+d16 KILLED ran=3 failed=1
+test profile::bundled::tests::every_entry_serializes_to_the_reference_snapshot_in_the_reference_order ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 172 filtered out; finished in 0.00s
+thread 'profile::bundled::tests::every_entry_serializes_to_the_reference_snapshot_in_the_reference_order' (547891) panicked at crates/loom-contract/src/profile/bundled/tests.rs:18:9:
+  left: "{\"role\":\"manager\",\"name\":\"Orchestrator\",\"description\":\"Lead-orchestrator rig: runs as a manager with the loom-orchestration tools — plans board work, spawns and reviews workers, merges their branches. The agent supplies the project specifics.\",\"allowDelta\":[],\"skills\":null,\
+ right: "{\"name\":\"Orchestrator\",\"role\":\"manager\",\"description\":\"Lead-orchestrator rig: runs as a manager with the loom-orchestration tools — plans board work, spawns and reviews workers, merges their branches. The agent supplies the project specifics.\",\"allowDelta\":[],\"skills\":null,\
+EXIT-mutants=0
+EXIT=0

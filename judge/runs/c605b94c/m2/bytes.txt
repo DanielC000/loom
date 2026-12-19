@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=1228644KB min=524288KB waited=0s at 2026-12-05T22:48:19.421Z
+mutant bytes: file=crates/loom-gateway/src/listener/drain.rs filter=listener:: fleet::
+find:    Ok(n) if n >= left => return Ended::Bytes,
+replace: Ok(n) if n >= left => left = bytes,
+find-count=1
+test listener::drain::tests::a_real_peer_streaming_past_the_budget_is_dropped_within_the_grace ... FAILED
+test listener::drain::tests::a_peer_that_keeps_sending_is_cut_off_at_the_byte_budget ... FAILED
+thread 'listener::drain::tests::a_real_peer_streaming_past_the_budget_is_dropped_within_the_grace' (2925351) panicked at crates/loom-gateway/src/listener/drain.rs:339:9:
+thread 'listener::drain::tests::a_peer_that_keeps_sending_is_cut_off_at_the_byte_budget' (2925347) panicked at crates/loom-gateway/src/listener/drain.rs:175:72:
+test result: FAILED. 59 passed; 2 failed; 0 ignored; 0 measured; 240 filtered out; finished in 10.02s
+error: test failed, to rerun pass `-p loom-gateway --lib`
+CARGO-EXIT=101
+restored-diff=none
+EXIT=0

@@ -1,0 +1,59 @@
+RAM-GATE FreePhysicalMemory=4069796KB min=524288KB waited=0s at 2026-12-15T06:43:03.457Z
+# card 4e3b35f6 leg=mut-wake-delete commit=e015c2feb1b1d7553f94ccea73ec79c0fcb613e1 tree=6f0c2fcf6c26b26ba90a626858e098fa792ad676
+MemAvailable=10967696 kB (needs >= 6815744)
+77:    { conn.execute("DELETE FROM wakes WHERE id = ?1", [id])?; Ok(true) }
+   Compiling loom-store v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.06s
+     Running unittests src/lib.rs (target/debug/deps/loom_store-140c725c3457033d)
+
+running 16 tests
+test wakes::tests::a_delete_reports_whether_this_call_removed_the_row ... FAILED
+test wakes::tests::a_park_with_no_wake_a_fired_wake_or_unreadable_detail_names_nothing ... ok
+test wakes::tests::a_parks_own_wake_is_the_one_its_latest_park_event_names ... ok
+test wakes::tests::a_session_at_its_cap_is_refused_with_no_wake_and_no_event_written_and_another_session_is_not_counted ... ok
+test wakes::tests::a_sessions_wakes_list_soonest_first_and_never_include_another_sessions ... ok
+test wakes::tests::a_wake_round_trips_with_its_route_text_untouched ... ok
+test wakes::tests::only_the_wakes_at_or_before_now_are_due_and_they_come_oldest_first ... ok
+test wakes::tests::cancelling_a_sessions_wakes_removes_exactly_that_sessions_and_counts_them ... ok
+test wakes::tests::racing_deletes_of_one_wake_give_exactly_one_caller_the_wake ... FAILED
+test wakes::tests::racing_schedules_for_one_session_stop_at_the_cap_and_file_one_event_per_wake ... ok
+test wakes::tests::scheduling_inserts_the_wake_and_files_its_event_naming_the_wake_and_its_instant ... ok
+test wakes::tests::the_batched_read_groups_each_sessions_wakes_soonest_first_and_leaves_out_a_session_with_none ... ok
+test wakes::tests::the_pending_count_is_per_session ... ok
+test wakes::tests::the_delete_split_into_get_then_delete_lets_every_racer_fire_the_wake ... FAILED
+test wakes::tests::the_wire_shape_is_camel_case_in_order_with_the_route_parsed_and_left_out_when_absent_or_empty ... ok
+test wakes::tests::the_schedule_split_into_count_then_insert_overshoots_the_cap ... ok
+
+failures:
+
+---- wakes::tests::a_delete_reports_whether_this_call_removed_the_row stdout ----
+
+thread 'wakes::tests::a_delete_reports_whether_this_call_removed_the_row' (64499) panicked at crates/loom-store/src/wakes/tests.rs:53:5:
+a second caller lost it
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- wakes::tests::racing_deletes_of_one_wake_give_exactly_one_caller_the_wake stdout ----
+
+thread 'wakes::tests::racing_deletes_of_one_wake_give_exactly_one_caller_the_wake' (64509) panicked at crates/loom-store/src/wakes/tests.rs:236:5:
+assertion `left == right` failed
+  left: 8
+ right: 1
+
+---- wakes::tests::the_delete_split_into_get_then_delete_lets_every_racer_fire_the_wake stdout ----
+
+thread 'wakes::tests::the_delete_split_into_get_then_delete_lets_every_racer_fire_the_wake' (64517) panicked at crates/loom-store/src/wakes/tests.rs:258:5:
+assertion `left == right` failed: only the delete's own answer admits exactly one
+  left: 8
+ right: 1
+
+
+failures:
+    wakes::tests::a_delete_reports_whether_this_call_removed_the_row
+    wakes::tests::racing_deletes_of_one_wake_give_exactly_one_caller_the_wake
+    wakes::tests::the_delete_split_into_get_then_delete_lets_every_racer_fire_the_wake
+
+test result: FAILED. 13 passed; 3 failed; 0 ignored; 0 measured; 1000 filtered out; finished in 0.82s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+LEG-EXIT=101
+EXIT=0

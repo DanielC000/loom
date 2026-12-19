@@ -1,0 +1,73 @@
+RAM-GATE FreePhysicalMemory=4728816KB min=524288KB waited=0s at 2026-12-08T18:56:24.780Z
+judgebox run, commit f7e7a27d99cfbaf6980f5649577eb71b6f7e85be tree ae62dfd9d098b8a76888f775e317abb4ba8152a6 (card f11011ce, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f11011ce/mutants.json m6537 m6538 m6539 m6540 m6541 m6542 m6543 m6544
+MEM MemAvailable: 11132948 kB
+== control (unmutated): loom lib an_own_that_comes_after_the_exit  ran=1 failed=0
+== m6537 an-own-after-the-exit-removes-nothing  file=crates/loom/src/spawn/runs.rs  filter=an_own_that_comes_after_the_exit
+-                  vec![files.settings, files.mcp_config]
++                  Vec::new()
+m6537 KILLED ran=1 failed=1
+test spawn::runs::tests::an_own_that_comes_after_the_exit_removes_the_files_and_the_token_at_once ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.00s
+thread 'spawn::runs::tests::an_own_that_comes_after_the_exit_removes_the_files_and_the_token_at_once' (361228) panicked at crates/loom/src/spawn/runs/tests.rs:143:5:
+== control (unmutated): loom lib the_exit_of_a_run_never_removes_a_token  ran=1 failed=0
+== m6538 an-exit-removes-any-hook-token-of-the-id  file=crates/loom/src/spawn/runs.rs  filter=the_exit_of_a_run_never_removes_a_token
+-  if book.hook_tokens.get(session_id).is_some_and(|entry| entry.run == Some(run) && entry.token == *token) {
++  if book.hook_tokens.get(session_id).is_some() {
+m6538 KILLED ran=1 failed=1
+test spawn::runs::tests::the_exit_of_a_run_never_removes_a_token_offered_for_the_next_start ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.00s
+thread 'spawn::runs::tests::the_exit_of_a_run_never_removes_a_token_offered_for_the_next_start' (362021) panicked at crates/loom/src/spawn/runs/tests.rs:178:5:
+== control (unmutated): loom lib a_started_session_owns_its_files  ran=1 failed=0
+== m6539 the-exit-write-does-not-end-the-run  file=crates/loom/src/spawn/run_end.rs  filter=a_started_session_owns_its_files
+-  if tokio::task::spawn_blocking(move || runs.on_exit(run)).await.is_err() {
++  if tokio::task::spawn_blocking(move || drop((runs, run))).await.is_err() {
+m6539 KILLED ran=1 failed=1
+test start::tests::a_started_session_owns_its_files_and_token_until_its_exit_row_is_written ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.18s
+thread 'start::tests::a_started_session_owns_its_files_and_token_until_its_exit_row_is_written' (362686) panicked at crates/loom/src/start/tests.rs:114:5:
+  left: 2
+ right: 0
+== control (unmutated): loom lib a_spawn_world_that_cannot_be_read  ran=1 failed=0
+== m6540 a-spawn-world-read-error-is-swallowed  file=crates/loom/src/start.rs  filter=a_spawn_world_that_cannot_be_read
+-  .await.map_err(ClaudeStartError::World)?;
++  .await.unwrap_or_default();
+m6540 KILLED ran=1 failed=1
+test start::tests::a_spawn_world_that_cannot_be_read_refuses_the_spawn_before_anything_is_written ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.16s
+thread 'start::tests::a_spawn_world_that_cannot_be_read_refuses_the_spawn_before_anything_is_written' (363497) panicked at crates/loom/src/start/tests.rs:151:5:
+== control (unmutated): loom-engine lib a_truthy_value_where_an_object  ran=1 failed=0
+== m6541 a-truthy-non-object-block-is-no-secret  file=crates/loom-engine/src/settings.rs  filter=a_truthy_value_where_an_object
+-  Some(other) => push_if_truthy(other, found),
++  Some(_) => {}
+m6541 KILLED ran=1 failed=1
+test settings::tests::a_truthy_value_where_an_object_is_expected_fails_closed_as_a_secret ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 429 filtered out; finished in 0.00s
+thread 'settings::tests::a_truthy_value_where_an_object_is_expected_fails_closed_as_a_secret' (366877) panicked at crates/loom-engine/src/settings/tests.rs:438:5:
+  left: []
+ right: ["token"]
+== control (unmutated): loom lib a_secret_that_contains_another  ran=1 failed=0
+== m6542 redaction-in-list-order  file=crates/loom/src/spawn/spawn_log.rs  filter=a_secret_that_contains_another
+-  longest_first.sort_by_key(|secret| std::cmp::Reverse(secret.len()));
++  longest_first.sort_by_key(|_| 0);
+m6542 KILLED ran=1 failed=1
+test spawn::spawn_log::tests::a_secret_that_contains_another_is_redacted_whole_whatever_the_list_order ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.00s
+thread 'spawn::spawn_log::tests::a_secret_that_contains_another_is_redacted_whole_whatever_the_list_order' (367986) panicked at crates/loom/src/spawn/spawn_log/tests.rs:70:9:
+== control (unmutated): loom lib a_fifo_named_skill_md  ran=1 failed=0
+== m6543 a-skill-file-is-opened-without-the-regular-file-stat  file=crates/loom/src/spawn/skill_scan.rs  filter=a_fifo_named_skill_md
+-          Ok(meta) if !meta.is_file() => return Head::Unreadable(None),
+        Ok(_) => {}
++          Ok(_) => {}
+m6543 BAD-SPEC old occurs 0 times
+== control (unmutated): loom lib a_ready_and_a_session_start_seen_before_own  ran=1 failed=0
+== m6544 own-does-not-replay-what-was-seen-before-it  file=crates/loom/src/spawn/runs.rs  filter=a_ready_and_a_session_start_seen_before_own
+-  state.hook = Some(OwnedHook { session_id: session_id.to_owned(), token: hook_token });
++  state.hook = Some(OwnedHook { session_id: session_id.to_owned(), token: hook_token });
+                return;
+m6544 KILLED ran=1 failed=1
+test spawn::runs::tests::a_ready_and_a_session_start_seen_before_own_are_applied_when_it_comes ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.00s
+thread 'spawn::runs::tests::a_ready_and_a_session_start_seen_before_own_are_applied_when_it_comes' (369196) panicked at crates/loom/src/spawn/runs/tests.rs:131:5:
+EXIT-mutants=0
+EXIT=0

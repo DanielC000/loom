@@ -1,0 +1,84 @@
+RAM-GATE FreePhysicalMemory=5791236KB min=524288KB waited=0s at 2026-12-06T03:52:30.351Z
+judgebox run, commit b61bb414b0ffa0422037ff30023eb592dfc67c8c tree 40020f0642fe2eaed09e28c8da793c47e7ac6372 (card 198a3e33, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11569284 kB
+== control (unmutated): loom-gateway key_routes::tests  ran=13 failed=0
+== k11 the-edit-answer-carries-the-hash  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      answer_write(state.store.api_key_update(key_id, patch).await, |key| Json(key).into_response())
+
++      let record = state.store.api_key_record(key_id.clone()).await.ok().flatten();
+    answer_write(state.store.api_key_update(key_id, patch).await, |key| {
+        let mut view = serde_json::to_value(&key).unwrap_or_default();
+        if let Some(record) = record {
+            view["hash"] = json!(record.hash.as_str());
+        }
+        Json(view).into_response()
+    })
+
+k11 KILLED ran=13 failed=2
+test key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret ... FAILED
+test key_routes::tests::an_edit_changes_only_the_members_it_names_and_replaces_the_caps_as_a_set ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.11s
+thread 'key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret' (3927547) panicked at crates/loom-gateway/src/key_routes/tests.rs:53:5:
+  left: ["id", "projectId", "name", "endpointAgentIds", "caps", "status", "createdAt", "rotatedAt", "hash"]
+ right: ["id", "projectId", "name", "endpointAgentIds", "caps", "status", "createdAt", "rotatedAt"]
+thread 'key_routes::tests::an_edit_changes_only_the_members_it_names_and_replaces_the_caps_as_a_set' (3927573) panicked at crates/loom-gateway/src/key_routes/tests.rs:265:5:
+== k25 the-shared-write-answer-reads-a-refused-allowlist-entry-as-a-missing-key  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-  Ok(KeyWrite::BadEndpointAgent(bad)) => bad_agent(&bad),
++  Ok(KeyWrite::BadEndpointAgent(_)) => key_not_found(),
+k25 KILLED ran=13 failed=1
+test key_routes::tests::a_write_the_transaction_refused_answers_the_one_400_text_and_a_vanished_key_a_404 ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.10s
+thread 'key_routes::tests::a_write_the_transaction_refused_answers_the_one_400_text_and_a_vanished_key_a_404' (3927937) panicked at crates/loom-gateway/src/key_routes/tests.rs:423:5:
+  left: (404, Object {"error": String("key not found")})
+ right: (400, Object {"error": String("agent x is not an endpoint agent in this project")})
+== control (unmutated): loom-contract number::tests  ran=9 failed=0
+== k26 fixed-notation-stops-at-1e20  file=crates/loom-contract/src/number.rs  filter=number::tests
+-  let body = if k <= n && n <= 21 {
++  let body = if k <= n && n <= 20 {
+k26 KILLED ran=9 failed=2
+test number::tests::a_js_string_of_a_json_value_is_what_javascript_prints ... FAILED
+test number::tests::number_text_is_javascripts_to_string ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s
+thread 'number::tests::a_js_string_of_a_json_value_is_what_javascript_prints' (3929016) panicked at /rustc/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/library/core/src/str/mod.rs:862:21:
+thread 'number::tests::number_text_is_javascripts_to_string' (3929023) panicked at /rustc/b940084d7eb6a299eb4bfeb8e34901bc051e7ac4/library/core/src/str/mod.rs:862:21:
+== k27 fixed-notation-reaches-down-to-1e-7  file=crates/loom-contract/src/number.rs  filter=number::tests
+-  } else if -6 < n && n <= 0 {
++  } else if -7 < n && n <= 0 {
+k27 KILLED ran=9 failed=1
+test number::tests::number_text_is_javascripts_to_string ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s
+thread 'number::tests::number_text_is_javascripts_to_string' (3929311) panicked at crates/loom-contract/src/number.rs:218:13:
+  left: "0.0000001"
+ right: "1e-7"
+== k28 a-json-integer-past-2-to-the-63-is-written-as-a-float  file=crates/loom-contract/src/number.rs  filter=number::tests
+-  s.serialize_u64(whole)
++  s.serialize_f64(v)
+k28 KILLED ran=9 failed=1
+test number::tests::values_at_and_past_two_to_the_53_print_their_javascript_digits_up_to_the_64_bit_range ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s
+thread 'number::tests::values_at_and_past_two_to_the_53_print_their_javascript_digits_up_to_the_64_bit_range' (3929600) panicked at crates/loom-contract/src/number.rs:239:9:
+  left: "1.2345678901234567e+19"
+ right: "12345678901234567000"
+== k29 the-key-head-joins-the-remote-tier-one-list  file=crates/loom-gateway/src/remote_tier.rs  filter=key_routes::tests
+-  const TIER_ONE: &[(&str, &str)] = &[
+
++  const TIER_ONE: &[(&str, &str)] = &[
+    ("HEAD", "/api/projects/{id}/keys"),
+
+k29 KILLED ran=13 failed=1
+test key_routes::tests::a_remote_caller_holding_a_valid_token_is_refused_all_five_key_routes_and_the_list_is_not_on_the_remote_list ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.11s
+thread 'key_routes::tests::a_remote_caller_holding_a_valid_token_is_refused_all_five_key_routes_and_the_list_is_not_on_the_remote_list' (3930678) panicked at crates/loom-gateway/src/key_routes/tests.rs:387:5:
+  left: One
+ right: Zero
+== k30 js-string-prints-an-integer-with-its-exact-digits  file=crates/loom-contract/src/number.rs  filter=number::tests
+-  Value::Number(n) => n.as_f64().map_or_else(|| n.to_string(), js_number_text),
++  Value::Number(n) => n.as_f64().map_or_else(|| n.to_string(), |f| if f.fract() == 0.0 && f.abs() < 1e21 { format!("{}", f as i128) } else { js_number_text(f) }),
+k30 KILLED ran=9 failed=1
+test number::tests::number_text_is_javascripts_to_string ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s
+thread 'number::tests::number_text_is_javascripts_to_string' (3930993) panicked at crates/loom-contract/src/number.rs:219:13:
+  left: "12345678901234567168"
+ right: "12345678901234567000"
+EXIT-mutants=0
+EXIT=0

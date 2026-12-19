@@ -1,0 +1,82 @@
+RAM-GATE FreePhysicalMemory=5387616KB min=524288KB waited=0s at 2026-12-07T05:39:06.807Z
+judgebox run, commit 1fb5224f1b2148858f246d379974cfc8020e71ce tree 05327dfe0983d78bcb4f33374de2c202f4a82ca4 (card b43be087, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b43be087/mutants.json x1 x2 x3 x4 x5 x6 x7 x8
+MEM MemAvailable: 11375696 kB
+== control (unmutated): loom-pty lib sys::tests  ran=6 failed=0
+== x1 a-process-this-one-may-not-signal-reads-as-dead  file=crates/loom-pty/src/sys.rs  filter=sys::tests
+-  rc == -1 && io::Error::last_os_error().raw_os_error() == Some(libc::ESRCH)
++  rc == -1
+x1 KILLED ran=6 failed=1
+test sys::tests::a_process_this_one_may_not_signal_is_alive_not_dead ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+thread 'sys::tests::a_process_this_one_may_not_signal_is_alive_not_dead' (440331) panicked at crates/loom-pty/src/sys.rs:114:9:
+== control (unmutated): loom-engine lib claude_config::tests  ran=22 failed=0
+== x2 discovered-servers-replace-the-existing-disabled-list  file=crates/loom-engine/src/claude_config.rs  filter=claude_config::tests
+-  union_strings(&existing, mcp_to_disable)
++  union_strings(&[], mcp_to_disable)
+x2 KILLED ran=22 failed=1
+test claude_config::tests::discovered_mcp_servers_are_unioned_into_the_disabled_list_and_the_entry_reads_fully_decided ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 170 filtered out; finished in 2.27s
+thread 'claude_config::tests::discovered_mcp_servers_are_unioned_into_the_disabled_list_and_the_entry_reads_fully_decided' (442196) panicked at crates/loom-engine/src/claude_config/tests.rs:205:5:
+  left: Array [String("x"), String("y")]
+ right: Array [String("a"), String("x"), String("y")]
+== x3 engine-config-mode-not-preserved  file=crates/loom-engine/src/claude_config.rs  filter=claude_config::tests
+-  Some(fs::metadata(path).map_or(0o600, |m| m.permissions().mode() & 0o777))
++  Some(0o600)
+x3 KILLED ran=22 failed=1
+test claude_config::tests::the_configs_own_mode_is_kept_and_a_new_config_is_owner_only ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 170 filtered out; finished in 2.22s
+thread 'claude_config::tests::the_configs_own_mode_is_kept_and_a_new_config_is_owner_only' (442582) panicked at crates/loom-engine/src/claude_config/tests.rs:373:5:
+  left: 384
+ right: 416
+== control (unmutated): loom-engine lib transcript::tests  ran=19 failed=0
+== x4 star-comment-marker-not-repaired  file=crates/loom-engine/src/transcript.rs  filter=transcript::tests
+-  rest if rest.starts_with("\\*") =>
++  rest if rest.starts_with("\\*") && false =>
+x4 KILLED ran=19 failed=1
+test transcript::tests::engine_mangled_comment_markers_in_a_result_body_are_repaired_only_at_the_start_of_a_line ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 173 filtered out; finished in 0.03s
+thread 'transcript::tests::engine_mangled_comment_markers_in_a_result_body_are_repaired_only_at_the_start_of_a_line' (443217) panicked at crates/loom-engine/src/transcript/tests.rs:267:5:
+  left: "-> tool result {89abcdef}: // top\n  \\* indented\n12:// numbered\n7\t\\* tabbed\na \\ mid\n\\path\nC:\\ x\n12\\ no separator\n3-// dash"
+ right: "-> tool result {89abcdef}: // top\n  /* indented\n12:// numbered\n7\t/* tabbed\na \\ mid\n\\path\nC:\\ x\n12\\ no separator\n3-// dash"
+== control (unmutated): loom-engine lib exhaustion::tests  ran=10 failed=0
+== x5 tail-read-starts-at-the-top-of-the-file  file=crates/loom-engine/src/exhaustion.rs  filter=exhaustion::tests
+-  let start = size.saturating_sub(max_bytes);
++  let start = 0;
+x5 KILLED ran=10 failed=2
+test exhaustion::tests::a_cut_inside_a_multibyte_character_decodes_lossily ... FAILED
+test exhaustion::tests::the_tail_is_the_last_bytes_the_whole_file_when_shorter_and_nothing_for_a_missing_or_empty_file ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 182 filtered out; finished in 0.00s
+thread 'exhaustion::tests::a_cut_inside_a_multibyte_character_decodes_lossily' (443776) panicked at crates/loom-engine/src/exhaustion/tests.rs:162:5:
+  left: "aé"
+ right: "�"
+thread 'exhaustion::tests::the_tail_is_the_last_bytes_the_whole_file_when_shorter_and_nothing_for_a_missing_or_empty_file' (443785) panicked at crates/loom-engine/src/exhaustion/tests.rs:150:5:
+== control (unmutated): loom-contract lib atomic_write::tests  ran=10 failed=0
+== x6 busy-handle-error-not-transient  file=crates/loom-contract/src/atomic_write.rs  filter=atomic_write::tests
+-  io::ErrorKind::PermissionDenied | io::ErrorKind::ResourceBusy
++  io::ErrorKind::PermissionDenied
+x6 KILLED ran=10 failed=1
+test atomic_write::tests::busy_and_permission_denied_are_transient_everywhere_and_the_windows_codes_only_on_windows ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 296 filtered out; finished in 0.00s
+thread 'atomic_write::tests::busy_and_permission_denied_are_transient_everywhere_and_the_windows_codes_only_on_windows' (444764) panicked at crates/loom-contract/src/atomic_write.rs:200:9:
+== control (unmutated): loom-engine lib iso_date::tests  ran=2 failed=0
+== x7 timestamp-offset-sign-swapped  file=crates/loom-engine/src/iso_date.rs  filter=iso_date::tests
+-  if *sign == b'-' {
++  if *sign == b'+' {
+x7 KILLED ran=2 failed=1
+test iso_date::tests::known_instants_parse_to_their_epoch_milliseconds ... FAILED
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 190 filtered out; finished in 0.00s
+thread 'iso_date::tests::known_instants_parse_to_their_epoch_milliseconds' (445580) panicked at crates/loom-engine/src/iso_date.rs:155:13:
+  left: Some(946692000000.0)
+ right: Some(946684800000.0)
+== x8 session-id-token-allows-a-slash  file=crates/loom-engine/src/transcript.rs  filter=transcript::tests
+-  matches!(c, '.' | '_' | '-'))
++  matches!(c, '.' | '_' | '-' | '/'))
+x8 KILLED ran=19 failed=1
+test transcript::tests::the_computed_path_sits_under_the_config_dir_or_the_home_and_a_non_token_id_has_none ... FAILED
+test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 173 filtered out; finished in 0.03s
+thread 'transcript::tests::the_computed_path_sits_under_the_config_dir_or_the_home_and_a_non_token_id_has_none' (445861) panicked at crates/loom-engine/src/transcript/tests.rs:58:9:
+  left: Some("/cfg/projects/-w/a/b.jsonl")
+ right: None
+EXIT-mutants=0
+EXIT=0

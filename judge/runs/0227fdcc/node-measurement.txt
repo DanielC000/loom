@@ -1,0 +1,44 @@
+node v22.16.0 win32 x64   (host: Windows 11 Pro 10.0.26300, run 2026-12-16 by `node measure-node-sites.mjs <scratch>`; FreePhysicalMemory 7575308 KB before the run)
+
+# path.win32.resolve (the strings the Rust tests expect, lower-cased where the Rust key lower-cases)
+resolve("C:\\Wt\\a.") => "C:\\Wt\\a."
+resolve("C:\\Wt\\a ") => "C:\\Wt\\a "
+resolve("C:\\Wt\\x. \\..\\b") => "C:\\Wt\\b"
+resolve("C:\\Wt\\a.\\") => "C:\\Wt\\a."
+resolve("C:\\Repo\\X.") => "C:\\Repo\\X."
+resolve("C:\\Repo\\X \\") => "C:\\Repo\\X "
+resolve("C:\\Repo\\x. \\..\\Y") => "C:\\Repo\\Y"
+resolve("") => true   (the working directory; the Rust key keeps "" on purpose, docs/decisions/0227fdcc-*.md)
+resolve of the extended spelling after the prefix fold => "C:\\Wt\\a."
+
+# path.win32.relative(base, cwd) for isWorktreeCwd
+relative("C:\\w\\trees", "C:\\w\\trees\\a.") => "a."
+relative("C:\\w\\trees", "C:\\w\\trees\\a ") => "a "
+relative("C:\\w\\trees", "C:\\w\\trees.\\a") => "..\\trees.\\a"
+relative("C:\\w\\trees", "C:\\w\\trees \\a") => "..\\trees \\a"
+relative("C:\\w\\trees", "C:\\w\\x. \\..\\trees\\a") => "a"
+relative("C:\\..\\w\\trees", "C:\\w\\trees\\a") => "a"
+
+# real fs on this host (Windows only meaningful)
+existsSync(<root>\vault) => true
+existsSync(<root>\vault\index.html) => true
+readdirSync(<root>\vault) => ["index.html","note.md","sub"]
+realpathSync.native(<root>\vault\note.md) => "<root>\\vault\\note.md"
+existsSync(<root>\vault.) => false
+existsSync(<root>\vault.\index.html) => false
+readdirSync(<root>\vault.) => THROWS ENOENT
+realpathSync.native(<root>\vault.\note.md) => THROWS ENOENT
+existsSync(<root>\vault ) => false
+existsSync(<root>\vault \index.html) => false
+readdirSync(<root>\vault ) => THROWS ENOENT
+realpathSync.native(<root>\vault \note.md) => THROWS ENOENT
+realpathSync(<root>\vault\sub\deep.md) => "<root>\\vault\\sub\\deep.md"
+realpathSync.native(<root>\vault\sub\deep.md) => "<root>\\vault\\sub\\deep.md"
+realpathSync(<root>\vault\sub.\deep.md) => THROWS ENOENT
+realpathSync.native(<root>\vault\sub.\deep.md) => THROWS ENOENT
+realpathSync(<root>\vault\sub \deep.md) => THROWS ENOENT
+realpathSync.native(<root>\vault\sub \deep.md) => THROWS ENOENT
+existsSync(<root>\repo\.git) => true
+existsSync(<root>\repo.\.git) => false
+existsSync(<root>\repo \.git) => false
+EXIT=0

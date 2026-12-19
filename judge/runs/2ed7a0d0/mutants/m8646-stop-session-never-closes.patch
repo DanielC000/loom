@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/session_stop.rs b/crates/loom/src/session_stop.rs
+index b38c280dc..5a1e8eda9 100644
+--- a/crates/loom/src/session_stop.rs
++++ b/crates/loom/src/session_stop.rs
+@@ -42,7 +42,7 @@ pub async fn stop_session(store: &Store, start: &StartCtx, session_id: &str, how
+     request_stop(start, session_id, how);
+     retire_worker_if_worker(store, session_id, "human_stop").await?;
+     // A stopped dead manager or Lead never reaches the exit recorder either; for a worker the retirement above already closed it, so this is a no-op.
+-    store.session_close_episode(session_id.to_owned(), RECOVERABLE_ROLES.iter().map(|role| (*role).to_owned()).collect()).await?;
++    let _ = RECOVERABLE_ROLES;
+     Ok(())
+ }
+ 

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10651784KB min=2621440KB waited=0s at 2026-12-12T14:37:41.951Z
+OK   m7106-delivered-alert-delivered-again-r35  exit=1  killed (rule-3 confirmed) by boot-filed-first-sight-defer-notice-is-delivered-to-a-manager-on-its-first-mcp-call-and-only-once: x a second manager, whose own first MCP session is initialised, gets no copy, the first still holds exactly one, and the marker is unchanged -- expect  109s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,54 @@
+RAM-GATE FreePhysicalMemory=1290996KB min=524288KB waited=0s at 2026-12-09T09:36:42.009Z
+judgebox run, commit 47221215f3bba0e854ef56944117020b7cd178a3 tree 7cee531bed3205df17d48e9ec6cfeed9ff03dbf1 (card d1f7da42, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11725132 kB
+Diff in <home>/loom-judge/d1f7da42-fmt-63386/crates/loom/tests/boot_order.rs:787:
+     let secret = std::fs::read_to_string(home.0.join("gateway-loopback.key"))?.trim().to_owned();
+     let store = prepared.store.clone();
+     let stop = Stop::default();
+-    let state =
+-        wiring::app_state(&env, prepared.store, prepared.skills, prepared.secret, stop.clone(), facts(&home), quiet_hooks(), FleetHub::new());
++    let state = wiring::app_state(
++        &env,
++        prepared.store,
++        prepared.skills,
++        prepared.secret,
++        stop.clone(),
++        facts(&home),
++        quiet_hooks(),
++        FleetHub::new(),
++    );
+     let served = tokio::spawn(loom_gateway::serve(prepared.listener, state));
+ 
+     let body = r#"{"orchestration":{"mergeGate":"off","mergeGateInterval":4}}"#;
+Diff in <home>/loom-judge/d1f7da42-fmt-63386/crates/loom/tests/boot_order.rs:916:
+     let secret = std::fs::read_to_string(home.0.join("gateway-loopback.key"))?.trim().to_owned();
+     let store = prepared.store.clone();
+     let (stop, mut requests) = Stop::channel();
+-    let state =
+-        wiring::app_state(&env, prepared.store, prepared.skills, prepared.secret, stop.clone(), facts(home), quiet_hooks(), FleetHub::new());
++    let state = wiring::app_state(
++        &env,
++        prepared.store,
++        prepared.skills,
++        prepared.secret,
++        stop.clone(),
++        facts(home),
++        quiet_hooks(),
++        FleetHub::new(),
++    );
+     let coordinator = Coordinator::bounded(MarkerWriter::new(env.home.clone()), Duration::from_secs(30));
+     let task = tokio::spawn({
+         let stop = stop.clone();
+Diff in <home>/loom-judge/d1f7da42-fmt-63386/crates/loom-gateway/src/session_feed/tests.rs:265:
+     });
+     release.send(()).unwrap();
+     timeout(BOUND, stopping).await.expect("shutdown settled").unwrap();
+-    let frame: Value = serde_json::from_str(&connection.frames.try_recv().expect("the read batch was broadcast before shutdown returned")).unwrap();
++    let frame: Value =
++        serde_json::from_str(&connection.frames.try_recv().expect("the read batch was broadcast before shutdown returned")).unwrap();
+     assert_eq!(upsert_id(&frame), ("session:upsert", "x"));
+ }
+ 
+EXIT-fmt=1
+EXIT=1

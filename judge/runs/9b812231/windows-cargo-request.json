@@ -1,0 +1,20 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-store"],
+  "testFilter": ["boot::tests::", "home_lock::tests::"],
+  "expectTests": [
+    "boot::tests::a_plain_home_boots_through_the_lock_identity_check",
+    "boot::tests::a_home_reached_through_a_link_that_stays_boots",
+    "boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_no_lock_file_is_refused",
+    "boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_another_lock_file_is_refused",
+    "boot::tests::a_lock_file_that_is_a_link_to_a_protected_lock_is_refused_at_the_claim",
+    "boot::tests::a_lock_file_that_is_a_hard_link_to_a_protected_lock_is_refused",
+    "boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens",
+    "boot::tests::a_missing_home_created_between_the_check_and_the_claim_still_boots",
+    "boot::tests::a_held_job_keeps_the_home_claimed_after_its_caller_is_gone_until_it_returns"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "9b812231-cargo-2",
+  "retention_days": 7
+}

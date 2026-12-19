@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15045660KB min=2621440KB waited=0s at 2026-12-03T05:45:03.567Z
+OK   m4236-the-snapshot-name-keeps-the-colons-of-the-timestamp  exit=1  killed (rule-3 confirmed) by db-backup-a-boot-snapshots-an-existing-database-with-the-data-a-crash-left-in-the-write-ahead-log-and-a-fresh-install-writes-none: x (boot) the snapshot's name has the loom-<timestamp>.db shape and no colon  17s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

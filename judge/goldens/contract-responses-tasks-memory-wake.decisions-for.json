@@ -1,0 +1,9 @@
+{
+  "isError": false,
+  "data": {
+    "mode": "symbol",
+    "symbol": "no-such-decision-id",
+    "resolvedFiles": [],
+    "error": "no definition found for this symbol (trivial heuristic — declarations only, not references/methods)"
+  }
+}

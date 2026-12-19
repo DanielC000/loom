@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 505ec6d64..425b37d72 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -293,7 +293,7 @@ fn remove_entry(path: &Path) -> io::Result<()> {
+         Ok(meta) if meta.is_dir() => fs::remove_dir(path).map_err(|error| {
+             let has_contents = fs::read_dir(path).is_ok_and(|mut entries| entries.next().is_some());
+             if has_contents {
+-                io::Error::other("the usage record is a directory with contents and is not removed: remove it by hand")
++                io::Error::other(format!("{} is a directory with contents and is not removed: remove it by hand", path.display()))
+             } else {
+                 error
+             }

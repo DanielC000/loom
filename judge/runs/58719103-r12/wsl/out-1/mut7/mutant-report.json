@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3416-an-ambiguous-prefix-takes-the-first-match",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3417-the-ambiguity-error-names-one-candidate",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3418-a-short-prefix-reads-not-found",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3419-an-unknown-id-reads-ambiguous",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3420-memory-list-never-spills",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory",
+  "check": "(a) an oversized store answers one pointer object carrying the file, its length, the row count and a note -- expected [\"string\",\"number\",31,\"string\",false] got [\"undefined\",\"undefined\",null,\"undefined",
+  "error": "TypeError [ERR_INVALID_ARG_TYPE]: The \"paths[0]\" argument must be of type string. Received undefined |     at Object.resolve (node:path:1272:7) |     at Object.run (fil<repo>/judge/scenarios/b1-mcp-r1",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) an oversized store answers one pointer object carrying the file, its length, the row count and a note -- expected [\"string\",\"number\",31,\"string\",false] got [\"undefined\",\"undefined\",null,\"undefined",
+     "error": "TypeError [ERR_INVALID_ARG_TYPE]: The \"paths[0]\" argument must be of type string. Received undefined |     at Object.resolve (node:path:1272:7) |     at Object.run (fil<repo>/judge/scenarios/b1-mcp-r1"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) an oversized store answers one pointer object carrying the file, its length, the row count and a note -- expected [\"string\",\"number\",31,\"string\",false] got [\"undefined\",\"undefined\",null,\"undefined",
+     "error": "TypeError [ERR_INVALID_ARG_TYPE]: The \"paths[0]\" argument must be of type string. Received undefined |     at Object.resolve (node:path:1272:7) |     at Object.run (fil<repo>/judge/scenarios/b1-mcp-r1"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3421-memory-list-spills-a-small-store",
+  "firstPass": "killed",
+  "scenario": "mcp-memory-list-answers-a-small-store-inline-and-an-oversized-store-as-a-pointer-to-its-ndjson-under-the-callers-scratch-directory",
+  "check": "(a) a small store answers one bare NDJSON line per note, no pointer -- expected [[\"small-1\",\"small-2\"],false] got [[null],true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) a small store answers one bare NDJSON line per note, no pointer -- expected [[\"small-1\",\"small-2\"],false] got [[null],true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) a small store answers one bare NDJSON line per note, no pointer -- expected [[\"small-1\",\"small-2\"],false] got [[null],true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ }
+]

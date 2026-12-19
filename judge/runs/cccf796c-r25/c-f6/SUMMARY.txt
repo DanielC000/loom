@@ -1,0 +1,19 @@
+sourceTree=ee4eeae65427272f197c11fb71f2553e1e688de7
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8160-chat-history-lists-newest-first-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8161-chat-reply-is-recorded-only-with-a-viewer-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8162-chat-reply-is-recorded-as-the-owner-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8163-chat-history-cap-is-250-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8164-chat-history-cap-is-199-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8165-chat-history-read-ignores-the-session-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8166-chat-reply-is-recorded-twice-with-a-viewer-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8167-chat-owner-line-is-recorded-as-the-companion-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8168-chat-queued-owner-line-is-not-recorded-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8169-chat-recognized-command-is-recorded-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8170-unknown-slash-word-is-submitted-upper-cased-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8171-every-preference-write-sets-the-voice-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset
+linux-m8172-unknown-slash-word-is-dropped-silently-r25	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=95459ac87bd4d54f40233ce5d3c912d22872fd80	run=unset.unset

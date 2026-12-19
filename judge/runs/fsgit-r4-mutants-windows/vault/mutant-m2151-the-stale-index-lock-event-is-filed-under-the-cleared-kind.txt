@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  vault-auto-committer-files-one-stale-lock-event-naming-the-project-when-an-old-index-lock-blocks-its-commit  the vault auto-committer of a project, started at boot, files a vault_index_lock_stale event naming the project, the repository and the lock path when its commit is blocked by an index lock older than the staleness threshold, and files none before the lock exists  (5 checks, 48004ms)
+        x (S) the event names the project, the repository and the lock -- expected ["vault_index_lock_stale","92d57152-6b9a-4db9-a2fa-8b982e47d8bf",true,true] got [null,null,null,false]
+        x (S) the lock is reported as older than an hour and nothing was committed while it stood -- expected [true,false] got [false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:18832) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

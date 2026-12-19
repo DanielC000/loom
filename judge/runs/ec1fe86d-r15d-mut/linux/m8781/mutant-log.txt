@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m8781-the-settle-notice-goes-to-the-session-that-started-the-op-rejected-only/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  pty-merge-rejected-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor  a manager recycles while its worker's merge gate is held; when the gate fails the successor is handed the merge-rejected notice once and the predecessor none  (7 checks, 116558ms)
+        x the successor is handed [loom:merge-rejected] once and no other settle notice, and none is recorded as queued for the dead predecessor -- expected [1,0,0] got [0,0,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 117 s wall
+
+--- stderr ---
+(node:3608) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-merge-rejected-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor: kept <home>/work/loom/loom/out-kept-failures-linux-m8781-the-settle-notice-goes-to-the-session-that-started-the-op-rejected-o/pty-merge-rejected-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-1797692147640.log
+
+EXIT=1

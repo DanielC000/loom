@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13561520KB min=2621440KB waited=3s at 2026-12-17T07:41:23.640Z
+OK   m7721-a-manager-idle-nudge-takes-the-lead-branch-of-the-nudge-text  exit=1  killed (rule-3 confirmed) by pty-idle-manager-is-nudged-with-its-board-and-escalated-once-after-two-unanswered-nudges: x it carries the board-delta line saying no board read was recorded, and the hint not to re-pull the board -- [loom:idle] You've been idle ~0 min with  195s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

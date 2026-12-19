@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/wake/park.rs b/crates/loom/src/wake/park.rs
+index f94001456..e29d3c16a 100644
+--- a/crates/loom/src/wake/park.rs
++++ b/crates/loom/src/wake/park.rs
+@@ -83,7 +83,7 @@ impl ParkWakeHost {
+         }
+         self.forget_episode(&session.id);
+         let project = self.store.project_get(session.project_id.clone()).await.ok().flatten();
+-        let opts = ResumeOpts { claim: ResumeClaim::ParkWake, decided_at: Some(decided_at), ..ResumeOpts::default() };
++        let opts = ResumeOpts { claim: ResumeClaim::ParkWake, decided_at: Some(decided_at), pause_exempt: true, ..ResumeOpts::default() };
+         match self.resume.resume(&session.id, opts).await {
+             Ok(_) => {
+                 self.queue_plan(session, project.as_ref()).await;

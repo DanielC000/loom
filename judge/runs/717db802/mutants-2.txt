@@ -1,0 +1,79 @@
+RAM-GATE FreePhysicalMemory=5445304KB min=524288KB waited=0s at 2026-12-10T08:46:00.040Z
+judgebox run, commit b3003670cf0a1f52bf68d61d08171a5f80a1b996 tree 5e63c2c79b8602b0e7991ef4adc01d03db417d68 (card 717db802, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/717db802/mutants.json m6752 m6753 m6755
+MEM MemAvailable: 10538340 kB
+== control (unmutated): loom boot_order the_early_settle_reconcile_runs_before_the_stale_reconcile  ran=1 failed=0
+== m6752 the-early-recycle-reconciles-run-after-the-stale-reconcile  file=crates/loom/src/boot.rs  filter=the_early_settle_reconcile_runs_before_the_stale_reconcile
+-      let recycle_settle_early =
+        reconcile_recycle_settles_early(&store, &probes).await.context("reconciling the recycle settles the last run lost")?;
+    let halted_recycle_early =
+        reconcile_halted_recycle_early(&store, &probes).await.context("reconciling the halted recycles the last run left")?;
+    trace.push(Step::ReconcileRecycleEarly);
+
+    // Runs before any session registry exists, so nothing live can be flipped. TS notifies the fleet feed per row, but its listeners are installed
+    // only when the gateway is built (server.ts:958, 974), after this step, so there is nothing to notify.
+    let recovered = store.session_recover_stale().await.context("marking the previous run's sessions exited")?;
+
++      let recovered = store.session_recover_stale().await.context("marking the previous run's sessions exited")?;
+    let recycle_settle_early =
+        reconcile_recycle_settles_early(&store, &probes).await.context("reconciling the recycle settles the last run lost")?;
+    let halted_recycle_early =
+        reconcile_halted_recycle_early(&store, &probes).await.context("reconciling the halted recycles the last run left")?;
+    trace.push(Step::ReconcileRecycleEarly);
+
+m6752 KILLED ran=1 failed=1
+test recovery::the_early_settle_reconcile_runs_before_the_stale_reconcile_so_the_derivation_sees_the_corrected_lineage ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 2.22s
+thread 'recovery::the_early_settle_reconcile_runs_before_the_stale_reconcile_so_the_derivation_sees_the_corrected_lineage' (2524283) panicked at crates/loom/tests/boot_order.rs:485:9:
+  left: [CrashOrphanedWorker { worker_session_id: "W", manager_session_id: "F", reported_state: None, awaiting_review: false }]
+ right: [CrashOrphanedWorker { worker_session_id: "W", manager_session_id: "P", reported_state: None, awaiting_review: false }]
+== control (unmutated): loom boot_order the_archive_backstop_spares_a_parked_worker  ran=1 failed=0
+== m6753 the-backfills-run-after-the-stale-reconcile  file=crates/loom/src/boot.rs  filter=the_archive_backstop_spares_a_parked_worker
+-      backfill_sessions(&store).await;
+    trace.push(Step::BackfillSessions);
+
+    let probes: Arc<dyn Probes> = Arc::new(FsProbes::new(claude_dirs(env).projects_root()));
+    // @decision 08c81809 — the early recycle reconciles run BEFORE the stale reconcile and the derivations: afterwards a reparent moves zero rows
+    // and is invisible to the derivation, which reads the rows the reconcile returns.
+    let recycle_settle_early =
+        reconcile_recycle_settles_early(&store, &probes).await.context("reconciling the recycle settles the last run lost")?;
+    let halted_recycle_early =
+        reconcile_halted_recycle_early(&store, &probes).await.context("reconciling the halted recycles the last run left")?;
+    trace.push(Step::ReconcileRecycleEarly);
+
+    // Runs before any session registry exists, so nothing live can be flipped. TS notifies the fleet feed per row, but its listeners are installed
+    // only when the gateway is built (server.ts:958, 974), after this step, so there is nothing to notify.
+    let recovered = store.session_recover_stale().await.context("marking the previous run's sessions exited")?;
+
++      trace.push(Step::BackfillSessions);
+
+    let probes: Arc<dyn Probes> = Arc::new(FsProbes::new(claude_dirs(env).projects_root()));
+    let recycle_settle_early =
+        reconcile_recycle_settles_early(&store, &probes).await.context("reconciling the recycle settles the last run lost")?;
+    let halted_recycle_early =
+        reconcile_halted_recycle_early(&store, &probes).await.context("reconciling the halted recycles the last run left")?;
+    trace.push(Step::ReconcileRecycleEarly);
+
+    let recovered = store.session_recover_stale().await.context("marking the previous run's sessions exited")?;
+    backfill_sessions(&store).await;
+
+m6753 KILLED ran=1 failed=1
+test recovery::the_archive_backstop_spares_a_parked_worker_and_a_run_and_the_backfill_never_touches_a_session_about_to_be_recovered ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 0.66s
+thread 'recovery::the_archive_backstop_spares_a_parked_worker_and_a_run_and_the_backfill_never_touches_a_session_about_to_be_recovered' (2525590) panicked at crates/loom/tests/boot_order.rs:775:9:
+  left: Some("2026-01-01T00:00:00.000Z")
+ right: None
+== control (unmutated): loom boot_order each_pending_settle_lands_in_its_own_bucket  ran=1 failed=0
+== m6755 is-durably-resumable-ignores-a-missing-working-directory  file=crates/loom/src/resume/durable.rs  filter=each_pending_settle_lands_in_its_own_bucket
+-          && probes.cwd_exists(&session.cwd)
+}
++          && (probes.cwd_exists(&session.cwd) || true)
+}
+m6755 KILLED ran=1 failed=1
+test recovery::each_pending_settle_lands_in_its_own_bucket_and_a_row_that_fails_aborts_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 0.29s
+thread 'recovery::each_pending_settle_lands_in_its_own_bucket_and_a_row_that_fails_aborts_nothing' (2526890) panicked at crates/loom/tests/boot_order.rs:559:9:
+  left: [Moved { predecessor_id: "PR", fresh_id: "FR", reparented_workers: 0 }, Moved { predecessor_id: "PS", fresh_id: "FS", reparented_workers: 0 }, Moved { predecessor_id: "PU", fresh_id: "FU", reparented_workers: 0 }]
+ right: [Moved { predecessor_id: "PR", fresh_id: "FR", reparented_workers: 0 }]
+EXIT-mutants=0
+EXIT=0

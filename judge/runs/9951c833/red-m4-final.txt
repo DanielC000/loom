@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=4123912KB min=2621440KB waited=0s at 2026-12-13T14:11:38.937Z
+selftest label: mutant=red-m4 mutant-diff=red-m4.diff.txt tree=43a003059ad4290fc9e905af3fb852827ee4a6d1
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: tier 4: and the scrubber's exit waits for that write (a guard that exits at once cuts it off)
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8272c5d24670/judge/tools/runner-rejection-selftest.mjs:105:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: '',
+  expected: /FLUSHED/,
+  operator: 'match'
+}
+
+Node.js v22.16.0
+EXIT=1

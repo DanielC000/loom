@@ -1,0 +1,44 @@
+RAM-GATE FreePhysicalMemory=4876832KB min=524288KB waited=0s at 2026-12-06T08:35:19.975Z
+judgebox run, commit 5d8839cab9148845a0a64f723b6a893588df3518 tree 65189df86a044f887f7a1b1a51dbce32eac882b7 (card 004abb12, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11582564 kB
+== control (unmutated): loom boot_order the_boot_seeds_the_profiles  ran=1 failed=0
+== n08 the-boot-walks-nothing  file=crates/loom/src/boot.rs  filter=the_boot_seeds_the_profiles
+-  .seed_boot(env.dev, home, walks)
++  .seed_boot(env.dev, home, Walks::new())
+n08 KILLED ran=1 failed=1
+test the_boot_seeds_the_profiles_and_homes_and_a_second_boot_adds_nothing_in_both_dev_states ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.70s
+== control (unmutated): loom-store lib seed::tests  ran=47 failed=0
+== n09 a-failed-walk-is-pinned-anyway  file=crates/loom-store/src/commondir.rs  filter=seed::tests
+-  walked(walks, path).ok().map(String::from)
++  Some(path.to_string())
+n09 KILLED ran=47 failed=3
+test seed::tests::a_home_that_is_no_repository_writes_no_pin_and_no_index_row ... FAILED
+test seed::tests::the_two_homes_do_not_suppress_each_other ... FAILED
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... FAILED
+thread 'seed::tests::a_home_that_is_no_repository_writes_no_pin_and_no_index_row' (1288646) panicked at crates/loom-store/src/seed/tests.rs:684:62:
+thread 'seed::tests::the_two_homes_do_not_suppress_each_other' (1288697) panicked at crates/loom-store/src/seed/tests.rs:483:77:
+thread 'seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing' (1288698) panicked at crates/loom-store/src/seed/tests.rs:695:73:
+== n01 the-home-insert-skips-the-pin-path  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  if let PinWrite::PinConflict(refusal) = project_write::insert_in_tx(conn, project, walks)? {
++  crate::projects::insert_row(conn, project)?;
+    if let PinWrite::PinConflict(refusal) = PinWrite::Done {
+n01 KILLED ran=47 failed=5
+test seed::tests::a_foreign_pin_on_the_home_refuses_the_platform_seed_and_writes_nothing_of_it ... FAILED
+test seed::tests::a_foreign_pin_on_the_home_refuses_the_setup_seed_and_writes_nothing_of_it ... FAILED
+test seed::tests::the_platform_home_of_a_git_toplevel_is_pinned_with_its_index_row ... FAILED
+thread 'seed::tests::a_foreign_pin_on_the_home_refuses_the_platform_seed_and_writes_nothing_of_it' (1289021) panicked at crates/loom-store/src/seed/tests.rs:672:82:
+thread 'seed::tests::a_foreign_pin_on_the_home_refuses_the_setup_seed_and_writes_nothing_of_it' (1289022) panicked at crates/loom-store/src/seed/tests.rs:660:77:
+thread 'seed::tests::the_platform_home_of_a_git_toplevel_is_pinned_with_its_index_row' (1289058) panicked at crates/loom-store/src/seed/tests.rs:638:34:
+thread 'seed::tests::the_second_home_on_the_same_toplevel_gets_an_index_row_and_leaves_the_pin_with_the_first' (1289063) panicked at crates/loom-store/src/seed/tests.rs:650:35:
+== n02 a-pin-conflict-does-not-refuse-the-home-seed  file=crates/loom-store/src/seed/homes.rs  filter=seed::tests
+-  return Err(StoreError::PinConflict(refusal));
++  let _ = refusal;
+n02 KILLED ran=47 failed=2
+test seed::tests::a_foreign_pin_on_the_home_refuses_the_platform_seed_and_writes_nothing_of_it ... FAILED
+test seed::tests::a_foreign_pin_on_the_home_refuses_the_setup_seed_and_writes_nothing_of_it ... FAILED
+test result: FAILED. 45 passed; 2 failed; 0 ignored; 0 measured; 623 filtered out; finished in 2.18s
+thread 'seed::tests::a_foreign_pin_on_the_home_refuses_the_platform_seed_and_writes_nothing_of_it' (1289393) panicked at crates/loom-store/src/seed/tests.rs:673:5:
+thread 'seed::tests::a_foreign_pin_on_the_home_refuses_the_setup_seed_and_writes_nothing_of_it' (1289394) panicked at crates/loom-store/src/seed/tests.rs:661:5:
+EXIT-mutants=0
+EXIT=0

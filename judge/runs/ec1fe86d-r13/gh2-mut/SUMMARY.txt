@@ -1,0 +1,20 @@
+sourceTree=f0491ead79b00f1aadb176791f5d6f4e2bffbfe1
+snapshotTree=df49a3e3b1adaa4e97f37d8ff0a52bdc88592879
+jobsPlanned=8
+mode=mutants
+tag=ec1fe86d-r13b-mutants
+oses=windows,linux
+mutantsRun=m00-control-identity,m8029-every-parked-chain-has-its-notice-suppressed-as-a-duplicate,m8030-a-newer-directive-never-supersedes-an-older-wedged-one,m8031-a-chain-with-no-moot-reason-is-never-recorded-as-parked
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=ac601af338ce41d7b033ea9dd8d43f87e884ff85	run=50058305283.1
+linux-m8029-every-parked-chain-has-its-notice-suppressed-as-a-duplicate	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=ac601af338ce41d7b033ea9dd8d43f87e884ff85	run=50058305283.1
+linux-m8030-a-newer-directive-never-supersedes-an-older-wedged-one	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=ac601af338ce41d7b033ea9dd8d43f87e884ff85	run=50058305283.1
+linux-m8031-a-chain-with-no-moot-reason-is-never-recorded-as-parked	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=ac601af338ce41d7b033ea9dd8d43f87e884ff85	run=50058305283.1
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=ac601af338ce41d7b033ea9dd8d43f87e884ff85	run=50058305283.1
+windows-m8029-every-parked-chain-has-its-notice-suppressed-as-a-duplicate	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=ac601af338ce41d7b033ea9dd8d43f87e884ff85	run=50058305283.1
+windows-m8030-a-newer-directive-never-supersedes-an-older-wedged-one	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=ac601af338ce41d7b033ea9dd8d43f87e884ff85	run=50058305283.1
+windows-m8031-a-chain-with-no-moot-reason-is-never-recorded-as-parked	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=ac601af338ce41d7b033ea9dd8d43f87e884ff85	run=50058305283.1

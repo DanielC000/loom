@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-an-automatic-resume-through-an-event-trigger-wake-is-refused-for-a-stopped-worker-and-resumes-a-parked-one  an event trigger wake aimed at a stopped worker fires nothing, boots no engine, files no lift and leaves it archived and exited, while the same trigger aimed at a parked worker resumes it as the same engine session and ends its park  (7 checks, 123136ms)
+        x the stopped worker's trigger fired nothing, the worker booted no engine, filed no lift and is as it was: exited, archived and retired -- expected [0,{"listed":true,"processState":"dangling","parked":null,"parkedWakeAt":null,"wakes":[],"events":["4de59e7d-a1bd-47b2-bc9c-ff5dbc6eb92a"],"boots":1,"archived":true},0] got [1,{"listed":true,"processState":"live","parked":false,"parkedWakeAt":null,"wakes":[],"events":["4de59e7d-a1bd-47b2-bc9c-ff5dbc6eb92a"],"boots":2,"archived":false},0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:51580) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-an-automatic-resume-through-an-event-trigger-wake-is-refused-for-a-stopped-worker-and-resumes-a-parked-one: kept <home>\AppData\Local\Temp\judge-failures\worker-an-automatic-resume-through-an-event-trigger-wake-is-refused-for-a-stoppe-1796466737335.log
+
+EXIT=1

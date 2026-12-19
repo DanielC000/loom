@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=3045796KB min=2621440KB waited=0s at 2026-12-09T12:50:38.353Z
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-YAov9G\rt-red-check-1796820640070.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-YAov9G\rt-thrown-1796820640081.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-YAov9G\rt-no-checks-1796820640093.log
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: tier 1: a failed check stays red
+
+true !== false
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/908e11b13554/judge/tools/runner-teardown-selftest.mjs:44:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0
+EXIT=1

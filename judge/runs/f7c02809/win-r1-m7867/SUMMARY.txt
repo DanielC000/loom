@@ -1,0 +1,17 @@
+sourceTree=150ea55bab6d76b26f963987e1fc52ed5f534d34
+snapshotTree=38ed6104c2cb77f70e3b5cca907e1633ad7982d1
+jobsPlanned=1
+mode=cargo
+tag=f7c02809-m7867
+oses=windows
+packages=loom
+locked=true
+testFilter=boot::pin_tests::
+expectTests=boot::pin_tests::a_backup_source_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=26 passed, 1 failed, 0 ignored	failedTests=boot::pin_tests::a_backup_source_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=247c5bf514317e7faab6eb771338f4fc7beb7f9e	run=49999903447.1

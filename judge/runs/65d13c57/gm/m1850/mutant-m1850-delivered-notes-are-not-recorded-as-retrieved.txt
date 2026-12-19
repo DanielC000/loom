@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m1850-delivered-notes-are-not-recorded-as-retrieved/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-was-delivered  with a budget that fits some but not all equal-size pinned notes the first kickoff takes the newest notes and drops the oldest, successive kickoffs rotate so that every note is delivered at least once, and a dropped note is marked as never delivered exactly while no earlier kickoff carried it  (12 checks, 56012ms)
+        x every note was delivered at least once over the six kickoffs -- expected ["rot-a","rot-b","rot-c","rot-d","rot-e","rot-f"] got ["rot-d","rot-e","rot-f"]
+        x some round dropped a note an earlier round had carried, and did not mark it -- [{"delivered":["rot-f","rot-e","rot-d"],"dropped":["rot-c","rot-b","rot-a"],"marked":["rot-a","rot-b","rot-c"],"before":{}},{"delivered":["rot-f","rot-e","rot-d"],"dropped":["rot-c","rot-b","rot-a"],"marked":["rot-a","rot-b","rot-c"],"before":{}},{"delivered":["rot-f","rot-e","rot-d"],"dropped":["rot-c","rot-b","rot-a"],"marked":["rot-a","rot-b","rot-c"],"before":{}},{"delivered":["rot-f","rot-e","rot-d"],"dropped":["rot-c","rot-b","rot-a"],"marked":["rot-a","rot-b","rot-c"],"before":{}},{"delivered":["rot-f","rot-e","rot-d"],"dropped":["rot-c","rot-b","rot-a"],"marked":["rot-a","rot-b","rot-c"],"before":{}},{"delivered":["rot-f","rot-e","rot-d"],"dropped":["rot-c","rot-b","rot-a"],"marked":["rot-a","rot-b","rot-c"],"before":{}}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3584) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-was-delivered: kept <home>/work/loom/loom/out-kept-failures-linux-m1850-delivered-notes-are-not-recorded-as-retrieved/pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-wa-1797598383462.log
+
+EXIT=1

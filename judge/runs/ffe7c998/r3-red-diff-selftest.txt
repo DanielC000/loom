@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=6276260KB min=2621440KB waited=0s at 2026-12-13T10:10:39.129Z
+red-diff-selftest OK
+EXIT=0

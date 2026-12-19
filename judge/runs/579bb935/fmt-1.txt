@@ -1,0 +1,248 @@
+RAM-GATE FreePhysicalMemory=3904376KB min=524288KB waited=0s at 2026-12-10T10:32:50.855Z
+judgebox run, commit 19798238eceeb50d4d9a12585b8925f406b6b9e9 tree 9cda5d381aa7422b86ac7a9297feef754c0277d1 (card 579bb935, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 9972104 kB
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/execute/tests.rs:59:
+ 
+ impl World {
+     fn row(self, id: &str, task: Option<&str>, role: Option<&str>, until: Option<&str>) -> Self {
+-        let facts = SessionFacts {
+-            task_id: task.map(str::to_owned),
+-            role: role.map(str::to_owned),
+-            rate_limited_until: until.map(str::to_owned),
+-        };
++        let facts =
++            SessionFacts { task_id: task.map(str::to_owned), role: role.map(str::to_owned), rate_limited_until: until.map(str::to_owned) };
+         self.rows.lock().unwrap().insert(id.to_owned(), facts);
+         self
+     }
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/execute/tests.rs:89:
+         if !refused {
+             self.events.lock().unwrap().push(event);
+         }
+-        Box::pin(async move { if refused { Err("the append failed".to_owned()) } else { Ok(()) } })
++        Box::pin(async move {
++            if refused {
++                Err("the append failed".to_owned())
++            } else {
++                Ok(())
++            }
++        })
+     }
+ }
+ 
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/execute/tests.rs:298:
+ 
+ #[tokio::test]
+ async fn a_retired_manager_is_never_resumed_and_a_consolidated_one_is_not_attempted_though_its_worker_failed() {
+-    let mut case = Case::default().workers(vec![cw("w1", "mr", None, false), cw("w2", "mc", None, false), cw("w3", "mc", None, false)]).solo(&["sr", "sc", "mr"]);
++    let mut case = Case::default()
++        .workers(vec![cw("w1", "mr", None, false), cw("w2", "mc", None, false), cw("w3", "mc", None, false)])
++        .solo(&["sr", "sc", "mr"]);
+     case.retired = ["mr", "sr"].iter().map(|s| (*s).to_owned()).collect();
+     case.consolidated = ["mc", "sc"].iter().map(|s| (*s).to_owned()).collect();
+     let (script, world) = (Script::default(), World::default());
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/execute/tests.rs:357:
+     assert_eq!(filed.iter().filter_map(|e| e.worker_session_id.as_deref()).collect::<Vec<_>>(), ["w1", "w2"]);
+     assert_eq!(filed[0].manager_session_id, "m1");
+     assert_eq!(filed[0].task_id.as_deref(), Some("t1"));
+-    assert_eq!(
+-        filed[0].detail,
+-        json!({"count": 2, "trackedCount": 1, "untrackedCount": 1, "paths": ["a.rs"], "untrackedPaths": ["b.rs"]})
+-    );
++    assert_eq!(filed[0].detail, json!({"count": 2, "trackedCount": 1, "untrackedCount": 1, "paths": ["a.rs"], "untrackedPaths": ["b.rs"]}));
+     let worker = sink.intents().into_iter().find(|i| i.session_id == "w1").unwrap().text;
+-    assert!(worker.contains("1 modified file looks NUL-filled after the crash: a.rs; restore from HEAD and re-apply; 1 untracked file looks"), "{worker}");
++    assert!(
++        worker.contains("1 modified file looks NUL-filled after the crash: a.rs; restore from HEAD and re-apply; 1 untracked file looks"),
++        "{worker}"
++    );
+     let summary = sink.intents().into_iter().find(|i| i.kind == NudgeKind::Manager).unwrap().text;
+     assert!(summary.contains("NUL-filled worktree files after the crash (worker w1:"), "{summary}");
+ }
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/execute.rs:100:
+ 
+ impl NudgeSink for RecordOnly {
+     fn nudge(&self, intent: NudgeIntent) {
+-        tracing::info!("[crash-recovery] {:?} nudge for {} decided, not delivered (delivery is not ported yet)", intent.kind, short(&intent.session_id));
++        tracing::info!(
++            "[crash-recovery] {:?} nudge for {} decided, not delivered (delivery is not ported yet)",
++            intent.kind,
++            short(&intent.session_id)
++        );
+         if let Ok(mut held) = self.intents.lock() {
+             held.push(intent);
+         }
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/execute.rs:141:
+     Resumed,
+     /// A task-claim refusal (decision 936dd348): not a crash, counted nowhere.
+     ClaimSkip,
+-    Failed { reason: String, refused: bool },
++    Failed {
++        reason: String,
++        refused: bool,
++    },
+     Interrupted,
+ }
+ 
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/execute.rs:148:
+-async fn attempt<R: FleetResumer>(resumer: &R, id: &str, role: Option<SessionRole>, plan: &Plan<'_>, cancel: &CancellationToken) -> Attempt {
+-    let report = resume_fleet_as(Pass::CrashRecovery, resumer, &[FleetEntry { session_id: id.to_owned(), role }], plan.policy, cancel).await;
++async fn attempt<R: FleetResumer>(
++    resumer: &R,
++    id: &str,
++    role: Option<SessionRole>,
++    plan: &Plan<'_>,
++    cancel: &CancellationToken,
++) -> Attempt {
++    let report =
++        resume_fleet_as(Pass::CrashRecovery, resumer, &[FleetEntry { session_id: id.to_owned(), role }], plan.policy, cancel).await;
+     if !report.interrupted.is_empty() {
+         return Attempt::Interrupted;
+     }
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/nudge_text.rs:7:
+ //! See `docs/decisions/579bb935-crash-recovery-executor.md`.
+ 
+ /// `RESUME_NUDGE_TAIL` (resume-nudge.ts:18).
+-pub const RESUME_NUDGE_TAIL: &str = " (Note: this restart reset your file-read tracking — Read a file again before you Edit it, or the edit \
++pub const RESUME_NUDGE_TAIL: &str =
++    " (Note: this restart reset your file-read tracking — Read a file again before you Edit it, or the edit \
+ is rejected as \"not read yet\". It also killed terminal-tied background shells (a status check now reads \
+ <status>killed</status>, expected) — but not a DETACHED process such as a tracked dev-server helper; \
+ check before any install step.)";
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/nudge_text.rs:14:
+ 
+ /// `RESTART_ORIGIN_UNKNOWN` (resume-nudge.ts:40).
+-pub const RESTART_ORIGIN_UNKNOWN: &str = "(origin: unknown — no restart-intent was captured, so this could be a deliberate stop or a crash; \
++pub const RESTART_ORIGIN_UNKNOWN: &str =
++    "(origin: unknown — no restart-intent was captured, so this could be a deliberate stop or a crash; \
+ the daemon cannot tell which, and it was NOT triggered by an agent's daemon_restart call)";
+ 
+ /// `buildBlockedResumeNudgeBody` (resume-nudge.ts:94): `prefix` is the call site's tag and lead-in, `extra` follows the final period unseparated.
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/nudge_text.rs:204:
+                 "[loom:crash-recovered] The daemon crashed and Loom auto-resumed you on relaunch — re-check your worktree's state, then continue your assigned task from where you left off. If you had already finished, call worker_report (done/blocked) so your manager isn't left waiting. Boot started {AT}.{TAIL}"
+             )
+         );
+-        let killed = worker_continue_nudge(&boot(false, false, Some(1)), " 1 modified file looks NUL-filled after the crash: a; restore from HEAD and re-apply.");
++        let killed = worker_continue_nudge(
++            &boot(false, false, Some(1)),
++            " 1 modified file looks NUL-filled after the crash: a; restore from HEAD and re-apply.",
++        );
+         assert_eq!(
+             killed,
+             format!(
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/nul_scan.rs:38:
+     let Some(scan) = scan.filter(|scan| scan.count > 0) else { return String::new() };
+     let mut parts = Vec::new();
+     if scan.tracked_count > 0 {
+-        let subject = if scan.tracked_count == 1 { "1 modified file looks".to_owned() } else { format!("{} modified files look", scan.tracked_count) };
++        let subject = if scan.tracked_count == 1 {
++            "1 modified file looks".to_owned()
++        } else {
++            format!("{} modified files look", scan.tracked_count)
++        };
+         parts.push(format!(
+             "{subject} NUL-filled after the crash: {}; restore from HEAD and re-apply",
+             named(&scan.paths, scan.tracked_count)
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/nul_scan.rs:45:
+         ));
+     }
+     if scan.untracked_count > 0 {
+-        let subject =
+-            if scan.untracked_count == 1 { "1 untracked file looks".to_owned() } else { format!("{} untracked files look", scan.untracked_count) };
++        let subject = if scan.untracked_count == 1 {
++            "1 untracked file looks".to_owned()
++        } else {
++            format!("{} untracked files look", scan.untracked_count)
++        };
+         parts.push(format!(
+             "{subject} NUL-filled after the crash (untracked: no HEAD copy, recreate them): {}",
+             named(&scan.untracked_paths, scan.untracked_count)
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover/nul_scan.rs:78:
+     #[test]
+     fn a_tracked_and_an_untracked_finding_read_as_the_reference_words_them() {
+         let one = scan(1, 0, &["a.rs"], &[]);
+-        assert_eq!(nul_filled_notice_line(Some(&one)), "1 modified file looks NUL-filled after the crash: a.rs; restore from HEAD and re-apply");
++        assert_eq!(
++            nul_filled_notice_line(Some(&one)),
++            "1 modified file looks NUL-filled after the crash: a.rs; restore from HEAD and re-apply"
++        );
+         let both = scan(7, 2, &["a.rs", "b.rs"], &["c.rs", "d.rs"]);
+         assert_eq!(
+             nul_filled_notice_line(Some(&both)),
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/recover.rs:21:
+ pub use awaiting::{derive_awaiting_review, AwaitingReview, ReportedState};
+ pub use execute::{recover_crash_orphaned, NudgeIntent, NudgeKind, NudgeSink, Plan, RecordOnly, Recovered, RecoveryStore, SessionFacts};
+ pub use halted::{reconcile_halted_recycle_early, HaltedEarly};
+-pub use nudge_text::{manager_summary, worker_blocked_nudge, worker_continue_nudge, Boot, Tally, WorktreeCheck, RESTART_ORIGIN_UNKNOWN, RESUME_NUDGE_TAIL};
++pub use nudge_text::{
++    manager_summary, worker_blocked_nudge, worker_continue_nudge, Boot, Tally, WorktreeCheck, RESTART_ORIGIN_UNKNOWN, RESUME_NUDGE_TAIL,
++};
+ pub use nul_scan::{nul_filled_notice_line, NulScan};
+-pub use task::{RecoveryInputs, RecoveryTask, RECOVERY_STOP_BOUND};
+ pub use orphans::{derive_crash_orphaned_managers, derive_crash_orphaned_workers, CrashOrphanedWorker};
+ pub use settle::{reconcile_recycle_settles_early, SettleEarly, Stranded};
++pub use task::{RecoveryInputs, RecoveryTask, RECOVERY_STOP_BOUND};
+ 
+ /// A predecessor and the successor its lineage marker names.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/resume/error.rs:176:
+     /// The set the reference's `isResumeRefusal` names, and nothing else, is a 409 whose body is the error's own text.
+     #[test]
+     fn only_the_identity_free_resume_refusals_survive_the_reason_redaction() {
+-        for error in [ResumeError::NoEngineId, ResumeError::Recycled, ResumeError::ManagerBarred, ResumeError::Resolve(ResolveError::CodexNotSupported)] {
++        for error in [
++            ResumeError::NoEngineId,
++            ResumeError::Recycled,
++            ResumeError::ManagerBarred,
++            ResumeError::Resolve(ResolveError::CodexNotSupported),
++        ] {
+             let text = error.to_string();
+             assert_eq!(safe_failure_reason(&text), text);
+         }
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/resume/error.rs:183:
+-        for leaky in ["EPERM rename 'C:\\Users\\someone\\x'", "session 3f2a9c1e-0000 failed", ResumeError::Store(StoreError::ThreadGone).to_string().as_str(), ""] {
++        for leaky in [
++            "EPERM rename 'C:\\Users\\someone\\x'",
++            "session 3f2a9c1e-0000 failed",
++            ResumeError::Store(StoreError::ThreadGone).to_string().as_str(),
++            "",
++        ] {
+             assert_eq!(safe_failure_reason(leaky), UNKNOWN_REASON_FALLBACK, "{leaky}");
+         }
+     }
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/resume/tests/fleet.rs:250:
+     let mut worker_row = row(&rig, "w1", Some("worker"));
+     (worker_row.parent_session_id, worker_row.task_id) = (Some("m1".to_owned()), Some("t1".to_owned()));
+     seed(&rig, worker_row).await;
+-    let workers = [CrashOrphanedWorker { worker_session_id: "w1".to_owned(), manager_session_id: "m1".to_owned(), reported_state: None, awaiting_review: false }];
+-    let boot = Boot { clean_stop: false, had_crash_log: true, booted_at: "2026-01-01T00:00:00.000Z".to_owned(), supervisor_iteration: None };
++    let workers = [CrashOrphanedWorker {
++        worker_session_id: "w1".to_owned(),
++        manager_session_id: "m1".to_owned(),
++        reported_state: None,
++        awaiting_review: false,
++    }];
++    let boot =
++        Boot { clean_stop: false, had_crash_log: true, booted_at: "2026-01-01T00:00:00.000Z".to_owned(), supervisor_iteration: None };
+     let empty = Default::default();
+     let plan = Plan {
+         workers: &workers,
+Diff in <home>/loom-judge/579bb935-fmt-312/crates/loom/src/main.rs:70:
+     // The pass is started here but waits for `ready`, which the gateway fires with no await before its first accept (listener/mod.rs), so no
+     // resume runs, or waits on a hook, before Serve is answering.
+     let recovery = (!recovery_inputs.is_empty()).then(|| {
+-        RecoveryTask::start(Arc::clone(&control), Arc::new(store.clone()), Arc::new(RecordOnly::default()), recovery_inputs, ready, &stop.draining())
++        RecoveryTask::start(
++            Arc::clone(&control),
++            Arc::new(store.clone()),
++            Arc::new(RecordOnly::default()),
++            recovery_inputs,
++            ready,
++            &stop.draining(),
++        )
+     });
+     let live = Live { hooks, fleet: hub, control, tokens };
+     let state = wiring::app_state(&env, prepared.store, prepared.skills, prepared.secret, stop.clone(), facts, live);
+EXIT-fmt=1
+EXIT=1

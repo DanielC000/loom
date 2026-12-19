@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card  tasks_get, task_requests_list and task_request_get on a card list a Request whose stored card link was cut to the card id's first eight characters beside a full-id Request, a legacy Request the human has answered reads as answered, and a second project's Request carrying the same eight characters is not listed for the first card  (6 checks, 13801ms)
+        x (2) task_request_get scoped to the full card id reads the legacy Request without an error and as answered -- expected [null,"01dcf9ed-5068-4e82-adeb-f39bca668a4d","answered"] got [null,"01dcf9ed-5068-4e82-adeb-f39bca668a4d","pending"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:5480) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card: kept <home>\AppData\Local\Temp\judge-failures\mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-car-1795989768554.log
+
+EXIT=1

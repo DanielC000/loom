@@ -1,0 +1,151 @@
+RAM-GATE FreePhysicalMemory=2674504KB min=524288KB waited=0s at 2026-12-10T09:20:31.485Z
+judgebox run, commit 3bab7662bdce69c447c0a1e4226fcfb24edf8cc3 tree a7869ff85eeb855d52569592f67a1302da136d5f (card 717db802, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11480612 kB
+Diff in <home>/loom-judge/717db802-fmt-25999/crates/loom/src/recover/snapshot.rs:20:
+     }
+     let Some(source) = TranscriptResolver::new().resolve(dirs, Path::new(&session.cwd), engine_id) else { return false };
+     let dest = archives.join(&session.project_id).join(format!("{}.jsonl", session.id));
+-    if let (Ok(have), Ok(from)) = (std::fs::metadata(&dest).and_then(|m| m.modified()), std::fs::metadata(&source).and_then(|m| m.modified())) {
++    if let (Ok(have), Ok(from)) =
++        (std::fs::metadata(&dest).and_then(|m| m.modified()), std::fs::metadata(&source).and_then(|m| m.modified()))
++    {
+         if have >= from {
+             return true;
+         }
+Diff in <home>/loom-judge/717db802-fmt-25999/crates/loom/src/resume.rs:35:
+ use crate::start::StartCtx;
+ 
+ use assemble::{resolved_start, resume_skills, ResumeFacts};
+-use checks::Checks;
+ pub(crate) use checks::row_refusal;
++use checks::Checks;
+ pub use durable::{durably_resumable, is_durably_resumable, transcript_present};
+ pub use error::{ResumeError, MANAGER_SESSION_BARRED, SETUP_SESSION_RESUME_BARRED};
+ pub use fleet::{resume_fleet, FleetEntry, FleetReport, FleetResumer, RetryPolicy, Skipped};
+Diff in <home>/loom-judge/717db802-fmt-25999/crates/loom/tests/boot_order.rs:599:
+             session(id, &[("role", "manager"), ("process_state", "exited"), ("engine_session_id", engine), ("cwd", &dir)])
+         };
+         let rfresh = |id: &str, from: &str, engine: &str| {
+-            session(
+-                id,
+-                &[("role", "manager"), ("recycled_from", from), ("gen", "2"), ("engine_session_id", engine), ("cwd", &dir)],
+-            )
++            session(id, &[("role", "manager"), ("recycled_from", from), ("gen", "2"), ("engine_session_id", engine), ("cwd", &dir)])
+         };
+         let sql = [
+             // A: resumable predecessor, dead successor with a child worker -> recovered
+Diff in <home>/loom-judge/717db802-fmt-25999/crates/loom/tests/boot_order.rs:700:
+             Some("FA"),
+             "the stale marker was cleared and the event pass stamped the real lineage"
+         );
+-        assert_eq!(column(&second.store, "sessions", "PC", "halted_recycle_pending_for").await?, None, "a marker overtaken by a newer halt is cleared");
+         assert_eq!(
++            column(&second.store, "sessions", "PC", "halted_recycle_pending_for").await?,
++            None,
++            "a marker overtaken by a newer halt is cleared"
++        );
++        assert_eq!(
+             column(&second.store, "sessions", "PM", "halted_recycle_pending_for").await?.as_deref(),
+             Some("FM"),
+             "kept for the late phase"
+Diff in <home>/loom-judge/717db802-fmt-25999/crates/loom/tests/boot_order.rs:873:
+         assert_eq!(copy("run-1"), None, "an ephemeral run is never archived or copied");
+         assert_eq!(copy("no-engine"), None);
+         assert!(column(&second.store, "sessions", "parked", "archived_at").await?.is_none());
+-        assert!(column(&second.store, "sessions", "blocked", "archived_at").await?.is_some(), "a failed copy leaves the archive itself done");
++        assert!(
++            column(&second.store, "sessions", "blocked", "archived_at").await?.is_some(),
++            "a failed copy leaves the archive itself done"
++        );
+         second.store.close().await;
+         Ok(())
+     }
+Diff in <home>/loom-judge/717db802-fmt-25999/crates/loom-session/src/lib.rs:32:
+     Snapshot, DEFAULT_RECONCILE_EVERY, DEFAULT_RECORD_TIMEOUT,
+ };
+ pub use claim::{
+-    boot_skip_line, crash_recovery_skip_line, is_resume_refusal, is_task_claim_skip, short, Cap, ClaimFacts, ClaimKey, ClaimMode, ClaimRefusal,
+-    ClaimRefused, Held, TASK_CLAIM_RESUME_REFUSAL_PREFIX,
++    boot_skip_line, crash_recovery_skip_line, is_resume_refusal, is_task_claim_skip, short, Cap, ClaimFacts, ClaimKey, ClaimMode,
++    ClaimRefusal, ClaimRefused, Held, TASK_CLAIM_RESUME_REFUSAL_PREFIX,
+ };
+ pub use clock::{Clock, SystemClock, TokioClock};
+ pub use entry::{
+EXIT-fmt=1
+EXIT=1
+judgebox run, commit 3bab7662bdce69c447c0a1e4226fcfb24edf8cc3 tree a7869ff85eeb855d52569592f67a1302da136d5f (card 717db802, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11408648 kB
+Diff in <home>/loom-judge/717db802-fmt-26063/crates/loom/src/recover/snapshot.rs:20:
+     }
+     let Some(source) = TranscriptResolver::new().resolve(dirs, Path::new(&session.cwd), engine_id) else { return false };
+     let dest = archives.join(&session.project_id).join(format!("{}.jsonl", session.id));
+-    if let (Ok(have), Ok(from)) = (std::fs::metadata(&dest).and_then(|m| m.modified()), std::fs::metadata(&source).and_then(|m| m.modified())) {
++    if let (Ok(have), Ok(from)) =
++        (std::fs::metadata(&dest).and_then(|m| m.modified()), std::fs::metadata(&source).and_then(|m| m.modified()))
++    {
+         if have >= from {
+             return true;
+         }
+Diff in <home>/loom-judge/717db802-fmt-26063/crates/loom/src/resume.rs:35:
+ use crate::start::StartCtx;
+ 
+ use assemble::{resolved_start, resume_skills, ResumeFacts};
+-use checks::Checks;
+ pub(crate) use checks::row_refusal;
++use checks::Checks;
+ pub use durable::{durably_resumable, is_durably_resumable, transcript_present};
+ pub use error::{ResumeError, MANAGER_SESSION_BARRED, SETUP_SESSION_RESUME_BARRED};
+ pub use fleet::{resume_fleet, FleetEntry, FleetReport, FleetResumer, RetryPolicy, Skipped};
+Diff in <home>/loom-judge/717db802-fmt-26063/crates/loom/tests/boot_order.rs:599:
+             session(id, &[("role", "manager"), ("process_state", "exited"), ("engine_session_id", engine), ("cwd", &dir)])
+         };
+         let rfresh = |id: &str, from: &str, engine: &str| {
+-            session(
+-                id,
+-                &[("role", "manager"), ("recycled_from", from), ("gen", "2"), ("engine_session_id", engine), ("cwd", &dir)],
+-            )
++            session(id, &[("role", "manager"), ("recycled_from", from), ("gen", "2"), ("engine_session_id", engine), ("cwd", &dir)])
+         };
+         let sql = [
+             // A: resumable predecessor, dead successor with a child worker -> recovered
+Diff in <home>/loom-judge/717db802-fmt-26063/crates/loom/tests/boot_order.rs:700:
+             Some("FA"),
+             "the stale marker was cleared and the event pass stamped the real lineage"
+         );
+-        assert_eq!(column(&second.store, "sessions", "PC", "halted_recycle_pending_for").await?, None, "a marker overtaken by a newer halt is cleared");
+         assert_eq!(
++            column(&second.store, "sessions", "PC", "halted_recycle_pending_for").await?,
++            None,
++            "a marker overtaken by a newer halt is cleared"
++        );
++        assert_eq!(
+             column(&second.store, "sessions", "PM", "halted_recycle_pending_for").await?.as_deref(),
+             Some("FM"),
+             "kept for the late phase"
+Diff in <home>/loom-judge/717db802-fmt-26063/crates/loom/tests/boot_order.rs:873:
+         assert_eq!(copy("run-1"), None, "an ephemeral run is never archived or copied");
+         assert_eq!(copy("no-engine"), None);
+         assert!(column(&second.store, "sessions", "parked", "archived_at").await?.is_none());
+-        assert!(column(&second.store, "sessions", "blocked", "archived_at").await?.is_some(), "a failed copy leaves the archive itself done");
++        assert!(
++            column(&second.store, "sessions", "blocked", "archived_at").await?.is_some(),
++            "a failed copy leaves the archive itself done"
++        );
+         second.store.close().await;
+         Ok(())
+     }
+Diff in <home>/loom-judge/717db802-fmt-26063/crates/loom-session/src/lib.rs:32:
+     Snapshot, DEFAULT_RECONCILE_EVERY, DEFAULT_RECORD_TIMEOUT,
+ };
+ pub use claim::{
+-    boot_skip_line, crash_recovery_skip_line, is_resume_refusal, is_task_claim_skip, short, Cap, ClaimFacts, ClaimKey, ClaimMode, ClaimRefusal,
+-    ClaimRefused, Held, TASK_CLAIM_RESUME_REFUSAL_PREFIX,
++    boot_skip_line, crash_recovery_skip_line, is_resume_refusal, is_task_claim_skip, short, Cap, ClaimFacts, ClaimKey, ClaimMode,
++    ClaimRefusal, ClaimRefused, Held, TASK_CLAIM_RESUME_REFUSAL_PREFIX,
+ };
+ pub use clock::{Clock, SystemClock, TokioClock};
+ pub use entry::{
+EXIT-fmt=1
+EXIT=1

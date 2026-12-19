@@ -1,0 +1,18 @@
+sourceTree=7d8ce3f37e0ee767bb6513bd21599affc6838433
+snapshotTree=23e4401856c470ba8e1459dbe68bc4d0fc492d51
+jobsPlanned=2
+mode=cargo
+tag=2ed7a0d0-m8732
+oses=windows,linux
+packages=loom-store
+locked=true
+testFilter=crash_recovery::tests::
+expectTests=crash_recovery::tests::an_intended_stop_counts_only_the_attempts_after_the_last_recovery
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=101	tests=21 passed, 1 failed, 0 ignored	failedTests=crash_recovery::tests::an_intended_stop_counts_only_the_attempts_after_the_last_recovery	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=b99fda407ab996b3c09de96ee65eba7a7f8c708e	run=50484643705.1
+windows-cargo	EXIT=101	tests=21 passed, 1 failed, 0 ignored	failedTests=crash_recovery::tests::an_intended_stop_counts_only_the_attempts_after_the_last_recovery	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=b99fda407ab996b3c09de96ee65eba7a7f8c708e	run=50484643705.1

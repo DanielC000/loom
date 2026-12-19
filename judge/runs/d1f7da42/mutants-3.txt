@@ -1,0 +1,80 @@
+RAM-GATE FreePhysicalMemory=1372156KB min=524288KB waited=1s at 2026-12-09T10:55:25.471Z
+judgebox run, commit 7d946ce43e6ab073d7887de5924199940f824e6d tree 0e690d6129a7e0ba97d702d0e1d8e0d12bc3983c (card d1f7da42, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/d1f7da42/mutants.json m6661 m6662 m6663 m6664 m6665 m6666 m6667 m6672 m6676
+MEM MemAvailable: 11744860 kB
+== control (unmutated): loom-gateway lib a_panicking_flush  ran=1 failed=0
+== m6661 the-flush-end-guard-is-removed  file=crates/loom-gateway/src/session_feed.rs  filter=a_panicking_flush
+-  let _end = EndFlush(self);
++  let _end = ();
+m6661 KILLED ran=1 failed=1
+test session_feed::tests::a_panicking_flush_leaves_the_next_mark_able_to_arm ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 601 filtered out; finished in 30.02s
+thread 'session_feed::tests::a_panicking_flush_leaves_the_next_mark_able_to_arm' (3073087) panicked at crates/loom-gateway/src/session_feed.rs:182:9:
+thread 'session_feed::tests::a_panicking_flush_leaves_the_next_mark_able_to_arm' (3073087) panicked at crates/loom-gateway/src/session_feed/tests.rs:248:6:
+== m6662 an-unwind-leaves-armed-true  file=crates/loom-gateway/src/session_feed.rs  filter=a_panicking_flush
+-  pending.flushing = false;
++  pending.flushing = false; if std::thread::panicking() { pending.armed = true; return; }
+m6662 KILLED ran=1 failed=1
+test session_feed::tests::a_panicking_flush_leaves_the_next_mark_able_to_arm ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 601 filtered out; finished in 30.02s
+thread 'session_feed::tests::a_panicking_flush_leaves_the_next_mark_able_to_arm' (3073640) panicked at crates/loom-gateway/src/session_feed.rs:182:9:
+thread 'session_feed::tests::a_panicking_flush_leaves_the_next_mark_able_to_arm' (3073640) panicked at crates/loom-gateway/src/session_feed/tests.rs:248:6:
+== control (unmutated): loom-gateway lib shutdown_drops_a_batch  ran=1 failed=0
+== m6663 a-mark-after-shutdown-still-queues  file=crates/loom-gateway/src/session_feed.rs  filter=shutdown_drops_a_batch
+-  if pending.closed {
++  if false {
+m6663 KILLED ran=1 failed=1
+test session_feed::tests::shutdown_drops_a_batch_that_only_waits_on_the_timer_and_a_later_mark_does_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 601 filtered out; finished in 0.02s
+thread 'session_feed::tests::shutdown_drops_a_batch_that_only_waits_on_the_timer_and_a_later_mark_does_nothing' (3074501) panicked at crates/loom-gateway/src/session_feed/tests.rs:283:5:
+  left: (1, true)
+ right: (0, false)
+== control (unmutated): loom-gateway lib shutdown_awaits_a_flush  ran=1 failed=0
+== m6664 shutdown-aborts-a-flush-that-is-reading  file=crates/loom-gateway/src/session_feed.rs  filter=shutdown_awaits_a_flush
+-  .filter(|_| !pending.flushing)
++  .filter(|_| true)
+m6664 KILLED ran=1 failed=1
+test session_feed::tests::shutdown_awaits_a_flush_that_is_reading_so_its_frames_are_broadcast ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 601 filtered out; finished in 0.03s
+thread 'session_feed::tests::shutdown_awaits_a_flush_that_is_reading_so_its_frames_are_broadcast' (3075159) panicked at crates/loom-gateway/src/session_feed/tests.rs:269:60:
+== m6665 shutdown-does-not-abort-a-sleeping-timer  file=crates/loom-gateway/src/session_feed.rs  filter=shutdown_drops_a_batch
+-  task.abort();
++  let _ = task;
+m6665 KILLED ran=1 failed=1
+test session_feed::tests::shutdown_drops_a_batch_that_only_waits_on_the_timer_and_a_later_mark_does_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 601 filtered out; finished in 30.02s
+thread 'session_feed::tests::shutdown_drops_a_batch_that_only_waits_on_the_timer_and_a_later_mark_does_nothing' (3075495) panicked at crates/loom-gateway/src/session_feed/tests.rs:280:43:
+== control (unmutated): loom-gateway lib a_mark_during_a_read_is_not_lost  ran=1 failed=0
+== m6666 a-mark-during-a-read-is-not-re-armed  file=crates/loom-gateway/src/session_feed.rs  filter=a_mark_during_a_read_is_not_lost
+-  if again {
++  if false {
+m6666 KILLED ran=1 failed=1
+test session_feed::tests::a_mark_during_a_read_is_not_lost_it_is_flushed_once_the_read_ends ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 601 filtered out; finished in 30.05s
+thread 'session_feed::tests::a_mark_during_a_read_is_not_lost_it_is_flushed_once_the_read_ends' (3078800) panicked at crates/loom-gateway/src/session_feed/tests.rs:68:64:
+== m6667 a-flush-never-says-it-is-reading  file=crates/loom-gateway/src/session_feed.rs  filter=shutdown_awaits_a_flush
+-  pending.flushing = true;
++  pending.flushing = false;
+m6667 KILLED ran=1 failed=1
+test session_feed::tests::shutdown_awaits_a_flush_that_is_reading_so_its_frames_are_broadcast ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 601 filtered out; finished in 0.03s
+thread 'session_feed::tests::shutdown_awaits_a_flush_that_is_reading_so_its_frames_are_broadcast' (3080136) panicked at crates/loom-gateway/src/session_feed/tests.rs:269:60:
+== m6672 shutdown-does-not-close-the-feed  file=crates/loom-gateway/src/session_feed.rs  filter=shutdown_drops_a_batch
+-  pending.closed = true;
++  pending.closed = false;
+m6672 KILLED ran=1 failed=1
+test session_feed::tests::shutdown_drops_a_batch_that_only_waits_on_the_timer_and_a_later_mark_does_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 601 filtered out; finished in 0.02s
+thread 'session_feed::tests::shutdown_drops_a_batch_that_only_waits_on_the_timer_and_a_later_mark_does_nothing' (3080465) panicked at crates/loom-gateway/src/session_feed/tests.rs:283:5:
+  left: (1, true)
+ right: (0, false)
+== control (unmutated): loom-gateway lib arming_a_closed_feed  ran=1 failed=0
+== m6676 a-closed-feed-still-arms-a-timer  file=crates/loom-gateway/src/session_feed.rs  filter=arming_a_closed_feed
+-  if !pending.closed {
++  if true {
+m6676 KILLED ran=1 failed=1
+test session_feed::tests::arming_a_closed_feed_spawns_no_timer ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 601 filtered out; finished in 0.02s
+thread 'session_feed::tests::arming_a_closed_feed_spawns_no_timer' (3081130) panicked at crates/loom-gateway/src/session_feed/tests.rs:294:5:
+EXIT-mutants=0
+EXIT=0

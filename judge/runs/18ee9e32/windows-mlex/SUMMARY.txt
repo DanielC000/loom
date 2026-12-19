@@ -1,0 +1,17 @@
+sourceTree=e00664e831462384334cb3a4c52af18e3cd34ae1
+snapshotTree=c2e551356a6cf8691731140c2e3ac73085aec1dc
+jobsPlanned=1
+mode=cargo
+tag=real-home-precheck
+oses=windows
+packages=loom
+locked=true
+testFilter=real_home::tests,a_refused_boot_on_a_missing_home_creates_nothing,a_refused_boot_leaves_an_existing_home_byte_untouched,the_opt_in_lets_the_boot_go_on_to_claim_the_home
+expectTests=real_home::tests::each_marker_alone_refuses_the_default_real_home,real_home::tests::only_the_literal_one_opts_in,real_home::tests::a_custom_home_is_refused_only_when_it_is_the_stamped_daemon_home,real_home::tests::a_link_to_the_real_home_is_the_real_home,real_home::tests::a_home_that_does_not_exist_yet_under_a_linked_ancestor_is_still_the_real_home,real_home::tests::case_does_not_hide_the_real_home_on_windows,real_home::tests::a_marker_name_in_any_case_counts_on_windows,real_home::tests::an_8_3_short_name_of_the_real_home_is_the_real_home,a_refused_boot_on_a_missing_home_creates_nothing,a_refused_boot_leaves_an_existing_home_byte_untouched,the_opt_in_lets_the_boot_go_on_to_claim_the_home
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=12 passed, 3 failed, 0 ignored	failedTests=real_home::tests::a_link_to_the_real_home_is_the_real_home,real_home::tests::a_home_that_does_not_exist_yet_under_a_linked_ancestor_is_still_the_real_home,real_home::tests::an_8_3_short_name_of_the_real_home_is_the_real_home	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=4baf1954bd7c041be90b90c0150260b456c06d4b	run=49473933992.1

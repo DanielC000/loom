@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2306-a-refused-recycle-files-its-bar-event-with-another-source",
+  "firstPass": "killed",
+  "scenario": "db-a-a-recycle-of-a-manager-in-a-barred-project-is-refused-before-anything-changes-and-works-once-the-project-is-unbarred",
+  "check": "one manager_session_barred event is filed under the manager, with source recycle and the barred project and path -- expected [1,\"recycle\",\"ba764432-4e4b-458c-9def-44fb9d209260\",\"<home>\\\\AppData\\\\Local",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one manager_session_barred event is filed under the manager, with source recycle and the barred project and path -- expected [1,\"recycle\",\"f0bc65d2-4169-42c5-a6af-710cfc456950\",\"<home>\\\\AppData\\\\Local",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one manager_session_barred event is filed under the manager, with source recycle and the barred project and path -- expected [1,\"recycle\",\"0a02e4ec-e839-42c8-b6bf-a12d1f4247b7\",\"<home>\\\\AppData\\\\Local",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f4799e3cfbf94a5da89bd5d8aa55ee15f0500bf2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ },
+ {
+  "id": "m2307-a-refused-resume-lists-no-live-worker-in-its-bar-event",
+  "firstPass": "killed",
+  "scenario": "db-a-a-resume-of-an-exited-manager-in-a-barred-project-is-refused-and-leaves-its-live-worker-alone",
+  "check": "one manager_session_barred event with source resume names the worker as still live -- expected [1,\"resume\",[\"0f7e5caf-d9dd-48e2-8b43-e660165b763b\"]] got [1,\"resume\",[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one manager_session_barred event with source resume names the worker as still live -- expected [1,\"resume\",[\"add0db53-92ad-495f-80ad-df8858569957\"]] got [1,\"resume\",[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one manager_session_barred event with source resume names the worker as still live -- expected [1,\"resume\",[\"d3e75c6a-0dd5-4d65-adbe-0fbec0ea77d3\"]] got [1,\"resume\",[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f4799e3cfbf94a5da89bd5d8aa55ee15f0500bf2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ },
+ {
+  "id": "m2308-a-refused-resume-files-its-bar-event-with-another-source",
+  "firstPass": "killed",
+  "scenario": "db-a-a-resume-of-an-exited-manager-in-a-barred-project-is-refused-and-leaves-its-live-worker-alone",
+  "check": "one manager_session_barred event with source resume names the worker as still live -- expected [1,\"resume\",[\"fe683e0e-f638-485e-a82a-3bb31279cf44\"]] got [1,\"recycle\",[\"fe683e0e-f638-485e-a82a-3bb31279",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one manager_session_barred event with source resume names the worker as still live -- expected [1,\"resume\",[\"e57eb3e4-50ed-4f72-bf00-2ac2f4413e82\"]] got [1,\"recycle\",[\"e57eb3e4-50ed-4f72-bf00-2ac2f441",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one manager_session_barred event with source resume names the worker as still live -- expected [1,\"resume\",[\"075ed39e-2c3c-44ad-a633-c5afb7e66121\"]] got [1,\"recycle\",[\"075ed39e-2c3c-44ad-a633-c5afb7e6",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f4799e3cfbf94a5da89bd5d8aa55ee15f0500bf2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ },
+ {
+  "id": "m2309-a-refused-fork-files-its-bar-event-with-another-source",
+  "firstPass": "killed",
+  "scenario": "db-a-a-fork-of-a-manager-in-a-barred-project-is-refused-before-a-row-is-made-and-a-non-manager-fork-is-not",
+  "check": "one manager_session_barred event with source fork names the project and path and no live workers -- expected [1,\"fork\",\"46a72033-a463-4ef7-946d-ed5ed4a80c5e\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\lj-jN27zp\\\\",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one manager_session_barred event with source fork names the project and path and no live workers -- expected [1,\"fork\",\"d2c48f5e-ab0e-40c7-b864-5361cee0e0a9\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\lj-WBCg76\\\\",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one manager_session_barred event with source fork names the project and path and no live workers -- expected [1,\"fork\",\"5607e162-508d-46b6-8cc2-b1160c19f3e6\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\lj-eVKsjf\\\\",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f4799e3cfbf94a5da89bd5d8aa55ee15f0500bf2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T01:39:10.172Z"
+ }
+]

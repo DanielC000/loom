@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8016-duplicate-report-relists-every-pair-once-one-changed-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair",
+  "check": "(4) an edited note brings its pair back on a new open card, the closed card stays closed, and the pair that did not change is not repeated -- expected [2,true,[true,false],true] got [2,true,[true,true],true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) an edited note brings its pair back on a new open card, the closed card stays closed, and the pair that did not change is not repeated -- expected [2,true,[true,false],true] got [2,true,[true,true],true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) an edited note brings its pair back on a new open card, the closed card stays closed, and the pair that did not change is not repeated -- expected [2,true,[true,false],true] got [2,true,[true,true],true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e77fa18828dceff4412f324d465ae5373ef1312b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:24:11.041Z"
+ }
+]

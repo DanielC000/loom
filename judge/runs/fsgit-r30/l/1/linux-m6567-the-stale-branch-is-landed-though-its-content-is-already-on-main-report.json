@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6567-the-stale-branch-is-landed-though-its-content-is-already-on-main",
+  "firstPass": "killed",
+  "scenario": "merge-batch-drops-a-stale-branch-whose-content-main-already-holds-and-leaves-the-new-branch-untouched",
+  "check": "one drop event names the stale branch with the empty-commit reason, not a conflict -- expected [1,\"loom/638cb95d63d1: cherry-pick of ce42bc2 produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one drop event names the stale branch with the empty-commit reason, not a conflict -- expected [1,\"loom/172f1ffd2103: cherry-pick of 0286204 produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one drop event names the stale branch with the empty-commit reason, not a conflict -- expected [1,\"loom/1e3409af427c: cherry-pick of b7aad25 produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9ac9b37523297477c89cb941d4f538b57b6380e2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-09T01:31:58.864Z"
+ }
+]

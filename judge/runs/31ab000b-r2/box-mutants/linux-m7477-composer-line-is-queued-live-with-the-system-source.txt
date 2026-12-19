@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11158016KB min=2621440KB waited=0s at 2026-12-14T05:29:52.692Z
+OK   m7477-composer-line-is-queued-live-with-the-system-source  exit=1  killed (rule-3 confirmed) by db-a-report-held-for-a-recycled-manager-follows-it-to-its-successor: x (L135) the sleeping manager's live queue holds the composer line once as human and the report once as system and agent, with the stored text -- expe  205s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

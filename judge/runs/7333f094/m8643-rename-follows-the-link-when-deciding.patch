@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index f58ce78a5..7e308598a 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -94,7 +94,7 @@ fn rename_over(
+             Ok(()) => return Ok(()),
+             Err(error) => error,
+         };
+-        match fs::symlink_metadata(to) {
++        match fs::metadata(to) {
+             Ok(meta) if meta.file_type().is_symlink() => {
+                 if removed_link {
+                     return Err(error);

@@ -1,0 +1,35 @@
+chunk 35/40: 13 of 523 scenarios
+connections-api-key-limits-and-no-tool-surface
+db-scheduler-off-leaves-a-due-schedule-alone
+manager-checkout-refuses-a-branch-with-no-trust-record-until-the-owner-adopts-it
+mcp-tools-reject-an-unknown-argument-before-running
+batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves
+rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only
+rest-agent-credential-grants-are-validated-at-write-time
+contract-responses-workspace-auditor
+e2e-gateway-token-gate-and-tiers
+merge-confirm-behind-main-needs-a-git-identity
+worker-message-drain-sender-and-bounds
+seq-session-lifecycle
+internal-routes-need-loopback-secret
+
+(node:60094) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  connections-api-key-limits-and-no-tool-surface  an API-key create refuses missing and over-long fields without writing a row, and no MCP surface exposes a connection tool  (13 checks, 10136ms)
+PASS  db-scheduler-off-leaves-a-due-schedule-alone  with the scheduler off (the judge's default) the status reports it, and a schedule that falls due while the daemon is up is neither fired nor given a manager nor rescheduled over two tick intervals after it fell due (the enabled sibling scenario, same cadence, fires it)  (3 checks, 38217ms)
+PASS  manager-checkout-refuses-a-branch-with-no-trust-record-until-the-owner-adopts-it  project_checkout_branch refuses an existing branch that Loom never trusted, naming create:true and the owner's reset route and leaving canonical alone, and once the human reset route has adopted that branch from a manual checkout the switch to it succeeds  (5 checks, 24309ms)
+PASS  mcp-tools-reject-an-unknown-argument-before-running  memory_write, wake_me and the Lead's session_message reject an unknown argument with a schema error naming it and a real parameter, and run nothing (no memory written, no wake scheduled, no message queued), while the same call without it still works  (14 checks, 13540ms)
+fatal: unknown rev --write-tree
+PARTIAL  batch-merge-lands-oldest-work-first-skips-a-main-forward-merge-drops-a-content-merge-and-forfeits-when-main-moves  merge_batch lands branches oldest author date first whatever order they are named in, a branch carrying only a main-forward merge lands without it, a branch carrying a merge of other content is dropped, and a batch whose main moved during the gate is forfeited and lands nothing  (1 checks, 1 SKIPPED, 5708ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only  without LOOM_DEV the profile list holds the Workspace Auditor and the Platform-lead rigs and not the Platform-audit one  (3 checks, 8ms)
+PASS  rest-agent-credential-grants-are-validated-at-write-time  a human's agent write grants a same-project or global connection, refuses a different project's connection (through connections and through a capability binding) naming the id and changing nothing, refuses reserved built-in capability slugs and bad shapes, and refuses a capability grant on a codex-profiled agent in either direction of a profile change  (40 checks, 1256ms)
+PASS  contract-responses-workspace-auditor  the workspace auditor's session, skill and agent-prompt reads answer with their full pinned response shapes  (5 checks, 5434ms)
+PASS  e2e-gateway-token-gate-and-tiers  a remote request needs a valid gateway token (absent and wrong look identical), Tier-0 routes stay refused to a token holder, and the host must be the trusted one  (23 checks, 2292ms)
+PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere is refused with git's own identity error while the canonical repo has no git identity, leaves main untouched, and merges once it has one  (6 checks, 25267ms)
+PASS  worker-message-drain-sender-and-bounds  queued agent messages from one sender coalesce into one turn up to a count and a byte bound; a different sender's message always gets its own turn  (6 checks, 34041ms)
+PASS  seq-session-lifecycle  seeded random session lifecycle sequences (seeds 20261111,20261115, 16-48 commands each, every command kind per seed): worker spawn (free, held, at the cap)/stop/recycle/resume and plain start/stop/resume/fork keep one live worker per task, the cap, and engine processes in step with the model  (52 checks, 162355ms)
+PASS  internal-routes-need-loopback-secret  every /internal route except the hook relay refuses a caller without the loopback secret, reads included, and the secret opens the read-only quarantine list  (13 checks, 16ms)
+
+13/13 scenarios green, 184 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 35/40 EXIT=0

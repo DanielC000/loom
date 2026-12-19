@@ -1,0 +1,12 @@
+RAM-GATE FreePhysicalMemory=5302072KB min=2621440KB waited=0s at 2026-12-17T12:31:06.323Z
+OK   m8105-pending-field-always-null  exit=1  killed (rule-3 confirmed) by mcp-large-held-kickoff-reads-pending-on-worker-list-and-status-and-an-ordinary-one-does-not: x (1) worker_list reads kickoffConfirmPending as an object carrying the kickoff size -- null  259s
+OK   m8106-pending-field-for-ordinary-kickoffs  exit=1  killed (rule-3 confirmed) by mcp-large-held-kickoff-reads-pending-on-worker-list-and-status-and-an-ordinary-one-does-not: x (4) an ordinary-sized held kickoff reads null on worker_list -- expected null got {"composerDirtyLen":684,"windowMs":60000,"sinceMs":22200}  155s
+OK   m8107-window-without-floor  exit=1  killed (rule-3 confirmed) by mcp-large-held-kickoff-reads-pending-on-worker-list-and-status-and-an-ordinary-one-does-not: x (2) its window is the flat floor plus the scaled extra for exactly that size -- expected 104840 got 44840  154s
+OK   m8109-stop-never-warns  exit=1  killed (rule-3 confirmed) by mcp-worker-stop-of-a-large-unconfirmed-kickoff-warns-and-still-stops-and-no-other-stop-warns: x (2) it carries an advisory warning naming the kickoff's own character count -- {"stopped":true}  188s
+OK   m8110-stop-warns-for-ordinary-kickoffs  exit=1  killed (rule-3 confirmed) by mcp-worker-stop-of-a-large-unconfirmed-kickoff-warns-and-still-stops-and-no-other-stop-warns: x (3) and carries no warning key at all -- {"stopped":true,"kickoffConfirmPendingWarning":"this worker's turn-1 kickoff (684 chars) had not yet confir  112s
+OK   m8111-stop-warning-names-zero-chars  exit=1  killed (rule-3 confirmed) by mcp-worker-stop-of-a-large-unconfirmed-kickoff-warns-and-still-stops-and-no-other-stop-warns: x (2) it carries an advisory warning naming the kickoff's own character count -- {"stopped":true,"kickoffConfirmPendingWarning":"this worker's turn-1   115s
+OK   m8112-control-pending  exit=0  (control: must be green)  52s
+OK   m8113-control-stop  exit=0  (control: must be green)  38s
+
+6/6 mutants killed (rule-3 confirmed) [6 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

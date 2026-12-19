@@ -1,0 +1,25 @@
+diff --git a/crates/loom-gateway/src/archive_routes.rs b/crates/loom-gateway/src/archive_routes.rs
+--- a/crates/loom-gateway/src/archive_routes.rs
++++ b/crates/loom-gateway/src/archive_routes.rs
+@@ -72,9 +72,6 @@ pub mod snapshots {
+             return HashSet::new();
+         }
+         let dir = root.join(project_id);
+-        if loom_fspath::aliases_on_windows(&dir) {
+-            return HashSet::new();
+-        }
+         let Ok(entries) = std::fs::read_dir(dir) else { return HashSet::new() };
+         entries.flatten().filter_map(|e| e.file_name().to_str().and_then(|n| n.strip_suffix(".jsonl")).map(str::to_owned)).collect()
+     }
+diff --git a/crates/loom/src/spawn/canonical_root.rs b/crates/loom/src/spawn/canonical_root.rs
+--- a/crates/loom/src/spawn/canonical_root.rs
++++ b/crates/loom/src/spawn/canonical_root.rs
+@@ -54,7 +54,7 @@ fn toplevel(path: &Path) -> PathBuf {
+     let mut dir = real.clone();
+     loop {
+         let git = dir.join(".git");
+-        if !loom_fspath::aliases_on_windows(&git) && git.exists() {
++        if git.exists() {
+             return dir;
+         }
+         if !dir.pop() {

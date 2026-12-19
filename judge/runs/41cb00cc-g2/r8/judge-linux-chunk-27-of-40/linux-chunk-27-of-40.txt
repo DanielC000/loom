@@ -1,0 +1,74 @@
+RAM-GATE MemAvailable=14930980KB min=2621440KB waited=0s at 2026-12-04T04:29:25.271Z
+chunk 27/40: 28 of 1118 scenarios
+audit-list-sessions-and-transcripts
+db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp
+db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched
+db-project-update-merges-config-instead-of-replacing-it
+db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end
+db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran
+merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-and-keeps-one-with-no-repository-and-one-of-a-folder-that-shares-the-key
+skills-a-submodule-shaped-repository-gets-its-exclude-file-in-its-own-git-directory
+merge-batch-retained-branch-late-revert-still-lands-after-the-worker-merged-main-into-it
+merge-quarantine-boot-converges-a-torn-latch-of-a-repository-once-it-is-mounted-again-and-leaves-the-genuine-latch-of-its-plain-folder-untouched
+idle-watcher-says-nothing-of-a-worker-parked-by-its-own-usage-cap-while-no-daemon-wide-latch-is-armed
+mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root
+mcp-lead-sets-and-clears-the-hold-flag-on-another-projects-card
+mcp-memory-note-with-a-control-byte-in-a-stored-request-id-reads-back-stripped
+mcp-worker-reads-a-replayed-fused-or-unmatched-prompt-as-one-lastmismatch-that-follows-the-latest-and-a-clean-worker-as-null
+pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it
+pty-stopping-a-busy-session-clears-its-queue-and-nothing-queued-is-ever-delivered
+pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report
+rest-sessionenv-masked-echo-write-is-refused-and-the-secret-survives
+rest-loopback-port-treats-proxy-shaped-requests-as-forwarded
+rest-transcript-emits-the-exact-call-and-result-marker-lines
+rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-and-excludes-a-clean-one
+contract-responses-platform
+e2e-fleet-status-push
+mcp-platform-surface
+worker-merge-subject-is-coerced
+rest-vault-write-read
+tasks-authenticated-request
+
+(node:3543) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-list-sessions-and-transcripts  list_sessions lists sessions across projects as bounded summaries with scope, state and project filters, and transcript_read pages a live or archived transcript and refuses a short prefix and a path escape  (21 checks, 16596ms)
+PASS  db-legacy-tasks-deferred-card-keeps-its-flag-and-gets-no-invented-stamp  method: hand-written CREATE. A tasks table written by a release before deferral stamps, that has deferred but no deferred_at, deferred_reason, deferred_stuck or version, opens in place: a card that was deferred stays deferred and its stamp and reason read null, never a time or reason made up  (8 checks, 6049ms)
+        > callSettled b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:67 merge_batch: answered 1411ms
+        > callSettled b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:74 merge_batch: answered 1395ms
+        > callSettled b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:79 merge_batch: answered 81ms
+        > callSettled b1-db-r16-batch.mjs:24<-b1-db-r16-batch.mjs:82 merge_batch: answered 1329ms
+PASS  db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched  a first-sight batch on a branch other than the resolvable default seeds the watermark from it with one low event and one nudge that a repeat does not renew, and a batch over an unreadable watermark row is refused with the row left byte for byte while the same batch lands once a valid row is back  (9 checks, 115567ms)
+PASS  db-project-update-merges-config-instead-of-replacing-it  a manager's project_update patch is a deep merge onto the stored config: an unrelated patch keeps sessionEnv, the human-only gate command and its timeout, the sibling orchestration keys and the memory budget while its own key lands; a columns-only patch keeps the rest; an agent-submitted gateCommand is refused and leaves the stored one alone  (8 checks, 6638ms)
+PASS  db-a-wake-that-fires-while-its-session-is-busy-is-stored-and-delivered-at-the-turn-end  a wake that falls due while its session is mid-turn is stored as an undelivered queued message carrying the wake's text, is not delivered during that turn and is delivered once, with its stored message marked delivered, after the turn ends  (7 checks, 81008ms)
+PASS  db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran  a worker's gate that settles while the worker is idle hands the completion notice over at once and cancels the wake the worker set after the gate started, while the wake set before it started stays pending  (7 checks, 36888ms)
+PASS  merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-and-keeps-one-with-no-repository-and-one-of-a-folder-that-shares-the-key  a clear by path of a repository R lifts its latch and sweeps a temp file beside it whose tokens R's latch already held, and keeps a temp file whose record names no repository and a temp file of a registered folder D that shares R's key, which stays held as an entry of its own  (4 checks, 1691ms)
+PASS  skills-a-submodule-shaped-repository-gets-its-exclude-file-in-its-own-git-directory  a project whose repository's .git is a gitdir pointer file to an external directory with no commondir file still gets its skills delivered, an exclude file created in that external directory that names them, and git status lists no untracked skill file  (6 checks, 2377ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:135 merge_batch: answered 1225ms
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:135 merge_batch: answered 1215ms
+PASS  merge-batch-retained-branch-late-revert-still-lands-after-the-worker-merged-main-into-it  a retained branch whose worker then merged an older main commit, or the current main that brought the reverted file back, and committed one more file still lands its late revert and the new file, with the older commit's file and the branch's other work kept  (15 checks, 89121ms)
+PASS  merge-quarantine-boot-converges-a-torn-latch-of-a-repository-once-it-is-mounted-again-and-leaves-the-genuine-latch-of-its-plain-folder-untouched  a torn final latch of a registered repository X that is missing at boot is left as written beside the byte-identical genuine latch of a plain folder T of the enclosing repository; once X is mounted again the same file is consumed in place into a valid latch naming X, no second file for X appears, X is held at its own key, T's file is still byte for byte as planted, and a further boot changes no file  (4 checks, 3336ms)
+PASS  idle-watcher-says-nothing-of-a-worker-parked-by-its-own-usage-cap-while-no-daemon-wide-latch-is-armed  a worker that never reported and whose own row says it is parked by its usage cap, with no daemon-wide usage latch armed (the state is planted in the row: the engine's own cap report arms the latch too), is walked by the periodic watcher past its one-minute window and its manager is told nothing, read after the same pass drew the watcher's parked copy for a worker on another project  (9 checks, 111231ms)
+PASS  mcp-directive-status-reads-a-workers-own-deliveries-by-root-label-across-turns-and-a-recycle-and-refuses-a-malformed-root  directive_status reads no deliveries beside a numeric currentTurnSeq on a worker never messaged, answers an error for a root that is not eight hex characters and none for a well-formed unknown one, finds a manager's message by its root label in either case and not by a different label naming the manager as sender and the worker as receiver with an earlier turn than the current one after a later message, shows a sibling worker only its own delivery, and shows a recycled successor its predecessor's delivery naming the predecessor as receiver  (20 checks, 16305ms)
+PASS  mcp-lead-sets-and-clears-the-hold-flag-on-another-projects-card  the Lead's project_task_update sets held true, sets it false, and leaves it alone when the patch omits it, on a card of another project  (4 checks, 6608ms)
+PASS  mcp-memory-note-with-a-control-byte-in-a-stored-request-id-reads-back-stripped  a note whose stored request id carries ESC and C1 bytes (a row older than the refusal, written by the judge into its own DB) reads back through memory_read and memory_list with the bytes stripped, still saying not found, while the printable parts of the id survive  (6 checks, 14744ms)
+PASS  mcp-worker-reads-a-replayed-fused-or-unmatched-prompt-as-one-lastmismatch-that-follows-the-latest-and-a-clean-worker-as-null  worker_list and worker_status read lastMismatch null on a worker that never mismatched; read kind replay on a worker whose engine reported its previous prompt again, fusion on one that reported the previous prompt fused with the new one and unmatched on one that reported the previous prompt between stray text, each with a whole number gen and an at inside the window of the message, the named replay and fusion fields agreeing with the generic one and being null where the kind differs; a later mismatch of another kind replaces the earlier one with a later gen  (22 checks, 81504ms)
+PASS  pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it  a message queued while a human has a draft in the terminal stays held through the human's Enter, an unconfirmed gap with reconcile ticks in it and the human's turn, and one queued behind a Ctrl-C or backspace clear is delivered  (12 checks, 109594ms)
+PASS  pty-stopping-a-busy-session-clears-its-queue-and-nothing-queued-is-ever-delivered  stopping a busy session that has a message waiting in its queue empties that queue at once, the waiting message never reaches the engine, and a message typed while the stop is under way is not delivered either  (10 checks, 15315ms)
+PASS  pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report  a busy manager measured at 92% mid-turn holds the ordinary context nudge, the emergency redirect and a worker report queued; after recycle_me its successor is never given the nudge or the redirect, is given the report once, and the retired manager's terminal never received either text  (8 checks, 48848ms)
+PASS  rest-sessionenv-masked-echo-write-is-refused-and-the-secret-survives  a masked sessionEnv value fed back as a write (merge or replace) is refused naming the key and the stored secret is unchanged, a different-length mask too, while a real rotation, a brand-new all-filler key and a value merely containing filler are accepted  (18 checks, 3356ms)
+PASS  rest-loopback-port-treats-proxy-shaped-requests-as-forwarded  a request on the daemon's own loopback port that carries X-Forwarded-For (or any other proxy-shaped header) is refused 403 proxy-shaped-header while no proxy mode is configured, and once a trusted-proxy listener exists it is the forwarded class there (401 token required on a Tier-1 read, 403 forbidden for the shell and Tier-0 routes), while a trusted entry Host on that port is refused host-header-not-allowed and a plain loopback request is unchanged  (10 checks, 1662ms)
+PASS  rest-transcript-emits-the-exact-call-and-result-marker-lines  a tool call and its result render as the exact marker lines the web activity strip parses: an MCP call as [tool] {tag} mcp__router__tool(json args), an error result as -> tool result {tag} (error): text, an ok result as -> tool result {tag}: text, a non-MCP call keeping the marker, and every call tag paired with a result tag  (4 checks, 6538ms)
+PASS  rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-and-excludes-a-clean-one  after a restart, the retained-worktree list names a stopped worker's worktree that holds an unmerged commit, one that holds only an uncommitted file and one that holds both, each with its reason, commits ahead, branch, task, project and an age of zero days, leaves out a stopped worker whose worktree is clean, narrows to a project and is empty for another  (14 checks, 12095ms)
+PASS  contract-responses-platform  the platform lead's list, project, task, template, skill and config tools answer with their full pinned response shapes  (14 checks, 5348ms)
+PASS  e2e-fleet-status-push  /ws/fleet pushes a status frame on each pause/resume that equals GET /api/orchestration/status  (7 checks, 888ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 6587ms)
+        > callSettled orchestration.mjs:87<-runner.mjs:280 worker_merge_confirm: answered 1215ms
+PASS  worker-merge-subject-is-coerced  a card title that is not a conventional commit is coerced to chore: and the review says so  (3 checks, 25568ms)
+PASS  rest-vault-write-read  vault file write/read/list round trip within the project vault  (4 checks, 151ms)
+PASS  tasks-authenticated-request  authenticated_request calls a granted connection with the secret injected server-side, refuses caller auth headers, bad paths, ungranted connections and redirects, and never echoes the secret  (12 checks, 10928ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 270 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 27/40 EXIT=0
+EXIT=0

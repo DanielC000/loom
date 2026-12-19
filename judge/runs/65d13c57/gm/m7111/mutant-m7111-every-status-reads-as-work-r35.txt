@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m7111-every-status-reads-as-work-r35/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status  after a restart, stopped workers with a tracked edit, a mixed tree or a tracked .claude edit keep their worktree; a clean one, a staged skill file or an untracked .claude path do not  (17 checks, 176530ms)
+        x the boot's worktree pass finished: the four clean workers' worktrees and then their merged branches are gone -- expected true got false
+        x the clean worker, the staged skill file worker and the two untracked .claude path workers lose their directory and their branch -- expected [[false,false,false,false],[true,true,true,true]] got [[true,true,true,true],[false,false,false,false]]
+        x the retained list names exactly the three kept workers -- expected ["908f275a-4829-44ff-9a68-9311262e5084","db48d921-4bc3-4397-974f-3555237b4c17","ec016184-867e-44ff-8763-dc40107dbdb8"] got ["2841e919-6172-4d9b-95bb-f7a12b391d3e","61a9ede4-69b8-4fe5-84be-34efbce99e00","8a0ffaa7-2162-4422-9468-58944b52aee6","908f275a-4829-44ff-9a68-9311262e5084","c20f149d-4cd0-42d0-a368-8dd481abf524","db48d921-4bc3-4397-974f-3555237b4c17","ec016184-867e-44ff-8763-dc40107dbdb8"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 17 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3713) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status: kept <home>/work/loom/loom/out-kept-failures-linux-m7111-every-status-reads-as-work-r35/boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status-1797599487363.log
+
+EXIT=1

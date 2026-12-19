@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15007632KB min=2621440KB waited=0s at 2026-12-17T23:23:51.552Z
+OK   m8473-every-platform-lead-lineage-claims-the-plain-resume-doc  exit=1  killed (rule-3 confirmed) by pty-platform-lead-lineages-each-get-their-own-resume-doc-in-their-first-turn-and-a-recycle-successor-keeps-it: x a Lead of a new lineage is told a file named after its own session and not the plain file -- expected [true,false] got [false,true]  176s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

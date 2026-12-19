@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-42288f47e9a7206a8e42fd1be420dd1263ce8fed-68a9059d-lane2/packages/daemon/.judge-mutant-m6913-a-settled-read-naming-another-branch-allows-the-seed-r34/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-first-sight-defer-streak-restarts-after-a-settled-read-and-a-settled-no-default-read-seeds  after two deferred boots a boot whose default branch resolves to another branch declines and resets the streak, so two more deferred boots file nothing and the third files exactly one; a boot with no origin/HEAD then seeds the watermark and clears the streak  (6 checks, 247676ms)
+        x the settled decline resets the streak row, files its own declined event, files no deferred event, and seeds nothing -- expected [null,1,0,null] got [null,0,0,"{\"branch\":\"master\",\"sha\":\"f9a0a79f11b9453eb5f18314306fa7d0a905d372\"}"]
+        x two deferred boots after the reset restart the streak at 1 and 2 and file nothing -- expected [2,0] got [null,0]
+        x the third deferred boot of the new streak files exactly one deferred event -- expected [3,1] got [null,0]
+        x a settled no-default read seeds the watermark, clears the streak row and files nothing more -- expected [true,null,1,1] got [true,null,0,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3475901) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-first-sight-defer-streak-restarts-after-a-settled-read-and-a-settled-no-default-read-seeds: kept <home>/loom-judge/r-42288f47e9a7206a8e42fd1be420dd1263ce8fed-68a9059d/t/judge-failures/boot-first-sight-defer-streak-restarts-after-a-settled-read-and-a-settled-no-def-1796965438136.log
+
+EXIT=1

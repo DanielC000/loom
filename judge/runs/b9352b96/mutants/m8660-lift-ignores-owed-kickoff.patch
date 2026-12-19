@@ -1,0 +1,11 @@
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -416,7 +416,7 @@
+             return false;
+         }
+         let killed = std::mem::take(&mut self.killed_turn);
+-        if !self.kickoff_owed && !self.phase.is_busy() {
++        if !self.phase.is_busy() {
+             match self.last_prompt.clone() {
+                 Some(last) if killed => self.replay_killed_turn(last),
+                 Some(_) if note => self.wake_a_lifted_session(),

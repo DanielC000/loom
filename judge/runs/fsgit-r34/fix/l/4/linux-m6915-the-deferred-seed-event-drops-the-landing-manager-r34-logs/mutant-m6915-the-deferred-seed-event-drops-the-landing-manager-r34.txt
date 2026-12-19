@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-01a53667fdf13dfecb63f41c42fef6fcdf65921f-1ad8b50e-lane1/packages/daemon/.judge-mutant-m6915-the-deferred-seed-event-drops-the-landing-manager-r34/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  landing-first-sight-defer-delivers-its-nudge-to-the-manager-at-the-third-deferred-landing  with origin/HEAD holding garbage, the first two landings of a project with no watermark defer the seed without a nudge, the third delivers one nudge with its own wording to the manager, and nothing is seeded  (6 checks, 125935ms)
+        x the third deferred landing files exactly one event and delivers one nudge that names it once, with its own wording and not the bypass framing -- expected [1,1,1,false,true] got [1,0,0,false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3388060) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] landing-first-sight-defer-delivers-its-nudge-to-the-manager-at-the-third-deferred-landing: kept <home>/loom-judge/r-01a53667fdf13dfecb63f41c42fef6fcdf65921f-1ad8b50e/t/judge-failures/landing-first-sight-defer-delivers-its-nudge-to-the-manager-at-the-third-deferre-1796963491917.log
+
+EXIT=1

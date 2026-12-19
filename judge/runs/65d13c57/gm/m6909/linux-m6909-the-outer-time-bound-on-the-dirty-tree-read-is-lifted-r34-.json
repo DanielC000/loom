@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6909-the-outer-time-bound-on-the-dirty-tree-read-is-lifted-r34",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-cannot-be-read",
+  "check": "the two hung workers and the unreadable one keep their worktree directory and their card stays done -- expected [true,true,true,\"done\",\"done\",\"done\"] got [true,false,true,\"done\",\"done\",\"done\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the two hung workers and the unreadable one keep their worktree directory and their card stays done -- expected [true,true,true,\"done\",\"done\",\"done\"] got [true,false,true,\"done\",\"done\",\"done\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the two hung workers and the unreadable one keep their worktree directory and their card stays done -- expected [true,true,true,\"done\",\"done\",\"done\"] got [true,false,true,\"done\",\"done\",\"done\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70bbecb2d20fb5e5bbdf2739995ca316d8baba41",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T12:35:00.105Z"
+ }
+]

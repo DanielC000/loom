@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=4140456KB min=524288KB waited=0s at 2026-12-17T07:45:29.612Z
+judgebox run, commit 1271b4679efd7d801925c7e4a36a9d4c0cd32856 tree 7020dd7cf2bba26679a4d84a421c29a634a2c078 (card f7c02809, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  315G  130G  71% /
+DISK-FREE-KB 136007756
+MEM MemAvailable: 11212308 kB
+Diff in <home>/loom-judge/f7c02809-fmt-2170/crates/loom/src/real_home/tests.rs:540:
+         let opened = db.opened();
+         let id = |dir: &Path| loom_pty::file_stat(dir).unwrap().identity;
+         assert!(opened_in_home(&home, id(&home), &opened), "the control: pinned to the directory it was opened in");
+-        assert!(!opened_in_home(&home, id(&elsewhere), &opened), "a pin of another directory was accepted because the home leads to the opened one now");
++        assert!(
++            !opened_in_home(&home, id(&elsewhere), &opened),
++            "a pin of another directory was accepted because the home leads to the opened one now"
++        );
+         assert!(!opened_in_home(&elsewhere, id(&elsewhere), &opened), "a home that leads elsewhere was accepted");
+     }
+ 
+Diff in <home>/loom-judge/f7c02809-fmt-2170/crates/loom/src/real_home/tests.rs:555:
+         std::fs::rename(home.join("loom.db"), home.join("old.db")).unwrap();
+         std::fs::write(home.join("loom.db"), b"").unwrap();
+         assert!(loom_pty::file_stat(&home).unwrap().identity == pinned, "premise: the parent is still the pinned directory");
+-        assert!(!opened_in_home(&home, pinned, &db.opened()), "a database found moved was accepted because its parent is the pinned directory");
++        assert!(
++            !opened_in_home(&home, pinned, &db.opened()),
++            "a database found moved was accepted because its parent is the pinned directory"
++        );
+     }
+ }
+ 
+EXIT-fmt=1
+EXIT=1

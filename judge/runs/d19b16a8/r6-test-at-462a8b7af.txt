@@ -1,0 +1,229 @@
+RAM-GATE FreePhysicalMemory=3062680KB min=524288KB waited=0s at 2026-12-16T14:59:52.332Z
+judgebox run, commit 462a8b7af27cb1b08a897c8562c8f10d92668ed8 tree ed0323b04594a35252548e773bfeab1dbcefaef0 (card d19b16a8, leg test, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 8136712 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling serde_core v1.0.229
+   Compiling pin-project-lite v0.2.17
+   Compiling stable_deref_trait v1.2.1
+   Compiling memchr v2.8.3
+   Compiling smallvec v1.16.5
+   Compiling syn v3.0.10
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling litemap v0.8.3
+   Compiling utf8_iter v1.1.0
+   Compiling equivalent v1.0.3
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling autocfg v1.5.1
+   Compiling serde_json v1.0.154
+   Compiling indexmap v2.14.2
+   Compiling num-traits v0.2.19
+   Compiling syn v2.0.119
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling synstructure v0.14.0
+   Compiling iana-time-zone v0.1.65
+   Compiling bytes v1.12.1
+   Compiling once_cell v1.21.4
+   Compiling unicode-general-category v1.1.0
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom-fspath)
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling serde_derive v1.0.229
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling tinyvec v1.13.3
+   Compiling zerotrie v0.2.5
+   Compiling unicode-normalization v0.1.24
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling tracing-core v0.1.36
+   Compiling icu_collections v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling tokio-macros v2.7.2
+   Compiling icu_provider v2.4.0
+   Compiling mio v1.2.5
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling chrono v0.4.45
+   Compiling tracing v0.1.44
+   Compiling socket2 v0.6.5
+   Compiling thiserror v2.0.21
+   Compiling tokio v1.54.1
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling thiserror-impl v2.0.21
+   Compiling url v2.5.8
+   Compiling bitflags v2.13.2
+   Compiling typenum v1.20.1
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom-contract)
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling log v0.4.35
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling cfg_aliases v0.1.1
+   Compiling thiserror v1.0.69
+   Compiling nix v0.28.0
+   Compiling thiserror-impl v1.0.69
+   Compiling anyhow v1.0.104
+   Compiling crypto-common v0.1.7
+   Compiling filedescriptor v0.8.3
+   Compiling uuid v1.29.2
+   Compiling serial2 v0.2.39
+   Compiling shell-words v1.1.1
+   Compiling futures-core v0.3.34
+   Compiling downcast-rs v1.2.1
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling portable-pty v0.9.0
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom-pty)
+   Compiling libsqlite3-sys v0.40.0
+   Compiling hashlink v0.12.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling hybrid-array v0.4.15
+   Compiling getrandom v0.3.4
+   Compiling cpufeatures v0.2.17
+   Compiling http v1.5.0
+   Compiling zeroize v1.9.2
+   Compiling futures-sink v0.3.34
+   Compiling cpufeatures v0.3.1
+   Compiling futures-channel v0.3.34
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling futures-macro v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling base64 v0.23.1
+   Compiling const-oid v0.10.3
+   Compiling subtle v2.6.1
+   Compiling slab v0.4.12
+   Compiling futures-io v0.3.34
+   Compiling digest v0.11.3
+   Compiling futures-util v0.3.34
+   Compiling sha2 v0.11.1
+   Compiling http-body v1.1.0
+   Compiling inout v0.1.4
+   Compiling cipher v0.4.4
+   Compiling universal-hash v0.5.1
+   Compiling opaque-debug v0.3.1
+   Compiling tower-service v0.3.3
+   Compiling polyval v0.6.2
+   Compiling zerocopy v0.8.66
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling http-body-util v0.1.5
+   Compiling aead v0.5.2
+   Compiling ring v0.17.14
+   Compiling httparse v1.10.1
+   Compiling ref-cast v1.0.27
+   Compiling aes-gcm v0.10.3
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling schemars_derive v1.2.3
+   Compiling rusqlite v0.43.0
+   Compiling loom-store v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom-store)
+   Compiling ppv-lite86 v0.2.21
+   Compiling futures-executor v0.3.34
+   Compiling rand_core v0.9.5
+   Compiling chacha20 v0.10.2
+   Compiling block-buffer v0.10.4
+   Compiling sysinfo v0.40.5
+   Compiling getrandom v0.2.17
+   Compiling dyn-clone v1.0.20
+   Compiling untrusted v0.9.0
+   Compiling rmcp v3.10.0
+   Compiling schemars v1.2.3
+   Compiling rand v0.10.4
+   Compiling digest v0.10.7
+   Compiling rand_chacha v0.9.0
+   Compiling futures v0.3.34
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom-keys)
+   Compiling tokio-util v0.7.20
+   Compiling sse-stream v0.2.6
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom-skills)
+   Compiling rustls-pki-types v1.16.0
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom-setup-host)
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling pastey v0.2.3
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling tower-layer v0.3.3
+   Compiling atomic-waker v1.1.2
+   Compiling sync_wrapper v1.0.2
+   Compiling rustls v0.23.47
+   Compiling httpdate v1.0.3
+   Compiling data-encoding v2.11.1
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling rustls-webpki v0.103.17
+   Compiling ryu v1.0.23
+   Compiling mime v0.3.18
+   Compiling regex-syntax v0.8.11
+   Compiling regex-automata v0.4.18
+   Compiling axum-core v0.5.6
+   Compiling serde_urlencoded v0.7.1
+   Compiling tokio-tungstenite v0.29.0
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom-engine)
+   Compiling lazy_static v1.5.1
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom-authz)
+   Compiling matchit v0.8.4
+   Compiling base64 v0.22.1
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom-mcp)
+   Compiling axum v0.8.9
+   Compiling sharded-slab v0.1.7
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom-gateway)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom-session)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/crates/loom)
+   Compiling num-conv v0.2.2
+   Compiling deranged v0.5.9
+   Compiling powerfmt v0.2.1
+   Compiling time-core v0.1.9
+   Compiling time v0.3.55
+   Compiling pem v4.0.0
+   Compiling yasna v0.6.0
+   Compiling winnow v1.0.5
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling rcgen v0.14.11
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling serde_spanned v1.1.3
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling xtask v0.0.0 (<home>/loom-judge/d19b16a8-test-3778/xtask)
+rustc-LLVM ERROR: IO failure on output stream: No space left on devicerustc-LLVM ERROR: IO failure on output stream: No space left on device
+
+error: could not compile `loom` (lib test)
+
+Caused by:
+  process didn't exit successfully: `<home>/loom-judge/tools/rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name loom --edition=2021 crates/loom/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --emit=dep-info,link -C embed-bitcode=no -C debuginfo=line-tables-only '--deny=clippy::unwrap_used' --deny=unsafe_code '--deny=clippy::panic' '--deny=clippy::expect_used' '--deny=clippy::await_holding_lock' --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=f4d42d36e6784df3 -C extra-filename=-b4b316d5f5e1e640 --out-dir <home>/loom-judge/d19b16a8-test-3778/target/debug/deps -C incremental=<home>/loom-judge/d19b16a8-test-3778/target/debug/incremental -L dependency=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps --extern anyhow=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libanyhow-ffafbd7c09d1c0ac.rlib --extern libc=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/liblibc-88587aee31ca2efa.rlib --extern loom_contract=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libloom_contract-e7b39a7023ca5b42.rlib --extern loom_engine=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libloom_engine-07326eca1bbba170.rlib --extern loom_fspath=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libloom_fspath-2afaafc81e125138.rlib --extern loom_gateway=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libloom_gateway-bb28bb51a7e5ed28.rlib --extern loom_keys=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libloom_keys-bd3cb0c7bc9ae0f6.rlib --extern loom_mcp=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libloom_mcp-42e17276563b6812.rlib --extern loom_pty=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libloom_pty-52e332bd24b1c502.rlib --extern loom_session=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libloom_session-674800a3b54e2137.rlib --extern loom_setup_host=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libloom_setup_host-36b667f9d4cfa475.rlib --extern loom_skills=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libloom_skills-958c2a936d93f4de.rlib --extern loom_store=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libloom_store-2347f3668f927907.rlib --extern serde_json=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libserde_json-d6fb589623f93ae5.rlib --extern sha2=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libsha2-32d9cfe50cd884e1.rlib --extern sysinfo=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libsysinfo-f00fbe830c764fa1.rlib --extern thiserror=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libthiserror-7d3be2685dad81b5.rlib --extern tokio=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libtokio-7b64183aebe6781e.rlib --extern tokio_util=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libtokio_util-947e4035460b6554.rlib --extern tracing=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libtracing-4fdf6d1f298b9b2c.rlib --extern tracing_subscriber=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libtracing_subscriber-a32f18504b7b3687.rlib --extern uuid=<home>/loom-judge/d19b16a8-test-3778/target/debug/deps/libuuid-c977aad4f659835d.rlib -L native=<home>/loom-judge/d19b16a8-test-3778/target/debug/build/libsqlite3-sys-602432b17151be79/out -L native=<home>/loom-judge/d19b16a8-test-3778/target/debug/build/ring-a4fa533416dadb61/out` (exit status: 101)
+EXIT-test=101
+EXIT=101

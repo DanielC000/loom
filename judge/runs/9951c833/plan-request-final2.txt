@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=4555340KB min=2621440KB waited=0s at 2026-12-13T14:13:04.260Z
+{"include":[{"os":"linux","runner":"ubuntu-24.04","kind":"chunk","shard":0,"shards":8,"name":"linux-chunk-0-of-8","target":"rust"},{"os":"windows","runner":"windows-2025","kind":"chunk","shard":0,"shards":8,"name":"windows-chunk-0-of-8","target":"rust"}]}
+EXIT=0

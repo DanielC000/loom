@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m2026-done-card-never-backfills\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-done-card-backfills-its-ship-state-on-first-open-and-serves-it-from-the-column-after  GET /api/tasks/:id on a done card whose branch's Loom-Worker-Branch trailer is on main resolves mergedSha (short), a null mergedRepoKey and a parseable mergedDate without touching updatedAt, keeps serving it after the repository directory is gone, answers a never-landed card with mergedSha null, and a project whose repository is gone with 200 and null  (5 checks, 2529ms)
+        x (1) the first GET answers 200 with the resolved short sha, a null repo key and an unchanged updatedAt -- expected [200,"87b36cb",null,"2026-12-13T22:48:23.050Z"] got [200,null,null,"2026-12-13T22:48:23.050Z"]
+        x (1) and a parseable mergedDate -- expected false got true
+        x (1) with the repository directory gone the second GET still answers 200 with the same sha, served from the stored column -- expected [200,"87b36cb"] got [200,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:9016) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-done-card-backfills-its-ship-state-on-first-open-and-serves-it-from-the-column-after: kept D:\a\loom\loom\out-kept-failures\rest-done-card-backfills-its-ship-state-on-first-open-and-serves-it-from-the-col-1797202103430.log
+
+EXIT=1

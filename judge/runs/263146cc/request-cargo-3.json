@@ -1,0 +1,18 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "cap_queue::tests::"
+  ],
+  "expectTests": [
+    "cap_queue::tests::a_requeued_entry_keeps_its_op_id_and_the_front_of_the_queue",
+    "cap_queue::tests::an_empty_review_id_is_no_review_id",
+    "cap_queue::tests::an_entry_is_reaped_at_exactly_the_ttl_by_every_kind_of_call_and_the_notifier_is_told",
+    "cap_queue::tests::re_marking_a_known_op_id_keeps_its_place_and_replaces_its_reason_and_manager",
+    "cap_queue::tests::re_marking_a_known_op_id_in_a_full_record_still_evicts_the_oldest_first",
+    "cap_queue::tests::re_marking_the_oldest_op_id_in_a_full_record_moves_it_to_the_end"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

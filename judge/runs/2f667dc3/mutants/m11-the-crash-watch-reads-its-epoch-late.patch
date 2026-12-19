@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/crash_watch.rs b/crates/loom/src/crash_watch.rs
+index ba3348219..82ba56aeb 100644
+--- a/crates/loom/src/crash_watch.rs
++++ b/crates/loom/src/crash_watch.rs
+@@ -116,7 +116,7 @@ impl<S: WatchStore, R: Recoverer> CrashWatcher<S, R> {
+                     return if abandoned { Ok(()) } else { self.abandon(&session, &role, attempts).await };
+                 }
+                 let episode = Episode { role: &role, events: &events, trigger: &trigger, last_seq };
+-                self.resume(&session, &episode, attempts + 1, max, cancel, decided_at).await
++                self.resume(&session, &episode, attempts + 1, max, cancel, self.recoverer.kill_epoch()).await
+             }
+             Some(Verdict::Resolved | Verdict::Wait) | None => Ok(()),
+         }

@@ -1,0 +1,8 @@
+sourceTree=e172ed58e1494e6ce9ed6182960d6879fe2b5cc1
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=bfdcf13cd5b30a6730b413ec65b5e208df2dee35	run=unset.unset
+linux-m7730-the-persona-reinject-reports-success-and-types-nothing	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=bfdcf13cd5b30a6730b413ec65b5e208df2dee35	run=unset.unset
+linux-m7731-new-types-no-clear	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=bfdcf13cd5b30a6730b413ec65b5e208df2dee35	run=unset.unset

@@ -1,0 +1,61 @@
+RAM-GATE FreePhysicalMemory=7554112KB min=524288KB waited=0s at 2026-12-10T12:29:54.698Z
+judgebox run, commit 5a60829f469a88528aaf22375e5bf1448d8ecf1a tree 4c880453279e78b2dc62eab6af7785619f7ab2d4 (card 579bb935, leg mutants-h, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/579bb935/mutants-hardening.json 
+MEM MemAvailable: 11489872 kB
+== control (unmutated): loom lib recover::execute::tests::  ran=22 failed=0
+== m6818 the-executor-never-asks-the-store-before-a-worker-attempt  file=crates/loom/src/recover/execute.rs  filter=recover::execute::tests::
+-          self.store.worker_bar(session_id, self.manager_id)
++          Box::pin(async { None })
+m6818 KILLED ran=22 failed=3
+test recover::execute::tests::a_human_stop_between_an_attempt_and_its_retry_ends_the_retries ... FAILED
+test recover::execute::tests::a_manager_stopped_after_its_resume_leaves_its_workers_unresumed ... FAILED
+test recover::execute::tests::a_task_that_landed_after_prepare_is_not_resumed_and_counts_as_not_resumed ... FAILED
+thread 'recover::execute::tests::a_human_stop_between_an_attempt_and_its_retry_ends_the_retries' (3892218) panicked at crates/loom/src/recover/execute/tests.rs:500:5:
+  left: ["m1", "w1", "w1"]
+ right: ["m1", "w1"]
+thread 'recover::execute::tests::a_manager_stopped_after_its_resume_leaves_its_workers_unresumed' (3892221) panicked at crates/loom/src/recover/execute/tests.rs:484:5:
+== m6819 the-bar-is-asked-before-the-first-attempt-only-never-before-a-retry  file=crates/loom/src/resume/fleet.rs  filter=recover::execute::tests::
+-          if let Some(reason) = resumer.bar(&entry.session_id).await {
++          if let Some(reason) = if attempt == 1 { resumer.bar(&entry.session_id).await } else { None } {
+m6819 KILLED ran=22 failed=1
+test recover::execute::tests::a_human_stop_between_an_attempt_and_its_retry_ends_the_retries ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 484 filtered out; finished in 0.00s
+thread 'recover::execute::tests::a_human_stop_between_an_attempt_and_its_retry_ends_the_retries' (3892585) panicked at crates/loom/src/recover/execute/tests.rs:500:5:
+  left: ["m1", "w1", "w1"]
+ right: ["m1", "w1"]
+== control (unmutated): loom lib a_resume_that_panics  ran=1 failed=0
+== m6820 a-resume-attempt-runs-inline-so-its-panic-ends-the-pass  file=crates/loom/src/resume/fleet.rs  filter=a_resume_that_panics
+-          let error = match tokio::spawn(resumer.resume(&entry.session_id)).await {
++          let error = match Ok::<_, tokio::task::JoinError>(resumer.resume(&entry.session_id).await) {
+m6820 KILLED ran=1 failed=1
+test recover::execute::tests::a_resume_that_panics_is_that_workers_failure_and_the_pass_goes_on ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 505 filtered out; finished in 0.00s
+thread 'recover::execute::tests::a_resume_that_panics_is_that_workers_failure_and_the_pass_goes_on' (3893449) panicked at crates/loom/src/recover/execute/tests.rs:55:13:
+== control (unmutated): loom lib a_pass_that_ends_abnormally  ran=1 failed=0
+== m6821 the-stop-discards-a-pass-that-ended-abnormally  file=crates/loom/src/recover/task.rs  filter=a_pass_that_ends_abnormally
+-              Ok(Err(joined)) => tracing::error!("[crash-recovery] the pass ended abnormally: {joined}"),
++              Ok(Err(_joined)) => {}
+m6821 KILLED ran=1 failed=1
+test recover::task::tests::a_pass_that_ends_abnormally_is_logged_by_the_stop_and_not_discarded ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 505 filtered out; finished in 0.00s
+thread 'recover::task::tests::a_pass_that_ends_abnormally_is_logged_by_the_stop_and_not_discarded' (3894352) panicked at crates/loom/src/recover/task/tests.rs:79:9:
+thread 'recover::task::tests::a_pass_that_ends_abnormally_is_logged_by_the_stop_and_not_discarded' (3894352) panicked at crates/loom/src/recover/task/tests.rs:218:5:
+== control (unmutated): loom lib a_stop_never_cuts_an_attempt_in_progress_short  ran=1 failed=0
+== m6822 a-stop-aborts-the-pass-after-its-bound  file=crates/loom/src/recover/task.rs  filter=a_stop_never_cuts_an_attempt_in_progress_short
+-                  tracing::warn!("[crash-recovery] the pass is still finishing an attempt after its stop bound; leaving it to end on its own")
++                  self.task.abort();
+                tracing::warn!("[crash-recovery] the pass is still finishing an attempt after its stop bound; leaving it to end on its own")
+m6822 KILLED ran=1 failed=1
+test recover::task::tests::a_stop_never_cuts_an_attempt_in_progress_short ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 505 filtered out; finished in 0.09s
+thread 'recover::task::tests::a_stop_never_cuts_an_attempt_in_progress_short' (3895085) panicked at crates/loom/src/recover/task/tests.rs:198:5:
+== control (unmutated): loom boot_order the_recheck  ran=1 failed=0
+== m6823 the-recheck-ignores-a-human-stop  file=crates/loom/src/recover/recheck.rs  filter=the_recheck
+-      if store.events_is_worker_retirement_active(worker.id.clone()).await? {
++      if false && store.events_is_worker_retirement_active(worker.id.clone()).await? {
+m6823 KILLED ran=1 failed=1
+test recovery::the_recheck_reads_the_task_the_manager_and_the_stop_fresh ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.30s
+thread 'recovery::the_recheck_reads_the_task_the_manager_and_the_stop_fresh' (3897217) panicked at crates/loom/tests/boot_order.rs:541:9:
+EXIT-mutants-h=0
+EXIT=0

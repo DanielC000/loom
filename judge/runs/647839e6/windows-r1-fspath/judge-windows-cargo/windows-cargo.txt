@@ -1,0 +1,168 @@
+RAM-GATE FreePhysicalMemory=13332056KB min=2621440KB waited=3s at 2026-12-15T22:18:51.853Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded yoke-derive v0.8.4
+  Downloaded tokio-macros v2.7.2
+  Downloaded form_urlencoded v1.2.2
+  Downloaded percent-encoding v2.3.2
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded potential_utf v0.1.6
+  Downloaded itoa v1.0.19
+  Downloaded idna_adapter v1.2.2
+  Downloaded equivalent v1.0.3
+  Downloaded zerofrom v0.1.8
+  Downloaded utf8_iter v1.1.0
+  Downloaded windows-link v0.2.1
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded quote v1.0.47
+  Downloaded thiserror v2.0.21
+  Downloaded tinystr v0.8.5
+  Downloaded utf_types v1.0.0
+  Downloaded thiserror-impl v2.0.21
+  Downloaded foldhash v0.2.0
+  Downloaded synstructure v0.14.0
+  Downloaded unicode-general-category v1.1.0
+  Downloaded unicode-ident v1.0.27
+  Downloaded writeable v0.6.4
+  Downloaded zerovec-derive v0.11.7
+  Downloaded zmij v1.0.23
+  Downloaded autocfg v1.5.1
+  Downloaded displaydoc v0.2.7
+  Downloaded litemap v0.8.3
+  Downloaded once_cell v1.21.4
+  Downloaded smallvec v1.16.5
+  Downloaded yoke v0.8.4
+  Downloaded tracing-attributes v0.1.31
+  Downloaded tinyvec v1.13.3
+  Downloaded socket2 v0.6.5
+  Downloaded serde_core v1.0.229
+  Downloaded num-traits v0.2.19
+  Downloaded proc-macro2 v1.0.107
+  Downloaded icu_provider v2.4.0
+  Downloaded pin-project-lite v0.2.17
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded serde_derive v1.0.229
+  Downloaded icu_locale_core v2.4.0
+  Downloaded tracing-core v0.1.36
+  Downloaded url v2.5.8
+  Downloaded zerotrie v0.2.5
+  Downloaded base64 v0.23.1
+  Downloaded icu_collections v2.4.0
+  Downloaded memchr v2.8.3
+  Downloaded mio v1.2.5
+  Downloaded serde v1.0.229
+  Downloaded zerovec v0.11.9
+  Downloaded indexmap v2.14.2
+  Downloaded serde_json v1.0.154
+  Downloaded unicode-normalization v0.1.24
+  Downloaded idna v1.1.0
+  Downloaded icu_properties v2.4.0
+  Downloaded hashbrown v0.17.1
+  Downloaded icu_properties_data v2.4.0
+  Downloaded chrono v0.4.45
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded tracing v0.1.44
+  Downloaded icu_normalizer v2.4.0
+  Downloaded tokio v1.54.1
+  Downloaded windows-sys v0.61.2
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling windows-link v0.2.1
+   Compiling icu_normalizer_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling autocfg v1.5.1
+   Compiling windows-sys v0.61.2
+   Compiling zmij v1.0.23
+   Compiling num-traits v0.2.19
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling serde v1.0.229
+   Compiling unicode-general-category v1.1.0
+   Compiling pin-project-lite v0.2.17
+   Compiling percent-encoding v2.3.2
+   Compiling equivalent v1.0.3
+   Compiling synstructure v0.14.0
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.154
+   Compiling hashbrown v0.17.1
+   Compiling once_cell v1.21.4
+   Compiling tracing-core v0.1.36
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling socket2 v0.6.5
+   Compiling tracing-attributes v0.1.31
+   Compiling mio v1.2.5
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling thiserror-impl v2.0.21
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling tinyvec v1.13.3
+   Compiling icu_provider v2.4.0
+   Compiling itoa v1.0.19
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling memchr v2.8.3
+   Compiling foldhash v0.2.0
+   Compiling unicode-normalization v0.1.24
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling chrono v0.4.45
+   Compiling tokio v1.54.1
+   Compiling url v2.5.8
+   Compiling tracing v0.1.44
+   Compiling loom-fspath v0.0.0 (D:\a\loom\loom\crates\loom-fspath)
+   Compiling base64 v0.23.1
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling loom-pty v0.0.0 (D:\a\loom\loom\crates\loom-pty)
+   Compiling loom-engine v0.0.0 (D:\a\loom\loom\crates\loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 35.06s
+     Running unittests src\lib.rs (target\debug\deps\loom_engine-be9feb28ad07939a.exe)
+
+running 3 tests
+test permission_rules::tests::a_windows_path_gets_the_lowercase_drive_and_no_colon_whatever_its_slashes ... ok
+test fspath::tests::a_windows_join_reads_drives_and_unc_shares_and_treats_both_slashes_as_separators ... ok
+test claude_config::tests::a_windows_working_directory_is_keyed_with_forward_slashes ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 445 filtered out; finished in 0.00s
+
+     Running unittests src\lib.rs (target\debug\deps\loom_fspath-36b89283273cf823.exe)
+
+running 2 tests
+test tests::a_windows_path_folds_and_keys_with_forward_slashes_keeping_the_drive_letters_case ... ok
+test tests::a_windows_path_keeps_the_trailing_dots_and_spaces_of_its_segments_as_node_does ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+   Doc-tests loom_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_fspath
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

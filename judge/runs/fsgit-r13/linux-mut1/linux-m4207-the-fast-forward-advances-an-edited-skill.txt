@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=8858472KB min=2621440KB waited=0s at 2026-12-03T01:21:42.980Z
+OK   m4207-the-fast-forward-advances-an-edited-skill  exit=1  killed (rule-3 confirmed) by skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one: x (custom) the edited copy is byte for byte what the user left -- expected "---\nname: custom\ndescription: custom desc\n---\n\n# custom\n\nLine one -  17s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

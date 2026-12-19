@@ -1,0 +1,11 @@
+--- a/crates/loom/src/env.rs
++++ b/crates/loom/src/env.rs
+@@ -329,7 +329,7 @@
+     fn build(get: Get<'_>, os_home: Option<PathBuf>) -> Result<Self, EnvError> {
+         let user_home = user_home(get, os_home);
+         let home_raw = home(get, user_home.as_deref())?;
+-        let home = loom_engine::resolve(&home_raw);
++        let home = home_raw.clone();
+         require_addressable("LOOM_HOME", &home)?;
+         let project_work_root = path(get, "LOOM_PROJECT_WORK_ROOT");
+         if let Some(root) = &project_work_root {

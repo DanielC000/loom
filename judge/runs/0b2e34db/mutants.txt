@@ -1,0 +1,52 @@
+RAM-GATE FreePhysicalMemory=3403488KB min=524288KB waited=0s at 2026-12-08T02:42:16.835Z
+judgebox run, commit 4dc5fa27c83ba61d3b996f99b41b74e7bebf7e9a tree 02858c7b83546e1963af2e91cded2da00da24050 (card 0b2e34db, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/0b2e34db/mutants.json m6245 m6246 m6247 m6248 m6249 m6250
+MEM MemAvailable: 11036800 kB
+== control (unmutated): loom-store home_reclaim the_lock_is_released_when_its_holder_drops  ran=1 failed=0
+== m6245 acquire-leaks-a-share-of-the-claim-into-a-detached-sleeping-thread  file=crates/loom-store/src/home_lock.rs  filter=the_lock_is_released_when_its_holder_drops
+-  Ok(()) => Ok(Self { _file: Arc::new(file), home: home.to_path_buf() }),
++  Ok(()) => { let file = Arc::new(file); let leaked = file.clone(); std::thread::spawn(move || { std::thread::sleep(std::time::Duration::from_millis(300)); drop(leaked); }); Ok(Self { _file: file, home: home.to_path_buf() }) }
+m6245 KILLED ran=1 failed=1
+test the_lock_is_released_when_its_holder_drops ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+thread 'the_lock_is_released_when_its_holder_drops' (1717239) panicked at crates/loom-store/tests/home_reclaim.rs:35:5:
+== control (unmutated): loom-store home_reclaim the_lock_is_free_the_moment_close_returns  ran=1 failed=0
+== m6246 the-db-thread-leaks-a-clone-of-its-claim-into-a-detached-sleeping-thread  file=crates/loom-store/src/db_thread.rs  filter=the_lock_is_free_the_moment_close_returns
+-  drop(home);
++  { let leaked = home.clone(); std::thread::spawn(move || { std::thread::sleep(std::time::Duration::from_millis(300)); drop(leaked); }); } drop(home);
+m6246 KILLED ran=1 failed=1
+test the_lock_is_free_the_moment_close_returns ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.36s
+thread 'the_lock_is_free_the_moment_close_returns' (1718054) panicked at crates/loom-store/tests/home_reclaim.rs:55:5:
+== m6247 the-closed-signal-fires-before-the-claim-is-released  file=crates/loom-store/src/db_thread.rs  filter=the_lock_is_free_the_moment_close_returns
+-  drop(home);
++  let late = home; closed_tx.send_replace(true); std::thread::sleep(Duration::from_millis(300)); drop(late);
+m6247 KILLED ran=1 failed=1
+test the_lock_is_free_the_moment_close_returns ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.37s
+thread 'the_lock_is_free_the_moment_close_returns' (1718505) panicked at crates/loom-store/tests/home_reclaim.rs:55:5:
+== control (unmutated): loom-store home_reclaim a_store_booted_under_a_held_lock_keeps_that_lock_until_close  ran=1 failed=0
+== m6248 a-share-of-the-given-claim-outlives-the-boot-join  file=crates/loom-store/src/db_thread.rs  filter=a_store_booted_under_a_held_lock_keeps_that_lock_until_close
+-  Ok::<_, StoreError>((conn, lock))
++  { let leaked = lock.clone(); std::thread::spawn(move || { std::thread::sleep(std::time::Duration::from_millis(300)); drop(leaked); }); Ok::<_, StoreError>((conn, lock)) }
+m6248 KILLED ran=1 failed=1
+test a_store_booted_under_a_held_lock_keeps_that_lock_until_close ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.14s
+thread 'a_store_booted_under_a_held_lock_keeps_that_lock_until_close' (1719349) panicked at crates/loom-store/tests/home_reclaim.rs:66:5:
+== control (unmutated): loom-store home_reclaim a_failed_boot_under_a_held_lock_releases_it  ran=1 failed=0
+== m6249 a-failed-open-leaves-a-share-in-a-detached-sleeping-thread  file=crates/loom-store/src/db_thread.rs  filter=a_failed_boot_under_a_held_lock_releases_it
+-  let conn = open_connection(&path, OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_CREATE)?;
++  let conn = match open_connection(&path, OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_CREATE) { Ok(c) => c, Err(e) => { let keep = lock.clone(); std::thread::spawn(move || { std::thread::sleep(std::time::Duration::from_millis(300)); drop(keep); }); return Err(e); } };
+m6249 KILLED ran=1 failed=1
+test a_failed_boot_under_a_held_lock_releases_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+thread 'a_failed_boot_under_a_held_lock_releases_it' (1720183) panicked at crates/loom-store/tests/home_reclaim.rs:76:5:
+== m6250 boot-locked-drops-the-claim-it-was-given  file=crates/loom-store/src/db_thread.rs  filter=a_store_booted_under_a_held_lock_keeps_that_lock_until_close
+-  Self::start(conn, Some(lock))
++  { drop(lock); Self::start(conn, None) }
+m6250 KILLED ran=1 failed=1
+test a_store_booted_under_a_held_lock_keeps_that_lock_until_close ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.14s
+thread 'a_store_booted_under_a_held_lock_keeps_that_lock_until_close' (1720602) panicked at crates/loom-store/tests/home_reclaim.rs:64:5:
+EXIT-mutants=0
+EXIT=0

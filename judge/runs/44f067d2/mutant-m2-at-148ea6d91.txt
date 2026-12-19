@@ -1,0 +1,346 @@
+RAM-GATE FreePhysicalMemory=2849364KB min=524288KB waited=0s at 2026-12-15T21:26:13.750Z
+judgebox run, commit 148ea6d91b5abf6358c46079088e932dec3a21c2 tree 233017dcdb4a9f839f7418ee646e4b1761e08b7b (card 44f067d2, leg mutant, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10870600 kB
+patching file crates/loom/src/real_home/identity.rs
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling version_check v0.9.5
+   Compiling bytes v1.12.1
+   Compiling syn v3.0.10
+   Compiling generic-array v0.14.7
+   Compiling stable_deref_trait v1.2.1
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling syn v2.0.119
+   Compiling errno v0.3.15
+   Compiling futures-core v0.3.34
+   Compiling smallvec v1.16.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling crypto-common v0.1.7
+   Compiling once_cell v1.21.4
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling shlex v2.0.1
+   Compiling synstructure v0.14.0
+   Compiling serde v1.0.229
+   Compiling utf_types v1.0.0
+   Compiling utf8_iter v1.1.0
+   Compiling cc v1.11.2
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling autocfg v1.5.1
+   Compiling zmij v1.0.23
+   Compiling num-traits v0.2.19
+   Compiling tracing-core v0.1.36
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling tokio-macros v2.7.2
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.154
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling thiserror v2.0.21
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling indexmap v2.14.2
+   Compiling icu_provider v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling thiserror-impl v2.0.21
+   Compiling http v1.5.0
+   Compiling percent-encoding v2.3.2
+   Compiling futures-sink v0.3.34
+   Compiling form_urlencoded v1.2.2
+   Compiling futures-channel v0.3.34
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling tracing v0.1.44
+   Compiling futures-macro v0.3.34
+   Compiling futures-io v0.3.34
+   Compiling cpufeatures v0.2.17
+   Compiling futures-task v0.3.34
+   Compiling getrandom v0.3.4
+   Compiling slab v0.4.12
+   Compiling iana-time-zone v0.1.65
+   Compiling futures-util v0.3.34
+   Compiling chrono v0.4.45
+   Compiling idna_adapter v1.2.2
+   Compiling unicode-general-category v1.1.0
+   Compiling log v0.4.35
+   Compiling idna v1.1.0
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling getrandom v0.4.3
+   Compiling tinyvec v1.13.3
+   Compiling rand_core v0.10.1
+   Compiling subtle v2.6.1
+   Compiling zerocopy v0.8.66
+   Compiling zeroize v1.9.2
+   Compiling bitflags v2.13.2
+   Compiling unicode-normalization v0.1.24
+   Compiling url v2.5.8
+   Compiling httparse v1.10.1
+   Compiling cfg_aliases v0.1.1
+   Compiling thiserror v1.0.69
+   Compiling cpufeatures v0.3.1
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/44f067d2-mutant-4298/crates/loom-contract)
+   Compiling nix v0.28.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling ring v0.17.14
+   Compiling thiserror-impl v1.0.69
+   Compiling inout v0.1.4
+   Compiling tower-service v0.3.3
+   Compiling vcpkg v0.2.15
+   Compiling anyhow v1.0.104
+   Compiling const-oid v0.10.3
+   Compiling pkg-config v0.3.34
+   Compiling digest v0.11.3
+   Compiling cipher v0.4.4
+   Compiling libsqlite3-sys v0.40.0
+   Compiling universal-hash v0.5.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.9.5
+   Compiling block-buffer v0.10.4
+   Compiling opaque-debug v0.3.1
+   Compiling ref-cast v1.0.27
+   Compiling polyval v0.6.2
+   Compiling digest v0.10.7
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.9.0
+   Compiling filedescriptor v0.8.3
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling serial2 v0.2.39
+   Compiling shell-words v1.1.1
+   Compiling untrusted v0.9.0
+   Compiling downcast-rs v1.2.1
+   Compiling base64 v0.23.1
+   Compiling portable-pty v0.9.0
+   Compiling schemars_derive v1.2.3
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling chacha20 v0.10.2
+   Compiling futures-executor v0.3.34
+   Compiling rustls-pki-types v1.16.0
+   Compiling hashlink v0.12.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling aead v0.5.2
+   Compiling sync_wrapper v1.0.2
+   Compiling fallible-iterator v0.3.0
+   Compiling dyn-clone v1.0.20
+   Compiling rustls v0.23.47
+   Compiling tower-layer v0.3.3
+   Compiling data-encoding v2.11.1
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling httpdate v1.0.3
+   Compiling atomic-waker v1.1.2
+   Compiling rmcp v3.10.0
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling schemars v1.2.3
+   Compiling rustls-webpki v0.103.17
+   Compiling aes-gcm v0.10.3
+   Compiling futures v0.3.34
+   Compiling rand v0.10.4
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/44f067d2-mutant-4298/crates/loom-pty)
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling regex-syntax v0.8.11
+   Compiling pastey v0.2.3
+   Compiling ryu v1.0.23
+   Compiling rusqlite v0.43.0
+   Compiling mime v0.3.18
+   Compiling axum-core v0.5.6
+   Compiling loom-store v0.0.0 (<home>/loom-judge/44f067d2-mutant-4298/crates/loom-store)
+   Compiling regex-automata v0.4.18
+   Compiling serde_urlencoded v0.7.1
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/44f067d2-mutant-4298/crates/loom-keys)
+   Compiling tokio-tungstenite v0.29.0
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/44f067d2-mutant-4298/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/44f067d2-mutant-4298/crates/loom-setup-host)
+   Compiling base64 v0.22.1
+   Compiling lazy_static v1.5.1
+   Compiling matchit v0.8.4
+   Compiling axum v0.8.9
+   Compiling sharded-slab v0.1.7
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/44f067d2-mutant-4298/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/44f067d2-mutant-4298/crates/loom-mcp)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling loom v0.0.0 (<home>/loom-judge/44f067d2-mutant-4298/crates/loom)
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/44f067d2-mutant-4298/crates/loom-authz)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-session v0.0.0 (<home>/loom-judge/44f067d2-mutant-4298/crates/loom-session)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/44f067d2-mutant-4298/crates/loom-gateway)
+   Compiling sysinfo v0.40.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 32s
+     Running unittests src/lib.rs (target/debug/deps/loom-d07317bb5ac8be12)
+
+running 1 test
+test real_home::identity::tests::a_local_path_and_its_unc_alias_are_one_directory_on_windows_though_their_devices_differ ... FAILED
+
+failures:
+
+---- real_home::identity::tests::a_local_path_and_its_unc_alias_are_one_directory_on_windows_though_their_devices_differ stdout ----
+
+thread 'real_home::identity::tests::a_local_path_and_its_unc_alias_are_one_directory_on_windows_though_their_devices_differ' (1923270) panicked at crates/loom/src/real_home/identity/tests.rs:14:5:
+assertion failed: local.same_directory_on(&alias, true)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    real_home::identity::tests::a_local_path_and_its_unc_alias_are_one_directory_on_windows_though_their_devices_differ
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 918 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom --lib`
+     Running unittests src/main.rs (target/debug/deps/loom-0c7fa44e3fb16ae4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-f98adb113340f82f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (target/debug/deps/build_script-9a3611a5eb95a5e8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-036db30d02306fb0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-8dbf1c60aba26581)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (target/debug/deps/close_releases_home-eccb0e721c711825)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-c6f5d9da4fc0119b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-5f53c181ed817122)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-ebc9c8b15fa8a9fe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-c4d9c1ed91d7c738)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (target/debug/deps/home_normalised_once-50cbc64b94423e7b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (target/debug/deps/real_home_precheck-84d4c03c42e96298)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (target/debug/deps/recycle_carry-68105b082f0e1115)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-1c2b9ebc766911b5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-a4fc1fb73325ec78)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-46d4f36ce5ad5589)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-447243cb6de7fcab)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-95913039479304df)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom --lib`
+MUTANT m2-strict-dev-on-windows.patch killed
+EXIT=0

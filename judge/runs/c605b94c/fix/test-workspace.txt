@@ -1,0 +1,79 @@
+RAM-GATE FreePhysicalMemory=1785492KB min=524288KB waited=1s at 2026-12-05T21:06:43.392Z
+tip=0f88405468cc97d1201a10780db96947827841ef; command: nice cargo test --workspace -j 4 --no-fail-fast
+     Running unittests src/lib.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/loom-ade14ffb383baf75)
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/loom-4939362d1afae27b)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/boot_order.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/boot_order-862ba73344152664)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+     Running tests/env_manifest.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/env_manifest-9cec8b9f80eb98d6)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+     Running tests/gitignore.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/gitignore-ceed98b28494035c)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/loom_authz-185255d569f3ed7d)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/loom_contract-55be4b8e81ab199b)
+test error::tests::a_refusal_keeps_its_code_and_differs_from_a_fault_and_from_another_code ... ok
+test result: ok. 88 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/config_tiers.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/config_tiers-0edcc5d87e1beaa9)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+     Running tests/config_vectors.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/config_vectors-1c1fadc5cfaf147e)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+     Running tests/validator_vectors.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/validator_vectors-7b9bd7ea2d4f0831)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+     Running unittests src/lib.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/loom_gateway-62ed79062ca7dfdf)
+test error::tests::each_kind_maps_to_its_status ... ok
+test error::tests::each_refusal_code_has_its_own_status_and_an_unknown_one_is_a_conflict ... ok
+test listener::drain::tests::a_failed_shutdown_is_a_plain_drop_not_a_wait ... ok
+test result: ok. 296 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.32s
+     Running tests/gateway.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/gateway-643e839c82ef468e)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+     Running unittests src/lib.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/loom_keys-460d0c4d1ccd106e)
+test credential_env::tests::a_failed_audit_write_still_drops_the_row_and_still_delivers_siblings ... ok
+test credential_env::tests::a_failed_read_delivers_nothing_and_does_not_panic ... ok
+test result: ok. 52 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/lib.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/loom_mcp-7b3d0262d955f25f)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/loom_pty-46246ffe43d1bfd6)
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/containment.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/containment-3aca1f747bd93e59)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.27s
+     Running tests/windows_console_helper.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/windows_console_helper-e59255fe717c912e)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/windows_containment.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/windows_containment-3ad6eda658848082)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/loom_store-a23054b19955293e)
+test agents::tests::a_failed_agent_delete_rolls_everything_back ... ok
+test backup::tests::a_failed_copy_leaves_no_partial_and_no_snapshot ... ok
+test event_reads::tests::failed_successor_ids_and_retained_branches_are_distinct_and_skip_the_unnamed ... ok
+test mainline::tests::a_failed_event_append_rolls_the_reset_and_the_repoint_back ... ok
+test mainline::tests::a_failed_boundary_seed_takes_the_ledger_row_with_it ... ok
+test project_write::tests::a_failed_event_append_rolls_back_the_row_the_pins_and_the_baseline_reset ... ok
+test project_write::tests::a_failed_pin_write_takes_the_inserted_row_and_the_earlier_pins_with_it ... ok
+test recycle::tests::a_failed_marker_clear_leaves_no_completion_event ... ok
+test recycle::tests::a_failed_marker_write_rolls_the_whole_halted_reparent_back ... ok
+test session_archive::tests::a_failed_archive_backfill_leaves_no_marker_and_the_next_call_retries ... ok
+test session_lifecycle::tests::a_failed_session_delete_rolls_the_cascade_back ... ok
+test result: ok. 435 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.26s
+     Running tests/two_process.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/two_process-bd6c672f95705116)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+     Running unittests src/main.rs (<home>/loom-judge/r-c605b94c-b1/target/debug/deps/xtask-2f33d1e4877bd5dc)
+test result: ok. 59 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+   Doc-tests loom
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_authz
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+   Doc-tests loom_contract
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_gateway
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_keys
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_mcp
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_pty
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_store
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST-EXIT=0
+EXIT=0

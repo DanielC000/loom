@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=3149732KB min=524288KB waited=2s at 2026-12-15T23:51:50.742Z
+judgebox run, commit 3d475b3a6e6928dd0fcc4d2fa64453ac005038d6 tree ea96d95371c536c017b94474b59788270ccf93d6 (card 8d661ee4 round 3, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11262372 kB
+== control (unmutated): loom lib whose_record_cannot_be_written_answers_not_dispatched  ran=1 failed=0
+== m8d6312 a-nudge-nobody-took-over-answers-recorded  file=crates/loom/src/nudge/durable.rs  filter=whose_record_cannot_be_written_answers_not_dispatched
+-              (false, false) => Dispatch::NotDispatched,
++              (false, false) => Dispatch::Recorded,
+m8d6312 KILLED ran=1 failed=1
+test resume::tests::durable_nudge::a_nudge_to_a_session_that_is_not_running_whose_record_cannot_be_written_answers_not_dispatched ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1001 filtered out; finished in 0.15s
+thread 'resume::tests::durable_nudge::a_nudge_to_a_session_that_is_not_running_whose_record_cannot_be_written_answers_not_dispatched' (2399758) panicked at crates/loom/src/resume/tests/durable_nudge.rs:121:5:
+  left: Recorded
+ right: NotDispatched
+EXIT-mutants=0
+EXIT=0

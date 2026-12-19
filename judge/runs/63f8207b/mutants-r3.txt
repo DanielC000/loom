@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=2246500KB min=524288KB waited=0s at 2026-12-10T04:00:55.881Z
+judgebox run, commit 0e30e6213c248456a28ee48edd3489ed45ed7229 tree 222842009ca792acc627d141fd7a95598072e554 (card 63f8207b, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/63f8207b/mutate.mjs judge/runs/63f8207b/mutants-3.json 
+MEM MemAvailable: 10242680 kB
+== control (unmutated): loom the_boot_built_token_check_reads_the_fixed_file  ran=1 failed=0
+== m6722 the-boot-built-check-always-reads-the-fixed-file  file=crates/loom/src/start.rs  filter=the_boot_built_token_check_reads_the_fixed_file
+-  McpTokens::new(Arc::clone(&runs), env.test, 
++  McpTokens::new(Arc::clone(&runs), true, 
+m6722 KILLED ran=1 failed=1
+test start::tests::the_boot_built_token_check_reads_the_fixed_file_in_test_mode_only ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 395 filtered out; finished in 0.15s
+thread 'start::tests::the_boot_built_token_check_reads_the_fixed_file_in_test_mode_only' (1379844) panicked at crates/loom/src/start/tests.rs:500:5:
+== control (unmutated): loom an_input_whose_mounts_were_built_for_no_token  ran=1 failed=0
+== m6723 the-start-does-not-check-the-mounts-for-the-token  file=crates/loom/src/start.rs  filter=an_input_whose_mounts_were_built_for_no_token
+-  if input.mcp_token.as_ref() != Some(&mcp_token) || !mounts_carry_it {
++  if input.mcp_token.as_ref() != Some(&mcp_token) {
+m6723 KILLED ran=1 failed=1
+test start::tests::an_input_whose_mounts_were_built_for_no_token_is_refused_though_its_field_carries_the_token ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 395 filtered out; finished in 0.15s
+thread 'start::tests::an_input_whose_mounts_were_built_for_no_token_is_refused_though_its_field_carries_the_token' (1380516) panicked at crates/loom/src/start/tests.rs:470:69:
+== control (unmutated): loom an_mcp_token_verifies_for_its_own_session_only  ran=1 failed=0
+== m6724 the-mcp-token-check-compares-the-hook-token  file=crates/loom/src/spawn/runs.rs  filter=an_mcp_token_verifies_for_its_own_session_only
+-  tokens_match(presented, offer.mcp_token.as_str())
++  tokens_match(presented, offer.token.as_str())
+m6724 KILLED ran=1 failed=1
+test spawn::runs::tests::an_mcp_token_verifies_for_its_own_session_only_and_not_as_the_hook_token ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 395 filtered out; finished in 0.00s
+thread 'spawn::runs::tests::an_mcp_token_verifies_for_its_own_session_only_and_not_as_the_hook_token' (1381123) panicked at crates/loom/src/spawn/runs/tests.rs:35:5:
+  left: (Some(false), Some(false))
+ right: (Some(true), Some(true))
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,16 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-pty", "loom-engine"],
+  "testFilter": ["trust_lock::tests", "sys::tests::a_stat_says_whether_the_path_is_a_directory"],
+  "expectTests": [
+    "sys::tests::a_stat_says_whether_the_path_is_a_directory",
+    "trust_lock::tests::a_young_directory_at_the_lock_path_degrades_at_once_and_is_left_alone",
+    "trust_lock::tests::an_old_directory_at_the_lock_path_is_not_renamed_aside_or_leaked",
+    "trust_lock::tests::a_directory_at_the_lock_path_under_require_lock_skips_the_closure",
+    "trust_lock::tests::real::a_young_real_directory_at_the_lock_path_degrades_and_is_left_alone",
+    "trust_lock::tests::real::an_old_real_directory_at_the_lock_path_is_not_moved_aside_and_loses_nothing"
+  ],
+  "tag": "e77c8572-clean",
+  "retention_days": 7
+}

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8492-refused-start-detach-creates-a-log-dir-in-the-home",
+  "firstPass": "killed",
+  "scenario": "cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists",
+  "check": "(1) the refused launch did not create the home -- expected [false,false] got [true,true]",
+  "error": "Error: EEXIST: file already exists, mkdir '<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/lj-cli-guard-link-NjmP7d/real-loom-root/.loom' |     at Object.mkdirSync (node:fs:137",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the refused launch did not create the home -- expected [false,false] got [true,true]",
+     "error": "Error: EEXIST: file already exists, mkdir '<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/lj-cli-guard-link-q0I3Qw/real-loom-root/.loom' |     at Object.mkdirSync (node:fs:137"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the refused launch did not create the home -- expected [false,false] got [true,true]",
+     "error": "Error: EEXIST: file already exists, mkdir '<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/lj-cli-guard-link-4vS4fj/real-loom-root/.loom' |     at Object.mkdirSync (node:fs:137"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6420f8f912e45936e549f92384b0af28d6cc2aaa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T23:59:45.440Z"
+ }
+]

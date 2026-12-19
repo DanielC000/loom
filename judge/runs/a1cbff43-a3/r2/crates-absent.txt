@@ -1,0 +1,29 @@
+RAM-GATE FreePhysicalMemory=3829044KB min=524288KB waited=1s at 2026-12-05T12:37:26.353Z
+# command: nice -n 10 bash <home>/loom-judge/r-a1cbff43-345226421-tmp/crates.sh
+# cwd: <home>/loom-judge/r-a1cbff43-345226421
+# TMPDIR: <home>/loom-judge/r-a1cbff43-345226421-tmp
+# source sha: 34b150f866ea4e26954f4b6112edcdff7883f597 tree: b3f0bbd584884236b5ec47eb592bace5e7ed4447
+# MemAvailable kB at start: 11351388
+Cargo.lock entries named aws-lc-rs: 0
+Cargo.lock entries named aws-lc-sys: 0
+Cargo.lock entries named openssl: 0
+Cargo.lock entries named openssl-sys: 0
+Cargo.lock entries named native-tls: 0
+Cargo.lock entries named ring (control): 1
+--- cargo tree --locked --workspace -i aws-lc-rs
+error: package ID specification `aws-lc-rs` did not match any packages
+--- cargo tree --locked --workspace -i openssl
+error: package ID specification `openssl` did not match any packages
+--- cargo tree --locked --workspace -i native-tls
+error: package ID specification `native-tls` did not match any packages
+--- control: cargo tree --locked --workspace -i ring
+ring v0.17.14
+├── rcgen v0.14.11
+--- cargo tree --locked -p loom -i rustls
+rustls v0.23.47
+├── loom-gateway v0.0.0 (<home>/loom-judge/r-a1cbff43-345226421/crates/loom-gateway)
+│   └── loom v0.0.0 (<home>/loom-judge/r-a1cbff43-345226421/crates/loom)
+└── tokio-rustls v0.26.6
+    └── loom-gateway v0.0.0 (<home>/loom-judge/r-a1cbff43-345226421/crates/loom-gateway) (*)
+EXIT=0
+EXIT=0

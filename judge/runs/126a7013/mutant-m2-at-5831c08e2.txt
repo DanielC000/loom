@@ -1,0 +1,706 @@
+RAM-GATE FreePhysicalMemory=5619124KB min=524288KB waited=0s at 2026-12-16T02:11:01.792Z
+judgebox run, commit 5831c08e24502f0384c0ff8cb257134e416969c9 tree 341b8953969e15ce72cd73f4e86390a9c6421cab (card 126a7013, leg mutant, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 9624792 kB
+patching file crates/loom-gateway/src/project_dirs.rs
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling itoa v1.0.19
+   Compiling serde_core v1.0.229
+   Compiling pin-project-lite v0.2.17
+   Compiling stable_deref_trait v1.2.1
+   Compiling memchr v2.8.3
+   Compiling syn v3.0.10
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling utf_types v1.0.0
+   Compiling serde v1.0.229
+   Compiling hashbrown v0.17.1
+   Compiling zmij v1.0.23
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling serde_json v1.0.154
+   Compiling equivalent v1.0.3
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling autocfg v1.5.1
+   Compiling indexmap v2.14.2
+   Compiling num-traits v0.2.19
+   Compiling synstructure v0.14.0
+   Compiling syn v2.0.119
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling iana-time-zone v0.1.65
+   Compiling bytes v1.12.1
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling once_cell v1.21.4
+   Compiling unicode-general-category v1.1.0
+   Compiling tinyvec v1.13.3
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling unicode-normalization v0.1.24
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling tracing-core v0.1.36
+   Compiling tracing-attributes v0.1.31
+   Compiling errno v0.3.15
+   Compiling icu_provider v2.4.0
+   Compiling signal-hook-registry v1.4.8
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling tracing v0.1.44
+   Compiling tokio-macros v2.7.2
+   Compiling socket2 v0.6.5
+   Compiling chrono v0.4.45
+   Compiling mio v1.2.5
+   Compiling thiserror v2.0.21
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling thiserror-impl v2.0.21
+   Compiling url v2.5.8
+   Compiling tokio v1.54.1
+   Compiling bitflags v2.13.2
+   Compiling typenum v1.20.1
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom-contract)
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.2
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling log v0.4.35
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling thiserror v1.0.69
+   Compiling cfg_aliases v0.1.1
+   Compiling nix v0.28.0
+   Compiling thiserror-impl v1.0.69
+   Compiling anyhow v1.0.104
+   Compiling crypto-common v0.1.7
+   Compiling filedescriptor v0.8.3
+   Compiling uuid v1.29.2
+   Compiling serial2 v0.2.39
+   Compiling vcpkg v0.2.15
+   Compiling downcast-rs v1.2.1
+   Compiling shell-words v1.1.1
+   Compiling futures-core v0.3.34
+   Compiling pkg-config v0.3.34
+   Compiling portable-pty v0.9.0
+   Compiling hashlink v0.12.2
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom-pty)
+   Compiling libsqlite3-sys v0.40.0
+   Compiling serde_path_to_error v0.1.20
+   Compiling fallible-iterator v0.3.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling hybrid-array v0.4.15
+   Compiling cpufeatures v0.2.17
+   Compiling getrandom v0.3.4
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling zeroize v1.9.2
+   Compiling cpufeatures v0.3.1
+   Compiling futures-channel v0.3.34
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling futures-macro v0.3.34
+   Compiling slab v0.4.12
+   Compiling const-oid v0.10.3
+   Compiling subtle v2.6.1
+   Compiling futures-io v0.3.34
+   Compiling base64 v0.23.1
+   Compiling futures-task v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling digest v0.11.3
+   Compiling sha2 v0.11.1
+   Compiling http-body v1.1.0
+   Compiling inout v0.1.4
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom-fspath)
+   Compiling cipher v0.4.4
+   Compiling universal-hash v0.5.1
+   Compiling opaque-debug v0.3.1
+   Compiling polyval v0.6.2
+   Compiling tower-service v0.3.3
+   Compiling zerocopy v0.8.66
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling http-body-util v0.1.5
+   Compiling aead v0.5.2
+   Compiling ring v0.17.14
+   Compiling ref-cast v1.0.27
+   Compiling httparse v1.10.1
+   Compiling aes-gcm v0.10.3
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling schemars_derive v1.2.3
+   Compiling futures-executor v0.3.34
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_core v0.9.5
+   Compiling chacha20 v0.10.2
+   Compiling block-buffer v0.10.4
+   Compiling sysinfo v0.40.5
+   Compiling getrandom v0.2.17
+   Compiling dyn-clone v1.0.20
+   Compiling untrusted v0.9.0
+   Compiling rmcp v3.10.0
+   Compiling schemars v1.2.3
+   Compiling rand v0.10.4
+   Compiling rusqlite v0.43.0
+   Compiling digest v0.10.7
+   Compiling rand_chacha v0.9.0
+   Compiling futures v0.3.34
+   Compiling loom-store v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom-keys)
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom-setup-host)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom-skills)
+   Compiling rustls-pki-types v1.16.0
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling pastey v0.2.3
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling rustls v0.23.47
+   Compiling atomic-waker v1.1.2
+   Compiling sync_wrapper v1.0.2
+   Compiling httpdate v1.0.3
+   Compiling data-encoding v2.11.1
+   Compiling tower-layer v0.3.3
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling rustls-webpki v0.103.17
+   Compiling mime v0.3.18
+   Compiling regex-syntax v0.8.11
+   Compiling ryu v1.0.23
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling regex-automata v0.4.18
+   Compiling tokio-tungstenite v0.29.0
+   Compiling hyper-util v0.1.21
+   Compiling tower v0.5.3
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom-mcp)
+   Compiling lazy_static v1.5.1
+   Compiling matchit v0.8.4
+   Compiling base64 v0.22.1
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom-authz)
+   Compiling sharded-slab v0.1.7
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-session v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom-session)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom)
+   Compiling deranged v0.5.9
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/crates/loom-gateway)
+   Compiling powerfmt v0.2.1
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling pem v4.0.0
+   Compiling time v0.3.55
+   Compiling winnow v1.0.5
+warning: unused import: `project_work_dir`
+  --> crates/loom-gateway/src/project_dirs.rs:16:19
+   |
+16 | use loom_engine::{project_work_dir, ProjectIdRefused};
+   |                   ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling serde_spanned v1.1.3
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling yasna v0.6.0
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling rcgen v0.14.11
+   Compiling xtask v0.0.0 (<home>/loom-judge/126a7013-mutant-12601/xtask)
+warning: `loom-gateway` (lib) generated 1 warning (run `cargo fix --lib -p loom-gateway` to apply 1 suggestion)
+warning: `loom-gateway` (lib test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 20s
+     Running unittests src/lib.rs (target/debug/deps/loom-6d9d34e0ad93e74f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1005 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/loom-a21f1c378e0c5680)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-5378da1f8eecb935)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (target/debug/deps/build_script-79189fb1e093d045)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-14b4cc31d4806b7c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-edd3bcd3ccee8253)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (target/debug/deps/close_releases_home-9d824fc1598a197e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (target/debug/deps/crash_surface-774ec8d09d54dccb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-0bfa38811db77088)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-1773478604f2fbff)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-bcf227e5ccb31a5f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-9b4cb3955ffb8229)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (target/debug/deps/home_normalised_once-1070aef3d976f1ee)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (target/debug/deps/real_home_precheck-e73e9d750ad0ed4e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (target/debug/deps/recycle_carry-9b9f7a190cba4c53)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-5bc28c2684eb29f7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-c43fb8571ba11b96)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (target/debug/deps/scheduler_surface-a5d72edeee42d8ce)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-3fd93db4423fc898)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-d4f749c01673f861)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-03bb0d861856a9ba)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_authz-185255d569f3ed7d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-c3ca9c40cbb1780b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 440 filtered out; finished in 0.00s
+
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-1e39a4aa9bbdc887)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-e401cd0e39513c5b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/cron_os_zone.rs (target/debug/deps/cron_os_zone-e1c2159916967faa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/cron_vectors.rs (target/debug/deps/cron_vectors-df7dc5cd700ca1b6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/obsidian_auto_start.rs (target/debug/deps/obsidian_auto_start-f8e6485d2e86c61b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-ecbf81ccb3774ad1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_engine-1aaa2d9d1d510422)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 455 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_fspath-67d89838ac267f47)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-bd3572c3959be164)
+
+running 32 tests
+test project_dirs::tests::only_a_uuid_shaped_id_is_a_project_segment ... ok
+test project_dirs::tests::a_non_uuid_id_touches_nothing_and_never_calls_the_remover ... ok
+test project_dirs::tests::a_directory_that_is_already_gone_is_removed_as_far_as_the_caller_cares ... ok
+test project_dirs::tests::a_link_at_the_project_name_is_unlinked_not_followed ... ok
+test project_dirs::tests::a_link_at_the_project_name_under_a_dotdot_root_is_unlinked_not_followed ... FAILED
+test project_dirs::tests::the_worktrees_dir_is_a_sibling_of_the_home_even_with_a_trailing_separator ... ok
+test project_dirs::tests::a_dotdot_root_removes_the_folded_directory ... FAILED
+test project_dirs::tests::a_link_nested_in_the_project_directory_is_unlinked_and_its_target_survives ... ok
+test project_dirs::tests::measuring_never_follows_a_link ... ok
+test project_dirs::tests::measuring_sums_the_files_and_reports_when_it_stopped_early ... ok
+test project_dirs::tests::removal_deletes_the_whole_directory_and_nothing_beside_it ... ok
+test project_dirs::tests::a_symlink_before_dotdot_never_sends_the_removal_to_the_links_sibling ... FAILED
+test project_dirs::tests::a_clean_failure_is_retried_up_to_three_attempts_and_then_reported ... ok
+test project_dirs::tests::a_removal_that_does_not_return_is_abandoned_once_and_never_retried ... ok
+test project_routes::tests::an_archive_reports_the_bytes_of_the_folded_work_directory_of_a_dotdot_work_root ... FAILED
+test project_routes::tests::a_snapshot_that_cannot_be_taken_refuses_the_delete_and_deletes_nothing ... ok
+test project_routes::tests::a_body_the_reference_refuses_is_refused_before_archive_restore_or_a_permanent_delete_acts ... ok
+test project_routes::tests::a_permanent_delete_is_refused_in_the_route_order_before_any_snapshot ... ok
+test project_routes::tests::a_gate_that_starts_during_the_snapshot_refuses_with_a_409_and_keeps_the_snapshot ... ok
+test project_routes::tests::a_permanent_delete_never_reaches_the_sibling_a_symlink_before_dotdot_leads_the_os_to ... FAILED
+test project_routes::tests::a_permanent_delete_removes_the_folded_work_directory_of_a_dotdot_work_root ... FAILED
+test project_routes::tests::archiving_is_refused_for_an_unknown_reserved_or_running_project ... ok
+test project_routes::tests::a_purge_needs_an_archived_idle_project_and_the_exact_name ... ok
+test project_routes::tests::every_write_is_human_only_and_the_preview_needs_no_secret_on_loopback ... ok
+test project_routes::tests::a_purge_removes_the_project_and_reports_what_the_preview_counted ... ok
+test project_routes::tests::restoring_clears_the_stamp_and_answers_the_masked_project ... ok
+test project_routes::tests::a_permanent_delete_snapshots_first_then_removes_every_row_and_both_directories_of_that_project_only ... ok
+test project_routes::tests::archiving_keeps_every_row_and_the_work_directory_and_reports_its_size ... ok
+test project_routes::tests::the_lists_hold_live_and_archived_projects_apart_and_mask_the_delivered_secrets ... ok
+test project_routes::tests::the_purge_preview_lists_the_fifteen_kinds_for_an_archived_project_only ... ok
+test project_routes::tests::a_delete_that_removed_a_question_tells_the_viewport_and_one_that_removed_none_does_not ... ok
+test setup_mount::tests::project_archive_measures_the_folded_work_directory_of_a_dotdot_work_root ... FAILED
+
+failures:
+
+---- project_dirs::tests::a_link_at_the_project_name_under_a_dotdot_root_is_unlinked_not_followed stdout ----
+
+thread 'project_dirs::tests::a_link_at_the_project_name_under_a_dotdot_root_is_unlinked_not_followed' (2944390) panicked at crates/loom-gateway/src/project_dirs/tests.rs:227:5:
+the link itself is gone
+
+---- project_dirs::tests::a_dotdot_root_removes_the_folded_directory stdout ----
+
+thread 'project_dirs::tests::a_dotdot_root_removes_the_folded_directory' (2944388) panicked at crates/loom-gateway/src/project_dirs/tests.rs:193:5:
+the folded directory is the one removed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- project_dirs::tests::a_symlink_before_dotdot_never_sends_the_removal_to_the_links_sibling stdout ----
+
+thread 'project_dirs::tests::a_symlink_before_dotdot_never_sends_the_removal_to_the_links_sibling' (2944394) panicked at crates/loom-gateway/src/project_dirs/tests.rs:208:5:
+the folded directory is removed
+
+---- project_routes::tests::an_archive_reports_the_bytes_of_the_folded_work_directory_of_a_dotdot_work_root stdout ----
+
+thread 'project_routes::tests::an_archive_reports_the_bytes_of_the_folded_work_directory_of_a_dotdot_work_root' (2944421) panicked at crates/loom-gateway/src/project_routes/tests.rs:223:5:
+assertion `left == right` failed
+  left: (200, Object {"ok": Bool(true), "workDir": Object {"bytes": Number(0), "truncated": Bool(false)}})
+ right: (200, Object {"ok": Bool(true), "workDir": Object {"bytes": Number(5), "truncated": Bool(false)}})
+
+---- project_routes::tests::a_permanent_delete_never_reaches_the_sibling_a_symlink_before_dotdot_leads_the_os_to stdout ----
+
+thread 'project_routes::tests::a_permanent_delete_never_reaches_the_sibling_a_symlink_before_dotdot_leads_the_os_to' (2944415) panicked at crates/loom-gateway/src/project_routes/tests.rs:248:5:
+the folded directory is removed
+
+---- project_routes::tests::a_permanent_delete_removes_the_folded_work_directory_of_a_dotdot_work_root stdout ----
+
+thread 'project_routes::tests::a_permanent_delete_removes_the_folded_work_directory_of_a_dotdot_work_root' (2944416) panicked at crates/loom-gateway/src/project_routes/tests.rs:216:5:
+the work directory the daemon made is the one removed
+
+---- setup_mount::tests::project_archive_measures_the_folded_work_directory_of_a_dotdot_work_root stdout ----
+
+thread 'setup_mount::tests::project_archive_measures_the_folded_work_directory_of_a_dotdot_work_root' (2944588) panicked at crates/loom-gateway/src/setup_mount/tests.rs:323:5:
+assertion `left == right` failed: {"jsonrpc":"2.0","id":2,"result":{"content":[{"type":"text","text":"{\"archived\":true,\"projectId\":\"p1\",\"workDir\":{\"bytes\":0,\"truncated\":false}}"}]}}
+  left: Object {"bytes": Number(0), "truncated": Bool(false)}
+ right: Object {"bytes": Number(7), "truncated": Bool(false)}
+
+
+failures:
+    project_dirs::tests::a_dotdot_root_removes_the_folded_directory
+    project_dirs::tests::a_link_at_the_project_name_under_a_dotdot_root_is_unlinked_not_followed
+    project_dirs::tests::a_symlink_before_dotdot_never_sends_the_removal_to_the_links_sibling
+    project_routes::tests::a_permanent_delete_never_reaches_the_sibling_a_symlink_before_dotdot_leads_the_os_to
+    project_routes::tests::a_permanent_delete_removes_the_folded_work_directory_of_a_dotdot_work_root
+    project_routes::tests::an_archive_reports_the_bytes_of_the_folded_work_directory_of_a_dotdot_work_root
+    setup_mount::tests::project_archive_measures_the_folded_work_directory_of_a_dotdot_work_root
+
+test result: FAILED. 25 passed; 7 failed; 0 ignored; 0 measured; 636 filtered out; finished in 29.22s
+
+error: test failed, to rerun pass `-p loom-gateway --lib`
+     Running tests/gateway.rs (target/debug/deps/gateway-8773561f41298b4c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_keys-f2976d88570c3195)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 101 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_mcp-2bda5ea95239d1d2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 249 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_pty-ea6ae7a24e4776fd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 36 filtered out; finished in 0.00s
+
+     Running tests/containment.rs (target/debug/deps/containment-e20e47ef1adacdd7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+
+     Running tests/windows_cmd_program.rs (target/debug/deps/windows_cmd_program-087423873e84bbdd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/windows_console_helper.rs (target/debug/deps/windows_console_helper-a482773a201e973c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/windows_containment.rs (target/debug/deps/windows_containment-793c1098d3c5ab84)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_session-63cda4ed5004d922)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 183 filtered out; finished in 0.00s
+
+     Running tests/start_with.rs (target/debug/deps/start_with-7e860b97b2a21264)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 23 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_setup_host-6536de23d52b46b0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 84 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_skills-5f2b752588ba9efc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 273 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_store-184f0133264c58f8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1204 filtered out; finished in 0.00s
+
+     Running tests/home_lock_fork.rs (target/debug/deps/home_lock_fork-7d355f2660741510)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/home_reclaim.rs (target/debug/deps/home_reclaim-c63f0b933605fbd8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/question_api_names.rs (target/debug/deps/question_api_names-31e473714d601e32)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/question_inbox_api_names.rs (target/debug/deps/question_inbox_api_names-5f21df295a44d32b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-0978c8236c97520c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/xtask-2f33d1e4877bd5dc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 63 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_authz
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_engine
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_fspath
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_gateway
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_keys
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_mcp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_pty
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_session
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_setup_host
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_skills
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-gateway --lib`
+MUTANT mutant-m2-gateway-raw-join.patch killed
+EXIT=0

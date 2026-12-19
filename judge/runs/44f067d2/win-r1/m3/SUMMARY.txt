@@ -1,0 +1,17 @@
+sourceTree=e0c8decc6d0336ab4f7c7e11deabfc24cf553cce
+snapshotTree=ae6db259ea6f8552429ba711125ff695e2fb27fa
+jobsPlanned=1
+mode=cargo
+tag=44f067d2-m1-m3
+oses=windows
+packages=loom
+locked=true
+testFilter=unc_localhost_alias_of_the_account_home_is_refused,unc_127_0_0_1_alias_of_the_account_home_is_refused,unc_extended_prefix_alias_of_the_account_home_is_refused,unc_aliases_of_the_stamped_daemon_home_are_refused,unc_alias_of_a_real_home_that_does_not_exist_yet_is_refused,a_unc_share_that_does_not_exist_is_refused_as_unresolvable
+expectTests=real_home::tests::unc::unc_localhost_alias_of_the_account_home_is_refused,real_home::tests::unc::unc_127_0_0_1_alias_of_the_account_home_is_refused,real_home::tests::unc::unc_extended_prefix_alias_of_the_account_home_is_refused,real_home::tests::unc::unc_aliases_of_the_stamped_daemon_home_are_refused,real_home::tests::unc::unc_alias_of_a_real_home_that_does_not_exist_yet_is_refused,real_home::tests::unc::a_unc_share_that_does_not_exist_is_refused_as_unresolvable
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=4 passed, 2 failed, 0 ignored	failedTests=real_home::tests::unc::unc_alias_of_a_real_home_that_does_not_exist_yet_is_refused,real_home::tests::unc::a_unc_share_that_does_not_exist_is_refused_as_unresolvable	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=834fb8288db292794fb05df636d7dc84fe2a05cd	run=49656492718.1

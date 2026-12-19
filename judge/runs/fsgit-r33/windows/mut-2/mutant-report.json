@@ -1,0 +1,58 @@
+[
+ {
+  "id": "m6840-the-boot-gc-never-reads-a-dirty-worktree-as-work-r33",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise",
+  "check": "the uncommitted-only and the unmerged-commit workers keep worktree, branch, files and card column and get no merge_done -- expected {\"kept\":[[true,true],[true,true]],\"keptFiles\":[true,true],\"keptColumns\":[\"in_progress\",\"review\"],\"keptMergeDone\":[0,0]} got {\"kept\":[[false,true],[true,true]],\"keptFiles\":[false,true],\"keptCo",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the uncommitted-only and the unmerged-commit workers keep worktree, branch, files and card column and get no merge_done -- expected {\"kept\":[[true,true],[true,true]],\"keptFiles\":[true,true],\"keptColumns\":[\"in_progress\",\"review\"],\"keptMergeDone\":[0,0]} got {\"kept\":[[false,true],[true,true]],\"keptFiles\":[false,true],\"keptCo",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the uncommitted-only and the unmerged-commit workers keep worktree, branch, files and card column and get no merge_done -- expected {\"kept\":[[true,true],[true,true]],\"keptFiles\":[true,true],\"keptColumns\":[\"in_progress\",\"review\"],\"keptMergeDone\":[0,0]} got {\"kept\":[[false,true],[true,true]],\"keptFiles\":[false,true],\"keptCo",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "028c19ffcfa01f0bdbaf7b2b074e2e51e306667d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T12:30:42.965Z"
+ },
+ {
+  "id": "m6841-the-injected-skills-subtree-counts-as-work-r33",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "028c19ffcfa01f0bdbaf7b2b074e2e51e306667d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T12:30:42.965Z"
+ }
+]

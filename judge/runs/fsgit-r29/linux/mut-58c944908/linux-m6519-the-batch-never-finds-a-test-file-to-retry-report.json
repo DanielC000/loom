@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6519-the-batch-never-finds-a-test-file-to-retry",
+  "firstPass": "killed",
+  "scenario": "merge-batch-lands-both-branches-after-a-passing-single-file-retry-and-says-it-was-a-weaker-pass",
+  "check": "the batch landed both branches, naming its op -- expected [true,2,\"string\"] got [false,null,\"string\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch landed both branches, naming its op -- expected [true,2,\"string\"] got [false,null,\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch landed both branches, naming its op -- expected [true,2,\"string\"] got [false,null,\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eb58bf49e7e9475831acf9ae737a19f71ff9ed9d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T17:29:01.365Z"
+ }
+]

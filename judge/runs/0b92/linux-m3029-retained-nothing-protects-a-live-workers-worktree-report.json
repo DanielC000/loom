@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3029-retained-nothing-protects-a-live-workers-worktree",
+  "firstPass": "killed",
+  "scenario": "rest-retained-worktrees-leave-out-a-live-worker-and-name-a-redirected-worktree-as-a-verification-refusal",
+  "check": "(b) only the two stopped workers are listed: the live worker's worktree is left out -- expected [2,[\"304839d6-ce79-4bc1-a27c-aa2e03c2e53b\",\"6d4f47ca-ca33-49c9-9cf9-2e4a80c24d43\"]] got [3,[\"304839d6-ce79-4bc1-a27c-aa2e03c2e53b\",\"46dcb97d-836a-4d95-a454-1ac7551a54c9\",\"6d4f47ca-ca33-49c9-9",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) only the two stopped workers are listed: the live worker's worktree is left out -- expected [2,[\"401525d9-e732-4440-a5f3-e9239fb179c8\",\"67f0cee9-11f2-4285-bd9e-301436ddb2b5\"]] got [3,[\"401525d9-e732-4440-a5f3-e9239fb179c8\",\"498c4583-32bf-4eaf-99a6-d12cfe444aea\",\"67f0cee9-11f2-4285-b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) only the two stopped workers are listed: the live worker's worktree is left out -- expected [2,[\"b51b4d02-459b-4efa-95d2-ae5a8b491b64\",\"bc23e3cc-60cf-441b-ae4b-077a9e2293db\"]] got [3,[\"22744ba2-e4bf-4285-a9f8-23369ed5ccb2\",\"b51b4d02-459b-4efa-95d2-ae5a8b491b64\",\"bc23e3cc-60cf-441b-a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ee3611d263644912e9799a0a36bb614ac5633e46",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T21:36:09.231Z"
+ }
+]

@@ -1,0 +1,95 @@
+RAM-GATE FreePhysicalMemory=28342324KB min=524288KB waited=0s at 2026-12-19T11:43:24.533Z
+# source sha (git get-tar-commit-id of the uploaded archive): e0e1fe4189366949821f8c83991c1aac23a8379a
+# leg: mutant-engine  args: m8750-opt-out-not-scrubbed-from-the-daemon-env.patch env::
+DISK-FREE-KB 67696728
+MEM MemAvailable: 11217632 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-pty)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-contract)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/86cf53d9-r3/tree-mutant/crates/loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.31s
+     Running unittests src/lib.rs (<home>/loom-judge/86cf53d9-mutant-target/debug/deps/loom_engine-c6df2f5e6aec3901)
+
+running 55 tests
+test env::tests::a_claude_spawn_forwards_the_openai_vars_untouched_and_names_nothing ... ok
+test env::tests::a_dropped_entry_is_not_reported_as_a_session_anthropic_or_openai_var ... ok
+test env::tests::a_codex_scrub_drops_the_openai_names_and_keeps_codex_home_and_the_other_codex_vars ... ok
+test env::tests::a_dropped_keys_value_shaped_tail_never_reaches_any_note ... ok
+test env::tests::a_host_already_present_is_not_repeated_whatever_its_case ... ok
+test env::tests::a_name_matches_by_any_case_on_windows_and_exactly_on_posix ... ok
+test env::tests::a_nul_in_a_session_env_name_or_value_drops_the_entry_and_names_it ... ok
+test env::tests::a_repeated_session_key_keeps_its_first_place_and_takes_the_last_value ... ok
+test env::tests::a_session_env_anthropic_var_reaches_the_child_and_is_named_without_its_value ... ok
+test env::tests::a_session_env_cannot_set_the_unsafe_deny_root_opt_out ... ok
+test env::tests::a_session_env_entry_for_a_daemon_only_var_is_not_scrubbed ... ok
+test env::tests::a_session_env_claude_config_dir_is_dropped_by_name_and_the_daemons_own_stays ... ok
+test env::tests::a_session_env_entry_wins_over_every_fixed_var ... ok
+test env::tests::a_session_env_hatch_entry_does_not_open_the_hatch ... ok
+test env::tests::a_session_env_name_with_an_equals_sign_is_dropped_and_named_so_it_cannot_smuggle_the_config_dir ... ok
+test env::tests::a_session_env_no_proxy_replaces_the_inherited_value_before_the_union ... ok
+test env::tests::a_session_env_openai_hatch_entry_does_not_open_the_hatch ... ok
+test env::tests::a_session_env_openai_var_reaches_a_codex_child_and_is_named ... ok
+test env::tests::an_absent_no_proxy_is_set_to_the_loopback_hosts_under_both_spellings ... ok
+test env::tests::a_session_env_real_home_opt_in_is_dropped_by_name_on_every_case_variant_on_windows_and_exactly_on_posix ... ok
+test env::tests::an_empty_exactly_equals_or_leading_equals_session_name_is_dropped_and_named ... ok
+test env::tests::an_env_with_no_anthropic_var_passes_through_with_no_notes ... ok
+test env::tests::an_inherited_hidden_windows_name_starting_with_equals_still_passes ... ok
+test env::tests::an_ordinary_session_env_entry_is_not_named_as_dropped ... ok
+test env::tests::any_other_case_variant_is_folded_in_and_removed ... ok
+test env::tests::claude_code_vars_are_scrubbed_from_the_daemon_env_but_a_session_env_entry_re_adds_them ... ok
+test env::tests::both_spellings_are_unioned_in_key_order_and_written_identically ... ok
+test env::tests::debug_prints_the_env_names_and_never_a_value ... ok
+test env::tests::loom_adds_no_git_config_variable_of_its_own ... ok
+test env::tests::on_posix_a_session_entry_keeps_an_inherited_name_of_another_case ... ok
+test env::tests::on_posix_only_the_exact_case_is_dropped ... ok
+test env::tests::on_posix_only_the_exact_case_of_a_daemon_only_var_is_scrubbed ... ok
+test env::tests::on_windows_a_session_entry_replaces_every_case_variant_of_an_inherited_name ... ok
+test env::tests::on_windows_a_session_no_proxy_of_another_case_unions_with_the_inherited_one ... ok
+test env::tests::on_windows_every_case_variant_is_dropped_and_each_is_named ... ok
+test env::tests::on_windows_two_case_variants_inside_session_env_keep_the_last_one ... ok
+test env::tests::optional_git_locks_are_disabled_and_a_session_env_override_wins ... ok
+test env::tests::removing_a_name_drops_every_windows_spelling_and_only_the_exact_posix_one ... ok
+test env::tests::on_windows_every_case_variant_of_a_daemon_only_var_is_scrubbed_and_named ... FAILED
+test env::tests::stray_commas_and_blanks_are_normalised_with_javascript_trim ... ok
+test env::tests::the_anthropic_hatch_opens_only_for_the_literal_one ... ok
+test env::tests::the_claude_code_scrub_is_a_case_sensitive_prefix_and_an_exact_name ... ok
+test env::tests::the_current_platform_follows_the_build_target ... ok
+test env::tests::the_anthropic_scrub_is_a_case_insensitive_prefix_that_is_not_aws_wide ... ok
+test env::tests::the_daemons_anthropic_vars_are_scrubbed_and_named ... ok
+test env::tests::the_daemon_only_vars_never_reach_a_session ... FAILED
+test env::tests::the_git_safety_and_encoding_vars_are_set_and_an_inherited_pager_is_overridden ... ok
+test env::tests::the_hatch_forwards_the_daemons_anthropic_vars_and_names_them ... ok
+test env::tests::the_no_proxy_pair_comes_last_after_the_session_env ... ok
+test env::tests::the_openai_hatch_opens_only_for_the_literal_one_and_the_anthropic_hatch_is_a_separate_input ... ok
+test env::tests::the_openai_pass_mode_forwards_the_four_names ... ok
+test env::tests::the_openai_predicate_matches_the_prefix_and_the_two_exact_names_only ... ok
+test env::tests::the_openai_scrub_is_independent_of_the_anthropic_one ... ok
+test env::tests::the_platform_rule_for_the_config_dir_key ... ok
+test env::tests::the_work_tree_tracks_the_spawn_cwd ... ok
+
+failures:
+
+---- env::tests::on_windows_every_case_variant_of_a_daemon_only_var_is_scrubbed_and_named stdout ----
+
+thread 'env::tests::on_windows_every_case_variant_of_a_daemon_only_var_is_scrubbed_and_named' (704571) panicked at crates/loom-engine/src/env/tests.rs:202:9:
+loom_allow_unsafe_deny_roots
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- env::tests::the_daemon_only_vars_never_reach_a_session stdout ----
+
+thread 'env::tests::the_daemon_only_vars_never_reach_a_session' (704580) panicked at crates/loom-engine/src/env/tests.rs:167:9:
+LOOM_ALLOW_UNSAFE_DENY_ROOTS
+
+
+failures:
+    env::tests::on_windows_every_case_variant_of_a_daemon_only_var_is_scrubbed_and_named
+    env::tests::the_daemon_only_vars_never_reach_a_session
+
+test result: FAILED. 53 passed; 2 failed; 0 ignored; 0 measured; 498 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-engine --lib`
+error: 1 target failed:
+    `-p loom-engine --lib`
+EXIT-mutant-m8750-opt-out-not-scrubbed-from-the-daemon-env.patch=101
+EXIT=101
+EXIT=0

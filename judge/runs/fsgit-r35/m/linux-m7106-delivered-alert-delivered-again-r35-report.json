@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7106-delivered-alert-delivered-again-r35",
+  "firstPass": "killed",
+  "scenario": "boot-filed-first-sight-defer-notice-is-delivered-to-a-manager-on-its-first-mcp-call-and-only-once",
+  "check": "a second manager, whose own first MCP session is initialised, gets no copy, the first still holds exactly one, and the marker is unchanged -- expected [0,1,\"2026-12-12T14:37:50.585Z\"] got [1,2,\"2026-12-12T14:37:59.380Z\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a second manager, whose own first MCP session is initialised, gets no copy, the first still holds exactly one, and the marker is unchanged -- expected [0,1,\"2026-12-12T14:38:12.394Z\"] got [1,2,\"2026-12-12T14:38:21.179Z\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a second manager, whose own first MCP session is initialised, gets no copy, the first still holds exactly one, and the marker is unchanged -- expected [0,1,\"2026-12-12T14:38:34.215Z\"] got [1,2,\"2026-12-12T14:38:43.083Z\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2ee7f12279414a8392149cf652d518131e097dc4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T14:35:35.806Z"
+ }
+]

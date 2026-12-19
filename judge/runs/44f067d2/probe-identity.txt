@@ -1,0 +1,55 @@
+Card 44f067d2 phase 1 probe, 2026-12-15. Windows 11 (10.0.26300), NTFS C:, rustc/cargo 1.99.0.
+
+Why a P/Invoke and not std: std's MetadataExt::volume_serial_number / file_index are unstable. They are thin wrappers over
+GetFileInformationByHandle, so the probe calls that API itself (CreateFileW with FILE_FLAG_BACKUP_SEMANTICS opens a directory).
+GetFinalPathNameByHandleW(VOLUME_NAME_DOS) is what std::fs::canonicalize calls; it is printed too.
+
+Commands (sources committed beside this file):
+  pwsh -NoProfile -File probe-identity.ps1
+  rustc --edition 2021 -C codegen-units=1 -o probe.exe probe.rs ; probe.exe        (RAM gate read first: FreePhysicalMemory 3448696 KB >= 2621440)
+
+Scrub: the temp root is printed as <T> (it sat under the user's profile); the machine name is <HOST>; the raw program output otherwise unchanged.
+The `computername` and `loopback6` rows are the spellings the TS test also covers.
+
+=== probe-identity.ps1 (GetFileInformationByHandle) ===
+== directory <T>\acct\.loom ==
+local         volume_serial=1089859727 file_index=17169973583608192 (high=3997696 low=4258176) final_path=\\?\<T>\acct\.loom
+localhost     volume_serial=1089859727 file_index=17169973583608192 (high=3997696 low=4258176) final_path=\\?\UNC\localhost\C$<T>\acct\.loom
+loopback4     volume_serial=1089859727 file_index=17169973583608192 (high=3997696 low=4258176) final_path=\\?\UNC\127.0.0.1\C$<T>\acct\.loom
+computername  volume_serial=1089859727 file_index=17169973583608192 (high=3997696 low=4258176) final_path=\\?\UNC\<HOST>\C$<T>\acct\.loom
+loopback6     volume_serial=1089859727 file_index=17169973583608192 (high=3997696 low=4258176) final_path=\\?\UNC\[::1]\C$<T>\acct\.loom
+ext_unc       volume_serial=1089859727 file_index=17169973583608192 (high=3997696 low=4258176) final_path=\\?\UNC\localhost\C$<T>\acct\.loom
+ext_local     volume_serial=1089859727 file_index=17169973583608192 (high=3997696 low=4258176) final_path=\\?\<T>\acct\.loom
+== directory <T>\other ==
+local         volume_serial=1089859727 file_index=93731167248906631 (high=21823488 low=4258183) final_path=\\?\<T>\other
+localhost     volume_serial=1089859727 file_index=93731167248906631 (high=21823488 low=4258183) final_path=\\?\UNC\localhost\C$<T>\other
+loopback4     volume_serial=1089859727 file_index=93731167248906631 (high=21823488 low=4258183) final_path=\\?\UNC\127.0.0.1\C$<T>\other
+computername  volume_serial=1089859727 file_index=93731167248906631 (high=21823488 low=4258183) final_path=\\?\UNC\<HOST>\C$<T>\other
+loopback6     volume_serial=1089859727 file_index=93731167248906631 (high=21823488 low=4258183) final_path=\\?\UNC\[::1]\C$<T>\other
+ext_unc       volume_serial=1089859727 file_index=93731167248906631 (high=21823488 low=4258183) final_path=\\?\UNC\localhost\C$<T>\other
+ext_local     volume_serial=1089859727 file_index=93731167248906631 (high=21823488 low=4258183) final_path=\\?\<T>\other
+== volume root ==
+C:\           volume_serial=1089859727 file_index=1407374883553285 (high=327680 low=5) final_path=\\?\C:\
+\\localhost\C$\ volume_serial=1089859727 file_index=1407374883553285 (high=327680 low=5) final_path=\\?\UNC\localhost\C$
+== unreachable share ==
+nosuchshare   CreateFileW failed, win32 error 67
+
+=== probe.rs (std::fs::canonicalize + a copy of fspath.rs without_verbatim_prefix + lowercase = real_home::canonical_home, minus resolve()) ===
+local      canonical_home = <t>\acct\.loom
+localhost  canonical_home = \\localhost\c$<t>\acct\.loom
+loopback4  canonical_home = \\127.0.0.1\c$<t>\acct\.loom
+ext_unc    canonical_home = \\localhost\c$<t>\acct\.loom
+ext_local  canonical_home = <t>\acct\.loom
+(<t> includes the lowercase drive prefix `c:` on the `local` and `ext_local` rows because the scrub replaced the whole root; the UNC rows show `c$` + the rest.)
+
+=== Findings ===
+1. Raw GetFileInformationByHandle gives the SAME volume serial AND the same file index for the local spelling and every loopback-UNC spelling.
+   This DIFFERS from Node, whose statSync reports dev 0n for a local path and the share serial for UNC. So a strict dev+ino compare would work
+   in Rust on this host, while the TS rule needs its "dev 0 or UNC" leniency. The Rust rule keeps the same leniency anyway (decide like TS).
+2. The file index differs for a different directory (`other`), so a genuinely different directory passes.
+3. real_home::canonical_home keeps the UNC form for localhost, 127.0.0.1 and \\?\UNC\localhost (lower-cased, `\\?\UNC\` -> `\\`), never `c:\...`. The
+   string compare therefore misses all three, which confirms the card's defect. `\\?\C:\...` collapses to `c:\...` and is already caught.
+4. Volume root: C:\ and \\localhost\C$\ share one index (1407374883553285 here, equal to the TS record's figure), so the documented volume-root
+   residual applies unchanged to Rust.
+5. A nonexistent share fails CreateFileW with error 67 (ERROR_BAD_NET_NAME): the identity is unresolvable, which is the TS "ambiguous" case.
+Not probed: `net use` mappings, directory symlinks (privilege), subst (resolves through canonicalize, as in TS).

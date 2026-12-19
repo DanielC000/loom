@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8010-unknown-slash-word-is-swallowed-r25",
+  "firstPass": "killed",
+  "scenario": "db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed",
+  "check": "(4) an unknown /word is not answered as a command (TS L144 and L145) -- expected [\"🪪 Channel: in-app\\nChat: e766f521-93cf-482f-8259-4e04461ca5d6\"] got [\"ignored\",\"🪪 Channel: in-app\\nChat: e766f521-93cf-482f-8259-4e04461ca5d6\"]",
+  "error": "Error: timed out waiting for the unknown command recorded as an owner line |     at waitFor (<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (<repo>/judge/scenarios/b1-db-r25-companion-voi",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) an unknown /word is not answered as a command (TS L144 and L145) -- expected [\"🪪 Channel: in-app\\nChat: 956ddbca-d24c-46b0-a282-2b1f792fe98b\"] got [\"ignored\",\"🪪 Channel: in-app\\nChat: 956ddbca-d24c-46b0-a282-2b1f792fe98b\"]",
+     "error": "Error: timed out waiting for the unknown command recorded as an owner line |     at waitFor (<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (<repo>/judge/scenarios/b1-db-r25-companion-voi"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) an unknown /word is not answered as a command (TS L144 and L145) -- expected [\"🪪 Channel: in-app\\nChat: 39d314cc-b79c-469e-a185-418432dc147d\"] got [\"ignored\",\"🪪 Channel: in-app\\nChat: 39d314cc-b79c-469e-a185-418432dc147d\"]",
+     "error": "Error: timed out waiting for the unknown command recorded as an owner line |     at waitFor (<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (<repo>/judge/scenarios/b1-db-r25-companion-voi"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "03ff2e12e442d9f5313bb2a5b636fdb099a86b10",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:55:24.915Z"
+ }
+]

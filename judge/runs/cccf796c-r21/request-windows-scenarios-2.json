@@ -1,0 +1,11 @@
+{
+  "mode": "scenarios",
+  "target": "ts",
+  "oses": ["windows"],
+  "scenarios": [
+    "db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap",
+    "db-context-emergency-interrupt-fires-once-per-manager-while-it-is-measured-in-every-new-turn-over-the-floor"
+  ],
+  "tag": "db-r21-scenarios-2",
+  "retention_days": 7
+}

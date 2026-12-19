@@ -1,0 +1,97 @@
+RAM-GATE FreePhysicalMemory=2158320KB min=524288KB waited=0s at 2026-12-11T03:16:53.130Z
+judgebox run, commit fedfa4bf91b3e133c267af408536ade8ba4932b4 tree d6a69c8f57636de832ec176bb2efdb768fcd48ba (card 7fe8ff98, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/7fe8ff98/mutants.json m6967 m6968 m6969 m6970 m6971 m6972 m6973 m6974 m6975 m6976
+MEM MemAvailable: 9129772 kB
+== control (unmutated): loom-gateway lib session_routes::stop_tests::only_a_body_mode_of_hard  ran=1 failed=0
+== m6967 stop-route-reads-hard-as-graceful  file=crates/loom-gateway/src/session_routes.rs  filter=session_routes::stop_tests::only_a_body_mode_of_hard
+-  == Some("hard") { StopMode::Hard }
++  != Some("hard") { StopMode::Hard }
+m6967 KILLED ran=1 failed=1
+test session_routes::stop_tests::only_a_body_mode_of_hard_is_a_hard_stop ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 623 filtered out; finished in 3.88s
+thread 'session_routes::stop_tests::only_a_body_mode_of_hard_is_a_hard_stop' (2896552) panicked at crates/loom-gateway/src/session_routes/stop_tests.rs:64:9:
+  left: [("s1", Hard)]
+ right: [("s1", Graceful)]
+== control (unmutated): loom-gateway lib session_routes::stop_tests::an_unknown_session  ran=1 failed=0
+== m6968 stop-route-answers-404-not-ok  file=crates/loom-gateway/src/session_routes.rs  filter=session_routes::stop_tests::an_unknown_session
+-  Ok(()) => Json(json!({ "ok": true })).into_response(),
++  Ok(()) => (StatusCode::NOT_FOUND, Json(json!({ "ok": true }))).into_response(),
+m6968 KILLED ran=1 failed=1
+test session_routes::stop_tests::an_unknown_session_is_not_an_error ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 623 filtered out; finished in 1.31s
+thread 'session_routes::stop_tests::an_unknown_session_is_not_an_error' (2902376) panicked at crates/loom-gateway/src/session_routes/stop_tests.rs:72:5:
+  left: (404, Object {"ok": Bool(true)})
+ right: (200, Object {"ok": Bool(true)})
+== control (unmutated): loom-gateway lib session_routes::stop_tests::a_failed_retirement  ran=1 failed=0
+== m6969 stop-route-swallows-a-retirement-failure  file=crates/loom-gateway/src/session_routes.rs  filter=session_routes::stop_tests::a_failed_retirement
+-  Err(message) => unhandled(None, &message),
++  Err(_) => Json(json!({ "ok": true })).into_response(),
+m6969 KILLED ran=1 failed=1
+test session_routes::stop_tests::a_failed_retirement_is_the_default_500 ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 623 filtered out; finished in 0.08s
+thread 'session_routes::stop_tests::a_failed_retirement_is_the_default_500' (2906818) panicked at crates/loom-gateway/src/session_routes/stop_tests.rs:79:5:
+  left: (200, Object {"ok": Bool(true)})
+ right: (500, Object {"statusCode": Number(500), "error": String("Internal Server Error"), "message": String("boom")})
+== control (unmutated): loom lib resume::tests::stop::a_hard_stop_kills_the_tree_at_once  ran=1 failed=0
+== m6970 hard-stop-is-sent-as-graceful  file=crates/loom/src/resume.rs  filter=resume::tests::stop::a_hard_stop_kills_the_tree_at_once
+-  StopMode::Hard => loom_pty::KillMode::Hard,
++  StopMode::Hard => loom_pty::KillMode::Graceful,
+m6970 KILLED ran=1 failed=1
+test resume::tests::stop::a_hard_stop_kills_the_tree_at_once_and_the_session_leaves_the_registry ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 611 filtered out; finished in 6.24s
+thread 'resume::tests::stop::a_hard_stop_kills_the_tree_at_once_and_the_session_leaves_the_registry' (2919710) panicked at crates/loom/src/resume/tests/stop.rs:19:9:
+== control (unmutated): loom lib resume::tests::stop::a_graceful_stop_sends_ctrl_c  ran=1 failed=0
+== m6971 graceful-stop-is-sent-as-hard  file=crates/loom/src/resume.rs  filter=resume::tests::stop::a_graceful_stop_sends_ctrl_c
+-  StopMode::Graceful => loom_pty::KillMode::Graceful,
++  StopMode::Graceful => loom_pty::KillMode::Hard,
+m6971 KILLED ran=1 failed=1
+test resume::tests::stop::a_graceful_stop_sends_ctrl_c_and_does_not_kill_a_session_that_exits_on_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 611 filtered out; finished in 5.38s
+thread 'resume::tests::stop::a_graceful_stop_sends_ctrl_c_and_does_not_kill_a_session_that_exits_on_it' (2922598) panicked at crates/loom/src/resume/tests/stop.rs:19:9:
+== control (unmutated): loom lib resume::tests::stop::stopping_anything_but_a_worker  ran=1 failed=0
+== m6972 stop-retires-every-role-not-only-workers  file=crates/loom/src/session_stop.rs  filter=resume::tests::stop::stopping_anything_but_a_worker
+-  if session.role.as_deref() != Some("worker") {
++  if false {
+m6972 KILLED ran=1 failed=1
+test resume::tests::stop::stopping_anything_but_a_worker_retires_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 611 filtered out; finished in 0.20s
+thread 'resume::tests::stop::stopping_anything_but_a_worker_retires_nothing' (2925234) panicked at crates/loom/src/resume/tests/stop.rs:131:5:
+== control (unmutated): loom lib resume::tests::stop::stopping_a_worker_cancels  ran=1 failed=0
+== m6973 retirement-leaves-the-workers-wakes  file=crates/loom/src/session_stop.rs  filter=resume::tests::stop::stopping_a_worker_cancels
+-  let cancelled_wakes = store.wake_cancel_for_session(session.id.clone()).await?;
++  let cancelled_wakes = 0usize;
+m6973 KILLED ran=1 failed=1
+test resume::tests::stop::stopping_a_worker_cancels_its_wakes_and_files_the_retirement_before_the_answer ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 611 filtered out; finished in 0.18s
+thread 'resume::tests::stop::stopping_a_worker_cancels_its_wakes_and_files_the_retirement_before_the_answer' (2926934) panicked at crates/loom/src/resume/tests/stop.rs:119:5:
+  left: Some(Object {"reason": String("human_stop"), "cancelledWakes": Number(0)})
+ right: Some(Object {"reason": String("human_stop"), "cancelledWakes": Number(2)})
+== m6974 retirement-files-no-manager  file=crates/loom/src/session_stop.rs  filter=resume::tests::stop::stopping_a_worker_cancels
+-  manager_session_id: session.parent_session_id.clone().unwrap_or_default(),
++  manager_session_id: String::new(),
+m6974 KILLED ran=1 failed=1
+test resume::tests::stop::stopping_a_worker_cancels_its_wakes_and_files_the_retirement_before_the_answer ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 611 filtered out; finished in 0.17s
+thread 'resume::tests::stop::stopping_a_worker_cancels_its_wakes_and_files_the_retirement_before_the_answer' (2927581) panicked at crates/loom/src/resume/tests/stop.rs:116:5:
+  left: ""
+ right: "m1"
+== control (unmutated): loom lib resume::tests::stop::the_shutdown_waits  ran=1 failed=0
+== m6975 shutdown-does-not-wait-for-an-answered-stop  file=crates/loom/src/start.rs  filter=resume::tests::stop::the_shutdown_waits
+-  let stops_finished = tokio::time::timeout(bound, self.stops.wait()).await.is_ok();
++  let stops_finished = true;
+m6975 KILLED ran=1 failed=1
+test resume::tests::stop::the_shutdown_waits_for_a_stop_that_was_answered_but_has_not_finished ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 611 filtered out; finished in 0.35s
+thread 'resume::tests::stop::the_shutdown_waits_for_a_stop_that_was_answered_but_has_not_finished' (2928550) panicked at crates/loom/src/resume/tests/stop.rs:144:5:
+== control (unmutated): loom-store lib wakes::tests::cancelling_a_sessions_wakes  ran=1 failed=0
+== m6976 wake-cancel-deletes-every-sessions-wakes  file=crates/loom-store/src/wakes.rs  filter=wakes::tests::cancelling_a_sessions_wakes
+-  "DELETE FROM wakes WHERE session_id = ?1"
++  "DELETE FROM wakes WHERE ?1 = ?1"
+m6976 KILLED ran=1 failed=1
+test wakes::tests::cancelling_a_sessions_wakes_removes_exactly_that_sessions_and_counts_them ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 954 filtered out; finished in 0.05s
+thread 'wakes::tests::cancelling_a_sessions_wakes_removes_exactly_that_sessions_and_counts_them' (2931030) panicked at crates/loom-store/src/wakes/tests.rs:62:5:
+  left: 3
+ right: 2
+EXIT-mutants=0
+EXIT=0

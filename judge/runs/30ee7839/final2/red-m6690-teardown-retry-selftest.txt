@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=3297576KB min=2621440KB waited=0s at 2026-12-09T12:50:17.245Z
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: (f) a dead shared daemon's `fetch failed` stop error is a crash, never a teardown failure
++ actual - expected
+
++ 'teardown: fetch failed | the daemon exited (code 1, signal null)'
+- null
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/908e11b13554/judge/tools/teardown-retry-selftest.mjs:81:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 'teardown: fetch failed | the daemon exited (code 1, signal null)',
+  expected: null,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0
+EXIT=1

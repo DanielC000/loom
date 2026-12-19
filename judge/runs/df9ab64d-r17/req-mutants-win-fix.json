@@ -1,0 +1,20 @@
+{
+  "mode": "mutants",
+  "oses": [
+    "windows"
+  ],
+  "mutants": [
+    "m8491-control-identity-rest-r17-scenarios",
+    "m8502-identity-clear-never-reports-a-kept-latch",
+    "m8503-every-clear-reports-a-kept-latch",
+    "m8561-rpr-identity-clear-sweeps-orphan",
+    "m8570-project-clear-drops-the-latch-kept-note",
+    "m8571-project-clear-edit-on-the-by-path-legs",
+    "m8560-rpr-m8493-on-symlink-alone",
+    "m8572-start-detach-refuses-whatever-guard-is-held-on-the-short-spelling",
+    "m8573-refused-start-detach-calls-npm",
+    "m8574-by-path-edit-on-the-project-clear-legs"
+  ],
+  "tag": "r17-fix-mutants",
+  "retention_days": 7
+}

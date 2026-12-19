@@ -1,0 +1,29 @@
+RAM-GATE FreePhysicalMemory=2514240KB min=524288KB waited=0s at 2026-12-04T20:57:33.371Z
+OK   m4310-worker-park-me-and-job-tools-are-not-registered  exit=1  killed (rule-3 confirmed) by contract-tools-list-worker: x golden orchestration -- contract-tools-list-worker.orchestration.json  55s
+OK   m4311-worker-park-me-and-job-tools-are-not-registered-inbox-pull  exit=1  killed (rule-3 confirmed) by mcp-inbox-pull-returns-and-clears-the-queued-messages-in-order-and-pulled-ones-never-reach-the-engine: x (T) the worker surface is exactly the twelve wo
+OK   m4312-manager-park-unpark-resume-tools-are-not-registered  exit=1  killed (rule-3 confirmed) by contract-tools-list-manager: x golden orchestration -- contract-tools-list-manager.orchestration.json  86s
+OK   m4313-platform-host-list-tool-is-not-registered  exit=1  killed (rule-3 confirmed) by mcp-conformance-suite: x golden loom-platform -- mcp-conformance-suite.loom-platform.json  117s
+4/4 mutants killed (rule-3 confirmed) [4 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+== m4310
+FAIL  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 7702ms)
+        x golden orchestration -- contract-tools-list-worker.orchestration.json
+FAIL  mcp-agent-surfaces-omit-human-only-tools  no agent-tier surface registers trigger/grant/lead-mode/link/configure tools, and workers get no delete tools  (9 checks, 14188ms)
+        x golden worker-tool-names -- mcp-agent-surfaces-omit-human-only-tools.worker-tool-names.json
+== m4311
+FAIL  mcp-inbox-pull-returns-and-clears-the-queued-messages-in-order-and-pulled-ones-never-reach-the-engine  inbox_pull on a manager that is mid-turn returns every queued message in arrival order and 
+        x (T) the worker surface is exactly the twelve worker tools -- expected ["directive_status","gate_cancel","gate_queue","gate_status","job_cancel","job_list","job_result","job_run","my_context"
+== m4312
+FAIL  contract-tools-list-manager  a manager session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 7561ms)
+        x golden orchestration -- contract-tools-list-manager.orchestration.json
+FAIL  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 5402ms)
+        x golden orchestration -- contract-tools-list-manager-supervised.orchestration.json
+FAIL  contract-tools-list-manager-linked  a manager of a project linked to another project also gets the peer tools; its loom-orchestration tools/list is pinned in full  (9 checks, 6668ms)
+        x golden orchestration -- contract-tools-list-manager-linked.orchestration.json
+FAIL  mcp-conformance-suite  the pinned MCP conformance suite's per-check results against each router mount match the recorded baseline  (9 checks, 23174ms)
+        x golden loom-orchestration -- mcp-conformance-suite.loom-orchestration.json
+FAIL  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 10847ms)
+        x golden manager-tool-names -- mcp-manager-surface.manager-tool-names.json
+== m4313
+FAIL  mcp-conformance-suite  the pinned MCP conformance suite's per-check results against each router mount match the recorded baseline  (9 checks, 23123ms)
+        x golden loom-platform -- mcp-conformance-suite.loom-platform.json
+EXIT=0

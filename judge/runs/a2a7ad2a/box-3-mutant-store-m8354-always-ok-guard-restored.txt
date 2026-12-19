@@ -1,0 +1,84 @@
+RAM-GATE FreePhysicalMemory=5350128KB min=524288KB waited=1s at 2026-12-17T15:55:26.887Z
+judgebox run, commit ced20dbab93d6cb9fa23a7f7174cdb42d5c9b9c5 tree 0f09808c00754a4b7324b0c55d071e58c7800750 (card a2a7ad2a, leg mutant-store-m8354-always-ok-guard-restored, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  327G  118G  74% /
+DISK-FREE-KB 123524988
+MEM MemAvailable: 11285408 kB
+patching file crates/loom-store/src/backup.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-store-m8354-always-ok-guard-restored-6854/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-store-m8354-always-ok-guard-restored-6854/crates/loom-sqlite-handle)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-store-m8354-always-ok-guard-restored-6854/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/a2a7ad2a-mutant-store-m8354-always-ok-guard-restored-6854/crates/loom-store)
+warning: unused imports: `boot_guard_of` and `opened_check_of`
+  --> crates/loom-store/src/backup.rs:28:20
+   |
+28 | use crate::error::{boot_guard_of, opened_check_of, BootGuard, GuardRefused, HomeAssert, OpenedCheck};
+   |                    ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom-store` (lib test) generated 1 warning (run `cargo fix --lib -p loom-store --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 56.66s
+     Running unittests src/lib.rs (<home>/loom-judge/a2a7ad2a-mutant-target/debug/deps/loom_store-25acac64cb096a49)
+
+running 24 tests
+test backup::tests::a_fresh_install_has_nothing_to_back_up_and_makes_no_directory ... ok
+test backup::tests::a_keep_of_zero_or_less_retains_everything ... ok
+test backup::tests::a_partial_file_never_counts_toward_keep ... ok
+test backup::tests::equal_modified_times_keep_the_larger_names ... ok
+test backup::tests::a_failed_copy_leaves_no_partial_and_no_snapshot ... ok
+test backup::tests::only_an_abandoned_partial_is_swept ... ok
+test backup::tests::rotation_keeps_the_newest_by_modified_time_and_touches_nothing_else ... ok
+test backup::tests::the_auto_directory_sits_under_the_backups_directory_of_the_home ... ok
+test backup::tests::the_file_name_has_no_colon ... ok
+test backup::tests::the_planted_name_that_sorts_last_but_is_oldest_is_pruned_first ... ok
+test home_job::tests::a_refused_assertion_returns_the_refusal_and_the_job_never_runs ... ok
+test home_job::tests::an_asserted_job_runs_and_returns_its_value ... ok
+test home_job::tests::the_job_holds_the_home_claim_until_it_returns ... ok
+test backup::tests::a_backup_job_that_does_not_return_is_abandoned_at_the_limit ... ok
+test backup::tests::an_abandoned_snapshot_keeps_the_ticker_busy_until_its_job_returns ... ok
+test backup::tests::a_destination_that_cannot_be_made_does_not_fail_and_leaves_the_source_intact ... ok
+test backup::tests::a_refused_pre_purge_backup_writes_nothing_and_is_an_error ... FAILED
+test backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing ... FAILED
+test backup::tests::the_pre_purge_snapshot_prunes_nothing_and_a_missing_database_is_none ... ok
+test backup::tests::a_snapshot_completes_while_a_writer_holds_a_transaction_open ... ok
+test backup::tests::the_async_entry_takes_a_snapshot_and_rotates ... ok
+test backup::tests::a_crash_image_with_data_only_in_the_log_is_snapshotted_whole ... ok
+test backup::tests::a_snapshot_is_never_visible_under_its_final_name_before_it_is_complete ... ok
+test backup::tests::an_abandoned_backup_job_keeps_the_home_claimed_until_it_returns has been running for over 60 seconds
+test backup::tests::an_abandoned_backup_job_keeps_the_home_claimed_until_it_returns ... FAILED
+
+failures:
+
+---- backup::tests::a_refused_pre_purge_backup_writes_nothing_and_is_an_error stdout ----
+
+thread 'backup::tests::a_refused_pre_purge_backup_writes_nothing_and_is_an_error' (1736806) panicked at crates/loom-store/src/backup.rs:513:9:
+assertion `left == right` failed
+  left: Ok(Some("<home>/loom-judge/a2a7ad2a-tmp/loom-store-backup-pre-purge-refused-1736797-61e8bce6-efb2-46a0-aabd-509cf6eaebc4/pre-purge/loom-2026-12-17T15-58-33.022Z.db"))
+ right: Err("refused at the backup")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing stdout ----
+
+thread 'backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing' (1736805) panicked at crates/loom-store/src/backup.rs:502:9:
+assertion `left == right` failed
+  left: Ok(Some("<home>/loom-judge/a2a7ad2a-tmp/loom-store-backup-refused-1736797-6c9fc85f-549f-45df-b073-db6a11ff3df4/backups/loom-2026-12-17T15-58-33.021Z.db"))
+ right: Err("refused at the backup")
+
+---- backup::tests::an_abandoned_backup_job_keeps_the_home_claimed_until_it_returns stdout ----
+
+thread 'backup::tests::an_abandoned_backup_job_keeps_the_home_claimed_until_it_returns' (1736809) panicked at crates/loom-store/src/backup.rs:538:57:
+the job never reached the guard: Timeout
+
+
+failures:
+    backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing
+    backup::tests::a_refused_pre_purge_backup_writes_nothing_and_is_an_error
+    backup::tests::an_abandoned_backup_job_keeps_the_home_claimed_until_it_returns
+
+test result: FAILED. 21 passed; 3 failed; 0 ignored; 0 measured; 1203 filtered out; finished in 68.60s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+error: 1 target failed:
+    `-p loom-store --lib`
+EXIT-mutant-store-m8354-always-ok-guard-restored=101
+EXIT=101

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13692724KB min=2621440KB waited=3s at 2026-12-05T23:49:37.764Z
+OK   m4934-a-park-with-a-recycle-successor-still-reads-as-parked  exit=1  killed (rule-3 confirmed) by a-recycled-predecessor-resumed-by-a-human-and-then-parked-is-never-read-as-parked-and-its-task-is-released: x the predecessor is never read as parked: archived at its exit and not parked in the fleet view -- expected [false,true] got [true,false]  268s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=3844284KB min=2621440KB waited=0s at 2026-12-15T09:57:26.925Z
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-txo2mc\rt-red-check-1797328648878.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-txo2mc\rt-thrown-1797328648894.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-txo2mc\rt-no-checks-1797328648908.log
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-txo2mc\rt-red-check-1797328650868.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-txo2mc\rt-thrown-1797328650876.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-txo2mc\rt-no-checks-1797328650884.log
+[diag] rt-teardown-only: kept <home>\AppData\Local\Temp\rts-txo2mc\rt-teardown-only-1797328650901.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-txo2mc\rt-leak-1797328654320.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-txo2mc\rt-leak-1797328656048.log
+[diag] rt-teardown-fails: kept <home>\AppData\Local\Temp\rts-txo2mc\rt-teardown-fails-1797328663933.log
+runner teardown selftest green
+EXIT=0

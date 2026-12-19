@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13696144KB min=2621440KB waited=3s at 2026-12-04T17:50:40.218Z
+OK   m4301-batch-fast-forward-latch-carries-no-op-id  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x the latch carries the op id of the batch that raised it (pinned to primary 16a82d114, record 6f5a5505) -- expected "8a2ae69c-0459-474a-aab8-d0c2ed0f  616s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

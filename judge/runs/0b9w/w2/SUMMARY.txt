@@ -1,0 +1,28 @@
+sourceTree=a5a5c04ed7b1202997db0a6f80026a70a536f47b
+snapshotTree=cb4777f09ffb6873f7f9ef40f4361b925d07fef3
+jobsPlanned=16
+mode=mutants
+tag=finds-repin-2
+oses=windows
+mutantsRun=m00-control-identity,m2093-the-emergency-kill-does-not-retire-the-workers-it-stops,m2095-a-crashed-worker-loses-its-wakes,m213-project-config-validator-accepts-unknown-keys,m2235-gate-child-gets-no-project-work-dir,m2237-gate-stamp-drops-the-callers-own-env-override,m2238-gate-child-env-override-clobbers-the-git-prompt-guard,m2300-a-gate-notice-cancels-every-wake-of-the-worker,m2301-a-gate-notice-cancels-only-the-wakes-set-before-the-gate,m2345-gate-child-work-dir-is-the-project-worktree-root,m3029-retained-nothing-protects-a-live-workers-worktree,m3173-the-settle-wake-reap-takes-every-wake-of-the-session,m3217-a-redirect-to-an-idle-worker-interrupts-the-turn-it-just-started,m3232-the-claude-engine-is-handed-a-work-directory-that-was-never-made,m3233-the-claude-engine-is-handed-no-work-directory,m504-seq-live-worker-claim-ignored
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m2093-the-emergency-kill-does-not-retire-the-workers-it-stops	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m2095-a-crashed-worker-loses-its-wakes	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m213-project-config-validator-accepts-unknown-keys	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m2235-gate-child-gets-no-project-work-dir	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m2237-gate-stamp-drops-the-callers-own-env-override	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m2238-gate-child-env-override-clobbers-the-git-prompt-guard	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m2300-a-gate-notice-cancels-every-wake-of-the-worker	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m2301-a-gate-notice-cancels-only-the-wakes-set-before-the-gate	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m2345-gate-child-work-dir-is-the-project-worktree-root	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m3029-retained-nothing-protects-a-live-workers-worktree	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m3173-the-settle-wake-reap-takes-every-wake-of-the-session	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m3217-a-redirect-to-an-idle-worker-interrupts-the-turn-it-just-started	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m3232-the-claude-engine-is-handed-a-work-directory-that-was-never-made	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m3233-the-claude-engine-is-handed-no-work-directory	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1
+windows-m504-seq-live-worker-claim-ignored	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=9c5f96ea488e49f5cea0de3acc9bc0135099298d	run=49175664087.1

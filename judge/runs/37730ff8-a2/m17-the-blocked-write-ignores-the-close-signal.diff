@@ -1,0 +1,12 @@
+diff --git a/crates/loom-gateway/src/fleet.rs b/crates/loom-gateway/src/fleet.rs
+index 7a24c3a5a..9026d1487 100644
+--- a/crates/loom-gateway/src/fleet.rs
++++ b/crates/loom-gateway/src/fleet.rs
+@@ -287,7 +287,6 @@ async fn pump(
+                 let Some(frame) = frame else { return };
+                 let written = tokio::select! {
+                     biased;
+-                    close = token_changed(closed.as_deref_mut()) => Written::Revoked(close),
+                     written = socket.send(Message::Text((&*frame).into())) => Written::Done(written.is_ok()),
+                     () = connection.slow.notified() => Written::Slow,
+                 };

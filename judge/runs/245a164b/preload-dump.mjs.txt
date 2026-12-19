@@ -1,0 +1,14 @@
+import fs from "node:fs";
+import { pathToFileURL } from "node:url";
+const root = process.env.PRELOAD_JUDGE_ROOT;
+const { Ctx } = await import(pathToFileURL(root + "/judge/lib/runner.mjs").href);
+const OUT = process.env.PRELOAD_OUT;
+const isBootOf = (e, id) => e.ev === "boot" && Object.values(e.mcpServers ?? {}).some((u) => u.includes(id));
+const oldPrompts = (ev, id) => { const pids = new Set(ev.filter((e) => isBootOf(e, id)).map((e) => e.pid)); return ev.filter((e) => e.ev === "prompt" && pids.has(e.pid)).map((e) => e.prompt); };
+const slim = (ev, id) => ev.map((e, i) => ({ i, t: e.t, pid: e.pid, ev: e.ev, hook: e.event, mine: e.ev === "boot" ? isBootOf(e, id) : undefined }));
+const orig = Ctx.prototype.idle;
+Ctx.prototype.idle = async function (id) {
+  const t0 = Date.now();
+  try { await orig.call(this, id); fs.appendFileSync(OUT, JSON.stringify({ id, ok: true, ms: Date.now() - t0, old: oldPrompts(this.fakeEvents(), id).length, new: this.promptsOf(id).length, boots: this.bootCount(id) }) + "\n"); }
+  catch (e) { const ev = this.fakeEvents(); fs.appendFileSync(OUT, JSON.stringify({ id, ok: false, ms: Date.now() - t0, old: oldPrompts(ev, id).length, new: this.promptsOf(id).length, boots: this.bootCount(id), events: slim(ev, id) }) + "\n"); throw e; }
+};

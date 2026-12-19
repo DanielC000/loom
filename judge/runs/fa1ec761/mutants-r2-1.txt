@@ -1,0 +1,35 @@
+RAM-GATE FreePhysicalMemory=2971476KB min=524288KB waited=0s at 2026-12-08T12:40:39.183Z
+judgebox run, commit 341f2156b32e3d43f68a4e463c37b2580ba2f7c8 tree 7291b405c1d00f1050dd34f7f80494f78c4d719e (card fa1ec761, leg mutants-r2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: for f in crates/loom-engine/src/fspath.rs; do tr -d '\r' < $f > $f.lf && mv $f.lf $f; done; LOOM_TEST_NO_SKIP=1 timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/fa1ec761/mutants-r2.json 
+MEM MemAvailable: 11525564 kB
+== control (unmutated): loom-engine lib fspath::tests  ran=10 failed=0
+== m6467 a-unc-host-with-repeated-separators-falls-through-to-a-plain-rooted-path  file=crates/loom-engine/src/fspath.rs  filter=fspath::tests
+-  let after_host = after_host.trim_start_matches(is_sep);
++  let after_host = after_host; if after_host.starts_with(is_sep) { return None; }
+m6467 KILLED ran=10 failed=1
+test fspath::tests::a_windows_join_reads_drives_and_unc_shares_and_treats_both_slashes_as_separators ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 416 filtered out; finished in 0.00s
+thread 'fspath::tests::a_windows_join_reads_drives_and_unc_shares_and_treats_both_slashes_as_separators' (3505805) panicked at crates/loom-engine/src/fspath.rs:243:9:
+  left: "/srv/share/cfg/projects"
+ right: "//srv/share/cfg/projects"
+== control (unmutated): loom-engine lib deny_rules::tests  ran=22 failed=0
+== m6467 a-unc-host-with-repeated-separators-falls-through-to-a-plain-rooted-path  file=crates/loom-engine/src/fspath.rs  filter=deny_rules::tests
+-  let after_host = after_host.trim_start_matches(is_sep);
++  let after_host = after_host; if after_host.starts_with(is_sep) { return None; }
+m6467 KILLED ran=22 failed=1
+test deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_windows ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 404 filtered out; finished in 0.00s
+thread 'deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_windows' (3506430) panicked at crates/loom-engine/src/deny_rules/tests.rs:240:9:
+  left: ["Read(~/.claude/projects/**)", "Read(//srv/share/cfg/projects/**)", "Read(/srv/share/cfg/projects/**)"]
+ right: ["Read(~/.claude/projects/**)", "Read(///srv/share/cfg/projects/**)", "Read(//srv/share/cfg/projects/**)"]
+== m6468 an-empty-join-base-is-not-guarded  file=crates/loom-engine/src/fspath.rs  filter=fspath::tests
+-  if base.is_empty() {
++  if false {
+m6468 KILLED ran=10 failed=1
+test fspath::tests::a_join_with_an_empty_base_is_the_rest_alone_as_node_has_it ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 416 filtered out; finished in 0.00s
+thread 'fspath::tests::a_join_with_an_empty_base_is_the_rest_alone_as_node_has_it' (3506744) panicked at crates/loom-engine/src/fspath.rs:249:9:
+  left: "/projects"
+ right: "projects"
+EXIT-mutants-r2=0
+EXIT=0

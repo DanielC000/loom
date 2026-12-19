@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7073-the-ticker-never-checks-for-a-cleared-lock",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one",
+  "check": "(S) B's stale lock filed one stale event and, once removed, one cleared event naming the project and the repository -- expected [1,1,\"8dfe84ec-e521-4493-860a-05f7f869e29b\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-h8drwf\"] got [1,0,null,\"<path>\"]",
+  "error": null,
+  "confirmation": {
+   "status": "unmutated-red",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) B's stale lock filed one stale event and, once removed, one cleared event naming the project and the repository -- expected [1,1,\"2178c805-5588-4dab-a340-b95b94f03328\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-UNRzJd\"] got [1,0,null,\"<path>\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) B's stale lock filed one stale event and, once removed, one cleared event naming the project and the repository -- expected [1,1,\"49bc83e0-c2bd-4dac-aa51-315123004a29\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Grl4g9\"] got [1,0,null,\"<path>\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "other",
+     "check": null,
+     "error": "Error: EEXIST: file already exists, open '<home>\\AppData\\Local\\Temp\\ljr-1wW7f0\\.git\\index.lock' |     at Object.openSync (node:fs:560:18) |     at Object.writeFileSync (node:fs:2444:35) |     at plant"
+    }
+   ]
+  },
+  "judgeSha": "87b23935bd2a469eadcc2e27cf93d8fd189d8971",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T10:24:28.027Z"
+ }
+]

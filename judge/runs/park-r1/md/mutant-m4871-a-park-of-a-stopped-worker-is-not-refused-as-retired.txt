@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-busy-worker-a-stopped-worker-and-every-bad-wake-window  worker_park refuses a worker of another manager with not your worker, a mid-turn worker with busy, a stopped worker with retired, and every bad wake window with an error, whole and with nothing changed: the worker stays live, files no event and no wake, and the busy worker parks once its turn is over  (11 checks, 72830ms)
+        x a park of a stopped worker is refused retired, whole, naming worker_resume, and changes nothing -- expected [false,{"parked":false,"refused":true,"reason":"retired","message":"this worker was stopped (retired); worker_resume brings it back, a park does not apply"},{"processState":"dangling","parked":null,"parkedWakeAt":null,"wakes":[],"events":["1e1b376b-a381-414d-bc34-73390be50186"],"boots":1,"archived": got [false,{"parked":false,"refused":true,"reason":"not-live","message":"this worker has no live process to park"},{"processState":"dangling","parked":null,"parkedWakeAt":null,"wakes":[],"events":["1e1b376b-a381-414d-bc34-73390be50186"],"boots":1,"archived":true}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:15128) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-busy-worker-a-stopped-worker-and-every-bad-wake-window: kept <home>\AppData\Local\Temp\judge-failures\worker-park-refusals-leave-the-worker-untouched-for-another-managers-worker-a-bu-1796435123375.log
+
+EXIT=1

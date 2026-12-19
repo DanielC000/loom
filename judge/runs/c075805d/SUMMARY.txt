@@ -1,0 +1,22 @@
+Card c075805d: the usage-record merge, reader rule and compare-and-clear, ported to Rust from primary 991fc98c8, 71f33c042 and 002172660.
+Every log is a judgebox (Linux, rustc 1.99.0) run through box.sh -> gated-run --remote, scrubbed, read to its EXIT= line. Windows is NOT run here: windows-cargo-request.json is the request.
+Record: docs/decisions/c075805d-usage-record-merge-and-compare-and-clear.md. The judge reference copy is still pinned at 313af381 and does not contain these fixes.
+
+FIX ROUND (review 332ce4cc), FINAL TIP 42ec1e153 (code last changed in 33d6510db; later commits are docs and logs). Superseded evidence: the first-round tip below.
+fmt-42ec1e15.txt, clippy-42ec1e15.txt, xtask-42ec1e15.txt   EXIT=0 each
+test-engine-42ec1e15.txt (claude_usage: 60 passed), test-loom-42ec1e15.txt (rate_limit:: usage:: wake::: 69 passed)   EXIT=0
+test-workspace-42ec1e15.txt  EXIT=0: cargo test --workspace, LOOM_TEST_NO_SKIP=1, one run, 5305 passed, 0 failed (run detached on the box, log fetched through gated-run)
+mutants2/: m13 (re-killed at an assertion), m16 (ceil), m20 (park cleared before the reads), each killed at an assertion, panic lines read.
+fmtfix-d51ef181.txt: the box's rustfmt patch for the round, applied once.
+w-cargo-2/: the FIX-ROUND Windows verdict, run 49921026966 (request c075805d-cargo-2, snapshot c456fe889, source merge 255727508 = rust-port f3d448a52 + a92a4d9cb, whose crates are those of 33d6510db): windows 9/9 expectTests ok incl. the new symlink and watcher tests, 98 passed 0 failed; linux ok, 102 passed (the 3 Windows-only tests are absent there by design). Its SUMMARY.txt is collect.mjs's own.
+w-cargo-1/: SUPERSEDED Windows evidence, run 49913997424 (request c075805d-cargo-1, snapshot d284ea1f4, source merge d680ba096 = rust-port f3d448a52 + 28bf47e93, the FIRST-ROUND tip): windows 7/7 expectTests ok, 96 passed 0 failed; linux ok, 101 passed (the 2 Windows-only tests are absent there by design). It tests the code BEFORE the fix round, so it proves nothing about the fix-round tip; the Windows request for that tip is windows-cargo-request.json (tag c075805d-cargo-2). Its SUMMARY.txt is collect.mjs's own.
+
+FIRST-ROUND TIP 3da84af98 (code last changed in 76ea94c4b)
+fmt-3da84af9.txt        EXIT=0
+clippy-3da84af9.txt     EXIT=0   (--workspace --all-targets -D warnings)
+xtask-3da84af9.txt      EXIT=0   (cargo xtask ci)
+test-workspace-3da84af9.txt  EXIT=0  cargo test --workspace, LOOM_TEST_NO_SKIP=1: 5304 passed, 0 failed. The first attempt's ssh client was killed by the Windows host's memory reaper; the box run was
+                             repeated detached on the box (nohup, output to a remote file) and the log fetched through gated-run, so its source-sha line is the box archive's.
+Earlier: test-engine-772ca337.txt (claude_usage, 59 passed), test-loom-772ca337.txt (rate_limit:: usage:: wake::, 68 passed), fmtfix-*.txt (the box's rustfmt patch, applied once).
+mutants/: 22 mutations on cd9cd4b69 (m19 re-run on 76ea94c4b). 21 killed on the first run, m19 survived and was killed by a new test, see the record.
+No harness scenario or mutant was run, edited or skipped. Not run: Windows, the filtered judge families (the reference copy does not carry these rules; see the record).

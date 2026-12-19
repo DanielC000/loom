@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c-lane2/packages/daemon/.judge-mutant-m6568-the-batch-has-no-empty-stage-probe/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:42<-runner.mjs:280 merge_batch: answered 4464ms
+FAIL  merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree  a branch whose second commit repeats a file another branch already landed is dropped whole at assembly with an empty-commit reason, and its first commit does not reach the batch  (4 checks, 69164ms)
+        x one drop event names the mixed branch with the same reason, not a conflict -- expected [1,"loom/ba7c34318288: cherry-pick of fde27f1 produced an empty commit — its content was already present in the batch tree; dropping this branch rather than risk amending an unrelated commit",false] got [1,"loom/ba7c34318288: commit failed while landing commit fde27f1: On branch loom/6e988f4ac7eb\nnothing to commit, working tree clean",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1811022) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree: kept <home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/t/judge-failures/merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-1796780000027.log
+
+EXIT=1

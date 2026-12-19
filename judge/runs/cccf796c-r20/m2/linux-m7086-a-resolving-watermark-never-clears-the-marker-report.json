@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7086-a-resolving-watermark-never-clears-the-marker",
+  "firstPass": "killed",
+  "scenario": "db-boot-sweep-files-one-finalize-withheld-event-and-nudge-per-break-not-per-worker-or-boot-and-files-again-after-a-repair",
+  "check": "boot 3 (repaired row PLANTED): the marker is cleared, no event and no nudge were added, and the workers stay unfinalized (never landed) -- expected [null,1,0,[0,0]] got [{\"cause\":\"unreadable\",\"detectedAt\":\"2026-12-12T09:01:33.589Z\",\"nudgedAt\":\"2026-12-12T09:01:33.739Z\"},1,0,[0,0]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "boot 3 (repaired row PLANTED): the marker is cleared, no event and no nudge were added, and the workers stay unfinalized (never landed) -- expected [null,1,0,[0,0]] got [{\"cause\":\"unreadable\",\"detectedAt\":\"2026-12-12T09:05:53.322Z\",\"nudgedAt\":\"2026-12-12T09:05:53.576Z\"},1,0,[0,0]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "boot 3 (repaired row PLANTED): the marker is cleared, no event and no nudge were added, and the workers stay unfinalized (never landed) -- expected [null,1,0,[0,0]] got [{\"cause\":\"unreadable\",\"detectedAt\":\"2026-12-12T09:10:12.926Z\",\"nudgedAt\":\"2026-12-12T09:10:13.079Z\"},1,0,[0,0]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "339156c5c6ee5f2f57e9d65ed0226ed9283134cc",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T08:21:13.665Z"
+ }
+]

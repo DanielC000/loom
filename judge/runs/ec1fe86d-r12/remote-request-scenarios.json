@@ -1,0 +1,16 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "pty-manager-idle-nudge-carries-no-linked-fixes-line-for-a-landed-fix-escalation-relocated-onto-its-board",
+    "pty-companion-turn-killed-by-a-usage-cap-is-replayed-with-its-reply-route-and-owner-text",
+    "pty-usage-cap-park-holds-queued-messages-and-replays-the-killed-turn-before-them",
+    "pty-companion-refresh-types-the-persona-again-with-no-clear-and-leaves-history-and-viewer-untouched",
+    "pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history",
+    "pty-escalation-notice-states-its-filing-instant-and-the-cards-column-read-at-delivery",
+    "pty-escalation-notice-of-a-card-deleted-while-queued-is-still-delivered-and-says-the-column-is-unknown"
+  ],
+  "tag": "ec1fe86d-r12-scen",
+  "retention_days": 7
+}

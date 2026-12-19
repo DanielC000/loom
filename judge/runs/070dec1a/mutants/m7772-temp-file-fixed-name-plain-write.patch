@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/shutdown_marker.rs b/crates/loom/src/shutdown_marker.rs
+index 2298884c3..94be9d10d 100644
+--- a/crates/loom/src/shutdown_marker.rs
++++ b/crates/loom/src/shutdown_marker.rs
+@@ -131,8 +131,8 @@ fn store(home: &Path, ticket: u64, text: &str, detail: &str, guard: &Guard) {
+     // @decision 070dec1a — the temp file is created exclusively under a name no earlier write used: a link planted at the name makes the creation
+     // fail, and the marker is then not written (fail-safe), never written through the link.
+     let replaced = std::fs::create_dir_all(home).and_then(|()| {
+-        let temp = home.join(format!("{FILE_NAME}.{}.{ticket}.tmp", std::process::id()));
+-        let mut file = std::fs::OpenOptions::new().write(true).create_new(true).open(&temp)?;
++        let temp = home.join(format!("{FILE_NAME}.tmp"));
++        let mut file = std::fs::OpenOptions::new().write(true).create(true).truncate(true).open(&temp)?;
+         let renamed = file.write_all(text.as_bytes());
+         drop(file);
+         let renamed = renamed.and_then(|()| std::fs::rename(&temp, &path));

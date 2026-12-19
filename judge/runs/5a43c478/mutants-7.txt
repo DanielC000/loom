@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=3248572KB min=524288KB waited=1s at 2026-12-13T12:13:41.278Z
+judgebox run, commit 1467ac4cc956bf5cde73b7ad63f59c10151a7c4c tree 70d8029bbce4f31b5d6836b1eea3e50c7bc956c5 (card 5a43c478, leg mutants-fix2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/5a43c478/mutants-fix2.json m7404
+MEM MemAvailable: 10527700 kB
+== control (unmutated): loom lib a_configured_root_has_its_dots_folded  ran=1 failed=0
+== m7404 lexical-parent-fold-removed  file=crates/loom/src/deploy_staleness/source.rs  filter=a_configured_root_has_its_dots_folded
+-  folded.pop();
++  
+m7404 KILLED ran=1 failed=1
+test deploy_staleness::tests::a_configured_root_has_its_dots_folded_like_path_resolve ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 834 filtered out; finished in 0.00s
+thread 'deploy_staleness::tests::a_configured_root_has_its_dots_folded_like_path_resolve' (1915003) panicked at crates/loom/src/deploy_staleness/tests.rs:594:5:
+  left: None
+ right: Some("<home>/loom-judge/5a43c478-mutants-fix2-29523/crates/loom/cg-dotted-root-1915002-dd6d63b6027645aeb6aa3da7491b109e")
+EXIT-mutants-fix2=0
+EXIT=0

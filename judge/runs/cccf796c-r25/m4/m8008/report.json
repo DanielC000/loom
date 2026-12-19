@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8008-lang-accepts-any-letters-and-dashes-r25",
+  "firstPass": "killed",
+  "scenario": "db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed",
+  "check": "(2) a malformed /voice or /lang answers its usage line each and leaves the row as it was (TS L134, L137 and L140) -- expected [[\"Usage: /voice on|off|auto\",\"Usage: /lang <code> — e.g. /lang en, /lang pt-BR\",\"Usage: /lang <code> — e.g. /lang en, /lang pt-BR\",\"🪪 Channel: in-app\\nChat: 2b417b6d-9e79-4aa4-b6ae-b1cfc92c",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) a malformed /voice or /lang answers its usage line each and leaves the row as it was (TS L134, L137 and L140) -- expected [[\"Usage: /voice on|off|auto\",\"Usage: /lang <code> — e.g. /lang en, /lang pt-BR\",\"Usage: /lang <code> — e.g. /lang en, /lang pt-BR\",\"🪪 Channel: in-app\\nChat: b29ac60b-7eb9-44af-a637-ee209b1b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) a malformed /voice or /lang answers its usage line each and leaves the row as it was (TS L134, L137 and L140) -- expected [[\"Usage: /voice on|off|auto\",\"Usage: /lang <code> — e.g. /lang en, /lang pt-BR\",\"Usage: /lang <code> — e.g. /lang en, /lang pt-BR\",\"🪪 Channel: in-app\\nChat: 3076b0a1-7b4b-4194-928e-a0b118d9",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6eada97186c4af1a4d3af88a223b77187de47530",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:37:53.622Z"
+ }
+]

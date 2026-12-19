@@ -1,0 +1,5 @@
+mem=3518932
+BAD  m3240-a-torn-latch-at-the-key-an-unresolvable-repository-walks-up-to-is-no-longer-attributed-to-it  exit=0  SURVIVED  4s
+BAD  m3241-a-torn-latch-healed-in-place-is-deleted-as-a-migrated-source-although-it-is-the-write-target  exit=0  SURVIVED  5s
+
+0/2 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

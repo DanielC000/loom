@@ -1,0 +1,29 @@
+RAM-GATE FreePhysicalMemory=3524028KB min=2621440KB waited=11s at 2026-12-01T23:15:19.636Z
+(node:42952) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[shard 0] (node:39676) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 0] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] (node:10424) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 1] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 0] PASS  merge-canonical-unstaged-edit-on-a-branch-path-refuses-before-the-gate  a canonical file edited but not staged on a path the branch also changes refuses the confirm before the gate runs, with the file untouched, the branch kept and a merge_rejected event, and a reason that sends the manager to the Platform Lead rather than to a rebase  (8 checks, 30054ms)
+[shard 0] PASS  worker-spawn-without-a-card-gets-its-own-worktree-counts-toward-the-cap-reports-without-a-board-move-and-lands-without-touching-the-board  a worker_spawn with no taskId answers a worker with its own worktree and branch and no card, two of them never share either, a reviewer of a no-commit profile spawns beside a live card worker, the reviewer's done report auto-retires it with no warning and leaves the card where it was, a plain cardless worker's done report with no commits warns and stays live, a cardless worker with a commit lands through worker_merge_confirm without moving any card, and a cardless spawn fills a slot of a cap of two  (17 checks, 24562ms)
+[shard 0] PASS  git-canonical-calls-ignore-a-replace-ref-planted-in-the-shared-repo  a refs/replace entry planted over a worker's tip does not change the review's changed files or its own-tip subject  (3 checks, 27379ms)
+[shard 0] PASS  mcp-companion-task-surface-omits-tasks-create-and-tasks-update-and-keeps-every-other-tool  a companion's loom-tasks tool list lacks exactly tasks_create and tasks_update while a worker's and a manager's keep both and carry the companion's full list besides, and a worker's tasks_create still files a card on the board  (10 checks, 9506ms)
+[shard 0] PASS  companion-config-create-needs-a-token-and-a-chat  creating a companion config without a bot token or without an allowed chat id is refused with a 400 naming the missing field, and nothing is stored  (9 checks, 449ms)
+[shard 0] PASS  orch-worker-reads-and-recovery  a manager reads a worker's transcript and filed reports and runs the recovery levers on it, and cannot reach another project's worker  (23 checks, 36729ms)
+[shard 0] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+[shard 1] PASS  merge-solo-landing-commit-message-follows-the-two-project-switches  a solo landing writes the four reserved trailers and the worker commit log by default, either one can be switched off on its own through the project's orchestration config, and the task still reads as merged by content with its sha in every combination  (28 checks, 221871ms)
+[shard 1] PASS  merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks  a branch landed by hand that then gains a commit on a new path still runs the gate and is not a gate-skipped finish, and one that gains a new edit of a landed path is not finished as already landed, with its branch and worktree untouched  (3 checks, 59887ms)
+[shard 1]         > callSettled b1-idle-r2-parks.mjs:129<-runner.mjs:280 worker_merge_confirm: answered 9302ms
+[shard 1] PASS  idle-notice-for-a-worker-whose-merge-waits-for-the-gate-lane-names-the-queued-phase  a worker idle while its branch's merge gate waits behind another gate for the lane draws the fyi merge notice with the queued phase, not the running one  (8 checks, 60494ms)
+[shard 1] PASS  pty-merge-whose-gate-lands-the-branch-itself-and-fails-records-the-rejection-but-tells-the-manager-nothing  a merge whose gate squash-merges the worker's branch into the canonical repo itself and then exits 1 is still answered merged false for a failed gate, files one merge_rejected event marked suppressed and answers notified false, and the manager is sent no rejection note for that worker, while the same plain red for another worker sends its note, files an event that is not suppressed and answers notified true  (8 checks, 55227ms)
+[shard 1]         > callSettled merge-quarantine.mjs:389<-runner.mjs:280 merge_batch: went pending (op 73a28627-a36a-437f-b748-a386423783f7) 13550ms
+[shard 1]         > merge-quarantine-batch-candidate-commit-raise: the batch merge_batch call went pending (op 73a28627-a36a-437f-b748-a386423783f7): read from gate_status and the manager's settle note
+[shard 1]         > callSettled merge-quarantine.mjs:415<-runner.mjs:280 merge_batch: answered 1179ms
+[shard 1]         > callSettled merge-quarantine.mjs:419<-runner.mjs:280 merge_batch: answered 10180ms
+[shard 1] PASS  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (16 checks, 93542ms)
+[shard 1] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+11/11 scenarios green, 133 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries (2 shards)
+EXIT=0

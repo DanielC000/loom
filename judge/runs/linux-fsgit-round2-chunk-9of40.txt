@@ -1,0 +1,33 @@
+chunk 9/40: 13 of 523 scenarios
+merge-gate-status-and-gate-next
+db-legacy-capability-rows-are-rewritten-only-when-pristine
+db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin
+vault-commit-never-runs-a-hand-planted-hook-fsmonitor-or-signing-program
+mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home
+orch-gate-history-cancelled-outcome-and-failing-test
+rest-project-write-and-read-responses-mask-session-env
+tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap
+contract-tools-list-worker
+e2e-terminal-shell-echo
+orch-events-search-and-idle-report
+platform-lead-own-lifecycle
+session-start-ready
+
+(node:17279) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  merge-gate-status-and-gate-next  the merge-gate status reports cadence and counters, gate-next marks the next landing as gated, and unknown projects or repos are 404  (9 checks, 980ms)
+PASS  db-legacy-capability-rows-are-rewritten-only-when-pristine  at boot a github capability row still on the old npx shape moves to the managed binary, an image-gen row on the old npx shape moves to the pinned npm install, a hand-customised or differently-kinded row is left byte for byte as it was, and a second boot changes nothing  (7 checks, 4203ms)
+PASS  db-binding-a-project-pins-its-repo-and-deleting-it-retires-the-pin  creating a project pins the real top level of its primary repo and of each extra repo at bind time, without a pin for a repo that is not bound, and deleting the project retires its own pins and no other project's  (7 checks, 1117ms)
+PASS  vault-commit-never-runs-a-hand-planted-hook-fsmonitor-or-signing-program  a vault write through the human route still commits when the vault's own git carries a hand-planted pre-commit hook, a post-commit hook, a core.fsmonitor script or commit.gpgsign with a failing gpg.program, and none of the three runs, while the same hook, monitor and signer do run under a plain git command in a control vault  (1 checks, 623ms)
+PASS  mcp-operational-home-project-refuses-manager-profiles-like-the-reserved-home  a project whose repo path is the operational home refuses a manager-role profile by the Lead's agent_update, profile_assign, a profile role flip and a template, while worker-role profiles and an ordinary project are unaffected and no manager session can start there  (20 checks, 10781ms)
+PASS  orch-gate-history-cancelled-outcome-and-failing-test  a cancelled worker gate reads outcome cancelled and never reject, and a rejected row recovers the failing test name from the gate output  (9 checks, 53303ms)
+PASS  rest-project-write-and-read-responses-mask-session-env  create, rename, config PATCH, archive, restore, the archived list and the setup project-init (vault and git) answer with sessionEnv values as same-length filler, never touch the stored value, add no sessionEnv to a bare project and prune an empty one  (42 checks, 1506ms)
+PASS  tasks-decisions-for-sha-sigil-stores-symbols-and-size-cap  decisions_for verifies sha: anchors against real history, refuses a path escape, reads the adr and investigations stores, resolves a symbol to its file, and names a file too large to scan  (15 checks, 5272ms)
+PASS  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 5007ms)
+PASS  e2e-terminal-shell-echo  a plain shell spawned over REST streams a typed command's real output to a loopback viewer, and is listed until deleted  (9 checks, 195ms)
+PASS  orch-events-search-and-idle-report  events_search filters by kind and session, validates kinds, and idle_report records a snooze  (8 checks, 4894ms)
+PASS  platform-lead-own-lifecycle  idle_report snoozes, resume_doc_check contains its paths, recycle_me hands the seat to a successor and end_me stops the Lead  (14 checks, 17169ms)
+PASS  session-start-ready  a session boots the external engine, captures its engine id via the hook and reaches ready  (5 checks, 4528ms)
+
+13/13 scenarios green, 153 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 9/40 EXIT=0

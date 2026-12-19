@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not  a no-op repo path rebind or a rename keeps the watermark and files nothing, a rebind to another repo deletes the watermark and files one low rebind event naming both paths, the next boot re-seeds the new repo's tip without an alert, and a stale watermark read against the new repo is a loud alert  (12 checks, 9489ms)
+        x the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,"low","rebind",true,"primary","<home>\\AppData\\Local\\Temp\\ljr-qwb0cO/","<home>\\AppData\\Local\\Temp\\ljr-CK5j0i"] got [{"branch":"master","sha":"e682adf16ec65c614b9f82ae4cd78a63c1f555fe"},0,null,null,null,null,null,null]
+        x the next boot's first sight stores the new repo's tip and files no further alert -- expected ["b670abc8cd57895fcfd7296d828f09410790c978",1] got ["e682adf16ec65c614b9f82ae4cd78a63c1f555fe",1]
+        x control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,"high",true] got [1,"high",true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:48848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-even-1795921628524.log
+
+EXIT=1

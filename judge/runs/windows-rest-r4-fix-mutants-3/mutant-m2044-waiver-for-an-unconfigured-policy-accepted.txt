@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-card-policy-waiver-routes-validate-record-audit-and-revoke  the human waiver routes refuse a bad body with a 400 and record nothing, a valid waiver flips the requirement to waived and files a waive event, a re-post updates in place, a revoke flips it back, files a revoke event and leaves the sibling kind waived, and a no-op revoke files nothing  (17 checks, 3351ms)
+        x (W1) every bad waiver is refused with the right status -- expected [["unknown task",404],["missing reason",400],["blank reason",400],["unknown requirement kind",400],["malformed policy id",400],["a policy id no configured policy has",400]] got [["unknown task",404],["missing reason",400],["blank reason",400],["unknown requirement kind",400],["malformed policy id",400],["a policy id no configured policy has",200]]
+        x (W1) the unknown policy id is named in the refusal -- {"ok":true}
+        x (W1) no rejected call recorded a waiver or filed an event -- expected ["unmet",0] got ["unmet",2]
+        x (W2) exactly one waive event names the card, policy, requirement, reason and project -- expected [["8fc952ce-6372-4f44-a090-921faddd5de4","waive","p1","approved-request","owner approved out of band","6a5ea043-24cf-4bb4-bc46-ff2d289636d2"]] got [["8fc952ce-6372-4f44-a090-921faddd5de4","waive","p1","approved-request","owner approved out of band","6a5ea043-24cf-4bb4-bc46-ff2d289636d2"],["8fc952ce-6372-4f44-a090-921faddd5de4","waive","ghost","approved-request","r","6a5ea043-24cf-4bb4-bc46-ff2d289636d2"],["8fc952ce-6372-4f44-a090-921faddd5de4"
+        x (W1) with an unreadable stored policy list a waiver cannot be validated and is refused -- expected 400 got 200
+        x (W1) the refused waiver filed no event -- expected 6 got 7
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 17 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:20840) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

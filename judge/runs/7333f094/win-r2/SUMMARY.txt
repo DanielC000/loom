@@ -1,0 +1,18 @@
+sourceTree=d9a43a4de0250d467ff2a907b1b2a8f1ef454709
+snapshotTree=16978f8e94f8b4182d9e9e44e4fafc254782e24e
+jobsPlanned=2
+mode=cargo
+tag=7333f094-cargo-r2
+oses=windows,linux
+packages=loom-gateway,loom-contract
+locked=true
+testFilter=secret::tests::,atomic_write::
+expectTests=secret::tests::a_file_symlink_to_an_empty_outside_file_is_replaced_not_written_through,secret::tests::a_hard_link_to_an_empty_outside_file_is_replaced_not_written_through,secret::tests::a_dangling_symlink_is_replaced_and_its_target_is_never_created,secret::tests::a_symlink_to_an_outside_file_holding_a_valid_key_is_not_adopted,secret::tests::a_link_is_seen_as_no_key_even_when_it_points_at_a_valid_one,secret::tests::a_directory_link_at_the_key_is_never_written_through,secret::tests::a_real_directory_in_the_key_slot_is_the_one_refusal_and_is_left_untouched,secret::tests::a_link_is_removed_once_and_the_rename_tried_again_and_its_target_is_left_alone,secret::tests::a_link_that_blocks_the_rename_is_removed_and_the_rename_then_lands,secret::tests::a_transient_failure_is_retried_with_the_shared_backoff_and_then_lands,secret::tests::a_temp_name_that_is_taken_is_skipped_for_a_fresh_one_and_never_written_through,secret::tests::when_every_temp_name_is_taken_the_write_fails_and_nothing_is_written_through,secret::tests::the_retry_limit_handed_to_the_key_write_is_the_one_the_rename_uses,secret::tests::every_key_that_is_replaced_is_warned_about_without_its_content,secret::tests::a_file_that_is_not_exactly_a_key_is_replaced_by_a_real_one,secret::tests::a_valid_key_is_used_and_left_byte_for_byte_alone
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=42 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0b5d6ee098799656c0ed2ec86a186315c552d225	run=50468133166.1
+windows-cargo	EXIT=0	tests=36 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=0b5d6ee098799656c0ed2ec86a186315c552d225	run=50468133166.1

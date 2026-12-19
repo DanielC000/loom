@@ -1,0 +1,15 @@
+// The stand-in ssh the 26ff2ea5 box legs used (LOOM_SSH_RUN_STUB=<this file as .mjs>, KH_DIR=<run dir>): the real ssh with this run's OWN known_hosts file and no global one,
+// so no call reads or writes the owner's ~/.ssh/known_hosts; every call is logged to calls.txt with how many entries that file held before it.
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+const dir = process.env.KH_DIR;
+const args = process.argv.slice(2);
+const khFile = path.join(dir, "known_hosts");
+const entries = fs.existsSync(khFile) ? fs.readFileSync(khFile, "utf8").split("\n").filter(Boolean).length : 0;
+fs.appendFileSync(path.join(dir, "calls.txt"), `known_hosts entries-before=${entries}\n`);
+const extra = ["-o", `UserKnownHostsFile=${khFile}`, "-o", "GlobalKnownHostsFile=/dev/null", "-o", "StrictHostKeyChecking=accept-new"];
+const at = args.indexOf("--");
+const final = at < 0 ? [...extra, ...args] : [...args.slice(0, at), ...extra, ...args.slice(at)];
+spawn("ssh", final, { stdio: "inherit" }).on("exit", (c) => process.exit(c ?? 255));

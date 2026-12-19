@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=27833064KB min=2621440KB waited=0s at 2026-12-19T09:42:41.080Z
+OK   m8690-a-worker-kickoff-is-bannered  exit=1  killed (rule-3 confirmed) by pty-kickoff-banner-warns-a-new-project-claim-only-on-a-board-of-more-than-ten-cards-and-never-on-a-conditional-or-quoted-claim-or-a-worker: x a worker whose kickoff makes the same claim on the 11-card board gets no banner and still gets the kickoff -- expected [false,true] got [true,true]  334s
+OK   m8691-a-lead-without-loom-dev-is-handed-the-dev-addendum  exit=1  killed (rule-3 confirmed) by pty-platform-lead-first-turn-carries-no-dev-addendum-without-loom-dev-at-spawn-and-at-recycle: x the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,0] got [true,1]  108s
+OK   m8692-a-lead-under-loom-dev-loses-the-dev-addendum  exit=1  killed (rule-3 confirmed) by pty-platform-lead-first-turn-carries-the-dev-addendum-exactly-once-under-loom-dev-at-spawn-and-at-recycle: x the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,1] got [true,0]  107s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

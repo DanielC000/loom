@@ -1,0 +1,82 @@
+RAM-GATE FreePhysicalMemory=13468944KB min=2621440KB waited=3s at 2026-12-18T12:45:32.147Z
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\dist\index.js
+chunk 23/40: 35 of 1386 scenarios
+project-purge-archived-only-and-confirmed
+db-legacy-config-history-masks-cleartext-secrets
+db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline
+db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys
+db-a-merge-through-the-rest-route-leaves-one-settled-pass-row-for-the-workers-merge-key
+db-first-boot-with-the-dev-flag-seeds-the-platform-home-and-auditor-once
+db-setup-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted
+session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume
+manager-checkout-after-a-reset-made-while-main-is-detached-refuses-the-same-tip-again-and-files-a-fresh-alert
+merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart
+git-writer-commit-during-a-merge-queues-behind-it-and-finds-nothing-staged-to-steal
+boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark-row-exists
+vault-write-never-initialises-a-repo-inside-a-repo-it-does-not-own
+merge-quarantine-clear-of-a-missing-repository-s-torn-latch-lifts-it-and-its-file-for-good-by-path-or-by-id
+vault-write-refuses-a-sibling-directory-sharing-the-vault-name-prefix
+worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction
+mcp-refused-done-report-previews-queued-direction-as-a-marked-fragment-without-the-delivery-header-and-leaves-the-queue-untouched
+mcp-scoped-connections-reach-only-their-own-project
+mcp-card-repo-key-retarget-is-refused-while-a-stopped-worker-keeps-its-worktree-or-branch-and-allowed-once-both-are-gone
+session-kickoff-once-never-on-resume-and-handoff-on-recycle
+a-parked-worker-whose-engine-transcript-is-gone-is-dead-and-no-longer-holds-its-task-so-a-spawn-on-it-is-accepted
+pty-companion-turn-killed-by-a-usage-cap-is-replayed-with-its-reply-route-and-owner-text
+pty-fired-schedule-appends-its-prompt-after-the-agents-own-prompt-for-a-manager-and-a-workspace-auditor
+pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-last
+cli-parses-its-arguments-and-refuses-bad-ones
+ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written
+rest-pending-bindings-queue-lists-requested-bindings-until-the-requesting-agent-is-granted
+rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head
+session-spawn-disallowed-tools-per-role
+contract-manager-continuation-text
+e2e-settings-platform-bounds-and-merge
+merge-quarantine-present-index-lock
+persist-restart-keeps-state
+session-grant-drift-and-repin
+config-tiers-human-elevated-agent
+
+(node:7028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  project-purge-archived-only-and-confirmed  an archived project can be purged only with its exact name, after a preview, and an active or unknown one is refused  (10 checks, 1903ms)
+PASS  db-legacy-config-history-masks-cleartext-secrets  config history rows written before masking existed have their sessionEnv values and alert-webhook url masked in place at boot, in the route and in the stored bytes, siblings and row counts untouched, and a second boot changes nothing  (42 checks, 5159ms)
+PASS  db-mainline-repos-registry-repath-resets-only-that-keys-baseline-and-removing-a-key-drops-its-baseline  re-pathing one key of the repos registry resets that key's watermark only and files one event naming it, and removing a key drops its watermark and files one event with no target path  (12 checks, 5181ms)
+PASS  db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys  permanently deleting a project that has landed commits succeeds and removes its ledger rows and every mainline app_meta key it owns (watermark, trust, branch-gone boundary), while a sibling project's rows and a project that never landed are untouched  (6 checks, 4148ms)
+PASS  db-a-merge-through-the-rest-route-leaves-one-settled-pass-row-for-the-workers-merge-key  a worker merged only through the REST merge route has no pending_gate_ops row before the call and exactly one settled row with a pass verdict under its merge key after it, and the merge landed  (3 checks, 33074ms)
+PASS  db-first-boot-with-the-dev-flag-seeds-the-platform-home-and-auditor-once  a daemon booted with LOOM_DEV=1 seeds the core profiles, the platform-lead and Platform-audit profiles and a reserved Loom Platform home holding exactly the Platform Lead and Platform Auditor agents, and a second boot adds no profile and keeps the same home and agents  (5 checks, 3360ms)
+PASS  db-setup-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted  a setup home stored archived and without its id marker is found by name on the next boot: the marker is stamped onto it and no second, live home is minted  (1 checks, 3229ms)
+PASS  session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume  a session's log file opens with a reopen line naming a fresh spawn, and after a stop and a resume the earlier text is still there followed by a reopen line naming a resume  (9 checks, 12173ms)
+PASS  manager-checkout-after-a-reset-made-while-main-is-detached-refuses-the-same-tip-again-and-files-a-fresh-alert  when the owner's reset runs while canonical is on a detached HEAD it adopts nothing, so after a hand commit on main and a reset the same switch to main is refused again with a message that the alert was just filed, and a second HIGH alert with the same from and to is on file  (7 checks, 34157ms)
+PASS  merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 3 missing folders sharing torn json latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 5409ms)
+PASS  git-writer-commit-during-a-merge-queues-behind-it-and-finds-nothing-staged-to-steal  a REST git commit sent while a solo merge's own commit is held in a pre-commit hook answers only after the merge landed, with nothing to commit, and no stray commit lands  (4 checks, 35737ms)
+PASS  boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark-row-exists  after a restart over a daemon database whose watermark row for the project was removed while it was stopped, a worker whose trailer commit is on main is finalized and no withheld event is filed  (5 checks, 110083ms)
+PASS  vault-write-never-initialises-a-repo-inside-a-repo-it-does-not-own  a vault write whose vault is a folder of some other git repository, or a folder made to look like a bare repository inside one, writes the file but commits nothing and creates no repository of its own, while a vault in no repository at all is initialised and committed  (4 checks, 1519ms)
+PASS  merge-quarantine-clear-of-a-missing-repository-s-torn-latch-lifts-it-and-its-file-for-good-by-path-or-by-id  a torn latch of a registered repository that is missing at boot is listed as a placeholder for it and is lifted by a clear by the repository's path or by the latch id, the torn file is swept, and a later boot lists nothing for it  (6 checks, 5847ms)
+PASS  vault-write-refuses-a-sibling-directory-sharing-the-vault-name-prefix  vault_write with a path that climbs to a sibling directory whose name starts with the vault's own is refused as a traversal while the vault does not exist yet, and writes nothing there  (9 checks, 7324ms)
+PASS  worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction  a worker whose turn ended on an in-progress card with no report is reminded to call worker_report once; the turn that reminder starts ends unreported too and draws no second reminder, read after a worker spawned later has drawn its own first reminder; a worker_message from its manager then re-opens the episode and the next turn end draws one more reminder  (4 checks, 407467ms)
+PASS  mcp-refused-done-report-previews-queued-direction-as-a-marked-fragment-without-the-delivery-header-and-leaves-the-queue-untouched  a done report refused while manager direction is queued previews each queued instruction marked as a preview only, cut with an ellipsis, without the manager frame header and with the instruction's own words, names the live queue depth beside the manager-authored count, words the same unchanged set again as refused again and a changed set as a new refusal, and leaves the queued entries byte for byte as they were and still framed  (19 checks, 17835ms)
+PASS  mcp-scoped-connections-reach-only-their-own-project  a project-scoped connection can be granted and used only by agents of its own project (by id and by name), a global one by any, a foreign project's agent cannot be granted it, and asking for it by name is refused exactly like a name that never existed  (18 checks, 13505ms)
+PASS  mcp-card-repo-key-retarget-is-refused-while-a-stopped-worker-keeps-its-worktree-or-branch-and-allowed-once-both-are-gone  on a two-repo project tasks_update and the human route refuse to retarget a card's repoKey while any session bound to it (even a stopped one) still holds its worktree on disk or its branch in the old repo, the refusal leaves the key unchanged, the retarget succeeds only once both are gone, and an unrelated card with no session retargets freely  (17 checks, 12922ms)
+PASS  session-kickoff-once-never-on-resume-and-handoff-on-recycle  a worker's kickoff reaches its engine exactly once, a resume delivers nothing new, and a recycled manager's successor receives its continuation exactly once  (9 checks, 50906ms)
+PASS  a-parked-worker-whose-engine-transcript-is-gone-is-dead-and-no-longer-holds-its-task-so-a-spawn-on-it-is-accepted  PLANTED: while a worker is parked a spawn on its task is refused naming it; after the scenario deletes the parked worker's engine transcript (no product route removes it) a human resume fails on it and marks the row resumability dead, the park no longer holds the task and the same spawn is accepted  (6 checks, 29529ms)
+PASS  pty-companion-turn-killed-by-a-usage-cap-is-replayed-with-its-reply-route-and-owner-text  a companion's in-app owner turn that a usage-cap park interrupted is typed again by the watcher's resume and its tool call is proposed again, not refused for a missing route or missing owner text  (7 checks, 17120ms)
+PASS  pty-fired-schedule-appends-its-prompt-after-the-agents-own-prompt-for-a-manager-and-a-workspace-auditor  a fired manager schedule with a prompt starts a session whose first turn is the agent's own prompt and the where-things-live block followed by a delimited Scheduled task block, the same schedule without a prompt gives the same turn without that block, and a workspace auditor schedule gives the agent's own prompt alone or followed by the block  (15 checks, 47623ms)
+PASS  pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-last  a wake-parked idle notice held while the manager sleeps is carried, at the end of that turn, by the turn that drains the one line queued behind it, in one block ahead of that line  (9 checks, 49895ms)
+PASS  cli-parses-its-arguments-and-refuses-bad-ones  loom --help and -h list the commands, --version and -v print the daemon's version, and an unknown command or flag, a port outside 1-65535 or not a number, and an unknown or empty update channel exit 2 with a message naming the problem and nothing on stdout  (33 checks, 2337ms)
+PASS  ws-term-stdin-at-a-companion-session-is-refused-and-the-repaint-behind-it-is-honoured-while-a-manager-session-is-written  a stdin frame sent on /ws/term to a companion session never reaches its engine and leaves the socket open, the repaint frame sent right behind it still reaches the engine as a form feed, and the same two frames at a manager session put the text on that engine's stdin  (4 checks, 8106ms)
+PASS  rest-pending-bindings-queue-lists-requested-bindings-until-the-requesting-agent-is-granted  an answered provisioning credential ask with a binding is listed on GET /api/pending-bindings with resolved connection, profile, agent and project names, no secret and alreadyGranted false, and stays listed after the answer is consumed; its connection reads autoProvisioned true beside a hand-made one false; only the requesting agent's grant of the connection through POST /api/agents/:id applies the binding and leaves the queue, without granting the named profile, with a fresh-spawn note on a granting save only; an ask with no binding queues nothing; a dangling profile id is listed under its raw id  (15 checks, 6987ms)
+PASS  rest-mainline-watermark-reset-clears-audits-and-adopts-the-live-head  the human watermark reset deletes the stored watermark and an undelivered alert marker and files one human-reset event carrying what it erased (a high severity one when an alert was discarded, a bounded raw excerpt for an unparseable row), is a clean no-op with nothing stored, is a 404 for an unknown project or repo key, resets only the named key, and on a git repo adopts the checked-out head as watermark and trust, names it in the response and on the event, and refuses a displayed head that is not the live one  (22 checks, 14216ms)
+PASS  session-spawn-disallowed-tools-per-role  every role spawns with exactly its own --disallowedTools list in a fixed order placed before --strict-mcp-config, and a resumed session keeps it  (15 checks, 30098ms)
+PASS  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (2 checks, 27721ms)
+PASS  e2e-settings-platform-bounds-and-merge  platform config PATCH: bounds in raw ms, whole-ms integers, sibling preservation, group clear, mutes, clamped resolve  (45 checks, 1813ms)
+PASS  merge-quarantine-present-index-lock  a real .git/index.lock in the canonical repo refuses the confirm as a lock refusal, not a quarantine, raises no latch, and the same confirm lands once the lock is gone  (6 checks, 32364ms)
+PASS  persist-restart-keeps-state  projects, agents, tasks and config survive a graceful daemon restart  (4 checks, 3614ms)
+PASS  session-grant-drift-and-repin  grant drift and re-pin are for manager, worker and lead sessions only: a plain session is a 409, an unknown one a 404, and a manager reports no drift and re-pins  (8 checks, 12812ms)
+PASS  config-tiers-human-elevated-agent  human-only config keys are accepted over REST, refused to the elevated platform agent, and unreachable to managers  (6 checks, 12065ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+35/35 scenarios green, 395 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 23/40 EXIT=0
+EXIT=0

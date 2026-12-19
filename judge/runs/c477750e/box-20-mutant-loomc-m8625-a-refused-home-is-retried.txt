@@ -1,0 +1,60 @@
+RAM-GATE FreePhysicalMemory=30219824KB min=524288KB waited=0s at 2026-12-19T07:49:36.623Z
+judgebox run, commit ea33fea79cb4a18b3e3b867ef6822107fda78e96 tree bc792e510d32189d1f934af75bc5da23703dc6b5 (card c477750e, leg mutant-loomc-m8625-a-refused-home-is-retried, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 90836736
+MEM MemAvailable: 11333924 kB
+patching file crates/loom/src/rate_limit/cap.rs
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-sqlite-handle)
+   Compiling loom v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/c477750e-mutant-loomc-m8625-a-refused-home-is-retried-45923/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 39s
+     Running unittests src/lib.rs (<home>/loom-judge/c477750e-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 11 tests
+test rate_limit::cap::tests::a_failed_write_is_tried_once_more_and_the_second_answer_stands ... ok
+test rate_limit::cap::tests::a_record_that_cannot_be_read_twice_is_held_and_tried_no_third_time ... ok
+test rate_limit::cap::tests::a_link_is_never_retried_because_a_link_stays_a_link ... ok
+test rate_limit::cap::tests::a_record_that_lands_is_not_tried_again ... ok
+test rate_limit::cap::tests::a_record_that_could_not_be_read_is_tried_once_more_so_a_passing_sharing_violation_loses_no_hit ... ok
+test rate_limit::cap::tests::a_write_that_fails_twice_is_tried_no_third_time ... ok
+test rate_limit::cap::tests::a_refused_home_is_never_retried ... FAILED
+test rate_limit::cap::tests::an_absent_member_omits_its_key_and_is_never_null ... ok
+test rate_limit::cap::tests::a_fractional_reset_stays_fractional ... ok
+test rate_limit::cap::tests::a_failed_record_names_its_class_and_carries_no_merged_reset ... ok
+test rate_limit::cap::tests::the_armed_detail_serialises_a_whole_reset_as_an_integer_and_the_merged_reset_with_it ... ok
+
+failures:
+
+---- rate_limit::cap::tests::a_refused_home_is_never_retried stdout ----
+
+thread 'rate_limit::cap::tests::a_refused_home_is_never_retried' (258139) panicked at crates/loom/src/rate_limit/cap/tests.rs:94:5:
+assertion `left == right` failed
+  left: 2
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rate_limit::cap::tests::a_refused_home_is_never_retried
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 1318 filtered out; finished in 0.55s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-loomc-m8625-a-refused-home-is-retried=101
+EXIT-leg-mutant-loomc-m8625-a-refused-home-is-retried=101
+EXIT=101

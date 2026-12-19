@@ -1,0 +1,442 @@
+[
+ {
+  "id": "m4860-a-park-leaves-the-worker-process-running",
+  "firstPass": "killed",
+  "scenario": "worker-park-stops-the-process-keeps-the-session-unretired-with-its-wake-and-a-second-park-is-idempotent-while-stop-retires",
+  "check": "the worker_list row reads exited and parked, with the park wake's time -- expected [\"exited\",true,\"2026-12-06T07:13:06.193Z\"] got [\"live\",true,\"2026-12-06T07:13:06.193Z\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker_list row reads exited and parked, with the park wake's time -- expected [\"exited\",true,\"2026-12-06T07:14:29.584Z\"] got [\"live\",true,\"2026-12-06T07:14:29.584Z\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker_list row reads exited and parked, with the park wake's time -- expected [\"exited\",true,\"2026-12-06T07:15:51.956Z\"] got [\"live\",true,\"2026-12-06T07:15:51.956Z\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4861-a-park-files-no-parked-marker",
+  "firstPass": "killed",
+  "scenario": "worker-park-stops-the-process-keeps-the-session-unretired-with-its-wake-and-a-second-park-is-idempotent-while-stop-retires",
+  "check": "the worker_list row reads exited and parked, with the park wake's time -- expected [\"exited\",true,\"2026-12-06T07:19:05.645Z\"] got [\"dangling\",null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker_list row reads exited and parked, with the park wake's time -- expected [\"exited\",true,\"2026-12-06T07:20:27.798Z\"] got [\"dangling\",null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker_list row reads exited and parked, with the park wake's time -- expected [\"exited\",true,\"2026-12-06T07:21:50.266Z\"] got [\"dangling\",null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4862-a-park-retires-the-worker",
+  "firstPass": "killed",
+  "scenario": "worker-park-stops-the-process-keeps-the-session-unretired-with-its-wake-and-a-second-park-is-idempotent-while-stop-retires",
+  "check": "the worker_list row reads exited and parked, with the park wake's time -- expected [\"exited\",true,\"2026-12-06T07:23:14.587Z\"] got [\"dangling\",null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worker_list row reads exited and parked, with the park wake's time -- expected [\"exited\",true,\"2026-12-06T07:24:37.052Z\"] got [\"dangling\",null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worker_list row reads exited and parked, with the park wake's time -- expected [\"exited\",true,\"2026-12-06T07:25:59.339Z\"] got [\"dangling\",null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4863-a-repeated-park-is-not-flagged-already-parked",
+  "firstPass": "killed",
+  "scenario": "worker-park-stops-the-process-keeps-the-session-unretired-with-its-wake-and-a-second-park-is-idempotent-while-stop-retires",
+  "check": "a second park answers alreadyParked with the first wake, and files no second wake and no second event -- expected [{\"parked\":true,\"alreadyParked\":true,\"workerSessionId\":\"be80fd05-8940-4e2c-a0ec-b7ea3a71f242\",\"wakeId\":\"e7b5ec9b-3ced-44b8-b5cb-9487a6639f77\",\"wakeAt\":\"2026-12-06T07:27:23.077Z\"},1,1] got [{\"",
+  "error": null,
+  "confirmation": {
+   "status": "unconfirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a second park answers alreadyParked with the first wake, and files no second wake and no second event -- expected [{\"parked\":true,\"alreadyParked\":true,\"workerSessionId\":\"6c48c0d0-623f-4a99-8ed5-f37b7e02483a\",\"wakeId\":\"cce49bf9-4d3e-4dc1-b301-a1adf9a034fb\",\"wakeAt\":\"2026-12-06T07:28:18.505Z\"},1,1] got [{\"",
+     "error": "Error: timed out waiting for session c08b6396-75f0-4532-8431-acfa89b7c7ba idle after its kickoff | prompts=0 boots=1 busy=false status=undefined ready=2026-12-05T14:48:25.160Z | sinceBootMs=40122 firs"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "boot-failure",
+     "check": null,
+     "error": "Error: daemon not ready after 60000ms:  |     at DaemonProcess.waitReady (fil<repo>/judge/lib/daemon.mjs:171:11) |     at async DaemonProcess.startOnce (fil<repo>/judge/lib/daemon.mjs:147:5) |     at "
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4864-an-unpark-does-not-flag-the-nudge-as-queued",
+  "firstPass": "killed",
+  "scenario": "worker-unpark-resumes-the-same-engine-session-cancels-the-park-wake-and-queues-the-nudge-and-a-second-unpark-or-an-unpark-of-a-stopped-worker-is-refused",
+  "check": "worker_unpark answers resumed, naming the engine session, task, branch and worktree, parked and not retired, the nudge queued and the capacity -- expected [false,{\"resumed\":true,\"workerSessionId\":\"09712e8f-a8f3-4655-8bb7-b1053272b2fa\",\"engineSessionId\":\"a3b1dfcf-ef05-4311-b90f-a2b5caaec204\",\"taskId\":\"2a7954af-bac9-4fcb-b7cb-8ddced4197a7\",\"branc",
+  "error": "Error: timed out waiting for the nudge text reaching the resumed engine |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-park.mjs:",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "worker_unpark answers resumed, naming the engine session, task, branch and worktree, parked and not retired, the nudge queued and the capacity -- expected [false,{\"resumed\":true,\"workerSessionId\":\"cc8a98fd-534c-4e23-b683-ad78263fabc4\",\"engineSessionId\":\"8b9c74d5-5204-478b-9d24-67da179d591d\",\"taskId\":\"f6eeda06-b265-4280-b086-24239f70881d\",\"branc",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "worker_unpark answers resumed, naming the engine session, task, branch and worktree, parked and not retired, the nudge queued and the capacity -- expected [false,{\"resumed\":true,\"workerSessionId\":\"35ba6aed-a6d3-4150-9439-aefee718add4\",\"engineSessionId\":\"45282959-6bee-43c9-b3b1-12fc0f20e1fd\",\"taskId\":\"b3a31c8b-1619-47e5-8145-0b4047615159\",\"branc",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4865-an-unpark-never-reports-the-worker-was-parked",
+  "firstPass": "killed",
+  "scenario": "worker-unpark-resumes-the-same-engine-session-cancels-the-park-wake-and-queues-the-nudge-and-a-second-unpark-or-an-unpark-of-a-stopped-worker-is-refused",
+  "check": "worker_unpark answers resumed, naming the engine session, task, branch and worktree, parked and not retired, the nudge queued and the capacity -- expected [false,{\"resumed\":true,\"workerSessionId\":\"fe773c77-ebb1-4707-92e3-8dad157cc29c\",\"engineSessionId\":\"2b061dd1-23be-42ad-957a-4e405caa0507\",\"taskId\":\"ef8e5308-f889-4f10-8730-9aef6ffb726c\",\"branc",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "worker_unpark answers resumed, naming the engine session, task, branch and worktree, parked and not retired, the nudge queued and the capacity -- expected [false,{\"resumed\":true,\"workerSessionId\":\"c074cb1e-a34b-4c2f-a798-05877469e88d\",\"engineSessionId\":\"737beeb8-d18e-41e6-84d6-bb7e0d968eb3\",\"taskId\":\"8d5f7144-3476-465a-bbdd-6e22fdb65ec4\",\"branc",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "worker_unpark answers resumed, naming the engine session, task, branch and worktree, parked and not retired, the nudge queued and the capacity -- expected [false,{\"resumed\":true,\"workerSessionId\":\"748eee8c-0d3a-4c16-908f-dcb8e6edaedf\",\"engineSessionId\":\"cd3da119-fb25-47f4-abb4-9c4fa2dbc3ee\",\"taskId\":\"530b0145-8ab2-4d30-bd78-e8c483cb8873\",\"branc",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4866-an-unpark-of-a-live-worker-is-not-refused-as-live",
+  "firstPass": "killed",
+  "scenario": "worker-unpark-resumes-the-same-engine-session-cancels-the-park-wake-and-queues-the-nudge-and-a-second-unpark-or-an-unpark-of-a-stopped-worker-is-refused",
+  "check": "a second unpark is refused already-live, whole, and changes nothing -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"already-live\",\"message\":\"that worker is already live\"},{\"listed\":true,\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"eve",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a second unpark is refused already-live, whole, and changes nothing -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"already-live\",\"message\":\"that worker is already live\"},{\"listed\":true,\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"eve",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a second unpark is refused already-live, whole, and changes nothing -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"already-live\",\"message\":\"that worker is already live\"},{\"listed\":true,\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"eve",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4867-an-unpark-does-not-require-a-park",
+  "firstPass": "killed",
+  "scenario": "worker-unpark-resumes-the-same-engine-session-cancels-the-park-wake-and-queues-the-nudge-and-a-second-unpark-or-an-unpark-of-a-stopped-worker-is-refused",
+  "check": "the control: an unpark of a stopped worker is refused not-parked, whole, names worker_resume and changes nothing -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"not-parked\",\"message\":\"that worker is not parked (use worker_resume for a worker you stopped)\"},{\"listed\":true,\"processState\":\"dangling\",\"park",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the control: an unpark of a stopped worker is refused not-parked, whole, names worker_resume and changes nothing -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"not-parked\",\"message\":\"that worker is not parked (use worker_resume for a worker you stopped)\"},{\"listed\":true,\"processState\":\"dangling\",\"park",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the control: an unpark of a stopped worker is refused not-parked, whole, names worker_resume and changes nothing -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"not-parked\",\"message\":\"that worker is not parked (use worker_resume for a worker you stopped)\"},{\"listed\":true,\"processState\":\"dangling\",\"park",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4868-a-resume-keeps-the-park-wake",
+  "firstPass": "killed",
+  "scenario": "worker-unpark-resumes-the-same-engine-session-cancels-the-park-wake-and-queues-the-nudge-and-a-second-unpark-or-an-unpark-of-a-stopped-worker-is-refused",
+  "check": "the row reads live and not parked, the park wake is gone and one worker_unparked event names the resume -- expected [\"live\",false,null,0,[{\"reason\":\"resume\"}]] got [\"live\",false,null,1,[{\"reason\":\"resume\"}]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the row reads live and not parked, the park wake is gone and one worker_unparked event names the resume -- expected [\"live\",false,null,0,[{\"reason\":\"resume\"}]] got [\"live\",false,null,1,[{\"reason\":\"resume\"}]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the row reads live and not parked, the park wake is gone and one worker_unparked event names the resume -- expected [\"live\",false,null,0,[{\"reason\":\"resume\"}]] got [\"live\",false,null,1,[{\"reason\":\"resume\"}]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4869-a-resume-files-no-unparked-marker",
+  "firstPass": "killed",
+  "scenario": "worker-unpark-resumes-the-same-engine-session-cancels-the-park-wake-and-queues-the-nudge-and-a-second-unpark-or-an-unpark-of-a-stopped-worker-is-refused",
+  "check": "the row reads live and not parked, the park wake is gone and one worker_unparked event names the resume -- expected [\"live\",false,null,0,[{\"reason\":\"resume\"}]] got [\"live\",true,null,0,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the row reads live and not parked, the park wake is gone and one worker_unparked event names the resume -- expected [\"live\",false,null,0,[{\"reason\":\"resume\"}]] got [\"live\",true,null,0,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the row reads live and not parked, the park wake is gone and one worker_unparked event names the resume -- expected [\"live\",false,null,0,[{\"reason\":\"resume\"}]] got [\"live\",true,null,0,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a43e8ea89fd11671433c569f4a0fde24a41205d3",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ }
+]

@@ -1,0 +1,11 @@
+diff --git a/crates/loom-store/src/db_thread.rs b/crates/loom-store/src/db_thread.rs
+--- a/crates/loom-store/src/db_thread.rs
++++ b/crates/loom-store/src/db_thread.rs
+@@ -137,6 +137,6 @@ impl Store {
+         let (conn, lock) = tokio::task::spawn_blocking(move || {
+-            guard("the DB open")?;
+             let conn = ManuallyDrop::new(open_connection(&path, OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_CREATE)?);
++            guard("the DB open")?;
+             opened("the DB opened", &OpenedDb::of(&conn))?;
+             guard("loom.db migrations")?;
+             crate::migrate::run(&conn)?;

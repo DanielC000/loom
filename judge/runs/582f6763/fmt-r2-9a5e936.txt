@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=4626480KB min=524288KB waited=0s at 2026-12-16T03:09:55.211Z
+# MemAvailable=9827976kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 9a5e93645c081777b32dcb627acdda3bdc647194
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-582f6763-r2/tree/crates/loom/src/usage/tests.rs:224:
+     let home = Home::new("nowindow");
+     let usage = gate(&home, Err("the store is closed".to_owned()));
+     assert!(usage.is_limited_at(NOW), "an unknown window holds, as a tick that throws on its config read starts nothing");
+-    assert_eq!(usage.try_is_limited_at(NOW), Err("the store is closed".to_owned()), "the caller that skips its pass sees the window as unknown");
++    assert_eq!(
++        usage.try_is_limited_at(NOW),
++        Err("the store is closed".to_owned()),
++        "the caller that skips its pass sees the window as unknown"
++    );
+ }
+ 
+ #[tokio::test(flavor = "multi_thread")]
+EXIT=1
+EXIT=0

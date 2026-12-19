@@ -1,0 +1,1158 @@
+[
+ {
+  "id": "m300-tool-input-schema-property-renamed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-plain",
+  "check": "golden tasks -- contract-tools-list-plain.tasks.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden tasks -- contract-tools-list-plain.tasks.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden tasks -- contract-tools-list-plain.tasks.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m301-tool-description-changed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-plain",
+  "check": "golden tasks -- contract-tools-list-plain.tasks.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden tasks -- contract-tools-list-plain.tasks.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden tasks -- contract-tools-list-plain.tasks.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m302-orchestration-input-schema-property-renamed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-manager",
+  "check": "golden orchestration -- contract-tools-list-manager.orchestration.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-manager.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-manager.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m303-platform-tool-description-changed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-platform",
+  "check": "golden platform -- contract-tools-list-platform.platform.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden platform -- contract-tools-list-platform.platform.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden platform -- contract-tools-list-platform.platform.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m319-worker-surface-description-changed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-worker",
+  "check": "golden orchestration -- contract-tools-list-worker.orchestration.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-worker.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-worker.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m320-setup-surface-description-changed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-setup",
+  "check": "golden setup -- contract-tools-list-setup.setup.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden setup -- contract-tools-list-setup.setup.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden setup -- contract-tools-list-setup.setup.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m321-auditor-surface-description-changed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-auditor",
+  "check": "golden audit -- contract-tools-list-auditor.audit.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden audit -- contract-tools-list-auditor.audit.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden audit -- contract-tools-list-auditor.audit.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m322-workspace-auditor-surface-description-changed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-workspace-auditor",
+  "check": "golden user-audit -- contract-tools-list-workspace-auditor.user-audit.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden user-audit -- contract-tools-list-workspace-auditor.user-audit.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden user-audit -- contract-tools-list-workspace-auditor.user-audit.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m323-assistant-surface-description-changed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-assistant",
+  "check": "golden orchestration -- contract-tools-list-assistant.orchestration.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-assistant.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-assistant.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m324-run-surface-description-changed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-run",
+  "check": "golden run -- contract-tools-list-run.run.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden run -- contract-tools-list-run.run.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden run -- contract-tools-list-run.run.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m325-only-the-managers-tasks-list-differs",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-manager",
+  "check": "golden tasks -- contract-tools-list-plain.tasks.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden tasks -- contract-tools-list-plain.tasks.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden tasks -- contract-tools-list-plain.tasks.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m327-question-ask-answers-with-another-key",
+  "firstPass": "killed",
+  "scenario": "contract-responses-orchestration-project",
+  "check": "golden question-ask -- contract-responses-orchestration-project.question-ask.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden question-ask -- contract-responses-orchestration-project.question-ask.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden question-ask -- contract-responses-orchestration-project.question-ask.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m335-idle-report-answers-with-keys-in-another-order",
+  "firstPass": "killed",
+  "scenario": "contract-responses-orchestration-project",
+  "check": "golden idle-report -- contract-responses-orchestration-project.idle-report.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden idle-report -- contract-responses-orchestration-project.idle-report.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden idle-report -- contract-responses-orchestration-project.idle-report.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m4805-gate-queue-drops-hosts",
+  "firstPass": "killed",
+  "scenario": "contract-responses-orchestration-project",
+  "check": "golden gate-queue -- contract-responses-orchestration-project.gate-queue.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden gate-queue -- contract-responses-orchestration-project.gate-queue.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden gate-queue -- contract-responses-orchestration-project.gate-queue.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m4806-events-search-valid-kinds-drop-host-gate",
+  "firstPass": "killed",
+  "scenario": "contract-responses-orchestration-project",
+  "check": "golden events-search -- contract-responses-orchestration-project.events-search.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden events-search -- contract-responses-orchestration-project.events-search.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden events-search -- contract-responses-orchestration-project.events-search.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m364-manager-daemon-restart-description-changed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-manager-supervised",
+  "check": "golden orchestration -- contract-tools-list-manager-supervised.orchestration.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-manager-supervised.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-manager-supervised.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m366-linked-manager-peer-list-description-changed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-manager-linked",
+  "check": "golden orchestration -- contract-tools-list-manager-linked.orchestration.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-manager-linked.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-manager-linked.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m365-platform-daemon-restart-description-changed",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-platform-dev",
+  "check": "golden platform -- contract-tools-list-platform-dev.platform.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden platform -- contract-tools-list-platform-dev.platform.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden platform -- contract-tools-list-platform-dev.platform.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m1126-pem-public-key-not-named",
+  "firstPass": "killed",
+  "scenario": "rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text",
+  "check": "public key (SPKI 'BEGIN PUBLIC KEY' PEM): 400 with the fixed refusal text -- expected [400,{\"error\":\"that is a public key; paste the PRIVATE key file\"}] got [400,{\"error\":\"invalid private key: Unsupported key format\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "public key (SPKI 'BEGIN PUBLIC KEY' PEM): 400 with the fixed refusal text -- expected [400,{\"error\":\"that is a public key; paste the PRIVATE key file\"}] got [400,{\"error\":\"invalid private key: Unsupported key format\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "public key (SPKI 'BEGIN PUBLIC KEY' PEM): 400 with the fixed refusal text -- expected [400,{\"error\":\"that is a public key; paste the PRIVATE key file\"}] got [400,{\"error\":\"invalid private key: Unsupported key format\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m1127-parsed-public-key-not-refused",
+  "firstPass": "killed",
+  "scenario": "rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text",
+  "check": "public key (ed25519 OpenSSH public key line): 400 with the fixed refusal text -- expected [400,{\"error\":\"that is a public key; paste the PRIVATE key file\"}] got [400,{\"error\":\"could not produce a storable form of this key\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "public key (ed25519 OpenSSH public key line): 400 with the fixed refusal text -- expected [400,{\"error\":\"that is a public key; paste the PRIVATE key file\"}] got [400,{\"error\":\"could not produce a storable form of this key\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "public key (ed25519 OpenSSH public key line): 400 with the fixed refusal text -- expected [400,{\"error\":\"that is a public key; paste the PRIVATE key file\"}] got [400,{\"error\":\"could not produce a storable form of this key\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m1128-ssh-parse-message-echoed-raw",
+  "firstPass": "killed",
+  "scenario": "rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text",
+  "check": "cipher-name echo: the exact fixed error text -- expected \"invalid private key: could not read this private key\" got \"invalid private key: Unsupported cipher for OpenSSH key: LEAKCIPHERMARKER\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "cipher-name echo: the exact fixed error text -- expected \"invalid private key: could not read this private key\" got \"invalid private key: Unsupported cipher for OpenSSH key: LEAKCIPHERMARKER\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "cipher-name echo: the exact fixed error text -- expected \"invalid private key: could not read this private key\" got \"invalid private key: Unsupported cipher for OpenSSH key: LEAKCIPHERMARKER\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m1129-ssh-fault-response-leaks-the-error",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m1130-ssh-undefined-parse-result-throws",
+  "firstPass": "killed",
+  "scenario": "rest-ssh-connection-refuses-a-pasted-public-key-with-fixed-text",
+  "check": "ssh2 keyCount=0 envelope: 400 with a clean non-empty error string -- expected [400,true] got [500,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "ssh2 keyCount=0 envelope: 400 with a clean non-empty error string -- expected [400,true] got [500,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "ssh2 keyCount=0 envelope: 400 with a clean non-empty error string -- expected [400,true] got [500,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m4380-lead-host-tools-absent-from-the-non-dev-tool-list",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-platform",
+  "check": "golden platform -- contract-tools-list-platform.platform.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden platform -- contract-tools-list-platform.platform.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden platform -- contract-tools-list-platform.platform.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m4381-lead-host-tools-absent-from-the-dev-tool-list",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-platform-dev",
+  "check": "golden platform -- contract-tools-list-platform-dev.platform.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden platform -- contract-tools-list-platform-dev.platform.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden platform -- contract-tools-list-platform-dev.platform.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m4310-worker-park-me-and-job-tools-are-not-registered",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-worker",
+  "check": "golden orchestration -- contract-tools-list-worker.orchestration.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-worker.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-worker.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ },
+ {
+  "id": "m4312-manager-park-unpark-resume-tools-are-not-registered",
+  "firstPass": "killed",
+  "scenario": "contract-tools-list-manager",
+  "check": "golden orchestration -- contract-tools-list-manager.orchestration.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-manager.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden orchestration -- contract-tools-list-manager.orchestration.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "42e26760b17b48d55e4526707724d48df2d43314",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T03:19:02.000Z"
+ }
+]

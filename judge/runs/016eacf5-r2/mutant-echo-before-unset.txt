@@ -1,0 +1,49 @@
+# card 016eacf5 run 'echo-before-unset', commit b5b10ab7a57f98078caac1c818f99700ad9446f0, patch mutant-echo-before-unset.diff
+# box MemAvailable: 11189012 kB
+## cargo test --locked -p loom-gateway --lib config_routes::
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.93s
+     Running unittests src/lib.rs (<home>/loom-judge/r-016eacf5-253082459-target/debug/deps/loom_gateway-e7bb8a8a3364a3d8)
+
+running 22 tests
+test config_routes::tests::a_failing_gate_owed_seam_rolls_the_config_write_back ... ok
+test config_routes::tests::a_card_policy_written_with_card_ids_is_stored_with_the_full_ids ... ok
+test config_routes::tests::a_corrupt_stored_platform_config_is_a_409_and_nothing_is_written ... ok
+test config_routes::tests::an_unknown_project_is_a_404_for_the_patch_and_the_history ... ok
+test config_routes::tests::a_legacy_history_row_with_raw_secrets_is_masked_on_the_way_out ... ok
+test config_routes::tests::an_invalid_patch_is_refused_and_writes_nothing ... ok
+test config_routes::tests::a_malformed_json_body_is_the_fastify_400_for_both_patches ... ok
+test config_routes::tests::history_lists_each_change_newest_first_and_a_no_op_records_nothing ... ok
+test config_routes::tests::history_masks_both_secrets_while_the_live_response_keeps_the_webhook_url ... ok
+test config_routes::tests::dropping_a_column_re_keys_its_cards_to_the_landing_lane_in_the_same_write ... ok
+test config_routes::tests::a_null_deletes_a_key_and_a_group_merges_field_by_field ... ok
+test config_routes::tests::a_cadence_change_reaches_the_gate_owed_seam_and_an_unrelated_write_does_not ... ok
+test config_routes::tests::the_resolved_view_has_the_reference_key_order ... ok
+test config_routes::tests::the_echo_check_runs_on_the_config_after_the_unset ... FAILED
+test config_routes::tests::the_override_and_the_resolved_view_come_from_one_read ... ok
+test config_routes::tests::the_reads_need_no_credential_and_the_writes_need_the_secret_on_loopback ... ok
+test config_routes::tests::the_response_carries_the_gate_command_warning_for_what_this_patch_wrote ... ok
+test config_routes::tests::the_body_is_read_as_the_reference_reads_it ... ok
+test config_routes::tests::the_response_masks_session_env_and_a_masked_echo_is_refused_without_touching_the_secret ... ok
+test config_routes::tests::two_platform_patches_of_different_keys_both_survive ... ok
+test config_routes::tests::the_vault_rescan_runs_only_when_shared_vault_roots_changed ... ok
+test config_routes::tests::two_project_patches_of_different_keys_both_survive ... ok
+
+failures:
+
+---- config_routes::tests::the_echo_check_runs_on_the_config_after_the_unset stdout ----
+
+thread 'config_routes::tests::the_echo_check_runs_on_the_config_after_the_unset' (561147) panicked at crates/loom-gateway/src/config_routes.rs:611:9:
+assertion `left == right` failed: {"error":"sessionEnv write rejected: TOKEN look like a masked read-response echoed back (all filler characters, same length as the stored value) rather than a real value — re-read the ACTUAL secret before writing it, or leave the key out of the payload to keep it unchanged"}
+  left: 400
+ right: 200
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    config_routes::tests::the_echo_check_runs_on_the_config_after_the_unset
+
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 104 filtered out; finished in 0.09s
+
+error: test failed, to rerun pass `-p loom-gateway --lib`
+test exit=101
+# run dir removed

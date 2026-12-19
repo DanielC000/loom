@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-a878beb00273db46828f4d91e6851a3f1143f7c6-a67c5306-lane2/packages/daemon/.judge-mutant-m7288-batch-guard-normalises-only-the-callers-path-r38/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:78<-b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:25 merge_batch: answered 1548ms
+PASS  merge-batch-advances-the-watermark-when-the-callers-repopath-has-a-trailing-separator-and-the-project-stores-the-plain-repo  a batch that began with a trailing-separator repoPath, whose project is PATCHed back to the plain repo while its gate runs, lands both and advances the watermark  (9 checks, 64198ms)
+        > callSettled b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:78<-b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:25 merge_batch: answered 2112ms
+FAIL  merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs  a batch on a seeded project that is PATCHed to the same repo with a trailing separator while its gate runs lands both and advances the watermark to the batch tip  (8 checks, 63849ms)
+        x the watermark advanced from the seed tip to the landed tip -- expected [true,true,{"branch":"master","sha":"6ca52ecfd14a48ca5008ad8caf9c0bee83d13177"}] got [true,false,{"branch":"master","sha":"0304a00a0c63e6d23819defd98460f0e23c2f9ac"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green (stopped at first red: --bail), 17 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:909691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs: kept <home>/loom-judge/r-a878beb00273db46828f4d91e6851a3f1143f7c6-a67c5306/out-kept-failures/merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing--1797147540826.log
+
+EXIT=1

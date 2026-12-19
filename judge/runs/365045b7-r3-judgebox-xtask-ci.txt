@@ -1,0 +1,9 @@
+# card 365045b7 judgebox run, commit db1e68ed5a14fb293f1cc963c9451230ca9354bf
+# box MemAvailable:    9341492 kB
+## cargo xtask ci -j 4
+xtask check: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+xtask ci: ok
+EXIT=0

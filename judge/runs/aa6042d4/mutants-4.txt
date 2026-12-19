@@ -1,0 +1,62 @@
+RAM-GATE FreePhysicalMemory=2599948KB min=524288KB waited=0s at 2026-12-06T15:14:30.245Z
+# MemAvailable=11020468kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 6d95e0394ec0358d61fd70cdbfeda7c38659af25
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 6460716f15fa9511a44eef8a8e2e79a1318f81ab
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 702572339bd2f67adff541d9dfe30bb356a46652d262dcd1c3ea0313fd0bf0cd
+== control (unmutated): loom-mcp setup_tools::tests::skills::  ran=16 failed=0
+== m5579 the-setup-skill-write-skips-the-guard  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  if let Err(refusal) = store.agent_write_guard(name) {
++  if let Err(refusal) = Ok::<(), loom_skills::AgentWriteRefusal>(()) {
+m5579 KILLED ran=16 failed=4
+test setup_tools::tests::skills::a_bundled_name_is_refused_with_its_text_and_the_bundled_copy_is_untouched ... FAILED
+test setup_tools::tests::skills::an_unreadable_bundled_set_refuses_every_write_with_the_new_text_and_writes_nothing ... FAILED
+test setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them ... FAILED
+test setup_tools::tests::skills::the_refusals_run_in_the_reference_order ... FAILED
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.15s
+thread 'setup_tools::tests::skills::a_bundled_name_is_refused_with_its_text_and_the_bundled_copy_is_untouched' (2267729) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:77:5:
+  left: Object {"ok": Bool(true), "name": String("worker"), "bundled": Bool(false), "skill": Object {"name": String("worker"), "description": String("a worker skill"), "bundled": Bool(true), "customized": Bool(true), "updateAvailable": Bool(false), "mdCustomized": Bool(true), "mdUpdateAvailable": Bo
+ right: Object {"error": String("\"worker\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI.")}
+thread 'setup_tools::tests::skills::an_unreadable_bundled_set_refuses_every_write_with_the_new_text_and_writes_nothing' (2267754) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:88:9:
+  left: Object {"ok": Bool(true), "name": String("note"), "bundled": Bool(false), "skill": Object {"name": String("note"), "description": String("a note skill"), "bundled": Bool(false), "provenance": String("agent")}}
+ right: Object {"error": String("skill writes are refused: the bundled skill set could not be read, so the skill cannot be checked against it — set LOOM_ASSET_SKILLS to a readable directory")}
+thread 'setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them' (2267773) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:269:5:
+  left: Null
+ right: "\"note\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI."
+thread 'setup_tools::tests::skills::the_refusals_run_in_the_reference_order' (2267776) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:106:5:
+  left: Null
+ right: "\"worker\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI."
+== control (unmutated): loom-skills agent_guard::  ran=8 failed=0
+== m5568 an-unreadable-asset-directory-reads-as-an-empty-set  file=crates/loom-skills/src/tracked.rs  filter=agent_guard::
+-  let entries = fs::read_dir(self.assets_dir()).map_err(|_| BundledSetUnreadable)?;
++  let Ok(entries) = fs::read_dir(self.assets_dir()) else { return Ok(BTreeSet::new()) };
+m5568 KILLED ran=8 failed=4
+test agent_guard::tests::a_missing_asset_directory_refuses_every_name_and_never_reads_as_nothing_bundled ... FAILED
+test agent_guard::tests::a_directory_the_process_cannot_list_refuses ... FAILED
+test agent_guard::tests::a_refused_check_writes_nothing_and_the_human_write_stays_open_while_the_set_is_unreadable ... FAILED
+test agent_guard::tests::an_asset_path_that_is_a_file_refuses ... FAILED
+test result: FAILED. 4 passed; 4 failed; 0 ignored; 0 measured; 256 filtered out; finished in 0.00s
+thread 'agent_guard::tests::a_missing_asset_directory_refuses_every_name_and_never_reads_as_nothing_bundled' (2271596) panicked at crates/loom-skills/src/agent_guard/tests.rs:16:9:
+  left: Ok(())
+ right: Err(BundledUnreadable)
+thread 'agent_guard::tests::a_directory_the_process_cannot_list_refuses' (2271595) panicked at crates/loom-skills/src/agent_guard/tests.rs:43:9:
+  left: Ok(())
+ right: Err(BundledUnreadable)
+thread 'agent_guard::tests::a_refused_check_writes_nothing_and_the_human_write_stays_open_while_the_set_is_unreadable' (2271598) panicked at crates/loom-skills/src/agent_guard/tests.rs:90:5:
+thread 'agent_guard::tests::an_asset_path_that_is_a_file_refuses' (2271600) panicked at crates/loom-skills/src/agent_guard/tests.rs:25:5:
+  left: Ok(())
+ right: Err(BundledUnreadable)
+== control (unmutated): loom-skills seed::  ran=20 failed=0
+== m5574 the-retire-reads-an-unreadable-set-as-empty  file=crates/loom-skills/src/seed.rs  filter=seed::
+-  let Ok(bundled) = self.try_bundled_names() else {
++  let Ok(bundled) = Ok::<_, ()>(self.bundled_names()) else {
+m5574 KILLED ran=20 failed=1
+test seed::tests::an_unreadable_bundled_set_retires_nothing_while_a_readable_one_retires_the_same_pristine_copy ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 244 filtered out; finished in 0.04s
+thread 'seed::tests::an_unreadable_bundled_set_retires_nothing_while_a_readable_one_retires_the_same_pristine_copy' (2272749) panicked at crates/loom-skills/src/seed/tests.rs:172:5:
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 6460716f15fa9511a44eef8a8e2e79a1318f81ab
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 702572339bd2f67adff541d9dfe30bb356a46652d262dcd1c3ea0313fd0bf0cd
+EXIT=0

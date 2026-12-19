@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7283-solo-first-sight-compares-raw-repopath-strings-r38",
+  "firstPass": "killed",
+  "scenario": "landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs",
+  "check": "the watermark advanced from the seeding tip to the landed tip -- expected [true,{\"branch\":\"master\",\"sha\":\"52725b881a4c823c9a5353aba592a705d8180815\"}] got [true,{\"branch\":\"master\",\"sha\":\"fca42680e6657c56b04fd7e84f1ac2dc1eb65e31\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the watermark advanced from the seeding tip to the landed tip -- expected [true,{\"branch\":\"master\",\"sha\":\"88f8ca3ae84dd9b13211feb1b84722079284314a\"}] got [true,{\"branch\":\"master\",\"sha\":\"3e0ca5bad4da03fc37cf517b5bdfa026aed44d44\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the watermark advanced from the seeding tip to the landed tip -- expected [true,{\"branch\":\"master\",\"sha\":\"a332e43d667055754e403dd3c30a3874875e2c0b\"}] got [true,{\"branch\":\"master\",\"sha\":\"7e3bf926d61eda294bc0d73f2ab558c0f7382c31\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "54d85179dc9f8e1a336b69bf115113dfb639dd83",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T06:29:06.813Z"
+ }
+]

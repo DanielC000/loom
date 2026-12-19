@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/usage.rs b/crates/loom/src/usage.rs
+index f5278cd9b..09513e877 100644
+--- a/crates/loom/src/usage.rs
++++ b/crates/loom/src/usage.rs
+@@ -74,7 +74,7 @@ impl ClaudeUsage {
+             Ok(window_ms) => window_ms,
+             Err(error) => {
+                 tracing::error!(%error, "[usage] the recency window could not be read; the account is treated as limited");
+-                return true;
++                return false;
+             }
+         };
+         let text = std::fs::read(&self.path).map(|bytes| String::from_utf8_lossy(&bytes).into_owned()).unwrap_or_default();

@@ -1,0 +1,17 @@
+diff --git a/crates/loom/src/spawn/prepare.rs b/crates/loom/src/spawn/prepare.rs
+index c2cbaa33d..1db30ef25 100644
+--- a/crates/loom/src/spawn/prepare.rs
++++ b/crates/loom/src/spawn/prepare.rs
+@@ -82,11 +82,11 @@ impl<P: LockPlatform> Prepare<'_, P> {
+             return Err(PrepareError::WorldProjectMismatch);
+         }
+         let bin = input.claude_bin.clone().ok_or(PrepareError::ClaudeBinMissing)?;
+-        let deny = self.deny_list()?;
+         self.trust()?;
+         self.deliver_skills();
+         self.report.scan_point_reached = true;
+         let allow = allow_list(input);
++        let deny = self.deny_list()?;
+         let boot_mode = compute_boot_mode(&input.permission.mode, input.startup_mode_cycles, input.resume_mode_target);
+         let disallowed = disallowed_tools_for_spawn(
+             input.role.as_ref(),

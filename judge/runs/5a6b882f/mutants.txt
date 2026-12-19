@@ -1,0 +1,674 @@
+RAM-GATE FreePhysicalMemory=6512776KB min=524288KB waited=0s at 2026-12-16T04:08:49.277Z
+judgebox run, commit afcf4c18e27bf8b700e99885ee63773d4f7c8988 tree f7735e74908b21ce5cbc5b576430eddf9fcb795b (card 5a6b882f, leg mutant, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10932320 kB
+== m5a601 M1-boot-never-starts-the-runner
+file crates/loom/src/scheduler/boot.rs
+-      Booted::Running(scheduler.start(settings.interval()))
++      drop(scheduler);
+    Booted::Disabled
+
+
+running 5 tests
+test scheduler::boot_tests::an_unusable_cadence_reads_as_the_default ... ok
+test scheduler::boot_tests::the_caps_are_the_platform_override_before_the_default_and_the_cadence_is_the_watcher_setting ... ok
+test scheduler::boot_tests::the_gate_is_the_env_flag_or_the_resolved_flag_and_the_env_flag_is_only_the_literal_one ... ok
+test scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either ... FAILED
+test scheduler::boot_tests::a_due_schedule_fires_a_live_manager_through_the_start_context_the_resume_service_and_the_host_main_builds ... FAILED
+
+failures:
+
+---- scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either stdout ----
+
+thread 'scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either' (3460498) panicked at crates/loom/src/scheduler/boot_tests.rs:142:50:
+an enabled boot with gates did not start the runner
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- scheduler::boot_tests::a_due_schedule_fires_a_live_manager_through_the_start_context_the_resume_service_and_the_host_main_builds stdout ----
+
+thread 'scheduler::boot_tests::a_due_schedule_fires_a_live_manager_through_the_start_context_the_resume_service_and_the_host_main_builds' (3460497) panicked at crates/loom/src/scheduler/boot_tests.rs:195:49:
+the runner was not started
+
+
+failures:
+    scheduler::boot_tests::a_due_schedule_fires_a_live_manager_through_the_start_context_the_resume_service_and_the_host_main_builds
+    scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either
+
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 1053 filtered out; finished in 5.40s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 50s
+     Running unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+error: test failed, to rerun pass `-p loom --lib`
+
+
+RESTORED=true MISBUILT=false RAN=5 FAILED=2
+m5a601 KILLED
+EXIT-MUTANT-m5a601=0
+== m5a602 M2-stop-returns-without-joining-the-runner
+file crates/loom/src/scheduler/boot.rs
+-          let mut forced = pin!(forced);
++          let mut forced = pin!(forced);
+        if self.control.close_if_idle().is_ok() || true {
+            return StopEnd::Joined;
+        }
+
+
+running 11 tests
+test scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending ... FAILED
+test scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... FAILED
+test scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... FAILED
+test scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight ... FAILED
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event has been running for over 60 seconds
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event has been running for over 60 seconds
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed has been running for over 60 seconds
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns has been running for over 60 seconds
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event ... ok
+test scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one ... FAILED
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns ... FAILED
+test scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing ... FAILED
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... FAILED
+
+failures:
+
+---- scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending stdout ----
+
+thread 'scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending' (3462065) panicked at crates/loom/src/scheduler/stop_tests.rs:118:5:
+the wait ended before any further signal
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after stdout ----
+
+thread 'scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after' (3462069) panicked at crates/loom/src/scheduler/stop_tests.rs:85:5:
+assertion `left == right` failed
+  left: Joined
+ right: Aborted
+
+---- scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing stdout ----
+
+thread 'scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing' (3462070) panicked at crates/loom/src/scheduler/stop_tests.rs:134:5:
+assertion `left == right` failed
+  left: Joined
+ right: Detached(Claimed { schedule_id: "s1", agent_id: "a", step: Start })
+
+---- scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight stdout ----
+
+thread 'scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight' (3462071) panicked at crates/loom/src/scheduler/stop_tests.rs:100:5:
+the stop never reached the wait for the claimed start: 
+
+---- scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one stdout ----
+
+thread 'scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one' (3468568) panicked at crates/loom/src/scheduler/stop_tests.rs:148:9:
+assertion `left == right` failed
+  left: Joined
+ right: Detached(Claimed { schedule_id: "s1", agent_id: "a", step: Claim })
+
+---- scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns stdout ----
+
+thread 'scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns' (3462072) panicked at crates/loom/src/scheduler/stop_tests.rs:314:5:
+assertion `left == right` failed
+  left: Joined
+ right: Aborted
+
+---- scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing stdout ----
+
+thread 'scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing' (3468566) panicked at crates/loom/src/scheduler/stop_tests.rs:337:5:
+assertion `left == right` failed
+  left: Joined
+ right: Aborted
+
+---- scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends stdout ----
+
+thread 'scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends' (3468569) panicked at crates/loom/src/scheduler/stop_tests.rs:293:9:
+a claimed start was not detached
+
+
+failures:
+    scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending
+    scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after
+    scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing
+    scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight
+    scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns
+    scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing
+    scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one
+    scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends
+
+test result: FAILED. 3 passed; 8 failed; 0 ignored; 0 measured; 1047 filtered out; finished in 153.74s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.36s
+     Running unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+error: test failed, to rerun pass `-p loom --lib`
+
+
+RESTORED=true MISBUILT=false RAN=11 FAILED=8
+m5a602 KILLED
+EXIT-MUTANT-m5a602=0
+== m5a603 M3-stop-aborts-the-pass-inside-a-window
+file crates/loom/src/scheduler/control.rs
+-          if let Some(claimed) = &state.window {
++          if let Some(claimed) = state.window.as_ref().filter(|_| false) {
+
+
+running 11 tests
+test scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending ... FAILED
+test scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... ok
+test scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... FAILED
+test scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight ... FAILED
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed ... ok
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event ... ok
+test scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one ... FAILED
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing ... ok
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... FAILED
+
+failures:
+
+---- scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending stdout ----
+
+thread 'scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending' (3470824) panicked at crates/loom/src/scheduler/stop_tests.rs:118:5:
+the wait ended before any further signal
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing stdout ----
+
+thread 'scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing' (3470826) panicked at crates/loom/src/scheduler/stop_tests.rs:134:5:
+assertion `left == right` failed
+  left: Aborted
+ right: Detached(Claimed { schedule_id: "s1", agent_id: "a", step: Start })
+
+---- scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight stdout ----
+
+thread 'scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight' (3470827) panicked at crates/loom/src/scheduler/stop_tests.rs:100:5:
+the stop never reached the wait for the claimed start: 
+
+---- scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one stdout ----
+
+thread 'scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one' (3471381) panicked at crates/loom/src/scheduler/stop_tests.rs:148:9:
+assertion `left == right` failed
+  left: Aborted
+ right: Detached(Claimed { schedule_id: "s1", agent_id: "a", step: Claim })
+
+---- scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends stdout ----
+
+thread 'scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends' (3471382) panicked at crates/loom/src/scheduler/stop_tests.rs:293:9:
+a claimed start was not detached
+
+
+failures:
+    scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending
+    scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing
+    scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight
+    scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one
+    scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends
+
+test result: FAILED. 6 passed; 5 failed; 0 ignored; 0 measured; 1047 filtered out; finished in 5.64s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.40s
+     Running unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+error: test failed, to rerun pass `-p loom --lib`
+
+
+RESTORED=true MISBUILT=false RAN=11 FAILED=5
+m5a603 KILLED
+EXIT-MUTANT-m5a603=0
+== m5a604 M4-stop-never-cancels-the-runner
+file crates/loom/src/scheduler/boot.rs
+-          self.cancel.cancel();
++          let _ = &self.cancel;
+
+
+running 11 tests
+test scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending ... ok
+test scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... FAILED
+test scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... ok
+test scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight ... ok
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event ... ok
+test scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing ... ok
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... FAILED
+
+failures:
+
+---- scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after stdout ----
+
+thread 'scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after' (3473293) panicked at crates/loom/src/scheduler/stop_tests.rs:86:5:
+the stop cancels the runner's token
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends stdout ----
+
+thread 'scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends' (3473453) panicked at crates/loom/src/scheduler/stop_tests.rs:296:5:
+the stop cancelled the runner, so the abandoned pass claims nothing after its start
+
+
+failures:
+    scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after
+    scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends
+
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 1047 filtered out; finished in 1.19s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.36s
+     Running unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+error: test failed, to rerun pass `-p loom --lib`
+
+
+RESTORED=true MISBUILT=false RAN=11 FAILED=2
+m5a604 KILLED
+EXIT-MUTANT-m5a604=0
+== m5a605 M5-boot-starts-the-runner-without-gates-on-a-stand-in
+file crates/loom/src/scheduler/boot.rs
+-      let Some(Gates { pause, usage }) = gates else {
++      let Some(Gates { pause, usage }) = gates.or_else(|| { struct StandIn; impl PauseControl for StandIn { fn is_paused(&self, _: &str) -> bool { false } fn is_globally_paused(&self) -> bool { false } } impl UsageGate for StandIn { fn is_limited(&self) -> bool { false } } Some(Gates { pause: Arc::new(StandIn), usage: Arc::new(StandIn) }) }) else {
+
+
+running 5 tests
+test scheduler::boot_tests::an_unusable_cadence_reads_as_the_default ... ok
+test scheduler::boot_tests::the_caps_are_the_platform_override_before_the_default_and_the_cadence_is_the_watcher_setting ... ok
+test scheduler::boot_tests::the_gate_is_the_env_flag_or_the_resolved_flag_and_the_env_flag_is_only_the_literal_one ... ok
+test scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either ... FAILED
+test scheduler::boot_tests::a_due_schedule_fires_a_live_manager_through_the_start_context_the_resume_service_and_the_host_main_builds ... ok
+
+failures:
+
+---- scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either stdout ----
+
+thread 'scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either' (3476005) panicked at crates/loom/src/scheduler/boot_tests.rs:138:5:
+an enabled boot without gates must not start the runner
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    scheduler::boot_tests::an_enabled_boot_with_no_gates_starts_nothing_and_a_disabled_one_starts_nothing_either
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 1053 filtered out; finished in 1.12s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.26s
+     Running unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+error: test failed, to rerun pass `-p loom --lib`
+
+
+RESTORED=true MISBUILT=false RAN=5 FAILED=1
+m5a605 KILLED
+EXIT-MUTANT-m5a605=0
+== m5a606 M6-a-further-stop-signal-no-longer-ends-the-in-window-wait
+file crates/loom/src/scheduler/boot.rs
+-                  () = &mut forced => {}
++  
+
+
+running 11 tests
+test scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending ... FAILED
+test scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... ok
+test scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... ok
+test scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed ... ok
+test scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one ... ok
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing ... ok
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... ok
+
+failures:
+
+---- scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending stdout ----
+
+thread 'scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending' (3477133) panicked at crates/loom/src/scheduler/stop_tests.rs:122:52:
+a further stop signal did not end the wait for the claimed start: Elapsed(())
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 1047 filtered out; finished in 6.08s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.54s
+     Running unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+error: test failed, to rerun pass `-p loom --lib`
+
+
+RESTORED=true MISBUILT=false RAN=11 FAILED=1
+m5a606 KILLED
+EXIT-MUTANT-m5a606=0
+== m5a607 M7-a-window-is-never-recorded
+file crates/loom/src/scheduler/control.rs
+-          state.window = Some(claimed);
++          let _ = claimed;
+
+
+running 11 tests
+test scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending ... FAILED
+test scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... ok
+test scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... FAILED
+test scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight ... FAILED
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event ... ok
+test scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one ... FAILED
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns ... ok
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... FAILED
+test scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing ... ok
+
+failures:
+
+---- scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending stdout ----
+
+thread 'scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending' (3477724) panicked at crates/loom/src/scheduler/stop_tests.rs:118:5:
+the wait ended before any further signal
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing stdout ----
+
+thread 'scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing' (3477729) panicked at crates/loom/src/scheduler/stop_tests.rs:134:5:
+assertion `left == right` failed
+  left: Aborted
+ right: Detached(Claimed { schedule_id: "s1", agent_id: "a", step: Start })
+
+---- scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight stdout ----
+
+thread 'scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight' (3477730) panicked at crates/loom/src/scheduler/stop_tests.rs:100:5:
+the stop never reached the wait for the claimed start: 
+
+---- scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one stdout ----
+
+thread 'scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one' (3478209) panicked at crates/loom/src/scheduler/stop_tests.rs:148:9:
+assertion `left == right` failed
+  left: Aborted
+ right: Detached(Claimed { schedule_id: "s1", agent_id: "a", step: Claim })
+
+---- scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends stdout ----
+
+thread 'scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends' (3478210) panicked at crates/loom/src/scheduler/stop_tests.rs:293:9:
+a claimed start was not detached
+
+
+failures:
+    scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending
+    scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing
+    scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight
+    scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one
+    scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends
+
+test result: FAILED. 6 passed; 5 failed; 0 ignored; 0 measured; 1047 filtered out; finished in 31.31s
+
+warning: variable does not need to be mutable
+  --> crates/loom/src/scheduler/control.rs:76:13
+   |
+76 |         let mut state = self.state();
+   |             ----^^^^^
+   |             |
+   |             help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (lib test) generated 1 warning (run `cargo fix --lib -p loom --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.47s
+     Running unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+error: test failed, to rerun pass `-p loom --lib`
+
+
+RESTORED=true MISBUILT=false RAN=11 FAILED=5
+m5a607 KILLED
+EXIT-MUTANT-m5a607=0
+== m5a608 M8-the-pass-is-never-tracked-so-an-abort-detaches-it
+file crates/loom/src/scheduler/control.rs
+-          state.pass = Some(pass.abort_handle());
++          let _ = pass.abort_handle();
+
+
+running 11 tests
+test scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending ... ok
+test scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... ok
+test scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... ok
+test scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns ... FAILED
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed ... ok
+test scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one ... ok
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event ... ok
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing ... ok
+
+failures:
+
+---- scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns stdout ----
+
+thread 'scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns' (3479210) panicked at crates/loom/src/scheduler/stop_tests.rs:315:5:
+the stop returned with the aborted pass still alive: the runner's abort detached it
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 1047 filtered out; finished in 7.81s
+
+warning: variable does not need to be mutable
+  --> crates/loom/src/scheduler/control.rs:90:13
+   |
+90 |         let mut state = self.state();
+   |             ----^^^^^
+   |             |
+   |             help: remove this `mut`
+   |
+   = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (lib test) generated 1 warning (run `cargo fix --lib -p loom --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.95s
+     Running unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+error: test failed, to rerun pass `-p loom --lib`
+
+
+RESTORED=true MISBUILT=false RAN=11 FAILED=1
+m5a608 KILLED
+EXIT-MUTANT-m5a608=0
+== m5a609 M9-the-window-opens-at-the-top-of-the-loop-body-over-the-reads
+file crates/loom/src/scheduler.rs
+-              let (live, cap, label) = if kind.is_auditor() {
++              let Some(_top) = self.open(&schedule, Step::Claim) else { break };
+            let (live, cap, label) = if kind.is_auditor() {
+
+
+running 11 tests
+test scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending ... ok
+test scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... ok
+test scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... ok
+test scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight ... ok
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event has been running for over 60 seconds
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event has been running for over 60 seconds
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed has been running for over 60 seconds
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns has been running for over 60 seconds
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed ... ok
+test scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one ... ok
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns ... ok
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing ... FAILED
+
+failures:
+
+---- scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing stdout ----
+
+thread 'scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing' (3486699) panicked at crates/loom/src/scheduler/stop_tests.rs:337:5:
+assertion `left == right` failed
+  left: Joined
+ right: Aborted
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 1047 filtered out; finished in 133.92s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.19s
+     Running unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+error: test failed, to rerun pass `-p loom --lib`
+
+
+RESTORED=true MISBUILT=false RAN=11 FAILED=1
+m5a609 KILLED
+EXIT-MUTANT-m5a609=0
+== m5a610 M10-the-claim-check-no-longer-reads-the-stop
+file crates/loom/src/scheduler.rs
+-              if self.held().await || self.cancel.is_cancelled() {
++              if self.held().await {
+
+
+running 11 tests
+test scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending ... ok
+test scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... ok
+test scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... ok
+test scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed ... ok
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event ... ok
+test scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns ... ok
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... FAILED
+test scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing ... ok
+
+failures:
+
+---- scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends stdout ----
+
+thread 'scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends' (3489435) panicked at crates/loom/src/scheduler/stop_tests.rs:301:5:
+assertion `left == right` failed: the detached pass filed the event of its claimed slot, and of no other
+  left: 2
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 1047 filtered out; finished in 1.55s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.93s
+     Running unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+error: test failed, to rerun pass `-p loom --lib`
+
+
+RESTORED=true MISBUILT=false RAN=11 FAILED=1
+m5a610 KILLED
+EXIT-MUTANT-m5a610=0
+m5a611 BAD-SPEC: old occurs 0 times
+EXIT-MUTANT-m5a611=2
+m5a612 BAD-SPEC: old occurs 0 times
+EXIT-MUTANT-m5a612=2
+m5a613 BAD-SPEC: old occurs 0 times
+EXIT-MUTANT-m5a613=2
+m5a614 BAD-SPEC: old occurs 0 times
+EXIT-MUTANT-m5a614=2
+m5a615 BAD-SPEC: old occurs 0 times
+EXIT-MUTANT-m5a615=2
+m5a616 BAD-SPEC: old occurs 0 times
+EXIT-MUTANT-m5a616=2
+== m5a617 M17-a-claim-window-is-logged-as-a-claimed-slot
+file crates/loom/src/scheduler/control.rs
+-              Step::Claim => "the claim of the slot of",
++              Step::Claim => "the start, with its slot claimed, of",
+
+
+running 11 tests
+test scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending ... ok
+test scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... ok
+test scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... ok
+test scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight ... ok
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event ... ok
+test scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one ... FAILED
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns ... ok
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing ... ok
+
+failures:
+
+---- scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one stdout ----
+
+thread 'scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one' (3490322) panicked at crates/loom/src/scheduler/stop_tests.rs:150:9:
+the Claim window was not named: 2026-12-16T04:23:37.482695Z  WARN loom::scheduler::boot: [scheduler] a further stop signal abandoned the start, with its slot claimed, of schedule s1 (agent a): it was left running and its event may never be filed
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 1047 filtered out; finished in 14.62s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.93s
+     Running unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+error: test failed, to rerun pass `-p loom --lib`
+
+
+RESTORED=true MISBUILT=false RAN=11 FAILED=1
+m5a617 KILLED
+EXIT-MUTANT-m5a617=0
+== m5a618 M18-the-window-never-advances-to-the-start
+file crates/loom/src/scheduler.rs
+-          window.advance(Step::Start);
++          let _ = window;
+
+
+running 11 tests
+test scheduler::stop_tests::a_further_stop_signal_abandons_a_claimed_start_and_leaves_it_pending ... ok
+test scheduler::stop_tests::a_pass_outside_a_window_is_aborted_when_the_bound_lapses_and_the_runner_opens_no_window_after ... ok
+test scheduler::stop_tests::a_signal_before_the_bound_also_abandons_a_claimed_start_and_aborts_nothing ... ok
+test scheduler::stop_tests::a_stop_with_only_its_first_request_does_not_return_while_a_claimed_start_is_in_flight ... ok
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event has been running for over 60 seconds
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event has been running for over 60 seconds
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed has been running for over 60 seconds
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns has been running for over 60 seconds
+test scheduler::stop_tests::a_closed_runner_moves_no_missed_slot_and_files_no_missed_event ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_deferral_and_no_event ... ok
+test scheduler::stop_tests::a_window_that_has_claimed_no_slot_is_never_logged_as_a_claimed_one ... ok
+test scheduler::stop_tests::a_closed_runner_writes_no_failure_deferral_and_no_event_for_a_schedule_whose_next_slot_cannot_be_computed ... ok
+test scheduler::stop_tests::a_stop_with_the_pass_before_any_claim_aborts_it_and_releases_it_before_the_stop_returns ... ok
+test scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends ... FAILED
+test scheduler::stop_tests::a_stop_with_the_pass_inside_a_read_before_its_claim_aborts_it_on_the_first_request_and_claims_nothing ... ok
+
+failures:
+
+---- scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends stdout ----
+
+thread 'scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends' (3494639) panicked at crates/loom/src/scheduler/stop_tests.rs:295:5:
+assertion `left == right` failed: the abandoned window is the start of a claimed slot
+  left: Claim
+ right: Start
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    scheduler::stop_tests::after_a_stop_no_further_slot_is_claimed_and_the_abandoned_start_still_files_its_event_when_it_ends
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 1047 filtered out; finished in 78.01s
+
+warning: method `advance` is never used
+  --> crates/loom/src/scheduler/control.rs:56:19
+   |
+55 | impl Window<'_> {
+   | --------------- method in this implementation
+56 |     pub(super) fn advance(&self, step: Step) {
+   |                   ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.21s
+     Running unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+error: test failed, to rerun pass `-p loom --lib`
+
+
+RESTORED=true MISBUILT=false RAN=11 FAILED=1
+m5a618 KILLED
+EXIT-MUTANT-m5a618=0
+EXIT-mutant=0
+EXIT=0

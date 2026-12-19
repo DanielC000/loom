@@ -1,0 +1,62 @@
+RAM-GATE FreePhysicalMemory=28853376KB min=524288KB waited=0s at 2026-12-19T12:04:21.233Z
+judgebox run, commit cb99ff48963a8d6319bf6e13fffc569a71fdf9d6 tree f413119af629fa50a6f34c312c0b61b99312ddcf (card 1188ef4d, leg red-owed-shown, fresh git archive via box-cargo-leg.sh, --locked, nice 10, foreground)
+DISK-FREE-KB 82920408
+MEM MemAvailable: 11277520 kB
+patching file crates/loom/src/resume/tests.rs
+patching file crates/loom/src/resume/tests/recycle_settle.rs
+patching file crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
+patching file crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
+patching file crates/loom/src/env.rs
+patching file crates/loom/src/resume/tests/recycle_settle/halted/owed.rs
+Hunk #1 succeeded at 179 with fuzz 2 (offset -3 lines).
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-pty)
+   Compiling loom v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/1188ef4d-red-owed-shown-cb99ff48963a-tree/crates/loom-gateway)
+warning: constant `SETTLE_TIMEOUT_MARGIN_MS` is never used
+   --> crates/loom/src/env.rs:125:7
+    |
+125 | const SETTLE_TIMEOUT_MARGIN_MS: f64 = 10_000.0;
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 11s
+     Running unittests src/lib.rs (<home>/loom-judge/1188ef4d-target/debug/deps/loom-bcff52a59a79df69)
+
+running 1 test
+test resume::tests::recycle_settle::halted::owed::every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert ... FAILED
+
+failures:
+
+---- resume::tests::recycle_settle::halted::owed::every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert stdout ----
+
+thread 'resume::tests::recycle_settle::halted::owed::every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert' (757792) panicked at crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:180:9:
+assertion `left == right` failed: one open alert per pair: [Object {"oldStillLive": Bool(true), "reason": String("hand-back-stranded"), "stateReadable": Bool(true), "deadSuccessorId": String("ef235acd-c3a2-4d66-a892-95298e5d90c4")}, Object {"deadSuccessorId": String("503a62ef-65bd-4265-8d7d-00b32fe98dd6"), "oldStillLive": Bool(true), "reason": String("timeout"), "halted": Bool(true)}]
+  left: 2
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    resume::tests::recycle_settle::halted::owed::every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1344 filtered out; finished in 2.35s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-red-owed-shown=101
+EXIT-leg-red-owed-shown=101
+EXIT=101

@@ -1,0 +1,5 @@
+OK   m3641-the-first-boot-that-finds-main-moved-skips-its-check  exit=1  killed (rule-3 confirmed) by db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again: x the first boot after the move files one high alert from the watermark to the new tip -- expected [1,"high","ea968c37023ae85af6a9e74f0d23893f32334022  285s
+OK   m3642-every-other-boot-that-finds-main-moved-skips-its-check  exit=1  killed (rule-3 confirmed) by db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again: x the first boot after the move files one high alert from the watermark to the new tip -- expected [1,"high","fca14a1444a57c25a5dea4129c68b8aac7e07e6e  274s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

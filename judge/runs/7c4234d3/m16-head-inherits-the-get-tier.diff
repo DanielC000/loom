@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/remote_tier.rs b/crates/loom-gateway/src/remote_tier.rs
+index 23af00226..5444067e0 100644
+--- a/crates/loom-gateway/src/remote_tier.rs
++++ b/crates/loom-gateway/src/remote_tier.rs
+@@ -103,7 +103,7 @@ const TIER_ONE: &[(&str, &str)] = &[
+ 
+ /// `method` is the request's method; `pattern` the matched route pattern, never the request path.
+ pub fn remote_tier(method: &str, pattern: &str) -> RemoteTier {
+-    if TIER_ONE.iter().any(|(m, p)| m.eq_ignore_ascii_case(method) && *p == pattern) {
++    if TIER_ONE.iter().any(|(m, p)| (m.eq_ignore_ascii_case(method) || (*m == "GET" && method == "HEAD")) && *p == pattern) {
+         RemoteTier::One
+     } else {
+         RemoteTier::Zero

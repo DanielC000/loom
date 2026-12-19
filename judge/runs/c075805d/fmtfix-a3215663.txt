@@ -1,0 +1,211 @@
+RAM-GATE FreePhysicalMemory=4127056KB min=524288KB waited=0s at 2026-12-16T21:18:07.052Z
+# MemAvailable=11074008kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): a3215663dab4d1ffaff905211fc7818959432f8e
+# leg: fmtfix  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all
+FMT-PATCH-BYTES=12517
+diff --git a/crates/loom-engine/src/claude_usage/tests.rs b/crates/loom-engine/src/claude_usage/tests.rs
+index d4bc30d..1918d58 100644
+--- a/crates/loom-engine/src/claude_usage/tests.rs
++++ b/crates/loom-engine/src/claude_usage/tests.rs
+@@ -102,7 +102,11 @@ fn a_passed_earlier_reset_is_dropped_so_the_new_hits_window_governs() {
+     assert!(read.is_limited(after_reset as f64 + 1_000.0, WINDOW), "limited inside the new hit's window");
+     assert!(!read.is_limited(after_reset as f64 + WINDOW, WINDOW), "free once it ends");
+     usage.record(HIT_MS, Some(RESET_S)).unwrap();
+-    assert_eq!(usage.record(after_reset, Some(RESET_2_S + 10_000.0)).unwrap(), Some(RESET_2_S + 10_000.0), "B2: a passed reset is replaced by the new one");
++    assert_eq!(
++        usage.record(after_reset, Some(RESET_2_S + 10_000.0)).unwrap(),
++        Some(RESET_2_S + 10_000.0),
++        "B2: a passed reset is replaced by the new one"
++    );
+ }
+ 
+ #[test]
+@@ -120,7 +124,11 @@ fn a_record_is_written_whole_and_drops_the_other_members_of_an_earlier_one() {
+     let usage = file(&home);
+     home.write("tmp/claude-usage.json", r#"{"note":1,"lastRateLimitAt":"old","z":true}"#);
+     usage.record(HIT_MS, None).unwrap();
+-    assert_eq!(text(&usage), "{\n  \"lastRateLimitAt\": \"2026-12-15T09:00:00.000Z\"\n}", "TS writes {{lastRateLimitAt, lastResetsAt?}} and spreads nothing");
++    assert_eq!(
++        text(&usage),
++        "{\n  \"lastRateLimitAt\": \"2026-12-15T09:00:00.000Z\"\n}",
++        "TS writes {{lastRateLimitAt, lastResetsAt?}} and spreads nothing"
++    );
+ }
+ 
+ #[test]
+@@ -129,12 +137,28 @@ fn a_reset_beyond_the_ceiling_is_ignored_and_one_at_it_is_kept() {
+     let usage = file(&home);
+     let at_ceiling = (HIT_MS + CEILING_MS) as f64 / 1000.0;
+     assert_eq!(usage.record(HIT_MS, Some(at_ceiling)).unwrap(), Some(at_ceiling), "C3: exactly the ceiling is kept");
+-    assert_eq!(usage.record(HIT_MS, Some(HIT_MS as f64 / 1000.0 + 9.0 * 86_400.0)).unwrap(), Some(at_ceiling), "C1: a 9-day reset is ignored, the kept one stays");
++    assert_eq!(
++        usage.record(HIT_MS, Some(HIT_MS as f64 / 1000.0 + 9.0 * 86_400.0)).unwrap(),
++        Some(at_ceiling),
++        "C1: a 9-day reset is ignored, the kept one stays"
++    );
+     let fresh_home = Tmp::new();
+     let fresh = file(&fresh_home);
+-    assert_eq!(fresh.record(HIT_MS, Some(HIT_MS as f64 / 1000.0 + 9.0 * 86_400.0)).unwrap(), None, "C1: with nothing else the hit's own window holds");
+-    assert_eq!(fresh.record(HIT_MS, Some(HIT_MS as f64 / 1000.0 + 7.0 * 86_400.0)).unwrap(), Some(HIT_MS as f64 / 1000.0 + 7.0 * 86_400.0), "C2: a weekly reset is kept");
+-    assert_eq!(fresh.record(HIT_MS, Some(at_ceiling + 1.0)).unwrap(), Some(HIT_MS as f64 / 1000.0 + 7.0 * 86_400.0), "one second past the ceiling is ignored");
++    assert_eq!(
++        fresh.record(HIT_MS, Some(HIT_MS as f64 / 1000.0 + 9.0 * 86_400.0)).unwrap(),
++        None,
++        "C1: with nothing else the hit's own window holds"
++    );
++    assert_eq!(
++        fresh.record(HIT_MS, Some(HIT_MS as f64 / 1000.0 + 7.0 * 86_400.0)).unwrap(),
++        Some(HIT_MS as f64 / 1000.0 + 7.0 * 86_400.0),
++        "C2: a weekly reset is kept"
++    );
++    assert_eq!(
++        fresh.record(HIT_MS, Some(at_ceiling + 1.0)).unwrap(),
++        Some(HIT_MS as f64 / 1000.0 + 7.0 * 86_400.0),
++        "one second past the ceiling is ignored"
++    );
+ }
+ 
+ #[test]
+@@ -375,7 +399,11 @@ fn the_retry_after_is_the_later_of_the_binding_reset_and_the_end_of_the_hits_win
+     let far = "2026-12-16T16:00:00.000Z";
+     let reset = parse_iso_ms(far).unwrap();
+     let with_reset = text_of(&format!(r#"{{"lastRateLimitAt":"{HIT}","lastResetsAt":"{far}"}}"#));
+-    assert_eq!(with_reset.retry_after_ms(NOW, WINDOW), Some(reset), "U1: a reset past the window's end is the retry-after, not shortened to the window");
++    assert_eq!(
++        with_reset.retry_after_ms(NOW, WINDOW),
++        Some(reset),
++        "U1: a reset past the window's end is the retry-after, not shortened to the window"
++    );
+     let inside = text_of(&format!(r#"{{"lastRateLimitAt":"{HIT}","lastResetsAt":"{RESET}"}}"#));
+     assert_eq!(inside.retry_after_ms(NOW, WINDOW), Some(hit + WINDOW), "G1: a reset inside the hit's window does not release it early");
+     let no_reset = text_of(&format!(r#"{{"lastRateLimitAt":"{HIT}"}}"#));
+@@ -485,7 +513,11 @@ fn a_reset_beyond_the_time_range_is_ignored_like_any_reset_past_the_ceiling() {
+ fn a_hit_at_the_edge_of_the_time_range_drops_a_reset_the_range_cannot_hold() {
+     let home = Tmp::new();
+     let usage = file(&home);
+-    assert_eq!(usage.record(8_640_000_000_000_000, Some(8.64e12 + 1.0)).unwrap(), None, "TS: the merged date is invalid, so no reset is stored");
++    assert_eq!(
++        usage.record(8_640_000_000_000_000, Some(8.64e12 + 1.0)).unwrap(),
++        None,
++        "TS: the merged date is invalid, so no reset is stored"
++    );
+     assert!(members(&usage).get("lastResetsAt").is_none());
+     assert_eq!(usage.record(8_640_000_000_000_000, Some(8.64e12)).unwrap(), Some(8.64e12), "the last representable instant is stored");
+     assert_eq!(members(&usage)["lastResetsAt"], "+275760-09-13T00:00:00.000Z");
+@@ -665,10 +697,22 @@ fn record_of(hit: &str, reset: Option<&str>) -> String {
+ #[test]
+ fn a_binding_reset_still_ahead_is_kept_and_one_at_now_is_cleared() {
+     let body = record_of("2026-12-15T09:00:00.000Z", Some("2026-12-15T10:00:00.000Z"));
+-    assert_eq!(decide(&body, "2026-12-15T10:00:00.000Z", Some("2026-12-15T09:00:00.000Z")), ClearReason::ResetPassed, "S6: reset == now clears");
+-    assert_eq!(decide(&body, "2026-12-15T09:59:59.999Z", Some("2026-12-15T09:00:00.000Z")), ClearReason::ResetInFuture, "S6: one ms before keeps");
++    assert_eq!(
++        decide(&body, "2026-12-15T10:00:00.000Z", Some("2026-12-15T09:00:00.000Z")),
++        ClearReason::ResetPassed,
++        "S6: reset == now clears"
++    );
++    assert_eq!(
++        decide(&body, "2026-12-15T09:59:59.999Z", Some("2026-12-15T09:00:00.000Z")),
++        ClearReason::ResetInFuture,
++        "S6: one ms before keeps"
++    );
+     let weekly = record_of("2026-12-15T09:00:00.000Z", Some("2026-12-20T09:00:00.000Z"));
+-    assert_eq!(decide(&weekly, "2026-12-15T14:00:00.000Z", Some("2026-12-15T09:00:00.000Z")), ClearReason::ResetInFuture, "S1: a weekly reset survives a 5h resume");
++    assert_eq!(
++        decide(&weekly, "2026-12-15T14:00:00.000Z", Some("2026-12-15T09:00:00.000Z")),
++        ClearReason::ResetInFuture,
++        "S1: a weekly reset survives a 5h resume"
++    );
+ }
+ 
+ #[test]
+@@ -677,7 +721,11 @@ fn a_no_reset_record_is_cleared_only_for_the_sessions_own_hit_with_the_slack_inc
+     let now = "2026-12-15T10:00:00.000Z";
+     assert_eq!(decide(&record_of(cap, None), now, Some(cap)), ClearReason::HitNotNewer, "S3: the own hit is cleared");
+     assert_eq!(decide(&record_of("2026-12-15T09:00:05.000Z", None), now, Some(cap)), ClearReason::HitNotNewer, "S4: cap + 5s is still own");
+-    assert_eq!(decide(&record_of("2026-12-15T09:00:05.001Z", None), now, Some(cap)), ClearReason::NewerHit, "S4: cap + 5s + 1ms is another session's");
++    assert_eq!(
++        decide(&record_of("2026-12-15T09:00:05.001Z", None), now, Some(cap)),
++        ClearReason::NewerHit,
++        "S4: cap + 5s + 1ms is another session's"
++    );
+     assert_eq!(decide(&record_of("2026-12-15T09:30:00.000Z", None), now, Some(cap)), ClearReason::NewerHit, "S2");
+     assert_eq!(decide(&record_of("2026-12-15T08:00:00.000Z", None), now, Some(cap)), ClearReason::HitNotNewer, "an older hit is not newer");
+ }
+@@ -690,8 +738,17 @@ fn an_unknown_park_instant_or_an_unreadable_member_keeps_the_record() {
+     assert_eq!(decide(&record_of(hit, None), now, Some("")), ClearReason::ParkInstantUnknown, "an empty cap instant is unknown");
+     assert_eq!(decide(&record_of(hit, None), now, Some("junk")), ClearReason::ParkInstantUnknown);
+     assert_eq!(decide(&record_of(hit, Some("junk")), now, Some(hit)), ClearReason::Unparseable, "F1: an unparseable reset");
+-    for body in ["{}", r#"{"lastRateLimitAt":"junk"}"#, r#"{"lastRateLimitAt":5}"#, "{not json", "[1]", "null", r#"{"lastRateLimitAt":"2026-12-15T09:00:00.000Z","lastResetsAt":null}"#,
+-        r#"{"lastRateLimitAt":"2026-12-15T09:00:00.000Z","lastResetsAt":1797336000000}"#, r#"{"lastRateLimitAt":"2026-12-15T09:00:00.000Z","lastResetsAt":""}"#] {
++    for body in [
++        "{}",
++        r#"{"lastRateLimitAt":"junk"}"#,
++        r#"{"lastRateLimitAt":5}"#,
++        "{not json",
++        "[1]",
++        "null",
++        r#"{"lastRateLimitAt":"2026-12-15T09:00:00.000Z","lastResetsAt":null}"#,
++        r#"{"lastRateLimitAt":"2026-12-15T09:00:00.000Z","lastResetsAt":1797336000000}"#,
++        r#"{"lastRateLimitAt":"2026-12-15T09:00:00.000Z","lastResetsAt":""}"#,
++    ] {
+         assert_eq!(decide(body, now, Some(hit)), ClearReason::Unparseable, "{body}");
+     }
+ }
+@@ -703,7 +760,11 @@ fn a_no_reset_hit_merged_under_an_earlier_reset_is_held_until_its_window_ends()
+     let other = Some("2026-12-15T09:00:00.000Z");
+     assert_eq!(decide(&body, "2026-12-15T12:00:00.000Z", other), ClearReason::WindowAhead, "G3");
+     assert_eq!(decide(&body, "2026-12-15T12:00:00.000Z", None), ClearReason::WindowAhead, "G3: an unknown park instant fails closed");
+-    assert_eq!(decide(&body, "2026-12-15T12:00:00.000Z", Some("2026-12-15T11:00:00.000Z")), ClearReason::ResetPassed, "G4: the hit's own session clears");
++    assert_eq!(
++        decide(&body, "2026-12-15T12:00:00.000Z", Some("2026-12-15T11:00:00.000Z")),
++        ClearReason::ResetPassed,
++        "G4: the hit's own session clears"
++    );
+     assert_eq!(decide(&body, "2026-12-15T16:59:59.999Z", other), ClearReason::WindowAhead, "W2: one ms before the window end keeps");
+     assert_eq!(decide(&body, "2026-12-15T17:00:00.000Z", other), ClearReason::ResetPassed, "G5/W2: at the window end it clears");
+     let at_slack = Some("2026-12-15T10:59:55.000Z");
+diff --git a/crates/loom-engine/src/lib.rs b/crates/loom-engine/src/lib.rs
+index 3ec2417..50fb2f2 100644
+--- a/crates/loom-engine/src/lib.rs
++++ b/crates/loom-engine/src/lib.rs
+@@ -48,7 +48,8 @@ pub use claude_config::{
+     EnsureTrusted, TrustContext, TrustError,
+ };
+ pub use claude_usage::{
+-    near_usage_limit, ClaudeUsageFile, ClearOutcome, ClearReason, Hold, Snapshot, MAX_PLAUSIBLE_RESET_MS, MAX_RECORD_BYTES, OWN_HIT_SLACK_MS,
++    near_usage_limit, ClaudeUsageFile, ClearOutcome, ClearReason, Hold, Snapshot, MAX_PLAUSIBLE_RESET_MS, MAX_RECORD_BYTES,
++    OWN_HIT_SLACK_MS,
+ };
+ pub use cmd_exe_scan::{find_cmd_exe_injection, is_cmd_exe_script, CmdExeHit};
+ pub use cmdline::{preflight_windows_command_line, CommandLineRefused, CommandLineTooLong, WINDOWS_COMMAND_LINE_LIMIT};
+diff --git a/crates/loom/src/usage/tests.rs b/crates/loom/src/usage/tests.rs
+index aff42dd..e02fd10 100644
+--- a/crates/loom/src/usage/tests.rs
++++ b/crates/loom/src/usage/tests.rs
+@@ -47,7 +47,10 @@ fn a_known_future_reset_is_authoritative_however_far_out_and_however_old_the_hit
+ #[test]
+ fn a_reset_exactly_now_is_still_limited_and_one_millisecond_past_is_clear_even_for_a_fresh_hit() {
+     assert!(limited(&record(HIT_FRESH, Some("2026-12-15T10:00:00Z"))), "now <= reset is inclusive");
+-    assert!(limited(&record(HIT_FRESH, Some("2026-12-15T09:59:59.999Z"))), "a reset that passed inside a fresh hit's window no longer releases it (c075805d)");
++    assert!(
++        limited(&record(HIT_FRESH, Some("2026-12-15T09:59:59.999Z"))),
++        "a reset that passed inside a fresh hit's window no longer releases it (c075805d)"
++    );
+     assert!(!limited(&record(HIT_STALE, Some("2026-12-15T09:59:59.999Z"))), "a passed reset clears a hit whose own window has ended");
+ }
+ 
+@@ -106,7 +109,10 @@ fn time_members_that_are_json_numbers_are_epoch_milliseconds() {
+ #[test]
+ fn a_date_only_a_year_month_and_an_offset_reset_read_as_node_reads_them() {
+     assert!(limited(&record(HIT_STALE, Some("2026-12-16"))), "date-only is UTC midnight, 14h ahead");
+-    assert!(!limited(&record(HIT_STALE, Some("2026-12-15"))), "date-only is UTC midnight, 10h behind, older than the hit: ignored, and the hit's window has ended");
++    assert!(
++        !limited(&record(HIT_STALE, Some("2026-12-15"))),
++        "date-only is UTC midnight, 10h behind, older than the hit: ignored, and the hit's window has ended"
++    );
+     assert!(
+         limited(&record(HIT_STALE, Some("2026-12-15T11:00:00+01:00"))),
+         "11:00+01:00 is 10:00Z, exactly now, and the reset is inclusive"
+EXIT=0

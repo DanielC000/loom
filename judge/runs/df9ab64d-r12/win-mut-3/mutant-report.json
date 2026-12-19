@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3748-whoami-adds-a-sender-line-in-a-dm",
+  "firstPass": "killed",
+  "scenario": "ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command",
+  "check": "(/whoami) names the in-app channel and this companion's own chat id and no sender line -- expected \"🪪 Channel: in-app\\nChat: 2a56371e-1a24-43a0-b63e-3e914834bb98\" got \"🪪 Channel: in-app\\nChat: 2a56371e-1a24-43a0-b63e-3e914834bb98\\nSender: judge\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(/whoami) names the in-app channel and this companion's own chat id and no sender line -- expected \"🪪 Channel: in-app\\nChat: ecb1d2f7-bd59-4b0b-a4dc-e8d916845c72\" got \"🪪 Channel: in-app\\nChat: ecb1d2f7-bd59-4b0b-a4dc-e8d916845c72\\nSender: judge\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(/whoami) names the in-app channel and this companion's own chat id and no sender line -- expected \"🪪 Channel: in-app\\nChat: d78fad7d-4608-4278-9c7b-7d89ab2cb786\" got \"🪪 Channel: in-app\\nChat: d78fad7d-4608-4278-9c7b-7d89ab2cb786\\nSender: judge\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e240da9b0d3baf150d1d6442a174910134036ee7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T07:57:12.645Z"
+ },
+ {
+  "id": "m3749-export-count-always-plural",
+  "firstPass": "killed",
+  "scenario": "ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command",
+  "check": "(/export) one message reads singular -- expected \"📤 Conversation export (1 message):\" got \"📤 Conversation export (1 messages):\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(/export) one message reads singular -- expected \"📤 Conversation export (1 message):\" got \"📤 Conversation export (1 messages):\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(/export) one message reads singular -- expected \"📤 Conversation export (1 message):\" got \"📤 Conversation export (1 messages):\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e240da9b0d3baf150d1d6442a174910134036ee7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T07:57:12.645Z"
+ },
+ {
+  "id": "m3750-refresh-acks-without-resending-the-persona",
+  "firstPass": "killed",
+  "scenario": "ws-companion-tier2-commands-ack-in-chat-and-never-become-a-turn-and-help-flags-every-dm-only-command",
+  "check": "(/refresh) re-sent the persona to the engine exactly once -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(/refresh) re-sent the persona to the engine exactly once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(/refresh) re-sent the persona to the engine exactly once -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e240da9b0d3baf150d1d6442a174910134036ee7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T07:57:12.645Z"
+ }
+]

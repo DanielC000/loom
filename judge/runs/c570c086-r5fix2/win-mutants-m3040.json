@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3040-a-batch-landing-no-longer-drops-the-landed-workers-queued-report-copies",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker",
+  "check": "(a) both landed workers' copies left the queue and the third worker's copy stayed -- expected [0,0,1] got [1,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) both landed workers' copies left the queue and the third worker's copy stayed -- expected [0,0,1] got [1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) both landed workers' copies left the queue and the third worker's copy stayed -- expected [0,0,1] got [1,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "2342772b7080c577a16cd30ab559cbe11a94e0cd",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T00:44:14.447Z"
+ }
+]

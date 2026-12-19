@@ -1,0 +1,17 @@
+sourceTree=cd5a1f6b1e769342eab1cc4d9cc7c8c48e959eaf
+snapshotTree=7c37834c04d0f4de9a1c63e1e4ef1cb9cd1c98c8
+jobsPlanned=1
+mode=cargo
+tag=300fcdd7-r1-m8191
+oses=windows
+packages=loom
+locked=true
+testFilter=boot::pin_tests::home_guard::
+expectTests=boot::pin_tests::home_guard::a_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=6 passed, 1 failed, 0 ignored	failedTests=boot::pin_tests::home_guard::a_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=002738063bb260d607c044c1f7603acd7fcc4627	run=50048099601.1

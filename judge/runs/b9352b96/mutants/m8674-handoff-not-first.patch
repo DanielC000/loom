@@ -1,0 +1,11 @@
+--- a/crates/loom/src/start.rs
++++ b/crates/loom/src/start.rs
+@@ -186,7 +186,7 @@
+         let ResolvedStart { session_id: start_id, role, project_id, parent_session_id, task_id, claim, mut cfg, kickoff, assemble } = start;
+         let seeded_hold = self.is_parked(&start_id).await?;
+         cfg.initial_rate_limit_hold = seeded_hold;
+-        let kickoff_first = seeded_hold && kickoff.as_deref().is_some_and(|text| !text.is_empty());
++        let kickoff_first = false && seeded_hold && kickoff.as_deref().is_some_and(|text| !text.is_empty());
+         cfg.kickoff_pending = kickoff_first;
+         let world = read_spawn_world(&self.store, role.as_ref(), project_id.as_deref()).await.map_err(ClaudeStartError::World)?;
+         let mcp_token = mint_mcp_token();

@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=5527492KB min=524288KB waited=0s at 2026-12-15T21:46:25.595Z
+# MemAvailable=10982696kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 3152756b5b7fb08a28d6c94ff9f8e3a8b0b6adac
+# leg: xtask  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ nice -n 10 cargo xtask ci
+xtask check: ok
+xtask ci: cargo check --locked --workspace: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+xtask ci: ok
+EXIT=0
+    Checking tokio-rustls v0.26.6
+    Checking rcgen v0.14.11
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-f948b2f7-r3b/tree/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/r-f948b2f7-r3b/tree/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.49s
+EXIT=0

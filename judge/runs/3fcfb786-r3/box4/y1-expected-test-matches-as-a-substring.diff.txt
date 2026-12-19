@@ -1,0 +1,11 @@
+--- a/judge/ci/cargo-log.mjs
++++ b/judge/ci/cargo-log.mjs
+@@ -38,7 +38,7 @@
+     if (m) tests.push({ name: m[1], status: m[2], bin });
+   }
+   for (const want of expectTests) {
+-    const hits = tests.filter((t) => t.name === want || t.name.endsWith(`::${want}`));
++    const hits = tests.filter((t) => t.name.includes(want));
+     const names = [...new Set(hits.map((t) => `${t.bin ? `${t.bin}: ` : ""}${t.name}`))];
+     if (names.length > 1) { problems.push(`expected test ${want} is ambiguous, it names ${names.length} tests: ${names.join(", ")}`); continue; }
+     if (!hits.length) problems.push(`expected test ${want} never ran`);

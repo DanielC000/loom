@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13644160KB min=2621440KB waited=3s at 2026-12-12T10:24:57.647Z
+BAD  m7073-the-ticker-never-checks-for-a-cleared-lock  exit=1  UNMUTATED-RED (first pass killed by vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one: x (S) B's stale lock filed one stale event and, once removed, one cleared event naming the project and the repository -- expected [1,1,"8dfe84ec-e521-)  446s
+
+0/1 mutants killed (rule-3 confirmed) [0 confirmed, 0 unconfirmed, 0 order-dependent, 1 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

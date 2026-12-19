@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2380-the-taskless-silent-finish-notice-grows-a-trailing-clause",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-taskless-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-says-it-has-no-card",
+  "check": "the notice is the whole completed-turn copy that says it has no card to check, from its tag to its closing sentence, and names no task -- [loom:worker-idle] worker d5992fbb-9a30-4bcf-a132-74aba2a6c460",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the notice is the whole completed-turn copy that says it has no card to check, from its tag to its closing sentence, and names no task -- [loom:worker-idle] worker 1cb1b3e9-def7-4ee6-9885-fe2c14cc7f64",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the notice is the whole completed-turn copy that says it has no card to check, from its tag to its closing sentence, and names no task -- [loom:worker-idle] worker 32c356a7-0be9-4c44-8330-10b0cec363c3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "345c9ca7c9146c7f8f32f29cf5d6b822717911a0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:47.175Z"
+ }
+]

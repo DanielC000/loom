@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7384-checkmainlinemove-returns-the-head-tip-when-the-facts-read-compare-and-set-fails-r39",
+  "firstPass": "killed",
+  "scenario": "landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-facts-read",
+  "check": "the watermark is exactly what the reset adopted -- expected {\"branch\":\"master\",\"sha\":\"c0531892b796715c8a31a3c80632f4d62fa18d8d\"} got {\"branch\":\"master\",\"sha\":\"36e48bffcb315576a0e7db3a849872c30f0fef4d\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the watermark is exactly what the reset adopted -- expected {\"branch\":\"master\",\"sha\":\"86b6cfd6b47bd02c27bf6d78af9745f524f0144d\"} got {\"branch\":\"master\",\"sha\":\"dbcd5a17bce9326eba5319fafcc17e17bd4da436\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the watermark is exactly what the reset adopted -- expected {\"branch\":\"master\",\"sha\":\"550ca226e57071bdda163e5be65fabe71a31d421\"} got {\"branch\":\"master\",\"sha\":\"e5878a6efee232e41056cd4c083fe959ab5dcad8\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6153824084f41aa7a5b43ef4693836831b229974",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T12:52:42.189Z"
+ }
+]

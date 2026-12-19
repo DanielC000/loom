@@ -1,0 +1,22 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-engine", "loom-session"],
+  "testFilter": ["env_warnings::tests::", "session_name_gate::tests::", "a_cap_set_on_a_recycle"],
+  "expectTests": [
+    "env_warnings::tests::nothing_to_report_is_no_line",
+    "env_warnings::tests::the_silent_scrub_lines_are_once_per_process_and_the_two_latches_are_independent",
+    "env_warnings::tests::a_spawn_with_nothing_scrubbed_does_not_spend_the_latch",
+    "env_warnings::tests::the_per_spawn_lines_repeat_on_every_spawn_and_name_the_cwd",
+    "env_warnings::tests::every_dropped_config_dir_key_gets_its_own_line",
+    "session_name_gate::tests::the_minimum_is_the_ts_constant",
+    "session_name_gate::tests::a_version_at_or_above_the_minimum_passes_on_each_component",
+    "session_name_gate::tests::a_version_below_the_minimum_fails_on_each_component",
+    "session_name_gate::tests::a_missing_or_unparseable_version_fails_closed",
+    "session_name_gate::tests::the_comparison_is_numeric_not_textual",
+    "session_name_gate::tests::the_name_is_kept_only_for_a_non_empty_name_and_a_confirmed_version",
+    "a_cap_set_on_a_recycle_by_any_route_is_never_judged"
+  ],
+  "tag": "cargo-23b66edd-3",
+  "retention_days": 7
+}

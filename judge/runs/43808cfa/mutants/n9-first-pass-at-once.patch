@@ -1,0 +1,17 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -131,6 +131,2 @@
+         loop {
+-            tokio::select! {
+-                () = self.cancel.cancelled() => return,
+-                () = tokio::time::sleep(interval) => {}
+-            }
+             let pass = Arc::clone(&self);
+@@ -148,3 +144,7 @@
+                 Err(error) => tracing::error!(%error, "[rate-limit-watcher] a tick panicked or was cancelled"),
+             }
++            tokio::select! {
++                () = self.cancel.cancelled() => return,
++                () = tokio::time::sleep(interval) => {}
++            }
+         }

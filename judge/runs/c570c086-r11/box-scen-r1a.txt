@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=2230040KB min=524288KB waited=0s at 2026-12-17T23:54:46.462Z
+ssh-run: unknown argument --run-s; unknown argument 1800
+usage: ssh-run.mjs --host <dest> --commit <40-hex> --out <dir> [--shards N [--chunks i,j] | --mutants a,b | --scenarios id,id | --only text] [--whole-control] [--max-wait <s>] [--run-lanes 1-3] [--keep]
+       ssh-run.mjs --host <dest> --gc
+EXIT=2

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11278820KB min=2621440KB waited=0s at 2026-12-10T05:30:56.965Z
+BAD  m1129-ssh-fault-response-leaks-the-error  exit=0  SURVIVED  2s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

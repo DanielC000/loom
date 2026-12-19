@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-harness-drain-lists-exactly-the-live-sessions-a-fresh-spawn-would-move-and-recomputes  the harness drain read, under a platform default of codex, lists exactly the live worker sessions whose agent has no pinned harness, leaves a pinned worker, a manager and a stopped worker out, narrows by project, follows a project override, reports done when nothing differs and recomputes from the config alone  (20 checks, 13044ms)
+        x (2) the project scope narrows to that project's drifting session -- expected [["059db785-6837-48cc-92fc-81df7f7dc462"],["d7309718-e1b9-4ac2-8160-1ff471de6263"]] got [["059db785-6837-48cc-92fc-81df7f7dc462","d7309718-e1b9-4ac2-8160-1ff471de6263"],["059db785-6837-48cc-92fc-81df7f7dc462","d7309718-e1b9-4ac2-8160-1ff471de6263"]]
+        x (2) that project's pending set empties and the read reports done with target claude -- expected [[],true,"claude"] got [[{"sessionId":"059db785-6837-48cc-92fc-81df7f7dc462","role":"worker","harness":"claude","projectId":"f7594bee-06b0-4886-a998-67f0a88fedb8"}],false,"claude"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 20 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:19243) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

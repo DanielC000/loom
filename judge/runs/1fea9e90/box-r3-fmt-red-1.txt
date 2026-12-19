@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=2588380KB min=524288KB waited=0s at 2026-12-15T09:30:50.297Z
+judgebox run, commit 9d7d9069b58568df5d0c2fc4ea36282ebd702d32 tree 77f7ad245ff1c8b20bcd4d1af2251513d5a3ed40 (card 1fea9e90, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10424940 kB
+Diff in <home>/loom-judge/1fea9e90-fmt-1261/crates/loom-store/src/question_cancel.rs:9:
+ use crate::question_answer::{self, CancelledBy, Transition};
+ use crate::{Store, StoreError};
+ 
+-const ANSWERED_REFUSAL: &str = "cannot cancel — this request was just answered; call question_pull to get the answer instead of discarding it";
++const ANSWERED_REFUSAL: &str =
++    "cannot cancel — this request was just answered; call question_pull to get the answer instead of discarding it";
+ 
+ /// The answer of the agent-scoped cancel: the error texts are the reference's, byte for byte.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+EXIT-fmt=1
+EXIT=1

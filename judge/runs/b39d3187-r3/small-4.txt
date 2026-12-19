@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=2696496KB min=2621440KB waited=157s at 2026-12-01T23:08:34.436Z
+(node:32616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+[shard 0] (node:42704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 0] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] (node:36048) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[shard 1] (Use `node --trace-warnings ...` to show where the warning was created)
+[shard 1] PASS  db-a-boot-that-demotes-a-retired-operator-profile-keeps-its-harness-and-binding  a profile that still carries the retired operator role, has a codex harness and is bound to an agent is demoted to no role by the next boot with its harness, name, description and agent binding untouched  (7 checks, 5116ms)
+[shard 0] PASS  db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once  a first landing that lands on a stray branch while the repo's default is another is not refused, seeds the watermark from the stray branch, files one low first-sight-seeded-stray event and one nudge to the manager naming both branches and the remedy, and a second first-sight landing onto the same stray branch seeds again without a second event  (13 checks, 56134ms)
+[shard 0]         > callSettled b1-fsgit-r1-refusals.mjs:210<-runner.mjs:280 merge_batch: answered 24ms
+[shard 0]         > callSettled b1-fsgit-r1-refusals.mjs:223<-runner.mjs:280 merge_batch: answered 6664ms
+[shard 0] PASS  merge-batch-refuses-a-shallow-canonical-repo-before-assembly-and-lands-on-a-full-clone  merge_batch on a depth-limited clone refuses before the gate with canonicalRepoShallow, no fallback attempt and nothing landed, while the same two-branch batch on a full clone lands both  (8 checks, 98332ms)
+[shard 0]         > callSettled fsgit.mjs:66<-b1-fsgit-r5-detached.mjs:39 worker_merge_confirm: answered 82ms
+[shard 0]         > callSettled fsgit.mjs:66<-b1-fsgit-r5-detached.mjs:50 worker_merge_confirm: answered 3341ms
+[shard 1] PASS  merge-gate-runs-for-every-diff-not-provably-inert  a diff confined to a bundled SKILL.md, mixing docs with a source file, empty, in an unknown top-level directory, renaming a source file into docs/, in directories that only look like docs/, or in a root CLAUDE.md still runs the gate command, and a skill-only diff is a red reduced gate, never a skip  (6 checks, 208881ms)
+[shard 0] PASS  merge-confirm-replays-a-clean-failure-and-re-gates-a-failure-earned-on-a-branch-that-moved-and-stayed  a failing gate that touched nothing is replayed from the cache on a same-tip re-call with no void or unverified flag and no second run, while a failing gate that committed to the branch and left it there is re-gated on the re-call, which announces that it superseded the earlier verdict as an identity mismatch  (3 checks, 60925ms)
+[shard 0] PASS  mcp-manager-events-search-is-scoped-to-its-own-project  events_search on the manager surface returns only the caller's project, has no projectId argument, and cannot be steered to another project's rows by kind, session or task filters  (14 checks, 15500ms)
+[shard 1]         > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r6-reunion.mjs:49 merge_batch: answered 6390ms
+[shard 1] PASS  merge-batch-retained-branch-reconfirmed-after-main-moved-during-the-gate-keeps-main-s-revert  a retained branch whose first confirm is refused because main moved during its passing gate lands on the next confirm without bringing main's reverted change back  (8 checks, 69569ms)
+[shard 0] PASS  merge-card-landed-by-hand-between-the-oldest-ledger-base-and-the-newest-reads-not-merged  with two ledger rows planted over a repo, a card landed by hand before the oldest row's base reads merged while one landed by hand after it and outside every row's range reads not merged, though both read merged before the rows exist  (4 checks, 54562ms)
+[shard 1]         > callSettled b1-persistence-survivors.mjs:25<-b1-persistence-survivors.mjs:93 worker_merge_confirm: answered 4030ms
+[shard 1]         > callSettled b1-persistence-survivors.mjs:25<-b1-persistence-survivors.mjs:102 worker_merge_confirm: answered 3761ms
+[shard 0] PASS  merge-quarantine-auto-clears-when-the-held-process-dies  in the process that raised it, a latch lifts itself once the unconfirmed git process is gone, with no human clear, and the merge then goes through  (6 checks, 72688ms)
+[shard 0] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+[shard 1]         > callSettled b1-persistence-survivors.mjs:25<-b1-persistence-survivors.mjs:106 worker_merge_confirm: answered 3876ms
+[shard 1] PASS  main-moved-outside-loom-two-ledger-hops-from-trust-files-no-alert  when the live tip is two landed-commit ledger hops above the trusted tip the next landing files no mainline_moved_outside_loom alert, and a further tip with no ledger row still files exactly one  (6 checks, 79637ms)
+[shard 1] PASS  orch-worker-message-delivery-itself-arms-busy  a worker_message that starts a long turn makes the very next worker_message queue at position 1, with no separate REST turn in between  (2 checks, 26859ms)
+[shard 1] pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+11/11 scenarios green, 77 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries (2 shards)
+EXIT=0

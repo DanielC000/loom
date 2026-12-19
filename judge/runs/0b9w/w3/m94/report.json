@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m94-graceful-stop-never-escalates",
+  "firstPass": "killed",
+  "scenario": "session-stop-escalates-and-reaps-descendants",
+  "check": "the engine that ignores Ctrl-C is stopped anyway",
+  "error": "Error: timed out waiting for engine relaunched |     at waitFor (<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (<repo>/judge/scenarios/sessions.mjs:110:5) |     at async runScenarios (<r",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the engine that ignores Ctrl-C is stopped anyway",
+     "error": "Error: timed out waiting for engine relaunched |     at waitFor (<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (<repo>/judge/scenarios/sessions.mjs:110:5) |     at async runScenarios (<r"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the engine that ignores Ctrl-C is stopped anyway",
+     "error": "Error: timed out waiting for engine relaunched |     at waitFor (<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (<repo>/judge/scenarios/sessions.mjs:110:5) |     at async runScenarios (<r"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d1c15373e31c4dcdd421ba9b16046bd596610327",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T23:18:06.048Z"
+ }
+]

@@ -1,0 +1,12 @@
+diff --git a/crates/loom/src/boot.rs b/crates/loom/src/boot.rs
+index 76e84ffd6..04aa33ec3 100644
+--- a/crates/loom/src/boot.rs
++++ b/crates/loom/src/boot.rs
+@@ -398,7 +398,6 @@ async fn run(
+ 
+     let (to_make, home_dir, stage) = (dirs(env), env.home.clone(), guard.clone());
+     held(&lock, move || {
+-        stage("EnsureDirs").map_err(refused_error)?;
+         make_home(&to_make, &home_dir)
+     })
+     .await

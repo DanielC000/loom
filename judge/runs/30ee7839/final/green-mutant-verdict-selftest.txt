@@ -1,0 +1,26 @@
+RAM-GATE FreePhysicalMemory=4808596KB min=2621440KB waited=0s at 2026-12-09T12:08:46.527Z
+PASS  fixtures are real shapes: the stale-anchor output has a FAIL [STRICT] header and no scenario line
+PASS  fixtures are real shapes: the boot crash has a scenario FAIL line and a ! line only
+PASS  a real assertion kill (m335) is killed and ok
+PASS  a real assertion kill keeps its golden reason
+PASS  viaGolden: the real m335 kill counts
+PASS  viaGolden: a kill whose first failing check is not a golden is killed but not counted
+PASS  a real stale-anchor notes failure is NOT killed
+PASS  a real notes-selftest failure is NOT killed
+PASS  a real boot crash is NOT killed and is its own class
+PASS  a real boot crash with a shard prefix is NOT killed
+PASS  a boot-crash x line (daemon exited early) is NOT a kill
+PASS  a kill needs run.mjs's summary line
+PASS  exit 1 with empty output is NOT killed
+PASS  exit 2 (harness error) is NOT killed
+PASS  a red only by teardown (teardown: daemon sti) is inconclusive: not killed, not ok
+PASS  a red only by teardown (scenario left 2 fake) is inconclusive: not killed, not ok
+PASS  a teardown line beside a failed check is still a kill
+PASS  a thrown scenario error that also failed its teardown is NOT inconclusive
+PASS  a teardown line beside another error is NOT inconclusive
+PASS  exit 0 survives
+PASS  a control at exit 0 is ok, at exit 1 is not
+PASS  a noop at exit 0 is ok, at exit 1 with only a notes failure is not
+
+mutant verdict selftest green
+EXIT=0

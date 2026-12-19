@@ -1,0 +1,18 @@
+sourceTree=c929d1325ee28c22ecf134be777c3311a0ca2f6c
+snapshotTree=9e8de5a37d2d35d0f07cfa6990d44942a074426a
+jobsPlanned=2
+mode=cargo
+tag=2ed7a0d0-m8730
+oses=windows,linux
+packages=loom
+locked=true
+testFilter=resume::tests::crash_episode::
+expectTests=resume::tests::crash_episode::a_close_that_cannot_be_filed_never_fails_the_stop_of_a_manager
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=101	tests=9 passed, 1 failed, 0 ignored	failedTests=resume::tests::crash_episode::a_close_that_cannot_be_filed_never_fails_the_stop_of_a_manager	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=3ea4f3edc5794e2b77730efbb2e21b1fb98f9b1c	run=50484643300.1
+windows-cargo	EXIT=101	tests=9 passed, 1 failed, 0 ignored	failedTests=resume::tests::crash_episode::a_close_that_cannot_be_filed_never_fails_the_stop_of_a_manager	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=3ea4f3edc5794e2b77730efbb2e21b1fb98f9b1c	run=50484643300.1

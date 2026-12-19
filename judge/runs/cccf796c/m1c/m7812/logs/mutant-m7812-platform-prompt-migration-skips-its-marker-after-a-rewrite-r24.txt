@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-db5dcbbde955283888dfa28ed5856374fa153f9b-5546141b/packages/daemon/.judge-mutant-m7812-platform-prompt-migration-skips-its-marker-after-a-rewrite-r24/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice  on a dev install the seeded platform prompts carry no phase-gated sentence and the one-shot marker is stamped; an unedited Lead holding the prior phase-NOTE text is refreshed to the seeded text while an edited Auditor is left alone and the marker is stamped; with the marker present a prior-text Lead is left as it is  (10 checks, 7732ms)
+        x (b) the one-shot marker is stamped after the migration -- null
+        x setup (PLANTED): the Lead holds the prior text again and the marker is still stamped -- expected [true,"string"] got [true,"undefined"]
+        x (b) a second migration is a no-op: the re-planted prior text is left as it is -- expected true got false
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:4046770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice: kept <home>/loom-judge/r-db5dcbbde955283888dfa28ed5856374fa153f9b-5546141b/out-kept-failures-linux-m7812-platform-prompt-migration-skips-its-marker-after-a-rewrite-r24/db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-1797482886595.log
+
+EXIT=1

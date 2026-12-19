@@ -1,0 +1,17 @@
+sourceTree=59eadb20985f5425d0db8e3481a9ce2ab6836797
+snapshotTree=f1d7e3479cb38050829cc01158a89ab5fc782095
+jobsPlanned=1
+mode=cargo
+tag=4deac1f1-r4-engine
+oses=windows
+packages=loom-engine
+locked=true
+testFilter=claude_usage
+expectTests=claude_usage::tests::a_record_replaces_an_oversize_file_in_the_way,claude_usage::tests::a_write_blocked_by_a_directory_is_named_held_because_the_directory_already_holds_the_account,claude_usage::tests::a_record_over_a_directory_fails_and_leaves_the_directory_and_no_temp_file
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=63 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b0de142c3413ae6ea110ae580c99901b504af754	run=50020811987.1

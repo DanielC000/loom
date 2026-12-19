@@ -1,0 +1,348 @@
+RAM-GATE FreePhysicalMemory=3866224KB min=524288KB waited=0s at 2026-12-06T06:34:57.545Z
+judgebox run, commit 04f6d6096750b20b54542a05db413a92185fdf87 tree 6c52c3bfad23e1d52b8dc7fd5b4121494621607f (card d7e58e64, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11529184 kB
+== control (unmutated): loom-contract profile::customization  ran=20 failed=0
+== d01 customized-is-compared-to-shipped-not-base  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-  .any(|f| differs(f, &self.mine, &self.base))
++  .any(|f| differs(f, &self.mine, &self.shipped))
+d01 KILLED ran=20 failed=1
+test profile::customization::tests::the_state_matrix_reads_pristine_customized_update_and_both ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 155 filtered out; finished in 0.00s
+thread 'profile::customization::tests::the_state_matrix_reads_pristine_customized_update_and_both' (528180) panicked at crates/loom-contract/src/profile/customization/tests.rs:144:5:
+  left: CustomizationState { customized: true, update_available: true }
+ right: CustomizationState { customized: false, update_available: true }
+== d02 update-available-is-compared-from-mine  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-  .iter().any(|f| differs(f, &self.base, &self.shipped))
++  .iter().any(|f| differs(f, &self.mine, &self.shipped))
+d02 KILLED ran=20 failed=1
+test profile::customization::tests::the_state_matrix_reads_pristine_customized_update_and_both ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 155 filtered out; finished in 0.00s
+thread 'profile::customization::tests::the_state_matrix_reads_pristine_customized_update_and_both' (528490) panicked at crates/loom-contract/src/profile/customization/tests.rs:142:5:
+  left: CustomizationState { customized: true, update_available: true }
+ right: CustomizationState { customized: true, update_available: false }
+== d03 lists-compare-in-order  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-  (true, Value::Array(a), Value::Array(b)) => sorted_texts(a) == sorted_texts(b),
++  (true, Value::Array(a), Value::Array(b)) => a == b,
+d03 KILLED ran=20 failed=1
+test profile::customization::tests::a_reordered_list_is_no_edit_and_null_skills_is_not_an_empty_list ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 155 filtered out; finished in 0.00s
+thread 'profile::customization::tests::a_reordered_list_is_no_edit_and_null_skills_is_not_an_empty_list' (528802) panicked at crates/loom-contract/src/profile/customization/tests.rs:93:5:
+== d04 missing-skills-read-as-an-empty-list  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-  ("skills", Value::Null),
++  ("skills", json!([])),
+d04 KILLED ran=20 failed=1
+test profile::customization::tests::a_missing_or_null_member_takes_its_default_and_harness_defaults_to_claude ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 155 filtered out; finished in 0.00s
+thread 'profile::customization::tests::a_missing_or_null_member_takes_its_default_and_harness_defaults_to_claude' (529117) panicked at crates/loom-contract/src/profile/customization/tests.rs:37:5:
+  left: Array []
+ right: Null
+== d05 merge-checks-shipped-against-base-first  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-  let value = if field_equal(field, m, b) {
++  let value = if field_equal(field, s, b) {
+d05 KILLED ran=20 failed=5
+test profile::customization::tests::a_clean_adopt_writes_every_field_and_keeps_the_users_edit ... FAILED
+test profile::customization::tests::a_reordered_list_is_no_edit_and_null_skills_is_not_an_empty_list ... FAILED
+test profile::customization::tests::an_untouched_field_fast_forwards_to_shipped ... FAILED
+thread 'profile::customization::tests::a_clean_adopt_writes_every_field_and_keeps_the_users_edit' (529423) panicked at crates/loom-contract/src/profile/customization/tests.rs:184:68:
+thread 'profile::customization::tests::a_reordered_list_is_no_edit_and_null_skills_is_not_an_empty_list' (529429) panicked at crates/loom-contract/src/profile/customization/tests.rs:93:5:
+thread 'profile::customization::tests::an_untouched_field_fast_forwards_to_shipped' (529434) panicked at crates/loom-contract/src/profile/customization/tests.rs:56:5:
+thread 'profile::customization::tests::harness_is_compared_and_the_name_is_not' (529436) panicked at crates/loom-contract/src/profile/customization/tests.rs:113:5:
+== d06 a-conflict-is-never-reported  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-  conflicts.push(FieldMerge { field: field.to_owned(), mine: m.clone(), base: b.clone(), shipped: s.clone() });
++  let _unreported = FieldMerge { field: field.to_owned(), mine: m.clone(), base: b.clone(), shipped: s.clone() };
+d06 KILLED ran=20 failed=3
+test profile::customization::tests::a_field_that_differs_all_three_ways_conflicts_and_stays_at_mine ... FAILED
+test profile::customization::tests::a_conflicting_adopt_names_each_unchosen_field_and_a_bad_choice_is_no_choice ... FAILED
+test profile::customization::tests::a_conflict_takes_the_chosen_side_wholesale ... FAILED
+thread 'profile::customization::tests::a_field_that_differs_all_three_ways_conflicts_and_stays_at_mine' (529743) panicked at crates/loom-contract/src/profile/customization/tests.rs:74:5:
+thread 'profile::customization::tests::a_conflicting_adopt_names_each_unchosen_field_and_a_bad_choice_is_no_choice' (529742) panicked at crates/loom-contract/src/profile/customization/tests.rs:193:5:
+  left: Apply({"role": String("worker"), "description": String("MINE"), "allowDelta": Array [], "skills": Null, "model": Null, "icon": Null, "browserTesting": Bool(false), "documentConversion": Bool(false), "restrictedTools": Bool(false), "noCommit": Bool(false), "vaultWrite": Bool(false), "harness"
+ right: Unresolved(["description"])
+== d07 the-name-joins-the-merge-set-in-place-of-the-harness  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-      "vaultWrite",
+    "harness",
++      "vaultWrite",
+    "name",
+d07 BAD-SPEC old occurs 0 times
+== d08 a-missing-harness-defaults-to-none  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-  ("harness", json!("claude")),
++  ("harness", Value::Null),
+d08 KILLED ran=20 failed=3
+test profile::customization::tests::a_missing_or_null_member_takes_its_default_and_harness_defaults_to_claude ... FAILED
+test profile::customization::tests::a_reset_takes_every_shipped_field_including_the_ones_the_entry_omits ... FAILED
+test profile::customization::tests::harness_is_compared_and_the_name_is_not ... FAILED
+thread 'profile::customization::tests::a_missing_or_null_member_takes_its_default_and_harness_defaults_to_claude' (530061) panicked at crates/loom-contract/src/profile/customization/tests.rs:40:5:
+  left: Null
+ right: String("claude")
+thread 'profile::customization::tests::a_reset_takes_every_shipped_field_including_the_ones_the_entry_omits' (530064) panicked at crates/loom-contract/src/profile/customization/tests.rs:215:5:
+== d09 adopt-skips-the-no-update-refusal  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-  if !self.update_available() {
++  if false {
+d09 KILLED ran=20 failed=1
+test profile::customization::tests::adopting_with_no_update_is_refused ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 155 filtered out; finished in 0.00s
+thread 'profile::customization::tests::adopting_with_no_update_is_refused' (530384) panicked at crates/loom-contract/src/profile/customization/tests.rs:176:5:
+  left: Apply({"role": String("worker"), "description": String("Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report."), "allowDelta": Array [], "skills": Null, "model": Null, "icon": Null, "browserTesting": Bool(false), "doc
+ right: NoUpdate
+== d10 any-text-is-a-choice-of-mine  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-  Some("mine") => Some(Resolution::Mine),
++  Some(_) => Some(Resolution::Mine),
+d10 KILLED ran=20 failed=2
+test profile::customization::tests::a_conflict_takes_the_chosen_side_wholesale ... FAILED
+test profile::customization::tests::a_conflicting_adopt_names_each_unchosen_field_and_a_bad_choice_is_no_choice ... FAILED
+test result: FAILED. 18 passed; 2 failed; 0 ignored; 0 measured; 155 filtered out; finished in 0.00s
+thread 'profile::customization::tests::a_conflict_takes_the_chosen_side_wholesale' (530692) panicked at crates/loom-contract/src/profile/customization/tests.rs:207:5:
+  left: String("MINE")
+ right: String("Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.")
+thread 'profile::customization::tests::a_conflicting_adopt_names_each_unchosen_field_and_a_bad_choice_is_no_choice' (530693) panicked at crates/loom-contract/src/profile/customization/tests.rs:195:9:
+== d11 a-null-snapshot-reads-as-all-defaults  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-  Value::Null => return Err(SnapshotFault("Cannot read properties of null (reading 'role')".into())),
++  Value::Null => None,
+d11 KILLED ran=20 failed=2
+test profile::customization::tests::a_snapshot_that_throws_in_the_reference_is_a_fault_here ... FAILED
+test profile::customization::tests::only_a_null_snapshot_throws_and_a_primitive_or_array_reads_as_all_defaults ... FAILED
+test result: FAILED. 18 passed; 2 failed; 0 ignored; 0 measured; 155 filtered out; finished in 0.00s
+thread 'profile::customization::tests::a_snapshot_that_throws_in_the_reference_is_a_fault_here' (531016) panicked at crates/loom-contract/src/profile/customization/tests.rs:151:47:
+thread 'profile::customization::tests::only_a_null_snapshot_throws_and_a_primitive_or_array_reads_as_all_defaults' (531023) panicked at crates/loom-contract/src/profile/customization/tests.rs:50:5:
+  left: Ok({"role": Null, "description": String(""), "allowDelta": Array [], "skills": Null, "model": Null, "icon": Null, "browserTesting": Bool(false), "documentConversion": Bool(false), "restrictedTools": Bool(false), "noCommit": Bool(false), "vaultWrite": Bool(false), "harness": String("claude"),
+ right: Err(SnapshotFault("Cannot read properties of null (reading 'role')"))
+== d12 an-empty-snapshot-is-parsed  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-  snapshot.filter(|text| !text.is_empty())
++  snapshot
+d12 KILLED ran=20 failed=1
+test profile::customization::tests::a_user_made_name_has_no_versions_and_a_missing_or_empty_snapshot_reads_as_shipped ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 155 filtered out; finished in 0.00s
+thread 'profile::customization::tests::a_user_made_name_has_no_versions_and_a_missing_or_empty_snapshot_reads_as_shipped' (531334) panicked at crates/loom-contract/src/profile/customization/tests.rs:128:44:
+== d13 a-reset-ignores-the-entry-and-writes-defaults  file=crates/loom-contract/src/profile/customization.rs  filter=profile::customization
+-  normalize_value(&serde_json::from_str(&entry.snapshot_json()).unwrap_or(Value::Null)).unwrap_or_default()
++  normalize_value(&json!({})).unwrap_or_default()
+d13 KILLED ran=20 failed=6
+test profile::customization::tests::a_clean_adopt_writes_every_field_and_keeps_the_users_edit ... FAILED
+test profile::customization::tests::a_conflict_takes_the_chosen_side_wholesale ... FAILED
+test profile::customization::tests::a_user_made_name_has_no_versions_and_a_missing_or_empty_snapshot_reads_as_shipped ... FAILED
+thread 'profile::customization::tests::a_clean_adopt_writes_every_field_and_keeps_the_users_edit' (531642) panicked at crates/loom-contract/src/profile/customization/tests.rs:185:5:
+  left: String("")
+ right: String("Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.")
+thread 'profile::customization::tests::a_conflict_takes_the_chosen_side_wholesale' (531643) panicked at crates/loom-contract/src/profile/customization/tests.rs:207:5:
+== control (unmutated): loom-contract profile::bundled  ran=3 failed=0
+== d14 a-catalogue-description-loses-a-character  file=crates/loom-contract/src/profile/bundled.rs  filter=profile::bundled
+-  grounded in the project's vault notes.
++  grounded in the project's vault note.
+d14 KILLED ran=3 failed=1
+test profile::bundled::tests::every_entry_serializes_to_the_reference_snapshot_in_the_reference_order ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 172 filtered out; finished in 0.00s
+thread 'profile::bundled::tests::every_entry_serializes_to_the_reference_snapshot_in_the_reference_order' (532253) panicked at crates/loom-contract/src/profile/bundled/tests.rs:18:9:
+  left: "{\"name\":\"Content Strategy\",\"role\":null,\"description\":\"Plain rig for content and strategy work, grounded in the project's vault note.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}"
+ right: "{\"name\":\"Content Strategy\",\"role\":null,\"description\":\"Plain rig for content and strategy work, grounded in the project's vault notes.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}"
+== d15 the-snapshot-drops-a-set-flag  file=crates/loom-contract/src/profile/bundled.rs  filter=profile::bundled
+-              if on {
++              if false {
+d15 KILLED ran=3 failed=1
+test profile::bundled::tests::every_entry_serializes_to_the_reference_snapshot_in_the_reference_order ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 172 filtered out; finished in 0.00s
+thread 'profile::bundled::tests::every_entry_serializes_to_the_reference_snapshot_in_the_reference_order' (532553) panicked at crates/loom-contract/src/profile/bundled/tests.rs:18:9:
+  left: "{\"name\":\"QA Tester\",\"role\":\"worker\",\"description\":\"Browser-testing worker rig: drives its OWN isolated headless browser (a per-session Playwright MCP) to exercise the running app end-to-end — navigate, click, fill, assert — on a worktree branch, then report. One of the bundled ri
+ right: "{\"name\":\"QA Tester\",\"role\":\"worker\",\"description\":\"Browser-testing worker rig: drives its OWN isolated headless browser (a per-session Playwright MCP) to exercise the running app end-to-end — navigate, click, fill, assert — on a worktree branch, then report. One of the bundled ri
+== d16 the-snapshot-writes-the-role-before-the-name  file=crates/loom-contract/src/profile/bundled.rs  filter=profile::bundled
+-          entry.insert("name".into(), json!(self.name));
+        entry.insert("role".into(), json!(self.role));
++          entry.insert("role".into(), json!(self.role));
+        entry.insert("name".into(), json!(self.name));
+d16 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-store profile_customization  ran=12 failed=0
+== d20 a-refused-adopt-advances-the-snapshot  file=crates/loom-store/src/profile_customization.rs  filter=profile_customization
+-  AdoptPlan::Unresolved(fields) => Ok(ProfileAdopt::Unresolved(fields)),
++  AdoptPlan::Unresolved(fields) => {
+                set_base_snapshot(tx, id, Some(&v.shipped_entry.snapshot_json()))?;
+                Ok(ProfileAdopt::Unresolved(fields))
+            }
+d20 KILLED ran=12 failed=1
+test profile_customization::tests::a_refused_adopt_writes_neither_the_row_nor_the_snapshot ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 569 filtered out; finished in 0.46s
+thread 'profile_customization::tests::a_refused_adopt_writes_neither_the_row_nor_the_snapshot' (534372) panicked at crates/loom-store/src/profile_customization/tests.rs:120:5:
+  left: Some("{\"name\":\"Dev\",\"role\":\"worker\",\"description\":\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}")
+ right: Some("{\"name\":\"Dev\",\"role\":\"worker\",\"description\":\"OLD\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}")
+== d21 adopt-with-no-update-writes-the-snapshot  file=crates/loom-store/src/profile_customization.rs  filter=profile_customization
+-  AdoptPlan::NoUpdate => Ok(ProfileAdopt::NoUpdate),
++  AdoptPlan::NoUpdate => {
+                set_base_snapshot(tx, id, Some(&v.shipped_entry.snapshot_json()))?;
+                Ok(ProfileAdopt::NoUpdate)
+            }
+d21 KILLED ran=12 failed=1
+test profile_customization::tests::adopt_refuses_with_no_write_for_an_unknown_id_a_user_made_name_and_no_update ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 569 filtered out; finished in 0.46s
+thread 'profile_customization::tests::adopt_refuses_with_no_write_for_an_unknown_id_a_user_made_name_and_no_update' (534703) panicked at crates/loom-store/src/profile_customization/tests.rs:111:5:
+  left: Some("{\"name\":\"Dev\",\"role\":\"worker\",\"description\":\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}")
+ right: None
+== d22 a-reset-of-a-non-bundled-name-still-writes  file=crates/loom-store/src/profile_customization.rs  filter=profile_customization
+-  let Some(entry) = bundled_profile_by_name(&before.name) else { return Ok(None) };
++  let Some(entry) = bundled_profile_by_name(&before.name) else {
+            update(tx, id, &ProfilePatch { description: Some("WRITTEN".into()), ..ProfilePatch::default() })?;
+            return Ok(None);
+        };
+d22 KILLED ran=12 failed=1
+test profile_customization::tests::a_reset_of_an_unknown_id_or_a_user_made_name_writes_nothing ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 569 filtered out; finished in 0.48s
+thread 'profile_customization::tests::a_reset_of_an_unknown_id_or_a_user_made_name_writes_nothing' (535012) panicked at crates/loom-store/src/profile_customization/tests.rs:88:5:
+  left: "WRITTEN"
+ right: "KEEP"
+== d23 a-write-leaves-the-snapshot-behind  file=crates/loom-store/src/profile_customization.rs  filter=profile_customization
+-  set_base_snapshot(conn, &before.id, Some(&entry.snapshot_json()))?;
++  let _ = entry;
+d23 KILLED ran=12 failed=4
+test profile_customization::tests::a_clean_adopt_takes_the_shipped_change_keeps_the_edit_and_advances_the_snapshot ... FAILED
+test profile_customization::tests::a_reset_restores_every_shipped_field_and_the_snapshot_and_reads_back_both_rows ... FAILED
+test profile_customization::tests::a_reset_replaces_a_snapshot_the_reference_could_not_parse_and_an_adopt_refuses_it ... FAILED
+thread 'profile_customization::tests::a_clean_adopt_takes_the_shipped_change_keeps_the_edit_and_advances_the_snapshot' (535332) panicked at crates/loom-store/src/profile_customization/tests.rs:130:5:
+  left: Some("{\"name\":\"Dev\",\"role\":\"worker\",\"description\":\"OLD\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}")
+ right: Some("{\"name\":\"Dev\",\"role\":\"worker\",\"description\":\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}")
+thread 'profile_customization::tests::a_reset_restores_every_shipped_field_and_the_snapshot_and_reads_back_both_rows' (535344) panicked at crates/loom-store/src/profile_customization/tests.rs:65:5:
+== d24 the-snapshot-is-the-normalized-fields-not-the-raw-entry  file=crates/loom-store/src/profile_customization.rs  filter=profile_customization
+-  Some(&entry.snapshot_json()))?;
++  Some(&serde_json::to_string(&normalized_shipped_fields(entry)).unwrap_or_default()))?;
+d24 KILLED ran=12 failed=3
+test profile_customization::tests::a_clean_adopt_takes_the_shipped_change_keeps_the_edit_and_advances_the_snapshot ... FAILED
+test profile_customization::tests::a_reset_replaces_a_snapshot_the_reference_could_not_parse_and_an_adopt_refuses_it ... FAILED
+test profile_customization::tests::a_reset_restores_every_shipped_field_and_the_snapshot_and_reads_back_both_rows ... FAILED
+thread 'profile_customization::tests::a_clean_adopt_takes_the_shipped_change_keeps_the_edit_and_advances_the_snapshot' (535655) panicked at crates/loom-store/src/profile_customization/tests.rs:130:5:
+  left: Some("{\"role\":\"worker\",\"description\":\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null,\"browserTesting\":false,\"documentConversion\":false
+ right: Some("{\"name\":\"Dev\",\"role\":\"worker\",\"description\":\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}")
+thread 'profile_customization::tests::a_reset_replaces_a_snapshot_the_reference_could_not_parse_and_an_adopt_refuses_it' (535659) panicked at crates/loom-store/src/profile_customization/tests.rs:165:5:
+== d25 the-agents-of-a-widening-write-are-not-read  file=crates/loom-store/src/profile_customization.rs  filter=profile_customization
+-  let agents = if widened { agents::list_all(conn)? } else { Vec::new() };
++  let agents = Vec::<AgentListItem>::new();
+d25 KILLED ran=12 failed=2
+test profile_customization::tests::a_reset_that_re_adds_a_grant_reads_the_agents_in_the_same_transaction ... FAILED
+test profile_customization::tests::an_adopt_that_widens_a_grant_reads_the_agents ... FAILED
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 569 filtered out; finished in 0.50s
+thread 'profile_customization::tests::a_reset_that_re_adds_a_grant_reads_the_agents_in_the_same_transaction' (535985) panicked at crates/loom-store/src/profile_customization/tests.rs:80:5:
+  left: 0
+ right: 1
+thread 'profile_customization::tests::an_adopt_that_widens_a_grant_reads_the_agents' (535989) panicked at crates/loom-store/src/profile_customization/tests.rs:156:5:
+== d26 a-reset-keeps-a-codex-provider  file=crates/loom-store/src/profile_customization.rs  filter=profile_customization
+-  Some(Value::Null) | None => Maybe::Null,
++  Some(Value::Null) | None => Maybe::Absent,
+d26 KILLED ran=12 failed=1
+test profile_customization::tests::a_reset_restores_every_shipped_field_and_the_snapshot_and_reads_back_both_rows ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 569 filtered out; finished in 0.49s
+thread 'profile_customization::tests::a_reset_restores_every_shipped_field_and_the_snapshot_and_reads_back_both_rows' (536306) panicked at crates/loom-store/src/profile_customization/tests.rs:64:5:
+  left: Profile { id: "p", name: "Dev", role: Some(Worker), description: "Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.", allow_delta: [], skills: None, model: None, icon: None, browser_testing: false, document_conver
+ right: Profile { id: "p", name: "Dev", role: Some(Worker), description: "Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.", allow_delta: [], skills: None, model: None, icon: None, browser_testing: false, document_conver
+== d27 a-write-leaves-the-harness-alone  file=crates/loom-store/src/profile_customization.rs  filter=profile_customization
+-  harness: text(fields, "harness").map_or(Maybe::Absent, |h| Maybe::Value(Harness::from(h.as_str()))),
++  harness: Maybe::Absent,
+d27 KILLED ran=12 failed=1
+test profile_customization::tests::a_reset_restores_every_shipped_field_and_the_snapshot_and_reads_back_both_rows ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 569 filtered out; finished in 0.48s
+thread 'profile_customization::tests::a_reset_restores_every_shipped_field_and_the_snapshot_and_reads_back_both_rows' (536640) panicked at crates/loom-store/src/profile_customization/tests.rs:64:5:
+  left: Profile { id: "p", name: "Dev", role: Some(Worker), description: "Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.", allow_delta: [], skills: None, model: None, icon: None, browser_testing: false, document_conver
+ right: Profile { id: "p", name: "Dev", role: Some(Worker), description: "Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.", allow_delta: [], skills: None, model: None, icon: None, browser_testing: false, document_conver
+== d28 a-user-made-profile-reads-a-state  file=crates/loom-store/src/profile_customization.rs  filter=profile_customization
+-  let state = versions_of(conn, &profile)?.map(|v| v.state());
++  let state = versions_of(conn, &profile)?.map(|v| v.state()).or(Some(CustomizationState { customized: false, update_available: false }));
+d28 KILLED ran=12 failed=1
+test profile_customization::tests::a_view_carries_the_state_for_a_bundled_name_and_none_for_any_other ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 569 filtered out; finished in 0.48s
+thread 'profile_customization::tests::a_view_carries_the_state_for_a_bundled_name_and_none_for_any_other' (536966) panicked at crates/loom-store/src/profile_customization/tests.rs:38:5:
+  left: Some(CustomizationState { customized: false, update_available: false })
+ right: None
+== control (unmutated): loom-gateway profile_routes::tests  ran=34 failed=0
+== d40 the-404-says-profile-not-found  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  ApiError::not_found("no bundled version for this profile")
++  ApiError::not_found("profile not found")
+d40 KILLED ran=34 failed=4
+test profile_routes::tests::bundled::a_reset_answers_404_for_an_unknown_id_and_for_a_user_made_name_and_writes_nothing ... FAILED
+test profile_routes::tests::bundled::an_adopt_refuses_404_then_409_no_update_and_writes_nothing ... FAILED
+test profile_routes::tests::bundled::the_merge_preview_refuses_in_order_404_then_409_then_answers_clean_or_with_conflicts ... FAILED
+thread 'profile_routes::tests::bundled::a_reset_answers_404_for_an_unknown_id_and_for_a_user_made_name_and_writes_nothing' (540899) panicked at crates/loom-gateway/src/profile_routes/tests/bundled.rs:83:9:
+  left: (404, Object {"error": String("profile not found")})
+ right: (404, Object {"error": String("no bundled version for this profile")})
+thread 'profile_routes::tests::bundled::an_adopt_refuses_404_then_409_no_update_and_writes_nothing' (540919) panicked at crates/loom-gateway/src/profile_routes/tests/bundled.rs:222:5:
+== d41 merge-preview-skips-the-no-update-refusal  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  Ok(Some(versions)) if versions.update_available() => Json(versions.merge_preview()).into_response(),
++  Ok(Some(versions)) => Json(versions.merge_preview()).into_response(),
+d41 KILLED ran=34 failed=1
+test profile_routes::tests::bundled::the_merge_preview_refuses_in_order_404_then_409_then_answers_clean_or_with_conflicts ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 471 filtered out; finished in 0.24s
+thread 'profile_routes::tests::bundled::the_merge_preview_refuses_in_order_404_then_409_then_answers_clean_or_with_conflicts' (541391) panicked at crates/loom-gateway/src/profile_routes/tests/bundled.rs:185:5:
+  left: (200, Object {"clean": Bool(true), "merged": Object {"role": String("worker"), "description": String("Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report."), "allowDelta": Array [], "skills": Null, "model": Null, "ic
+ right: (409, Object {"error": String("no update available")})
+== d42 a-reset-files-its-reach-as-rest  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  written_answer(&state, &id, "reset", written)
++  written_answer(&state, &id, "rest", written)
+d42 KILLED ran=34 failed=1
+test profile_routes::tests::bundled::a_reset_that_re_adds_a_shipped_grant_reaches_the_bound_agents_and_files_the_event_as_a_reset ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 471 filtered out; finished in 0.24s
+thread 'profile_routes::tests::bundled::a_reset_that_re_adds_a_shipped_grant_reaches_the_bound_agents_and_files_the_event_as_a_reset' (541823) panicked at crates/loom-gateway/src/profile_routes/tests/bundled.rs:145:5:
+  left: (1, String("rest"))
+ right: (1, String("reset"))
+== d43 an-adopt-files-its-reach-as-rest  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  written_answer(&state, &id, "adopt", *written)
++  written_answer(&state, &id, "rest", *written)
+d43 KILLED ran=34 failed=1
+test profile_routes::tests::bundled::an_adopt_that_widens_a_grant_files_the_event_as_an_adopt ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 471 filtered out; finished in 0.23s
+thread 'profile_routes::tests::bundled::an_adopt_that_widens_a_grant_files_the_event_as_an_adopt' (542305) panicked at crates/loom-gateway/src/profile_routes/tests/bundled.rs:292:5:
+  left: String("rest")
+ right: "adopt"
+== d44 the-unresolved-list-is-empty  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  "unresolved": fields })
++  "unresolved": Vec::<String>::new() })
+d44 KILLED ran=34 failed=1
+test profile_routes::tests::bundled::an_adopt_with_an_unresolved_conflict_names_the_field_and_writes_nothing ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 471 filtered out; finished in 0.23s
+thread 'profile_routes::tests::bundled::an_adopt_with_an_unresolved_conflict_names_the_field_and_writes_nothing' (542763) panicked at crates/loom-gateway/src/profile_routes/tests/bundled.rs:244:9:
+  left: (409, Object {"error": String("merge has conflicts; resolve and resubmit"), "unresolved": Array []})
+ right: (409, Object {"error": String("merge has conflicts; resolve and resubmit"), "unresolved": Array [String("description")]})
+== d45 a-thrown-snapshot-is-the-generic-500  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  StoreError::ProfileSnapshot(message) => unhandled(None, message),
++  StoreError::ProfileSnapshot(_) => failed(error),
+d45 KILLED ran=34 failed=1
+test profile_routes::tests::bundled::a_snapshot_the_reference_throws_on_is_its_unhandled_500_and_a_primitive_one_reads_as_defaults ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 471 filtered out; finished in 0.25s
+thread 'profile_routes::tests::bundled::a_snapshot_the_reference_throws_on_is_its_unhandled_500_and_a_primitive_one_reads_as_defaults' (543210) panicked at crates/loom-gateway/src/profile_routes/tests/bundled.rs:302:5:
+  left: (500, Object {"error": String("internal error")})
+ right: (500, Object {"statusCode": Number(500), "error": String("Internal Server Error"), "message": String("Cannot read properties of null (reading 'role')")})
+== d46 the-update-diff-key-is-diff  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  json!({ "changed": versions.update_diff() })
++  json!({ "diff": versions.update_diff() })
+d46 KILLED ran=34 failed=1
+test profile_routes::tests::bundled::the_update_diff_is_a_404_for_an_unbundled_profile_and_lists_exactly_the_base_to_shipped_changes ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 471 filtered out; finished in 0.24s
+thread 'profile_routes::tests::bundled::the_update_diff_is_a_404_for_an_unbundled_profile_and_lists_exactly_the_base_to_shipped_changes' (543683) panicked at crates/loom-gateway/src/profile_routes/tests/bundled.rs:165:5:
+  left: (200, Object {"diff": Array []})
+ right: (200, Object {"changed": Array []})
+== d47 a-write-answers-no-state  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  row_json(&after, Some(customization))
++  row_json(&after, None)
+d47 KILLED ran=34 failed=3
+test profile_routes::tests::bundled::a_clean_adopt_answers_the_row_with_the_new_state_and_advances_the_snapshot ... FAILED
+test profile_routes::tests::bundled::a_reset_restores_every_shipped_field_advances_the_snapshot_and_answers_pristine ... FAILED
+test profile_routes::tests::bundled::a_snapshot_the_reference_throws_on_is_its_unhandled_500_and_a_primitive_one_reads_as_defaults ... FAILED
+thread 'profile_routes::tests::bundled::a_clean_adopt_answers_the_row_with_the_new_state_and_advances_the_snapshot' (544087) panicked at crates/loom-gateway/src/profile_routes/tests/bundled.rs:262:5:
+  left: Array [Bool(false), Null, Null]
+ right: Array [Bool(true), Bool(true), Bool(false)]
+thread 'profile_routes::tests::bundled::a_reset_restores_every_shipped_field_advances_the_snapshot_and_answers_pristine' (544110) panicked at crates/loom-gateway/src/profile_routes/tests/bundled.rs:103:5:
+== d48 the-list-carries-no-state  file=crates/loom-gateway/src/profile_routes.rs  filter=profile_routes::tests
+-  rows.iter().map(|v| row_json(&v.profile, v.state))
++  rows.iter().map(|v| row_json(&v.profile, None))
+d48 KILLED ran=34 failed=2
+test profile_routes::tests::a_created_profile_answers_201_in_the_reference_order_and_reads_back_with_bundled_last ... FAILED
+test profile_routes::tests::bundled::a_read_carries_the_state_for_a_bundled_name_and_bundled_false_alone_for_any_other ... FAILED
+test result: FAILED. 32 passed; 2 failed; 0 ignored; 0 measured; 471 filtered out; finished in 0.24s
+thread 'profile_routes::tests::a_created_profile_answers_201_in_the_reference_order_and_reads_back_with_bundled_last' (544477) panicked at crates/loom-gateway/src/profile_routes/tests.rs:150:5:
+thread 'profile_routes::tests::bundled::a_read_carries_the_state_for_a_bundled_name_and_bundled_false_alone_for_any_other' (544555) panicked at crates/loom-gateway/src/profile_routes/tests/bundled.rs:59:5:
+  left: Array [Bool(false), Null, Null]
+ right: Array [Bool(true), Bool(false), Bool(false)]
+== d29 a-reset-parses-the-snapshot-it-replaces  file=crates/loom-store/src/profile_customization.rs  filter=profile_customization
+-  write_over(tx, before, &normalized_shipped_fields(entry), Some(entry.name.to_owned()), entry).map(Some)
++  {
+            versions_of(tx, &before)?;
+            write_over(tx, before, &normalized_shipped_fields(entry), Some(entry.name.to_owned()), entry).map(Some)
+        }
+d29 KILLED ran=12 failed=1
+test profile_customization::tests::a_reset_replaces_a_snapshot_the_reference_could_not_parse_and_an_adopt_refuses_it ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 569 filtered out; finished in 0.48s
+thread 'profile_customization::tests::a_reset_replaces_a_snapshot_the_reference_could_not_parse_and_an_adopt_refuses_it' (544933) panicked at crates/loom-store/src/profile_customization/tests.rs:163:37:
+EXIT-mutants=0
+EXIT=0

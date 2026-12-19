@@ -1,0 +1,62 @@
+RAM-GATE FreePhysicalMemory=4600056KB min=524288KB waited=0s at 2026-12-06T03:46:24.371Z
+judgebox run, commit a9696e13e267897c30533182342aa71d945554c5 tree 55dece138aa8a7b83bab67b82eef1cbe6152dd25 (card 198a3e33, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10756640 kB
+== control (unmutated): loom-gateway key_routes::tests  ran=13 failed=0
+== k11 the-edit-answer-carries-the-hash  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-      answer_write(state.store.api_key_update(key_id, patch).await, |key| Json(key).into_response())
+
++      let record = state.store.api_key_record(key_id.clone()).await.ok().flatten();
+    answer_write(state.store.api_key_update(key_id, patch).await, |key| {
+        let mut view = serde_json::to_value(&key).unwrap_or_default();
+        if let Some(record) = record {
+            view["hash"] = json!(record.hash.as_str());
+        }
+        Json(view).into_response()
+    })
+
+k11 KILLED ran=13 failed=2
+test key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret ... FAILED
+test key_routes::tests::an_edit_changes_only_the_members_it_names_and_replaces_the_caps_as_a_set ... FAILED
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.11s
+thread 'key_routes::tests::a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret' (3884916) panicked at crates/loom-gateway/src/key_routes/tests.rs:53:5:
+  left: ["id", "projectId", "name", "endpointAgentIds", "caps", "status", "createdAt", "rotatedAt", "hash"]
+ right: ["id", "projectId", "name", "endpointAgentIds", "caps", "status", "createdAt", "rotatedAt"]
+thread 'key_routes::tests::an_edit_changes_only_the_members_it_names_and_replaces_the_caps_as_a_set' (3884942) panicked at crates/loom-gateway/src/key_routes/tests.rs:265:5:
+== k25 the-shared-write-answer-reads-a-refused-allowlist-entry-as-a-missing-key  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-  Ok(KeyWrite::BadEndpointAgent(bad)) => bad_agent(&bad),
++  Ok(KeyWrite::BadEndpointAgent(_)) => key_not_found(),
+k25 KILLED ran=13 failed=1
+test key_routes::tests::a_write_the_transaction_refused_answers_the_one_400_text_and_a_vanished_key_a_404 ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 444 filtered out; finished in 0.12s
+thread 'key_routes::tests::a_write_the_transaction_refused_answers_the_one_400_text_and_a_vanished_key_a_404' (3886358) panicked at crates/loom-gateway/src/key_routes/tests.rs:423:5:
+  left: (404, Object {"error": String("key not found")})
+ right: (400, Object {"error": String("agent x is not an endpoint agent in this project")})
+== control (unmutated): loom-contract number::tests  ran=9 failed=1
+   Compiling synstructure v0.14.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/198a3e33-mutants-3493/crates/loom-contract)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 10.79s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-f8b4bf3d13ef0ac3)
+error: test failed, to rerun pass `-p loom-contract --lib`
+
+CONTROL-FAILED
+EXIT-mutants=4
+EXIT=4

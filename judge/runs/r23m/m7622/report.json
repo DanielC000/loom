@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7622-platform-prompt-migration-marker-guard-is-off-r23",
+  "firstPass": "killed",
+  "scenario": "db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice",
+  "check": "(b) a second migration is a no-op: the re-planted prior text is left as it is -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) a second migration is a no-op: the re-planted prior text is left as it is -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) a second migration is a no-op: the re-planted prior text is left as it is -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "85f7d937b5f049ff2b088e2c24214eb7952996d2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T23:34:49.818Z"
+ }
+]

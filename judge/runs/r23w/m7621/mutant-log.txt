@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7621-platform-prompt-migration-refreshes-any-row-r23\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice  on a dev install the seeded platform prompts carry no phase-gated sentence and the one-shot marker is stamped; an unedited Lead holding the prior phase-NOTE text is refreshed to the seeded text while an edited Auditor is left alone and the marker is stamped; with the marker present a prior-text Lead is left as it is  (9 checks, 4087ms)
+        x (b) the user-edited Auditor prompt is left as it was -- expected "Load your **/platform-audit** doctrine skill first — it is your operating manual (your read-and-file-only identity, the audit job, the hard injection rule, the findings format, and your bounded cadence). This prompt adds only the platform specifics on top of it.\n\nYou are Loom's **Platform Auditor got "Load your **/platform-audit** doctrine skill first — it is your operating manual (your read-and-file-only identity, the audit job, the hard injection rule, the findings format, and your bounded cadence). This prompt adds only the platform specifics on top of it.\n\nYou are Loom's **Platform Auditor
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2760) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice: kept D:\a\loom\loom\out-kept-failures-windows-m7621-platform-prompt-migration-refreshes-any-row-r23\db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-1797468561307.log
+
+EXIT=1

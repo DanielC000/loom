@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7625-companion-home-backfills-from-the-first-row-whatever-the-count-r23",
+  "firstPass": "killed",
+  "scenario": "db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once",
+  "check": "(c) with two companion_config rows neither companion inherits the ambiguous legacy value and the key is gone -- expected [[200,null],[200,null],null] got [[200,null],[200,{\"channel\":\"telegram\",\"chatId\":\"ambiguous-home\"}],null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(c) with two companion_config rows neither companion inherits the ambiguous legacy value and the key is gone -- expected [[200,null],[200,null],null] got [[200,null],[200,{\"channel\":\"telegram\",\"chatId\":\"ambiguous-home\"}],null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(c) with two companion_config rows neither companion inherits the ambiguous legacy value and the key is gone -- expected [[200,null],[200,null],null] got [[200,null],[200,{\"channel\":\"telegram\",\"chatId\":\"ambiguous-home\"}],null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "85f7d937b5f049ff2b088e2c24214eb7952996d2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T23:34:49.818Z"
+ }
+]

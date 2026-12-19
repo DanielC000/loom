@@ -1,0 +1,93 @@
+RAM-GATE FreePhysicalMemory=3909412KB min=524288KB waited=0s at 2026-12-12T23:25:49.050Z
+judgebox run, commit 3b9f877f14374539a2aea80b03fdf5afae5a9b89 tree 6a76af23ab98c3a43f068e3c97c667e0c1f66404 (card 1a3ce834, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11323672 kB
+Diff in <home>/loom-judge/1a3ce834-fmt-802/crates/loom/src/recycle/carry.rs:181:
+             tracing::error!("[recycle] re-arming a durable entry without a record ALSO failed — this entry is now lost");
+         }
+     }
+-    let names: Vec<(String, Option<String>)> = records.iter().map(|record| (record_ref(record), record_root(record).map(str::to_owned))).collect();
++    let names: Vec<(String, Option<String>)> =
++        records.iter().map(|record| (record_ref(record), record_root(record).map(str::to_owned))).collect();
+     for reference in carry_records(store, records, from, to).await {
+         let root = names.iter().find(|(name, _)| *name == reference).and_then(|(_, root)| root.as_deref());
+         if let Some(position) = root.and_then(|root| held.iter().position(|entry| entry.logical_id == root)) {
+Diff in <home>/loom-judge/1a3ce834-fmt-802/crates/loom/src/recycle/settle.rs:154:
+         let (dead_box, old_box) = (self.registry.get(fresh), self.registry.get(old));
+         let left_behind = carry_back(store, &dead_box, &old_box, fresh, old).await;
+         if !left_behind.is_empty() {
+-            tracing::error!("[recycle] carrying the dead successor's queue back to {} left {} message(s) behind", short(old), left_behind.len());
++            tracing::error!(
++                "[recycle] carrying the dead successor's queue back to {} left {} message(s) behind",
++                short(old),
++                left_behind.len()
++            );
+         }
+         let detail =
+             json!({ "deadSuccessorId": fresh, "oldStillLive": true, "reparentedWorkers": workers.len(), "predecessorStopping": stopping });
+Diff in <home>/loom-judge/1a3ce834-fmt-802/crates/loom/src/resume/tests/recycle_settle.rs:175:
+     };
+     rig.store.event_append(parked).await.unwrap();
+     let fresh = recycler(&rig).recycle_manager(&old.id, "the handoff").await.unwrap().new_manager_session_id;
+-    assert_eq!(get(&rig, "wp").await.parent_session_id.as_deref(), Some(fresh.as_str()), "the parked worker moves with the fleet (decision e6277d9c)");
++    assert_eq!(
++        get(&rig, "wp").await.parent_session_id.as_deref(),
++        Some(fresh.as_str()),
++        "the parked worker moves with the fleet (decision e6277d9c)"
++    );
+     assert_eq!(get(&rig, "wx").await.parent_session_id.as_deref(), Some(old.id.as_str()), "an exited worker that is not parked stays");
+ }
+ 
+Diff in <home>/loom-judge/1a3ce834-fmt-802/crates/loom/src/resume/tests/recycle_settle.rs:216:
+         "[loom:recycle-failed] your successor {} died before becoming ready — your recycle did not take effect; your workers/wakes/questions/cap-queue/pending are back on you — re-read worker_list to continue.",
+         &fresh[..8]
+     );
+-    assert_eq!(queued_for(&rig, &old.id).await, [(nudge, "system".to_owned(), "warning".to_owned())], "exactly one hand-back nudge, whole text");
++    assert_eq!(
++        queued_for(&rig, &old.id).await,
++        [(nudge, "system".to_owned(), "warning".to_owned())],
++        "exactly one hand-back nudge, whole text"
++    );
+ }
+ 
+ const SHORT_TIMEOUT: [(&str, &str); 4] = [
+Diff in <home>/loom-judge/1a3ce834-fmt-802/crates/loom/src/resume/tests/recycle_settle.rs:235:
+ 
+ async fn question_state(rig: &Rig, id: &str) -> String {
+     let id = id.to_owned();
+-    rig.store.call(move |conn| Ok(conn.query_row("SELECT state FROM questions WHERE id = ?1", [id], |r| r.get::<_, String>(0))?)).await.unwrap()
++    rig.store
++        .call(move |conn| Ok(conn.query_row("SELECT state FROM questions WHERE id = ?1", [id], |r| r.get::<_, String>(0))?))
++        .await
++        .unwrap()
+ }
+ 
+ #[tokio::test]
+Diff in <home>/loom-judge/1a3ce834-fmt-802/crates/loom/src/resume/tests/recycle_settle.rs:280:
+     assert_eq!(alerts, [serde_json::json!({ "deadSuccessorId": fresh, "oldStillLive": false, "reason": "successor-died" })]);
+     until("the marker's clear", || marker_cleared(&rig)).await;
+     let dead = get(&rig, &fresh).await;
+-    assert_eq!((dead.recycled_from.as_deref(), dead.archived_at.is_some()), (Some(old.id.as_str()), false), "NEVER RESURRECT: the row is not unlinked or archived");
++    assert_eq!(
++        (dead.recycled_from.as_deref(), dead.archived_at.is_some()),
++        (Some(old.id.as_str()), false),
++        "NEVER RESURRECT: the row is not unlinked or archived"
++    );
+     assert!(events_of(&rig, "recycle_fleet_recovered", &old.id).await.is_empty());
+ }
+ 
+Diff in <home>/loom-judge/1a3ce834-fmt-802/crates/loom/tests/recycle_carry.rs:238:
+     let (old_box, fresh_box) = (Fake::holding(vec![entry]), Fake::default());
+     let carried = pending_queue_carry(&store, &old_box, &fresh_box, "old", "fresh", false).await;
+     assert_eq!(carried.failed_refs, [id], "{carried:?}");
+-    assert_eq!(old_box.puts().iter().map(|(text, _)| text.as_str()).collect::<Vec<_>>(), ["a worker report"], "re-armed on the live predecessor");
++    assert_eq!(
++        old_box.puts().iter().map(|(text, _)| text.as_str()).collect::<Vec<_>>(),
++        ["a worker report"],
++        "re-armed on the live predecessor"
++    );
+     assert_eq!(*held(&old_box.put_durable), [true], "with its delivery marker, so its delivery still resolves the record");
+     assert!(fresh_box.puts().is_empty());
+     assert_eq!(unresolved_texts(&store, "old").await?, ["a worker report"], "the record stays unresolved where it lives");
+EXIT-fmt=1
+EXIT=1

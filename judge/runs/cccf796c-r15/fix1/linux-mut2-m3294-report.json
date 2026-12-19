@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3295-a-stale-watermark-that-no-longer-resolves-is-explained",
+  "firstPass": "killed",
+  "scenario": "db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not",
+  "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "control: a stale watermark of the old repo read against the new one is a loud high alert with the watermark-missing evidence -- expected [2,\"high\",true] got [1,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ },
+ {
+  "id": "m3296-a-boot-alert-is-never-filed",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"f135260369840b33fa20360156b146beffa3745c\",\"1aaaeab015b891347cd65c62def848e7e2b1ef64\"] got [0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"29879de9f57559a1d4a5c3dc7060a531aa56f16f\",\"0a75f80ce2d29993eb5ba30758bcb998b06fb994\"] got [0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the first boot after the move files one high alert from the watermark to the new tip -- expected [1,\"high\",\"5a589b69783524bba824d521e95a3c8b2a577a96\",\"237ca44f0171b814dbadccce1df76b7c6a49ae90\"] got [0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ }
+]

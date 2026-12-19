@@ -1,0 +1,29 @@
+[
+ {
+  "id": "m6722",
+  "name": "the-boot-built-check-always-reads-the-fixed-file",
+  "file": "crates/loom/src/start.rs",
+  "old": "McpTokens::new(Arc::clone(&runs), env.test, ",
+  "new": "McpTokens::new(Arc::clone(&runs), true, ",
+  "crate": "loom",
+  "filter": "the_boot_built_token_check_reads_the_fixed_file"
+ },
+ {
+  "id": "m6723",
+  "name": "the-start-does-not-check-the-mounts-for-the-token",
+  "file": "crates/loom/src/start.rs",
+  "old": "if input.mcp_token.as_ref() != Some(&mcp_token) || !mounts_carry_it {",
+  "new": "if input.mcp_token.as_ref() != Some(&mcp_token) {",
+  "crate": "loom",
+  "filter": "an_input_whose_mounts_were_built_for_no_token"
+ },
+ {
+  "id": "m6724",
+  "name": "the-mcp-token-check-compares-the-hook-token",
+  "file": "crates/loom/src/spawn/runs.rs",
+  "old": "tokens_match(presented, offer.mcp_token.as_str())",
+  "new": "tokens_match(presented, offer.token.as_str())",
+  "crate": "loom",
+  "filter": "an_mcp_token_verifies_for_its_own_session_only"
+ }
+]

@@ -1,0 +1,3 @@
+collected 2 files into judge/runs/fsgit-r38/scn
+linux-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d7b3f089d1fc25f65b5d1064382b8029601a7b27	run=unset.unset
+EXIT=0

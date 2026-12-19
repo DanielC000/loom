@@ -1,0 +1,62 @@
+RAM-GATE FreePhysicalMemory=713432KB min=524288KB waited=1s at 2026-12-09T10:40:38.726Z
+judgebox run, commit da3ebb36f8ed6b7fe1439a552b0585cbfbd372bd tree 0a06f594139f9948acdf749c6e5b175ce731f620 (card d1f7da42, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11796992 kB
+Diff in <home>/loom-judge/d1f7da42-fmt-3753/crates/loom/src/spawn/run_end.rs:29:
+ 
+ impl SessionRecorder for RunEndRecorder {
+     fn record_exit(&self, session_id: &str, exit: ExitRecord) -> RecordFuture {
+-        let run = self.registry.get().and_then(WeakRegistry::upgrade).and_then(|registry| registry.get(session_id)).map(|handle| handle.token());
++        let run =
++            self.registry.get().and_then(WeakRegistry::upgrade).and_then(|registry| registry.get(session_id)).map(|handle| handle.token());
+         let (inner, runs, id) = (Arc::clone(&self.inner), Arc::clone(&self.runs), session_id.to_owned());
+         Box::pin(async move {
+             match run {
+Diff in <home>/loom-judge/d1f7da42-fmt-3753/crates/loom/tests/boot_order.rs:10:
+ 
+ use loom::boot::{self, FirstRun, Port, Prepared, Step, BOOT_ORDER};
+ use loom::env::{sibling_of, Env, EnvError};
++use loom::fleet_signals::close_store;
+ use loom::shutdown_marker::{self, Kind};
+ use loom::stopping::{BootProgress, Coordinator, MarkerWriter};
+-use loom::fleet_signals::close_store;
+ use loom::wiring::{self, Facts, Live};
+ use loom_contract::config::merge_gate_state::MergeGateState;
+ use loom_contract::project::Project;
+Diff in <home>/loom-judge/d1f7da42-fmt-3753/crates/loom/tests/boot_order.rs:930:
+ async fn a_fleet_socket_connected_across_the_stop_is_closed_by_it_and_the_store_still_closes() -> Result<(), Box<dyn std::error::Error>> {
+     use tokio::io::{AsyncReadExt, AsyncWriteExt};
+ 
+-    async fn read_until(stream: &mut tokio::net::TcpStream, seen: &mut Vec<u8>, done: fn(&[u8]) -> bool) -> Result<(), Box<dyn std::error::Error>> {
++    async fn read_until(
++        stream: &mut tokio::net::TcpStream,
++        seen: &mut Vec<u8>,
++        done: fn(&[u8]) -> bool,
++    ) -> Result<(), Box<dyn std::error::Error>> {
+         tokio::time::timeout(Duration::from_secs(20), async {
+             while !done(seen) {
+                 let mut chunk = [0u8; 1024];
+Diff in <home>/loom-judge/d1f7da42-fmt-3753/crates/loom-gateway/src/listener/mod.rs:364:
+ 
+     // `tap_io` only so axum's connect-info impl for a wrapped listener applies; the tap itself does nothing.
+     let listener = DrainingListener::new(listener, &LOOPBACK_DRAINS).tap_io(|_| {});
+-    let serving = axum::serve(listener, router.into_make_service_with_connect_info::<SocketAddr>())
+-        .with_graceful_shutdown({
+-            let fleet = fleet.clone();
+-            async move {
+-                stop.drained().await;
+-                fleet.stop();
+-            }
+-        });
++    let serving = axum::serve(listener, router.into_make_service_with_connect_info::<SocketAddr>()).with_graceful_shutdown({
++        let fleet = fleet.clone();
++        async move {
++            stop.drained().await;
++            fleet.stop();
++        }
++    });
+     let served = tokio::select! {
+         served = std::future::IntoFuture::into_future(serving) => served,
+         () = hooks.drain() => Ok(()),
+EXIT-fmt=1
+EXIT=1

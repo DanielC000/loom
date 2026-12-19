@@ -1,0 +1,18 @@
+sourceTree=5b8149f9eec81bf393470d687b95a2406684de4e
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset
+linux-m7012-a-same-route-rebind-drops-the-runtime-flag	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset
+linux-m7013-a-rebind-to-another-chat-keeps-the-flag	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset
+linux-m7014-a-rebind-to-another-scope-keeps-the-flag	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset
+linux-m7015-a-rebind-is-never-flagged-by-its-shape	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset
+linux-m7016-a-group-scope-binding-is-flagged-by-its-shape	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset
+linux-m7017-every-telegram-chat-id-counts-as-group-shaped	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset
+linux-m7018-an-unflagged-same-route-rebind-gains-the-flag	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset
+linux-m7019-the-boot-pass-flags-in-memory-only	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset
+linux-m7020-the-boot-pass-flags-a-group-scope-binding	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset
+linux-m7021-the-boot-pass-misses-a-negative-chat-id	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset
+linux-m7022-the-boot-pass-misses-a-non-numeric-chat-id	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset
+linux-m7023-the-boot-pass-flags-every-dm-binding	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f16678d4b687fec0b7fefb0e06aebdf1f0b03c9e	run=unset.unset

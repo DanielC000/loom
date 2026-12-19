@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m3408-an-unset-harness-is-dropped-from-the-full-row",
+  "firstPass": "killed",
+  "scenario": "mcp-the-full-session-lists-read-an-unset-harness-as-null-and-a-set-one-as-stored-and-the-summary-omits-it",
+  "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [\"codex\",null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [\"codex\",null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [\"codex\",null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T02:08:34.674Z"
+ },
+ {
+  "id": "m3409-a-set-harness-reads-null-on-the-full-row",
+  "firstPass": "killed",
+  "scenario": "mcp-the-full-session-lists-read-an-unset-harness-as-null-and-a-set-one-as-stored-and-the-summary-omits-it",
+  "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T02:08:34.674Z"
+ },
+ {
+  "id": "m3410-an-unset-harness-reads-claude-on-the-full-row",
+  "firstPass": "killed",
+  "scenario": "mcp-the-full-session-lists-read-an-unset-harness-as-null-and-a-set-one-as-stored-and-the-summary-omits-it",
+  "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [\"codex\",\"claude\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [\"codex\",\"claude\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "list_all_sessions full:true: the set harness reads as stored and the unset one reads null -- expected [\"codex\",null] got [\"codex\",\"claude\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T02:08:34.674Z"
+ },
+ {
+  "id": "m3411-a-legacy-prefix-link-is-not-listed",
+  "firstPass": "killed",
+  "scenario": "mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card",
+  "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"470ba1d4-9428-4493-ba2b-ea88503e3f72\",2,[\"857a0146-5f8d-4cc5-94f0-dbdeca9c06a9\",\"e3d461ed-d8ef-4700",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"922de52f-aed8-40ee-88b9-03aeef953b26\",2,[\"32b9a132-1dfe-4a12-9ee2-8ef067facfd0\",\"6674f8ec-3337-4659",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"259beaba-abc9-4fed-845a-4056a4bf872b\",2,[\"589c0a98-f548-472e-bfdf-aadbb34a2839\",\"c684972f-9888-4cf6",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T02:08:34.674Z"
+ },
+ {
+  "id": "m3412-the-request-list-ignores-the-project",
+  "firstPass": "killed",
+  "scenario": "mcp-a-request-stored-with-an-id-prefix-for-its-card-is-still-listed-for-that-card-and-never-for-another-projects-same-prefix-card",
+  "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"6b3aa6f2-bae2-48c2-930e-7272468c6d39\",2,[\"08510f06-b8f6-462b-8ed3-543ab10f3832\",\"59aa7488-d304-412f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"b4663d75-257b-4214-a75b-b0b3edf2d4c2\",2,[\"19912179-1b47-47e9-988a-670bcaba4be8\",\"4ddcc548-7b87-48fd",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) tasks_get answers the card and counts the legacy and the full-id Request only -- expected [null,\"e16b0833-897a-49c3-9ecf-43916ab1162b\",2,[\"0bb7371e-010f-4195-b598-cf8816977a6e\",\"292b07b7-9037-4f65",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T02:08:34.674Z"
+ }
+]

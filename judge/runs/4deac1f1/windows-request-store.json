@@ -1,0 +1,12 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-store"],
+  "testFilter": ["session_exit::tests", "session_lifecycle::tests"],
+  "expectTests": [
+    "session_exit::tests::an_exit_clears_the_usage_limit_episode_and_keeps_the_last_error",
+    "session_lifecycle::tests::a_fresh_live_flip_clears_the_bail_marker_and_a_plain_state_write_does_not"
+  ],
+  "tag": "4deac1f1-store",
+  "retention_days": 7
+}

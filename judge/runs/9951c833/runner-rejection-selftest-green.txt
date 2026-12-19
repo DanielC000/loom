@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=4367460KB min=2621440KB waited=0s at 2026-12-13T12:08:13.557Z
+runner rejection selftest green
+EXIT=0

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9539024KB min=2621440KB waited=0s at 2026-12-03T01:25:36.631Z
+OK   m4221-a-binary-file-gets-a-base-snapshot  exit=1  killed (rule-3 confirmed) by skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one: x (binary) a binary file is byte for byte as it was, with no base snapshot and no backup -- expected [0,false,false] got [0,true,false]  16s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

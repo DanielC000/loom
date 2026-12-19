@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=4920536KB min=2621440KB waited=74s at 2026-12-11T16:45:09.786Z
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-aHola4\rt-red-check-1797007514053.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-aHola4\rt-thrown-1797007514080.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-aHola4\rt-no-checks-1797007514103.log
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-aHola4\rt-red-check-1797007517125.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-aHola4\rt-thrown-1797007517136.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-aHola4\rt-no-checks-1797007517152.log
+[diag] rt-teardown-only: kept <home>\AppData\Local\Temp\rts-aHola4\rt-teardown-only-1797007517183.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-aHola4\rt-leak-1797007521736.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-aHola4\rt-leak-1797007524172.log
+[diag] rt-teardown-fails: kept <home>\AppData\Local\Temp\rts-aHola4\rt-teardown-fails-1797007533150.log
+runner teardown selftest green
+EXIT=0

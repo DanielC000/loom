@@ -1,0 +1,4 @@
+OK   m1895-landing-a-worker-drops-no-report-note  exit=1  killed (rule-3 confirmed) by pty-landing-a-worker-drops-every-queued-report-note-of-that-worker-and-no-others-and-a-review-drops-none: x the landing dropped both notes of that worker and kept the other worker's note -- expected [0,0,1] got [1,1,1]  177s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0 secs=179 freeBefore=2627532

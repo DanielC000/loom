@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10834780KB min=2621440KB waited=0s at 2026-12-10T12:44:06.071Z
+OK   m6711-the-first-sight-defer-streak-never-accumulates-r33  exit=1  killed (rule-3 confirmed) by boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boot-and-not-before-or-after: x the streak row read 1, 2, 3 and 4 after the four boots (the anchor: one deferred attempt per boot, none lost) -- expected [1,2,3,4] got [1,1,1,1]  597s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

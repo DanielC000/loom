@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11090536KB min=2621440KB waited=0s at 2026-12-13T04:25:06.803Z
+OK   m7258-first-mcp-call-no-longer-delivers-r37  exit=1  killed (rule-3 confirmed) by boot-filed-first-sight-defer-notice-reaches-a-manager-resumed-at-boot-on-its-first-engine-mcp-call-and-only-once: x a read was held; the notice came after the engine's worker_list call with boot four's check unfinished (streak 3) and the marker claimed -- expected  155s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

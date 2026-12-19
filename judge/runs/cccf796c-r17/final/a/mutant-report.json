@@ -1,0 +1,398 @@
+[
+ {
+  "id": "m3801-a-halted-successor-that-reaches-ready-has-its-fleet-reclaimed",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split",
+  "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"4bcaeac8-8b63-4063-985c-8098a7c41c66\"}] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"6454e46e-a047-4ae1-9bbe-25069ad2e2b9\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"dcf1c842-cb05-4fe3-a3e6-65c4ca23327b\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3802-the-halted-watch-files-its-unresolved-alert-under-another-kind",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split",
+  "check": "(setup) one unresolved alert names the silent successor, the live predecessor and the timeout, halted -- expected [1,{\"deadSuccessorId\":\"392e0f48-6696-4900-be72-bd09a9ce4303\",\"oldStillLive\":true,\"reason\":\"timeout\",\"halted\":true}] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) one unresolved alert names the silent successor, the live predecessor and the timeout, halted -- expected [1,{\"deadSuccessorId\":\"72b7b04a-0698-460d-8802-16f2672dd30b\",\"oldStillLive\":true,\"reason\":\"timeout\",\"halted\":true}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) one unresolved alert names the silent successor, the live predecessor and the timeout, halted -- expected [1,{\"deadSuccessorId\":\"e9f00c29-ef26-4199-a388-cfc5086442b6\",\"oldStillLive\":true,\"reason\":\"timeout\",\"halted\":true}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3803-the-halted-watch-alert-calls-the-predecessor-not-live",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split",
+  "check": "(setup) one unresolved alert names the silent successor, the live predecessor and the timeout, halted -- expected [1,{\"deadSuccessorId\":\"4ce84a73-0a04-4df6-86ab-e8dbdef8f77c\",\"oldStillLive\":true,\"reason\":\"timeout\",\"halted\":true}] got [1,{\"deadSuccessorId\":\"4ce84a73-0a04-4df6-86ab-e8dbdef8f77c\",\"oldStillL",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) one unresolved alert names the silent successor, the live predecessor and the timeout, halted -- expected [1,{\"deadSuccessorId\":\"fafdef97-36b2-49de-989d-61cde172a6e5\",\"oldStillLive\":true,\"reason\":\"timeout\",\"halted\":true}] got [1,{\"deadSuccessorId\":\"fafdef97-36b2-49de-989d-61cde172a6e5\",\"oldStillL",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) one unresolved alert names the silent successor, the live predecessor and the timeout, halted -- expected [1,{\"deadSuccessorId\":\"38562038-29b5-4138-8322-a54aa57bb040\",\"oldStillLive\":true,\"reason\":\"timeout\",\"halted\":true}] got [1,{\"deadSuccessorId\":\"38562038-29b5-4138-8322-a54aa57bb040\",\"oldStillL",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3804-the-halted-watch-files-its-resolved-event-under-another-kind",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split",
+  "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"4da11b43-f6c9-4a86-883f-710f84c0c60c\"}] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"30a43681-e508-4f8d-b6ba-afa72fc9e6e2\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"af5cff5c-d5b2-4eb1-a54a-82f0add29b57\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3805-the-halted-watch-nudge-goes-to-the-successor",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-halted-successor-that-reaches-ready-after-the-unresolved-alert-resolves-it-and-the-fleet-stays-split",
+  "check": "(setup) the predecessor was told, in full, that the successor's fate is unknown (a message may carry other text with it)",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the predecessor was told, in full, that the successor's fate is unknown (a message may carry other text with it)",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the predecessor was told, in full, that the successor's fate is unknown (a message may carry other text with it)",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3811-a-settle-reads-only-its-own-alerted-flag-for-the-open-alert",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-a-reattempt-after-the-halted-alert-files-one-resolved-from-its-own-settle-and-keeps-an-unrelated-question",
+  "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"c5dd41d3-496f-4718-b5f5-bee670fd65a9\"}] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"45c4a5eb-9424-4576-9adb-96c578aaaeb1\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{\"successorId\":\"504680b1-b024-4db9-8f52-5d491e8f41f0\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3812-an-open-alert-for-any-successor-counts-as-this-ones",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-an-unresolved-alert-naming-an-unrelated-successor-is-not-resolved-by-a-clean-recycle",
+  "check": "no resolved event exists and the decoy alert is untouched -- expected [0,[\"eb7d36c4-8d99-426a-bbc3-261fb075c169-decoy-successor\"],\"eb7d36c4-8d99-426a-bbc3-261fb075c169\"] got [1,[\"eb7d36c4-8d99-426a-bbc3-261fb075c169-decoy-successor\"],\"eb7d36c4-8d99-426a-bbc3-26",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no resolved event exists and the decoy alert is untouched -- expected [0,[\"89246edf-6935-49df-9996-182f9e543fb4-decoy-successor\"],\"89246edf-6935-49df-9996-182f9e543fb4\"] got [1,[\"89246edf-6935-49df-9996-182f9e543fb4-decoy-successor\"],\"89246edf-6935-49df-9996-18",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no resolved event exists and the decoy alert is untouched -- expected [0,[\"416e4977-efaf-4b97-9b41-ad38cdd52a5a-decoy-successor\"],\"416e4977-efaf-4b97-9b41-ad38cdd52a5a\"] got [1,[\"416e4977-efaf-4b97-9b41-ad38cdd52a5a-decoy-successor\"],\"416e4977-efaf-4b97-9b41-ad",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3814-the-reattempt-leaves-the-predecessors-questions-on-it",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-a-reattempt-after-the-halted-alert-files-one-resolved-from-its-own-settle-and-keeps-an-unrelated-question",
+  "check": "the unrelated question stays pending and now belongs to the successor -- expected [\"pending\",\"f1bcc5f5-a137-4487-86cc-bca478108500\"] got [\"cancelled\",\"ff1501ee-a2b9-4a81-9beb-af6b8d07d6f4\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the unrelated question stays pending and now belongs to the successor -- expected [\"pending\",\"665dd000-bf40-421b-8e9f-96a7a9bfcde5\"] got [\"cancelled\",\"f6ac919c-ef79-4172-91d1-8d991dbdff24\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the unrelated question stays pending and now belongs to the successor -- expected [\"pending\",\"4c21fe8f-aa22-4970-b00e-d343fdd22a52\"] got [\"cancelled\",\"e4f229c1-7c81-481d-9276-67377c8b9bb9\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3815-an-open-alert-is-never-found",
+  "firstPass": "killed",
+  "scenario": "db-recycle-resolved-an-unresolved-alert-naming-the-real-successor-is-resolved-by-a-clean-recycle",
+  "check": "exactly one resolved event names the successor -- expected [1,{\"successorId\":\"f80c4b24-17b2-4492-8d3a-4d4c74b1a503\"}] got [0,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one resolved event names the successor -- expected [1,{\"successorId\":\"f2e147a6-9233-4c3d-8e7a-47c8ebf77c91\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one resolved event names the successor -- expected [1,{\"successorId\":\"9bde4c55-9021-41ad-8d4a-cb7d5cd61126\"}] got [0,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f37c9be15685cc4a1ab43f64ed8f6dc8c7103bcb",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ }
+]

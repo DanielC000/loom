@@ -1,0 +1,58 @@
+RAM-GATE FreePhysicalMemory=3516388KB min=524288KB waited=0s at 2026-12-16T07:23:52.719Z
+# MemAvailable=11212408kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 0c3d483926ef4be97869db2e17bf1110ad1392d7
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): af7c6dbfe248b18f33be71fee5a435bf55353953
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 72ab0a0d37bffee51675f032e1f0a3658bd973f949ae284ae1fb23b28f17a5e4
++ git apply --check <home>/loom-judge/r-acc6c907-r4/m7-the-answer-key-is-renamed.patch
++ git apply <home>/loom-judge/r-acc6c907-r4/m7-the-answer-key-is-renamed.patch
+ crates/loom-gateway/src/orchestration_routes.rs | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
++ nice -n 10 cargo test -j 4 --locked -p loom-gateway --no-fail-fast -- --test-threads=4 the_kill_latches
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-acc6c907-r4/tree/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.87s
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-f29f8fcf20e83c52)
+
+running 1 test
+test orchestration_routes::tests::the_kill_latches_the_global_pause_before_the_stop_fan_out_starts_and_answers_the_count ... FAILED
+
+failures:
+
+---- orchestration_routes::tests::the_kill_latches_the_global_pause_before_the_stop_fan_out_starts_and_answers_the_count stdout ----
+
+thread 'orchestration_routes::tests::the_kill_latches_the_global_pause_before_the_stop_fan_out_starts_and_answers_the_count' (308663) panicked at crates/loom-gateway/src/orchestration_routes/tests.rs:136:5:
+assertion `left == right` failed
+  left: (200, "{\"killed\":3}")
+ right: (200, "{\"stopped\":3}")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    orchestration_routes::tests::the_kill_latches_the_global_pause_before_the_stop_fan_out_starts_and_answers_the_count
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 689 filtered out; finished in 2.09s
+
+error: test failed, to rerun pass `-p loom-gateway --lib`
+     Running tests/gateway.rs (target/debug/deps/gateway-86564cb14c49b600)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+   Doc-tests loom_gateway
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-gateway --lib`
+EXIT=101
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): af7c6dbfe248b18f33be71fee5a435bf55353953
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 72ab0a0d37bffee51675f032e1f0a3658bd973f949ae284ae1fb23b28f17a5e4
+GIT-DIFF-LINES=0
+EXIT=0

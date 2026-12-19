@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/env.rs b/crates/loom-engine/src/env.rs
+index b49a1ae82..df32aded1 100644
+--- a/crates/loom-engine/src/env.rs
++++ b/crates/loom-engine/src/env.rs
+@@ -15,7 +15,7 @@ const PROJECT_WORK_DIR_ENV_VAR: &str = "LOOM_PROJECT_WORK_DIR";
+ const CODEX_PROVIDER_KEY_ENV_VAR: &str = "LOOM_CODEX_PROVIDER_KEY";
+ /// Daemon-launch controls that must never reach an agent session (decision dcc09144).
+ pub const ALLOW_REAL_HOME_ENV_VAR: &str = "LOOM_ALLOW_REAL_HOME_IN_SESSION";
+-const BOOT_ONLY_ENV_VARS: &[&str] = &[ALLOW_REAL_HOME_ENV_VAR, "LOOM_DAEMON_HOME", ALLOW_UNSAFE_DENY_ROOTS_ENV_VAR];
++const BOOT_ONLY_ENV_VARS: &[&str] = &[ALLOW_REAL_HOME_ENV_VAR, "LOOM_DAEMON_HOME"];
+ 
+ /// Loopback hosts a session must never send through an HTTP proxy: its MCP endpoints and hook relay all target the daemon on loopback.
+ pub const LOOPBACK_NO_PROXY_HOSTS: &[&str] = &["127.0.0.1", "localhost", "::1"];

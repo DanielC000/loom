@@ -1,0 +1,18 @@
+sourceTree=153d7f890ad9f459a7ae1c8aaada8e5dd72f3965
+snapshotTree=529ae84b96b8fc8a516f8b26d15736e1999d894f
+jobsPlanned=2
+mode=cargo
+tag=f9e197c0-cargo
+oses=windows,linux
+packages=loom
+locked=true
+testFilter=none
+expectTests=the_home_is_free_the_moment_a_booted_stores_close_returns,recovery::the_early_settle_reconcile_runs_before_the_stale_reconcile_so_the_derivation_sees_the_corrected_lineage,recovery::a_second_boot_derives_nothing_because_nothing_is_left_live,a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them,a_refusal_by_the_home_is_retried_and_counted,any_other_error_is_returned_at_once_and_a_refusal_that_never_ends_fails_at_the_deadline
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=788 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e74d66bd10aadd3ac949e792970e29093ea6c4a4	run=48947070155.1
+windows-cargo	EXIT=0	tests=777 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=e74d66bd10aadd3ac949e792970e29093ea6c4a4	run=48947070155.1

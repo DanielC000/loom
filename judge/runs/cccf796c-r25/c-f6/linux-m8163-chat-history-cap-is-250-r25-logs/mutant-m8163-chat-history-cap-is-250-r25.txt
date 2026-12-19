@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-ee4eeae65427272f197c11fb71f2553e1e688de7-2ea94bf8-lane1/packages/daemon/.judge-mutant-m8163-chat-history-cap-is-250-r25/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-the-companion-chat-history-is-chronological-isolated-per-session-records-a-reply-with-or-without-a-viewer-and-keeps-the-newest-two-hundred  two companions' histories list their owner lines and replies in the order they happened with the right author, one never shows the other's rows, a reply is stored once with the owner's chat socket attached and again after it is closed, and 205 owner lines leave the newest 200 in order  (5 checks, 26831ms)
+        x (3) 205 owner lines leave the newest 200, the oldest five dropped, in order (TS L93 to L95) -- expected [["user","cap-005"],["user","cap-006"],["user","cap-007"],["user","cap-008"],["user","cap-009"],["user","cap-010"],["user","cap-011"],["user","cap-012"],["user","cap-013"],["user","cap-014"],["user","cap-015"],["user","cap-016"],["user","cap-017"],["user","cap-018"],["user","cap-019"],["user","cap-0 got [["user","cap-000"],["user","cap-001"],["user","cap-002"],["user","cap-003"],["user","cap-004"],["user","cap-005"],["user","cap-006"],["user","cap-007"],["user","cap-008"],["user","cap-009"],["user","cap-010"],["user","cap-011"],["user","cap-012"],["user","cap-013"],["user","cap-014"],["user","cap-0
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1366675) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-the-companion-chat-history-is-chronological-isolated-per-session-records-a-reply-with-or-without-a-viewer-and-keeps-the-newest-two-hundred: kept <home>/loom-judge/r-ee4eeae65427272f197c11fb71f2553e1e688de7-2ea94bf8/out-kept-failures-linux-m8163-chat-history-cap-is-250-r25/db-the-companion-chat-history-is-chronological-isolated-per-session-records-a-re-1797516291228.log
+
+EXIT=1

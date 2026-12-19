@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=1881760KB min=524288KB waited=1s at 2026-12-05T21:09:37.939Z
+mutant remote: file=crates/loom-gateway/src/listener/mod.rs
+find:    let stream = LingerDrain::new(stream);
+replace: let stream = stream;
+find-count=1
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 269 filtered out; finished in 3.19s
+CARGO-EXIT=0
+restored-diff=none
+EXIT=0

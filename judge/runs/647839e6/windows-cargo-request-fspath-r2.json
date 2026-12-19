@@ -1,0 +1,13 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-fspath"],
+  "testFilter": ["a_path_with_a_lone_surrogate_keeps_its_units_through_the_prefix_strip", "an_existing_path_canonicalizes_to_a_stable_real_dir_and_a_missing_one_keeps_its_resolved_spelling"],
+  "expectTests": [
+    "tests::a_path_with_a_lone_surrogate_keeps_its_units_through_the_prefix_strip",
+    "tests::an_existing_path_canonicalizes_to_a_stable_real_dir_and_a_missing_one_keeps_its_resolved_spelling"
+  ],
+  "expectOses": ["windows"],
+  "tag": "fspath-split-windows-r2-647839e6",
+  "retention_days": 7
+}

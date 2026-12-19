@@ -1,0 +1,27 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": [
+    "recycle_settle::halted::owed"
+  ],
+  "expectTests": [
+    "resume::tests::recycle_settle::halted::owed::a_refusal_is_worded_as_a_count_only_once_it_is_durable",
+    "resume::tests::recycle_settle::halted::owed::the_recycle_after_the_bound_proceeds_only_once_its_episode_boundary_is_durable",
+    "resume::tests::recycle_settle::halted::owed::the_fourth_recycle_proceeds_only_once_its_alert_is_durable",
+    "resume::tests::recycle_settle::halted::owed::two_faulting_owed_pairs_are_each_refused_and_counted_on_their_own",
+    "resume::tests::recycle_settle::halted::owed::an_unreadable_log_files_the_alert_and_the_recycle_proceeds",
+    "resume::tests::recycle_settle::halted::owed::an_alert_for_an_unreadable_owed_list_names_no_pair",
+    "resume::tests::recycle_settle::halted::owed::an_unreadable_log_and_an_unwritable_alert_refuse_and_say_both",
+    "resume::tests::recycle_settle::halted::owed::every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert",
+    "resume::tests::recycle_settle::halted::owed::an_alert_filed_while_another_pair_refuses_does_not_reset_the_count",
+    "resume::tests::recycle_settle::halted::owed::a_proceed_whose_start_fails_resets_the_count",
+    "resume::tests::recycle_settle::halted::owed::a_refusal_stamped_earlier_than_the_marker_but_appended_after_it_is_counted",
+    "resume::tests::recycle_settle::halted::owed::the_nudge_of_a_reopened_pair_names_the_lost_replacement",
+    "resume::tests::recycle_settle::halted::owed::the_nudge_of_a_pair_the_halted_reconcile_reopened_names_the_lost_replacement",
+    "resume::tests::recycle_settle::halted::owed::the_nudge_of_a_pair_reopened_twice_names_the_latest_replacement",
+    "resume::tests::recycle_settle::halted::owed::a_pre_boot_pair_whose_timestamp_is_later_than_the_boot_still_gets_the_boot_scope"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

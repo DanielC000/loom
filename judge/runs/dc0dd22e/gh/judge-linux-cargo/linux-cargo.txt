@@ -1,0 +1,154 @@
+RAM-GATE MemAvailable=14906868KB min=2621440KB waited=0s at 2026-12-13T06:53:53.301Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded form_urlencoded v1.2.2
+  Downloaded foldhash v0.2.0
+  Downloaded equivalent v1.0.3
+  Downloaded displaydoc v0.2.7
+  Downloaded hashbrown v0.17.1
+  Downloaded percent-encoding v2.3.2
+  Downloaded itoa v1.0.19
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded yoke-derive v0.8.4
+  Downloaded utf8_iter v1.1.0
+  Downloaded zerofrom v0.1.8
+  Downloaded potential_utf v0.1.6
+  Downloaded idna_adapter v1.2.2
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded synstructure v0.14.0
+  Downloaded zerovec-derive v0.11.7
+  Downloaded utf_types v1.0.0
+  Downloaded quote v1.0.47
+  Downloaded tinystr v0.8.5
+  Downloaded zmij v1.0.23
+  Downloaded litemap v0.8.3
+  Downloaded smallvec v1.16.5
+  Downloaded yoke v0.8.4
+  Downloaded writeable v0.6.4
+  Downloaded unicode-general-category v1.1.0
+  Downloaded icu_provider v2.4.0
+  Downloaded serde_derive v1.0.229
+  Downloaded serde_core v1.0.229
+  Downloaded tinyvec v1.13.3
+  Downloaded unicode-ident v1.0.27
+  Downloaded proc-macro2 v1.0.107
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded serde v1.0.229
+  Downloaded icu_locale_core v2.4.0
+  Downloaded zerotrie v0.2.5
+  Downloaded indexmap v2.14.2
+  Downloaded memchr v2.8.3
+  Downloaded url v2.5.8
+  Downloaded icu_collections v2.4.0
+  Downloaded unicode-normalization v0.1.24
+  Downloaded zerovec v0.11.9
+  Downloaded icu_properties v2.4.0
+  Downloaded serde_json v1.0.154
+  Downloaded idna v1.1.0
+  Downloaded icu_properties_data v2.4.0
+  Downloaded syn v3.0.10
+  Downloaded icu_normalizer v2.4.0
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling icu_normalizer_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+   Compiling percent-encoding v2.3.2
+   Compiling syn v3.0.10
+   Compiling hashbrown v0.17.1
+   Compiling equivalent v1.0.3
+   Compiling serde v1.0.229
+   Compiling unicode-general-category v1.1.0
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling tinyvec v1.13.3
+   Compiling foldhash v0.2.0
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling unicode-normalization v0.1.24
+   Compiling synstructure v0.14.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling serde_derive v1.0.229
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (<home>/work/loom/loom/crates/loom-contract)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.21s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-555c337d05d971e9)
+
+running 18 tests
+test project_memory::glob::tests::a_surrogate_pair_is_two_code_units_as_in_the_reference ... ok
+test project_memory::glob::tests::the_cost_is_pieces_times_length_plus_one_for_every_shape_of_input ... ok
+test project_memory::glob::tests::only_the_four_line_terminators_stop_a_double_star ... ok
+test project_memory::glob::tests::the_reference_semantics_table_holds_row_for_row ... ok
+test project_memory::glob::tests::many_stars_over_a_long_token_cost_exactly_pieces_times_length_plus_one ... ok
+test project_memory::tests::a_frame_free_note_is_rendered_verbatim ... ok
+test project_memory::tests::a_title_that_strips_to_nothing_falls_back_to_the_key ... ok
+test project_memory::tests::control_and_invisible_characters_are_stripped_from_a_note_while_non_ascii_text_survives ... ok
+test project_memory::tests::a_forged_frame_in_a_title_body_annotation_or_dropped_title_is_escaped_and_so_is_a_forged_closing_fence ... ok
+test project_memory::tests::the_digests_own_prefix_stays_live ... ok
+test project_memory::tests::the_floor_rule_and_the_lead_are_the_reference_cuts ... ok
+test project_memory::tests::the_frame_header_is_the_references ... ok
+test project_memory::tests::the_kickoff_partition_and_the_pool_identity_are_the_reference ... ok
+test project_memory::tests::the_recall_query_and_the_task_section_are_the_reference_words ... ok
+test project_memory::tests::trigger_globs_path_tokens_and_cited_keys_match_as_the_reference_does ... ok
+test project_memory::tests::a_forged_key_is_escaped_in_the_header_both_pointers_the_dropped_line_and_the_cited_line ... ok
+test project_memory::tests::every_digest_tier_is_the_reference_byte_for_byte_with_the_closing_fence_added ... ok
+test project_memory::glob::tests::the_table_matcher_agrees_with_plain_backtracking_over_every_small_glob_and_token ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 407 filtered out; finished in 6.47s
+
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-7254072b0e07a4df)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-2298bee6e0c4b1eb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/obsidian_auto_start.rs (target/debug/deps/obsidian_auto_start-8a9d9762fa60ca40)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-ee2b805906dc2c0d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

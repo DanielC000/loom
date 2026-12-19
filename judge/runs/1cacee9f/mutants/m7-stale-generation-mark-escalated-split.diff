@@ -1,0 +1,19 @@
+diff --git a/crates/loom-store/src/stale_generation.rs b/crates/loom-store/src/stale_generation.rs
+index 44a24eba5..e5a6b84aa 100644
+--- a/crates/loom-store/src/stale_generation.rs
++++ b/crates/loom-store/src/stale_generation.rs
+@@ -291,7 +291,13 @@ impl Store {
+     /// Marks the content check escalated. True only for the one call that flipped it, so exactly one caller sends the nudge. False when the session
+     /// is not tracked, has no content sighting yet, or is already escalated. (The reference returns nothing and relies on its single thread.)
+     pub async fn stale_generation_mark_escalated(&self, session_id: String) -> Result<bool, StoreError> {
+-        self.call(move |conn| mark_content_escalated(conn, &session_id)).await
++        let rows = self.call(meta_blob::load::<StaleGenerationUnresolved>).await?;
++        let next = with_content_escalated(rows, &session_id);
++        let flipped = next.is_some();
++        if let Some(next) = next {
++            self.call(move |conn| meta_blob::store(conn, &next)).await?;
++        }
++        Ok(flipped)
+     }
+ 
+     /// The same for the watermark tracker.

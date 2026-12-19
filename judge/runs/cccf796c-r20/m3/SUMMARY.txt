@@ -1,0 +1,15 @@
+sourceTree=192fa7564407d0a0b3ef7f2c81a17636d02b7be2
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=79285ee760bbbf0edaf26babee2c8be72b127ef1	run=unset.unset
+linux-m7072-the-ticker-never-checks-for-a-stale-lock	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=79285ee760bbbf0edaf26babee2c8be72b127ef1	run=unset.unset
+linux-m7073-the-ticker-never-checks-for-a-cleared-lock	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=79285ee760bbbf0edaf26babee2c8be72b127ef1	run=unset.unset
+linux-m7074-a-still-standing-lock-is-reported-cleared	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=79285ee760bbbf0edaf26babee2c8be72b127ef1	run=unset.unset
+linux-m7075-the-alert-marker-survives-the-clear	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=79285ee760bbbf0edaf26babee2c8be72b127ef1	run=unset.unset
+linux-m7076-a-fresh-lock-counts-as-stale	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=79285ee760bbbf0edaf26babee2c8be72b127ef1	run=unset.unset
+linux-m7077-the-alert-removes-the-lock	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=79285ee760bbbf0edaf26babee2c8be72b127ef1	run=unset.unset
+linux-m7078-the-stale-event-drops-the-project-id	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=79285ee760bbbf0edaf26babee2c8be72b127ef1	run=unset.unset
+linux-m7079-the-alert-marker-is-never-written	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=79285ee760bbbf0edaf26babee2c8be72b127ef1	run=unset.unset
+linux-m7080-the-ticker-interval-env-is-ignored	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=79285ee760bbbf0edaf26babee2c8be72b127ef1	run=unset.unset

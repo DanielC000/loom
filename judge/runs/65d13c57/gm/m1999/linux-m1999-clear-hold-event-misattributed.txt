@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15012028KB min=2621440KB waited=0s at 2026-12-18T12:34:18.112Z
+OK   m1999-clear-hold-event-misattributed  exit=1  killed (rule-3 confirmed) by rest-usage-limited-worker-spawn-carries-the-reset-parks-the-manager-and-the-hold-clear-wakes-it: x (2) one usage_latch_cleared event is attributed to the manual clear -- expected [1,"manual_clear_hold"] got [1,"manual_session_clear"]  30s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

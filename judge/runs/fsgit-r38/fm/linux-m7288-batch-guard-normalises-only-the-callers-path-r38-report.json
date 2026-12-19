@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7288-batch-guard-normalises-only-the-callers-path-r38",
+  "firstPass": "killed",
+  "scenario": "merge-batch-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs",
+  "check": "the watermark advanced from the seed tip to the landed tip -- expected [true,true,{\"branch\":\"master\",\"sha\":\"6ca52ecfd14a48ca5008ad8caf9c0bee83d13177\"}] got [true,false,{\"branch\":\"master\",\"sha\":\"0304a00a0c63e6d23819defd98460f0e23c2f9ac\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the watermark advanced from the seed tip to the landed tip -- expected [true,true,{\"branch\":\"master\",\"sha\":\"88b0dce0a40f1d6cd14e9232d88c2a18280754c4\"}] got [true,false,{\"branch\":\"master\",\"sha\":\"a19cb0ee9fa549ef0546345e4af531a42f409004\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the watermark advanced from the seed tip to the landed tip -- expected [true,true,{\"branch\":\"master\",\"sha\":\"41e5487171dc12b01c0ea3764133d03daa2eb5ec\"}] got [true,false,{\"branch\":\"master\",\"sha\":\"1bcd2237a7e58ecc573c7994cfa281d1d81d6e86\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "724aefe7db8166778693ea15759db8049466487f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T07:26:37.203Z"
+ }
+]

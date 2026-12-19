@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/home_guard.rs b/crates/loom/src/home_guard.rs
+index 7c7bbac0a..da287fa06 100644
+--- a/crates/loom/src/home_guard.rs
++++ b/crates/loom/src/home_guard.rs
+@@ -30,7 +30,7 @@ impl HomeGuard {
+             Some(pin) => assert(&pin),
+             None => Err(self.released(stage)),
+         };
+-        verdict.map_err(|refused| GuardRefused(Box::new(refused.at_runtime())))
++        verdict.map_err(|refused| GuardRefused(Box::new(refused)))
+     }
+ 
+     fn released(&self, stage: &'static str) -> RealHomeRefused {

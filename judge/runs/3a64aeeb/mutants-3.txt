@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=5928880KB min=524288KB waited=0s at 2026-12-08T22:11:13.914Z
+judgebox run, commit e541d7c1028cc1a6e81b614ab303fdb931f00221 tree 3b9112f4d18baf91772b326b2790483c5930a41f (card 3a64aeeb, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/3a64aeeb/mutants.json m6614 m6615 m6616
+MEM MemAvailable: 10959420 kB
+== control (unmutated): loom lib the_token_rides_a_header  ran=1 failed=0
+== m6614 the-token-placeholder-and-the-literal-swap-places  file=crates/loom/src/spawn/mcp_servers.rs  filter=the_token_rides_a_header
+-  let value = if rides_env {
++  let value = if !rides_env {
+m6614 KILLED ran=1 failed=1
+test spawn::mcp_servers::tests::the_token_rides_a_header_as_a_placeholder_where_it_rides_the_environment_and_as_the_value_where_it_does_not ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 276 filtered out; finished in 0.00s
+thread 'spawn::mcp_servers::tests::the_token_rides_a_header_as_a_placeholder_where_it_rides_the_environment_and_as_the_value_where_it_does_not' (1112360) panicked at crates/loom/src/spawn/mcp_servers/tests.rs:91:9:
+  left: String("Bearer tok-9")
+ right: "Bearer ${LOOM_MCP_TOKEN}"
+== control (unmutated): loom lib a_mount_with_no_type_field  ran=1 failed=0
+== m6615 only-a-stdio-typed-mount-gets-the-blank  file=crates/loom/src/spawn/mcp_servers.rs  filter=a_mount_with_no_type_field
+-  mount.get("type").and_then(Value::as_str) != Some("http")
++  mount.get("type").and_then(Value::as_str) == Some("stdio")
+m6615 KILLED ran=1 failed=1
+test spawn::mcp_servers::tests::a_mount_with_no_type_field_is_a_subprocess_too_and_gets_the_blank ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 276 filtered out; finished in 0.00s
+thread 'spawn::mcp_servers::tests::a_mount_with_no_type_field_is_a_subprocess_too_and_gets_the_blank' (1113193) panicked at crates/loom/src/spawn/mcp_servers/tests.rs:195:5:
+== control (unmutated): loom lib every_subprocess_mount_is_wrapped  ran=1 failed=0
+== m6616 the-token-variable-name-is-allowed-through-the-launcher  file=crates/loom/src/spawn/mcp_servers.rs  filter=every_subprocess_mount_is_wrapped
+-  .filter(|name| name.as_str() != MCP_TOKEN_ENV_VAR)
++  .filter(|_| true)
+m6616 KILLED ran=1 failed=1
+test spawn::mcp_servers::tests::every_subprocess_mount_is_wrapped_and_has_its_token_blanked_and_an_http_mount_is_left_alone ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 276 filtered out; finished in 0.00s
+thread 'spawn::mcp_servers::tests::every_subprocess_mount_is_wrapped_and_has_its_token_blanked_and_an_http_mount_is_left_alone' (1113948) panicked at crates/loom/src/spawn/mcp_servers/tests.rs:186:5:
+  left: Object {"type": String("stdio"), "command": String("/n/node"), "args": Array [String("/s/launch.mjs"), String("--allow"), String("GH_TOKEN,LOOM_MCP_TOKEN,HTTPS_PROXY,NO_PROXY"), String("--"), String("/bin/gh"), String("serve")], "env": Object {"GH_TOKEN": String("s3"), "LOOM_MCP_TOKEN": Stri
+ right: Object {"type": String("stdio"), "command": String("/n/node"), "args": Array [String("/s/launch.mjs"), String("--allow"), String("GH_TOKEN,HTTPS_PROXY,NO_PROXY"), String("--"), String("/bin/gh"), String("serve")], "env": Object {"GH_TOKEN": String("s3"), "LOOM_MCP_TOKEN": String("")}}
+EXIT-mutants=0
+EXIT=0

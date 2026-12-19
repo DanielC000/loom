@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/home_guard.rs b/crates/loom/src/home_guard.rs
+--- a/crates/loom/src/home_guard.rs
++++ b/crates/loom/src/home_guard.rs
+@@ -25,7 +25,10 @@ impl HomeGuard {
+     pub fn assert(&self, stage: &'static str) -> Result<(), RealHomeRefused> {
+         match self.progress.pin() {
+             Some(pin) => pin.assert(stage),
+-            None => Err(self.released(stage)),
++            None => {
++                self.progress.mark_home_refused();
++                Err(self.released(stage))
++            }
+         }
+     }
+

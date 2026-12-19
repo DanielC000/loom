@@ -1,0 +1,42 @@
+RAM-GATE FreePhysicalMemory=4620992KB min=524288KB waited=0s at 2026-12-10T16:32:08.134Z
+judgebox run, commit db63d74f31b93454bfec30664473c22b5cf25f67 tree 36bd1a3bd574f5ae055c490441ff6482002e00ad (card 14015517, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10745560 kB
+== control (unmutated): loom-contract lib current_plan::  ran=28 failed=0
+== m6830 the-strip-keeps-every-invisible-char-but-del  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=current_plan::
+-      c == DEL || get_general_category(c) == GeneralCategory::Format || is_default_ignorable(c)
++      c == DEL
+m6830 KILLED ran=28 failed=8
+test current_plan::neutralise::tests::an_invisible_char_inside_the_opener_is_stripped_and_the_frame_escaped ... FAILED
+test current_plan::neutralise::tests::combining_marks_and_blanks_between_the_parts_do_not_hide_a_frame ... FAILED
+test current_plan::neutralise::tests::a_forged_paste_placeholder_is_escaped_like_a_loom_frame ... FAILED
+thread 'current_plan::neutralise::tests::an_invisible_char_inside_the_opener_is_stripped_and_the_frame_escaped' (842285) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:38:9:
+  left: "[\u{ad}loom:x] [/lo\u{ad}om:y]"
+ right: "\\[loom:x] \\[/loom:y]"
+thread 'current_plan::neutralise::tests::combining_marks_and_blanks_between_the_parts_do_not_hide_a_frame' (842286) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:60:5:
+== m6831 the-confusable-table-finds-nothing  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=current_plan::
+-      FRAME_CONFUSABLES.binary_search_by_key(&cp, |&(source, _)| source).ok().map(|at| FRAME_CONFUSABLES[at].1)
++      FRAME_CONFUSABLES.binary_search_by_key(&cp, |&(source, _)| source).ok().filter(|_| false).map(|at| FRAME_CONFUSABLES[at].1)
+m6831 KILLED ran=28 failed=6
+test current_plan::neutralise::tests::a_forged_paste_placeholder_is_escaped_like_a_loom_frame ... FAILED
+test current_plan::neutralise::tests::pixel_identical_confusables_composed_forms_and_a_table_source_that_is_a_mark_are_escaped ... FAILED
+test current_plan::neutralise::tests::every_confusable_table_source_is_escaped_in_its_target_position ... FAILED
+thread 'current_plan::neutralise::tests::a_forged_paste_placeholder_is_escaped_like_a_loom_frame' (882702) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:197:31:
+  left: "[Pаsted text #1 +348 lines]"
+ right: "\\[Pаsted text #1 +348 lines]"
+thread 'current_plan::neutralise::tests::pixel_identical_confusables_composed_forms_and_a_table_source_that_is_a_mark_are_escaped' (882714) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:77:5:
+== m6832 opening-punctuation-is-the-closing-category  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=current_plan::
+-      !c.is_ascii() && get_general_category(c) == GeneralCategory::OpenPunctuation
++      !c.is_ascii() && get_general_category(c) == GeneralCategory::ClosePunctuation
+m6832 KILLED ran=28 failed=3
+test current_plan::neutralise::tests::a_lookalike_bracket_is_escaped_in_place_never_folded ... FAILED
+test current_plan::neutralise::tests::the_rust_neutraliser_reproduces_the_ts_output_on_the_shared_corpus ... FAILED
+test current_plan::neutralise::tests::every_code_point_is_treated_in_every_frame_slot_as_the_ts_function_treats_it ... FAILED
+thread 'current_plan::neutralise::tests::a_lookalike_bracket_is_escaped_in_place_never_folded' (930220) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:53:5:
+  left: "【loom:from-manager】"
+ right: "\\【loom:from-manager】"
+thread 'current_plan::neutralise::tests::the_rust_neutraliser_reproduces_the_ts_output_on_the_shared_corpus' (930233) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:288:5:
+== m6833 no-char-is-a-blank  file=crates/loom-contract/src/current_plan/neutralise.rs  filter=current_plan::
+-      matches!(get_general_category(c), SpaceSeparator | LineSeparator | ParagraphSeparator) || matches!(c, '\t' | '\r' | BRAILLE_BLANK)
++      false
+RUN-TIMEOUT after 5400000ms
+EXIT=124

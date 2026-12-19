@@ -1,0 +1,85 @@
+RAM-GATE FreePhysicalMemory=5042868KB min=524288KB waited=0s at 2026-12-06T16:28:48.264Z
+judgebox run, commit 62572140a5f69829137e48263f1e748790565e30 tree 0932840287e451884b5fa4200e07ba62033da26c (card 82301263, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11475224 kB
+== control (unmutated): loom-mcp lib setup_tools::tests  ran=127 failed=0
+== m5642 config-refusal-text-changed  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  .map_err(|e| format!("invalid config: {e}")),
++  .map_err(|e| format!("bad config: {e}")),
+m5642 KILLED ran=127 failed=3
+test setup_tools::tests::project_create::a_valid_config_is_stored_and_no_session_env_key_ever_reaches_the_reply ... FAILED
+test setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test setup_tools::tests::project_init::the_config_is_judged_before_the_target_and_a_refused_target_makes_nothing ... FAILED
+thread 'setup_tools::tests::project_create::a_valid_config_is_stored_and_no_session_env_key_ever_reaches_the_reply' (2615124) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:244:5:
+thread 'setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2615151) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:135:13:
+thread 'setup_tools::tests::project_init::the_config_is_judged_before_the_target_and_a_refused_target_makes_nothing' (2615184) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:73:5:
+== m5643 create-empty-vault-path-validated  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  if vault_path.as_deref().is_some_and(|v| !v.is_empty()) {
++  if vault_path.is_some() {
+m5643 KILLED ran=127 failed=1
+test setup_tools::tests::project_create::an_empty_vault_path_binds_no_vault_and_is_not_validated ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.11s
+thread 'setup_tools::tests::project_create::an_empty_vault_path_binds_no_vault_and_is_not_validated' (2615837) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:92:5:
+  left: (None, None)
+ right: (Some(""), Some(false))
+== m5644 create-git-repo-check-dropped  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  if !on_pool(move || walker.is_git_repo(&checked)).await? {
++  if !on_pool(move || walker.is_git_repo(&checked)).await? && false {
+m5644 KILLED ran=127 failed=1
+test setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.08s
+thread 'setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2616533) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:137:13:
+  left: ""
+ right: "repoPath is not an existing git repository: /no/such/repo"
+== m5645 create-repo-not-git-text-changed  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  format!("repoPath is not an existing git repository: {repo}")
++  format!("repoPath is not a git repository: {repo}")
+m5645 KILLED ran=127 failed=1
+test setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.09s
+thread 'setup_tools::tests::project_create::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2617227) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:137:13:
+  left: "repoPath is not a git repository: /no/such/repo"
+ right: "repoPath is not an existing git repository: /no/such/repo"
+== m5646 create-code-triple-skipped  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  (repo.clone(), vault.clone(), Vec::new()), false).await? {
++  (repo.clone(), vault.clone(), Vec::new()), false).await?.or(Ok::<(), String>(())) {
+m5646 KILLED ran=127 failed=3
+test setup_tools::tests::project_create::a_vault_inside_the_repo_is_refused_and_no_vault_root_is_made ... FAILED
+test setup_tools::tests::project_create::a_vault_equal_to_the_repo_of_a_code_project_is_refused ... FAILED
+test setup_tools::tests::project_create::a_vault_inside_another_projects_repo_is_refused_on_both_branches ... FAILED
+thread 'setup_tools::tests::project_create::a_vault_inside_the_repo_is_refused_and_no_vault_root_is_made' (2617898) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:72:5:
+thread 'setup_tools::tests::project_create::a_vault_equal_to_the_repo_of_a_code_project_is_refused' (2617896) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:83:5:
+thread 'setup_tools::tests::project_create::a_vault_inside_another_projects_repo_is_refused_on_both_branches' (2617897) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:166:9:
+== m5647 create-code-pairing-made-intentional  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  (repo.clone(), vault.clone(), Vec::new()), false)
++  (repo.clone(), vault.clone(), Vec::new()), true)
+m5647 KILLED ran=127 failed=1
+test setup_tools::tests::project_create::a_vault_equal_to_the_repo_of_a_code_project_is_refused ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.11s
+thread 'setup_tools::tests::project_create::a_vault_equal_to_the_repo_of_a_code_project_is_refused' (2618580) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:83:5:
+== m5648 create-vault-root-never-made  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  on_pool(move || ensure_vault_root(Path::new(&root))).await?;
++  on_pool(move || drop(root)).await?;
+m5648 KILLED ran=127 failed=1
+test setup_tools::tests::project_create::a_vault_beside_the_repo_is_bound_and_its_root_is_made ... FAILED
+test result: FAILED. 126 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.10s
+thread 'setup_tools::tests::project_create::a_vault_beside_the_repo_is_bound_and_its_root_is_made' (2619272) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:62:5:
+== m5649 create-vault-root-made-before-the-triple-check  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-                  if let Err(error) = self.triple_check(None, (repo.clone(), vault.clone(), Vec::new()), false).await? {
+                    return Ok(refusal(error));
+                }
+                if !vault.is_empty() {
+                    let root = vault.clone();
+                    on_pool(move || ensure_vault_root(Path::new(&root))).await?;
+                }
+
++                  if !vault.is_empty() {
+                    let root = vault.clone();
+                    on_pool(move || ensure_vault_root(Path::new(&root))).await?;
+                }
+                if let Err(error) = self.triple_check(None, (repo.clone(), vault.clone(), Vec::new()), false).await? {
+                    return Ok(refusal(error));
+                }
+
+m5649 BAD-SPEC old occurs 0 times
+EXIT-mutants=0
+EXIT=0

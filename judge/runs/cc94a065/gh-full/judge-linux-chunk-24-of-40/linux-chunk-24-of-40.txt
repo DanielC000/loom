@@ -1,0 +1,78 @@
+RAM-GATE MemAvailable=14750120KB min=2621440KB waited=0s at 2026-12-10T06:11:00.583Z
+chunk 24/40: 32 of 1272 scenarios
+session-adopt-orphaned-workers-refusals
+db-legacy-questions-table-created-at-boot
+db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once
+db-delivered-credentials-rotation-picks-one-effective-row-and-revokes-by-variable
+db-setup-home-reseed-never-mints-a-name-or-slug-twin-and-never-brings-back-platform
+db-a-recycling-a-never-started-successor-keeps-its-own-link-and-a-dead-third-generation-unlinks-only-itself
+merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title
+merge-quarantine-clear-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it
+merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-latch-reports-only-the-cleared-folder-as-lifted
+merge-confirm-of-an-already-merged-worker-whose-worktree-directory-lingers-reports-merged-without-a-second-gate-or-commit
+vault-routes-refuse-an-overwrite-of-a-hard-linked-file-but-delete-unlinks-a-hard-link-or-a-link-without-following-it
+merge-batch-retained-branch-moved-after-review-is-refused-by-the-reviewed-tip-rule
+merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision
+idle-watcher-says-nothing-of-a-worker-that-reported-done-or-blocked-once-its-card-left-the-active-lane
+mcp-tasks-deferral-fields-are-guarded
+mcp-deferral-behind-several-blockers-needs-all-of-them
+mcp-platform-escalate-follow-up-resolves-an-id-prefix-of-a-thread-with-many-rows-and-still-refuses-two-cards-sharing-one
+mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed
+worker-stop-of-a-parked-worker-ends-the-park-and-after-worker-resume-a-later-park-really-parks
+pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion
+pty-merge-confirm-whose-gate-fails-late-queues-one-rich-rejection-note-and-a-done-card-leaves-only-the-generic-failed-note
+merge-gate-skips-a-docs-only-landing-but-not-a-code-one
+rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one
+rest-proxy-failed-token-flood-is-throttled-and-never-locks-out-a-valid-token
+rest-usage-limited-worker-spawn-carries-the-reset-parks-the-manager-and-the-hold-clear-wakes-it
+hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript
+contract-responses-workspace-auditor
+e2e-gateway-token-gate-and-tiers
+merge-confirm-behind-main-needs-a-git-identity
+worker-message-drain-sender-and-bounds
+seq-session-lifecycle
+internal-routes-need-loopback-secret
+
+(node:3702) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  session-adopt-orphaned-workers-refusals  the human adopt route needs a newManagerId and refuses unknown sessions and the same session  (4 checks, 7219ms)
+PASS  db-legacy-questions-table-created-at-boot  a DB with no questions table gets one at boot with a working ask, answer and pull cycle  (5 checks, 6023ms)
+PASS  db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once  a first landing that lands on a stray branch while the repo's default is another is not refused, seeds the watermark from the stray branch, files one low first-sight-seeded-stray event and one nudge to the manager naming both branches and the remedy, and a second first-sight landing onto the same stray branch seeds again without a second event  (13 checks, 43771ms)
+PASS  db-delivered-credentials-rotation-picks-one-effective-row-and-revokes-by-variable  of several live deliveries for one variable the newest is effective and each older one names it as shadowedBy; revoking any one revokes every live sibling of that variable and nothing else, a second revoke of the same row is refused naming its state, and revoked rows report neither effective nor shadowed  (13 checks, 5100ms)
+PASS  db-setup-home-reseed-never-mints-a-name-or-slug-twin-and-never-brings-back-platform  after the owner deletes a seeded Workspace Auditor or Companion and an agent holding its bundled name, or its slug, exists in the setup home, the next boot seeds it again under a free numbered name and pins that agent, a further boot adds nothing and the other agent is untouched, with nothing in the way the bundled name comes back, the Platform agent's slug twins are refused while it exists, and a deleted Platform agent is never seeded again  (19 checks, 3628ms)
+PASS  db-a-recycling-a-never-started-successor-keeps-its-own-link-and-a-dead-third-generation-unlinks-only-itself  a worker recycled into a successor that never sent SessionStart, then recycled again, keeps its own link to the first worker and files no recycle failure; when the third generation dies before it started, only its own link is cut and one recycle failure is filed for it  (12 checks, 23566ms)
+PASS  merge-solo-landing-strip-is-surfaced-when-the-forgery-is-first-sole-all-or-the-title  a reserved-looking subject is stripped and counted whether it is the branch's first commit, its only one, all of them, or the sibling of a plain subject that merely repeats the squash title, and the body never degrades to a bare title  (13 checks, 83024ms)
+PASS  merge-quarantine-clear-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it  a clear by path of a repository that does not exist records the cleared token in the daemon's cleared-tokens file when the temp file left beside it has a name of no latch writer (`.tmp-foo`, or two temp suffixes joined), and does not record it when the same temp file has a writer-shaped name  (13 checks, 1446ms)
+PASS  merge-quarantine-clear-by-path-of-one-of-two-missing-folders-sharing-a-torn-safety-tmp-latch-reports-only-the-cleared-folder-as-lifted  a clear by path of one of two missing folders sharing a torn safety-tmp latch file lists only that folder as lifted, never the one that still holds the file  (1 checks, 1482ms)
+PASS  merge-confirm-of-an-already-merged-worker-whose-worktree-directory-lingers-reports-merged-without-a-second-gate-or-commit  after a worker's merge completed, a re-confirm while an (empty) worktree directory is back on disk reports merged true without running the gate again and without a new commit on main  (3 checks, 25751ms)
+PASS  vault-routes-refuse-an-overwrite-of-a-hard-linked-file-but-delete-unlinks-a-hard-link-or-a-link-without-following-it  the vault write route refuses to overwrite a file that shares its inode with a file outside the vault and leaves both untouched while an ordinary overwrite works, the delete route removes a hard-linked vault path and only the vault's own entry, removes an in-vault alias link and a dangling link by unlinking them while the real file stays, a write through that alias is still refused, and a write under a parent that is a dangling directory link creates nothing outside  (16 checks, 361ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:81 merge_batch: answered 1059ms
+PASS  merge-batch-retained-branch-moved-after-review-is-refused-by-the-reviewed-tip-rule  a retained branch that gains a commit after its review is refused by the reviewed-tip rule and nothing lands  (6 checks, 43377ms)
+PASS  merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision  when F's own latch is read before the ghost claim, or the ghost is read after both, whichever of the three entered first, Y stays held alone at its own latch id and the key of F stays held at F's own latch id, with no entry carrying both  (18 checks, 1637ms)
+PASS  idle-watcher-says-nothing-of-a-worker-that-reported-done-or-blocked-once-its-card-left-the-active-lane  with a one-minute window and the default board, a worker that reported done and one that reported blocked have their cards moved out of the active lane and the periodic watcher tells their manager nothing about either, read after the same pass drew the watcher's parked copy for a worker on another project  (13 checks, 125889ms)
+PASS  mcp-tasks-deferral-fields-are-guarded  deferredUntilEvent accepts the two kinds, trims its key, refuses an unknown kind or blank key as a whole patch, clears on null and never touches the deferral; a placeholder deferredReason cannot replace a long one without allowTruncate, while flag flips, nulls, short and half-size rewrites still land  (25 checks, 6800ms)
+PASS  mcp-deferral-behind-several-blockers-needs-all-of-them  a card deferred behind a list of blockers stays deferred until every one has landed, a dangling or zero-commit-closed blocker marks it stuck even with a healthy sibling, two open blockers are not stuck, a one-element or duplicated list collapses to a single id, an empty list is refused, and an unrelated update keeps the list  (13 checks, 7104ms)
+PASS  mcp-platform-escalate-follow-up-resolves-an-id-prefix-of-a-thread-with-many-rows-and-still-refuses-two-cards-sharing-one  platform_escalate followUpOn takes the 8-character prefix of a card that already has several escalation rows without calling it ambiguous, appends onto that card, and still refuses a prefix shared by two different escalation cards naming both  (10 checks, 6031ms)
+PASS  mcp-worker-reads-an-outstanding-unconfirmed-delivery-as-a-growing-number-beside-a-clean-composer-and-null-once-confirmed  after a message to an idle worker whose engine holds back the confirmation of its prompt, worker_list, worker_status and the worker's own my_context read unconfirmedDeliveryMs as a number that grows between two reads while composerDirtyLen and composerDirtyLenBelieved read 0, and all three read null once the engine confirms the prompt, after reading null before the message  (10 checks, 19535ms)
+PASS  worker-stop-of-a-parked-worker-ends-the-park-and-after-worker-resume-a-later-park-really-parks  worker_stop of a parked worker retires it, ends the park and cancels its wake, worker_resume brings it back live and not parked, and a later worker_park parks it again with a new wake and a second worker_parked event  (4 checks, 24841ms)
+PASS  pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion  session_message to a session still live but already recycled answers dropped with replacedBy, files one audit event naming the successor, and delivers, redirects and boards nothing, from the Lead and from the companion; a dead successor's own address boards  (13 checks, 40464ms)
+PASS  pty-merge-confirm-whose-gate-fails-late-queues-one-rich-rejection-note-and-a-done-card-leaves-only-the-generic-failed-note  with the manager busy, a merge whose gate outlasts the synchronous wait and then fails queues exactly one merge-rejected note, an agent message, with the same op id and no merge-failed echo, and keeps the worktree; when the card is moved to done while that gate runs, the rejection note is withheld and one merge-failed note, a warning with the failing test, is the only signal  (10 checks, 77539ms)
+PASS  merge-gate-skips-a-docs-only-landing-but-not-a-code-one  under a red gate command a landing that changes only files under docs/ is let through without running the gate, while a landing that changes code is refused  (3 checks, 44082ms)
+PASS  rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one  a project that already stores a dotted sessionEnv key (planted as an older release could have stored it) can rotate that key's value over the config PATCH and the engine sees the new value, while a new dotted key, alone or beside the rotation, is still refused naming it and nothing of that write is stored; a project that already stores a CLAUDE_CONFIG_DIR key gets no such rotation: rewriting its value is refused and the stored value stays  (12 checks, 6406ms)
+PASS  rest-proxy-failed-token-flood-is-throttled-and-never-locks-out-a-valid-token  behind the trusted-proxy listener a flood of wrong tokens answers 401 for exactly the shared failure budget and 429 after it (the failed-auth text, the token-required code and a Retry-After), a valid token is served throughout, and the failure path stays throttled  (7 checks, 1478ms)
+PASS  rest-usage-limited-worker-spawn-carries-the-reset-parks-the-manager-and-the-hold-clear-wakes-it  with the global usage latch holding a known reset, worker_spawn is refused with the reset deadline in its message and no worker, worktree or card move, one worker_spawn_usage_blocked event carries the deadline, the agent, parked true and the task, the manager is parked until that deadline with a later give-up deadline, and POST /api/usage/clear-hold clears the park and the latch and records rate_limit_recovered (manual_global_clear) and usage_latch_cleared (manual_clear_hold)  (10 checks, 5128ms)
+PASS  hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript  a second SessionStart hook with a different engine session id moves the session's tracked engine session id, files exactly one engine_session_rotated event naming the old and new ids under the session as its own manager with no card, a repeat of the same id files none, a further rotation files another naming the previous one, and after a rotation the daemon measures context from the new engine session's transcript rather than the abandoned one  (13 checks, 6884ms)
+PASS  contract-responses-workspace-auditor  the workspace auditor's session, skill and agent-prompt reads answer with their full pinned response shapes  (5 checks, 5134ms)
+PASS  e2e-gateway-token-gate-and-tiers  a remote request needs a valid gateway token (absent and wrong look identical), Tier-0 routes stay refused to a token holder, and the host must be the trusted one  (23 checks, 1537ms)
+        > callSettled merge-hardening.mjs:67<-runner.mjs:281 worker_merge_confirm: answered 1085ms
+PASS  merge-confirm-behind-main-needs-a-git-identity  confirming a worker whose file main also changed elsewhere lands under Loom's fallback identity while the canonical repo has no git identity, and under the configured identity once it has one  (8 checks, 44074ms)
+PASS  worker-message-drain-sender-and-bounds  queued agent messages from one sender coalesce into one turn up to a count and a byte bound; a different sender's message always gets its own turn  (10 checks, 34947ms)
+PASS  seq-session-lifecycle  seeded random session lifecycle sequences (seeds 20261111,20261115, 16-48 commands each, every command kind per seed): worker spawn (free, held, at the cap)/stop/recycle/resume and plain start/stop/resume/fork keep one live worker per task, the cap, and engine processes in step with the model  (52 checks, 162015ms)
+[sweep-prune] internal-routes-need-loopback-secret (reference target): 6 swept, 0 pruned
+PASS  internal-routes-need-loopback-secret  every /internal route except the hook relay refuses a caller without the loopback secret, reads included, and the secret opens the read-only quarantine list  (14 checks, 39ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 16 distinct pids judged, 0 reused
+
+32/32 scenarios green, 391 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 24/40 EXIT=0
+EXIT=0

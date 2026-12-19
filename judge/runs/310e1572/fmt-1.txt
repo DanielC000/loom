@@ -1,0 +1,55 @@
+RAM-GATE FreePhysicalMemory=6240224KB min=524288KB waited=0s at 2026-12-08T22:11:04.518Z
+judgebox run, commit 8bd57cc8a16c2124e1bcaf6d37df949e29c38e14 tree 097e99316e24e00371241894a9182880f88359ef (card 310e1572, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10713112 kB
+Diff in <home>/loom-judge/310e1572-fmt-14086/crates/loom/src/spawn/claude_bin/tests.rs:76:
+ 
+ #[test]
+ fn a_posix_absolute_name_is_returned_as_it_is() {
+-    assert_eq!(resolve_executable("/usr/bin/claude", &search(EnvPlatform::Posix, Some("/x"), None), &never), Some(PathBuf::from("/usr/bin/claude")));
++    assert_eq!(
++        resolve_executable("/usr/bin/claude", &search(EnvPlatform::Posix, Some("/x"), None), &never),
++        Some(PathBuf::from("/usr/bin/claude"))
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/310e1572-fmt-14086/crates/loom/src/spawn/claude_bin.rs:24:
+         EnvPlatform::Posix => name.starts_with('/'),
+         EnvPlatform::Windows => {
+             let bytes = name.as_bytes();
+-            name.starts_with(['/', '\\']) || (bytes.len() >= 3 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' && matches!(bytes[2], b'/' | b'\\'))
++            name.starts_with(['/', '\\'])
++                || (bytes.len() >= 3 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' && matches!(bytes[2], b'/' | b'\\'))
+         }
+     }
+ }
+Diff in <home>/loom-judge/310e1572-fmt-14086/crates/loom/src/spawn/claude_bin.rs:56:
+     } else {
+         search.pathext.filter(|text| !text.is_empty()).unwrap_or(DEFAULT_PATHEXT).split(';').filter(|ext| !ext.is_empty()).collect()
+     };
+-    search.path.unwrap_or_default().split(separator).filter(|dir| !dir.is_empty()).find_map(|dir| {
+-        suffixes.iter().map(|suffix| Path::new(dir).join(format!("{name}{suffix}"))).find(|candidate| exists(candidate))
+-    })
++    search
++        .path
++        .unwrap_or_default()
++        .split(separator)
++        .filter(|dir| !dir.is_empty())
++        .find_map(|dir| suffixes.iter().map(|suffix| Path::new(dir).join(format!("{name}{suffix}"))).find(|candidate| exists(candidate)))
+ }
+ 
+ /// The first non-empty value of the inherited variable called `name`, folded to the platform's case rule.
+Diff in <home>/loom-judge/310e1572-fmt-14086/crates/loom/src/spawn/sources/tests.rs:52:
+     std::fs::create_dir_all(&bin_dir).unwrap();
+     let script = version_script(&bin_dir);
+     let named = script.clone().into_os_string();
+-    let env = Env::from_vars([(OsString::from("LOOM_HOME"), home.clone().into_os_string()), (OsString::from("LOOM_CLAUDE_BIN"), named)], None).unwrap();
++    let env =
++        Env::from_vars([(OsString::from("LOOM_HOME"), home.clone().into_os_string()), (OsString::from("LOOM_CLAUDE_BIN"), named)], None)
++            .unwrap();
+     let store = Store::boot(&home).await.unwrap();
+     let blob = encrypt_secret("cred-secret", &secret_key_path(&home)).unwrap();
+     store
+EXIT-fmt=1
+EXIT=1

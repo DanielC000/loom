@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  worker-spawn-on-a-card-with-a-live-worker-is-replayed-for-the-same-manager-refused-for-another-and-new-once-the-worker-is-stopped  a second worker_spawn on a card that has a live worker answers that same worker with reused:true and creates no session while the first worker's uncommitted file stays in its worktree, another manager's spawn on the card is refused as the other manager's recent spawn with no new session, and once the first worker is stopped the same spawn answers a new worker session  (10 checks, 17327ms)
+        x (1p) the same manager's spawn by id prefix is refused with the live-worker text naming the full card id and the first worker -- expected "worker_spawn taskId '974982fa-26ab-4499-a74f-f5981b55a7fb' already has a live worker (f76694bc-c3c3-4e41-96d0-34a6a4e6dba4); stop or recycle it before re-spawning" got ""
+        x (3p) another manager's spawn by id prefix is refused with the same text -- expected "worker_spawn taskId '974982fa-26ab-4499-a74f-f5981b55a7fb' already has a live worker (f76694bc-c3c3-4e41-96d0-34a6a4e6dba4); stop or recycle it before re-spawning" got ""
+        x (3p) neither prefix spawn created a session and the first worker's file is intact -- expected [["f76694bc-c3c3-4e41-96d0-34a6a4e6dba4"],"work in progress — must survive a blocked re-spawn\n"] got [["0ba09b93-646e-4ff8-9c51-964e6027e7fe","f5185680-88f0-4621-b5cf-509f4785260f","f76694bc-c3c3-4e41-96d0-34a6a4e6dba4"],"work in progress — must survive a blocked re-spawn\n"]
+        x (4) the same spawn answers a new worker session, which is the one live worker on the card -- expected [true,true] got [true,false]
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:18508) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

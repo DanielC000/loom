@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=4823384KB min=524288KB waited=0s at 2026-12-06T12:02:04.631Z
+# MemAvailable=11502084kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 7ec7bce56116608e965f79cc151e684b92093bd2
+# leg: mutantswin  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): e5fa40e400b6d099d3e0ecdad47e19b5ee6190c0
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): e1154d959260283592f2fb369cce699eacdd50f6d82286a2e4470dd5a53ccf20
+== control (unmutated): loom-skills fs_guard::  ran=19 failed=0
+== m5582 the-walk-ignores-its-roots-rule  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::
+-      rec(dir.rule(), dir.path(), "", &mut out);
++      rec(LinkRule::AnyReparsePoint, dir.path(), "", &mut out);
+m5582 SURVIVED ran=19
+== control (unmutated): loom-skills inject::fingerprint::  ran=7 failed=0
+== m5583 the-fingerprint-ignores-its-roots-rule  file=crates/loom-skills/src/inject/fingerprint.rs  filter=inject::fingerprint::
+-      let rule = dir.rule();
++      let rule = LinkRule::AnyReparsePoint;
+m5583 SURVIVED ran=7
+== control (unmutated): loom-skills inject::released::  ran=20 failed=0
+== m5584 the-diff-summary-walks-the-copy-as-a-store  file=crates/loom-skills/src/inject/released.rs  filter=inject::released::
+-  for rel in walk_files(&UserRoot(dest.to_path_buf())) {
++  for rel in walk_files(&dest.to_path_buf()) {
+m5584 SURVIVED ran=20
+== m5585 the-readopt-gate-fingerprints-the-copy-as-a-store  file=crates/loom-skills/src/inject/released.rs  filter=inject::released::
+-  if fingerprint_skill_dir(&UserRoot(dest.clone())).as_deref() != Some(expected) {
++  if fingerprint_skill_dir(&dest.clone()).as_deref() != Some(expected) {
+m5585 SURVIVED ran=20
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): e5fa40e400b6d099d3e0ecdad47e19b5ee6190c0
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): e1154d959260283592f2fb369cce699eacdd50f6d82286a2e4470dd5a53ccf20
+EXIT=0

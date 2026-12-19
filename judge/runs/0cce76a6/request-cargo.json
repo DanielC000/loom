@@ -1,0 +1,32 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-store", "loom-session"],
+  "testFilter": [
+    "orchestration::tests::",
+    "wake::tests::",
+    "park_wake::",
+    "wakes::tests::",
+    "an_id_whose_exit_row_is_pending"
+  ],
+  "expectTests": [
+    "orchestration::tests::the_latch_the_gateway_mutates_is_the_one_every_other_consumer_reads",
+    "orchestration::tests::an_enabled_runner_with_the_gates_starts_fires_a_due_schedule_and_the_status_says_so",
+    "orchestration::tests::a_disabled_runner_starts_nothing_while_the_wake_ticker_still_runs_and_the_status_says_so",
+    "orchestration::tests::a_pause_holds_a_due_schedule_and_the_resume_releases_it",
+    "orchestration::tests::a_usage_limit_holds_a_due_schedule_and_clearing_it_releases_it",
+    "orchestration::tests::a_due_wake_resumes_its_session_and_is_delivered_through_the_wiring",
+    "orchestration::tests::a_usage_limit_holds_a_due_wake_and_clearing_it_releases_it",
+    "orchestration::tests::the_wake_ticker_waits_for_the_recovery_to_end",
+    "orchestration::tests::the_wake_ticker_ends_after_the_schedule_runner",
+    "wake::tests::a_due_wake_for_a_session_whose_exit_is_being_written_waits_and_fires_once_the_exit_is_done",
+    "wake::tests::a_deferred_park_wake_is_not_resurrected_when_a_resume_ended_the_park_after_the_claim",
+    "wake::tests::a_deferred_park_wake_goes_back_while_the_worker_is_still_parked",
+    "resume::tests::park_wake::a_plain_wake_resumes_while_orchestration_is_paused",
+    "resume::tests::park_wake::the_gateways_pause_latch_holds_a_parked_workers_wake_and_the_resume_releases_it",
+    "wakes::tests::a_parks_own_wake_is_not_resurrected_once_a_resume_has_ended_the_park",
+    "tests::an_id_whose_exit_row_is_pending_refuses_a_restart_as_exit_pending_on_both_paths"
+  ],
+  "tag": "0cce76a6-cargo",
+  "retention_days": 7
+}

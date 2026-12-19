@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=2751436KB min=524288KB waited=0s at 2026-12-16T18:17:05.115Z
+collect: WARNING 2 file(s) would be over 200 characters under judge/runs/col-m3/; re-home them under short names before committing:
+  judge/runs/col-m3/linux-m7608-checkmainlinemove-does-not-wait-for-its-head-read-on-the-boot-correc-failure-boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-i-1797444912359.txt (205 characters)
+  judge/runs/col-m3/linux-m7608-checkmainlinemove-does-not-wait-for-its-head-read-on-the-boot-correc-failure-boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-i-1797444921797.txt (205 characters)
+collected 14 files into <home>\.loom\tmp\scratch\2dfa580c-67ef-46f2-be8e-bfa5c4665d0a/col-m3
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eae1834977958f287bfc07cac2f47d6e3cc4789c	run=unset.unset
+linux-m7607-checkmainlinemove-does-not-wait-for-its-head-read-on-the-landing-cor	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eae1834977958f287bfc07cac2f47d6e3cc4789c	run=unset.unset
+linux-m7608-checkmainlinemove-does-not-wait-for-its-head-read-on-the-boot-correc	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=eae1834977958f287bfc07cac2f47d6e3cc4789c	run=unset.unset
+EXIT=0

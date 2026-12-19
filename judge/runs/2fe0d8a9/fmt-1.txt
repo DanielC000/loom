@@ -1,0 +1,228 @@
+RAM-GATE FreePhysicalMemory=2781592KB min=524288KB waited=0s at 2026-12-10T16:33:33.575Z
+judgebox run, commit 19534d75d9b95955b38d52c6f4f35b59269d4dc7 tree dea075c8fe43df08dea6c7d907089ccd6deb1c7e (card 2fe0d8a9, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10679904 kB
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover/nul_scan/prepass/tests.rs:45:
+         flight.0 += 1;
+         flight.1 = flight.1.max(flight.0);
+         self.changed.notify_all();
+-        let (mut flight, _) = self.changed.wait_timeout_while(flight, MEET_LIMIT,|f| f.1 < MEET).unwrap();
++        let (mut flight, _) = self.changed.wait_timeout_while(flight, MEET_LIMIT, |f| f.1 < MEET).unwrap();
+         flight.0 -= 1;
+     }
+ }
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover/nul_scan/prepass/tests.rs:56:
+         match worktree.file_name().and_then(|n| n.to_str()).unwrap_or("") {
+             "hang" => {
+                 let released = self.released.lock().unwrap();
+-                drop(self.released_changed.wait_timeout_while(released, HANG_LIMIT,|r| !*r).unwrap());
++                drop(self.released_changed.wait_timeout_while(released, HANG_LIMIT, |r| !*r).unwrap());
+                 None
+             }
+             "none" => None,
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover/nul_scan/prepass/tests.rs:159:
+     };
+     let rows = HashMap::from([("w1", "/wt/one"), ("w2", "")]);
+     let got = super::candidates(&[worker("w1"), worker("w2"), worker("w3")], |id| rows.get(id).map(|p| (*p).to_owned()));
+-    assert_eq!(
+-        got,
+-        [("w1".to_owned(), Some(PathBuf::from("/wt/one"))), ("w2".to_owned(), None), ("w3".to_owned(), None)]
+-    );
++    assert_eq!(got, [("w1".to_owned(), Some(PathBuf::from("/wt/one"))), ("w2".to_owned(), None), ("w3".to_owned(), None)]);
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover/nul_scan/prepass.rs:41:
+         .collect()
+ }
+ 
+-async fn lane(items: Arc<Vec<Candidate>>, next: Arc<AtomicUsize>, scanner: Arc<dyn WorktreeScan>, deadline: Instant) -> Vec<(String, NulScan)> {
++async fn lane(
++    items: Arc<Vec<Candidate>>,
++    next: Arc<AtomicUsize>,
++    scanner: Arc<dyn WorktreeScan>,
++    deadline: Instant,
++) -> Vec<(String, NulScan)> {
+     let mut found = Vec::new();
+     loop {
+         let Some((id, worktree)) = items.get(next.fetch_add(1, Ordering::SeqCst)) else { return found };
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover/nul_scan/prepass.rs:61:
+ 
+ /// Scans every candidate that has a worktree, `lanes` at a time, and answers what finished within `budget`. Never fails and never takes longer than
+ /// the budget plus a scheduling tick.
+-pub async fn scan_worktrees(candidates: Vec<Candidate>, scanner: Arc<dyn WorktreeScan>, budget: Duration, lanes: usize) -> HashMap<String, NulScan> {
++pub async fn scan_worktrees(
++    candidates: Vec<Candidate>,
++    scanner: Arc<dyn WorktreeScan>,
++    budget: Duration,
++    lanes: usize,
++) -> HashMap<String, NulScan> {
+     let deadline = Instant::now() + budget;
+     let total = candidates.len();
+     let items = Arc::new(candidates);
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover/nul_scan/sample/tests.rs:83:
+     std::fs::create_dir(dir.path().join("b")).unwrap();
+     put(&dir, "a/zero", &[0; 4]);
+     let dotted: &Path = &dir.path().join("b").join("..").join("a").join("zero");
+-    assert_eq!(judge(dotted, &root(&dir), BIG, SAMPLE).unwrap(), Verdict::Nul, "a verbatim-versus-plain mismatch would refuse a file that is inside");
++    assert_eq!(
++        judge(dotted, &root(&dir), BIG, SAMPLE).unwrap(),
++        Verdict::Nul,
++        "a verbatim-versus-plain mismatch would refuse a file that is inside"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover/nul_scan/sample/tests.rs:122:
+     let outside = outside_file(&dir);
+     let tree = dir.path().join("tree");
+     std::fs::create_dir(&tree).unwrap();
+-    let made = std::process::Command::new("cmd")
+-        .args(["/C", "mklink", "/J"])
+-        .arg(tree.join("link"))
+-        .arg(&outside)
+-        .output()
+-        .unwrap();
++    let made = std::process::Command::new("cmd").args(["/C", "mklink", "/J"]).arg(tree.join("link")).arg(&outside).output().unwrap();
+     assert!(made.status.success(), "mklink /J: {}", String::from_utf8_lossy(&made.stdout));
+     let verdict = judge(&tree.join("link").join("secret.bin"), &real_path(&tree).unwrap(), BIG, SAMPLE).unwrap();
+     assert_eq!(verdict, Verdict::Skip);
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover/nul_scan/scan/tests.rs:107:
+     zero(&t.linked.join("a.rs"));
+     git_in(&t.linked, &t.env, &["rm", "-q", "-f", "--cached", "a.rs"]);
+     let found = scan(&t, &t.linked).unwrap();
+-    assert_eq!((found.count, found.untracked_paths.as_slice()), (1, ["a.rs".to_owned()].as_slice()), "the `D ` record is skipped, the `??` one counts");
++    assert_eq!(
++        (found.count, found.untracked_paths.as_slice()),
++        (1, ["a.rs".to_owned()].as_slice()),
++        "the `D ` record is skipped, the `??` one counts"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover/nul_scan/scan/tests.rs:199:
+     let t = tree();
+     make_stat_stale(&t.main, 1);
+     let before = index_bytes(&t.main);
+-    let plain = Command::new("git").args(["status", "--porcelain"]).current_dir(&t.main).env_clear().envs(t.env.iter().map(|(k, v)| (k, v))).output().unwrap();
++    let plain = Command::new("git")
++        .args(["status", "--porcelain"])
++        .current_dir(&t.main)
++        .env_clear()
++        .envs(t.env.iter().map(|(k, v)| (k, v)))
++        .output()
++        .unwrap();
+     assert!(plain.status.success());
+     assert_ne!(index_bytes(&t.main), before, "control: a plain status rewrites a stat-stale index");
+     make_stat_stale(&t.main, 2);
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover/nul_scan/scan/tests.rs:219:
+     let hook = t.scratch.join("hook.sh");
+     plant(&hook, format!("#!/bin/sh\ntouch '{}'\n", marker.display()).as_bytes());
+     git_in(&t.main, &t.env, &["config", "core.fsmonitor", &hook.to_string_lossy()]);
+-    let plain = Command::new("git").args(["status", "--porcelain"]).current_dir(&t.main).env_clear().envs(t.env.iter().map(|(k, v)| (k, v))).output().unwrap();
++    let plain = Command::new("git")
++        .args(["status", "--porcelain"])
++        .current_dir(&t.main)
++        .env_clear()
++        .envs(t.env.iter().map(|(k, v)| (k, v)))
++        .output()
++        .unwrap();
+     let hook_is_runnable = plain.status.success() && marker.exists();
+     if !hook_is_runnable {
+         return skip("this host does not run the fsmonitor hook script, so the control cannot show it");
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover/nul_scan/scan.rs:52:
+             continue;
+         }
+         found.count += 1;
+-        let (total, named) = if no_head {
+-            (&mut found.untracked_count, &mut found.untracked_paths)
+-        } else {
+-            (&mut found.tracked_count, &mut found.paths)
+-        };
++        let (total, named) =
++            if no_head { (&mut found.untracked_count, &mut found.untracked_paths) } else { (&mut found.tracked_count, &mut found.paths) };
+         *total += 1;
+         if named.len() < limits.max_paths_named {
+             named.push(rel);
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover/task/tests.rs:258:
+     let (open, ready) = oneshot::channel();
+     let stopping = CancellationToken::new();
+     let hung = tokio::spawn(std::future::pending::<HashMap<String, NulScan>>());
+-    let task = start_over(
+-        &resumer,
+-        &Arc::new(Counted::default()),
+-        RecoveryInputs { scanning: Some(hung), ..inputs() },
+-        ready,
+-        &stopping,
+-    );
++    let task = start_over(&resumer, &Arc::new(Counted::default()), RecoveryInputs { scanning: Some(hung), ..inputs() }, ready, &stopping);
+     open.send(()).unwrap();
+     until_every_task_is_blocked().await;
+     let begun = tokio::time::Instant::now();
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/src/recover.rs:30:
+     manager_summary, worker_blocked_nudge, worker_continue_nudge, Boot, Tally, WorktreeCheck, RESTART_ORIGIN_UNKNOWN, RESUME_NUDGE_TAIL,
+ };
+ pub use nul_scan::{
+-    candidates as nul_scan_candidates, nul_filled_notice_line, scan_worktree, scan_worktrees, should_scan, GitWorktreeScan, NulScan, ScanLimits,
+-    WorktreeScan, NUL_SCAN_PARALLELISM, NUL_SCAN_TOTAL_BUDGET,
++    candidates as nul_scan_candidates, nul_filled_notice_line, scan_worktree, scan_worktrees, should_scan, GitWorktreeScan, NulScan,
++    ScanLimits, WorktreeScan, NUL_SCAN_PARALLELISM, NUL_SCAN_TOTAL_BUDGET,
+ };
+ pub use orphans::{derive_crash_orphaned_managers, derive_crash_orphaned_workers, CrashOrphanedWorker};
+ pub use settle::{reconcile_recycle_settles_early, SettleEarly, Stranded};
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/tests/boot_order.rs:849:
+     /// file a crash left NUL-filled, leaves the worker whose worktree is gone out of the map, and a clean-stop marker means no scan at all.
+     #[tokio::test]
+     async fn the_nul_scan_reads_the_worktree_each_derived_workers_row_names_and_a_clean_stop_scans_nothing() -> Res {
+-        use loom::recover::{nul_scan_candidates, scan_worktrees, should_scan, GitWorktreeScan, NUL_SCAN_PARALLELISM, NUL_SCAN_TOTAL_BUDGET};
++        use loom::recover::{
++            nul_scan_candidates, scan_worktrees, should_scan, GitWorktreeScan, NUL_SCAN_PARALLELISM, NUL_SCAN_TOTAL_BUDGET,
++        };
+ 
+         if std::process::Command::new("git").arg("--version").output().map_or(true, |o| !o.status.success()) {
+             return Ok(());
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/tests/boot_order.rs:868:
+         run_git(&main, &empty_config, &["worktree", "add", "-q", "-b", "w1", &tree.to_string_lossy()])?;
+         std::fs::write(tree.join("a.rs"), vec![0u8; 10])?;
+         let w = |id: &str, path: &str| {
+-            session(id, &[("role", "worker"), ("parent_session_id", "M"), ("task_id", "t-open"), ("engine_session_id", "eng-ok"), ("worktree_path", path)])
++            session(
++                id,
++                &[
++                    ("role", "worker"),
++                    ("parent_session_id", "M"),
++                    ("task_id", "t-open"),
++                    ("engine_session_id", "eng-ok"),
++                    ("worktree_path", path),
++                ],
++            )
+         };
+         let sql = [
+             session("M", &[("role", "manager"), ("engine_session_id", "eng-m")]),
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/tests/boot_order.rs:890:
+         .await;
+         assert_eq!(found.keys().map(String::as_str).collect::<Vec<_>>(), ["w1"], "the worker whose worktree is gone is not scanned");
+         assert_eq!((found["w1"].count, found["w1"].paths.as_slice()), (1, ["a.rs".to_owned()].as_slice()));
+-        assert!(should_scan(second.shutdown_marker.is_some(), second.crash_orphaned_workers.len()), "this boot left no marker and has workers");
++        assert!(
++            should_scan(second.shutdown_marker.is_some(), second.crash_orphaned_workers.len()),
++            "this boot left no marker and has workers"
++        );
+         assert!(!should_scan(true, second.crash_orphaned_workers.len()), "a clean-stop marker means no scan");
+         second.store.close().await;
+         Ok(())
+Diff in <home>/loom-judge/2fe0d8a9-fmt-49189/crates/loom/tests/boot_order.rs:1555:
+ fn the_nul_scan_starts_after_the_marker_and_the_derivation_and_before_the_serve_and_is_awaited_by_the_recovery() {
+     let at = |step| BOOT_ORDER.iter().position(|(s, _)| *s == step);
+     assert!(at(Step::DeriveCrashOrphans) < at(Step::ScanNulFilled), "the scan's candidates are what the derivation returned");
+-    assert_eq!(at(Step::ReadShutdownMarker).map(|i| i + 1), at(Step::ScanNulFilled), "TS starts it right after the marker read (index.ts:898 to 904)");
++    assert_eq!(
++        at(Step::ReadShutdownMarker).map(|i| i + 1),
++        at(Step::ScanNulFilled),
++        "TS starts it right after the marker read (index.ts:898 to 904)"
++    );
+     assert!(at(Step::ScanNulFilled) < at(Step::BindListener));
+     assert!(at(Step::ScanNulFilled) < at(Step::Serve), "it starts before the accept loop");
+     assert!(at(Step::ScanNulFilled) < at(Step::RecoverCrashOrphans), "and the recovery that awaits it comes later still");
+EXIT-fmt=1
+EXIT=1

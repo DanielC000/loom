@@ -1,0 +1,11 @@
+--- a/crates/loom/src/env.rs
++++ b/crates/loom/src/env.rs
+@@ -230,7 +230,7 @@
+ /// The Windows-only refusal of a path `std::fs` cannot address as written (see `unaddressable_segment`). The check reads the folded path: a bad
+ /// segment that `..` removes is never created.
+ fn require_addressable(var: &'static str, raw: &Path, folded: &Path) -> Result<(), EnvError> {
+-    match cfg!(windows).then(|| unaddressable(var, raw, folded)).flatten() {
++    match (cfg!(windows) && raw.as_os_str().is_empty()).then(|| unaddressable(var, raw, folded)).flatten() {
+         Some(refused) => Err(refused),
+         None => Ok(()),
+     }

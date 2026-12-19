@@ -1,0 +1,6 @@
+RAM-GATE MemAvailable=7465220KB min=2621440KB waited=0s at 2026-12-01T14:25:21.883Z
+OK   m3821-the-boot-observer-files-its-resolved-event-under-another-kind  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again: x exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{"successorId":"85c396e3-c0f6-41f0-ad41-0d8a793e3183"}  253s
+OK   m3822-the-boot-observer-never-sees-an-open-alert  exit=1  killed (rule-3 confirmed) by db-recycle-resolved-a-halted-successor-resumed-after-a-crash-with-its-alert-still-open-files-one-resolved-when-it-is-ready-again: x exactly one resolved event is filed under the predecessor naming the successor -- expected [1,{"successorId":"6d841b43-9084-4f8b-b9be-dfc19a156e3c"}  218s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

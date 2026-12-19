@@ -1,0 +1,17 @@
+sourceTree=621955bc97bfa017a07b29e531898211dea2909e
+snapshotTree=8b0dd4e77453d874b3a83908e3e12941b30a79dc
+jobsPlanned=1
+mode=cargo
+tag=070dec1a-m7672
+oses=windows
+packages=loom
+locked=true
+testFilter=boot::pin_tests::,shutdown_marker::,stopping::
+expectTests=shutdown_marker::tests::a_refused_write_touches_no_filesystem_entry_not_even_the_directory
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=56 passed, 1 failed, 0 ignored	failedTests=shutdown_marker::tests::a_refused_write_touches_no_filesystem_entry_not_even_the_directory	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=534c6f38c61ad36a72b4f1a9c670ffc986757bd8	run=49952986331.1

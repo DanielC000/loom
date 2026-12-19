@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/db_thread.rs b/crates/loom-store/src/db_thread.rs
+index b8d39cac2..74974bcae 100644
+--- a/crates/loom-store/src/db_thread.rs
++++ b/crates/loom-store/src/db_thread.rs
+@@ -137,7 +137,7 @@ impl Store {
+         let (conn, lock) = tokio::task::spawn_blocking(move || {
+             guard("the DB open")?;
+             let conn = ManuallyDrop::new(open_connection(&path, OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_CREATE)?);
+-            opened("the DB opened", &OpenedDb::of(&conn))?;
++            let _ = opened("the DB opened", &OpenedDb::of(&conn));
+             guard("loom.db migrations")?;
+             crate::migrate::run(&conn)?;
+             #[cfg(feature = "test-hooks")]

@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2679-review-refusal-drops-the-never-merge-sentence",
+  "firstPass": "killed",
+  "scenario": "mcp-review-spawn-is-taskless-forks-from-the-reviewed-tip-and-may-report-no-changes-only-while-it-authored-nothing",
+  "check": "(6) the refusal counts one commit ahead of the reviewed tip, names it, and says never to merge -- worker_report(done) REFUSED — you reported noChanges:true, but your assigned branch 'loom/3a0c5e414c48",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) the refusal counts one commit ahead of the reviewed tip, names it, and says never to merge -- worker_report(done) REFUSED — you reported noChanges:true, but your assigned branch 'loom/ce121cab5122",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) the refusal counts one commit ahead of the reviewed tip, names it, and says never to merge -- worker_report(done) REFUSED — you reported noChanges:true, but your assigned branch 'loom/a6404359b433",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T07:08:09.058Z"
+ },
+ {
+  "id": "m2680-setup-project-update-accepts-a-repos-key",
+  "firstPass": "killed",
+  "scenario": "mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing",
+  "check": "the Setup Assistant: project_update is listed and its schema has no repos -- [\"repos\",\"projectId\",\"name\",\"vaultPath\",\"config\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_update is listed and its schema has no repos -- [\"repos\",\"projectId\",\"name\",\"vaultPath\",\"config\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Setup Assistant: project_update is listed and its schema has no repos -- [\"repos\",\"projectId\",\"name\",\"vaultPath\",\"config\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-25T07:08:09.058Z"
+ }
+]

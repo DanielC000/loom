@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  daemon-home-gitignore-hides-the-key-and-certificate-files-and-keeps-what-the-user-already-listed  the daemon's home directory carries a .gitignore naming secret.key, *.key and *.pem after a first start, none listed twice after further starts, a user's own lines are kept in order with the missing defaults added after them even when the file had no final newline, and a file that already lists one default gets only the missing ones  (5 checks, 6181ms)
+        x (2) two more starts list each entry still once -- expected [1,1,1] got [3,3,3]
+        x (4) an entry already listed is not repeated and the other two are added -- expected [1,1,1] got [2,1,1]
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:1564) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7504-slow-fleet-client-is-never-terminated",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-closes-a-client-that-stops-reading-and-keeps-serving-the-others",
+  "check": "(1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "315dd20f3b24b07f0f22eb3ae165195cdb7d121f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T06:47:19.075Z"
+ }
+]

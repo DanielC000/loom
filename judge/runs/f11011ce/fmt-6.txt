@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2375436KB min=524288KB waited=1s at 2026-12-08T20:40:49.444Z
+judgebox run, commit 6588f266bfcd244bbc63ef515b754bdf444d3a80 tree a7e605b638fcf701d24c0eb30f8299c10b9e03e8 (card f11011ce, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11452048 kB
+Diff in <home>/loom-judge/f11011ce-fmt-1561/crates/loom/src/spawn/node_code/tests.rs:65:
+ #[cfg(unix)]
+ #[test]
+ fn the_errno_names_libuv_lists_keep_their_names() {
+-    let names = [(libc::EACCES, "EACCES"), (libc::EPERM, "EPERM"), (libc::ELOOP, "ELOOP"), (libc::EMFILE, "EMFILE"), (libc::EFBIG, "EFBIG")];
++    let names =
++        [(libc::EACCES, "EACCES"), (libc::EPERM, "EPERM"), (libc::ELOOP, "ELOOP"), (libc::EMFILE, "EMFILE"), (libc::EFBIG, "EFBIG")];
+     for (raw, name) in names {
+         assert_eq!(node_error_code(&io::Error::from_raw_os_error(raw)).as_deref(), Some(name));
+     }
+EXIT-fmt=1
+EXIT=1

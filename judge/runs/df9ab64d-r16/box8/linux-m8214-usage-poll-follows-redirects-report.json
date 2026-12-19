@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8214-usage-poll-follows-redirects",
+  "firstPass": "killed",
+  "scenario": "rest-usage-limits-poll-refuses-a-redirect-gives-up-on-a-hang-and-caps-an-oversized-body",
+  "check": "(1a) a 302 is a clean unavailable status naming the refused redirect and its code -- expected [false,\"usage endpoint refused a redirect (HTTP 302)\"] got [false,\"usage fetch failed: network error\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1a) a 302 is a clean unavailable status naming the refused redirect and its code -- expected [false,\"usage endpoint refused a redirect (HTTP 302)\"] got [false,\"usage fetch failed: network error\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1a) a 302 is a clean unavailable status naming the refused redirect and its code -- expected [false,\"usage endpoint refused a redirect (HTTP 302)\"] got [false,\"usage fetch failed: network error\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "94f57f0212d13d7d2d1b94aac2d8b25d721623f7",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T15:01:50.878Z"
+ }
+]

@@ -1,0 +1,12 @@
+DISK-FREE-KB 174678016
+MEM MemAvailable: 11161216 kB
+PASS  unset: one transcript file with the two boot records
+PASS  0 (any other value): treated as unset, the two boot records
+PASS  1: no transcript file at all
+PASS  empty: the transcript file exists with no records
+PASS  (control) the seeded break is present in the copy
+PASS  (control) with the empty branch broken the empty case no longer reads [0]
+
+fake-claude boot transcript knob selftest passed
+SELFTEST-RC=0
+EXIT-st=0

@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m2093-the-emergency-kill-does-not-retire-the-workers-it-stops\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-a-ending-a-worker-on-purpose-cancels-its-wakes-and-a-crash-does-not  a worker stopped by its manager, a worker reported done with no changes and every worker stopped by the emergency kill each lose their pending wakes and get one worker_retired event with the reason and the count cancelled, while a worker whose engine crashes keeps its wake, files no worker_retired event and is resumed when the wake falls due  (18 checks, 156316ms)
+        x the emergency kill: feat(judge): killed worker one loses its wake and has one worker_retired event naming the kill and the one wake it cancelled -- expected [0,1,"kill_all_workers",1] got [1,0,null,null]
+        x the emergency kill: feat(judge): killed worker two loses its wake and has one worker_retired event naming the kill and the one wake it cancelled -- expected [0,1,"kill_all_workers",1] got [1,0,null,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:7616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-ending-a-worker-on-purpose-cancels-its-wakes-and-a-crash-does-not: kept D:\a\loom\loom\out-kept-failures\db-a-ending-a-worker-on-purpose-cancels-its-wakes-and-a-crash-does-not-1797202971256.log
+
+EXIT=1

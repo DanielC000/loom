@@ -1,0 +1,183 @@
+RAM-GATE FreePhysicalMemory=3455364KB min=524288KB waited=0s at 2026-12-17T14:13:36.090Z
+judgebox run, commit 0296a0bac807e45f01b72c86e70cb51071d88355 tree 6fdb2455ff9b837804b968ef73c497da41565bb4 (card a2a7ad2a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  318G  128G  72% /
+DISK-FREE-KB 133215292
+MEM MemAvailable: 9802672 kB
+Diff in <home>/loom-judge/a2a7ad2a-fmt-62808/crates/loom/src/backup.rs:6:
+ 
+ use loom_contract::config::{resolve_config, BackupConfig};
+ use loom_store::{
+-    auto_backup_dir, take_backup_for_home, take_backup_guarded, BackupWatcher, BootGuard, GuardRefused, HomeAssert, HomeLock, InFlight, OpenedCheck,
+-    Ticker, WatcherConfig, DB_FILE,
++    auto_backup_dir, take_backup_for_home, take_backup_guarded, BackupWatcher, BootGuard, GuardRefused, HomeAssert, HomeLock, InFlight,
++    OpenedCheck, Ticker, WatcherConfig, DB_FILE,
+ };
+ 
+ use crate::env::Env;
+Diff in <home>/loom-judge/a2a7ad2a-fmt-62808/crates/loom/src/boot/pin_tests/backup_guard.rs:1:
+ //! The periodic and the pre-purge backups assert the boot's pin (card a2a7ad2a): after the home was sent away and back they copy and rotate nothing, a
+ //! refused one says so in runtime wording, and a job's claim on the home lives as long as the job does, past the store's close.
+-#![allow(clippy::disallowed_methods, reason = "the wrapper delegates inside the backup job's own spawn_blocking; the rest is a test on its own thread")]
++#![allow(
++    clippy::disallowed_methods,
++    reason = "the wrapper delegates inside the backup job's own spawn_blocking; the rest is a test on its own thread"
++)]
+ 
+ use std::path::PathBuf;
+ 
+Diff in <home>/loom-judge/a2a7ad2a-fmt-62808/crates/loom/src/boot/pin_tests/backup_guard.rs:99:
+ 
+     let (swapping, aba) = away_and_back_home(&scene, shape, &prepared.home_guard);
+     let refused = tick(periodic(&scene, swapping, 1)).await;
+-    assert!(aba.away.load(Ordering::SeqCst) && aba.back.load(Ordering::SeqCst), "the home path did not go away and back: this test proved nothing");
++    assert!(
++        aba.away.load(Ordering::SeqCst) && aba.back.load(Ordering::SeqCst),
++        "the home path did not go away and back: this test proved nothing"
++    );
+     let Err(refused) = refused else { unreachable!("a snapshot of a handle opened in the other home was accepted") };
+     assert_runtime_refusal(&refused, RefusalKind::HomeMoved, AT_OPEN.0);
+     assert_eq!(sorted_files(&auto), before, "a refused tick copied or rotated");
+Diff in <home>/loom-judge/a2a7ad2a-fmt-62808/crates/loom/src/boot/pin_tests/backup_guard.rs:131:
+ 
+     let (swapping, aba) = away_and_back_home(&scene, shape, &prepared.home_guard);
+     let refused = take_pre_purge_backup(swapping, src.clone(), dir.clone()).await;
+-    assert!(aba.away.load(Ordering::SeqCst) && aba.back.load(Ordering::SeqCst), "the home path did not go away and back: this test proved nothing");
++    assert!(
++        aba.away.load(Ordering::SeqCst) && aba.back.load(Ordering::SeqCst),
++        "the home path did not go away and back: this test proved nothing"
++    );
+     let Err(refused) = refused else { unreachable!("a pre-purge backup of a handle opened in the other home was accepted") };
+     assert_runtime_refusal(&refused, RefusalKind::HomeMoved, AT_OPEN.0);
+     assert!(walk_files(&physical).is_empty(), "a refused pre-purge backup wrote a file");
+Diff in <home>/loom-judge/a2a7ad2a-fmt-62808/crates/loom/src/boot/pin_tests/backup_guard.rs:197:
+     let claim = prepared.home_guard.claim().unwrap_or_else(|| unreachable!("a booted home gave no claim"));
+     prepared.store.close().await;
+     assert!(prepared.home_guard.claim().is_none(), "the guard still hands out a claim after the store closed");
+-    assert!(matches!(HomeLock::acquire(&scene.claimed).await, Err(loom_store::StoreError::HomeLocked(_))), "the claim did not hold the home");
++    assert!(
++        matches!(HomeLock::acquire(&scene.claimed).await, Err(loom_store::StoreError::HomeLocked(_))),
++        "the claim did not hold the home"
++    );
+     drop(claim);
+     let freed = HomeLock::acquire_once_released(&scene.claimed, HomeLock::RELEASE_BOUND).await;
+     assert!(freed.is_ok(), "the home stayed claimed after the claim was dropped");
+Diff in <home>/loom-judge/a2a7ad2a-fmt-62808/crates/loom/src/home_guard.rs:33:
+     }
+ 
+     fn released(&self, stage: &'static str) -> RealHomeRefused {
+-        RealHomeRefused { marker: NO_AGENT_MARKER, home: self.home.clone(), kind: RefusalKind::PinReleased, stage: Some(stage), runtime: true }
++        RealHomeRefused {
++            marker: NO_AGENT_MARKER,
++            home: self.home.clone(),
++            kind: RefusalKind::PinReleased,
++            stage: Some(stage),
++            runtime: true,
++        }
+     }
+ }
+ 
+Diff in <home>/loom-judge/a2a7ad2a-fmt-62808/crates/loom/src/real_home.rs:121:
+ 
+ /// The refusal of a write the running daemon was about to make: `[run]`, the home, and why, with no advice to restart.
+ fn runtime_message_of(marker: &str, home: &str, kind: RefusalKind) -> String {
+-    let why = match kind {
+-        RefusalKind::HomeMoved => "the home path no longer names the directory the daemon claimed at boot".to_owned(),
+-        RefusalKind::DatabaseIsLink => {
+-            "its loom.db is a link, and SQLite would open its target through a path the home claim does not guard".to_owned()
+-        }
+-        RefusalKind::PinReleased => return format!("[run] the home pin of LOOM_HOME ({home}) was released when the store closed, so nothing may be written under it any more."),
+-        RefusalKind::LockNotAtHome(problem) => format!("the home claim is not safe: {}", problem.why()),
+-        RefusalKind::RealHome => format!("it is a real Loom home and this process runs inside a Loom agent session ({marker} is set)"),
+-        RefusalKind::Ambiguous(reason) => format!("it is ambiguous inside a Loom agent session ({marker} is set): {}", reason.why()),
+-    };
++    let why =
++        match kind {
++            RefusalKind::HomeMoved => "the home path no longer names the directory the daemon claimed at boot".to_owned(),
++            RefusalKind::DatabaseIsLink => {
++                "its loom.db is a link, and SQLite would open its target through a path the home claim does not guard".to_owned()
++            }
++            RefusalKind::PinReleased => return format!(
++                "[run] the home pin of LOOM_HOME ({home}) was released when the store closed, so nothing may be written under it any more."
++            ),
++            RefusalKind::LockNotAtHome(problem) => format!("the home claim is not safe: {}", problem.why()),
++            RefusalKind::RealHome => format!("it is a real Loom home and this process runs inside a Loom agent session ({marker} is set)"),
++            RefusalKind::Ambiguous(reason) => format!("it is ambiguous inside a Loom agent session ({marker} is set): {}", reason.why()),
++        };
+     format!("[run] REFUSING to write under LOOM_HOME ({home}): {why}.")
+ }
+ 
+Diff in <home>/loom-judge/a2a7ad2a-fmt-62808/crates/loom/src/real_home.rs:277:
+     }
+ 
+     fn refused(env: &Env, kind: RefusalKind, stage: &'static str) -> RealHomeRefused {
+-        RealHomeRefused { marker: NO_AGENT_MARKER, home: env.home_raw.to_string_lossy().into_owned(), kind, stage: Some(stage), runtime: false }
++        RealHomeRefused {
++            marker: NO_AGENT_MARKER,
++            home: env.home_raw.to_string_lossy().into_owned(),
++            kind,
++            stage: Some(stage),
++            runtime: false,
++        }
+     }
+ 
+     /// Blocking, like `check`: the boot runs it first thing inside the blocking job of the write it guards.
+Diff in <home>/loom-judge/a2a7ad2a-fmt-62808/crates/loom-store/src/backup.rs:117:
+     let iso = iso_now();
+     let refusal = Arc::new(Mutex::new(None));
+     let stash = refusal.clone();
+-    let taken =
+-        bounded(reason, limit, hold, move || match snapshot_guarded(&src, &dest_dir, keep, reason, &iso, &*guard, &*opened) {
+-            Ok(path) => path,
+-            Err(refused) => {
+-                *stash.lock().unwrap_or_else(PoisonError::into_inner) = Some(refused);
+-                None
+-            }
+-        })
+-        .await;
++    let taken = bounded(reason, limit, hold, move || match snapshot_guarded(&src, &dest_dir, keep, reason, &iso, &*guard, &*opened) {
++        Ok(path) => path,
++        Err(refused) => {
++            *stash.lock().unwrap_or_else(PoisonError::into_inner) = Some(refused);
++            None
++        }
++    })
++    .await;
+     let refused = refusal.lock().unwrap_or_else(PoisonError::into_inner).take();
+     match refused {
+         Some(refused) => Err(refused),
+Diff in <home>/loom-judge/a2a7ad2a-fmt-62808/crates/loom-store/src/backup.rs:492:
+         let now = SystemTime::now();
+         for (i, name) in ["loom-a.db", "loom-b.db", "loom-c.db"].iter().enumerate() {
+             std::fs::write(into.join(name), name).unwrap();
+-            std::fs::File::options().write(true).open(into.join(name)).unwrap().set_modified(now - Duration::from_secs(60 * (i as u64 + 1))).unwrap();
++            std::fs::File::options()
++                .write(true)
++                .open(into.join(name))
++                .unwrap()
++                .set_modified(now - Duration::from_secs(60 * (i as u64 + 1)))
++                .unwrap();
+         }
+         let refused = take_backup_for_home(TestHome::new(None, true), path, into.clone(), 1, "periodic", ()).await;
+         assert_eq!(refused.map_err(|r| r.to_string()), Err("refused at the backup".to_owned()));
+Diff in <home>/loom-judge/a2a7ad2a-fmt-62808/crates/loom-store/src/backup.rs:525:
+             parked_tx.lock().unwrap().send(()).unwrap();
+             release_rx.lock().unwrap().recv().unwrap();
+         });
+-        let taken = take_backup_for_home_within(Duration::from_millis(50), home.clone(), path, dir.0.join("backups"), 1, "periodic", ()).await;
++        let taken =
++            take_backup_for_home_within(Duration::from_millis(50), home.clone(), path, dir.0.join("backups"), 1, "periodic", ()).await;
+         assert!(matches!(taken, Ok(None)), "the job was abandoned at its limit");
+         parked_rx.recv().unwrap();
+         home.lock.lock().unwrap().take();
+Diff in <home>/loom-judge/a2a7ad2a-fmt-62808/crates/loom-store/src/backup.rs:532:
+         drop(home);
+-        assert!(matches!(HomeLock::acquire(&dir.0).await, Err(crate::StoreError::HomeLocked(_))), "the abandoned job did not hold the claim");
++        assert!(
++            matches!(HomeLock::acquire(&dir.0).await, Err(crate::StoreError::HomeLocked(_))),
++            "the abandoned job did not hold the claim"
++        );
+         release_tx.send(()).unwrap();
+         HomeLock::acquire_once_released(&dir.0, Duration::from_secs(30)).await.expect("the claim stayed held after the job returned");
+     }
+EXIT-fmt=1
+EXIT=1

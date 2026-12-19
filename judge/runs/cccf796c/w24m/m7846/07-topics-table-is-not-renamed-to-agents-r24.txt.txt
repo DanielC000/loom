@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13511628KB min=2621440KB waited=3s at 2026-12-17T07:18:47.988Z
+OK   m7846-topics-table-is-not-renamed-to-agents-r24  exit=1  killed (rule-3 confirmed) by db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once: x (a) the topics table became agents and the profiles table is still there (TS L63 and L64) -- expected [true,false,true] got [true,true,true]  27s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

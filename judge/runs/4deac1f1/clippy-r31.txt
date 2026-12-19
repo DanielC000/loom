@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=5206872KB min=524288KB waited=0s at 2026-12-17T03:23:16.972Z
+# MemAvailable=10988412kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): b8909c93c6ed67bf9325ca4431faa7550b76eb5a
+# leg: clippy  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ nice -n 10 cargo clippy -j 4 --locked --workspace --all-targets -- -D warnings
+    Checking loom-fspath v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom-fspath)
+    Checking loom-pty v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom-pty)
+    Checking loom-authz v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom)
+    Checking loom-contract v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom-contract)
+    Checking xtask v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/xtask)
+    Checking loom-session v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom-session)
+    Checking loom-store v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom-store)
+    Checking loom-skills v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom-skills)
+    Checking loom-keys v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom-keys)
+    Checking loom-setup-host v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom-setup-host)
+    Checking loom-engine v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom-engine)
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/r-4deac1f1-r31/tree/crates/loom-gateway)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 46.95s
+EXIT=0
+EXIT=0

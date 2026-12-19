@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/resume/fleet.rs b/crates/loom/src/resume/fleet.rs
+index 6eb379277..ce057ae29 100644
+--- a/crates/loom/src/resume/fleet.rs
++++ b/crates/loom/src/resume/fleet.rs
+@@ -229,7 +229,7 @@ async fn resume_one<R: FleetResumer>(
+         }
+         if !error.is_transient() {
+             let worker = entry.role == Some(SessionRole::Worker);
+-            let skipped = is_task_claim_skip(worker, &reason) || (worker && error.is_halt());
++            let skipped = is_task_claim_skip(worker, &reason);
+             return if skipped { Outcome::Skipped(reason) } else { Outcome::Failed(reason) };
+         }
+         if attempt >= policy.attempts {

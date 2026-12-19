@@ -1,0 +1,70 @@
+RAM-GATE FreePhysicalMemory=13752940KB min=2621440KB waited=3s at 2026-12-04T03:01:59.163Z
+chunk 6/40: 28 of 1118 scenarios
+board-column-order
+connections-api-key-limits-and-no-tool-surface
+merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result
+db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one
+db-manager-session-is-refused-in-a-reserved-project-or-one-in-the-home-path-and-other-roles-are-not
+db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base
+merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches
+manager-checkout-refuses-a-branch-with-no-trust-record-until-the-owner-adopts-it
+merge-confirm-refuses-to-judge-stranded-work-when-the-worktrees-common-directory-is-redirected-and-never-replays-that-refusal
+merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own
+idle-nudge-for-a-worker-parked-on-its-own-wake-or-task-says-no-reply-is-owed
+mcp-platform-role-is-never-minted-by-an-agent-path
+mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block
+mcp-project-configure-description-lists-only-keys-the-tool-accepts
+mcp-companion-scope-denial-names-the-other-capability-granted-on-the-project
+merge-card-landed-by-hand-between-the-oldest-ledger-base-and-the-newest-reads-not-merged
+pty-resume-and-recycle-keep-the-profile-allowlist-and-model-of-a-worker-and-a-manager
+pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued
+requests-amend-ownership-state-lineage-and-event
+rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one
+rest-platform-config-codescape-ceiling-merges-with-the-stored-path-and-refuses-a-bad-value
+rest-sonarqube-validate-checks-the-host-before-any-network-call-and-the-consumer-is-fail-closed
+ws-fleet-event-push-is-one-frame-per-audit-row-and-equals-the-row-rest-reads
+contract-tools-list-platform-dev
+requests-input-and-note-only-answers
+orch-project-update-and-archive
+platform-git-and-vault-writes
+session-spawn-env-scrub-and-disallowed-tools
+
+(node:2132) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  board-column-order  PUT columns/order reorders the columns by key, refuses a stale or malformed list, and an unknown project is 404  (9 checks, 2299ms)
+PASS  connections-api-key-limits-and-no-tool-surface  an API-key create refuses missing and over-long fields without writing a row, and no MCP surface exposes a connection tool  (13 checks, 13669ms)
+        > callSettled b1-db-r13-batch.mjs:10<-b1-db-r13-batch.mjs:64 merge_batch: went pending (op 0df9b5aa-3f59-4a5a-bd12-4de24d92b954) 12533ms
+        > callSettled b1-db-r13-batch.mjs:10<-b1-db-r13-batch.mjs:70 merge_batch: answered 3858ms
+PASS  merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result  a second merge_batch for the same candidate set, fired while the first batch's gate is held, attaches to the first: the gate runs once and both callers get the same op id and the same landed commits  (8 checks, 67183ms)
+PASS  db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one  a restart replaces the deferral of a still-due enabled schedule with a missed-fire record and event and a later due time, clears a disabled schedule's deferral without an event, leaves a deferral whose due time is in the future, and fires nothing  (15 checks, 10276ms)
+PASS  db-manager-session-is-refused-in-a-reserved-project-or-one-in-the-home-path-and-other-roles-are-not  a manager session is refused, with no row and no engine, in a reserved project whose repo is the workspace home, in a reserved project whose repo has drifted to an ordinary repo, in an ordinary project whose repo is exactly the workspace home, and in an ordinary project whose repo is an ancestor of the workspace home, whether the manager role is asked for or comes from the agent's profile; the Setup Assistant, the Lead, the Auditor, the Workspace Auditor and an assistant-profile agent start in the same reserved project, and a manager starts in an ordinary project  (21 checks, 11812ms)
+PASS  db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base  a poll job, an event trigger and a webhook endpoint that target a worker follow it to its recycle successor, the successor carries the predecessor's recorded cut base, and a successor of a worker whose cut base is null keeps it null  (8 checks, 48823ms)
+        > callSettled b1-fsgit-r1-refusals.mjs:94<-runner.mjs:280 merge_batch: answered 7438ms
+PASS  merge-batch-assembles-only-reviewed-unmoved-and-never-reviewed-branches  merge_batch does not assemble a branch that gained a commit after its review, reports it started:false with the re-review message and both tips, never confirms it on its own and keeps its branch, commit and card, while a reviewed unmoved branch and a never reviewed one land  (8 checks, 73749ms)
+PASS  manager-checkout-refuses-a-branch-with-no-trust-record-until-the-owner-adopts-it  project_checkout_branch refuses an existing branch that Loom never trusted, naming create:true and the owner's reset route and leaving canonical alone, and once the human reset route has adopted that branch from a manual checkout the switch to it succeeds  (5 checks, 33904ms)
+PASS  merge-confirm-refuses-to-judge-stranded-work-when-the-worktrees-common-directory-is-redirected-and-never-replays-that-refusal  a worker that committed to a branch of its own is refused as stranded work, and while its worktree's private common-directory pointer is redirected to a decoy the confirm is refused as strandedVerificationRefused before any gate runs, and once the pointer is restored the re-call is a new op that reaches the real stranded-work refusal naming the worker's branch  (3 checks, 28655ms)
+PASS  merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own  a latch of a plain subfolder filed under its parent repository's key stays armed at the parent's key after the subfolder gets its own repository and the daemon boots again, whether or not the latch records the parent's key itself, on the boot and on a later one, and a clear of the parent lifts it  (13 checks, 7698ms)
+PASS  idle-nudge-for-a-worker-parked-on-its-own-wake-or-task-says-no-reply-is-owed  a worker that reported progress and holds a pending wake, or flagged awaiting background, draws a no-reply-owed notice, and the wake wording wins when it has both, each held as an fyi while the manager is idle and delivered inside the manager's next real turn  (21 checks, 84041ms)
+PASS  mcp-platform-role-is-never-minted-by-an-agent-path  a platform-role profile is a legal profile that gives its agent a plain session without the platform router, and the Lead and the Setup Assistant both refuse session_spawn with role platform  (9 checks, 23269ms)
+PASS  mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block  agent_create and agent_update on the Setup assistant and the Lead answer the saved agent with an exact promptWarning naming each tool the prompt names that the resolved role cannot call (the bare name and the mcp__ form, an off-surface manager tool in a worker prompt, an unconditional connection tool without a connection), and no promptWarning key for an on-surface tool, plain prose, an unknown snake_case word, a companion tool, an empty prompt or a profile-less agent naming only a task tool; a patch that touches only the name or only the profile re-reads the stored prompt against the resolved profile  (17 checks, 13792ms)
+PASS  mcp-project-configure-description-lists-only-keys-the-tool-accepts  the settable-keys sentence of project_configure on the Lead and on the Setup Assistant names keys the tool accepts as top-level keys (an unknown key is the one refused with the valid-key list) and does not advertise keys it refuses: sessionEnv on the Setup Assistant and harness on the Lead  (16 checks, 12685ms)
+PASS  mcp-companion-scope-denial-names-the-other-capability-granted-on-the-project  a companion's board_list on a project it holds only a different capability on is refused with a message naming the granted capability with its mode and the missing one, a project it holds nothing on gets the plain out-of-scope message, a grant with no project id counts for the companion's own project, and a granted project still reads  (6 checks, 3853ms)
+PASS  merge-card-landed-by-hand-between-the-oldest-ledger-base-and-the-newest-reads-not-merged  with two ledger rows planted over a repo, a card landed by hand before the oldest row's base reads merged while one landed by hand after it and outside every row's range reads not merged, though both read merged before the rows exist  (4 checks, 54522ms)
+PASS  pty-resume-and-recycle-keep-the-profile-allowlist-and-model-of-a-worker-and-a-manager  a worker spawned on a profile that adds an allow entry and pins a model, its resume and its recycle successor, and a manager on such a profile and its recycle successor, all carry the profile's allow entry beside the base allow list in their settings file and the pinned model in their argv, except that a resume names no model flag and inherits the transcript's  (11 checks, 24658ms)
+PASS  pty-manager-over-the-emergency-floor-is-interrupted-once-and-its-emergency-text-drains-ahead-of-the-reports-already-queued  a busy manager measured during its turn at 92% of its 1M window is interrupted once at the emergency floor (one context_emergency_interrupt event with the percent), and the emergency text is delivered first, as its own turn, ahead of the done reports of two workers that were queued before it, which then arrive one turn each in the order they were queued  (10 checks, 88827ms)
+PASS  requests-amend-ownership-state-lineage-and-event  an amend keeps untouched fields, clears options with an empty list, is refused for another agent, a cancelled, answered or non-decision ask without touching the answer, and files a question_amended event with the new title  (13 checks, 12667ms)
+PASS  rest-repos-registry-refuses-a-new-twelve-hex-key-and-keeps-a-stored-one  a repos entry key of exactly twelve hex characters is a 400 with the task-worktree-key message on create and on a PATCH that changes it, creating no project and changing no stored registry, while an eleven-hex, a thirteen-hex and a twelve-character non-hex key are created and round-trip, and a twelve-hex key already stored on the project (planted) may be re-submitted with a new field  (19 checks, 2951ms)
+PASS  rest-platform-config-codescape-ceiling-merges-with-the-stored-path-and-refuses-a-bad-value  PATCH /api/platform/config {integrations.codescape} merges: a ceiling-only write keeps the stored path, a path-only write keeps the ceiling, null clears just the ceiling, and a negative ceiling is a 400 that changes nothing  (10 checks, 1776ms)
+PASS  rest-sonarqube-validate-checks-the-host-before-any-network-call-and-the-consumer-is-fail-closed  the SonarQube validation route refuses a missing host or token and a host carrying a scheme or path with a 400 before dialling anyone, and a Bearer connection reaches the upstream with its token only for the session that was granted it  (7 checks, 11730ms)
+PASS  ws-fleet-event-push-is-one-frame-per-audit-row-and-equals-the-row-rest-reads  on /ws/fleet an idle_report event and a durable manager_manage event each push exactly one {t,managerId,event} frame whose event deep-equals the row GET /api/orchestration/events returns, the durable one carrying its stamped projectId  (10 checks, 7755ms)
+PASS  contract-tools-list-platform-dev  a platform lead's loom-platform tools/list on a dev daemon (LOOM_DEV=1), with its dev-gated tools, is pinned in full  (7 checks, 7070ms)
+PASS  requests-input-and-note-only-answers  an input ask takes a free-text note, a decision with options also accepts a note alone, and an option on an option-less ask is refused  (7 checks, 7718ms)
+PASS  orch-project-update-and-archive  project_update renames the manager's own project and refuses another; project_archive archives it  (7 checks, 8518ms)
+PASS  platform-git-and-vault-writes  git_create_branch, git_checkout, git_commit and git_push act on the project's repo and refuse unsafe input; vault_write confines itself to the vault and commits  (27 checks, 12056ms)
+PASS  session-spawn-env-scrub-and-disallowed-tools  the engine's env drops the daemon's inherited Claude and Anthropic variables, and each role gets its own --disallowedTools set  (12 checks, 12355ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 316 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 6/40 EXIT=0
+EXIT=0

@@ -1,0 +1,151 @@
+RAM-GATE FreePhysicalMemory=3875668KB min=524288KB waited=0s at 2026-12-16T00:50:38.930Z
+# MemAvailable=10618464kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 52be304560a63f155bf62bea4c3a041da6021297
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-582f6763-r1/tree/crates/loom/src/crash_watch/world.rs:10:
+ 
+ use crate::env::Env;
+ use crate::recycle::TRIGGERS;
+-use crate::wake::PauseControl;
+ use crate::resume::{FleetResumer, ResumeService};
++use crate::wake::PauseControl;
+ 
+ /// Every store read and write of a tick. An error is its text: the tick logs it and goes on to the next candidate.
+ pub trait WatchStore: Send + Sync {
+Diff in <home>/loom-judge/r-582f6763-r1/tree/crates/loom/src/resume/tests/crash_episode.rs:138:
+         latch.pause(scope);
+         assert!(recoverer.paused(who), "the recoverer reads a pause on {scope}");
+         assert!(!recovery.will_recover(who, false).await.unwrap(), "the recovery question reads a pause on {scope}");
+-        assert!(recovery.will_recover(who, true).await.unwrap(), "ignore_pause lifts it for the question, as a keep-waiting decision needs");
++        assert!(
++            recovery.will_recover(who, true).await.unwrap(),
++            "ignore_pause lifts it for the question, as a keep-waiting decision needs"
++        );
+         latch.resume(scope);
+         assert!(!recoverer.paused(who), "resuming {scope} lifts the recoverer's hold");
+         assert!(recovery.will_recover(who, false).await.unwrap(), "and the question's");
+Diff in <home>/loom-judge/r-582f6763-r1/tree/crates/loom/src/usage/tests.rs:74:
+         assert!(!limited(&text), "a falsy hit {hit} is no hit");
+     }
+     for hit in [json!("garbage"), json!([]), json!({})] {
+-        assert!(!limited(&json!({ "lastRateLimitAt": hit }).to_string()), "an unusable hit {hit} has no age, so the recency window cannot hold it");
++        assert!(
++            !limited(&json!({ "lastRateLimitAt": hit }).to_string()),
++            "an unusable hit {hit} has no age, so the recency window cannot hold it"
++        );
+         let text = json!({ "lastRateLimitAt": hit, "lastResetsAt": future }).to_string();
+-        assert!(limited(&text), "but the reference only tests that a hit is TRUTHY before it trusts the reset, so {hit} with a future reset is limited");
++        assert!(
++            limited(&text),
++            "but the reference only tests that a hit is TRUTHY before it trusts the reset, so {hit} with a future reset is limited"
++        );
+     }
+ }
+ 
+Diff in <home>/loom-judge/r-582f6763-r1/tree/crates/loom/src/usage/tests.rs:96:
+ fn a_date_only_a_year_month_and_an_offset_reset_read_as_node_reads_them() {
+     assert!(limited(&record(HIT_STALE, Some("2026-12-16"))), "date-only is UTC midnight, 14h ahead");
+     assert!(!limited(&record(HIT_FRESH, Some("2026-12-15"))), "date-only is UTC midnight, 10h behind");
+-    assert!(limited(&record(HIT_STALE, Some("2026-12-15T11:00:00+01:00"))), "11:00+01:00 is 10:00Z, exactly now, and the reset is inclusive");
++    assert!(
++        limited(&record(HIT_STALE, Some("2026-12-15T11:00:00+01:00"))),
++        "11:00+01:00 is 10:00Z, exactly now, and the reset is inclusive"
++    );
+     assert!(limited(&record(HIT_STALE, Some("2026-12-15T04:30:00-05:30"))), "04:30-05:30 is 10:00Z too");
+-    assert!(!limited(&record(HIT_FRESH, Some("2026-12-15T10:30:00+01:00"))), "10:30+01:00 is 09:30Z, behind now: a passed reset clears a fresh hit");
++    assert!(
++        !limited(&record(HIT_FRESH, Some("2026-12-15T10:30:00+01:00"))),
++        "10:30+01:00 is 09:30Z, behind now: a passed reset clears a fresh hit"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/r-582f6763-r1/tree/crates/loom/src/usage/tests.rs:105:
+ fn a_missing_empty_malformed_or_non_object_record_is_not_limited() {
+-    for text in ["", "   ", "{", "null", "[]", "5", "\"x\"", "true", "{\"lastRateLimitAt\":", "\u{feff}{\"lastRateLimitAt\":\"2026-12-15T09:00:00Z\"}"] {
++    for text in [
++        "",
++        "   ",
++        "{",
++        "null",
++        "[]",
++        "5",
++        "\"x\"",
++        "true",
++        "{\"lastRateLimitAt\":",
++        "\u{feff}{\"lastRateLimitAt\":\"2026-12-15T09:00:00Z\"}",
++    ] {
+         assert!(!limited(text), "{text:?}");
+     }
+ }
+Diff in <home>/loom-judge/r-582f6763-r1/tree/crates/loom/src/wake/tests.rs:397:
+ 
+     std::fs::write(&record, serde_json::json!({ "lastRateLimitAt": loom_store::iso_now() }).to_string()).unwrap();
+     let held = tick().tick(NOW).await.unwrap();
+-    assert_eq!((held.deferred, host.resumed.lock().unwrap().len()), (vec!["w1".to_owned()], 0), "a hit filed now holds the wake and resumes nothing");
++    assert_eq!(
++        (held.deferred, host.resumed.lock().unwrap().len()),
++        (vec!["w1".to_owned()], 0),
++        "a hit filed now holds the wake and resumes nothing"
++    );
+ 
+     std::fs::write(&record, serde_json::json!({ "lastRateLimitAt": "2020-01-01T00:00:00Z" }).to_string()).unwrap();
+     let released = tick().tick(NOW).await.unwrap();
+Diff in <home>/loom-judge/r-582f6763-r1/tree/crates/loom/src/wake/tests.rs:404:
+-    assert_eq!((released.fired, host.resumed.lock().unwrap().clone()), (vec!["w1".to_owned()], vec!["s1".to_owned()]), "a stale hit lets it go");
++    assert_eq!(
++        (released.fired, host.resumed.lock().unwrap().clone()),
++        (vec!["w1".to_owned()], vec!["s1".to_owned()]),
++        "a stale hit lets it go"
++    );
+ }
+ 
+Diff in <home>/loom-judge/r-582f6763-r1/tree/crates/loom/src/wiring.rs:4:
+ use std::time::Instant;
+ 
+ use loom_gateway::{
+-    AppState, ClearGateOwed, ConfigContext, FleetHub, HookIngress, LoopbackSecret, NoGates, NoVaultRescan, OrchestrationContext, ProjectContext,
+-    ProjectDirs, SessionControl, SkillsContext, Stop, TokenSockets, WebDist,
++    AppState, ClearGateOwed, ConfigContext, FleetHub, HookIngress, LoopbackSecret, NoGates, NoVaultRescan, OrchestrationContext,
++    ProjectContext, ProjectDirs, SessionControl, SkillsContext, Stop, TokenSockets, WebDist,
+ };
+ use loom_mcp::{SessionLiveness, TokenCheck};
+ use loom_skills::SkillStore;
+Diff in <home>/loom-judge/r-582f6763-r1/tree/crates/loom-gateway/src/lib.rs:68:
+ pub use hook::{tokens_match, Discarded, HookConsumer, HookEvent, HookIngress, HookTokens, Limits, NoSessions, HOOK_QUEUE_CAPACITY};
+ pub use hook_queue::{logged_session, Admission, MAX_SHRUNK_BYTES, WATCHED_TOOLS};
+ pub use listener::{serve_listening, serve_with_remote, Opened};
++pub use loom_authz::Tier;
+ pub use orchestration_routes::OrchestrationContext;
+ pub use pause_latch::{PauseLatch, GLOBAL_SCOPE};
+-pub use loom_authz::Tier;
+ pub use project_dirs::{GateProbe, NoGates, NoNotifier, ProjectContext, ProjectDirs, RegistryNotifier};
+ pub use rate_limit::{Clock, SystemClock};
+ pub use remote_guard::{RemoteEndpoint, RemoteWall};
+Diff in <home>/loom-judge/r-582f6763-r1/tree/crates/loom-gateway/src/orchestration_routes/tests.rs:66:
+     for path in ["/api/orchestration/pause", "/api/orchestration/resume"] {
+         let none = send(&rig.router, "POST", path, &[], r#"{"scope":"m1"}"#, Some(LOOPBACK)).await.0;
+         assert_eq!(none, StatusCode::UNAUTHORIZED, "{path} with no bearer");
+-        let wrong = send(&rig.router, "POST", path, &[("authorization", "Bearer not-the-secret")], r#"{"scope":"m1"}"#, Some(LOOPBACK)).await.0;
++        let wrong =
++            send(&rig.router, "POST", path, &[("authorization", "Bearer not-the-secret")], r#"{"scope":"m1"}"#, Some(LOOPBACK)).await.0;
+         assert_eq!(wrong, StatusCode::UNAUTHORIZED, "{path} with a wrong bearer");
+         let remote = send(&rig.router, "POST", path, &[("authorization", &rig.bearer)], r#"{"scope":"m1"}"#, Some("10.0.0.5:1")).await.0;
+         assert_eq!(remote, StatusCode::FORBIDDEN, "{path} from a non-loopback peer");
+Diff in <home>/loom-judge/r-582f6763-r1/tree/crates/loom-gateway/src/pause_latch/tests.rs:64:
+     latch.resume("m1");
+     latch.resume("m1");
+     let seen = seen.lock().unwrap();
+-    assert_eq!(*seen, [vec!["m1".to_owned()], vec!["m1".to_owned()], vec![], vec![]], "one call per mutation, each after it, even a no-op one");
++    assert_eq!(
++        *seen,
++        [vec!["m1".to_owned()], vec!["m1".to_owned()], vec![], vec![]],
++        "one call per mutation, each after it, even a no-op one"
++    );
+ }
+ 
+ #[test]
+EXIT=1
+EXIT=0

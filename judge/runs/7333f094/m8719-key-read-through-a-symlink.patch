@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 4580cb928..5f8d9bf80 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -88,7 +88,7 @@ fn open_checked(path: &Path, checked: &fs::Metadata) -> io::Result<fs::File> {
+ /// The key on disk, or `None` when there is nothing usable there: nothing at all, a link or other non-file, a file that cannot be read, or content that
+ /// is not exactly a key (apart from trailing white space). Whatever is unusable is logged without its content and regenerated, never refused.
+ fn read_existing(path: &Path) -> Option<String> {
+-    let meta = match fs::symlink_metadata(path) {
++    let meta = match fs::metadata(path) {
+         Ok(meta) => meta,
+         Err(e) if e.kind() == io::ErrorKind::NotFound => return None,
+         Err(e) => {

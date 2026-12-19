@@ -1,0 +1,113 @@
+RAM-GATE FreePhysicalMemory=26163320KB min=524288KB waited=1s at 2026-12-19T13:32:50.702Z
+judgebox run, commit b42fcd29251a194d0091611ebf36ed91d1984495 tree 5a0086d5826b6da55ad3bf80e4c56c5c62e12d76 (card d2651e9e, leg control-red-before-the-fix-the-gate-asks-nothing, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 99385268
+MEM MemAvailable: 11296472 kB
+patching file crates/loom/src/usage.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-pty)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-contract)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/d2651e9e-control-red-before-the-fix-the-gate-asks-nothing-6415/crates/loom-gateway)
+warning: unused import: `Ordering`
+  --> crates/loom/src/usage.rs:16:37
+   |
+16 | use std::sync::atomic::{AtomicBool, Ordering};
+   |                                     ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (lib test) generated 1 warning (run `cargo fix --lib -p loom --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 46.28s
+     Running unittests src/lib.rs (<home>/loom-judge/d2651e9e-target/debug/deps/loom-bcff52a59a79df69)
+
+running 26 tests
+test usage::tests::a_missing_empty_malformed_or_non_object_record_is_not_limited ... ok
+test usage::tests::a_known_future_reset_is_authoritative_however_far_out_and_however_old_the_hit ... ok
+test usage::tests::a_fresh_hit_with_no_reset_is_limited_and_a_stale_one_is_not ... ok
+test usage::tests::a_date_only_a_year_month_and_an_offset_reset_read_as_node_reads_them ... ok
+test usage::tests::a_record_with_crlf_line_endings_reads_like_one_without ... ok
+test usage::tests::a_reset_exactly_now_is_still_limited_and_one_millisecond_past_is_clear_only_once_the_hits_window_has_ended ... ok
+test usage::tests::an_empty_or_falsy_reset_is_no_reset ... ok
+test usage::tests::an_unreadable_window_holds_the_gate_closed_even_with_no_record ... ok
+test usage::tests::a_refused_home_check_holds_the_gate_before_the_window_or_the_record_is_read ... FAILED
+test usage::tests::no_hit_is_never_limited_even_with_a_future_reset_and_an_unusable_hit_only_counts_through_a_reset ... ok
+test usage::tests::an_unparsable_record_is_not_limited_a_bom_included_and_crlf_is_json_whitespace ... ok
+test usage::tests::a_record_that_cannot_be_read_within_bounds_holds_the_gate_a_directory_and_an_oversize_file ... ok
+test usage::tests::an_unusable_reset_falls_through_to_the_recency_window ... ok
+test usage::tests::the_gate_reads_tmp_claude_usage_json_under_the_home_it_was_given ... ok
+test usage::tests::the_gate_rereads_the_file_on_every_call_so_a_clear_or_a_new_hit_lands_at_once ... ok
+test usage::tests::the_recency_window_is_strict_a_hit_exactly_one_window_old_is_clear ... ok
+test usage::tests::the_home_check_is_asked_before_the_record_is_read ... FAILED
+test usage::tests::the_window_is_a_parameter_the_same_record_flips_with_it ... ok
+test usage::tests::time_members_that_are_json_numbers_are_epoch_milliseconds ... ok
+test usage::tests::the_trait_method_reads_the_real_clock ... ok
+test usage::tests::a_stored_window_decides_the_gate_end_to_end ... ok
+test usage::tests::the_window_is_read_live_from_the_platform_config_on_every_call ... ok
+test boot::pin_tests::usage_gate::an_unswapped_home_leaves_the_gate_as_the_record_and_the_window_say ... ok
+test boot::pin_tests::usage_gate::a_refused_cap_record_holds_the_gate_and_the_hold_outlives_the_swap ... FAILED
+test boot::pin_tests::usage_gate::a_swap_no_assertion_has_seen_yet_holds_the_gate_and_marks_the_home_refused ... FAILED
+test boot::pin_tests::usage_gate::a_gate_read_after_the_store_closed_holds_and_does_not_mark_the_home_refused ... FAILED
+
+failures:
+
+---- usage::tests::a_refused_home_check_holds_the_gate_before_the_window_or_the_record_is_read stdout ----
+
+thread 'usage::tests::a_refused_home_check_holds_the_gate_before_the_window_or_the_record_is_read' (940652) panicked at crates/loom/src/usage/tests.rs:266:5:
+assertion `left == right` failed: a window that cannot be read came before the home check
+  left: Err("the store is closed")
+ right: Ok(true)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- usage::tests::the_home_check_is_asked_before_the_record_is_read stdout ----
+
+thread 'usage::tests::the_home_check_is_asked_before_the_record_is_read' (940673) panicked at crates/loom/src/usage/tests.rs:285:5:
+assertion `left == right` failed: the record was read before the home check was asked
+  left: Ok(false)
+ right: Ok(true)
+
+---- boot::pin_tests::usage_gate::a_refused_cap_record_holds_the_gate_and_the_hold_outlives_the_swap stdout ----
+
+thread 'boot::pin_tests::usage_gate::a_refused_cap_record_holds_the_gate_and_the_hold_outlives_the_swap' (940643) panicked at crates/loom/src/boot/pin_tests/usage_gate.rs:88:5:
+assertion `left == right` failed: the gate was open while a cap's record was refused
+  left: Ok(false)
+ right: Ok(true)
+
+---- boot::pin_tests::usage_gate::a_swap_no_assertion_has_seen_yet_holds_the_gate_and_marks_the_home_refused stdout ----
+
+thread 'boot::pin_tests::usage_gate::a_swap_no_assertion_has_seen_yet_holds_the_gate_and_marks_the_home_refused' (940644) panicked at crates/loom/src/boot/pin_tests/usage_gate.rs:70:5:
+assertion `left == right` failed: a swapped home left the gate open
+  left: Ok(false)
+ right: Ok(true)
+
+---- boot::pin_tests::usage_gate::a_gate_read_after_the_store_closed_holds_and_does_not_mark_the_home_refused stdout ----
+
+thread 'boot::pin_tests::usage_gate::a_gate_read_after_the_store_closed_holds_and_does_not_mark_the_home_refused' (940642) panicked at crates/loom/src/boot/pin_tests/usage_gate.rs:103:5:
+assertion `left == right` failed: a released pin left the gate open
+  left: Ok(false)
+ right: Ok(true)
+
+
+failures:
+    boot::pin_tests::usage_gate::a_gate_read_after_the_store_closed_holds_and_does_not_mark_the_home_refused
+    boot::pin_tests::usage_gate::a_refused_cap_record_holds_the_gate_and_the_hold_outlives_the_swap
+    boot::pin_tests::usage_gate::a_swap_no_assertion_has_seen_yet_holds_the_gate_and_marks_the_home_refused
+    usage::tests::a_refused_home_check_holds_the_gate_before_the_window_or_the_record_is_read
+    usage::tests::the_home_check_is_asked_before_the_record_is_read
+
+test result: FAILED. 21 passed; 5 failed; 0 ignored; 0 measured; 1330 filtered out; finished in 0.38s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-control-red-before-the-fix-the-gate-asks-nothing=101
+EXIT-leg-control-red-before-the-fix-the-gate-asks-nothing=101
+EXIT=101

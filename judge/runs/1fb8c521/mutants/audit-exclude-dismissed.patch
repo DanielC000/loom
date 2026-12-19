@@ -1,0 +1,11 @@
+--- a/crates/loom-store/src/question_inbox.rs
++++ b/crates/loom-store/src/question_inbox.rs
+@@ -52,7 +52,7 @@ fn present(v: &Option<String>) -> Option<&str> {
+ }
+
+ const NOT_TERMINAL_OR_UNDISMISSED_NOTICE: &str =
+-    "(q.state NOT IN ('consumed','cancelled','notice') OR (q.state = 'notice' AND q.dismissed_at IS NULL))";
++    "(q.state NOT IN ('consumed','cancelled','notice') OR q.state = 'notice')";
+
+ pub(crate) fn audit(conn: &Connection, filter: &AuditFilter) -> Result<Vec<QuestionAudit>, StoreError> {
+     let mut clauses = Vec::new();

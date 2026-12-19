@@ -1,0 +1,5 @@
+m6678: a start refused for a held id (Duplicate, ExitPending) rolls the row back (spec mutants-r2.json)
+file: crates/loom/src/resume.rs, in `ResumeService::roll_back`
+-        if error.leaves_row() {
++        if false {
+red log: mut-r3-a.txt (KILLED by a_start_refused_because_another_start_holds_the_id_does_not_write_the_row)

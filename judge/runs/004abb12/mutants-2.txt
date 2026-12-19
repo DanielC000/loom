@@ -1,0 +1,26 @@
+RAM-GATE FreePhysicalMemory=5354616KB min=524288KB waited=0s at 2026-12-06T07:27:17.702Z
+judgebox run, commit 4f1b1deb9588d18f91858a621fba0bdc8b998004 tree b7754ae28d8da822bfe03b0f001e5ca17048064c (card 004abb12, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11061836 kB
+== control (unmutated): loom-store seed::tests  ran=38 failed=0
+== s34 the-boot-skips-the-base-snapshots  file=crates/loom-store/src/seed.rs  filter=seed::tests
+-  let profile_bases = profiles::seed_profile_base_snapshots(conn)?;
++  let profile_bases: Vec<String> = Vec::new();
+s34 KILLED ran=38 failed=1
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... FAILED
+test result: FAILED. 37 passed; 1 failed; 0 ignored; 0 measured; 618 filtered out; finished in 2.28s
+thread 'seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing' (1017197) panicked at crates/loom-store/src/seed/tests.rs:564:9:
+  left: (13, 0)
+ right: (0, 13)
+== s05 an-existing-base-snapshot-is-overwritten  file=crates/loom-store/src/seed/profiles.rs  filter=seed::tests
+-  if profiles::base_snapshot(conn, &profile.id)?.is_some() {
++  if false {
+s05 KILLED ran=38 failed=3
+test seed::tests::a_base_snapshot_already_stored_is_kept_and_a_user_made_profile_gets_none ... FAILED
+test seed::tests::every_bundled_profile_gets_its_shipped_base_snapshot_once ... FAILED
+test seed::tests::two_boots_in_each_dev_state_seed_the_same_rows_and_the_second_writes_nothing ... FAILED
+thread 'seed::tests::a_base_snapshot_already_stored_is_kept_and_a_user_made_profile_gets_none' (1017999) panicked at crates/loom-store/src/seed/tests.rs:111:5:
+thread 'seed::tests::every_bundled_profile_gets_its_shipped_base_snapshot_once' (1018116) panicked at crates/loom-store/src/seed/tests.rs:100:5:
+  left: ["Bugfix", "Code Reviewer", "Companion", "Content Strategy", "Dev", "Docs & Vault", "Orchestrator", "Planning & Triage", "Platform-audit", "Platform-lead", "QA Tester", "Setup Assistant", "Web Designer", "Workspace Auditor"]
+ right: []
+EXIT-mutants=0
+EXIT=0

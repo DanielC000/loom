@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4045-the-companions-dropped-answer-also-claims-routing-to-the-successor",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "the companion's message to a live-but-recycled session is dropped without a tool error, names the successor and carries nothing but a note -- expected [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"e17fb1b3-cea4-4df3-ba13-100cdb2bf076\"},\"string\",false] got [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"e17fb1b3-cea4-4df3-ba13-100cdb2bf076\",\"routedT",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the companion's message to a live-but-recycled session is dropped without a tool error, names the successor and carries nothing but a note -- expected [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"65014b9d-d238-4461-8c55-7b11dc766693\"},\"string\",false] got [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"65014b9d-d238-4461-8c55-7b11dc766693\",\"routedT",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the companion's message to a live-but-recycled session is dropped without a tool error, names the successor and carries nothing but a note -- expected [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"f1f569a6-fc44-4578-a163-f64348f70679\"},\"string\",false] got [{\"deliveryStatus\":\"dropped\",\"replacedBy\":\"f1f569a6-fc44-4578-a163-f64348f70679\",\"routedT",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d2581e2aa15587a4f0a4afaad050c4d85122d99e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ }
+]

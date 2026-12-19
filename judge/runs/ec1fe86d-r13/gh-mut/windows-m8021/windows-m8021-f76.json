@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8021-the-weekly-cap-sentinel-never-matches-the-engines-reply",
+  "firstPass": "killed",
+  "scenario": "pty-weekly-usage-cap-reply-with-a-clean-stop-parks-the-session-and-holds-its-queue",
+  "check": "the session is parked and idle -- expected [true,false] got [false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the session is parked and idle -- expected [true,false] got [false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the session is parked and idle -- expected [true,false] got [false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "226434a327e90f359e3f3e33641a128aa5bbabb8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T11:55:18.231Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6522-the-batch-op-says-it-landed-after-a-forfeit",
+  "firstPass": "killed",
+  "scenario": "merge-batch-forfeits-a-passing-retry-when-main-advanced-during-the-gate-and-claims-no-landing",
+  "check": "the settled op keeps the assembled count, says nothing landed as a batch, and its warning is the weaker-pass one with NO batch clause -- expected [2,false,\"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 'flaky-batch-forfeit' in isolation once. The cause is not established by this signal alone — plausible expla",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the settled op keeps the assembled count, says nothing landed as a batch, and its warning is the weaker-pass one with NO batch clause -- expected [2,false,\"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 'flaky-batch-forfeit' in isolation once. The cause is not established by this signal alone — plausible expla",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the settled op keeps the assembled count, says nothing landed as a batch, and its warning is the weaker-pass one with NO batch clause -- expected [2,false,\"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 'flaky-batch-forfeit' in isolation once. The cause is not established by this signal alone — plausible expla",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eb58bf49e7e9475831acf9ae737a19f71ff9ed9d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T17:29:01.365Z"
+ }
+]

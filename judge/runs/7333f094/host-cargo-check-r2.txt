@@ -1,0 +1,44 @@
+RAM-GATE FreePhysicalMemory=28604256KB min=2621440KB waited=0s at 2026-12-19T07:29:05.132Z
+    Checking tokio v1.54.1
+    Checking loom-contract v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\d086789c5640\crates\loom-contract)
+   Compiling windows-interface v0.59.3
+   Compiling windows-implement v0.60.2
+    Checking windows-result v0.4.1
+    Checking windows-strings v0.5.1
+    Checking hyper v1.12.0
+    Checking windows-core v0.62.2
+    Checking tokio-stream v0.1.19
+    Checking loom-pty v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\d086789c5640\crates\loom-pty)
+    Checking tokio-util v0.7.20
+    Checking loom-sqlite-handle v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\d086789c5640\crates\loom-sqlite-handle)
+    Checking regex-syntax v0.8.11
+    Checking rmcp v3.10.0
+    Checking regex-automata v0.4.18
+    Checking loom-store v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\d086789c5640\crates\loom-store)
+    Checking loom-keys v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\d086789c5640\crates\loom-keys)
+    Checking hyper-util v0.1.21
+    Checking tokio-tungstenite v0.29.0
+    Checking tower v0.5.3
+    Checking loom-skills v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\d086789c5640\crates\loom-skills)
+    Checking loom-setup-host v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\d086789c5640\crates\loom-setup-host)
+   Compiling winapi v0.3.9
+    Checking axum v0.8.9
+    Checking loom-mcp v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\d086789c5640\crates\loom-mcp)
+    Checking tokio-rustls v0.26.6
+    Checking matchers v0.2.0
+    Checking loom-engine v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\d086789c5640\crates\loom-engine)
+    Checking windows-threading v0.2.1
+   Compiling libc v0.2.191
+   Compiling ntapi v0.4.3
+    Checking windows-future v0.3.2
+    Checking tracing-subscriber v0.3.23
+    Checking windows-numerics v0.3.1
+    Checking windows-collections v0.3.2
+   Compiling anyhow v1.0.104
+    Checking windows v0.62.2
+    Checking loom-gateway v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\d086789c5640\crates\loom-gateway)
+   Compiling loom v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\d086789c5640\crates\loom)
+    Checking loom-session v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\d086789c5640\crates\loom-session)
+    Checking sysinfo v0.40.5
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 59.32s
+EXIT=0

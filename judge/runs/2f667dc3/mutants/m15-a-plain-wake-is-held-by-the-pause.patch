@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/wake/park.rs b/crates/loom/src/wake/park.rs
+index f94001456..b846209f2 100644
+--- a/crates/loom/src/wake/park.rs
++++ b/crates/loom/src/wake/park.rs
+@@ -162,7 +162,7 @@ impl ParkWakeHost {
+     async fn resume_plain(&self, session_id: &str, decided_at: KillEpoch) -> Result<(), WakeFailure> {
+         // @decision 2f667dc3 — a plain wake is exempt from the pause (the reference's wake tick reads no pause), but a kill-all that fired since it decided still
+         // refuses it.
+-        let opts = ResumeOpts { decided_at: Some(decided_at), pause_exempt: true, ..ResumeOpts::default() };
++        let opts = ResumeOpts { decided_at: Some(decided_at), ..ResumeOpts::default() };
+         match self.resume.resume(session_id, opts).await {
+             Ok(_) => Ok(()),
+             Err(error) if error.is_halt() || matches!(error, ResumeError::Start(StartError::ExitPending(_))) => {

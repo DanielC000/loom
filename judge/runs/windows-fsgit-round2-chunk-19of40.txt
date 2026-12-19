@@ -1,0 +1,33 @@
+chunk 19/40: 13 of 523 scenarios
+session-adopt-orphaned-workers-refusals
+db-board-columns-carry-only-what-the-request-sends
+merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate
+mcp-tasks-held-flag-request-link-and-terminal-move-warning
+mcp-recycle-tools-take-each-others-hand-over-name-as-an-alias
+worker-run-gate-pins-the-test-concurrency-env
+ws-companion-survives-malformed-frames
+companion-media-and-git-levers
+e2e-archive-search-filters-server-side
+skills-user-skill-lifecycle
+orch-companion-memory
+rest-agent-crud
+ws-fleet-deltas
+
+(node:22100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  session-adopt-orphaned-workers-refusals  the human adopt route needs a newManagerId and refuses unknown sessions and the same session  (4 checks, 6573ms)
+PASS  db-board-columns-carry-only-what-the-request-sends  the atomic column-layout PUT stores accentColor, wipLimit and excludeFromIdleWatchdog only when the request carries them: omitting one drops it, a round-tripped one survives a label edit and a key rename (its card following), an explicit false stays false, and the request-only prevKey is never stored  (15 checks, 2696ms)
+PASS  merge-batch-of-one-already-landed-branch-finishes-through-the-fallback-without-a-new-commit-or-a-gate  a merge_batch naming one branch whose work main already carries routes it to the per-branch fallback as started, adds no commit and runs no gate, files exactly one merge_done and moves the card to done, and naming it again changes nothing  (7 checks, 31647ms)
+PASS  mcp-tasks-held-flag-request-link-and-terminal-move-warning  held and heldBy project on tasks_list, heldRequestId accepts only a real request of the project and resolves live through answering, and moving a card to done names its still-pending requests without blocking  (19 checks, 12011ms)
+PASS  mcp-recycle-tools-take-each-others-hand-over-name-as-an-alias  worker_recycle takes continuationPrompt for handoffSummary and recycle_me takes handoffSummary for continuationPrompt, each hand-over text reaches the successor, the canonical name wins when both are given, and neither (or an empty string) is refused naming both without recycling  (20 checks, 138916ms)
+PASS  worker-run-gate-pins-the-test-concurrency-env  the gate command a worker's run_gate runs sees exactly three test lanes in its environment  (3 checks, 27147ms)
+PASS  ws-companion-survives-malformed-frames  a /ws/companion socket that sends a bare null, number, string or array keeps its socket, and the next chat frame is still recorded in the companion's log, as is a later one  (7 checks, 1950ms)
+PASS  companion-media-and-git-levers  send_media delivers only files inside the configured roots, git_commit commits the granted repo with the owner's own message, and git_push confirms first and publishes the branch to its remote  (24 checks, 27533ms)
+PASS  e2e-archive-search-filters-server-side  GET /api/projects/:id/archive?q= filters by agent name and id case-insensitively, reports the filtered total, treats % and _ literally, and a blank q is no filter  (13 checks, 9886ms)
+PASS  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 158ms)
+PASS  orch-companion-memory  a companion's durable memory writes, overwrites, lists, reads and removes entries in a store no other companion shares  (9 checks, 998ms)
+PASS  rest-agent-crud  agent create/rename/duplicate-name/delete  (9 checks, 228ms)
+PASS  ws-fleet-deltas  /ws/fleet says hello then pushes session upserts as sessions start  (3 checks, 645ms)
+
+13/13 scenarios green, 156 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 19/40 EXIT=0

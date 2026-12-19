@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=5004472KB min=524288KB waited=0s at 2026-12-13T20:18:20.843Z
+collected 44 files into judge/runs/c570c086-r9/m7436-m7442-linux
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7436-parked-lead-nudge-skipped	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7437-busy-lead-told-delivered-live	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7438-stale-age-check-dropped	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7439-answered-also-scanned	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7440-event-age-zeroed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7441-control-parked	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+linux-m7442-control-stale	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=97c76ddb48d20effb4494737cb7549ce3ce5fd1f	run=unset.unset
+EXIT=0

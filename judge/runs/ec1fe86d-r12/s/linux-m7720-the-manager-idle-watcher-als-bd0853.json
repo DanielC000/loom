@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7720-the-manager-idle-watcher-also-refreshes-the-linked-fixes-line-for-a-manager",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "b78132ff3b6d93550c34975441925577ebacc2b0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T04:45:55.905Z"
+ }
+]

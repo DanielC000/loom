@@ -1,0 +1,284 @@
+RAM-GATE FreePhysicalMemory=3533680KB min=524288KB waited=0s at 2026-12-07T19:56:19.541Z
+judgebox run, commit b1a7a3157305de273754e0b9f8d6a66c15f63bd0 tree 44a627044b5d39ce6b33989fa08d30d603ec9aad (card 964ca6a4, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/964ca6a4/mutants.json 
+MEM MemAvailable: 11416796 kB
+== control (unmutated): loom-engine lib modal::tests  ran=25 failed=0
+== m6114 the-tail-cap-is-gone  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  let raw = lossy(&tail[tail.len().saturating_sub(MODAL_TAIL_MAX_CHARS)..]);
++  let raw = lossy(&tail);
+m6114 KILLED ran=25 failed=2
+test modal::tests::stale_and_quoted_frames_are_not_modals ... FAILED
+test modal::tests::the_tail_is_capped_at_three_thousand_code_units ... FAILED
+test result: FAILED. 23 passed; 2 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::stale_and_quoted_frames_are_not_modals' (1198549) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+  left: Some("unknown-modal")
+ right: None
+thread 'modal::tests::the_tail_is_capped_at_three_thousand_code_units' (1198558) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+== m6115 no-cut-after-a-full-screen-erase  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  let flat = collapse_boot(after_last_frame_reset(&raw).unwrap_or(&raw));
++  let flat = collapse_boot(&raw);
+m6115 KILLED ran=25 failed=2
+test modal::tests::only_a_full_screen_erase_resets_the_frame ... FAILED
+test modal::tests::stale_and_quoted_frames_are_not_modals ... FAILED
+test result: FAILED. 23 passed; 2 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::only_a_full_screen_erase_resets_the_frame' (1198871) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+  left: Some("unknown-modal")
+ right: None
+thread 'modal::tests::stale_and_quoted_frames_are_not_modals' (1198874) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+== m6116 the-3J-erase-is-not-a-reset  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  matches!(w[2], b'2' | b'3')
++  matches!(w[2], b'2')
+m6116 KILLED ran=25 failed=1
+test modal::tests::only_a_full_screen_erase_resets_the_frame ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::only_a_full_screen_erase_resets_the_frame' (1199193) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+  left: Some("unknown-modal")
+ right: None
+== m6117 the-echo-is-never-removed  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  if echo.len() < ECHO_MIN_UNITS {
++  if true || echo.len() < ECHO_MIN_UNITS {
+m6117 BAD-SPEC old occurs 2 times
+== m6118 echo-minimum-is-seventeen  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  const ECHO_MIN_UNITS: usize = 16;
++  const ECHO_MIN_UNITS: usize = 17;
+m6118 KILLED ran=25 failed=1
+test modal::tests::the_echo_is_removed_from_sixteen_code_units ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::the_echo_is_removed_from_sixteen_code_units' (1199519) panicked at crates/loom-engine/src/modal/tests.rs:140:5:
+  left: Some("unknown-modal")
+ right: None
+== m6119 a-box-after-the-footer-is-not-stale  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  if footer.as_ref().is_some_and(|f| has_composer_box(&low[f.end..])) {
++  if false {
+m6119 KILLED ran=25 failed=1
+test modal::tests::stale_and_quoted_frames_are_not_modals ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::stale_and_quoted_frames_are_not_modals' (1199840) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+  left: Some("unknown-modal")
+ right: None
+== m6120 the-generic-name-goes-through-the-classifier  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  if let Some(name) = known.filter(|&name| name != GENERIC_NAME) {
++  if let Some(name) = known {
+m6120 KILLED ran=25 failed=12
+test modal::tests::a_footer_chunk_landing_mid_render_of_the_own_prompt_is_ignored_only_while_its_turn_is_open ... FAILED
+test modal::tests::a_footer_inside_quotes_or_the_own_prompt_is_not_a_modal ... FAILED
+test modal::tests::idle_chrome_and_unquoted_prose_never_hide_a_footer ... FAILED
+thread 'modal::tests::a_footer_chunk_landing_mid_render_of_the_own_prompt_is_ignored_only_while_its_turn_is_open' (1200141) panicked at crates/loom-engine/src/modal/tests.rs:426:5:
+  left: Some("enter-esc-footer")
+ right: None
+thread 'modal::tests::a_footer_inside_quotes_or_the_own_prompt_is_not_a_modal' (1200142) panicked at crates/loom-engine/src/modal/tests.rs:355:5:
+== m6121 stale-and-live-are-swapped  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  return if has_composer_box(&low[structure_end..]) { Verdict::Stale } else { Verdict::Live };
++  return if has_composer_box(&low[structure_end..]) { Verdict::Live } else { Verdict::Stale };
+m6121 KILLED ran=25 failed=5
+test modal::tests::option_rows_count_as_structure_and_a_box_after_the_last_of_it_is_stale ... FAILED
+test modal::tests::live_modals_are_named ... FAILED
+test modal::tests::the_synthetic_screens_name_what_hand_derivation_says ... FAILED
+thread 'modal::tests::option_rows_count_as_structure_and_a_box_after_the_last_of_it_is_stale' (1200475) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+  left: Some("workspace-trust")
+ right: None
+thread 'modal::tests::live_modals_are_named' (1200472) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+== m6122 a-quoted-question-is-still-named  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  Verdict::Quoted => {}
++  Verdict::Quoted => return Some(name),
+m6122 KILLED ran=25 failed=3
+test modal::tests::a_quoted_footer_gives_the_specific_classifier_no_footer ... FAILED
+test modal::tests::bare_question_text_with_the_live_chrome_after_it_is_quoted ... FAILED
+test modal::tests::the_real_trust_dialog_and_its_quoted_reply ... FAILED
+thread 'modal::tests::a_quoted_footer_gives_the_specific_classifier_no_footer' (1200788) panicked at crates/loom-engine/src/modal/tests.rs:436:5:
+  left: Some("workspace-trust")
+ right: None
+thread 'modal::tests::bare_question_text_with_the_live_chrome_after_it_is_quoted' (1200790) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+== control (unmutated): loom-engine lib ::tests::  ran=333 failed=0
+== m6123 the-question-ends-at-the-earlier-pattern  file=crates/loom-engine/src/dialog.rs  filter=::tests::
+-  ends.into_iter().flatten().max()
++  ends.into_iter().flatten().min()
+m6123 KILLED ran=333 failed=2
+test dialog::tests::a_question_ends_at_the_later_of_its_patterns ... FAILED
+test modal::tests::a_trust_question_ends_at_the_later_of_its_two_wordings ... FAILED
+test result: FAILED. 331 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.47s
+thread 'dialog::tests::a_question_ends_at_the_later_of_its_patterns' (1201921) panicked at crates/loom-engine/src/dialog/tests.rs:95:5:
+  left: Some(9)
+ right: Some(22)
+thread 'modal::tests::a_trust_question_ends_at_the_later_of_its_two_wordings' (1202024) panicked at crates/loom-engine/src/modal/tests.rs:278:5:
+== m6124 a-footer-counts-after-the-question-if-either-half-is  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  let footer_after = footer.filter(|f| f.esc.min(f.enter) >= q);
++  let footer_after = footer.filter(|f| f.esc.max(f.enter) >= q);
+m6124 KILLED ran=25 failed=1
+test modal::tests::bare_question_text_with_the_live_chrome_after_it_is_quoted ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::bare_question_text_with_the_live_chrome_after_it_is_quoted' (1202522) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+  left: Some("workspace-trust")
+ right: Some("unknown-modal")
+== m6125 the-live-chrome-is-never-checked  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  if LIVE_CHROME.iter().any(|chrome| index_of(&low[q..], &units(chrome)).is_some()) {
++  if false {
+m6125 KILLED ran=25 failed=3
+test modal::tests::a_quoted_footer_gives_the_specific_classifier_no_footer ... FAILED
+test modal::tests::bare_question_text_with_the_live_chrome_after_it_is_quoted ... FAILED
+test modal::tests::the_real_trust_dialog_and_its_quoted_reply ... FAILED
+thread 'modal::tests::a_quoted_footer_gives_the_specific_classifier_no_footer' (1202842) panicked at crates/loom-engine/src/modal/tests.rs:436:5:
+  left: Some("workspace-trust")
+ right: None
+thread 'modal::tests::bare_question_text_with_the_live_chrome_after_it_is_quoted' (1202844) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+== m6126 a-footer-needs-only-the-cancel-half  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  .max()?;
++  .max().unwrap_or((0, 0));
+m6126 KILLED ran=25 failed=1
+test modal::tests::ordinary_output_and_half_footers_are_not_modals ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::ordinary_output_and_half_footers_are_not_modals' (1203174) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+  left: Some("unknown-modal")
+ right: None
+== m6127 the-choose-hint-is-not-a-footer  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  "entertoaccept", "entertochoose"];
++  "entertoaccept", "entertoconfirm"];
+m6127 KILLED ran=25 failed=2
+test modal::tests::the_footer_takes_the_last_enter_hint_across_wordings ... FAILED
+test modal::tests::the_last_footer_and_every_hint_wording_count ... FAILED
+test result: FAILED. 23 passed; 2 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::the_footer_takes_the_last_enter_hint_across_wordings' (1203501) panicked at crates/loom-engine/src/modal/tests.rs:292:5:
+  left: None
+ right: Some("unknown-modal")
+thread 'modal::tests::the_last_footer_and_every_hint_wording_count' (1203502) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+== m6128 a-box-with-no-footer-is-not-dismissal  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  .is_none_or(|esc| esc < box_at)
++  .is_some_and(|esc| esc < box_at)
+m6128 KILLED ran=25 failed=1
+test modal::tests::dismissal_is_a_composer_box_after_the_last_footer ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::dismissal_is_a_composer_box_after_the_last_footer' (1203811) panicked at crates/loom-engine/src/modal/tests.rs:248:5:
+== m6129 the-first-cancel-hint-is-the-footer  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  let esc = last_index_of(flat, &units(ESC_TO_CANCEL))?;
++  let esc = index_of(flat, &units(ESC_TO_CANCEL))?;
+m6129 KILLED ran=25 failed=1
+test modal::tests::the_last_footer_and_every_hint_wording_count ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::the_last_footer_and_every_hint_wording_count' (1204139) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+  left: None
+ right: Some("unknown-modal")
+== m6130 the-structure-ends-at-the-earlier-of-footer-and-rows  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  .chain(rows_after).max()
++  .chain(rows_after).min()
+m6130 KILLED ran=25 failed=1
+test modal::tests::option_rows_count_as_structure_and_a_box_after_the_last_of_it_is_stale ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::option_rows_count_as_structure_and_a_box_after_the_last_of_it_is_stale' (1204454) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+  left: None
+ right: Some("workspace-trust")
+== m6131 no-footer-still-names-a-modal  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  live_footer.map(|_| "unknown-modal")
++  Some("unknown-modal")
+m6131 KILLED ran=25 failed=12
+test modal::tests::a_footer_chunk_landing_mid_render_of_the_own_prompt_is_ignored_only_while_its_turn_is_open ... FAILED
+test modal::tests::a_footer_inside_quotes_or_the_own_prompt_is_not_a_modal ... FAILED
+test modal::tests::a_quoted_footer_gives_the_specific_classifier_no_footer ... FAILED
+thread 'modal::tests::a_footer_chunk_landing_mid_render_of_the_own_prompt_is_ignored_only_while_its_turn_is_open' (1204764) panicked at crates/loom-engine/src/modal/tests.rs:426:5:
+  left: Some("unknown-modal")
+ right: None
+thread 'modal::tests::a_footer_inside_quotes_or_the_own_prompt_is_not_a_modal' (1204765) panicked at crates/loom-engine/src/modal/tests.rs:355:5:
+== m6132 every-dialog-has-option-rows-so-bare-text-can-be-quoted  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  let has_rows = name == TRUST_NAME;
++  let has_rows = true;
+m6132 KILLED ran=25 failed=1
+test modal::tests::the_trust_file_shapes ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::the_trust_file_shapes' (1205110) panicked at crates/loom-engine/src/modal/tests.rs:26:9:
+  left: None
+ right: Some("mcp-server-enable")
+== m6133 the-footer-ends-at-the-cancel-half-only  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  end: (esc + ESC_TO_CANCEL.len()).max(enter_end) })
++  end: esc + ESC_TO_CANCEL.len() })
+m6133 KILLED ran=25 failed=2
+test modal::tests::the_footer_ends_at_its_later_half ... FAILED
+test modal::tests::the_footer_takes_the_last_enter_hint_across_wordings ... FAILED
+test result: FAILED. 23 passed; 2 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::the_footer_ends_at_its_later_half' (1205425) panicked at crates/loom-engine/src/modal/tests.rs:285:5:
+  left: None
+ right: Some("unknown-modal")
+thread 'modal::tests::the_footer_takes_the_last_enter_hint_across_wordings' (1205426) panicked at crates/loom-engine/src/modal/tests.rs:292:5:
+== m6150 the-first-enter-hint-is-the-footer  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  .max()?;
++  .min()?;
+m6150 KILLED ran=25 failed=1
+test modal::tests::the_footer_takes_the_last_enter_hint_across_wordings ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::the_footer_takes_the_last_enter_hint_across_wordings' (1205748) panicked at crates/loom-engine/src/modal/tests.rs:292:5:
+  left: None
+ right: Some("unknown-modal")
+== m6151 the-first-composer-box-is-the-last  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  last = Some(run_start);
++  last = last.or(Some(run_start));
+m6151 KILLED ran=25 failed=1
+test modal::tests::dismissal_reads_the_last_box ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::dismissal_reads_the_last_box' (1206052) panicked at crates/loom-engine/src/modal/tests.rs:260:5:
+== m6152 the-final-name-ignores-a-quoted-footer  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  live_footer.map(|_| "unknown-modal")
++  footer.map(|_| "unknown-modal")
+m6152 KILLED ran=25 failed=3
+test modal::tests::a_footer_chunk_landing_mid_render_of_the_own_prompt_is_ignored_only_while_its_turn_is_open ... FAILED
+test modal::tests::a_quoted_footer_gives_the_specific_classifier_no_footer ... FAILED
+test modal::tests::a_footer_inside_quotes_or_the_own_prompt_is_not_a_modal ... FAILED
+thread 'modal::tests::a_footer_chunk_landing_mid_render_of_the_own_prompt_is_ignored_only_while_its_turn_is_open' (1206367) panicked at crates/loom-engine/src/modal/tests.rs:426:5:
+  left: Some("unknown-modal")
+ right: None
+thread 'modal::tests::a_quoted_footer_gives_the_specific_classifier_no_footer' (1206370) panicked at crates/loom-engine/src/modal/tests.rs:436:5:
+== m6153 the-quote-is-read-before-the-footer  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  flat.get(footer.end).is_some_and(|&unit| is_quote_char(unit))
++  footer.start.checked_sub(1).and_then(|at| flat.get(at)).is_some_and(|&unit| is_quote_char(unit))
+m6153 KILLED ran=25 failed=2
+test modal::tests::a_footer_inside_quotes_or_the_own_prompt_is_not_a_modal ... FAILED
+test modal::tests::only_a_closing_quote_right_after_the_footer_quotes_it ... FAILED
+test result: FAILED. 23 passed; 2 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::a_footer_inside_quotes_or_the_own_prompt_is_not_a_modal' (1206690) panicked at crates/loom-engine/src/modal/tests.rs:358:5:
+  left: None
+ right: Some("unknown-modal")
+thread 'modal::tests::only_a_closing_quote_right_after_the_footer_quotes_it' (1206699) panicked at crates/loom-engine/src/modal/tests.rs:397:9:
+== m6154 the-right-curly-double-quote-is-not-a-quote  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  0x201c | 0x201d | 0x2018 | 0x2019
++  0x201c | 0x2018 | 0x2019
+m6154 KILLED ran=25 failed=1
+test modal::tests::only_a_closing_quote_right_after_the_footer_quotes_it ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::only_a_closing_quote_right_after_the_footer_quotes_it' (1207021) panicked at crates/loom-engine/src/modal/tests.rs:397:9:
+  left: false
+ right: true
+== m6155 the-echo-fragment-ignores-the-open-turn  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  (echo_turn_open && footer_is_own_echo_fragment(
++  (true && footer_is_own_echo_fragment(
+m6155 KILLED ran=25 failed=2
+test modal::tests::a_footer_chunk_landing_mid_render_of_the_own_prompt_is_ignored_only_while_its_turn_is_open ... FAILED
+test modal::tests::a_footer_inside_quotes_or_the_own_prompt_is_not_a_modal ... FAILED
+test result: FAILED. 23 passed; 2 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::a_footer_chunk_landing_mid_render_of_the_own_prompt_is_ignored_only_while_its_turn_is_open' (1207333) panicked at crates/loom-engine/src/modal/tests.rs:427:5:
+  left: None
+ right: Some("unknown-modal")
+thread 'modal::tests::a_footer_inside_quotes_or_the_own_prompt_is_not_a_modal' (1207334) panicked at crates/loom-engine/src/modal/tests.rs:358:5:
+== m6156 no-minimum-context-before-the-footer  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  if footer.start - from < ECHO_MIN_UNITS {
++  if false {
+m6156 KILLED ran=25 failed=1
+test modal::tests::a_footer_that_continues_the_own_prompt_is_a_fragment_of_it ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::a_footer_that_continues_the_own_prompt_is_a_fragment_of_it' (1207650) panicked at crates/loom-engine/src/modal/tests.rs:418:5:
+== m6157 the-fragment-window-starts-at-the-frame-start  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  let from = footer.start.saturating_sub(ECHO_CONTEXT_UNITS);
++  let from = 0;
+m6157 KILLED ran=25 failed=1
+test modal::tests::a_footer_chunk_landing_mid_render_of_the_own_prompt_is_ignored_only_while_its_turn_is_open ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::a_footer_chunk_landing_mid_render_of_the_own_prompt_is_ignored_only_while_its_turn_is_open' (1207970) panicked at crates/loom-engine/src/modal/tests.rs:426:5:
+  left: Some("unknown-modal")
+ right: None
+== m6158 a-quoted-footer-still-reaches-the-classifier  file=crates/loom-engine/src/modal.rs  filter=modal::tests
+-  classify_specific(name, &flat, &low, live_footer)
++  classify_specific(name, &flat, &low, footer.as_ref())
+m6158 KILLED ran=25 failed=1
+test modal::tests::a_quoted_footer_gives_the_specific_classifier_no_footer ... FAILED
+test result: FAILED. 24 passed; 1 failed; 0 ignored; 0 measured; 308 filtered out; finished in 0.01s
+thread 'modal::tests::a_quoted_footer_gives_the_specific_classifier_no_footer' (1208295) panicked at crates/loom-engine/src/modal/tests.rs:436:5:
+  left: Some("workspace-trust")
+ right: None
+EXIT-mutants=0
+EXIT=0

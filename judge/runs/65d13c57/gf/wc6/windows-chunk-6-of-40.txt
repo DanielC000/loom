@@ -1,0 +1,88 @@
+RAM-GATE FreePhysicalMemory=13481188KB min=2621440KB waited=6s at 2026-12-18T12:03:03.098Z
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\dist\index.js
+chunk 6/40: 35 of 1386 scenarios
+board-column-order
+connections-api-key-limits-and-no-tool-surface
+merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result
+db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one
+db-delivered-message-index-is-recreated-at-boot-once
+db-profile-delete-reset-and-assignment-leave-agents-spawnable
+db-a-a-resume-of-an-exited-manager-in-a-barred-project-is-refused-and-leaves-its-live-worker-alone
+merge-unstaged-edits-and-a-moved-submodule-never-block-a-landing-and-survive-a-conflict-cleanup
+db-reconcile-b-a-dangling-request-resolved-for-one-row-in-a-boot-is-not-resolved-again-for-the-other-rows-sharing-its-branch
+merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-latch-keeps-the-file-and-both-return-on-a-restart-until-it-is-cleared-by-id
+merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-safety-tmp-latch-files-each-carry-their-own-files-wording
+skills-a-session-places-every-store-skill-keeps-the-repos-own-and-removes-a-deleted-skill-on-resume
+merge-batch-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs
+merge-batch-keeps-reporting-a-retained-branch-held-after-its-branch-is-deleted-by-hand
+merge-quarantine-boot-moves-a-stale-key-latch-and-drops-its-own-file-name-from-the-files-its-entry-still-needs
+wake-that-has-fired-no-longer-parks-its-worker-as-wake-parked
+mcp-connection-plain-http-opt-in-is-for-private-hosts-only
+mcp-a-second-worker-recycle-of-the-same-worker-is-refused-and-spawns-nothing
+mcp-manager-agent-tools-resolve-an-id-prefix-like-the-reads-and-never-reach-another-project
+mcp-merge-confirm-warns-about-a-missing-gate-unless-the-project-is-gateless-by-design
+worker-park-at-the-pending-wake-maximum-is-refused-too-many-wakes-and-changes-nothing
+pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn
+pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-was-delivered
+pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+ws-fleet-refuses-a-connection-past-the-cap
+rest-credential-answer-provisions-a-connection-and-never-returns-the-secret
+rest-usage-limits-serves-an-unpolled-status-when-the-usage-poller-is-suppressed
+rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it
+connections-ssh-create-edit-and-guards
+e2e-card-policies-match-unmet-waive
+mcp-protocol-edges
+merge-gate-interval-and-ungated-landing-check
+rest-profiles-seeded
+setup-templates-and-end-me
+
+(node:1060) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  board-column-order  PUT columns/order reorders the columns by key, refuses a stale or malformed list, and an unknown project is 404  (9 checks, 1573ms)
+PASS  connections-api-key-limits-and-no-tool-surface  an API-key create refuses missing and over-long fields without writing a row, and no MCP surface exposes a connection tool  (13 checks, 12823ms)
+        > callSettled b1-db-r13-batch.mjs:10<-b1-db-r13-batch.mjs:64 merge_batch: went pending (op 8ca8f538-cbed-448e-a5f3-7bd3568455c9) 12380ms
+        > callSettled b1-db-r13-batch.mjs:10<-b1-db-r13-batch.mjs:70 merge_batch: answered 2968ms
+PASS  merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result  a second merge_batch for the same candidate set, fired while the first batch's gate is held, attaches to the first: the gate runs once and both callers get the same op id and the same landed commits  (8 checks, 64859ms)
+PASS  db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one  a restart replaces the deferral of a still-due enabled schedule with a missed-fire record and event and a later due time, clears a disabled schedule's deferral without an event, leaves a deferral whose due time is in the future, and fires nothing  (15 checks, 9348ms)
+PASS  db-delivered-message-index-is-recreated-at-boot-once  the partial index over delivered message ids exists on a fresh DB, comes back at the next boot after it was dropped, and a further boot does not duplicate it  (3 checks, 5739ms)
+PASS  db-profile-delete-reset-and-assignment-leave-agents-spawnable  deleting a profile succeeds and an unknown id is a no-op, an agent that still names the deleted profile spawns as a plain session with its own prompt, resetting an edited bundled profile restores every shipped field on the same row while an unknown id and a user-made profile answer 404, an agent's profile is set, kept by a patch that omits it and cleared by null, and a manager-profile agent spawns as a manager by default but as a plain session when started plain  (21 checks, 10851ms)
+PASS  db-a-a-resume-of-an-exited-manager-in-a-barred-project-is-refused-and-leaves-its-live-worker-alone  resuming an exited manager whose project is bound to the workspace home path is refused with a 409 and the bar's text, leaves its row exited and its still-live worker live under it, files one manager_session_barred event with source resume naming that worker, and the same resume succeeds once the project is bound to an ordinary repo again  (7 checks, 25704ms)
+PASS  merge-unstaged-edits-and-a-moved-submodule-never-block-a-landing-and-survive-a-conflict-cleanup  an unstaged edit to a tracked file and a submodule checked out ahead of its recorded commit do not block a landing and are left as they were, and a landing refused for a real conflict (before its squash phase), or because main gained a conflicting commit during the gate (a gate-base refusal before any write), leaves an unrelated unstaged edit untouched  (16 checks, 143466ms)
+PASS  db-reconcile-b-a-dangling-request-resolved-for-one-row-in-a-boot-is-not-resolved-again-for-the-other-rows-sharing-its-branch  three stopped session rows share one branch whose card is done and none has a merge_done: the boot files one reconciling merge_done for the three  (3 checks, 29232ms)
+PASS  merge-quarantine-clear-of-one-of-two-missing-folders-sharing-a-torn-latch-keeps-the-file-and-both-return-on-a-restart-until-it-is-cleared-by-id  a clear by path of one of two missing folders sharing a torn latch answers that the latch is kept for the other and both are listed again after a restart; a clear by the latch id lifts both for good  (7 checks, 6264ms)
+PASS  merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-safety-tmp-latch-files-each-carry-their-own-files-wording  at the boot each of two missing folders sharing a torn json file and a torn safety-tmp residue is listed once per file, and the two reasons are the wording of the json file and the wording of the safety-tmp residue, the same for both folders  (2 checks, 3097ms)
+PASS  skills-a-session-places-every-store-skill-keeps-the-repos-own-and-removes-a-deleted-skill-on-resume  a plain session places each store skill with a readable SKILL.md, leaves the repo's own skill alone, records exactly the placed names under its own id in the manifest, lists each placed skill once in the exclude file and never the repo's own, a second session adds no duplicate line, and after the skill is deleted a resume of the first session removes its copy and keeps the others and the repo's own  (11 checks, 9539ms)
+        > callSettled b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:92<-b1-fsgit-r38-landing-first-sight-seed-vs-repopath-rebind.mjs:26 merge_batch: answered 6339ms
+PASS  merge-batch-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs  a first batch whose project is PATCHed to a different repo while its gate runs still lands but seeds no watermark under the key that now names the other repo  (10 checks, 52649ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:92 merge_batch: answered 7774ms
+        > callSettled b1-fsgit-r5-latelanding.mjs:96<-runner.mjs:292 merge_batch: answered 208ms
+        > callSettled b1-fsgit-r5-latelanding.mjs:101<-runner.mjs:292 merge_batch: answered 318ms
+PASS  merge-batch-keeps-reporting-a-retained-branch-held-after-its-branch-is-deleted-by-hand  a branch a batch retained is reported held, not started, with a reason naming worker_merge and that its commits were never gated, in a later batch, and still so once its branch ref was deleted by hand, with main unmoved  (9 checks, 55743ms)
+PASS  merge-quarantine-boot-moves-a-stale-key-latch-and-drops-its-own-file-name-from-the-files-its-entry-still-needs  a latch filed under the old key of a subfolder project, whose entry also lists that same file name as one it still needs, is moved at boot to the key of the enclosing repository: the old file is gone, the moved file and the listed entry no longer name the old file, and a clear of the project lifts it for good  (9 checks, 6371ms)
+PASS  wake-that-has-fired-no-longer-parks-its-worker-as-wake-parked  a worker that reported progress and one that never reported, each holding a wake, get the wake's note once when it fires and find the wake gone from their lists, and their next idle edges draw the parked-awaiting-your-reply notice for the reported one and the did-NOT-report notice for the unreported one, neither saying own scheduled wake, delivered to a manager that was busy at those edges  (16 checks, 111057ms)
+PASS  mcp-connection-plain-http-opt-in-is-for-private-hosts-only  a connection's plain-http opt-in defaults off, is accepted only for a private or loopback host form without a default port or a scheme, rejects a public literal or a non-boolean on create and on edit, and no agent tool surface can manage connections  (17 checks, 15467ms)
+PASS  mcp-a-second-worker-recycle-of-the-same-worker-is-refused-and-spawns-nothing  worker_recycle on a worker already recycled answers the already-recycled refusal, whole, creates no second successor, and leaves the first as the one session recycled from it  (4 checks, 26472ms)
+PASS  mcp-manager-agent-tools-resolve-an-id-prefix-like-the-reads-and-never-reach-another-project  a manager's agent_get, agent_update and agent_assign_profile take the 8-character id prefix, name both candidates for an ambiguous prefix and change neither, answer agent not found for an unknown prefix, never resolve another project's agent by prefix and refuse its full id as outside the project; the Lead's agent_get, agent_update and profile_assign resolve the same way  (32 checks, 13245ms)
+PASS  mcp-merge-confirm-warns-about-a-missing-gate-unless-the-project-is-gateless-by-design  a landing on a gateless project reads the unverified warning naming the project, a project flagged noGateByDesign lands with no warning, and a configured gate lands with no warning whether or not the flag is set  (6 checks, 113275ms)
+PASS  worker-park-at-the-pending-wake-maximum-is-refused-too-many-wakes-and-changes-nothing  worker_park of an idle worker that already holds ten pending wakes is refused too-many-wakes, whole, naming wake_cancel, and files no wake and no event, and the same worker parks once one wake is cancelled  (14 checks, 29606ms)
+PASS  pty-wake-fires-once-each-as-a-turn-of-its-own-after-thirty-seconds-skips-a-cancelled-and-a-later-one-resumes-a-stopped-session-and-waits-out-a-busy-sessions-turn  three wakes of an idle manager due together fire once each, each as a turn of its own carrying its own note in the whole wake text with a set time exactly the time the daemon recorded the wake at, without restarting the live manager, a cancelled wake and one due in an hour do not fire and the one-shot wakes have left the list, a wake due for a stopped manager resumes it and is delivered to the resumed engine once, and a wake due while its session sleeps in a turn has left the list and filed its fired event and a queued record but reaches the engine only after that turn  (16 checks, 121346ms)
+PASS  pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-was-delivered  with a budget that fits some but not all equal-size pinned notes the first kickoff takes the newest notes and drops the oldest, successive kickoffs rotate so that every note is delivered at least once, and a dropped note is marked as never delivered exactly while no earlier kickoff carried it  (12 checks, 61931ms)
+PASS  pty-failing-gate-notes-carry-a-trigger-line-for-a-card-watching-the-failing-test-file-and-no-line-where-none-watches  a merge whose gate fails naming widget.spec.js sends the manager a rejection note carrying one deferred-trigger line naming that file and the card watching it, with the pointer and retention wording, a worker's self-check that fails late the same way sends the worker a gate-failed note carrying that line too, and the same failure in a project where no card watches it carries no trigger line  (18 checks, 89692ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 7140ms)
+PASS  ws-fleet-refuses-a-connection-past-the-cap  the 65th simultaneous /ws/fleet connection is closed 1013 with 'too many fleet connections' and never receives hello, existing sockets keep working, and a freed slot admits a new one  (6 checks, 5213ms)
+PASS  rest-credential-answer-provisions-a-connection-and-never-returns-the-secret  answering a provisioning credential ask creates its Connection first (a refused target or a same-named api-key or oauth connection leaves the request pending and the connections untouched), records the connection and a pending or none binding state, reads answered while pulling back honest acknowledgement texts and the non-secret provisioning fields, and the plaintext is in none of the responses  (35 checks, 6524ms)
+PASS  rest-usage-limits-serves-an-unpolled-status-when-the-usage-poller-is-suppressed  a daemon started with LOOM_SUPPRESS_USAGE_POLLER=1 answers GET /api/usage/limits 200 with available false, the never-polled reason and no fetch time, so it never reads or serves the host's plan usage  (1 checks, 1388ms)
+PASS  rest-companion-status-flips-to-alerting-after-twenty-turns-without-a-reply-records-one-event-and-a-landed-reply-clears-it  a provisioned companion's status row carries its runtime counters beside the threshold of twenty and reads not alerting at a baseline, stays not alerting through nineteen further turns without a reply, reads alerting on the twentieth with the alert turn equal to its turn count and exactly one companion_zero_reply_detected event, stays alerting without a second event, and a landed chat_reply clears the flag and the alert turn; the single route mirrors its list row and answers 404 for an unknown session, and the config read carries none of the runtime keys  (15 checks, 19953ms)
+PASS  connections-ssh-create-edit-and-guards  an SSH connection needs a parseable key and a pinned fingerprint, edits are validated, and a re-pin refuses a stale or unreadable fingerprint  (32 checks, 949ms)
+PASS  e2e-card-policies-match-unmet-waive  a stored policy marks only matching cards unmet, a waiver needs a reason and flips the verdict, revoking restores it, and card ids are resolved to full ids or refused  (19 checks, 206ms)
+PASS  mcp-protocol-edges  an MCP mount negotiates the protocol version, answers unknown methods, malformed bodies, missing params, a missing Accept, batches, notifications, GET and DELETE as recorded (deviations from the spec, findings F2 to F5, are pinned here)  (18 checks, 7496ms)
+PASS  merge-gate-interval-and-ungated-landing-check  with a merge-gate interval N the first N landings skip the gate and the next runs it; the ungated-landing safety net can refuse an ungated landing without spending its turn  (9 checks, 79229ms)
+PASS  rest-profiles-seeded  bundled profiles are seeded with stable names and roles  (2 checks, 1414ms)
+PASS  setup-templates-and-end-me  template_list and template_apply stand up a template in a user project once and refuse the reserved home; end_me stops the calling session  (12 checks, 10956ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+35/35 scenarios green, 447 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 6/40 EXIT=0
+EXIT=0

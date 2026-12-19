@@ -1,0 +1,564 @@
+RAM-GATE FreePhysicalMemory=13223428KB min=2621440KB waited=3s at 2026-12-15T15:36:59.224Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded opaque-debug v0.3.1
+  Downloaded getrandom v0.3.4
+  Downloaded aead v0.5.2
+  Downloaded dyn-clone v1.0.20
+  Downloaded equivalent v1.0.3
+  Downloaded matchers v0.2.0
+  Downloaded cpufeatures v0.2.17
+  Downloaded windows-interface v0.59.3
+  Downloaded block-buffer v0.12.1
+  Downloaded cipher v0.4.4
+  Downloaded crypto-common v0.1.7
+  Downloaded crypto-common v0.2.2
+  Downloaded cfg-if v1.0.5
+  Downloaded potential_utf v0.1.6
+  Downloaded ref-cast-impl v1.0.27
+  Downloaded percent-encoding v2.3.2
+  Downloaded futures-macro v0.3.34
+  Downloaded ghash v0.5.1
+  Downloaded futures-task v0.3.34
+  Downloaded itoa v1.0.19
+  Downloaded futures-sink v0.3.34
+  Downloaded serde_urlencoded v0.7.1
+  Downloaded futures-core v0.3.34
+  Downloaded futures-io v0.3.34
+  Downloaded lazy_static v1.5.1
+  Downloaded cpufeatures v0.3.1
+  Downloaded generic-array v0.14.7
+  Downloaded inout v0.1.4
+  Downloaded form_urlencoded v1.2.2
+  Downloaded httpdate v1.0.3
+  Downloaded idna_adapter v1.2.2
+  Downloaded sha1 v0.10.7
+  Downloaded tower-service v0.3.3
+  Downloaded quote v1.0.47
+  Downloaded async-trait v0.1.92
+  Downloaded atomic-waker v1.1.2
+  Downloaded autocfg v1.5.1
+  Downloaded axum-core v0.5.6
+  Downloaded data-encoding v2.11.1
+  Downloaded displaydoc v0.2.7
+  Downloaded find-msvc-tools v0.1.15
+  Downloaded pin-project-lite v0.2.17
+  Downloaded polyval v0.6.2
+  Downloaded fallible-iterator v0.3.0
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded pkg-config v0.3.34
+  Downloaded ppv-lite86 v0.2.21
+  Downloaded digest v0.11.3
+  Downloaded ctr v0.9.2
+  Downloaded pastey v0.2.3
+  Downloaded foldhash v0.2.0
+  Downloaded futures-executor v0.3.34
+  Downloaded http-body v1.1.0
+  Downloaded mime v0.3.18
+  Downloaded http-body-util v0.1.5
+  Downloaded anyhow v1.0.104
+  Downloaded block-buffer v0.10.4
+  Downloaded digest v0.10.7
+  Downloaded rand_core v0.9.5
+  Downloaded tower-layer v0.3.3
+  Downloaded chacha20 v0.10.2
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded futures-channel v0.3.34
+  Downloaded getrandom v0.2.17
+  Downloaded hashlink v0.12.2
+  Downloaded hybrid-array v0.4.15
+  Downloaded matchit v0.8.4
+  Downloaded once_cell v1.21.4
+  Downloaded subtle v2.6.1
+  Downloaded tokio-macros v2.7.2
+  Downloaded windows-numerics v0.3.1
+  Downloaded httparse v1.10.1
+  Downloaded litemap v0.8.3
+  Downloaded bitflags v2.13.2
+  Downloaded const-oid v0.10.3
+  Downloaded getrandom v0.4.3
+  Downloaded log v0.4.35
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded version_check v0.9.5
+  Downloaded futures v0.3.34
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded icu_provider v2.4.0
+  Downloaded num-traits v0.2.19
+  Downloaded proc-macro2 v1.0.107
+  Downloaded sync_wrapper v1.0.2
+  Downloaded thread_local v1.1.10
+  Downloaded untrusted v0.9.0
+  Downloaded windows-result v0.4.1
+  Downloaded windows-strings v0.5.1
+  Downloaded base64 v0.22.1
+  Downloaded base64 v0.23.1
+  Downloaded bytes v1.12.1
+  Downloaded icu_locale_core v2.4.0
+  Downloaded yoke-derive v0.8.4
+  Downloaded icu_collections v2.4.0
+  Downloaded memchr v2.8.3
+  Downloaded rand v0.9.5
+  Downloaded rand v0.10.4
+  Downloaded indexmap v2.14.2
+  Downloaded mio v1.2.5
+  Downloaded universal-hash v0.5.1
+  Downloaded utf8_iter v1.1.0
+  Downloaded windows-implement v0.60.2
+  Downloaded windows-link v0.2.1
+  Downloaded http v1.5.0
+  Downloaded ntapi v0.4.3
+  Downloaded rustls-pki-types v1.16.0
+  Downloaded rustls-webpki v0.103.17
+  Downloaded serde_derive_internals v0.30.0
+  Downloaded serde_path_to_error v0.1.20
+  Downloaded sha2 v0.11.1
+  Downloaded shlex v2.0.1
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded aes v0.8.4
+  Downloaded cc v1.11.2
+  Downloaded hyper-util v0.1.21
+  Downloaded icu_properties v2.4.0
+  Downloaded rand_chacha v0.9.0
+  Downloaded aes-gcm v0.10.3
+  Downloaded aho-corasick v1.1.5
+  Downloaded hashbrown v0.17.1
+  Downloaded idna v1.1.0
+  Downloaded axum v0.8.9
+  Downloaded futures-util v0.3.34
+  Downloaded hyper v1.12.0
+  Downloaded icu_properties_data v2.4.0
+  Downloaded chrono v0.4.45
+  Downloaded slab v0.4.12
+  Downloaded windows-threading v0.2.1
+  Downloaded synstructure v0.14.0
+  Downloaded tracing-log v0.2.0
+  Downloaded sse-stream v0.2.6
+  Downloaded zerofrom v0.1.8
+  Downloaded zeroize v1.9.2
+  Downloaded schemars_derive v1.2.3
+  Downloaded tokio-tungstenite v0.29.0
+  Downloaded utf_types v1.0.0
+  Downloaded windows-collections v0.3.2
+  Downloaded windows-future v0.3.2
+  Downloaded zerovec-derive v0.11.7
+  Downloaded zmij v1.0.23
+  Downloaded rand_core v0.10.1
+  Downloaded ref-cast v1.0.27
+  Downloaded thiserror v2.0.21
+  Downloaded writeable v0.6.4
+  Downloaded thiserror-impl v2.0.21
+  Downloaded icu_normalizer v2.4.0
+  Downloaded libc v0.2.191
+  Downloaded tokio-rustls v0.26.6
+  Downloaded tinystr v0.8.5
+  Downloaded smallvec v1.16.5
+  Downloaded unicode-ident v1.0.27
+  Downloaded unicode-general-category v1.1.0
+  Downloaded tokio-stream v0.1.19
+  Downloaded windows-core v0.62.2
+  Downloaded ryu v1.0.23
+  Downloaded serde_core v1.0.229
+  Downloaded serde_derive v1.0.229
+  Downloaded sharded-slab v0.1.7
+  Downloaded tracing-attributes v0.1.31
+  Downloaded tinyvec v1.13.3
+  Downloaded yoke v0.8.4
+  Downloaded socket2 v0.6.5
+  Downloaded tracing-core v0.1.36
+  Downloaded tungstenite v0.29.0
+  Downloaded uuid v1.29.2
+  Downloaded schemars v1.2.3
+  Downloaded serde v1.0.229
+  Downloaded libsqlite3-sys v0.40.0
+  Downloaded url v2.5.8
+  Downloaded zerotrie v0.2.5
+  Downloaded tower v0.5.3
+  Downloaded typenum v1.20.1
+  Downloaded unicode-normalization v0.1.24
+  Downloaded zerovec v0.11.9
+  Downloaded tokio-util v0.7.20
+  Downloaded serde_json v1.0.154
+  Downloaded rusqlite v0.43.0
+  Downloaded tracing-subscriber v0.3.23
+  Downloaded vcpkg v0.2.15
+  Downloaded sysinfo v0.40.5
+  Downloaded zerocopy v0.8.66
+  Downloaded syn v2.0.119
+  Downloaded rustls v0.23.47
+  Downloaded regex-syntax v0.8.11
+  Downloaded syn v3.0.10
+  Downloaded tracing v0.1.44
+  Downloaded regex-automata v0.4.18
+  Downloaded rmcp v3.10.0
+  Downloaded tokio v1.54.1
+  Downloaded winapi v0.3.9
+  Downloaded ring v0.17.14
+  Downloaded windows-sys v0.61.2
+  Downloaded windows v0.62.2
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling windows-link v0.2.1
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling version_check v0.9.5
+   Compiling bytes v1.12.1
+   Compiling generic-array v0.14.7
+   Compiling stable_deref_trait v1.2.1
+   Compiling windows-sys v0.61.2
+   Compiling memchr v2.8.3
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling futures-core v0.3.34
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling crypto-common v0.1.7
+   Compiling foldhash v0.2.0
+   Compiling once_cell v1.21.4
+   Compiling hashbrown v0.17.1
+   Compiling litemap v0.8.3
+   Compiling serde v1.0.229
+   Compiling synstructure v0.14.0
+   Compiling utf_types v1.0.0
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling writeable v0.6.4
+   Compiling cc v1.11.2
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling zmij v1.0.23
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive v1.0.229
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling tracing-core v0.1.36
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.154
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling thiserror-impl v2.0.21
+   Compiling tracing-attributes v0.1.31
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling futures-channel v0.3.34
+   Compiling form_urlencoded v1.2.2
+   Compiling tracing v0.1.44
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling futures-macro v0.3.34
+   Compiling getrandom v0.3.4
+   Compiling cpufeatures v0.2.17
+   Compiling futures-task v0.3.34
+   Compiling futures-io v0.3.34
+   Compiling slab v0.4.12
+   Compiling idna_adapter v1.2.2
+   Compiling chrono v0.4.45
+   Compiling unicode-general-category v1.1.0
+   Compiling idna v1.1.0
+   Compiling futures-util v0.3.34
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling subtle v2.6.1
+   Compiling rand_core v0.10.1
+   Compiling zerocopy v0.8.66
+   Compiling zeroize v1.9.2
+   Compiling getrandom v0.4.3
+   Compiling tinyvec v1.13.3
+   Compiling unicode-normalization v0.1.24
+   Compiling url v2.5.8
+   Compiling cpufeatures v0.3.1
+   Compiling httparse v1.10.1
+   Compiling block-buffer v0.12.1
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling crypto-common v0.2.2
+   Compiling ring v0.17.14
+   Compiling inout v0.1.4
+   Compiling tower-service v0.3.3
+   Compiling vcpkg v0.2.15
+   Compiling const-oid v0.10.3
+   Compiling pkg-config v0.3.34
+   Compiling digest v0.11.3
+   Compiling libsqlite3-sys v0.40.0
+   Compiling cipher v0.4.4
+   Compiling universal-hash v0.5.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.9.5
+   Compiling windows-interface v0.59.3
+   Compiling ppv-lite86 v0.2.21
+   Compiling windows-implement v0.60.2
+   Compiling block-buffer v0.10.4
+   Compiling windows-result v0.4.1
+   Compiling windows-strings v0.5.1
+   Compiling opaque-debug v0.3.1
+   Compiling ref-cast v1.0.27
+   Compiling log v0.4.35
+   Compiling windows-core v0.62.2
+   Compiling polyval v0.6.2
+   Compiling digest v0.10.7
+   Compiling rand_chacha v0.9.0
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling base64 v0.23.1
+   Compiling schemars_derive v1.2.3
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling ghash v0.5.1
+   Compiling ctr v0.9.2
+   Compiling aes v0.8.4
+   Compiling futures-executor v0.3.34
+   Compiling chacha20 v0.10.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling hashlink v0.12.2
+   Compiling aead v0.5.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling fallible-iterator v0.3.0
+   Compiling atomic-waker v1.1.2
+   Compiling data-encoding v2.11.1
+   Compiling httpdate v1.0.3
+   Compiling dyn-clone v1.0.20
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling rmcp v3.10.0
+   Compiling tower-layer v0.3.3
+   Compiling rustls v0.23.47
+   Compiling sync_wrapper v1.0.2
+   Compiling bitflags v2.13.2
+   Compiling winapi v0.3.9
+   Compiling tungstenite v0.29.0
+   Compiling rusqlite v0.43.0
+   Compiling hyper v1.12.0
+   Compiling schemars v1.2.3
+   Compiling aes-gcm v0.10.3
+   Compiling rustls-webpki v0.103.17
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling loom-pty v0.0.0 (D:\a\loom\loom\crates\loom-pty)
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling windows-threading v0.2.1
+   Compiling libc v0.2.191
+   Compiling regex-syntax v0.8.11
+   Compiling ryu v1.0.23
+   Compiling ntapi v0.4.3
+   Compiling pastey v0.2.3
+   Compiling mime v0.3.18
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling windows-future v0.3.2
+   Compiling regex-automata v0.4.18
+   Compiling loom-keys v0.0.0 (D:\a\loom\loom\crates\loom-keys)
+   Compiling hyper-util v0.1.21
+   Compiling loom-store v0.0.0 (D:\a\loom\loom\crates\loom-store)
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (D:\a\loom\loom\crates\loom-skills)
+   Compiling windows-collections v0.3.2
+   Compiling windows-numerics v0.3.1
+   Compiling loom-setup-host v0.0.0 (D:\a\loom\loom\crates\loom-setup-host)
+   Compiling matchit v0.8.4
+   Compiling lazy_static v1.5.1
+   Compiling anyhow v1.0.104
+   Compiling base64 v0.22.1
+   Compiling sharded-slab v0.1.7
+   Compiling axum v0.8.9
+   Compiling windows v0.62.2
+   Compiling loom-mcp v0.0.0 (D:\a\loom\loom\crates\loom-mcp)
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-engine v0.0.0 (D:\a\loom\loom\crates\loom-engine)
+   Compiling tracing-log v0.2.0
+   Compiling nu-ansi-term v0.50.3
+   Compiling thread_local v1.1.10
+   Compiling loom-authz v0.0.0 (D:\a\loom\loom\crates\loom-authz)
+   Compiling loom v0.0.0 (D:\a\loom\loom\crates\loom)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-gateway v0.0.0 (D:\a\loom\loom\crates\loom-gateway)
+   Compiling loom-session v0.0.0 (D:\a\loom\loom\crates\loom-session)
+   Compiling sysinfo v0.40.5
+warning: unused import: `AtomicBool`
+ --> crates\loom\tests\boot_order.rs:9:25
+  |
+9 | use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+  |                         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (test "boot_order") generated 1 warning (run `cargo fix --test "boot_order" -p loom` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 01s
+     Running unittests src\lib.rs (target\debug\deps\loom-42fb4bdb7e563d96.exe)
+
+running 1 test
+test env::tests::a_windows_home_or_work_root_with_a_segment_ending_in_a_dot_or_space_is_refused ... FAILED
+
+failures:
+
+---- env::tests::a_windows_home_or_work_root_with_a_segment_ending_in_a_dot_or_space_is_refused stdout ----
+
+thread 'env::tests::a_windows_home_or_work_root_with_a_segment_ending_in_a_dot_or_space_is_refused' (1788) panicked at crates\loom\src\env.rs:775:78:
+called `Result::unwrap_err()` on an `Ok` value: "C:\\data\\loom."
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    env::tests::a_windows_home_or_work_root_with_a_segment_ending_in_a_dot_or_space_is_refused
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 905 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom --lib`
+     Running unittests src\main.rs (target\debug\deps\loom-309ab66f87e9c060.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\boot_order.rs (target\debug\deps\boot_order-ee77cd7825be4873.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 54 filtered out; finished in 0.00s
+
+     Running tests\build_script.rs (target\debug\deps\build_script-9f3dceda124cd5b2.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests\cap_drain_registry.rs (target\debug\deps\cap_drain_registry-ec66f3ccced3053f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests\claim_builder.rs (target\debug\deps\claim_builder-8f268a5644223fd4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+     Running tests\close_releases_home.rs (target\debug\deps\close_releases_home-6107543bd9ebc71c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests\env_manifest.rs (target\debug\deps\env_manifest-0ea3de1ea629db47.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests\failed_boot_release.rs (target\debug\deps\failed_boot_release-121f2c216cc384f9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests\fleet_signals.rs (target\debug\deps\fleet_signals-14808ff3381d6416.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests\gitignore.rs (target\debug\deps\gitignore-749e5d424cc3cc72.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests\home_normalised_once.rs (target\debug\deps\home_normalised_once-d2ea4a6a39060960.exe)
+
+running 1 test
+test a_refused_windows_home_never_creates_a_directory ... FAILED
+
+failures:
+
+---- a_refused_windows_home_never_creates_a_directory stdout ----
+
+thread 'a_refused_windows_home_never_creates_a_directory' (8448) panicked at crates\loom\tests\home_normalised_once.rs:147:9:
+"loom.": Ok(Env { home_raw: "<home>\\AppData\\Local\\Temp\\loom-lhno-trail-2956\\loom.", home: "<home>\\AppData\\Local\\Temp\\loom-lhno-trail-2956\\loom.", port: 0, user_home: None, project_work_root: "<home>\\AppData\\Local\\Temp\\loom-lhno-trail-2956\\loom.-projects", dev: false, test: false, log_message_content: false, supervised: false, scheduler_enabled: false, suppress_first_run_launch: false, suppress_usage_poller: false, pass_anthropic_env: false, pass_openai_env: false, allow_real_home_in_session: false, daemon_home_stamp: None, pty_use_conpty_dll: false, python_no_provision: false, github_mcp_no_provision: false, npm_pinned_no_provision: false, prior_crashlog: false, gate_timeout_extend_enabled: true, obsidian_autostart: false, packaged: None, version: None, supervisor_iteration: None, web_dist: None, repo_root: None, asset_skills: None, claude_bin: None, codescape_bin: None, github_mcp_bin: None, markitdown_bin: None, obsidian_preflight: None, npm_registry: "https://registry.npmjs.org", backup_interval_ms: None, memory_dedup_watch_interval_ms: None, vault_push_check_interval_ms: None, gate_timing_read_cap_bytes: 16777216.0, trust_lock_ms: 5000.0, transient_fs_retry_limit: 12.0, prompt_mismatch_resolve_window_ms: 600000.0, root_creation_capture_retry_attempts: 5.0, root_reap_enumeration_concurrency: 4.0, codex_boot_ready_timeout_ms: 45000.0, recycle_successor_settle_timeout_ms: 55000.0, layer: EnvLayer { idle_nudge_minutes: None, backup_interval_minutes: None, gate_retry: GateRetryOverride { enabled: None, settle_ms: None }, update_check_interval_ms: None, watchers: WatcherOverride { context_watch_ms: None, idle_watch_ms: None, rate_limit_watch_ms: None, usage_poll_ms: None, wake_ms: None, scheduler_ms: None, reconcile_ms: None, snapshot_ms: None, crash_recovery_watch_ms: None, poll_ms: None } }, knobs: Knobs { agent_coalesce_max_bytes: 20000.0, agent_coalesce_max_count: 5.0, auto_retire_idle_wait_ms: 25000.0, claude_boot_dialog_stuck_timeout_ms: 150000.0, first_turn_stale_ms: 30000.0, flush_confirm_max_polls: 50.0, flush_confirm_poll_ms: 100.0, gate_extend_idle_ms: 60000.0, gate_timeout_breaker_threshold: 3.0, give_up_confirm_settle_max_polls: 20.0, give_up_confirm_settle_poll_ms: 15.0, give_up_hold_ms: 20000.0, give_up_hold_scale_above_chars: 8000.0, give_up_hold_scale_bytes_per_ms: 1.0, give_up_hold_scale_max_extra_ms: 90000.0, give_up_recovery_alarm_threshold: 3.0, give_up_recovery_alarm_window_ms: 600000.0, give_up_remint_limit: 1.0, give_up_requeue_limit: 1.0, give_up_transcript_read_cap_bytes: 65536.0, graceful_gap_ms: 600.0, graceful_kill_ms: 6000.0, graceful_retry_ms: 2000.0, human_submit_confirm_hold_ms: 20000.0, kickoff_confirm_window_max_ms: 360000.0, kickoff_confirm_window_scale_bytes_per_ms: 0.1, mcp_dismiss_initial_delay_ms: 300.0, mcp_ready_timeout_ms: 9000.0, modal_dismiss_settle_ms: 1500.0, modal_hold_escalate_ms: 180000.0, mode_cycle_fallback_ms: 20000.0, mode_log_poll_ms: 500.0, mode_override_max_attempts: 3.0, posix_creation_time_match_tolerance_ms: 0.0, posix_root_creation_capture_slack_ms: 1000.0, pty_write_chunk_bytes: 1024.0, pty_write_chunk_delay_ms: 8.0, raw_owner_submit_ttl_ms: 30000.0, ready_fallback_absolute_ceiling_ms: 45000.0, ready_fallback_ms: 20000.0, reassert_settle_max_polls: 20.0, reassert_settle_poll_ms: 15.0, recycle_context_ratio: 0.0, recycle_successor_settle_flush_delay_ms: 3000.0, recycle_successor_settle_poll_ms: 250.0, recycle_successor_settle_slow_poll_ms: 15000.0, redirect_settle_ms: 1500.0, resume_gate_max_polls: 20.0, resume_gate_poll_ms: 150.0, resume_mode_max_polls: 15.0, resume_mode_max_presses: 4.0, resume_mode_poll_ms: 200.0, root_creation_capture_await_ms: 3000.0, root_creation_capture_slack_ms: 20.0, root_creation_match_tolerance_ms: 1.0, root_reap_creation_time_slack_ms: 5000.0, root_reap_enumeration_queue_timeout_ms: 30000.0, root_reap_kill_verify_delay_ms: 1000.0, session_log_rotate_bytes: 20971520.0, submit_enter_delay_ms: 150.0, submit_max_attempts: 4.0, submit_verify_timeout_ms: 900.0, upgrade_busy_wait_ms: 3000.0 }, inherited: ["LOOM_HOME", "LOOM_PORT"] })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    a_refused_windows_home_never_creates_a_directory
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom --test home_normalised_once`
+     Running tests\real_home_precheck.rs (target\debug\deps\real_home_precheck-e87f25ef3d05159f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests\recycle_carry.rs (target\debug\deps\recycle_carry-31ec450ccd1c6f63.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests\recycle_late.rs (target\debug\deps\recycle_late-9dc18199687fb733.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.00s
+
+     Running tests\resolve_spawn.rs (target\debug\deps\resolve_spawn-cb09a70510843698.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests\session_recorder.rs (target\debug\deps\session_recorder-c01988ea9823e8ab.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests\skill_warning.rs (target\debug\deps\skill_warning-53545164b99335f7.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests\spawn_world.rs (target\debug\deps\spawn_world-e9e90d23c2e5bec4.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 2 targets failed:
+    `-p loom --lib`
+    `-p loom --test home_normalised_once`
+EXIT=101

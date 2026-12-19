@@ -1,0 +1,105 @@
+RAM-GATE FreePhysicalMemory=24757800KB min=524288KB waited=1s at 2026-12-19T16:35:15.440Z
+# source sha (git get-tar-commit-id of the uploaded archive): 0fafe62e668c43a68b6dd10b6a9eef42afe0b099
+# leg: mutant-loom  args: m8805-boot-lines-never-warned.patch deny_roots
+DISK-FREE-KB 105239812
+MEM MemAvailable: 11355096 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-pty)
+   Compiling loom v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-session)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-store)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-setup-host)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-engine)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-skills)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/8e5b85c0-r6/tree-mutant/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 31.29s
+     Running unittests src/lib.rs (<home>/loom-judge/8e5b85c0-mutant-target/debug/deps/loom-56edbead389ddf3a)
+
+running 5 tests
+test boot::pin_tests::deny_roots::an_unsafe_config_dir_warns_once_and_the_opt_out_changes_only_the_wording ... FAILED
+test boot::pin_tests::deny_roots::a_safe_home_that_is_a_link_to_an_unsafe_directory_names_its_realpath ... FAILED
+test boot::pin_tests::deny_roots::an_unsafe_home_warns_once_with_the_refusal_wording_and_after_ensure_dirs ... FAILED
+test boot::pin_tests::deny_roots::both_unsafe_roots_warn_home_first_and_the_opt_out_still_warns ... FAILED
+test boot::pin_tests::deny_roots::safe_roots_say_nothing ... ok
+
+failures:
+
+---- boot::pin_tests::deny_roots::an_unsafe_config_dir_warns_once_and_the_opt_out_changes_only_the_wording stdout ----
+
+thread 'boot::pin_tests::deny_roots::an_unsafe_config_dir_warns_once_and_the_opt_out_changes_only_the_wording' (1360659) panicked at crates/loom/src/boot/pin_tests/deny_roots.rs:72:5:
+assertion `left == right` failed: 2026-12-19T16:35:47.984527Z  INFO loom::boot: [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead
+2026-12-19T16:35:47.984548Z  INFO loom::boot: [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+2026-12-19T16:35:47.984558Z  INFO loom::boot: [boot] seeded capability catalog row(s): github, image-gen, shadcn
+2026-12-19T16:35:47.984570Z  INFO loom::boot: [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+2026-12-19T16:35:47.984577Z  INFO loom::boot: [boot] seeded workspace auditor agent: Workspace Auditor
+2026-12-19T16:35:47.984583Z  INFO loom::boot: [boot] seeded companion agent: Companion
+2026-12-19T16:35:47.990543Z  INFO loom::backup: [boot] db-backup ticker on (every 60m, keep 48)
+2026-12-19T16:35:47.990849Z  WARN loom::boot: [boot] first-run: Lead on 3b9b8427-1747-4234-b0e9-4ffb832ac970 not started, no session service until P8-5
+
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- boot::pin_tests::deny_roots::a_safe_home_that_is_a_link_to_an_unsafe_directory_names_its_realpath stdout ----
+
+thread 'boot::pin_tests::deny_roots::a_safe_home_that_is_a_link_to_an_unsafe_directory_names_its_realpath' (1360658) panicked at crates/loom/src/boot/pin_tests/deny_roots.rs:121:5:
+assertion `left == right` failed: 2026-12-19T16:35:47.985471Z  INFO loom::boot: [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead
+2026-12-19T16:35:47.985488Z  INFO loom::boot: [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+2026-12-19T16:35:47.985497Z  INFO loom::boot: [boot] seeded capability catalog row(s): github, image-gen, shadcn
+2026-12-19T16:35:47.985503Z  INFO loom::boot: [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+2026-12-19T16:35:47.985508Z  INFO loom::boot: [boot] seeded workspace auditor agent: Workspace Auditor
+2026-12-19T16:35:47.985513Z  INFO loom::boot: [boot] seeded companion agent: Companion
+2026-12-19T16:35:47.991131Z  INFO loom::backup: [boot] db-backup ticker on (every 60m, keep 48)
+2026-12-19T16:35:47.991452Z  WARN loom::boot: [boot] first-run: Lead on 155735c2-d3d5-476e-85bb-880022bdb788 not started, no session service until P8-5
+
+  left: 0
+ right: 1
+
+---- boot::pin_tests::deny_roots::an_unsafe_home_warns_once_with_the_refusal_wording_and_after_ensure_dirs stdout ----
+
+thread 'boot::pin_tests::deny_roots::an_unsafe_home_warns_once_with_the_refusal_wording_and_after_ensure_dirs' (1360660) panicked at crates/loom/src/boot/pin_tests/deny_roots.rs:59:5:
+assertion `left == right` failed: 2026-12-19T16:35:47.986982Z  INFO loom::boot: [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead
+2026-12-19T16:35:47.986996Z  INFO loom::boot: [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+2026-12-19T16:35:47.987005Z  INFO loom::boot: [boot] seeded capability catalog row(s): github, image-gen, shadcn
+2026-12-19T16:35:47.987011Z  INFO loom::boot: [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+2026-12-19T16:35:47.987016Z  INFO loom::boot: [boot] seeded workspace auditor agent: Workspace Auditor
+2026-12-19T16:35:47.987020Z  INFO loom::boot: [boot] seeded companion agent: Companion
+2026-12-19T16:35:47.993858Z  INFO loom::backup: [boot] db-backup ticker on (every 60m, keep 48)
+2026-12-19T16:35:47.994209Z  WARN loom::boot: [boot] first-run: Lead on c7032c55-b76d-4112-bd50-289d14aeff36 not started, no session service until P8-5
+
+  left: 0
+ right: 1
+
+---- boot::pin_tests::deny_roots::both_unsafe_roots_warn_home_first_and_the_opt_out_still_warns stdout ----
+
+thread 'boot::pin_tests::deny_roots::both_unsafe_roots_warn_home_first_and_the_opt_out_still_warns' (1360661) panicked at crates/loom/src/boot/pin_tests/deny_roots.rs:92:5:
+2026-12-19T16:35:47.988080Z  INFO loom::boot: [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead
+2026-12-19T16:35:47.988097Z  INFO loom::boot: [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+2026-12-19T16:35:47.988106Z  INFO loom::boot: [boot] seeded capability catalog row(s): github, image-gen, shadcn
+2026-12-19T16:35:47.988111Z  INFO loom::boot: [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+2026-12-19T16:35:47.988116Z  INFO loom::boot: [boot] seeded workspace auditor agent: Workspace Auditor
+2026-12-19T16:35:47.988121Z  INFO loom::boot: [boot] seeded companion agent: Companion
+2026-12-19T16:35:47.994377Z  INFO loom::backup: [boot] db-backup ticker on (every 60m, keep 48)
+2026-12-19T16:35:47.994729Z  WARN loom::boot: [boot] first-run: Lead on a597e95d-1df9-42b0-80b0-b48ba01236de not started, no session service until P8-5
+
+
+
+failures:
+    boot::pin_tests::deny_roots::a_safe_home_that_is_a_link_to_an_unsafe_directory_names_its_realpath
+    boot::pin_tests::deny_roots::an_unsafe_config_dir_warns_once_and_the_opt_out_changes_only_the_wording
+    boot::pin_tests::deny_roots::an_unsafe_home_warns_once_with_the_refusal_wording_and_after_ensure_dirs
+    boot::pin_tests::deny_roots::both_unsafe_roots_warn_home_first_and_the_opt_out_still_warns
+
+test result: FAILED. 1 passed; 4 failed; 0 ignored; 0 measured; 1373 filtered out; finished in 0.53s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-m8805-boot-lines-never-warned.patch=101
+EXIT=101
+EXIT=0

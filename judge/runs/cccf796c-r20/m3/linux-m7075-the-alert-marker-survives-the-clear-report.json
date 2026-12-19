@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7075-the-alert-marker-survives-the-clear",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one",
+  "check": "(S) B's events did not repeat on the ticks that followed, and the new lock is still there -- expected [1,1,true] got [1,3,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) B's events did not repeat on the ticks that followed, and the new lock is still there -- expected [1,1,true] got [1,3,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) B's events did not repeat on the ticks that followed, and the new lock is still there -- expected [1,1,true] got [1,3,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e37da2722ae6b18c06d32d41c345c1a1f1e39cca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T09:41:14.113Z"
+ }
+]

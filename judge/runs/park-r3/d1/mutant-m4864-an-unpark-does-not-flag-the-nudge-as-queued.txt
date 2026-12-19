@@ -1,0 +1,20 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-unpark-resumes-the-same-engine-session-cancels-the-park-wake-and-queues-the-nudge-and-a-second-unpark-or-an-unpark-of-a-stopped-worker-is-refused  worker_unpark of a parked worker answers resumed with its engine session id, task, branch and worktree, wasParked true and nudgeQueued true, boots the engine again on the same engine session id, delivers the nudge text, cancels the park wake and files worker_unparked; a second unpark is refused already-live and an unpark of a stopped worker is refused not-parked, each with nothing changed  (2 checks, 200729ms)
+        x worker_unpark answers resumed, naming the engine session, task, branch and worktree, parked and not retired, the nudge queued and the capacity -- expected [false,{"resumed":true,"workerSessionId":"09712e8f-a8f3-4655-8bb7-b1053272b2fa","engineSessionId":"a3b1dfcf-ef05-4311-b90f-a2b5caaec204","taskId":"2a7954af-bac9-4fcb-b7cb-8ddced4197a7","branch":"loom/f9ec51482004","worktreePath":"<home>\\AppData\\Local\\Temp\\lj-9cMPAZ\\h-worktrees\\a80464 got [false,{"resumed":true,"workerSessionId":"09712e8f-a8f3-4655-8bb7-b1053272b2fa","engineSessionId":"a3b1dfcf-ef05-4311-b90f-a2b5caaec204","taskId":"2a7954af-bac9-4fcb-b7cb-8ddced4197a7","branch":"loom/f9ec51482004","worktreePath":"<home>\\AppData\\Local\\Temp\\lj-9cMPAZ\\h-worktrees\\a80464
+        ~ 1 fake engine process(es) outlived the daemon's stop and died within the bound
+        ! Error: timed out waiting for the nudge text reaching the resumed engine |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/36232cddba33/judge/lib/client.mjs:32:9) |     at async Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/36232cddba33/judge/scenarios/b1-park-r1-park.mjs:49:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/36232cddba33/judge/lib/runner.mjs:280:9)
+
+pid-reuse verdicts (this process only; a shard prints its own): 1 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 1 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:29732) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-unpark-resumes-the-same-engine-session-cancels-the-park-wake-and-queues-the-nudge-and-a-second-unpark-or-an-unpark-of-a-stopped-worker-is-refused: kept <home>\AppData\Local\Temp\judge-failures\worker-unpark-resumes-the-same-engine-session-cancels-the-park-wake-and-queues-t-1796482840452.log
+settleKills: the process table could not be read; cannot tell whether a kill is pending
+[teardown] command-line read of pid 49256 timed out (attempt 1/3)
+[teardown] command-line read of pid 49256 timed out (attempt 2/3)
+[teardown] command-line read of pid 49256 timed out (attempt 3/3)
+
+EXIT=1

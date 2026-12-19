@@ -1,0 +1,410 @@
+RAM-GATE FreePhysicalMemory=28672276KB min=524288KB waited=0s at 2026-12-19T16:02:41.186Z
+# source sha (git get-tar-commit-id of the uploaded archive): 940949adecff64cf4e2f2c130336dcc993e91baf
+# leg: tests-loom  args: boot::
+DISK-FREE-KB 119047280
+MEM MemAvailable: 9258412 kB
+   Compiling typenum v1.20.1
+   Compiling syn v3.0.10
+   Compiling bytes v1.12.1
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling futures-core v0.3.34
+   Compiling hashbrown v0.17.1
+   Compiling crypto-common v0.1.7
+   Compiling cc v1.11.2
+   Compiling serde v1.0.229
+   Compiling tracing-core v0.1.36
+   Compiling serde_json v1.0.154
+   Compiling http v1.5.0
+   Compiling indexmap v2.14.2
+   Compiling futures-sink v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling synstructure v0.14.0
+   Compiling form_urlencoded v1.2.2
+   Compiling futures-channel v0.3.34
+   Compiling tracing v0.1.44
+   Compiling futures-io v0.3.34
+   Compiling getrandom v0.3.4
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling cpufeatures v0.2.17
+   Compiling getrandom v0.4.3
+   Compiling log v0.4.35
+   Compiling rand_core v0.10.1
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling vcpkg v0.2.15
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive v1.0.229
+   Compiling zerofrom v0.1.8
+   Compiling thiserror-impl v2.0.21
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling zerotrie v0.2.5
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling thiserror v2.0.21
+   Compiling futures-macro v0.3.34
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling futures-util v0.3.34
+   Compiling chrono v0.4.45
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling subtle v2.6.1
+   Compiling zeroize v1.9.2
+   Compiling pkg-config v0.3.34
+   Compiling zerocopy v0.8.66
+   Compiling url v2.5.8
+   Compiling libsqlite3-sys v0.40.0
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-fspath)
+   Compiling httparse v1.10.1
+   Compiling cpufeatures v0.3.1
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-contract)
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling ring v0.17.14
+   Compiling inout v0.1.4
+   Compiling const-oid v0.10.3
+   Compiling tower-service v0.3.3
+   Compiling digest v0.11.3
+   Compiling cipher v0.4.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling uuid v1.29.2
+   Compiling universal-hash v0.5.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.9.5
+   Compiling hashlink v0.12.2
+   Compiling block-buffer v0.10.4
+   Compiling fallible-iterator v0.3.0
+   Compiling ref-cast v1.0.27
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling opaque-debug v0.3.1
+   Compiling polyval v0.6.2
+   Compiling digest v0.10.7
+   Compiling rand_chacha v0.9.0
+   Compiling sha2 v0.11.1
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling serde_path_to_error v0.1.20
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling portable-pty v0.9.0
+   Compiling schemars_derive v1.2.3
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling chacha20 v0.10.2
+   Compiling rusqlite v0.43.0
+   Compiling futures-executor v0.3.34
+   Compiling rustls-pki-types v1.16.0
+   Compiling aead v0.5.2
+   Compiling data-encoding v2.11.1
+   Compiling rmcp v3.10.0
+   Compiling atomic-waker v1.1.2
+   Compiling tower-layer v0.3.3
+   Compiling dyn-clone v1.0.20
+   Compiling rustls v0.23.47
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-sqlite-handle)
+   Compiling sync_wrapper v1.0.2
+   Compiling httpdate v1.0.3
+   Compiling loom-store v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-store)
+   Compiling schemars v1.2.3
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling rustls-webpki v0.103.17
+   Compiling aes-gcm v0.10.3
+   Compiling futures v0.3.34
+   Compiling rand v0.10.4
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-pty)
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling ryu v1.0.23
+   Compiling mime v0.3.18
+   Compiling pastey v0.2.3
+   Compiling regex-syntax v0.8.11
+   Compiling axum-core v0.5.6
+   Compiling regex-automata v0.4.18
+   Compiling serde_urlencoded v0.7.1
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-skills)
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-setup-host)
+   Compiling matchit v0.8.4
+   Compiling base64 v0.22.1
+   Compiling lazy_static v1.5.1
+   Compiling sharded-slab v0.1.7
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-engine)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-authz)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-mcp)
+   Compiling loom v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-session v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-session)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/8e5b85c0-r1/tree-tests-loom/crates/loom-gateway)
+   Compiling sysinfo v0.40.5
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 24s
+     Running unittests src/lib.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/loom-56edbead389ddf3a)
+
+running 84 tests
+test boot::pin_tests::a_backup_source_opened_in_another_home_while_the_directories_were_renamed_is_refused_after_they_come_back ... ok
+test boot::pin_tests::a_backup_source_opened_while_the_link_was_away_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_held_lock_moved_along_with_a_retargeted_home_is_refused_by_the_pin_alone ... ok
+test boot::pin_tests::a_lock_file_swapped_for_a_link_to_the_protected_lock_is_refused_before_the_skill_seed ... ok
+test boot::pin_tests::a_loom_db_that_is_a_link_is_refused_with_its_own_reason ... ok
+test boot::pin_tests::a_backup_source_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back ... ok
+test boot::pin_tests::a_stop_between_two_stages_of_an_unswapped_boot_writes_the_marker ... ok
+test boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker ... ok
+test boot::pin_tests::a_backup_source_opened_while_the_directories_were_renamed_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home ... ok
+test boot::pin_tests::a_store_opened_in_another_home_while_the_directories_were_renamed_is_refused_after_they_come_back ... ok
+test boot::pin_tests::a_swap_that_stays_in_place_through_the_db_open_is_refused_before_any_statement ... ok
+test boot::pin_tests::a_store_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_before_the_skill_seed ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_after_the_backup_source_opens_is_refused ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_after_the_db_open ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_ensure_dirs_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_backup_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_after_the_db_open_is_refused_before_any_statement ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_db_open_is_refused ... ok
+test boot::pin_tests::a_boot_cancelled_while_the_migrations_run_leaves_the_connection_open ... ok
+test boot::pin_tests::a_store_opened_while_the_directories_were_renamed_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_store_opened_while_the_link_was_away_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_home_sent_away_and_back_before_the_marker_stage_reads_the_marker_from_the_claimed_home ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_skill_seed_is_refused ... ok
+test boot::pin_tests::a_refusal_at_the_marker_read_stops_the_boot_before_the_loopback_secret ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_job_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_secret_job_leaves_its_empty_key_alone ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_secret_job_writes_no_key_there ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_loopback_secret_writes_no_key_there ... ok
+test boot::pin_tests::a_refused_stop_after_the_store_opened_does_not_close_the_store ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_read_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_job_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_loopback_secret_writes_no_key_there ... ok
+test boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker ... ok
+test boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_read_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_secret_job_writes_no_key_there ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_secret_job_leaves_its_empty_key_alone ... ok
+test boot::pin_tests::a_teardown_stop_after_a_swap_to_another_plain_home_writes_no_marker_and_leaves_that_home_alone ... ok
+test boot::pin_tests::home_guard::a_store_opened_in_another_home_while_the_link_was_away_is_refused_by_the_shared_guards_opened_check ... ok
+test boot::pin_tests::home_guard::a_store_opened_while_the_directories_were_renamed_is_refused_by_the_shared_guards_opened_check ... ok
+test boot::pin_tests::a_teardown_stop_after_a_swap_to_the_protected_home_writes_no_marker_and_leaves_its_wal_alone ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_after_the_home_went_away_and_back_copies_and_rotates_nothing ... ok
+test boot::pin_tests::a_teardown_stop_on_an_unswapped_home_writes_the_marker_and_the_close_removes_the_wal ... ok
+test boot::pin_tests::deny_roots::an_unsafe_home_warns_once_with_the_refusal_wording_and_after_ensure_dirs ... ok
+test boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_directories_were_renamed_and_back_is_refused_and_writes_nothing ... ok
+test boot::pin_tests::deny_roots::an_unsafe_config_dir_warns_once_and_the_opt_out_changes_only_the_wording ... FAILED
+test boot::pin_tests::deny_roots::both_unsafe_roots_warn_home_first_and_the_opt_out_still_warns ... FAILED
+test boot::pin_tests::backup_guard::a_periodic_tick_while_the_home_leads_elsewhere_is_refused_at_the_first_assertion ... ok
+test boot::pin_tests::backup_guard::a_claim_taken_before_the_store_closed_keeps_the_home_locked_until_it_is_dropped ... ok
+test boot::pin_tests::the_claim_checks_and_the_pin_are_one_awaited_job ... ok
+test boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_home_went_away_and_back_is_refused_and_writes_nothing ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_after_the_store_closed_is_refused_as_a_released_pin ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_after_the_directories_were_renamed_and_back_copies_and_rotates_nothing ... ok
+test boot::pin_tests::deny_roots::safe_roots_say_nothing ... ok
+test boot::pin_tests::home_guard::a_store_opened_in_a_plain_home_passes_the_shared_guards_opened_check ... ok
+test boot::tests::a_held_job_keeps_the_home_claimed_after_its_caller_is_gone_until_it_returns ... ok
+test boot::pin_tests::home_guard::a_held_lock_moved_along_with_a_retargeted_home_refuses_the_shared_guard_by_the_boots_pin ... ok
+test boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens ... ok
+test boot::tests::a_lock_file_replaced_by_a_link_after_the_claim_is_refused ... ok
+test boot::tests::a_lock_file_that_is_a_hard_link_to_a_protected_lock_is_refused ... ok
+test boot::tests::a_lock_file_that_is_a_link_to_a_protected_lock_is_refused_at_the_claim ... ok
+test boot::pin_tests::home_guard::a_swap_to_another_plain_home_after_the_boot_refuses_the_shared_guard ... ok
+test boot::pin_tests::home_guard::a_swap_to_the_protected_home_after_the_boot_refuses_the_shared_guard ... ok
+test boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_another_lock_file_is_refused ... ok
+test boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_no_lock_file_is_refused ... ok
+test boot::pin_tests::home_guard::an_opened_handle_checked_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back ... ok
+test boot::pin_tests::home_guard::a_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::pin_tests::skills_guard::a_skill_write_in_the_booted_home_lands_there ... ok
+test boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back ... ok
+test boot::pin_tests::usage_guard::a_human_clear_over_a_swapped_home_tells_the_client_nothing_about_the_home ... ok
+test boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back ... ok
+test boot::pin_tests::skills_guard::a_skill_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::pin_tests::usage_guard::a_record_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::pin_tests::home_guard::an_unswapped_home_passes_the_shared_guard_as_a_concrete_type_and_as_the_trait_the_gateway_holds ... ok
+test boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back ... ok
+test boot::pin_tests::usage_guard::the_share_the_usage_check_hands_out_keeps_the_home_locked_until_it_is_dropped ... ok
+test boot::tests::a_home_reached_through_a_link_that_stays_boots ... ok
+test boot::tests::a_missing_home_created_between_the_check_and_the_claim_still_boots ... ok
+test boot::tests::a_plain_home_boots_through_the_lock_identity_check ... ok
+test boot::tests::the_key_write_is_retried_as_often_as_the_environments_retry_limit ... ok
+
+failures:
+
+---- boot::pin_tests::deny_roots::an_unsafe_config_dir_warns_once_and_the_opt_out_changes_only_the_wording stdout ----
+
+thread 'boot::pin_tests::deny_roots::an_unsafe_config_dir_warns_once_and_the_opt_out_changes_only_the_wording' (1236643) panicked at crates/loom/src/boot/pin_tests/deny_roots.rs:69:121:
+called `Option::unwrap()` on a `None` value
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- boot::pin_tests::deny_roots::both_unsafe_roots_warn_home_first_and_the_opt_out_still_warns stdout ----
+
+thread 'boot::pin_tests::deny_roots::both_unsafe_roots_warn_home_first_and_the_opt_out_still_warns' (1236646) panicked at crates/loom/src/boot/pin_tests/deny_roots.rs:88:118:
+called `Option::unwrap()` on a `None` value
+
+
+failures:
+    boot::pin_tests::deny_roots::an_unsafe_config_dir_warns_once_and_the_opt_out_changes_only_the_wording
+    boot::pin_tests::deny_roots::both_unsafe_roots_warn_home_first_and_the_opt_out_still_warns
+
+test result: FAILED. 82 passed; 2 failed; 0 ignored; 0 measured; 1293 filtered out; finished in 3.51s
+
+error: test failed, to rerun pass `-p loom --lib`
+     Running unittests src/main.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/loom-772658f78a2416af)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/boot_order-513a02b0c3f194d1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 62 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/build_script-dce3e0204002dd86)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/cap_drain_registry-0001f101a519cc2e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/claim_builder-03f1168ca52bb7c5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/close_releases_home-464a0c0b5d006849)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/crash_surface-39c296b5f722053f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/env_manifest-d42141aab7c98df9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/failed_boot_release-2b6308be1101b75f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/fleet_signals-1f22496ab0deb4cd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/gitignore-64388ae6b51ac3a3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/home_normalised_once-ed23bbdc80359385)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/real_home_precheck-d03cb04c5091a394)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/recycle_carry-3ffae570b4230707)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/recycle_late-e510a03b0f3c6a5e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/resolve_spawn-ade539e086cd0b4a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/scheduler_surface-b13d7e2cc20c48a1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/session_recorder-24dae0d6df4f5539)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/skill_warning-4380eb1a1f9ed3ce)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (<home>/loom-judge/8e5b85c0-target/debug/deps/spawn_world-21e51f901ba10c4c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-tests-loom=101
+EXIT=101
+EXIT=0

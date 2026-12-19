@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7616-remove-worktree-no-longer-unlocks-before-it-prunes-r41",
+  "firstPass": "killed",
+  "scenario": "forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory",
+  "check": "(locked) the admin record is gone, no ghost residue -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(locked) the admin record is gone, no ghost residue -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(locked) the admin record is gone, no ghost residue -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b617ff42cc76bade7ecdf1f564c27400fd91e9ca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T22:19:00.110Z"
+ }
+]

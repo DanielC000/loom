@@ -1,0 +1,64 @@
+RAM-GATE FreePhysicalMemory=4487424KB min=524288KB waited=1s at 2026-12-12T17:10:01.825Z
+judgebox run, commit 3bff7fb4f5cc2d3f56a1c150577ae478916dae5a tree 53f47dcf6a506add3c02a0ab07f037a1af3d9e5a (card 587f6103, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/587f6103/mutants.json 
+MEM MemAvailable: 11202052 kB
+== control (unmutated): loom-gateway lib orchestration_mount  ran=8 failed=0
+== m7116 the-orchestration-mount-skips-the-role-gate  file=crates/loom-gateway/src/orchestration_mount.rs  filter=orchestration_mount
+-  Ok(routes.gated_service(PATTERN, gate(), service))
++  { let _ = gate(); Ok(routes.service(crate::Tier::McpSession, PATTERN, service)) }
+m7116 KILLED ran=8 failed=1
+test orchestration_mount::tests::a_session_that_is_neither_a_manager_nor_a_worker_gets_the_exact_404_on_post_get_and_delete ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.20s
+thread 'orchestration_mount::tests::a_session_that_is_neither_a_manager_nor_a_worker_gets_the_exact_404_on_post_get_and_delete' (2575859) panicked at crates/loom-gateway/src/orchestration_mount/tests.rs:112:13:
+  left: 200
+ right: 404
+== control (unmutated): loom-mcp lib wake_me  ran=15 failed=0
+== m7117 wake-me-does-not-refuse-a-retiring-manager  file=crates/loom-mcp/src/wake_me.rs  filter=wake_me
+-  if who.role() == Some(&SessionRole::Manager)
++  if false && who.role() == Some(&SessionRole::Manager)
+m7117 KILLED ran=15 failed=2
+test wake_me::tests::a_manager_with_a_recycle_successor_is_refused_with_the_retired_message_and_schedules_nothing ... FAILED
+test wake_me::tests::a_predecessor_whose_successor_never_confirmed_start_is_told_the_one_way_out ... FAILED
+test result: FAILED. 13 passed; 2 failed; 0 ignored; 0 measured; 190 filtered out; finished in 0.06s
+thread 'wake_me::tests::a_manager_with_a_recycle_successor_is_refused_with_the_retired_message_and_schedules_nothing' (2577918) panicked at crates/loom-mcp/src/wake_me/tests.rs:232:5:
+  left: Null
+ right: "you are being retired (recycled); your successor successor-1 owns the fleet"
+thread 'wake_me::tests::a_predecessor_whose_successor_never_confirmed_start_is_told_the_one_way_out' (2577920) panicked at crates/loom-mcp/src/wake_me/tests.rs:262:5:
+== m7118 wake-me-refuses-a-wake-exactly-thirty-seconds-out  file=crates/loom-mcp/src/wake_me.rs  filter=wake_me
+-  if delta_seconds < MIN_DELAY_SECONDS {
++  if delta_seconds <= MIN_DELAY_SECONDS {
+m7118 KILLED ran=15 failed=1
+test wake_me::tests::the_window_is_thirty_seconds_to_a_day_inclusive_of_both_ends ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 190 filtered out; finished in 0.05s
+thread 'wake_me::tests::the_window_is_thirty_seconds_to_a_day_inclusive_of_both_ends' (2578268) panicked at crates/loom-mcp/src/wake_me/tests.rs:56:5:
+  left: Err("wake must be at least 30s out (use it to wait, not to poll)")
+ right: Ok(Planned { wake_at_ms: 1800000030000, note: "n" })
+== m7130 a-link-counts-only-when-the-manager-s-project-is-its-first-side  file=crates/loom-mcp/src/orchestration_surface.rs  filter=orchestration_mount
+-  l.project_a_id == project_id || l.project_b_id == project_id
++  l.project_a_id == project_id
+m7130 KILLED ran=8 failed=1
+test orchestration_mount::tests::a_link_to_another_project_shows_the_peer_tools_from_either_side ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.13s
+thread 'orchestration_mount::tests::a_link_to_another_project_shows_the_peer_tools_from_either_side' (2578803) panicked at crates/loom-gateway/src/orchestration_mount/tests.rs:171:9:
+  left: ["my_context", "worker_list", "worker_status", "worker_transcript", "worker_report_get", "worker_relink", "worker_spawn", "worker_revive", "worker_stop", "worker_park", "worker_unpark", "worker_resume", "worker_reap", "worker_set_mode", "worker_flush", "worker_message", "worker_redirect", "i
+ right: ["my_context", "worker_list", "worker_status", "worker_transcript", "worker_report_get", "worker_relink", "worker_spawn", "worker_revive", "worker_stop", "worker_park", "worker_unpark", "worker_resume", "worker_reap", "worker_set_mode", "worker_flush", "worker_message", "worker_redirect", "i
+== m7131 a-link-counts-only-when-the-manager-s-project-is-its-second-side  file=crates/loom-mcp/src/orchestration_surface.rs  filter=orchestration_mount
+-  l.project_a_id == project_id || l.project_b_id == project_id
++  l.project_b_id == project_id
+m7131 KILLED ran=8 failed=1
+test orchestration_mount::tests::a_link_to_another_project_shows_the_peer_tools_from_either_side ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.13s
+thread 'orchestration_mount::tests::a_link_to_another_project_shows_the_peer_tools_from_either_side' (2579344) panicked at crates/loom-gateway/src/orchestration_mount/tests.rs:171:9:
+  left: ["my_context", "worker_list", "worker_status", "worker_transcript", "worker_report_get", "worker_relink", "worker_spawn", "worker_revive", "worker_stop", "worker_park", "worker_unpark", "worker_resume", "worker_reap", "worker_set_mode", "worker_flush", "worker_message", "worker_redirect", "i
+ right: ["my_context", "worker_list", "worker_status", "worker_transcript", "worker_report_get", "worker_relink", "worker_spawn", "worker_revive", "worker_stop", "worker_park", "worker_unpark", "worker_resume", "worker_reap", "worker_set_mode", "worker_flush", "worker_message", "worker_redirect", "i
+== m7133 a-wake-at-offset-without-its-colon-is-not-respelled  file=crates/loom-mcp/src/wake_me.rs  filter=wake_me
+-  if bytes[sign + 1..].iter().all(u8::is_ascii_digit) {
++  if false && bytes[sign + 1..].iter().all(u8::is_ascii_digit) {
+m7133 KILLED ran=15 failed=1
+test wake_me::tests::every_iso_form_with_an_explicit_zone_reads_as_node_reads_it ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 190 filtered out; finished in 0.06s
+thread 'wake_me::tests::every_iso_form_with_an_explicit_zone_reads_as_node_reads_it' (2579690) panicked at crates/loom-mcp/src/wake_me/tests.rs:97:9:
+  left: None
+ right: Some(1799996460000.0)
+EXIT-mutants=0
+EXIT=0

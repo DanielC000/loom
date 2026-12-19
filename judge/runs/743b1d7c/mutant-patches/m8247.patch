@@ -1,0 +1,7 @@
+--- a/crates/loom/src/start.rs
++++ b/crates/loom/src/start.rs
+@@ -276,3 +276,3 @@
+             Err(error) => {
+-                tracing::error!(session = session_id, %error, "[rate-limit] the session's park could not be re-read after its start, so the hold it started with stays");
++                let _ = (error, handle.resume_after_rate_limit().await);
+             }

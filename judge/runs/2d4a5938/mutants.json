@@ -1,0 +1,6 @@
+[
+  {"id":"m6989","name":"l-with-stroke-reads-as-x","file":"crates/loom-contract/src/current_plan/frame_tables.rs","old":"    (0x0142, 'l'),","new":"    (0x0142, 'x'),","crate":"loom-contract","filter":"a_precomposed_stroke"},
+  {"id":"m6990","name":"t-with-stroke-reads-as-x","file":"crates/loom-contract/src/current_plan/frame_tables.rs","old":"    (0x0167, 't'),","new":"    (0x0167, 'x'),","crate":"loom-contract","filter":"a_precomposed_stroke"},
+  {"id":"m6991","name":"d-with-stroke-reads-as-x","file":"crates/loom-contract/src/current_plan/frame_tables.rs","old":"    (0x0111, 'd'),","new":"    (0x0111, 'x'),","crate":"loom-contract","filter":"a_precomposed_stroke"},
+  {"id":"m6992","name":"o-with-stroke-reads-as-x","file":"crates/loom-contract/src/current_plan/frame_tables.rs","old":"    (0x00F8, 'o'),","new":"    (0x00F8, 'x'),","crate":"loom-contract","filter":"a_precomposed_stroke"}
+]

@@ -1,0 +1,3 @@
+OK   m2490-context-window-ignores-the-managers-model  exit=1  killed (rule-3 confirmed) by pty-context-watcher-nudges-a-manager-over-its-own-projects-ratio-of-its-models-window-once-and-no-one-else: x a manager at 170k tokens of an unknown model is told its context is ~85% of its 200k window, with the whole wind-down instruction -- expected "[loom  680s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

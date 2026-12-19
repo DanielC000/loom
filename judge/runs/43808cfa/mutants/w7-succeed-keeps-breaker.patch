@@ -1,0 +1,6 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -101,3 +101,2 @@
+         self.store.session_clear_rate_limit_deadline(id.to_owned()).await?;
+-        self.store.session_clear_loop_breaker_state(id.to_owned()).await?;
+         self.file(id, "rate_limit_recovered", Some(json!({ "actor": "watcher" }))).await

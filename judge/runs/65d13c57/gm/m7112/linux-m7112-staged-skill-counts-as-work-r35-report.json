@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7112-staged-skill-counts-as-work-r35",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status",
+  "check": "the boot's worktree pass finished: the four clean workers' worktrees and then their merged branches are gone -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the boot's worktree pass finished: the four clean workers' worktrees and then their merged branches are gone -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the boot's worktree pass finished: the four clean workers' worktrees and then their merged branches are gone -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70bbecb2d20fb5e5bbdf2739995ca316d8baba41",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T12:48:37.150Z"
+ }
+]

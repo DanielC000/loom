@@ -1,0 +1,32 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-contract", "loom-pty", "loom"],
+  "testFilter": [
+    "current_plan::",
+    "canonical_git::",
+    "the_link_count_follows_a_hard_link",
+    "the_current_plan_path_is_validated"
+  ],
+  "expectTests": [
+    "current_plan::tests::windows::a_short_name_for_the_git_directory_is_refused_by_its_real_path",
+    "current_plan::tests::windows::a_short_spelling_of_the_repo_root_and_of_a_directory_reads_the_same_plan",
+    "current_plan::tests::windows::a_case_variant_of_the_path_reads_the_file_and_a_case_variant_of_dot_git_is_refused",
+    "canonical_git::tests::a_git_exe_planted_in_the_repository_directory_is_never_the_one_that_runs",
+    "canonical_git::tests::a_dot_git_that_is_a_link_or_junction_is_refused",
+    "current_plan::tests::a_directory_link_or_junction_to_outside_the_repo_is_refused_at_any_component",
+    "current_plan::tests::a_link_into_the_git_directory_is_refused_by_its_real_path",
+    "current_plan::tests::a_hardlink_to_a_file_outside_or_inside_the_repo_is_refused",
+    "current_plan::tests::a_path_swapped_for_another_file_between_the_stat_and_the_open_is_never_read",
+    "current_plan::tests::a_symlink_to_a_file_outside_the_repo_is_refused",
+    "current_plan::tests::invalid_utf8_decodes_as_node_does",
+    "current_plan::tests::through_the_entry_point_with_real_git_a_plan_edited_after_the_commit_arrives_fresh_with_head_and_mtime",
+    "current_plan::tests::git_decides_ignored_from_the_gitignore_the_info_exclude_and_the_global_excludes_file_and_a_tracked_file_is_never_ignored",
+    "current_plan::tests::a_repo_with_no_git_directory_of_its_own_is_unreadable_never_a_parents_repository",
+    "sys::tests::the_link_count_follows_a_hard_link_and_an_open_handle_reports_what_the_path_reports",
+    "the_current_plan_path_is_validated_syntactically_on_the_human_and_lead_paths_and_cleared_by_an_empty_string"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "eae46e99-cargo",
+  "retention_days": 7
+}

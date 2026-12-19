@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6499-the-batch-pin-follows-the-live-checkout-instead-of-the-watermark\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r28-watermark-pin.mjs:31<-runner.mjs:280 merge_batch: answered 7413ms
+FAIL  merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-branch-as-expected  a canonical checkout switched to a stray branch by hand before the batch is dispatched refuses the batch, with the watermark's branch as the expected one and the stray branch as the observed one  (8 checks, 79783ms)
+        x the batch is refused as a branch divert, landing nothing and starting no fallback -- expected [false,true,[],true] got [true,null,[{"workerSessionId":"f0855b80-890a-48df-a29f-3937dc0c37d1","taskId":"ed46f9bc-8a57-4c64-be77-7cf83d801224","branch":"loom/caa27293e62d","sha":"85c0b11a8756c5fc499b75840d70fc58444dd8c8","strippedTrailerCount":0,"strippedReservedLineCount":0},{"workerSessionId":"9a4bc5c4-2a1e-4fe5-82ef-81cb
+        x main's ref and the stray branch are both where they were: the refusal came before anything was cherry-picked or merged -- expected ["6615fec401d0c5630d5db2862a39b2f7fb34b35c","6615fec401d0c5630d5db2862a39b2f7fb34b35c"] got ["6615fec401d0c5630d5db2862a39b2f7fb34b35c","63c7e60d0907a9d19acd5ffffd543d607cacaf32"]
+        x the reason names the watermark's branch as expected and the stray branch as observed -- expected [true,true] got [false,false]
+        x the reason names the human-only reset route and the self-service checkout tool as remedies -- expected [true,true] got [false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:7764) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-branch-as-expected: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-br-1796744271780.log
+
+EXIT=1

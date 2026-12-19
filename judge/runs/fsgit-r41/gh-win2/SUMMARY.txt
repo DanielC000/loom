@@ -1,0 +1,14 @@
+sourceTree=3f9603b45f7cd8efac61c8e58a94b74910a3ed9b
+snapshotTree=3ef6c1de423e995cc2134f0b0b5590ae3e7386c1
+jobsPlanned=2
+mode=mutants
+tag=r41b-mut
+oses=windows
+mutantsRun=m00-control-identity,m7616-remove-worktree-no-longer-unlocks-before-it-prunes-r41
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=242b85786d0c20f3692cd3dddd0ec31f7207c59b	run=49918772923.1
+windows-m7616-remove-worktree-no-longer-unlocks-before-it-prunes-r41	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=242b85786d0c20f3692cd3dddd0ec31f7207c59b	run=49918772923.1

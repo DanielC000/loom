@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=26404136KB min=524288KB waited=1s at 2026-12-19T11:04:39.647Z
+judgebox run, commit 9cc63d9744e35019107f4bea4faaffdca045892e tree f476b948d8cce7328641b1852f34998b73360d34 (card 2ed7a0d0, leg mutant-m8647-retirement-never-closes, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 97704092
+MEM MemAvailable: 11351600 kB
+patching file crates/loom-store/src/crash_recovery.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8647-retirement-never-closes-9cc63d9744e3/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8647-retirement-never-closes-9cc63d9744e3/crates/loom-sqlite-handle)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8647-retirement-never-closes-9cc63d9744e3/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8647-retirement-never-closes-9cc63d9744e3/crates/loom-store)
+RUN-TIMEOUT after 555000ms
+EXIT=124

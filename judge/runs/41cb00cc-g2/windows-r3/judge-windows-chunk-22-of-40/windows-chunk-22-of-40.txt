@@ -1,0 +1,70 @@
+RAM-GATE FreePhysicalMemory=13762232KB min=2621440KB waited=3s at 2026-12-03T03:39:51.602Z
+chunk 22/40: 28 of 1118 scenarios
+oauth-callback-refuses-bad-requests
+db-legacy-projects-columns-migrate-in-place
+db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low
+db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused
+db-a-refused-busy-write-fails-neither-a-spawn-nor-a-delivery
+db-a-a-worker-recycle-successor-that-reported-before-it-died-stays-linked-and-no-recycle-failure-is-filed
+merge-quarantine-boot-keeps-a-torn-temp-latch-at-an-unregistered-repository-s-key-held-for-the-missing-folder-inside-it-and-leaves-the-file-as-written
+vault-commit-never-runs-a-hand-planted-hook-fsmonitor-or-signing-program
+merge-batch-retained-branch-lands-only-the-late-range-it-owes-and-releases-the-hold
+setup-project-init-seeds-the-decision-record-store-of-a-git-and-a-vault-project-with-one-generic-readme
+idle-notice-for-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-names-its-task-and-whether-it-reported
+mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects
+mcp-wake-me-echoes-the-server-clock
+mcp-column-changes-through-every-config-surface-re-key-the-cards-and-never-orphan-one
+mcp-companion-rig-reads-each-companions-own-tool-result-while-another-companion-answers-the-same-tool-first
+pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it
+pty-text-reaches-the-engine-without-escape-and-control-bytes
+pty-question-pull-drops-the-answered-stuck-re-nudge-still-queued-for-a-busy-manager-and-keeps-an-unrelated-queued-entry
+hook-instructions-loaded-files-one-event-per-distinct-load
+mcp-authenticated-request-sends-the-secret-in-the-configured-header-on-the-wire
+rest-version-follows-the-package-and-the-runtime-override
+hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer
+connections-oauth-create-and-consent-url
+e2e-companion-heartbeat-default
+mcp-project-scoping
+orch-worker-reads-and-recovery
+rest-project-config-override
+tasks-update-guards-and-versioning
+
+(node:1544) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  oauth-callback-refuses-bad-requests  the OAuth callback is open (no bearer) and answers an HTML 400 for a missing code or state and for an unknown or used state  (5 checks, 2043ms)
+PASS  db-legacy-projects-columns-migrate-in-place  a projects table without no_gate_by_design, deny_globs, repos, reference_repos and vault_only opens in place: defaults backfill, vault_only is derived once from equal repo and vault paths and then left alone, everything else survives  (9 checks, 8702ms)
+PASS  db-mainline-rebind-over-a-boot-alert-marker-carries-an-unread-one-in-a-high-event-and-keeps-a-delivered-one-low  a rebind over a boot alert marker nobody has been told about files a high rebind event that carries the discarded alert and says it was unread, a rebind over a delivered marker stays low with no discarded alert, and both delete the marker  (11 checks, 6920ms)
+        > callSettled b1-db-r2-landing.mjs:62<-runner.mjs:280 worker_merge_confirm: answered 3297ms
+        > callSettled b1-db-r2-landing.mjs:72<-runner.mjs:280 merge_batch: answered 8214ms
+PASS  db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused  a solo landing writes exactly one merge_landing_started with no branch field before its one merge_done; a landing the gate refuses writes none; a batch landing writes one per landed worker, marked as a batch, before that worker's own merge_done  (11 checks, 103897ms)
+PASS  db-a-refused-busy-write-fails-neither-a-spawn-nor-a-delivery  with a database trigger that refuses every write of busy=true, starting a session with a startup prompt still answers 200 with a live session whose engine boots and takes its kickoff turn and records no error, and a composer message sent to the idle session is delivered while the next one sent during that turn is queued, which only happens if the daemon's own busy flag flipped  (7 checks, 21698ms)
+PASS  db-a-a-worker-recycle-successor-that-reported-before-it-died-stays-linked-and-no-recycle-failure-is-filed  a worker recycle successor that filed a worker report before its engine died, with no SessionStart, keeps its link to its predecessor and no recycle failure is filed for it  (8 checks, 29123ms)
+PASS  merge-quarantine-boot-keeps-a-torn-temp-latch-at-an-unregistered-repository-s-key-held-for-the-missing-folder-inside-it-and-leaves-the-file-as-written  a torn temp latch at the key of an unregistered repository Y is held for the registered folder inside Y that is missing at the first boot, and still after it is mounted as a repository of its own; an unrelated repository is never held and the temp file stays as written  (8 checks, 7641ms)
+PASS  vault-commit-never-runs-a-hand-planted-hook-fsmonitor-or-signing-program  a vault write through the human route still commits when the vault's own git carries a hand-planted pre-commit hook, a post-commit hook, a core.fsmonitor script or commit.gpgsign with a failing gpg.program, and none of the three runs, while the same hook, monitor and signer do run under a plain git command in a control vault  (1 checks, 4962ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:46 merge_batch: answered 7202ms
+PASS  merge-batch-retained-branch-lands-only-the-late-range-it-owes-and-releases-the-hold  a branch a batch retained after it reverted one of its own files during the gate is reviewed with that late range shown on its own, and its confirm lands exactly that range as one commit that touches only the reverted file, so main ends without the file and with the branch's other work, the branch is finalized and the commit carries the branch trailer  (13 checks, 63967ms)
+PASS  setup-project-init-seeds-the-decision-record-store-of-a-git-and-a-vault-project-with-one-generic-readme  creating a git project and a vault project through the setup route each leaves docs/decisions/README.md as a real file with generic text that points at the worker doctrine, the same bytes for both kinds, and only the git project is a repository  (7 checks, 2156ms)
+PASS  idle-notice-for-a-tasked-child-of-a-manager-that-a-boot-demoted-from-the-retired-operator-role-names-its-task-and-whether-it-reported  workers stored with the retired operator role keep their task through the next boot; once resumed, the manager is told when each ends a turn: the one that never reported did not report, the one that had reported is parked awaiting a reply  (14 checks, 102025ms)
+PASS  mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects  worker_spawn refuses an omitted, unknown, manager-role or platform-role agent, an unknown, foreign-project or done-lane task, and a held card (alone or also deferred), creating no session each time, while a deferred card spawns and agent names, slugs and task id prefixes resolve  (60 checks, 20331ms)
+PASS  mcp-wake-me-echoes-the-server-clock  wake_me keeps its wake id and UTC time, adds a local rendering of the wake time and the server's own now stamp (UTC and local) that matches the moment of the call, and rejects a wake in the past with an error that carries the same stamp  (7 checks, 8185ms)
+PASS  mcp-column-changes-through-every-config-surface-re-key-the-cards-and-never-orphan-one  dropping or renaming a board column that holds a card re-keys the card to the landing lane through the Lead's project_configure, the REST config PATCH, the Setup Assistant's project_configure and project_update and a manager's project_update, a label-only edit leaves cards where they are, and an empty board is refused leaving the stored board and the card alone  (47 checks, 22492ms)
+PASS  mcp-companion-rig-reads-each-companions-own-tool-result-while-another-companion-answers-the-same-tool-first  two companions on one daemon each ask for their own my_context in the same period while the first one's engine is held in a long turn: the second one's answer lands first and names the second one, the first one's later answer names the first one, and the rig never hands one companion the other's result  (4 checks, 20380ms)
+PASS  pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it  wake_me refuses a delay of ten seconds, one of twenty-five hours, a blank note, no note, a call with neither a delay nor a time, one with both, and an eleventh pending wake of one session, each by its own message and scheduling nothing, accepts a reason in place of a note and lets an explicit delay win over minutes, and a wake of one session cannot be cancelled by another but is by its own  (15 checks, 12718ms)
+PASS  pty-text-reaches-the-engine-without-escape-and-control-bytes  escape, other C0 and the C1 control characters are stripped from what the daemon types into an engine while tab survives, whether it comes from a human typing into the session, from a worker's report to its manager, or from an agent's startup prompt, so a paste terminator in the text arrives as plain text and ends nothing  (7 checks, 26425ms)
+PASS  pty-question-pull-drops-the-answered-stuck-re-nudge-still-queued-for-a-busy-manager-and-keeps-an-unrelated-queued-entry  a busy manager holding the watchdog's re-nudge of a stuck answered question and an unrelated human line loses the re-nudge when it pulls that question, keeps the human line byte for byte, and is never told to pull the question afterwards  (8 checks, 60035ms)
+PASS  hook-instructions-loaded-files-one-event-per-distinct-load  an InstructionsLoaded hook files one instructions_loaded event naming the session, its manager and card with exactly the loaded file's fields, a repeat of the same file, memory type and reason files nothing, a different reason or file files another, optional fields the hook omits are absent, and a parentless session is its own manager  (22 checks, 23729ms)
+PASS  mcp-authenticated-request-sends-the-secret-in-the-configured-header-on-the-wire  authenticated_request puts an api-key connection's secret in its configured header (and not in X-API-Key), keeps the default X-API-Key for an unset one and Authorization for a bearer one, lets no caller header differing only by case ride beside the credential, keeps the other caller headers and the configured Host, and redacts the secret an upstream echoes back from the body, a header and a redirect location  (12 checks, 8455ms)
+PASS  rest-version-follows-the-package-and-the-runtime-override  GET /api/version answers 200 with a non-empty string version that equals the umbrella package.json version, and a daemon started with LOOM_VERSION set reports exactly that value  (2 checks, 1873ms)
+PASS  hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer  a billing-error StopFailure and a clean Stop park nothing and arm no latch, a StopFailure whose error text only mentions a 429 parks its session for exactly the five-hour default and arms the latch, and one that carries a reset parks it until the reset plus ten seconds and records that reset  (15 checks, 38491ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 44ms)
+PASS  e2e-companion-heartbeat-default  an unset heartbeat prompt reads back as raw null beside the resolved default and an explicit one is stored and clearable; a token is stored masked while the companion stays disabled  (11 checks, 2972ms)
+PASS  mcp-project-scoping  a session's MCP tools only ever see its own project's board  (4 checks, 13496ms)
+PASS  orch-worker-reads-and-recovery  a manager reads a worker's transcript and filed reports and runs the recovery levers on it, and cannot reach another project's worker  (23 checks, 37565ms)
+PASS  rest-project-config-override  project config PATCH deep-merges, unsets, validates and is history-tracked  (11 checks, 305ms)
+PASS  tasks-update-guards-and-versioning  tasks_update moves fields without a version, demands baseVersion for a title or body write, appends instead of replacing, and refuses a truncating write, a bad title, an unknown lane and an unreasoned deferral  (38 checks, 8541ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 394 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 22/40 EXIT=0
+EXIT=0

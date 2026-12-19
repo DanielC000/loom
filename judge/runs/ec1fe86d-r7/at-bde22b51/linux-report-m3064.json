@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3064-a-drained-turn-takes-the-held-fyi-and-drops-it",
+  "firstPass": "killed",
+  "scenario": "pty-held-fyi-rides-the-drained-turn-of-a-busy-manager-first-with-the-queued-text-last",
+  "check": "(drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-9977-mx027a75-3",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-11381-mx028bva-3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(drain) the drained turn carries the block, counting one notice, ahead of the queued line -- DRAIN-12785-mx029dmk-3",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3950ffde11249ed8cff70b6cf4ca00c8ca0ebc62",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:25:31.847Z"
+ },
+ {
+  "id": "m3070-a-project-window-of-zero-no-longer-turns-the-busy-worker-watchdog-off",
+  "firstPass": "killed",
+  "scenario": "pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none",
+  "check": "(off) nothing the second manager received names its worker's long turn",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(off) nothing the second manager received names its worker's long turn",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(off) nothing the second manager received names its worker's long turn",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3950ffde11249ed8cff70b6cf4ca00c8ca0ebc62",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T06:25:31.847Z"
+ }
+]

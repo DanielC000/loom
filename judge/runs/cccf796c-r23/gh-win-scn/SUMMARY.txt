@@ -1,0 +1,15 @@
+sourceTree=12baaadd6cfea6423f9996dff0dcfcb9929f58e2
+snapshotTree=e9f2a4c953868dbb8c7b605f1d5b8097a3b8ea38
+jobsPlanned=2
+mode=scenarios
+tag=r23d-scn
+oses=windows,linux
+target=ts
+scenarios=db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone,db-platform-prompt-migration-refreshes-an-unedited-prior-prompt-leaves-an-edited-one-and-never-runs-twice,db-platform-prompt-migration-leaves-no-mark-when-the-install-has-no-platform-home,db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once,db-context-watcher-stamps-and-counts-a-nudge-held-for-a-busy-manager-and-delivers-it-when-the-turn-ends
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944559623.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944559623.1

@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6571-the-batch-op-says-it-landed-after-a-clean-gate-forfeit\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-retry.mjs:132<-runner.mjs:280 merge_batch: went pending (op b39249cc-7772-4237-82a7-3a14aaf90b2d) 12412ms
+FAIL  merge-batch-forfeits-a-clean-gate-when-main-advanced-during-it-and-keeps-the-batch-count  a batch whose gate passed at once, with main advanced by someone else during it, lands nothing, and the settled op keeps its branch count and has no retry warning  (5 checks, 64347ms)
+        x the settled op keeps the assembled count, says nothing landed as a batch and has no retry warning -- expected [2,false,null] got [2,true,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green, 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:32348) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-forfeits-a-clean-gate-when-main-advanced-during-it-and-keeps-the-batch-count: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-forfeits-a-clean-gate-when-main-advanced-during-it-and-keeps-the-bat-1796767889455.log
+
+EXIT=1

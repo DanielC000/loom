@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7481-batch-landing-never-advances-an-established-watermark",
+  "firstPass": "killed",
+  "scenario": "merge-batch-landing-advances-an-established-mainline-watermark-to-the-batch-head",
+  "check": "the created branch starts at the batch head and names the landed branch as the previous one -- expected [true,\"8a63e7f451c650151052f76a6789e09b06c67ce6\",\"master\"] got [true,\"142127b59665e1a45f4466b3dc0e468ea2ddffbe\",\"master\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the created branch starts at the batch head and names the landed branch as the previous one -- expected [true,\"d24f7b3a634dfd8a0738d8e5758d1b1b1fa278d1\",\"master\"] got [true,\"358223f575363dfa53d7935aa16d68454043b0a1\",\"master\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the created branch starts at the batch head and names the landed branch as the previous one -- expected [true,\"4c3309d9a46e31a0ef87375f464a6f21505d9f0f\",\"master\"] got [true,\"fd1d68d9e1cea48398d1981c6d4b07ef43013d8d\",\"master\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c10226e9f8e61e71c7fbcbaaed79bcaf91b68150",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T05:29:31.952Z"
+ }
+]

@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/session_recorder.rs b/crates/loom/src/session_recorder.rs
+index 372b744c3..4bc0e4686 100644
+--- a/crates/loom/src/session_recorder.rs
++++ b/crates/loom/src/session_recorder.rs
+@@ -152,7 +152,9 @@ impl SessionRecorder for StoreRecorder {
+                         tracing::warn!(session = %id, %error, "announcing the busy edge failed");
+                     }
+                 }
+-                Ok(false) => {}
++                Ok(false) => {
++                    let _ = announce_session_write(&store, &*signals, &id, false).await;
++                }
+                 Err(error) => tracing::warn!(session = %id, busy, %error, "the busy edge was not written; the column may be stale"),
+             }
+         });

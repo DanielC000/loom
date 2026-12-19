@@ -1,0 +1,57 @@
+RAM-GATE FreePhysicalMemory=2080772KB min=524288KB waited=2s at 2026-12-11T00:20:43.465Z
+judgebox run, commit 6040a8563d7c89abbde9946a8e2ddedd8cd9873d tree 9005b0ec14e170198eda0efd3d70a8f6e52df0ea (card 2fbc4cf3, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10500084 kB
+== control (unmutated): loom lib only_a_failure_that_clears_by_waiting_defers_a_park_wake  ran=1 failed=0
+== m6936 a-transient-claim-refusal-is-dropped-not-deferred  file=crates/loom/src/wake/park.rs  filter=only_a_failure_that_clears_by_waiting_defers_a_park_wake
+-          ResumeError::Claim(refused) => refused.transient,
++          ResumeError::Claim(_) => false,
+m6936 KILLED ran=1 failed=1
+test wake::park::tests::only_a_failure_that_clears_by_waiting_defers_a_park_wake ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 591 filtered out; finished in 0.00s
+thread 'wake::park::tests::only_a_failure_that_clears_by_waiting_defers_a_park_wake' (2000333) panicked at crates/loom/src/wake/park.rs:235:9:
+== m6937 an-exit-row-still-being-written-is-not-a-wait  file=crates/loom/src/wake/park.rs  filter=only_a_failure_that_clears_by_waiting_defers_a_park_wake
+-          ResumeError::Start(start) => start.is_transient(),
++          ResumeError::Start(_) => false,
+m6937 KILLED ran=1 failed=1
+test wake::park::tests::only_a_failure_that_clears_by_waiting_defers_a_park_wake ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 591 filtered out; finished in 0.00s
+thread 'wake::park::tests::only_a_failure_that_clears_by_waiting_defers_a_park_wake' (2001445) panicked at crates/loom/src/wake/park.rs:238:9:
+== control (unmutated): loom lib wake::tests::a_due_wake_for_a_live_session  ran=1 failed=0
+== m6938 a-due-wake-is-read-not-deleted-so-it-is-never-claimed  file=crates/loom/src/wake.rs  filter=wake::tests::a_due_wake_for_a_live_session
+-          match self.store.wake_delete(wake.id.clone()).await {
++          match self.store.wake_get(wake.id.clone()).await.map(|row| row.is_some()) {
+m6938 KILLED ran=1 failed=1
+test wake::tests::a_due_wake_for_a_live_session_is_claimed_and_delivered_as_its_own_turn ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 591 filtered out; finished in 0.47s
+thread 'wake::tests::a_due_wake_for_a_live_session_is_claimed_and_delivered_as_its_own_turn' (2004546) panicked at crates/loom/src/wake/tests.rs:166:5:
+  left: Some(WakeRow { id: "w1", session_id: "s1", wake_at: "2026-12-02T11:00:00.000Z", note: "note w1", created_at: "2026-12-01T00:00:00.000Z", route: None })
+ right: None
+== control (unmutated): loom lib a_usage_hold_defers_a_wake  ran=1 failed=0
+== m6939 a-usage-hold-never-defers-a-resume  file=crates/loom/src/wake.rs  filter=a_usage_hold_defers_a_wake
+-              if limited {
++              if false && limited {
+m6939 KILLED ran=1 failed=1
+test wake::tests::a_usage_hold_defers_a_wake_that_needs_a_resume_but_not_one_for_a_live_session ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 591 filtered out; finished in 0.42s
+thread 'wake::tests::a_usage_hold_defers_a_wake_that_needs_a_resume_but_not_one_for_a_live_session' (2006718) panicked at crates/loom/src/wake/tests.rs:204:5:
+  left: []
+ right: ["idle"]
+== control (unmutated): loom lib the_current_plan_of_a_timed_wake_is_read_after_the_resume_and_queued_alone  ran=1 failed=0
+== m6940 the-current-plan-of-a-timed-wake-is-never-queued  file=crates/loom/src/wake/park.rs  filter=the_current_plan_of_a_timed_wake_is_read_after_the_resume_and_queued_alone
+-              Some(project) => self.plans.block(project).await,
++              Some(_) => None,
+m6940 KILLED ran=1 failed=1
+test resume::tests::park_wake::the_current_plan_of_a_timed_wake_is_read_after_the_resume_and_queued_alone ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 591 filtered out; finished in 0.23s
+thread 'resume::tests::park_wake::the_current_plan_of_a_timed_wake_is_read_after_the_resume_and_queued_alone' (2008838) panicked at crates/loom/src/resume/tests/park_wake.rs:100:5:
+  left: 0
+ right: 1
+== control (unmutated): loom claim_builder a_live_gate_refuses_a_managers_resume  ran=1 failed=0
+== m6941 a-taskless-worker-gets-no-session-gate-fact  file=crates/loom/src/spawn/claim.rs  filter=a_live_gate_refuses_a_managers_resume
+-          if task.is_none() && gate_session.is_none() {
++          if task.is_none() {
+m6941 KILLED ran=1 failed=1
+test a_live_gate_refuses_a_managers_resume_even_for_a_taskless_worker_but_never_a_park_wake ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.53s
+EXIT-mutants=0
+EXIT=0

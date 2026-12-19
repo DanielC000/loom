@@ -1,0 +1,12 @@
+OK   m1055-profile-confers-any-role-on-spawn  exit=1  killed by rest-a-profile-spawn-never-confers-the-workspace-auditor-role: x the session of the Workspace Auditor profile has no role -- expected null got "workspace-auditor"  5s
+OK   m1056-platform-auditor-profile-seeds-without-dev-mode  exit=1  killed by rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only: x the Platform-audit profile is not seeded without dev mode -- Bugfix,Code Reviewer,Companion,Content Strategy,Dev,Docs & Vault,Orchestrator,Planning   3s
+OK   m1057-platform-lead-profile-seeds-only-under-dev-mode  exit=1  killed by rest-the-seeded-profiles-gate-the-platform-auditor-on-dev-mode-only: x the Platform-lead profile is seeded for every install  3s
+
+3/3 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+OK   m1058-dotted-key-rotation-refused-for-a-stored-key  exit=1  killed by rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one: x rotating the stored dotted key's value is accepted -> HTTP 200 -- got 400: {"error":"invalid config: sessionEnv key \"JUDGE_PROBE_old.key\" contains  6s
+OK   m1059-dotted-key-allowed-beside-a-stored-one  exit=1  killed by rest-sessionenv-rotates-a-dotted-key-stored-before-the-guard-but-takes-no-new-one: x a new dotted key is refused naming it -- 200  6s
+
+2/2 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run
+OK   m1060-cli-service-without-action-exits-1  exit=1  killed by cli-parses-its-arguments-and-refuses-bad-ones: x loom service exits 2 with nothing on stdout and a message naming it -- 1 "" "loom: service requires an action (install | uninstall | status)\n"  5s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

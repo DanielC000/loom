@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript  a second SessionStart hook with a different engine session id moves the session's tracked engine session id, files exactly one engine_session_rotated event naming the old and new ids under the session as its own manager with no card, a repeat of the same id files none, a further rotation files another naming the previous one, and after a rotation the daemon measures context from the new engine session's transcript rather than the abandoned one  (13 checks, 18163ms)
+        x (4) the context is read from the rotated-to transcript, input plus cache read, not the abandoned one -- expected 150010 got 1000
+        x (5) the repeat filed nothing: the two events are first-to-second and second-to-third, in that order -- expected [{"previousEngineSessionId":"321b8e98-649d-4830-961b-3ae03187701c","newEngineSessionId":"engine-b-33072-mwz66x1v-5","projectId":"ed2ef267-e5d0-4054-bf5e-d3f58e1d2695"},{"previousEngineSessionId":"engine-b-33072-mwz66x1v-5","newEngineSessionId":"engine-c-33072-mwz6739b-7","projectId":"ed2ef267-e5d0-4 got [{"previousEngineSessionId":"321b8e98-649d-4830-961b-3ae03187701c","newEngineSessionId":"engine-b-33072-mwz66x1v-5","projectId":"ed2ef267-e5d0-4054-bf5e-d3f58e1d2695"},{"previousEngineSessionId":"321b8e98-649d-4830-961b-3ae03187701c","newEngineSessionId":"engine-b-33072-mwz66x1v-5","projectId":"ed2e
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:33072) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript: kept <home>\AppData\Local\Temp\judge-failures\hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-a-1795795369544.log
+
+EXIT=1

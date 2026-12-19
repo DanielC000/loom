@@ -1,0 +1,21 @@
+--- a/crates/loom/src/usage.rs
++++ b/crates/loom/src/usage.rs
+@@ -72,16 +72,8 @@
+     /// The gate at one instant (ms since the epoch); an error is an unknown recency window. A refused home check holds the gate (`Ok(true)`) before the
+     /// window or the record is read; the share an accepted check hands out lives until this returns.
+     pub fn try_is_limited_at(&self, now_ms: f64) -> Result<bool, String> {
+-        let _home = match (self.home)(GATE_STAGE) {
+-            Ok(share) => share,
+-            Err(refusal) => {
+-                if !self.held_noted.swap(true, Ordering::Relaxed) {
+-                    tracing::error!(%refusal, "[usage] the home is not the one the daemon claimed; the account is treated as limited");
+-                }
+-                return Ok(true);
+-            }
+-        };
+-        self.held_noted.store(false, Ordering::Relaxed);
++        let _ = (&self.home, &self.held_noted, GATE_STAGE);
++        let _home: loom_engine::HomeShare = Box::new(());
+         let window_ms = self.window.window_ms()?;
+         Ok(self.file.read().is_limited(now_ms, window_ms))
+     }

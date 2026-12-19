@@ -1,0 +1,13 @@
+{
+  "isError": false,
+  "data": {
+    "total": 2,
+    "byColumn": {
+      "backlog": 1,
+      "in_progress": 1
+    },
+    "byPriority": {
+      "p2": 2
+    }
+  }
+}

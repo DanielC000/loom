@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4383-lead-host-tools-absent-from-the-end-user-surface",
+  "firstPass": "killed",
+  "scenario": "mcp-end-user-lead-surface-is-the-dev-surface-minus-daemon-restart",
+  "check": "(1) the missing tools against the dev surface minus daemon_restart -- expected [] got [\"host_create\",\"host_doctor\",\"host_job_define\",\"host_job_list\",\"host_job_remove\",\"host_list\",\"host_probe_key\",\"host_remove\",\"host_update\",\"project_host_configure\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the missing tools against the dev surface minus daemon_restart -- expected [] got [\"host_create\",\"host_doctor\",\"host_job_define\",\"host_job_list\",\"host_job_remove\",\"host_list\",\"host_probe_key\",\"host_remove\",\"host_update\",\"project_host_configure\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the missing tools against the dev surface minus daemon_restart -- expected [] got [\"host_create\",\"host_doctor\",\"host_job_define\",\"host_job_list\",\"host_job_remove\",\"host_list\",\"host_probe_key\",\"host_remove\",\"host_update\",\"project_host_configure\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "47c4a6d0e97d20b800a6a2b424a77caef1a09488",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T21:45:08.822Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3025-hook-session-start-repeat-of-the-same-id-rotates",
+  "firstPass": "killed",
+  "scenario": "hook-engine-session-rotation-moves-the-tracked-id-files-one-event-per-rotation-and-follows-the-new-transcript",
+  "check": "(5) the repeat filed nothing: the two events are first-to-second and second-to-third, in that order -- expected [{\"previousEngineSessionId\":\"371c3a18-8e8d-4c85-9782-66945e735b5d\",\"newEngineSessionId\":\"engine-b-3740-mxtwkigu-5\",\"projectId\":\"b7543c9d-e7e3-47d4-8d78-14d462d9d2cc\"},{\"previousEngineSessionI",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) the repeat filed nothing: the two events are first-to-second and second-to-third, in that order -- expected [{\"previousEngineSessionId\":\"24231235-356f-4377-b91d-bee0282f5724\",\"newEngineSessionId\":\"engine-b-3822-mxtwkove-5\",\"projectId\":\"f49c3031-d3f5-4386-b07b-f346445ccdcf\"},{\"previousEngineSessionI",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) the repeat filed nothing: the two events are first-to-second and second-to-third, in that order -- expected [{\"previousEngineSessionId\":\"9f1a8ce3-12b9-4bb4-b90b-02f8fd8bf2ce\",\"newEngineSessionId\":\"engine-b-3903-mxtwkva0-5\",\"projectId\":\"db13f601-fda2-4520-9291-77173743f59e\"},{\"previousEngineSessionI",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:13:47.681Z"
+ }
+]

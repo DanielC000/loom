@@ -1,0 +1,86 @@
+RAM-GATE FreePhysicalMemory=13659460KB min=2621440KB waited=3s at 2026-12-10T06:27:17.177Z
+chunk 20/40: 32 of 1272 scenarios
+mainline-watermark-reset-and-commondir-repin
+db-legacy-capability-rows-are-rewritten-only-when-pristine
+db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark
+db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys
+db-audit-hand-off-still-reaches-the-live-home-operator-after-the-owner-renames-the-home
+db-a-a-recycle-of-a-manager-in-a-barred-project-is-refused-before-anything-changes-and-works-once-the-project-is-unbarred
+merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage
+db-reconcile-a-landing-found-for-one-row-in-a-boot-is-not-finished-again-for-a-second-row-sharing-its-branch
+merge-quarantine-failed-migrate-then-a-clear-of-the-project-deletes-the-stale-latch-so-it-does-not-come-back
+merge-batch-keeps-a-configured-name-with-an-email-from-the-environment-as-the-committer
+mcp-tasks-get-keys-an-excerpt-spill-apart-from-the-full-read-and-from-another-excerpt
+merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks
+merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix
+worker-turn-end-without-a-report-draws-a-reminder-written-to-the-worker-after-two-minutes-and-not-for-a-reported-parked-or-taskless-worker
+mcp-operator-project-reads-mask-session-env-and-alert-webhook
+mcp-tools-reject-an-unknown-argument-before-running
+mcp-lead-and-setup-full-agent-and-session-lists-carry-exactly-the-documented-key-sets
+mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing
+worker-park-timed-wake-resumes-the-same-engine-session-delivers-its-note-and-clears-the-park
+pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it
+pty-stopping-a-busy-session-clears-its-queue-and-nothing-queued-is-ever-delivered
+pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report
+rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused
+rest-proxy-listener-checks-host-origin-funnel-and-credential
+rest-transcript-classifies-tool-results-and-keeps-image-only-turns
+rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window
+contract-batch-landing-commit-messages
+e2e-fleet-requests-signal-push
+mcp-manager-surface
+worker-worktree-is-provisioned-per-worktree-without-secrets
+rest-orchestration-status
+tasks-vault-write-grant
+
+(node:1848) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  mainline-watermark-reset-and-commondir-repin  the watermark reset answers reset:true and the head it adopted, repin refuses a toplevel that is not the live one by naming it, and accepts the live one  (10 checks, 2110ms)
+PASS  db-legacy-capability-rows-are-rewritten-only-when-pristine  at boot a github capability row still on the old npx shape moves to the managed binary, an image-gen row on the old npx shape moves to the pinned npm install, a hand-customised or differently-kinded row is left byte for byte as it was, and a second boot changes nothing  (7 checks, 5776ms)
+PASS  db-mainline-boot-loom-tip-cap-skip-files-a-low-unverifiable-event-and-still-stores-the-watermark  a human commit on main with no more than the cap of loom branches at the new tip files nothing and moves the watermark, and the same commit with more than the cap of them files one low unverifiable event naming the skip and moves the watermark too  (8 checks, 8002ms)
+PASS  db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys  permanently deleting a project that has landed commits succeeds and removes its ledger rows and every mainline app_meta key it owns (watermark, trust, branch-gone boundary), while a sibling project's rows and a project that never landed are untouched  (6 checks, 3661ms)
+PASS  db-audit-hand-off-still-reaches-the-live-home-operator-after-the-owner-renames-the-home  the Workspace Auditor's audit_handoff reaches the one live home operator as delivered-live and nothing else, before the owner renames the setup home and after it  (4 checks, 17270ms)
+PASS  db-a-a-recycle-of-a-manager-in-a-barred-project-is-refused-before-anything-changes-and-works-once-the-project-is-unbarred  recycle_me by a manager whose project is bound to the workspace home path is refused with the bar's text and advice to end or escalate, leaves the manager live with no successor row, files one manager_session_barred event with source recycle under it, and succeeds on the same manager once the project is bound to an ordinary repo again  (7 checks, 6950ms)
+PASS  merge-confirm-merges-first-call-despite-residue-and-classifies-an-empty-stage  a confirm merges a two-commit branch in one squash commit on its first call despite a stale MERGE_HEAD or unmerged entries without one, finishes a branch whose work main already carries as ALREADY_MERGED without a new commit, and refuses a branch whose only commit is empty as STAGE_EMPTY_RETRY with the worktree kept, as a soft no-diff refusal when its worker never reported and as the orphaned-work hard error when it reported done  (23 checks, 144911ms)
+PASS  db-reconcile-a-landing-found-for-one-row-in-a-boot-is-not-finished-again-for-a-second-row-sharing-its-branch  two stopped session rows share one worktree and branch whose squash landed while the daemon was down: the boot files one merge_done, for the row it visits first, and none for the other  (6 checks, 54563ms)
+PARTIAL  merge-quarantine-failed-migrate-then-a-clear-of-the-project-deletes-the-stale-latch-so-it-does-not-come-back  a stale-key latch whose move to the new key could not be written is deleted by a clear of its project, and nothing is armed after a restart  (1 checks, 1 SKIPPED, 1372ms)
+        ~ SKIPPED (failed migrate, s2) -- win32: directory permission bits do not stop a file create there
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:281 merge_batch: answered 5931ms
+PASS  merge-batch-keeps-a-configured-name-with-an-email-from-the-environment-as-the-committer  a merge_batch with the name in the repository config and the email only in the EMAIL variable lands the commit with that name and that address as committer  (3 checks, 49917ms)
+PASS  mcp-tasks-get-keys-an-excerpt-spill-apart-from-the-full-read-and-from-another-excerpt  an oversized body read in full, then through a bodyGrep whose matching lines are themselves past the budget, then through a second bodyGrep, lands in three different files, the full read's file is still the whole text afterwards, each excerpt's file holds only its own matching lines under the title, and a repeat full read reuses its first file  (12 checks, 7792ms)
+PASS  merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks  a branch landed by hand that then gains a commit on a new path still runs the gate and is not a gate-skipped finish, and one that gains a new edit of a landed path is not finished as already landed, with its branch and worktree untouched  (3 checks, 64392ms)
+PASS  merge-quarantine-boot-unions-several-temp-latches-of-one-repository-whatever-order-they-are-read-in-and-ignores-a-temp-name-with-a-non-hex-suffix  two leftover temp latches of one repository, one holding a shared and a foreign token and one holding only the shared token, are folded at boot into one final latch holding the union of their tokens with no temp left, whichever of the two sorts first, while a lone temp whose suffix is not hex is neither armed nor touched and a different repository's record under a hex suffix is armed  (8 checks, 3769ms)
+PASS  worker-turn-end-without-a-report-draws-a-reminder-written-to-the-worker-after-two-minutes-and-not-for-a-reported-parked-or-taskless-worker  a worker whose turn ended on an in-progress card with no report is told by Loom itself, once and not through its manager, two minutes later to call worker_report, while a worker that reported done, one parked after a progress report and a taskless one are told nothing  (13 checks, 208473ms)
+PASS  mcp-operator-project-reads-mask-session-env-and-alert-webhook  project_get, project_update and list_all_projects on the Platform Lead and the Setup Assistant return sessionEnv as same-length filler and the alert webhook url as a scheme-only placeholder, never touch the stored values, and leave siblings and bare projects alone  (37 checks, 12237ms)
+PASS  mcp-tools-reject-an-unknown-argument-before-running  memory_write, wake_me and the Lead's session_message reject an unknown argument with a schema error naming it and a real parameter, and run nothing (no memory written, no wake scheduled, no message queued), while the same call without it still works  (14 checks, 17323ms)
+PASS  mcp-lead-and-setup-full-agent-and-session-lists-carry-exactly-the-documented-key-sets  the Lead's and the Setup Assistant's list_all_agents and list_all_sessions with full:true answer rows with exactly the documented keys (a worker session row also names its project and agent), while the default rows stay summaries  (10 checks, 35937ms)
+PASS  mcp-operator-project-writes-refuse-a-smuggled-repos-array-and-apply-nothing  neither the Lead's nor the Setup Assistant's project_create, project_init and project_update advertise a repos key, a call carrying a repos array with a per-entry noGateByDesign is refused naming repos, no project is created and a co-supplied rename of an existing project is not applied either, while the same call without repos still works  (18 checks, 12313ms)
+PASS  worker-park-timed-wake-resumes-the-same-engine-session-delivers-its-note-and-clears-the-park  a parked worker's timed wake boots the engine again on the same engine session id, hands it the park wake's note, files worker_unparked, leaves the wake consumed and the worker live, unparked and not archived, with no wake dropped  (6 checks, 70751ms)
+PASS  pty-message-queued-during-a-human-draft-waits-for-the-engine-to-confirm-the-humans-turn-and-a-ctrl-c-or-backspace-clear-does-not-hold-it  a message queued while a human has a draft in the terminal stays held through the human's Enter, an unconfirmed gap with reconcile ticks in it and the human's turn, and one queued behind a Ctrl-C or backspace clear is delivered  (12 checks, 114120ms)
+PASS  pty-stopping-a-busy-session-clears-its-queue-and-nothing-queued-is-ever-delivered  stopping a busy session that has a message waiting in its queue empties that queue at once, the waiting message never reaches the engine, and a message typed while the stop is under way is not delivered either  (10 checks, 15941ms)
+PASS  pty-manager-recycled-while-its-context-nudge-and-emergency-redirect-are-still-queued-hands-its-successor-neither-and-still-hands-it-the-queued-report  a busy manager measured at 92% mid-turn holds the ordinary context nudge, the emergency redirect and a worker report queued; after recycle_me its successor is never given the nudge or the redirect, is given the report once, and the retired manager's terminal never received either text  (8 checks, 50345ms)
+PASS  rest-sessionenv-claude-config-dir-and-dotted-keys-are-refused  a sessionEnv key named CLAUDE_CONFIG_DIR or containing a dot, or an own __proto__ key, fails the whole config PATCH with a 400 naming the key and the reason, and nothing of that write is stored  (18 checks, 3446ms)
+PASS  rest-proxy-listener-checks-host-origin-funnel-and-credential  every request on the trusted-proxy listener is remote-class whatever its Host: the loopback secret is no credential and opens no write, a Host that is not the trusted entry (a loopback one, a trailing dot, userinfo, another or no port) is refused host-header-not-allowed, an Origin that is not the entry's own is refused cross-origin, an absent Origin passes with a token, a Funnel-fronted request is refused, and the same checks hold on a WebSocket upgrade  (27 checks, 2867ms)
+PASS  rest-transcript-classifies-tool-results-and-keeps-image-only-turns  a transcript route read classifies an engine-submitted tool_result as role tool_result and not user, keeps its body, renders an image-only human turn as an [image] placeholder, marks a tool_result with an image sub-block with [image], and pairs a tool_use with its tool_result through the same short correlation tag  (10 checks, 7647ms)
+PASS  rest-usage-sessions-history-aggregates-the-exit-samples-by-project-agent-day-and-session-and-clamps-its-window  after three sessions of two projects append usage lines to their own engine transcripts and exit, GET /api/usage/sessions/history reports each breakdown with its exact token sums, cost and cache hit ratio, counts a repeated message id once, ranks by cost, narrows to a project, answers an empty window with zeroed totals and a null ratio, and adds the task partition only for a project that exists  (21 checks, 16663ms)
+        > callSettled contract-landings.mjs:45<-runner.mjs:281 merge_batch: answered 6352ms
+PASS  contract-batch-landing-commit-messages  a batch landing keeps each branch's own commits, and the full message of every landed commit (the tip with its reserved trailers) is pinned  (3 checks, 51744ms)
+PASS  e2e-fleet-requests-signal-push  /ws/fleet pushes a contentless {t:questions} frame on a new Request and again when it is answered  (7 checks, 6740ms)
+[diag] mcp-manager-surface: kept <home>\AppData\Local\Temp\judge-failures\mcp-manager-surface-1796885045012.log
+FAIL  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 12182ms)
+        x golden manager-tool-names -- mcp-manager-surface.manager-tool-names.json
+golden 63 lines, actual 64 lines; first difference at line 51
+      "worker_recycle",
+      "worker_redirect",
+  +   "worker_release_modal_hold",
+      "worker_relink",
+      "worker_report_get",
+PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 21470ms)
+PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 35ms)
+PASS  tasks-vault-write-grant  vault_write appears only under a profile that grants it, writes and commits a note inside the project's vault, and refuses escapes, backslashes, directories and a project with no vault  (15 checks, 18449ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+31/32 scenarios green, 351 checks, 1 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 20/40 EXIT=1
+EXIT=1

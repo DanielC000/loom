@@ -1,0 +1,9 @@
+m6688: the write of a frame in `pump` ignores the hub's stop (applied by judge/runs/cc7649ae/mutate.mjs from mutants.json; reverted after the run)
+
+--- a/crates/loom-gateway/src/fleet.rs
++++ b/crates/loom-gateway/src/fleet.rs
+@@ the inner select of `pump`
+                     written = socket.send(Message::Text((&*frame).into())) => Written::Done(written.is_ok()),
+-                    () = hub.stopped.cancelled() => Written::Stopped,
++                    () = std::future::pending::<()>() => Written::Stopped,
+                     () = connection.slow.notified() => Written::Slow,

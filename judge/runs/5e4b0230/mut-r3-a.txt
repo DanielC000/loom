@@ -1,0 +1,41 @@
+RAM-GATE FreePhysicalMemory=2530092KB min=524288KB waited=0s at 2026-12-09T12:49:14.113Z
+judgebox run, commit 9f079b82924b55a1a7712c201571bd438b7dd09b tree 99461186a738862bbd83322569e4e5e6fde79466 (card 5e4b0230, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/5e4b0230/mutate.mjs judge/runs/5e4b0230/mutants-r2.json m6679 m6680 m6678 m6654
+MEM MemAvailable: 10766096 kB
+== control (unmutated): loom a_caller_that_is_dropped_after_the_flip  ran=1 failed=0
+== m6679 the-resume-runs-on-the-callers-own-future  file=crates/loom/src/resume.rs  filter=a_caller_that_is_dropped_after_the_flip
+-  match tokio::spawn(work).await {
++  match Ok::<_, tokio::task::JoinError>(work.await) {
+m6679 KILLED ran=1 failed=1
+test resume::tests::a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_and_its_bookkeeping_done ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 375 filtered out; finished in 3.72s
+thread 'resume::tests::a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_and_its_bookkeeping_done' (3543685) panicked at crates/loom/src/resume/tests.rs:592:5:
+== control (unmutated): loom a_probe_that_panics_refuses  ran=1 failed=0
+== m6680 a-panicking-probe-reads-as-not-there  file=crates/loom/src/resume/checks.rs  filter=a_probe_that_panics_refuses
+-  tokio::task::spawn_blocking(probe).await.map_err(|_| ResumeError::ProbeFailed)
++  Ok(tokio::task::spawn_blocking(probe).await.unwrap_or_default())
+m6680 KILLED ran=1 failed=1
+test resume::tests::a_probe_that_panics_refuses_without_stamping_the_row_dead ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 375 filtered out; finished in 0.22s
+thread 'tokio-rt-worker' (3544631) panicked at crates/loom/src/resume/tests.rs:71:9:
+thread 'resume::tests::a_probe_that_panics_refuses_without_stamping_the_row_dead' (3544630) panicked at crates/loom/src/resume/tests.rs:604:5:
+== control (unmutated): loom a_start_refused_because_another_start_holds_the_id_does_not_write_the_row  ran=1 failed=0
+== m6678 a-start-refused-for-a-held-id-rolls-the-row-back  file=crates/loom/src/resume.rs  filter=a_start_refused_because_another_start_holds_the_id_does_not_write_the_row
+-  if error.leaves_row() {
++  if false {
+m6678 KILLED ran=1 failed=1
+test resume::tests::a_start_refused_because_another_start_holds_the_id_does_not_write_the_row ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 375 filtered out; finished in 0.23s
+thread 'resume::tests::a_start_refused_because_another_start_holds_the_id_does_not_write_the_row' (3545482) panicked at crates/loom/src/resume/tests.rs:618:9:
+  left: ("exited", Some("session spawn failed before it could start: session s1 already has a live actor"))
+ right: ("live", None)
+== control (unmutated): loom a_missing_working_directory_stamps_the_row_dead  ran=1 failed=0
+== m6654 the-working-directory-check-is-skipped  file=crates/loom/src/resume/checks.rs  filter=a_missing_working_directory_stamps_the_row_dead
+-  if !self.probe(move || probes.cwd_exists(&cwd)).await? {
++  if false {
+m6654 KILLED ran=1 failed=1
+test resume::tests::a_missing_working_directory_stamps_the_row_dead ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 375 filtered out; finished in 0.23s
+thread 'resume::tests::a_missing_working_directory_stamps_the_row_dead' (3546317) panicked at crates/loom/src/resume/tests.rs:271:53:
+EXIT-mutants=0
+EXIT=0

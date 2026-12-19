@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7290-solo-guard-normalises-only-the-callers-path-noop-order-r39",
+  "firstPass": "killed",
+  "scenario": "landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs",
+  "check": "the watermark advanced from the seed tip to the landed tip -- expected [true,true,{\"branch\":\"master\",\"sha\":\"25673d193883f1e58b4f6e1845bb00f2001f6e16\"}] got [true,false,{\"branch\":\"master\",\"sha\":\"99647e517fc1a955ebcbcd330af213c4c0f7f0bf\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the watermark advanced from the seed tip to the landed tip -- expected [true,true,{\"branch\":\"master\",\"sha\":\"b6b193c4e9290b9b8496857898ab85a8180e3d45\"}] got [true,false,{\"branch\":\"master\",\"sha\":\"3c450fd2bcfb80197fa1955eff2774ce113894d7\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the watermark advanced from the seed tip to the landed tip -- expected [true,true,{\"branch\":\"master\",\"sha\":\"bdaeff3a82c601d761529cb1dc63d596bf2051c0\"}] got [true,false,{\"branch\":\"master\",\"sha\":\"7e765347950a760dfd0477fc8afdaa41fce59a95\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70231022c7ea468712cf3ed343e10b22c55078d6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T09:15:17.289Z"
+ }
+]

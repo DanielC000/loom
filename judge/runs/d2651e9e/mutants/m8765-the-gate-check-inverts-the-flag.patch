@@ -1,0 +1,11 @@
+--- a/crates/loom/src/home_guard.rs
++++ b/crates/loom/src/home_guard.rs
+@@ -59,7 +59,7 @@
+     pub fn gate_check(&self) -> Arc<HomeCheck> {
+         let (progress, check) = (self.progress.clone(), self.usage_check());
+         Arc::new(move |stage| {
+-            if progress.home_refused() {
++            if !progress.home_refused() {
+                 return Err(HomeRefusal("the boot or a later assertion found the home swapped".into()));
+             }
+             check(stage)

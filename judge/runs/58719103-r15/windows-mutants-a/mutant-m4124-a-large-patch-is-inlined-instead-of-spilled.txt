@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request  worker_merge on a twelve-file branch of 400 added lines each answers one row per file with its added and removed counts, the totals and the diffstat-only note and no patch, at under a tenth of the size of the full patch, and with fullDiff the same stat rows plus a patch too large to inline, written to a file that holds the whole diff  (5 checks, 30114ms)
+        x (2) a patch this large is not inlined: it is named by a file and its length instead -- expected [null,"string",true] got ["diff --git a/big-0.txt b/big-0.txt\nnew file mode 100644\nindex 0000000..3e67276\n--- /dev/null\n+++ b/big-0.txt\n@@ -0,0 +1,400 @@\n+file 0 line 0 — padding to make the patch large\n+file 0 line 1 — padding to make the patch large\n+file 0 line 2 — padding to make the patch large\n+file 0 line 3 
+        ! TypeError [ERR_INVALID_ARG_TYPE]: The "path" argument must be of type string or an instance of Buffer or URL. Received undefined |     at Object.readFileSync (node:fs:440:14) |     at Object.run (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8c9a1034043a/judge/scenarios/b1-mcp-r15-diffstat.mjs:26:22) |     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:34408) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request: kept <home>\AppData\Local\Temp\judge-failures\mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-an-1796219311644.log
+
+EXIT=1

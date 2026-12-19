@@ -1,0 +1,3 @@
+OK   m2959-refusal-preview-keeps-the-manager-header  exit=1  killed (rule-3 confirmed) by mcp-refused-done-report-previews-queued-direction-as-a-marked-fragment-without-the-delivery-header-and-leaves-the-queue-untouched: x (2) the preview carries no manager frame header -- worker_report(done) REFUSED — you have 2 UNRESOLVED instruction(s) queued from your manager that   105s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

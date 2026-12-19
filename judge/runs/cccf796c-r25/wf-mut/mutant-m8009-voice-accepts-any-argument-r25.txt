@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8009-voice-accepts-any-argument-r25\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed  the owner's /lang and /voice in the in-app chat answer an acknowledgement and write one preference row that the read route lists, a later command keeps the other field, a malformed command answers its usage line and writes nothing, and an unknown /word is still sent to the companion as a turn  (14 checks, 12925ms)
+        x (2) a malformed /voice or /lang answers its usage line each and leaves the row as it was (TS L134, L137 and L140) -- expected [["Usage: /voice on|off|auto","Usage: /lang <code> — e.g. /lang en, /lang pt-BR","Usage: /lang <code> — e.g. /lang en, /lang pt-BR","🪪 Channel: in-app\nChat: 07119d81-3b0e-4d43-b0b3-c92db640ecf0"],[{"channel":"in-app","chatId":"07119d81-3b0e-4d43-b0b3-c92db640ecf0","senderId":null,"sttLang":"en","t got [["✅ Voice replies turned maybe.","Usage: /lang <code> — e.g. /lang en, /lang pt-BR","Usage: /lang <code> — e.g. /lang en, /lang pt-BR","🪪 Channel: in-app\nChat: 07119d81-3b0e-4d43-b0b3-c92db640ecf0"],[{"channel":"in-app","chatId":"07119d81-3b0e-4d43-b0b3-c92db640ecf0","senderId":null,"sttLang":"en
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:9536) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed: kept D:\a\loom\loom\out-kept-failures-windows-m8009-voice-accepts-any-argument-r25\db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-eac-1797528146158.log
+
+EXIT=1

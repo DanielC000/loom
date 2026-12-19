@@ -1,0 +1,18 @@
+Round 41 "no route" greps, run with the Grep tool (ripgrep) in this worktree's reference copy (packages/daemon/src, plus packages/shared and packages/web in the first one). The results are copied here verbatim; they are not re-runnable logs of a script.
+
+1. The boot reconcile's returned counts (pass-a-own-row-cleanup-deletes-branch L76 mergesFinished and L77 mergesFailed; reconcile-pass-b-stale-project-map L117 worktreesPruned):
+   pattern: worktreesPruned|mergesFinished|mergesFailed|mergeReconcileWedged     path: packages (every package, *.ts)
+   hits (files): packages/daemon/src/sessions/service.ts, packages/daemon/src/index.ts. Nothing under gateway/, mcp/, packages/shared (so no env knob or config key in shared/src/config.ts) or packages/web.
+   service.ts hits (pattern: worktreesPruned|mergesFinished|mergesFailed): 31715 (the method signature), 31813/31815/31817/31818 (the counters' declarations), 31971, 32169, 32207, 32209, 32411, 32452 (increments), 32624 (a comment), 32656 (the return). No hit is an appendEvent detail.
+   index.ts: 1365/1379 (decision comments), 1383 (the condition of the boot log line) and 1388 (the boot log line text), found by the earlier grep `mergesFinished|mergesFailed|worktreesPruned` on that file.
+   Reading: the counts are returned to index.ts and printed in one boot log line. No gateway route, MCP tool result, event detail, background ticker or env knob carries them. A daemon log line is not an assertion route.
+   Positive control: the same pattern finds service.ts and index.ts, where the counters are known to be declared and consumed.
+   The observables used instead: the merge_done / worker_retired / merge_request event counts (cleanup-only scenario) and the worktree directory (Pass B scenario).
+
+2. removeWorktree's return values (worktree-remove-locked-residue L67, L68, L103, L104, L125: removed and wedged):
+   The function is called from service.ts:26811 (`.catch(() => {})`, result discarded) and service.ts:30690 (gcWorktreeDir), whose outcome reaches finalizeWorktreeAndBranch as `worktreeGcOutcome`/`worktreeRemoved` (service.ts:30928-31016) and, for a landing, the confirm answer's `warning` (service.ts:24851 worktreeGcWarning). No route returns the booleans themselves.
+   Observable used: the confirm answer carries no worktree warning when the cleanup completed.
+
+3. The pre-lock read of the git write routes (git-writer-pause-admission-timing L64-L67, L79-L82, L94-L97: the lease is NOT taken while the call is still queued):
+   writer.ts:446-451 and :260-285 (refuseIfOperationalHome, a `rev-parse --show-toplevel` through the git stand-in's PATH) run before withCanonicalIndexLock (writer.ts:521, :614, :702); the lease is written inside the lock callback (writer.ts:479) and a queued call has no observable of its own: no route, event or log record names a call as queued. A read taken while the lock is held by another call cannot tell a lease taken at call time (the pre-6e6b342d behaviour) from one taken at admission without a wait, which the Working Notes forbid (a timing band).
+   Positive control for the lock itself: scenario b1-fsgit-r41-git-writer-lease reads exactly one lease holder while a route's own locked git call is held.

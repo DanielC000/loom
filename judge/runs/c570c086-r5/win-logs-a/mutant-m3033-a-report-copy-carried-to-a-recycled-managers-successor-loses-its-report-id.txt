@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  report-nudge-carried-to-a-recycled-managers-successor-is-dropped-when-the-successor-reads-the-report  a done report held behind a sleeping manager that then recycles follows it to the successor, and the successor reading that report with worker_report_get drops the carried copy from its queue and marks its stored message handed off  (11 checks, 120754ms)
+        x (carry) the carried message is the worker's report copy and names the report's own event -- expected ["1cb3d6c2-094c-4d6f-8c05-99dd9ab510d8",true,"279235ac-0fc0-4e41-9c84-f44afd24e847"] got ["1cb3d6c2-094c-4d6f-8c05-99dd9ab510d8",true,null]
+        x (a) the carried copy left the successor's queue -- expected 0 got 1
+        x (a) the carried message's stored record is marked handed off once -- expected 1 got 0
+        x (b) the successor was never handed the report once its kickoff turn ended -- expected 0 got 1
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 11 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:19988) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] report-nudge-carried-to-a-recycled-managers-successor-is-dropped-when-the-successor-reads-the-report: kept <home>\AppData\Local\Temp\judge-failures\report-nudge-carried-to-a-recycled-managers-successor-is-dropped-when-the-succes-1795804217474.log
+
+EXIT=1

@@ -1,0 +1,138 @@
+RAM-GATE FreePhysicalMemory=3909736KB min=2621440KB waited=1s at 2026-12-04T23:40:29.212Z
+PASS request: a valid full request is accepted
+PASS request: unknown key refused
+PASS request: prototype key as an os refused (toString)
+PASS request: prototype key as an os refused (__proto__)
+PASS request: chunks without 0 refused
+PASS request: chunks without 0 accepted with skipPreflight
+PASS request: skipPreflight with chunks containing 0 refused
+PASS request: skipPreflight false refused
+PASS request: skipPreflight without chunks refused
+PASS request: shards in mutants mode refused
+PASS request: bad tag refused
+PASS request: repeated os refused
+PASS plan: an exact mutant id plans (control + 1)
+PASS plan: a bare prefix without * matches nothing
+PASS plan: prefix* expands to the whole family, not a substring match
+PASS plan: a mutants request with no mutant runnable on a requested OS refused
+PASS control: two filtered mutants plan a control over exactly the union of their own scenario filters
+PASS control: far fewer scenarios than the whole judge
+PASS control: a mutant that runs unfiltered keeps the whole-judge control
+PASS control: wholeControl true keeps the whole-judge control
+PASS control: wholeControl must be a boolean, and is for mutants mode only
+PASS control: run-job hands the control's filter to run-mutants, which parses it
+PASS control: the identity control takes the union of the non-control mutants' filters, not repeating a family control's
+PASS control: with only a family control requested, the identity control takes its filter and never the whole judge
+PASS control: run-mutants picks each mutant's judge filter through scenarioFilterOf with the control filter, and uses nothing else
+PASS control: a family control keeps its own filter, and gets no control filter
+PASS control: an ordinary mutant keeps its own filter
+PASS verdict (existing code, not this card's): an identity control that is not green makes the exit 1
+PASS check-public: a clean directory passes
+PASS check-public: a UTF-8 hit refused
+PASS check-public: a UTF-16LE hit refused
+PASS check-public: an odd-offset UTF-16LE hit refused
+PASS check-public: a NUL-interleaved hit refused
+PASS check-public: a non .txt/.json file refused
+PASS check-public: a scrub refusal line refused
+PASS check-public: an empty directory refused
+PASS make-snapshot: builds the snapshot
+PASS make-snapshot: the commit is parentless
+PASS make-snapshot: differs from the tip by the request file only
+PASS make-snapshot: author and committer dates are +0000
+PASS make-snapshot: not signed
+PASS make-snapshot: an existing branch refused
+PASS make-snapshot: a request carrying sourceTip refused
+PASS make-snapshot: a tip that already holds the request file refused (no second file name may change)
+PASS make-snapshot: a refusal leaves no branch behind
+PASS collect: a complete run is collected
+PASS collect: a run the box's RAM backstop aborted is refused, never collected as a pass
+PASS collect: same-named files of different jobs both survive
+PASS collect: SUMMARY says the run is complete
+PASS collect: SUMMARY says whether the preflight ran
+PASS collect: SUMMARY names what was run
+PASS collect: an existing destination is refused, not overwritten
+PASS collect: a missing planned job refused
+PASS collect: a refusal writes nothing
+PASS collect: an extra job refused
+PASS collect: a planned job without a log refused
+PASS collect: a wrong checked-out tree refused
+PASS collect: a wrong source tree refused
+PASS collect: a commit that is not a snapshot refused
+PASS collect: a snapshot carrying a change beyond the request file refused
+PASS collect: a log with no EXIT= line (RAM-GATE only) refused
+PASS collect: a missing chunk-0 preflight refused
+PASS collect: a chunk-0 preflight with no EXIT= line refused
+PASS collect: an interrupted job is collected but the run is flagged incomplete and exits non-zero
+PASS collect: a file outside every planned job's folder refused
+PASS collect: --tree with the right tree is collected and says completeness is unchecked
+PASS collect: --tree with a wrong tree refused
+PASS collect: the path limit equals xtask's MAX_PATH_CHARS
+FAIL collect: a destination inside the repository collect runs against, longest path exactly 200 characters, is collected collect: 2 destination path(s) over 200 characters, which a GitHub Windows checkout cannot hold; collect outside the repository, then re-home the logs under a short folder (e.g. <run>/gh-win/m<num>/) with a mapping README:
+  judge/runs/dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/judge-windows-chunk-0-of-2/windows-chunk-0-of-2-provenance.txt (200 characters)
+  judge/runs/dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/judge-windows-chunk-1-of-2/windows-chunk-1-of-2-provenance.txt (200 characters)
+
+PASS collect: a destination inside that repository with a 201-character path is refused, names the path and its length, and copies nothing
+PASS collect: a destination inside a DIFFERENT git repository is collected with a WARNING and exits 0
+PASS collect: a destination outside any git work tree is collected with a WARNING naming the over-limit files
+PASS collect: a destination outside any git work tree with short paths draws no warning
+PASS collect: cwd a linked worktree, destination inside the main checkout with a 201-character path, is refused and copies nothing
+PASS collect: a destination with no existing ancestor ends the ancestor walk (no hang)
+PASS collect: a destination spelled with an 8.3 short name is measured by its long name and refused at 201 characters
+PASS scrub-log: a wsl.exe that exits non-zero (the distro-less stub; node with wsl's args fails the same way) draws a SCRUB-WARNING
+PASS scrub-log: a wsl.exe that does not exist is no WSL and draws no warning
+PASS workflow: the run job sets JUDGE_WSL_EXE to a name that does not exist
+PASS seal: a log naming /home passes with no WSL
+PASS ssh-run: a build-reap exits 144, writes RAM-REAPED.txt and removes the box run dir
+PASS ssh-run: collect refuses the output of a build-reap
+PASS ssh-run: a judge-reap exits 144, writes RAM-REAPED.txt and removes the box run dir
+PASS ssh-run: collect refuses the output of a judge-reap
+PASS ssh-args: a plain full run is accepted with 8 shards
+PASS ssh-args: --scenarios is accepted
+PASS ssh-args: --only is accepted
+PASS ssh-args: --shards with --chunks is accepted
+PASS ssh-args: a short commit refused
+PASS ssh-args: an uppercase commit refused
+PASS ssh-args: a ref name instead of a sha refused
+PASS ssh-args: an option-shaped host refused
+PASS ssh-args: a missing --out refused
+PASS ssh-args: an unknown flag refused
+PASS ssh-args: a prototype key as a flag refused
+PASS ssh-args: a repeated flag refused
+PASS ssh-args: a flag without a value refused
+PASS ssh-args: --scenarios with a shell metacharacter refused
+PASS ssh-args: --only with a space refused
+PASS ssh-args: --mutants with a shell metacharacter refused
+PASS ssh-args: --max-wait takes a positive integer only
+PASS ssh-args: --scenarios and --only together refused
+PASS ssh-args: --scenarios and --mutants together refused
+PASS ssh-args: --chunks without --shards refused
+PASS ssh-args: --shards with --scenarios refused
+PASS ssh-args: an empty list item refused
+PASS ssh-args: --gc needs only a host
+PASS ssh-args: --gc with --commit refused
+PASS ssh-args: --gc without a host refused
+PASS shape: --chunks out of range refused
+PASS shape: duplicate chunks refused
+PASS shape: chunks 3,5 plan two jobs and need no preflight
+PASS shape: an unmatched mutant refused
+PASS shape: --scenarios plans one scenarios job
+PASS lanes: a box-lane.sh with the admissions record gets all 6 lanes, any older one only 2, an empty or missing one too
+PASS run lanes: a mutants run gets one per job up to 3 and the requested maximum, any other shape one
+PASS run lanes: a run's need and the reserve others hold for it grow by 1 GiB per extra lane
+PASS ssh-args: --run-lanes takes 1 to 3 only, and only with --mutants
+PASS ssh-args: --whole-control is a mutants-only flag that reaches the shape
+PASS shape: --whole-control plans a whole-judge control
+PASS box-run --print-plan: the planned lanes, need and reserve of a mutants run, from the tree it runs
+PASS box-phases: the judge phase takes box-run's planned lanes and need, the build phase one lane's
+PASS box-run: the lane copies are removed in a finally, with no process.exit inside the try before it
+PASS box-phases: the plan is read first, then the build is admitted at the one-lane need and the judge at box-run's planned need and reserve
+PASS box-phases: an unplannable shape fails before any phase is admitted
+PASS ssh-run: a mutants leg hands the box its lane cap and the unscaled one-lane need
+PASS ssh-run: --run-lanes lowers the cap, --whole-control reaches the box's argv
+PASS filterJobs: an unset, empty, zero, negative, fractional or non-numeric JUDGE_FILTER_JOBS means 1; 1..99 is kept
+PASS box-lane: an admission records its own reserve beside its epoch and run id
+PASS box-lane: a later admission waits for the reserve the earlier run recorded, not for its own
+PASS box-lane: an admission line of an older script (no recorded reserve) counts as the current admission's own reserve
+SKIP box-lane: needs bash and flock
+selftest: 1 FAILED
+EXIT=1

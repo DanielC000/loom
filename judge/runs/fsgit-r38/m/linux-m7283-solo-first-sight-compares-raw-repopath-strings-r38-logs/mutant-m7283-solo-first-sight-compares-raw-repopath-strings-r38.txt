@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-ba86075c413971e80bd2fe36fe7822df8ea48997-b959662a/packages/daemon/.judge-mutant-m7283-solo-first-sight-compares-raw-repopath-strings-r38/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs  a landing on a seeded project that is PATCHed to the same repo with a trailing separator while its gate runs merges and advances the watermark to the landed tip  (6 checks, 46492ms)
+        x the watermark advanced from the seeding tip to the landed tip -- expected [true,{"branch":"master","sha":"52725b881a4c823c9a5353aba592a705d8180815"}] got [true,{"branch":"master","sha":"fca42680e6657c56b04fd7e84f1ac2dc1eb65e31"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:620933) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs: kept <home>/loom-judge/r-ba86075c413971e80bd2fe36fe7822df8ea48997-b959662a/out-kept-failures/landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-sepa-1797143594517.log
+
+EXIT=1

@@ -1,0 +1,41 @@
+RAM-GATE FreePhysicalMemory=4151820KB min=524288KB waited=0s at 2026-12-06T03:12:13.028Z
+# MemAvailable=11321832kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 92f2e1a82025e524076abe4992a164f55f9e2999
+# leg: lock-guard-red
+# rustc 1.99.0 (b940084d7 2026-09-28)
+# patched copy: the lock guard's verdict always passes
+# Cargo.lock sha256 at HEAD: 7e427a1997e982b40d950ea2a30f99476cd8051204c70a76a77e492b3ac4b85e
++ nice -n 10 cargo test -p xtask --locked -j 4 -- lock_guard
+   Compiling xtask v0.0.0 (<home>/loom-judge/r-d73f0bd5-r5/tree-lock-guard-red/xtask)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.00s
+     Running unittests src/main.rs (<home>/loom-judge/r-d73f0bd5-r5/target/debug/deps/xtask-efbe6a20081350a1)
+
+running 2 tests
+test lock_guard::tests::only_identical_bytes_pass ... FAILED
+test lock_guard::tests::a_missing_lock_cannot_be_snapshotted ... FAILED
+
+failures:
+
+---- lock_guard::tests::only_identical_bytes_pass stdout ----
+
+thread 'lock_guard::tests::only_identical_bytes_pass' (3667474) panicked at xtask/src/lock_guard.rs:36:9:
+assertion failed: verdict(b"a = 1\n",
+        Some(b"a = 2\n")).is_err_and(|e|
+        e.contains("rewrote Cargo.lock") && e.contains("byte 4"))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- lock_guard::tests::a_missing_lock_cannot_be_snapshotted stdout ----
+
+thread 'lock_guard::tests::a_missing_lock_cannot_be_snapshotted' (3667473) panicked at xtask/src/lock_guard.rs:48:9:
+assertion failed: unchanged(&dir, b"x").is_ok() && unchanged(&dir, b"y").is_err()
+
+
+failures:
+    lock_guard::tests::a_missing_lock_cannot_be_snapshotted
+    lock_guard::tests::only_identical_bytes_pass
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 61 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p xtask --bin xtask`
+EXIT=101
+EXIT=0

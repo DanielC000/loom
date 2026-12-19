@@ -1,0 +1,11 @@
+--- a/judge/ci/collect.mjs
++++ b/judge/ci/collect.mjs
+@@ -133,7 +133,7 @@
+   if (job?.kind === "scenarios" && text !== null && !incomplete.includes(p.job)) {
+     const named = /^judge: target=(\S+) elements=(\d+) daemon=(.*)$/m.exec(text);
+     if (!named) problems.push(`job ${p.job}: its log never names the daemon it judged (no "judge: target=... elements=... daemon=..." line)`);
+-    else if (job.target === "rust" && !(named[1] === "rust" && named[2] === "1" && BUILT.test(named[3].trim()))) problems.push(`job ${p.job}: a target-rust job must judge the built target/debug/loom binary, its log names target=${named[1]} elements=${named[2]} daemon=${named[3]}`);
++    else if (job.target === "rust" && !(true)) problems.push(`job ${p.job}: a target-rust job must judge the built target/debug/loom binary, its log names target=${named[1]} elements=${named[2]} daemon=${named[3]}`);
+     else if (job.target === "ts" && (named[1] !== "unset" || named[3].split(" ").some((e) => BUILT.test(e)))) problems.push(`job ${p.job}: a target-ts job must judge the TS daemon, its log names target=${named[1]} elements=${named[2]} daemon=${named[3]}`);
+   }
+   if (job?.kind === "scenarios" && job.target === "rust") {

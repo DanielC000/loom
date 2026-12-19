@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m3101-a-refused-create-deferral-is-not-surfaced",
+  "firstPass": "killed",
+  "scenario": "mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character",
+  "check": "(b) a manual deferral with no reason names deferredReason in a deferralError, and the card is still created and not deferred -- expected [true,\"b7f986ba-b56c-4122-befe-1419144ceaeb\",false] got [false,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) a manual deferral with no reason names deferredReason in a deferralError, and the card is still created and not deferred -- expected [true,\"58b6d6db-5bb3-4e79-8925-4c60ee9633ae\",false] got [false,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) a manual deferral with no reason names deferredReason in a deferralError, and the card is still created and not deferred -- expected [true,\"4ab6617b-aa1f-40d4-9887-21510df36713\",false] got [false,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3102-an-append-answers-the-full-row",
+  "firstPass": "killed",
+  "scenario": "mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character",
+  "check": "(e) an appendBody update answers a short ack: no body key, the id, a numeric version and body among what changed -- expected [false,\"beac58a2-4824-423f-bb9e-7a5ab7c97343\",\"number\",[\"body\"]] got [true,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(e) an appendBody update answers a short ack: no body key, the id, a numeric version and body among what changed -- expected [false,\"6c337dce-a080-487e-9f05-c3a1c9f33f6d\",\"number\",[\"body\"]] got [true,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(e) an appendBody update answers a short ack: no body key, the id, a numeric version and body among what changed -- expected [false,\"cc5c34f3-7316-43df-b766-a1893f4096a5\",\"number\",[\"body\"]] got [true,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3103-a-bad-memory-key-names-the-wrong-position",
+  "firstPass": "killed",
+  "scenario": "mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character",
+  "check": "(d) a key with a space is refused naming the character and its position -- {\"error\":\"key must be a short slug: letters, digits, '-', '_' only, 1-64 chars — offending character \\\" \\\" at position 3\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(d) a key with a space is refused naming the character and its position -- {\"error\":\"key must be a short slug: letters, digits, '-', '_' only, 1-64 chars — offending character \\\" \\\" at position 3\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(d) a key with a space is refused naming the character and its position -- {\"error\":\"key must be a short slug: letters, digits, '-', '_' only, 1-64 chars — offending character \\\" \\\" at position 3\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3104-a-create-ignores-its-deferral-fields",
+  "firstPass": "killed",
+  "scenario": "mcp-an-empty-task-list-is-an-explicit-envelope-and-a-create-takes-deferral-fields-and-an-append-is-acked-and-a-bad-key-names-its-character",
+  "check": "(b) a create with deferred and deferredUntilTaskId answers no error and stores the card deferred behind the blocker -- expected [null,null,true,\"2131a53b-284e-4aee-afd0-6831e931a186\"] got [null,null,f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) a create with deferred and deferredUntilTaskId answers no error and stores the card deferred behind the blocker -- expected [null,null,true,\"e8a77b6b-ebff-40b2-9859-57db14b69b9e\"] got [null,null,f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) a create with deferred and deferredUntilTaskId answers no error and stores the card deferred behind the blocker -- expected [null,null,true,\"584a1e1d-43d4-4b17-81f5-0a2feaecd1ba\"] got [null,null,f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3105-a-recycle-leaves-the-question-on-the-predecessor",
+  "firstPass": "killed",
+  "scenario": "mcp-a-pending-question-follows-its-managers-recycle-so-the-answer-nudge-reaches-the-successor-and-its-question-pull-consumes-it",
+  "check": "(1) the question now belongs to the successor and is still pending -- expected [\"271ef2e9-1d27-4ccf-8377-16084962fd32\",\"pending\"] got [\"40236c27-3597-44e2-aeb3-bb0ece4ecbec\",\"pending\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the question now belongs to the successor and is still pending -- expected [\"59657d66-e946-4c83-b3a1-c1bc1fec2623\",\"pending\"] got [\"20d53ec3-7fd9-4a7a-8135-97944b52a6f2\",\"pending\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the question now belongs to the successor and is still pending -- expected [\"1a9d558c-3913-4513-92d8-5e0a7e8357f5\",\"pending\"] got [\"655ccd71-150b-4703-b218-5af5cbbffb3d\",\"pending\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ },
+ {
+  "id": "m3106-a-recycle-moves-the-filer-with-the-routing-session",
+  "firstPass": "killed",
+  "scenario": "mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-session-moves-and-both-requests-lists-show-both-fields",
+  "check": "(1) the routing session moved to the successor and the filer is still the asking manager, not the successor -- expected [\"a9e06d4d-2392-46f4-9d5d-55ddb57db159\",\"96872fa7-402b-47f9-bc3e-08a70d28853d\",f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the routing session moved to the successor and the filer is still the asking manager, not the successor -- expected [\"068a888b-64b4-471a-a7b9-bff92f07e4bc\",\"02d61fac-87b6-446c-a8f4-224eebb1d0b9\",f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the routing session moved to the successor and the filer is still the asking manager, not the successor -- expected [\"c11bbfff-15bb-4bda-8799-e9335cdc5ce9\",\"b03a1a6d-5993-4f97-adbe-de16160f2f2c\",f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-29T19:07:08.627Z"
+ }
+]

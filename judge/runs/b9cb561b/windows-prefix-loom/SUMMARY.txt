@@ -1,0 +1,17 @@
+sourceTree=9457db6f98689c83f4f5841e4eda4c2e57ad422c
+snapshotTree=0552ce639a9a1f09efec141c2e9a683eef57d9ed
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom
+locked=true
+testFilter=recycle_settle::halted::finish,recycle_settle::a_successor_that_dies_before_ready,recycle_settle::a_hand_back_whose_durable_read_fails,recycle::settle::tests
+expectTests=resume::tests::recycle_settle::halted::finish::a_claim_that_stopped_before_its_recovery_is_finished_at_the_next_boot_exactly_once,resume::tests::recycle_settle::halted::finish::a_lineage_already_recovered_is_untouched_by_every_trigger,resume::tests::recycle_settle::halted::finish::a_live_successor_is_never_retired_by_a_finish,resume::tests::recycle_settle::halted::finish::a_dead_predecessor_is_never_resurrected_and_the_pair_is_alerted_once_across_triggers,resume::tests::recycle_settle::halted::finish::a_reattempt_finishes_its_own_retired_but_unrecovered_successor_and_answers_a_reclaim,resume::tests::recycle_settle::halted::finish::a_reattempt_that_faults_after_its_claim_is_finished_by_the_background_finisher_once_the_fault_lifts,resume::tests::recycle_settle::halted::finish::a_second_trigger_for_the_same_pair_starts_no_second_finisher,resume::tests::recycle_settle::halted::finish::a_stop_ends_the_background_finisher_and_leaves_the_hand_back_for_the_next_boot,resume::tests::recycle_settle::halted::finish::a_live_settle_whose_hand_back_fails_after_the_claim_is_finished_by_a_finisher,resume::tests::recycle_settle::halted::finish::the_settle_marker_and_the_retired_key_are_never_apart_across_a_failed_retirement,resume::tests::recycle_settle::halted::finish::a_finish_queues_behind_an_actor_that_is_inside_its_move,resume::tests::recycle_settle::a_successor_that_dies_before_ready_hands_the_fleet_back_and_is_retired,resume::tests::recycle_settle::a_hand_back_whose_durable_read_fails_files_no_recovery_and_no_nudge_but_still_clears_the_marker,recycle::settle::tests::a_failed_hand_back_leaves_the_marker_and_is_reported
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=20 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=823bb90072132f19c230401c03cf4d0f629dc8e2	run=49094330920.1

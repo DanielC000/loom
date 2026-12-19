@@ -1,0 +1,114 @@
+RAM-GATE FreePhysicalMemory=1292604KB min=524288KB waited=1s at 2026-12-06T23:07:03.848Z
+judgebox run, commit 2cd80f38033fe8851a6d3865ef27486456681409 tree 0272217a62719ed0e27d6af2de1a3bf99b25fee3 (card efa88b56, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/efa88b56/mutants.json m5846 m5847 m5848 m5849 m5850 m5851
+MEM MemAvailable: 11391260 kB
+== control (unmutated): loom boot_order   ran=25 failed=0
+== m5846 the-home-lock-is-taken-late-again  file=crates/loom/src/boot.rs  filter=
+-      let lock = HomeLock::acquire(&env.home).await.context("claiming the home")?;
+    progress.mark_home_locked();
+    trace.push(Step::ClaimHome);
+
+    for dir in dirs(env) {
+        tokio::fs::create_dir_all(&dir).await.with_context(|| format!("creating {}", dir.display()))?;
+    }
+    gitignore::ensure(&env.home).await.context("appending to the home .gitignore")?;
+    trace.push(Step::EnsureDirs);
+
+    let skills = SkillStore::new(env.home.clone(), discover::asset_skills(env).await);
+    let seeding = skills.clone();
+    let seeded = tokio::task::spawn_blocking(move || seeding.lock().run(|| seeding.seed_global_skills()))
+        .await
+        .context("seeding the global skills")?
+        .context("copying a bundled skill or its base snapshot into the store")?;
+    if !seeded.is_empty() {
+        tracing::info!("[boot] seeded global skill(s): {}", seeded.join(", "));
+    }
+    trace.push(Step::SeedGlobalSkills);
+
+    backup::before_migration(env).await;
+    trace.push(Step::PreMigrationBackup);
+
+    let store = Store::boot_locked(&env.home, lock).await.context("opening loom.db")?;
+
++      trace.push(Step::ClaimHome);
+
+    for dir in dirs(env) {
+        tokio::fs::create_dir_all(&dir).await.with_context(|| format!("creating {}", dir.display()))?;
+    }
+    gitignore::ensure(&env.home).await.context("appending to the home .gitignore")?;
+    trace.push(Step::EnsureDirs);
+
+    let skills = SkillStore::new(env.home.clone(), discover::asset_skills(env).await);
+    let seeding = skills.clone();
+    let seeded = tokio::task::spawn_blocking(move || seeding.lock().run(|| seeding.seed_global_skills()))
+        .await
+        .context("seeding the global skills")?
+        .context("copying a bundled skill or its base snapshot into the store")?;
+    if !seeded.is_empty() {
+        tracing::info!("[boot] seeded global skill(s): {}", seeded.join(", "));
+    }
+    trace.push(Step::SeedGlobalSkills);
+
+    backup::before_migration(env).await;
+    trace.push(Step::PreMigrationBackup);
+
+    let store = Store::boot(&env.home).await.context("opening loom.db")?;
+    progress.mark_home_locked();
+
+m5846 BAD-SPEC old occurs 0 times
+== m5847 the-lock-is-released-before-the-store-takes-it-again  file=crates/loom/src/boot.rs  filter=
+-  Store::boot_locked(&env.home, lock).await
++  { drop(lock); Store::boot(&env.home) }.await
+m5847 SURVIVED ran=25
+== m5848 the-boot-marks-the-home-locked-after-the-dirs-are-made  file=crates/loom/src/boot.rs  filter=
+-      progress.mark_home_locked();
+    trace.push(Step::ClaimHome);
+
+    for dir in dirs(env) {
+        tokio::fs::create_dir_all(&dir).await.with_context(|| format!("creating {}", dir.display()))?;
+    }
+
++      trace.push(Step::ClaimHome);
+
+    for dir in dirs(env) {
+        tokio::fs::create_dir_all(&dir).await.with_context(|| format!("creating {}", dir.display()))?;
+    }
+    progress.mark_home_locked();
+
+m5848 BAD-SPEC old occurs 0 times
+== m5849 the-boot-never-marks-the-home-locked  file=crates/loom/src/boot.rs  filter=
+-      progress.mark_home_locked();
+    trace.push(Step::ClaimHome);
++      trace.push(Step::ClaimHome);
+m5849 BAD-SPEC old occurs 0 times
+== m5850 the-lock-is-claimed-after-the-dirs-are-made  file=crates/loom/src/boot.rs  filter=
+-      let lock = HomeLock::acquire(&env.home).await.context("claiming the home")?;
+    progress.mark_home_locked();
+    trace.push(Step::ClaimHome);
+
+    for dir in dirs(env) {
+        tokio::fs::create_dir_all(&dir).await.with_context(|| format!("creating {}", dir.display()))?;
+    }
+
++      for dir in dirs(env) {
+        tokio::fs::create_dir_all(&dir).await.with_context(|| format!("creating {}", dir.display()))?;
+    }
+    let lock = HomeLock::acquire(&env.home).await.context("claiming the home")?;
+    progress.mark_home_locked();
+    trace.push(Step::ClaimHome);
+
+m5850 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-store lib db_thread::tests  ran=8 failed=0
+== m5851 the-store-drops-the-lock-it-was-given  file=crates/loom-store/src/db_thread.rs  filter=db_thread::tests
+-          Self::start(conn, Some(lock))
+    }
+
+    fn start
++          drop(lock);
+        Self::start(conn, None)
+    }
+
+    fn start
+m5851 BAD-SPEC old occurs 0 times
+EXIT-mutants=0
+EXIT=0

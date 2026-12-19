@@ -1,0 +1,37 @@
+RAM-GATE FreePhysicalMemory=4424736KB min=524288KB waited=0s at 2026-12-16T16:11:29.665Z
+judgebox run, commit d4a5118b9e8d5e3a30dc9df08338679f865230d9 (card 478f1246, leg loop par 220, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  337G  108G  76% /
+MEM MemAvailable: 10393760 kB
+bin=target/debug/deps/start_with-99c12d65182e45a4 nproc=12
+load pids: 1931070 1931071 1931072 1931073 1931074 1931075 1931076 1931077 1931078 1931079 1931080 1931081 1931082 1931083 1931084 1931085 1931086 1931087 1931088 1931089 1931090 1931091 1931092 1931093
+run 2.3 exit=101
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (1931155) panicked at crates/loom-session/tests/start_with.rs:570:5:
+assertion failed: start.as_mut().poll(&mut Context::from_waker(&waker)).is_pending()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+run 96.4 exit=101
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (1934688) panicked at crates/loom-session/tests/start_with.rs:570:5:
+assertion failed: start.as_mut().poll(&mut Context::from_waker(&waker)).is_pending()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+run 114.1 exit=101
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (1935305) panicked at crates/loom-session/tests/start_with.rs:570:5:
+assertion failed: start.as_mut().poll(&mut Context::from_waker(&waker)).is_pending()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+run 120.8 exit=101
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (1935505) panicked at crates/loom-session/tests/start_with.rs:570:5:
+assertion failed: start.as_mut().poll(&mut Context::from_waker(&waker)).is_pending()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+run 143.6 exit=101
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (1936297) panicked at crates/loom-session/tests/start_with.rs:570:5:
+assertion failed: start.as_mut().poll(&mut Context::from_waker(&waker)).is_pending()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+run 187.5 exit=101
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (1937977) panicked at crates/loom-session/tests/start_with.rs:570:5:
+assertion failed: start.as_mut().poll(&mut Context::from_waker(&waker)).is_pending()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+run 196.3 exit=101
+thread 'an_abandoned_successful_start_releases_its_child_on_a_blocking_thread' (1938381) panicked at crates/loom-session/tests/start_with.rs:570:5:
+assertion failed: start.as_mut().poll(&mut Context::from_waker(&waker)).is_pending()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+REDS=7 of 1760 runs mode=par
+EXIT-loop=0
+EXIT=0

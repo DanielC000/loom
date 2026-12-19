@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3743-disabled-companion-reads-a-refused-home",
+  "firstPass": "killed",
+  "scenario": "rest-companion-status-of-a-disabled-companion-never-reads-alerting-or-home-refused-and-reads-both-again-when-re-enabled",
+  "check": "(5) the disabled companion is still listed with its turn counters but reads neither alerting nor a refused home -- expected [\"9230efea-f9d1-45b2-a446-c5c800d07f66\",false,21,1,21,false,false] got [\"9230efea-f9d1-45b2-a446-c5c800d07f66\",false,21,1,21,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) the disabled companion is still listed with its turn counters but reads neither alerting nor a refused home -- expected [\"9b4ba325-884a-4b8f-ad0a-a32ec9301877\",false,21,1,21,false,false] got [\"9b4ba325-884a-4b8f-ad0a-a32ec9301877\",false,21,1,21,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) the disabled companion is still listed with its turn counters but reads neither alerting nor a refused home -- expected [\"620145af-5cd2-462e-9c05-0e9e14081462\",false,21,1,21,false,false] got [\"620145af-5cd2-462e-9c05-0e9e14081462\",false,21,1,21,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e240da9b0d3baf150d1d6442a174910134036ee7",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T07:57:12.645Z"
+ }
+]

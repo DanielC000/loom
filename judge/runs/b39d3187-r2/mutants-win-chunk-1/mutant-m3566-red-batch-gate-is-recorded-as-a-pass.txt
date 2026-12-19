@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-merge.mjs:110<-runner.mjs:280 worker_merge_confirm: answered 5922ms
+        > callSettled b1-merge.mjs:112<-runner.mjs:280 merge_batch: answered 10641ms
+        > callSettled b1-merge.mjs:125<-runner.mjs:280 merge_batch: went pending (op 03be7974-5182-4349-9ce9-31a3a0dab96b) 12364ms
+FAIL  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (9 checks, 135829ms)
+        x a red gate does not land the batch -- {"pending":true,"opId":"03be7974-5182-4349-9ce9-31a3a0dab96b","status":{"state":"settled","gateType":"merge","elapsedMs":null,"idleMs":null,"admittedAt":"2026-12-01T16:11:16.850Z","outcome":"pass","passed":true,"durationMs":87,"steps":[{"step":"node -e \"process.exit(3)\"","durationMs":53.372099999993225,"status":3}],"outputTail":"","retriedFile":null,"retryPassed":null,"batchBranchCount":2,"batch
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:36820) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] batch-merge-red-gate-conflict-drop-order-and-authorship: kept <home>\AppData\Local\Temp\judge-failures\batch-merge-red-gate-conflict-drop-order-and-authorship-1796141491411.log
+
+EXIT=1

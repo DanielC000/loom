@@ -1,0 +1,11 @@
+RAM-GATE FreePhysicalMemory=3062012KB min=524288KB waited=0s at 2026-12-08T20:52:05.896Z
+judgebox run, commit eead8b4d307bc8b378ec4367ab5f3614d1b56770 tree fe8f4ef3d1f81df03a766163e3a2c99da5d05999 (card f11011ce, leg mutants-fix2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f11011ce/mutants-fix2.json m6579
+MEM MemAvailable: 10739740 kB
+== control (unmutated): loom lib a_read_dir_of_a_regular_file_is_enotdir  ran=1 failed=0
+== m6579 a-readdir-of-a-file-on-windows-reads-as-enoent-not-enotdir  file=crates/loom/src/spawn/node_code.rs  filter=a_read_dir_of_a_regular_file_is_enotdir
+-  if error.raw_os_error() == Some(267) {
++  if error.raw_os_error() == Some(0) {
+m6579 SURVIVED ran=1
+EXIT-mutants-fix2=0
+EXIT=0

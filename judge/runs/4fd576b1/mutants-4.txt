@@ -1,0 +1,33 @@
+RAM-GATE FreePhysicalMemory=1326284KB min=524288KB waited=0s at 2026-12-06T10:41:18.839Z
+judgebox run, commit eeff21479f2ff3d01392d8803bb2b429885aa36b tree 3a08d4d059a32cfaae2c694edcb0c0e947afd103 (card 4fd576b1, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11465544 kB
+== control (unmutated): loom-store lib seed::capabilities  ran=13 failed=0
+== m5531 the-github-match-ignores-the-recipe-kind  file=crates/loom-store/src/seed/capabilities.rs  filter=seed::capabilities
+-  fn is_legacy_npx_github(recipe: &Value) -> bool {
++  fn is_legacy_npx_github(recipe: &Value) -> bool {
+    let mut forced = recipe.clone();
+    if let Some(o) = forced.as_object_mut() { o.insert("kind".into(), "bundled".into()); }
+    let recipe = &forced;
+m5531 KILLED ran=13 failed=1
+test seed::capabilities::tests::the_github_migration_leaves_anything_but_the_exact_legacy_shape_alone ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 670 filtered out; finished in 1.75s
+thread 'seed::capabilities::tests::the_github_migration_leaves_anything_but_the_exact_legacy_shape_alone' (1767144) panicked at crates/loom-store/src/seed/capabilities/tests.rs:133:9:
+== m5532 the-legacy-image-gen-match-ignores-the-recipe-kind  file=crates/loom-store/src/seed/capabilities.rs  filter=seed::capabilities
+-  fn is_legacy_npx_image_gen(recipe: &Value) -> bool {
++  fn is_legacy_npx_image_gen(recipe: &Value) -> bool {
+    let mut forced = recipe.clone();
+    if let Some(o) = forced.as_object_mut() { o.insert("kind".into(), "bundled".into()); }
+    let recipe = &forced;
+m5532 KILLED ran=13 failed=1
+test seed::capabilities::tests::the_image_gen_npx_migration_leaves_anything_but_the_exact_legacy_shape_alone ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 670 filtered out; finished in 1.90s
+thread 'seed::capabilities::tests::the_image_gen_npx_migration_leaves_anything_but_the_exact_legacy_shape_alone' (1767865) panicked at crates/loom-store/src/seed/capabilities/tests.rs:167:9:
+== m5533 the-stale-pin-match-ignores-the-recipe-kind  file=crates/loom-store/src/seed/capabilities.rs  filter=seed::capabilities
+-  str_at(recipe, "kind") == Some("npm-pinned")
++  true
+m5533 KILLED ran=13 failed=1
+test seed::capabilities::tests::the_pin_bump_moves_only_the_exact_stale_npm_pinned_shape_and_never_the_allowlist ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 670 filtered out; finished in 1.79s
+thread 'seed::capabilities::tests::the_pin_bump_moves_only_the_exact_stale_npm_pinned_shape_and_never_the_allowlist' (1768893) panicked at crates/loom-store/src/seed/capabilities/tests.rs:205:9:
+EXIT-mutants=0
+EXIT=0

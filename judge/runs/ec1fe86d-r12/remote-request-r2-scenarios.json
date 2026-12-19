@@ -1,0 +1,13 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "pty-manager-idle-nudge-carries-no-linked-fixes-line-for-a-landed-fix-escalation-relocated-onto-its-board",
+    "pty-usage-cap-park-with-an-empty-queue-holds-a-message-sent-while-parked-until-the-killed-turn-is-replayed",
+    "pty-companion-refresh-types-the-persona-again-with-no-clear-and-leaves-history-and-viewer-untouched",
+    "pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history"
+  ],
+  "tag": "ec1fe86d-r12b-scen",
+  "retention_days": 7
+}

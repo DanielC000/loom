@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=3241904KB min=524288KB waited=0s at 2026-12-06T08:28:07.923Z
+judgebox run, commit b2fd23d4215850d234119fe912c7f7b348bece8a tree 288ac25cebfe4a3e685759e481d22098291afaed (card 004abb12, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11510496 kB
+== control (unmutated): loom-store db_thread::tests  ran=6 failed=0
+== n07 close-returns-before-the-thread-lets-go  file=crates/loom-store/src/db_thread.rs  filter=db_thread::tests
+-  let _ = closed.wait_for(|done| *done).await;
++  let _ = &closed;
+n07 KILLED ran=6 failed=1
+test db_thread::tests::the_lock_is_free_the_moment_close_returns ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 660 filtered out; finished in 0.22s
+thread 'db_thread::tests::the_lock_is_free_the_moment_close_returns' (1261250) panicked at crates/loom-store/src/db_thread.rs:223:9:
+EXIT-mutants=0
+EXIT=0

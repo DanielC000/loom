@@ -1,0 +1,11 @@
+--- a/crates/loom-store/src/question_inbox.rs
++++ b/crates/loom-store/src/question_inbox.rs
+@@ -48,7 +48,7 @@ fn is_live(process_state: Option<&str>) -> bool {
+ }
+
+ fn present(v: &Option<String>) -> Option<&str> {
+-    v.as_deref().filter(|s| !s.is_empty())
++    v.as_deref()
+ }
+
+ const NOT_TERMINAL_OR_UNDISMISSED_NOTICE: &str =

@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=3015696KB min=524288KB waited=0s at 2026-12-17T11:00:22.885Z
+judgebox run, commit 0a39494b31abbbfc7eaf7bb897c1d29beb363590 tree 9f32c3e7a3a23fe85724ec2fab54401d4fac7d9d (card 300fcdd7, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  314G  131G  71% /
+DISK-FREE-KB 137063052
+MEM MemAvailable: 10312072 kB
+Diff in <home>/loom-judge/300fcdd7-fmt-29811/crates/loom/src/boot/pin_tests/home_guard.rs:67:
+     let progress = BootProgress::default();
+     let prepared = booted(&scene, &progress).await;
+     let moved = std::fs::rename(scene.claimed.join(lock), scene.t2_home.join(lock)).is_ok();
+-    assert!(moved && swap_now(&scene, &scene.scratch.0.join("t2")), "the lock was not moved or the link does not reach it: this test proved nothing");
++    assert!(
++        moved && swap_now(&scene, &scene.scratch.0.join("t2")),
++        "the lock was not moved or the link does not reach it: this test proved nothing"
++    );
+     assert!(real_home::check(&scene.env).is_ok(), "premise: the real-home predicate passes, so it is not what refuses");
+     assert_swap_refused(&prepared.home_guard, &progress, RefusalKind::HomeMoved);
+     prepared.store.close().await;
+Diff in <home>/loom-judge/300fcdd7-fmt-29811/crates/loom/src/boot/pin_tests/home_guard.rs:102:
+     });
+     let booted = Store::boot_locked_guarded(lock, at_open, Arc::new(|| true), opened).await;
+     if swap {
+-        assert!(aba.away.load(Ordering::SeqCst) && aba.back.load(Ordering::SeqCst), "the home path did not go away and back: this test proved nothing");
++        assert!(
++            aba.away.load(Ordering::SeqCst) && aba.back.load(Ordering::SeqCst),
++            "the home path did not go away and back: this test proved nothing"
++        );
+         let Err(StoreError::Refused(refused)) = booted else { unreachable!("a handle opened in the other home passed the shared guard") };
+         let refusal = refusal(&refused);
+         assert_eq!((refusal.kind, refusal.stage), (RefusalKind::HomeMoved, Some(back_before)), "{refused}");
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8158-usage-first-sight-baseline-is-the-cumulative-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset",
+  "check": "(1) the first tick writes one sample per session with usage, each the whole cumulative of its transcript (TS L125 to L132) -- expected [[1,1000,400,200,100],[1,700,300,0,0]] got [null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the first tick writes one sample per session with usage, each the whole cumulative of its transcript (TS L125 to L132) -- expected [[1,1000,400,200,100],[1,700,300,0,0]] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the first tick writes one sample per session with usage, each the whole cumulative of its transcript (TS L125 to L132) -- expected [[1,1000,400,200,100],[1,700,300,0,0]] got [null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "de9b9656ec4439589b9947425a0b330fc4c86c1b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T22:51:42.797Z"
+ }
+]

@@ -1,0 +1,57 @@
+chunk 13/20: 25 of 500 scenarios
+released-skills-views
+companion-session-state-an-archived-dead-session-leaves-the-exited-view
+db-legacy-questions-table-created-at-boot
+db-schedule-name-migrates-as-a-derived-default-and-managers-rename-without-blanking
+merge-solo-confirm-refuses-work-committed-after-the-review-until-it-is-re-reviewed
+mcp-setup-surface-is-a-strict-subset-of-the-platform-surface
+mcp-tasks-get-and-list-reads-projection-excerpt-alias-and-filters
+mcp-lead-project-task-tools-resolve-a-project-id-prefix
+session-kickoff-once-never-on-resume-and-handoff-on-recycle
+setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role
+rest-the-seeded-profiles-include-the-platform-auditor-under-dev-mode
+ws-rejected-upgrades-answer-their-http-status-and-do-not-strand-the-daemon
+rest-request-attachments-are-listed-without-their-store-names
+companion-decision-resolve-confirm-flow
+contract-responses-orchestration-project
+contract-tools-list-workspace-auditor
+e2e-gateway-token-lifecycle-closes-sockets
+requests-attachments-serve-and-track-opens
+merge-quarantine-raise-refuse-and-clear
+orch-served-status-matches-deploy-status
+orchestration-pause-resume-kill
+rest-loopback-write-guard
+seq-finding-resume-ignores-the-task-holder
+session-stop-resume
+rest-write-tier-sweep
+
+(node:3684) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 1656ms)
+PASS  companion-session-state-an-archived-dead-session-leaves-the-exited-view  a stopped worker whose worktree is gone is found dead when a resume is tried, and then drops out of the exited view while a resumable stopped session stays and the all view still lists it as dead  (6 checks, 29944ms)
+PASS  db-legacy-questions-table-created-at-boot  a DB with no questions table gets one at boot with a working ask, answer and pull cycle  (5 checks, 9244ms)
+PASS  db-schedule-name-migrates-as-a-derived-default-and-managers-rename-without-blanking  a schedules table that predates the name column opens in place: the old schedule reads a name derived from its cron without one being stored, its index stays and a further boot keeps it; a manager's schedule_create threads a name or derives one, and schedule_update renames, ignores a blank name and leaves the name alone when it is omitted  (10 checks, 10739ms)
+PASS  merge-solo-confirm-refuses-work-committed-after-the-review-until-it-is-re-reviewed  a worker commit made after the manager's worker_merge review makes the confirm refuse with a re-review message before the gate runs and land nothing, a repeat confirm is refused again, and a fresh review lets the same confirm land both commits  (7 checks, 34506ms)
+PASS  mcp-setup-surface-is-a-strict-subset-of-the-platform-surface  every tool on the Setup Assistant's router is also on the Platform Lead's, the Lead has more, and the elevated git, vault and session tools stay off the Setup surface  (6 checks, 10999ms)
+PASS  mcp-tasks-get-and-list-reads-projection-excerpt-alias-and-filters  tasks_get takes id or taskId (id wins), excerpts the body by grep or slice before any spill, projects exact key sets; tasks_list hides done cards by default, filters by columns, idPrefix, titleContains and parentId prefix, projects fields and pages with an envelope only when asked  (43 checks, 5655ms)
+PASS  mcp-lead-project-task-tools-resolve-a-project-id-prefix  the Lead's project_task_create, project_task_get and project_task_update accept a unique 8-character project id prefix as well as the full id, and an unknown or non-matching id is 'project not found' without creating or changing anything  (10 checks, 5218ms)
+PASS  session-kickoff-once-never-on-resume-and-handoff-on-recycle  a worker's kickoff reaches its engine exactly once, a resume delivers nothing new, and a recycled manager's successor receives its continuation exactly once  (8 checks, 48976ms)
+PASS  setup-templates-human-apply-onto-the-reserved-project-keeps-the-manager-role  a human template apply onto the reserved setup home succeeds with its manager-role Orchestrator agent  (3 checks, 1610ms)
+PASS  rest-the-seeded-profiles-include-the-platform-auditor-under-dev-mode  with LOOM_DEV=1 the profile list holds the Workspace Auditor, Platform-lead and Platform-audit rigs  (3 checks, 1568ms)
+PASS  ws-rejected-upgrades-answer-their-http-status-and-do-not-strand-the-daemon  a /ws/term upgrade without the loopback secret is refused 401 and a /ws/fleet upgrade with a cross-origin Origin 403, each with its JSON body, an authorised upgrade opens, and the daemon still shuts down cleanly afterwards  (7 checks, 1591ms)
+PASS  rest-request-attachments-are-listed-without-their-store-names  an inbox request with attachments reads back, on the list and on the single read, only the public attachment fields: neither the file's original absolute path nor its stored file name appears as a key or a value anywhere in the response  (7 checks, 5872ms)
+PASS  companion-decision-resolve-confirm-flow  decision_resolve needs the owner's own turn, proposes a confirm code the owner must type back, then resolves the request as the owner's answer, stays warm for ordinary decisions, and refuses an option, a note or a project it was not given  (22 checks, 35670ms)
+PASS  contract-responses-orchestration-project  the manager's agent, board column, schedule, request, escalation, event and gate-read tools answer with their full pinned response shapes  (15 checks, 7651ms)
+PASS  contract-tools-list-workspace-auditor  a workspace auditor's mounts are pinned in full  (7 checks, 5093ms)
+PASS  e2e-gateway-token-lifecycle-closes-sockets  revoke, pause, rotate and delete each close a token's live sockets with 1008 and a named reason; a name edit closes nothing; the dead credential is refused afterwards  (47 checks, 8837ms)
+PASS  requests-attachments-serve-and-track-opens  a file attached to an ask is served with a sandbox policy, HEAD answers headers only, ids are shape-checked, and the first open is stamped once  (20 checks, 5933ms)
+PASS  merge-quarantine-raise-refuse-and-clear  an unconfirmed kill of the squash raises a quarantine: the confirm says so, the list route names it, every merge (solo code, solo docs-only, batch) is refused with the exact reason and never cached, a review still works, and a credentialed clear lets the very same confirms land  (26 checks, 125283ms)
+PASS  orch-served-status-matches-deploy-status  served_status is always registered and returns the same field set as the unprivileged GET /api/deploy-status  (6 checks, 7668ms)
+PASS  orchestration-pause-resume-kill  pause blocks worker spawns fleet-wide, resume reopens them, kill stops every live worker  (7 checks, 8083ms)
+PASS  rest-loopback-write-guard  writes need the loopback bearer secret; reads do not  (4 checks, 14ms)
+PASS  seq-finding-resume-ignores-the-task-holder  KNOWN TS DEVIATION (findings F1): resuming a stopped worker whose task already has another live worker succeeds and leaves two live workers on the task, although worker_spawn and worker_recycle refuse that state  (3 checks, 46458ms)
+PASS  session-stop-resume  graceful stop leaves a resumable session; resume restarts the engine with --resume <engine id>  (4 checks, 6444ms)
+PASS  rest-write-tier-sweep  every REST write route in the reference inventory is default-denied without the loopback secret  (6 checks, 5144ms)
+
+25/25 scenarios green, 288 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 13/20 EXIT=0

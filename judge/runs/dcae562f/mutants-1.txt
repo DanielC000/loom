@@ -1,0 +1,127 @@
+RAM-GATE FreePhysicalMemory=2849816KB min=524288KB waited=0s at 2026-12-08T03:22:21.697Z
+judgebox run, commit 68f7acdfdd5fd5cfd84d9e4600b1c9c65aa727d9 tree 79023da97b266f4d700c892a1270c4c5cca20851 (card dcae562f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/dcae562f/mutants.json m6251 m6252 m6253 m6254 m6255 m6256 m6257 m6258 m6259 m6260 m6261 m6262
+MEM MemAvailable: 11218412 kB
+== control (unmutated): loom-engine lib trust_lock::tests  ran=44 failed=0
+== m6251 break-is-a-bare-remove-of-the-path  file=crates/loom-engine/src/trust_lock.rs  filter=trust_lock::tests
+-  match self.remove_if_incarnation(lock, &Incarnation { ino: Some(stat.identity.ino), raw: judged.raw }, true) {
++  match { let _ = (&judged.raw, self.platform.remove(lock)); Removal::Removed } {
+m6251 KILLED ran=44 failed=12
+test trust_lock::tests::a_dead_holders_lock_that_cannot_be_removed_waits_out_the_deadline_then_degrades ... FAILED
+test trust_lock::tests::a_lock_older_than_the_ceiling_is_broken_whatever_its_content_says_and_one_exactly_at_it_is_not ... FAILED
+test trust_lock::tests::a_lock_whose_holder_is_confirmed_dead_is_broken_on_the_first_look_with_no_wait ... FAILED
+thread 'trust_lock::tests::a_dead_holders_lock_that_cannot_be_removed_waits_out_the_deadline_then_degrades' (1834878) panicked at crates/loom-engine/src/trust_lock/tests.rs:55:5:
+thread 'trust_lock::tests::a_lock_older_than_the_ceiling_is_broken_whatever_its_content_says_and_one_exactly_at_it_is_not' (1834883) panicked at crates/loom-engine/src/trust_lock/tests.rs:149:5:
+  left: 1
+ right: 2
+== m6252 release-is-a-bare-remove-of-the-path  file=crates/loom-engine/src/trust_lock/removal.rs  filter=trust_lock::tests
+-  match self.remove_if_incarnation(lock, owned, false) {
++  match { let _ = (owned, self.platform.remove(lock)); Removal::Removed } {
+m6252 KILLED ran=44 failed=8
+test trust_lock::tests::a_free_lock_is_taken_the_closure_runs_under_it_and_it_is_released ... FAILED
+test trust_lock::tests::a_lock_older_than_the_ceiling_is_broken_whatever_its_content_says_and_one_exactly_at_it_is_not ... FAILED
+test trust_lock::tests::a_lock_whose_holder_is_confirmed_dead_is_broken_on_the_first_look_with_no_wait ... FAILED
+thread 'trust_lock::tests::a_free_lock_is_taken_the_closure_runs_under_it_and_it_is_released' (1835224) panicked at crates/loom-engine/src/trust_lock/tests.rs:73:5:
+  left: (0, 1)
+ right: (1, 1)
+thread 'trust_lock::tests::a_lock_older_than_the_ceiling_is_broken_whatever_its_content_says_and_one_exactly_at_it_is_not' (1835226) panicked at crates/loom-engine/src/trust_lock/tests.rs:149:5:
+== m6253 break-checks-ino-and-content-only-with-no-abandonment-reverdict  file=crates/loom-engine/src/trust_lock/removal.rs  filter=trust_lock::tests
+-  if self.is_incarnation(&aside, expected) && (!breaking || self.aside_is_abandoned(&aside)) {
++  if self.is_incarnation(&aside, expected) && (breaking || !breaking) {
+m6253 KILLED ran=44 failed=2
+test trust_lock::tests::race::x1_a_fresh_lock_whose_inode_the_old_one_had_is_not_broken_because_the_identity_captured_by_path_is_its_own ... FAILED
+test trust_lock::tests::race::x1_the_reused_inode_really_matches_so_only_the_abandonment_reverdict_protects_the_new_lock ... FAILED
+test result: FAILED. 42 passed; 2 failed; 0 ignored; 0 measured; 320 filtered out; finished in 0.00s
+thread 'trust_lock::tests::race::x1_a_fresh_lock_whose_inode_the_old_one_had_is_not_broken_because_the_identity_captured_by_path_is_its_own' (1835595) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:84:9:
+thread 'trust_lock::tests::race::x1_the_reused_inode_really_matches_so_only_the_abandonment_reverdict_protects_the_new_lock' (1835596) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:101:5:
+  left: None
+ right: Some(7)
+== m6254 reverdict-ignores-the-ceiling-age  file=crates/loom-engine/src/trust_lock/removal.rs  filter=trust_lock::tests
+-  if self.is_past_ceiling(&stat) {
++  if false && self.is_past_ceiling(&stat) {
+m6254 KILLED ran=44 failed=2
+test trust_lock::tests::a_lock_older_than_the_ceiling_is_broken_whatever_its_content_says_and_one_exactly_at_it_is_not ... FAILED
+test trust_lock::tests::race::o2_a_restored_lock_keeps_its_mtime_so_the_ceiling_path_breaks_it_when_its_holder_is_gone ... FAILED
+test result: FAILED. 42 passed; 2 failed; 0 ignored; 0 measured; 320 filtered out; finished in 0.00s
+thread 'trust_lock::tests::a_lock_older_than_the_ceiling_is_broken_whatever_its_content_says_and_one_exactly_at_it_is_not' (1835912) panicked at crates/loom-engine/src/trust_lock/tests.rs:148:5:
+thread 'trust_lock::tests::race::o2_a_restored_lock_keeps_its_mtime_so_the_ceiling_path_breaks_it_when_its_holder_is_gone' (1835931) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:217:5:
+== m6255 reverdict-ignores-a-dead-holder  file=crates/loom-engine/src/trust_lock/removal.rs  filter=trust_lock::tests
+-  .is_some_and(|holder| self.platform.pid_is_confirmed_dead(holder.pid))
++  .is_some_and(|holder| holder.pid == 0 && self.platform.pid_is_confirmed_dead(holder.pid))
+m6255 KILLED ran=44 failed=3
+test trust_lock::tests::a_lock_whose_holder_is_confirmed_dead_is_broken_on_the_first_look_with_no_wait ... FAILED
+test trust_lock::tests::race::o1_a_lock_restored_for_a_holder_that_has_since_died_is_broken_by_the_dead_pid_path ... FAILED
+test trust_lock::tests::real::the_real_host_breaks_a_lock_held_by_a_reaped_process_and_leaves_one_held_by_a_live_one ... FAILED
+thread 'trust_lock::tests::a_lock_whose_holder_is_confirmed_dead_is_broken_on_the_first_look_with_no_wait' (1836259) panicked at crates/loom-engine/src/trust_lock/tests.rs:92:5:
+thread 'trust_lock::tests::race::o1_a_lock_restored_for_a_holder_that_has_since_died_is_broken_by_the_dead_pid_path' (1836273) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:201:5:
+thread 'trust_lock::tests::real::the_real_host_breaks_a_lock_held_by_a_reaped_process_and_leaves_one_held_by_a_live_one' (1836289) panicked at crates/loom-engine/src/trust_lock/tests/real.rs:183:5:
+== m6256 put-back-by-a-clobbering-rename  file=crates/loom-engine/src/trust_lock/removal.rs  filter=trust_lock::tests
+-  match self.platform.link(aside, lock) {
++  match self.platform.rename_aside(aside, lock) {
+m6256 KILLED ran=44 failed=4
+test trust_lock::tests::race::e1_a_third_process_that_recreates_the_lock_while_ours_is_aside_is_never_clobbered ... FAILED
+test trust_lock::tests::race::l1_a_put_back_that_fails_for_another_reason_leaves_the_aside_copy_and_warns_without_a_rename_back ... FAILED
+test trust_lock::tests::race::w1_a_lock_replaced_between_the_break_verdict_and_the_move_aside_is_put_back_not_deleted ... FAILED
+thread 'trust_lock::tests::race::e1_a_third_process_that_recreates_the_lock_while_ours_is_aside_is_never_clobbered' (1836614) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:118:5:
+  left: Some("{\"pid\":9,\"acquiredAt\":5,\"nonce\":\"live-nonce\"}")
+ right: Some("{\"pid\":10,\"acquiredAt\":6,\"nonce\":\"other-nonce\"}")
+thread 'trust_lock::tests::race::l1_a_put_back_that_fails_for_another_reason_leaves_the_aside_copy_and_warns_without_a_rename_back' (1836615) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:135:5:
+== m6257 put-back-eexist-not-told-from-any-other-failure  file=crates/loom-engine/src/trust_lock/removal.rs  filter=trust_lock::tests
+-  Err(e) if e.kind() == io::ErrorKind::AlreadyExists => self.platform.warn(&format!(
++  Err(e) if e.kind() == io::ErrorKind::PermissionDenied => self.platform.warn(&format!(
+m6257 KILLED ran=44 failed=2
+test trust_lock::tests::race::e1_a_third_process_that_recreates_the_lock_while_ours_is_aside_is_never_clobbered ... FAILED
+test trust_lock::tests::race::l1_a_put_back_that_fails_for_another_reason_leaves_the_aside_copy_and_warns_without_a_rename_back ... FAILED
+test result: FAILED. 42 passed; 2 failed; 0 ignored; 0 measured; 320 filtered out; finished in 0.00s
+thread 'trust_lock::tests::race::e1_a_third_process_that_recreates_the_lock_while_ours_is_aside_is_never_clobbered' (1836957) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:120:5:
+thread 'trust_lock::tests::race::l1_a_put_back_that_fails_for_another_reason_leaves_the_aside_copy_and_warns_without_a_rename_back' (1836958) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:137:5:
+  left: 0
+ right: 1
+== m6258 a-failed-put-back-deletes-the-aside-copy  file=crates/loom-engine/src/trust_lock/removal.rs  filter=trust_lock::tests
+-                  return;
++                  let _ = ();
+m6258 KILLED ran=44 failed=1
+test trust_lock::tests::race::l1_a_put_back_that_fails_for_another_reason_leaves_the_aside_copy_and_warns_without_a_rename_back ... FAILED
+test result: FAILED. 43 passed; 1 failed; 0 ignored; 0 measured; 320 filtered out; finished in 0.00s
+thread 'trust_lock::tests::race::l1_a_put_back_that_fails_for_another_reason_leaves_the_aside_copy_and_warns_without_a_rename_back' (1837301) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:137:5:
+  left: 0
+ right: 1
+== m6259 an-all-unknown-identity-removes  file=crates/loom-engine/src/trust_lock/removal.rs  filter=trust_lock::tests
+-  if expected.is_unknown() {
++  if false && expected.is_unknown() {
+m6259 KILLED ran=44 failed=2
+test trust_lock::tests::race::u1_a_release_with_an_unknown_identity_leaves_the_lock_to_the_stale_paths_and_warns ... FAILED
+test trust_lock::tests::race::u1_an_identity_with_nothing_to_compare_never_removes_anything ... FAILED
+test result: FAILED. 42 passed; 2 failed; 0 ignored; 0 measured; 320 filtered out; finished in 0.00s
+thread 'trust_lock::tests::race::u1_a_release_with_an_unknown_identity_leaves_the_lock_to_the_stale_paths_and_warns' (1837649) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:164:5:
+thread 'trust_lock::tests::race::u1_an_identity_with_nothing_to_compare_never_removes_anything' (1837650) panicked at crates/loom-engine/src/trust_lock/tests/race.rs:151:13:
+  left: Mismatch
+ right: Failed
+== m6260 the-holder-nonce-is-constant  file=crates/loom-engine/src/trust_lock.rs  filter=trust_lock::tests
+-  self.platform.unique_suffix()
++  "static"
+m6260 KILLED ran=44 failed=2
+test trust_lock::tests::real::two_acquires_on_the_real_host_carry_different_nonces ... FAILED
+test trust_lock::tests::the_holder_content_is_the_pid_the_acquire_time_and_a_nonce_and_only_pid_and_acquired_at_are_required_to_parse ... FAILED
+test result: FAILED. 42 passed; 2 failed; 0 ignored; 0 measured; 320 filtered out; finished in 0.00s
+thread 'trust_lock::tests::real::two_acquires_on_the_real_host_carry_different_nonces' (1838007) panicked at crates/loom-engine/src/trust_lock/tests/real.rs:121:5:
+  left: "static"
+ right: "static"
+thread 'trust_lock::tests::the_holder_content_is_the_pid_the_acquire_time_and_a_nonce_and_only_pid_and_acquired_at_are_required_to_parse' (1838010) panicked at crates/loom-engine/src/trust_lock/tests.rs:245:5:
+== m6261 an-unstattable-lock-retries-with-no-sleep  file=crates/loom-engine/src/trust_lock.rs  filter=trust_lock::tests
+-  self.platform.sleep_ms(2u64.saturating_pow(stat_fail_attempt).min(POLL_MS));
++  let _ = (stat_fail_attempt, POLL_MS);
+m6261 KILLED ran=44 failed=3
+test trust_lock::tests::a_lock_that_vanishes_between_the_create_and_the_stat_is_retried_after_about_a_millisecond ... FAILED
+test trust_lock::tests::a_lock_that_can_never_be_statted_waits_out_the_deadline_then_degrades ... FAILED
+test trust_lock::tests::an_unstattable_lock_under_require_lock_skips_the_closure ... FAILED
+thread 'trust_lock::tests::a_lock_that_vanishes_between_the_create_and_the_stat_is_retried_after_about_a_millisecond' (1838315) panicked at crates/loom-engine/src/trust_lock/tests.rs:47:5:
+  left: []
+ right: [1]
+thread 'trust_lock::tests::a_lock_that_can_never_be_statted_waits_out_the_deadline_then_degrades' (1838314) panicked at crates/loom-engine/src/trust_lock/tests/fake.rs:185:9:
+== m6262 a-failed-removal-retries-with-no-sleep  file=crates/loom-engine/src/trust_lock.rs  filter=trust_lock::tests
+-  Removal::Failed => break_failure = Some("the stale lock could not be removed"),
++  Removal::Failed => continue,
+m6262 MISBUILT error[E0282]: type annotations needed | error: could not compile `loom-engine` (lib test) due to 1 previous error
+EXIT-mutants=0
+EXIT=0

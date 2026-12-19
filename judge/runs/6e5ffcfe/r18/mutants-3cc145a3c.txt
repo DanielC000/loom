@@ -1,0 +1,84 @@
+RAM-GATE FreePhysicalMemory=4994172KB min=524288KB waited=0s at 2026-12-06T07:31:05.381Z
+# MemAvailable=9395428kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 3cc145a3c89e8da253b2c1c1de8a85a4fc9d39ce
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 66da715f611246eed917c47d4e327116cde34ea5
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 579539fbbc17a9cca53bf5aa0bc12ef667acbcd18e5fe103974fb8293b49e284
+== control (unmutated): loom-skills inject::  ran=128 failed=0
+== sk121 a-name-another-session-claims-skips-the-fingerprint-gate  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  if exists && (claimed_by_me_or_other || side.readopted.contains(name)) {
++  if exists && (my_prev.contains(name) || side.readopted.contains(name)) {
+sk121 KILLED ran=128 failed=1
+test inject::tests::a_copy_another_session_hand_edited_survives_a_first_time_claimant_and_is_not_claimed_by_it ... FAILED
+test result: FAILED. 127 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'inject::tests::a_copy_another_session_hand_edited_survives_a_first_time_claimant_and_is_not_claimed_by_it' (1043106) panicked at crates/loom-skills/src/inject/tests.rs:106:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv1\n"
+ right: "MY EDIT"
+== sk70 a-claimed-copy-is-overwritten-without-the-fingerprint-gate  file=crates/loom-skills/src/inject.rs  filter=inject::
+-  if exists && (claimed_by_me_or_other || side.readopted.contains(name)) {
++  if false {
+sk70 KILLED ran=128 failed=17
+test inject::released::tests::a_diff_file_is_served_only_for_a_path_in_the_live_file_set ... FAILED
+test inject::released::tests::a_diff_summary_lists_every_file_either_side_has_and_which_differ ... FAILED
+test inject::released::tests::a_readopt_applies_the_same_placement_transforms_a_live_session_would ... FAILED
+test inject::released::tests::a_readopt_bounds_only_the_readopted_records_never_the_released_ones ... FAILED
+test inject::released::tests::a_readopt_of_a_skill_gone_from_the_store_is_refused ... FAILED
+test inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session ... FAILED
+test inject::released::tests::a_readopt_refuses_a_copy_with_a_tracked_file_and_one_whose_tracked_state_cannot_be_verified ... FAILED
+test inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen ... FAILED
+test inject::released::tests::a_readopt_refuses_a_name_that_is_not_released_an_invalid_name_and_a_stale_fingerprint ... FAILED
+test inject::released::tests::a_released_skill_dir_that_is_a_link_out_of_the_working_directory_is_neither_read_nor_written ... FAILED
+test inject::released::tests::every_released_entry_point_waits_while_a_rest_write_holds_the_store_lock ... FAILED
+test inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository ... FAILED
+test inject::released::tests::the_list_names_each_released_copy_by_name_with_one_batched_tracked_check ... FAILED
+test inject::tests::a_copy_another_session_hand_edited_survives_a_first_time_claimant_and_is_not_claimed_by_it ... FAILED
+test inject::tests::a_hand_edited_copy_survives_a_resume_of_the_same_session_and_is_released_as_modified ... FAILED
+test inject::tests::a_link_at_a_claimed_skill_dir_is_kept_and_never_written_through_and_its_target_survives ... FAILED
+test inject::tests::an_added_file_alone_makes_a_claimed_copy_hand_modified ... FAILED
+test result: FAILED. 111 passed; 17 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.08s
+thread 'inject::released::tests::a_diff_file_is_served_only_for_a_path_in_the_live_file_set' (1043754) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_diff_summary_lists_every_file_either_side_has_and_which_differ' (1043755) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_readopt_applies_the_same_placement_transforms_a_live_session_would' (1043757) panicked at crates/loom-skills/src/inject/released/tests.rs:186:76:
+thread 'inject::released::tests::a_readopt_bounds_only_the_readopted_records_never_the_released_ones' (1043758) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_readopt_of_a_skill_gone_from_the_store_is_refused' (1043759) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_readopt_overwrites_with_the_store_copy_clears_the_release_and_marks_it_for_the_next_session' (1043761) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_readopt_refuses_a_copy_with_a_tracked_file_and_one_whose_tracked_state_cannot_be_verified' (1043762) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_readopted_copy_hand_edited_again_before_any_session_claims_it_is_never_overwritten_unseen' (1043765) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_readopt_refuses_a_name_that_is_not_released_an_invalid_name_and_a_stale_fingerprint' (1043764) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::a_released_skill_dir_that_is_a_link_out_of_the_working_directory_is_neither_read_nor_written' (1043766) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::every_released_entry_point_waits_while_a_rest_write_holds_the_store_lock' (1043767) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::the_fail_closed_default_refuses_every_readopt_inside_a_repository' (1043769) panicked at crates/loom-skills/src/inject/released/tests.rs:16:5:
+  left: Null
+ right: "modified"
+thread 'inject::released::tests::the_list_names_each_released_copy_by_name_with_one_batched_tracked_check' (1043770) panicked at crates/loom-skills/src/inject/released/tests.rs:45:5:
+  left: []
+ right: [("a", Modified, Tracked), ("b", Modified, Untracked)]
+thread 'inject::tests::a_copy_another_session_hand_edited_survives_a_first_time_claimant_and_is_not_claimed_by_it' (1043791) panicked at crates/loom-skills/src/inject/tests.rs:106:5:
+  left: "---\nname: a\ndescription: a skill\n---\n\nv1\n"
+ right: "MY EDIT"
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 66da715f611246eed917c47d4e327116cde34ea5
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 579539fbbc17a9cca53bf5aa0bc12ef667acbcd18e5fe103974fb8293b49e284
+EXIT=0

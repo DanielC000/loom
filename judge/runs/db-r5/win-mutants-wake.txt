@@ -1,0 +1,4 @@
+OK   m2061-a-stored-message-without-a-route-key-cannot-be-redriven  exit=1  killed by db-a-stored-message-without-a-route-key-is-redriven-as-a-plain-nudge: x the route-less stored message reaches the recipient exactly once and is marked delivered -- expected [1,true] got [0,false]  75s
+BAD  m2062-a-wake-nudge-is-never-stored-when-it-is-held  exit=0  SURVIVED  56s
+
+1/2 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

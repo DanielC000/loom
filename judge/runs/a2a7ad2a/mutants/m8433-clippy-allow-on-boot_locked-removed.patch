@@ -1,0 +1,15 @@
+diff --git a/crates/loom-store/src/db_thread.rs b/crates/loom-store/src/db_thread.rs
+index c0a3b9dbb..b8d39cac2 100644
+--- a/crates/loom-store/src/db_thread.rs
++++ b/crates/loom-store/src/db_thread.rs
+@@ -113,10 +113,6 @@ impl Store {
+     /// exists, under a claim the caller already holds. The claim moves into the blocking closure with no `.await` before that closure is
+     /// spawned, and is returned with the connection into the DB thread, so a cancelled `boot_locked` or a dropped last handle never frees it
+     /// while SQLite can still write. An error drops this share; other shares (a job still running) keep the home claimed until they drop.
+-    #[allow(
+-        clippy::disallowed_methods,
+-        reason = "the unguarded boot entry: its callers hold the home and have no pin to compare the opened file with"
+-    )]
+     pub async fn boot_locked(lock: HomeLock) -> Result<Self, StoreError> {
+         Self::boot_locked_guarded(lock, Arc::new(|_: &'static str| Ok(())), Arc::new(|| true), no_opened_check()).await
+     }

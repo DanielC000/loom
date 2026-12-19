@@ -1,0 +1,122 @@
+scenario boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read
+error 
+daemon pid=1459396 exited=null startedAt=1797156453125
+--- fake engine events (t = epoch ms)
+{"t":1797156452595,"pid":1459330,"ev":"version-probe"}
+{"t":1797156452596,"pid":1459330,"ev":"engine-exit","code":0}
+{"t":1797156453869,"pid":1459586,"ev":"version-probe"}
+{"t":1797156453869,"pid":1459586,"ev":"engine-exit","code":0}
+--- daemon output (epoch ms, stream, text)
+1797156451323 out [boot] seeded global skill(s): codescape, ideate, loom-doc-hygiene, loom-pickup, loom-session-end, loom-shadcn, loom-task-start, orchestrate, platform-audit, platform-lead, research, setup-assistant, web-design, worker, workspace-audit
+1797156451380 err [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+1797156451381 out [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead
+1797156451382 out [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+1797156451382 out [boot] seeded capability catalog row(s): github, image-gen, shadcn
+1797156451387 out [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+1797156451389 out [boot] seeded workspace auditor agent: Workspace Auditor
+1797156451390 out [boot] seeded companion agent: Companion
+1797156451393 out [boot] gate semaphore cap=1
+1797156451448 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797156451460 out [gateway] serving web viewport from <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f-lane1/packages/web/dist (single-process mode)
+1797156451541 out Loom daemon v0.32.0 listening on http://127.0.0.1:37195
+1797156451541 out [gateway] local access: open http://127.0.0.1:37195/?token=<secret>, where <secret> is the contents of <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/lj-63q6Jn/h/gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797156451541 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797156451543 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797156451544 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797156451544 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797156451545 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797156451545 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797156451546 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797156451546 out [boot] wake-up ticker on (tick 60000ms)
+1797156451546 out [boot] poll ticker on (tick 60000ms)
+1797156451547 out [boot] event-trigger dispatcher on
+1797156451547 out [boot] input-queue reconcile on (tick 10000ms)
+1797156451547 out [boot] periodic transcript-snapshot on (tick 420000ms)
+1797156451547 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797156451547 out [boot] mid-turn context sampler on (tick 60000ms)
+1797156451547 out [boot] idle-manager watcher on (tick 60000ms)
+1797156451547 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797156451547 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797156451547 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797156451548 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797156451548 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797156451548 out [boot] db-backup ticker on (every 60m, keep 48)
+1797156451548 out [boot] memory-dedup report ticker on
+1797156451571 err [vault-versioner] project 8eebc4ed-fc57-4b35-9606-06fab4bd3803 vault (<home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/lj-63q6Jn/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797156451571 out [boot] vault auto-committer on (0 unique vault(s))
+1797156451571 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797156451574 out [boot] first-run: auto-launch suppressed (LOOM_SUPPRESS_FIRST_RUN_LAUNCH=1)
+1797156451743 out [shutdown] graceful stop (POST /internal/shutdown)
+1797156452535 out [db-backup] snapshot (boot) -> <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/lj-63q6Jn/h/backups/auto/loom-2026-12-13T10-07-32.520Z.db
+1797156452549 out [boot] gate semaphore cap=1
+1797156452612 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797156452624 out [gateway] serving web viewport from <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f-lane1/packages/web/dist (single-process mode)
+1797156452695 out Loom daemon v0.32.0 listening on http://127.0.0.1:41267
+[gateway] local access: open http://127.0.0.1:41267/?token=<secret>, where <secret> is the contents of <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/lj-63q6Jn/h/gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797156452696 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797156452699 out [reconcile] branch-ref sweep starting for 2 repo(s)
+1797156452725 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797156452725 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797156452727 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797156452727 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797156452731 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797156452732 out [boot] wake-up ticker on (tick 60000ms)
+1797156452732 out [boot] poll ticker on (tick 60000ms)
+1797156452732 out [boot] event-trigger dispatcher on
+[boot] input-queue reconcile on (tick 10000ms)
+1797156452732 out [boot] periodic transcript-snapshot on (tick 420000ms)
+1797156452732 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797156452732 out [boot] mid-turn context sampler on (tick 60000ms)
+1797156452732 out [boot] idle-manager watcher on (tick 60000ms)
+1797156452732 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797156452732 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797156452733 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797156452733 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797156452733 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797156452733 out [boot] db-backup ticker on (every 60m, keep 48)
+1797156452733 out [boot] memory-dedup report ticker on
+1797156452751 err [git] resolveMainlineBranch failed for <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/ljr-VCqpS7: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+1797156452766 err [git] resolveMainlineBranch failed for <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/ljr-VCqpS7: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+1797156452873 err [vault-versioner] project 8eebc4ed-fc57-4b35-9606-06fab4bd3803 vault (<home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/lj-63q6Jn/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797156452873 out [boot] vault auto-committer on (0 unique vault(s))
+1797156452873 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797156452877 err [git] resolveMainlineBranch failed for <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/ljr-Erc4wk: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+1797156452914 err [git] resolveMainlineBranch failed for <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/ljr-Erc4wk: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+1797156452914 err [reconcile] branch-ref sweep permanently inert for 2 repo(s) — no 'origin' remote / no resolvable origin/HEAD (e.g. a project_init'd git-init-only repo). Their loom/* branches will never be automatically reclaimed until an origin remote is added and its HEAD is set (git remote add origin <url> && git remote set-head origin -a).
+1797156453059 out [shutdown] graceful stop (POST /internal/shutdown)
+1797156453807 out [db-backup] snapshot (boot) -> <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/lj-63q6Jn/h/backups/auto/loom-2026-12-13T10-07-33.780Z.db
+1797156453824 out [boot] gate semaphore cap=1
+1797156453870 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797156453882 out [gateway] serving web viewport from <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f-lane1/packages/web/dist (single-process mode)
+1797156453950 out Loom daemon v0.32.0 listening on http://127.0.0.1:35945
+1797156453950 out [gateway] local access: open http://127.0.0.1:35945/?token=<secret>, where <secret> is the contents of <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/lj-63q6Jn/h/gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797156453950 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797156453952 out [reconcile] branch-ref sweep starting for 2 repo(s)
+1797156453972 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797156453972 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797156453973 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797156453974 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797156453974 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797156453974 out [boot] wake-up ticker on (tick 60000ms)
+1797156453975 out [boot] poll ticker on (tick 60000ms)
+1797156453975 out [boot] event-trigger dispatcher on
+[boot] input-queue reconcile on (tick 10000ms)
+1797156453975 out [boot] periodic transcript-snapshot on (tick 420000ms)
+1797156453975 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797156453975 out [boot] mid-turn context sampler on (tick 60000ms)
+1797156453975 out [boot] idle-manager watcher on (tick 60000ms)
+1797156453976 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797156453976 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797156453976 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797156453976 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797156453976 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797156453976 out [boot] db-backup ticker on (every 60m, keep 48)
+1797156453976 out [boot] memory-dedup report ticker on
+1797156454004 err [git] resolveMainlineBranch failed for <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/ljr-VCqpS7: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+1797156454013 err [git] resolveMainlineBranch failed for <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/ljr-Erc4wk: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+1797156454013 err [reconcile] branch-ref sweep permanently inert for 2 repo(s) — no 'origin' remote / no resolvable origin/HEAD (e.g. a project_init'd git-init-only repo). Their loom/* branches will never be automatically reclaimed until an origin remote is added and its HEAD is set (git remote add origin <url> && git remote set-head origin -a).
+1797156454034 err [vault-versioner] project 8eebc4ed-fc57-4b35-9606-06fab4bd3803 vault (<home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/lj-63q6Jn/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797156454035 out [boot] vault auto-committer on (0 unique vault(s))
+1797156454035 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797156454125 err [git] resolveMainlineBranch failed for <home>/loom-judge/r-9e499104df747ba92ddf45d8669c0fefafe2fcb4-fb0bc92f/t/ljr-Erc4wk: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+--- no crash.log

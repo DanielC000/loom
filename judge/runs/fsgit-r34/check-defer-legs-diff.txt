@@ -1,0 +1,8 @@
+tip 3ade4e16c308a880b7711410f3a8f1b52de0c488
+== leg tree eabdcdb54a311230057ba2939017899cd3c90bdb l/4 (m6911-m6914 leg)
+ .../b1-fsgit-r34-first-sight-defer-land.mjs        | 41 ++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+diff exit=0 (empty above means identical)
+== leg tree f91f640f871b51363944abdb675e1f95a17edfd6 l/5 (m6915-m6917 leg)
+diff exit=0 (empty above means identical)
+== also the dist-side files the mutants patch are untouched: packages/daemon

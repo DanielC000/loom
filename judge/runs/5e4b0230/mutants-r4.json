@@ -1,0 +1,5 @@
+[
+  {"id":"m6694","name":"a-shutdown-end-writes-the-exit-row","file":"crates/loom/src/spawn/run_end.rs","old":"if shutting_down {","new":"if false {","crate":"loom","filter":"a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes"},
+  {"id":"m6695","name":"the-closed-flag-does-not-refuse-a-start","file":"crates/loom-session/src/registry.rs","old":"if self.inner.closed.load(Ordering::SeqCst) {","new":"if false {","crate":"loom","filter":"a_resume_held_before_its_start_is_refused_once_the_daemon_is_stopping"},
+  {"id":"m6696","name":"the-already-alive-no-op-ignores-a-dead-run-in-its-exit-window","file":"crates/loom/src/resume.rs","old":"if inner.start.registry().is_live_or_starting(&session.id) {","new":"if inner.start.registry().is_reachable(&session.id) {","crate":"loom","filter":"a_resume_inside_the_exit_window_is_the_already_alive_no_op"}
+]

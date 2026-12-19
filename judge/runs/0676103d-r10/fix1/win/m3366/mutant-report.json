@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3366-a-stale-key-latch-of-a-path-that-does-not-resolve-is-migrated-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-missing-repository-s-latch-and-a-registered-repository-s-torn-latch-as-written-when-the-first-claims-the-key-of-the-second",
+  "check": "(boot) two items are listed at E's key: D with its own branch and not a placeholder, and E as a placeholder for its torn latch -- expected [2,[\"18c517c6a7cdc8bf0341d052\",[\"18c517c6a7cdc8bf0341d052\"],\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) two items are listed at E's key: D with its own branch and not a placeholder, and E as a placeholder for its torn latch -- expected [2,[\"e8bf374572908105019f3ed1\",[\"e8bf374572908105019f3ed1\"],\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) two items are listed at E's key: D with its own branch and not a placeholder, and E as a placeholder for its torn latch -- expected [2,[\"1413d9024d7600066d8b10cb\",[\"1413d9024d7600066d8b10cb\"],\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "90167850d4495ff31738d5e830b1bed8ddd1b1c8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ }
+]

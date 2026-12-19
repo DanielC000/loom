@@ -1,0 +1,51 @@
+# judgebox run, commit 9995743b281e9f7e1af973af8725b035617f9aa2 tree 8995e5b7930ca11b84b07cee8b67263c7b723704 (card c9166747 round 2, mutant pass over loom-store --lib, one source edit per mutant, restored after each; baseline and restored runs are GREEN). Whole log, nothing tail-cut.
+commit 9995743b281e9f7e1af973af8725b035617f9aa2 tree 8995e5b7930ca11b84b07cee8b67263c7b723704
+BASELINE GREEN :: test result: ok. 347 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.68s
+MUTANT B1 marker stored with a NULL worker id: RED :: test result: FAILED. 346 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.21s
+    failed: session_lifecycle::tests::a_retired_recycle_successor_is_archived_dead_and_marked_at_once
+MUTANT B2 retirement drops the resumability inbox change: RED :: test result: FAILED. 346 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.18s
+    failed: session_lifecycle::tests::a_retired_recycle_successor_is_archived_dead_and_marked_at_once
+MUTANT S1/atomicity: a transaction that commits on error (held backfill marker, delete, retirement, cut-base, mcp batch, archive, archive backfill): RED :: test result: FAILED. 329 passed; 18 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.27s
+    failed: agents::tests::a_failed_agent_delete_rolls_everything_back
+    failed: mainline::tests::a_failed_boundary_seed_takes_the_ledger_row_with_it
+    failed: mainline::tests::a_failed_event_append_rolls_the_reset_and_the_repoint_back
+    failed: mcp_calls::tests::a_failing_row_or_trim_rolls_the_whole_batch_back
+    failed: project_write::tests::a_failed_event_append_rolls_back_the_row_the_pins_and_the_baseline_reset
+    failed: project_write::tests::a_failed_pin_write_takes_the_inserted_row_and_the_earlier_pins_with_it
+    failed: project_write::tests::a_failure_at_the_final_row_rolls_the_whole_delete_back
+    failed: project_write::tests::a_tasks_row_that_survives_the_delete_fails_the_foreign_key_and_rolls_back
+    failed: projects::tests::the_post_write_step_shares_the_transaction_and_runs_before_the_after_read
+    failed: session_archive::tests::a_failed_archive_backfill_leaves_no_marker_and_the_next_call_retries
+    failed: session_archive::tests::an_archive_whose_snapshot_purge_fails_leaves_the_session_unarchived
+    failed: session_lifecycle::tests::a_cut_base_restamp_whose_event_fails_leaves_the_old_sha
+    failed: session_lifecycle::tests::a_failed_session_delete_rolls_the_cascade_back
+    failed: session_lifecycle::tests::a_retirement_whose_marker_fails_leaves_the_session_live_on_the_rail
+    failed: session_nudge::tests::a_merge_whose_clear_fails_leaves_both_sessions_as_they_were
+    failed: session_nudge::tests::a_reparent_whose_clear_fails_leaves_both_sessions_as_they_were
+    failed: tasks::tests::a_held_backfill_that_fails_part_way_leaves_no_marker_and_no_flag
+    failed: tasks::tests::a_held_backfill_whose_marker_cannot_be_written_flags_nothing
+MUTANT ready guard removed: RED :: test result: FAILED. 345 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.05s
+    failed: session_lifecycle::tests::the_first_ready_stamp_is_kept_by_every_later_call
+    failed: session_lifecycle::tests::of_several_simultaneous_ready_calls_exactly_one_stamps
+MUTANT inbox change reported without comparing the prior value: RED :: test result: FAILED. 344 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.92s
+    failed: session_lifecycle::tests::a_retired_recycle_successor_is_archived_dead_and_marked_at_once
+    failed: session_lifecycle::tests::a_state_write_reports_the_inbox_changing_only_when_the_value_moved
+    failed: session_lifecycle::tests::of_several_simultaneous_state_writes_exactly_one_sees_the_value_move
+MUTANT a non-codex session pins the profile endpoint: RED :: test result: FAILED. 346 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.13s
+    failed: session_lifecycle::tests::a_codex_session_pins_its_agents_profile_endpoint_and_nothing_else_does
+MUTANT mcp trim keeps one row too many: RED :: test result: FAILED. 346 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.09s
+    failed: mcp_calls::tests::only_the_sessions_in_a_batch_are_trimmed_to_their_newest_rows
+MUTANT JS trim: U+0085 treated as whitespace: RED :: test result: FAILED. 346 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.43s
+    failed: session_archive::tests::the_search_matches_id_role_task_branch_and_names_and_treats_wildcards_as_text
+MUTANT archive backfill stamps now instead of the end time: RED :: test result: FAILED. 346 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.31s
+    failed: session_archive::tests::the_archive_backfill_stamps_the_real_end_time_skips_runs_and_runs_once
+MUTANT LIKE wildcards not escaped: RED :: test result: FAILED. 346 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.35s
+    failed: session_archive::tests::the_search_matches_id_role_task_branch_and_names_and_treats_wildcards_as_text
+MUTANT page limit not clamped to the cap: RED :: test result: FAILED. 346 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.17s
+    failed: session_archive::tests::a_page_clamps_its_limit_pages_by_offset_and_reports_the_total_before_paging
+MUTANT events cursor inclusive: RED :: test result: FAILED. 346 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.30s
+    failed: events::tests::the_tail_read_returns_events_after_the_cursor_oldest_first_with_their_seq
+MUTANT held-title word boundary dropped: RED :: test result: FAILED. 346 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.18s
+    failed: tasks::tests::the_legacy_hold_title_matcher_uses_the_ascii_word_boundary
+RESTORED GREEN :: test result: ok. 347 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.14s
+DONE

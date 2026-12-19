@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=2658176KB min=2621440KB waited=0s at 2026-12-02T11:04:35.985Z
+(node:5048) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+4
+PASS  idle-notice-for-a-worker-parked-on-a-background-task-turns-stale-after-twenty-minutes-and-not-before  a worker whose progress report flagged a background task 22 minutes ago draws the stale notice, queued for a busy manager, that names the age and says the flag may be dead, while one flagged 18 minutes ago draws the held no-reply-owed notice and none is queued  (15 checks, 88821ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

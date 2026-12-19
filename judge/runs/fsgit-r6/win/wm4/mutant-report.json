@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m2616-an-assembled-tip-that-is-not-a-commit-is-read-as-a-rewritten-branch",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retained-branch-with-an-unusable-hold-record-is-refused-naming-what-is-missing",
+  "check": "(unreadable) the review presents no late range and warns that the recorded tip could not be read as a commit -- expected [null,true] got [null,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(unreadable) the review presents no late range and warns that the recorded tip could not be read as a commit -- expected [null,true] got [null,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(unreadable) the review presents no late range and warns that the recorded tip could not be read as a commit -- expected [null,true] got [null,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eedf0fd1e8ba71b0d2b9afb7a235ff487be9962d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T00:23:53.881Z"
+ },
+ {
+  "id": "m2618-a-branch-whose-ref-is-gone-is-read-as-a-rewritten-branch",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retained-branch-without-its-branch-ref-or-the-project-gate-is-refused-naming-what-is-missing",
+  "check": "(no-live-tip) the confirm is refused as HELD naming that the branch's current tip could not be read, with main untouched -- expected [false,true,true,\"1ecc0786ec559473238f64e418040fdc8c2d9da4\"] got [f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(no-live-tip) the confirm is refused as HELD naming that the branch's current tip could not be read, with main untouched -- expected [false,true,true,\"94b9ce0e00a1d61ab5f43547c835eb73e09b29bf\"] got [f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(no-live-tip) the confirm is refused as HELD naming that the branch's current tip could not be read, with main untouched -- expected [false,true,true,\"38f7b5164de3fb0c494820952f1bdf81290414d1\"] got [f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eedf0fd1e8ba71b0d2b9afb7a235ff487be9962d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T00:23:53.881Z"
+ }
+]

@@ -1,0 +1,17 @@
+diff --git a/crates/loom-store/src/config_read.rs b/crates/loom-store/src/config_read.rs
+index ecfcd760b..a75158738 100644
+--- a/crates/loom-store/src/config_read.rs
++++ b/crates/loom-store/src/config_read.rs
+@@ -124,10 +124,11 @@ pub(crate) fn replace_in_tx<R, P, Q>(
+             Err(refusal) => return Ok(ConfigReplace::Refused(refusal)),
+         };
+         (slot.store)(tx, &serde_json::to_string(&next)?)?;
+-        let out = post(tx, &before, &next, payload)?;
++        let payload = payload;
+         let text = (slot.load)(tx)?.unwrap_or_else(|| "{}".to_owned());
+         let after = (slot.strip)(serde_json::from_str(&text)?);
+         record_change(tx, slot.scope, &before.config, &after, actor)?;
++        let out = post(tx, &before, &next, payload)?;
+         Ok(ConfigReplace::Replaced { before: before.config, after, out })
+     })
+ }

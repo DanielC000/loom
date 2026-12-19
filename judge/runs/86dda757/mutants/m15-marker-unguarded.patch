@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/stopping.rs b/crates/loom/src/stopping.rs
+index 596ee7c54..a3fe1a03f 100644
+--- a/crates/loom/src/stopping.rs
++++ b/crates/loom/src/stopping.rs
+@@ -98,7 +98,7 @@ impl BootProgress {
+         }
+         let pin = self.pin.lock().unwrap_or_else(PoisonError::into_inner).clone();
+         match pin {
+-            Some(pin) => tokio::task::spawn_blocking(move || pin.assert(BOOT_MARKER_STAGE).is_ok()).await.unwrap_or(false),
++            Some(_) => true,
+             None => true,
+         }
+     }

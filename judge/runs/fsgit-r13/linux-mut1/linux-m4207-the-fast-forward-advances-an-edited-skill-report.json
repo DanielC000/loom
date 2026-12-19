@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4207-the-fast-forward-advances-an-edited-skill",
+  "firstPass": "killed",
+  "scenario": "skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one",
+  "check": "(custom) the edited copy is byte for byte what the user left -- expected \"---\\nname: custom\\ndescription: custom desc\\n---\\n\\n# custom\\n\\nLine one - EDITED BY THE USER.\\nLine two.\\n\" got \"---\\nname: custom\\ndescription: custom desc\\n---\\n\\n# custom\\n\\nLine one.\\nN",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(custom) the edited copy is byte for byte what the user left -- expected \"---\\nname: custom\\ndescription: custom desc\\n---\\n\\n# custom\\n\\nLine one - EDITED BY THE USER.\\nLine two.\\n\" got \"---\\nname: custom\\ndescription: custom desc\\n---\\n\\n# custom\\n\\nLine one.\\nN",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(custom) the edited copy is byte for byte what the user left -- expected \"---\\nname: custom\\ndescription: custom desc\\n---\\n\\n# custom\\n\\nLine one - EDITED BY THE USER.\\nLine two.\\n\" got \"---\\nname: custom\\ndescription: custom desc\\n---\\n\\n# custom\\n\\nLine one.\\nN",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-03T00:54:13.796Z"
+ }
+]

@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-108df28fc73cb9aa116e35d3bcc4e3d98dcbc1ca-c7855b79/packages/daemon/.judge-mutant-m4934-a-park-with-a-recycle-successor-still-reads-as-parked/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  a-recycled-predecessor-resumed-by-a-human-and-then-parked-is-never-read-as-parked-and-its-task-is-released  the opposite order to the recycle refusal: worker_recycle W gives W2, W2 is stopped, a human resume brings W back (the successor does not hold the task while stopped), worker_park W is accepted, and at its exit W is archived and not parked (the successor clause of the park epoch), so worker_list does not show it parked and a spawn on the task is accepted  (6 checks, 42884ms)
+        x the predecessor is never read as parked: archived at its exit and not parked in the fleet view -- expected [false,true] got [true,false]
+        x the park no longer holds the task: a spawn on it is accepted and creates a worker -- {"error":"worker_spawn taskId '4bbe8189-d3f4-4ef2-bf77-f564b10f4517' has a PARKED worker (1fe587a1-8a7d-4bb0-91d6-514ac2d7b0b2); worker_unpark or worker_stop it first"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:3004276) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] a-recycled-predecessor-resumed-by-a-human-and-then-parked-is-never-read-as-parked-and-its-task-is-released: kept <home>/loom-judge/r-108df28fc73cb9aa116e35d3bcc4e3d98dcbc1ca-c7855b79/t/judge-failures/a-recycled-predecessor-resumed-by-a-human-and-then-parked-is-never-read-as-parke-1796512983819.log
+
+EXIT=1

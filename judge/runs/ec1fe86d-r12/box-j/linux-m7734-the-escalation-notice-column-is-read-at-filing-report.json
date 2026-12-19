@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7734-the-escalation-notice-column-is-read-at-filing",
+  "firstPass": "killed",
+  "scenario": "pty-escalation-notice-states-its-filing-instant-and-the-cards-column-read-at-delivery",
+  "check": "the drained notice names the closed column as terminal -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the drained notice names the closed column as terminal -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the drained notice names the closed column as terminal -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e6deb93bbfeb807a989c37f7fb326b9fb5c3051e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T04:21:04.786Z"
+ }
+]

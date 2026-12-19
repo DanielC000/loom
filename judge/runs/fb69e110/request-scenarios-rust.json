@@ -1,0 +1,14 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "rust",
+  "scenarios": [
+    "mcp-manager-surface",
+    "contract-tools-list-manager",
+    "contract-tools-list-manager-supervised",
+    "contract-tools-list-manager-linked",
+    "mcp-conformance-suite"
+  ],
+  "tag": "scenarios",
+  "retention_days": 7
+}

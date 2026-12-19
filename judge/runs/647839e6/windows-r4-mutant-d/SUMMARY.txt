@@ -1,0 +1,17 @@
+sourceTree=3323b25514842b156f449c97cba3a034f7492ebe
+snapshotTree=52a48b457926c16b62958f3bd9fe87830036fe0c
+jobsPlanned=1
+mode=cargo
+tag=path-win-r4-mutant-d-647839e6
+oses=windows
+packages=loom-setup-host
+locked=true
+testFilter=the_alias_rule_follows_node_per_prefix_kind
+expectTests=project_validate::probe::tests::the_alias_rule_follows_node_per_prefix_kind
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=project_validate::probe::tests::the_alias_rule_follows_node_per_prefix_kind	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=6e3618a62625dc5917ea6c225f474e2292e34d8c	run=49684874996.1

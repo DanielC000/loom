@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-b6775e94a8907a89d5d7ca033b7d71992f806090-2927c218-lane2/packages/daemon/.judge-mutant-m7737-a-deleted-card-leaves-no-column-marker/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-escalation-notice-of-a-card-deleted-while-queued-is-still-delivered-and-says-the-column-is-unknown  an escalation notice queued behind a busy Lead whose card was deleted meanwhile is still delivered, with its title, the unknown-column marker and no read time  (4 checks, 32065ms)
+        x the notice is delivered with its title and the unknown-column marker and no read time -- expected [true,true,false] got [true,false,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:4021487) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-escalation-notice-of-a-card-deleted-while-queued-is-still-delivered-and-says-the-column-is-unknown: kept <home>/loom-judge/r-b6775e94a8907a89d5d7ca033b7d71992f806090-2927c218/out-kept-failures-linux-m7737-a-deleted-card-leaves-no-column-marker/pty-escalation-notice-of-a-card-deleted-while-queued-is-still-delivered-and-says-1797481993786.log
+
+EXIT=1

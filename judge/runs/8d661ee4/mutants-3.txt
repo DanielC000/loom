@@ -1,0 +1,128 @@
+RAM-GATE FreePhysicalMemory=5747824KB min=524288KB waited=0s at 2026-12-15T12:46:37.322Z
+judgebox run, commit 6975f2236b067399192fa0ca9b186cc2180df0ea tree 5e03025d2886b92bf45e8e8404333c87eb8e0900 (card 8d661ee4, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11026324 kB
+== control (unmutated): loom lib the_attempt_is_filed_before_the_resume  ran=1 failed=0
+== m8d6101 the-attempt-is-filed-after-the-resume  file=crates/loom/src/crash_watch.rs  filter=the_attempt_is_filed_before_the_resume
+-          self.store
+            .append(Self::event(session, "session_resume_attempt", json!({ "attempt": attempt, "maxAttempts": JsNumber(max) })))
+            .await?;
+        let entry = FleetEntry { session_id: session.id.clone(), role: Some(episode.role.into()) };
+        let report = resume_fleet_as(Pass::CrashRecovery, &*self.recoverer, &[entry], RetryPolicy::default(), cancel).await;
++          let entry = FleetEntry { session_id: session.id.clone(), role: Some(episode.role.into()) };
+        let report = resume_fleet_as(Pass::CrashRecovery, &*self.recoverer, &[entry], RetryPolicy::default(), cancel).await;
+        self.store
+            .append(Self::event(session, "session_resume_attempt", json!({ "attempt": attempt, "maxAttempts": JsNumber(max) })))
+            .await?;
+m8d6101 BAD-SPEC old occurs 0 times
+== control (unmutated): loom lib a_manager_nudge_is_recorded_once_its_mcp_is_seen  ran=1 failed=0
+== m8d6102 the-live-entry-is-keyed-by-an-id-the-record-does-not-carry  file=crates/loom/src/nudge/durable.rs  filter=a_manager_nudge_is_recorded_once_its_mcp_is_seen
+-          queued.logical_id = msg_id.to_owned();
++          queued.logical_id = format!("{msg_id}-entry");
+m8d6102 KILLED ran=1 failed=1
+test resume::tests::durable_nudge::a_manager_nudge_is_recorded_once_its_mcp_is_seen_and_its_entry_is_keyed_by_the_records_root ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 926 filtered out; finished in 0.96s
+thread 'resume::tests::durable_nudge::a_manager_nudge_is_recorded_once_its_mcp_is_seen_and_its_entry_is_keyed_by_the_records_root' (1092695) panicked at crates/loom/src/resume/tests/durable_nudge.rs:58:5:
+  left: Some("66ddb36b-f933-4b90-83a2-7c7e7a65b044-entry")
+ right: Some("66ddb36b-f933-4b90-83a2-7c7e7a65b044")
+== control (unmutated): loom lib a_stop_waits_for_the_tick_that_is_mid_call  ran=1 failed=0
+== m8d6103 the-watcher-stop-does-not-wait-for-the-tick  file=crates/loom/src/crash_watch.rs  filter=a_stop_waits_for_the_tick_that_is_mid_call
+-          match tokio::time::timeout(bound, self.join).await {
+            Ok(_) => true,
+            Err(_) => {
+                abort.abort();
+                false
+            }
+        }
++          let _ = (bound, abort);
+        true
+m8d6103 BAD-SPEC old occurs 0 times
+== control (unmutated): loom lib a_platform_nudge_does_not_wait  ran=1 failed=0
+== m8d6104 a-platform-nudge-waits-for-an-mcp-it-never-mounts  file=crates/loom/src/nudge.rs  filter=a_platform_nudge_does_not_wait
+-      matches!(role, Some("manager" | "worker" | "assistant"))
++      matches!(role, Some("manager" | "worker" | "assistant" | "platform"))
+m8d6104 KILLED ran=1 failed=1
+test resume::tests::durable_nudge::a_platform_nudge_does_not_wait_for_an_mcp_that_is_never_seen ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 926 filtered out; finished in 21.46s
+thread 'resume::tests::durable_nudge::a_platform_nudge_does_not_wait_for_an_mcp_that_is_never_seen' (1094039) panicked at crates/loom/src/resume/tests/durable_nudge.rs:73:21:
+== control (unmutated): loom lib at_the_cap_it_gives_up_once  ran=1 failed=0
+== m8d6105 the-abandonment-is-escalated-on-every-tick  file=crates/loom/src/crash_watch/judge.rs  filter=at_the_cap_it_gives_up_once
+-              abandoned: events.iter().any(|e| e.kind == "session_recovery_abandoned" && e.ts.as_str() > episode_start),
++              abandoned: false,
+m8d6105 KILLED ran=1 failed=1
+test crash_watch::tests::at_the_cap_it_gives_up_once_with_an_event_a_banner_and_a_notice_to_the_live_manager ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 926 filtered out; finished in 0.63s
+thread 'crash_watch::tests::at_the_cap_it_gives_up_once_with_an_event_a_banner_and_a_notice_to_the_live_manager' (1100115) panicked at crates/loom/src/crash_watch/tests.rs:288:5:
+  left: 2
+ right: 1
+== control (unmutated): loom lib a_trigger_after_the_recovery_in_the_log  ran=1 failed=0
+== m8d6106 a-recovery-is-ordered-against-its-trigger-by-timestamp-text  file=crates/loom/src/crash_watch/judge.rs  filter=a_trigger_after_the_recovery_in_the_log
+-      if events.iter().rposition(|e| e.kind == "session_recovered").is_some_and(|recovered| recovered >= trigger) {
++      if events.iter().rev().find(|e| e.kind == "session_recovered").is_some_and(|recovered| recovered.ts >= events[trigger].ts) {
+m8d6106 KILLED ran=1 failed=1
+test crash_watch::judge::tests::a_trigger_after_the_recovery_in_the_log_opens_a_new_episode_even_at_the_same_millisecond ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 926 filtered out; finished in 0.00s
+thread 'crash_watch::judge::tests::a_trigger_after_the_recovery_in_the_log_opens_a_new_episode_even_at_the_same_millisecond' (1101915) panicked at crates/loom/src/crash_watch/judge.rs:85:9:
+  left: Some(Resolved)
+ right: Some(Down { attempts: 0, abandoned: false, trigger: "session_died" })
+== control (unmutated): loom lib a_nudge_waits_for_a_recycle_carry  ran=1 failed=0
+== m8d6107 a-nudge-queues-outside-the-queue-gate  file=crates/loom/src/nudge/durable.rs  filter=a_nudge_waits_for_a_recycle_carry
+-          let _producing = queue_gate::producer().await;
++          let _producing = ();
+m8d6107 KILLED ran=1 failed=1
+test resume::tests::durable_nudge::a_nudge_waits_for_a_recycle_carry_that_holds_the_queue_and_goes_through_once_it_lets_go ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 926 filtered out; finished in 1.43s
+thread 'resume::tests::durable_nudge::a_nudge_waits_for_a_recycle_carry_that_holds_the_queue_and_goes_through_once_it_lets_go' (1105300) panicked at crates/loom/src/resume/tests/durable_nudge.rs:112:5:
+== control (unmutated): loom lib a_session_that_stayed_live  ran=1 failed=0
+== m8d6108 the-crash-loop-banner-is-never-cleared  file=crates/loom/src/crash_watch.rs  filter=a_session_that_stayed_live
+-          self.store.set_last_error(&session.id, None).await?;
++          let _ = &session.id;
+m8d6108 KILLED ran=1 failed=1
+test crash_watch::tests::a_session_that_stayed_live_is_recovered_its_counter_resets_and_its_banner_clears ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 926 filtered out; finished in 0.00s
+thread 'crash_watch::tests::a_session_that_stayed_live_is_recovered_its_counter_resets_and_its_banner_clears' (1105988) panicked at crates/loom/src/crash_watch/tests.rs:311:5:
+  left: None
+ right: Some(None)
+== control (unmutated): loom lib a_structural_refusal_or_a_pause  ran=1 failed=0
+== m8d6109 a-second-live-manager-is-counted-as-a-crash  file=crates/loom/src/crash_watch.rs  filter=a_structural_refusal_or_a_pause
+-                  if role == "manager" && self.recoverer.second_live_manager(&session).await.is_some() {
++                  if false && role == "manager" && self.recoverer.second_live_manager(&session).await.is_some() {
+m8d6109 KILLED ran=1 failed=1
+test crash_watch::tests::a_structural_refusal_or_a_pause_skips_the_candidate_before_any_attempt_is_filed ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 926 filtered out; finished in 0.00s
+thread 'crash_watch::tests::a_structural_refusal_or_a_pause_skips_the_candidate_before_any_attempt_is_filed' (1106643) panicked at crates/loom/src/crash_watch/tests.rs:323:5:
+  left: (1, 1)
+ right: (0, 0)
+== control (unmutated): loom lib a_stop_ends_a_nudge_parked  ran=1 failed=0
+== m8d6110 a-parked-mcp-wait-is-not-cancelled-at-shutdown  file=crates/loom/src/nudge/durable.rs  filter=a_stop_ends_a_nudge_parked
+-                  () = self.cancel.cancelled() => return Dispatch::NotDispatched,
++                  () = std::future::pending::<()>() => return Dispatch::NotDispatched,
+m8d6110 KILLED ran=1 failed=1
+test resume::tests::durable_nudge::a_stop_ends_a_nudge_parked_for_its_mcp_and_leaves_no_record_behind ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 926 filtered out; finished in 6.01s
+thread 'resume::tests::durable_nudge::a_stop_ends_a_nudge_parked_for_its_mcp_and_leaves_no_record_behind' (1110411) panicked at crates/loom/src/resume/tests/durable_nudge.rs:84:5:
+== control (unmutated): loom recycle_carry a_carry_waits_for_a_nudge  ran=1 failed=0
+== m8d6111 the-forward-carry-does-not-take-the-queue-gate  file=crates/loom/src/recycle/carry.rs  filter=a_carry_waits_for_a_nudge
+-      let _carrying = queue_gate::carry().await;
+    let Some(mut durable)
++      let Some(mut durable)
+m8d6111 BAD-SPEC old occurs 0 times
+== m8d6112 the-carry-back-does-not-take-the-queue-gate  file=crates/loom/src/recycle/carry.rs  filter=a_carry_waits_for_a_nudge
+-      let _carrying = queue_gate::carry().await;
+    let flushed = from_box.flush()
++      let flushed = from_box.flush()
+m8d6112 BAD-SPEC old occurs 0 times
+== control (unmutated): loom lib a_worker_chosen_name_cannot_carry  ran=1 failed=0
+== m8d6113 a-worker-chosen-name-is-not-neutralised  file=crates/loom/src/recover/nul_scan.rs  filter=a_worker_chosen_name_cannot_carry
+-          None => neutralise_relayed(path),
++          None => path.to_owned(),
+m8d6113 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-session lib wait_mcp_seen_resolves_on_the_request  ran=1 failed=0
+== m8d6114 the-registry-wait-ignores-a-request  file=crates/loom-session/src/registry.rs  filter=wait_mcp_seen_resolves_on_the_request
+-                  if self.mcp_seen(session_id, router).is_some() {
++                  if false && self.mcp_seen(session_id, router).is_some() {
+m8d6114 KILLED ran=1 failed=1
+test tests::wait_mcp_seen_resolves_on_the_request_and_ends_on_exit_or_bound ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 182 filtered out; finished in 0.00s
+thread 'tests::wait_mcp_seen_resolves_on_the_request_and_ends_on_exit_or_bound' (1115186) panicked at crates/loom-session/src/tests.rs:315:5:
+EXIT-mutants=0
+EXIT=0

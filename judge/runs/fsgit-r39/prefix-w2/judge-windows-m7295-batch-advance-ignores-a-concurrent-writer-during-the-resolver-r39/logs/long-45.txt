@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7295-batch-advance-ignores-a-concurrent-writer-during-the-resolver-r39\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+margin: after the checkout 51 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the reset 52 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 107 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 110 ms after the read was held (the daemon's own bound on it is 10000 ms)
+        > callSettled b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:187<-b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:61 merge_batch: went pending (op cbd6c64b-9239-4769-aed5-89e1dd013b4c) 13122ms
+FAIL  merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch  a first batch whose origin/HEAD read is held, with the checkout moved to another branch and the human reset answered meanwhile, leaves that reset's watermark and not its own  (10 checks, 62727ms)
+        x the watermark is exactly the concurrent winner's, not the batch's own {branch, tip} -- expected {"branch":"winner","sha":"ecdcaf6c1ac51b561a46085530834220e2de9eef"} got {"branch":"master","sha":"ecdcaf6c1ac51b561a46085530834220e2de9eef"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:6228) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch: kept D:\a\loom\loom\out-kept-failures\merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-h-1797159182264.log
+
+EXIT=1

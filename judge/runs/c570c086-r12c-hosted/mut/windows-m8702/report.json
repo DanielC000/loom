@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8702-broken-spawn-holdoff-never-elapsed",
+  "firstPass": "killed",
+  "scenario": "mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it",
+  "check": "(1) the never-started notice arrived within the holdoff plus the stated margin -- 4 edges seen",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the never-started notice arrived within the holdoff plus the stated margin -- 4 edges seen",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the never-started notice arrived within the holdoff plus the stated margin -- 4 edges seen",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ad2df6b2311da3fd1552fa0bfa7bc5ecd623bb47",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T13:12:38.468Z"
+ }
+]

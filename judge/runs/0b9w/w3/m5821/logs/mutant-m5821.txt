@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m5821-a-shared-file-marks-only-the-first-kept-claimant\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart  a clear by path of the last of 3 missing folders sharing torn json latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 5582ms)
+        x (clear last alone) the whole reason says the cleared folder shares the file and MAY RE-DIVERT, naming every other folder -- expected "this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 2 other pending claimant(s) (<home>\\AppData\\Local\\Temp\\ljr-4QLaEz\\a, <home>\\AppData\\Local\\Temp\\ljr-4QLaEz\\b) — the file stays on disk, so  got "this identity's own quarantine record is lifted, but it shares a corrupt/unreadable latch file that is still needed by 1 other pending claimant(s) (<home>\\AppData\\Local\\Temp\\ljr-4QLaEz\\a) — the file stays on disk, so this identity MAY RE-DIVERT from that shared latch on the nex
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:4084) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart: kept D:\a\loom\loom\out-kept-failures\merge-quarantine-clear-by-path-of-the-last-of-3-missing-folders-sharing-torn-jso-1797203917222.log
+
+EXIT=1

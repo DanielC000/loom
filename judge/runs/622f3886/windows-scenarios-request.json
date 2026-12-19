@@ -1,0 +1,13 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows"],
+  "target": "ts",
+  "scenarios": [
+    "session-kickoff-once-never-on-resume-and-handoff-on-recycle",
+    "db-first-run-launch-is-suppressed-but-still-spends-the-install-s-one-attempt",
+    "db-first-run-launch-starts-the-lead-once-and-never-again-after-a-restart-or-deleting-every-project",
+    "db-first-run-launch-needs-an-install-with-no-ordinary-project"
+  ],
+  "tag": "waits-scn",
+  "retention_days": 7
+}

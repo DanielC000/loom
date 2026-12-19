@@ -1,0 +1,39 @@
+[package]
+name = "loom-pty"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[features]
+# An in-memory `PtyBackend` for the session actor's tests. Never default; only a `[dev-dependencies]` entry may enable it.
+test-support = []
+
+[dependencies]
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+portable-pty = "0.9"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Console",
+  "Win32_System_JobObjects",
+  "Win32_System_Pipes",
+  "Win32_System_Threading",
+  "Win32_UI_Shell",
+] }
+
+[dev-dependencies]
+# The skip helper `account_home`'s tests share with the other crates.
+loom-contract = { workspace = true, features = ["test-support"] }
+sysinfo = "0.40"
+
+[lints]
+workspace = true

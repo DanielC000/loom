@@ -1,0 +1,23 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled merge-quarantine.mjs:343<-runner.mjs:280 merge_batch: went pending (op a27ff542-126b-4b7b-ab35-454c678564ff) 12536ms
+        > merge-quarantine-batch-raise: the batch merge_batch call went pending (op a27ff542-126b-4b7b-ab35-454c678564ff): read from gate_status and the manager's settle note
+        > callSettled merge-quarantine.mjs:369<-runner.mjs:280 merge_batch: answered 101ms
+        > callSettled merge-quarantine.mjs:371<-runner.mjs:280 merge_batch: answered 128ms
+        > callSettled merge-quarantine.mjs:377<-runner.mjs:280 merge_batch: answered 1692ms
+PASS  merge-quarantine-batch-raise  an unconfirmed kill of the batch fast-forward latches the repo: the batch says main may have landed, keeps every worker, a second batch is refused, and after a clear the same batch is a real attempt that lands  (18 checks, 95783ms)
+        > callSettled merge-quarantine.mjs:394<-runner.mjs:280 merge_batch: went pending (op 7b5f2b13-9a2b-499f-a579-b625c554c79e) 12573ms
+        > merge-quarantine-batch-candidate-commit-raise: the batch merge_batch call went pending (op 7b5f2b13-9a2b-499f-a579-b625c554c79e): read from gate_status and the manager's settle note
+        > callSettled merge-quarantine.mjs:421<-runner.mjs:280 merge_batch: answered 102ms
+        > callSettled merge-quarantine.mjs:423<-runner.mjs:280 merge_batch: answered 137ms
+        > callSettled merge-quarantine.mjs:427<-runner.mjs:280 merge_batch: answered 1706ms
+PASS  merge-quarantine-batch-candidate-commit-raise  an unconfirmed kill of a batch candidate's commit aborts the whole batch before any gate runs and latches the repo; main does not move, and after a clear the same batch lands both branches and runs its gate  (18 checks, 92966ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 36 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:911025) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

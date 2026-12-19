@@ -1,0 +1,126 @@
+RAM-GATE FreePhysicalMemory=2486716KB min=524288KB waited=0s at 2026-12-15T11:05:38.061Z
+judgebox run, commit ad4f40d4396eee989f3fcbd4271ceadb884475d0 tree da8b6a27de610936a81937c6fa9dc2bdd0231dc5 (card 1fb8c521, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10796144 kB
+Diff in <home>/loom-judge/1fb8c521-fmt-1586/crates/loom-store/src/question_attachments/tests.rs:99:
+         assert_eq!(mark_opened(&conn, question, "0", "t").unwrap(), None, "{question}");
+     }
+     assert_eq!(stored(&conn, "other-ids"), Some(others));
+-    assert_eq!(stored(&conn, "bad-element"), Some(bad_element.to_owned()), "a matched element that does not deserialize fails closed: not stamped");
++    assert_eq!(
++        stored(&conn, "bad-element"),
++        Some(bad_element.to_owned()),
++        "a matched element that does not deserialize fails closed: not stamped"
++    );
+     assert_eq!(stored(&conn, "not-json").as_deref(), Some("{oops"));
+ }
+ 
+Diff in <home>/loom-judge/1fb8c521-fmt-1586/crates/loom-store/src/question_attachments.rs:89:
+ }
+ 
+ impl Store {
+-    pub async fn question_attachment_record(&self, question_id: String, attachment_id: String) -> Result<Option<StoredAttachment>, StoreError> {
++    pub async fn question_attachment_record(
++        &self,
++        question_id: String,
++        attachment_id: String,
++    ) -> Result<Option<StoredAttachment>, StoreError> {
+         self.call(move |conn| record(conn, &question_id, &attachment_id)).await
+     }
+ 
+Diff in <home>/loom-judge/1fb8c521-fmt-1586/crates/loom-store/src/question_inbox/tests.rs:45:
+     session("s3", "a", "starting", "unknown");
+     session("s4", "b", "exited", "resumable");
+     seed_card(conn, "p", "t1", &[("title", "Task One"), ("column_key", "review")]);
+-    file(conn, "gone", "08", &[("session_id", "nobody"), ("filed_by_session_id", "nobody"), ("project_id", "p2"), ("task_id", "no-such-card")]);
++    file(
++        conn,
++        "gone",
++        "08",
++        &[("session_id", "nobody"), ("filed_by_session_id", "nobody"), ("project_id", "p2"), ("task_id", "no-such-card")],
++    );
+     file(conn, "n2", "07", &[("type", "notice"), ("state", "notice"), ("dismissed_at", "2026-01-02T00:00:00.000Z")]);
+     file(conn, "n1", "06", &[("type", "notice"), ("state", "notice")]);
+     file(conn, "qa", "05", &[("filed_by_session_id", "s2"), ("task_id", "t1")]);
+Diff in <home>/loom-judge/1fb8c521-fmt-1586/crates/loom-store/src/question_inbox/tests.rs:67:
+ fn the_history_inbox_adds_every_terminal_state_and_every_notice() {
+     let conn = mem();
+     world(&conn);
+-    assert_eq!(
+-        inbox_ids(&inbox_list(&conn, true).unwrap()),
+-        ["gone", "n2", "n1", "qa", "qb", "qc", "qd", "qe", "qf"]
+-    );
++    assert_eq!(inbox_ids(&inbox_list(&conn, true).unwrap()), ["gone", "n2", "n1", "qa", "qb", "qc", "qd", "qe", "qf"]);
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/1fb8c521-fmt-1586/crates/loom-store/src/question_inbox/tests.rs:95:
+     assert_eq!(item("qb"), row("b", "p", false, true, None), "a seat whose resume proved it dead is orphaned");
+     assert_eq!(item("qc"), row("b", "p", false, false, None), "an exited, resumable seat is neither live nor orphaned");
+     assert_eq!(item("qd"), row("a", "p", true, false, None), "a starting seat counts as live");
+-    assert_eq!(item("gone"), row("?", "p2", false, true, None), "a hard-deleted seat and filer still list, with a ? name and a dangling card as none");
++    assert_eq!(
++        item("gone"),
++        row("?", "p2", false, true, None),
++        "a hard-deleted seat and filer still list, with a ? name and a dangling card as none"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/1fb8c521-fmt-1586/crates/loom-store/src/question_inbox/tests.rs:118:
+     let listed = inbox_ids(&inbox_list(&conn, false).unwrap()).into_iter().map(str::to_owned).collect::<Vec<_>>();
+     assert_eq!(listed.len(), 8);
+     assert_eq!(listed.iter().filter(|id| id.starts_with("tie")).count(), 2);
+-    assert!(listed[..2].iter().all(|id| id.starts_with("tie")), "the tied pair is the newest two; their order between themselves is SQLite's");
++    assert!(
++        listed[..2].iter().all(|id| id.starts_with("tie")),
++        "the tied pair is the newest two; their order between themselves is SQLite's"
++    );
+ }
+ 
+ fn audit_with(conn: &Connection, f: impl FnOnce(&mut AuditFilter)) -> Vec<String> {
+Diff in <home>/loom-judge/1fb8c521-fmt-1586/crates/loom-store/src/question_inbox/tests.rs:174:
+         }),
+         ["qc"]
+     );
+-    assert_eq!(audit_with(&conn, |f| {
+-        f.agent_id = Some("b".into());
+-        f.kind = Some("notice".into());
+-    }), Vec::<String>::new());
++    assert_eq!(
++        audit_with(&conn, |f| {
++            f.agent_id = Some("b".into());
++            f.kind = Some("notice".into());
++        }),
++        Vec::<String>::new()
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/1fb8c521-fmt-1586/crates/loom-store/src/question_inbox.rs:51:
+     v.as_deref().filter(|s| !s.is_empty())
+ }
+ 
+-const NOT_TERMINAL_OR_UNDISMISSED_NOTICE: &str = "(q.state NOT IN ('consumed','cancelled','notice') OR (q.state = 'notice' AND q.dismissed_at IS NULL))";
++const NOT_TERMINAL_OR_UNDISMISSED_NOTICE: &str =
++    "(q.state NOT IN ('consumed','cancelled','notice') OR (q.state = 'notice' AND q.dismissed_at IS NULL))";
+ 
+ pub(crate) fn audit(conn: &Connection, filter: &AuditFilter) -> Result<Vec<QuestionAudit>, StoreError> {
+     let mut clauses = Vec::new();
+Diff in <home>/loom-judge/1fb8c521-fmt-1586/crates/loom-store/src/question_insert/tests.rs:169:
+     }];
+     insert(&conn, &with).unwrap();
+     insert(&conn, &question("without", "s", "decision", "t")).unwrap();
+-    let column = |id: &str| -> Option<String> { conn.query_row("SELECT attachments_json FROM questions WHERE id = ?", [id], |r| r.get(0)).unwrap() };
++    let column =
++        |id: &str| -> Option<String> { conn.query_row("SELECT attachments_json FROM questions WHERE id = ?", [id], |r| r.get(0)).unwrap() };
+     assert_eq!(
+         column("with").as_deref(),
+-        Some(r#"[{"id":"0","label":"a.png","kind":"image","sizeBytes":12,"imageDimensions":{"width":2,"height":3},"storedFilename":"0-a.png","originalPath":"/x/a.png","openedAt":null}]"#)
++        Some(
++            r#"[{"id":"0","label":"a.png","kind":"image","sizeBytes":12,"imageDimensions":{"width":2,"height":3},"storedFilename":"0-a.png","originalPath":"/x/a.png","openedAt":null}]"#
++        )
+     );
+     assert_eq!(column("without"), None);
+     assert_eq!(crate::question_attachments::record(&conn, "with", "0").unwrap().as_ref(), with.attachments.first());
+EXIT-fmt=1
+EXIT=1

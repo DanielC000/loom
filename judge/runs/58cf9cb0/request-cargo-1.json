@@ -1,0 +1,19 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-session", "loom-gateway"],
+  "testFilter": [
+    "an_id_mid_spawn_is_live_or_starting",
+    "an_exited_session_is_live_while",
+    "a_session_whose_exit_row_has_been_written",
+    "a_pre_tool_use_of_a_watched_tool"
+  ],
+  "expectTests": [
+    "tests::an_id_mid_spawn_is_live_or_starting_and_a_failed_spawn_is_not",
+    "tests_exit_write::an_exited_session_is_live_while_its_exit_row_is_pending",
+    "tests_exit_write::a_session_whose_exit_row_has_been_written_is_not_live",
+    "hook_queue::tests::a_pre_tool_use_of_a_watched_tool_is_never_dropped_and_any_other_stays_droppable"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

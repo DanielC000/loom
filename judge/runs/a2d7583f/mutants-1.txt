@@ -1,0 +1,59 @@
+RAM-GATE FreePhysicalMemory=6586240KB min=524288KB waited=0s at 2026-12-08T22:04:20.795Z
+judgebox run, commit 5b37792b7b72070b1be77e63e06680309d9b3b7d tree 44f38355f9efb64344ec44e3a8608948eca49b05 (card a2d7583f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/a2d7583f/mutants.json m6595 m6596 m6597 m6598 m6599 m6600
+MEM MemAvailable: 11817536 kB
+== control (unmutated): loom lib a_diverging_explicit_role_refuses  ran=1 failed=0
+== m6595 a-resume-or-recycle-still-runs-the-grants-check  file=crates/loom/src/spawn/resolve/authority.rs  filter=a_diverging_explicit_role_refuses
+-  matches!(self, GrantCheck::Enforce)
++  matches!(self, GrantCheck::Enforce | GrantCheck::ExistingRow(_))
+m6595 KILLED ran=1 failed=1
+test spawn::resolve::tests::a_diverging_explicit_role_refuses_a_carried_grant_unless_the_check_is_skipped_by_name ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 267 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::a_diverging_explicit_role_refuses_a_carried_grant_unless_the_check_is_skipped_by_name' (1055481) panicked at crates/loom/src/spawn/resolve/tests.rs:100:23:
+== m6596 a-human-authority-does-not-skip-the-grants-check  file=crates/loom/src/spawn/resolve/authority.rs  filter=a_diverging_explicit_role_refuses
+-  matches!(self, GrantCheck::Enforce)
++  matches!(self, GrantCheck::Enforce | GrantCheck::HumanAuthorized(_))
+m6596 KILLED ran=1 failed=1
+test spawn::resolve::tests::a_diverging_explicit_role_refuses_a_carried_grant_unless_the_check_is_skipped_by_name ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 267 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::a_diverging_explicit_role_refuses_a_carried_grant_unless_the_check_is_skipped_by_name' (1056072) panicked at crates/loom/src/spawn/resolve/tests.rs:100:23:
+== control (unmutated): loom lib a_role_less_agent_with_its_own_grants  ran=1 failed=0
+== m6597 the-check-reads-the-stripped-grants-not-the-agent-row  file=crates/loom/src/spawn/resolve.rs  filter=a_role_less_agent_with_its_own_grants
+-  AgentGrants { connections: &agent.connections, capabilities: &agent.capabilities }
++  AgentGrants { connections: &resolved.connections, capabilities: &resolved.capabilities }
+m6597 KILLED ran=1 failed=1
+test spawn::resolve::tests::a_role_less_agent_with_its_own_grants_cannot_be_minted_as_a_worker_even_when_forced_plain ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 267 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::a_role_less_agent_with_its_own_grants_cannot_be_minted_as_a_worker_even_when_forced_plain' (1057125) panicked at crates/loom/src/spawn/resolve/tests.rs:107:18:
+== control (unmutated): loom-contract lib only_manager_worker_and_assistant_survive  ran=1 failed=0
+== m6598 an-elevated-profile-role-is-not-clamped  file=crates/loom-contract/src/profile/resolve.rs  filter=only_manager_worker_and_assistant_survive
+-  matches!(role, SessionRole::Manager | SessionRole::Worker | SessionRole::Assistant)
++  true
+m6598 KILLED ran=1 failed=1
+test profile::resolve::tests::only_manager_worker_and_assistant_survive_the_profile_role_clamp ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 350 filtered out; finished in 0.00s
+thread 'profile::resolve::tests::only_manager_worker_and_assistant_survive_the_profile_role_clamp' (1059927) panicked at crates/loom-contract/src/profile/resolve/tests.rs:108:9:
+  left: Some(Platform)
+ right: None
+== control (unmutated): loom lib the_role_is_the_explicit_one  ran=1 failed=0
+== m6599 the-profile-role-beats-the-explicit-role  file=crates/loom/src/spawn/resolve.rs  filter=the_role_is_the_explicit_one
+-  explicit_role.cloned().or(profile_role)
++  profile_role.or(explicit_role.cloned())
+m6599 KILLED ran=1 failed=1
+test spawn::resolve::tests::the_role_is_the_explicit_one_else_the_clamped_profile_role_else_none ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 267 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::the_role_is_the_explicit_one_else_the_clamped_profile_role_else_none' (1062981) panicked at crates/loom/src/spawn/resolve/tests.rs:117:5:
+  left: Some(Worker)
+ right: Some(Manager)
+== control (unmutated): loom lib the_profile_allow_is_layered  ran=1 failed=0
+== m6600 the-profile-allow-delta-is-not-layered  file=crates/loom/src/spawn/resolve/permission.rs  filter=the_profile_allow_is_layered
+-  policy.allow.extend(profile_allow.iter().cloned());
++  let _ = profile_allow;
+m6600 KILLED ran=1 failed=1
+test spawn::resolve::tests::the_profile_allow_is_layered_in_order_and_the_baseline_is_always_present ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 267 filtered out; finished in 0.00s
+thread 'spawn::resolve::tests::the_profile_allow_is_layered_in_order_and_the_baseline_is_always_present' (1063808) panicked at crates/loom/src/spawn/resolve/tests.rs:184:5:
+  left: ["mcp__loom-tasks", "Read"]
+ right: ["mcp__loom-tasks", "Read", "Bash(ls:*)", "Edit"]
+EXIT-mutants=0
+EXIT=0

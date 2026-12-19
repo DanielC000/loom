@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=2985920KB min=524288KB waited=0s at 2026-12-09T12:51:40.914Z
+judgebox run, commit 9f079b82924b55a1a7712c201571bd438b7dd09b tree 99461186a738862bbd83322569e4e5e6fde79466 (card 5e4b0230, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout -k 30 7200 nice -n 10 node judge/runs/5e4b0230/mutate.mjs judge/runs/5e4b0230/mutants-r2.json m6660 m6677
+MEM MemAvailable: 10668576 kB
+== control (unmutated): loom a_start_task_that_fails_after_the_session_started_reports_it_started  ran=1 failed=0
+== m6660 a-join-error-after-started-reads-as-a-failed-start  file=crates/loom/src/start.rs  filter=a_start_task_that_fails_after_the_session_started_reports_it_started
+-  Err(error) => match registered.get() {
++  Err(error) => match None::<&SessionHandle> {
+m6660 KILLED ran=1 failed=1
+test start::tests::a_start_task_that_fails_after_the_session_started_reports_it_started ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 375 filtered out; finished in 0.26s
+thread 'start::tests::a_start_task_that_fails_after_the_session_started_reports_it_started' (3555087) panicked at crates/loom/src/start/tests.rs:372:5:
+thread 'start::tests::a_start_task_that_fails_after_the_session_started_reports_it_started' (3555087) panicked at crates/loom/src/start/tests.rs:380:83:
+== control (unmutated): loom a_resume_that_arrives_while_the_first_is_still_starting  ran=1 failed=0
+== m6677 the-service-takes-no-lock-for-a-resume  file=crates/loom/src/resume.rs  filter=a_resume_that_arrives_while_the_first_is_still_starting
+-  self.resume_held(session_id, opts).await
++  { drop(_held); self.resume_held(session_id, opts).await }
+m6677 SURVIVED ran=1
+EXIT-mutants=0
+EXIT=0

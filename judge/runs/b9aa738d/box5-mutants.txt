@@ -1,0 +1,111 @@
+RAM-GATE FreePhysicalMemory=5947456KB min=524288KB waited=0s at 2026-12-13T10:48:49.159Z
+judgebox run, commit 0dd157033598708f8c2c479197af24d43af05929 tree da8dd0e8ba9d2a5cc5283bbf30f638783c49bbcf (card b9aa738d, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: pnpm install --frozen-lockfile && timeout 5000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b9aa738d/mutants-2.json m7344 m7363 m7364 m7365 m7366 m7367 m7368 m7369 m7370
+MEM MemAvailable: 10756144 kB
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 432, downloaded 0, added 0
+Progress: resolved 433, reused 433, downloaded 0, added 431
+Progress: resolved 433, reused 433, downloaded 0, added 432
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 6.6s using pnpm v10.6.4
+== control (unmutated): loom-store lib stays_on_the_rail_with_an_event_and_the_whole_banner  ran=1 failed=0
+== m7344 the orphaned-fleet banner is not stamped (re-run: killed by the whole-banner assertion)  file=crates/loom-store/src/exit_archive.rs  filter=stays_on_the_rail_with_an_event_and_the_whole_banner
+-  set_last_error(conn, id, Some(&banner))?;
++  let _ = &banner;
+m7344 KILLED ran=1 failed=1
+test exit_archive::tests::a_manager_or_platform_with_live_workers_stays_on_the_rail_with_an_event_and_the_whole_banner ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 999 filtered out; finished in 0.05s
+thread 'exit_archive::tests::a_manager_or_platform_with_live_workers_stays_on_the_rail_with_an_event_and_the_whole_banner' (1723523) panicked at crates/loom-store/src/exit_archive/tests.rs:158:9:
+  left: None
+ right: Some("[loom:orphaned-fleet] This manager exited while 3 worker(s)/child session(s) were still live — they are now parentless. Resume this session (it will re-adopt them), or start a manager for this project and have the Platform Lead (session_adopt_orphaned_workers) or the owner (POST /api/s
+== m7363 the kept-visible event is filed under the session itself, not its parent  file=crates/loom-store/src/exit_archive.rs  filter=stays_on_the_rail_with_an_event_and_the_whole_banner
+-  manager_session_id: parent.unwrap_or(id),
++  manager_session_id: id,
+m7363 KILLED ran=1 failed=1
+test exit_archive::tests::a_manager_or_platform_with_live_workers_stays_on_the_rail_with_an_event_and_the_whole_banner ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 999 filtered out; finished in 0.06s
+thread 'exit_archive::tests::a_manager_or_platform_with_live_workers_stays_on_the_rail_with_an_event_and_the_whole_banner' (1724521) panicked at crates/loom-store/src/exit_archive/tests.rs:155:9:
+  left: ("platform", "platform")
+ right: ("lead", "platform")
+== control (unmutated): loom-store lib all_exited_starting_or_archived_is_archived  ran=1 failed=0
+== m7364 a starting child keeps its manager on the rail  file=crates/loom-store/src/exit_archive.rs  filter=all_exited_starting_or_archived_is_archived
+-  .filter(|w| w.process_state == "live")
++  .filter(|w| matches!(w.process_state.as_str(), "live" | "starting"))
+m7364 KILLED ran=1 failed=1
+test exit_archive::tests::a_manager_whose_workers_are_all_exited_starting_or_archived_is_archived ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 999 filtered out; finished in 0.05s
+thread 'exit_archive::tests::a_manager_whose_workers_are_all_exited_starting_or_archived_is_archived' (1725831) panicked at crates/loom-store/src/exit_archive/tests.rs:124:5:
+  left: (Some("exited"), false)
+ right: (Some("exited"), true)
+== control (unmutated): loom-store lib a_live_child_of_any_role_keeps_the_manager_on_the_rail  ran=1 failed=0
+== m7365 only a worker child keeps its manager on the rail  file=crates/loom-store/src/exit_archive.rs  filter=a_live_child_of_any_role_keeps_the_manager_on_the_rail
+-  .filter(|w| w.process_state == "live")
++  .filter(|w| w.process_state == "live" && w.role.as_deref() == Some("worker"))
+m7365 KILLED ran=1 failed=1
+test exit_archive::tests::a_live_child_of_any_role_keeps_the_manager_on_the_rail ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 999 filtered out; finished in 0.05s
+thread 'exit_archive::tests::a_live_child_of_any_role_keeps_the_manager_on_the_rail' (1727259) panicked at crates/loom-store/src/exit_archive/tests.rs:133:5:
+  left: (Some("exited"), true)
+ right: (Some("exited"), false)
+== control (unmutated): loom-store lib is_archived_by_its_exit_at_the_time_of_the_exit  ran=1 failed=0
+== m7366 the archive stamps a fixed time instead of the exit's  file=crates/loom-store/src/exit_archive.rs  filter=is_archived_by_its_exit_at_the_time_of_the_exit
+-  archive_row(conn, id, &iso_now())?;
++  archive_row(conn, id, "2026-01-01T00:00:00.000Z")?;
+m7366 KILLED ran=1 failed=1
+test exit_archive::tests::a_worker_is_archived_by_its_exit_at_the_time_of_the_exit ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 999 filtered out; finished in 0.05s
+thread 'exit_archive::tests::a_worker_is_archived_by_its_exit_at_the_time_of_the_exit' (1729377) panicked at crates/loom-store/src/exit_archive/tests.rs:73:5:
+== m7367 the live workers are listed newest first  file=crates/loom-store/src/session_lists.rs  filter=stays_on_the_rail_with_an_event_and_the_whole_banner
+-  AND archived_at IS NULL ORDER BY created_at"
++  AND archived_at IS NULL ORDER BY created_at DESC"
+m7367 KILLED ran=1 failed=1
+test exit_archive::tests::a_manager_or_platform_with_live_workers_stays_on_the_rail_with_an_event_and_the_whole_banner ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 999 filtered out; finished in 0.06s
+thread 'exit_archive::tests::a_manager_or_platform_with_live_workers_stays_on_the_rail_with_an_event_and_the_whole_banner' (1730823) panicked at crates/loom-store/src/exit_archive/tests.rs:157:9:
+  left: (Number(3), Array [String("manager-w2"), String("manager-w1"), String("manager-w3")])
+ right: (Number(3), Array [String("manager-w3"), String("manager-w1"), String("manager-w2")])
+== control (unmutated): scenarios db-halted-recycle-a-killed-and-archived-predecessor-that-stays-split-gets-an-orphaned-fleet-banner-and-one-blocked-event,db-halted-recycle-a-live-channel-block-does-not-suppress-the-dead-channel-banner-after-the-predecessor-dies  ran=2 failed=0
+== m7368 a halted recycle's banner path no longer un-archives the predecessor  file=crates/loom-store/src/recycle_guard.rs  scenarios=db-halted-recycle-a-killed-and-archived-predecessor-that-stays-split-gets-an-orphaned-fleet-banner-and-one-blocked-event,db-halted-recycle-a-live-channel-block-does-not-suppress-the-dead-channel-banner-after-the-predecessor-dies
+-  restore_session(tx, predecessor_id)?;
++  let _ = 0;
+m7368 KILLED ran=2 failed=2
+FAIL  db-halted-recycle-a-killed-and-archived-predecessor-that-stays-split-gets-an-orphaned-fleet-banner-and-one-blocked-event  a halted manager's successor whose predecessor was killed and archived w
+FAIL  db-halted-recycle-a-live-channel-block-does-not-suppress-the-dead-channel-banner-after-the-predecessor-dies  a halted successor refused while its predecessor is live files one live-channel block
+        x the predecessor carries the whole orphaned-fleet banner and was un-archived so it shows on the rail -- expected ["[loom:orphaned-fleet] Your successor 74a2d8ab tried to recycle itself further, but your own ownership-transfer handoff to it is still unresolved (halted) and could not be settl
+        x the live-channel event did not suppress the dead channel: a second event on the dead channel, the banner stamped, the predecessor un-archived -- expected [[false,true],"[loom:orphaned-fleet] Your successor 79cb2949 tried to recycle itself further, but your own ownership-transfer handoff to
+== control (unmutated): loom-store lib whose_spawn_failed_ends_with_the_banner  ran=1 failed=0
+== m7369 the archive decision runs before the spawn-failure write  file=crates/loom-store/src/session_exit.rs  filter=whose_spawn_failed_ends_with_the_banner
+-          if let Some(failure) = failure {
+            write_spawn_failure(tx, id, failure)?;
+        }
+        archive_on_exit_isolated(tx, id)?;
++          archive_on_exit_isolated(tx, id)?;
+        if let Some(failure) = failure {
+            write_spawn_failure(tx, id, failure)?;
+        }
+m7369 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-store lib a_failed_  ran=27 failed=0
+== m7370 a failed archive aborts the exit transaction instead of rolling back its savepoint  file=crates/loom-store/src/exit_archive.rs  filter=a_failed_
+-  conn.execute_batch("ROLLBACK TO exit_archive; RELEASE exit_archive")?;
++  return Err(error);
+m7370 KILLED ran=27 failed=2
+test exit_archive::tests::a_failed_archive_stamp_leaves_the_worker_exited_and_the_spawn_failure_written ... FAILED
+test exit_archive::tests::a_failed_event_write_leaves_the_manager_exited_with_no_event_and_no_banner ... FAILED
+test result: FAILED. 25 passed; 2 failed; 0 ignored; 0 measured; 973 filtered out; finished in 1.43s
+thread 'exit_archive::tests::a_failed_archive_stamp_leaves_the_worker_exited_and_the_spawn_failure_written' (1742146) panicked at crates/loom-store/src/exit_archive/tests.rs:202:5:
+thread 'exit_archive::tests::a_failed_event_write_leaves_the_manager_exited_with_no_event_and_no_banner' (1742147) panicked at crates/loom-store/src/exit_archive/tests.rs:191:5:
+EXIT-mutants2=0
+EXIT=0

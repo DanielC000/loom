@@ -1,0 +1,3 @@
+OK   m2941-a-queued-report-files-the-wake-trigger  exit=1  killed (rule-3 confirmed) by mcp-a-done-report-to-a-live-busy-manager-is-queued-and-files-no-wake-trigger: x (1) no worker_report_undelivered event is filed for a manager whose queue will drain -- expected 0 got 1  191s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

@@ -1,0 +1,301 @@
+[
+ {
+  "id": "i03-memory-write-on-deleted-key-recreates",
+  "subsystem": "persistence",
+  "what": "a write carrying baseVersion for a deleted key silently recreates it instead of reporting notFound",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 3.5,
+  "secs": 778,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "i08-schema-priority-default",
+  "subsystem": "persistence",
+  "what": "the tasks table's own column default differs from the API default",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 3.5,
+  "secs": 783,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "i09-ledger-migration-skipped",
+  "subsystem": "persistence",
+  "what": "an old database is not migrated to carry worker_landed_tip",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 4.3,
+  "secs": 782,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "i10-ledger-reset-keeps-rows",
+  "subsystem": "watermark-trust",
+  "what": "resetting a repo's watermark leaves the old landed-commit ledger, so stale trust survives",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 2.2,
+  "secs": 774,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "i12-ledger-walk-cap-one-hop",
+  "subsystem": "watermark-trust",
+  "what": "the ledger walk gives up after one hop, so a multi-landing chain loses trust",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 4.1,
+  "secs": 774,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "i13-ledger-oldest-base-newest",
+  "subsystem": "watermark-trust",
+  "what": "the pre-ledger cutover boundary is seeded from the newest row instead of the oldest",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 3.8,
+  "secs": 773,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "i14-columns-removed-lane-orphans-cards",
+  "subsystem": "board",
+  "what": "deleting a lane leaves its cards on a phantom column instead of moving them to the landing lane",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 4.1,
+  "secs": 791,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "i15-columns-zero-terminal-accepted",
+  "subsystem": "board",
+  "what": "a board with no terminal (done) lane is accepted",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 4,
+  "secs": 786,
+  "groupsGreen": [
+   2
+  ]
+ },
+ {
+  "id": "i18-tasks-limit-plus-one",
+  "subsystem": "board",
+  "what": "tasks_list returns limit+1 rows",
+  "class": "assertion",
+  "scenario": "mcp-tasks-get-and-list-reads-projection-excerpt-alias-and-filters",
+  "check": "an explicit limit answers one JSON envelope that says how much remains -- {\"rows\":[{\"id\":\"42e29a36-8d65-4cf9-9b31-dbea045fa207\",\"title\":\"feat(judge): alpha widget\",\"columnKey\":\"backlog\",\"position\":179",
+  "error": null,
+  "chunk": 2,
+  "retried": false,
+  "freeGbAtStart": 3.9,
+  "secs": 138,
+  "groupsGreen": [
+   0,
+   1
+  ]
+ },
+ {
+  "id": "i19-tasks-offset-plus-one",
+  "subsystem": "board",
+  "what": "tasks_list skips one row too many on a paged read",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 4,
+  "secs": 811,
+  "groupsGreen": [
+   2
+  ]
+ },
+ {
+  "id": "i21-tasks-ready-tolerates-one-blocker",
+  "subsystem": "board",
+  "what": "a card with exactly one open blocker is reported ready",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 5.3,
+  "secs": 783,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "i20-tasks-ready-ignores-held",
+  "subsystem": "board",
+  "what": "a held card is reported ready",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 4,
+  "secs": 784,
+  "groupsGreen": [
+   2
+  ]
+ },
+ {
+  "id": "i23-tasks-merged-key-order",
+  "subsystem": "board",
+  "what": "the task row's merged and mergedVerificationAtMerge keys swap order",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 5.1,
+  "secs": 787,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "i22-tasks-merged-verification-key-dropped",
+  "subsystem": "board",
+  "what": "the task row loses its mergedVerificationAtMerge response key",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 4,
+  "secs": 791,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "i25-id-prefix-ambiguous-takes-first",
+  "subsystem": "board",
+  "what": "an ambiguous id prefix resolves to the first match instead of an ambiguity error",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 4,
+  "secs": 790,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "i26-spill-boundary-strict",
+  "subsystem": "spill",
+  "what": "a payload of exactly the cap spills to a file instead of staying inline",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 2.1,
+  "secs": 785,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ },
+ {
+  "id": "i17-columns-empty-board-accepted",
+  "subsystem": "board",
+  "what": "a board with zero columns is accepted, orphaning every card",
+  "class": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "chunk": null,
+  "retried": false,
+  "freeGbAtStart": 4,
+  "secs": 809,
+  "groupsGreen": [
+   0,
+   1,
+   2
+  ]
+ }
+]

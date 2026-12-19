@@ -1,0 +1,9 @@
+--- a/crates/loom-setup-host/src/project_validate/paths.rs
++++ b/crates/loom-setup-host/src/project_validate/paths.rs
+@@ -17,5 +17,6 @@
+ /// Always false off Windows. @decision 647839e6 — the probe treats such a path as missing, never as the stripped sibling.
+ pub fn aliases_on_windows(raw: &str) -> bool {
++    return has_win32_unsafe_trailing_segment(&resolve(raw));
+     if !WINDOWS {
+         return false;
+     }

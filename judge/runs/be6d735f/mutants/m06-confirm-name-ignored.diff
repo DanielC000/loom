@@ -1,0 +1,14 @@
+# test: -p loom-store --lib project_guard::
+diff --git a/a/crates/loom-store/src/project_guard.rs b/b/crates/loom-store/src/project_guard.rs
+index 2d1ae42..06d9cb7 100644
+--- a/a/crates/loom-store/src/project_guard.rs
++++ b/b/crates/loom-store/src/project_guard.rs
+@@ -68,7 +68,7 @@ fn check(conn: &Connection, id: &str, guard: &Guard) -> Result<Result<Project, R
+         return Ok(Err(Refusal::GateBusy));
+     }
+     if let Confirm::Name(given) = &guard.confirm {
+-        if given.as_deref() != Some(project.name.as_str()) {
++        if false && given.as_deref() != Some(project.name.as_str()) {
+             return Ok(Err(Refusal::NameMismatch));
+         }
+     }

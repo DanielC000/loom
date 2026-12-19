@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8152-usage-exit-records-no-tail-sample-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset",
+  "check": "(4) the stopped session's last lines are sampled once at its exit: three samples summing to the cumulative (TS L160 to L166) -- expected [3,1350,540,260,130] got [2,1300,520,260,130]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) the stopped session's last lines are sampled once at its exit: three samples summing to the cumulative (TS L160 to L166) -- expected [3,1350,540,260,130] got [2,1300,520,260,130]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) the stopped session's last lines are sampled once at its exit: three samples summing to the cumulative (TS L160 to L166) -- expected [3,1350,540,260,130] got [2,1300,520,260,130]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cf370942a79242ff5fa49f83ff0ef33d53445f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T17:22:14.423Z"
+ }
+]

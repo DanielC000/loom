@@ -1,0 +1,542 @@
+[
+ {
+  "id": "m4876-a-park-during-a-merge-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-park-is-refused-while-the-workers-merge-gate-is-running-and-the-merge-is-left-alone",
+  "check": "the park is refused gate-in-flight, whole, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"gate-in-flight\",\"message\":\"a gate run (self-check or merge) is live for this worker; park after it settles\"},{\"processState\":\"live\",\"parked\":fa",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the park is refused gate-in-flight, whole, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"gate-in-flight\",\"message\":\"a gate run (self-check or merge) is live for this worker; park after it settles\"},{\"processState\":\"live\",\"parked\":fa",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the park is refused gate-in-flight, whole, and changes nothing -- expected [false,{\"parked\":false,\"refused\":true,\"reason\":\"gate-in-flight\",\"message\":\"a gate run (self-check or merge) is live for this worker; park after it settles\"},{\"processState\":\"live\",\"parked\":fa",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4880-a-manager-resume-does-not-lift-the-retirement",
+  "firstPass": "killed",
+  "scenario": "worker-resume-brings-a-stopped-worker-back-as-the-same-engine-session-and-files-the-lift-of-its-retirement-and-every-stop-retires-it-again",
+  "check": "worker_resume answers resumed with the engine session, task, branch, worktree, wasRetired true, wasParked false, the nudge queued and the capacity -- expected [false,{\"resumed\":true,\"workerSessionId\":\"07837925-9ef4-4570-b77a-1346f760de21\",\"engineSessionId\":\"c17fae59-74d4-4fcd-8574-8bf9904eb94f\",\"taskId\":\"8fbd37e6-08f2-4784-806c-d25ba1495bc1\",\"branc",
+  "error": "Error: timed out waiting for the resumed worker idle |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-resume.mjs:34:5) |     at as",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "worker_resume answers resumed with the engine session, task, branch, worktree, wasRetired true, wasParked false, the nudge queued and the capacity -- expected [false,{\"resumed\":true,\"workerSessionId\":\"99dd0647-fe8e-495a-9c26-658795e1e69b\",\"engineSessionId\":\"1164acb3-898f-48c8-b879-8b5a8fc2a9e6\",\"taskId\":\"b076ee4a-f34b-45f5-9646-1765a3865bbf\",\"branc",
+     "error": "Error: timed out waiting for the resumed worker idle |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-resume.mjs:34:5) |     at as"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "worker_resume answers resumed with the engine session, task, branch, worktree, wasRetired true, wasParked false, the nudge queued and the capacity -- expected [false,{\"resumed\":true,\"workerSessionId\":\"4cf8dd19-3d8e-4908-9416-05fd79df5d70\",\"engineSessionId\":\"f9590c44-643a-495d-88bf-f4ce75916a57\",\"taskId\":\"9cf3923d-cef0-4805-b636-8c5b6107d2f6\",\"branc",
+     "error": "Error: timed out waiting for the resumed worker idle |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-park-r1-resume.mjs:34:5) |     at as"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4881-a-resume-of-a-stopped-worker-does-not-say-it-was-retired",
+  "firstPass": "killed",
+  "scenario": "worker-resume-brings-a-stopped-worker-back-as-the-same-engine-session-and-files-the-lift-of-its-retirement-and-every-stop-retires-it-again",
+  "check": "worker_resume answers resumed with the engine session, task, branch, worktree, wasRetired true, wasParked false, the nudge queued and the capacity -- expected [false,{\"resumed\":true,\"workerSessionId\":\"178b6ee9-4028-4c27-b6b9-c5c2aa5cdea1\",\"engineSessionId\":\"926ebf88-0962-4997-a209-2d144feb849b\",\"taskId\":\"6f2f859d-4f3c-4ed3-acb2-543604f01a0c\",\"branc",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "worker_resume answers resumed with the engine session, task, branch, worktree, wasRetired true, wasParked false, the nudge queued and the capacity -- expected [false,{\"resumed\":true,\"workerSessionId\":\"38695167-1f66-4c9e-be14-359c64369ecb\",\"engineSessionId\":\"5ff9e8e4-23ad-47df-bbe5-457151e2eee3\",\"taskId\":\"42d7bfb6-6765-4a05-90e6-db92e8f840c9\",\"branc",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "worker_resume answers resumed with the engine session, task, branch, worktree, wasRetired true, wasParked false, the nudge queued and the capacity -- expected [false,{\"resumed\":true,\"workerSessionId\":\"cba4980a-7a0a-4477-81ac-ff43e3aa18dd\",\"engineSessionId\":\"8a5fd39a-0ea0-47e6-92a1-38be720ae98e\",\"taskId\":\"f5ae0c12-9407-47d0-82de-ebdb05de338f\",\"branc",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4882-a-resume-ignores-the-managers-nudge-text",
+  "firstPass": "killed",
+  "scenario": "worker-resume-brings-a-stopped-worker-back-as-the-same-engine-session-and-files-the-lift-of-its-retirement-and-every-stop-retires-it-again",
+  "check": "the nudge reached the engine with the manager tag -- expected [true] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the nudge reached the engine with the manager tag -- expected [true] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the nudge reached the engine with the manager tag -- expected [true] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4883-the-default-resume-nudge-reads-differently",
+  "firstPass": "killed",
+  "scenario": "worker-resume-brings-a-stopped-worker-back-as-the-same-engine-session-and-files-the-lift-of-its-retirement-and-every-stop-retires-it-again",
+  "check": "the second resume files its own lift, and without a nudge delivers the default one, whole, with the manager tag -- expected [true,2,[true]] got [true,2,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the second resume files its own lift, and without a nudge delivers the default one, whole, with the manager tag -- expected [true,2,[true]] got [true,2,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the second resume files its own lift, and without a nudge delivers the default one, whole, with the manager tag -- expected [true,2,[true]] got [true,2,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4884-a-resume-of-a-merged-task-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task-a-missing-worktree-a-missing-branch-and-a-claimed-task-and-change-nothing",
+  "check": "a worker whose task merged: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"merged\",\"message\":\"that worker's task already merged; use worker_revive to follow up on it\"},{\"processState\":null,\"parked\":null,\"parkedWakeAt\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a worker whose task merged: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"merged\",\"message\":\"that worker's task already merged; use worker_revive to follow up on it\"},{\"processState\":null,\"parked\":null,\"parkedWakeAt\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a worker whose task merged: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"merged\",\"message\":\"that worker's task already merged; use worker_revive to follow up on it\"},{\"processState\":null,\"parked\":null,\"parkedWakeAt\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4885-a-resume-with-no-worktree-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task-a-missing-worktree-a-missing-branch-and-a-claimed-task-and-change-nothing",
+  "check": "a worker whose worktree is gone: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"worktree-gone\",\"message\":\"that worker's worktree no longer exists\"},{\"processState\":null,\"parked\":null,\"parkedWakeAt\":null,\"wakes\":[],\"events\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a worker whose worktree is gone: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"worktree-gone\",\"message\":\"that worker's worktree no longer exists\"},{\"processState\":null,\"parked\":null,\"parkedWakeAt\":null,\"wakes\":[],\"events\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a worker whose worktree is gone: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"worktree-gone\",\"message\":\"that worker's worktree no longer exists\"},{\"processState\":null,\"parked\":null,\"parkedWakeAt\":null,\"wakes\":[],\"events\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4886-a-resume-with-no-branch-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task-a-missing-worktree-a-missing-branch-and-a-claimed-task-and-change-nothing",
+  "check": "a worker whose branch is gone: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"branch-gone\",\"message\":\"that worker's branch no longer exists\"},{\"processState\":\"dangling\",\"parked\":null,\"parkedWakeAt\":null,\"wakes\":[],\"event",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a worker whose branch is gone: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"branch-gone\",\"message\":\"that worker's branch no longer exists\"},{\"processState\":\"dangling\",\"parked\":null,\"parkedWakeAt\":null,\"wakes\":[],\"event",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a worker whose branch is gone: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"branch-gone\",\"message\":\"that worker's branch no longer exists\"},{\"processState\":\"dangling\",\"parked\":null,\"parkedWakeAt\":null,\"wakes\":[],\"event",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4887-a-resume-of-a-claimed-task-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task-a-missing-worktree-a-missing-branch-and-a-claimed-task-and-change-nothing",
+  "check": "a worker whose task another live worker holds: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"task-claimed\",\"message\":\"that worker's task already has a live worker (67834e70-c934-491d-b31a-a270bc8795f1); stop or recycle it before resumi",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a worker whose task another live worker holds: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"task-claimed\",\"message\":\"that worker's task already has a live worker (34b8b6bf-2ce7-4481-ac63-d03c1f91fbaa); stop or recycle it before resumi",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a worker whose task another live worker holds: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"task-claimed\",\"message\":\"that worker's task already has a live worker (3d2133d8-42c7-4cfd-bfe0-d39a8c9d2e4e); stop or recycle it before resumi",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4888-a-resume-of-a-live-worker-is-not-refused-as-live",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4889-a-resume-at-a-full-cap-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "worker-resume-at-a-full-cap-is-refused-with-the-capacity-and-never-queued-and-two-concurrent-resumes-at-one-free-slot-admit-exactly-one",
+  "check": "a resume at a full cap is refused cap-full with the capacity, whole, and changes nothing -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"cap-full\",\"message\":\"worker concurrency cap reached (1); retry when a slot frees (a resume is not queued)\",\"capacity\":{\"cap\":1,\"live\":1,\"inFli",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a resume at a full cap is refused cap-full with the capacity, whole, and changes nothing -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"cap-full\",\"message\":\"worker concurrency cap reached (1); retry when a slot frees (a resume is not queued)\",\"capacity\":{\"cap\":1,\"live\":1,\"inFli",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a resume at a full cap is refused cap-full with the capacity, whole, and changes nothing -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"cap-full\",\"message\":\"worker concurrency cap reached (1); retry when a slot frees (a resume is not queued)\",\"capacity\":{\"cap\":1,\"live\":1,\"inFli",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4890-a-spawn-on-a-parked-workers-task-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "a-parked-worker-still-owns-its-task-so-a-spawn-on-it-and-a-recycle-of-it-are-refused-naming-it-while-a-stopped-worker-owns-nothing",
+  "check": "a spawn on the parked worker's task is refused, naming the parked worker and the two ways out -- expected \"worker_spawn taskId '00bc9d62-cb24-47e0-a40c-c06aaec860f5' has a PARKED worker (580a9a52-f4ec-4c67-8f2c-720cb98155b3); worker_unpark or worker_stop it first\" got \"\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a spawn on the parked worker's task is refused, naming the parked worker and the two ways out -- expected \"worker_spawn taskId '8c333eac-23a9-4e60-a24d-7e7415efd6d3' has a PARKED worker (4c6d91ac-48b6-441f-9629-5dcbb1e4ef65); worker_unpark or worker_stop it first\" got \"\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a spawn on the parked worker's task is refused, naming the parked worker and the two ways out -- expected \"worker_spawn taskId 'e7da1d1f-14f4-4819-87c3-70367d1211e2' has a PARKED worker (3c541e38-f7c6-47ef-8af1-7a44d4bb275a); worker_unpark or worker_stop it first\" got \"\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ },
+ {
+  "id": "m4891-a-recycle-of-a-parked-worker-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "a-parked-worker-still-owns-its-task-so-a-spawn-on-it-and-a-recycle-of-it-are-refused-naming-it-while-a-stopped-worker-owns-nothing",
+  "check": "a recycle of the parked worker is refused, naming worker_unpark and worker_stop -- expected \"worker_recycle: this worker is PARKED; worker_unpark it first (or worker_stop it), then recycle\" got \"\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a recycle of the parked worker is refused, naming worker_unpark and worker_stop -- expected \"worker_recycle: this worker is PARKED; worker_unpark it first (or worker_stop it), then recycle\" got \"\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a recycle of the parked worker is refused, naming worker_unpark and worker_stop -- expected \"worker_recycle: this worker is PARKED; worker_unpark it first (or worker_stop it), then recycle\" got \"\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74a21322a53b3d51d4e793ebf21af042192c9268",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ }
+]

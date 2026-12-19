@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/resume/fresh.rs b/crates/loom/src/resume/fresh.rs
+index 45a8790b2..f91810a45 100644
+--- a/crates/loom/src/resume/fresh.rs
++++ b/crates/loom/src/resume/fresh.rs
+@@ -168,7 +168,7 @@ impl ResumeService {
+             config: &config,
+             env: &inner.env,
+             sources,
+-            claim: if spawn.role == Some(SessionRole::Worker) { inner.claims.fresh_worker(decided_at) } else { ClaimKey::none() },
++            claim: ClaimKey::none(),
+             hook_token: new_hook_token(),
+             now_iso: loom_store::iso_now(),
+             skills: parts.skills,

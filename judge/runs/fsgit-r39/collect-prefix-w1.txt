@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=4774980KB min=2621440KB waited=0s at 2026-12-13T12:34:44.370Z
+collected 5 files into <home>\.loom\tmp\scratch\67ac4a50-53d9-440b-99a8-9869702b1a92/col-w1
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=957e36f2b4172193ee8ae7ec9bd4ff39ae564da8	run=49099534080.1
+windows-scenarios	EXIT=1	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=957e36f2b4172193ee8ae7ec9bd4ff39ae564da8	run=49099534080.1
+EXIT=0

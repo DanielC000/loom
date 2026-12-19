@@ -1,0 +1,14 @@
+sourceTree=3fffb9b94525a0002a8adf12fb186751565a9c0a
+snapshotTree=512accf87c87d4ef8595dfb42b17d4c5b2474146
+jobsPlanned=2
+mode=scenarios
+tag=final-rust
+oses=windows,linux
+target=rust
+scenarios=rest-loopback-port-treats-proxy-shaped-requests-as-forwarded,rest-proxy-listener-fails-closed-behind-real-reverse-proxies,rest-proxy-listener-opens-only-with-a-token-and-a-valid-config,rest-proxy-failed-token-flood-is-throttled-and-never-locks-out-a-valid-token,e2e-gateway-per-token-rate-limit,rest-daemon-without-a-web-dist-still-serves-its-api,rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=1	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=0115a169dbe9fdcb85392d320193b4ebc72caf6f	run=47547852684.1
+windows-scenarios	EXIT=1	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=0115a169dbe9fdcb85392d320193b4ebc72caf6f	run=47547852684.1

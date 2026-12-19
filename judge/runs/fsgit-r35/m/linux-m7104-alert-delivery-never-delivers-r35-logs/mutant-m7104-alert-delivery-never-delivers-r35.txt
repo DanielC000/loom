@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-846dce5a849a46a4698008080fab03708a1f7913-eae740aa-lane1/packages/daemon/.judge-mutant-m7104-alert-delivery-never-delivers-r35/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-filed-first-sight-defer-notice-is-delivered-to-a-manager-on-its-first-mcp-call-and-only-once  a defer notice filed at the third deferred boot with no manager live stays undelivered until a manager's first orchestration-MCP call, which delivers it once; a second manager's first call gets no copy  (7 checks, 76914ms)
+        x the first manager's first MCP call delivers exactly one notice, with its own wording and not the bypass framing -- expected [1,1,false,true] got [0,0,false,false]
+        x the marker is claimed by that delivery and otherwise unchanged -- expected ["string",["first-sight-resolve-deferred"],"boot","master"] got ["object",["first-sight-resolve-deferred"],"boot","master"]
+        x a second manager, whose own first MCP session is initialised, gets no copy, the first still holds exactly one, and the marker is unchanged -- expected [0,1,null] got [0,0,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2108920) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-filed-first-sight-defer-notice-is-delivered-to-a-manager-on-its-first-mcp-call-and-only-once: kept <home>/loom-judge/r-846dce5a849a46a4698008080fab03708a1f7913-eae740aa/out-kept-failures/boot-filed-first-sight-defer-notice-is-delivered-to-a-manager-on-its-first-mcp-c-1797086239295.log
+
+EXIT=1

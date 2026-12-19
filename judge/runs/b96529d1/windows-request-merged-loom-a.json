@@ -1,0 +1,16 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["a_turn_the_actor", "the_row_a_reader", "a_boot_after_a_crash", "the_mid_turn_sampler", "a_busy_edge_that", "a_turn_of_a_session_the_boot_built"],
+  "expectTests": [
+    "a_turn_the_actor_starts_and_ends_moves_the_store_column_and_stamps_the_activity",
+    "the_row_a_reader_loads_shows_a_session_busy_while_its_turn_runs_and_idle_after",
+    "a_boot_after_a_crash_mid_turn_recovers_the_session_busy_and_one_that_was_idle_not",
+    "the_mid_turn_sampler_compare_and_set_writes_only_while_the_turn_runs",
+    "a_busy_edge_that_cannot_be_written_never_stops_the_actor",
+    "start::tests::a_turn_of_a_session_the_boot_built_context_runs_reaches_the_busy_column"
+  ],
+  "tag": "b96529d1-merged-a",
+  "retention_days": 7
+}

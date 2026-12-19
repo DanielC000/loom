@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-reference-repos-are-validated-on-human-writes-and-absent-from-agent-surfaces  referenceRepos round-trips on the human create, patch and project-init routes with each entry an absolute path to a git repository (a non-repo or relative entry is a 400 that creates or changes nothing, an omitting patch leaves it, [] clears it), while the Setup Assistant's and the Platform Lead's project_create, project_init and project_update schemas carry no referenceRepos and hard-reject a call that smuggles it, and a profile may not carry it  (15 checks, 10619ms)
+        x (A3) a non-repo referenceRepos entry is a 400 naming the missing repository and creates no row -- expected [400,true,true] got [201,false,false]
+        x (A6) a patch with a non-repo entry is a 400 that leaves the list alone -- expected [400,["/tmp/ljvo-refA-XXAval","/tmp/ljvo-refB-mLXztK"]] got [200,["/tmp/ljvo-nonrepo-hyaRsI"]]
+        x (A7) a patch omitting referenceRepos is 200, leaves the list and applies the rename -- expected [200,["/tmp/ljvo-refA-XXAval","/tmp/ljvo-refB-mLXztK"],"Renamed"] got [200,["/tmp/ljvo-nonrepo-hyaRsI"],"Renamed"]
+        x (A10) project-init with a non-repo entry is a 400 naming it and creates no row -- expected [400,true,true] got [201,false,false]
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:704) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

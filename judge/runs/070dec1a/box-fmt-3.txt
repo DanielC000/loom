@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=2879584KB min=524288KB waited=1s at 2026-12-17T00:27:51.684Z
+judgebox run, commit 0e69d2fa9476624f4f980441db70c5af272c1876 tree 5ba1251e3ea19b745ab64056ff7c64e978093a4f (card 070dec1a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  322G  123G  73% /
+MEM MemAvailable: 10444956 kB
+Diff in <home>/loom-judge/070dec1a-fmt-2850/crates/loom/src/shutdown_marker.rs:422:
+ 
+     /// The guard is asked inside the write's own job, under the file lock, not when the write is requested: a swap that lands between the two is seen.
+     #[tokio::test]
+-    #[allow(clippy::await_holding_lock, reason = "the test holds the file lock on purpose while the write is queued behind it, on a current-thread runtime")]
++    #[allow(
++        clippy::await_holding_lock,
++        reason = "the test holds the file lock on purpose while the write is queued behind it, on a current-thread runtime"
++    )]
+     async fn the_guard_is_asked_when_the_write_runs_not_when_it_is_requested() {
+         let home = Home::new("late-guard");
+         let swapped = Arc::new(std::sync::atomic::AtomicBool::new(false));
+EXIT-fmt=1
+EXIT=1

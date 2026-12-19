@@ -1,0 +1,32 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-mcp", "loom-gateway"],
+  "testFilter": [
+    "resume::tests::mcp_gate::",
+    "resume::tests::fresh::an_agent_driven_manager",
+    "mcp_tokens::tests::",
+    "start::tests::the_liveness_the_daemon_serves",
+    "session_spawn"
+  ],
+  "expectTests": [
+    "resume::tests::mcp_gate::a_bad_token_and_a_dead_process_are_refused_with_the_same_answer",
+    "resume::tests::mcp_gate::a_session_in_its_exit_window_is_refused_while_the_registry_still_holds_the_id",
+    "resume::tests::mcp_gate::a_session_whose_spawn_is_still_in_flight_is_refused_and_is_served_once_live",
+    "resume::tests::mcp_gate::a_session_with_a_live_process_and_its_own_token_passes_the_gate",
+    "resume::tests::mcp_gate::a_stopped_session_whose_token_still_verifies_is_refused_by_liveness_alone",
+    "resume::tests::mcp_gate::the_judges_fixed_table_makes_a_seeded_session_reachable_and_nothing_else",
+    "resume::tests::fresh::an_agent_driven_manager_start_is_a_manager_start_in_every_other_way",
+    "resume::tests::fresh::an_agent_driven_manager_start_of_a_worker_profile_with_a_human_grant_is_refused",
+    "mcp_tokens::tests::the_fixed_file_is_read_in_test_mode_only",
+    "mcp_tokens::tests::the_shared_fixed_table_exists_in_test_mode_only",
+    "start::tests::the_liveness_the_daemon_serves_asks_the_registry_and_no_seeded_file_outside_test_mode",
+    "setup_mount::tests::session_spawn_starts_a_manager_as_the_agent_driven_kind_and_never_the_human_rest_one",
+    "setup_tools::tests::session_spawn_answers_the_reference_session_key_set_not_the_full_row",
+    "setup_tools::tests::session_spawn_asks_the_spawner_for_the_resolved_agent_and_answers_the_session_row",
+    "setup_tools::tests::session_spawn_refuses_an_agent_of_another_project_and_never_asks_the_spawner",
+    "setup_tools::tests::session_spawn_refuses_every_role_but_manager_and_plain"
+  ],
+  "tag": "3666fd82-cargo",
+  "retention_days": 7
+}

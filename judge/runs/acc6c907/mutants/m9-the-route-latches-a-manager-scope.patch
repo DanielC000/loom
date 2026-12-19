@@ -1,0 +1,8 @@
+diff --git a/crates/loom-gateway/src/orchestration_routes.rs b/crates/loom-gateway/src/orchestration_routes.rs
+--- a/crates/loom-gateway/src/orchestration_routes.rs
++++ b/crates/loom-gateway/src/orchestration_routes.rs
+@@ -90,3 +90,3 @@
+     }
+-    state.orchestration.pause.pause(GLOBAL_SCOPE);
++    state.orchestration.pause.pause("m1");
+     match state.sessions.kill_all_workers().await {

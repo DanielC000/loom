@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10912016KB min=2621440KB waited=0s at 2026-12-08T04:00:56.667Z
+OK   m6234-an-already-landed-branch-takes-the-ordinary-path  exit=1  killed (rule-3 confirmed) by merge-union-gate-finishes-an-already-landed-branch-without-a-union-merge-or-a-gate: x (D) main did not move and the configured gate never ran -- expected ["82ab8da2fbd0ef7af62752d76f630c4a67752aaa",false] got ["82ab8da2fbd0ef7af62752d  214s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

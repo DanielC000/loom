@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13394852KB min=2621440KB waited=2s at 2026-12-17T00:48:59.114Z
+OK   m7627-companion-home-migration-accepts-any-parsed-blob-r23  exit=1  killed (rule-3 confirmed) by db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once: x (d, added, not a TS row) no value is stored under the companion's own home key (the home read hides a malformed one) -- expected null got "{}"  39s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

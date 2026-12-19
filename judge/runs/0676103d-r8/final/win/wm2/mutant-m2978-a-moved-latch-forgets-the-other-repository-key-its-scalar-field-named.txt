@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-keeps-the-other-repository-a-moved-latch-was-armed-at-blocked-whether-its-key-is-in-the-scalar-or-the-list-field  a latch file filed under a name that is no key's hash, recording another repository's key in its scalar field alone or in its list field, is re-filed under its own repository's key at boot and stays armed at the other repository's key too, on that boot and on two later boots, so a clear of the other repository lifts it  (19 checks, 7095ms)
+        x (boot, legacy) the latch is armed at its own repository's key and at the other repository's key -- expected ["39c47bcd9c254bbd84d54a4f","9406f4d640ce80f14d06b07c"] got ["9406f4d640ce80f14d06b07c"]
+        x (reboot 1, legacy) the latch is armed at its own repository's key and at the other repository's key -- expected ["39c47bcd9c254bbd84d54a4f","9406f4d640ce80f14d06b07c"] got ["9406f4d640ce80f14d06b07c"]
+        x (reboot 2, legacy) the latch is armed at its own repository's key and at the other repository's key -- expected ["39c47bcd9c254bbd84d54a4f","9406f4d640ce80f14d06b07c"] got ["9406f4d640ce80f14d06b07c"]
+        x (files, legacy) the moved latch's file still carries the other repository's key in its list field -- expected ["<home>\\appdata\\local\\temp\\ljr-bjz3bp"] got []
+        x (legacy) a clear of the other repository is answered as quarantined by the owner's latch and lifts nothing -- expected [true,false,true,[],"repoPath is quarantined by ANOTHER repo's own, separate quarantine (repoPath '<home>\\AppData\\Local\\Temp\\ljr-JXYM76', latch id '9406f4d640ce80f14d06b07c') that this clear never addressed — use POST /internal/merge-quarantine/clear-by-path with {\"repoPath\":\"C:\\\\ got [true,false,null,[],"no active or pending quarantine is stored under the exact repoPath '<home>\\AppData\\Local\\Temp\\ljr-bjZ3BP' — see GET /internal/merge-quarantine/list (every /internal route needs the header `Authorization: Bearer <contents of <LOOM_HOME>/gateway-loopback.key>`) for t
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 19 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:8808) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-keeps-the-other-repository-a-moved-latch-was-armed-at-blocked-whether-its-key-is-in-the-scalar-or-the-list-field: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-keeps-the-other-repository-a-moved-latch-was-armed-at-bloc-1795870311714.log
+
+EXIT=1

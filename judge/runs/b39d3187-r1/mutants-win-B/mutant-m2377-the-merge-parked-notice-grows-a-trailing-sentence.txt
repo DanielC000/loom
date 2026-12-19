@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-idle-r2-parks.mjs:92<-runner.mjs:278 worker_merge_confirm: went pending (op 9005a239-09fb-43e7-a389-e7100773a03f)
+FAIL  idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action  a worker that reported progress, was answered by its manager and then went idle while its own branch sat in a merge gate draws the fyi notice naming that gate and its running phase and saying no action is needed, held on an idle manager and delivered inside its next real turn, while the same worker state with no merge in flight draws the did-NOT-report notice  (21 checks, 90546ms)
+        x (a) the whole notice is read to its closing sentence, past the merge-done tag it names, and the span ends with that sentence -- [loom:worker-idle] worker f6c55726-e657-42e4-bd97-323de43d8103 (task a3bf5e21-c08e-4b7d-b50b-dde2a9049dfe) is idle while its merge gate 9005a239-09fb-43e7-a389-e7100773a03f (running) runs on its own branch — no action needed; it will settle on its own and you'll get a [loom:merge-done]/[loom:merge-failed] nudge when it does. Only step in if you want to check on it: gate_status(9005a239-09fb-43e7-a389-e7100773a03f) / gate_queue, or worker_transcript f6c55726-e657-42e4-bd97-323de43d8103. Extra tail.
+
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:33492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action: kept <home>\AppData\Local\Temp\judge-failures\idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and--1796068734791.log
+
+EXIT=1

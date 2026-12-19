@@ -1,0 +1,10 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-setup-host"],
+  "testFilter": ["a_plain_path_with_a_drive"],
+  "expectTests": ["project_validate::probe::tests::a_plain_path_with_a_drive_in_a_middle_segment_is_missing_not_the_drive_relative_directory"],
+  "expectOses": ["windows"],
+  "tag": "verbatim-fold-m5-r3-6a7ca130",
+  "retention_days": 7
+}

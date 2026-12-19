@@ -1,0 +1,11 @@
+EXCERPT (made by sed/grep, never edited) of the scrubbed gated-run log of the box leg: 16659 lines, 2644179 bytes; the rest is the box's build output
+counts over the full log: lines with SCRUB-REFUSED/SCRUB-WARNING=0, lines with <user>=0, lines with <host>=0, lines with the known-hosts warning=0
+--- first 3 lines
+RAM-GATE FreePhysicalMemory=1864960KB min=524288KB waited=1s at 2026-12-05T12:34:43.917Z
+LANE-HELD lane 4 after 0s
+warning: in the working copy of '.cargo/config.toml', CRLF will be replaced by LF the next time Git touches it
+--- ssh-run summary lines
+RUN-END exclusive exit=0
+RUN-END shared exit=0
+ssh-run: judge exit 0, logs in <home>\.loom\tmp\scratch\18db060f-6e78-468a-b2b4-3cb108de2091/dl, tree 56195f7b6f032414cf85d6e2250b6ddbf7c7afd4
+EXIT=0

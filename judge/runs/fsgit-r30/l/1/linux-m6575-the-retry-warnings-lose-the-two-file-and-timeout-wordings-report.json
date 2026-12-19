@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6575-the-retry-warnings-lose-the-two-file-and-timeout-wordings",
+  "firstPass": "killed",
+  "scenario": "merge-batch-words-a-failed-two-file-retry-as-ruling-out-the-rest-of-the-suite-only",
+  "check": "the answer records the retry as failed with the two-file failed-retry warning -- expected [\"flaky-two-a,flaky-two-b\",false,\"⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b') failed too. This means",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the answer records the retry as failed with the two-file failed-retry warning -- expected [\"flaky-two-a,flaky-two-b\",false,\"⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b') failed too. This means",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the answer records the retry as failed with the two-file failed-retry warning -- expected [\"flaky-two-a,flaky-two-b\",false,\"⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b') failed too. This means",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9ac9b37523297477c89cb941d4f538b57b6380e2",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-09T01:31:36.748Z"
+ }
+]

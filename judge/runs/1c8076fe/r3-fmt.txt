@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=4220964KB min=524288KB waited=0s at 2026-12-08T06:05:25.447Z
+judgebox run, commit 3c7656753b2f17fe06589e738463dba34af82298 tree 2edad02d15d7514e4688bdc5c9ec3c150fabbb34 (card 1c8076fe, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11335468 kB
+Diff in <home>/loom-judge/1c8076fe-fmt-33563/crates/loom-store/src/runs/tests.rs:268:
+ #[test]
+ fn a_keys_sums_serialize_as_javascript_writes_them_for_the_cap_rejection_detail() {
+     let conn = seeded();
+-    insert_run(&conn, &AgentRun { key_id: Some("k".into()), usage: json!({"inputTokens": 12, "costUsd": 1.5}), ..run("a", "2026-01-02T00:00:00.000Z") })
++    insert_run(
++        &conn,
++        &AgentRun { key_id: Some("k".into()), usage: json!({"inputTokens": 12, "costUsd": 1.5}), ..run("a", "2026-01-02T00:00:00.000Z") },
++    )
++    .unwrap();
++    insert_run(&conn, &AgentRun { key_id: Some("k".into()), usage: json!({"costUsd": 0.5}), ..run("b", "2026-01-02T00:00:00.000Z") })
+         .unwrap();
+-    insert_run(&conn, &AgentRun { key_id: Some("k".into()), usage: json!({"costUsd": 0.5}), ..run("b", "2026-01-02T00:00:00.000Z") }).unwrap();
+     let since = "2026-01-01T00:00:00.000Z";
+     let detail = json!({
+         "tokens": serde_json::to_value(sum_key_tokens_since(&conn, "k", since).unwrap()).unwrap(),
+EXIT-fmt=1
+EXIT=1

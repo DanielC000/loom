@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8013-duplicate-report-does-not-exclude-reviewed-pairs-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair",
+  "check": "(4) a sweep with no note changed leaves the closed card as it was and files no new card (TS L4 reviewed pairs) -- expected [[\"7be1b977-b12c-4365-b932-bef4b3d5ca85\"],true,true] got [[\"e9e6315e-ff0c-499f-bb22-4ff816468c40\",\"7be1b977-b12c-4365-b932-bef4b3d5ca85\"],false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) a sweep with no note changed leaves the closed card as it was and files no new card (TS L4 reviewed pairs) -- expected [[\"4957a78d-a29b-4338-b8e6-e4a1f7b4343d\"],true,true] got [[\"f0766d1f-f8d4-439a-b3c2-22d96e96b879\",\"4957a78d-a29b-4338-b8e6-e4a1f7b4343d\"],false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) a sweep with no note changed leaves the closed card as it was and files no new card (TS L4 reviewed pairs) -- expected [[\"e39f26f4-63c1-4121-9edb-3f5e2c43ae54\"],true,true] got [[\"9ff3c7f7-1623-461c-a250-e171dc2e6e2a\",\"e39f26f4-63c1-4121-9edb-3f5e2c43ae54\"],false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e77fa18828dceff4412f324d465ae5373ef1312b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:24:11.041Z"
+ }
+]

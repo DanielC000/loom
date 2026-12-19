@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-git-branches-tags-each-worker-branch-with-its-card-title-and-whether-it-landed  GET git/branches keeps current and all, adds a worker array naming a worker branch's card title and merged flag: a branch whose Loom-Worker-Branch trailer is on main reads merged:true, an unlanded one merged:false, and a loom/ branch no session maps reads taskTitle null and merged false  (6 checks, 6340ms)
+        x the worker array holds only the loom/ branches, though all also lists the ordinary branch -- expected [true,3,true] got [false,4,false]
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:12398) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

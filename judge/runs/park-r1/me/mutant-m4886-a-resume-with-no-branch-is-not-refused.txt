@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task-a-missing-worktree-a-missing-branch-and-a-claimed-task-and-change-nothing  worker_resume refuses a worker of another manager with not your worker, a live worker with already-live, a worker whose task merged with merged naming worker_revive, a worker whose worktree is gone, one whose branch is gone, and one whose task another live worker holds, each whole and with the worker, its wakes and its events exactly as before  (10 checks, 146122ms)
+        x a worker whose branch is gone: refused whole, and nothing changed -- expected [false,{"resumed":false,"refused":true,"reason":"branch-gone","message":"that worker's branch no longer exists"},{"processState":"dangling","parked":null,"parkedWakeAt":null,"wakes":[],"events":["f9567302-17bc-4a49-8b55-edd1cc9efa86"],"boots":1,"archived":true}] got [false,{"resumed":true,"workerSessionId":"eb9aa793-fdad-4708-8113-9342f1d3fef1","engineSessionId":"f17ce58b-1ec7-47ff-bcc2-1f7b4d1c0b8a","taskId":"52f4153b-a5a9-423f-82f7-efbe3d04ef06","branch":"loom/6b18d8972ef2","worktreePath":"<home>\\AppData\\Local\\Temp\\lj-YFYZLn\\h-worktrees\\07058d
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:39288) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task-a-missing-worktree-a-missing-branch-and-a-claimed-task-and-change-nothing: kept <home>\AppData\Local\Temp\judge-failures\worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task--1796439521306.log
+
+EXIT=1

@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=3260268KB min=2621440KB waited=0s at 2026-12-10T03:02:14.386Z
+round 1/5 selfexit-fresh: state max 0 gone max 0 unsettled 0 | selfexit: state max 0 gone max 0 unsettled 0
+round 2/5 selfexit-fresh: state max 0 gone max 0 unsettled 0 | selfexit: state max 0 gone max 0 unsettled 0
+round 3/5 selfexit-fresh: state max 0 gone max 0 unsettled 0 | selfexit: state max 0 gone max 0 unsettled 0
+round 4/5 selfexit-fresh: state max 0 gone max 0 unsettled 0 | selfexit: state max 0 gone max 0 unsettled 0
+round 5/5 selfexit-fresh: state max 0 gone max 0 unsettled 0 | selfexit: state max 0 gone max 0 unsettled 0
+PROBE arm=selfexit-fresh n=15 row-live-engine-gone max 1006ms | row-not-live-engine-alive max 0ms | end rows {"undefined":15} | end engine alive 0 | resume refusals 0
+PROBE arm=selfexit n=15 row-live-engine-gone max 1011ms | row-not-live-engine-alive max 0ms | end rows {"undefined":15} | end engine alive 0 | resume refusals 0
+EXIT=0

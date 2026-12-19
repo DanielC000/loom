@@ -1,0 +1,61 @@
+RAM-GATE FreePhysicalMemory=4663280KB min=524288KB waited=0s at 2026-12-15T12:55:36.557Z
+judgebox run, commit 6117673652f13af9d04754dcbdfe1595037d73ae tree 39ff3a02fae4b58bd73cdfaad156e1c77b8cec9a (card 8d661ee4, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10039784 kB
+== control (unmutated): loom lib the_attempt_is_filed_before_the_resume  ran=1 failed=0
+== m8d6101 the-attempt-is-filed-after-the-resume  file=crates/loom/src/crash_watch.rs  filter=the_attempt_is_filed_before_the_resume
+-          self.store
+            .append(Self::event(session, "session_resume_attempt", json!({ "attempt": attempt, "maxAttempts": JsNumber(max) })))
+            .await?;
+        let entry = FleetEntry { session_id: session.id.clone(), role: Some(episode.role.into()) };
+        let report = resume_fleet_as(Pass::CrashRecovery, &*self.recoverer, &[entry], RetryPolicy::default(), cancel).await;
++          let entry = FleetEntry { session_id: session.id.clone(), role: Some(episode.role.into()) };
+        let report = resume_fleet_as(Pass::CrashRecovery, &*self.recoverer, &[entry], RetryPolicy::default(), cancel).await;
+        self.store
+            .append(Self::event(session, "session_resume_attempt", json!({ "attempt": attempt, "maxAttempts": JsNumber(max) })))
+            .await?;
+m8d6101 KILLED ran=1 failed=1
+test crash_watch::tests::the_attempt_is_filed_before_the_resume_and_counts_even_when_the_resume_fails ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 926 filtered out; finished in 0.00s
+thread 'crash_watch::tests::the_attempt_is_filed_before_the_resume_and_counts_even_when_the_resume_fails' (1131303) panicked at crates/loom/src/crash_watch/tests.rs:265:5:
+== control (unmutated): loom lib a_stop_waits_for_the_tick_that_is_mid_call  ran=1 failed=0
+== m8d6103 the-watcher-stop-does-not-wait-for-the-tick  file=crates/loom/src/crash_watch.rs  filter=a_stop_waits_for_the_tick_that_is_mid_call
+-          match tokio::time::timeout(bound, self.join).await {
+            Ok(_) => true,
+            Err(_) => {
+                abort.abort();
+                false
+            }
+        }
++          let _ = (bound, abort);
+        true
+m8d6103 KILLED ran=1 failed=1
+test crash_watch::tests::a_stop_waits_for_the_tick_that_is_mid_call_and_no_call_starts_after_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 926 filtered out; finished in 0.01s
+thread 'crash_watch::tests::a_stop_waits_for_the_tick_that_is_mid_call_and_no_call_starts_after_it' (1133091) panicked at crates/loom/src/crash_watch/tests.rs:392:5:
+== control (unmutated): loom recycle_carry a_carry_waits_for_a_nudge  ran=1 failed=0
+== m8d6111 the-forward-carry-does-not-take-the-queue-gate  file=crates/loom/src/recycle/carry.rs  filter=a_carry_waits_for_a_nudge
+-      let _carrying = queue_gate::carry().await;
+    let Some(mut durable)
++      let Some(mut durable)
+m8d6111 KILLED ran=1 failed=1
+test a_carry_waits_for_a_nudge_that_is_between_its_record_and_its_entry ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 7.07s
+thread 'a_carry_waits_for_a_nudge_that_is_between_its_record_and_its_entry' (1137950) panicked at crates/loom/tests/recycle_carry.rs:483:5:
+== m8d6112 the-carry-back-does-not-take-the-queue-gate  file=crates/loom/src/recycle/carry.rs  filter=a_carry_waits_for_a_nudge
+-      let _carrying = queue_gate::carry().await;
+    let flushed = from_box.flush()
++      let flushed = from_box.flush()
+m8d6112 KILLED ran=1 failed=1
+test a_carry_waits_for_a_nudge_that_is_between_its_record_and_its_entry ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.89s
+thread 'a_carry_waits_for_a_nudge_that_is_between_its_record_and_its_entry' (1140107) panicked at crates/loom/tests/recycle_carry.rs:486:5:
+== control (unmutated): loom lib a_worker_chosen_name_cannot_carry  ran=1 failed=0
+== m8d6113 a-worker-chosen-name-is-not-neutralised  file=crates/loom/src/recover/nul_scan.rs  filter=a_worker_chosen_name_cannot_carry
+-          None => safe(path),
++          None => path.to_owned(),
+m8d6113 KILLED ran=1 failed=1
+test recover::nul_scan::tests::a_worker_chosen_name_cannot_carry_an_escape_or_a_live_frame_into_the_notice ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 926 filtered out; finished in 0.00s
+thread 'recover::nul_scan::tests::a_worker_chosen_name_cannot_carry_an_escape_or_a_live_frame_into_the_notice' (1142961) panicked at crates/loom/src/recover/nul_scan.rs:104:9:
+EXIT-mutants=0
+EXIT=0

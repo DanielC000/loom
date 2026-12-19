@@ -1,0 +1,56 @@
+# card b62dfa08 (P8-0 card 2): checks on the Linux laptop (judgebox) at commit 12aa22cf5, Rust 1.99.0
+
+MemAvailable kB: 9671840
+Linux 6.14.0-37-generic
+rustc 1.99.0 (b940084d7 2026-09-28)
+## fmt
+exit=0
+## clippy
+    Checking loom-mcp v0.0.0 ($WORK/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 ($WORK/crates/loom-gateway)
+    Checking loom v0.0.0 ($WORK/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.55s
+exit=0
+## test
+     Running unittests src/main.rs (target/debug/deps/loom-c641b284846bbb4c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/loom_authz-185255d569f3ed7d)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-83becb7a3ef904d9)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-1be43dc67341514e)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/gateway.rs (target/debug/deps/gateway-f24cf82f4a6d33ae)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+     Running unittests src/lib.rs (target/debug/deps/loom_mcp-ea8b28d8e0e12edf)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/loom_store-fd9fee735bfa86c6)
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+     Running unittests src/main.rs (target/debug/deps/xtask-29a438eca808a559)
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_authz
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+   Doc-tests loom_contract
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_gateway
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_mcp
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests loom_store
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+exit=0
+## xtask check
+xtask check: ok (7 crates)
+exit=0
+
+# RED proofs: each seeded violation made the check fail, then was reverted (box copy, transcribed from the run)
+layer-up (loom-authz depends on loom-store)   cargo xtask check -> exit 1: loom-authz (L0) depends on loom-store (L1): only lower layers, or a listed same-layer edge
+rmcp in loom-store                            exit 1: loom-store: declares rmcp, which only loom-mcp may
+windows-sys in loom-store                     exit 1: loom-store: declares windows-sys, which only loom-pty and loom-git may
+loom-mcp enables loom-authz/mint-human        exit 1: loom-mcp: enables loom-authz/mint-human, which only loom-gateway may
+loom-authz/testing as a release dependency    exit 1: loom-mcp: enables loom-authz/testing outside dev-dependencies
+#![allow(unsafe_code)] in loom-mcp            exit 1: loom-mcp: crates/loom-mcp/src/lib.rs:1 relaxes unsafe_code; only loom-pty and loom-git may
+workspace unsafe_code = "forbid"              exit 1: Cargo.toml: [workspace.lints.rust] must set unsafe_code = "deny"
+async fn calling std::fs::read_to_string      cargo clippy -D warnings -> exit 101: use of a disallowed method
+async fn calling std::thread::sleep           cargo clippy -D warnings -> exit 101: use of a disallowed method
+clippy entries `std::fs::*`, `std::fs`, `std::process::Command` -> warning "does not refer to a reachable function" / "expected a function, found a module/struct" (so globs are NOT supported)

@@ -1,0 +1,8 @@
+sourceTree=810a8f75d37a56c18a7b24a9aab29a84999f4140
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5a2befe54c6707743eaf4f1271b523cef8bb36a5	run=unset.unset
+linux-m8570-project-clear-drops-the-latch-kept-note	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5a2befe54c6707743eaf4f1271b523cef8bb36a5	run=unset.unset
+linux-m8571-project-clear-edit-on-the-by-path-legs	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=5a2befe54c6707743eaf4f1271b523cef8bb36a5	run=unset.unset

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6498-the-worktree-cut-is-not-admitted-through-the-canonical-index-lock",
+  "firstPass": "killed",
+  "scenario": "two-worker-spawns-into-one-repository-cut-their-worktrees-one-after-the-other",
+  "check": "the hook's lines come as START, END of one branch, then START, END of the other, never interleaved -- expected [[\"START\",\"END\",true],[\"START\",\"END\",true]] got [[\"START\",\"START\",false],[\"END\",\"END\",false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the hook's lines come as START, END of one branch, then START, END of the other, never interleaved -- expected [[\"START\",\"END\",true],[\"START\",\"END\",true]] got [[\"START\",\"START\",false],[\"END\",\"END\",false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the hook's lines come as START, END of one branch, then START, END of the other, never interleaved -- expected [[\"START\",\"END\",true],[\"START\",\"END\",true]] got [[\"START\",\"START\",false],[\"END\",\"END\",false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "74c95c75d58f5aa8d366999a404f965598477a6a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T15:25:37.891Z"
+ }
+]

@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6779-control-identity-fsgit-r33-keep-work\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise  after a restart, a stopped worker holding only an uncommitted file and one holding an unmerged commit keep their worktree, files, branch and card, while two workers whose squash landed (one carrying an untracked injected skill file) are finalized; a second restart changes nothing  (5 checks, 104392ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 2 distinct pids judged, 2 reused
+  reused pid 11304 via=cmdline cmd="C:\Program Files\Git\usr\bin\sh.exe" "/c/Program Files/nodejs/pnpm" build
+  reused pid 844 via=cmdline cmd="C:\Program Files\Git\bin\..\usr\bin\bash.exe" -c "(( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 404 )) && \builtin printf . >> \"$__CLAUDE_MARK_PATH\" && IFS= \builtin read -r -d '' __claude_bytes 
+
+1/1 scenarios green, 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:19468) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

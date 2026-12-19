@@ -1,0 +1,28 @@
+RAM-GATE FreePhysicalMemory=4023680KB min=524288KB waited=0s at 2026-12-10T12:11:52.366Z
+judgebox run, commit 3f78c9c0baf72b2aa45de7252a65d75faaaab6c5 tree 193ecb6ee38166e91f9b65dcc7e42eef7cffa7ac (card d391f809, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 8761344 kB
+Diff in <home>/loom-judge/d391f809-fmt-4902/crates/loom/src/canonical_git/index_lock_tests.rs:110:
+         make_stat_stale(&f.repo, 10 + 2 * i as u64);
+         let before = index_bytes(&f.repo);
+         plain(&f, true, &args);
+-        assert_ne!(index_bytes(&f.repo), before, "control: a plain git {args:?} rewrites a stat-stale index even under GIT_OPTIONAL_LOCKS=0");
++        assert_ne!(
++            index_bytes(&f.repo),
++            before,
++            "control: a plain git {args:?} rewrites a stat-stale index even under GIT_OPTIONAL_LOCKS=0"
++        );
+         make_stat_stale(&f.repo, 11 + 2 * i as u64);
+         let before = index_bytes(&f.repo);
+         g.raw(&args).unwrap();
+Diff in <home>/loom-judge/d391f809-fmt-4902/crates/loom/src/canonical_git.rs:89:
+ }
+ 
+ #[cfg(test)]
+-pub(crate) mod tests;
+-#[cfg(test)]
+ mod index_lock_tests;
++#[cfg(test)]
++pub(crate) mod tests;
+ 
+EXIT-fmt=1
+EXIT=1

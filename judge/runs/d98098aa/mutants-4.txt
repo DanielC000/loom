@@ -1,0 +1,45 @@
+RAM-GATE FreePhysicalMemory=1857296KB min=524288KB waited=0s at 2026-12-06T10:16:27.764Z
+judgebox run, commit 9d3a5f96bb7a40b956df3f2e383b674cc6e43ba2 tree 0d2677c0c300795b9c0803dbde446a564bc36a9f (card d98098aa, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11036544 kB
+== control (unmutated): loom-setup-host lib bootstrap::tests  ran=11 failed=0
+== m5560 the-linked-workspace-base-refusal-is-dropped  file=crates/loom-setup-host/src/bootstrap.rs  filter=bootstrap::tests
+-  if std::fs::symlink_metadata(base).is_ok_and(|m| m.file_type().is_symlink()) {
++  if false {
+m5560 KILLED ran=11 failed=1
+test bootstrap::tests::a_workspace_base_that_is_a_link_is_refused_and_nothing_is_made_behind_it ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+thread 'bootstrap::tests::a_workspace_base_that_is_a_link_is_refused_and_nothing_is_made_behind_it' (1706630) panicked at crates/loom-setup-host/src/bootstrap/tests.rs:137:73:
+== control (unmutated): loom-setup-host lib target::tests  ran=9 failed=0
+== m5561 the-device-name-ignores-spaces-before-the-extension  file=crates/loom-setup-host/src/target.rs  filter=target::tests
+-  let stem = leaf.split('.').next().unwrap_or(leaf).trim_end_matches(' ').to_uppercase();
++  let stem = leaf.split('.').next().unwrap_or(leaf).to_uppercase();
+m5561 KILLED ran=9 failed=1
+test target::tests::windows_device_names_are_refused_in_any_case_with_or_without_an_extension ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+thread 'target::tests::windows_device_names_are_refused_in_any_case_with_or_without_an_extension' (1706999) panicked at crates/loom-setup-host/src/target/tests.rs:83:9:
+== m5562 the-numbered-ports-lose-port-zero-and-the-superscript-digits  file=crates/loom-setup-host/src/target.rs  filter=target::tests
+-  matches!((chars.next(), chars.next()), (Some('0'..='9' | '¹' | '²' | '³'), None))
++  matches!((chars.next(), chars.next()), (Some('1'..='9'), None))
+m5562 KILLED ran=9 failed=1
+test target::tests::windows_device_names_are_refused_in_any_case_with_or_without_an_extension ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+thread 'target::tests::windows_device_names_are_refused_in_any_case_with_or_without_an_extension' (1707221) panicked at crates/loom-setup-host/src/target/tests.rs:83:9:
+== control (unmutated): loom-setup-host lib git::tests  ran=7 failed=0
+== m5563 the-git-timeout-text-changes  file=crates/loom-setup-host/src/git.rs  filter=git::tests
+-  "git {} exceeded {}ms (hung git child?)",
++  "git {} timed out after {}ms",
+m5563 KILLED ran=7 failed=1
+test git::tests::a_call_that_does_not_finish_in_time_is_killed_and_reported_as_a_timeout ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 20 filtered out; finished in 0.30s
+thread 'git::tests::a_call_that_does_not_finish_in_time_is_killed_and_reported_as_a_timeout' (1707727) panicked at crates/loom-setup-host/src/git/tests.rs:109:5:
+  left: "git 30 timed out after 300ms"
+ right: "git 30 exceeded 300ms (hung git child?)"
+== m5564 the-console-input-and-output-device-names-are-dropped  file=crates/loom-setup-host/src/target.rs  filter=target::tests
+-  const DEVICE_NAMES: [&str; 6] = ["CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"];
++  const DEVICE_NAMES: [&str; 4] = ["CON", "PRN", "AUX", "NUL"];
+m5564 KILLED ran=9 failed=1
+test target::tests::windows_device_names_are_refused_in_any_case_with_or_without_an_extension ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+thread 'target::tests::windows_device_names_are_refused_in_any_case_with_or_without_an_extension' (1707909) panicked at crates/loom-setup-host/src/target/tests.rs:83:9:
+EXIT-mutants=0
+EXIT=0

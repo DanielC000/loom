@@ -1,0 +1,6 @@
+tip=8647207d4be4362dc9768effd462dfe0561e9aef tree=8e9374bc7d36b7b6f689197a02308abbb095cd42
+commands: git -c core.autocrlf=false -c core.eol=lf archive HEAD -o <tar> (Windows side); mkdir t3; tar -x -f <tar>; pnpm install --frozen-lockfile; pnpm build
+node=v22.22.1 git=git version 2.34.1 pnpm=10.6.4
+CR-count: 7
+install-exit=0
+build-exit=0

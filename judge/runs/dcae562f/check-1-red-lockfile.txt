@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=2524304KB min=524288KB waited=0s at 2026-12-08T03:16:42.299Z
+judgebox run, commit 14b8a5477974ace3688c90e4bdcfa710292e2a32 tree c892261ca40d2a158ed2a3d41050b03852cba806 (card dcae562f, leg check, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 cargo check --workspace --all-targets --locked -j 4
+MEM MemAvailable: 11282808 kB
+error: cannot update the lock file <home>/loom-judge/dcae562f-check-6155/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
+EXIT-check=101
+EXIT=101

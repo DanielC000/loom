@@ -1,0 +1,40 @@
+RAM-GATE FreePhysicalMemory=4101164KB min=524288KB waited=1s at 2026-12-06T10:09:15.623Z
+# MemAvailable=10142036kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): d893f782e8d8f44b6677cc1dde55be98dacb2c8f
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 63d260817a2295d1f385da7c1f034b904556a808
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 7c9cba87b97cb3d311f521e77add47497d1ba74cb66d966c644f26af94f6f982
+== control (unmutated): loom-mcp setup_tools::tests::skills::  ran=15 failed=0
+== m5540 a-null-confirm-reads-as-absent  file=crates/loom-mcp/src/setup_tools.rs  filter=setup_tools::tests::skills::
+-      #[serde(default, deserialize_with = "not_null")]
+    confirm: Option<bool>,
++      confirm: Option<bool>,
+m5540 KILLED ran=15 failed=1
+test setup_tools::tests::skills::a_null_confirm_is_invalid_params_like_the_reference_schema_and_writes_nothing ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.18s
+thread 'setup_tools::tests::skills::a_null_confirm_is_invalid_params_like_the_reference_schema_and_writes_nothing' (1653679) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:193:5:
+== m5541 the-write-takes-the-store-lock-twice  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  Ok(match locked(&self.skills, move |store| skill_write_job(store, &name, &content)).await {
++  let _ = locked(&self.skills, |store| store.bundled_names().len()).await;
+        Ok(match locked(&self.skills, move |store| skill_write_job(store, &name, &content)).await {
+m5541 KILLED ran=15 failed=1
+test setup_tools::tests::skills::each_skill_call_takes_the_store_lock_exactly_once_and_a_refused_write_never_takes_it ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.25s
+thread 'setup_tools::tests::skills::each_skill_call_takes_the_store_lock_exactly_once_and_a_refused_write_never_takes_it' (1654097) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:206:5:
+  left: 2
+ right: 1
+== m5542 a-failing-store-write-is-a-refusal-not-a-tool-error  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  Ok(Ok(Err(error))) => refusal(error),
+            Ok(Err(message)) => thrown(message),
++  Ok(Ok(Err(error))) => refusal(error),
+            Ok(Err(message)) => refusal(message),
+m5542 KILLED ran=15 failed=1
+test setup_tools::tests::skills::a_store_write_that_fails_is_a_tool_error_as_a_thrown_handler_is_in_the_reference ... FAILED
+test result: FAILED. 14 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.11s
+thread 'setup_tools::tests::skills::a_store_write_that_fails_is_a_tool_error_as_a_thrown_handler_is_in_the_reference' (1654429) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:217:5:
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 63d260817a2295d1f385da7c1f034b904556a808
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 7c9cba87b97cb3d311f521e77add47497d1ba74cb66d966c644f26af94f6f982
+EXIT=0

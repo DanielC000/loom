@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=1426948KB min=524288KB waited=0s at 2026-12-12T22:11:51.240Z
+judgebox run, commit 2996c8345532951aa213869fb5f7bbc798e3c6e9 tree ca4ddabfdbe4187b82abcf3d2db52c713122974e (card 01f6bce7, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11265496 kB
+Diff in <home>/loom-judge/01f6bce7-fmt-1295/crates/loom/tests/recycle_late.rs:398:
+     let other = ALERT.replace("\"deadSuccessorId\":\"F\"", "\"deadSuccessorId\":\"G\"");
+     for (tag, alert) in [("settle-halted-alert", halted), ("settle-other-alert", other)] {
+         assert_ne!(alert, ALERT, "{tag}: the variant must differ");
+-        let sql = [session("P", &[("role", "manager")]), session("F", &[("role", "manager"), ("recycled_from", "P")]), SETTLED.into(), alert]
+-            .concat();
++        let sql =
++            [session("P", &[("role", "manager")]), session("F", &[("role", "manager"), ("recycled_from", "P")]), SETTLED.into(), alert]
++                .concat();
+         let (_home, store) = world(tag, &sql).await?;
+         let run = run(&store, settle(SettleEarly { deferred: vec![pair("P", "F")], ..Default::default() }), Resumer::default()).await;
+         assert_eq!(run.finished.settle.confirmed_live, ["F"], "{tag}");
+Diff in <home>/loom-judge/01f6bce7-fmt-1295/crates/loom-store/src/question_insert/tests.rs:112:
+     assert_eq!(file(&conn, &question("q2", "s", "decision", "t"), &guard).unwrap(), Filing::Superseded);
+     assert_eq!(filed_count(&conn), 1, "the refused ask was not filed");
+     let unguarded = FilingGuard::default();
+-    assert_eq!(file(&conn, &question("q3", "s", "decision", "t"), &unguarded).unwrap(), Filing::Filed, "the carve-out window skips the guard");
++    assert_eq!(
++        file(&conn, &question("q3", "s", "decision", "t"), &unguarded).unwrap(),
++        Filing::Filed,
++        "the carve-out window skips the guard"
++    );
+ }
+ 
+ #[test]
+EXIT-fmt=1
+EXIT=1

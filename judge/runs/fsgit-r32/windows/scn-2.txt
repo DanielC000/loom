@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=5808632KB min=2621440KB waited=0s at 2026-12-10T09:10:45.739Z
+(node:8796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\dist\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+warning: in the working copy of 'mc-mixed-new.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'mc-mixed-new.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'mc-shared.txt', LF will be replaced by CRLF the next time Git touches it
+        > callSettled b1-fsgit-r29-batch-assembly.mjs:43<-runner.mjs:281 merge_batch: went pending (op c0e57d94-7187-412d-81c8-12abf223eb2c) 12498ms
+PASS  merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree  a branch whose second commit repeats a file another branch already landed is dropped whole at assembly with an empty-commit reason, and its first commit does not reach the batch  (5 checks, 88207ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+EXIT=0

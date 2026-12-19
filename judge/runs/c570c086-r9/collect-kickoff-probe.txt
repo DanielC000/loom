@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=4477720KB min=524288KB waited=0s at 2026-12-13T20:44:00.749Z
+collected 3 files into judge/runs/c570c086-r9/kickoff-probe
+linux-scenarios	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=7633671b16b08f5e3632c4e2396bc3bf98a673f8	run=unset.unset
+EXIT=0

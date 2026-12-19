@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13403000KB min=2621440KB waited=3s at 2026-12-13T07:55:07.091Z
+OK   m7286-batch-guard-normalises-only-the-projects-path-r38  exit=1  killed (rule-3 confirmed) by merge-batch-advances-the-watermark-when-the-callers-repopath-has-a-trailing-separator-and-the-project-stores-the-plain-repo: x the watermark advanced from the seed tip to the landed tip -- expected [true,true,{"branch":"master","sha":"a207657ef6f2e46c9849bb77b749e384e8512e41  411s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

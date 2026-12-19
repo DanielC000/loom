@@ -1,0 +1,22 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "resume::tests::crash_episode::"
+  ],
+  "expectTests": [
+    "resume::tests::crash_episode::a_close_that_cannot_be_filed_never_fails_the_stop_of_a_manager"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "2ed7a0d0-m8730",
+  "retention_days": 7
+}

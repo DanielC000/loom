@@ -1,0 +1,73 @@
+RAM-GATE FreePhysicalMemory=5599932KB min=524288KB waited=0s at 2026-12-06T09:27:02.762Z
+judgebox run, commit 39c737f441d119e625e4d90fa11dc5b90ee1d7d6 tree af5e4a6ddbe9bc0dc4db01e66855c4bbdba231c6 (card 03baf4ff, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11386936 kB
+== control (unmutated): loom-store lib seed::notice::tests  ran=12 failed=0
+== m5464 the-notice-marker-is-written-outside-the-card-transaction  file=crates/loom-store/src/seed/notice.rs  filter=seed::notice::tests
+-      in_tx(conn, |tx| {
++      meta::set(conn, NOTICE_MARKER, &now)?;
+    in_tx(conn, |tx| {
+m5464 KILLED ran=12 failed=1
+test seed::notice::tests::the_card_and_its_marker_land_together_or_not_at_all ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 683 filtered out; finished in 0.56s
+thread 'seed::notice::tests::the_card_and_its_marker_land_together_or_not_at_all' (1490387) panicked at crates/loom-store/src/seed/notice/tests.rs:169:5:
+  left: Some("2026-12-06T09:27:49.705Z")
+ right: None
+== control (unmutated): loom-store lib seed::retire::tests  ran=13 failed=0
+== m5467 retire-deletes-an-agent-whose-prompt-was-customized  file=crates/loom-store/src/seed/retire.rs  filter=seed::retire::tests
+-  if prompt_pristine && profile_pristine && !has_history && !agent.endpoint {
++  if profile_pristine && !has_history && !agent.endpoint {
+m5467 KILLED ran=13 failed=1
+test seed::retire::tests::a_customized_prompt_keeps_the_agent_drops_its_marker_and_demotes_the_profile_it_still_uses ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 682 filtered out; finished in 0.92s
+thread 'seed::retire::tests::a_customized_prompt_keeps_the_agent_drops_its_marker_and_demotes_the_profile_it_still_uses' (1491044) panicked at crates/loom-store/src/seed/retire/tests.rs:90:5:
+  left: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: true, agent_kept: false, profiles_deleted: 1, profiles_demoted: 0 }
+ right: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: true, profiles_deleted: 0, profiles_demoted: 1 }
+== m5468 retire-finds-the-agent-by-name-instead-of-its-marker  file=crates/loom-store/src/seed/retire.rs  filter=seed::retire::tests
+-  Some(home) => seeded_agent(conn, &home, OPERATOR_MARKER)?,
++  Some(home) => agents::list(conn, &home.id)?.into_iter().find(|a| a.name == OPERATOR_PROFILE_NAME),
+m5468 KILLED ran=13 failed=1
+test seed::retire::tests::the_agent_is_found_by_its_marker_never_by_name ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 682 filtered out; finished in 0.93s
+thread 'seed::retire::tests::the_agent_is_found_by_its_marker_never_by_name' (1491391) panicked at crates/loom-store/src/seed/retire/tests.rs:141:5:
+  left: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: true, agent_kept: false, profiles_deleted: 0, profiles_demoted: 0 }
+ right: RetireOperatorResult { changed: false, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: false, profiles_deleted: 0, profiles_demoted: 0 }
+== m5469 the-notice-stamps-its-marker-when-there-is-no-home  file=crates/loom-store/src/seed/notice.rs  filter=seed::notice::tests
+-  let Some(home) = setup_home(conn)? else { return Ok(false) };
++  let Some(home) = setup_home(conn)? else { meta::set(conn, NOTICE_MARKER, "x")?; return Ok(false) };
+m5469 KILLED ran=12 failed=1
+test seed::notice::tests::with_grants_but_no_home_nothing_is_stamped_so_a_later_boot_files_it ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 683 filtered out; finished in 0.59s
+thread 'seed::notice::tests::with_grants_but_no_home_nothing_is_stamped_so_a_later_boot_files_it' (1491729) panicked at crates/loom-store/src/seed/notice/tests.rs:108:5:
+  left: Some("x")
+ right: None
+== m5470 retire-overwrites-a-config-blob-that-is-not-an-object  file=crates/loom-store/src/platform_config.rs  filter=seed::retire::tests
+-  let Ok(Value::Object(map)) = serde_json::from_str(if text.is_empty() { "{}" } else { &text }) else { return Ok(false) };
++  let map = match serde_json::from_str(if text.is_empty() { "{}" } else { &text }) { Ok(Value::Object(map)) => map, _ => { store_blob(conn, "{}")?; return Ok(true) } };
+m5470 KILLED ran=13 failed=1
+test seed::retire::tests::the_retired_config_key_is_stripped_in_place_and_a_blob_that_is_not_an_object_is_never_overwritten ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 682 filtered out; finished in 0.80s
+thread 'seed::retire::tests::the_retired_config_key_is_stripped_in_place_and_a_blob_that_is_not_an_object_is_never_overwritten' (1492056) panicked at crates/loom-store/src/seed/retire/tests.rs:188:9:
+  left: RetireOperatorResult { changed: true, config_key_stripped: true, sessions_demoted: 0, agent_deleted: false, agent_kept: false, profiles_deleted: 0, profiles_demoted: 0 }
+ right: RetireOperatorResult { changed: false, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: false, profiles_deleted: 0, profiles_demoted: 0 }
+== m5471 retire-deletes-a-profile-an-agent-still-uses  file=crates/loom-store/src/seed/retire.rs  filter=seed::retire::tests
+-  if is_pristine_profile(conn, &profile)? && !bound.contains(&profile.id) {
++  if is_pristine_profile(conn, &profile)? {
+m5471 KILLED ran=13 failed=3
+test seed::retire::tests::a_customized_prompt_keeps_the_agent_drops_its_marker_and_demotes_the_profile_it_still_uses ... FAILED
+test seed::retire::tests::a_retired_role_profile_is_deleted_only_when_pristine_and_unbound_otherwise_its_role_is_cleared ... FAILED
+test seed::retire::tests::an_agent_with_history_or_an_endpoint_is_kept_and_an_archived_session_is_no_history ... FAILED
+thread 'seed::retire::tests::a_customized_prompt_keeps_the_agent_drops_its_marker_and_demotes_the_profile_it_still_uses' (1492369) panicked at crates/loom-store/src/seed/retire/tests.rs:90:5:
+  left: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: true, profiles_deleted: 1, profiles_demoted: 0 }
+ right: RetireOperatorResult { changed: true, config_key_stripped: false, sessions_demoted: 0, agent_deleted: false, agent_kept: true, profiles_deleted: 0, profiles_demoted: 1 }
+thread 'seed::retire::tests::a_retired_role_profile_is_deleted_only_when_pristine_and_unbound_otherwise_its_role_is_cleared' (1492374) panicked at crates/loom-store/src/seed/retire/tests.rs:160:5:
+== m5472 retire-runs-without-one-transaction  file=crates/loom-store/src/seed/retire.rs  filter=seed::retire::tests
+-      in_tx(conn, |tx| {
++      Ok::<&Connection, StoreError>(conn).and_then(|tx| {
+m5472 KILLED ran=13 failed=1
+test seed::retire::tests::a_failure_part_way_rolls_back_everything_the_run_wrote ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 682 filtered out; finished in 0.91s
+thread 'seed::retire::tests::a_failure_part_way_rolls_back_everything_the_run_wrote' (1492706) panicked at crates/loom-store/src/seed/retire/tests.rs:215:5:
+  left: "{}"
+ right: "{\"operatorEnabled\":true}"
+EXIT-mutants=0
+EXIT=0

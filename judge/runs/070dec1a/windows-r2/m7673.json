@@ -1,0 +1,22 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "boot::pin_tests::",
+    "shutdown_marker::",
+    "stopping::"
+  ],
+  "expectTests": [
+    "shutdown_marker::tests::the_guard_is_asked_when_the_write_runs_not_when_it_is_requested"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "070dec1a-m7673",
+  "retention_days": 7
+}

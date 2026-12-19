@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/background.rs b/crates/loom/src/background.rs
+index 93edaf14b..2afe42fd2 100644
+--- a/crates/loom/src/background.rs
++++ b/crates/loom/src/background.rs
+@@ -35,7 +35,7 @@ pub enum Stage {
+ /// ends before the nudge sink cancels its parked waits and ends its deliveries. The usage-limit watcher resumes sessions through the registry and writes
+ /// the store, and its bail notes its parent's input queue, so it ends beside the crash watcher, before the sink; the recycler sends through the sink, so it
+ /// ends last of the six. All of them hold the store, which the close that follows waits for.
+-pub const ORDER: [Stage; 6] = [Stage::Tickers, Stage::Recovery, Stage::Watcher, Stage::RateLimit, Stage::Nudges, Stage::Recycler];
++pub const ORDER: [Stage; 6] = [Stage::Tickers, Stage::Recovery, Stage::RateLimit, Stage::Watcher, Stage::Nudges, Stage::Recycler];
+ 
+ pub trait Stopper {
+     fn stop(&mut self, stage: Stage) -> impl Future<Output = ()>;

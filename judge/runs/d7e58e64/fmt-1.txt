@@ -1,0 +1,196 @@
+RAM-GATE FreePhysicalMemory=2314076KB min=524288KB waited=0s at 2026-12-06T06:19:08.622Z
+judgebox run, commit 6fe0fd3d10c9bd69030ff65acd466278f7afd3cc tree ab7a50d7c53f02025cbf375e26b7a64f5e29d6da (card d7e58e64, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10506592 kB
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-contract/src/profile/bundled.rs:37:
+         entry.insert("skills".into(), Value::Null);
+         entry.insert("model".into(), Value::Null);
+         entry.insert("icon".into(), json!(self.icon));
+-        for (key, on) in [("browserTesting", self.browser_testing), ("noCommit", self.no_commit), ("restrictedTools", self.restricted_tools)] {
++        for (key, on) in
++            [("browserTesting", self.browser_testing), ("noCommit", self.no_commit), ("restrictedTools", self.restricted_tools)]
++        {
+             if on {
+                 entry.insert(key.into(), Value::Bool(true));
+             }
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-contract/src/profile/customization/tests.rs:69:
+ 
+ #[test]
+ fn a_field_that_differs_all_three_ways_conflicts_and_stays_at_mine() {
+-    let m = merge_profile(&fields(json!({"description": "B"})), &fields(json!({"description": "MINE"})), &fields(json!({"description": "S"})));
++    let m =
++        merge_profile(&fields(json!({"description": "B"})), &fields(json!({"description": "MINE"})), &fields(json!({"description": "S"})));
+     assert!(!m.clean);
+     assert_eq!(m.conflicts, vec![FieldMerge { field: "description".into(), mine: json!("MINE"), base: json!("B"), shipped: json!("S") }]);
+     assert_eq!(m.merged["description"], json!("MINE"));
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-contract/src/profile/customization/tests.rs:84:
+ 
+ #[test]
+ fn a_reordered_list_is_no_edit_and_null_skills_is_not_an_empty_list() {
+-    let m = merge_profile(&fields(json!({"allowDelta": ["a", "b"]})), &fields(json!({"allowDelta": ["b", "a"]})), &fields(json!({"allowDelta": ["a", "b", "c"]})));
++    let m = merge_profile(
++        &fields(json!({"allowDelta": ["a", "b"]})),
++        &fields(json!({"allowDelta": ["b", "a"]})),
++        &fields(json!({"allowDelta": ["a", "b", "c"]})),
++    );
+     assert!(m.clean);
+     assert_eq!(m.merged["allowDelta"], json!(["a", "b", "c"]));
+     let shipped_empty = merge_profile(&fields(json!({})), &fields(json!({})), &fields(json!({"skills": []})));
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-contract/src/profile/customization/tests.rs:129:
+ #[test]
+ fn the_state_matrix_reads_pristine_customized_update_and_both() {
+     let shipped = bundled_profile_by_name("Dev").unwrap().snapshot_json();
+-    let old = json!({"name": "Dev", "role": "worker", "description": "OLD", "allowDelta": [], "skills": null, "model": null, "icon": null}).to_string();
++    let old = json!({"name": "Dev", "role": "worker", "description": "OLD", "allowDelta": [], "skills": null, "model": null, "icon": null})
++        .to_string();
+     let edited = Profile { icon: Some("🔧".into()), ..dev() };
+     let state = |mine: &Profile, snapshot: &str| versions(mine, Some(snapshot)).unwrap().unwrap().state();
+     assert_eq!(state(&dev(), &shipped), CustomizationState { customized: false, update_available: false });
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-contract/tests/bundled_profiles.rs:24:
+ fn names_are_unique_and_found_by_name() {
+     let golden = golden();
+     for text in &golden {
+-        let name = serde_json::from_str::<Value>(text).ok().and_then(|v| v["name"].as_str().map(str::to_owned)).expect("an entry names itself");
++        let name =
++            serde_json::from_str::<Value>(text).ok().and_then(|v| v["name"].as_str().map(str::to_owned)).expect("an entry names itself");
+         assert_eq!(bundled_profile_by_name(&name).map(|b| b.name), Some(name.as_str()));
+     }
+     let mut names: Vec<_> = bundled_profiles().iter().map(|b| b.name).collect();
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-gateway/src/profile_routes/tests/bundled.rs:8:
+ const NO_BUNDLED: &str = "no bundled version for this profile";
+ 
+ fn old(name: &str, role: &str, description: &str, icon: Option<&str>) -> String {
+-    json!({"name": name, "role": role, "description": description, "allowDelta": [], "skills": null, "model": null, "icon": icon}).to_string()
++    json!({"name": name, "role": role, "description": description, "allowDelta": [], "skills": null, "model": null, "icon": icon})
++        .to_string()
+ }
+ 
+ fn shipped(name: &str) -> &'static str {
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-gateway/src/profile_routes/tests/bundled.rs:187:
+     assert_eq!(status, StatusCode::OK);
+     assert_eq!(keys(&clean), ["clean", "merged", "conflicts"]);
+     assert_eq!((&clean["clean"], &clean["conflicts"], &clean["merged"]["description"]), (&json!(true), &json!([]), &json!(shipped("Dev"))));
+-    assert_eq!(keys(&clean["merged"]), ["role", "description", "allowDelta", "skills", "model", "icon", "browserTesting", "documentConversion", "restrictedTools", "noCommit", "vaultWrite", "harness", "codexProvider"]);
++    assert_eq!(
++        keys(&clean["merged"]),
++        [
++            "role",
++            "description",
++            "allowDelta",
++            "skills",
++            "model",
++            "icon",
++            "browserTesting",
++            "documentConversion",
++            "restrictedTools",
++            "noCommit",
++            "vaultWrite",
++            "harness",
++            "codexProvider"
++        ]
++    );
+     let clash = rig_of(&r, "Bugfix", |p| p.description = "MINE".into()).await;
+     plant(&r, &clash, &old("Bugfix", "worker", "OLD", None)).await;
+     let (_, conflict) = read(&r, &clash, "merge-preview").await;
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-gateway/src/profile_routes/tests/bundled.rs:214:
+     let pid = rig_of(&r, "Dev", |p| p.description = "MINE".into()).await;
+     plant(&r, &pid, &old("Dev", "worker", "OLD", None)).await;
+     let refused = json!({ "error": "merge has conflicts; resolve and resubmit", "unresolved": ["description"] });
+-    for body in [json!({}), json!(null), json!({ "resolutions": {} }), json!({ "resolutions": { "description": "other" } }), json!({ "resolutions": "mine" }), json!({ "resolutions": ["mine"] }), json!("mine")] {
++    for body in [
++        json!({}),
++        json!(null),
++        json!({ "resolutions": {} }),
++        json!({ "resolutions": { "description": "other" } }),
++        json!({ "resolutions": "mine" }),
++        json!({ "resolutions": ["mine"] }),
++        json!("mine"),
++    ] {
+         assert_eq!(post_to(&r, &pid, "adopt", body.clone()).await, (StatusCode::CONFLICT, refused.clone()), "{body}");
+     }
+     assert_eq!(get(&r, &pid).await.1["description"], "MINE");
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-gateway/src/profile_routes/tests/bundled.rs:271:
+     let r = rig().await;
+     let pid = rig_of(&r, "Dev", |_| {}).await;
+     plant(&r, &pid, "null").await;
+-    let thrown = json!({ "statusCode": 500, "error": "Internal Server Error", "message": "Cannot read properties of null (reading 'role')" });
++    let thrown =
++        json!({ "statusCode": 500, "error": "Internal Server Error", "message": "Cannot read properties of null (reading 'role')" });
+     assert_eq!(get(&r, &pid).await, (StatusCode::INTERNAL_SERVER_ERROR, thrown.clone()));
+     assert_eq!(r.call("GET", "/api/profiles", "").await, (StatusCode::INTERNAL_SERVER_ERROR, thrown.clone()));
+     assert_eq!(read(&r, &pid, "update-diff").await, (StatusCode::INTERNAL_SERVER_ERROR, thrown.clone()));
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-gateway/src/profile_routes.rs:14:
+ use loom_contract::enums::SessionRole;
+ use loom_contract::error::ErrorKind;
+ use loom_contract::maybe::Maybe;
+-use loom_contract::profile::customization::CustomizationState;
+ use loom_contract::profile::agent_guard::bound_agent_capabilities_codex_flip_error;
+ use loom_contract::profile::codex_provider::{codex_provider_binding_connection, codex_provider_binding_error, ConnectionFacts};
++use loom_contract::profile::customization::CustomizationState;
+ use loom_contract::profile::grant_reach::{
+     grant_reach_event_detail, profile_delete_grant_reach, profile_delete_widens, profile_grant_reach, GrantFields, ProfileGrantReach,
+ };
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-gateway/src/profile_routes.rs:338:
+         Ok(Adopt::NotBundled) => no_bundled_version(),
+         Ok(Adopt::NoUpdate) => ApiError::new(ErrorKind::Conflict, "no update available").into_response(),
+         Ok(Adopt::Unresolved(fields)) => {
+-            (StatusCode::CONFLICT, Json(json!({ "error": "merge has conflicts; resolve and resubmit", "unresolved": fields }))).into_response()
++            (StatusCode::CONFLICT, Json(json!({ "error": "merge has conflicts; resolve and resubmit", "unresolved": fields })))
++                .into_response()
+         }
+         Err(e) => store_failed(&e),
+     }
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-store/src/profile_customization/tests.rs:10:
+ }
+ 
+ fn old_snapshot(description: &str) -> String {
+-    json!({"name": "Dev", "role": "worker", "description": description, "allowDelta": [], "skills": null, "model": null, "icon": null}).to_string()
++    json!({"name": "Dev", "role": "worker", "description": description, "allowDelta": [], "skills": null, "model": null, "icon": null})
++        .to_string()
+ }
+ 
+ fn seeded(id: &str, mine: Profile, snapshot: Option<&str>) -> Connection {
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-store/src/profile_customization/tests.rs:46:
+ 
+ #[test]
+ fn a_reset_restores_every_shipped_field_and_the_snapshot_and_reads_back_both_rows() {
+-    let edited = Profile { description: "EDITED".into(), browser_testing: true, vault_write: true, harness: Some("codex".into()), ..dev("p") };
++    let edited =
++        Profile { description: "EDITED".into(), browser_testing: true, vault_write: true, harness: Some("codex".into()), ..dev("p") };
+     let conn = seeded("p", edited, Some(&old_snapshot("OLD")));
+     let written = reset(&conn, "p").unwrap().expect("a bundled profile resets");
+     assert_eq!(written.before.description, "EDITED");
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-store/src/profile_customization/tests.rs:82:
+ #[test]
+ fn a_reset_that_fails_inside_leaves_the_row_and_the_snapshot_alone() {
+     let conn = seeded("p", Profile { description: "EDITED".into(), ..dev("p") }, Some("{\"keep\":1}"));
+-    conn.execute_batch("CREATE TRIGGER no_snapshot BEFORE UPDATE OF base_snapshot ON profiles BEGIN SELECT RAISE(ABORT, 'no snapshot writes'); END;").unwrap();
++    conn.execute_batch(
++        "CREATE TRIGGER no_snapshot BEFORE UPDATE OF base_snapshot ON profiles BEGIN SELECT RAISE(ABORT, 'no snapshot writes'); END;",
++    )
++    .unwrap();
+     assert!(reset(&conn, "p").is_err());
+     assert_eq!(row(&conn, "p").description, "EDITED");
+     assert_eq!(base_snapshot(&conn, "p").unwrap().as_deref(), Some("{\"keep\":1}"));
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-store/src/profile_customization/tests.rs:131:
+ fn an_adopt_that_widens_a_grant_reads_the_agents() {
+     let mut qa = bundled_profile_by_name("QA Tester").unwrap().into_profile("p".into());
+     qa.browser_testing = false;
+-    let old = json!({"name": "QA Tester", "role": "worker", "description": "OLD", "allowDelta": [], "skills": null, "model": null, "icon": "🧪"}).to_string();
++    let old =
++        json!({"name": "QA Tester", "role": "worker", "description": "OLD", "allowDelta": [], "skills": null, "model": null, "icon": "🧪"})
++            .to_string();
+     let conn = seeded("p", Profile { description: "OLD".into(), ..qa }, Some(&old));
+     insert_project(&conn, "proj");
+     insert_agent_row(&conn, "proj", "a");
+Diff in <home>/loom-judge/d7e58e64-fmt-3345/crates/loom-store/src/profile_customization.rs:99:
+     update(conn, &before.id, &patch_of(fields, name))?;
+     set_base_snapshot(conn, &before.id, Some(&v.shipped_entry.snapshot_json()))?;
+     let after = get(conn, &before.id)?.ok_or(StoreError::Invariant("a profile vanished inside its own transaction"))?;
+-    let state = versions_of(conn, &after)?.map(|v| v.state()).ok_or(StoreError::Invariant("a bundled profile lost its bundled name in a write"))?;
++    let state =
++        versions_of(conn, &after)?.map(|v| v.state()).ok_or(StoreError::Invariant("a bundled profile lost its bundled name in a write"))?;
+     let widened = !profile_widenings_of(&GrantFields::from(&before), &GrantFields::from(&after)).is_empty();
+     let agents = if widened { agents::list_all(conn)? } else { Vec::new() };
+     Ok(Written { before, after, state, agents })
+EXIT-fmt=1
+EXIT=1

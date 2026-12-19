@@ -1,0 +1,140 @@
+RAM-GATE FreePhysicalMemory=31200876KB min=524288KB waited=0s at 2026-12-18T13:19:34.402Z
+judgebox run, commit cfd2ab8ea1598725bc234f0388504fee3794fba1 tree 4ea3fc9f22b6457392cd37f7ce561f2ad9593093 (card cd5d7990, leg mutant-m8612-marker-stage-asked-after-the-unlink, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 150052324
+MEM MemAvailable: 11306012 kB
+patching file crates/loom/src/boot.rs
+Hunk #1 succeeded at 522 with fuzz 1.
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-sqlite-handle)
+   Compiling loom v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-session)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-skills)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/cd5d7990-mutant-m8612-marker-stage-asked-after-the-unlink-10645/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 47.53s
+     Running unittests src/lib.rs (<home>/loom-judge/cd5d7990-mutant-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 85 tests
+test boot::pin_tests::a_lock_file_swapped_for_a_link_to_the_protected_lock_is_refused_before_the_skill_seed ... ok
+test boot::pin_tests::a_held_lock_moved_along_with_a_retargeted_home_is_refused_by_the_pin_alone ... ok
+test boot::pin_tests::a_loom_db_that_is_a_link_is_refused_with_its_own_reason ... ok
+test boot::pin_tests::a_backup_source_opened_in_another_home_while_the_directories_were_renamed_is_refused_after_they_come_back ... ok
+test boot::pin_tests::a_backup_source_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back ... ok
+test boot::pin_tests::a_backup_source_opened_while_the_link_was_away_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_backup_source_opened_while_the_directories_were_renamed_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker ... ok
+test boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home ... ok
+test boot::pin_tests::a_stop_between_two_stages_of_an_unswapped_boot_writes_the_marker ... ok
+test boot::pin_tests::a_store_opened_in_another_home_while_the_directories_were_renamed_is_refused_after_they_come_back ... ok
+test boot::pin_tests::a_swap_that_stays_in_place_through_the_db_open_is_refused_before_any_statement ... ok
+test boot::pin_tests::a_store_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back ... ok
+test boot::pin_tests::a_store_opened_while_the_directories_were_renamed_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_after_the_db_open ... ok
+test boot::pin_tests::a_boot_cancelled_while_the_migrations_run_leaves_the_connection_open ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_before_the_skill_seed ... ok
+test boot::pin_tests::a_store_opened_while_the_link_was_away_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_after_the_backup_source_opens_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_ensure_dirs_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_backup_is_refused ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_after_the_db_open_is_refused_before_any_statement ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_db_open_is_refused ... ok
+test boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order ... ok
+test boot::pin_tests::a_refused_stop_after_the_store_opened_does_not_close_the_store ... ok
+test boot::pin_tests::a_refusal_at_the_marker_read_stops_the_boot_before_the_loopback_secret ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_job_leaves_its_marker_alone ... FAILED
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_loopback_secret_writes_no_key_there ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_read_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_skill_seed_is_refused ... ok
+test boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker ... ok
+test boot::pin_tests::a_swap_to_another_plain_home_before_the_secret_job_writes_no_key_there ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_job_leaves_its_marker_alone ... FAILED
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_loopback_secret_writes_no_key_there ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_read_leaves_its_marker_alone ... ok
+test boot::pin_tests::a_swap_to_the_protected_home_before_the_secret_job_writes_no_key_there ... ok
+test boot::pin_tests::a_teardown_stop_after_a_swap_to_another_plain_home_writes_no_marker_and_leaves_that_home_alone ... ok
+test boot::pin_tests::a_teardown_stop_after_a_swap_to_the_protected_home_writes_no_marker_and_leaves_its_wal_alone ... ok
+test boot::pin_tests::home_guard::a_store_opened_in_another_home_while_the_link_was_away_is_refused_by_the_shared_guards_opened_check ... ok
+test boot::pin_tests::home_guard::a_store_opened_while_the_directories_were_renamed_is_refused_by_the_shared_guards_opened_check ... ok
+test boot::pin_tests::backup_guard::a_claim_taken_before_the_store_closed_keeps_the_home_locked_until_it_is_dropped ... ok
+test boot::pin_tests::a_teardown_stop_on_an_unswapped_home_writes_the_marker_and_the_close_removes_the_wal ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_while_the_home_leads_elsewhere_is_refused_at_the_first_assertion ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_after_the_store_closed_is_refused_as_a_released_pin ... ok
+test boot::pin_tests::the_claim_checks_and_the_pin_are_one_awaited_job ... ok
+test boot::tests::a_held_job_keeps_the_home_claimed_after_its_caller_is_gone_until_it_returns ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_after_the_directories_were_renamed_and_back_copies_and_rotates_nothing ... ok
+test boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens ... ok
+test boot::tests::a_lock_file_replaced_by_a_link_after_the_claim_is_refused ... ok
+test boot::tests::a_lock_file_that_is_a_hard_link_to_a_protected_lock_is_refused ... ok
+test boot::tests::a_lock_file_that_is_a_link_to_a_protected_lock_is_refused_at_the_claim ... ok
+test boot::pin_tests::backup_guard::a_periodic_tick_after_the_home_went_away_and_back_copies_and_rotates_nothing ... ok
+test boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_directories_were_renamed_and_back_is_refused_and_writes_nothing ... ok
+test boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_another_lock_file_is_refused ... ok
+test boot::tests::a_swap_in_and_out_around_the_claim_that_leaves_no_lock_file_is_refused ... ok
+test shutdown_marker::tests::a_directory_in_the_marker_slot_is_no_marker_and_a_failed_write_is_swallowed ... ok
+test shutdown_marker::tests::a_field_of_the_wrong_type_reads_as_empty_and_a_record_that_is_not_text_is_still_deleted ... ok
+test shutdown_marker::tests::a_guard_that_panics_refuses_and_a_later_write_still_lands ... ok
+test shutdown_marker::tests::a_hard_link_planted_at_the_marker_is_replaced_and_its_target_is_left_alone ... ok
+test shutdown_marker::tests::a_hard_link_planted_at_the_temp_name_is_never_written_through ... ok
+test shutdown_marker::tests::a_read_that_runs_after_a_newer_write_leaves_that_record_alone ... ok
+test boot::pin_tests::backup_guard::a_pre_purge_backup_after_the_home_went_away_and_back_is_refused_and_writes_nothing ... ok
+test shutdown_marker::tests::a_reason_that_is_not_a_signal_name_is_an_intentional_stop_with_no_signal ... ok
+test shutdown_marker::tests::a_refused_write_touches_no_filesystem_entry_not_even_the_directory ... ok
+test shutdown_marker::tests::a_second_write_replaces_the_first_and_makes_a_missing_home ... ok
+test shutdown_marker::tests::a_write_that_runs_after_a_newer_read_leaves_no_record ... ok
+test shutdown_marker::tests::a_write_that_runs_late_never_replaces_a_newer_record ... ok
+test shutdown_marker::tests::a_written_marker_is_read_back_whole_and_the_file_is_gone ... ok
+test shutdown_marker::tests::the_boot_deletes_a_record_it_cannot_use_and_reports_none ... ok
+test shutdown_marker::tests::the_boot_deletes_a_valid_signal_record_and_reads_it ... ok
+test shutdown_marker::tests::the_guard_is_asked_when_the_write_runs_not_when_it_is_requested ... ok
+test shutdown_marker::tests::the_record_is_five_fields_in_order_pretty_printed_with_a_closing_newline ... ok
+test boot::pin_tests::home_guard::a_held_lock_moved_along_with_a_retargeted_home_refuses_the_shared_guard_by_the_boots_pin ... ok
+test shutdown_marker::tests::writes_waiting_behind_a_busy_file_leave_the_newest_whatever_order_the_pool_runs_them_in ... ok
+test boot::pin_tests::home_guard::a_store_opened_in_a_plain_home_passes_the_shared_guards_opened_check ... ok
+test shutdown_marker::tests::a_reader_never_sees_half_a_record_while_writers_replace_it ... ok
+test boot::pin_tests::home_guard::a_swap_to_the_protected_home_after_the_boot_refuses_the_shared_guard ... ok
+test boot::pin_tests::home_guard::a_swap_to_another_plain_home_after_the_boot_refuses_the_shared_guard ... ok
+test boot::pin_tests::home_guard::a_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::tests::a_home_reached_through_a_link_that_stays_boots ... ok
+test boot::tests::a_missing_home_created_between_the_check_and_the_claim_still_boots ... ok
+test boot::pin_tests::home_guard::an_unswapped_home_passes_the_shared_guard_as_a_concrete_type_and_as_the_trait_the_gateway_holds ... ok
+test boot::pin_tests::home_guard::an_opened_handle_checked_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+test boot::tests::a_plain_home_boots_through_the_lock_identity_check ... ok
+
+failures:
+
+---- boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_job_leaves_its_marker_alone stdout ----
+
+thread 'boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_job_leaves_its_marker_alone' (3249538) panicked at crates/loom/src/boot/pin_tests.rs:104:5:
+assertion `left == right` failed: something was written into, or removed from, the swapped-to home
+  left: ["loom.db", "reach.txt"]
+ right: ["last-shutdown.json", "loom.db", "reach.txt"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_job_leaves_its_marker_alone stdout ----
+
+thread 'boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_job_leaves_its_marker_alone' (3249582) panicked at crates/loom/src/boot/pin_tests.rs:104:5:
+assertion `left == right` failed: something was written into, or removed from, the swapped-to home
+  left: ["loom.db", "reach.txt"]
+ right: ["last-shutdown.json", "loom.db", "reach.txt"]
+
+
+failures:
+    boot::pin_tests::a_swap_to_another_plain_home_before_the_marker_job_leaves_its_marker_alone
+    boot::pin_tests::a_swap_to_the_protected_home_before_the_marker_job_leaves_its_marker_alone
+
+test result: FAILED. 83 passed; 2 failed; 0 ignored; 0 measured; 1242 filtered out; finished in 2.03s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-m8612-marker-stage-asked-after-the-unlink=101
+EXIT-leg-mutant-m8612-marker-stage-asked-after-the-unlink=101
+EXIT=101

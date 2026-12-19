@@ -1,0 +1,433 @@
+RAM-GATE FreePhysicalMemory=3837784KB min=524288KB waited=0s at 2026-12-12T17:43:23.896Z
+judgebox run, commit 47a32832bf006ef48b5107fee4416512daa0a4f5 tree 83cd4b4d5c7eb03fc69d5ad21f72f4d8a67aedb8 (card dc73ad7a, leg filtered, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: LOOM_TEST_NO_SKIP=1 nice -n 10 cargo test -p loom -p loom-gateway -p loom-session -p loom-contract --locked -j 4 --no-fail-fast -- kickoff resume_doc start_prompt empty_kickoff
+MEM MemAvailable: 10404876 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling stable_deref_trait v1.2.1
+   Compiling typenum v1.20.1
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling syn v3.0.10
+   Compiling bytes v1.12.1
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling utf_types v1.0.0
+   Compiling version_check v0.9.5
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling serde v1.0.229
+   Compiling generic-array v0.14.7
+   Compiling utf8_iter v1.1.0
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling zmij v1.0.23
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling once_cell v1.21.4
+   Compiling serde_json v1.0.154
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling synstructure v0.14.0
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling futures-core v0.3.34
+   Compiling tracing-core v0.1.36
+   Compiling shlex v2.0.1
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling zerotrie v0.2.5
+   Compiling tokio-macros v2.7.2
+   Compiling zerovec v0.11.9
+   Compiling thiserror v2.0.21
+   Compiling unicode-general-category v1.1.0
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling tracing-attributes v0.1.31
+   Compiling thiserror-impl v2.0.21
+   Compiling crypto-common v0.1.7
+   Compiling tinyvec v1.13.3
+   Compiling tracing v0.1.44
+   Compiling unicode-normalization v0.1.24
+   Compiling url v2.5.8
+   Compiling log v0.4.35
+   Compiling http v1.5.0
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/dc73ad7a-filtered-12102/crates/loom-contract)
+   Compiling bitflags v2.13.2
+   Compiling futures-sink v0.3.34
+   Compiling futures-channel v0.3.34
+   Compiling futures-macro v0.3.34
+   Compiling slab v0.4.12
+   Compiling cfg_aliases v0.1.1
+   Compiling futures-task v0.3.34
+   Compiling thiserror v1.0.69
+   Compiling futures-io v0.3.34
+   Compiling futures-util v0.3.34
+   Compiling nix v0.28.0
+   Compiling thiserror-impl v1.0.69
+   Compiling getrandom v0.3.4
+   Compiling cpufeatures v0.2.17
+   Compiling anyhow v1.0.104
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling zeroize v1.9.2
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling subtle v2.6.1
+   Compiling zerocopy v0.8.66
+   Compiling filedescriptor v0.8.3
+   Compiling ring v0.17.14
+   Compiling serial2 v0.2.39
+   Compiling autocfg v1.5.1
+   Compiling downcast-rs v1.2.1
+   Compiling httparse v1.10.1
+   Compiling cpufeatures v0.3.1
+   Compiling shell-words v1.1.1
+   Compiling num-traits v0.2.19
+   Compiling portable-pty v0.9.0
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling base64 v0.23.1
+   Compiling pkg-config v0.3.34
+   Compiling tower-service v0.3.3
+   Compiling vcpkg v0.2.15
+   Compiling const-oid v0.10.3
+   Compiling digest v0.11.3
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/dc73ad7a-filtered-12102/crates/loom-pty)
+   Compiling libsqlite3-sys v0.40.0
+   Compiling rand_core v0.9.5
+   Compiling http-body-util v0.1.5
+   Compiling inout v0.1.4
+   Compiling block-buffer v0.10.4
+   Compiling getrandom v0.2.17
+   Compiling ref-cast v1.0.27
+   Compiling untrusted v0.9.0
+   Compiling digest v0.10.7
+   Compiling cipher v0.4.4
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_chacha v0.9.0
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling universal-hash v0.5.1
+   Compiling rustls-pki-types v1.16.0
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling opaque-debug v0.3.1
+   Compiling polyval v0.6.2
+   Compiling chrono v0.4.45
+   Compiling rand v0.9.5
+   Compiling schemars_derive v1.2.3
+   Compiling sha1 v0.10.7
+   Compiling chacha20 v0.10.2
+   Compiling futures-executor v0.3.34
+   Compiling serde_path_to_error v0.1.20
+   Compiling hashlink v0.12.2
+   Compiling rmcp v3.10.0
+   Compiling atomic-waker v1.1.2
+   Compiling tower-layer v0.3.3
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling httpdate v1.0.3
+   Compiling dyn-clone v1.0.20
+   Compiling rustls v0.23.47
+   Compiling sync_wrapper v1.0.2
+   Compiling fallible-iterator v0.3.0
+   Compiling data-encoding v2.11.1
+   Compiling schemars v1.2.3
+   Compiling tungstenite v0.29.0
+   Compiling hyper v1.12.0
+   Compiling futures v0.3.34
+   Compiling rand v0.10.4
+   Compiling ghash v0.5.1
+   Compiling rustls-webpki v0.103.17
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling aead v0.5.2
+   Compiling async-trait v0.1.92
+   Compiling mime v0.3.18
+   Compiling regex-syntax v0.8.11
+   Compiling ryu v1.0.23
+   Compiling pastey v0.2.3
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling regex-automata v0.4.18
+   Compiling aes-gcm v0.10.3
+   Compiling rusqlite v0.43.0
+   Compiling loom-store v0.0.0 (<home>/loom-judge/dc73ad7a-filtered-12102/crates/loom-store)
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/dc73ad7a-filtered-12102/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/dc73ad7a-filtered-12102/crates/loom-setup-host)
+   Compiling base64 v0.22.1
+   Compiling matchit v0.8.4
+   Compiling lazy_static v1.5.1
+   Compiling sharded-slab v0.1.7
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/dc73ad7a-filtered-12102/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/dc73ad7a-filtered-12102/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/dc73ad7a-filtered-12102/crates/loom-mcp)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/dc73ad7a-filtered-12102/crates/loom-authz)
+   Compiling nu-ansi-term v0.50.3
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/dc73ad7a-filtered-12102/crates/loom-gateway)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/dc73ad7a-filtered-12102/crates/loom-session)
+   Compiling sysinfo v0.40.5
+   Compiling powerfmt v0.2.1
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling deranged v0.5.9
+   Compiling pem v4.0.0
+   Compiling time v0.3.55
+   Compiling yasna v0.6.0
+   Compiling rcgen v0.14.11
+   Compiling loom v0.0.0 (<home>/loom-judge/dc73ad7a-filtered-12102/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 05s
+     Running unittests src/lib.rs (target/debug/deps/loom-c7db0cc39a80802d)
+
+running 33 tests
+test resume::tests::kickoff::a_fresh_session_is_named_for_its_role_and_a_worker_for_its_agent ... ok
+test start_prompt::manager::tests::a_manager_with_a_vault_and_its_own_prompt_gets_the_block_the_snapshot_and_then_its_prompt ... ok
+test start_prompt::manager::tests::a_manager_with_no_vault_lists_blank_references_out_and_the_registered_repos_with_their_gates ... ok
+test start_prompt::manager::tests::a_relative_vault_path_is_flagged_for_a_human_and_no_vault_or_resume_doc_line_is_shown ... ok
+test start_prompt::manager::tests::an_oversized_resume_doc_is_flagged_ahead_of_the_block_and_a_small_one_is_not ... ok
+test start_prompt::manager::tests::node_decides_what_an_absolute_path_is_per_platform ... ok
+test start_prompt::manager::tests::the_deploy_note_sits_after_the_vault_note_and_before_the_block ... ok
+test start_prompt::resume_doc::tests::a_doc_at_the_threshold_gets_the_note_naming_its_size_path_and_measure_time ... ok
+test start_prompt::resume_doc::tests::a_doc_under_the_threshold_or_missing_has_no_note ... ok
+test start_prompt::resume_doc::tests::a_plain_override_is_trimmed_and_a_nested_one_inside_the_vault_is_kept ... ok
+test start_prompt::resume_doc::tests::a_vault_at_the_root_keeps_an_override_inside_it_and_a_sibling_prefix_is_outside ... ok
+test start_prompt::resume_doc::tests::an_override_that_leaves_the_vault_falls_back_to_the_default ... ok
+test start_prompt::resume_doc::tests::no_vault_has_no_resume_doc ... ok
+test start_prompt::resume_doc::tests::the_default_and_a_blank_override_name_the_default_filename ... ok
+test start_prompt::resume_doc::tests::the_path_is_folded_as_nodes_join_folds_it_with_the_platforms_separator ... ok
+test start_prompt::resume_doc::tests::this_platforms_spelling_is_the_one_the_manager_block_uses ... ok
+test start_prompt::tests::a_block_with_no_prompt_starts_the_text_with_the_rule ... ok
+test start_prompt::tests::a_forged_frame_and_a_forged_closing_fence_inside_the_plan_file_are_escaped_in_the_composed_prompt ... ok
+test start_prompt::tests::a_manager_prompt_is_the_block_then_its_own_prompt_and_other_roles_get_no_block ... ok
+test start_prompt::tests::a_plain_agent_with_no_blocks_is_its_own_prompt_byte_for_byte_and_none_without_one ... ok
+test start_prompt::tests::a_plan_block_for_a_role_that_is_not_manager_or_worker_is_dropped_but_the_digest_is_kept ... ok
+test start_prompt::tests::the_plan_block_follows_the_prompt_and_precedes_the_memory_digest ... ok
+test start::tests::an_empty_kickoff_delivers_no_turn ... ok
+test resume::tests::kickoff::a_started_session_is_spawned_with_its_name_when_the_installed_claude_knows_the_flag_and_without_it_when_not ... ok
+test resume::tests::kickoff::only_a_manager_start_files_the_discovery_block_event_and_it_says_nothing_was_injected ... ok
+test resume::tests::kickoff::a_manager_prompt_is_the_where_things_live_block_then_the_agents_own_prompt ... ok
+test resume::tests::kickoff::the_agent_prompt_is_the_first_turn_after_ready_and_queues_behind_a_message_held_before_it ... ok
+test resume::tests::kickoff::an_agent_with_no_prompt_is_given_no_first_turn ... ok
+test resume::tests::kickoff::a_session_that_ends_before_it_is_ready_is_given_nothing_and_a_later_start_of_the_agent_gets_its_own ... ok
+test resume::tests::kickoff::a_resume_of_the_same_session_id_after_its_first_run_ended_unready_is_not_given_the_first_runs_prompt ... ok
+test resume::tests::kickoff::a_manager_start_delivers_the_plan_block_after_its_prompt_with_a_forged_frame_escaped ... ok
+test resume::tests::kickoff::a_start_of_a_worker_profile_delivers_the_plan_block_after_its_prompt_with_a_forged_frame_escaped ... ok
+test resume::tests::kickoff::a_plain_start_and_an_assistant_start_deliver_no_plan_block_though_the_project_names_one ... FAILED
+
+failures:
+
+---- resume::tests::kickoff::a_plain_start_and_an_assistant_start_deliver_no_plan_block_though_the_project_names_one stdout ----
+
+thread 'resume::tests::kickoff::a_plain_start_and_an_assistant_start_deliver_no_plan_block_though_the_project_names_one' (2689301) panicked at crates/loom/src/resume/tests/kickoff.rs:254:54:
+called `Result::unwrap()` on an `Err` value: Resolve(AssistantNotPorted)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    resume::tests::kickoff::a_plain_start_and_an_assistant_start_deliver_no_plan_block_though_the_project_names_one
+
+test result: FAILED. 32 passed; 1 failed; 0 ignored; 0 measured; 650 filtered out; finished in 0.86s
+
+error: test failed, to rerun pass `-p loom --lib`
+     Running unittests src/main.rs (target/debug/deps/loom-a01e079f141c63fc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (target/debug/deps/boot_order-3e2c69569e7bdffc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (target/debug/deps/cap_drain_registry-277e9e7467482774)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (target/debug/deps/claim_builder-1366aa512fc5e76c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (target/debug/deps/close_releases_home-334e3ba0aa703b90)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (target/debug/deps/env_manifest-9ccc49fe067fb903)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-aaed9b1adb9475cc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/fleet_signals.rs (target/debug/deps/fleet_signals-ed2016183a0f4279)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (target/debug/deps/gitignore-26ab8416b5428714)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (target/debug/deps/recycle_late-2b2e969d9304859f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (target/debug/deps/resolve_spawn-166ec8188d08ed56)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (target/debug/deps/session_recorder-f021156d2b4eab16)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (target/debug/deps/skill_warning-bca4cc1459a81597)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (target/debug/deps/spawn_world-f48d7fea5d4fd945)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_contract-5831fbf39e6938dc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 399 filtered out; finished in 0.00s
+
+     Running tests/config_tiers.rs (target/debug/deps/config_tiers-b83ded200dc3063a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running tests/config_vectors.rs (target/debug/deps/config_vectors-beb28ee19e9aa660)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/obsidian_auto_start.rs (target/debug/deps/obsidian_auto_start-503d3a61a6bf0536)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/validator_vectors.rs (target/debug/deps/validator_vectors-02dcf1d10efb85e5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-c66fe646e8d90d75)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 638 filtered out; finished in 0.00s
+
+     Running tests/gateway.rs (target/debug/deps/gateway-6c39c2d85c662932)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_session-63cda4ed5004d922)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 181 filtered out; finished in 0.00s
+
+     Running tests/start_with.rs (target/debug/deps/start_with-7e860b97b2a21264)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 23 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_gateway
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_session
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-filtered=101
+EXIT=101

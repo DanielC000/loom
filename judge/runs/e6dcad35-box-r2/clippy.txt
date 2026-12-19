@@ -1,0 +1,12 @@
+source commit 2e0be0104add3c973f830514fe8b36d2a22cb481 tree fafce3b8fe9ffe00d9962d7ced5a58c1337caa6b leg=clippy MemAvailable=11468508kB
+    Checking loom-contract v0.0.0 (~/loom-judge/e6dcad35/src/crates/loom-contract)
+    Checking loom-authz v0.0.0 (~/loom-judge/e6dcad35/src/crates/loom-authz)
+    Checking loom-pty v0.0.0 (~/loom-judge/e6dcad35/src/crates/loom-pty)
+    Checking xtask v0.0.0 (~/loom-judge/e6dcad35/src/xtask)
+    Checking loom-store v0.0.0 (~/loom-judge/e6dcad35/src/crates/loom-store)
+    Checking loom-keys v0.0.0 (~/loom-judge/e6dcad35/src/crates/loom-keys)
+    Checking loom-mcp v0.0.0 (~/loom-judge/e6dcad35/src/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (~/loom-judge/e6dcad35/src/crates/loom-gateway)
+    Checking loom v0.0.0 (~/loom-judge/e6dcad35/src/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.92s
+EXIT=0

@@ -1,0 +1,12 @@
+MemAvailable=11107004
+--- diff
+51c51
+<     pub merged_stamp_source: Option<String>,
+---
+>     #[serde(skip_serializing)] pub merged_stamp_source: Option<String>,
+test error::tests::a_refusal_keeps_its_code_and_differs_from_a_fault_and_from_another_code ... ok
+test task::tests::a_board_row_carries_the_stamp_source_right_after_the_verification ... FAILED
+test result: FAILED. 84 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p loom-contract --lib`
+TEST-EXIT=101
+restored

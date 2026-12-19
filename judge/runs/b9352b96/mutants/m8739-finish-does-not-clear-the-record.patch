@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index 23ec0d867..e37f842ea 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -160,7 +160,7 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+     /// it, and a lift here could only replay a turn a cap killed after the pass checked. TS has no such path.
+     async fn finish_resume(&self, id: &str, role: Option<&str>, now_ms: f64) -> Result<(), StoreError> {
+         let reads = self.episode_reads(id).await?;
+-        self.clear_and_audit(id, now_ms, reads.cap_at, reads.window_ms).await?;
++        let _ = (reads.cap_at, reads.window_ms);
+         if role == Some("manager") {
+             self.host.drain_cap_queue(id);
+         }

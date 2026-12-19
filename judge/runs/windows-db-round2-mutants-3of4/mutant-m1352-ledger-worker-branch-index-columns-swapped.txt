@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-ledger-worker-branch-column-and-index-arrive-with-the-migration  a ledger table from before the worker-branch column opens in place: the column and its index (project, repo, worker branch, then worker tip, in that order) are added, the old row keeps its commit ids with the new columns null, and a further boot adds neither twice  (5 checks, 4762ms)
+        x (setup) a fresh DB has the index in the seek order -- expected ["project_id","repo_key","worker_branch","worker_landed_tip"] got ["project_id","repo_key","worker_landed_tip","worker_branch"]
+        x the index exists with its columns in seek order -- expected ["project_id","repo_key","worker_branch","worker_landed_tip"] got ["project_id","repo_key","worker_landed_tip","worker_branch"]
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped
+
+--- stderr ---
+(node:22404) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

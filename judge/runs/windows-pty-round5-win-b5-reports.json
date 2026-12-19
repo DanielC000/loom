@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2509-broken-spawn-note-drops-the-no-session-cause",
+  "firstPass": "killed",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f993be7cb4e878a3bb6b2ca84254b4b6209ee81b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2510-taskless-worker-draws-no-broken-spawn-note",
+  "firstPass": "killed",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": "the note of the worker without a card says the same, with no card named -- expected [true,true,true,true,false,true,true,true,false] got [false,false,false,false,false,false,false,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the note of the worker without a card says the same, with no card named -- expected [true,true,true,true,false,true,true,true,false] got [false,false,false,false,false,false,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the note of the worker without a card says the same, with no card named -- expected [true,true,true,true,false,true,true,true,false] got [false,false,false,false,false,false,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f993be7cb4e878a3bb6b2ca84254b4b6209ee81b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2511-broken-spawn-note-allows-messaging-before-verifying",
+  "firstPass": "killed",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f993be7cb4e878a3bb6b2ca84254b4b6209ee81b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2512-out-of-band-landing-does-not-silence-the-rejection-note",
+  "firstPass": "killed",
+  "scenario": "pty-merge-whose-gate-lands-the-branch-itself-and-fails-records-the-rejection-but-tells-the-manager-nothing",
+  "check": "the merge is refused for a failed gate, with nobody notified -- expected [false,\"build gate failed\",false] got [false,\"build gate failed\",true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the merge is refused for a failed gate, with nobody notified -- expected [false,\"build gate failed\",false] got [false,\"build gate failed\",true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the merge is refused for a failed gate, with nobody notified -- expected [false,\"build gate failed\",false] got [false,\"build gate failed\",true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f993be7cb4e878a3bb6b2ca84254b4b6209ee81b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ },
+ {
+  "id": "m2513-every-rejection-note-is-silenced",
+  "firstPass": "killed",
+  "scenario": "pty-merge-whose-gate-lands-the-branch-itself-and-fails-records-the-rejection-but-tells-the-manager-nothing",
+  "check": "(control) a plain red for another worker is refused and reports the manager notified -- expected [false,\"build gate failed\",true] got [false,\"build gate failed\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(control) a plain red for another worker is refused and reports the manager notified -- expected [false,\"build gate failed\",true] got [false,\"build gate failed\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(control) a plain red for another worker is refused and reports the manager notified -- expected [false,\"build gate failed\",true] got [false,\"build gate failed\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f993be7cb4e878a3bb6b2ca84254b4b6209ee81b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T03:24:33.353Z"
+ }
+]

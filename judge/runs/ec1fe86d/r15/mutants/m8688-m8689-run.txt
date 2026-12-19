@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=28806780KB min=2621440KB waited=0s at 2026-12-19T09:33:44.830Z
+OK   m8688-a-conditional-claim-is-read-as-an-assertive-one  exit=1  killed (rule-3 confirmed) by pty-kickoff-banner-warns-a-new-project-claim-only-on-a-board-of-more-than-ten-cards-and-never-on-a-conditional-or-quoted-claim-or-a-worker: x on the 11-card board a conditional claim carries no banner and is still delivered -- expected [false,true] got [true,true]  328s
+OK   m8689-a-claim-inside-a-code-span-is-read-as-the-briefs-own-claim  exit=1  killed (rule-3 confirmed) by pty-kickoff-banner-warns-a-new-project-claim-only-on-a-board-of-more-than-ten-cards-and-never-on-a-conditional-or-quoted-claim-or-a-worker: x on the 11-card board a claim inside a code span carries no banner and is still delivered -- expected [false,true] got [true,true]  198s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

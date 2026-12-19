@@ -1,0 +1,37 @@
+chunk 31/40: 13 of 523 scenarios
+companion-config-heartbeat-prompt-and-home
+db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused
+manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory
+mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects
+worker-run-gate-result-detail-and-manager-surface
+rest-session-input-and-stop-refuse-a-host-shell-and-a-token-cannot-delete-one
+rest-proxy-listener-fails-closed-behind-real-reverse-proxies
+contract-batch-landing-commit-messages
+e2e-fleet-requests-signal-push
+mcp-manager-surface
+worker-worktree-is-provisioned-per-worktree-without-secrets
+rest-orchestration-status
+tasks-vault-write-grant
+
+(node:51458) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  companion-config-heartbeat-prompt-and-home  the masked config reports a raw null heartbeatPrompt beside the resolved default, round-trips a real override, and a non-companion session cannot be configured  (7 checks, 5473ms)
+fatal: unknown rev --write-tree
+PARTIAL  db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused  a solo landing writes exactly one merge_landing_started with no branch field before its one merge_done; a landing the gate refuses writes none; a batch landing writes one per landed worker, marked as a batch, before that worker's own merge_done  (7 checks, 1 SKIPPED, 44121ms)
+        ~ SKIPPED the batch landing's markers -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  manager-checkout-refuses-a-branch-name-that-collides-by-case-or-directory  project_checkout_branch refuses to create or switch to a name that differs from an existing branch only by case (packed or loose) and a new name whose directory spelling collides with an existing branch, naming the real branch, without moving HEAD or creating a ref, while the exact spelling and a non-colliding sibling still work  (26 checks, 26830ms)
+PASS  mcp-worker-spawn-refuses-bad-agents-and-tasks-without-side-effects  worker_spawn refuses an omitted, unknown, manager-role or platform-role agent, an unknown, foreign-project or done-lane task, and a held card (alone or also deferred), creating no session each time, while a deferred card spawns and agent names, slugs and task id prefixes resolve  (60 checks, 6635ms)
+PASS  worker-run-gate-result-detail-and-manager-surface  run_gate results carry timing, steps and the op id for pass and fail, a failing run records its exit status and output, the op shows in the manager's gate history, and run_gate is not on the manager surface  (8 checks, 41172ms)
+PASS  rest-session-input-and-stop-refuse-a-host-shell-and-a-token-cannot-delete-one  POST /api/sessions/:id/input and /stop on a host shell's id answer 409 on the loopback surface and for a remote token and change nothing, a remote token's DELETE /api/terminals/:id is refused 403, and the loopback DELETE ends the shell  (16 checks, 2324ms)
+PASS  rest-proxy-listener-fails-closed-behind-real-reverse-proxies  behind a real reverse proxy that keeps the Host the listener serves normally (a token gets 200, none gets 401, a Tier-0 read 403, a WebSocket is token-gated), while one that rewrites the Host to loopback, or forwards a client-chosen loopback Host, is refused and never served as loopback  (9 checks, 2113ms)
+fatal: unknown rev --write-tree
+PARTIAL  contract-batch-landing-commit-messages  a batch landing keeps each branch's own commits, and the full message of every landed commit (the tip with its reserved trailers) is pinned  (1 checks, 1 SKIPPED, 4781ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  e2e-fleet-requests-signal-push  /ws/fleet pushes a contentless {t:questions} frame on a new Request and again when it is answered  (7 checks, 5786ms)
+PASS  mcp-manager-surface  a manager session mounts the orchestration router with its documented tool set  (5 checks, 9136ms)
+PASS  worker-worktree-is-provisioned-per-worktree-without-secrets  a fresh worker worktree installs the project's dependencies in itself through the lockfile's package manager and never receives a gitignored secret file  (16 checks, 11770ms)
+PASS  rest-orchestration-status  orchestration status and gate queue report an idle fresh daemon  (3 checks, 8ms)
+PASS  tasks-vault-write-grant  vault_write appears only under a profile that grants it, writes and commits a note inside the project's vault, and refuses escapes, backslashes, directories and a project with no vault  (15 checks, 13454ms)
+
+13/13 scenarios green, 180 checks, 2 skipped, 0 engines outlived a stop, 0 engines stuck
+CHUNK 31/40 EXIT=0

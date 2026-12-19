@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7726-a-parked-session-drains-its-queue-on-the-next-stop",
+  "firstPass": "killed",
+  "scenario": "pty-usage-cap-park-holds-queued-messages-and-replays-the-killed-turn-before-them",
+  "check": "a message sent while parked joins the held queue -- expected 3 got 1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a message sent while parked joins the held queue -- expected 3 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a message sent while parked joins the held queue -- expected 3 got 1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "454441025cd9c7356b2fafa8c95caa6234412d23",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T05:27:16.375Z"
+ }
+]

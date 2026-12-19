@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7073-the-ticker-never-checks-for-a-cleared-lock",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one",
+  "check": "(S) B's stale lock filed one stale event and, once removed, one cleared event naming the project and the repository -- expected [1,1,\"8f0287a0-ae9c-431d-8a61-0b9c13e22bbb\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-39611d4e/t/ljr-PiVVGN\"] got [1,0,null,\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) B's stale lock filed one stale event and, once removed, one cleared event naming the project and the repository -- expected [1,1,\"65adaa40-21c6-49e1-aadc-a6e8487f3ac5\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-39611d4e/t/ljr-Q1Fed6\"] got [1,0,null,\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) B's stale lock filed one stale event and, once removed, one cleared event naming the project and the repository -- expected [1,1,\"8bff73e6-61ef-4729-a111-d776775040e1\",\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81a17636d02b7be2-39611d4e/t/ljr-KplTq7\"] got [1,0,null,\"<home>/loom-judge/r-192fa7564407d0a0b3ef7f2c81",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e37da2722ae6b18c06d32d41c345c1a1f1e39cca",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T09:41:16.856Z"
+ }
+]

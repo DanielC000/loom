@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m8502-identity-clear-never-reports-a-kept-latch",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "6420f8f912e45936e549f92384b0af28d6cc2aaa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T23:59:26.474Z"
+ }
+]

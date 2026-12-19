@@ -1,0 +1,46 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom-engine",
+    "loom",
+    "loom-contract",
+    "loom-gateway"
+  ],
+  "testFilter": [
+    "permission_rules::tests::",
+    "deny_rules::tests::unsafe_roots::",
+    "spawn::prepare::tests::unsafe_roots::",
+    "a_session_env_cannot_set_the_unsafe_deny_root_opt_out",
+    "both_human_only_opt_ins_in_a_session_env",
+    "a_rebound_root_is_checked_as_the_filesystem_names_it",
+    "a_session_env_key_naming_a_human_only_opt_in",
+    "a_rebound_root_is_canonicalized"
+  ],
+  "expectTests": [
+    "permission_rules::tests::each_glob_character_is_named_and_a_posix_backslash_is_one",
+    "permission_rules::tests::a_windows_separator_is_no_hit_and_braces_and_parentheses_are_literal",
+    "permission_rules::tests::the_refusal_text_is_the_references_and_names_the_opt_out",
+    "deny_rules::tests::unsafe_roots::the_home_refuses_on_the_raw_or_the_real_spelling_and_a_windows_profile_with_brackets_is_one",
+    "deny_rules::tests::unsafe_roots::a_posix_home_with_a_backslash_is_refused_even_though_the_rule_text_would_hide_it",
+    "spawn::prepare::tests::unsafe_roots::a_settings_directory_with_a_glob_character_refuses_before_trust_skills_or_any_file",
+    "spawn::prepare::tests::unsafe_roots::a_safe_root_spawns_without_the_opt_out",
+    "spawn::prepare::tests::unsafe_roots::the_opt_out_spawns_and_the_rule_is_emitted_unescaped",
+    "spawn::prepare::tests::unsafe_roots::a_project_repo_path_with_a_glob_character_still_spawns",
+    "env::tests::a_session_env_cannot_set_the_unsafe_deny_root_opt_out",
+    "deny_rules::tests::unsafe_roots::a_rebound_root_is_checked_as_the_filesystem_names_it_not_after_its_backslashes_are_folded",
+    "a_session_env_key_naming_a_human_only_opt_in_is_refused_in_every_case_on_every_platform_with_the_references_text",
+    "project_patch::tests::a_session_env_key_naming_a_human_only_opt_in_is_refused_even_when_stored_before",
+    "project_validate::create::tests::a_session_env_key_naming_a_human_only_opt_in_refuses_the_create",
+    "deny_rules::tests::a_rebound_root_is_canonicalized_and_one_that_is_the_real_home_adds_nothing"
+  ],
+  "expectOses": [
+    "windows",
+    "linux"
+  ],
+  "tag": "86cf53d9-cargo",
+  "retention_days": 7
+}

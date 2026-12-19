@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10388544KB min=2621440KB waited=0s at 2026-12-13T21:14:06.184Z
+OK   m7443-answered-scanned-and-stamped  exit=1  killed (rule-3 confirmed) by stale-request-escalation-planted: x no other Request was escalated: not the answered one, the 1400-minute one or the fresh one -- expected [] got ["9a8ccbcd-9f39-43af-b17b-31b6c72258a7  31s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

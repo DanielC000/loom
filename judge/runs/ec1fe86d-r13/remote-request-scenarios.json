@@ -1,0 +1,19 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history",
+    "pty-usage-cap-park-with-an-empty-queue-holds-a-message-sent-while-parked-until-the-killed-turn-is-replayed",
+    "pty-weekly-usage-cap-reply-with-a-clean-stop-parks-the-session-and-holds-its-queue",
+    "pty-weekly-limit-prose-without-a-reset-clock-time-is-an-ordinary-reply-and-its-queue-drains",
+    "pty-rate-limit-clear-on-a-busy-session-that-was-never-parked-types-nothing-again",
+    "pty-session-vault-lint-hook-flags-an-append-marker-in-a-vault-note-and-stays-silent-on-a-clean-note-a-non-note-and-a-file-outside-the-vault",
+    "pty-worker-idle-while-its-verdict-reusing-merge-confirm-is-in-flight-never-has-its-merge-parked-notice-reach-the-manager",
+    "pty-manager-idle-tick-never-reads-the-repo-of-a-landed-fix-linked-to-an-escalation-relocated-onto-its-board",
+    "pty-message-never-confirmed-after-every-redelivery-parks-and-its-sender-is-told-once",
+    "pty-wedged-message-superseded-by-a-newer-directive-parks-without-a-notice-while-the-newer-one-still-gets-its-own"
+  ],
+  "tag": "ec1fe86d-r13-scen",
+  "retention_days": 7
+}

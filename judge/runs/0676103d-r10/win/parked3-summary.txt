@@ -1,0 +1,3 @@
+OK   m3349-a-missing-repository-s-torn-temp-latch-is-armed-over-the-plain-folder-s-genuine-latch-at-the-enclosing-key  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots: x (boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected ["dac0bb8784722769e8b3b3f2",["  37s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

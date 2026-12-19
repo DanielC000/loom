@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=2481776KB min=524288KB waited=0s at 2026-12-06T09:37:38.974Z
+judgebox run, commit b940c456e46f766ffa55a171a650e430ff640f09 tree 7fdf766797a5b15e1f09fc8e67ef112b28a13e79 (card d98098aa, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11556868 kB
+== control (unmutated): loom-gateway lib project_init_routes::tests  ran=11 failed=0
+== m5451 the-pin-pre-flight-is-skipped  file=crates/loom-gateway/src/project_init_routes.rs  filter=project_init_routes::tests
+-  if let Some(text) = state.store.project_pin_preflight(project.clone(), walks).await? {
++  if let Some(text) = None::<String> {
+m5451 KILLED ran=11 failed=1
+test project_init_routes::tests::a_pin_another_project_holds_on_the_target_is_a_409_before_anything_is_created ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 592 filtered out; finished in 0.12s
+thread 'project_init_routes::tests::a_pin_another_project_holds_on_the_target_is_a_409_before_anything_is_created' (1527308) panicked at crates/loom-gateway/src/project_init_routes/tests.rs:178:5:
+EXIT-mutants=0
+EXIT=0

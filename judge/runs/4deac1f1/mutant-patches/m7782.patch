@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index be936bf85..2d2928063 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -96,7 +96,7 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+                 self.resume(id, until, session.role.as_deref(), now_ms).await?;
+                 report.resumed.push(id.clone());
+             }
+-        } else if !(self.host.is_busy(id) || self.host.is_held(id)) {
++        } else if !self.host.is_busy(id) {
+             let state = self.store.session_loop_breaker_state(id.clone()).await?;
+             if resume_unfinished(state.as_ref()) {
+                 tracing::warn!(

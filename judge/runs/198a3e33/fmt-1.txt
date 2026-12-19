@@ -1,0 +1,126 @@
+RAM-GATE FreePhysicalMemory=4648396KB min=524288KB waited=0s at 2026-12-06T03:03:32.205Z
+judgebox run, commit a02becd089f38058de7240d827a0926a7761db83 tree e07b2ff8fc585e63e91f803169310844ba30160a (card 198a3e33, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 9271900 kB
+Diff in <home>/loom-judge/198a3e33-fmt-826/crates/loom-gateway/src/key_routes/tests.rs:69:
+ #[tokio::test]
+ async fn a_key_is_minted_listed_edited_rotated_and_deleted_and_no_answer_carries_a_stored_secret() {
+     let r = world().await;
+-    let (status, made) = post(&r, &keys_url(P), json!({ "name": "ci", "endpointAgentIds": ["ep"], "caps": { "dailySpendCap": 1.5 } })).await;
++    let (status, made) =
++        post(&r, &keys_url(P), json!({ "name": "ci", "endpointAgentIds": ["ep"], "caps": { "dailySpendCap": 1.5 } })).await;
+     assert_eq!(status, StatusCode::CREATED);
+     assert_eq!(names(&made), ["key", "plaintext"]);
+     let id = made["key"]["id"].as_str().unwrap().to_owned();
+Diff in <home>/loom-judge/198a3e33-fmt-826/crates/loom-gateway/src/key_routes/tests.rs:166:
+     let bad_agent_and_caps = |ids: Value| json!({ "endpointAgentIds": ids, "caps": { "maxConcurrentRuns": "x" } });
+     assert_eq!(refused(bad_agent_and_caps(json!(["plain"]))).await, (bad, agent("plain")), "an allowlist entry is checked before the caps");
+     assert_eq!(refused(bad_agent_and_caps(json!(["ep", "ghost", "plain"]))).await, (bad, agent("ghost")), "the first offender is named");
+-    assert_eq!(refused(bad_agent_and_caps(json!(["foreign"]))).await, (bad, agent("foreign")), "another project's endpoint agent is refused");
++    assert_eq!(
++        refused(bad_agent_and_caps(json!(["foreign"]))).await,
++        (bad, agent("foreign")),
++        "another project's endpoint agent is refused"
++    );
+     for (field, value) in [
+         ("maxConcurrentRuns", json!(-1)),
+         ("dailyTokenCap", json!("5")),
+Diff in <home>/loom-judge/198a3e33-fmt-826/crates/loom-gateway/src/key_routes/tests.rs:199:
+         assert_eq!(made["key"]["name"], expected, "{name}");
+     }
+     let (_, made) = post(&r, &keys_url(P), json!({})).await;
+-    assert_eq!((&made["key"]["name"], &made["key"]["status"], &made["key"]["endpointAgentIds"]), (&json!(""), &json!("active"), &json!([])));
++    assert_eq!(
++        (&made["key"]["name"], &made["key"]["status"], &made["key"]["endpointAgentIds"]),
++        (&json!(""), &json!("active"), &json!([]))
++    );
+     for caps in [json!(null), json!(5), json!("x"), json!([1]), json!({}), json!({ "maxConcurrentRuns": null })] {
+         let (status, made) = post(&r, &keys_url(P), json!({ "caps": caps })).await;
+         let all_null = json!({ "maxConcurrentRuns": null, "dailyTokenCap": null, "dailySpendCap": null });
+Diff in <home>/loom-judge/198a3e33-fmt-826/crates/loom-gateway/src/key_routes/tests.rs:250:
+ #[tokio::test]
+ async fn an_edit_changes_only_the_members_it_names_and_replaces_the_caps_as_a_set() {
+     let r = world().await;
+-    let (id, plaintext) = mint(&r, json!({ "name": "keep", "endpointAgentIds": ["ep"], "caps": { "dailyTokenCap": 7, "dailySpendCap": 2 } })).await;
++    let (id, plaintext) =
++        mint(&r, json!({ "name": "keep", "endpointAgentIds": ["ep"], "caps": { "dailyTokenCap": 7, "dailySpendCap": 2 } })).await;
+     let path = format!("/api/keys/{id}");
+     let (status, same) = post(&r, &path, json!({})).await;
+     assert_eq!((status, Some(same)), (StatusCode::OK, stored(&r, &id).await));
+Diff in <home>/loom-judge/198a3e33-fmt-826/crates/loom-gateway/src/key_routes/tests.rs:257:
+     let (_, edited) = post(&r, &path, json!({ "name": 5, "caps": { "maxConcurrentRuns": 3 } })).await;
+     assert_eq!(edited["name"], "keep", "a non-string name is ignored");
+-    assert_eq!(edited["caps"], json!({ "maxConcurrentRuns": 3, "dailyTokenCap": null, "dailySpendCap": null }), "the caps are replaced as a set");
++    assert_eq!(
++        edited["caps"],
++        json!({ "maxConcurrentRuns": 3, "dailyTokenCap": null, "dailySpendCap": null }),
++        "the caps are replaced as a set"
++    );
+     assert_eq!(edited["endpointAgentIds"], json!(["ep"]));
+     let (_, edited) = post(&r, &path, json!({ "endpointAgentIds": ["ep2", "ep"], "status": "revoked" })).await;
+-    assert_eq!((&edited["endpointAgentIds"], &edited["status"], &edited["caps"]["maxConcurrentRuns"]), (&json!(["ep2", "ep"]), &json!("revoked"), &json!(3)));
++    assert_eq!(
++        (&edited["endpointAgentIds"], &edited["status"], &edited["caps"]["maxConcurrentRuns"]),
++        (&json!(["ep2", "ep"]), &json!("revoked"), &json!(3))
++    );
+     let (_, edited) = post(&r, &path, json!({ "caps": null, "endpointAgentIds": [] })).await;
+     assert_eq!(
+         (&edited["caps"], &edited["endpointAgentIds"]),
+Diff in <home>/loom-judge/198a3e33-fmt-826/crates/loom-gateway/src/key_routes/tests.rs:310:
+         let (status, _) = send(&r.router, method, path, &json, r#"{"status":"revoked"}"#, Some(LOOPBACK)).await;
+         assert_eq!(status, StatusCode::UNAUTHORIZED, "{method} {path} without the secret");
+         let mcp = [("authorization", "Bearer an-mcp-session-token"), json[0]];
+-        assert_eq!(send(&r.router, method, path, &mcp, "{}", Some(LOOPBACK)).await.0, StatusCode::UNAUTHORIZED, "{method} {path} with another credential");
++        assert_eq!(
++            send(&r.router, method, path, &mcp, "{}", Some(LOOPBACK)).await.0,
++            StatusCode::UNAUTHORIZED,
++            "{method} {path} with another credential"
++        );
+         let with_secret = [("authorization", r.bearer.as_str()), json[0]];
+         let (status, _) = send(&r.router, method, path, &with_secret, "{}", Some("10.0.0.5:4000")).await;
+         assert_eq!(status, StatusCode::FORBIDDEN, "{method} {path} from a remote peer, secret and all");
+Diff in <home>/loom-judge/198a3e33-fmt-826/crates/loom-gateway/src/key_routes/tests.rs:317:
+     }
+     let after = stored(&r, &id).await.unwrap();
+-    assert_eq!((&after["status"], &after["rotatedAt"], count(&r, P).await), (&json!("active"), &Value::Null, 1), "no refused write changed anything");
++    assert_eq!(
++        (&after["status"], &after["rotatedAt"], count(&r, P).await),
++        (&json!("active"), &Value::Null, 1),
++        "no refused write changed anything"
++    );
+     for method in ["GET", "HEAD"] {
+         assert_eq!(send(&r.router, method, &keys_url(P), &[], "", Some(LOOPBACK)).await.0, StatusCode::OK, "{method}");
+     }
+Diff in <home>/loom-judge/198a3e33-fmt-826/crates/loom-gateway/src/key_routes/tests.rs:336:
+     let mut records = Records::default();
+     let (_, token) = records.add_gateway_token(KeyStatus::Active);
+     let cfg = RemoteAccessConfig { enabled: true, bind_host: "box.example.com".into(), ..Default::default() };
+-    let wall = std::sync::Arc::new(RemoteWall::new(&cfg, Some(RemoteEndpoint { https: true, port: 8443 }), std::sync::Arc::new(records), ManualClock::new()));
++    let wall = std::sync::Arc::new(RemoteWall::new(
++        &cfg,
++        Some(RemoteEndpoint { https: true, port: 8443 }),
++        std::sync::Arc::new(records),
++        ManualClock::new(),
++    ));
+     let auth = format!("Bearer {token}");
+     let headers = [("host", "box.example.com:8443"), ("authorization", auth.as_str()), ("content-type", "application/json")];
+     for (method, path, pattern) in [
+Diff in <home>/loom-judge/198a3e33-fmt-826/crates/loom-gateway/src/key_routes.rs:129:
+         Err(e) => return mint_failed(&e),
+     };
+     let name = input.get("name").map(js_string).unwrap_or_default();
+-    let new = NewApiKey {
+-        id: minted.id,
+-        salt: minted.salt,
+-        hash: minted.hash.into(),
+-        project_id,
+-        name,
+-        endpoint_agent_ids,
+-        caps,
+-        status,
+-    };
++    let new = NewApiKey { id: minted.id, salt: minted.salt, hash: minted.hash.into(), project_id, name, endpoint_agent_ids, caps, status };
+     match state.store.api_key_create(new).await {
+         Ok(KeyWrite::Written(key)) => created(key, minted.plaintext.as_str()),
+         Ok(KeyWrite::BadEndpointAgent(bad)) => bad_agent(&bad),
+EXIT-fmt=1
+EXIT=1

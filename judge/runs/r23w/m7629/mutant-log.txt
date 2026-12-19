@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7629-context-watcher-ignores-a-nudge-held-for-the-next-turn-r23\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-context-watcher-stamps-and-counts-a-nudge-held-for-a-busy-manager-and-delivers-it-when-the-turn-ends  a manager asleep in a long turn and measured over the context ratio has its nudge held (none in its stdin yet) while the nudge time is stamped and one unanswered nudge is counted, and the held nudge reaches it once the turn ends  (6 checks, 56783ms)
+        x the held nudge is stamped and counted once, the manager is still busy and no nudge has reached its stdin -- expected [1,true,0] got [1,true,7]
+        x delivery adds no second count: one nudge in its stdin, one unanswered, the stamp unchanged -- expected [1,1,"2026-12-17T00:50:29.139Z"] got [7,1,"2026-12-17T00:50:29.139Z"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1248) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-context-watcher-stamps-and-counts-a-nudge-held-for-a-busy-manager-and-delivers-it-when-the-turn-ends: kept D:\a\loom\loom\out-kept-failures-windows-m7629-context-watcher-ignores-a-nudge-held-for-the-next-turn-r23\db-context-watcher-stamps-and-counts-a-nudge-held-for-a-busy-manager-and-deliver-1797468629204.log
+
+EXIT=1

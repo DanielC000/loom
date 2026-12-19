@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=2149404KB min=524288KB waited=0s at 2026-12-08T11:58:15.981Z
+judgebox run, commit 1342ea13cefb03fb94bded7eca4a31c6bc59ce5b tree d86dbf7aedecae2a0dc8ad4cba10e60bcfb89d7f (card 263146cc, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/263146cc/mutants.json m6405
+MEM MemAvailable: 11356672 kB
+== control (unmutated): loom session_recorder the_exit_row_future_resolves_only_after  ran=1 failed=0
+== m6405 the-recorder-answers-before-its-write-ran  file=crates/loom/src/session_recorder.rs  filter=the_exit_row_future_resolves_only_after
+-  let write = store.session_record_exit(id.clone()).await.map_err(|e| RecordError(e.to_string()))?;
++  tokio::spawn({
+                let (store, id) = (store.clone(), id.clone());
+                async move {
+                    let _ = store.session_record_exit(id).await;
+                }
+            });
+            let write = loom_store::LifecycleWrite { row_found: false, inbox_changed: false };
+m6405 KILLED ran=1 failed=1
+test the_exit_row_future_resolves_only_after_the_db_thread_has_answered ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.14s
+thread 'the_exit_row_future_resolves_only_after_the_db_thread_has_answered' (3388489) panicked at crates/loom/tests/session_recorder.rs:192:5:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,86 @@
+RAM-GATE FreePhysicalMemory=1118592KB min=524288KB waited=0s at 2026-12-10T14:00:18.361Z
+judgebox run, commit f3c824439e6b503f094698c44fa09d961a0a6c89 tree 31bf49d0533e3e9fcdf0905e64bf0ec1755a4d63 (card 052e6315, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11430084 kB
+== control (unmutated): loom-setup-host lib git::run::tests  ran=10 failed=0
+== m6843 stdout-is-not-drained-while-the-child-runs  file=crates/loom-setup-host/src/git/run.rs  filter=git::run::tests
+-  let out = drain(child.0.stdout.take(), cap);
++  let out = drain(None::<std::fs::File>, cap);
+m6843 KILLED ran=10 failed=1
+test git::run::tests::output_past_a_pipe_buffer_on_both_streams_is_drained_while_the_child_runs ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 73 filtered out; finished in 30.03s
+thread 'git::run::tests::output_past_a_pipe_buffer_on_both_streams_is_drained_while_the_child_runs' (129594) panicked at crates/loom-setup-host/src/git/run/tests.rs:52:68:
+== m6844 stderr-is-not-drained-while-the-child-runs  file=crates/loom-setup-host/src/git/run.rs  filter=git::run::tests
+-  let err = drain(child.0.stderr.take(), cap);
++  let err = drain(None::<std::fs::File>, cap);
+m6844 KILLED ran=10 failed=2
+test git::run::tests::a_stream_past_the_cap_fails_the_call_and_one_of_exactly_the_cap_does_not ... FAILED
+test git::run::tests::output_past_a_pipe_buffer_on_both_streams_is_drained_while_the_child_runs ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 73 filtered out; finished in 30.02s
+thread 'git::run::tests::a_stream_past_the_cap_fails_the_call_and_one_of_exactly_the_cap_does_not' (130036) panicked at crates/loom-setup-host/src/git/run/tests.rs:61:86:
+thread 'git::run::tests::output_past_a_pipe_buffer_on_both_streams_is_drained_while_the_child_runs' (130047) panicked at crates/loom-setup-host/src/git/run/tests.rs:52:68:
+== m6845 the-pipe-reads-are-not-bounded-by-the-remaining-budget  file=crates/loom-setup-host/src/git/run.rs  filter=git::run::tests
+-  match pipe.recv_timeout(left) {
++  match pipe.recv_timeout(Duration::from_secs(60)) {
+m6845 KILLED ran=10 failed=1
+test git::run::tests::a_descendant_that_keeps_a_pipe_open_after_the_child_exits_cannot_hold_the_call_past_its_bound ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 73 filtered out; finished in 60.00s
+thread 'git::run::tests::a_descendant_that_keeps_a_pipe_open_after_the_child_exits_cannot_hold_the_call_past_its_bound' (130469) panicked at crates/loom-setup-host/src/git/run/tests.rs:93:23:
+== m6846 a-timed-out-child-is-not-killed  file=crates/loom-setup-host/src/git/run.rs  filter=git::run::tests
+-  let _ = self.0.kill();
++  let _ = ();
+m6846 KILLED ran=10 failed=1
+test git::run::tests::a_child_that_outlives_its_bound_is_killed_and_reported_not_waited_for ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 73 filtered out; finished in 6.00s
+thread 'git::run::tests::a_child_that_outlives_its_bound_is_killed_and_reported_not_waited_for' (132114) panicked at crates/loom-setup-host/src/git/run/tests.rs:81:5:
+== control (unmutated): loom-setup-host lib git::  ran=23 failed=0
+== m6847 the-exit-code-is-always-zero  file=crates/loom-setup-host/src/git/run.rs  filter=git::
+-  code: status.code(), stdout, stderr
++  code: Some(0), stdout, stderr
+m6847 KILLED ran=23 failed=4
+test git::run::tests::a_child_killed_by_a_signal_has_no_code_and_is_never_a_success ... FAILED
+test git::run::tests::any_exit_is_an_ok_that_carries_its_code ... FAILED
+test git::run::tests::output_past_a_pipe_buffer_on_both_streams_is_drained_while_the_child_runs ... FAILED
+thread 'git::run::tests::a_child_killed_by_a_signal_has_no_code_and_is_never_a_success' (132976) panicked at crates/loom-setup-host/src/git/run/tests.rs:119:5:
+  left: Some(0)
+ right: None
+thread 'git::run::tests::any_exit_is_an_ok_that_carries_its_code' (132996) panicked at crates/loom-setup-host/src/git/run/tests.rs:110:5:
+== m6848 a-quiet-non-zero-exit-is-a-failure  file=crates/loom-setup-host/src/git/run.rs  filter=git::
+-  Some(_) if self.stderr.is_empty() => Ok(self.stdout),
++  Some(_) if false => Ok(self.stdout),
+m6848 KILLED ran=23 failed=2
+test git::run::tests::the_exit_status_decides_success_and_a_whitespace_only_stderr_is_still_a_message ... FAILED
+test git::tests::a_non_zero_exit_is_an_ok_the_caller_reads_and_a_quiet_one_is_simple_gits_success ... FAILED
+test result: FAILED. 21 passed; 2 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.50s
+thread 'git::run::tests::the_exit_status_decides_success_and_a_whitespace_only_stderr_is_still_a_message' (133314) panicked at crates/loom-setup-host/src/git/run/tests.rs:127:5:
+  left: Err("")
+ right: Ok("out")
+thread 'git::tests::a_non_zero_exit_is_an_ok_the_caller_reads_and_a_quiet_one_is_simple_gits_success' (133328) panicked at crates/loom-setup-host/src/git/tests.rs:218:5:
+== control (unmutated): loom lib canonical_git  ran=0 failed=0
+   |
+46 |     GitError::Failed(match error {
+   |                            ^^^^^ patterns `loom_setup_host::RunError::OutputTooLarge` and `loom_setup_host::RunError::DrainFailed` not covered
+   |
+note: `loom_setup_host::RunError` defined here
+  --> crates/loom-setup-host/src/git/run.rs:41:1
+   |
+41 | pub enum RunError {
+   | ^^^^^^^^^^^^^^^^^
+...
+46 |     OutputTooLarge,
+   |     -------------- not covered
+47 |     /// A drain thread died before it delivered its stream.
+48 |     DrainFailed,
+   |     ----------- not covered
+   = note: the matched value is of type `loom_setup_host::RunError`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern, a match arm with multiple or-patterns as shown, or multiple match arms
+   |
+49 ~         RunError::Timeout => format!("git did not finish within {} ms", timeout.as_millis()),
+50 ~         loom_setup_host::RunError::OutputTooLarge | loom_setup_host::RunError::DrainFailed => todo!(),
+   |
+
+For more information about this error, try `rustc --explain E0004`.
+error: could not compile `loom` (lib test) due to 1 previous error
+
+CONTROL-FAILED
+EXIT-mutants=4
+EXIT=4

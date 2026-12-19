@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=2527920KB min=524288KB waited=0s at 2026-12-06T12:47:06.710Z
+judgebox run, commit b101f20454fbaa3ad3d509c99c8f8d39c3f8c0c1 tree 51379770d0dd47ce721967afc930312073aabe19 (card eb30b066, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11504692 kB
+Diff in <home>/loom-judge/eb30b066-fmt-1963/crates/loom-contract/src/config/schema.rs:528:
+              b: Invalid input: expected boolean, received number; e: Invalid option: expected one of \"x\"|\"y\"; \
+              a.0: Invalid input: expected boolean, received number; o.m: Invalid input: expected number, received number"
+         );
+-        assert_eq!(validate_with(&spec, &json!({"n": null}), &env, &Infinities::default()).unwrap(), json!({"n": null}), "a real null still passes");
++        assert_eq!(
++            validate_with(&spec, &json!({"n": null}), &env, &Infinities::default()).unwrap(),
++            json!({"n": null}),
++            "a real null still passes"
++        );
+         let mut root = Infinities::default();
+         root.record(Vec::new(), Sign::Negative);
+         assert_eq!(validate_with(&spec, &Value::Null, &env, &root).unwrap_err(), "(root): Invalid input: expected object, received number");
+EXIT-fmt=1
+EXIT=1

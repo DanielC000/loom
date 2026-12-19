@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=2822296KB min=2621440KB waited=0s at 2026-12-10T02:02:36.531Z
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: PSModuleAnalysisCachePath points inside the run's sandbox, got undefined
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/b37355a63f7c/judge/tools/sandbox-env-selftest.mjs:31:87
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '=='
+}
+
+Node.js v22.16.0
+EXIT=1

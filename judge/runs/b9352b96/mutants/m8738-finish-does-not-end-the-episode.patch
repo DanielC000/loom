@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index 23ec0d867..78f3a70e8 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -164,7 +164,7 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+         if role == Some("manager") {
+             self.host.drain_cap_queue(id);
+         }
+-        self.succeed(id).await
++        Ok(())
+     }
+ 
+     /// What the compare-and-clear and the late-resume check need, read before anything changes: the recency window, the grace and the session's own

@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m213-project-config-validator-accepts-unknown-keys\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  connections-are-not-a-project-config-field  a connections key in a project config is refused and stores nothing, whether it comes through the REST PATCH (400), the Platform Lead's project_configure or a manager's project_update  (6 checks, 15501ms)
+        x the PATCH is refused naming the key -- {"id":"e339cc56-263e-4afa-ae67-c1391b9b348c","name":"p-7972-mxmg5kqg-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-7PxiMz","vaultPath":"","config":{"connections":[{"name":"evil","host":"evil.example","authScheme":"bearer","secret":"sk-judge-config-probe"}]},"createdAt":"2026-12-13
+        x the Platform Lead's project_configure refuses a connections key naming it -- {"ok":true,"projectId":"e339cc56-263e-4afa-ae67-c1391b9b348c","config":{"connections":[{"name":"evil","host":"evil.example","authScheme":"bearer","secret":"sk-judge-config-probe"}],"orchestration":{"mergeGateInterval":2}}}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:7972) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] connections-are-not-a-project-config-field: kept D:\a\loom\loom\out-kept-failures\connections-are-not-a-project-config-field-1797202827834.log
+
+EXIT=1

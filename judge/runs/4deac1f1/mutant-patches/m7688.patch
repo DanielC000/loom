@@ -1,0 +1,13 @@
+diff --git a/crates/loom-session/src/actor.rs b/crates/loom-session/src/actor.rs
+index 3594e899b..f53e761b1 100644
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -368,7 +368,7 @@ impl Actor {
+             "[rate-limit-resume] invoked"
+         );
+         let was_held = std::mem::take(&mut self.holds.rate_limited);
+-        if let Some(last) = self.last_prompt.clone().filter(|_| was_held && !self.phase.is_busy()) {
++        if let Some(last) = self.last_prompt.clone().filter(|_| !self.phase.is_busy()) {
+             let racing = matches!(self.phase, Phase::Stopping { .. })
+                 || self.holds.drain_held
+                 || self.holds.boot_dialog_blocked

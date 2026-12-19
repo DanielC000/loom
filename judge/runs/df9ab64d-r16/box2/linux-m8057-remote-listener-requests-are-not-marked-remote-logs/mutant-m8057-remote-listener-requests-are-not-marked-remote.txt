@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-157c13bff5f1106f4d616b910b7f152ebb4ea50f-f2352876-lane2/packages/daemon/.judge-mutant-m8057-remote-listener-requests-are-not-marked-remote/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-class  with remote access enabled on a loopback-range bind, a gateway token and a TLS pair, the daemon opens a second listener on its own port that speaks TLS only (the loopback listener stays plain HTTP), where a request without a token is refused with the token-required body even from a loopback peer, a write is Tier-0 forbidden even with a token, the browser origin must be the listener's own, and a WebSocket upgrade is forwarded  (13 checks, 4452ms)
+        x (A) a loopback peer on the remote port without a token is refused with the token-required body -- expected [401,{"error":"unauthorized","code":"gateway-token-required","hint":"This remote request needs a gateway token: send it as `Authorization: Bearer <token>`."}] got [200,{"version":"0.32.0"}]
+        x (A) a write over the remote port is Tier-0 forbidden even with a valid token -- expected [403,{"error":"forbidden"}] got [401,{"error":"unauthorized — see `loom open` for how to obtain the local access credential"}]
+        x (A) the listener's own origin with the token is served -- expected 200 got 403
+        x (A) a loopback origin on the remote port is refused as cross-origin -- expected [403,{"error":"cross-origin request refused"}] got [200,{"version":"0.32.0"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:649793) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-class: kept <home>/loom-judge/r-157c13bff5f1106f4d616b910b7f152ebb4ea50f-f2352876/out-kept-failures-linux-m8057-remote-listener-requests-are-not-marked-remote/rest-remote-listener-is-a-separate-tls-server-whose-every-request-is-remote-clas-1797501704502.log
+
+EXIT=1

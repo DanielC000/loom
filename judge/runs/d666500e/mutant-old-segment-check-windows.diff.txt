@@ -1,0 +1,14 @@
+Crate-local mutant for the Windows leg (card d666500e, fix round): restores the pre-fix single_segment check, which looks only for separators and so lets a
+drive-prefixed id ("C:", "C:foo", "D:foo") through on Windows, where `Path::join` then replaces the archives root. Apply on top of the fix-round tip. ONLY the
+`#[cfg(windows)]` test `on_windows_a_drive_prefixed_snapshot_id_is_refused_because_join_would_replace_the_root` can go RED: the old check refuses everything in the
+all-platform test `a_snapshot_id_is_one_normal_path_component_and_nothing_else`, so that test stays green with the mutant. The mutant therefore SURVIVES on Linux
+(mutants-fix1.txt, `d28`) and is KILLED on Windows (win-mutant/, run 47599253070: that one test fails on "C:"). Verify with: cargo test -p loom-gateway --lib archive_routes::tests
+
+--- a/crates/loom-gateway/src/archive_routes.rs
++++ b/crates/loom-gateway/src/archive_routes.rs
+@@ -61,4 +61,3 @@
+     pub(super) fn single_segment(name: &str) -> bool {
+-        let mut parts = Path::new(name).components();
+-        matches!((parts.next(), parts.next()), (Some(std::path::Component::Normal(part)), None) if part == name) && !name.contains('\0')
++        !name.is_empty() && name != "." && name != ".." && !name.contains(['/', '\\', '\0'])
+     }

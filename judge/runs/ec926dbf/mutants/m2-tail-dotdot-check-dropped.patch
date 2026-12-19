@@ -1,0 +1,12 @@
+--- a/crates/loom/src/real_home/physical.rs
++++ b/crates/loom/src/real_home/physical.rs
+@@ -10,9 +10,6 @@
+ #[cfg(unix)]
+ pub fn ambiguity(home: &Path) -> Option<AmbiguousReason> {
+     let Some(walked) = walk(home) else { return Some(AmbiguousReason::PhysicallyUnresolvable) };
+-    if walked.tail_has_dotdot {
+-        return Some(AmbiguousReason::TailDotDot);
+-    }
+     (walked.path != super::canonical_home(home)).then_some(AmbiguousReason::Mismatch)
+ }
+

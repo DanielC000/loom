@@ -1,0 +1,18 @@
+{
+  "mode": "scenarios",
+  "oses": ["linux", "windows"],
+  "target": "rust",
+  "scenarios": [
+    "seq-finding-resume-ignores-the-task-holder",
+    "db-task-claim-restore-and-resume-of-a-stopped-worker-are-refused-while-another-worker-holds-its-task-and-allowed-once-it-stops",
+    "db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-merge-for-its-task-is-in-flight-and-allowed-after-it-settles",
+    "db-resume-lets-a-human-force-a-retired-recycle-successor-once-and-the-next-automatic-wake-refuses-it-again",
+    "db-a-resume-that-throws-leaves-the-session-exited-and-keeps-its-archive-state-and-lineage",
+    "db-a-a-resume-of-an-exited-manager-in-a-barred-project-is-refused-and-leaves-its-live-worker-alone",
+    "rest-setup-sessions-refuse-a-fork-or-resume-beside-another-live-setup-session-and-allow-both-when-none-is-live",
+    "session-archive-list-restore-and-delete",
+    "session-stop-resume"
+  ],
+  "tag": "scenarios",
+  "retention_days": 7
+}

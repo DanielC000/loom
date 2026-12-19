@@ -1,0 +1,19 @@
+diff --git a/crates/loom-store/src/merge_reconcile_wedges.rs b/crates/loom-store/src/merge_reconcile_wedges.rs
+index 8014bdce9..7679d274e 100644
+--- a/crates/loom-store/src/merge_reconcile_wedges.rs
++++ b/crates/loom-store/src/merge_reconcile_wedges.rs
+@@ -167,7 +167,13 @@ impl Store {
+     /// Marks the entry escalated. True only for the one call that flipped it, so exactly one caller sends the nudge. False when the session is not
+     /// tracked or already escalated. (The reference returns nothing and relies on its single thread.)
+     pub async fn merge_reconcile_wedge_mark_escalated(&self, session_id: String) -> Result<bool, StoreError> {
+-        self.call(move |conn| mark_escalated(conn, &session_id)).await
++        let rows = self.call(meta_blob::load::<MergeReconcileWedge>).await?;
++        let next = with_escalated(rows, &session_id);
++        let flipped = next.is_some();
++        if let Some(next) = next {
++            self.call(move |conn| meta_blob::store(conn, &next)).await?;
++        }
++        Ok(flipped)
+     }
+ 
+     pub async fn merge_reconcile_wedge_clear(&self, session_id: String) -> Result<(), StoreError> {

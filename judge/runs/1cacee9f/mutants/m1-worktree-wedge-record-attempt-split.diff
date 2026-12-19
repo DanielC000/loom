@@ -1,0 +1,16 @@
+diff --git a/crates/loom-store/src/worktree_wedges.rs b/crates/loom-store/src/worktree_wedges.rs
+index 15f59b594..7d8e0395b 100644
+--- a/crates/loom-store/src/worktree_wedges.rs
++++ b/crates/loom-store/src/worktree_wedges.rs
+@@ -176,7 +176,10 @@ impl Store {
+         repo_path: String,
+         reason: String,
+     ) -> Result<WedgedWorktree, StoreError> {
+-        self.call(move |conn| record_attempt(conn, &worktree_path, &repo_path, &reason)).await
++        let raw = self.call(meta_blob::load::<WedgedWorktree>).await?;
++        let (next, entry) = with_attempt(raw, &worktree_path, &repo_path, &reason, &iso_now());
++        self.call(move |conn| meta_blob::store(conn, &next)).await?;
++        Ok(entry)
+     }
+ 
+     /// Parks the directory for a human. True when this call parked it; false when it was not tracked or was already parked.

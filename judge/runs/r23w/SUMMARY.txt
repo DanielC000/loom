@@ -1,0 +1,25 @@
+sourceTree=12baaadd6cfea6423f9996dff0dcfcb9929f58e2
+snapshotTree=268824eb032205763da12d7a17299f286f206c0d
+jobsPlanned=13
+mode=mutants
+tag=r23d-mut
+oses=windows
+mutantsRun=m00-control-identity,m7618-batch-landing-records-no-ledger-row-r23,m7619-ledger-row-membership-never-accepts-an-intermediate-r23,m7620-ledger-direct-row-tip-check-is-off-r23,m7621-platform-prompt-migration-refreshes-any-row-r23,m7622-platform-prompt-migration-marker-guard-is-off-r23,m7623-platform-prompt-migration-stamps-without-a-home-r23,m7624-platform-prompt-migration-never-rewrites-a-prior-row-r23,m7625-companion-home-backfills-from-the-first-row-whatever-the-count-r23,m7626-companion-home-migration-keeps-the-legacy-key-r23,m7627-companion-home-migration-accepts-any-parsed-blob-r23,m7628-companion-home-backfill-changes-the-chat-id-r23,m7629-context-watcher-ignores-a-nudge-held-for-the-next-turn-r23
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1
+windows-m7618-batch-landing-records-no-ledger-row-r23	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1
+windows-m7619-ledger-row-membership-never-accepts-an-intermediate-r23	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1
+windows-m7620-ledger-direct-row-tip-check-is-off-r23	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1
+windows-m7621-platform-prompt-migration-refreshes-any-row-r23	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1
+windows-m7622-platform-prompt-migration-marker-guard-is-off-r23	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1
+windows-m7623-platform-prompt-migration-stamps-without-a-home-r23	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1
+windows-m7624-platform-prompt-migration-never-rewrites-a-prior-row-r23	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1
+windows-m7625-companion-home-backfills-from-the-first-row-whatever-the-count-r23	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1
+windows-m7626-companion-home-migration-keeps-the-legacy-key-r23	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1
+windows-m7627-companion-home-migration-accepts-any-parsed-blob-r23	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1
+windows-m7628-companion-home-backfill-changes-the-chat-id-r23	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1
+windows-m7629-context-watcher-ignores-a-nudge-held-for-the-next-turn-r23	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b58166f72264cf24de396baf1e627574183ceda1	run=49944558730.1

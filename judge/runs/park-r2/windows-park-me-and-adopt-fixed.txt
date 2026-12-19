@@ -1,0 +1,12 @@
+judge source sha: c83b4217feab20c84697d1456bd5791723bf8cf2
+RAM-GATE FreePhysicalMemory=2626132KB min=2621440KB waited=11s at 2026-12-05T04:33:40.216Z
+(node:53636) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+PASS  platform-adopt-orphaned-workers-takes-a-stopped-managers-parked-workers-and-the-new-manager-can-unpark-and-resume-them  session_adopt_orphaned_workers of a stopped manager whose only worker is parked is accepted and answers that worker, re-parents it to the new manager (parked and unarchived), the new manager unparks it, and after a worker_stop the new manager's worker_resume of it is accepted  (6 checks, 41623ms)
+PASS  worker-park-me-with-manager-direction-queued-is-refused-at-the-call-and-a-gate-at-the-turn-end-leaves-the-worker-live-with-its-wake  a worker's park_me while a manager message waits in its queue is refused queued-direction with nothing scheduled, and a park_me whose worker then starts a gate self-check that is still running when the turn ends is not parked at the edge: it stays live and keeps its wake, and one worker_park_wake_deferred event names the refused park  (8 checks, 76338ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/2 scenarios green, 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

@@ -1,0 +1,5 @@
+m6695: the closed flag no longer refuses a start (spec mutants-r4.json)
+file: crates/loom-session/src/registry.rs, in `SessionRegistry::reserve`
+-        if self.inner.closed.load(Ordering::SeqCst) {
++        if false {
+red log: mut-r4-m6695-m6696.txt (KILLED by a_resume_held_before_its_start_is_refused_once_the_daemon_is_stopping_and_the_store_closes)

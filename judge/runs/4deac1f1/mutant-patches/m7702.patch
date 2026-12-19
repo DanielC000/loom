@@ -1,0 +1,16 @@
+diff --git a/crates/loom/src/rate_limit/clear.rs b/crates/loom/src/rate_limit/clear.rs
+index 446347d50..d687bde7e 100644
+--- a/crates/loom/src/rate_limit/clear.rs
++++ b/crates/loom/src/rate_limit/clear.rs
+@@ -94,10 +94,7 @@ impl<H: RateLimitHost + 'static> Inner<H> {
+ 
+     async fn clear_hold(&self) -> Result<HoldCleared, String> {
+         let had_latch = self.had_hit().await;
+-        if let Err(message) = self.drop_record().await {
+-            tracing::error!(%message, "[usage] clear-hold refused: the usage record could not be cleared, so no session was touched");
+-            return Err(message);
+-        }
++        let _ = self.drop_record().await;
+         let rows = self.store.session_rate_limited().await.map_err(|error| error.to_string())?;
+         let mut resumed = 0;
+         for row in rows {

@@ -1,0 +1,77 @@
+RAM-GATE FreePhysicalMemory=2320592KB min=524288KB waited=0s at 2026-12-10T05:33:11.042Z
+judgebox run, commit 5ee331db5807f502b298ef8a92af4ea1b2998bf8 tree 0e5fec279fcdbb69384c5b452ae0f68a3c620e64 (card 0a9c4778, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10332124 kB
+Diff in <home>/loom-judge/0a9c4778-fmt-38060/crates/loom/src/resume/tests/fleet.rs:139:
+     assert!(!holder.is_transient());
+     assert!(pending().is_transient());
+     assert!(!ResumeError::Start(StartError::Duplicate("w1".to_owned())).is_transient());
+-    assert!(!ResumeError::Claim(ClaimRefused::spawn_in_flight(ClaimMode::Resume, None)).is_transient(), "a boot pass skips a refused claim, it does not retry it");
++    assert!(
++        !ResumeError::Claim(ClaimRefused::spawn_in_flight(ClaimMode::Resume, None)).is_transient(),
++        "a boot pass skips a refused claim, it does not retry it"
++    );
+ }
+ 
+ fn held_by_a_live_worker() -> ResumeError {
+Diff in <home>/loom-judge/0a9c4778-fmt-38060/crates/loom/src/resume/tests/fleet.rs:153:
+     let report = resume_fleet(&resumer, &[worker("w1"), manager, worker("w2")], policy(5, 30), &live()).await;
+     let reason = "cannot resume this worker: its task already has a live worker (w9); stop or recycle it before resuming";
+     assert_eq!(report.task_claim_skipped, [Skipped { session_id: "w1".to_owned(), reason: reason.to_owned() }]);
+-    assert_eq!(report.failed.iter().map(|f| f.session_id.as_str()).collect::<Vec<_>>(), ["m1", "w2"], "a non-worker refusal and an ordinary one fail");
++    assert_eq!(
++        report.failed.iter().map(|f| f.session_id.as_str()).collect::<Vec<_>>(),
++        ["m1", "w2"],
++        "a non-worker refusal and an ordinary one fail"
++    );
+     assert!(report.resumed.is_empty() && report.interrupted.is_empty());
+ }
+ 
+Diff in <home>/loom-judge/0a9c4778-fmt-38060/crates/loom/src/resume.rs:35:
+ 
+ use assemble::{resolved_start, resume_skills, ResumeFacts};
+ use checks::{row_refusal, Checks};
+-pub use fleet::{resume_fleet, FleetEntry, FleetReport, FleetResumer, RetryPolicy, Skipped};
+ pub use error::{ResumeError, MANAGER_SESSION_BARRED, SETUP_SESSION_RESUME_BARRED};
++pub use fleet::{resume_fleet, FleetEntry, FleetReport, FleetResumer, RetryPolicy, Skipped};
+ pub use probes::{FsProbes, Probes};
+ 
+ #[derive(Debug, Clone, Copy, Default)]
+Diff in <home>/loom-judge/0a9c4778-fmt-38060/crates/loom/src/start/tests.rs:315:
+     let vars = [(OsString::from("LOOM_HOME"), fx.loom_home.clone().into_os_string()), (OsString::from("LOOM_PORT"), OsString::from("0"))];
+     let rebooted = Env::from_vars(vars, Some(fx.claude_home.clone())).unwrap();
+     let prepared = crate::boot::prepare(&rebooted, &crate::stopping::BootProgress::default()).await.unwrap();
+-    assert_eq!(prepared.recovered.iter().map(|s| (s.id.as_str(), s.busy)).collect::<Vec<_>>(), [("s1", true)], "the pre-update row, busy included");
++    assert_eq!(
++        prepared.recovered.iter().map(|s| (s.id.as_str(), s.busy)).collect::<Vec<_>>(),
++        [("s1", true)],
++        "the pre-update row, busy included"
++    );
+     let now = prepared.store.session_get("s1".to_owned()).await.unwrap().expect("the row");
+     assert_eq!((now.process_state.as_str(), now.busy), ("exited", false));
+     let at = |step| prepared.trace.iter().position(|s| *s == step);
+Diff in <home>/loom-judge/0a9c4778-fmt-38060/crates/loom/tests/boot_order.rs:320:
+     assert_eq!(BOOT_ORDER.iter().find(|(s, _)| *s == Step::ReconcileSessions).map(|(_, port)| *port), Some(Port::Ported));
+ }
+ 
+-const PLANT_LIVE: &str = "INSERT INTO projects (id, name, repo_path, vault_path, created_at) VALUES ('p', 'p', '/r', '/v', '2026-01-01T00:00:00.000Z');
++const PLANT_LIVE: &str =
++    "INSERT INTO projects (id, name, repo_path, vault_path, created_at) VALUES ('p', 'p', '/r', '/v', '2026-01-01T00:00:00.000Z');
+     INSERT INTO agents (id, project_id, name) VALUES ('a', 'p', 'a');
+     INSERT INTO sessions (id, project_id, agent_id, cwd, process_state, busy, created_at, last_activity)
+     VALUES ('s-live', 'p', 'a', '/w', 'live', 1, '2026-01-01T00:00:00.000Z', '2026-01-01T00:00:00.000Z'),
+Diff in <home>/loom-judge/0a9c4778-fmt-38060/crates/loom/tests/boot_order.rs:339:
+     let second = prepare(&home.env()?).await?;
+     let mut recovered: Vec<_> = second.recovered.iter().map(|s| (s.id.as_str(), s.process_state.as_str(), s.busy)).collect();
+     recovered.sort_unstable();
+-    assert_eq!(recovered, [("s-live", "live", true), ("s-start", "starting", false)], "the rows as the last run left them, the exited one omitted");
++    assert_eq!(
++        recovered,
++        [("s-live", "live", true), ("s-start", "starting", false)],
++        "the rows as the last run left them, the exited one omitted"
++    );
+     for id in ["s-live", "s-start", "s-done"] {
+         let row = second.store.session_get(id.to_owned()).await?.ok_or("the row")?;
+         assert_eq!((row.process_state.as_str(), row.busy), ("exited", false), "{id}");
+EXIT-fmt=1
+EXIT=1

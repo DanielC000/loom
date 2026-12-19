@@ -1,0 +1,18 @@
+{
+  "mode": "mutants",
+  "oses": ["windows", "linux"],
+  "mutants": [
+    "m8020-the-persona-reinject-is-stored-as-an-owner-message-before-the-new-archive",
+    "m8021-the-weekly-cap-sentinel-never-matches-the-engines-reply",
+    "m8022-the-weekly-cap-sentinel-ignores-the-reset-clock-time",
+    "m8023-the-weekly-cap-sentinel-matches-every-reply",
+    "m8024-a-rate-limit-clear-replays-the-last-prompt-into-a-busy-session",
+    "m8026-the-vault-lint-hook-is-scoped-to-another-folder-than-the-projects-vault",
+    "m8027-a-verdict-reusing-merge-confirm-leaves-the-workers-queued-idle-notice-in-place",
+    "m8028-the-manager-idle-watcher-refreshes-the-linked-fixes-of-its-own-board",
+    "m8029-every-parked-chain-has-its-notice-suppressed-as-a-duplicate",
+    "m8030-a-newer-directive-never-supersedes-an-older-wedged-one"
+  ],
+  "tag": "ec1fe86d-r13-mut",
+  "retention_days": 7
+}

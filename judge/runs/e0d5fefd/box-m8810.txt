@@ -1,0 +1,142 @@
+RAM-GATE FreePhysicalMemory=26413548KB min=524288KB waited=0s at 2026-12-19T16:31:33.484Z
+# source sha (git get-tar-commit-id of the uploaded archive): 7a6560d6dc69ab0cbd00956fa71add6ac9ea6dce
+# leg: mutant-engine  args: m8810-seen-keyed-by-unresolved-root.patch relocated_root
+DISK-FREE-KB 108165236
+MEM MemAvailable: 10754504 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling stable_deref_trait v1.2.1
+   Compiling libc v0.2.191
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling thiserror v1.0.69
+   Compiling cfg_aliases v0.1.1
+   Compiling smallvec v1.16.5
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling autocfg v1.5.1
+   Compiling serde_core v1.0.229
+   Compiling num-traits v0.2.19
+   Compiling nix v0.28.0
+   Compiling zmij v1.0.23
+   Compiling anyhow v1.0.104
+   Compiling cfg-if v1.0.5
+   Compiling errno v0.3.15
+   Compiling thiserror v2.0.21
+   Compiling hashbrown v0.17.1
+   Compiling percent-encoding v2.3.2
+   Compiling once_cell v1.21.4
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.154
+   Compiling serde v1.0.229
+   Compiling bitflags v2.13.2
+   Compiling pin-project-lite v0.2.17
+   Compiling unicode-general-category v1.1.0
+   Compiling synstructure v0.14.0
+   Compiling indexmap v2.14.2
+   Compiling tracing-core v0.1.36
+   Compiling thiserror-impl v1.0.69
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling filedescriptor v0.8.3
+   Compiling zerovec v0.11.9
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling zerotrie v0.2.5
+   Compiling tokio-macros v2.7.2
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling form_urlencoded v1.2.2
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling signal-hook-registry v1.4.8
+   Compiling serial2 v0.2.39
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling itoa v1.0.19
+   Compiling foldhash v0.2.0
+   Compiling downcast-rs v1.2.1
+   Compiling idna_adapter v1.2.2
+   Compiling tinyvec v1.13.3
+   Compiling idna v1.1.0
+   Compiling memchr v2.8.3
+   Compiling iana-time-zone v0.1.65
+   Compiling log v0.4.35
+   Compiling shell-words v1.1.1
+   Compiling portable-pty v0.9.0
+   Compiling unicode-normalization v0.1.24
+   Compiling url v2.5.8
+   Compiling chrono v0.4.45
+   Compiling tokio v1.54.1
+   Compiling tracing v0.1.44
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/e0d5fefd-r5/tree-mutant/crates/loom-fspath)
+   Compiling base64 v0.23.1
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/e0d5fefd-r5/tree-mutant/crates/loom-contract)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/e0d5fefd-r5/tree-mutant/crates/loom-pty)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/e0d5fefd-r5/tree-mutant/crates/loom-engine)
+warning: function `resolved_text` is never used
+  --> crates/loom-engine/src/deny_rules.rs:83:4
+   |
+83 | fn resolved_text(root: &str, platform: EnvPlatform) -> String {
+   |    ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom-engine` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.49s
+     Running unittests src/lib.rs (<home>/loom-judge/e0d5fefd-mutant-target/debug/deps/loom_engine-c6df2f5e6aec3901)
+
+running 17 tests
+test deny_rules::tests::a_relocated_root_adds_its_absolute_forms_beside_the_home_relative_rule_never_instead_of_it ... ok
+test deny_rules::tests::relocated_root::a_blanket_role_gets_the_realpath_rules_and_a_worker_only_its_own_list ... ok
+test deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_posix ... ok
+test deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_windows ... ok
+test deny_rules::tests::relocated_root::a_link_at_projects_is_denied_by_its_realpath ... ok
+test deny_rules::tests::relocated_root::a_case_variant_realpath_gets_no_separate_rule_on_windows_and_a_short_name_alias_does ... ok
+test deny_rules::tests::relocated_root::a_clean_alias_of_a_bracketed_real_dir_is_refused ... ok
+test deny_rules::tests::relocated_root::a_link_at_the_config_dir_is_denied_even_while_its_projects_does_not_exist_yet ... ok
+test deny_rules::tests::relocated_root::a_posix_realpath_differing_only_by_a_backslash_is_refused_and_emits_no_duplicate_under_the_opt_out ... ok
+test deny_rules::tests::relocated_root::an_unaliased_config_dir_gets_the_raw_rules_alone ... ok
+test deny_rules::tests::relocated_root::an_unset_config_dir_never_asks_for_a_realpath ... ok
+test deny_rules::tests::relocated_root::another_projects_rules_follow_every_base ... ok
+test deny_rules::tests::relocated_root::a_relative_config_dir_with_no_alias_gets_the_raw_rules_alone ... FAILED
+test deny_rules::tests::relocated_root::both_realpaths_are_denied_once_each_when_they_differ ... ok
+test deny_rules::tests::relocated_root::real_links::a_real_link_at_the_config_dir_is_denied_by_its_real_projects_dir_even_before_that_exists ... ok
+test deny_rules::tests::relocated_root::real_links::an_unaliased_real_dir_adds_nothing_to_the_raw_rules ... ok
+test deny_rules::tests::relocated_root::real_links::a_real_link_at_projects_is_denied_by_its_real_target ... ok
+
+failures:
+
+---- deny_rules::tests::relocated_root::a_relative_config_dir_with_no_alias_gets_the_raw_rules_alone stdout ----
+
+thread 'deny_rules::tests::relocated_root::a_relative_config_dir_with_no_alias_gets_the_raw_rules_alone' (1343894) panicked at crates/loom-engine/src/deny_rules/tests/relocated_root.rs:110:9:
+assertion `left == right` failed: no-such-relative-cfg-dir: ["Read(~/.claude/projects/**)", "Read(/no-such-relative-cfg-dir/projects/**)", "Read(<home>/loom-judge/e0d5fefd-r5/tree-mutant/crates/loom-engine/no-such-relative-cfg-dir/projects/**)"]
+  left: 3
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    deny_rules::tests::relocated_root::a_relative_config_dir_with_no_alias_gets_the_raw_rules_alone
+
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 561 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-engine --lib`
+error: 1 target failed:
+    `-p loom-engine --lib`
+EXIT-mutant-m8810-seen-keyed-by-unresolved-root.patch=101
+EXIT=101
+EXIT=0

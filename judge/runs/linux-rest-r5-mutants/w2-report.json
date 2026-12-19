@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2322-park-drops-the-reset-buffer",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(3) it parks the session until exactly the reset plus the ten second buffer -- expected \"2026-11-23T17:28:42.000Z\" got \"2026-11-23T17:28:32.000Z\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) it parks the session until exactly the reset plus the ten second buffer -- expected \"2026-11-23T17:29:17.000Z\" got \"2026-11-23T17:29:07.000Z\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) it parks the session until exactly the reset plus the ten second buffer -- expected \"2026-11-23T17:29:53.000Z\" got \"2026-11-23T17:29:43.000Z\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ccbd5b54d4d28193e46719891e92b0b44a31f1f4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2323-cap-arms-no-latch",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(2) the latch is armed and the file records a hit time but no reset -- expected [true,\"string\",false] got [false,\"undefined\",false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the latch is armed and the file records a hit time but no reset -- expected [true,\"string\",false] got [false,\"undefined\",false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the latch is armed and the file records a hit time but no reset -- expected [true,\"string\",false] got [false,\"undefined\",false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ccbd5b54d4d28193e46719891e92b0b44a31f1f4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2324-latch-drops-the-reset",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(4) the latch file now records that far reset, exactly, and the latch is armed -- expected [\"2026-11-23T23:33:17.000Z\",true] got [null,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) the latch file now records that far reset, exactly, and the latch is armed -- expected [\"2026-11-23T23:33:52.000Z\",true] got [null,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) the latch file now records that far reset, exactly, and the latch is armed -- expected [\"2026-11-23T23:34:28.000Z\",true] got [null,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ccbd5b54d4d28193e46719891e92b0b44a31f1f4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ },
+ {
+  "id": "m2325-latch-ignores-the-recency-floor",
+  "firstPass": "killed",
+  "scenario": "hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer",
+  "check": "(3) a reset inside the six hour recency window is not written to the latch file, which stays armed by its hit time -- expected [true,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) a reset inside the six hour recency window is not written to the latch file, which stays armed by its hit time -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) a reset inside the six hour recency window is not written to the latch file, which stays armed by its hit time -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ccbd5b54d4d28193e46719891e92b0b44a31f1f4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T21:17:28.497Z"
+ }
+]

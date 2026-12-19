@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-session-moves-and-both-requests-lists-show-both-fields  a question's filing session never changes across two manager recycles while its routing session moves to each successor in turn, and the successor's requests_list and the auditor's requests_list both show the routing session as loomSessionId and the original filer as filedBySessionId  (7 checks, 58420ms)
+        x (3) the manager's requests_list shows the routing session and the original filer -- expected ["9a7096b8-bd8f-4496-a040-763559e188c9","298c3953-92b4-42f4-9417-6b297a957c73"] got ["9a7096b8-bd8f-4496-a040-763559e188c9","9a7096b8-bd8f-4496-a040-763559e188c9"]
+        x (4) the auditor's requests_list shows the same two fields -- expected ["9a7096b8-bd8f-4496-a040-763559e188c9","298c3953-92b4-42f4-9417-6b297a957c73"] got ["9a7096b8-bd8f-4496-a040-763559e188c9","9a7096b8-bd8f-4496-a040-763559e188c9"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:21020) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-session-moves-and-both-requests-lists-show-both-fields: kept <home>\AppData\Local\Temp\judge-failures\mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-se-1795888806013.log
+
+EXIT=1

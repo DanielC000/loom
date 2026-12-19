@@ -1,0 +1,14 @@
+RAM-GATE FreePhysicalMemory=5425152KB min=524288KB waited=0s at 2026-12-09T12:11:49.719Z
+judgebox run, commit 860534d2fdc8e8e6c5880d46e86c1d1110cad4f9 tree 109536cf981aa2ac681f1ef35a1b865bd479f63d (card d1f7da42, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/d1f7da42/mutants.json m6688
+MEM MemAvailable: 11779428 kB
+== control (unmutated): loom-gateway lib a_pump_blocked_writing  ran=1 failed=0
+== m6688 a-blocked-write-ignores-the-hub-stop  file=crates/loom-gateway/src/fleet.rs  filter=a_pump_blocked_writing
+-  () = hub.stopped.cancelled() => Written::Stopped,
++  () = std::future::pending::<()>() => Written::Stopped,
+m6688 KILLED ran=1 failed=1
+test fleet::tests::a_pump_blocked_writing_to_a_peer_that_never_reads_still_ends_when_the_hub_stops ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 602 filtered out; finished in 30.62s
+thread 'fleet::tests::a_pump_blocked_writing_to_a_peer_that_never_reads_still_ends_when_the_hub_stops' (3412855) panicked at crates/loom-gateway/src/fleet.rs:422:70:
+EXIT-mutants=0
+EXIT=0

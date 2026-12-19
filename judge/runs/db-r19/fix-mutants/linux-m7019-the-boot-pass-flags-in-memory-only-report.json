@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7019-the-boot-pass-flags-in-memory-only",
+  "firstPass": "killed",
+  "scenario": "db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others",
+  "check": "(setup) the stored flag of the last legacy row is set by the boot",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the stored flag of the last legacy row is set by the boot",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the stored flag of the last legacy row is set by the boot",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ab5cccbad3e83d08801bf9733042347e46fb1ddd",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T04:43:41.493Z"
+ }
+]

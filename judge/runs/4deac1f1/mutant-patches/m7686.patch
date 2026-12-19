@@ -1,0 +1,12 @@
+diff --git a/crates/loom-session/src/actor.rs b/crates/loom-session/src/actor.rs
+index 3594e899b..7c84ce8f3 100644
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -344,7 +344,6 @@ impl Actor {
+             }
+             HookKind::StopFailure { rate_limited: true } => {
+                 self.set_busy(false);
+-                self.holds.rate_limited = true;
+             }
+             _ => {}
+         }

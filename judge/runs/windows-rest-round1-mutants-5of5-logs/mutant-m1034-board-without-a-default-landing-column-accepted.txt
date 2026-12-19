@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-kanban-layout-needs-one-landing-and-one-terminal-column-and-unique-keys  a config PATCH of kanbanColumns that is empty, repeats a key, lacks or doubles the default-landing or terminal role, is roleless, or repeats another role is a 400 that leaves the stored board alone, while a minimal two-column board and an omitted layout are accepted  (20 checks, 2414ms)
+        x no default-landing column is refused 400 naming the layout -- 200 {"id":"65cbffe1-e627-4ba3-915b-e3474daeb6b2","name":"p-10388-mwkhsur0-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-u0E6qu","vaultPath":"","config":{"kanbanColumns":[{"key":"todo","label"
+        x two default-landing columns is refused 400 naming the layout -- 200 {"id":"65cbffe1-e627-4ba3-915b-e3474daeb6b2","name":"p-10388-mwkhsur0-1","repoPath":"<home>\\AppData\\Local\\Temp\\ljr-u0E6qu","vaultPath":"","config":{"kanbanColumns":[{"key":"a","label":"A
+        x two default-landing columns: the stored board is unchanged -- expected ["todo","done"] got ["a","b","c"]
+        x two terminal columns: the stored board is unchanged -- expected ["todo","done"] got ["a","b","c"]
+        x a repeated review role: the stored board is unchanged -- expected ["todo","done"] got ["a","b","c"]
+        x and leaves the board -- expected ["todo","done"] got ["a","b","c"]
+
+0/1 scenarios green (stopped at first red: --bail), 20 checks, 0 skipped
+
+--- stderr ---
+(node:10388) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

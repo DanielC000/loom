@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11077572KB min=2621440KB waited=0s at 2026-12-08T09:09:53.712Z
+OK   m6331-the-batch-does-not-skip-a-policy-blocked-candidate  exit=1  killed (rule-3 confirmed) by merge-batch-lands-the-unblocked-candidates-and-reports-the-policy-blocked-one-not-started-until-its-policy-is-met: x the unblocked candidates landed and the blocked one did not -- expected [["loom/67f7739c24ed","loom/f06707b65a73"],false,true,true] got [["loom/67f7  330s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

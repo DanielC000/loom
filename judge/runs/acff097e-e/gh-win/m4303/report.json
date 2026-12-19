@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4303-quarantine-raiser-verdict-is-never-replayed",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-batch-raise",
+  "check": "the same batch asked again while its latch stands gets the raising op's own verdict, landing nothing -- expected [false,\"48dea922-be1e-4e91-85ed-2cf43da6e1d1\",[],[[\"348557a7-e43d-498f-be27-cf9b6e7ade23\",false,\"fast-forward merge's git process tree could not be confirmed dead after a kill — refusing furt",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the same batch asked again while its latch stands gets the raising op's own verdict, landing nothing -- expected [false,\"26dbdd86-96cc-4f16-86fd-d80210ac2f28\",[],[[\"42c9d896-8669-4e15-a3b9-fbaa42b1ae8b\",false,\"fast-forward merge's git process tree could not be confirmed dead after a kill — refusing furt",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the same batch asked again while its latch stands gets the raising op's own verdict, landing nothing -- expected [false,\"bd675437-c937-43de-8b37-13bae0a6dbdb\",[],[[\"0a048e2f-d1b5-43e5-964a-4e826f6a0dcb\",false,\"fast-forward merge's git process tree could not be confirmed dead after a kill — refusing furt",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6442b2dbf1572ea0992b7d5bb5107cb5f3c5d43c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-04T17:50:24.003Z"
+ }
+]

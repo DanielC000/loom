@@ -1,0 +1,23 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8581-restart-intent-boot-never-escalates-a-parked-kickoff\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  mcp-parked-large-kickoff-is-escalated-once-at-a-restart-intent-boot-and-nudged-only-at-the-next  a large kickoff parked inside its window when a restart intent is left draws, at the boot over it, one boot-sourced kickoff_confirm_escalated event and one broken-spawn notice and no continuation nudge while its healthy sibling gets one; a second intent boot escalates nothing more and then nudges it  (15 checks, 287324ms)
+        x (2) the intent boot escalated the parked kickoff with a kickoff_confirm_escalated event -- no event within 90 s of the boot
+        x (2) its source is boot -- expected "boot" got undefined
+        x (2) and it names the parked chain's root -- expected "bc6cf06f-6f37-4dbb-ac52-172a6bc18451" got undefined
+        x (3) the manager received the broken-spawn notice
+        x (4) the parked worker was handed no continuation nudge at the boot that escalated it -- expected [] got ["[loom:daemon-restarted] (origin: agent-initiated — a daemon_restart tool call) The daemon was rebuilt + restarted and you were resumed — re-check your worktree's state. Continue your assigned task from where you left off. If you had already finished, call worker_report (done/blocked) so your manag
+        x (5) the manager got exactly one broken-spawn notice for it -- expected 1 got 0
+        x (setup) the parked worker has completed no turn before the second intent boot -- expected 0 got 2
+        x (7) the second intent boot appended no second escalation event -- expected 1 got 0
+        x (7) and sent no second notice -- expected 1 got 0
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 287 s wall
+
+--- stderr ---
+(node:7256) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-parked-large-kickoff-is-escalated-once-at-a-restart-intent-boot-and-nudged-only-at-the-next: kept D:\a\loom\loom\out-kept-failures-windows-m8581-restart-intent-boot-never-escalates-a-parked-kickoff\mcp-parked-large-kickoff-is-escalated-once-at-a-restart-intent-boot-and-nudged-o-1797682719898.log
+
+EXIT=1

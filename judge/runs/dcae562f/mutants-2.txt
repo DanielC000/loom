@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=6076740KB min=524288KB waited=0s at 2026-12-08T03:23:42.864Z
+judgebox run, commit 05f13737a71bb48a3cace4c78bb8c297b2bfbade tree 27ad5b88c8b30b9556eb1bc90ebea56eec395335 (card dcae562f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/dcae562f/mutants.json m6262
+MEM MemAvailable: 11229996 kB
+== control (unmutated): loom-engine lib trust_lock::tests  ran=44 failed=0
+== m6262 a-failed-removal-retries-with-no-sleep  file=crates/loom-engine/src/trust_lock.rs  filter=trust_lock::tests
+-  Removal::Failed => break_failure = Some("the stale lock could not be removed"),
++  Removal::Failed => { break_failure = Some("the stale lock could not be removed"); continue }
+m6262 KILLED ran=44 failed=3
+test trust_lock::tests::race::a_refused_rename_on_a_break_degrades_and_is_never_taken_for_a_removal ... FAILED
+test trust_lock::tests::a_dead_holders_lock_that_cannot_be_removed_waits_out_the_deadline_then_degrades ... FAILED
+test trust_lock::tests::race::s2_a_stale_lock_that_cannot_be_removed_feeds_the_stuck_memo_and_the_next_caller_degrades_at_once ... FAILED
+thread 'trust_lock::tests::race::a_refused_rename_on_a_break_degrades_and_is_never_taken_for_a_removal' (1841190) panicked at crates/loom-engine/src/trust_lock/tests/fake.rs:185:9:
+thread 'trust_lock::tests::a_dead_holders_lock_that_cannot_be_removed_waits_out_the_deadline_then_degrades' (1841173) panicked at crates/loom-engine/src/trust_lock/tests/fake.rs:185:9:
+thread 'trust_lock::tests::race::s2_a_stale_lock_that_cannot_be_removed_feeds_the_stuck_memo_and_the_next_caller_degrades_at_once' (1841198) panicked at crates/loom-engine/src/trust_lock/tests/fake.rs:185:9:
+EXIT-mutants=0
+EXIT=0

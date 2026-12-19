@@ -1,0 +1,70 @@
+RAM-GATE FreePhysicalMemory=2603204KB min=524288KB waited=1s at 2026-12-12T19:54:32.605Z
+judgebox run, commit b55cd2145a0e0d21476085a2c5ecd93295193c9d tree 70a255756d6075fad974755cc14131482425810d (card 01f6bce7, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/01f6bce7/mutants.json m7159 m7181 m7182 m7183 m7184 m7185 m7186
+MEM MemAvailable: 11284388 kB
+== control (unmutated): loom-mcp lib question_ask  ran=23 failed=0
+== m7159 the-notice-cap-admits-one-notice-past-the-limit  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  unwrap_or(i32::MAX)) < limit {
++  unwrap_or(i32::MAX)) <= limit {
+m7159 KILLED ran=23 failed=1
+test question_ask::tests::the_seventh_notice_in_an_hour_is_refused_and_the_sixth_is_not ... FAILED
+test result: FAILED. 22 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.20s
+thread 'question_ask::tests::the_seventh_notice_in_an_hour_is_refused_and_the_sixth_is_not' (3189635) panicked at crates/loom-mcp/src/question_ask/tests.rs:233:5:
+  left: Object {"questionId": String("fdee4513-b123-4c81-8bf1-88d84ebd3b70")}
+ right: Object {"error": String("notice rate limit reached: 6 notice(s) per hour per agent lineage (you've already filed 6 in the last hour) — this is a human-tunable project setting, not something you can raise yourself. Consolidate repeated status updates into fewer, more meaningful notices instea
+== m7181 a-null-type-is-accepted  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  #[serde(rename = "type", default, deserialize_with = "not_null")]
++  #[serde(rename = "type", default)]
+m7181 KILLED ran=23 failed=1
+test question_ask::tests::a_null_for_an_optional_argument_is_a_schema_error_and_files_nothing_while_an_unknown_value_is_still_kept ... FAILED
+test result: FAILED. 22 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.22s
+thread 'question_ask::tests::a_null_for_an_optional_argument_is_a_schema_error_and_files_nothing_while_an_unknown_value_is_still_kept' (3189979) panicked at crates/loom-mcp/src/question_ask/tests.rs:488:9:
+  left: Ok(Object {"questionId": String("89aa7dc2-6630-46fc-bb3a-af89b2214c75")})
+ right: Err(-32602)
+== m7182 a-null-provision-binding-is-accepted  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  #[serde(default, deserialize_with = "not_null", skip_serializing_if = "Option::is_none")]
++  #[serde(default, skip_serializing_if = "Option::is_none")]
+m7182 KILLED ran=23 failed=1
+test question_ask::tests::a_null_for_an_optional_argument_is_a_schema_error_and_files_nothing_while_an_unknown_value_is_still_kept ... FAILED
+test result: FAILED. 22 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.19s
+thread 'question_ask::tests::a_null_for_an_optional_argument_is_a_schema_error_and_files_nothing_while_an_unknown_value_is_still_kept' (3190352) panicked at crates/loom-mcp/src/question_ask/tests.rs:491:5:
+  left: Ok(Object {"questionId": String("daeec93e-d96d-454f-94f0-c9028979ca60")})
+ right: Err(-32602)
+== m7183 the-filer-is-stamped-with-the-project-id  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  filed_by_session_id: who.session_id().to_owned(),
++  filed_by_session_id: who.project_id().to_owned(),
+m7183 KILLED ran=23 failed=1
+test question_ask::tests::each_type_files_its_whole_row_with_the_project_the_filer_and_the_payload_that_belongs_to_it ... FAILED
+test result: FAILED. 22 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.18s
+thread 'question_ask::tests::each_type_files_its_whole_row_with_the_project_the_filer_and_the_payload_that_belongs_to_it' (3190751) panicked at crates/loom-mcp/src/question_ask/tests.rs:447:5:
+  left: [Some("0842ade8-174b-41cf-8bb0-3df83931c795"), Some("f0c3f696-4a6c-4bd6-a748-bafd20d62855"), Some("f0c3f696-4a6c-4bd6-a748-bafd20d62855"), Some("decision"), Some("D"), Some("db"), Some("[\"a\",\"b\"]"), Some("a"), Some("5d429ad4-1e3f-471a-be7f-873bc15f5cff"), None, None, None, None, None, No
+ right: [Some("0842ade8-174b-41cf-8bb0-3df83931c795"), Some("0842ade8-174b-41cf-8bb0-3df83931c795"), Some("f0c3f696-4a6c-4bd6-a748-bafd20d62855"), Some("decision"), Some("D"), Some("db"), Some("[\"a\",\"b\"]"), Some("a"), Some("5d429ad4-1e3f-471a-be7f-873bc15f5cff"), None, None, None, None, None, No
+== m7184 a-permission-ask-loses-its-requested-expiry  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  permission_expires_at: a.expires_at.clone().filter(|_| permission),
++  permission_expires_at: None,
+m7184 KILLED ran=23 failed=1
+test question_ask::tests::each_type_files_its_whole_row_with_the_project_the_filer_and_the_payload_that_belongs_to_it ... FAILED
+test result: FAILED. 22 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.19s
+thread 'question_ask::tests::each_type_files_its_whole_row_with_the_project_the_filer_and_the_payload_that_belongs_to_it' (3191124) panicked at crates/loom-mcp/src/question_ask/tests.rs:458:5:
+  left: [Some("0842ade8-174b-41cf-8bb0-3df83931c795"), Some("0842ade8-174b-41cf-8bb0-3df83931c795"), Some("f0c3f696-4a6c-4bd6-a748-bafd20d62855"), Some("permission"), Some("P"), Some("pb"), None, None, None, Some("deploy"), Some("standing"), None, None, None, Some("{\"profileId\":\"pr\",\"key\":\"k\
+ right: [Some("0842ade8-174b-41cf-8bb0-3df83931c795"), Some("0842ade8-174b-41cf-8bb0-3df83931c795"), Some("f0c3f696-4a6c-4bd6-a748-bafd20d62855"), Some("permission"), Some("P"), Some("pb"), None, None, None, Some("deploy"), Some("standing"), Some("2027-02-03T04:05:06.000Z"), None, None, Some("{\"pro
+== m7185 a-failed-insert-is-a-protocol-error-again  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  return Ok(refusal(STORE_FAULT));
++  return Err(McpError::internal_error("internal error", None));
+m7185 KILLED ran=23 failed=1
+test question_ask::tests::a_new_ask_that_cannot_be_filed_leaves_the_ask_it_would_replace_pending ... FAILED
+test result: FAILED. 22 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.19s
+thread 'question_ask::tests::a_new_ask_that_cannot_be_filed_leaves_the_ask_it_would_replace_pending' (3191452) panicked at crates/loom-mcp/src/question_ask/tests.rs:375:5:
+  left: Err(-32603)
+ right: Ok(Object {"error": String("the store could not complete this call (see the daemon log)")})
+== m7186 not-null-lets-a-null-through-for-every-optional-argument  file=crates/loom-mcp/src/handler.rs  filter=question_ask
+-  T::deserialize(d).map(Some)
++  <Option<T> as serde::Deserialize>::deserialize(d)
+m7186 KILLED ran=23 failed=1
+test question_ask::tests::a_null_for_an_optional_argument_is_a_schema_error_and_files_nothing_while_an_unknown_value_is_still_kept ... FAILED
+test result: FAILED. 22 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.19s
+thread 'question_ask::tests::a_null_for_an_optional_argument_is_a_schema_error_and_files_nothing_while_an_unknown_value_is_still_kept' (3191837) panicked at crates/loom-mcp/src/question_ask/tests.rs:488:9:
+  left: Ok(Object {"questionId": String("150e6a9c-51c8-4687-83a3-039ee17bfc87")})
+ right: Err(-32602)
+EXIT-mutants=0
+EXIT=0

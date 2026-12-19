@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=4083324KB min=524288KB waited=0s at 2026-12-06T12:22:21.437Z
+# MemAvailable=11546036kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): faddae0d62c5cad21b54a94a86738d7fcf4afdbd
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-65acbc2e-r3/tree/crates/loom-skills/src/fs_guard/tests.rs:202:
+     write(&dir.join("SKILL.md"), "x");
+     write(&dir.join("cloud.md"), "y");
+     let _marked = fake_reparse::mark(&dir.join("cloud.md"));
+-    assert_eq!(read_text_unlinked(&UserRoot(dir.clone()), "cloud.md").as_deref(), Some("y"), "a user's directory refuses only a name surrogate");
++    assert_eq!(
++        read_text_unlinked(&UserRoot(dir.clone()), "cloud.md").as_deref(),
++        Some("y"),
++        "a user's directory refuses only a name surrogate"
++    );
+     assert_eq!(read_text_unlinked(&dir, "cloud.md"), None, "a store refuses any reparse point");
+     assert_eq!(read_text_unlinked(&dir, "SKILL.md").as_deref(), Some("x"));
+ }
+EXIT=1
+EXIT=0

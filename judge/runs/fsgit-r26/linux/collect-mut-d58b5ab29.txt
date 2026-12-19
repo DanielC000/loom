@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=5347756KB min=524288KB waited=0s at 2026-12-08T04:15:50.208Z
+collected 52 files into judge/runs/fsgit-r26/linux/mut
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6223-the-by-project-kept-text-at-the-reporting-call-site-is-replaced	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6224-the-pending-branch-kept-text-is-replaced	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6225-the-stamped-path-set-digest-joins-paths-with-a-space	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6226-the-squash-message-file-gets-an-extra-line-feed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6227-the-squash-commit-gets-no-fallback-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6228-the-union-merge-commit-gets-no-fallback-identity	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6229-an-already-landed-branch-is-reported-as-an-empty-stage	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6230-the-boot-reason-of-a-tmp-residue-uses-the-json-files-wording	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6231-the-boot-reason-of-a-safety-tmp-residue-uses-the-json-files-wording	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6232-control-identity-fsgit-r26-new-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6233-the-merge-of-main-into-the-worktree-gets-no-fallback-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+linux-m6234-an-already-landed-branch-takes-the-ordinary-path	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d58b5ab29777ec5e8cf3925a41e569898381d9cf	run=unset.unset
+EXIT=0

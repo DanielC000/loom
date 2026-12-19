@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14953940KB min=2621440KB waited=0s at 2026-12-19T04:10:19.851Z
+OK   m1879-replayed-message-ignores-its-give-up-hold  exit=1  killed (rule-3 confirmed) by pty-restart-resume-replays-queued-messages-in-order-skipping-a-malformed-one-and-keeps-a-held-one-held: x the held message has not been delivered while its hold runs -- expected false got true  324s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

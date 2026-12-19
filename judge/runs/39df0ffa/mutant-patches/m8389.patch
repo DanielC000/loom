@@ -1,0 +1,7 @@
+--- a/crates/loom-store/src/session_limits.rs
++++ b/crates/loom-store/src/session_limits.rs
+@@ -76,3 +76,3 @@
+     let later_than_new = parse_iso_ms(&existing).zip(parse_iso_ms(new_deadline)).is_some_and(|(old, new)| old > new);
+-    let next = if later_than_new { existing } else { new_deadline.to_owned() };
++    let next = if later_than_new && false { existing } else { new_deadline.to_owned() };
+     conn.execute("UPDATE sessions SET rate_limit_deadline = ? WHERE id = ?", params![next, id])?;

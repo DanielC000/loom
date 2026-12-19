@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index 2ba802bda..6cce74a5c 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -146,9 +146,7 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+             let mut task = tokio::spawn(async move { pass.tick(now_ms()).await });
+             let outcome = tokio::select! {
+                 () = self.cancel.cancelled() => {
+-                    if tokio::time::timeout(grace, &mut task).await.is_err() {
+-                        task.abort();
+-                    }
++                    let _ = tokio::time::timeout(grace, &mut task).await;
+                     return;
+                 }
+                 outcome = &mut task => outcome,

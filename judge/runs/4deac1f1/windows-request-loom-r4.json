@@ -1,0 +1,17 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["start::tests", "spawn::hook_consumer", "resume::tests"],
+  "expectTests": [
+    "start::tests::the_mark_a_cap_takes_in_the_hook_consumer_is_the_one_the_watcher_is_given",
+    "start::tests::a_parked_session_whose_own_process_exits_loses_its_usage_limit_episode",
+    "start::tests::a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes",
+    "spawn::hook_consumer::tests::the_cap_ticket_is_taken_before_the_hold_is_delivered",
+    "spawn::hook_consumer::tests::the_rate_limit_host_reads_busy_and_the_cap_hold_from_the_live_session",
+    "resume::tests::fresh::a_manager_start_inserts_a_live_row_and_spawns_a_fresh_claude",
+    "resume::tests::recycle::a_recycle_starts_a_linked_marked_successor_one_generation_on_and_hands_it_the_handoff"
+  ],
+  "tag": "4deac1f1-loom-r4",
+  "retention_days": 7
+}

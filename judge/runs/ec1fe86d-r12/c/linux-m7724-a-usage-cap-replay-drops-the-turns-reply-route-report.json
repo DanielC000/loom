@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7724-a-usage-cap-replay-drops-the-turns-reply-route",
+  "firstPass": "killed",
+  "scenario": "pty-companion-turn-killed-by-a-usage-cap-is-replayed-with-its-reply-route-and-owner-text",
+  "check": "the replayed turn's call reaches the pending proposal's confirm step, so it has its owner text and route -- expected [\"confirm-mismatch\",\"that doesn't contain the exact confirm token — ask the owner to reply again with it verbatim\"] got [null,\"no reply-to route for this turn — Loom has no verified channel t",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the replayed turn's call reaches the pending proposal's confirm step, so it has its owner text and route -- expected [\"confirm-mismatch\",\"that doesn't contain the exact confirm token — ask the owner to reply again with it verbatim\"] got [null,\"no reply-to route for this turn — Loom has no verified channel t",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the replayed turn's call reaches the pending proposal's confirm step, so it has its owner text and route -- expected [\"confirm-mismatch\",\"that doesn't contain the exact confirm token — ask the owner to reply again with it verbatim\"] got [null,\"no reply-to route for this turn — Loom has no verified channel t",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6e7748bb79bb5edd3e83c5edd153c417d98464e3",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T03:18:30.020Z"
+ }
+]

@@ -1,0 +1,20 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-clear-of-a-missing-repository-releases-its-latch-file-although-a-token-in-it-is-uncovered-while-a-real-repository-naming-its-key-stays-held  a registered repository D whose folder is gone, read before a real repository Z whose latch names D's key in its list field, is held at its own latch beside Z's; once D's latch file also holds a token the daemon never read, a clear of D by its project or by its path still removes D's file, and after a restart Z is still held and D is not, as it is when D's file holds nothing uncovered  (18 checks, 3531ms)
+        x (byPath, clear) the clear answers that D was held, and D's own latch file is gone -- expected [true,false] got [true,true]
+        x (reporting, clear) the clear answers that D was held, and D's own latch file is gone -- expected [true,false] got [true,true]
+        x (byPath, restart) Z is still held and D is not listed -- expected ["/tmp/ljr-C9eKPK",null] got ["/tmp/ljr-C9eKPK",{"id":"7edf55014e7ed13a0824449e","ids":["7edf55014e7ed13a0824449e"],"repoPath":"/tmp/ljr-UkDwdP","branch":"d-branch","reason":"D's own raise","opId":null,"enteredAt":1795903283218,"orphanLatchFiles":[],"placeholder":false,"registered":true}]
+        x (byPath, restart) no file of the directory still holds D's token -- expected [] got ["d-token","late-token","d-token","late-token"]
+        x (reporting, restart) Z is still held and D is not listed -- expected ["/tmp/ljr-YwSF1Q",null] got ["/tmp/ljr-YwSF1Q",{"id":"102892bbb5cf79594453b453","ids":["102892bbb5cf79594453b453"],"repoPath":"/tmp/ljr-lJBuYp","branch":"d-branch","reason":"D's own raise","opId":null,"enteredAt":1795903283218,"orphanLatchFiles":[],"placeholder":false,"registered":true}]
+        x (reporting, restart) no file of the directory still holds D's token -- expected [] got ["d-token","late-token","d-token","late-token"]
+        x (control, restart) no file of the directory still holds D's token -- expected [] got ["d-token","late-token","d-token","late-token"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:31185) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-of-a-missing-repository-releases-its-latch-file-although-a-token-in-it-is-uncovered-while-a-real-repository-naming-its-key-stays-held: kept /tmp/judge-failures/merge-quarantine-clear-of-a-missing-repository-releases-its-latch-file-although--1795903294374.log
+
+EXIT=1

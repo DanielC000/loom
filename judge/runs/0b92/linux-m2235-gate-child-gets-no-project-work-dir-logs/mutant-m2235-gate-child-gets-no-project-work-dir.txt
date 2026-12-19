@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb-lane1/packages/daemon/.judge-mutant-m2235-gate-child-gets-no-project-work-dir/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off  the gate command of a worker's merge confirm is started with LOOM_GATE_OP_ID naming that merge's own gate op (a second merge gets another), no LOOM_GATE_TEST_CONCURRENCY pin (only a worker's own run_gate self-check is pinned, to 3, with the worker kind), GIT_TERMINAL_PROMPT 0 still set beside them, LOOM_PROJECT_WORK_DIR exactly the project's own work directory (a second project gets its own), a merge kind and a batch size of one  (14 checks, 85800ms)
+        x the worker's self-check child saw the test-lane pin of three, git prompts off, the worker kind, its own op id and its own project's work directory -- expected ["3","0","worker",true,"<home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/t/lj-ixcSWn/h-projects/5bfc0fc4-91e4-4b68-8ef0-3bf8b428086a"] got ["3","0","worker",true,"undefined"]
+        x the merge's gate child saw exactly the project's own work directory, not a path that merely contains its id -- expected "<home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/t/lj-ixcSWn/h-projects/5bfc0fc4-91e4-4b68-8ef0-3bf8b428086a" got "undefined"
+        x a merge in another project sees exactly that project's own work directory, never the first project's -- expected ["<home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/t/lj-ixcSWn/h-projects/bd06118a-22db-4147-83e8-f907b975c1d8",true] got ["undefined",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3037176) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-and-keeps-git-prompts-off: kept <home>/loom-judge/r-fc2f59ce5988d6215b47a5032357e0540ff07323-24dd4bcb/out-kept-failures/pty-merge-gate-child-gets-its-own-op-id-the-test-lane-pin-the-project-work-dir-a-1797199655761.log
+
+EXIT=1

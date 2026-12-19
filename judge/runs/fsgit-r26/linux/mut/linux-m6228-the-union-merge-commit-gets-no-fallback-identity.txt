@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10976448KB min=2621440KB waited=0s at 2026-12-08T03:59:52.429Z
+BAD  m6228-the-union-merge-commit-gets-no-fallback-identity  exit=0  SURVIVED  49s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

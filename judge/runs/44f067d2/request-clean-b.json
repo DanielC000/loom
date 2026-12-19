@@ -1,0 +1,20 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom", "loom-pty"],
+  "testFilter": ["real_home::identity::", "sys::tests::"],
+  "expectTests": [
+    "real_home::identity::tests::a_local_path_and_its_unc_alias_are_one_directory_on_windows_though_their_devices_differ",
+    "real_home::identity::tests::the_production_rule_on_windows_is_the_windows_rule",
+    "real_home::identity::tests::a_tail_that_differs_only_in_case_is_another_directory_on_posix",
+    "real_home::identity::tests::windows_compares_devices_only_when_both_are_comparable",
+    "real_home::identity::tests::another_index_or_another_tail_is_another_directory",
+    "real_home::identity::tests::only_unc_spellings_are_unc",
+    "real_home::identity::tests::a_missing_path_keeps_its_existing_ancestor_and_the_missing_tail",
+    "real_home::identity::tests::two_directories_have_two_indexes",
+    "sys::tests::a_directory_has_an_identity_and_another_directory_has_another"
+  ],
+  "expectOses": ["windows"],
+  "tag": "44f067d2-clean-b",
+  "retention_days": 7
+}

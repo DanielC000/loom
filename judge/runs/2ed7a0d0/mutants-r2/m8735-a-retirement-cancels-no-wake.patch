@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/crash_recovery.rs b/crates/loom-store/src/crash_recovery.rs
+index a0a761408..f2aeee3b3 100644
+--- a/crates/loom-store/src/crash_recovery.rs
++++ b/crates/loom-store/src/crash_recovery.rs
+@@ -241,7 +241,7 @@ fn retire_killed(conn: &Connection, id: &str, reason: &str) -> Result<bool, Stor
+         if session.role.as_deref() != Some("worker") {
+             return Ok(false);
+         }
+-        let cancelled = crate::wakes::cancel_for_session(tx, id)?;
++        let cancelled = 0;
+         let manager = session.parent_session_id.clone().unwrap_or_default();
+         let detail = json!({ "reason": reason, "cancelledWakes": cancelled });
+         append(

@@ -1,0 +1,24 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "current_plan::tests::a_rule_source",
+    "current_plan::tests::a_pinned",
+    "current_plan::tests::a_path_swapped",
+    "current_plan::tests::git_decides",
+    "canonical_git::tests::a_pinned",
+    "canonical_git::tests::a_git_init"
+  ],
+  "expectTests": [
+    "current_plan::tests::a_rule_source_git_cannot_read_makes_the_plan_unreadable_never_not_ignored",
+    "current_plan::tests::a_pinned_subdir_bound_project_reads_its_plan_and_a_git_init_after_the_pin_is_refused",
+    "current_plan::tests::a_path_swapped_for_another_file_between_the_stat_and_the_open_is_never_read",
+    "current_plan::tests::git_decides_ignored_from_the_gitignore_the_info_exclude_and_the_global_excludes_file_and_a_tracked_file_is_never_ignored",
+    "canonical_git::tests::a_pinned_subdir_is_read_through_its_pinned_toplevel_and_never_without_a_pin",
+    "canonical_git::tests::a_git_init_in_a_pinned_subdir_after_the_pin_is_refused"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "eae46e99-cargo-r4",
+  "retention_days": 7
+}

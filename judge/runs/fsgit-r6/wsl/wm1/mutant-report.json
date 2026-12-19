@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2611-a-stale-key-latch-is-not-re-filed-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-migrates-a-latch-filed-under-a-stale-subfolder-key-so-a-clear-removes-it-for-good",
+  "check": "(boot) the latch directory holds the top-level file with the planted fields and no stale file -- expected [[\"fdbf17c4c54cd2533dead174.json\"],\"/tmp/ljr-cdM5s0/teamA\",\"pre-upgrade-branch\",\"planted latch",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the latch directory holds the top-level file with the planted fields and no stale file -- expected [[\"25a9a25c541751bd85ee72f4.json\"],\"/tmp/ljr-mkVGdO/teamA\",\"pre-upgrade-branch\",\"planted latch",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the latch directory holds the top-level file with the planted fields and no stale file -- expected [[\"32117e2898237cd4f9baec9a.json\"],\"/tmp/ljr-B7MLGB/teamA\",\"pre-upgrade-branch\",\"planted latch",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6438fff293a65238ce9f9297c5ba9257bee1a42f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:29:49.479Z"
+ },
+ {
+  "id": "m2612-two-latches-of-one-repository-keep-the-newer-raise",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unites-latches-of-two-subfolder-projects-of-one-repository-keeping-the-earlier-raise",
+  "check": "(boot) one quarantine is listed with the earlier latch's identity and time -- expected [1,\"older-branch\",\"the older, longest-outstanding raise\",1795577593851] got [1,\"newer-branch\",\"a second, newer ra",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) one quarantine is listed with the earlier latch's identity and time -- expected [1,\"older-branch\",\"the older, longest-outstanding raise\",1795577596146] got [1,\"newer-branch\",\"a second, newer ra",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) one quarantine is listed with the earlier latch's identity and time -- expected [1,\"older-branch\",\"the older, longest-outstanding raise\",1795577598674] got [1,\"newer-branch\",\"a second, newer ra",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6438fff293a65238ce9f9297c5ba9257bee1a42f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:29:49.479Z"
+ },
+ {
+  "id": "m2613-a-latch-filed-under-a-direct-path-hash-is-matched-to-no-project",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-an-unreadable-latch-under-a-subfolder-hash-with-its-own-project-and-not-the-others",
+  "check": "(final) exactly one latch is listed and it is the subfolder project's, as a placeholder with a corrupt-latch reason -- expected [1,[[\"/tmp/ljr-ibCznA/teamA\",true,true,true]]] got [2,[[\"/tmp/ljr-ibCznA",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(final) exactly one latch is listed and it is the subfolder project's, as a placeholder with a corrupt-latch reason -- expected [1,[[\"/tmp/ljr-aPRMDv/teamA\",true,true,true]]] got [2,[[\"/tmp/ljr-aPRMDv",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(final) exactly one latch is listed and it is the subfolder project's, as a placeholder with a corrupt-latch reason -- expected [1,[[\"/tmp/ljr-o0tX76/teamA\",true,true,true]]] got [2,[[\"/tmp/ljr-o0tX76",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6438fff293a65238ce9f9297c5ba9257bee1a42f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:29:49.479Z"
+ },
+ {
+  "id": "m2610-a-stale-index-lock-is-alerted-again-on-every-retry",
+  "firstPass": "killed",
+  "scenario": "vault-auto-committer-files-one-stale-lock-event-naming-the-project-when-an-old-index-lock-blocks-its-commit",
+  "check": "(S) exactly one stale-lock event for the project exists after a later retry too -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) exactly one stale-lock event for the project exists after a later retry too -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) exactly one stale-lock event for the project exists after a later retry too -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6438fff293a65238ce9f9297c5ba9257bee1a42f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T03:29:49.479Z"
+ }
+]

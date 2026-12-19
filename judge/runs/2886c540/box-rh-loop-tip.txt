@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=3136048KB min=524288KB waited=1s at 2026-12-16T05:04:52.584Z
+judgebox run, commit bc3af2001e47451d0ee1f12cc1dbf301e650cf29 tree 57a4df79d7309af2e544c83594a79cbf30f43bad (card 2886c540, leg rh-loop, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11300824 kB
+  Executable unittests src/lib.rs (target/debug/deps/loom-087271962c320d92)
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 1032 filtered out; finished in 0.00s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 1032 filtered out; finished in 0.01s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 1032 filtered out; finished in 0.00s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 1032 filtered out; finished in 0.00s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 1032 filtered out; finished in 0.00s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 1032 filtered out; finished in 0.01s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 1032 filtered out; finished in 0.01s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 1032 filtered out; finished in 0.03s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 1032 filtered out; finished in 0.01s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 1032 filtered out; finished in 0.01s
+EXIT-rh-loop=0
+EXIT=0

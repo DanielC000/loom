@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10864204KB min=2621440KB waited=0s at 2026-12-17T09:46:17.561Z
+OK   m805-question-type-defaults-to-input  exit=1  killed (rule-3 confirmed) by db-legacy-questions-columns-migrate-in-place: x old rows backfill to the decision type with no task and no credential variable -- expected ["decision","decision",null,null] got ["input","input",nu  122s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

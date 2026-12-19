@@ -1,0 +1,91 @@
+scenario rest-a-terminal-stop-on-a-codex-agent-session-is-refused-and-a-real-shell-still-stops
+error 
+daemon pid=6484 exited=null startedAt=1797512734543
+--- fake engine events (t = epoch ms)
+{"t":1797512735684,"pid":3260,"ev":"version-probe"}
+{"t":1797512735684,"pid":2768,"ev":"version-probe"}
+{"t":1797512735685,"pid":3260,"ev":"engine-exit","code":0}
+{"t":1797512735685,"pid":2768,"ev":"engine-exit","code":0}
+{"t":1797512736581,"pid":5448,"ev":"settings-read-failed","err":"TypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string or an instance of Buffer or URL. Received undefined"}
+{"t":1797512736581,"pid":5448,"ev":"mcp-config-read-failed","err":"TypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string or an instance of Buffer or URL. Received undefined"}
+{"t":1797512736601,"pid":5448,"ev":"boot","ptySize":[80,24],"altScreenEnv":["1","1"],"engineSessionId":"c2455f8e-bf5a-41bc-826c-06dd16c3330b","mcpSessions":[]}
+--- daemon output (epoch ms, stream, text)
+1797512733914 out [boot] seeded global skill(s): codescape, ideate, loom-doc-hygiene, loom-pickup, loom-session-end, loom-shadcn, loom-task-start, orchestrate, platform-audit, platform-lead, research, setup-assistant, web-design, worker, workspace-audit
+1797512734121 err [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+1797512734123 out [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead
+1797512734124 out [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+1797512734124 out [boot] seeded capability catalog row(s): github, image-gen, shadcn
+1797512734129 out [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+1797512734131 out [boot] seeded workspace auditor agent: Workspace Auditor
+1797512734132 out [boot] seeded companion agent: Companion
+1797512734135 out [boot] gate semaphore cap=1
+1797512734237 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797512734248 out [gateway] serving web viewport from D:\a\loom\loom\packages\web\dist (single-process mode)
+1797512734317 out Loom daemon v0.32.0 listening on http://127.0.0.1:61735
+1797512734317 out [gateway] local access: open http://127.0.0.1:61735/?token=<secret>, where <secret> is the contents of <home>\AppData\Local\Temp\lj-zrgzm5\h\gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797512734317 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797512734320 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797512734322 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797512734322 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797512734322 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797512734323 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797512734323 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797512734323 out [boot] wake-up ticker on (tick 60000ms)
+1797512734324 out [boot] poll ticker on (tick 60000ms)
+1797512734324 out [boot] event-trigger dispatcher on
+1797512734324 out [boot] input-queue reconcile on (tick 10000ms)
+1797512734324 out [boot] periodic transcript-snapshot on (tick 420000ms)
+1797512734324 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797512734324 out [boot] mid-turn context sampler on (tick 60000ms)
+1797512734324 out [boot] idle-manager watcher on (tick 60000ms)
+1797512734324 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797512734324 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797512734325 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797512734325 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797512734325 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797512734325 out [boot] db-backup ticker on (every 60m, keep 48)
+1797512734325 out [boot] memory-dedup report ticker on
+1797512734385 err [vault-versioner] project f1697e35-6707-4fec-b766-1e07d42082a0 vault (<home>\AppData\Local\Temp\lj-zrgzm5\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797512734385 out [boot] vault auto-committer on (0 unique vault(s))
+1797512734386 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797512734388 out [boot] first-run: auto-launch suppressed (LOOM_SUPPRESS_FIRST_RUN_LAUNCH=1)
+1797512734491 out [shutdown] graceful stop (POST /internal/shutdown)
+1797512735586 out [db-backup] snapshot (boot) -> <home>\AppData\Local\Temp\lj-zrgzm5\h\backups\auto\loom-2026-12-17T13-05-35.479Z.db
+1797512735603 out [boot] gate semaphore cap=1
+1797512735679 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797512735693 out [gateway] serving web viewport from D:\a\loom\loom\packages\web\dist (single-process mode)
+1797512735759 out Loom daemon v0.32.0 listening on http://127.0.0.1:61745
+1797512735759 out [gateway] local access: open http://127.0.0.1:61745/?token=<secret>, where <secret> is the contents of <home>\AppData\Local\Temp\lj-zrgzm5\h\gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797512735760 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797512735762 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797512735764 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797512735764 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797512735765 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797512735765 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797512735766 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797512735766 out [boot] wake-up ticker on (tick 60000ms)
+1797512735766 out [boot] poll ticker on (tick 60000ms)
+1797512735767 out [boot] event-trigger dispatcher on
+1797512735767 out [boot] input-queue reconcile on (tick 10000ms)
+1797512735767 out [boot] periodic transcript-snapshot on (tick 420000ms)
+1797512735767 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797512735767 out [boot] mid-turn context sampler on (tick 60000ms)
+1797512735767 out [boot] idle-manager watcher on (tick 60000ms)
+1797512735767 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797512735767 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797512735767 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797512735768 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797512735768 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797512735768 out [boot] db-backup ticker on (every 60m, keep 48)
+1797512735768 out [boot] memory-dedup report ticker on
+1797512735804 err [vault-versioner] project f1697e35-6707-4fec-b766-1e07d42082a0 vault (<home>\AppData\Local\Temp\lj-zrgzm5\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797512735804 out [boot] vault auto-committer on (0 unique vault(s))
+1797512735804 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797512736461 out [pty] spawnCodex 447955af-6496-40b5-ab66-46b17411faf5 bin=<home>\AppData\Local\Temp\lj-zrgzm5\bin\claude.cmd cwd=<home>\AppData\Local\Temp\ljr-JKvhTm resume=none mcpServers=loom-tasks
+1797512736676 out [pty-reap] 447955af-6496-40b5-ab66-46b17411faf5 pid=5448 trigger=hard-stop: root-verify scheduled in 1000ms
+1797512736686 out [pty] spawnShell dbb8d7aa-026f-4cfc-a0a3-c9eabfad81eb bin=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe cwd=<home>\AppData\Local\Temp\ljr-JKvhTm
+1797512736693 out [pty-reap] dbb8d7aa-026f-4cfc-a0a3-c9eabfad81eb pid=unknown-yet trigger=hard-stop: root-verify scheduled in 1000ms
+1797512736737 out [pty] codex exit 447955af-6496-40b5-ab66-46b17411faf5 code=-1073741510 intended=true signal=undefined secondSigintSent=false msSinceSecondSigint=null engineSessionIdCaptureEndReason=capture-not-attempted
+1797512736739 err [pty] codex 447955af-6496-40b5-ab66-46b17411faf5 graceful stop exited non-zero (code=-1073741510, signal=undefined, secondSigintSent=false, msSinceSecondSigint=null) — see card 176bdb0c
+1797512736815 out [pty] shell exit dbb8d7aa-026f-4cfc-a0a3-c9eabfad81eb code=-1073741510
+--- no crash.log

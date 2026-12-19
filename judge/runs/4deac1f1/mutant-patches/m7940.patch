@@ -1,0 +1,8 @@
+diff --git a/crates/loom-store/src/session_exit.rs b/crates/loom-store/src/session_exit.rs
+--- a/crates/loom-store/src/session_exit.rs
++++ b/crates/loom-store/src/session_exit.rs
+@@ -78,3 +78,3 @@
+ ) -> Result<(LifecycleWrite, ExitFiled), StoreError> {
+-    in_tx(conn, |tx| Ok((write_exit_rows(tx, id, failure, !filing.daemon_stopping)?, file_exit_isolated(tx, id, filing)?)))
++    in_tx(conn, |tx| Ok((write_exit_rows(tx, id, failure, true)?, file_exit_isolated(tx, id, filing)?)))
+ }

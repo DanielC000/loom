@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13596808KB min=2621440KB waited=3s at 2026-12-13T05:53:06.290Z
+OK   m7265-generic-tail-resumed-r37  exit=1  killed (rule-3 confirmed) by boot-filed-first-sight-defer-notice-reaches-a-manager-resumed-at-boot-on-its-first-engine-mcp-call-and-only-once: x read after that marker line, the manager's stdin holds neither the bypass framing nor the git log instruction (TS L466) -- expected [false,false] go  162s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

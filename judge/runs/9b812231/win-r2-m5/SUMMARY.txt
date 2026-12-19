@@ -1,0 +1,17 @@
+sourceTree=ba5975119fdeb02ecd71d37d120e9a64581a3e7f
+snapshotTree=501094248be20770a89879a247440d1eb9c21869
+jobsPlanned=1
+mode=cargo
+tag=9b812231-mutant
+oses=windows
+packages=loom,loom-store
+locked=true
+testFilter=boot::tests::a_lock_file_that_is_a_link_to_a_protected_lock_is_refused_at_the_claim,boot::tests::a_lock_file_that_is_a_hard_link_to_a_protected_lock_is_refused,boot::tests::a_plain_home_boots_through_the_lock_identity_check
+expectTests=boot::tests::a_plain_home_boots_through_the_lock_identity_check,boot::tests::a_lock_file_that_is_a_link_to_a_protected_lock_is_refused_at_the_claim,boot::tests::a_lock_file_that_is_a_hard_link_to_a_protected_lock_is_refused
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=2 passed, 1 failed, 0 ignored	failedTests=boot::tests::a_lock_file_that_is_a_hard_link_to_a_protected_lock_is_refused	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=dc5dfcedaf895acc09e10058f85d51fde126409a	run=49861899399.1

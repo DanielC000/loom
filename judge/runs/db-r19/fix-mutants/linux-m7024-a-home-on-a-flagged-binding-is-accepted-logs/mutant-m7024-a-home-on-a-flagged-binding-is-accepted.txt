@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-fe85c97e4c81ee47758563ae41c2ade683734a9a-e5d10494-lane1/packages/daemon/.judge-mutant-m7024-a-home-on-a-flagged-binding-is-accepted/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others  a daemon booted over legacy telegram binding rows written unflagged flags the dm row with a negative chat id and the dm row with a non-numeric chat id, on the first boot and still on the next, and leaves a positive dm row and a negative group-scope row unflagged  (7 checks, 3062ms)
+        x setting each row's chat as its home is refused naming the flag for the two flagged rows and accepted for the positive dm row and the group-scope row -- expected [[200,null],[200,null],[400,"(channel=telegram, chatId=-1009990001112) on session 7d92f971 is flagged non-private — delivery to it is refused; if this is genuinely a shared chat, re-bind it with scope \"group\" (re-submitting the same scope will not clear the flag); otherwise remove and re-add this  got [[200,null],[200,null],[200,null],[200,null]]
+        x and the same four home writes answer the same way after the next boot -- expected [[200,null],[200,null],[400,"(channel=telegram, chatId=-1009990001112) on session 7d92f971 is flagged non-private — delivery to it is refused; if this is genuinely a shared chat, re-bind it with scope \"group\" (re-submitting the same scope will not clear the flag); otherwise remove and re-add this  got [[200,null],[200,null],[200,null],[200,null]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:798481) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others: kept <home>/loom-judge/r-fe85c97e4c81ee47758563ae41c2ade683734a9a-e5d10494/t/judge-failures/db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-ch-1797050675031.log
+
+EXIT=1

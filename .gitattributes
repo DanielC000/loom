@@ -1,0 +1,19 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Installer scripts: pin line endings so the artifacts are correct regardless of contributor OS.
+# `install.sh` MUST stay LF — a CRLF shebang breaks `curl … | sh`. The .ps1 uses the Windows default.
+*.sh         text eol=lf
+install.ps1  text eol=crlf
+
+# Bundled skill sources (packages/daemon/assets/skills/**, synced by scripts/sync-claude-skills.mjs to
+# the gitignored .claude/skills/** mirror) are shipped, generic doctrine text — pin LF so a Windows
+# contributor's autocrlf checkout can never introduce pure CRLF churn on edit/commit.
+packages/daemon/assets/skills/**  text eol=lf
+
+# Recorded MCP tool definitions: the generator check compares bytes, so pin LF on every OS.
+crates/loom-mcp/assets/*.json  text eol=lf
+
+# Byte-exact evidence logs: committed blobs carry CR, so never normalize them.
+judge/runs/9f438792/audit-4deac1f1.txt  -text
+judge/runs/9f438792/audit-743b1d7c.txt  -text

@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=3670868KB min=2621440KB waited=0s at 2026-12-06T19:38:17.281Z
+OK   m4074-the-identity-wide-check-for-a-lingering-latch-file-counts-a-file-of-any-name  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-records-a-cleared-token-durably-unless-a-temp-file-in-a-strict-name-still-holds-it: x (lax) the tokens recorded as cleared are exactly those of the repositories whose temp file had a non-writer name -- expected ["token-lax"] got null  24s
+BAD  m4075-the-identity-wide-check-for-a-lingering-latch-file-counts-no-temp-file  exit=0  SURVIVED  4s
+OK   m4072-control-identity-fsgit-r19-scenarios  exit=0  (control: must be green)  4s
+
+1/2 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

@@ -1,0 +1,46 @@
+chunk 2/6: 38 of 230 scenarios
+project-links-lifecycle
+platform-housekeeping-routes
+project-git-log-routes
+audit-surface-and-role-gate
+board-columns-stale-save-protocol
+connections-ssh-repin-refusals-and-manual-edit-audit
+batch-merge-red-gate-conflict-drop-order-and-authorship
+orch-manager-writes-stay-inside-its-own-project
+platform-lead-recycle-guards-lineage-and-chain
+requests-amend-successor-lineage-and-empty-patch
+companion-write-routes-refuse-a-non-assistant-session
+requests-amend-ownership-state-lineage-and-event
+session-spawn-disallowed-tools-platform-lead
+companion-tools-appear-with-their-grant
+companion-provision-config-and-status
+connections-api-key-crud-and-validation
+requests-question-resolve-uses-the-owners-words
+skills-user-skill-lifecycle
+mcp-project-scoping
+mcp-setup-surface
+orch-project-update-and-archive
+internal-update-refused-for-a-from-source-daemon
+merge-gate-interval-and-ungated-landing-check
+orch-manager-end-and-recycle
+worker-message-drain-sender-and-bounds
+persist-graceful-shutdown-exit
+platform-cross-project-reads
+platform-adopt-orphaned-workers-refusals
+rest-agent-crud
+rest-skills-seeded
+rest-orchestration-status
+session-rate-limit-clear-and-modal-hold
+session-fork-resumes-a-copy
+session-stop-escalates-and-reaps-descendants
+ws-fleet-deltas
+surfaces-reserved-home-and-elevated-rig-asymmetry
+tasks-vault-write-grant
+mcp-mounts-follow-session-role
+
+PASS  project-links-lifecycle  a link joins two distinct existing projects once, is listed, and deleting it is idempotent  (11 checks, 2499ms)
+PASS  platform-housekeeping-routes  clearing the usage hold, the provisioning retries and the worktree reclaimers answer their documented shapes on an empty host  (10 checks, 59ms)
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 364ms)
+PASS  audit-surface-and-role-gate  an auditor session mounts exactly the audit tools, and no other role reaches the audit router  (12 checks, 24898ms)
+PASS  board-columns-stale-save-protocol  a stale column editor gets a 409 naming added and removed keys with the current layout and moves nothing, a clean save re-homes removed columns' cards, and baseKeys is validated  (21 checks, 551ms)
+PASS  connections-ssh-repin-refusals-and-manual-edit-audit  a refused re-pin leaves the pin and the audit log alone, a PUT that moves the pin at an unchanged address is audited as a manual-edit re-pin, and other PUTs file nothing  (17 checks, 130ms)

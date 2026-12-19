@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13311396KB min=2621440KB waited=2s at 2026-12-19T15:21:36.035Z
+BAD  m8540-boot-escalation-then-continuation-nudge  exit=1  UNCONFIRMED (first pass killed by mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice: x (2) the worker's manager received the broken-spawn notice)  682s
+
+0/1 mutants killed (rule-3 confirmed) [0 confirmed, 1 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

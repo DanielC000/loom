@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=3654936KB min=524288KB waited=0s at 2026-12-17T11:26:08.234Z
+# MemAvailable=10468312kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): c00b00c251abaf4ef2e462dc73a990cac4372105
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-743b1d7c-r6/tree/crates/loom/src/start/tests/parked_hold.rs:90:
+ }
+ 
+ /// Starts `s1` over a parked row and stops at the one moment its spawn is in flight: the row was read (parked), and no clear can reach an actor yet.
+-async fn start_in_flight(rig: &Rig) -> (tokio::task::JoinHandle<Result<loom_session::SessionHandle, ClaudeStartError>>, std::sync::mpsc::Sender<bool>) {
++async fn start_in_flight(
++    rig: &Rig,
++) -> (tokio::task::JoinHandle<Result<loom_session::SessionHandle, ClaudeStartError>>, std::sync::mpsc::Sender<bool>) {
+     seed_row(&rig.store, "s1", Some(PARKED_FUTURE), Some(PARKED_FUTURE)).await;
+     let (start, reached, verdict) = gated(rig);
+     let fx = Arc::clone(&rig.fx);
+EXIT=1
+EXIT=0

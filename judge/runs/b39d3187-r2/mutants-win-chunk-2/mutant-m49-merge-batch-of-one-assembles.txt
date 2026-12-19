@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled orch-worker-tools.mjs:173<-runner.mjs:280 merge_batch: answered 7765ms
+FAIL  orch-merge-batch  merge_batch lands several reviewed worker branches in one pass with one commit each, runs the gate once, and refuses an empty or single-branch batch  (12 checks, 82382ms)
+        x a batch of one is not batched: it reports no landing and hands the branch to the solo path -- {"ok":true,"opId":"41480d1e-80b7-437d-9bf3-96e253fde923","landed":[{"workerSessionId":"5872c756-ce92-4a1d-a590-6d845bbabe7f","taskId":"0e98c5a8-f3d9-450d-8810-b95a3e39c721","branch":"loom/fdf66df82315","sha":"2d547c11a1c947164a9bfc6564b9823f3c13b5e0","strippedTrailerCount":0,"strippedReservedLineCou
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:26976) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] orch-merge-batch: kept <home>\AppData\Local\Temp\judge-failures\orch-merge-batch-1796142493622.log
+
+EXIT=1

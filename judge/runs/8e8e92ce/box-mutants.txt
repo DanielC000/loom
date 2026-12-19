@@ -1,0 +1,37 @@
+RAM-GATE FreePhysicalMemory=5653820KB min=524288KB waited=0s at 2026-12-15T12:25:45.537Z
+judgebox run, commit 90a3b32e9751bc77bcfec02ebdbe22f5113f2fac, leg mutants, fresh git archive, nice 10
+MemAvailable:    9592560 kB
+MUTANT dom-dow-and-instead-of-or: KILLED exit=101
+  predicted killer: rows with both a day of month and a weekday, e.g. "0 0 13 * 5"
+  rows differing: 515 of 9363
+  first: chain: \"0 0 13 * 5\" from 1767225600000 in \"Europe/Zurich\": got Ok([\"2026-02-12T23:00:00.000Z\", \"2026-03-12T23:00:00.000Z\", \"2026-11-12T23:00:00.000Z\"]), expected [\"2026-01-01T23:00:00.000Z\", \"2026-01-08T23:00:00.000Z\", \"2026-01-12T23:00:00.000Z\"] (thrown None)",
+  restore: sha256 656a792c80c85db8 before, 656a792c80c85db8 after, byte-identical
+MUTANT dst-gap-skip: KILLED exit=101
+  predicted killer: a fire in the spring gap, e.g. "30 2 * * *" in Europe/Zurich and America/New_York
+  rows differing: 410 of 9363
+  first: chain: \"0 2 * * *\" from 1743285600000 in \"Europe/Zurich\": got Ok([\"2025-03-31T00:00:00.000Z\", \"2025-04-01T00:00:00.000Z\", \"2025-04-02T00:00:00.000Z\"]), expected [\"2025-03-30T01:00:00.000Z\", \"2025-03-31T00:00:00.000Z\", \"2025-04-01T00:00:00.000Z\"] (thrown None)",
+  restore: sha256 656a792c80c85db8 before, 656a792c80c85db8 after, byte-identical
+MUTANT last-day-of-month-off-by-one: KILLED exit=101
+  predicted killer: rows "0 0 L * *", "0 0 L 2 *", "0 0 15,L * *"
+  rows differing: 391 of 9363
+  first: chain: \"0 0 L * *\" from 1767225600000 in \"Europe/Zurich\": got Ok([\"2026-01-29T23:00:00.000Z\", \"2026-02-26T23:00:00.000Z\", \"2026-03-29T22:00:00.000Z\"]), expected [\"2026-01-30T23:00:00.000Z\", \"2026-02-27T23:00:00.000Z\", \"2026-03-30T22:00:00.000Z\"] (thrown None)",
+  restore: sha256 656a792c80c85db8 before, 656a792c80c85db8 after, byte-identical
+MUTANT last-weekday-window-off-by-one: KILLED exit=101
+  predicted killer: rows "0 0 * * 5L", "0 0 * * 7L", "0 0 * * 15L", "0 0 * * 99L", "0 0 * * 1,2L"
+  rows differing: 83 of 9363
+  first: chain: \"0 0 * * 5L\" from 1772323199500 in \"Europe/Zurich\": got Ok([\"2026-03-26T23:00:00.000Z\", \"2026-05-28T22:00:00.000Z\", \"2026-06-25T22:00:00.000Z\"]), expected [\"2026-03-26T23:00:00.000Z\", \"2026-04-23T22:00:00.000Z\", \"2026-05-28T22:00:00.000Z\"] (thrown None)",
+  restore: sha256 656a792c80c85db8 before, 656a792c80c85db8 after, byte-identical
+MUTANT sunday-7-not-folded-to-0: KILLED exit=101
+  predicted killer: rows "0 0 * * 7", "* * * * 7,7", "* * * * fri-7"
+  rows differing: 270 of 9363
+  first: chain: \"0 0 * * 7\" from 1767225600000 in \"Europe/Zurich\": got Ok([\"2053-05-17T22:00:00.000Z\", \"2080-10-01T22:00:00.000Z\", \"2108-02-17T23:00:00.000Z\"]), expected [\"2026-01-03T23:00:00.000Z\", \"2026-01-10T23:00:00.000Z\", \"2026-01-17T23:00:00.000Z\"] (thrown None)",
+  restore: sha256 823af87baba19b86 before, 823af87baba19b86 after, byte-identical
+MUTANT chain-resets-the-dst-marks: KILLED exit=101
+  predicted killer: a chained row whose second or third fire is found with a mark carried over a DST hop
+  rows differing: 26 of 9363
+  first: chain: \"* 2 * * *\" from 1743285600000 in \"Europe/Zurich\": got Ok([\"2025-03-30T01:00:00.000Z\", \"2025-03-31T00:00:00.000Z\", \"2025-03-31T00:01:00.000Z\"]), expected [\"2025-03-30T01:00:00.000Z\", \"2025-03-30T01:01:00.000Z\", \"2025-03-30T01:02:00.000Z\"] (thrown None)",
+  restore: sha256 656a792c80c85db8 before, 656a792c80c85db8 after, byte-identical
+RESTORED TREE: vector test exit=0 (all pass)
+SURVIVORS=0
+EXIT-mutants=0
+EXIT=0

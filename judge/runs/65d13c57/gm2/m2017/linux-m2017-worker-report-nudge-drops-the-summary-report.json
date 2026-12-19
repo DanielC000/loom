@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2017-worker-report-nudge-drops-the-summary",
+  "firstPass": "killed",
+  "scenario": "rest-worker-report-done-moves-the-card-to-review-and-notifies-the-manager",
+  "check": "the manager's engine received the framed [loom:worker-report] notification naming the summary -- [loom:worker-report] worker 54f8d90a-2fe6-44ed-97ef-3cfdd0de3a33 (task 4ea75815-d5f3-4062-9d48-840ba462a5af) — done | ctx: unknown | auto-retired (declared no-op done (noChanges), 0 commits ahead — it",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the manager's engine received the framed [loom:worker-report] notification naming the summary -- [loom:worker-report] worker 10504260-8a7e-4220-aa52-cedad11b342e (task d7e0125b-7f7f-46b4-9667-7c053ddf7660) — done | ctx: unknown | auto-retired (declared no-op done (noChanges), 0 commits ahead — it",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the manager's engine received the framed [loom:worker-report] notification naming the summary -- [loom:worker-report] worker 13b841c6-3fb8-4dde-ba81-e869ef1d195f (task fdcda9c0-fb31-456f-9a75-8ecf690903ac) — done | ctx: unknown | auto-retired (declared no-op done (noChanges), 0 commits ahead — it",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb1711994ec15fe2dafec659605b8b0c5249fe38",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T04:10:14.323Z"
+ }
+]

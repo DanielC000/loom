@@ -1,0 +1,52 @@
+RAM-GATE FreePhysicalMemory=1432924KB min=524288KB waited=0s at 2026-12-05T22:47:38.418Z
+# MemAvailable=11018768kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 5baa9f737f20e928150dcd670432a4a7ea128b10
+# leg: mutants5c  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 6e22deec49df68bd4c00dc48453d35227089244a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 25ccf702081d2d563481e0efbef7e65340e519f2e4d8ac3d65e0c63eef26f740
+== control (unmutated): loom-gateway project_write_routes  ran=37 failed=0
+== m120 foreign-context-skips-the-archived-projects  file=crates/loom-gateway/src/project_write_routes.rs  filter=project_write_routes
+-  all.extend(state.store.projects_list_archived().await?);
++  all.extend(Vec::<Project>::new());
+m120 KILLED ran=37 failed=3
+test project_write_routes::tests::an_archived_projects_repo_and_vault_are_still_foreign_at_create ... FAILED
+test project_write_routes::tests::an_archived_projects_repo_and_vault_are_still_foreign_at_patch ... FAILED
+test project_write_routes::tests::patching_an_archived_project_keeps_its_own_stored_vault_exemption ... FAILED
+thread 'project_write_routes::tests::an_archived_projects_repo_and_vault_are_still_foreign_at_create' (2925905) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:135:46:
+thread 'project_write_routes::tests::an_archived_projects_repo_and_vault_are_still_foreign_at_patch' (2925906) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:135:46:
+thread 'project_write_routes::tests::patching_an_archived_project_keeps_its_own_stored_vault_exemption' (2925928) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:781:5:
+  left: (400, Null)
+== control (unmutated): loom-gateway project_dirs  ran=11 failed=0
+== m121 the-worktrees-dir-is-the-home-with-a-suffix-pushed-on  file=crates/loom-gateway/src/project_dirs.rs  filter=project_dirs
+-  worktrees: sibling_of(home, "-worktrees"),
++  worktrees: { let mut w = home.as_os_str().to_owned(); w.push("-worktrees"); PathBuf::from(w) },
+m121 KILLED ran=11 failed=1
+test project_dirs::tests::the_worktrees_dir_is_a_sibling_of_the_home_even_with_a_trailing_separator ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 395 filtered out; finished in 0.05s
+thread 'project_dirs::tests::the_worktrees_dir_is_a_sibling_of_the_home_even_with_a_trailing_separator' (2926608) panicked at crates/loom-gateway/src/project_dirs/tests.rs:14:9:
+  left: "/h/loom/-worktrees"
+ right: "/h/loom-worktrees"
+== control (unmutated): loom-gateway project_validate::prompt_lint  ran=7 failed=0
+== m122 the-path-segment-match-skips-overlapping-matches  file=crates/loom-gateway/src/project_validate/prompt_lint.rs  filter=project_validate::prompt_lint
+-  normalized.char_indices().filter(|(at, _)| normalized[*at..].starts_with(name)).any(|(at, _)| {
++  normalized.match_indices(name).any(|(at, _)| {
+m122 KILLED ran=7 failed=1
+test project_validate::prompt_lint::tests::a_name_segment_overlapping_an_earlier_non_segment_match_is_still_found ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 399 filtered out; finished in 0.00s
+thread 'project_validate::prompt_lint::tests::a_name_segment_overlapping_an_earlier_non_segment_match_is_still_found' (2927702) panicked at crates/loom-gateway/src/project_validate/prompt_lint/tests.rs:87:5:
+  left: []
+ right: ["name"]
+== control (unmutated): loom-gateway project_validate::repos  ran=13 failed=0
+== m123 an-empty-project-name-is-named-in-the-registry-nudge  file=crates/loom-gateway/src/project_validate/repos.rs  filter=project_validate::repos
+-  project_name.filter(|n| !n.is_empty()).map_or_else(
++  project_name.map_or_else(
+m123 KILLED ran=13 failed=1
+test project_validate::repos::tests::the_nudge_names_what_changed_and_a_lead_also_names_the_project ... FAILED
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 393 filtered out; finished in 0.00s
+thread 'project_validate::repos::tests::the_nudge_names_what_changed_and_a_lead_also_names_the_project' (2928825) panicked at crates/loom-gateway/src/project_validate/repos/tests.rs:218:5:
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 6e22deec49df68bd4c00dc48453d35227089244a
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 25ccf702081d2d563481e0efbef7e65340e519f2e4d8ac3d65e0c63eef26f740
+EXIT=0

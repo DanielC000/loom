@@ -1,0 +1,65 @@
+RAM-GATE FreePhysicalMemory=27653536KB min=524288KB waited=1s at 2026-12-19T12:49:56.283Z
+judgebox run, commit b9c1acebf4018909505a29f865391e09970dfb28 tree 47b6c7b1cf9a249c87175867a16f87a524688449 (card 7619ce82, leg mutant-m8754, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 81226976
+MEM MemAvailable: 11279252 kB
+patching file crates/loom/src/home_guard.rs
+Hunk #1 succeeded at 53 (offset 1 line).
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-pty)
+   Compiling loom v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-session)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-store)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-setup-host)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-engine)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-skills)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8754-642/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 48s
+     Running unittests src/lib.rs (<home>/loom-judge/7619ce82-target/debug/deps/loom-56edbead389ddf3a)
+
+running 4 tests
+test boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back has been running for over 60 seconds
+test boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back has been running for over 60 seconds
+test boot::pin_tests::skills_guard::a_skill_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused has been running for over 60 seconds
+test boot::pin_tests::skills_guard::a_skill_write_in_the_booted_home_lands_there has been running for over 60 seconds
+test boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back ... FAILED
+test boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back ... FAILED
+test boot::pin_tests::skills_guard::a_skill_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... FAILED
+test boot::pin_tests::skills_guard::a_skill_write_in_the_booted_home_lands_there ... ok
+
+failures:
+
+---- boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back stdout ----
+
+thread 'boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back' (854749) panicked at crates/loom/src/boot/pin_tests/skills_guard.rs:42:36:
+internal error: entered unreachable code: a skill write while the home led elsewhere was accepted
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back stdout ----
+
+thread 'boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back' (854750) panicked at crates/loom/src/boot/pin_tests/skills_guard.rs:42:36:
+internal error: entered unreachable code: a skill write while the home led elsewhere was accepted
+
+---- boot::pin_tests::skills_guard::a_skill_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused stdout ----
+
+thread 'boot::pin_tests::skills_guard::a_skill_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused' (854751) panicked at crates/loom/src/boot/pin_tests/skills_guard.rs:42:36:
+internal error: entered unreachable code: a skill write after the close while the home led elsewhere was accepted
+
+
+failures:
+    boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back
+    boot::pin_tests::skills_guard::a_skill_write_a_delete_and_the_seed_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back
+    boot::pin_tests::skills_guard::a_skill_write_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 1345 filtered out; finished in 184.60s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-m8754=101
+EXIT-leg-mutant-m8754=101
+EXIT=101

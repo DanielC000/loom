@@ -1,0 +1,17 @@
+sourceTree=63476de7e45523949f991f722643ebe05bba3576
+snapshotTree=c75efd6e66be71317272ccab23aa8623930abfc1
+jobsPlanned=1
+mode=cargo
+tag=a2a7ad2a-r2-m8357
+oses=windows
+packages=loom-store
+locked=true
+testFilter=backup::tests::a_refused,backup::tests::an_abandoned_backup_job,home_job::tests::
+expectTests=backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=7 passed, 1 failed, 0 ignored	failedTests=backup::tests::a_refused_backup_copies_nothing_and_rotates_nothing	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=a9c118f9b63ec7f9eaa1c6127249d94de8352f80	run=50142688033.1

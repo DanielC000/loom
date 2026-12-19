@@ -1,0 +1,11 @@
+--- a/crates/loom/src/real_home/physical.rs
++++ b/crates/loom/src/real_home/physical.rs
+@@ -13,7 +13,7 @@
+     if walked.tail_has_dotdot {
+         return Some(AmbiguousReason::TailDotDot);
+     }
+-    (walked.path != super::canonical_home(home)).then_some(AmbiguousReason::Mismatch)
++    None
+ }
+
+ #[cfg(not(unix))]

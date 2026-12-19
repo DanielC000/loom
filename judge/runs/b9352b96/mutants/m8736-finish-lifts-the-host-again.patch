@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index 23ec0d867..335dac1df 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -161,6 +161,10 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+     async fn finish_resume(&self, id: &str, role: Option<&str>, now_ms: f64) -> Result<(), StoreError> {
+         let reads = self.episode_reads(id).await?;
+         self.clear_and_audit(id, now_ms, reads.cap_at, reads.window_ms).await?;
++        if self.host.resume_after_rate_limit(id).await {
++            self.store.session_record_rate_limit_resume(id.to_owned(), iso_now()).await?;
++            self.file(id, "rate_limit_resumed", None).await?;
++        }
+         if role == Some("manager") {
+             self.host.drain_cap_queue(id);
+         }

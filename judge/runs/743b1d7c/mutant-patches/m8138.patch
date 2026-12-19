@@ -1,0 +1,7 @@
+--- a/crates/loom/src/start.rs
++++ b/crates/loom/src/start.rs
+@@ -255,3 +255,3 @@
+         let row = self.store.session_get(session_id.to_owned()).await.map_err(ClaudeStartError::Row)?;
+-        Ok(row.is_some_and(|row| row.rate_limited_until.is_some()))
++        Ok(row.is_some_and(|row| row.rate_limited_until.as_deref().is_some_and(|until| until > "2021")))
+     }

@@ -1,0 +1,11 @@
+--- a/judge/ci/job-steps.mjs
++++ b/judge/ci/job-steps.mjs
+@@ -26,7 +26,7 @@
+   if (job.kind === "scenarios") {
+     const rust = job.target === "rust";
+     const run = { log: log(), runS: rust ? RUST_JUDGE_S : RUN_S, cmd: node, args: [judge("run.mjs"), "--jobs", filterJobs, "--scenario-id", job.ids.join(",")] };
+-    if (!rust) return [run];
++    if (!rust) return [{ ...run, env: { JUDGE_TARGET: "rust" } }];
+     return [
+       { log: log("-build"), runS: CARGO_BUILD_S, cmd: "cargo", args: ["build", "--locked", "--color", "never", "-p", "loom"], env: CARGO_ENV, stopOnFail: true },
+       { ...run, env: { JUDGE_TARGET: "rust", JUDGE_DAEMON_CMD: JSON.stringify([rustBinary(root, platform)]) } },

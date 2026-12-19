@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10421660KB min=2621440KB waited=0s at 2026-12-18T00:05:04.948Z
+BAD  m8525-escalation-timer-never-fires  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for the held worker's kickoff_confirm_escalated event |     at waitFor (file://<home>/loom-judge/r-43e1d878635572dd0d4f867e  177s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

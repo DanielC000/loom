@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=8790536KB min=2621440KB waited=0s at 2026-12-10T05:30:32.412Z
+OK   m6064-the-boot-stops-fanning-an-unmatched-corrupt-file-out-once-another-latch-file-exists  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert: x (restart) A is listed AGAIN and B still is, as the reason says: the boot fans the file out to every repository -- expected [[[true,true]],[[true,tru  19s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

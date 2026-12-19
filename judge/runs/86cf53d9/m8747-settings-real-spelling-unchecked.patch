@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/deny_rules.rs b/crates/loom-engine/src/deny_rules.rs
+index 362f88cd6..983f60ad5 100644
+--- a/crates/loom-engine/src/deny_rules.rs
++++ b/crates/loom-engine/src/deny_rules.rs
+@@ -99,7 +99,7 @@ pub fn settings_dir_read_deny_rules(
+ ) -> Result<Vec<String>, UnsafeDenyRoot> {
+     assert_glob_safe_root(
+         "settings directory (under LOOM_HOME)",
+-        &[&text(settings_dir), &text(settings_dir_real)],
++        &[&text(settings_dir)],
+         platform,
+         allow_unsafe,
+     )?;

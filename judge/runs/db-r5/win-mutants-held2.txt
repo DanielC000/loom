@@ -1,0 +1,3 @@
+OK   m1694-a-stored-queued-message-is-never-redriven  exit=1  killed by db-a-report-held-behind-a-busy-manager-is-stored-and-redriven-after-a-crash: x after the crash the manager receives the report exactly once -- expected 1 got 0  66s
+
+1/1 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

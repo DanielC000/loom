@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11099536KB min=2621440KB waited=0s at 2026-12-17T22:42:16.129Z
+OK   m8470-the-cited-reserve-has-no-count-bound  exit=1  killed (rule-3 confirmed) by pty-kickoff-memory-cited-reserve-takes-at-most-three-notes-and-the-rest-keep-their-rotation-place: x the first three cited notes come first, then the uncited note, then the other two cited notes -- expected ["cntc0","cntc1","cntc2","cnta0","cntc3","  71s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

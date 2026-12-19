@@ -1,0 +1,398 @@
+[
+ {
+  "id": "m4128-the-retracted-premise-warning-is-never-built",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own",
+  "check": "(A) a standalone RETRACTED line under a heading: the whole warning -- expected \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\" got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) a standalone RETRACTED line under a heading: the whole warning -- expected \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) a standalone RETRACTED line under a heading: the whole warning -- expected \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "072100eeefcab129b2c6fb9f69354c4834c7abfe",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4129-the-retracted-premise-warning-precedes-the-deny-glob-warning",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-gives-a-taskless-worker-no-retracted-premise-warning-and-composes-it-with-the-deny-glob-warning",
+  "check": "(D) the deny-glob and the retracted-premise warnings are one string, in that order -- expected \"DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): mockups/direction-1.html. This commonly means a mockup or other deliverable landed in the code repo instea",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(D) the deny-glob and the retracted-premise warnings are one string, in that order -- expected \"DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): mockups/direction-1.html. This commonly means a mockup or other deliverable landed in the code repo instea",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(D) the deny-glob and the retracted-premise warnings are one string, in that order -- expected \"DENY-GLOB: branch adds 1 file(s) under a project-configured deny path (mockups/**): mockups/direction-1.html. This commonly means a mockup or other deliverable landed in the code repo instea",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "072100eeefcab129b2c6fb9f69354c4834c7abfe",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4130-the-retraction-check-ignores-the-fix-title-gate",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own",
+  "check": "(B) a marker line under a feat( title: the whole warning -- expected undefined got \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) a marker line under a feat( title: the whole warning -- expected undefined got \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) a marker line under a feat( title: the whole warning -- expected undefined got \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "072100eeefcab129b2c6fb9f69354c4834c7abfe",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4131-a-wont-do-anywhere-in-a-line-is-a-retraction",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own",
+  "check": "(B) won't-do and not a bug inside a sentence: the whole warning -- expected undefined got \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"won't-do\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) won't-do and not a bug inside a sentence: the whole warning -- expected undefined got \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"won't-do\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) won't-do and not a bug inside a sentence: the whole warning -- expected undefined got \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"won't-do\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "072100eeefcab129b2c6fb9f69354c4834c7abfe",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4132-a-not-a-bug-anywhere-in-a-line-is-a-retraction",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own",
+  "check": "(B) won't-do and not a bug inside a sentence: the whole warning -- expected undefined got \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"not a bug\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) won't-do and not a bug inside a sentence: the whole warning -- expected undefined got \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"not a bug\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) won't-do and not a bug inside a sentence: the whole warning -- expected undefined got \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"not a bug\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "072100eeefcab129b2c6fb9f69354c4834c7abfe",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4133-the-quoted-warning-template-counts-as-a-retraction",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own",
+  "check": "(B) the quoted warning template alone: the whole warning -- expected undefined got \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) the quoted warning template alone: the whole warning -- expected undefined got \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) the quoted warning template alone: the whole warning -- expected undefined got \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "072100eeefcab129b2c6fb9f69354c4834c7abfe",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4134-a-premise-retracted-line-names-the-retracted-marker",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own",
+  "check": "(A) a PREMISE RETRACTED heading with a timestamp: the whole warning -- expected \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"premise retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\" got \"RETRAC",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) a PREMISE RETRACTED heading with a timestamp: the whole warning -- expected \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"premise retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\" got \"RETRAC",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) a PREMISE RETRACTED heading with a timestamp: the whole warning -- expected \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"premise retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\" got \"RETRAC",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "072100eeefcab129b2c6fb9f69354c4834c7abfe",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4135-a-retraction-marker-need-not-start-its-line",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own",
+  "check": "(A) a PREMISE RETRACTED heading with a timestamp: the whole warning -- expected \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"premise retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\" got \"RETRAC",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) a PREMISE RETRACTED heading with a timestamp: the whole warning -- expected \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"premise retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\" got \"RETRAC",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) a PREMISE RETRACTED heading with a timestamp: the whole warning -- expected \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"premise retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\" got \"RETRAC",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "072100eeefcab129b2c6fb9f69354c4834c7abfe",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4136-a-retraction-marker-must-start-the-whole-body",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-warns-of-a-retracted-premise-only-for-a-fix-card-whose-body-declares-it-on-a-line-of-its-own",
+  "check": "(A) a standalone RETRACTED line under a heading: the whole warning -- expected \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\" got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) a standalone RETRACTED line under a heading: the whole warning -- expected \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) a standalone RETRACTED line under a heading: the whole warning -- expected \"RETRACTED-PREMISE: this card's body carries a retraction marker (\\\"retracted\\\") but its title still claims `fix(…)` — retitle before confirming (title = squash subject).\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "072100eeefcab129b2c6fb9f69354c4834c7abfe",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ }
+]

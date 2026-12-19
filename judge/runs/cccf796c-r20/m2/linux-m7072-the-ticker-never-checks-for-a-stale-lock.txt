@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10125132KB min=2621440KB waited=0s at 2026-12-12T08:21:32.677Z
+OK   m7072-the-ticker-never-checks-for-a-stale-lock  exit=1  killed (rule-3 confirmed) by vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one: x (S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expecte  830s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,4 @@
+OK   m235-cleanup-retry-failure-not-transient  exit=1  killed (rule-3 confirmed) by merge-quarantine-solo-transient: x the confirm was rejected as a transient squash failure -- expected ["6fa144fe-d12c-4752-b989-1478e40b280e","solo_merge_transient"] got ["6fa144fe-d1  364s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

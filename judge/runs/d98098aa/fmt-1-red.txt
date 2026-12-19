@@ -1,0 +1,540 @@
+RAM-GATE FreePhysicalMemory=3843204KB min=524288KB waited=0s at 2026-12-06T09:17:44.309Z
+judgebox run, commit e8d3bbc659f1a23430820f7917921bbeb6d300d9 tree 776a2a98eafaa3d434a455c79097baacc3c350d4 (card d98098aa, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11600612 kB
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-contract/src/lib.rs:26:
+ pub mod seed_text;
+ pub mod session;
+ pub mod task;
+-pub mod workflow_template;
+ #[cfg(any(test, feature = "test-support"))]
+ pub mod test_support;
++pub mod workflow_template;
+ pub mod worktree_keys;
+ 
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-contract/src/workflow_template/tests.rs:106:
+     assert_eq!(c.as_array().unwrap().len(), 2);
+     assert_eq!(c[0]["name"], "Software team (orchestrated)");
+     assert_eq!(c[1]["name"], "Solo builder");
+-    assert_eq!(c[1]["agents"], json!([{"name":"Orchestrator","profileName":"Orchestrator"},{"name":"Dev","profileName":"Dev"},{"name":"Code Reviewer","profileName":"Code Reviewer"}]));
++    assert_eq!(
++        c[1]["agents"],
++        json!([{"name":"Orchestrator","profileName":"Orchestrator"},{"name":"Dev","profileName":"Dev"},{"name":"Code Reviewer","profileName":"Code Reviewer"}])
++    );
+     assert_eq!(c[0]["boardSeed"], json!({ "count": 1, "titles": ["Get oriented in this project"] }));
+     assert_eq!(c[0]["agents"].as_array().unwrap().len(), 6);
+     assert!(!c.to_string().contains("doctrine skill"), "the prompts stay out of the review projection");
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-contract/src/workflow_template/tests.rs:116:
+ #[test]
+ fn the_prompts_and_the_starter_card_are_the_references_bytes() {
+     let t = find_workflow_template("Solo builder").unwrap();
+-    assert!(t.agents[0].startup_prompt.starts_with("Load your **/orchestrate** doctrine skill first — it is your operating manual (plan and decompose work"));
+-    assert!(t.agents[0].startup_prompt.contains("ready). This prompt adds only your identity on top of it.\n\nYou are this project's **Orchestrator** — "));
++    assert!(t.agents[0]
++        .startup_prompt
++        .starts_with("Load your **/orchestrate** doctrine skill first — it is your operating manual (plan and decompose work"));
++    assert!(t.agents[0]
++        .startup_prompt
++        .contains("ready). This prompt adds only your identity on top of it.\n\nYou are this project's **Orchestrator** — "));
+     assert!(t.agents[0].startup_prompt.ends_with("before you plan or delegate anything."));
+     assert!(t.agents[1].startup_prompt.ends_with("Read this project's own CLAUDE.md first for its conventions and gate command."));
+     assert!(t.agents[2].startup_prompt.contains("reporting done with no files changed is your correct contract, not a mistake."));
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-contract/src/workflow_template/tests.rs:134:
+     assert_eq!(plan.agents[1].profile_id.as_deref(), Some("id-Dev"));
+     assert!(plan.agents.iter().all(|a| !a.endpoint && a.io_schema.is_null() && a.project_id == "p"));
+     assert_eq!(plan.tasks.len(), 1);
+-    assert_eq!((plan.tasks[0].title.as_str(), plan.tasks[0].column_key.as_str(), plan.tasks[0].priority.as_str()), ("Get oriented in this project", "backlog", "p2"));
++    assert_eq!(
++        (plan.tasks[0].title.as_str(), plan.tasks[0].column_key.as_str(), plan.tasks[0].priority.as_str()),
++        ("Get oriented in this project", "backlog", "p2")
++    );
+     assert!(plan.skipped.is_empty() && plan.skipped_cards.is_empty());
+ }
+ 
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-contract/src/workflow_template/tests.rs:174:
+     w.agents = vec![existing_agent("a1", "dev", 0, Some("id-Dev"), DEV_PROMPT)];
+     let plan = w.plan("Solo builder", HUMAN).unwrap();
+     assert_eq!(names(&plan), ["Orchestrator", "Code Reviewer"]);
+-    assert_eq!(plan.skipped, [SkippedAgent { name: "dev".into(), existing_agent_id: "a1".into(), prompt_differs: false, profile_differs: false }]);
++    assert_eq!(
++        plan.skipped,
++        [SkippedAgent { name: "dev".into(), existing_agent_id: "a1".into(), prompt_differs: false, profile_differs: false }]
++    );
+ 
+     w.agents = vec![existing_agent("a1", "Dev", 0, Some("other-profile"), "my own prompt")];
+     let plan = w.plan("Solo builder", HUMAN).unwrap();
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-contract/src/workflow_template/tests.rs:219:
+ fn a_profile_the_catalogue_names_but_the_store_lacks_is_refused_before_anything_is_planned() {
+     let mut w = World::new();
+     w.profiles.retain(|p| p.name != "Code Reviewer");
+-    assert_eq!(w.plan("Solo builder", HUMAN).unwrap_err(), "applyWorkflowTemplate: unknown bundled profile \"Code Reviewer\" for agent \"Code Reviewer\"");
++    assert_eq!(
++        w.plan("Solo builder", HUMAN).unwrap_err(),
++        "applyWorkflowTemplate: unknown bundled profile \"Code Reviewer\" for agent \"Code Reviewer\""
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-contract/src/workflow_template.rs:217:
+     let mut skipped = Vec::new();
+     let mut resolved: Vec<(&TemplateAgent, &Profile, String)> = Vec::new();
+     for spec in template.agents {
+-        let profile = profiles
+-            .get(spec.profile_name)
+-            .copied()
+-            .ok_or_else(|| format!("applyWorkflowTemplate: unknown bundled profile \"{}\" for agent \"{}\"", spec.profile_name, spec.name))?;
++        let profile = profiles.get(spec.profile_name).copied().ok_or_else(|| {
++            format!("applyWorkflowTemplate: unknown bundled profile \"{}\" for agent \"{}\"", spec.profile_name, spec.name)
++        })?;
+         let assign = AssignOpts { human_authorized: opts.human_authorized, ..AssignOpts::default() };
+         if let Some(error) = agent_assignable_profile_error(profile, assign) {
+             return Err(refusal(spec.name, &error));
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/home_routes/tests.rs:120:
+     let r = rig_with(|s| s.skills.dev = false).await;
+     let lead = pinned_lead(&r, "manager").await;
+     let (_, body) = r.call("GET", "/api/setup/home", "").await;
+-    assert_eq!(body["resolvedLead"], json!({ "agentId": lead, "role": "setup" }), "a marked agent that is not on a platform profile is the setup operator");
++    assert_eq!(
++        body["resolvedLead"],
++        json!({ "agentId": lead, "role": "setup" }),
++        "a marked agent that is not on a platform profile is the setup operator"
++    );
+     exec(&r, "UPDATE profiles SET role = 'platform' WHERE id = 'lead-profile'".into()).await;
+     let (_, body) = r.call("GET", "/api/setup/home", "").await;
+     assert_eq!(body["resolvedLead"], json!({ "agentId": lead, "role": "platform" }));
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/home_routes.rs:58:
+         return ApiError::new(ErrorKind::Fault, "the setup home page was incomplete").into_response();
+     };
+     members.insert("resolvedLead".into(), resolved_lead(facts));
+-    members.insert(
+-        "seededAgentIds".into(),
+-        json!({ "workspaceAuditor": facts.workspace_auditor_id, "companion": facts.companion_id }),
+-    );
++    members.insert("seededAgentIds".into(), json!({ "workspaceAuditor": facts.workspace_auditor_id, "companion": facts.companion_id }));
+     Json(Value::Object(members)).into_response()
+ }
+ 
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/lib.rs:13:
+ mod fleet;
+ mod gateway_token_routes;
+ mod guard;
++mod home_routes;
+ mod hook;
+ mod hook_queue;
+-mod home_routes;
+ mod key_routes;
+ mod link_routes;
+ mod listener;
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/project_init_routes/tests.rs:20:
+ }
+ 
+ fn entries(dir: &Path) -> Vec<String> {
+-    std::fs::read_dir(dir).map(|d| d.filter_map(Result::ok).map(|e| e.file_name().to_string_lossy().into_owned()).collect()).unwrap_or_default()
++    std::fs::read_dir(dir)
++        .map(|d| d.filter_map(Result::ok).map(|e| e.file_name().to_string_lossy().into_owned()).collect())
++        .unwrap_or_default()
+ }
+ 
+ fn invalid(leaf: &str) -> Value {
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/project_init_routes/tests.rs:30:
+ #[tokio::test]
+ async fn the_refusals_come_in_the_references_order_and_create_nothing() {
+     let r = rig().await;
+-    for bad in [json!({}), json!({ "name": "" }), json!({ "name": "   " }), json!({ "name": null }), json!({ "name": 5 }), json!({ "name": ["x"] })] {
++    for bad in [
++        json!({}),
++        json!({ "name": "" }),
++        json!({ "name": "   " }),
++        json!({ "name": null }),
++        json!({ "name": 5 }),
++        json!({ "name": ["x"] }),
++    ] {
+         assert_eq!(init(&r, bad.clone()).await, (StatusCode::BAD_REQUEST, json!({ "error": "name required" })), "{bad}");
+     }
+     assert_eq!(init(&r, json!({ "name": "x", "dirName": "../evil" })).await, (StatusCode::BAD_REQUEST, invalid("../evil")));
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/project_init_routes/tests.rs:38:
+     for leaf in ["con", "NUL.txt", "a:b", "C:\\x", "name.", "a/b", ".."] {
+         assert_eq!(init(&r, json!({ "name": "x", "dirName": leaf })).await, (StatusCode::BAD_REQUEST, invalid(leaf)), "{leaf}");
+     }
+-    let derive = json!({ "error": "could not derive a directory name from the project name — pass an explicit dirName (letters, digits, dashes)" });
++    let derive =
++        json!({ "error": "could not derive a directory name from the project name — pass an explicit dirName (letters, digits, dashes)" });
+     assert_eq!(init(&r, json!({ "name": "!!!" })).await, (StatusCode::BAD_REQUEST, derive.clone()));
+     assert_eq!(init(&r, json!({ "name": "fine", "dirName": "" })).await, (StatusCode::BAD_REQUEST, derive));
+     assert!(entries(&workspaces(&r)).is_empty(), "no directory, not even the base, for a refused init");
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/project_init_routes/tests.rs:66:
+     assert_eq!(status, StatusCode::CREATED, "{body}");
+     let dir = workspaces(&r).join("my-first-app");
+     assert_eq!(body["repoPath"], json!(dir.to_string_lossy()));
+-    assert_eq!((body["vaultOnly"].clone(), body["reserved"].clone(), body["vaultPath"].clone(), body["name"].clone()), (json!(false), json!(false), json!(""), json!("My First App")));
++    assert_eq!(
++        (body["vaultOnly"].clone(), body["reserved"].clone(), body["vaultPath"].clone(), body["name"].clone()),
++        (json!(false), json!(false), json!(""), json!("My First App"))
++    );
+     assert!(dir.join(".git").is_dir());
+-    assert_eq!(std::fs::read_to_string(dir.join("docs").join("decisions").join("README.md")).unwrap(), loom_setup_host::DECISION_RECORD_README);
++    assert_eq!(
++        std::fs::read_to_string(dir.join("docs").join("decisions").join("README.md")).unwrap(),
++        loom_setup_host::DECISION_RECORD_README
++    );
+     let (_, list) = r.call("GET", "/api/projects", "").await;
+     assert!(list.as_array().unwrap().iter().any(|p| p["id"] == body["id"]));
+     let stored = r.state.store.project_get(body["id"].as_str().unwrap().to_owned()).await.unwrap().unwrap();
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/project_init_routes/tests.rs:81:
+     let (status, body) = init(&r, json!({ "name": "Notes", "kind": "vault" })).await;
+     assert_eq!(status, StatusCode::CREATED, "{body}");
+     let dir = workspaces(&r).join("notes");
+-    assert_eq!((body["vaultOnly"].clone(), body["repoPath"].clone(), body["vaultPath"].clone()), (json!(true), json!(dir.to_string_lossy()), json!(dir.to_string_lossy())));
++    assert_eq!(
++        (body["vaultOnly"].clone(), body["repoPath"].clone(), body["vaultPath"].clone()),
++        (json!(true), json!(dir.to_string_lossy()), json!(dir.to_string_lossy()))
++    );
+     assert!(!dir.join(".git").exists());
+-    assert_eq!(std::fs::read_to_string(dir.join("docs").join("decisions").join("README.md")).unwrap(), loom_setup_host::DECISION_RECORD_README);
++    assert_eq!(
++        std::fs::read_to_string(dir.join("docs").join("decisions").join("README.md")).unwrap(),
++        loom_setup_host::DECISION_RECORD_README
++    );
+     assert!(body.get("identityWarning").is_none(), "the identity advisory is for a code repository only");
+ }
+ 
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/project_init_routes/tests.rs:106:
+     assert!(workspaces(&r).join("chosen_Dir.v2").is_dir());
+     let (status, again) = init(&r, json!({ "name": "Other", "dirName": "chosen_Dir.v2", "kind": "vault" })).await;
+     assert_eq!(status, StatusCode::BAD_REQUEST);
+-    assert_eq!(again["error"], format!("a directory already exists at {} — choose a different name", workspaces(&r).join("chosen_Dir.v2").display()));
++    assert_eq!(
++        again["error"],
++        format!("a directory already exists at {} — choose a different name", workspaces(&r).join("chosen_Dir.v2").display())
++    );
+     assert_eq!(entries(&workspaces(&r)), ["chosen_Dir.v2"], "the refused init made nothing and removed nothing");
+ }
+ 
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/project_init_routes/tests.rs:113:
+ #[tokio::test]
+ async fn the_response_masks_a_delivered_secret_and_carries_the_registry_warning_only_when_there_is_one() {
+     let r = rig().await;
+-    let (status, body) = init(&r, json!({ "name": "Masked", "kind": "vault", "config": { "sessionEnv": { "API_TOKEN": "hunter2-plaintext" } } })).await;
++    let (status, body) =
++        init(&r, json!({ "name": "Masked", "kind": "vault", "config": { "sessionEnv": { "API_TOKEN": "hunter2-plaintext" } } })).await;
+     assert_eq!(status, StatusCode::CREATED, "{body}");
+     assert!(!body.to_string().contains("hunter2-plaintext"), "{body}");
+     assert!(body.get("warning").is_none());
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/project_init_routes/tests.rs:142:
+     assert_eq!(r.state.store.project_insert(other, walks).await.unwrap(), loom_store::PinWrite::Done);
+     let (status, body) = init(&r, json!({ "name": "pinned" })).await;
+     assert_eq!(status, StatusCode::CONFLICT, "{body}");
+-    assert!(body["error"].as_str().unwrap().starts_with(&format!("cannot bind repoKey \"primary\" to {target}: this path is already pinned to project other-project")), "{body}");
++    assert!(
++        body["error"]
++            .as_str()
++            .unwrap()
++            .starts_with(&format!("cannot bind repoKey \"primary\" to {target}: this path is already pinned to project other-project")),
++        "{body}"
++    );
+     assert!(!workspaces(&r).join("pinned").exists(), "the pre-flight runs before the directory is made");
+ }
+ 
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/project_init_routes/tests.rs:213:
+ #[tokio::test]
+ async fn the_route_needs_the_bearer_and_is_not_reachable_remotely() {
+     let r = rig().await;
+-    let anon = crate::fixture::send_full(&r.router, "POST", INIT, &[("content-type", "application/json")], r#"{"name":"anon"}"#, Some(crate::fixture::LOOPBACK)).await;
++    let anon = crate::fixture::send_full(
++        &r.router,
++        "POST",
++        INIT,
++        &[("content-type", "application/json")],
++        r#"{"name":"anon"}"#,
++        Some(crate::fixture::LOOPBACK),
++    )
++    .await;
+     assert_eq!(anon.0, StatusCode::UNAUTHORIZED);
+     assert!(!workspaces(&r).join("anon").exists());
+     assert_eq!(crate::remote_tier::remote_tier("POST", INIT), crate::remote_tier::RemoteTier::Zero);
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/project_write_routes.rs:78:
+     })
+ }
+ 
+-pub(crate) async fn finish(run:impl std::future::Future<Output = Result<Response, Halt>>) -> Response {
++pub(crate) async fn finish(run: impl std::future::Future<Output = Result<Response, Halt>>) -> Response {
+     run.await.unwrap_or_else(|Halt(response)| *response)
+ }
+ 
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/template_routes/tests.rs:10:
+ async fn with_bundled_profiles() -> Rig {
+     let r = rig().await;
+     let mut sql = String::new();
+-    for (name, role) in [("Orchestrator", "manager"), ("Dev", "worker"), ("Bugfix", "worker"), ("QA Tester", "worker"), ("Web Designer", "worker"), ("Code Reviewer", "worker")] {
++    for (name, role) in [
++        ("Orchestrator", "manager"),
++        ("Dev", "worker"),
++        ("Bugfix", "worker"),
++        ("QA Tester", "worker"),
++        ("Web Designer", "worker"),
++        ("Code Reviewer", "worker"),
++    ] {
+         sql += &format!(
+             "INSERT INTO profiles (id, name, role) SELECT 'tp-{name}', '{name}', '{role}' WHERE NOT EXISTS (SELECT 1 FROM profiles WHERE name = '{name}');"
+         );
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/template_routes/tests.rs:33:
+     let tasks = r
+         .state
+         .store
+-        .call(|c| Ok(c.query_row("SELECT count(*) FROM tasks WHERE project_id = '0f8fad5b-d9cb-469f-a165-70867728950e'", [], |x| x.get::<_, i64>(0))?))
++        .call(|c| {
++            Ok(c.query_row("SELECT count(*) FROM tasks WHERE project_id = '0f8fad5b-d9cb-469f-a165-70867728950e'", [], |x| {
++                x.get::<_, i64>(0)
++            })?)
++        })
+         .await
+         .unwrap();
+     (agents, usize::try_from(tasks).unwrap())
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/template_routes/tests.rs:45:
+     let (status, body) = r.call("GET", "/api/setup/templates", "").await;
+     assert_eq!(status, StatusCode::OK);
+     assert_eq!(body, loom_contract::workflow_template::catalogue_json());
+-    assert_eq!(body.as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap()).collect::<Vec<_>>(), ["Software team (orchestrated)", "Solo builder"]);
++    assert_eq!(
++        body.as_array().unwrap().iter().map(|t| t["name"].as_str().unwrap()).collect::<Vec<_>>(),
++        ["Software team (orchestrated)", "Solo builder"]
++    );
+     assert!(!body.to_string().contains("doctrine skill"));
+ }
+ 
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/template_routes/tests.rs:60:
+         json!({ "projectId": P, "templateName": 0 }),
+         json!({ "projectId": null, "templateName": "x" }),
+     ] {
+-        assert_eq!(apply(&r, bad.clone()).await, (StatusCode::BAD_REQUEST, json!({ "error": "projectId and templateName required" })), "{bad}");
++        assert_eq!(
++            apply(&r, bad.clone()).await,
++            (StatusCode::BAD_REQUEST, json!({ "error": "projectId and templateName required" })),
++            "{bad}"
++        );
+     }
+     assert_eq!(
+         apply(&r, json!({ "projectId": "nope", "templateName": "no such template" })).await,
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/template_routes/tests.rs:78:
+ #[tokio::test]
+ async fn a_value_that_is_not_text_falls_through_as_the_reference_does() {
+     let r = with_bundled_profiles().await;
+-    assert_eq!(apply(&r, json!({ "projectId": 5, "templateName": "Solo builder" })).await, (StatusCode::NOT_FOUND, json!({ "error": "project not found" })));
+-    assert_eq!(apply(&r, json!({ "projectId": 5, "templateName": "nope" })).await.0, StatusCode::NOT_FOUND, "the project is looked up before the template");
+-    assert_eq!(apply(&r, json!({ "projectId": P, "templateName": 5 })).await, (StatusCode::BAD_REQUEST, json!({ "error": "unknown workflow template: \"5\"" })));
+-    assert_eq!(apply(&r, json!({ "projectId": P, "templateName": true })).await, (StatusCode::BAD_REQUEST, json!({ "error": "unknown workflow template: \"true\"" })));
+-    assert_eq!(apply(&r, json!({ "projectId": P, "templateName": ["a", "b"] })).await, (StatusCode::BAD_REQUEST, json!({ "error": "unknown workflow template: \"a,b\"" })));
++    assert_eq!(
++        apply(&r, json!({ "projectId": 5, "templateName": "Solo builder" })).await,
++        (StatusCode::NOT_FOUND, json!({ "error": "project not found" }))
++    );
++    assert_eq!(
++        apply(&r, json!({ "projectId": 5, "templateName": "nope" })).await.0,
++        StatusCode::NOT_FOUND,
++        "the project is looked up before the template"
++    );
++    assert_eq!(
++        apply(&r, json!({ "projectId": P, "templateName": 5 })).await,
++        (StatusCode::BAD_REQUEST, json!({ "error": "unknown workflow template: \"5\"" }))
++    );
++    assert_eq!(
++        apply(&r, json!({ "projectId": P, "templateName": true })).await,
++        (StatusCode::BAD_REQUEST, json!({ "error": "unknown workflow template: \"true\"" }))
++    );
++    assert_eq!(
++        apply(&r, json!({ "projectId": P, "templateName": ["a", "b"] })).await,
++        (StatusCode::BAD_REQUEST, json!({ "error": "unknown workflow template: \"a,b\"" }))
++    );
+     for id in [json!(true), json!(["x"]), json!({ "a": 1 })] {
+         assert_eq!(
+             apply(&r, json!({ "projectId": id, "templateName": "Solo builder" })).await,
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/template_routes/tests.rs:125:
+     assert_eq!(added.iter().map(|a| a["name"].as_str().unwrap()).collect::<Vec<_>>(), ["Bugfix", "QA Tester", "Web Designer"]);
+     assert_eq!(added.iter().map(|a| a["position"].as_i64().unwrap()).collect::<Vec<_>>(), [3, 4, 5]);
+     assert_eq!(body["skipped"].as_array().unwrap().len(), 3);
+-    assert_eq!(body["skipped"][0].as_object().unwrap().keys().collect::<Vec<_>>(), ["name", "existingAgentId", "promptDiffers", "profileDiffers"]);
++    assert_eq!(
++        body["skipped"][0].as_object().unwrap().keys().collect::<Vec<_>>(),
++        ["name", "existingAgentId", "promptDiffers", "profileDiffers"]
++    );
+     assert_eq!((body["skipped"][0]["promptDiffers"].clone(), body["skipped"][0]["profileDiffers"].clone()), (json!(false), json!(false)));
+     assert_eq!(body["tasks"], json!([]));
+     assert_eq!(body["skippedCards"][0]["title"], "Get oriented in this project");
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/template_routes/tests.rs:145:
+     r.sql("UPDATE profiles SET role = 'platform' WHERE name = 'Code Reviewer'").await;
+     let (status, body) = apply(&r, json!({ "projectId": P, "templateName": "Solo builder" })).await;
+     assert_eq!(status, StatusCode::BAD_REQUEST);
+-    assert!(error(&body).starts_with("applyWorkflowTemplate: agent \"Code Reviewer\" — cannot assign profile: role \"platform\" is elevated/locked"), "{body}");
++    assert!(
++        error(&body)
++            .starts_with("applyWorkflowTemplate: agent \"Code Reviewer\" — cannot assign profile: role \"platform\" is elevated/locked"),
++        "{body}"
++    );
+     assert_eq!(rows(&r).await, (0, 0), "an agent before the offending one is not left behind");
+     r.sql("UPDATE profiles SET role = 'worker' WHERE name = 'Code Reviewer'; DELETE FROM profiles WHERE name = 'Dev'").await;
+     assert_eq!(
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/template_routes/tests.rs:163:
+     let home = r.state.store.setup_home_project_id().await.unwrap().expect("the fixture carries the setup home");
+     let (status, body) = apply(&r, json!({ "projectId": home, "templateName": "Solo builder" })).await;
+     assert_eq!(status, StatusCode::CREATED, "{body}");
+-    let orchestrator = body["agents"].as_array().unwrap().iter().find(|a| a["name"] == "Orchestrator").expect("the manager-role rig is bound");
++    let orchestrator =
++        body["agents"].as_array().unwrap().iter().find(|a| a["name"] == "Orchestrator").expect("the manager-role rig is bound");
+     assert!(orchestrator["profileId"].is_string());
+ }
+ 
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-gateway/src/template_routes/tests.rs:184:
+     let public = crate::fixture::send_full(&r.router, "GET", "/api/setup/templates", &[], "", Some(crate::fixture::LOOPBACK)).await;
+     assert_eq!(public.0, StatusCode::OK);
+     let body = json!({ "projectId": P, "templateName": "Solo builder" }).to_string();
+-    let anon = crate::fixture::send_full(&r.router, "POST", APPLY, &[("content-type", "application/json")], &body, Some(crate::fixture::LOOPBACK)).await;
++    let anon =
++        crate::fixture::send_full(&r.router, "POST", APPLY, &[("content-type", "application/json")], &body, Some(crate::fixture::LOOPBACK))
++            .await;
+     assert_eq!(anon.0, StatusCode::UNAUTHORIZED);
+     assert_eq!(crate::remote_tier::remote_tier("GET", "/api/setup/templates"), crate::remote_tier::RemoteTier::Zero);
+     assert_eq!(crate::remote_tier::remote_tier("POST", APPLY), crate::remote_tier::RemoteTier::Zero);
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-setup-host/src/bootstrap/tests.rs:6:
+ 
+ fn temp(tag: &str) -> PathBuf {
+     static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+-    let dir = std::env::temp_dir().join(format!("loom-sb-{tag}-{}-{}", std::process::id(), NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst)));
++    let dir = std::env::temp_dir().join(format!(
++        "loom-sb-{tag}-{}-{}",
++        std::process::id(),
++        NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst)
++    ));
+     std::fs::create_dir_all(&dir).unwrap();
+     dir
+ }
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-setup-host/src/bootstrap/tests.rs:56:
+     let base = temp("fail");
+     let target = base.join("app");
+     let git = FakeGit::new(128, "\nfatal: cannot mkdir .git: Permission denied\nmore");
+-    assert_eq!(bootstrap_project_dir(&base, &target, Some(&git)).unwrap_err(), "git init failed: fatal: cannot mkdir .git: Permission denied");
++    assert_eq!(
++        bootstrap_project_dir(&base, &target, Some(&git)).unwrap_err(),
++        "git init failed: fatal: cannot mkdir .git: Permission denied"
++    );
+     assert!(!target.exists(), "nothing is stranded, so a retry under the same name works");
+     assert!(base.is_dir());
+     std::fs::remove_dir_all(&base).unwrap();
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-setup-host/src/git/tests.rs:5:
+ 
+ fn temp(tag: &str) -> PathBuf {
+     static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+-    let dir = std::env::temp_dir().join(format!("loom-sg-{tag}-{}-{}", std::process::id(), NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst)));
++    let dir = std::env::temp_dir().join(format!(
++        "loom-sg-{tag}-{}-{}",
++        std::process::id(),
++        NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst)
++    ));
+     std::fs::create_dir_all(&dir).unwrap();
+     dir
+ }
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-setup-host/src/git/tests.rs:30:
+     check_commit_identity(&Config(entries, Mutex::new(0)), Path::new("."))
+ }
+ 
+-const MISSING: &str = "no commit identity is configured for this repository (git user.name / user.email) — commits here will fail until one is set.";
++const MISSING: &str =
++    "no commit identity is configured for this repository (git user.name / user.email) — commits here will fail until one is set.";
+ const UNRESOLVED: &str = "could not resolve a commit identity for this repository (not a git repo, or git is unavailable).";
+ 
+ #[test]
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-setup-host/src/git.rs:64:
+ impl Git for RealGit {
+     fn run(&self, dir: &Path, args: &[&str]) -> Result<GitOutput, String> {
+         let mut command = Command::new(&self.program);
+-        command.args(args).current_dir(dir).env("GIT_TERMINAL_PROMPT", "0").stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
++        command
++            .args(args)
++            .current_dir(dir)
++            .env("GIT_TERMINAL_PROMPT", "0")
++            .stdin(Stdio::null())
++            .stdout(Stdio::piped())
++            .stderr(Stdio::piped());
+         for name in SCRUBBED_GIT_ENV {
+             command.env_remove(name);
+         }
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-setup-host/src/git.rs:98:
+     Err(first.map_or_else(|| format!("git init exited with {:?}", out.code), str::to_owned))
+ }
+ 
+-const IDENTITY_MISSING: &str = "no commit identity is configured for this repository (git user.name / user.email) — commits here will fail until one is set.";
++const IDENTITY_MISSING: &str =
++    "no commit identity is configured for this repository (git user.name / user.email) — commits here will fail until one is set.";
+ const IDENTITY_UNRESOLVED: &str = "could not resolve a commit identity for this repository (not a git repo, or git is unavailable).";
+ 
+ /// One `git config <key>` value, trimmed; `None` when unset (git exits 1) or blank. Any other failure is an `Err`.
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-setup-host/src/target/tests.rs:2:
+ 
+ fn temp(tag: &str) -> PathBuf {
+     static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+-    let dir = std::env::temp_dir().join(format!("loom-sh-{tag}-{}-{}", std::process::id(), NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst)));
++    let dir = std::env::temp_dir().join(format!(
++        "loom-sh-{tag}-{}-{}",
++        std::process::id(),
++        NEXT.fetch_add(1, std::sync::atomic::Ordering::SeqCst)
++    ));
+     std::fs::create_dir_all(&dir).unwrap();
+     dir
+ }
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-setup-host/src/target/tests.rs:16:
+     assert_eq!(slugify_project_dir(""), None);
+     let long = "a".repeat(100);
+     assert_eq!(slugify_project_dir(&long).map(|s| s.len()), Some(64));
+-    assert_eq!(slugify_project_dir(&format!("{} b", "a".repeat(63))).as_deref(), Some(&*format!("{}-", "a".repeat(63))), "the cap is applied after the dashes, as the reference does");
++    assert_eq!(
++        slugify_project_dir(&format!("{} b", "a".repeat(63))).as_deref(),
++        Some(&*format!("{}-", "a".repeat(63))),
++        "the cap is applied after the dashes, as the reference does"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-store/src/agent_writes/tests.rs:415:
+         .unwrap();
+     let titles = store.template_apply_with(|facts| Err::<ApplyPlan, _>(facts.task_titles("p"))).await.unwrap().unwrap_err();
+     assert_eq!(titles, [("t-a".to_owned(), "First".to_owned()), ("t-b".to_owned(), "Second".to_owned())]);
+-    let profiles = store.template_apply_with(|facts| Err::<ApplyPlan, _>(facts.profiles().into_iter().map(|p| p.name).collect::<Vec<_>>())).await.unwrap().unwrap_err();
++    let profiles = store
++        .template_apply_with(|facts| Err::<ApplyPlan, _>(facts.profiles().into_iter().map(|p| p.name).collect::<Vec<_>>()))
++        .await
++        .unwrap()
++        .unwrap_err();
+     assert!(profiles.contains(&"Rig One".to_owned()));
+ }
+ 
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-store/src/agent_writes.rs:22:
+ use crate::events::{self, EventInput};
+ use crate::profiles::ProfilePatch;
+ use crate::{capability_defs, connections, profiles, projects, reserved_home, tasks, Store, StoreError};
+-use loom_contract::workflow_template::ApplyPlan;
+ use loom_contract::connection::ConnectionRow;
++use loom_contract::workflow_template::ApplyPlan;
+ 
+ /// A view of the database for one `decide` call. It never creates a row the plan would not; the one write a read can make is the setup home's
+ /// marker backfill, which TS's `resolveSetupHome` makes too and which lies outside the plan.
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-store/src/lib.rs:106:
+ pub use projects::get as project_in_tx;
+ pub use queued_messages::Resolution;
+ pub use recycle::{HaltedReparent, PendingLineage};
+-pub use rusqlite::Transaction;
+ pub use reserved_home::{HomePage, SetupFacts};
++pub use rusqlite::Transaction;
+ pub use seed::SeedReport;
+ pub use session_archive::ArchivedPage;
+ pub use session_lifecycle::{CutBaseRestamp, LifecycleWrite, Retirement, RetirementEvent, SessionDeleted};
+Diff in <home>/loom-judge/d98098aa-fmt-1074/crates/loom-store/src/tasks.rs:65:
+ 
+ /// `(id, title)` of every card of the project in board order (`ORDER BY column_key, position`, as `listTasks` reads them).
+ pub(crate) fn id_titles(conn: &Connection, project_id: &str) -> Result<Vec<(String, String)>, StoreError> {
+-    query_all(conn, "SELECT id, title FROM tasks WHERE project_id = ? ORDER BY column_key, position", [project_id], |r| Ok((r.get(0)?, r.get(1)?)))
++    query_all(conn, "SELECT id, title FROM tasks WHERE project_id = ? ORDER BY column_key, position", [project_id], |r| {
++        Ok((r.get(0)?, r.get(1)?))
++    })
+ }
+ 
+ /// One new card, the columns of TS `insertTask` (db.ts 10025). Title and body are STRIPPED of control bytes, never refused (decision e7dabf95:
+EXIT-fmt=1
+EXIT=1

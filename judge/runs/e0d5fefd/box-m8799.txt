@@ -1,0 +1,80 @@
+RAM-GATE FreePhysicalMemory=27979692KB min=524288KB waited=0s at 2026-12-19T16:07:59.254Z
+# source sha (git get-tar-commit-id of the uploaded archive): c7d1677855ed47312b66b2ae026c8ae8b88f8586
+# leg: mutant-engine  args: m8799-config-dir-realpath-dropped.patch relocated_root
+DISK-FREE-KB 114416912
+MEM MemAvailable: 11149460 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/e0d5fefd-r3/tree-mutant/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/e0d5fefd-r3/tree-mutant/crates/loom-pty)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/e0d5fefd-r3/tree-mutant/crates/loom-contract)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/e0d5fefd-r3/tree-mutant/crates/loom-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.23s
+     Running unittests src/lib.rs (<home>/loom-judge/e0d5fefd-mutant-target/debug/deps/loom_engine-c6df2f5e6aec3901)
+
+running 16 tests
+test deny_rules::tests::a_relocated_root_adds_its_absolute_forms_beside_the_home_relative_rule_never_instead_of_it ... ok
+test deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_posix ... ok
+test deny_rules::tests::relocated_root::a_blanket_role_gets_the_realpath_rules_and_a_worker_only_its_own_list ... FAILED
+test deny_rules::tests::a_relocated_root_is_folded_the_way_node_path_join_folds_it_on_windows ... ok
+test deny_rules::tests::relocated_root::a_link_at_projects_is_denied_by_its_realpath ... ok
+test deny_rules::tests::relocated_root::a_case_variant_realpath_gets_no_separate_rule_on_windows_and_a_short_name_alias_does ... FAILED
+test deny_rules::tests::relocated_root::a_clean_alias_of_a_bracketed_real_dir_is_refused ... ok
+test deny_rules::tests::relocated_root::a_link_at_the_config_dir_is_denied_even_while_its_projects_does_not_exist_yet ... FAILED
+test deny_rules::tests::relocated_root::an_unset_config_dir_never_asks_for_a_realpath ... ok
+test deny_rules::tests::relocated_root::a_posix_realpath_differing_only_by_a_backslash_is_refused_and_emits_no_duplicate_under_the_opt_out ... ok
+test deny_rules::tests::relocated_root::an_unaliased_config_dir_gets_the_raw_rules_alone ... ok
+test deny_rules::tests::relocated_root::another_projects_rules_follow_every_base ... ok
+test deny_rules::tests::relocated_root::both_realpaths_are_denied_once_each_when_they_differ ... FAILED
+test deny_rules::tests::relocated_root::real_links::an_unaliased_real_dir_adds_nothing_to_the_raw_rules ... ok
+test deny_rules::tests::relocated_root::real_links::a_real_link_at_projects_is_denied_by_its_real_target ... ok
+test deny_rules::tests::relocated_root::real_links::a_real_link_at_the_config_dir_is_denied_by_its_real_projects_dir_even_before_that_exists ... FAILED
+
+failures:
+
+---- deny_rules::tests::relocated_root::a_blanket_role_gets_the_realpath_rules_and_a_worker_only_its_own_list stdout ----
+
+thread 'deny_rules::tests::relocated_root::a_blanket_role_gets_the_realpath_rules_and_a_worker_only_its_own_list' (1264990) panicked at crates/loom-engine/src/deny_rules/tests/relocated_root.rs:91:5:
+assertion failed: rules("platform").contains(&"Read(//real/projects/**)".to_owned())
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- deny_rules::tests::relocated_root::a_case_variant_realpath_gets_no_separate_rule_on_windows_and_a_short_name_alias_does stdout ----
+
+thread 'deny_rules::tests::relocated_root::a_case_variant_realpath_gets_no_separate_rule_on_windows_and_a_short_name_alias_does' (1264991) panicked at crates/loom-engine/src/deny_rules/tests/relocated_root.rs:100:5:
+assertion `left == right` failed
+  left: ["Read(~/.claude/projects/**)", "Read(//c/LONGCO~1/projects/**)", "Read(C:/LONGCO~1/projects/**)"]
+ right: ["Read(~/.claude/projects/**)", "Read(//c/LONGCO~1/projects/**)", "Read(C:/LONGCO~1/projects/**)", "Read(//c/LongConfigName/projects/**)", "Read(C:/LongConfigName/projects/**)"]
+
+---- deny_rules::tests::relocated_root::a_link_at_the_config_dir_is_denied_even_while_its_projects_does_not_exist_yet stdout ----
+
+thread 'deny_rules::tests::relocated_root::a_link_at_the_config_dir_is_denied_even_while_its_projects_does_not_exist_yet' (1264994) panicked at crates/loom-engine/src/deny_rules/tests/relocated_root.rs:61:5:
+assertion `left == right` failed
+  left: ["Read(~/.claude/projects/**)", "Read(//cfg/projects/**)"]
+ right: ["Read(~/.claude/projects/**)", "Read(//cfg/projects/**)", "Read(//real/projects/**)"]
+
+---- deny_rules::tests::relocated_root::both_realpaths_are_denied_once_each_when_they_differ stdout ----
+
+thread 'deny_rules::tests::relocated_root::both_realpaths_are_denied_once_each_when_they_differ' (1264999) panicked at crates/loom-engine/src/deny_rules/tests/relocated_root.rs:67:5:
+assertion `left == right` failed
+  left: ["Read(~/.claude/projects/**)", "Read(//cfg/projects/**)", "Read(//store/projects/**)"]
+ right: ["Read(~/.claude/projects/**)", "Read(//cfg/projects/**)", "Read(//store/projects/**)", "Read(//real/projects/**)"]
+
+---- deny_rules::tests::relocated_root::real_links::a_real_link_at_the_config_dir_is_denied_by_its_real_projects_dir_even_before_that_exists stdout ----
+
+thread 'deny_rules::tests::relocated_root::real_links::a_real_link_at_the_config_dir_is_denied_by_its_real_projects_dir_even_before_that_exists' (1265001) panicked at crates/loom-engine/src/deny_rules/tests/relocated_root.rs:209:9:
+["Read(~/.claude/projects/**)", "Read(<home>/loom-judge/e0d5fefd-r3/t/lm-rr-cfg-1264986/link_cfg/projects/**)"] lacks ["Read(<home>/loom-judge/e0d5fefd-r3/t/lm-rr-cfg-1264986/real_cfg/projects/**)"]
+
+
+failures:
+    deny_rules::tests::relocated_root::a_blanket_role_gets_the_realpath_rules_and_a_worker_only_its_own_list
+    deny_rules::tests::relocated_root::a_case_variant_realpath_gets_no_separate_rule_on_windows_and_a_short_name_alias_does
+    deny_rules::tests::relocated_root::a_link_at_the_config_dir_is_denied_even_while_its_projects_does_not_exist_yet
+    deny_rules::tests::relocated_root::both_realpaths_are_denied_once_each_when_they_differ
+    deny_rules::tests::relocated_root::real_links::a_real_link_at_the_config_dir_is_denied_by_its_real_projects_dir_even_before_that_exists
+
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 561 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-engine --lib`
+error: 1 target failed:
+    `-p loom-engine --lib`
+EXIT-mutant-m8799-config-dir-realpath-dropped.patch=101
+EXIT=101
+EXIT=0

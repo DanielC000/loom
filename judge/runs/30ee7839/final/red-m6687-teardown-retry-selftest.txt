@@ -1,0 +1,36 @@
+RAM-GATE FreePhysicalMemory=5243808KB min=2621440KB waited=0s at 2026-12-09T12:08:30.188Z
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: (g) the default allowance refuses a daemon under judgement
++ actual - expected
+
+  {
+-   enginesLate: 1,
+-   enginesStuck: 2,
+-   error: 'teardown: x',
+    id: 's1',
++   ok: true,
++   retriedTeardown: 'teardown: x'
+-   ok: false,
+-   teardownFailure: 'teardown: x'
+  }
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/908e11b13554/judge/tools/teardown-retry-selftest.mjs:101:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: { id: 's1', ok: true, retriedTeardown: 'teardown: x' },
+  expected: {
+    id: 's1',
+    ok: false,
+    error: 'teardown: x',
+    teardownFailure: 'teardown: x',
+    enginesStuck: 2,
+    enginesLate: 1
+  },
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0
+EXIT=1

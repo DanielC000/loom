@@ -1,0 +1,55 @@
+RAM-GATE FreePhysicalMemory=3013928KB min=524288KB waited=0s at 2026-12-16T09:51:14.466Z
+judgebox run, commit 43932fe1168434500cf7bb01c85343382b8466d8 tree bcf23434baf7dc58d4da9d7d7076ad4bbb887d9d (card 0cce76a6, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10915192 kB
+== control (unmutated): loom lib orchestration::tests::the_wake_ticker_ends_after  ran=1 failed=0
+== w05 wake-ticker-stopped-before-the-runner  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::the_wake_ticker_ends_after
+-          let scheduler = match self.scheduler {
+            Booted::Running(runner) => Some(runner.stop(bounds.scheduler, forced).await),
+            Booted::Disabled | Booted::GatesMissing => None,
+        };
+        Stopped { scheduler, wake: self.wake.stop(bounds.wake).await }
++          let wake = self.wake.stop(bounds.wake).await;
+        let scheduler = match self.scheduler {
+            Booted::Running(runner) => Some(runner.stop(bounds.scheduler, forced).await),
+            Booted::Disabled | Booted::GatesMissing => None,
+        };
+        Stopped { scheduler, wake }
+w05 BAD-SPEC old occurs 0 times
+== control (unmutated): loom lib orchestration::tests::an_enabled_runner  ran=1 failed=0
+== w06 wake-ticker-never-cancelled-by-the-stop  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::an_enabled_runner
+-  Stopped { scheduler, wake: self.wake.stop(bounds.wake).await }
++  Stopped { scheduler, wake: { let _ = (self.wake, bounds.wake); WakeEnd::Joined } }
+w06 KILLED ran=1 failed=1
+test orchestration::tests::an_enabled_runner_with_the_gates_starts_fires_a_due_schedule_and_the_status_says_so ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 0.83s
+thread 'orchestration::tests::an_enabled_runner_with_the_gates_starts_fires_a_due_schedule_and_the_status_says_so' (809895) panicked at crates/loom/src/orchestration/tests.rs:272:5:
+  left: 2
+ right: 1
+== control (unmutated): loom lib orchestration::tests::the_wake_ticker_waits  ran=1 failed=0
+== w07 wake-ticker-starts-before-the-recovery-ends  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::the_wake_ticker_waits
+-  if let Some(recovered) = recovered {
++  if let Some(recovered) = recovered.filter(|_| false) {
+w07 KILLED ran=1 failed=1
+test orchestration::tests::the_wake_ticker_waits_for_the_recovery_to_end ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 1.67s
+thread 'orchestration::tests::the_wake_ticker_waits_for_the_recovery_to_end' (811177) panicked at crates/loom/src/orchestration/tests.rs:353:5:
+  left: 1
+ right: 0
+== control (unmutated): loom lib orchestration::tests::a_pause_holds_a_due_schedule  ran=1 failed=0
+== w08 private-latch-for-the-scheduler-gates  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::a_pause_holds_a_due_schedule
+-  let gates = Gates { pause: self.pause_control(), usage:
++  let gates = Gates { pause: Arc::new(PauseLatch::new()), usage:
+w08 KILLED ran=1 failed=1
+test orchestration::tests::a_pause_holds_a_due_schedule_and_the_resume_releases_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 30.90s
+thread 'orchestration::tests::a_pause_holds_a_due_schedule_and_the_resume_releases_it' (813357) panicked at crates/loom/src/orchestration/tests.rs:75:9:
+== control (unmutated): loom lib orchestration::tests::the_latch_the_gateway  ran=1 failed=0
+== w09 private-latch-for-the-gateway-context  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::the_latch_the_gateway
+-  OrchestrationContext { pause: self.pause(), scheduler_enabled:
++  OrchestrationContext { pause: Arc::new(PauseLatch::new()), scheduler_enabled:
+w09 KILLED ran=1 failed=1
+test orchestration::tests::the_latch_the_gateway_mutates_is_the_one_every_other_consumer_reads ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1085 filtered out; finished in 0.26s
+thread 'orchestration::tests::the_latch_the_gateway_mutates_is_the_one_every_other_consumer_reads' (817911) panicked at crates/loom/src/orchestration/tests.rs:248:5:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-87ff3dbf8e2c51d8f41044beb627a9839d2aa476-dc6cfaa8-lane2/packages/daemon/.judge-mutant-m6064-the-boot-stops-fanning-an-unmatched-corrupt-file-out-once-another-latch-file-exists/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert  a clear by path of one of two registered repositories that both name an unmatched corrupt latch file keeps the file and says the cleared one will not re-divert, which a restart shows to be false  (6 checks, 3232ms)
+        x (restart) A is listed AGAIN and B still is: the text that A will not re-divert is false, the boot fans the file out to every repository -- expected [[[true,true]],[[true,true]]] got [[],[[true,true]]]
+        x (restart) the latch directory holds the corrupt file and the fail-closed file of each repository: A's file is written again -- expected ["1942ef0eb06e574067076b83.json","bf74a9df27bcffac14e51362.json","ffcf5645743bb973a140a4b5.json"] got ["bf74a9df27bcffac14e51362.json","ffcf5645743bb973a140a4b5.json"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:785136) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert: kept <home>/loom-judge/r-87ff3dbf8e2c51d8f41044beb627a9839d2aa476-dc6cfaa8/t/judge-failures/merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repositor-1796629291660.log
+
+EXIT=1

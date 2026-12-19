@@ -1,0 +1,10 @@
+--- a/crates/loom-skills/src/store.rs
++++ b/crates/loom-skills/src/store.rs
+@@ -307,7 +307,6 @@
+         if !fs::metadata(root.join(name)).is_ok_and(|m| m.is_dir()) {
+             return Ok(PublishOutcome::NotBundled);
+         }
+-        self.home().admit()?;
+         let Some(content) = read_text(&self.skill_md(name)) else { return Ok(PublishOutcome::NotBundled) };
+         write_atomic(root, &[name, "SKILL.md"], content.as_bytes())?;
+         self.write_base(name, &content)?;

@@ -1,0 +1,222 @@
+RAM-GATE FreePhysicalMemory=4399088KB min=524288KB waited=0s at 2026-12-16T15:02:11.753Z
+judgebox run, commit 82b7a95f7a31c266e4876848337c7908cd3d4194 tree 393af59c52d5ed7d2397957d9270861d3ded362f (card 9b812231, leg mutant-m2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 8597788 kB
+297:async fn check_lock_at_home(env: &Env, lock: &HomeLock) -> Result<()> {
+314:    // @decision 9b812231 — the re-check proves the home PATH is clean, this proves the lock held lives in it; same place, same rule: after the re-check, before `mark_home_cleared`.
+315:    progress.mark_home_cleared();
+316:    check_lock_at_home(env, &lock).await?;
+9:use loom_pty::{account_home, file_stat, handle_stat};
+145:    let held = handle_stat(lock.lock_file()).map(|stat| stat.identity);
+146:    let at_home = file_stat(&HomeLock::lock_path(&env.home)).map(|stat| stat.identity);
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling version_check v0.9.5
+   Compiling bytes v1.12.1
+   Compiling generic-array v0.14.7
+   Compiling stable_deref_trait v1.2.1
+   Compiling memchr v2.8.3
+   Compiling syn v3.0.10
+   Compiling serde_core v1.0.229
+   Compiling syn v2.0.119
+   Compiling errno v0.3.15
+   Compiling futures-core v0.3.34
+   Compiling smallvec v1.16.5
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling crypto-common v0.1.7
+   Compiling once_cell v1.21.4
+   Compiling foldhash v0.2.0
+   Compiling litemap v0.8.3
+   Compiling hashbrown v0.17.1
+   Compiling serde v1.0.229
+   Compiling find-msvc-tools v0.1.15
+   Compiling synstructure v0.14.0
+   Compiling utf_types v1.0.0
+   Compiling shlex v2.0.1
+   Compiling writeable v0.6.4
+   Compiling cc v1.11.2
+   Compiling utf8_iter v1.1.0
+   Compiling autocfg v1.5.1
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive v1.0.229
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling icu_normalizer_data v2.4.0
+   Compiling icu_properties_data v2.4.0
+   Compiling zmij v1.0.23
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling num-traits v0.2.19
+   Compiling tracing-core v0.1.36
+   Compiling icu_provider v2.4.0
+   Compiling serde_json v1.0.154
+   Compiling thiserror v2.0.21
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling tracing-attributes v0.1.31
+   Compiling thiserror-impl v2.0.21
+   Compiling http v1.5.0
+   Compiling futures-sink v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling futures-channel v0.3.34
+   Compiling tracing v0.1.44
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling futures-macro v0.3.34
+   Compiling slab v0.4.12
+   Compiling cpufeatures v0.2.17
+   Compiling futures-io v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling iana-time-zone v0.1.65
+   Compiling getrandom v0.3.4
+   Compiling idna_adapter v1.2.2
+   Compiling chrono v0.4.45
+   Compiling log v0.4.35
+   Compiling unicode-general-category v1.1.0
+   Compiling futures-util v0.3.34
+   Compiling idna v1.1.0
+   Compiling http-body v1.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling getrandom v0.4.3
+   Compiling zerocopy v0.8.66
+   Compiling rand_core v0.10.1
+   Compiling subtle v2.6.1
+   Compiling tinyvec v1.13.3
+   Compiling bitflags v2.13.2
+   Compiling zeroize v1.9.2
+   Compiling unicode-normalization v0.1.24
+   Compiling url v2.5.8
+   Compiling cpufeatures v0.3.1
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom-fspath)
+   Compiling cfg_aliases v0.1.1
+   Compiling httparse v1.10.1
+   Compiling thiserror v1.0.69
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom-contract)
+   Compiling nix v0.28.0
+   Compiling block-buffer v0.12.1
+   Compiling crypto-common v0.2.2
+   Compiling ring v0.17.14
+   Compiling thiserror-impl v1.0.69
+   Compiling inout v0.1.4
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling const-oid v0.10.3
+   Compiling anyhow v1.0.104
+   Compiling tower-service v0.3.3
+   Compiling libsqlite3-sys v0.40.0
+   Compiling digest v0.11.3
+   Compiling cipher v0.4.4
+   Compiling universal-hash v0.5.1
+   Compiling http-body-util v0.1.5
+   Compiling rand_core v0.9.5
+   Compiling ppv-lite86 v0.2.21
+   Compiling block-buffer v0.10.4
+   Compiling ref-cast v1.0.27
+   Compiling opaque-debug v0.3.1
+   Compiling rand_chacha v0.9.0
+   Compiling polyval v0.6.2
+   Compiling digest v0.10.7
+   Compiling filedescriptor v0.8.3
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling serial2 v0.2.39
+   Compiling getrandom v0.2.17
+   Compiling downcast-rs v1.2.1
+   Compiling untrusted v0.9.0
+   Compiling base64 v0.23.1
+   Compiling shell-words v1.1.1
+   Compiling portable-pty v0.9.0
+   Compiling schemars_derive v1.2.3
+   Compiling sha1 v0.10.7
+   Compiling rand v0.9.5
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling chacha20 v0.10.2
+   Compiling futures-executor v0.3.34
+   Compiling rustls-pki-types v1.16.0
+   Compiling hashlink v0.12.2
+   Compiling aead v0.5.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling sync_wrapper v1.0.2
+   Compiling data-encoding v2.11.1
+   Compiling dyn-clone v1.0.20
+   Compiling fallible-iterator v0.3.0
+   Compiling httpdate v1.0.3
+   Compiling tower-layer v0.3.3
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling rustls v0.23.47
+   Compiling atomic-waker v1.1.2
+   Compiling rmcp v3.10.0
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling schemars v1.2.3
+   Compiling rusqlite v0.43.0
+   Compiling aes-gcm v0.10.3
+   Compiling rustls-webpki v0.103.17
+   Compiling futures v0.3.34
+   Compiling rand v0.10.4
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom-pty)
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling pastey v0.2.3
+   Compiling ryu v1.0.23
+   Compiling mime v0.3.18
+   Compiling regex-syntax v0.8.11
+   Compiling serde_urlencoded v0.7.1
+   Compiling axum-core v0.5.6
+   Compiling loom-store v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom-store)
+   Compiling regex-automata v0.4.18
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom-keys)
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom-setup-host)
+   Compiling lazy_static v1.5.1
+   Compiling base64 v0.22.1
+   Compiling matchit v0.8.4
+   Compiling axum v0.8.9
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom-mcp)
+   Compiling sharded-slab v0.1.7
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom-engine)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling loom v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom)
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom-authz)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom-gateway)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-session v0.0.0 (<home>/loom-judge/9b812231-mutant-m2-3866/crates/loom-session)
+   Compiling sysinfo v0.40.5
+rustc-LLVM ERROR: rustc-LLVM ERROR: IO failure on output stream: No space left on deviceIO failure on output stream: No space left on device
+
+error: could not compile `loom-gateway` (lib)
+
+Caused by:
+  process didn't exit successfully: `<home>/loom-judge/tools/rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/bin/rustc --crate-name loom_gateway --edition=2021 crates/loom-gateway/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=line-tables-only '--deny=clippy::unwrap_used' --deny=unsafe_code '--deny=clippy::panic' '--deny=clippy::expect_used' '--deny=clippy::await_holding_lock' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=8c930353b11225c7 -C extra-filename=-01de1629019509f1 --out-dir <home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps -C incremental=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/incremental -L dependency=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps --extern axum=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libaxum-98fe6e8ab10b538b.rmeta --extern getrandom=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libgetrandom-9395433490de4c03.rmeta --extern http_body=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libhttp_body-c8e5c310fe5a14ca.rmeta --extern httpdate=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libhttpdate-060e89508a6221e8.rmeta --extern hyper=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libhyper-49285533b26b139b.rmeta --extern hyper_util=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libhyper_util-c34ed8ab81a6d071.rmeta --extern loom_authz=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libloom_authz-e766b69831543de5.rmeta --extern loom_contract=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libloom_contract-e7b39a7023ca5b42.rmeta --extern loom_engine=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libloom_engine-07326eca1bbba170.rmeta --extern loom_fspath=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libloom_fspath-2afaafc81e125138.rmeta --extern loom_keys=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libloom_keys-bd3cb0c7bc9ae0f6.rmeta --extern loom_mcp=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libloom_mcp-a6ce1df741d7ef1d.rmeta --extern loom_setup_host=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libloom_setup_host-9f8e0cc2a5d06b9f.rmeta --extern loom_skills=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libloom_skills-8031082ef2589948.rmeta --extern loom_store=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libloom_store-2347f3668f927907.rmeta --extern rustls=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/librustls-527fab713dc650c5.rmeta --extern rustls_pki_types=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/librustls_pki_types-e03897fb123cb78f.rmeta --extern serde_json=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libserde_json-d6fb589623f93ae5.rmeta --extern sha2=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libsha2-32d9cfe50cd884e1.rmeta --extern socket2=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libsocket2-4090b1aae50a004e.rmeta --extern subtle=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libsubtle-6acd726cb8c537b3.rmeta --extern tokio=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libtokio-7b64183aebe6781e.rmeta --extern tokio_rustls=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libtokio_rustls-16c889cec42b3ca1.rmeta --extern tokio_util=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libtokio_util-947e4035460b6554.rmeta --extern tower=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libtower-0540ef1815903b0b.rmeta --extern tower_layer=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libtower_layer-e06e53ebaf0e99a3.rmeta --extern tower_service=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libtower_service-07676441d9b94d77.rmeta --extern tracing=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libtracing-4fdf6d1f298b9b2c.rmeta --extern tungstenite=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libtungstenite-1232ab680b95436b.rmeta --extern url=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/liburl-3b75d222137fbedc.rmeta --extern uuid=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/deps/libuuid-c977aad4f659835d.rmeta -L native=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/build/libsqlite3-sys-602432b17151be79/out -L native=<home>/loom-judge/9b812231-mutant-m2-3866/target/debug/build/ring-a4fa533416dadb61/out` (exit status: 101)
+EXIT-mutant-m2=101
+EXIT=101

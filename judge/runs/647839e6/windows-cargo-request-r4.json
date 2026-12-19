@@ -1,0 +1,18 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-setup-host", "loom-gateway"],
+  "testFilter": ["project_validate"],
+  "expectTests": [
+    "project_validate::paths::tests::windows::resolve_is_node_win32_path_resolve_as_a_string",
+    "project_validate::paths::tests::windows::a_resolved_segment_ending_in_a_dot_or_space_is_an_alias_but_a_dotdot_that_folds_away_is_not",
+    "project_validate::probe::tests::a_windows_alias_of_a_real_repo_is_a_missing_path_to_every_probe_walk",
+    "project_validate::probe::tests::a_dotted_segment_that_folds_away_does_not_make_a_real_repo_an_alias",
+    "project_validate::probe::tests::the_alias_rule_follows_node_per_prefix_kind",
+    "project_validate::repos::tests::windows_alias::a_registry_path_that_windows_would_strip_to_a_real_repo_is_not_accepted_or_stored",
+    "project_validate::rebind::tests::a_rebind_target_that_windows_would_strip_to_a_real_repo_is_refused"
+  ],
+  "expectOses": ["windows"],
+  "tag": "project-path-windows-r4-647839e6",
+  "retention_days": 7
+}

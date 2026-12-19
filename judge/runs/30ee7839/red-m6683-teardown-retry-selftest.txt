@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=3053680KB min=2621440KB waited=0s at 2026-12-09T11:55:31.066Z
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: (e) retries summed past the bound fail though each shard is under it
+
+0 !== 1
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/908e11b13554/judge/tools/teardown-retry-selftest.mjs:77:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0
+EXIT=1

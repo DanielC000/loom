@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7861-profile-prompt-column-is-not-renamed-r24",
+  "firstPass": "crash-or-error-only",
+  "scenario": "db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once",
+  "check": null,
+  "error": "Error: daemon exited early ({\"code\":1,\"sig\":null}): [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you us",
+  "confirmation": null,
+  "judgeSha": "3621a8da3cca60ba4fba1a1257c372ac89889828",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T06:03:03.298Z"
+ }
+]

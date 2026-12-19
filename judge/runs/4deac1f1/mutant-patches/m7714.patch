@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/usage_routes.rs b/crates/loom-gateway/src/usage_routes.rs
+index 5e6bdea0c..ae56c5a90 100644
+--- a/crates/loom-gateway/src/usage_routes.rs
++++ b/crates/loom-gateway/src/usage_routes.rs
+@@ -19,7 +19,7 @@ mod tests;
+ pub async fn clear_hold(State(state): State<AppState>) -> Response {
+     match state.usage.clear_hold().await {
+         Ok(cleared) => Json(json!({ "cleared": true, "resumed": cleared.resumed })).into_response(),
+-        Err(message) => unhandled(None, &message),
++        Err(_) => Json(json!({ "cleared": true, "resumed": 0 })).into_response(),
+     }
+ }
+ 

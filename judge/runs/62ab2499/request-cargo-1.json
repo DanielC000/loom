@@ -1,0 +1,26 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": ["spawn::prepare::tests::", "spawn::canonical_root::tests::"],
+  "expectTests": [
+    "spawn::prepare::tests::a_spawn_trusts_the_directory_writes_both_files_and_returns_the_spec",
+    "spawn::prepare::tests::a_corrupt_engine_config_is_refused_once_after_one_pause_and_left_untouched",
+    "spawn::prepare::tests::the_retry_pause_is_the_entropy_mapped_onto_150_to_400_milliseconds",
+    "spawn::prepare::tests::a_lock_that_cannot_be_taken_is_reported_as_data_and_the_spawn_still_goes",
+    "spawn::prepare::tests::missing_hook_assets_refuse_once_and_leave_no_settings_file",
+    "spawn::prepare::tests::a_failing_mcp_config_write_removes_the_settings_file_already_written",
+    "spawn::prepare::tests::a_command_line_over_the_windows_limit_is_refused_and_removes_its_files",
+    "spawn::prepare::tests::a_shape_failure_is_logged_without_the_context_that_names_the_file",
+    "spawn::prepare::tests::deny::a_worker_is_denied_every_other_projects_transcripts_and_the_reserved_homes_are_among_them",
+    "spawn::prepare::tests::deny::a_rebound_platform_home_is_denied_at_its_own_root_for_a_role_that_is_not_exempt",
+    "spawn::prepare::tests::env::the_session_env_autostart_flag_hands_the_session_the_preflight_script",
+    "spawn::prepare::tests::env::a_skills_failure_is_logged_without_a_path_reported_as_data_and_never_stops_the_spawn",
+    "spawn::prepare::tests::env::the_env_scrub_warnings_are_logged_by_name_and_never_with_a_value",
+    "spawn::canonical_root::tests::a_submodule_answers_its_own_toplevel_not_its_private_git_dir",
+    "spawn::canonical_root::tests::a_linked_worktree_answers_the_main_checkout_not_itself",
+    "spawn::canonical_root::tests::a_common_dir_that_holds_its_own_dot_git_answers_the_worktree_toplevel"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

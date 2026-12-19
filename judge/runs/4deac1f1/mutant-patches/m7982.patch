@@ -1,0 +1,9 @@
+diff --git a/crates/loom/src/spawn/run_end.rs b/crates/loom/src/spawn/run_end.rs
+--- a/crates/loom/src/spawn/run_end.rs
++++ b/crates/loom/src/spawn/run_end.rs
+@@ -67,5 +67,2 @@
+             }
+-            if shutting_down {
+-                return Ok(());
+-            }
+             write(inner, &id).await

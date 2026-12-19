@@ -1,0 +1,35 @@
+RAM-GATE FreePhysicalMemory=4592052KB min=524288KB waited=0s at 2026-12-06T03:10:28.382Z
+# MemAvailable=9405184kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): fe1faf69644c8d839feec8e27fca799e4bc48676
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 7f931b06319367702b445e50444bf1adebe0a538
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 7a5dfecfc3d5f3dbbb4f62ad23480fa697df22f62c860f149f546a6463890aac
+== control (unmutated): loom-skills permission_widening::tests  ran=11 failed=0
+== sk44 a-value-opening-with-an-anchor-alias-or-tag-is-recognised  file=crates/loom-skills/src/permission_widening.rs  filter=permission_widening::tests
+-  if value.starts_with(['&', '*', '!']) {
++  if false {
+sk44 KILLED ran=11 failed=2
+test permission_widening::tests::syntax_the_allowlist_does_not_recognise_is_flagged ... FAILED
+test permission_widening::tests::every_measured_loader_shape_still_fails_closed_with_the_reference_vectors ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+thread 'permission_widening::tests::syntax_the_allowlist_does_not_recognise_is_flagged' (3653476) panicked at crates/loom-skills/src/permission_widening/tests.rs:56:9:
+thread 'permission_widening::tests::every_measured_loader_shape_still_fails_closed_with_the_reference_vectors' (3653474) panicked at crates/loom-skills/src/permission_widening/tests.rs:91:9:
+  left: ["allowed-tools"]
+ right: ["allowed-tools", "frontmatter-unrecognized"]
+== sk45 a-flow-mapping-key-is-not-labelled  file=crates/loom-skills/src/permission_widening.rs  filter=permission_widening::tests
+-  let Some(block) = block.filter(|b| b.contains('{')) else { return Vec::new() };
++  let Some(block) = block.filter(|b| b.contains('{') && false) else { return Vec::new() };
+sk45 KILLED ran=11 failed=2
+test permission_widening::tests::a_flow_mapping_names_every_key_but_a_comma_in_a_plain_value_does_not ... FAILED
+test permission_widening::tests::every_measured_loader_shape_still_fails_closed_with_the_reference_vectors ... FAILED
+test result: FAILED. 9 passed; 2 failed; 0 ignored; 0 measured; 71 filtered out; finished in 0.00s
+thread 'permission_widening::tests::a_flow_mapping_names_every_key_but_a_comma_in_a_plain_value_does_not' (3653831) panicked at crates/loom-skills/src/permission_widening/tests.rs:39:5:
+  left: []
+ right: ["allowed-tools"]
+thread 'permission_widening::tests::every_measured_loader_shape_still_fails_closed_with_the_reference_vectors' (3653837) panicked at crates/loom-skills/src/permission_widening/tests.rs:91:9:
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 7f931b06319367702b445e50444bf1adebe0a538
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 7a5dfecfc3d5f3dbbb4f62ad23480fa697df22f62c860f149f546a6463890aac
+EXIT=0

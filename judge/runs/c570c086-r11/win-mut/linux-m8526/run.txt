@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14708048KB min=2621440KB waited=0s at 2026-12-18T03:01:35.001Z
+OK   m8526-escalation-fires-at-the-park  exit=1  killed (rule-3 confirmed) by mcp-parked-large-kickoff-escalates-on-a-timer-when-its-window-ends-and-a-kickoff-confirmed-inside-the-window-never-does: x (2) the window's end escalated the parked kickoff with a kickoff_confirm_escalated event -- no event within 90 s of the park  879s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

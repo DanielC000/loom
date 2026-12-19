@@ -1,0 +1,21 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home  PUT /api/companion/home and the config routes' home field refuse an in-app chat owned by another session with the same 400 text and leave the stored home as it was, while the session's own chat, an unbound telegram chat and a non-numeric telegram id keep their own messages  (13 checks, 2467ms)
+        x (1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{"error":"(channel=in-app, chatId=f9e4627a-837c-4e5a-b304-0ab54e9412e8) on session a2fad252 names a route owned by another session — this cannot be set as a home"}] got [200,{"channel":"in-app","chatId":"f9e4627a-837c-4e5a-b304-0ab54e9412e8"}]
+        x (1) and no home was written for it -- expected null got {"channel":"in-app","chatId":"f9e4627a-837c-4e5a-b304-0ab54e9412e8"}
+        x (1 control) an unbound telegram chat keeps its own no-live-binding message, not the foreign-route one -- expected [400,{"error":"no live binding for (channel=telegram, chatId=600600600) on session a2fad252 — pair or bind this chat first (Companion → Access, or DM pairing)"}] got [200,{"channel":"telegram","chatId":"600600600"}]
+        x (1 control) a non-numeric telegram id keeps its own numeric-id message -- expected [400,{"error":"home chatId must be a numeric Telegram chat id (got \"abc\") — Telegram private chat ids are always numbers"}] got [200,{"channel":"telegram","chatId":"abc"}]
+        x (1 control) neither refusal touched the stored home -- expected {"channel":"in-app","chatId":"a2fad252-0659-481d-830d-8f23f92db96e"} got {"channel":"telegram","chatId":"abc"}
+        x (2a) and the previously stored own-chat home is untouched -- expected {"channel":"in-app","chatId":"a2fad252-0659-481d-830d-8f23f92db96e"} got {"channel":"telegram","chatId":"abc"}
+        x (2b) and the previously stored own-chat home is untouched -- expected {"channel":"in-app","chatId":"a2fad252-0659-481d-830d-8f23f92db96e"} got {"channel":"telegram","chatId":"abc"}
+        x (2 control) and that session's home is its own chat while the first session's is unchanged -- expected [{"channel":"in-app","chatId":"f9e4627a-837c-4e5a-b304-0ab54e9412e8"},{"channel":"in-app","chatId":"a2fad252-0659-481d-830d-8f23f92db96e"}] got [{"channel":"in-app","chatId":"f9e4627a-837c-4e5a-b304-0ab54e9412e8"},{"channel":"telegram","chatId":"abc"}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:22972) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home: kept <home>\AppData\Local\Temp\judge-failures\rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-kee-1795873677449.log
+
+EXIT=1

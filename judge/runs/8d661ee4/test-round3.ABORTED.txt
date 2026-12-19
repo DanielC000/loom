@@ -1,0 +1,5 @@
+test-round3.txt (commit 07ea010b0) is ABORTED, not a result: the box leg hung and was killed by its exact PIDs after ~29 minutes (the box's own
+"has been running for over 60 seconds" line names the test: a_halted_recovered_lineage_with_no_live_predecessor_is_complete_after_one_boot_with_one_record).
+Cause: a TEST bug, not a production deadlock. The test ended with `store.close().await` while its own `DurableNudges` (which holds a store clone) was
+still alive, so the close waited for a holder that never dropped. Fixed in the test: the sink is stopped and dropped first and the close is bounded by a
+20 s timeout with an assertion message. The rerun is test-round3b.txt.

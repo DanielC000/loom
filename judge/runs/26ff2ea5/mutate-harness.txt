@@ -1,0 +1,64 @@
+// Mutant harness of card 26ff2ea5 (a .txt copy: run it as `node mutate-harness.mjs <repo root> [m5055 m5056 ...]`).
+// Each mutant is applied (find -> replace, on LF text) to a throwaway copy of judge/ and each test file named is run there; a mutant must make every named test FAIL.
+// The first row is a control: nothing mutated, every test must pass (so a red below is the mutant's doing, not the copy's).
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const repo = process.argv[2];
+const judge = path.join(repo, "judge");
+const SCRUB = "tools/scrub-selftest.mjs";
+const GATED = "tools/gated-run-selftest.mjs";
+const CI = "ci/selftest.mjs";
+const M = [
+  { id: "control-unmutated", file: null, tests: [SCRUB, GATED, CI] },
+  { id: "m5055-the-login-user-from-id-is-not-named", file: "lib/ssh.mjs", find: "...named.users, login.user]", replace: "...named.users]", tests: [GATED] },
+  { id: "m5056-a-configured-user-name-is-not-replaced", file: "lib/scrub.mjs", find: 'return names ? hostless.replace(names, "<user>") : hostless;', replace: "return hostless;", tests: [SCRUB, GATED] },
+  { id: "m5057-a-surviving-user-name-is-not-refused", file: "lib/scrub.mjs", find: "const res = [...paths, bare, host, names, KNOWN_HOSTS_WARNING]", replace: "const res = [...paths, bare, host, KNOWN_HOSTS_WARNING]", tests: [SCRUB] },
+  { id: "m5058-a-name-glued-to-digits-is-not-a-word-match", file: "lib/scrub.mjs", find: "const wholeName = (n) => `(?<![A-Za-z])${escapeRe(n)}(?![A-Za-z])`;", replace: "const wholeName = (n) => `(?<![A-Za-z0-9])${escapeRe(n)}(?![A-Za-z0-9])`;", tests: [SCRUB] },
+  { id: "m5059-a-name-prefix-of-a-longer-word-is-matched", file: "lib/scrub.mjs", find: "${escapeRe(n)}(?![A-Za-z])`;", replace: "${escapeRe(n)}`;", tests: [SCRUB] },
+  { id: "m5060-the-name-match-is-case-sensitive", file: "lib/scrub.mjs", find: 'new RegExp(names.map(wholeName).join("|"), global ? "gi" : "i")', replace: 'new RegExp(names.map(wholeName).join("|"), global ? "g" : "")', tests: [SCRUB, GATED] },
+  { id: "m5061-the-name-list-env-is-ignored", file: "lib/scrub.mjs", find: "[...new Set(bareNameEntries(env).filter(isBareName).map((n) => n.toLowerCase()))]", replace: "[]", tests: [SCRUB] },
+  { id: "m5062-a-one-character-name-is-accepted", file: "lib/scrub.mjs", find: "n.length >= 3 &&", replace: "n.length >= 1 &&", tests: [SCRUB] },
+  { id: "m5063-a-malformed-name-list-is-not-refused", file: "lib/scrub.mjs", find: "return bad.length ? `JUDGE_SCRUB_BARE_NAMES holds", replace: "return false ? `JUDGE_SCRUB_BARE_NAMES holds", tests: [SCRUB] },
+  { id: "m5064-the-refusal-echoes-the-malformed-names", file: "lib/scrub.mjs", find: "JUDGE_SCRUB_BARE_NAMES holds ${bad.length} entr", replace: 'JUDGE_SCRUB_BARE_NAMES holds ${bad.join(",")} ${bad.length} entr', tests: [SCRUB] },
+  { id: "m5065-the-refusal-marker-loses-the-user-name-category", file: "lib/scrub.mjs", find: `"another machine's user name": [names], `, replace: "", tests: [SCRUB, GATED] },
+  { id: "m5066-gated-run-does-not-export-the-derived-names", file: "tools/gated-run.mjs", find: ', JUDGE_SCRUB_BARE_NAMES: id.names.join(",") }', replace: " }", tests: [GATED] },
+  { id: "m5067-the-home-line-is-not-checked", file: "lib/ssh.mjs", find: "HOME_LINE.test(lines[0])", replace: "true", tests: [GATED] },
+  { id: "m5068-extra-login-output-lines-are-accepted", file: "lib/ssh.mjs", find: "lines.length === 2 && ", replace: "", tests: [GATED] },
+  { id: "m5069-a-failed-login-probe-does-not-refuse", file: "lib/ssh.mjs", find: "if (!hosts || !login) return null;", replace: "if (!hosts) return null;", tests: [GATED, SCRUB] },
+  { id: "m5070-scrub-log-remote-ignores-the-derived-names", file: "tools/scrub-log.mjs", find: "{ hosts: id.hosts, bareNames: id.names }", replace: "{ hosts: id.hosts }", tests: [SCRUB] },
+  { id: "m5071-collect-ignores-the-derived-names", file: "ci/collect.mjs", find: "publicProblems(src, undefined, id.hosts, id.names)", replace: "publicProblems(src, undefined, id.hosts)", tests: [CI] },
+  { id: "m5072-check-public-ignores-the-user-names", file: "ci/check-public.mjs", find: "if (nameRe && views.some((v) => nameRe.test(v)))", replace: "if (false && nameRe && views.some((v) => nameRe.test(v)))", tests: [CI] },
+  { id: "m5073-an-allowance-matches-by-prefix", file: "ci/check-public.mjs", find: "if (allowed.has(rel)) used.add(rel);", replace: "if ([...allowed].some((a) => rel.startsWith(a))) used.add(rel);", tests: [CI] },
+  { id: "m5074-a-stale-allowance-is-not-reported", file: "ci/check-public.mjs", find: "for (const a of allowances) if (under(a.path)", replace: "for (const a of []) if (under(a.path)", tests: [CI] },
+];
+
+const only = process.argv.slice(3);
+for (const m of M.filter((x) => !only.length || only.includes(x.id.slice(0, 5)) || (only.includes("control") && x.file === null))) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ljmut-"));
+  try {
+    const copy = path.join(tmp, "judge");
+    fs.cpSync(judge, copy, { recursive: true, filter: (s) => !/[\\/](runs|slice-runs|goldens|conformance)$/.test(s) });
+    fs.cpSync(path.join(repo, "xtask", "src", "paths.rs"), path.join(tmp, "xtask", "src", "paths.rs"));
+    fs.cpSync(path.join(repo, ".github", "workflows"), path.join(tmp, ".github", "workflows"), { recursive: true });
+    for (const a of JSON.parse(fs.readFileSync(path.join(judge, "ci", "privacy-allowances.json"), "utf8"))) {
+      fs.mkdirSync(path.dirname(path.join(tmp, a.path)), { recursive: true });
+      fs.cpSync(path.join(repo, a.path), path.join(tmp, a.path));
+    }
+    if (m.file) {
+      const file = path.join(copy, m.file);
+      const src = fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n");
+      if (!src.includes(m.find)) { console.log(`${m.id}: FIND NOT FOUND in ${m.file}`); continue; }
+      fs.writeFileSync(file, src.replace(m.find, () => m.replace));
+    }
+    for (const test of m.tests) {
+      const r = spawnSync(process.execPath, [path.join(copy, test)], { encoding: "utf8", cwd: tmp, timeout: 540000 });
+      const fails = `${r.stdout}${r.stderr}`.split("\n").filter((l) => /^FAIL/.test(l));
+      const verdict = m.file === null ? (r.status === 0 && !fails.length ? "green as expected" : "  <-- CONTROL NOT GREEN") : fails.length || r.status !== 0 ? "" : "  <-- NOT RED";
+      console.log(`${m.id} -> ${test}: exit ${r.status}, ${fails.length} FAIL line(s)${verdict ? ` ${verdict}` : ""}`);
+      for (const f of fails.slice(0, 4)) console.log(`    ${f.slice(0, 200)}`);
+    }
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}

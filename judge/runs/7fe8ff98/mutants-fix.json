@@ -1,0 +1,7 @@
+[
+  {"id":"m6999","name":"a-stop-in-the-stopping-phase-answers-without-killing","file":"crates/loom-session/src/actor.rs","old":"Phase::Stopping { ready, turn, .. } => (ready, turn),","new":"Phase::Stopping { .. } => { let _ = reply.send(Ok(None)); return; }","crate":"loom","filter":"resume::tests::stop::a_hard_stop_during_a_graceful_one_kills_promptly"},
+  {"id":"m7000","name":"launch-drops-the-pending-stop","file":"crates/loom-session/src/registry.rs","old":"pending_stop: Some(how), .. }) = replaced {","new":"pending_stop: Some(how), .. }) = None::<Slot> {","crate":"loom-session","test":"start_with","filter":"during_a_start"},
+  {"id":"m7001","name":"a-later-graceful-stop-softens-a-recorded-hard-one","file":"crates/loom-session/src/registry.rs","old":"if *pending_stop != Some(KillMode::Hard) {","new":"if true {","crate":"loom-session","test":"start_with","filter":"a_hard_stop_outranks_a_graceful_one_recorded_for_the_same_start"},
+  {"id":"m7002","name":"a-stop-for-a-starting-slot-is-not-recorded","file":"crates/loom-session/src/registry.rs","old":"*pending_stop = Some(how);","new":"let _ = how;","crate":"loom-session","test":"start_with","filter":"a_hard_stop_during_a_start_kills_the_engine_once_it_is_up"},
+  {"id":"m7003","name":"the-route-stop-looks-only-at-live-sessions","file":"crates/loom/src/session_stop.rs","old":"if let StopTarget::Live(handle) = start.registry().stop_target(session_id, how) {","new":"if let Some(handle) = start.registry().get(session_id) {","crate":"loom","filter":"resume::tests::stop::a_stop_during_a_resumes_start"}
+]

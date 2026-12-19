@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7289-solo-guard-normalises-only-the-projects-path-noop-order-r39\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs  a landing that began after a no-op PATCH to the trailing-separator spelling, whose project is PATCHed back to the plain repo while its gate runs, merges and advances the watermark  (10 checks, 55748ms)
+        x (setup) the seeding landing merges and stores the watermark at the tip -- expected [true,"53a36fa998be944160aeb616bb0c3dc9a83b5460"] got [true,null]
+        x (setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,"<home>\\AppData\\Local\\Temp\\ljr-G6ETh4\\",{"branch":"master","sha":"53a36fa998be944160aeb616bb0c3dc9a83b5460"},0] got [200,"<home>\\AppData\\Local\\Temp\\ljr-G6ETh4\\",null,0]
+        x while the gate was still held the tip had not moved, the watermark was the seed tip and no mainline alert was filed -- expected [true,{"branch":"master","sha":"53a36fa998be944160aeb616bb0c3dc9a83b5460"},0] got [true,null,0]
+        x the watermark advanced from the seed tip to the landed tip -- expected [true,true,{"branch":"master","sha":"f45fac2b3825071f23c5801386a7c374b00cbc95"}] got [true,true,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1876) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs: kept D:\a\loom\loom\out-kept-failures\landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-sp-1797171367492.log
+
+EXIT=1

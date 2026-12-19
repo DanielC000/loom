@@ -1,0 +1,28 @@
+RAM-GATE FreePhysicalMemory=2727684KB min=524288KB waited=0s at 2026-12-06T18:12:43.493Z
+judgebox run, commit d96b196d4e5e65be6f208b926b79ee38d365ee26 tree 09017f9cab33289b7a5e449719662db9986c8082 (card 91014fce, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11241624 kB
+Diff in <home>/loom-judge/91014fce-fmt-252/crates/loom-gateway/src/setup_mount/tests.rs:145:
+         let none = request(&r, "POST", session, None, INITIALIZE).await;
+         assert_eq!((none.status, none.json()), (StatusCode::UNAUTHORIZED, json!({ "error": "unauthorized" })), "{session} without a token");
+         let wrong = request(&r, "POST", session, Some("not-the-token"), INITIALIZE).await;
+-        assert_eq!((wrong.status, wrong.json()), (StatusCode::UNAUTHORIZED, json!({ "error": "unauthorized" })), "{session} with a wrong token");
++        assert_eq!(
++            (wrong.status, wrong.json()),
++            (StatusCode::UNAUTHORIZED, json!({ "error": "unauthorized" })),
++            "{session} with a wrong token"
++        );
+         let other = request(&r, "POST", session, Some(TOKEN), INITIALIZE).await.status;
+         assert_ne!(other, StatusCode::UNAUTHORIZED, "{session}: the right token passes the token check");
+     }
+Diff in <home>/loom-judge/91014fce-fmt-252/crates/loom-gateway/src/setup_mount/tests.rs:220:
+     r.add_project("p1", "Project One", "").await;
+     let before = config_json(&r, "p1").await;
+     let arguments = r#"{"projectId":"p1","config":{"orchestration":{"workerCap":1e400}}}"#;
+-    let body = format!(r#"{{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{{"name":"project_configure","arguments":{arguments}}}}}"#);
++    let body =
++        format!(r#"{{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{{"name":"project_configure","arguments":{arguments}}}}}"#);
+     let reply = post(&r, SETUP, &body).await;
+     assert_eq!(reply.status, StatusCode::UNSUPPORTED_MEDIA_TYPE, "{}", reply.body);
+     assert!(reply.body.starts_with("fail to deserialize request body number out of range"), "{}", reply.body);
+EXIT-fmt=1
+EXIT=1

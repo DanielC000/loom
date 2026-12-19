@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/remote_guard.rs b/crates/loom-gateway/src/remote_guard.rs
+index a2fb46f16..5821b1b32 100644
+--- a/crates/loom-gateway/src/remote_guard.rs
++++ b/crates/loom-gateway/src/remote_guard.rs
+@@ -195,7 +195,7 @@ pub async fn wall(mut req: Request, next: Next) -> Response {
+     let mut ws_rejected = false;
+     if token.is_none() && pattern.as_deref().is_some_and(is_ws_route) {
+         match resolve_ws_subprotocol_token(subprotocol_header(headers).as_deref()) {
+-            WsToken::Rejected => ws_rejected = true,
++            WsToken::Rejected => token = query_token(&req),
+             WsToken::Token(t) => token = Some(t),
+             WsToken::NoToken => token = query_token(&req),
+         }

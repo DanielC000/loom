@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=6258896KB min=524288KB waited=0s at 2026-12-13T10:59:17.604Z
+LANE-HELD lane 5 after 0s
+box-run: no mutant matches m7292
+tar: <home>/loom-judge/r-392a654ab66ab248f0abf9d41c894cfa109dbe67-fad53de8/out: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+ssh-run: judge exit 2, logs NOT fetched, tree 392a654ab66ab248f0abf9d41c894cfa109dbe67, kept $HOME/loom-judge/r-392a654ab66ab248f0abf9d41c894cfa109dbe67-fad53de8 on the box
+EXIT=2

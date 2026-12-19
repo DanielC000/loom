@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10631420KB min=2621440KB waited=0s at 2026-12-13T22:15:10.202Z
+OK   m3233-the-claude-engine-is-handed-no-work-directory  exit=1  killed (rule-3 confirmed) by pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another: x each engine's LOOM_PROJECT_WORK_DIR is its own project's directory beside the daemon's home -- expected ["<home>/loom-judge/r-fc2f59ce5988d6215b47a5  19s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

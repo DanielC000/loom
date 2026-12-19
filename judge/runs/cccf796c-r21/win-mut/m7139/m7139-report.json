@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7139-the-clear-check-reads-a-worktree-vaults-git-file",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-reads-a-linked-worktree-vaults-lock-and-marker-in-its-private-git-dir-and-files-one-stale-and-one-cleared-event",
+  "check": "the removed lock files one cleared event naming the worktree vault, drops the marker from the private git dir and files no further stale event -- expected [1,\"a437f51a-2847-4427-962f-89045a2b565a\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljw-tTtgdy\\\\wt\",false,1] got [0,null,\"<path>\",true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the removed lock files one cleared event naming the worktree vault, drops the marker from the private git dir and files no further stale event -- expected [1,\"e9b6bb1a-de2d-4868-9d16-32b7a3b2d653\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljw-P5cABl\\\\wt\",false,1] got [0,null,\"<path>\",true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the removed lock files one cleared event naming the worktree vault, drops the marker from the private git dir and files no further stale event -- expected [1,\"3e9bacfa-f8e8-4c2a-9001-03fa4f292564\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljw-n0vuvc\\\\wt\",false,1] got [0,null,\"<path>\",true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebc518a6fa067a1a0c35cbb22307886cb225cf66",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T18:09:38.925Z"
+ }
+]

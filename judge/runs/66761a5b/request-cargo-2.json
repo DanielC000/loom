@@ -1,0 +1,22 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-pty", "loom-engine"],
+  "testFilter": [
+    "cmdline::tests::",
+    "a_cmd_program_runs_and_its_child_sees_the_exact_argv"
+  ],
+  "expectTests": [
+    "cmdline::tests::a_program_is_quoted_only_when_it_holds_a_space",
+    "cmdline::tests::spaces_empty_and_quotes_follow_node_pty",
+    "cmdline::tests::backslashes_double_only_before_a_quote_or_the_closing_quote",
+    "cmdline::tests::the_line_for_a_cmd_shim_keeps_cmd_metacharacters_inside_quotes_only_when_a_space_quotes_them",
+    "cmdline::tests::the_environment_block_is_sorted_case_insensitively_and_double_terminated",
+    "cmdline::tests::an_empty_environment_is_still_a_valid_block",
+    "cmdline::tests::the_rust_line_leaves_a_program_without_a_space_bare_as_the_ts_line_does",
+    "cmdline::tests::a_line_of_exactly_the_limit_is_accepted_and_one_unit_more_is_refused",
+    "a_cmd_program_runs_and_its_child_sees_the_exact_argv"
+  ],
+  "tag": "cargo-pty",
+  "retention_days": 7
+}

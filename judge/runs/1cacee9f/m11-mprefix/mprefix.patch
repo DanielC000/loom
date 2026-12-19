@@ -1,0 +1,11 @@
+--- a/crates/loom-contract/src/worktree_identity.rs	2026-12-15 10:41:15.020482000 +0100
++++ b/crates/loom-contract/src/worktree_identity.rs	2026-12-15 10:41:15.096861800 +0100
+@@ -42,7 +42,7 @@
+ /// `normForCompare`: resolved, no trailing separator (of either kind, on every platform), and on Windows with the extended prefix folded first and the
+ /// case folded.
+ pub fn norm_for_compare(path: &str) -> String {
+-    let input = if cfg!(windows) { fold_extended_prefix(path) } else { path.to_owned() };
++    let input = path.to_owned();
+     let resolved = resolve(Path::new(&input)).to_string_lossy().into_owned();
+     let trimmed = resolved.trim_end_matches(['/', '\\']);
+     if cfg!(windows) {

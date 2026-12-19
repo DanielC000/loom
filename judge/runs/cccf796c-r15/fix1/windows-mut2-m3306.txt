@@ -1,0 +1,3 @@
+OK   m3306-the-boot-pass-reads-a-projects-registry-keys-before-its-primary-repo  exit=1  killed (rule-3 confirmed) by db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again: x (setup) the pass read the project's primary repo before its registry key, the order every later boot read is anchored on -- expected ["primary","zz-  60s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

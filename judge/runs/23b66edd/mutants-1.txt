@@ -1,0 +1,149 @@
+RAM-GATE FreePhysicalMemory=5429624KB min=524288KB waited=0s at 2026-12-08T09:53:40.589Z
+judgebox run, commit 05e6954887b23331984e6a12e64ffd35aa58d8c5 tree 6205a9ba014678c0c6d627a779835bfb107618e0 (card 23b66edd, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/23b66edd/mutants.json m6371 m6372 m6373 m6374 m6375 m6376 m6377 m6378 m6379 m6380 m6381 m6382 m6383 m6384 m6385
+MEM MemAvailable: 10665168 kB
+== control (unmutated): loom-contract lib session_grants  ran=10 failed=0
+== m6371 a-locked-role-keeps-a-subset-from-another-profile-role  file=crates/loom-contract/src/profile/session_grants.rs  filter=session_grants
+-  && profile_role != Some(role) =>
++  && profile_role == Some(role) =>
+m6371 KILLED ran=10 failed=2
+test profile::session_grants::tests::a_locked_session_role_drops_a_subset_from_a_profile_of_another_role ... FAILED
+test profile::session_grants::tests::a_subset_is_kept_when_the_roles_agree_or_the_session_role_is_not_locked ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.00s
+thread 'profile::session_grants::tests::a_locked_session_role_drops_a_subset_from_a_profile_of_another_role' (2942183) panicked at crates/loom-contract/src/profile/session_grants/tests.rs:56:9:
+  left: SessionSkills { skills: Some(["a"]), dropped: false }
+ right: SessionSkills { skills: None, dropped: true }
+thread 'profile::session_grants::tests::a_subset_is_kept_when_the_roles_agree_or_the_session_role_is_not_locked' (2942185) panicked at crates/loom-contract/src/profile/session_grants/tests.rs:73:5:
+== m6372 every-session-role-counts-as-locked  file=crates/loom-contract/src/profile/session_grants.rs  filter=session_grants
+-  Some(role) if is_locked_profile_role(role) &&
++  Some(role) if true &&
+m6372 KILLED ran=10 failed=1
+test profile::session_grants::tests::a_subset_is_kept_when_the_roles_agree_or_the_session_role_is_not_locked ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.00s
+thread 'profile::session_grants::tests::a_subset_is_kept_when_the_roles_agree_or_the_session_role_is_not_locked' (2942649) panicked at crates/loom-contract/src/profile/session_grants/tests.rs:74:5:
+  left: SessionSkills { skills: None, dropped: true }
+ right: SessionSkills { skills: Some(["a", "b"]), dropped: false }
+== m6373 an-empty-subset-is-not-normalised-to-none  file=crates/loom-contract/src/profile/session_grants.rs  filter=session_grants
+-  let Some(subset) = skills.filter(|s| !s.is_empty()) else
++  let Some(subset) = skills else
+m6373 KILLED ran=10 failed=1
+test profile::session_grants::tests::no_subset_and_an_empty_subset_are_both_nothing_to_drop ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.00s
+thread 'profile::session_grants::tests::no_subset_and_an_empty_subset_are_both_nothing_to_drop' (2943227) panicked at crates/loom-contract/src/profile/session_grants/tests.rs:83:5:
+  left: SessionSkills { skills: None, dropped: true }
+ right: SessionSkills { skills: None, dropped: false }
+== m6374 the-no-divergence-check-is-removed  file=crates/loom-contract/src/profile/session_grants.rs  filter=session_grants
+-      if profile_role == Some(explicit) {
++      if false {
+m6374 KILLED ran=10 failed=1
+test profile::session_grants::tests::no_explicit_role_or_no_divergence_carries_nothing ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.00s
+thread 'profile::session_grants::tests::no_explicit_role_or_no_divergence_carries_nothing' (2943876) panicked at crates/loom-contract/src/profile/session_grants/tests.rs:101:5:
+  left: Some("cannot spawn as role \"setup\": the bound profile's own role is \"setup\" and it (or this agent) carries human-set connections (it grants access to real external secrets), vaultWrite (it grants write access into a human-reviewed vault corpus) — ask the human to authorize this spawn, or
+ right: None
+== m6375 the-harness-grant-is-never-exempt-for-a-deny-role  file=crates/loom-contract/src/profile/session_grants.rs  filter=session_grants
+-  !(*key == "harness" && is_transcript_root_deny_role(explicit))
++  !(*key == "harness")
+m6375 KILLED ran=10 failed=1
+test profile::session_grants::tests::a_harness_grant_is_exempt_for_a_transcript_root_deny_role_but_not_for_others ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.00s
+thread 'profile::session_grants::tests::a_harness_grant_is_exempt_for_a_transcript_root_deny_role_but_not_for_others' (2944525) panicked at crates/loom-contract/src/profile/session_grants/tests.rs:143:5:
+== m6376 the-role-less-worker-leg-is-removed  file=crates/loom-contract/src/profile/session_grants.rs  filter=session_grants
+-  if profile_role.is_none() && explicit == "worker" {
++  if false {
+m6376 KILLED ran=10 failed=2
+test profile::session_grants::tests::a_role_less_profile_minted_as_worker_is_judged_on_the_agent_rows_grants_only ... FAILED
+test profile::session_grants::tests::fanned_out_grants_keep_their_exemption_on_the_role_less_worker_leg_only ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.00s
+thread 'profile::session_grants::tests::a_role_less_profile_minted_as_worker_is_judged_on_the_agent_rows_grants_only' (2945426) panicked at crates/loom-contract/src/profile/session_grants/tests.rs:153:5:
+  left: Some("cannot spawn as role \"worker\": the bound profile's own role is \"null\" and it (or this agent) carries human-set vaultWrite (it grants write access into a human-reviewed vault corpus), browserTesting (it launches a per-session browser-automation capability (arbitrary web navigation))
+ right: None
+thread 'profile::session_grants::tests::fanned_out_grants_keep_their_exemption_on_the_role_less_worker_leg_only' (2945428) panicked at crates/loom-contract/src/profile/session_grants/tests.rs:171:5:
+== m6377 the-fanout-exemption-is-ignored-for-connections  file=crates/loom-contract/src/profile/session_grants.rs  filter=session_grants
+-  .filter(|id| !fanout_exempt.connections.contains(id))
++  .filter(|_| true)
+m6377 KILLED ran=10 failed=1
+test profile::session_grants::tests::fanned_out_grants_keep_their_exemption_on_the_role_less_worker_leg_only ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 324 filtered out; finished in 0.00s
+thread 'profile::session_grants::tests::fanned_out_grants_keep_their_exemption_on_the_role_less_worker_leg_only' (2946084) panicked at crates/loom-contract/src/profile/session_grants/tests.rs:176:5:
+  left: Some("cannot spawn as role \"worker\": this agent carries its own human-set connections (it grants access to real external secrets) — ask the human to authorize this spawn, or remove the agent-level grant")
+ right: None
+== control (unmutated): loom-contract lib rebind_guard  ran=6 failed=0
+== m6378 the-rebind-widening-fires-on-either-flag  file=crates/loom-contract/src/profile/rebind_guard.rs  filter=rebind_guard
+-  (before.restricted_tools && !after.restricted_tools).then(|| {
++  (before.restricted_tools || !after.restricted_tools).then(|| {
+m6378 KILLED ran=6 failed=1
+test profile::rebind_guard::tests::only_the_removal_of_restricted_tools_is_a_widening_rebind ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 328 filtered out; finished in 0.00s
+thread 'profile::rebind_guard::tests::only_the_removal_of_restricted_tools_is_a_widening_rebind' (2947391) panicked at crates/loom-contract/src/profile/rebind_guard/tests.rs:98:5:
+  left: Some("rebinding would remove this agent's tool restriction (restrictedTools); ask the human to do it in the Profiles UI")
+ right: None
+== control (unmutated): loom-skills lib permission_widening  ran=17 failed=0
+== m6379 a-closed-block-still-reads-incomplete  file=crates/loom-skills/src/permission_widening.rs  filter=permission_widening
+-      opened && !closed
++      opened
+m6379 KILLED ran=17 failed=2
+test permission_widening::tests::a_read_is_incomplete_only_when_a_block_opened_and_never_closed ... FAILED
+test permission_widening::tests::either_readings_close_counts_and_a_bom_is_split_off_first ... FAILED
+test result: FAILED. 15 passed; 2 failed; 0 ignored; 0 measured; 255 filtered out; finished in 0.01s
+thread 'permission_widening::tests::a_read_is_incomplete_only_when_a_block_opened_and_never_closed' (2950290) panicked at crates/loom-skills/src/permission_widening/tests.rs:181:9:
+thread 'permission_widening::tests::either_readings_close_counts_and_a_bom_is_split_off_first' (2950294) panicked at crates/loom-skills/src/permission_widening/tests.rs:196:5:
+== m6380 the-real-loaders-close-is-ignored  file=crates/loom-skills/src/permission_widening.rs  filter=permission_widening
+-  let closed = frontmatter(body).is_some() || real_fence(body).is_some();
++  let closed = frontmatter(body).is_some();
+m6380 KILLED ran=17 failed=1
+test permission_widening::tests::either_readings_close_counts_and_a_bom_is_split_off_first ... FAILED
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 255 filtered out; finished in 0.27s
+thread 'permission_widening::tests::either_readings_close_counts_and_a_bom_is_split_off_first' (2950877) panicked at crates/loom-skills/src/permission_widening/tests.rs:199:5:
+== control (unmutated): loom-contract obsidian_auto_start _  ran=2 failed=0
+== m6381 the-obsidian-helper-always-answers-off  file=crates/loom-contract/src/config/resolve.rs  filter=_
+-      resolve_config(project, None, env).obsidian.auto_start
++      false
+m6381 KILLED ran=2 failed=2
+test it_is_off_by_default_and_follows_the_projects_own_override ... FAILED
+test it_is_exactly_resolve_configs_answer_for_every_input_so_the_two_paths_cannot_diverge ... FAILED
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'it_is_off_by_default_and_follows_the_projects_own_override' (2952035) panicked at crates/loom-contract/tests/obsidian_auto_start.rs:15:5:
+thread 'it_is_exactly_resolve_configs_answer_for_every_input_so_the_two_paths_cannot_diverge' (2952034) panicked at crates/loom-contract/tests/obsidian_auto_start.rs:23:9:
+  left: false
+ right: true
+== control (unmutated): loom-engine lib disallow  ran=12 failed=0
+== m6382 the-spawn-union-does-not-dedupe  file=crates/loom-engine/src/disallow.rs  filter=disallow
+-  if !out.contains(&tool) {
++  if true {
+m6382 KILLED ran=12 failed=1
+test disallow::tests::a_tool_named_twice_is_listed_once ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 370 filtered out; finished in 0.00s
+thread 'disallow::tests::a_tool_named_twice_is_listed_once' (2954526) panicked at crates/loom-engine/src/disallow.rs:272:9:
+  left: 2
+ right: 1
+== control (unmutated): loom-session start_with _  ran=18 failed=0
+== m6383 a-recycle-with-a-cap-is-cap-judged  file=crates/loom-session/src/registry.rs  filter=_
+-  claim.cap.as_ref().filter(|_| claim.mode != ClaimMode::Recycle)?;
++  claim.cap.as_ref()?;
+m6383 KILLED ran=18 failed=1
+test a_cap_set_on_a_recycle_by_any_route_is_never_judged ... FAILED
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'a_cap_set_on_a_recycle_by_any_route_is_never_judged' (2955838) panicked at crates/loom-session/tests/start_with.rs:616:53:
+== control (unmutated): loom-engine lib env_warnings  ran=5 failed=0
+== m6384 the-anthropic-scrub-line-never-latches  file=crates/loom-engine/src/env_warnings.rs  filter=env_warnings
+-  !self.anthropic_scrub_logged.swap(true, Ordering::Relaxed)
++  !self.anthropic_scrub_logged.load(Ordering::Relaxed)
+m6384 KILLED ran=5 failed=1
+test env_warnings::tests::the_silent_scrub_lines_are_once_per_process_and_the_two_latches_are_independent ... FAILED
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 377 filtered out; finished in 0.00s
+thread 'env_warnings::tests::the_silent_scrub_lines_are_once_per_process_and_the_two_latches_are_independent' (2956837) panicked at crates/loom-engine/src/env_warnings/tests.rs:31:5:
+== control (unmutated): loom-engine lib session_name_gate  ran=6 failed=0
+== m6385 the-version-gate-compares-the-wrong-way  file=crates/loom-engine/src/session_name_gate.rs  filter=session_name_gate
+-  have >= need
++  have <= need
+m6385 KILLED ran=6 failed=4
+test session_name_gate::tests::a_version_at_or_above_the_minimum_passes_on_each_component ... FAILED
+test session_name_gate::tests::a_version_below_the_minimum_fails_on_each_component ... FAILED
+test session_name_gate::tests::the_comparison_is_numeric_not_textual ... FAILED
+thread 'session_name_gate::tests::a_version_at_or_above_the_minimum_passes_on_each_component' (2957599) panicked at crates/loom-engine/src/session_name_gate/tests.rs:15:9:
+thread 'session_name_gate::tests::a_version_below_the_minimum_fails_on_each_component' (2957600) panicked at crates/loom-engine/src/session_name_gate/tests.rs:22:9:
+thread 'session_name_gate::tests::the_comparison_is_numeric_not_textual' (2957601) panicked at crates/loom-engine/src/session_name_gate/tests.rs:37:5:
+thread 'session_name_gate::tests::the_name_is_kept_only_for_a_non_empty_name_and_a_confirmed_version' (2957603) panicked at crates/loom-engine/src/session_name_gate/tests.rs:45:5:
+EXIT-mutants=0
+EXIT=0

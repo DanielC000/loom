@@ -1,0 +1,7 @@
+--- a/crates/loom/src/start.rs
++++ b/crates/loom/src/start.rs
+@@ -186,3 +186,3 @@
+         let ResolvedStart { session_id: start_id, role, project_id, parent_session_id, task_id, claim, mut cfg, kickoff, assemble } = start;
+-        cfg.rate_limit_hold = self.is_parked(&start_id).await?;
++        cfg.rate_limit_hold = self.is_parked(&start_id).await? && false;
+         let world = read_spawn_world(&self.store, role.as_ref(), project_id.as_deref()).await.map_err(ClaudeStartError::World)?;

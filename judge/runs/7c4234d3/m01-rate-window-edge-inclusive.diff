@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/rate_limit.rs b/crates/loom-gateway/src/rate_limit.rs
+index 14d998070..a2f275efa 100644
+--- a/crates/loom-gateway/src/rate_limit.rs
++++ b/crates/loom-gateway/src/rate_limit.rs
+@@ -73,7 +73,7 @@ impl SlidingWindow {
+             self.by_touch.remove(&e.touched);
+             e.hits
+         });
+-        hits.retain(|t| i128::from(*t) > start);
++        hits.retain(|t| i128::from(*t) >= start);
+         let allowed = (hits.len() as f64) < limit;
+         if allowed {
+             hits.push_back(now_ms);

@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=1733596KB min=524288KB waited=1s at 2026-12-08T21:22:26.172Z
+# source sha: f07683919efd1f9ed707e75845eff30e13230b1f
+# MemAvailable kB: 11640076
+Diff in <home>/loom-judge/r-9fdc5868/crates/loom/tests/session_recorder.rs:273:
+ }
+ 
+ #[tokio::test]
+-async fn an_exit_that_moved_the_state_of_a_session_with_open_questions_signals_the_inbox_once_and_the_session_after_the_commit() -> TestResult {
++async fn an_exit_that_moved_the_state_of_a_session_with_open_questions_signals_the_inbox_once_and_the_session_after_the_commit(
++) -> TestResult {
+     let (store, _home) = booted("t8").await?;
+     seed(&store, "s1").await?;
+     ask(&store, "s1", "pending").await?;
+EXIT=1
+EXIT=0

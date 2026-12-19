@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8213-terminal-stop-runs-after-the-codex-dispatch",
+  "firstPass": "killed",
+  "scenario": "rest-a-terminal-stop-on-a-codex-agent-session-is-refused-and-a-real-shell-still-stops",
+  "check": "(1) the codex session is not exited and its engine process is alive after the refused stop -- {\"pid\":999434}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the codex session is not exited and its engine process is alive after the refused stop -- {\"pid\":999625}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the codex session is not exited and its engine process is alive after the refused stop -- {\"pid\":1000019}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "249c2cec1222297fdae4845ef134eea5a774a872",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T12:04:56.423Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8697-a-newline-inside-a-bracketed-paste-frees-the-composer-draft",
+  "firstPass": "killed",
+  "scenario": "pty-message-queued-behind-a-human-draft-is-not-released-by-a-lone-esc-an-arrow-key-or-a-multi-line-paste-only-by-ctrl-c",
+  "check": "paste: a message sent behind the draft is not delivered at once and waits once in the worker queue -- expected [false,1] got [true,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "paste: a message sent behind the draft is not delivered at once and waits once in the worker queue -- expected [false,1] got [true,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "paste: a message sent behind the draft is not delivered at once and waits once in the worker queue -- expected [false,1] got [true,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "60f121deae44588694e6b2187f500c632f829b1c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T08:46:25.432Z"
+ }
+]

@@ -1,0 +1,71 @@
+RAM-GATE FreePhysicalMemory=3925476KB min=524288KB waited=0s at 2026-12-06T02:33:26.095Z
+# MemAvailable=10679836kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 99a24c6c08c57dbeb3402290b8c34877b163f69d
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): eb5066c0bcbaddd6b9175cd45b7d59b3e3287963
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 9cecb31c52948847ad428ba112d4c9fbcd5d861183b0f937e15823c6f1693af2
+== control (unmutated): loom-skills store::tests  ran=16 failed=0
+== sk38 the-adopt-skips-the-pristine-extra-files  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  if let Err(e) = self.advance_pristine_extra_files(name) {
++  if let Err(e) = Ok::<Vec<String>, GuardError>(Vec::new()) {
+sk38 KILLED ran=16 failed=2
+test store::tests::a_failed_stamp_leaves_the_update_retryable_and_the_content_adopted ... FAILED
+test store::tests::adopting_writes_the_text_stamps_human_advances_base_and_the_pristine_reference_file ... FAILED
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 65 filtered out; finished in 0.01s
+thread 'store::tests::a_failed_stamp_leaves_the_update_retryable_and_the_content_adopted' (3437785) panicked at crates/loom-skills/src/store/tests.rs:150:5:
+thread 'store::tests::adopting_writes_the_text_stamps_human_advances_base_and_the_pristine_reference_file' (3437790) panicked at crates/loom-skills/src/store/tests.rs:135:5:
+== control (unmutated): loom-skills seed::tests  ran=14 failed=0
+== sk39 the-retire-derives-its-names-from-the-store-not-the-allowlist  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  for name in RETIRED_BUNDLED_SKILL_NAMES {
++  for name in fs::read_dir(self.skills_dir()).into_iter().flatten().flatten().filter_map(|e| e.file_name().into_string().ok()).map(|n| &*Box::leak(n.into_boxed_str())) {
+sk39 KILLED ran=14 failed=1
+test seed::tests::only_a_pristine_allowlisted_name_that_is_no_longer_bundled_is_retired ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 67 filtered out; finished in 0.01s
+thread 'seed::tests::only_a_pristine_allowlisted_name_that_is_no_longer_bundled_is_retired' (3438267) panicked at crates/loom-skills/src/seed/tests.rs:158:5:
+  left: ["not-on-the-list", "pickup", "task-start"]
+ right: ["pickup", "task-start"]
+== sk40 the-extra-file-advance-is-gated-per-skill  file=crates/loom-skills/src/seed.rs  filter=seed::tests
+-  let Some(v) = self.three_versions(&name) else { return Ok(false) };
++  let Some(v) = self.three_versions(&name) else { return Ok(false) };
+                if v.customized() {
+                    return Ok(false);
+                }
+sk40 KILLED ran=14 failed=1
+test seed::tests::a_customized_skill_md_does_not_hold_back_a_pristine_reference_file_and_an_edited_file_does_not_hold_back_the_others ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 67 filtered out; finished in 0.01s
+thread 'seed::tests::a_customized_skill_md_does_not_hold_back_a_pristine_reference_file_and_an_edited_file_does_not_hold_back_the_others' (3438491) panicked at crates/loom-skills/src/seed/tests.rs:73:5:
+  left: "ref v1"
+ right: "ref v2"
+== sk41 a-reset-skips-the-per-file-base-resync  file=crates/loom-skills/src/store.rs  filter=store::tests
+-  self.write_file_base(name, &rel, &shipped)?;
++  let _ = (&rel, &shipped);
+sk41 KILLED ran=16 failed=1
+test store::tests::a_reset_restores_the_shipped_directory_rebases_every_file_and_stamps_human ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 65 filtered out; finished in 0.01s
+thread 'store::tests::a_reset_restores_the_shipped_directory_rebases_every_file_and_stamps_human' (3438731) panicked at crates/loom-skills/src/store/tests.rs:237:5:
+  left: (Bool(true), Bool(true))
+ right: (Bool(false), Bool(false))
+== control (unmutated): loom-skills provenance::tests  ran=7 failed=0
+== sk42 the-salvage-recovers-a-name-the-same-bytes-also-stamp-human  file=crates/loom-skills/src/provenance.rs  filter=provenance::tests
+-  if is_valid_skill_name(&name) && !human.contains(&name) {
++  if is_valid_skill_name(&name) {
+sk42 KILLED ran=7 failed=1
+test provenance::tests::a_corrupt_file_is_moved_aside_and_only_unambiguous_agent_stamps_survive ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 74 filtered out; finished in 0.00s
+thread 'provenance::tests::a_corrupt_file_is_moved_aside_and_only_unambiguous_agent_stamps_survive' (3439194) panicked at crates/loom-skills/src/provenance/tests.rs:56:5:
+  left: ["keeps-agent", "dup", "spaced"]
+ right: ["keeps-agent", "spaced"]
+== control (unmutated): loom-gateway skills_routes::tests  ran=12 failed=0
+== sk43 publish-is-allowed-outside-a-dev-build  file=crates/loom-gateway/src/skills_routes.rs  filter=skills_routes::tests
+-  if !state.skills.dev {
++  if false {
+sk43 KILLED ran=12 failed=1
+test skills_routes::tests::publish_is_refused_outside_a_dev_build_and_writes_the_asset_inside_one ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 422 filtered out; finished in 0.07s
+thread 'skills_routes::tests::publish_is_refused_outside_a_dev_build_and_writes_the_asset_inside_one' (3447091) panicked at crates/loom-gateway/src/skills_routes/tests.rs:42:46:
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): eb5066c0bcbaddd6b9175cd45b7d59b3e3287963
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 9cecb31c52948847ad428ba112d4c9fbcd5d861183b0f937e15823c6f1693af2
+EXIT=0

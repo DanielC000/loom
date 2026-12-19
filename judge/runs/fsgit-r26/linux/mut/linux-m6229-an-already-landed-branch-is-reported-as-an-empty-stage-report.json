@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m6229-an-already-landed-branch-is-reported-as-an-empty-stage",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "73ef6b5e53f016d1b39350286a06e9851fa44835",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T03:49:05.731Z"
+ }
+]

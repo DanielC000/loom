@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  skills-a-submodule-shaped-repository-gets-its-exclude-file-in-its-own-git-directory  a project whose repository's .git is a gitdir pointer file to an external directory with no commondir file still gets its skills delivered, an exclude file created in that external directory that names them, and git status lists no untracked skill file  (4 checks, 1433ms)
+        x an exclude file now exists in the external git directory -- expected true got false
+        ! Error: ENOENT: no such file or directory, open '/tmp/ljx-3VaSC3/gitdir/info/exclude' |     at Object.readFileSync (node:fs:440:20) |     at excludeLines (file://<home>/loom-0676103d-r3-private/judge/scenarios/b1-fsgit-r3-skills.mjs:16:37) |     at Object.run (file://<home>/loom-0676103d-r3-private/judge/scenarios/b1-fsgit-r3-skills.mjs:84:32)
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:3347) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

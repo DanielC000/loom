@@ -1,0 +1,50 @@
+RAM-GATE FreePhysicalMemory=3960052KB min=524288KB waited=0s at 2026-12-17T00:23:45.041Z
+judgebox run, commit 7f2b08c29a71f3dba214b80ea9fd197d1d93463d tree 961d086fc7699f38b7e1e7260962cb34aa044b0b (card 070dec1a, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  319G  126G  72% /
+MEM MemAvailable: 10604412 kB
+Diff in <home>/loom-judge/070dec1a-fmt-2465/crates/loom/src/boot/pin_tests.rs:435:
+ 
+ /// A full boot of the scene's home, no swap.
+ async fn booted(scene: &Scene, progress: &BootProgress) -> Prepared {
+-    prepare_at_stages(&scene.env, progress, || {}, |_, _| {}).await.unwrap_or_else(|error| unreachable!("a plain linked home was refused: {error:#}"))
++    prepare_at_stages(&scene.env, progress, || {}, |_, _| {})
++        .await
++        .unwrap_or_else(|error| unreachable!("a plain linked home was refused: {error:#}"))
+ }
+ 
+ fn swap_now(scene: &Scene, to: &Path) -> bool {
+Diff in <home>/loom-judge/070dec1a-fmt-2465/crates/loom/src/boot/pin_tests.rs:476:
+     let Some(scene) = scene("td-control") else { return };
+     let progress = teardown_stop(&scene, None).await;
+     assert!(!progress.home_refused());
+-    let marker = shutdown_marker::read_and_clear(&scene.claimed).await.expect("the control: a cleared, unswapped home gets its teardown marker");
++    let marker =
++        shutdown_marker::read_and_clear(&scene.claimed).await.expect("the control: a cleared, unswapped home gets its teardown marker");
+     assert_eq!((marker.kind, marker.signal.as_deref()), (shutdown_marker::Kind::Signal, Some("SIGTERM")));
+     assert!(!scene.claimed.join("loom.db-wal").exists(), "the clean close did not remove the wal: the swapped tests prove nothing");
+ }
+Diff in <home>/loom-judge/070dec1a-fmt-2465/crates/loom/src/shutdown_marker.rs:409:
+     #[tokio::test]
+     async fn a_guard_that_panics_refuses_and_a_later_write_still_lands() {
+         let home = Home::new("panics");
+-        write_guarded(&home.0, &Marker::for_stop("SIGTERM", 1, AT.into()), Arc::new(|| -> Result<(), String> { panic!("the pin could not be read") })).await;
++        write_guarded(
++            &home.0,
++            &Marker::for_stop("SIGTERM", 1, AT.into()),
++            Arc::new(|| -> Result<(), String> { panic!("the pin could not be read") }),
++        )
++        .await;
+         assert!(!home.file().exists(), "a guard that panicked let the write through");
+         write(&home.0, &Marker::for_stop("SIGHUP", 2, AT.into())).await;
+         assert_eq!(read_and_clear(&home.0).await.unwrap().signal.as_deref(), Some("SIGHUP"));
+Diff in <home>/loom-judge/070dec1a-fmt-2465/crates/loom-store/src/error.rs:54:
+ /// connection is leaked (never closed) rather than closed. A permit that panics counts as `false`.
+ pub type ClosePermit = dyn Fn() -> bool + Send + Sync;
+ 
+-pub type BootGuard =dyn Fn(&'static str) -> Result<(), GuardRefused> + Send + Sync;
++pub type BootGuard = dyn Fn(&'static str) -> Result<(), GuardRefused> + Send + Sync;
+ 
+ impl StoreError {
+     /// A write that SQLite refused because another row still names the one it removes.
+EXIT-fmt=1
+EXIT=1

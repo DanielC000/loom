@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-legacy-projects-columns-migrate-in-place  a projects table without no_gate_by_design, deny_globs, repos, reference_repos and vault_only opens in place: defaults backfill, vault_only is derived once from equal repo and vault paths and then left alone, everything else survives  (9 checks, 6145ms)
+        x the dropped flag and lists read their defaults, not the values they held -- expected [false,["mockups/**"],[],[]] got [false,["mockups/**"],[{"key":"k","path":"/p"}],[]]
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped
+
+--- stderr ---
+(node:20700) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

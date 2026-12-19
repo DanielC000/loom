@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10570836KB min=2621440KB waited=0s at 2026-12-13T06:32:29.529Z
+OK   m7283-solo-first-sight-compares-raw-repopath-strings-r38  exit=1  killed (rule-3 confirmed) by landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs: x the watermark advanced from the seeding tip to the landed tip -- expected [true,{"branch":"master","sha":"52725b881a4c823c9a5353aba592a705d8180815"}  236s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

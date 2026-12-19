@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=3353696KB min=524288KB waited=0s at 2026-12-13T21:18:14.642Z
+collected 2 files into judge/runs/c570c086-r9/r2-linux-scen
+linux-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=e57107b7e47042290107cd72125699d2cab3b30c	run=unset.unset
+EXIT=0

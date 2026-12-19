@@ -1,0 +1,124 @@
+RAM-GATE FreePhysicalMemory=3618664KB min=524288KB waited=0s at 2026-12-08T04:34:30.302Z
+judgebox run, commit 974d6c391640eb139dabfa40f5d0cb8943f35923 tree 2a35d59819a05765aecc2be25dc171afb21e3218 (card 1c8076fe, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1c8076fe/mutants.json 
+MEM MemAvailable: 11242048 kB
+== control (unmutated): loom-store lib runs::tests::  ran=16 failed=0
+== m6303 a-failed-run-still-holds-its-idempotency-pair  file=crates/loom-store/src/runs.rs  filter=runs::tests::
+-   AND status NOT IN ('failed','timed_out','cancelled')
++  
+m6303 KILLED ran=16 failed=1
+test runs::tests::a_failed_timed_out_or_cancelled_run_does_not_hold_its_idempotency_pair ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 801 filtered out; finished in 0.86s
+thread 'runs::tests::a_failed_timed_out_or_cancelled_run_does_not_hold_its_idempotency_pair' (2038052) panicked at crates/loom-store/src/runs/tests.rs:97:5:
+  left: Some(AgentRun { id: "dead0", project_id: "p", agent_id: "a", session_id: None, key_id: Some("k"), status: "failed", input: Null, schema: Null, result: Null, usage: Null, transcript_ref: None, error: None, webhook_url: None, idempotency_key: Some("i"), created_at: "2026-01-01T00:00:00.000Z", 
+ right: None
+== m6304 a-projects-runs-list-oldest-first  file=crates/loom-store/src/runs.rs  filter=runs::tests::
+-  WHERE project_id = ? ORDER BY created_at DESC
++  WHERE project_id = ? ORDER BY created_at ASC
+m6304 KILLED ran=16 failed=1
+test runs::tests::a_run_is_found_by_its_session_and_a_project_lists_its_runs_newest_first ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 801 filtered out; finished in 1.03s
+thread 'runs::tests::a_run_is_found_by_its_session_and_a_project_lists_its_runs_newest_first' (2038422) panicked at crates/loom-store/src/runs/tests.rs:149:5:
+  left: ["old", "mid", "new"]
+ right: ["new", "mid", "old"]
+== m6305 a-status-change-without-a-start-time-clears-started-at  file=crates/loom-store/src/runs.rs  filter=runs::tests::
+-  .set_opt("started_at", started_at.map(str::to_owned))
++  .set("started_at", started_at.map(str::to_owned))
+m6305 KILLED ran=16 failed=1
+test runs::tests::a_status_change_stamps_started_at_only_when_given ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 801 filtered out; finished in 1.00s
+thread 'runs::tests::a_status_change_stamps_started_at_only_when_given' (2038766) panicked at crates/loom-store/src/runs/tests.rs:158:5:
+  left: ("running", None)
+ right: ("running", Some("2026-01-01T00:00:05.000Z"))
+== m6306 a-teardown-without-a-transcript-ref-clears-it  file=crates/loom-store/src/runs.rs  filter=runs::tests::
+-  if let Some(transcript_ref) = &patch.transcript_ref {
++  if let Some(transcript_ref) = &Some(patch.transcript_ref.clone().flatten()) {
+m6306 KILLED ran=16 failed=1
+test runs::tests::a_teardown_patch_changes_only_the_columns_it_names ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 801 filtered out; finished in 1.07s
+thread 'runs::tests::a_teardown_patch_changes_only_the_columns_it_names' (2039107) panicked at crates/loom-store/src/runs/tests.rs:215:5:
+  left: (Object {"turns": Number(2)}, None)
+ right: (Object {"turns": Number(2)}, Some("t0"))
+== m6307 a-queued-run-is-not-in-flight  file=crates/loom-store/src/runs.rs  filter=runs::tests::
+-  const IN_FLIGHT: &str = "('queued','starting','running')";
++  const IN_FLIGHT: &str = "('starting','running')";
+m6307 KILLED ran=16 failed=1
+test runs::tests::in_flight_runs_are_the_queued_starting_and_running_ones_oldest_first ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 801 filtered out; finished in 0.99s
+thread 'runs::tests::in_flight_runs_are_the_queued_starting_and_running_ones_oldest_first' (2039456) panicked at crates/loom-store/src/runs/tests.rs:238:5:
+  left: ["b", "c", "x"]
+ right: ["a", "b", "c", "x"]
+== m6308 a-run-created-at-the-cutoff-is-not-summed  file=crates/loom-store/src/runs.rs  filter=runs::tests::
+-  created_at >= ? AND usage_json IS NOT NULL
++  created_at > ? AND usage_json IS NOT NULL
+m6308 KILLED ran=16 failed=1
+test runs::tests::a_keys_token_and_spend_sums_cover_its_retained_snapshots_from_the_cutoff_on ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 801 filtered out; finished in 0.98s
+thread 'runs::tests::a_keys_token_and_spend_sums_cover_its_retained_snapshots_from_the_cutoff_on' (2039779) panicked at crates/loom-store/src/runs/tests.rs:257:5:
+  left: 7.0
+ right: 12.0
+== control (unmutated): loom-store lib run_usage::tests::  ran=5 failed=0
+== m6309 a-run-without-a-snapshot-counts-in-the-usage-history  file=crates/loom-store/src/run_usage.rs  filter=run_usage::tests::
+-  let filter = format!("{time_and_project} AND r.usage_json IS NOT NULL");
++  let filter = time_and_project.clone();
+m6309 KILLED ran=5 failed=4
+test run_usage::tests::breakdowns_rank_by_cost_and_carry_the_display_names_with_the_owning_project ... FAILED
+test run_usage::tests::one_project_scopes_the_window_and_all_or_none_is_every_project ... FAILED
+test run_usage::tests::a_whole_sum_serializes_as_an_integer_and_a_row_lists_its_own_members_first ... FAILED
+thread 'run_usage::tests::breakdowns_rank_by_cost_and_carry_the_display_names_with_the_owning_project' (2040910) panicked at crates/loom-store/src/run_usage/tests.rs:65:5:
+  left: [("q", 1), ("p", 3)]
+ right: [("q", 1), ("p", 2)]
+thread 'run_usage::tests::one_project_scopes_the_window_and_all_or_none_is_every_project' (2040911) panicked at crates/loom-store/src/run_usage/tests.rs:55:5:
+== control (unmutated): loom-store lib session_usage::tests::  ran=7 failed=0
+== m6310 a-manager-sample-is-attributed-to-its-task  file=crates/loom-store/src/session_usage.rs  filter=session_usage::tests::
+-  WHERE eff.effTaskId IS NOT NULL AND (eff.role IS NULL OR eff.role NOT IN ('manager', 'platform'))
++  WHERE eff.effTaskId IS NOT NULL
+m6310 KILLED ran=7 failed=2
+test session_usage::tests::a_platform_session_is_overhead_whatever_task_id_its_sample_carries ... FAILED
+test session_usage::tests::the_task_partition_puts_every_sample_in_exactly_one_bucket ... FAILED
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 810 filtered out; finished in 0.38s
+thread 'session_usage::tests::a_platform_session_is_overhead_whatever_task_id_its_sample_carries' (2043061) panicked at crates/loom-store/src/session_usage/tests.rs:77:5:
+thread 'session_usage::tests::the_task_partition_puts_every_sample_in_exactly_one_bucket' (2043070) panicked at crates/loom-store/src/session_usage/tests.rs:56:5:
+  left: [("t1", Some("One"), 2), ("t2", Some("Two"), 1), ("t9", None, 1)]
+ right: [("t1", Some("One"), 1), ("t2", Some("Two"), 1), ("t9", None, 1)]
+== control (unmutated): loom-store lib usage_samples::tests::  ran=7 failed=0
+== m6311 a-sample-at-the-retention-cutoff-is-pruned  file=crates/loom-store/src/usage_samples.rs  filter=usage_samples::tests::
+-  "DELETE FROM session_usage_samples WHERE ts < ?"
++  "DELETE FROM session_usage_samples WHERE ts <= ?"
+m6311 KILLED ran=7 failed=1
+test usage_samples::tests::pruning_removes_the_samples_strictly_before_the_cutoff_and_counts_them ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 0.31s
+thread 'usage_samples::tests::pruning_removes_the_samples_strictly_before_the_cutoff_and_counts_them' (2045751) panicked at crates/loom-store/src/usage_samples/tests.rs:24:5:
+  left: 2
+ right: 1
+== control (unmutated): loom-store lib run_events::tests::  ran=4 failed=0
+== m6312 run-events-in-one-instant-list-oldest-first  file=crates/loom-store/src/run_events.rs  filter=run_events::tests::
+-  ORDER BY created_at DESC, rowid DESC LIMIT ?
++  ORDER BY created_at DESC, rowid ASC LIMIT ?
+m6312 KILLED ran=4 failed=1
+test run_events::tests::events_list_newest_first_with_a_tie_listing_the_later_insert_first ... FAILED
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 813 filtered out; finished in 0.35s
+thread 'run_events::tests::events_list_newest_first_with_a_tie_listing_the_later_insert_first' (2046384) panicked at crates/loom-store/src/run_events/tests.rs:47:5:
+  left: ["t1", "t2", "b", "c", "a"]
+ right: ["t2", "t1", "b", "c", "a"]
+== m6313 the-idempotency-claim-is-a-lookup-call-then-an-insert-call  file=crates/loom-store/src/runs.rs  filter=runs::tests::
+-  self.call(move |conn| insert_run_idempotent(conn, &run)).await
++  { let claim: Result<RunClaim, StoreError> = async { if let (Some(k), Some(i)) = (&run.key_id, &run.idempotency_key) { if let Some(e) = self.run_by_idempotency(k.clone(), i.clone()).await? { return Ok(RunClaim::Existing(Box::new(e))); } } self.call(move |conn| { insert_row(conn, &run)?; Ok(RunClaim::Inserted) }).await }.await; claim }
+m6313 KILLED ran=16 failed=1
+test runs::tests::racing_claims_of_one_pair_insert_exactly_one_run_and_the_rest_read_it ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 801 filtered out; finished in 1.04s
+thread 'runs::tests::racing_claims_of_one_pair_insert_exactly_one_run_and_the_rest_read_it' (2048131) panicked at crates/loom-store/src/runs/tests.rs:270:82:
+thread 'runs::tests::racing_claims_of_one_pair_insert_exactly_one_run_and_the_rest_read_it' (2048131) panicked at crates/loom-store/src/runs/tests.rs:270:82:
+thread 'runs::tests::racing_claims_of_one_pair_insert_exactly_one_run_and_the_rest_read_it' (2048131) panicked at crates/loom-store/src/runs/tests.rs:270:82:
+thread 'runs::tests::racing_claims_of_one_pair_insert_exactly_one_run_and_the_rest_read_it' (2048131) panicked at crates/loom-store/src/runs/tests.rs:270:82:
+== m6314 no-samples-since-reads-as-zero-activity  file=crates/loom-store/src/usage_samples.rs  filter=usage_samples::tests::
+-  Ok((count > 0).then_some(UsageActivity { total_tokens: total, sample_count: count }))
++  Ok(Some(UsageActivity { total_tokens: total, sample_count: count }))
+m6314 KILLED ran=7 failed=1
+test usage_samples::tests::activity_is_none_without_a_sample_and_the_sum_of_every_token_kind_with_one ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 810 filtered out; finished in 0.32s
+thread 'usage_samples::tests::activity_is_none_without_a_sample_and_the_sum_of_every_token_kind_with_one' (2048505) panicked at crates/loom-store/src/usage_samples/tests.rs:32:5:
+  left: Some(UsageActivity { total_tokens: 0, sample_count: 0 })
+ right: None
+EXIT-mutants=0
+EXIT=0

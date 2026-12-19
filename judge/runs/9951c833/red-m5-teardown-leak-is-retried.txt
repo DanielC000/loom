@@ -1,0 +1,19 @@
+RAM-GATE FreePhysicalMemory=4147544KB min=2621440KB waited=0s at 2026-12-13T13:39:12.440Z
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: tier 3b: a stuck engine beside a leak stays red
+
+true !== false
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/8272c5d24670/judge/tools/runner-rejection-selftest.mjs:89:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0
+EXIT=1

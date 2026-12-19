@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3041-the-report-reminder-is-sent-again-without-an-episode-end",
+  "firstPass": "killed",
+  "scenario": "worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction",
+  "check": "(a) the later worker's first reminder came after the first worker's reminder turn ended, so the first worker's second timer had expired and drew nothing: it was told once -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the later worker's first reminder came after the first worker's reminder turn ended, so the first worker's second timer had expired and drew nothing: it was told once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the later worker's first reminder came after the first worker's reminder turn ended, so the first worker's second timer had expired and drew nothing: it was told once -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "77baaa197019381b398311d4ce24c7a790f53eea",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T16:53:04.674Z"
+ },
+ {
+  "id": "m3042-a-message-from-the-manager-no-longer-ends-a-report-reminder-episode",
+  "firstPass": "killed",
+  "scenario": "worker-report-reminder-is-sent-once-per-episode-and-again-once-the-manager-sends-fresh-direction",
+  "check": "(b) fresh manager direction re-opened the episode: the first worker is told a second time and the later worker is not -- expected [2,1] got [1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(b) fresh manager direction re-opened the episode: the first worker is told a second time and the later worker is not -- expected [2,1] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(b) fresh manager direction re-opened the episode: the first worker is told a second time and the later worker is not -- expected [2,1] got [1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "77baaa197019381b398311d4ce24c7a790f53eea",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T16:53:04.674Z"
+ }
+]

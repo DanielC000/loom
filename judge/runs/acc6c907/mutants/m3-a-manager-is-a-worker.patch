@@ -1,0 +1,8 @@
+diff --git a/crates/loom-store/src/session_lists.rs b/crates/loom-store/src/session_lists.rs
+--- a/crates/loom-store/src/session_lists.rs
++++ b/crates/loom-store/src/session_lists.rs
+@@ -15,3 +15,3 @@
+ const PLATFORM: &str = "s.role = 'platform'";
+-const WORKERS: &str = "s.role = 'worker'";
++const WORKERS: &str = "s.role IN ('worker', 'manager')";
+

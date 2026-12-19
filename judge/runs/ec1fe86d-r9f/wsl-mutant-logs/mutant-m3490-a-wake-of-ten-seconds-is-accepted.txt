@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it  wake_me refuses a delay of ten seconds, one of twenty-five hours, a blank note, no note, a call with neither a delay nor a time, one with both, and an eleventh pending wake of one session, each by its own message and scheduling nothing, accepts a reason in place of a note and lets an explicit delay win over minutes, and a wake of one session cannot be cancelled by another but is by its own  (15 checks, 10083ms)
+        x a delay under thirty seconds is refused by its own message -- expected "wake must be at least 30s out (use it to wait, not to poll)" got null
+        x none of the seven refused calls scheduled anything and none filed a wake_scheduled event -- expected [0,0] got [1,1]
+        x ten wakes are accepted, each with an id -- [{"wakeId":"57723051-b85b-4e00-9e4f-e39a88808d9b","wakeAt":"2026-11-30T16:05:45.743Z","wakeAtLocal":"11/30/2026, 5:05:45 PM GMT+1","now":"2026-11-30T15:05:45.743Z","nowLocal":"11/30/2026, 4:05:45 PM GMT+1"},{"wakeId":"6ee06812-79d2-4010-8a27-204f014138d1","wakeAt":"2026-11-30T16:05:46.750Z","wakeAtL
+        x each fire time is exactly its delay after the time the daemon recorded the wake at and the call returned the listed fire time -- expected [[3600000,true],[3601000,true],[3602000,true],[3603000,true],[3604000,true],[3605000,true],[3606000,true],[3607000,true],[3608000,true],[3609000,true]] got [[3600000,true],[3601000,true],[3602000,true],[3603000,true],[3604000,true],[3605000,true],[3606000,true],[3607000,true],[3608000,true],[null,true]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:17401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note-or-with-two-fire-times-or-an-eleventh-pending-wake-and-lets-only-its-own-session-cancel-it: kept /tmp/judge-failures/pty-wake-me-refuses-a-wake-under-thirty-seconds-or-over-a-day-or-without-a-note--1796051145885.log
+
+EXIT=1

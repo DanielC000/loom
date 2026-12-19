@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11195628KB min=2621440KB waited=0s at 2026-12-16T17:48:33.797Z
+OK   m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-is-stored-r40  exit=1  killed (rule-3 confirmed) by boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read: x (setup) the boot's mainline pass reached the project's trailing repo key (the trailing key's own read, if cut off, leaves it unwritten) -- expected   137s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

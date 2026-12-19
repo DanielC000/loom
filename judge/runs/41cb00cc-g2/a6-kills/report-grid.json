@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m4178-the-engine-pty-ignores-the-pinned-columns",
+  "firstPass": "killed",
+  "scenario": "session-engine-runs-in-the-projects-pinned-pty-grid",
+  "check": "a session of the project's own pinned grid runs in 70 x 20 -- expected [70,20] got [80,20]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a session of the project's own pinned grid runs in 70 x 20 -- expected [70,20] got [80,20]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a session of the project's own pinned grid runs in 70 x 20 -- expected [70,20] got [80,20]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ },
+ {
+  "id": "m4179-the-engine-pty-ignores-the-pinned-rows",
+  "firstPass": "killed",
+  "scenario": "session-engine-runs-in-the-projects-pinned-pty-grid",
+  "check": "a session of the project's own pinned grid runs in 70 x 20 -- expected [70,20] got [70,24]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a session of the project's own pinned grid runs in 70 x 20 -- expected [70,20] got [70,24]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a session of the project's own pinned grid runs in 70 x 20 -- expected [70,20] got [70,24]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-04T11:42:21.375Z"
+ }
+]

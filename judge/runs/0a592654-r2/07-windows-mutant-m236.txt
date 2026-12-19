@@ -1,0 +1,5 @@
+Windows, tip 7d5f4884, mutant m236-leaked-lock, free RAM KB 3729912
+OK   m236-leaked-lock-never-removed  exit=1  killed (rule-3 confirmed) by merge-quarantine-leaked-index-lock-removed-and-retried: x the confirm was rejected as an ordinary merge failure, not a transient one or a quarantine -- expected ["9654fd69-c53e-4488-b8ec-40880cb6a002","merg  360s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

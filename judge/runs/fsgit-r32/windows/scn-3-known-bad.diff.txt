@@ -1,0 +1,7 @@
+The known-bad edit behind windows/scn-3-known-bad-fixturedir-in-host-temp.txt, applied to judge/lib/batch-retry.mjs at commit ee8a5a7d2 and restored afterwards (never committed):
+
+--- a/judge/lib/batch-retry.mjs
++++ b/judge/lib/batch-retry.mjs
+@@ fixtureDir
+-  return fs.mkdtempSync(path.join(c.daemon.root, prefix));
++  return fs.mkdtempSync(path.join(path.dirname(c.daemon.root), prefix));

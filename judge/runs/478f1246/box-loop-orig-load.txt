@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=4170596KB min=524288KB waited=1s at 2026-12-16T16:07:02.542Z
+judgebox run, commit d4a5118b9e8d5e3a30dc9df08338679f865230d9 (card 478f1246, leg loop load 300, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  324G  121G  73% /
+MEM MemAvailable: 10350996 kB
+bin=target/debug/deps/start_with-99c12d65182e45a4
+load pids: 1896522 1896523 1896524 1896525
+REDS=0 of 300 mode=load
+EXIT-loop=0
+EXIT=0

@@ -1,0 +1,14 @@
+OK   m770-auto-clear-drops-the-hold  exit=1  killed by mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands: x (4) the clear leaves the held flag alone -- [false,false]  10s
+OK   m771-every-read-rewrites-a-cleared-card  exit=1  killed by mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands: x (3) later reads stay cleared and write nothing more -- [false,false,"2026-11-17T04:55:22.178Z","2026-11-17T04:55:22.218Z"]  9s
+OK   m772-one-open-blocker-no-longer-holds-the-deferral  exit=1  killed by mcp-deferral-behind-a-blocker-card-clears-only-when-it-lands: x (1) tasks_get and tasks_list both read it deferred while the blocker is open, and so does the stored row -- [false,false]  9s
+OK   m773-zero-commit-closed-blocker-not-stuck  exit=1  killed by mcp-deferral-behind-several-blockers-needs-all-of-them: x (3) a blocker closed with no commit marks the card stuck while it stays deferred, and the mark is persisted -- [true,false]  16s
+BAD  m774-single-blocker-list-not-collapsed  exit=0  SURVIVED  16s
+OK   m775-empty-blocker-list-accepted  exit=1  killed by mcp-deferral-behind-several-blockers-needs-all-of-them: x (6) an empty list is refused -- {"id":"3aed61bf-0f34-4f06-b781-b6cc970f20ef","title":"feat(judge): empty list","columnKey":"backlog","priority":"p2"  16s
+OK   m776-notice-request-not-stuck  exit=1  killed by mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck: x (I) a notice can never be answered, so it marks the card stuck -- [true,false]  9s
+OK   m777-dismissed-request-not-stuck  exit=1  killed by mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck: x (A) a dismissed request marks the card stuck, still deferred -- [true,false]  9s
+OK   m778-unknown-request-key-not-stuck  exit=1  killed by mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck: x (B) an unknown request key marks it stuck -- [true,false]  8s
+OK   m779-gate-fail-naming-key-read-as-a-request  exit=1  killed by mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck: x (F) control: a gate-fail-naming key is never resolved as a request, even a dismissed one's id -- [true,true]  9s
+OK   m780-answered-request-reads-stuck  exit=1  killed by mcp-deferral-behind-a-request-marks-an-unfireable-one-stuck: x (D) control: an answered request is not stuck (it already fired) and stays deferred for a reader to release -- [true,true]  9s
+OK   m781-lead-task-update-takes-no-hold-flag  exit=1  killed by mcp-lead-sets-and-clears-the-hold-flag-on-another-projects-card: x (1) held true is returned and stored -- "MCP error -32602: Input validation error: Invalid arguments for tool project_task_update: [\n  {\n    \"cod  7s
+
+11/12 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=3056512KB min=524288KB waited=1s at 2026-12-16T00:55:06.029Z
+judgebox run, commit 1dc4b379ffb534ed11d5e9c88b572db8d7c43e87 tree ef4d9263cf44104e50491212f03d9725ba5d7a06 (card e77c8572, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10701108 kB
+Diff in <home>/loom-judge/e77c8572-fmt-4728/crates/loom-engine/src/trust_lock/tests/real.rs:202:
+     let tmp = Tmp::new();
+     let path = tmp.join(".claude.json.loom-lock");
+     make(&tmp, &path);
+-    let platform = Interposing {
+-        at_break: RefCell::new(Some(Box::new(|_: &Path| panic!("a directory was judged for a break")))),
+-        clock_ahead_ms,
+-    };
++    let platform =
++        Interposing { at_break: RefCell::new(Some(Box::new(|_: &Path| panic!("a directory was judged for a break")))), clock_ahead_ms };
+     let run = TrustLock::new(platform, 300, 12).with_lock(&path, false, || ());
+     assert!(!run.held);
+     let reason = run.reason.expect("a lock that is not held says why");
+EXIT-fmt=1
+EXIT=1

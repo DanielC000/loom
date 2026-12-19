@@ -1,0 +1,13 @@
+diff --git a/packages/daemon/assets/vault-lint.mjs b/packages/daemon/assets/vault-lint.mjs
+index b85a7f0cd..c80bb3a97 100644
+--- a/packages/daemon/assets/vault-lint.mjs
++++ b/packages/daemon/assets/vault-lint.mjs
+@@ -134,7 +134,7 @@ async function main() {
+       ? [`oversized note: ${content.split(/\r?\n/).length} lines (loom-doc-hygiene keeps notes bounded; aim < ${MAX_LINES})`]
+       : []),
+     // broken-wikilink check is opt-in (default OFF) — too noisy on intentional red-links + cross-project links.
+-    ...(fm["doc-lint-links"] === "true" ? checkBrokenWikilinks(content, vaultPath) : []),
++    ...(true ? checkBrokenWikilinks(content, vaultPath) : []),
+   ];
+   if (warnings.length === 0) return;
+ 

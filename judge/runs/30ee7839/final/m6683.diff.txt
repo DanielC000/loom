@@ -1,0 +1,6 @@
+m6683: drop the retry cap (MAX_TEARDOWN_RETRIES unbounded)
+--- a/judge/lib/teardown-retry.mjs
++++ b/judge/lib/teardown-retry.mjs
+@@ -6 +6 @@
+-export const MAX_TEARDOWN_RETRIES = 8;
++export const MAX_TEARDOWN_RETRIES = Infinity;

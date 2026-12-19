@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8570-project-clear-drops-the-latch-kept-note",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-project-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so",
+  "check": "(1) the project clear lifts A and reports the latch kept -- expected [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-LRcjIo\"],true] got [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-LRcjIo\"],null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the project clear lifts A and reports the latch kept -- expected [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-9kV7YC\"],true] got [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-9kV7YC\"],null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the project clear lifts A and reports the latch kept -- expected [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-5Opm92\"],true] got [true,true,[\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-5Opm92\"],null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "af31d7deb0d81c61b2ce49760e939650eabbe458",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T02:13:55.627Z"
+ }
+]

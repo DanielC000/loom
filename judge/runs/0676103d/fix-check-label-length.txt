@@ -1,0 +1,3 @@
+RAM-GATE FreePhysicalMemory=5816880KB min=2621440KB waited=1s at 2026-12-16T19:09:01.110Z
+ok: no new check label over 150 characters, no stale allowlist entry
+EXIT=0

@@ -1,0 +1,69 @@
+RAM-GATE FreePhysicalMemory=13763180KB min=2621440KB waited=3s at 2026-12-04T07:55:00.074Z
+chunk 28/40: 28 of 1118 scenarios
+audit-repo-reads
+db-legacy-tasks-deferral-columns-keep-their-rows
+db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing
+db-event-triggers-keep-their-scope-and-target-and-list-edit-and-delete-them
+db-a-blank-handoff-refuses-a-recycle-before-anything-is-torn-down
+db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake
+merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-when-no-folder-shares-the-key
+skills-a-claude-directory-that-resolves-outside-the-repository-receives-nothing
+merge-batch-retained-branch-with-a-late-merge-carrying-its-own-content-or-from-a-branch-main-lacks-is-refused-by-name-and-nothing-lands
+merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots
+idle-notice-says-nothing-of-a-worker-that-reported-done-once-its-card-left-the-active-lane-at-the-end-of-its-next-turn
+mcp-end-me-refuses-while-an-inbound-message-is-queued-or-a-worker-is-live-and-records-each-outcome
+mcp-lead-cannot-set-or-clear-the-human-only-harness-default
+mcp-memory-write-with-a-base-version-from-before-a-forget-is-refused-and-never-resurrects-the-key
+worker-run-gate-result-detail-and-manager-surface
+pty-message-queued-behind-a-human-turn-whose-hook-never-confirms-is-delivered-once-the-hold-bound-expires
+pty-same-sender-run-stops-before-the-member-whose-joined-length-would-pass-the-byte-bound
+orch-gate-history-cancelled-outcome-and-failing-test
+rest-project-write-and-read-responses-mask-session-env
+rest-proxy-listener-fails-closed-behind-real-reverse-proxies
+rest-transcript-turns-carry-the-engine-timestamp-only-when-it-parses
+rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot
+contract-responses-setup
+e2e-gates-history-rows-filter-and-paging
+mcp-setup-surface
+worker-done-refused-while-direction-queued
+seq-board-state-machine
+tasks-ssh-exec-guards
+
+(node:9684) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  audit-repo-reads  repo_read_file, repo_grep and repo_glob read the source repo with bounds and refuse paths that leave it, binary files and bad patterns  (20 checks, 11388ms)
+PASS  db-legacy-tasks-deferral-columns-keep-their-rows  a tasks table without deferred_items and deferred_until_event opens in place: every populated column survives, the new ones read [] and null, appended hand-offs and a set trigger persist, and a corrupt stored trigger reads as null  (14 checks, 11102ms)
+PASS  db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing  a human commit made while the daemon is down is silent at boot and moves the watermark, the next landing files one trust-freeze event and one nudge, a move of main made while down files one boot event whose nudge reaches the live manager and leaves the watermark, the next landing re-detects it with one more event and nudge, and a further boot and landing add nothing  (18 checks, 143749ms)
+PASS  db-event-triggers-keep-their-scope-and-target-and-list-edit-and-delete-them  an event trigger's accepted event kinds are listed by the refusal of an unknown one (non-empty, no duplicates, no card-lifecycle kind, the abandoned-recovery failure in and its sibling mechanics out); a wake trigger keeps its project scope and target session, a spawn trigger with no project keeps a null scope and its agent, a disabled one is still listed, an edit flips enabled, switches to a spawn shape and clears the project scope, and a delete removes it from the list  (18 checks, 8223ms)
+PASS  db-a-blank-handoff-refuses-a-recycle-before-anything-is-torn-down  a worker recycle with a blank or whitespace-only handoff summary and a manager recycle with a blank or whitespace-only continuation prompt are refused with the reason, leave the predecessor live with no successor and file no recycle_begin event  (4 checks, 27196ms)
+PASS  db-a-a-gate-completion-notice-held-for-a-busy-worker-also-cancels-the-fallback-wake  a worker's gate that settles while the worker is mid-turn holds the completion notice and still cancels the wake the worker set after the gate started, while the wake set before it started stays pending  (9 checks, 80814ms)
+PASS  merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-when-no-folder-shares-the-key  a clear by path of a repository R that no other registered folder shares the key of lifts its latch and sweeps a temp file beside it whose tokens R's latch already held, so no file is left and nothing is held  (3 checks, 3649ms)
+PASS  skills-a-claude-directory-that-resolves-outside-the-repository-receives-nothing  a session started in a repository whose .claude is a link to a directory outside it, or whose .claude/skills is, leaves the far side empty, while an ordinary repository gets its skills  (3 checks, 4526ms)
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:150 merge_batch: answered 6999ms
+        > callSettled b1-fsgit-r5-latelanding.mjs:30<-b1-fsgit-r5-latelanding.mjs:165 merge_batch: answered 6696ms
+PASS  merge-batch-retained-branch-with-a-late-merge-carrying-its-own-content-or-from-a-branch-main-lacks-is-refused-by-name-and-nothing-lands  a retained branch whose worker merged main and added content inside that merge, or merged a side branch that is not on main, is reviewed with no late range and a warning naming the merge, and its confirm is refused with main unmoved and neither the merge's own file nor the file the side branch removed changing on main  (15 checks, 119445ms)
+PASS  merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots  a torn temp latch of a registered repository X that stays missing, beside the genuine latch of a plain folder T of the enclosing repository, is left as written and the directory does not change over three boots, T's file staying byte for byte as planted  (4 checks, 7141ms)
+PASS  idle-notice-says-nothing-of-a-worker-that-reported-done-once-its-card-left-the-active-lane-at-the-end-of-its-next-turn  with the default board a worker that reported done has its card moved out of the active lane, and when it then takes another turn its sleeping manager is told nothing of it, read after a worker that never reported took its own turn and was told of  (10 checks, 53849ms)
+PASS  mcp-end-me-refuses-while-an-inbound-message-is-queued-or-a-worker-is-live-and-records-each-outcome  end_me on a manager with a message queued behind its turn answers stopped false with reason queued-inbound and the pending count and a message to drain and call again, and on a manager with a live worker answers live-workers with the count, each filed as an end_me_refused event naming its reason and leaving the session live, and once the queue has drained or the worker has exited the same call answers stopped true, files end_me_complete and the session exits  (15 checks, 55186ms)
+PASS  mcp-lead-cannot-set-or-clear-the-human-only-harness-default  the Lead's project_configure refuses to set the top-level harness key and refuses every unset spelling, descendant path and replace that would drop a stored one, leaves a string-prefix sibling alone, and the Setup Assistant's config tools have no unset parameter  (28 checks, 13857ms)
+PASS  mcp-memory-write-with-a-base-version-from-before-a-forget-is-refused-and-never-resurrects-the-key  memory_write carrying the base version of a note that memory_forget has since deleted answers a conflict marked notFound with no current note and leaves the key deleted, while a base on a live note, a no-base create and a stale base on a live note behave as before  (10 checks, 8100ms)
+PASS  worker-run-gate-result-detail-and-manager-surface  run_gate results carry timing, steps and the op id for pass and fail, a failing run records its exit status and output, the op shows in the manager's gate history, and run_gate is not on the manager surface  (8 checks, 47334ms)
+PASS  pty-message-queued-behind-a-human-turn-whose-hook-never-confirms-is-delivered-once-the-hold-bound-expires  a message queued behind a human's Enter whose UserPromptSubmit hook is withheld for 30 s reaches the engine after the 4 s hold bound expires and before the hook  (3 checks, 60691ms)
+PASS  pty-same-sender-run-stops-before-the-member-whose-joined-length-would-pass-the-byte-bound  with the same-sender coalescing bounds set to 10 messages and 200 characters, five queued messages of 40 characters each from one manager (200 characters before joining, 248 once the separators are counted) reach the worker as one turn of the first four and a second turn of the fifth  (4 checks, 31521ms)
+PASS  orch-gate-history-cancelled-outcome-and-failing-test  a cancelled worker gate reads outcome cancelled and never reject, and a rejected row recovers the failing test name from the gate output  (9 checks, 58077ms)
+PASS  rest-project-write-and-read-responses-mask-session-env  create, rename, config PATCH, archive, restore, the archived list and the setup project-init (vault and git) answer with sessionEnv values as same-length filler, never touch the stored value, add no sessionEnv to a bare project and prune an empty one  (42 checks, 11160ms)
+PASS  rest-proxy-listener-fails-closed-behind-real-reverse-proxies  behind a real reverse proxy that keeps the Host the listener serves normally (a token gets 200, none gets 401, a Tier-0 read 403, a WebSocket is token-gated), while one that rewrites the Host to loopback, or forwards a client-chosen loopback Host, is refused and never served as loopback  (9 checks, 5055ms)
+PASS  rest-transcript-turns-carry-the-engine-timestamp-only-when-it-parses  the human transcript route keeps each turn's engine timestamp as ts when the line has a parseable one, leaves the key out for a line with none or a garbage one, in the bare array and in the offset envelope  (5 checks, 8000ms)
+PASS  rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot  for the bundled Dev profile with a PLANTED base snapshot the list and get rows read customized and updateAvailable from mine against base against shipped (pristine, customized only, update only, both), update-diff lists exactly the base-to-shipped field changes, a clean merge-preview adopts the shipped text and keeps an edit it did not collide with, a conflict is refused with its field until resolved and then takes the chosen side, a repeat is refused with no update available, reset restores the shipped fields and base including the four capability flags and the harness, the harness is compared and the name is not, a boot stores the shipped fields as a missing base for a bundled profile only and never overwrites a stored one, a user-made profile has no state and every one of these routes 404s for it, and a GET body PUTs back  (52 checks, 5221ms)
+PASS  contract-responses-setup  the setup operator's list, create, template and skill tools answer with their full pinned response shapes  (8 checks, 7086ms)
+PASS  e2e-gates-history-rows-filter-and-paging  gate history lists a green and a red worker gate newest first with outcome, session, task, branch, duration and gateRan, filters by project and pages with a true total  (11 checks, 46356ms)
+PASS  mcp-setup-surface  a setup session mounts loom-setup with its documented tool set  (4 checks, 7801ms)
+PASS  worker-done-refused-while-direction-queued  a worker cannot report done while manager direction is unconsumed; the queue is visible over REST and drains once the turn ends  (8 checks, 33936ms)
+PASS  seq-board-state-machine  seeded random board sequences (seeds 101,102,103,104, 40 commands each, every command kind per seed): every accepted and refused write matches the model, versions only move on title/body writes, and the dependency graph stays acyclic  (116 checks, 29001ms)
+PASS  tasks-ssh-exec-guards  ssh_exec appears only once an SSH connection is granted, refuses shell syntax, non-read verbs and an ungranted connection before anything is sent, holds a risky command for owner approval, and reports an unreachable host  (15 checks, 18526ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+28/28 scenarios green, 465 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+CHUNK 28/40 EXIT=0
+EXIT=0

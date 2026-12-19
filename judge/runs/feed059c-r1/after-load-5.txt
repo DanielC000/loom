@@ -1,0 +1,6 @@
+# DELIBERATE UNDER-LOAD run, 24 burners; selftest=judge\tools\reap-engines-selftest.mjs; started 2026-12-01T05:08:55.202Z; FreePhysicalMemory=2763692 KB
+burner pids: 34832,31672,36568,10756,28432,23796,40916,25304,26548,39680,48136,22356,27220,11760,24116,45828,25188,28044,49740,8556,41704,33288,21568,41584
+--- selftest output ---
+reap-engines-selftest OK
+--- end ---
+exit=0 elapsed=264s burners left alive=0

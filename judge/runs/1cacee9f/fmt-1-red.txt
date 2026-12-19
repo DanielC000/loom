@@ -1,0 +1,122 @@
+RAM-GATE FreePhysicalMemory=6171732KB min=524288KB waited=0s at 2026-12-15T09:06:02.230Z
+judgebox run, commit 0286a1bac53ddc7a6e8db95e1d708da1853a493a tree 8547da8e9045c5b9c2ed0dad736261538b0471ce (card 1cacee9f, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10588160 kB
+Diff in <home>/loom-judge/1cacee9f-fmt-1404/crates/loom-store/src/stale_generation/tests.rs:144:
+     keys.sort_unstable();
+     assert_eq!(
+         keys,
+-        ["attempts", "branch", "escalated", "firstDetectedAt", "kind", "lastAttemptAt", "projectId", "reason", "sessionId", "taskId", "watermark"]
++        [
++            "attempts",
++            "branch",
++            "escalated",
++            "firstDetectedAt",
++            "kind",
++            "lastAttemptAt",
++            "projectId",
++            "reason",
++            "sessionId",
++            "taskId",
++            "watermark"
++        ]
+     );
+     assert_eq!(rows[0]["kind"], "transient");
+     assert_eq!(rows[0]["watermark"]["attempts"], 1);
+Diff in <home>/loom-judge/1cacee9f-fmt-1404/crates/loom-store/src/stale_generation.rs:171:
+         Some(prior) => (prior.first_detected_at.clone(), prior.attempts + 1, prior.escalated),
+         None => (now.to_owned(), 1, false),
+     };
+-    row.content = Some(ContentCheck { reason: reason.to_owned(), kind, first_detected_at, last_attempt_at: now.to_owned(), attempts, escalated });
++    row.content =
++        Some(ContentCheck { reason: reason.to_owned(), kind, first_detected_at, last_attempt_at: now.to_owned(), attempts, escalated });
+     (with_row(rows, row.clone()), row)
+ }
+ 
+Diff in <home>/loom-judge/1cacee9f-fmt-1404/crates/loom-store/src/stale_generation.rs:188:
+         Some(prior) => (prior.first_detected_at.clone(), prior.attempts + 1, prior.escalated),
+         None => (now.to_owned(), 1, false),
+     };
+-    row.watermark = Some(WatermarkCheck { reason: reason.to_owned(), first_detected_at, last_attempt_at: now.to_owned(), attempts, escalated });
++    row.watermark =
++        Some(WatermarkCheck { reason: reason.to_owned(), first_detected_at, last_attempt_at: now.to_owned(), attempts, escalated });
+     (with_row(rows, row.clone()), row)
+ }
+ 
+Diff in <home>/loom-judge/1cacee9f-fmt-1404/crates/loom-store/src/watermark_finalize_skip/tests.rs:47:
+     assert_eq!(flipped, WatermarkFinalizeSkip { cause: SkipCause::Unreadable, branch: None, ..nudged.clone() });
+     let (moved, is_new) = record(&conn, "p1", "k1", SkipCause::RefUnresolvable, Some("dev")).unwrap();
+     assert!(!is_new);
+-    assert_eq!((moved.branch.as_deref(), moved.detected_at.as_str(), moved.nudged_at), (Some("dev"), first.detected_at.as_str(), nudged.nudged_at));
++    assert_eq!(
++        (moved.branch.as_deref(), moved.detected_at.as_str(), moved.nudged_at),
++        (Some("dev"), first.detected_at.as_str(), nudged.nudged_at)
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/1cacee9f-fmt-1404/crates/loom-store/src/worktree_wedges/tests.rs:1:
+ use super::*;
+-use crate::testing::{booted, mem, race};
+ use crate::meta;
++use crate::testing::{booted, mem, race};
+ 
+ const T1: &str = "2026-01-01T00:00:00.000Z";
+ const T2: &str = "2026-01-02T00:00:00.000Z";
+Diff in <home>/loom-judge/1cacee9f-fmt-1404/crates/loom-store/src/worktree_wedges/tests.rs:29:
+ #[test]
+ fn a_first_sighting_creates_the_entry_and_a_repeat_bumps_it_keeping_the_first_time() {
+     let (next, first) = with_attempt(Vec::new(), "/wt/a", "/repo", "killed", T1);
+-    assert_eq!(first, WedgedWorktree {
+-        worktree_path: "/wt/a".into(),
+-        repo_path: "/repo".into(),
+-        first_wedged_at: T1.into(),
+-        last_attempt_at: T1.into(),
+-        attempts: 1,
+-        reason: "killed".into(),
+-        needs_human: false,
+-    });
++    assert_eq!(
++        first,
++        WedgedWorktree {
++            worktree_path: "/wt/a".into(),
++            repo_path: "/repo".into(),
++            first_wedged_at: T1.into(),
++            last_attempt_at: T1.into(),
++            attempts: 1,
++            reason: "killed".into(),
++            needs_human: false,
++        }
++    );
+     let (next, second) = with_attempt(next, "/wt/a", "/repo2", "timed out", T2);
+     assert_eq!((second.attempts, second.first_wedged_at.as_str(), second.last_attempt_at.as_str()), (2, T1, T2));
+     assert_eq!((second.repo_path.as_str(), second.reason.as_str()), ("/repo2", "timed out"));
+Diff in <home>/loom-judge/1cacee9f-fmt-1404/crates/loom-store/src/worktree_wedges/tests.rs:102:
+ fn a_read_folds_a_duplicate_pair_fail_closed_with_the_earliest_provenance() {
+     let folded = collapse_by_identity(duplicate_pair());
+     assert_eq!(folded.len(), 2);
+-    assert_eq!(folded[0], WedgedWorktree {
+-        worktree_path: "/wt/a".into(),
+-        repo_path: "repo-of-/wt/a".into(),
+-        first_wedged_at: T1.into(),
+-        last_attempt_at: T3.into(),
+-        attempts: 5,
+-        reason: format!("reason-of-{T1}"),
+-        needs_human: true,
+-    });
++    assert_eq!(
++        folded[0],
++        WedgedWorktree {
++            worktree_path: "/wt/a".into(),
++            repo_path: "repo-of-/wt/a".into(),
++            first_wedged_at: T1.into(),
++            last_attempt_at: T3.into(),
++            attempts: 5,
++            reason: format!("reason-of-{T1}"),
++            needs_human: true,
++        }
++    );
+     assert_eq!(folded[1].worktree_path, "/wt/other");
+ }
+ 
+EXIT-fmt=1
+EXIT=1

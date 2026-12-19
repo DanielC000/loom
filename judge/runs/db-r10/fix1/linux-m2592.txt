@@ -1,0 +1,4 @@
+OK   m2592-a-redirected-spawn-is-not-delivered-to-the-live-manager  exit=1  killed (rule-3 confirmed) by db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one: x the matched events reached the live manager as a prompt -- undefined  397s
+OK   m2593-a-spawn-of-an-agent-with-a-live-manager-starts-a-second-manager  exit=1  killed (rule-3 confirmed) by db-spawn-an-event-trigger-spawn-aimed-at-an-agent-with-a-live-manager-is-delivered-to-that-manager-and-mints-no-second-one: x a spawn redirect is on record under the live manager, from the event trigger, for its agent -- expected ["event-trigger","6e89d662-cf84-4101-b10c-1e  421s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

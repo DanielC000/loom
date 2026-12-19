@@ -1,0 +1,12 @@
+--- a/crates/loom/src/shutdown_marker.rs
++++ b/crates/loom/src/shutdown_marker.rs
+@@ -152,7 +152,7 @@
+ fn take<E>(path: &Path, ticket: u64, guard: impl FnOnce() -> Result<(), E>) -> Result<Option<Marker>, E> {
+-    let mut newest = newest();
++    guard()?;
++    let mut newest = newest();
+     if newest.get(path).is_some_and(|&seen| seen > ticket) {
+         return Ok(None);
+     }
+-    guard()?;
+     newest.insert(path.to_owned(), ticket);

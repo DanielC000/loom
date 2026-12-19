@@ -1,0 +1,530 @@
+[
+ {
+  "id": "m103-deploy-failure-loses-exit-code",
+  "firstPass": "killed",
+  "scenario": "orch-deploy-runs-the-human-set-command",
+  "check": "a failed deploy reports the exit code and a reason -- expected [false,7,\"deploy command failed\",\"string\"] got [false,null,\"deploy command failed\",\"string\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a failed deploy reports the exit code and a reason -- expected [false,7,\"deploy command failed\",\"string\"] got [false,null,\"deploy command failed\",\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a failed deploy reports the exit code and a reason -- expected [false,7,\"deploy command failed\",\"string\"] got [false,null,\"deploy command failed\",\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T15:00:47.439Z"
+ },
+ {
+  "id": "m104-deploy-rate-limit-off",
+  "firstPass": "killed",
+  "scenario": "orch-deploy-runs-the-human-set-command",
+  "check": "the sixth deploy inside the window is refused before any command runs -- expected [false,true,null] got [false,false,\"84270477-98ca-4f80-a142-432daf4bbba7\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the sixth deploy inside the window is refused before any command runs -- expected [false,true,null] got [false,false,\"38b472fb-7937-4e36-9207-c850ac35c36a\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the sixth deploy inside the window is refused before any command runs -- expected [false,true,null] got [false,false,\"c7896368-8a0f-4dd5-b4f2-5373dbbf2ae9\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T15:00:47.439Z"
+ },
+ {
+  "id": "m260-gate-priority-inverted",
+  "firstPass": "killed",
+  "scenario": "gate-slots-are-shared-by-self-checks-and-merges-and-a-merge-outranks-a-later-self-check",
+  "check": "they ran one at a time: the first self-check, then the merge, then the queued self-check -- expected [[\"worker\",\"loom/7db4019d4b2b\"],[\"merge\",\"loom/72b9ba5e685b\"],[\"worker\",\"loom/9951edd6b874\"]] got [",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "they ran one at a time: the first self-check, then the merge, then the queued self-check -- expected [[\"worker\",\"loom/c1f3d5caebcc\"],[\"merge\",\"loom/aaf02c7948a2\"],[\"worker\",\"loom/5c1bb2f6a5d8\"]] got [",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "they ran one at a time: the first self-check, then the merge, then the queued self-check -- expected [[\"worker\",\"loom/e8f6a4b78d75\"],[\"merge\",\"loom/850afd4435a2\"],[\"worker\",\"loom/f35645c50ba8\"]] got [",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T15:00:47.439Z"
+ },
+ {
+  "id": "m3561-merge-confirm-marks-every-fresh-run-as-an-identity-mismatch",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {\"supersededBy\":\"genuinely-new\",\"currentIdentity\":\"49d4c6e2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {\"supersededBy\":\"genuinely-new\",\"currentIdentity\":\"b533324c",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {\"supersededBy\":\"genuinely-new\",\"currentIdentity\":\"b28900ad",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T15:00:47.439Z"
+ },
+ {
+  "id": "m3562-merge-confirm-fresh-run-drops-the-cached-verdict-identity",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(D) a forced re-run of the same commit announces that it was forced, naming the commit the earlier verdict and this run both cover -- expected {\"supersededBy\":\"forced\",\"cachedVerdictIdentity\":\"e6f3c17",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(D) a forced re-run of the same commit announces that it was forced, naming the commit the earlier verdict and this run both cover -- expected {\"supersededBy\":\"forced\",\"cachedVerdictIdentity\":\"e2927fb",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(D) a forced re-run of the same commit announces that it was forced, naming the commit the earlier verdict and this run both cover -- expected {\"supersededBy\":\"forced\",\"cachedVerdictIdentity\":\"6dd7f0c",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T15:00:47.439Z"
+ },
+ {
+  "id": "m3563-merge-confirm-fresh-run-drops-the-current-identity",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {\"supersededBy\":\"genuinely-new\",\"currentIdentity\":\"e53eaebc",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {\"supersededBy\":\"genuinely-new\",\"currentIdentity\":\"aa18bd5e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the first gate run of a branch announces itself as genuinely new, names the commit it ran on, and is not served from a cache -- expected {\"supersededBy\":\"genuinely-new\",\"currentIdentity\":\"15c17fdf",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T15:00:47.439Z"
+ },
+ {
+  "id": "m503-seq-gate-cap-plus-one",
+  "firstPass": "killed",
+  "scenario": "seq-gate-queue",
+  "check": "gates seed 20261122: running ops never exceed the cap (held 5/6 steps) -- first violated at step 2 (fire: run_gate from worker 2 (red) on a new commit): {\"cap\":1,\"running\":2} | trace: fire: run_gate f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "gates seed 20261122: running ops never exceed the cap (held 5/6 steps) -- first violated at step 2 (fire: run_gate from worker 2 (red) on a new commit): {\"cap\":1,\"running\":2} | trace: fire: run_gate f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "gates seed 20261122: running ops never exceed the cap (held 5/6 steps) -- first violated at step 2 (fire: run_gate from worker 2 (red) on a new commit): {\"cap\":1,\"running\":2} | trace: fire: run_gate f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T15:00:47.439Z"
+ },
+ {
+  "id": "m1965-a-merge-in-flight-no-longer-classifies-its-worker-as-merge-parked",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action",
+  "check": "(a) one notice for the worker whose branch is in its merge gate -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) one notice for the worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) one notice for the worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T15:00:47.439Z"
+ },
+ {
+  "id": "m3326-a-merge-in-flight-parks-only-a-worker-that-has-reported",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-that-never-reported-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-not-the-missing-report",
+  "check": "(a) one notice for the never-reported worker whose branch is in its merge gate -- expected 1 got 0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) one notice for the never-reported worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) one notice for the never-reported worker whose branch is in its merge gate -- expected 1 got 0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T15:00:47.439Z"
+ },
+ {
+  "id": "m2211-repeat-rejection-of-the-same-commit-notifies-again",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(D) re-running the same failing commit is refused again, reports notified false and adds no second note, while both rejections are recorded -- expected [false,false,1,2] got [false,true,2,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(D) re-running the same failing commit is refused again, reports notified false and adds no second note, while both rejections are recorded -- expected [false,false,1,2] got [false,true,2,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(D) re-running the same failing commit is refused again, reports notified false and adds no second note, while both rejections are recorded -- expected [false,false,1,2] got [false,true,2,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T15:00:47.439Z"
+ },
+ {
+  "id": "m2212-rejection-for-a-done-card-still-notifies",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(C) a rejection for a done card is recorded and sent to nobody: notified false and no note -- expected [false,false,0,1] got [false,true,1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(C) a rejection for a done card is recorded and sent to nobody: notified false and no note -- expected [false,false,0,1] got [false,true,1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(C) a rejection for a done card is recorded and sent to nobody: notified false and no note -- expected [false,false,0,1] got [false,true,1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T15:00:47.439Z"
+ },
+ {
+  "id": "m2213-rejection-dedupe-ignores-which-commit-failed",
+  "firstPass": "killed",
+  "scenario": "pty-merge-rejection-note-is-withheld-for-a-done-card-and-repeated-for-a-rerun-only-when-the-commit-differs",
+  "check": "(E) the same reason for a new commit is a new rejection: notified true and a second note -- expected [false,true,2,3] got [false,false,1,3]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(E) the same reason for a new commit is a new rejection: notified true and a second note -- expected [false,true,2,3] got [false,false,1,3]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(E) the same reason for a new commit is a new rejection: notified true and a second note -- expected [false,true,2,3] got [false,false,1,3]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-11-30T15:00:47.439Z"
+ }
+]

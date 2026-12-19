@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3349-a-missing-repository-s-torn-temp-latch-is-armed-over-the-plain-folder-s-genuine-latch-at-the-enclosing-key",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-leaves-a-torn-temp-latch-of-a-repository-that-stays-missing-and-the-genuine-latch-of-its-plain-folder-as-they-are-over-three-boots",
+  "check": "(boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected [\"dac0bb8784722769e8b3b3f2\",[\"dac0bb8784722769e8b3b3f2\"],true,true,\"66e3d688bd1f67",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected [\"2f2622fc326aa10fc75bc9eb\",[\"2f2622fc326aa10fc75bc9eb\"],true,true,\"b7137edf3482c7",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot 3 list) X is listed as one placeholder at its own hash and T as its own genuine latch, nothing else -- expected [\"40143ab3e35998795b2275e3\",[\"40143ab3e35998795b2275e3\"],true,true,\"ebdec7be418768",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4d34ea98c1653ea16084f54fe9d497f773864777",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ }
+]

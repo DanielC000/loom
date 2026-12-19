@@ -1,0 +1,37 @@
+RAM-GATE FreePhysicalMemory=3809908KB min=524288KB waited=0s at 2026-12-08T13:59:24.069Z
+judgebox run, commit 333164e49068cb0cfcfcc34a177da180c96ae1d9 tree db6d076e8bb223c1f8d901b8d5a2f2104eeeeab2 (card 58cf9cb0, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/58cf9cb0/mutants-r2.json m6481 m6473 m6474
+MEM MemAvailable: 10922312 kB
+== control (unmutated): loom lib a_removal_that_failed_early  ran=1 failed=0
+== m6481 ready-forgets-the-files-so-exit-never-retries-a-failed-removal  file=crates/loom/src/spawn/session_files.rs  filter=a_removal_that_failed_early
+-  let Some(files) = self.paths(session_id) else { return };
++  let Some(files) = self.owned.lock().unwrap_or_else(PoisonError::into_inner).remove(session_id) else { return };
+m6481 KILLED ran=1 failed=1
+test spawn::session_files::tests::a_removal_that_failed_early_is_tried_again_at_exit ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 136 filtered out; finished in 0.00s
+thread 'spawn::session_files::tests::a_removal_that_failed_early_is_tried_again_at_exit' (3674809) panicked at crates/loom/src/spawn/session_files.rs:177:9:
+  left: (true, true)
+ right: (false, false)
+== control (unmutated): loom lib session_files::tests  ran=9 failed=0
+== m6473 ready-removes-the-settings-file-without-a-session-start  file=crates/loom/src/spawn/session_files.rs  filter=session_files::tests
+-  if session_start_observed {
++  if true {
+m6473 KILLED ran=9 failed=1
+test spawn::session_files::tests::ready_without_session_start_removes_the_mcp_config_and_keeps_the_settings_file ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 128 filtered out; finished in 0.00s
+thread 'spawn::session_files::tests::ready_without_session_start_removes_the_mcp_config_and_keeps_the_settings_file' (3675741) panicked at crates/loom/src/spawn/session_files.rs:108:9:
+  left: (false, false)
+ right: (true, false)
+== m6474 exit-leaves-the-mcp-config-file  file=crates/loom/src/spawn/session_files.rs  filter=session_files::tests
+-  remove_file_quietly(&mcp_config);
++  let _ = &mcp_config;
+m6474 KILLED ran=9 failed=3
+test spawn::session_files::tests::a_removal_that_failed_early_is_tried_again_at_exit ... FAILED
+test spawn::session_files::tests::exit_removes_both_whether_or_not_the_session_ever_got_ready ... FAILED
+test spawn::session_files::tests::only_the_named_sessions_files_are_touched_and_a_repeat_or_unknown_id_is_harmless ... FAILED
+thread 'spawn::session_files::tests::a_removal_that_failed_early_is_tried_again_at_exit' (3676044) panicked at crates/loom/src/spawn/session_files.rs:177:9:
+  left: (false, true)
+ right: (false, false)
+thread 'spawn::session_files::tests::exit_removes_both_whether_or_not_the_session_ever_got_ready' (3676047) panicked at crates/loom/src/spawn/session_files.rs:137:9:
+EXIT-mutants2=0
+EXIT=0

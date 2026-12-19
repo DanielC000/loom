@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8015-duplicate-report-files-a-card-without-pairs-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair",
+  "check": "(6) a corpus with no near-duplicate pair files no card and records no report card id although a sweep finished (TS L103) -- expected [[],null] got [[{\"id\":\"8065264c-ae03-4e7d-8142-a3b8feddb90d\",\"projectId\":\"3c1c4c85-2a3d-4efd-9517-1845dc0b6b5c\",\"title\":\"chore(memory): review likely-duplicate memory notes\",\"body\":\"This proj",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) a corpus with no near-duplicate pair files no card and records no report card id although a sweep finished (TS L103) -- expected [[],null] got [[{\"id\":\"41ccc4fc-25e0-412c-84e1-083c3ce21db4\",\"projectId\":\"a16c1807-5e22-42bd-a5d3-0f853c2b720a\",\"title\":\"chore(memory): review likely-duplicate memory notes\",\"body\":\"This proj",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) a corpus with no near-duplicate pair files no card and records no report card id although a sweep finished (TS L103) -- expected [[],null] got [[{\"id\":\"39ee5dd5-09cd-47d2-9403-ee4700927164\",\"projectId\":\"db499ab1-f98c-41cf-baeb-1d7c31efdc6a\",\"title\":\"chore(memory): review likely-duplicate memory notes\",\"body\":\"This proj",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4cf370942a79242ff5fa49f83ff0ef33d53445f0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T17:22:39.839Z"
+ }
+]

@@ -1,0 +1,105 @@
+RAM-GATE MemAvailable=15126484KB min=2621440KB waited=0s at 2026-12-08T09:19:11.959Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cfg-if v1.0.5
+  Downloaded downcast-rs v1.2.1
+  Downloaded anyhow v1.0.104
+  Downloaded bitflags v2.13.2
+  Downloaded cfg_aliases v0.1.1
+  Downloaded proc-macro2 v1.0.107
+  Downloaded shell-words v1.1.1
+  Downloaded errno v0.3.15
+  Downloaded thiserror-impl v1.0.69
+  Downloaded tokio-macros v2.7.2
+  Downloaded filedescriptor v0.8.3
+  Downloaded portable-pty v0.9.0
+  Downloaded quote v1.0.47
+  Downloaded serial2 v0.2.39
+  Downloaded thiserror v2.0.21
+  Downloaded pin-project-lite v0.2.17
+  Downloaded thiserror v1.0.69
+  Downloaded thiserror-impl v2.0.21
+  Downloaded tracing-core v0.1.36
+  Downloaded once_cell v1.21.4
+  Downloaded signal-hook-registry v1.4.8
+  Downloaded socket2 v0.6.5
+  Downloaded tracing-attributes v0.1.31
+  Downloaded unicode-ident v1.0.27
+  Downloaded log v0.4.35
+  Downloaded mio v1.2.5
+  Downloaded nix v0.28.0
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded tracing v0.1.44
+  Downloaded libc v0.2.191
+  Downloaded tokio v1.54.1
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling cfg_aliases v0.1.1
+   Compiling thiserror v1.0.69
+   Compiling nix v0.28.0
+   Compiling cfg-if v1.0.5
+   Compiling anyhow v1.0.104
+   Compiling pin-project-lite v0.2.17
+   Compiling thiserror v2.0.21
+   Compiling bitflags v2.13.2
+   Compiling once_cell v1.21.4
+   Compiling syn v2.0.119
+   Compiling syn v3.0.10
+   Compiling tracing-core v0.1.36
+   Compiling downcast-rs v1.2.1
+   Compiling shell-words v1.1.1
+   Compiling log v0.4.35
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling serial2 v0.2.39
+   Compiling socket2 v0.6.5
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio v1.54.1
+   Compiling thiserror-impl v1.0.69
+   Compiling tracing-attributes v0.1.31
+   Compiling filedescriptor v0.8.3
+   Compiling portable-pty v0.9.0
+   Compiling tracing v0.1.44
+   Compiling loom-pty v0.0.0 (<home>/work/loom/loom/crates/loom-pty)
+   Compiling loom-session v0.0.0 (<home>/work/loom/loom/crates/loom-session)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.49s
+     Running unittests src/lib.rs (target/debug/deps/loom_session-ac97005a636f2b13)
+
+running 16 tests
+test claim::tests::a_resume_refused_for_a_live_holder_says_what_both_judge_scenarios_assert ... ok
+test claim::tests::a_recycle_claim_cannot_carry_a_cap - should panic ... ok
+test claim::tests::every_refusal_carries_the_reference_wording_for_its_path ... ok
+test claim::tests::the_409_mapping_and_the_boot_skip_read_the_prefix_and_nothing_looser ... ok
+test claim::tests::the_skip_log_lines_name_eight_characters_of_the_session ... ok
+test spawn_failure::tests::the_connect_timeout_hint_has_exact_edges_and_is_windows_only ... ok
+test spawn_failure::tests::the_description_and_last_error_carry_the_reference_wording ... ok
+test claim::tests::only_a_claim_that_clears_on_its_own_is_transient ... ok
+test tests_exit_write::a_runtime_dropped_with_an_exit_write_pending_does_not_wait_for_it ... ok
+test tests_exit_write::a_writer_that_is_gone_ends_the_write_and_frees_the_id ... ok
+test tests_exit_write::a_panic_after_the_actors_exit_write_started_holds_the_id_until_that_write_has_ended ... ok
+test tests_exit_write::an_unrequested_exit_with_no_pid_is_reported_after_the_exit_row ... ok
+test tests_exit_write::a_recorder_that_panics_when_called_settles_the_row_as_failed_and_frees_the_id ... ok
+test tests_exit_write::an_exit_with_a_pid_or_after_a_stop_is_no_spawn_failure ... ok
+test tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended ... ok
+test tests_exit_write::the_panic_row_is_written_after_the_actors_own_write_has_ended ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 148 filtered out; finished in 0.00s
+
+     Running tests/start_with.rs (target/debug/deps/start_with-371db662514bad65)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+   Doc-tests loom_session
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

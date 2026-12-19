@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-d65fd8db3078464a8ed2470e492f51ee341a3862-9378e409/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  pty-platform-lead-lineages-each-get-their-own-resume-doc-in-their-first-turn-and-a-recycle-successor-keeps-it  the first Platform Lead the install runs is told the plain resume doc file, as is its recycle successor; a Lead started afterwards as a new lineage is told a file named after its own session, as is its successor, and neither names the other's  (7 checks, 35461ms)
+PASS  pty-kickoff-memory-cited-note-the-plain-rotation-drops-is-packed-first  when the budget fits four of five equal pinned notes and the kickoff cites the one the plain order drops, that note is delivered, the note that would have been last takes its place in the drop line, and nothing warns that a cited note was lost; the same corpus without the citation drops the cited note  (9 checks, 26756ms)
+PASS  pty-kickoff-memory-cited-reserve-takes-at-most-three-notes-and-the-rest-keep-their-rotation-place  with room for every note and five of six notes cited by the kickoff, the first three cited notes in rotation order are delivered ahead of the uncited note and the other two cited notes keep their ordinary place behind it  (5 checks, 13826ms)
+PASS  pty-kickoff-memory-cited-reserve-stops-at-half-the-token-cap-and-a-note-past-it-keeps-its-rotation-place  with room for every note, two large cited notes that together exceed half the cap and two small uncited ones, only the first cited note is moved to the front and the second keeps its place behind the first uncited note  (6 checks, 13908ms)
+PASS  pty-idle-notice-queued-behind-a-busy-manager-is-dropped-when-its-worker-merges-and-a-siblings-stays  with the manager asleep, the queued idle notices of two workers that reported progress are both held; merging one worker drops only its own notice from the manager's queue  (8 checks, 108035ms)
+PASS  pty-rate-limit-clear-on-a-parked-session-that-is-being-stopped-holds-the-killed-turn-and-types-nothing-while-an-unstopped-one-replays-it  POST /api/sessions/:id/rate-limit/clear on a session parked by a weekly cap replays its killed turn into the engine, but on a session whose graceful stop is under way it answers 200, types nothing and holds the turn in the queue  (13 checks, 37159ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+6/6 scenarios green, 48 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2498280) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

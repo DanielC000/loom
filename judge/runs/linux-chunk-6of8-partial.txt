@@ -1,0 +1,88 @@
+chunk 6/8: 32 of 255 scenarios
+event-triggers-crud
+project-git-log-routes
+audit-repo-reads
+companion-config-heartbeat-prompt-and-home
+batch-merge-red-gate-conflict-drop-order-and-authorship
+orch-worker-advisories-short-hold-redirect-count-and-idle
+merge-gate-skips-a-docs-only-landing-but-not-a-code-one
+companion-write-routes-refuse-a-non-assistant-session
+requests-stale-flag-follows-the-routing-session
+board-column-layout-contract
+companion-provision-config-and-status
+connections-ssh-create-edit-and-guards
+contract-responses-orchestration-project
+contract-manager-continuation-text
+contract-tools-list-workspace-auditor
+requests-attachments-serve-and-track-opens
+mcp-rest-board-parity
+main-moved-outside-loom-files-a-high-alert-at-the-next-landing
+orch-escalation-and-refusals
+merge-gate-runs-refuses-red-and-can-be-switched-off
+worker-spawn-report-merge
+session-manager-and-worker-role-guards
+platform-agent-clone-and-profile-assign
+rest-version
+rest-task-relations
+rest-git-readonly
+agent-connection-grant
+session-spawn-recipe
+ws-term-attach
+rest-parameterless-reads-answer
+hook-token-bound-to-session
+git-writes-branch-checkout-commit-push
+
+PASS  event-triggers-crud  an event trigger needs a known event kind, a mode and its matching target, can be edited and disabled, and is deleted idempotently  (19 checks, 5519ms)
+PASS  project-git-log-routes  the repos and reference-repos log routes answer 404 for an index with no registered repo, and a reference repo's log lists its commits  (7 checks, 67ms)
+PASS  audit-repo-reads  repo_read_file, repo_grep and repo_glob read the source repo with bounds and refuse paths that leave it, binary files and bad patterns  (20 checks, 4844ms)
+PASS  companion-config-heartbeat-prompt-and-home  the masked config reports a raw null heartbeatPrompt beside the resolved default, round-trips a real override, and a non-companion session cannot be configured  (7 checks, 4618ms)
+fatal: unknown rev --write-tree
+PARTIAL  batch-merge-red-gate-conflict-drop-order-and-authorship  merge_batch lands several branches in order without squashing, keeps each author and commit subject, drops a conflicting branch, and a red gate leaves main untouched  (1 checks, 1 SKIPPED, 4823ms)
+        ~ SKIPPED the multi-branch merge_batch landing -- this host's git lacks merge-tree --write-tree (needs git >= 2.38)
+PASS  orch-worker-advisories-short-hold-redirect-count-and-idle  worker_message carries no advisory on an idle delivery or a short hold, and worker_redirect's advisory names the exact discarded count and the re-send remedy only when something was discarded  (8 checks, 23376ms)
+PASS  merge-gate-skips-a-docs-only-landing-but-not-a-code-one  under a red gate command a landing that changes only files under docs/ is let through without running the gate, while a landing that changes code is refused  (3 checks, 43272ms)
+PASS  companion-write-routes-refuse-a-non-assistant-session  the companion bindings, allowed-senders and pairing writes refuse a worker session with 400 and an unknown session with 404, write nothing, and still accept an assistant session  (10 checks, 5029ms)
+PASS  requests-stale-flag-follows-the-routing-session  a pending ask whose routing session is live reads stale:false, once that session exits it reads stale:true, and an answered ask is never stale  (5 checks, 9554ms)
+PASS  board-column-layout-contract  PUT columns validates the layout, rejects a stale editor with 409 and the current layout, and applies a rename  (9 checks, 33ms)
+PASS  companion-provision-config-and-status  provisioning makes a companion with an in-app route, config reads mask the token, edits validate and keep the stored token, status lists it, and deleting the config retires the session  (22 checks, 4382ms)
+PASS  connections-ssh-create-edit-and-guards  an SSH connection needs a parseable key and a pinned fingerprint, edits are validated, and a re-pin refuses a stale or unreadable fingerprint  (32 checks, 63ms)
+PASS  contract-responses-orchestration-project  the manager's agent, board column, schedule, request, escalation, event and gate-read tools answer with their full pinned response shapes  (15 checks, 4974ms)
+FAIL  contract-manager-continuation-text  the continuation a recycled manager's successor receives is pinned in full  (2 checks, 22521ms)
+        x golden continuation -- contract-manager-continuation-text.continuation.txt
+golden 2 lines, actual 17 lines; first difference at line 1
+  - ## Where things live (this project's absolute paths)- **Repo root (your cwd):** `<repo>`- **Project work dir (shared with workers/gates — surv...
+  + ## Where things live (this project's absolute paths)
+  + - **Repo root (your cwd):** `<repo>`
+  + - **Project work dir (shared with workers/gates — survives any one session):** `<home>-projects/<id:1>` (also `$LOOM_PROJECT_WORK_DIR`)
+  + 
+  + Read project files by ABSOLUTE path from these roots — never Glob from your home directory for them (a broad Glob hits the search timeout). Th...
+  + 
+  + ## Orchestration config (this project's RESOLVED values — may differ from Loom's documented defaults)
+  + - **Max concurrent workers (per manager):** `3`
+  + - **Gate command timeout:** `600000` ms
+  + 
+  + A snapshot taken at spawn: don't copy it into a resume doc or reason from Loom's documented defaults instead. For LIVE free-slot capacity read...
+  + 
+  + ... 4 more actual line(s)
+    
+PASS  contract-tools-list-workspace-auditor  a workspace auditor's mounts are pinned in full  (6 checks, 4581ms)
+PASS  requests-attachments-serve-and-track-opens  a file attached to an ask is served with a sandbox policy, HEAD answers headers only, ids are shape-checked, and the first open is stamped once  (20 checks, 4864ms)
+PASS  mcp-rest-board-parity  REST and MCP read and write the same task store, including a column move  (4 checks, 4546ms)
+PASS  main-moved-outside-loom-files-a-high-alert-at-the-next-landing  a commit made on main outside Loom after a landing leaves the next landing in place but files one high mainline_moved_outside_loom alert naming the branch  (7 checks, 43021ms)
+PASS  orch-escalation-and-refusals  platform_escalate files a card on the Platform board and escalation_status tracks it; inbox_pull, resume_doc_check and recycle_reattempt answer or refuse as documented  (9 checks, 4877ms)
+PASS  merge-gate-runs-refuses-red-and-can-be-switched-off  a confirmed merge runs the project's gate command and lands only on green; a red gate leaves main and the worktree untouched; with the human-only merge gate off the landing is recorded as ungated  (6 checks, 62391ms)
+PASS  worker-spawn-report-merge  a manager spawns a worker on a card; its done report moves the card to review; the confirmed merge lands one conventional commit and retires the worker  (18 checks, 23851ms)
+PASS  session-manager-and-worker-role-guards  a second live manager on one agent is a 409, and a worker cannot be ended by the human composer route  (5 checks, 9638ms)
+PASS  platform-agent-clone-and-profile-assign  agent_clone and agent_clone_batch copy an agent across projects and refuse a human-only rig; profile_assign binds a rig and refuses elevated or human-only ones  (19 checks, 5763ms)
+PASS  rest-version  GET /api/version reports a semver string  (3 checks, 6ms)
+PASS  rest-task-relations  task parent/blockedBy relations are validated and reported  (3 checks, 44ms)
+PASS  rest-git-readonly  git log/branches read-only views reflect the repo  (6 checks, 38ms)
+PASS  agent-connection-grant  granting a connection to an agent adds it once, reports whether it was new, and refuses a bad body, an unknown agent or an unknown connection  (8 checks, 35ms)
+PASS  session-spawn-recipe  the engine is spawned interactively with the load-bearing flag set (never headless)  (9 checks, 4520ms)
+PASS  ws-term-attach  /ws/term streams the engine's PTY bytes and control frames to an authenticated viewer  (3 checks, 4534ms)
+PASS  rest-parameterless-reads-answer  every parameterless GET route in the reference inventory answers without a server error, with a pinned status and body kind  (3 checks, 372ms)
+PASS  hook-token-bound-to-session  a hook credential drives only its own session, is not an MCP credential, and is never logged  (11 checks, 519ms)
+PASS  git-writes-branch-checkout-commit-push  the human git writes create and switch branches, commit the working tree and push to a remote, and report a refusal as ok:false rather than an HTTP error  (21 checks, 343ms)
+
+31/32 scenarios green, 321 checks, 1 skipped
+CHUNK 6/8 EXIT=1

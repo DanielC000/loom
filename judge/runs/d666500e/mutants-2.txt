@@ -1,0 +1,25 @@
+RAM-GATE FreePhysicalMemory=2555792KB min=524288KB waited=0s at 2026-12-06T02:06:52.805Z
+judgebox run, commit 9247c8d752d3f11f8b9677847a2a210a7ea4413a tree e38183423eb82b23b91a4a96dc4674071f0df108 (card d666500e, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11347836 kB
+== control (unmutated): loom-gateway preset_routes::tests  ran=11 failed=0
+== d04 preset-create-checks-the-prompt-before-the-label  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  let error = validate_preset_field("label", input.get("label"), PRESET_LABEL_MAX)
++  let error = validate_preset_field("prompt", input.get("prompt"), PRESET_PROMPT_MAX).or_else(|| validate_preset_field("label", input.get("label"), PRESET_LABEL_MAX))
+d04 KILLED ran=11 failed=1
+test preset_routes::tests::a_create_refuses_the_label_before_the_prompt_and_stores_nothing ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 432 filtered out; finished in 0.07s
+thread 'preset_routes::tests::a_create_refuses_the_label_before_the_prompt_and_stores_nothing' (3291378) panicked at crates/loom-gateway/src/preset_routes/tests.rs:71:5:
+  left: (400, "prompt must be a string")
+ right: (400, "label must be a string")
+== control (unmutated): loom-gateway archive_routes::tests  ran=10 failed=0
+== d16 a-snapshot-id-may-climb-out-of-the-root  file=crates/loom-gateway/src/archive_routes.rs  filter=archive_routes::tests
+-  !name.is_empty() && name != "." && name != ".." && !name.contains(['/', '\\', '\0'])
++  !name.is_empty()
+d16 KILLED ran=10 failed=1
+test archive_routes::tests::a_snapshot_is_found_only_inside_the_archives_root ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 433 filtered out; finished in 0.10s
+thread 'archive_routes::tests::a_snapshot_is_found_only_inside_the_archives_root' (3292093) panicked at crates/loom-gateway/src/archive_routes/tests.rs:209:5:
+  left: (Some("../escape"), Some(true))
+ right: (Some("../escape"), Some(false))
+EXIT-mutants=0
+EXIT=0

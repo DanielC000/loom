@@ -1,0 +1,234 @@
+[
+ {
+  "id": "m3882-the-prune-counts-every-file-in-the-archive-folder",
+  "firstPass": "killed",
+  "scenario": "resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone",
+  "check": "(retain) the rotation archive in the same folder is untouched -- expected \"a rotation archive an agent wrote\\n\" got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(retain) the rotation archive in the same folder is untouched -- expected \"a rotation archive an agent wrote\\n\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(retain) the rotation archive in the same folder is untouched -- expected \"a rotation archive an agent wrote\\n\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "72ffbef557cf9b9835060059435bd89d10e2ab72",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ },
+ {
+  "id": "m3885-the-resume-doc-snapshot-moves-the-doc",
+  "firstPass": "killed",
+  "scenario": "resume-doc-boot-snapshot-copies-each-non-empty-doc-beside-it-keeps-the-twenty-newest-auto-copies-and-leaves-rotation-archives-and-the-doc-alone",
+  "check": "(copy) the doc itself is as it was -- expected \"# Orchestrator Log\\nthe state a manager resumes from\\n\" got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(copy) the doc itself is as it was -- expected \"# Orchestrator Log\\nthe state a manager resumes from\\n\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(copy) the doc itself is as it was -- expected \"# Orchestrator Log\\nthe state a manager resumes from\\n\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "72ffbef557cf9b9835060059435bd89d10e2ab72",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ },
+ {
+  "id": "m3887-a-reopened-session-log-is-truncated",
+  "firstPass": "killed",
+  "scenario": "session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume",
+  "check": "(resume) the first run's text is still the start of the log -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(resume) the first run's text is still the start of the log -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(resume) the first run's text is still the start of the log -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "72ffbef557cf9b9835060059435bd89d10e2ab72",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ },
+ {
+  "id": "m3888-a-session-log-is-never-rotated",
+  "firstPass": "killed",
+  "scenario": "session-log-is-rotated-to-one-prior-generation-when-it-is-over-the-size-limit-at-reopen",
+  "check": "(rotate 1) the first log is now <id>.log.1 byte for byte -- expected \"\\n--- session log reopened 2026-12-01T15:44:54.847Z (fresh spawn) ---\\n\\u001b[?9001h\\u001b[?1004h\\u001b[?25l\\u001b[2J\\u001b[m\\u001b[H\\u001b]0;<path> \\u0007\\u001b[?25hJudge fake Claude Code\\r",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(rotate 1) the first log is now <id>.log.1 byte for byte -- expected \"\\n--- session log reopened 2026-12-01T15:45:03.519Z (fresh spawn) ---\\n\\u001b[?9001h\\u001b[?1004h\\u001b[?25l\\u001b[2J\\u001b[m\\u001b[H\\u001b]0;<path> \\u0007\\u001b[?25hJudge fake Claude Code\\r",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(rotate 1) the first log is now <id>.log.1 byte for byte -- expected \"\\n--- session log reopened 2026-12-01T15:45:12.325Z (fresh spawn) ---\\n\\u001b[?9001h\\u001b[?1004h\\u001b[?25l\\u001b[2J\\u001b[m\\u001b[H\\u001b]0;<path> \\u0007\\u001b[?25hJudge fake Claude Code\\r",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "72ffbef557cf9b9835060059435bd89d10e2ab72",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ },
+ {
+  "id": "m3889-every-reopen-line-names-a-fresh-spawn",
+  "firstPass": "killed",
+  "scenario": "session-log-is-appended-across-a-resume-with-a-reopen-line-naming-fresh-spawn-or-resume",
+  "check": "(resume) a reopen line naming a resume follows it -- expected [\"resume\"] got [\"fresh spawn\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(resume) a reopen line naming a resume follows it -- expected [\"resume\"] got [\"fresh spawn\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(resume) a reopen line naming a resume follows it -- expected [\"resume\"] got [\"fresh spawn\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "72ffbef557cf9b9835060059435bd89d10e2ab72",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ },
+ {
+  "id": "m3890-a-second-rotation-does-not-remove-the-prior-generation",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "72ffbef557cf9b9835060059435bd89d10e2ab72",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T15:17:20.881Z"
+ }
+]

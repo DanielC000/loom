@@ -1,0 +1,4 @@
+OK   m2167-a-gateless-confirm-of-a-branch-whose-landing-main-reverted-lands-it-again  exit=1  killed (rule-3 confirmed) by merge-confirm-on-a-project-without-a-gate-refuses-a-branch-whose-landing-main-reverted-and-brings-nothing-back: x (N) the confirm is refused as landedContentDiverged, not merged -- expected [false,true] got [true,null]  125s
+OK   m2156-a-branch-with-work-main-lacks-counts-as-landed  exit=1  killed (rule-3 confirmed) by merge-confirm-never-finishes-a-branch-as-already-landed-when-it-carries-work-main-lacks: x (B1) a late commit on a new path still gates, lands, and files one merge_done that is not a gate-skipped finish -- expected [true,true,null,1,true]   240s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

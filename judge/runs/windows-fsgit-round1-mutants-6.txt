@@ -1,0 +1,6 @@
+OK   m1224-trailers-written-although-switched-off  exit=1  killed by merge-solo-landing-commit-message-follows-the-two-project-switches: x (2) trailers off: the reserved trailers are absent from the whole message -- expected false got true  127s
+OK   m1225-log-body-written-although-switched-off  exit=1  killed by merge-solo-landing-commit-message-follows-the-two-project-switches: x (3) body off: the worker commit log is absent -- expected false got true  125s
+OK   m1226-log-body-never-written  exit=1  killed by merge-solo-landing-commit-message-follows-the-two-project-switches: x (1) both on: the worker commit log is present -- expected true got false  125s
+BAD  m1227-diff-range-token-loses-end-of-options  exit=0  SURVIVED  33s
+
+3/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

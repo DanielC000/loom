@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8156-usage-backfill-seeds-a-zero-usage-session-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset",
+  "check": "(5) a boot with the reset marker gone clears the stale sample, re-seeds one per session with usage, none for zero (TS L258, L261, L351-L353, L366) -- expected {\"ef71154e-8842-4276-b930-3056d6bd3a20\":[1,1350,540,260,130],\"310d9cb0-a80c-41cf-9233-d9b2513d7dba\":[1,800,350,0,0]} got {\"ef71154e-8842-4276-b930-3056d6bd3a20\":[1,1350,540,260,130],\"310d9cb0",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) a boot with the reset marker gone clears the stale sample, re-seeds one per session with usage, none for zero (TS L258, L261, L351-L353, L366) -- expected {\"2f5e1648-2e14-416c-b5b8-2693b495653e\":[1,1350,540,260,130],\"1ae5bd35-64e3-45cd-a7b1-d152b99bad34\":[1,800,350,0,0]} got {\"2f5e1648-2e14-416c-b5b8-2693b495653e\":[1,1350,540,260,130],\"1ae5bd35",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) a boot with the reset marker gone clears the stale sample, re-seeds one per session with usage, none for zero (TS L258, L261, L351-L353, L366) -- expected {\"56d59e9c-fb3f-47c0-92fe-44fce27e0517\":[1,1350,540,260,130],\"b103b926-63b8-4599-9b3d-09e1645f9e0e\":[1,800,350,0,0]} got {\"56d59e9c-fb3f-47c0-92fe-44fce27e0517\":[1,1350,540,260,130],\"b103b926",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fb13fe926da1689ee5ed38b449e82af978d8ff3b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T21:27:58.099Z"
+ }
+]

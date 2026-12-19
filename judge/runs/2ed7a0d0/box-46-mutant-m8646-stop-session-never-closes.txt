@@ -1,0 +1,130 @@
+RAM-GATE FreePhysicalMemory=28765212KB min=524288KB waited=1s at 2026-12-19T09:02:40.853Z
+judgebox run, commit 173a188906d61ff5e517b5bbbdd43820c20d55f7 tree 23ff4f0f0d5206a1dfd960d8f0924de67ce8130c (card 2ed7a0d0, leg mutant-m8646-stop-session-never-closes, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 93533848
+MEM MemAvailable: 11217952 kB
+patching file crates/loom/src/session_stop.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-sqlite-handle)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 48.85s
+     Running unittests src/lib.rs (<home>/loom-judge/2ed7a0d0-target/debug/deps/loom_store-25acac64cb096a49)
+
+running 31 tests
+test crash_recovery::tests::a_session_recycled_away_files_no_death ... ok
+test crash_recovery::tests::a_read_returns_the_session_its_events_in_log_order_and_the_last_seq ... ok
+test crash_recovery::tests::a_death_that_could_not_be_resumed_or_is_not_a_recoverable_role_files_nothing ... ok
+test crash_recovery::tests::a_genuine_crash_after_the_marker_is_a_new_episode_counted_from_the_marker ... ok
+test crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one ... ok
+test crash_recovery::tests::an_intended_stop_clears_a_crash_loop_banner_and_only_that ... ok
+test crash_recovery::tests::an_attempt_is_refused_when_the_row_changed_or_any_event_is_newer_than_the_read_and_filed_otherwise ... ok
+test crash_recovery::tests::an_intended_stop_counts_only_the_attempts_after_the_last_recovery ... ok
+test crash_recovery::tests::an_intended_stop_of_a_role_the_watcher_does_not_recover_files_nothing ... ok
+test crash_recovery::tests::an_unexpected_death_of_a_resumable_session_files_session_died_under_its_parent ... ok
+test crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing ... ok
+test crash_recovery::tests::an_undelivered_report_is_filed_for_a_resumable_manager_unless_it_is_parked_or_gone ... ok
+test crash_recovery::tests::retiring_a_dead_worker_with_no_open_episode_files_only_the_retirement ... ok
+test crash_recovery::tests::closing_the_episode_of_a_stopped_dead_manager_files_one_marker_under_itself_and_clears_the_banner ... ok
+test crash_recovery::tests::session_recovered_is_refused_when_a_trigger_was_filed_after_the_read_or_the_row_is_no_longer_live ... ok
+test crash_recovery::tests::retiring_a_killed_worker_files_the_retirement_and_closes_its_open_episode_once ... ok
+test crash_recovery::tests::the_abandoned_event_and_its_banner_are_one_write ... ok
+test crash_recovery::tests::the_open_episode_test_reads_position_when_every_event_has_the_same_ts ... ok
+test crash_recovery::tests::unfiling_an_attempt_removes_only_the_newest_attempt_of_that_worker_after_the_read ... ok
+test session_exit::tests::a_filing_that_fails_is_undone_alone_and_the_exit_row_still_commits ... ok
+test session_exit::tests::a_refused_last_error_leaves_the_event_the_exit_row_and_the_archive ... ok
+test session_exit::tests::a_refused_spawn_failure_event_leaves_the_exit_row_the_last_error_and_the_archive ... ok
+test session_exit::tests::a_session_with_no_parent_is_its_own_manager_and_an_unknown_memory_is_null ... ok
+test session_exit::tests::a_spawn_failure_sets_the_last_error_and_files_the_event_under_the_parent ... ok
+test session_exit::tests::an_exit_clears_the_usage_limit_episode_and_keeps_the_last_error ... ok
+test session_exit::tests::an_exit_row_for_a_session_the_store_does_not_hold_is_no_error ... ok
+test session_exit::tests::an_exit_row_marks_the_session_exited_and_not_busy ... ok
+test session_exit::tests::an_exit_row_that_fails_files_no_death ... ok
+test session_exit::tests::an_unexpected_exit_files_its_death_in_the_transaction_of_the_exit_row ... ok
+test session_exit::tests::an_intended_stop_closes_the_open_episode_in_the_transaction_of_the_exit_row ... ok
+test session_exit::tests::the_exit_row_and_the_busy_clear_commit_in_one_transaction ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 1209 filtered out; finished in 1.25s
+
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-contract)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-sqlite-handle)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/2ed7a0d0-mutant-m8646-stop-session-never-closes-173a188906d6/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 05s
+     Running unittests src/lib.rs (<home>/loom-judge/2ed7a0d0-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 43 tests
+test resume::tests::crash_episode::an_exit_between_the_draining_cancel_and_end_all_is_the_daemons_own_and_files_no_death ... ok
+test resume::tests::crash_episode::an_unexpected_exit_of_a_resumable_manager_files_the_death_the_watcher_acts_on ... ok
+test resume::tests::crash_episode::a_stop_the_human_asked_for_ends_the_episode_so_the_watcher_does_not_resume_it_and_a_new_crash_starts_a_fresh_cap ... ok
+test resume::tests::crash_episode::a_watcher_read_never_sees_an_intended_stop_exited_with_its_episode_still_open ... ok
+test resume::tests::crash_episode::stopping_a_session_with_no_open_episode_files_no_marker ... ok
+test resume::tests::crash_episode::stopping_a_dead_manager_closes_its_episode_so_the_watcher_does_not_resume_it ... FAILED
+test resume::tests::crash_episode::the_watchers_recoverer_and_the_recovery_question_read_one_latch_for_a_session_the_global_scope_and_its_parent ... ok
+test resume::tests::crash_episode::stopping_a_dead_worker_closes_its_episode_so_the_watcher_neither_resumes_it_nor_pages_the_manager ... ok
+test resume::tests::kill_all::a_failed_retirement_is_logged_the_worker_is_still_stopped_and_every_later_worker_is_still_handled ... ok
+test resume::tests::kill_all::a_held_row_that_cannot_be_read_is_retried_then_decided_from_its_claim_and_otherwise_left_alone_and_reported ... ok
+test resume::tests::kill_all::a_failed_park_check_is_logged_and_neither_the_live_workers_nor_the_other_parked_ones_are_missed ... ok
+test resume::tests::kill_all::a_live_worker_is_retired_before_its_stop_is_requested ... ok
+test resume::tests::kill_all::the_registry_is_swept_even_when_the_worker_rows_cannot_be_listed_and_the_error_is_still_answered ... ok
+test resume::tests::kill_all::a_worker_only_the_registry_holds_is_retired_then_stopped_once_after_the_live_rows_and_before_the_parked_ones ... ok
+test resume::tests::kill_in_flight::a_boot_or_crash_recovery_pass_that_decided_before_a_kill_skips_the_worker_and_never_counts_a_crash ... ok
+test resume::tests::kill_all::the_kill_stops_and_counts_live_workers_only_and_retires_parked_ones_too ... ok
+test resume::tests::kill_in_flight::a_boot_pass_with_no_pause_check_of_its_own_is_held_by_the_pause_at_the_claim ... ok
+test resume::tests::kill_in_flight::a_crash_recovery_the_kill_refused_closes_its_episode_so_no_later_tick_gives_up ... ok
+test resume::tests::kill_in_flight::a_boot_recovery_that_began_before_a_kill_resumes_its_manager_and_skips_its_worker ... ok
+test resume::tests::kill_in_flight::a_fresh_worker_start_that_decided_before_a_kill_is_refused_at_its_claim_and_its_worker_is_retired ... ok
+test resume::tests::kill_in_flight::a_human_resume_decided_before_the_kill_is_refused_and_one_decided_after_it_starts ... ok
+test resume::tests::kill_in_flight::a_non_worker_the_registry_holds_survives_the_kill ... ok
+test resume::tests::kill_in_flight::a_kill_refused_start_whose_retirement_cannot_be_filed_fails_closed_and_its_wake_is_dropped ... ok
+test resume::tests::kill_in_flight::a_park_wake_in_flight_when_the_whole_kill_ran_is_dropped_by_the_retirement_the_walk_filed ... ok
+test resume::tests::kill_in_flight::a_park_wake_that_passed_its_pause_check_is_deferred_when_a_kill_lands_before_its_claim ... ok
+test resume::tests::kill_in_flight::a_restore_clicked_before_the_kill_is_refused_even_when_it_first_runs_after_the_kill ... ok
+test resume::tests::kill_in_flight::a_restore_decided_before_the_kill_is_refused_too ... ok
+test resume::tests::kill_in_flight::a_park_wake_is_held_by_a_pause_latched_after_its_own_check_and_a_plain_wake_is_not ... ok
+test resume::tests::kill_in_flight::a_start_whose_slot_is_in_place_is_retired_and_stopped_the_moment_it_is_up_even_with_an_archived_row_the_count_leaves_out ... ok
+test resume::tests::kill_in_flight::a_wake_of_an_unparked_worker_that_a_kill_refused_is_deferred_once_and_the_next_tick_never_resumes_it ... ok
+test resume::tests::kill_in_flight::an_unattended_resume_that_passed_its_own_pause_check_is_held_by_a_pause_latched_before_its_claim ... ok
+test resume::tests::kill_in_flight::an_unattended_resume_that_decided_before_a_kill_is_refused_at_its_claim_even_after_the_pause_is_lifted ... ok
+test resume::tests::kill_in_flight::the_crash_recoverer_is_held_by_the_latch_the_gateway_pauses ... ok
+test resume::tests::kill_in_flight::the_crash_recoverer_reads_the_real_epoch_and_carries_the_epoch_it_was_given_to_the_claim ... ok
+test resume::tests::stop::a_graceful_stop_sends_ctrl_c_and_does_not_kill_a_session_that_exits_on_it ... ok
+test resume::tests::stop::a_hard_stop_during_a_graceful_one_kills_promptly ... ok
+test resume::tests::stop::a_hard_stop_kills_the_tree_at_once_and_the_session_leaves_the_registry ... ok
+test resume::tests::stop::a_second_stop_of_a_stopped_session_is_harmless ... ok
+test resume::tests::stop::an_unknown_session_is_answered_and_leaves_no_trace ... ok
+test resume::tests::stop::a_stop_during_a_resumes_start_kills_the_engine_that_comes_up_and_files_the_retirement_first ... ok
+test resume::tests::stop::stopping_a_worker_cancels_its_wakes_and_files_the_retirement_before_the_answer ... ok
+test resume::tests::stop::stopping_anything_but_a_worker_retires_nothing ... ok
+test resume::tests::stop::the_shutdown_waits_for_a_stop_that_was_answered_but_has_not_finished ... ok
+
+failures:
+
+---- resume::tests::crash_episode::stopping_a_dead_manager_closes_its_episode_so_the_watcher_does_not_resume_it stdout ----
+
+thread 'resume::tests::crash_episode::stopping_a_dead_manager_closes_its_episode_so_the_watcher_does_not_resume_it' (406303) panicked at crates/loom/src/resume/tests/crash_episode.rs:286:5:
+assertion `left == right` failed: a stopped manager is not resumed again
+  left: 2
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    resume::tests::crash_episode::stopping_a_dead_manager_closes_its_episode_so_the_watcher_does_not_resume_it
+
+test result: FAILED. 42 passed; 1 failed; 0 ignored; 0 measured; 1278 filtered out; finished in 6.86s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-m8646-stop-session-never-closes=101
+EXIT-leg-mutant-m8646-stop-session-never-closes=101
+EXIT=101

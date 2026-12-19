@@ -1,0 +1,29 @@
+RAM-GATE FreePhysicalMemory=3524000KB min=2621440KB waited=136s at 2026-12-13T13:54:34.711Z
+wrote 22 tools to <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\eefd0ddb46e1\crates\loom-mcp\assets\tools-setup.json
+wrote 12 tools to <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\eefd0ddb46e1\crates\loom-mcp\assets\tools-orchestration-worker.json
+wrote 66 tools to <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\eefd0ddb46e1\crates\loom-mcp\assets\tools-orchestration-manager.json
+node:fs:1953
+  binding.unlink(getValidatedPath(path));
+          ^
+
+Error: EBUSY: resource busy or locked, unlink '<home>\AppData\Local\Temp\lmd-dBLgOi\loom.db'
+    at unlinkSync (node:fs:1953:11)
+    at _unlinkSync (node:internal/fs/rimraf:215:14)
+    at rimrafSync (node:internal/fs/rimraf:196:7)
+    at node:internal/fs/rimraf:254:9
+    at Array.forEach (<anonymous>)
+    at _rmdirSync (node:internal/fs/rimraf:251:7)
+    at rimrafSync (node:internal/fs/rimraf:194:7)
+    at Object.rmSync (node:fs:1248:10)
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/eefd0ddb46e1/judge/tools/mcp-tool-defs.mjs:138:4 {
+  errno: -4082,
+  code: 'EBUSY',
+  syscall: 'unlink',
+  path: '<home>\\AppData\\Local\\Temp\\lmd-dBLgOi\\loom.db'
+}
+
+Node.js v22.16.0
+script exit=1
+lmd dirs left:
+<home>\AppData\Local\Temp/lmd-dBLgOi
+EXIT=1

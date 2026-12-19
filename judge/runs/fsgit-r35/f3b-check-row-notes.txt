@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=3545408KB min=2621440KB waited=0s at 2026-12-12T16:02:25.482Z
+FAIL [STRICT] b1-db-round19.tsv mainline-watch-race-guards.mjs: 57/58 accounted
+      unparseable range text "which is pinned in part only" in "Not asserted:"
+      unparseable range text "and L117" in "Not asserted:"
+      unaccounted L117 "(R1) setup: first sight seeded W silently"
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 787 pinned rows checked, 104 incomplete (1 in strict rounds)
+EXIT=1

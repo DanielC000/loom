@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2579-the-retirement-refusal-also-needs-the-dead-stamp",
+  "firstPass": "killed",
+  "scenario": "db-resume-lets-a-human-force-a-retired-recycle-successor-once-and-the-next-automatic-wake-refuses-it-again",
+  "check": "the next automatic wake to the successor is refused although it is now resumable: nothing fired for it and it has no new boot -- expected [0,0,\"exited\",\"resumable\"] got [1,1,\"live\",\"resumable\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the next automatic wake to the successor is refused although it is now resumable: nothing fired for it and it has no new boot -- expected [0,0,\"exited\",\"resumable\"] got [1,1,\"live\",\"resumable\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the next automatic wake to the successor is refused although it is now resumable: nothing fired for it and it has no new boot -- expected [0,0,\"exited\",\"resumable\"] got [1,1,\"live\",\"resumable\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ }
+]

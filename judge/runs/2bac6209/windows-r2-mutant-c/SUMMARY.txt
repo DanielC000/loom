@@ -1,0 +1,17 @@
+sourceTree=a528a6f22e3bb8e169fe1ff89be72e89865762a6
+snapshotTree=f0a196e335d9eb0ffb24ea0f8e047f15e5bca5ec
+jobsPlanned=1
+mode=cargo
+tag=home-normalised-once-r2-mutant-c
+oses=windows
+packages=loom-engine,loom
+locked=true
+testFilter=a_windows_path_keeps,a_windows_home_keeps
+expectTests=fspath::tests::a_windows_path_keeps_the_trailing_dots_and_spaces_of_its_segments_as_node_does,env::tests::a_windows_home_keeps_a_trailing_dot_or_space_in_its_name_and_its_sibling_dirs
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 2 failed, 0 ignored	failedTests=env::tests::a_windows_home_keeps_a_trailing_dot_or_space_in_its_name_and_its_sibling_dirs,fspath::tests::a_windows_path_keeps_the_trailing_dots_and_spaces_of_its_segments_as_node_does	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=4ca3a62c08ce9069542c1bd66b0cec8b5b29176f	run=49556170772.1

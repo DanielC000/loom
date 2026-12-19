@@ -1,0 +1,11 @@
+diff --git a/judge/lib/rejection-guard.mjs b/judge/lib/rejection-guard.mjs
+--- a/judge/lib/rejection-guard.mjs
++++ b/judge/lib/rejection-guard.mjs
+@@ -39,7 +39,6 @@ export async function guardRejections(fn) {
+   try {
+     return await fn();
+   } finally {
+-    if (depth === 1) await new Promise((done) => setImmediate(done)); // a rejection raised in the run's last turn is reported only after it
+     if (--depth === 0) {
+       process.off("unhandledRejection", onRejection);
+       process.off("rejectionHandled", onHandled);

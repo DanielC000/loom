@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3741-watcher-marks-any-busy-companion-exhausted",
+  "firstPass": "killed",
+  "scenario": "rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine",
+  "check": "(1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{\"error\":\"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)\"}] got [200,{\"sessionId\":\"2a551292-ec70-4ef2-9395-",
+  "error": "Error: timed out waiting for the companion inside its sleep turn and busy |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r11-co",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{\"error\":\"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)\"}] got [200,{\"sessionId\":\"665074e1-56d4-41ed-a408-",
+     "error": "Error: timed out waiting for the companion inside its sleep turn and busy |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r11-co"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) a companion whose context is not exhausted is a 409 whose whole text says nothing was changed -- expected [409,{\"error\":\"this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)\"}] got [200,{\"sessionId\":\"8f7ff947-293b-4fa0-bb8a-",
+     "error": "Error: timed out waiting for the companion inside its sleep turn and busy |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async S.own [as run] (fil<repo>/judge/scenarios/b1-rest-r11-co"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6420f8f912e45936e549f92384b0af28d6cc2aaa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T23:59:51.541Z"
+ }
+]

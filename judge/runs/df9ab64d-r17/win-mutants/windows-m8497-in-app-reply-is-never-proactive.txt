@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13431780KB min=2621440KB waited=4s at 2026-12-18T00:45:53.997Z
+OK   m8497-in-app-reply-is-never-proactive  exit=1  killed (rule-3 confirmed) by ws-companion-reply-in-a-daemon-started-heartbeat-turn-is-tagged-proactive-in-the-frame-and-the-history-and-an-owner-turn-reply-is-not: x (a) the frame of a reply given inside the heartbeat turn carries proactive true -- expected true got undefined  359s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

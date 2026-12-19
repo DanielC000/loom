@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=2864888KB min=524288KB waited=0s at 2026-12-06T07:56:15.962Z
+judgebox run, commit 77349b32127f1b63f8d8322acc473b0e25b0146e tree b3ab683bfeeb8b4357152c79d16ff547e481c162 (card 004abb12, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11577460 kB
+Diff in <home>/loom-judge/004abb12-fmt-1248/crates/loom/src/boot.rs:169:
+     let walks = tokio::task::spawn_blocking(move || Walks::from([(walked.clone(), RealProbe.trusted_toplevel(&walked))]))
+         .await
+         .context("walking the home for its commondir pin")?;
+-    let report = store
+-        .seed_boot(env.dev, home, walks)
+-        .await
+-        .context("seeding the bundled profiles and the reserved homes")?;
++    let report = store.seed_boot(env.dev, home, walks).await.context("seeding the bundled profiles and the reserved homes")?;
+     log_seed(&report);
+     trace.push(Step::SeedAgentsAndProfiles);
+ 
+EXIT-fmt=1
+EXIT=1

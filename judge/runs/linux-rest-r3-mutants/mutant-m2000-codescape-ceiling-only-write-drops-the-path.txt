@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-platform-config-codescape-ceiling-merges-with-the-stored-path-and-refuses-a-bad-value  PATCH /api/platform/config {integrations.codescape} merges: a ceiling-only write keeps the stored path, a path-only write keeps the ceiling, null clears just the ceiling, and a negative ceiling is a 400 that changes nothing  (10 checks, 1471ms)
+        x (3) the ceiling is stored and the path is kept -- expected [5000,"/abs/cs"] got [5000,null]
+        x (3) the path moves and the ceiling is kept -- expected [5000,"/abs/cs2"] got [null,"/abs/cs2"]
+        x (3) the ceiling is cleared and the path is kept -- expected [null,"/abs/cs2"] got [null,null]
+        x (3) and nothing was clobbered -- expected [null,"/abs/cs2"] got [null,null]
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:352) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

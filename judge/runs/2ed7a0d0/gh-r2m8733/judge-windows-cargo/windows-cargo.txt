@@ -1,0 +1,284 @@
+RAM-GATE FreePhysicalMemory=13128852KB min=2621440KB waited=3s at 2026-12-19T12:01:52.583Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded autocfg v1.5.1
+  Downloaded bitflags v2.13.2
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded tokio-macros v2.7.2
+  Downloaded potential_utf v0.1.6
+  Downloaded percent-encoding v2.3.2
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded utf8_iter v1.1.0
+  Downloaded idna_adapter v1.2.2
+  Downloaded zerofrom v0.1.8
+  Downloaded cfg-if v1.0.5
+  Downloaded windows-link v0.2.1
+  Downloaded itoa v1.0.19
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded equivalent v1.0.3
+  Downloaded yoke-derive v0.8.4
+  Downloaded shlex v2.0.1
+  Downloaded writeable v0.6.4
+  Downloaded find-msvc-tools v0.1.15
+  Downloaded tinystr v0.8.5
+  Downloaded form_urlencoded v1.2.2
+  Downloaded pkg-config v0.3.34
+  Downloaded serde_path_to_error v0.1.20
+  Downloaded zmij v1.0.23
+  Downloaded quote v1.0.47
+  Downloaded thiserror-impl v2.0.21
+  Downloaded utf_types v1.0.0
+  Downloaded displaydoc v0.2.7
+  Downloaded pin-project-lite v0.2.17
+  Downloaded thiserror v2.0.21
+  Downloaded litemap v0.8.3
+  Downloaded once_cell v1.21.4
+  Downloaded smallvec v1.16.5
+  Downloaded unicode-ident v1.0.27
+  Downloaded unicode-general-category v1.1.0
+  Downloaded memchr v2.8.3
+  Downloaded tracing-core v0.1.36
+  Downloaded yoke v0.8.4
+  Downloaded zerovec-derive v0.11.7
+  Downloaded hashlink v0.12.2
+  Downloaded synstructure v0.14.0
+  Downloaded tracing-attributes v0.1.31
+  Downloaded fallible-iterator v0.3.0
+  Downloaded foldhash v0.2.0
+  Downloaded tinyvec v1.13.3
+  Downloaded proc-macro2 v1.0.107
+  Downloaded socket2 v0.6.5
+  Downloaded serde_core v1.0.229
+  Downloaded serde_derive v1.0.229
+  Downloaded getrandom v0.4.3
+  Downloaded num-traits v0.2.19
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded icu_provider v2.4.0
+  Downloaded icu_locale_core v2.4.0
+  Downloaded uuid v1.29.2
+  Downloaded serde v1.0.229
+  Downloaded zerotrie v0.2.5
+  Downloaded bytes v1.12.1
+  Downloaded icu_collections v2.4.0
+  Downloaded indexmap v2.14.2
+  Downloaded url v2.5.8
+  Downloaded mio v1.2.5
+  Downloaded unicode-normalization v0.1.24
+  Downloaded zerovec v0.11.9
+  Downloaded idna v1.1.0
+  Downloaded cc v1.11.2
+  Downloaded icu_properties v2.4.0
+  Downloaded hashbrown v0.17.1
+  Downloaded serde_json v1.0.154
+  Downloaded icu_properties_data v2.4.0
+  Downloaded rusqlite v0.43.0
+  Downloaded vcpkg v0.2.15
+  Downloaded chrono v0.4.45
+  Downloaded syn v2.0.119
+  Downloaded syn v3.0.10
+  Downloaded tracing v0.1.44
+  Downloaded icu_normalizer v2.4.0
+  Downloaded tokio v1.54.1
+  Downloaded windows-sys v0.61.2
+  Downloaded libsqlite3-sys v0.40.0
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling writeable v0.6.4
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling icu_properties_data v2.4.0
+   Compiling hashbrown v0.17.1
+   Compiling windows-link v0.2.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling serde_core v1.0.229
+   Compiling shlex v2.0.1
+   Compiling cc v1.11.2
+   Compiling syn v3.0.10
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling autocfg v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling zmij v1.0.23
+   Compiling libsqlite3-sys v0.40.0
+   Compiling windows-sys v0.61.2
+   Compiling serde v1.0.229
+   Compiling synstructure v0.14.0
+   Compiling getrandom v0.4.3
+   Compiling percent-encoding v2.3.2
+   Compiling unicode-general-category v1.1.0
+   Compiling equivalent v1.0.3
+   Compiling itoa v1.0.19
+   Compiling serde_json v1.0.154
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling serde_derive v1.0.229
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling syn v2.0.119
+   Compiling hashlink v0.12.2
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling icu_provider v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling once_cell v1.21.4
+   Compiling cfg-if v1.0.5
+   Compiling tinyvec v1.13.3
+   Compiling pin-project-lite v0.2.17
+   Compiling bitflags v2.13.2
+   Compiling idna_adapter v1.2.2
+   Compiling thiserror v2.0.21
+   Compiling idna v1.1.0
+   Compiling fallible-iterator v0.3.0
+   Compiling memchr v2.8.3
+   Compiling rusqlite v0.43.0
+   Compiling url v2.5.8
+   Compiling unicode-normalization v0.1.24
+   Compiling tracing-attributes v0.1.31
+   Compiling tracing-core v0.1.36
+   Compiling chrono v0.4.45
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling bytes v1.12.1
+   Compiling loom-fspath v0.0.0 (D:\a\loom\loom\crates\loom-fspath)
+   Compiling tokio v1.54.1
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+   Compiling tracing v0.1.44
+   Compiling uuid v1.29.2
+   Compiling loom-sqlite-handle v0.0.0 (D:\a\loom\loom\crates\loom-sqlite-handle)
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (D:\a\loom\loom\crates\loom-store)
+warning: unused variable: `trigger`
+  --> crates\loom-store\src\crash_recovery.rs:70:9
+   |
+70 |     let trigger = events.iter().rposition(|e| CRASH_TRIGGERS.contains(&e.kind.as_str()))?;
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_trigger`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom-store` (lib) generated 1 warning (run `cargo fix --lib -p loom-store` to apply 1 suggestion)
+warning: `loom-store` (lib test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 25s
+     Running unittests src\lib.rs (target\debug\deps\loom_store-c46ec367fd4d255d.exe)
+
+running 22 tests
+test crash_recovery::tests::a_genuine_crash_after_the_marker_is_a_new_episode_counted_from_the_marker ... ok
+test crash_recovery::tests::a_death_that_could_not_be_resumed_or_is_not_a_recoverable_role_files_nothing ... ok
+test crash_recovery::tests::a_read_returns_the_session_its_events_in_log_order_and_the_last_seq ... ok
+test crash_recovery::tests::a_retirement_whose_episode_close_cannot_be_filed_cancels_nothing_and_files_nothing ... ok
+test crash_recovery::tests::a_session_recycled_away_files_no_death ... ok
+test crash_recovery::tests::a_retirement_whose_event_cannot_be_filed_cancels_no_wake ... ok
+test crash_recovery::tests::an_attempt_is_refused_when_the_row_changed_or_any_event_is_newer_than_the_read_and_filed_otherwise ... ok
+test crash_recovery::tests::an_intended_stop_clears_a_crash_loop_banner_and_only_that ... ok
+test crash_recovery::tests::an_intended_stop_counts_only_the_attempts_after_the_last_recovery ... ok
+test crash_recovery::tests::an_intended_stop_of_a_role_the_watcher_does_not_recover_files_nothing ... ok
+test crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one ... FAILED
+test crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing ... FAILED
+test crash_recovery::tests::an_unexpected_death_of_a_resumable_session_files_session_died_under_its_parent ... ok
+test crash_recovery::tests::an_undelivered_report_is_filed_for_a_resumable_manager_unless_it_is_parked_or_gone ... ok
+test crash_recovery::tests::closing_the_episode_of_a_stopped_dead_manager_files_one_marker_under_itself_and_clears_the_banner ... FAILED
+test crash_recovery::tests::retiring_a_dead_worker_with_no_open_episode_files_only_the_retirement ... ok
+test crash_recovery::tests::retiring_a_killed_worker_files_the_retirement_and_closes_its_open_episode_once ... FAILED
+test crash_recovery::tests::retiring_a_worker_cancels_every_wake_and_stamps_the_count_into_the_event ... ok
+test crash_recovery::tests::session_recovered_is_refused_when_a_trigger_was_filed_after_the_read_or_the_row_is_no_longer_live ... ok
+test crash_recovery::tests::the_abandoned_event_and_its_banner_are_one_write ... ok
+test crash_recovery::tests::unfiling_an_attempt_removes_only_the_newest_attempt_of_that_worker_after_the_read ... ok
+test crash_recovery::tests::the_open_episode_test_reads_position_when_every_event_has_the_same_ts ... FAILED
+
+failures:
+
+---- crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one stdout ----
+
+thread 'crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one' (2480) panicked at crates\loom-store\src\crash_recovery\tests.rs:90:5:
+assertion failed: !episode_is_open(&closed)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing stdout ----
+
+thread 'crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing' (5560) panicked at crates\loom-store\src\crash_recovery\tests.rs:73:5:
+assertion `left == right` failed: the episode is already closed
+  left: EpisodeClosed
+ right: Nothing
+
+---- crash_recovery::tests::closing_the_episode_of_a_stopped_dead_manager_files_one_marker_under_itself_and_clears_the_banner stdout ----
+
+thread 'crash_recovery::tests::closing_the_episode_of_a_stopped_dead_manager_files_one_marker_under_itself_and_clears_the_banner' (4584) panicked at crates\loom-store\src\crash_recovery\tests.rs:313:5:
+idempotent: the episode is closed
+
+---- crash_recovery::tests::retiring_a_killed_worker_files_the_retirement_and_closes_its_open_episode_once stdout ----
+
+thread 'crash_recovery::tests::retiring_a_killed_worker_files_the_retirement_and_closes_its_open_episode_once' (5572) panicked at crates\loom-store\src\crash_recovery\tests.rs:205:5:
+assertion failed: !episode_is_open(&events)
+
+---- crash_recovery::tests::the_open_episode_test_reads_position_when_every_event_has_the_same_ts stdout ----
+
+thread 'crash_recovery::tests::the_open_episode_test_reads_position_when_every_event_has_the_same_ts' (4456) panicked at crates\loom-store\src\crash_recovery\tests.rs:296:5:
+the marker after the death is closed though the times tie
+
+
+failures:
+    crash_recovery::tests::an_intended_stop_closes_the_open_episode_and_a_later_death_opens_a_new_one
+    crash_recovery::tests::an_intended_stop_with_no_open_episode_files_nothing
+    crash_recovery::tests::closing_the_episode_of_a_stopped_dead_manager_files_one_marker_under_itself_and_clears_the_banner
+    crash_recovery::tests::retiring_a_killed_worker_files_the_retirement_and_closes_its_open_episode_once
+    crash_recovery::tests::the_open_episode_test_reads_position_when_every_event_has_the_same_ts
+
+test result: FAILED. 17 passed; 5 failed; 0 ignored; 0 measured; 1220 filtered out; finished in 1.25s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+     Running tests\home_lock_fork.rs (target\debug\deps\home_lock_fork-3c735a0473451dcd.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\home_reclaim.rs (target\debug\deps\home_reclaim-00a61a70da751e28.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests\question_api_names.rs (target\debug\deps\question_api_names-feae729a234b4d38.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests\question_inbox_api_names.rs (target\debug\deps\question_inbox_api_names-c1c30b37ecd8c11e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests\two_process.rs (target\debug\deps\two_process-e9d88ee740ea799e.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-store --lib`
+EXIT=101

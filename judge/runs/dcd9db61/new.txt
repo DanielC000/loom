@@ -1,0 +1,295 @@
+RAM-GATE FreePhysicalMemory=5318284KB min=524288KB waited=0s at 2026-12-07T23:50:29.298Z
+judgebox run, commit fea32c4eb585da287d43569cefa4c0276df5bba5 tree 719f50adf7fa9a88c10defae09fa6b18bc79dd33 (card dcd9db61, leg new, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: LOOM_TEST_NO_SKIP=1 nice -n 10 cargo test --locked -j 4 --no-fail-fast -p loom --test failed_boot_release --test boot_order -- --test-threads=4 && LOOM_TEST_NO_SKIP=1 nice -n 10 cargo test --locked -j 4 -p loom-store --lib --test home_lock_fork home_lock
+MEM MemAvailable: 11277400 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling stable_deref_trait v1.2.1
+   Compiling bytes v1.12.1
+   Compiling serde_core v1.0.229
+   Compiling memchr v2.8.3
+   Compiling futures-core v0.3.34
+   Compiling smallvec v1.16.5
+   Compiling crypto-common v0.1.7
+   Compiling shlex v2.0.1
+   Compiling foldhash v0.2.0
+   Compiling find-msvc-tools v0.1.15
+   Compiling hashbrown v0.17.1
+   Compiling cc v1.11.2
+   Compiling errno v0.3.15
+   Compiling serde v1.0.229
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling signal-hook-registry v1.4.8
+   Compiling synstructure v0.14.0
+   Compiling utf8_iter v1.1.0
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling once_cell v1.21.4
+   Compiling zmij v1.0.23
+   Compiling http v1.5.0
+   Compiling serde_json v1.0.154
+   Compiling futures-sink v0.3.34
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling futures-channel v0.3.34
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling zerofrom v0.1.8
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling yoke v0.8.4
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling futures-macro v0.3.34
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling futures-io v0.3.34
+   Compiling icu_provider v2.4.0
+   Compiling percent-encoding v2.3.2
+   Compiling futures-task v0.3.34
+   Compiling slab v0.4.12
+   Compiling form_urlencoded v1.2.2
+   Compiling futures-util v0.3.34
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling tracing-core v0.1.36
+   Compiling syn v2.0.119
+   Compiling thiserror v2.0.21
+   Compiling cpufeatures v0.2.17
+   Compiling getrandom v0.3.4
+   Compiling idna_adapter v1.2.2
+   Compiling http-body v1.1.0
+   Compiling thiserror-impl v2.0.21
+   Compiling hybrid-array v0.4.15
+   Compiling getrandom v0.4.3
+   Compiling zerocopy v0.8.66
+   Compiling rand_core v0.10.1
+   Compiling subtle v2.6.1
+   Compiling idna v1.1.0
+   Compiling httparse v1.10.1
+   Compiling autocfg v1.5.1
+   Compiling cpufeatures v0.3.1
+   Compiling zeroize v1.9.2
+   Compiling num-traits v0.2.19
+   Compiling url v2.5.8
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling ring v0.17.14
+   Compiling const-oid v0.10.3
+   Compiling pkg-config v0.3.34
+   Compiling vcpkg v0.2.15
+   Compiling tower-service v0.3.3
+   Compiling libsqlite3-sys v0.40.0
+   Compiling tracing-attributes v0.1.31
+   Compiling digest v0.11.3
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/dcd9db61-new-53303/crates/loom-contract)
+   Compiling tracing v0.1.44
+   Compiling ppv-lite86 v0.2.21
+   Compiling rand_core v0.9.5
+   Compiling http-body-util v0.1.5
+   Compiling inout v0.1.4
+   Compiling block-buffer v0.10.4
+   Compiling ref-cast v1.0.27
+   Compiling log v0.4.35
+   Compiling digest v0.10.7
+   Compiling cipher v0.4.4
+   Compiling rand_chacha v0.9.0
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling universal-hash v0.5.1
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling opaque-debug v0.3.1
+   Compiling unicode-general-category v1.1.0
+   Compiling untrusted v0.9.0
+   Compiling schemars_derive v1.2.3
+   Compiling polyval v0.6.2
+   Compiling chrono v0.4.45
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling rustls-pki-types v1.16.0
+   Compiling chacha20 v0.10.2
+   Compiling futures-executor v0.3.34
+   Compiling serde_path_to_error v0.1.20
+   Compiling hashlink v0.12.2
+   Compiling fallible-iterator v0.3.0
+   Compiling rustls v0.23.47
+   Compiling rmcp v3.10.0
+   Compiling httpdate v1.0.3
+   Compiling data-encoding v2.11.1
+   Compiling tower-layer v0.3.3
+   Compiling dyn-clone v1.0.20
+   Compiling bitflags v2.13.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling base64 v0.23.1
+   Compiling atomic-waker v1.1.2
+   Compiling sync_wrapper v1.0.2
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling schemars v1.2.3
+   Compiling rand v0.10.4
+   Compiling futures v0.3.34
+   Compiling rustls-webpki v0.103.17
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling rusqlite v0.43.0
+   Compiling async-trait v0.1.92
+   Compiling aead v0.5.2
+   Compiling ryu v1.0.23
+   Compiling regex-syntax v0.8.11
+   Compiling mime v0.3.18
+   Compiling pastey v0.2.3
+   Compiling loom-store v0.0.0 (<home>/loom-judge/dcd9db61-new-53303/crates/loom-store)
+   Compiling axum-core v0.5.6
+   Compiling regex-automata v0.4.18
+   Compiling serde_urlencoded v0.7.1
+   Compiling aes-gcm v0.10.3
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/dcd9db61-new-53303/crates/loom-setup-host)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/dcd9db61-new-53303/crates/loom-skills)
+   Compiling anyhow v1.0.104
+   Compiling matchit v0.8.4
+   Compiling base64 v0.22.1
+   Compiling lazy_static v1.5.1
+   Compiling sharded-slab v0.1.7
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/dcd9db61-new-53303/crates/loom-keys)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/dcd9db61-new-53303/crates/loom-authz)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/dcd9db61-new-53303/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/dcd9db61-new-53303/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/dcd9db61-new-53303/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 46.23s
+     Running tests/boot_order.rs (target/debug/deps/boot_order-941defea0ed4e48f)
+
+running 31 tests
+test a_boot_dropped_after_the_claim_frees_the_home ... ok
+test a_boot_dropped_while_its_directories_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_boot_dropped_while_its_skill_seed_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_boot_refused_on_a_fresh_home_creates_no_directory ... ok
+test a_boot_that_fails_after_the_claim_frees_the_home ... ok
+test a_boot_dropped_while_its_marker_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_cancelled_serving_task_with_no_stop_request_leaves_no_marker ... ok
+test a_boot_dropped_while_its_snapshot_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_link_at_the_skills_directory_fails_the_boot_naming_the_path_and_the_reason ... ok
+test a_boot_refused_by_the_home_lock_writes_nothing_under_the_home ... ok
+test a_first_boot_writes_no_snapshot_and_starts_the_ticker ... ok
+test a_flag_off_first_boot_stamps_nothing_and_asks_for_the_launch ... ok
+test a_second_boot_on_the_same_home_is_refused_and_writes_no_key ... ok
+test a_stop_by_signal_leaves_a_signal_marker_naming_it ... ok
+test a_stop_through_the_shutdown_route_leaves_an_intentional_marker_with_this_process_and_a_time_from_the_stop ... ok
+test every_step_is_listed_once ... ok
+test at_every_pause_a_probe_is_refused_exactly_when_the_boot_marks_the_home_locked ... ok
+test an_ordinary_project_stops_the_first_run_and_stamps_nothing_even_when_suppressed ... ok
+test a_suppressed_first_boot_spends_the_attempt_and_a_flag_off_boot_keeps_it ... ok
+test the_daemons_wiring_clears_gate_owed_on_a_cadence_patch ... ok
+test the_home_gitignore_is_written_before_the_key_so_a_failure_to_write_it_leaves_no_key ... ok
+test the_home_is_claimed_before_any_other_boot_write ... ok
+test the_boot_snapshot_ignores_the_stored_override_and_only_the_ticker_follows_it ... ok
+test the_pre_migration_snapshot_runs_before_the_store_opens_and_the_ticker_after_the_key_is_written ... ok
+test the_stdio_guard_precedes_the_claim_and_the_crash_handlers_follow_it ... ok
+test the_ported_steps_run_in_the_documented_order ... ok
+test the_boot_consumes_whatever_marker_the_last_run_left_and_keeps_a_usable_one ... ok
+test two_signals_in_a_row_through_the_daemons_stack_leave_the_later_ones_marker ... ok
+test the_ticker_writes_a_snapshot_of_the_live_database ... ok
+test the_ticker_prunes_the_snapshots_to_the_stored_keep_by_modified_time ... ok
+test the_boot_seeds_the_profiles_and_homes_and_a_second_boot_adds_nothing_in_both_dev_states ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.12s
+
+     Running tests/failed_boot_release.rs (target/debug/deps/failed_boot_release-2e14b9bdbd095a23)
+
+running 1 test
+test every_boot_that_fails_after_the_claim_has_freed_the_home_when_prepare_returns ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Compiling syn v3.0.10
+   Compiling serde_core v1.0.229
+   Compiling smallvec v1.16.5
+   Compiling serde_json v1.0.154
+   Compiling percent-encoding v2.3.2
+   Compiling serde v1.0.229
+   Compiling getrandom v0.4.3
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling memchr v2.8.3
+   Compiling tracing-core v0.1.36
+   Compiling rusqlite v0.43.0
+   Compiling tracing v0.1.44
+   Compiling uuid v1.29.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling synstructure v0.14.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling tokio-macros v2.7.2
+   Compiling thiserror-impl v2.0.21
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling thiserror v2.0.21
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/dcd9db61-new-53303/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/dcd9db61-new-53303/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 25.60s
+     Running unittests src/lib.rs (target/debug/deps/loom_store-29d38f94bd26b38b)
+
+running 3 tests
+test home_lock::tests::different_homes_do_not_contend ... ok
+test home_lock::tests::a_second_holder_on_the_same_home_is_refused ... ok
+test home_lock::tests::the_lock_is_released_when_its_holder_drops ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 779 filtered out; finished in 0.00s
+
+     Running tests/home_lock_fork.rs (target/debug/deps/home_lock_fork-c2ea1a0a594beb7e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+EXIT-new=0
+EXIT=0

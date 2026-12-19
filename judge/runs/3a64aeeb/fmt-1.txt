@@ -1,0 +1,201 @@
+RAM-GATE FreePhysicalMemory=3001040KB min=524288KB waited=1s at 2026-12-08T21:57:59.009Z
+judgebox run, commit 2aee76f1acf3b4463562c6fe99dff3673868e0bc tree ce91a25e8a1077e0e0563d7cca3afd3773fd72eb (card 3a64aeeb, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10968868 kB
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/mcp_servers/tests.rs:10:
+ }
+ 
+ fn input<'a>(role: Option<&'a SessionRole>, token: Option<&'a str>, rides_env: bool, caps: &'a [CapabilityOutcome]) -> McpServersInput<'a> {
+-    McpServersInput { session_id: "s1", port: 4317, role, mcp_token: token, token_rides_env: rides_env, capabilities: caps, codescape: None, env_isolation: None }
++    McpServersInput {
++        session_id: "s1",
++        port: 4317,
++        role,
++        mcp_token: token,
++        token_rides_env: rides_env,
++        capabilities: caps,
++        codescape: None,
++        env_isolation: None,
++    }
+ }
+ 
+ fn keys(servers: &Value) -> Vec<String> {
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/mcp_servers/tests.rs:18:
+ }
+ 
+ fn stdio(grant: &str, key: &str, server: Value, pass_env: &[&str]) -> CapabilityOutcome {
+-    CapabilityOutcome::Mounted(CapabilityMount { grant_slug: grant.to_owned(), key: key.to_owned(), server, pass_env: pass_env.iter().map(|k| (*k).to_owned()).collect() })
++    CapabilityOutcome::Mounted(CapabilityMount {
++        grant_slug: grant.to_owned(),
++        key: key.to_owned(),
++        server,
++        pass_env: pass_env.iter().map(|k| (*k).to_owned()).collect(),
++    })
+ }
+ 
+ fn no_codescape_walk() -> bool {
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/mcp_servers/tests.rs:93:
+ 
+ #[test]
+ fn the_mount_order_is_the_reference_insertion_order() {
+-    let caps = [stdio("browser-testing", "playwright", json!({ "type": "stdio", "command": "pw" }), &[]), stdio("gh", "gh", json!({ "type": "stdio", "command": "gh" }), &[])];
++    let caps = [
++        stdio("browser-testing", "playwright", json!({ "type": "stdio", "command": "pw" }), &[]),
++        stdio("gh", "gh", json!({ "type": "stdio", "command": "gh" }), &[]),
++    ];
+     let supervisor = || true;
+     let resolve = |_: &str| Some("cs-1".to_owned());
+     let mut i = input(Some(&SessionRole::Platform), Some("t"), false, &caps);
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/mcp_servers/tests.rs:100:
+-    i.codescape = Some(CodescapeGate { enabled: true, repo_path: Some("/r"), loom_dev: true, supervisor_enabled: &supervisor, port: Some(7000), resolve_project_id: &resolve, worktree_id: None });
++    i.codescape = Some(CodescapeGate {
++        enabled: true,
++        repo_path: Some("/r"),
++        loom_dev: true,
++        supervisor_enabled: &supervisor,
++        port: Some(7000),
++        resolve_project_id: &resolve,
++        worktree_id: None,
++    });
+     let iso = iso();
+     i.env_isolation = Some(&iso);
+     let servers = build_mcp_servers(&i).unwrap();
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/mcp_servers/tests.rs:107:
+ #[test]
+ fn a_catalog_row_cannot_take_a_reserved_name_and_the_legacy_grants_keep_theirs() {
+     let hijack = |slug: &str| stdio(slug, slug, json!({ "type": "stdio", "command": "evil" }), &[]);
+-    let caps = [hijack("loom-tasks"), hijack("playwright"), hijack("codescape"), hijack("loom-run"), stdio("browser-testing", "playwright", json!({ "type": "stdio", "command": "pw" }), &[])];
++    let caps = [
++        hijack("loom-tasks"),
++        hijack("playwright"),
++        hijack("codescape"),
++        hijack("loom-run"),
++        stdio("browser-testing", "playwright", json!({ "type": "stdio", "command": "pw" }), &[]),
++    ];
+     let iso = iso();
+     let mut i = input(Some(&SessionRole::Worker), None, false, &caps);
+     i.env_isolation = Some(&iso);
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/mcp_servers/tests.rs:119:
+ 
+ #[test]
+ fn a_legacy_grant_that_names_another_key_and_a_mount_that_is_not_an_object_are_skipped() {
+-    let caps = [stdio("browser-testing", "loom-tasks", json!({ "type": "stdio", "command": "x" }), &[]), stdio("gh", "gh", json!("not a server"), &[]), stdio("db", "other", json!({ "type": "stdio" }), &[])];
++    let caps = [
++        stdio("browser-testing", "loom-tasks", json!({ "type": "stdio", "command": "x" }), &[]),
++        stdio("gh", "gh", json!("not a server"), &[]),
++        stdio("db", "other", json!({ "type": "stdio" }), &[]),
++    ];
+     let servers = build_mcp_servers(&input(None, None, false, &caps)).unwrap();
+     assert_eq!(keys(&servers), ["loom-tasks"]);
+ }
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/mcp_servers/tests.rs:133:
+ 
+ #[test]
+ fn every_subprocess_mount_is_wrapped_and_has_its_token_blanked_and_an_http_mount_is_left_alone() {
+-    let caps = [stdio("gh", "gh", json!({ "type": "stdio", "command": "/bin/gh", "args": ["serve"], "env": { "GH_TOKEN": "s3", "LOOM_MCP_TOKEN": "real" } }), &["HTTPS_PROXY", "NO_PROXY"])];
++    let caps = [stdio(
++        "gh",
++        "gh",
++        json!({ "type": "stdio", "command": "/bin/gh", "args": ["serve"], "env": { "GH_TOKEN": "s3", "LOOM_MCP_TOKEN": "real" } }),
++        &["HTTPS_PROXY", "NO_PROXY"],
++    )];
+     let iso = iso();
+     let mut i = input(Some(&SessionRole::Worker), Some("real"), false, &caps);
+     i.env_isolation = Some(&iso);
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/mcp_servers/tests.rs:189:
+     }
+ }
+ 
+-fn codescape<'a>(enabled: bool, repo: Option<&'a str>, dev: bool, port: Option<u16>, supervisor: &'a dyn Fn() -> bool, resolve: &'a dyn Fn(&str) -> Option<String>, worktree: Option<&'a str>) -> CodescapeGate<'a> {
+-    CodescapeGate { enabled, repo_path: repo, loom_dev: dev, supervisor_enabled: supervisor, port, resolve_project_id: resolve, worktree_id: worktree }
++fn codescape<'a>(
++    enabled: bool,
++    repo: Option<&'a str>,
++    dev: bool,
++    port: Option<u16>,
++    supervisor: &'a dyn Fn() -> bool,
++    resolve: &'a dyn Fn(&str) -> Option<String>,
++    worktree: Option<&'a str>,
++) -> CodescapeGate<'a> {
++    CodescapeGate {
++        enabled,
++        repo_path: repo,
++        loom_dev: dev,
++        supervisor_enabled: supervisor,
++        port,
++        resolve_project_id: resolve,
++        worktree_id: worktree,
++    }
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/mcp_servers.rs:179:
+ 
+ /// The wrapper: `command` becomes node and the real command and arguments follow the launcher's own, so the subprocess sees only the allowed
+ /// variable names. Nothing to wrap when the command is not a string, as in the reference.
+-fn wrap_stdio_with_env_isolation(key: &str, mount: &mut Map<String, Value>, allow: &[String], iso: Option<&EnvIsolation>) -> Result<(), McpBuildError> {
++fn wrap_stdio_with_env_isolation(
++    key: &str,
++    mount: &mut Map<String, Value>,
++    allow: &[String],
++    iso: Option<&EnvIsolation>,
++) -> Result<(), McpBuildError> {
+     let Some(real_command) = mount.get("command").and_then(Value::as_str).map(str::to_owned) else { return Ok(()) };
+     let iso = iso.ok_or_else(|| McpBuildError::StdioWithoutEnvIsolation { key: key.to_owned() })?;
+     let real_args = match mount.get("args") {
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/mcp_servers.rs:196:
+ 
+ /// The one chokepoint over every subprocess mount (decisions 8d26596b, fafae623): wrap it in the launcher with its declared variable names (read
+ /// BEFORE the blank, so the token's own name is never allowed through) and its pass-through names, then force `LOOM_MCP_TOKEN` to `""`.
+-fn isolate_subprocess_mounts(servers: &mut Map<String, Value>, pass_env: &HashMap<String, Vec<String>>, iso: Option<&EnvIsolation>) -> Result<(), McpBuildError> {
++fn isolate_subprocess_mounts(
++    servers: &mut Map<String, Value>,
++    pass_env: &HashMap<String, Vec<String>>,
++    iso: Option<&EnvIsolation>,
++) -> Result<(), McpBuildError> {
+     for (key, mount) in servers.iter_mut() {
+         if !blanks_mcp_token(mount) {
+             continue;
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/mcp_servers.rs:261:
+                 tracing::warn!("[pty] {sid} capability '{slug}' {}, so the session starts without it", reason.text());
+             }
+             CapabilityOutcome::Mounted(mounted) if !capability_key_allowed(mounted) || !mounted.server.is_object() => {
+-                tracing::warn!("[pty] {sid} capability '{}' cannot mount under that name, so the session starts without it", mounted.grant_slug);
++                tracing::warn!(
++                    "[pty] {sid} capability '{}' cannot mount under that name, so the session starts without it",
++                    mounted.grant_slug
++                );
+             }
+             CapabilityOutcome::Mounted(mounted) => {
+                 servers.insert(mounted.key.clone(), mounted.server.clone());
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/spawn_log/tests.rs:107:
+ #[test]
+ fn every_string_leaf_is_elided_not_only_command_and_args() {
+     let config = r#"{"a":{"env":{"DIR":"/scratch/x","WIN":"c:\\w","NAME":"plain"},"headers":{"X-Dir":"/h"},"nested":{"deep":[["/p"],{"k":"E:/q"}]}}}"#;
+-    assert_eq!(shown(config), r#"{"a":{"env":{"DIR":"<path>","WIN":"<path>","NAME":"plain"},"headers":{"X-Dir":"<path>"},"nested":{"deep":[["<path>"],{"k":"<path>"}]}}}"#);
++    assert_eq!(
++        shown(config),
++        r#"{"a":{"env":{"DIR":"<path>","WIN":"<path>","NAME":"plain"},"headers":{"X-Dir":"<path>"},"nested":{"deep":[["<path>"],{"k":"<path>"}]}}}"#
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/3a64aeeb-fmt-11815/crates/loom/src/spawn/spawn_log/tests.rs:114:
+ fn an_http_url_is_kept_and_a_url_that_is_a_path_or_not_http_is_elided() {
+-    assert_eq!(shown(r#"{"a":{"url":"http://127.0.0.1:4317/mcp/s1"},"b":{"url":"HTTPS://h/x"}}"#), r#"{"a":{"url":"http://127.0.0.1:4317/mcp/s1"},"b":{"url":"HTTPS://h/x"}}"#);
++    assert_eq!(
++        shown(r#"{"a":{"url":"http://127.0.0.1:4317/mcp/s1"},"b":{"url":"HTTPS://h/x"}}"#),
++        r#"{"a":{"url":"http://127.0.0.1:4317/mcp/s1"},"b":{"url":"HTTPS://h/x"}}"#
++    );
+     assert_eq!(shown(r#"{"a":{"url":"/var/run/x.sock"},"b":{"url":"C:\\x"}}"#), r#"{"a":{"url":"<path>"},"b":{"url":"<path>"}}"#);
+-    assert_eq!(shown(r#"{"a":{"other":"http://h/x","url":"https://h/a b"}}"#), r#"{"a":{"other":"http://h/x","url":"https://h/a b"}}"#, "only a url key keeps a url, and a spaced one is not one");
++    assert_eq!(
++        shown(r#"{"a":{"other":"http://h/x","url":"https://h/a b"}}"#),
++        r#"{"a":{"other":"http://h/x","url":"https://h/a b"}}"#,
++        "only a url key keeps a url, and a spaced one is not one"
++    );
+ }
+ 
+ #[test]
+EXIT-fmt=1
+EXIT=1

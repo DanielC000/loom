@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10807036KB min=2621440KB waited=0s at 2026-12-17T02:36:56.672Z
+OK   m7722-the-linked-fixes-line-reaches-a-managers-idle-nudge-through-both-gates  exit=1  killed (rule-3 confirmed) by pty-manager-idle-nudge-carries-no-linked-fixes-line-for-a-landed-fix-escalation-relocated-onto-its-board: x no manager nudge carries a linked-fixes line -- expected 0 got 1  148s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

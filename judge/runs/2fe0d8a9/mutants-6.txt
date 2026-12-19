@@ -1,0 +1,37 @@
+RAM-GATE FreePhysicalMemory=3164256KB min=524288KB waited=1s at 2026-12-10T22:14:36.262Z
+judgebox run, commit b0edd9a761939ef60fde4cc86f71d11f29d7fe87 tree da6b695b5b759884755ba17394602fb631529271 (card 2fe0d8a9, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/2fe0d8a9/mutants-2.json m6898 m6899 m6900
+MEM MemAvailable: 10914008 kB
+== control (unmutated): loom lib the_report_blames_the_budget_only_for_the_scans_it_cut_off_or_never_started  ran=1 failed=0
+== m6898 a-scan-that-could-not-run-is-not-counted-as-settled  file=crates/loom/src/recover/nul_scan/prepass.rs  filter=the_report_blames_the_budget_only_for_the_scans_it_cut_off_or_never_started
+-              Ok(_) => out.settled += 1,
++              Ok(_) => {}
+m6898 KILLED ran=1 failed=1
+test recover::nul_scan::prepass::tests::the_report_blames_the_budget_only_for_the_scans_it_cut_off_or_never_started ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 560 filtered out; finished in 0.30s
+thread 'tokio-rt-worker' (1121398) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:63:23:
+thread 'recover::nul_scan::prepass::tests::the_report_blames_the_budget_only_for_the_scans_it_cut_off_or_never_started' (1121397) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:153:5:
+  left: Report { with_worktree: 5, settled: 1, scanned: 1 }
+ right: Report { with_worktree: 5, settled: 3, scanned: 1 }
+== m6899 a-scan-cut-off-by-the-deadline-is-counted-as-settled  file=crates/loom/src/recover/nul_scan/prepass.rs  filter=the_report_blames_the_budget_only_for_the_scans_it_cut_off_or_never_started
+-              Err(_) => return out,
++              Err(_) => { out.settled += 1; return out }
+m6899 KILLED ran=1 failed=1
+test recover::nul_scan::prepass::tests::the_report_blames_the_budget_only_for_the_scans_it_cut_off_or_never_started ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 560 filtered out; finished in 0.30s
+thread 'tokio-rt-worker' (1121767) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:63:23:
+thread 'recover::nul_scan::prepass::tests::the_report_blames_the_budget_only_for_the_scans_it_cut_off_or_never_started' (1121766) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:153:5:
+  left: Report { with_worktree: 5, settled: 4, scanned: 1 }
+ right: Report { with_worktree: 5, settled: 3, scanned: 1 }
+== control (unmutated): loom lib the_real_scan_bounds_its_git_call_by_the_shared_runner_timeout  ran=1 failed=0
+== m6900 the-status-bound-is-30-seconds-not-the-runner-timeout  file=crates/loom/src/recover/nul_scan/scan.rs  filter=the_real_scan_bounds_its_git_call_by_the_shared_runner_timeout
+-  const STATUS_TIMEOUT: Duration = GIT_TIMEOUT;
++  const STATUS_TIMEOUT: Duration = Duration::from_secs(30);
+m6900 KILLED ran=1 failed=1
+test recover::nul_scan::scan::tests::the_real_scan_bounds_its_git_call_by_the_shared_runner_timeout ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 560 filtered out; finished in 0.00s
+thread 'recover::nul_scan::scan::tests::the_real_scan_bounds_its_git_call_by_the_shared_runner_timeout' (1122465) panicked at crates/loom/src/recover/nul_scan/scan/tests.rs:178:5:
+  left: 30s
+ right: 15s
+EXIT-mutants2=0
+EXIT=0

@@ -1,0 +1,74 @@
+RAM-GATE FreePhysicalMemory=2985276KB min=524288KB waited=1s at 2026-12-08T11:16:00.808Z
+judgebox run, commit bf41c67ed0ee27834188924f4bbf0628efa98176 tree 62b44b17b3f5a23cc05f910baf6103c0691a5f06 (card 263146cc, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11284544 kB
+Diff in <home>/loom-judge/263146cc-fmt-7533/crates/loom/src/cap_drain/tests.rs:160:
+         assert_eq!(rig.queued("m"), [first.op_id.clone(), second.op_id.clone()], "{refusal:?}: same op id, same place");
+         assert!(rig.script.notified.lock().unwrap().is_empty(), "{refusal:?}: nothing was dropped, so nobody is told");
+         rig.drain.maybe_drain("m").await;
+-        assert_eq!(rig.script.spawned_ops(), [first.op_id.clone(), first.op_id, second.op_id], "{refusal:?}: the next drain retries it first");
++        assert_eq!(
++            rig.script.spawned_ops(),
++            [first.op_id.clone(), first.op_id, second.op_id],
++            "{refusal:?}: the next drain retries it first"
++        );
+     }
+ }
+ 
+Diff in <home>/loom-judge/263146cc-fmt-7533/crates/loom/src/cap_queue.rs:133:
+     }
+ 
+     /// Records a refused spawn and returns what the caller may echo. A tasked intent already queued for the task is replaced where it stands.
+-    pub fn record(&mut self, manager_id: &str, agent_id: &str, task_id: Option<&str>, kickoff_prompt: &str, review: ReviewTarget) -> CapQueued {
++    pub fn record(
++        &mut self,
++        manager_id: &str,
++        agent_id: &str,
++        task_id: Option<&str>,
++        kickoff_prompt: &str,
++        review: ReviewTarget,
++    ) -> CapQueued {
+         self.prune();
+         if self.entries.len() >= CAP_QUEUE_MAX {
+             self.entries.remove(0);
+Diff in <home>/loom-judge/263146cc-fmt-7533/crates/loom/src/cap_queue.rs:239:
+     /// Cancels one entry of this manager by its op id or an unambiguous prefix of it. A manager learns nothing of another's entries.
+     pub fn cancel(&mut self, manager_id: &str, op_id: &str) -> CancelResult {
+         self.prune();
+-        let own: Vec<(usize, &str)> =
+-            self.entries.iter().enumerate().filter(|(_, (_, e))| e.queued.manager_id == manager_id).map(|(i, (_, e))| (i, e.queued.op_id.as_str())).collect();
++        let own: Vec<(usize, &str)> = self
++            .entries
++            .iter()
++            .enumerate()
++            .filter(|(_, (_, e))| e.queued.manager_id == manager_id)
++            .map(|(i, (_, e))| (i, e.queued.op_id.as_str()))
++            .collect();
+         let exact = own.iter().find(|(_, id)| *id == op_id);
+         let matches: Vec<&(usize, &str)> = match exact {
+             Some(found) => vec![found],
+Diff in <home>/loom-judge/263146cc-fmt-7533/crates/loom/tests/cap_drain_registry.rs:12:
+ use loom::cap_queue::{CapQueue, CapQueueEntry, ReviewTarget};
+ use loom_pty::fake::FakeBackend;
+ use loom_pty::{PtyBackend, SpawnSpec};
+-use loom_session::{ClaimKey, ClaimMode, Clock, ExitRecord, Held, RecordFuture, SessionConfig, SessionRecorder, SessionRegistry, StartWithError};
++use loom_session::{
++    ClaimKey, ClaimMode, Clock, ExitRecord, Held, RecordFuture, SessionConfig, SessionRecorder, SessionRegistry, StartWithError,
++};
+ use tokio::sync::oneshot;
+ 
+ type TestResult<T = ()> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
+Diff in <home>/loom-judge/263146cc-fmt-7533/crates/loom/tests/cap_drain_registry.rs:112:
+     async fn start_predecessor(&self) -> TestResult {
+         let backend: Arc<dyn PtyBackend> = Arc::new(FakeBackend::new());
+         let claim = ClaimKey::new(ClaimMode::Spawn, held("t", "m"));
+-        self.registry.start_with("p", claim, backend, SessionConfig::default(), |_| Ok::<_, Infallible>(spec())).await.map_err(|e| format!("{e:?}"))?;
++        self.registry
++            .start_with("p", claim, backend, SessionConfig::default(), |_| Ok::<_, Infallible>(spec()))
++            .await
++            .map_err(|e| format!("{e:?}"))?;
+         Ok(())
+     }
+ 
+EXIT-fmt=1
+EXIT=1

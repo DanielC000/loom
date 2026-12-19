@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=3412500KB min=524288KB waited=0s at 2026-12-08T09:00:56.565Z
+judgebox run, commit 8979881e85b42cd370ab1746f1a311025243c957 tree 407dae3e354830cd87c3107c4c02cf85fcbd7e92 (card f6235db9, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10587228 kB
+Diff in <home>/loom-judge/f6235db9-fmt-51085/crates/loom-session/tests/start_with.rs:406:
+     let (prepare, release) = gated(None, entered);
+     let resume = go(&registry, "p", claim(ClaimMode::Resume, Some("t"), Some("m")).excluding("p"), prepare);
+     in_prepare.await.unwrap();
+-    let recycle = refusal(go(&registry, "s", claim(ClaimMode::Recycle, Some("t"), Some("m")).excluding("p"), |_| Ok(spec())).await.unwrap());
++    let recycle =
++        refusal(go(&registry, "s", claim(ClaimMode::Recycle, Some("t"), Some("m")).excluding("p"), |_| Ok(spec())).await.unwrap());
+     assert_eq!((&recycle.kind, recycle.transient), (&ClaimRefusal::SpawnInFlight, true));
+     assert_eq!(recycle.message(), "worker_recycle: taskId 't' already has a spawn or recycle in flight; retry once it settles");
+     assert!(registry.get("s").is_none(), "the refused recycle reserved nothing");
+EXIT-fmt=1
+EXIT=1

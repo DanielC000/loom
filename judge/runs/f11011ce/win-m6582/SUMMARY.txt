@@ -1,0 +1,6 @@
+sourceTree=20c13b161ca3e9a6ebf807a2e4973b7a0c80c483
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=spawn::node_code::tests::a_file_another_handle_holds_with_no_sharing_is_ebusy	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=6f8430a3cbd5d752c003892aae4fec3b6936365d	run=48161294137.1

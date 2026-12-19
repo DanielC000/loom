@@ -1,0 +1,14 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-keys"],
+  "testFilter": [
+    "envelope::tests::a_parent_that_is_a_regular_file_is_a_path_free_unwritable_refusal"
+  ],
+  "expectTests": [
+    "envelope::tests::a_parent_that_is_a_regular_file_is_a_path_free_unwritable_refusal"
+  ],
+  "expectOses": ["windows"],
+  "tag": "cargo-win",
+  "retention_days": 7
+}

@@ -1,0 +1,43 @@
+RAM-GATE FreePhysicalMemory=2397608KB min=524288KB waited=0s at 2026-12-10T16:55:05.179Z
+judgebox run, commit a153f50d4a16278fc006b096c7e5008cfe8189d1 tree cbb5393c76f0ae8e2dc248b33768a25751dd78bf (card 2fe0d8a9, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/2fe0d8a9/mutants.json m6894 m6895 m6896 m6897
+MEM MemAvailable: 11453452 kB
+== control (unmutated): loom lib recover::nul_scan::prepass::tests::  ran=9 failed=0
+== m6894 one-lane-only  file=crates/loom/src/recover/nul_scan/prepass.rs  filter=recover::nul_scan::prepass::tests::
+-      for _ in 0..lanes.clamp(1, total.max(1)) {
++      for _ in 0..1 {
+m6894 KILLED ran=9 failed=2
+test recover::nul_scan::prepass::tests::one_hung_lane_does_not_hold_back_the_scans_the_other_lanes_finish ... FAILED
+test recover::nul_scan::prepass::tests::the_scans_run_in_exactly_the_lanes_asked_for ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 544 filtered out; finished in 14.00s
+thread 'recover::nul_scan::prepass::tests::one_hung_lane_does_not_hold_back_the_scans_the_other_lanes_finish' (839129) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:141:5:
+  left: []
+ right: ["w1", "w2", "w3"]
+thread 'recover::nul_scan::prepass::tests::the_scans_run_in_exactly_the_lanes_asked_for' (839130) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:104:5:
+== control (unmutated): loom lib recover::nul_scan::scan::tests::  ran=11 failed=0
+== m6895 a-failed-status-call-is-an-empty-listing  file=crates/loom/src/canonical_git.rs  filter=recover::nul_scan::scan::tests::
+-              Some(0) => Ok(out.stdout),
++              _ => Ok(out.stdout),
+m6895 KILLED ran=11 failed=1
+test recover::nul_scan::scan::tests::a_directory_that_git_cannot_read_is_not_scanned_and_is_never_a_clean_scan ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 542 filtered out; finished in 0.11s
+thread 'recover::nul_scan::scan::tests::a_directory_that_git_cannot_read_is_not_scanned_and_is_never_a_clean_scan' (840009) panicked at crates/loom/src/recover/nul_scan/scan/tests.rs:167:5:
+  left: Some(NulScan { count: 0, tracked_count: 0, untracked_count: 0, paths: [], untracked_paths: [] })
+ right: None
+== m6896 a-clean-stop-is-scanned  file=crates/loom/src/recover/nul_scan/prepass.rs  filter=recover::nul_scan::prepass::tests::
+-      !clean_stop && workers > 0
++      workers > 0
+m6896 KILLED ran=9 failed=1
+test recover::nul_scan::prepass::tests::a_scan_is_started_only_after_an_unclean_stop_and_only_for_a_boot_with_workers ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 544 filtered out; finished in 0.30s
+thread 'recover::nul_scan::prepass::tests::a_scan_is_started_only_after_an_unclean_stop_and_only_for_a_boot_with_workers' (840479) panicked at crates/loom/src/recover/nul_scan/prepass/tests.rs:168:5:
+== control (unmutated): loom lib recover::task::tests::  ran=12 failed=0
+== m6897 a-stop-does-not-end-the-wait-for-the-scan  file=crates/loom/src/recover/task.rs  filter=recover::task::tests::
+-                      _ = cancel.cancelled() => return,
++                      _ = std::future::pending::<()>() => return,
+m6897 KILLED ran=12 failed=1
+test recover::task::tests::a_stop_ends_the_wait_for_the_scan_without_a_resume ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 541 filtered out; finished in 0.00s
+thread 'recover::task::tests::a_stop_ends_the_wait_for_the_scan_without_a_resume' (841136) panicked at crates/loom/src/recover/task/tests.rs:266:5:
+EXIT-mutants=0
+EXIT=0

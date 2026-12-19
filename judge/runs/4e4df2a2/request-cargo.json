@@ -1,0 +1,31 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-session", "loom-store"],
+  "testFilter": [
+    "tests::a_stalled_actor",
+    "tests::a_hook_sent_while",
+    "tests::a_failed_start_discards",
+    "tests::the_start_buffer",
+    "session_lifecycle::tests::",
+    "spawn::hook_consumer::",
+    "spawn::hook_lane::"
+  ],
+  "expectTests": [
+    "tests::a_stalled_actor_refuses_droppable_hooks_at_the_soft_cap_and_never_drops_the_rest",
+    "tests::a_hook_sent_while_the_start_is_spawning_reaches_the_session_in_order",
+    "tests::a_failed_start_discards_the_hooks_it_kept",
+    "tests::the_start_buffer_is_bounded_and_never_discards_a_hook_that_must_be_kept",
+    "session_lifecycle::tests::the_first_engine_id_of_a_session_is_written_resumable_with_no_event",
+    "session_lifecycle::tests::a_different_engine_id_rotates_the_row_and_files_one_event_keyed_by_the_parent_or_the_session",
+    "spawn::hook_consumer::tests::a_session_start_records_the_engine_id_then_the_first_ready_and_announces_each_after_its_commit",
+    "spawn::hook_consumer::tests::a_session_start_that_arrives_while_the_start_is_in_flight_still_takes_effect",
+    "spawn::hook_consumer::tests::a_session_start_with_another_id_rotates_the_engine_id_and_keeps_the_first_ready_stamp",
+    "spawn::hook_consumer::tests::a_repeated_session_start_with_the_same_id_changes_and_announces_nothing",
+    "spawn::hook_consumer::tests::a_session_start_that_names_no_engine_id_makes_the_session_ready_and_records_no_id",
+    "spawn::hook_consumer::tests::the_session_layer_never_drops_exactly_what_the_gateway_queue_never_drops",
+    "spawn::hook_lane::tests::turns_of_one_session_begin_in_the_order_they_were_taken_whatever_order_they_are_polled_in"
+  ],
+  "tag": "4e4df2a2-cargo",
+  "retention_days": 7
+}

@@ -1,0 +1,7 @@
+sourceTree=da8573a12cdac2f717e732c548eab8908d9aa230
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=914 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=59b204f76c44735c867cc640932e7fe27b818d01	run=47758436362.1
+windows-cargo	EXIT=101	tests=907 passed, 1 failed, 0 ignored	failedTests=sys::tests::a_pid_beyond_what_the_platform_can_address_is_not_confirmed_dead	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=59b204f76c44735c867cc640932e7fe27b818d01	run=47758436362.1

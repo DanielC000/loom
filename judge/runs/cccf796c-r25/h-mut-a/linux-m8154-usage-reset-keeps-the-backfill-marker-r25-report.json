@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8154-usage-reset-keeps-the-backfill-marker-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset",
+  "check": "(5) a boot with the reset marker gone clears the stale sample, re-seeds one per session with usage, none for zero (TS L258, L261, L351-L353, L366) -- expected {\"737467ac-efe9-496e-82c8-9805e5ab8732\":[1,1350,540,260,130],\"3119003c-1353-48de-9715-af284667c580\":[1,800,350,0,0]} got {}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) a boot with the reset marker gone clears the stale sample, re-seeds one per session with usage, none for zero (TS L258, L261, L351-L353, L366) -- expected {\"27a10fda-26f9-4645-a923-808ed72c8765\":[1,1350,540,260,130],\"5eef5eb4-f884-4d78-848b-fce753580e30\":[1,800,350,0,0]} got {}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) a boot with the reset marker gone clears the stale sample, re-seeds one per session with usage, none for zero (TS L258, L261, L351-L353, L366) -- expected {\"94347bab-d4ac-4757-b3cd-a3505591c333\":[1,1350,540,260,130],\"613d57a0-b131-4a07-8acd-42dcd9822b2d\":[1,800,350,0,0]} got {}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "fb13fe926da1689ee5ed38b449e82af978d8ff3b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T21:27:58.099Z"
+ }
+]

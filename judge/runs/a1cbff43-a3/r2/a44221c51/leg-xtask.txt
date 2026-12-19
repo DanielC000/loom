@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=1690092KB min=524288KB waited=1s at 2026-12-05T12:27:02.143Z
+# command: nice -n 10 cargo xtask check
+# cwd: <home>/loom-judge/r-a1cbff43-145118137
+# TMPDIR: <home>/loom-judge/r-a1cbff43-145118137-tmp
+# source sha: a44221c511466b699b9214f7b1213cf345470cd8 tree: 101df86c93dcbb249ec95cf3ffda72e802239ee6
+# MemAvailable kB at start: 11738828
+xtask check: ok
+EXIT=0
+EXIT=0

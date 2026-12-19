@@ -1,0 +1,84 @@
+RAM-GATE FreePhysicalMemory=4723068KB min=524288KB waited=0s at 2026-12-13T12:36:12.172Z
+judgebox run, commit 77b5ba9e891c97056739625775c94f4e0b2e978e tree 8ce44bebdeb4dbd58750f9531493e14f33d15efe (card b9aa738d, leg mutants3, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: pnpm install --frozen-lockfile && timeout 5400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b9aa738d/mutants-3.json m7400 m7401 m7402 m7403 m7405 m7369
+MEM MemAvailable: 9474360 kB
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 2.2s using pnpm v10.6.4
+== control (unmutated): loom-store lib a_refused_  ran=9 failed=0
+== m7400 L2: the savepoint is only released on failure, never rolled back (ROLLBACK TO dropped)  file=crates/loom-store/src/repo.rs  filter=a_refused_
+-  conn.execute_batch(&format!("ROLLBACK TO {name}; RELEASE {name}"))?;
++  conn.execute_batch(&format!("RELEASE {name}"))?;
+m7400 KILLED ran=9 failed=2
+test exit_archive::tests::a_refused_board_read_purge_leaves_the_worker_unarchived_and_its_board_read ... FAILED
+test exit_archive::tests::a_refused_banner_leaves_no_orphaned_fleet_event_and_the_manager_exited ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 995 filtered out; finished in 0.49s
+thread 'exit_archive::tests::a_refused_board_read_purge_leaves_the_worker_unarchived_and_its_board_read' (2034798) panicked at crates/loom-store/src/exit_archive/tests.rs:248:5:
+  left: Some("2026-12-13T12:37:43.998Z")
+ right: None
+thread 'exit_archive::tests::a_refused_banner_leaves_no_orphaned_fleet_event_and_the_manager_exited' (2034797) panicked at crates/loom-store/src/exit_archive/tests.rs:236:5:
+== m7401 L2: no savepoint around the archive, its error is only logged  file=crates/loom-store/src/exit_archive.rs  filter=a_refused_
+-  best_effort(conn, "exit_archive", &what, |conn| archive_on_exit(conn, id))
++  { if let Err(error) = archive_on_exit(conn, id) { tracing::error!(%error, "{what}"); } Ok(()) }
+m7401 KILLED ran=9 failed=2
+test exit_archive::tests::a_refused_board_read_purge_leaves_the_worker_unarchived_and_its_board_read ... FAILED
+test exit_archive::tests::a_refused_banner_leaves_no_orphaned_fleet_event_and_the_manager_exited ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 995 filtered out; finished in 0.56s
+thread 'exit_archive::tests::a_refused_board_read_purge_leaves_the_worker_unarchived_and_its_board_read' (2035203) panicked at crates/loom-store/src/exit_archive/tests.rs:248:5:
+  left: Some("2026-12-13T12:37:51.020Z")
+ right: None
+thread 'exit_archive::tests::a_refused_banner_leaves_no_orphaned_fleet_event_and_the_manager_exited' (2035202) panicked at crates/loom-store/src/exit_archive/tests.rs:236:5:
+== control (unmutated): loom-store lib whose_spawn_failed  ran=3 failed=0
+== m7402 L5: the archive runs before the failure's event while the banner stays the last write (only the event order is swapped)  file=crates/loom-store/src/session_exit.rs  filter=whose_spawn_failed
+-  write_spawn_failure(tx, id, failure)?;
++  archive_on_exit_isolated(tx, id)?; write_spawn_failure_event(tx, id, failure)?; return Ok(state);
+m7402 KILLED ran=3 failed=2
+test exit_archive::tests::an_archived_session_whose_spawn_failed_keeps_the_failure_and_is_archived ... FAILED
+test exit_archive::tests::a_kept_visible_manager_whose_spawn_failed_files_the_failure_event_before_the_orphaned_fleet_event ... FAILED
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 1001 filtered out; finished in 0.12s
+thread 'exit_archive::tests::an_archived_session_whose_spawn_failed_keeps_the_failure_and_is_archived' (2036014) panicked at crates/loom-store/src/exit_archive/tests.rs:189:5:
+  left: None
+ right: Some("spawn failed")
+thread 'exit_archive::tests::a_kept_visible_manager_whose_spawn_failed_files_the_failure_event_before_the_orphaned_fleet_event' (2036013) panicked at crates/loom-store/src/exit_archive/tests.rs:181:5:
+== m7403 L6 (spare): only the spawn failure's lastError write is back under ?, the event stays best-effort  file=crates/loom-store/src/session_exit.rs  filter=a_refused_
+-  fn write_spawn_failure(conn: &Connection, id: &str, failure: &SpawnFailureWrite) -> Result<(), StoreError> {
++  fn write_spawn_failure(conn: &Connection, id: &str, failure: &SpawnFailureWrite) -> Result<(), StoreError> { conn.execute("UPDATE sessions SET last_error = ?1 WHERE id = ?2", rusqlite::params![failure.last_error, id])?; best_effort(conn, "exit_spawn_event", "m", |conn| write_spawn_failure_event(conn, id, failure))?; return Ok(());
+m7403 KILLED ran=9 failed=1
+test session_exit::tests::a_refused_last_error_leaves_the_event_the_exit_row_and_the_archive ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 995 filtered out; finished in 0.38s
+thread 'session_exit::tests::a_refused_last_error_leaves_the_event_the_exit_row_and_the_archive' (2036570) panicked at crates/loom-store/src/session_exit.rs:201:9:
+== m7405 L6: the whole spawn-failure write (lastError and event) is back under ? inside the exit transaction  file=crates/loom-store/src/session_exit.rs  filter=a_refused_
+-  fn write_spawn_failure(conn: &Connection, id: &str, failure: &SpawnFailureWrite) -> Result<(), StoreError> {
++  fn write_spawn_failure(conn: &Connection, id: &str, failure: &SpawnFailureWrite) -> Result<(), StoreError> { conn.execute("UPDATE sessions SET last_error = ?1 WHERE id = ?2", rusqlite::params![failure.last_error, id])?; write_spawn_failure_event(conn, id, failure)?; return Ok(());
+m7405 KILLED ran=9 failed=2
+test session_exit::tests::a_refused_last_error_leaves_the_event_the_exit_row_and_the_archive ... FAILED
+test session_exit::tests::a_refused_spawn_failure_event_leaves_the_exit_row_the_last_error_and_the_archive ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 995 filtered out; finished in 0.62s
+thread 'session_exit::tests::a_refused_last_error_leaves_the_event_the_exit_row_and_the_archive' (2036986) panicked at crates/loom-store/src/session_exit.rs:201:9:
+thread 'session_exit::tests::a_refused_spawn_failure_event_leaves_the_exit_row_the_last_error_and_the_archive' (2036987) panicked at crates/loom-store/src/session_exit.rs:187:9:
+== m7369 F1 re-spec as a MOVE: with a spawn failure the archive decision runs BEFORE the failure write (no extra archive)  file=crates/loom-store/src/session_exit.rs  filter=whose_spawn_failed
+-  write_spawn_failure(tx, id, failure)?;
++  archive_on_exit_isolated(tx, id)?; write_spawn_failure(tx, id, failure)?; return Ok(state);
+m7369 KILLED ran=3 failed=2
+test exit_archive::tests::a_kept_visible_manager_whose_spawn_failed_ends_with_the_whole_banner ... FAILED
+test exit_archive::tests::a_kept_visible_manager_whose_spawn_failed_files_the_failure_event_before_the_orphaned_fleet_event ... FAILED
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 1001 filtered out; finished in 0.11s
+thread 'exit_archive::tests::a_kept_visible_manager_whose_spawn_failed_ends_with_the_whole_banner' (2037370) panicked at crates/loom-store/src/exit_archive/tests.rs:170:5:
+  left: Some("spawn failed")
+ right: Some("[loom:orphaned-fleet] This manager exited while 1 worker(s)/child session(s) were still live — they are now parentless. Resume this session (it will re-adopt them), or start a manager for this project and have the Platform Lead (session_adopt_orphaned_workers) or the owner (POST /api/s
+thread 'exit_archive::tests::a_kept_visible_manager_whose_spawn_failed_files_the_failure_event_before_the_orphaned_fleet_event' (2037371) panicked at crates/loom-store/src/exit_archive/tests.rs:181:5:
+EXIT-mutants3=0
+EXIT=0

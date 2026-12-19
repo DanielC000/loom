@@ -1,0 +1,9 @@
+--- a/crates/loom-fspath/src/lib.rs
++++ b/crates/loom-fspath/src/lib.rs
+@@ -58,5 +58,5 @@
+ #[cfg(windows)]
+ fn anchored(path: &Path) -> PathBuf {
+-    let normalised = verbatim_backslashed(path);
++    let normalised = path.to_path_buf();
+     let mut rest = normalised.components().peekable();
+     let mut head = PathBuf::new();

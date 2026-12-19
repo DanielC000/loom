@@ -1,0 +1,99 @@
+RAM-GATE FreePhysicalMemory=5179652KB min=2621440KB waited=0s at 2026-12-16T19:14:11.553Z
+fatal: path 'judge/runs/0676103d/w-m00/SUMMARY.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m00/SUMMARY.txt
+fatal: path 'judge/runs/0676103d/w-m00/logs-mutant-m00-control-identity.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m00/logs-mutant-m00-control-identity.txt
+fatal: path 'judge/runs/0676103d/w-m00/provenance.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m00/provenance.txt
+fatal: path 'judge/runs/0676103d/w-m00/report.json' exists on disk, but not in 'HEAD'
+MISMATCH w-m00/report.json
+fatal: path 'judge/runs/0676103d/w-m00/run.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m00/run.txt
+fatal: path 'judge/runs/0676103d/w-m7601/failure-1.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7601/failure-1.txt
+fatal: path 'judge/runs/0676103d/w-m7601/failure-2.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7601/failure-2.txt
+fatal: path 'judge/runs/0676103d/w-m7601/failure-3.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7601/failure-3.txt
+fatal: path 'judge/runs/0676103d/w-m7601/logs-mutant-m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-boot-r40.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7601/logs-mutant-m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-boot-r40.txt
+fatal: path 'judge/runs/0676103d/w-m7601/provenance.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7601/provenance.txt
+fatal: path 'judge/runs/0676103d/w-m7601/report.json' exists on disk, but not in 'HEAD'
+MISMATCH w-m7601/report.json
+fatal: path 'judge/runs/0676103d/w-m7601/run.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7601/run.txt
+fatal: path 'judge/runs/0676103d/w-m7602/failure-1.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7602/failure-1.txt
+fatal: path 'judge/runs/0676103d/w-m7602/failure-2.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7602/failure-2.txt
+fatal: path 'judge/runs/0676103d/w-m7602/failure-3.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7602/failure-3.txt
+fatal: path 'judge/runs/0676103d/w-m7602/logs-mutant-m7602-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-landing-r40.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7602/logs-mutant-m7602-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-landing-r40.txt
+fatal: path 'judge/runs/0676103d/w-m7602/provenance.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7602/provenance.txt
+fatal: path 'judge/runs/0676103d/w-m7602/report.json' exists on disk, but not in 'HEAD'
+MISMATCH w-m7602/report.json
+fatal: path 'judge/runs/0676103d/w-m7602/run.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7602/run.txt
+fatal: path 'judge/runs/0676103d/w-m7603/failure-1.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7603/failure-1.txt
+fatal: path 'judge/runs/0676103d/w-m7603/failure-2.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7603/failure-2.txt
+fatal: path 'judge/runs/0676103d/w-m7603/failure-3.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7603/failure-3.txt
+fatal: path 'judge/runs/0676103d/w-m7603/logs-mutant-m7603-solo-advance-files-the-seeded-stray-notice-before-its-compare-and-set-r40.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7603/logs-mutant-m7603-solo-advance-files-the-seeded-stray-notice-before-its-compare-and-set-r40.txt
+fatal: path 'judge/runs/0676103d/w-m7603/provenance.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7603/provenance.txt
+fatal: path 'judge/runs/0676103d/w-m7603/report.json' exists on disk, but not in 'HEAD'
+MISMATCH w-m7603/report.json
+fatal: path 'judge/runs/0676103d/w-m7603/run.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7603/run.txt
+fatal: path 'judge/runs/0676103d/w-m7604/failure-1.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7604/failure-1.txt
+fatal: path 'judge/runs/0676103d/w-m7604/failure-2.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7604/failure-2.txt
+fatal: path 'judge/runs/0676103d/w-m7604/failure-3.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7604/failure-3.txt
+fatal: path 'judge/runs/0676103d/w-m7604/logs-mutant-m7604-solo-advance-files-the-seeded-stray-notice-before-its-repopath-guard-r40.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7604/logs-mutant-m7604-solo-advance-files-the-seeded-stray-notice-before-its-repopath-guard-r40.txt
+fatal: path 'judge/runs/0676103d/w-m7604/provenance.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7604/provenance.txt
+fatal: path 'judge/runs/0676103d/w-m7604/report.json' exists on disk, but not in 'HEAD'
+MISMATCH w-m7604/report.json
+fatal: path 'judge/runs/0676103d/w-m7604/run.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7604/run.txt
+fatal: path 'judge/runs/0676103d/w-m7606/failure-1.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7606/failure-1.txt
+fatal: path 'judge/runs/0676103d/w-m7606/failure-2.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7606/failure-2.txt
+fatal: path 'judge/runs/0676103d/w-m7606/failure-3.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7606/failure-3.txt
+fatal: path 'judge/runs/0676103d/w-m7606/logs-mutant-m7606-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-batch-r40.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7606/logs-mutant-m7606-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-batch-r40.txt
+fatal: path 'judge/runs/0676103d/w-m7606/provenance.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7606/provenance.txt
+fatal: path 'judge/runs/0676103d/w-m7606/report.json' exists on disk, but not in 'HEAD'
+MISMATCH w-m7606/report.json
+fatal: path 'judge/runs/0676103d/w-m7606/run.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7606/run.txt
+fatal: path 'judge/runs/0676103d/w-m7607/logs-mutant-m7607-checkmainlinemove-does-not-wait-for-its-head-read-on-the-landing-corrected-r40.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7607/logs-mutant-m7607-checkmainlinemove-does-not-wait-for-its-head-read-on-the-landing-corrected-r40.txt
+fatal: path 'judge/runs/0676103d/w-m7607/provenance.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7607/provenance.txt
+fatal: path 'judge/runs/0676103d/w-m7607/report.json' exists on disk, but not in 'HEAD'
+MISMATCH w-m7607/report.json
+fatal: path 'judge/runs/0676103d/w-m7607/run.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7607/run.txt
+fatal: path 'judge/runs/0676103d/w-m7608/logs-mutant-m7608-checkmainlinemove-does-not-wait-for-its-head-read-on-the-boot-corrected-r40.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7608/logs-mutant-m7608-checkmainlinemove-does-not-wait-for-its-head-read-on-the-boot-corrected-r40.txt
+fatal: path 'judge/runs/0676103d/w-m7608/provenance.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7608/provenance.txt
+fatal: path 'judge/runs/0676103d/w-m7608/report.json' exists on disk, but not in 'HEAD'
+MISMATCH w-m7608/report.json
+fatal: path 'judge/runs/0676103d/w-m7608/run.txt' exists on disk, but not in 'HEAD'
+MISMATCH w-m7608/run.txt
+matched=86 mismatched=48 tip=38c7c519111b184f5f3d2587a64e9242569f3462
+EXIT=0

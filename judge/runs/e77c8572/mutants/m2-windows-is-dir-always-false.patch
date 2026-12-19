@@ -1,0 +1,13 @@
+diff --git a/crates/loom-pty/src/sys.rs b/crates/loom-pty/src/sys.rs
+index 88fe20a25..21710124a 100644
+--- a/crates/loom-pty/src/sys.rs
++++ b/crates/loom-pty/src/sys.rs
+@@ -133,7 +133,7 @@ fn handle_stat_impl(file: &std::fs::File) -> io::Result<FileStat> {
+         identity: FileIdentity { dev: u64::from(info.dwVolumeSerialNumber), ino: file_index(&info) },
+         mtime_ms,
+         nlink: u64::from(info.nNumberOfLinks),
+-        is_dir: info.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY != 0,
++        is_dir: info.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY != 0 && false,
+     })
+ }
+ 

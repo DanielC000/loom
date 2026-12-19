@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=4445568KB min=2621440KB waited=11s at 2026-12-01T17:03:30.153Z
+OK   m119-squash-refusal-drops-git-error  exit=1  killed (rule-3 confirmed) by merge-confirm-behind-main-needs-a-git-identity: x the reason starts with the failing step and carries git's identity error -- git merge --squash failed  200s
+OK   m187-green-periodic-gate-keeps-the-ungated-counter  exit=1  killed (rule-3 confirmed) by merge-gate-interval-counter-resets-after-a-green-periodic-gate: x ungated, ungated, gated, ungated again -- expected [[true,false,"gate-interval"],[true,false,"gate-interval"],[true,true,null],[true,false,"gate-int  569s
+OK   m226-docs-only-diff-is-no-longer-inert  exit=1  killed (rule-3 confirmed) by merge-gate-skips-a-docs-only-diff-and-records-it-as-skipped: x (A) the gate command never ran -- expected false got true  185s
+OK   m242-batch-index-lock-refusal-unflagged  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-present-index-lock: x the batch is refused as an index-lock refusal, landing nothing -- expected [false,true,null,[]] got [false,null,null,[]]  285s
+OK   m316-batch-landing-trailer-order-swapped  exit=1  killed (rule-3 confirmed) by contract-batch-landing-commit-messages: x golden messages -- contract-batch-landing-commit-messages.messages.txt  288s
+
+5/5 mutants killed (rule-3 confirmed) [5 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

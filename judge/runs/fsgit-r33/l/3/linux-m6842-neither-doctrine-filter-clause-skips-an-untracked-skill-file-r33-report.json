@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6842-neither-doctrine-filter-clause-skips-an-untracked-skill-file-r33",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise",
+  "check": "the two landed workers (the second with an untracked injected skill file) are finalized: worktree and branch gone, card done, one merge_done each -- expected {\"landed\":[[false,false],[false,false]],\"landedColumns\":[\"done\",\"done\"],\"landedMergeDone\":[1,1]} got {\"landed\":[[false,false],[true,true]],\"landedColumns\":[\"done\",\"done\"],\"landedMergeDone\":[1",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the two landed workers (the second with an untracked injected skill file) are finalized: worktree and branch gone, card done, one merge_done each -- expected {\"landed\":[[false,false],[false,false]],\"landedColumns\":[\"done\",\"done\"],\"landedMergeDone\":[1,1]} got {\"landed\":[[false,false],[true,true]],\"landedColumns\":[\"done\",\"done\"],\"landedMergeDone\":[1",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the two landed workers (the second with an untracked injected skill file) are finalized: worktree and branch gone, card done, one merge_done each -- expected {\"landed\":[[false,false],[false,false]],\"landedColumns\":[\"done\",\"done\"],\"landedMergeDone\":[1,1]} got {\"landed\":[[false,false],[true,true]],\"landedColumns\":[\"done\",\"done\"],\"landedMergeDone\":[1",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "85911de617109ffd6f5cfb3786fb94e32247385a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T13:32:45.912Z"
+ }
+]

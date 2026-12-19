@@ -1,0 +1,8 @@
+[
+  {"id":"m6824","name":"the-optional-locks-pin-is-never-pushed","file":"crates/loom/src/canonical_git/env.rs","old":"    out.push((OPTIONAL_LOCKS.into(), \"0\".into()));","new":"    let _unpinned = ();","crate":"loom","filter":"canonical_git::"},
+  {"id":"m6825","name":"an-ambient-optional-locks-is-not-stripped","file":"crates/loom/src/canonical_git/env.rs","old":"|| named(k, OPTIONAL_LOCKS, windows)","new":"|| false","crate":"loom","filter":"canonical_git::"},
+  {"id":"m6826","name":"the-optional-locks-pin-is-one","file":"crates/loom/src/canonical_git/env.rs","old":"(OPTIONAL_LOCKS.into(), \"0\".into())","new":"(OPTIONAL_LOCKS.into(), \"1\".into())","crate":"loom","filter":"canonical_git::"},
+  {"id":"m6827","name":"the-auto-refresh-pair-is-dropped-from-the-canonical-config","file":"crates/loom/src/canonical_git.rs","old":"const CANONICAL_CONFIG: [&str; 3] = [\"core.useReplaceRefs=false\", \"core.commitGraph=false\", \"diff.autoRefreshIndex=false\"];","new":"const CANONICAL_CONFIG: [&str; 2] = [\"core.useReplaceRefs=false\", \"core.commitGraph=false\"];","crate":"loom","filter":"canonical_git::"},
+  {"id":"m6828","name":"the-auto-refresh-pair-says-true","file":"crates/loom/src/canonical_git.rs","old":"\"diff.autoRefreshIndex=false\"]","new":"\"diff.autoRefreshIndex=true\"]","crate":"loom","filter":"canonical_git::"},
+  {"id":"m6829","name":"the-optional-locks-strip-ignores-the-windows-spelling","file":"crates/loom/src/canonical_git/env.rs","old":"|| named(k, OPTIONAL_LOCKS, windows)","new":"|| named(k, OPTIONAL_LOCKS, false)","crate":"loom","filter":"canonical_git::"}
+]

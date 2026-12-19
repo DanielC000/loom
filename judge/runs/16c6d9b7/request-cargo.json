@@ -1,0 +1,18 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-engine", "loom"],
+  "testFilter": [
+    "env::tests::",
+    "spawn_env::tests::"
+  ],
+  "expectTests": [
+    "env::tests::optional_git_locks_are_disabled_and_a_session_env_override_wins",
+    "env::tests::loom_adds_no_git_config_variable_of_its_own",
+    "env::tests::the_git_safety_and_encoding_vars_are_set_and_an_inherited_pager_is_overridden",
+    "spawn_env::tests::every_session_env_for_either_harness_on_either_os_disables_optional_git_locks_and_adds_no_git_config",
+    "spawn_env::tests::a_project_session_env_override_of_optional_git_locks_wins_for_either_harness"
+  ],
+  "tag": "16c6d9b7-cargo",
+  "retention_days": 7
+}

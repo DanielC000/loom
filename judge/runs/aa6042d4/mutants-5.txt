@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=2463464KB min=524288KB waited=1s at 2026-12-06T15:27:13.956Z
+# MemAvailable=10264376kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): d8677ea86fb6e4eec5a71832b7692f48014b676a
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 0770f2089898129b4bae3a31c0b95b2e5aaa0ed9
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 180288f327161a81064bd4c264283dd943d5ec2e954df487d269269563914f55
+== control (unmutated): loom-mcp setup_tools::tests::skills::  ran=16 failed=0
+== m5579 the-setup-skill-write-skips-the-guard  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  if let Err(refusal) = store.agent_write_guard(name) {
++  if let Err(refusal) = Ok::<(), loom_skills::AgentWriteRefusal>(()) {
+m5579 KILLED ran=16 failed=4
+test setup_tools::tests::skills::a_bundled_name_is_refused_with_its_text_and_the_bundled_copy_is_untouched ... FAILED
+test setup_tools::tests::skills::an_unreadable_bundled_set_refuses_every_write_with_the_new_text_and_writes_nothing ... FAILED
+test setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them ... FAILED
+test setup_tools::tests::skills::the_refusals_run_in_the_reference_order ... FAILED
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.10s
+thread 'setup_tools::tests::skills::a_bundled_name_is_refused_with_its_text_and_the_bundled_copy_is_untouched' (2350131) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:77:5:
+  left: Object {"ok": Bool(true), "name": String("worker"), "bundled": Bool(false), "skill": Object {"name": String("worker"), "description": String("a worker skill"), "bundled": Bool(true), "customized": Bool(true), "updateAvailable": Bool(false), "mdCustomized": Bool(true), "mdUpdateAvailable": Bo
+ right: Object {"error": String("\"worker\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI.")}
+thread 'setup_tools::tests::skills::an_unreadable_bundled_set_refuses_every_write_with_the_new_text_and_writes_nothing' (2350153) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:88:9:
+  left: Object {"ok": Bool(true), "name": String("note"), "bundled": Bool(false), "skill": Object {"name": String("note"), "description": String("a note skill"), "bundled": Bool(false), "provenance": String("agent")}}
+ right: Object {"error": String("skill writes are refused: the bundled skill set could not be read, so the skill cannot be checked against it — set LOOM_ASSET_SKILLS to a readable directory")}
+thread 'setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them' (2350173) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:269:5:
+  left: Null
+ right: "\"note\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI."
+thread 'setup_tools::tests::skills::the_refusals_run_in_the_reference_order' (2350175) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:106:5:
+  left: Null
+ right: "\"worker\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI."
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 0770f2089898129b4bae3a31c0b95b2e5aaa0ed9
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 180288f327161a81064bd4c264283dd943d5ec2e954df487d269269563914f55
+EXIT=0

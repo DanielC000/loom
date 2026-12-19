@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-deleting-a-project-takes-its-mainline-ledger-and-trust-keys  permanently deleting a project that has landed commits succeeds and removes its ledger rows and every mainline app_meta key it owns (watermark, trust, branch-gone boundary), while a sibling project's rows and a project that never landed are untouched  (6 checks, 3737ms)
+        x deleting the landed project -> HTTP 200 -- got 500: {"statusCode":500,"code":"SQLITE_CONSTRAINT_FOREIGNKEY","error":"Internal Server Error","message":"FOREIGN KEY constraint failed"}
+        x its ledger row is gone, not orphaned -- expected 0 got 1
+        x its trust, watermark and branch-gone boundary keys are gone -- expected [] got ["mainline-branch-trust:f8377ee0-3342-4da3-8304-bb7cb5e3390a:primary:main","mainline-watermark:f8377ee0-3342-4da3-8304-bb7cb5e3390a:primary","gone-branch-ledger-boundary:f8377ee0-3342-4da3-8304-bb7cb5e3390a:primary"]
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped
+
+--- stderr ---
+(node:20256) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

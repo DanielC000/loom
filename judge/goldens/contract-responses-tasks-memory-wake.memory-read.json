@@ -1,0 +1,34 @@
+{
+  "isError": false,
+  "data": {
+    "id": "<id:1>",
+    "projectId": "<id:2>",
+    "key": "contract-note",
+    "title": "Contract note",
+    "text": "Body of the note.",
+    "pinned": false,
+    "tags": [
+      "judge"
+    ],
+    "createdAt": "<ts>",
+    "updatedAt": "<ts>",
+    "lastRetrievedAt": null,
+    "retrievalCount": 0,
+    "version": 1,
+    "requestIds": null,
+    "triggerGlob": null,
+    "expiresAt": null,
+    "lastWriter": {
+      "sessionId": "<id:3>",
+      "role": null,
+      "agentName": "contract-writer"
+    },
+    "requestAnnotations": [],
+    "everDelivered": false,
+    "backlinks": [],
+    "unresolvedOutboundLinks": [],
+    "expired": false,
+    "mentions": [],
+    "mentionsTruncated": false
+  }
+}

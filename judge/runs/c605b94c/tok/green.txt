@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=1544224KB min=524288KB waited=1s at 2026-12-05T21:00:26.647Z
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running unittests src/lib.rs (<home>/loom-judge/r-c605b94c-a1/target/debug/deps/loom_gateway-5edb6d02a7fe6856)
+
+running 6 tests
+test token_sockets::tests::the_close_reasons_are_the_exact_strings_the_web_client_parses ... ok
+test token_sockets::tests::the_socket_is_registered_before_the_token_is_read_so_a_change_during_the_read_still_closes_it ... ok
+test token_sockets::tests::close_all_tells_only_that_tokens_sockets_and_forgets_them ... ok
+test token_sockets::tests::a_dropped_registration_leaves_the_registry ... ok
+test token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen ... ok
+test token_sockets::tests::a_token_that_changed_before_the_registration_is_refused_with_the_reason_its_route_would_have_sent ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 279 filtered out; finished in 0.07s
+
+EXIT=0
+EXIT=0

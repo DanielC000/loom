@@ -1,0 +1,11 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-usage-limits-reports-whether-the-usage-hold-latch-is-armed  GET /api/usage/limits adds exactly one boolean key, usageHoldArmed, to the usage status: false with no latch file, true for a fresh hit or a known future reset, false for an old hit, a passed reset or an empty object, true for a corrupt or non-object latch file, with no timestamp or path in the body, and it follows the platform recencyWindowMs  (14 checks, 5800ms)
+        x a corrupt or non-object latch file reads as armed, so the clear button stays reachable -- expected [["garbage text",true],["an empty file",true],["JSON null",true],["a JSON number",true]] got [["garbage text",true],["an empty file",true],["JSON null",false],["a JSON number",false]]
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:11010) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

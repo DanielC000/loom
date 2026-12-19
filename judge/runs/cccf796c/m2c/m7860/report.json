@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7860-topics-table-is-not-renamed-to-agents-r24",
+  "firstPass": "killed",
+  "scenario": "db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once",
+  "check": "(a) the topics table became agents and the profiles table is still there (TS L63 and L64) -- expected [true,false,true] got [true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the topics table became agents and the profiles table is still there (TS L63 and L64) -- expected [true,false,true] got [true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the topics table became agents and the profiles table is still there (TS L63 and L64) -- expected [true,false,true] got [true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3621a8da3cca60ba4fba1a1257c372ac89889828",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T06:02:15.180Z"
+ }
+]

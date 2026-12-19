@@ -1,0 +1,10 @@
+sourceTree=0b43c0c0aa8f3f080c28878f68e4e83710f436da
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=02a61d3ca7ed647bba79832ab936ce9382b0ec87	run=unset.unset
+linux-m6572-the-boot-sweep-scans-the-checked-out-branch-at-every-site-alone	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=02a61d3ca7ed647bba79832ab936ce9382b0ec87	run=unset.unset
+linux-m6577-the-boot-sweep-loses-its-unreadable-skip-and-ref-check	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=02a61d3ca7ed647bba79832ab936ce9382b0ec87	run=unset.unset
+linux-m6578-control-identity-fsgit-r30-new-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=02a61d3ca7ed647bba79832ab936ce9382b0ec87	run=unset.unset
+linux-m6647-the-boot-sweep-skips-a-worker-when-no-watermark-row-names-a-branch	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=02a61d3ca7ed647bba79832ab936ce9382b0ec87	run=unset.unset

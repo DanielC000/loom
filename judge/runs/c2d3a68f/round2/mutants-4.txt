@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=4313848KB min=524288KB waited=0s at 2026-12-06T20:46:16.786Z
+judgebox run, commit 8200d1a465a9e8867a0a0dec1a5b606068fe8ff9 tree 236059e03a60e7c0b86e187146965501717430dc (card c2d3a68f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: pnpm install --frozen-lockfile && nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/c2d3a68f/mutants.json m5802
+MEM MemAvailable: 11394024 kB
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.1s using pnpm v10.6.4
+== control (unmutated): loom lib stopping::tests::a_gateway_that_ends  ran=1 failed=0
+== m5802 a-request-queued-when-the-gateway-ends-is-not-recorded  file=crates/loom/src/stopping.rs  filter=stopping::tests::a_gateway_that_ends
+-  while let Ok(reason) = requests.try_recv() {
++  while let Ok(reason) = requests.try_recv().and_then(|_dropped| Err::<String, _>(tokio::sync::mpsc::error::TryRecvError::Empty)) {
+m5802 KILLED ran=1 failed=1
+test stopping::tests::a_gateway_that_ends_by_itself_still_records_what_was_asked_before_it_ended ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 44 filtered out; finished in 0.00s
+thread 'stopping::tests::a_gateway_that_ends_by_itself_still_records_what_was_asked_before_it_ended' (3337419) panicked at crates/loom/src/stopping.rs:320:40:
+EXIT-mutants=0
+EXIT=0

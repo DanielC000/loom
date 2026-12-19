@@ -1,0 +1,17 @@
+sourceTree=ce03222f8c5583c64245ae8871ea3fffb6806aa8
+snapshotTree=32bfca39ddf8dc1214925b3985a6f3d59c0bffa8
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom
+locked=true
+testFilter=recycle_settle::halted::owed,recycle::owed::tests,recycle::finish::tests::only_a_real,recycle::settle::tests::the_completion
+expectTests=resume::tests::recycle_settle::halted::owed::a_refusal_is_worded_as_a_count_only_once_it_is_durable,resume::tests::recycle_settle::halted::owed::the_fourth_recycle_proceeds_only_once_its_alert_is_durable,resume::tests::recycle_settle::halted::owed::two_faulting_owed_pairs_are_each_refused_and_counted_on_their_own,resume::tests::recycle_settle::halted::owed::an_unreadable_log_files_the_alert_and_the_recycle_proceeds,resume::tests::recycle_settle::halted::owed::an_unreadable_log_and_an_unwritable_alert_refuse_and_say_both,resume::tests::recycle_settle::halted::owed::a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert,resume::tests::recycle_settle::halted::owed::the_nudge_of_a_reopened_pair_names_the_lost_replacement,resume::tests::recycle_settle::halted::owed::a_pre_boot_pair_whose_timestamp_is_later_than_the_boot_still_gets_the_boot_scope,recycle::owed::tests::refusals_are_counted_per_pair_and_only_since_the_pairs_latest_stranded_alert,recycle::owed::tests::an_alert_of_another_reason_or_for_another_pair_neither_resets_the_count_nor_stands_for_it,recycle::owed::tests::a_recovery_closes_the_alert,recycle::finish::tests::only_a_real_finish_is_logged_as_finished,recycle::settle::tests::the_completion_nudge_names_the_workers_that_moved_and_only_those
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=13 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=192dac80f996b501d7e52aba1d3326e0d2afe917	run=49125521691.1

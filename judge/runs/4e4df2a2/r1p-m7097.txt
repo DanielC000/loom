@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=2612080KB min=524288KB waited=0s at 2026-12-12T10:40:23.184Z
+judgebox run, commit 30d72372f75a7076e79576dcc7948242940c714e tree a517885c7d435a611d2b7712c7623203f42de853 (card 4e4df2a2, leg mutants-r1, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/4e4df2a2/mutants-r1.json m7097
+MEM MemAvailable: 11159944 kB
+== control (unmutated): loom-engine lib transcript::tests  ran=24 failed=0
+== m7097 an-engine-id-may-start-with-a-non-alphanumeric  file=crates/loom-engine/src/transcript.rs  filter=transcript::tests
+-  id.starts_with(|c: char| c.is_ascii_alphanumeric()) && 
++  
+m7097 KILLED ran=24 failed=3
+test transcript::tests::an_engine_session_id_is_a_short_plain_token_that_cannot_read_as_a_flag ... FAILED
+test transcript::tests::the_engine_session_id_rule_is_the_ts_regex ... FAILED
+test transcript::tests::the_engine_session_id_verdicts_match_the_ts_port ... FAILED
+thread 'transcript::tests::an_engine_session_id_is_a_short_plain_token_that_cannot_read_as_a_flag' (1842081) panicked at crates/loom-engine/src/transcript/tests.rs:325:9:
+thread 'transcript::tests::the_engine_session_id_rule_is_the_ts_regex' (1842091) panicked at crates/loom-engine/src/transcript/tests.rs:340:9:
+  left: true
+ right: false
+EXIT-mutants-r1=0
+EXIT=0

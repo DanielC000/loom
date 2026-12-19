@@ -1,0 +1,27 @@
+RAM-GATE FreePhysicalMemory=2981536KB min=524288KB waited=0s at 2026-12-06T05:51:38.496Z
+judgebox run, commit cdb2b9111540cbeaee6cd5ab1745db484e31288b tree f9a09e5543fa5f0df3a1705dedc2d9d0203d8c47 (card ff6a862a, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11480260 kB
+== control (unmutated): loom-store connections::tests  ran=16 failed=0
+== k41 create-checks-the-name-then-seals-then-inserts-in-three-store-calls  file=crates/loom-store/src/connections.rs  filter=connections::tests
+-          self.call(move |conn| create_if_name_free(conn, new, seal)).await
+
++          if self.connection_get_by_name(new.name.clone()).await?.is_some() {
+            return Ok(CreateOutcome::NameTaken);
+        }
+        match self.call(move |_| Ok(seal())).await? {
+            Err(fault) => Ok(CreateOutcome::SealFailed(fault)),
+            Ok(sealed) => {
+                let mut new = new;
+                new.secret_blob = sealed;
+                self.connection_create(new).await.map(|row| CreateOutcome::Created(Box::new(row)))
+            }
+        }
+
+k41 KILLED ran=16 failed=1
+test connections::tests::concurrent_creates_of_one_name_make_one_row_because_the_check_and_the_insert_are_one_transaction ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 562 filtered out; finished in 0.58s
+thread 'connections::tests::concurrent_creates_of_one_name_make_one_row_because_the_check_and_the_insert_are_one_transaction' (331470) panicked at crates/loom-store/src/connections.rs:615:9:
+  left: (12, 0)
+ right: (1, 11)
+EXIT-mutants=0
+EXIT=0

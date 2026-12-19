@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8015-duplicate-report-files-a-card-without-pairs-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-memory-duplicate-ticker-files-one-card-updates-it-in-place-keeps-a-closed-pairs-reviewed-and-resurfaces-an-edited-pair",
+  "check": "(6) a corpus with no near-duplicate pair files no card although a sweep finished -- expected [] got [{\"id\":\"3cf8179b-135c-4ab2-97d8-7cdb775812f5\",\"projectId\":\"54f07b00-39e1-4256-9dbf-db48aaf65a1f\",\"title\":\"chore(memory): review likely-duplicate memory notes\",\"body\":\"This project's me",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(6) a corpus with no near-duplicate pair files no card although a sweep finished -- expected [] got [{\"id\":\"49494538-ebb9-456b-b96c-acf728b8517b\",\"projectId\":\"133138d7-b5e4-4b85-b462-36027f72781a\",\"title\":\"chore(memory): review likely-duplicate memory notes\",\"body\":\"This project's me",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(6) a corpus with no near-duplicate pair files no card although a sweep finished -- expected [] got [{\"id\":\"003a3334-68a5-4e66-9f39-f769ac6b36c5\",\"projectId\":\"32c1a1cf-a1bf-4de0-8977-cacaa79eca14\",\"title\":\"chore(memory): review likely-duplicate memory notes\",\"body\":\"This project's me",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "e77fa18828dceff4412f324d465ae5373ef1312b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:26:19.167Z"
+ }
+]

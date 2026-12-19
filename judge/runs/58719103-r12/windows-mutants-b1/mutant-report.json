@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m3413-session-stop-acts-on-the-raw-prefix",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_stop: the prefix stops the session it names, answers its full id and the session leaves live -- expected [null,true,\"e3d328ea-4bc9-42fd-855d-9516b37c2518\",true] got [\"session not found\",null,n",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_stop: the prefix stops the session it names, answers its full id and the session leaves live -- expected [null,true,\"9d086d12-6326-427f-a7fe-336975dedfb5\",true] got [\"session not found\",null,n",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_stop: the prefix stops the session it names, answers its full id and the session leaves live -- expected [null,true,\"f87d98d1-3d4f-4f0e-8fdf-ad531f05943b\",true] got [\"session not found\",null,n",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96b8f034e0d1dd1ca6f3df617ad1516b209cb233",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ },
+ {
+  "id": "m3414-session-reap-acts-on-the-raw-prefix",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_reap: the prefix reaps the worker it names exactly as the full id does -- expected [null,null,[\"enumerationAttempts\",\"killedPids\"]] got [\"session not found\",null,[\"error\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_reap: the prefix reaps the worker it names exactly as the full id does -- expected [null,null,[\"enumerationAttempts\",\"killedPids\"]] got [\"session not found\",null,[\"error\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_reap: the prefix reaps the worker it names exactly as the full id does -- expected [null,null,[\"enumerationAttempts\",\"killedPids\"]] got [\"session not found\",null,[\"error\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96b8f034e0d1dd1ca6f3df617ad1516b209cb233",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ },
+ {
+  "id": "m3415-session-message-acts-on-the-raw-prefix",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: the prefix reaches the session it names, answered delivered-live with no error -- expected [null,\"delivered-live\",1] got [\"session not found\",null,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: the prefix reaches the session it names, answered delivered-live with no error -- expected [null,\"delivered-live\",1] got [\"session not found\",null,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: the prefix reaches the session it names, answered delivered-live with no error -- expected [null,\"delivered-live\",1] got [\"session not found\",null,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96b8f034e0d1dd1ca6f3df617ad1516b209cb233",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ },
+ {
+  "id": "m3416-an-ambiguous-prefix-takes-the-first-match",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96b8f034e0d1dd1ca6f3df617ad1516b209cb233",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ },
+ {
+  "id": "m3417-the-ambiguity-error-names-one-candidate",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one",
+  "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected [\"ambiguous session id-prefix ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "96b8f034e0d1dd1ca6f3df617ad1516b209cb233",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:57.194Z"
+ }
+]

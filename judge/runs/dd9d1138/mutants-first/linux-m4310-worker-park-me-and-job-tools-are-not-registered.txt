@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9152012KB min=2621440KB waited=0s at 2026-12-04T20:32:06.758Z
+OK   m4310-worker-park-me-and-job-tools-are-not-registered  exit=1  killed (rule-3 confirmed) by contract-tools-list-worker: x golden orchestration -- contract-tools-list-worker.orchestration.json  41s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

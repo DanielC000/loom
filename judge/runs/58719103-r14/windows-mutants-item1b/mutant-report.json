@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3917-a-counts-only-list-all-tasks-records-no-board-read",
+  "firstPass": "killed",
+  "scenario": "mcp-the-lead-list-all-tasks-records-a-per-project-board-read-its-idle-nudge-digests",
+  "check": "(4) a countsOnly read moves the anchor past the card the earlier read did not see, so the delta is a measured zero -- [loom:board-delta] since your last board read (2026-12-01T21:21:57.006Z): 1 created (3febd16d).",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) a countsOnly read moves the anchor past the card the earlier read did not see, so the delta is a measured zero -- [loom:board-delta] since your last board read (2026-12-01T21:22:35.298Z): 1 created (12f47c86).",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) a countsOnly read moves the anchor past the card the earlier read did not see, so the delta is a measured zero -- [loom:board-delta] since your last board read (2026-12-01T21:23:13.989Z): 1 created (7aeca643).",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "884589cf1699b44d2b965af3e8b608d5be276e4e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ }
+]

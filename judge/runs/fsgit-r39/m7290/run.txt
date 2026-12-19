@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11039848KB min=2621440KB waited=0s at 2026-12-13T09:15:49.720Z
+OK   m7290-solo-guard-normalises-only-the-callers-path-noop-order-r39  exit=1  killed (rule-3 confirmed) by landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs: x the watermark advanced from the seed tip to the landed tip -- expected [true,true,{"branch":"master","sha":"25673d193883f1e58b4f6e1845bb00f2001f6e16  326s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

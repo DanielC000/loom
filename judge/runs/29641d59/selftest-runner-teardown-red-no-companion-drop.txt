@@ -1,0 +1,29 @@
+RAM-GATE FreePhysicalMemory=4188472KB min=2621440KB waited=1s at 2026-12-11T16:45:47.053Z
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-FOZ5ws\rt-red-check-1797007549608.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-FOZ5ws\rt-thrown-1797007549624.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-FOZ5ws\rt-no-checks-1797007549639.log
+[diag] rt-red-check: kept <home>\AppData\Local\Temp\rts-FOZ5ws\rt-red-check-1797007552023.log
+[diag] rt-thrown: kept <home>\AppData\Local\Temp\rts-FOZ5ws\rt-thrown-1797007552031.log
+[diag] rt-no-checks: kept <home>\AppData\Local\Temp\rts-FOZ5ws\rt-no-checks-1797007552042.log
+[diag] rt-teardown-only: kept <home>\AppData\Local\Temp\rts-FOZ5ws\rt-teardown-only-1797007552058.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-FOZ5ws\rt-leak-1797007556921.log
+[diag] rt-leak: kept <home>\AppData\Local\Temp\rts-FOZ5ws\rt-leak-1797007559255.log
+[diag] rt-restarts-the-shared-daemon: kept <home>\AppData\Local\Temp\rts-FOZ5ws\rt-restarts-the-shared-daemon-1797007566235.log
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: tier 4: the restart finds no earlier companion (expected [] got [{"sessionId":"b11f59af-996d-4eec-8b1c-f130b2391f37","configured":true,"tokenConfigured":false,"provisioned":true,"tokenLast4":"","name":"comp-22488-mxj7wkhy-1","channel":"in-app","allowedChatId":"","chatScope":"dm","bindingsSeeded":true,"autoRecycleOnExhaustion":false,"heartbeatIntervalMinutes":0,")
+
+false !== true
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/d3452556c34b/judge/tools/runner-teardown-selftest.mjs:97:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual'
+}
+
+Node.js v22.16.0
+EXIT=1

@@ -1,0 +1,36 @@
+# 070dec1a — the stop marker and the store's close assert the home pin
+
+Rust twin of primary card `6fbb1736` (TS commit `6e587f1c7`: both shutdown-marker writes guarded, `closeDb` skipped on a refusal, the marker written by tmp + rename). Follows `86dda757`, whose pin covered only the writes before the store opened.
+
+## The mechanism
+
+- ONE guarded writer for every stop marker, boot and teardown: `MarkerWriter::guarded(home, &progress)`. The guard (`BootProgress::marker_verdict`) runs INSIDE `shutdown_marker::store`, on the blocking pool, under the marker file lock, before any filesystem call (the directory creation included). It requires `home_locked && home_cleared && !home_refused`, then asserts the pin as stage `the stop marker`. A refusal, a guard error or a guard panic writes nothing, logs ONE line (the refusal text plus `(shutdown marker NOT written: <reason>)`) and never blocks or fails the stop (exit 0). This also closes the await that used to separate the boot-phase assertion from its write.
+- The marker is written by temp file + rename (`shutdown_marker::store`), so a link or hard link planted at `last-shutdown.json` is replaced, never written through. The temp file has a unique name (`<file>.<pid>.<ticket>.tmp`) and is created with `create_new` (O_EXCL): a link planted at that name makes the creation fail, and then NO marker is written (one log line), never a write through the link.
+- There is no unguarded writer in a production build: `MarkerWriter` always carries a guard (`MarkerWriter::guarded`), and `shutdown_marker::write` and `allow_all` exist only under `cfg(test)`. The integration tests build the guarded writer from the progress of the boot they ran.
+- A guard error or PANIC refuses the marker but does not set `home_refused`: the store's close re-asserts the pin itself. A transient I/O error while the pin is read fails closed for good (the marker is not written and the close leaks), so the next boot takes the crash-recovery path: a deliberate trade-off, the fail-safe direction.
+- A stop that arrives before the home is claimed and cleared writes no marker and logs at WARN (it was INFO before the writer was guarded).
+- The pin lives until the store's FINAL close, not until the boot's own writes end: `HomeClearance::hand_over` leaves its release to the close permit, and a boot that fails before the store opens still releases it by dropping the clearance.
+- The store's close asks its own permit. `Store::boot_locked_guarded(lock, guard, permit)` runs `permit` on the DB thread right before it closes the connection, whichever way the store ends (an explicit `close`, the last handle dropped by a boot a stop cancelled, the teardown). The permit (`boot::close_permit`) allows the close only if `!home_refused` AND `pin.assert("the store close")` passes NOW, so it never relies on a verdict that was computed earlier and can be stale; it then releases the pin. A refusal leaves the connection wrapped in `ManuallyDrop`, never unwrapped, so it is leaked to process exit. On POSIX SQLite resolves a link in the home path when it opens, so a close after a swap would unlink the CLAIMED home's `-wal`, never the swapped-to home's: the tests see the leak itself (the claimed wal survives the refused close) there, and the swapped-to home's files on a host that stores the path unresolved (Windows junctions): closing the last connection of a WAL database checkpoints it and unlinks `-wal`/`-shm` by the path it was opened at, which after a swap is the other home's. Connections to the home database at exit: the DB thread's read-write connection (permit-governed) and the periodic backup's read-only source handle in `copy_online`, which cannot checkpoint or unlink a WAL; the backup target is a file under `backups/`, not the home database. `Store::open` (read-only, no home claim) is never live in a daemon.
+
+The connection is held in `ManuallyDrop` from its open until the DB thread's own close (`Store::start` takes the `ManuallyDrop`; `Ending::drop` unwraps it only after the permit allowed it). A migration error or panic and a boot cancelled while the open job runs (its output dropped by nobody's await) therefore leak the connection instead of closing it with no permit asked (a review finding on the first round of this card, now fixed). A failed thread spawn drops `Ending`, which ASKS the permit like any other end (the connection is closed only if the permit allows it). `Ending`'s `Drop` asks the permit exactly once, also when a job's panic unwinds the thread.
+
+## Residuals
+
+- The window between the permit's answer and `drop(conn)` (the checkpoint, then the by-path unlink, on the same thread) is not closed: a swap landing there is the same class as the marker's guard→rename window.
+- The window between the guard and the rename inside the SAME blocking job is not closed (the TS twin has it too): a swap landing there puts the marker in the swapped-to home.
+- A refusal that lands after `BACKUP_TIMEOUT` (`loom-store/src/backup.rs`) is lost; see the `86dda757` record.
+- A crash between the temp file's creation and its rename leaves a unique `<file>.<pid>.<ticket>.tmp` behind; nothing sweeps it.
+- The ABA residual of the store and backup-source opens is narrowed by card `f7c02809` (`docs/decisions/f7c02809-*.md`) to a one-instant binding of the held file to the path; it is not closed against every race.
+
+## Do not
+
+- Do not ask the pin on the async side and then write: the answer must be the one the write acts on (`the_guard_is_asked_when_the_write_runs_not_when_it_is_requested`).
+- Do not touch the filesystem before the guard, the directory creation included (`a_refused_write_touches_no_filesystem_entry_not_even_the_directory`).
+- Do not write the marker in place (`a_hard_link_planted_at_the_marker_is_replaced_and_its_target_is_left_alone`).
+- Do not close the store on a stale "not refused": the permit asserts the pin itself (`a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved`).
+- Do not take the connection out of `ManuallyDrop` before the DB thread's close, and do not ask the permit anywhere but `Ending::drop` (`a_boot_cancelled_while_the_migrations_run_leaves_the_connection_open`).
+- Do not create the marker's temp file by a plain write or under a fixed name (`a_hard_link_planted_at_the_temp_name_is_never_written_through`).
+- Do not add an unguarded marker writer to a production build.
+- Do not drop the pin before the store's final close, and do not drop it after (it keeps a share of the home claim).
+
+Tests: `crates/loom/src/boot/pin_tests.rs` (a teardown stop with and without a swap, to a plain home and to the protected home; a refused stop after the store opened; a close after a swap with no stop; a boot cancelled while the open job still holds its finished connection, swapped at the test-only `loom.db migrated` seam of `Store::boot_locked_guarded`, so the swap lands after the migrations and the test is meaningful on Windows too) and `crates/loom/src/shutdown_marker.rs` (guard first, guard panic, guard under the lock, planted hard link, a link planted at the temp name). The `loom.db migrated` guard call exists only under the `test-hooks` feature of `loom-store` and its answer is ignored.

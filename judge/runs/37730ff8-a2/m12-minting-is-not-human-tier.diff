@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/lib.rs b/crates/loom-gateway/src/lib.rs
+index 07ae72a7f..f77acdc0e 100644
+--- a/crates/loom-gateway/src/lib.rs
++++ b/crates/loom-gateway/src/lib.rs
+@@ -76,7 +76,7 @@ pub fn gateway(state: AppState) -> Result<Gateway, String> {
+         .route(Tier::Public, Verb::Get, "/api/projects/{id}/board", api::board)
+         .route(Tier::Public, Verb::Get, "/ws/fleet", fleet::socket)
+         .route(Tier::Public, Verb::Get, "/api/gateway-tokens", gateway_token_routes::list)
+-        .route(Tier::Human, Verb::Post, "/api/gateway-tokens", gateway_token_routes::create)
++        .route(Tier::Public, Verb::Post, "/api/gateway-tokens", gateway_token_routes::create)
+         .route(Tier::Human, Verb::Post, "/api/gateway-tokens/{token_id}", gateway_token_routes::edit)
+         .route(Tier::Human, Verb::Post, "/api/gateway-tokens/{token_id}/rotate", gateway_token_routes::rotate)
+         .route(Tier::Human, Verb::Delete, "/api/gateway-tokens/{token_id}", gateway_token_routes::delete)

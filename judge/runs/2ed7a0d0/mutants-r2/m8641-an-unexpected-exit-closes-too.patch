@@ -1,0 +1,13 @@
+diff --git a/crates/loom-store/src/crash_recovery.rs b/crates/loom-store/src/crash_recovery.rs
+index a0a761408..2335d849f 100644
+--- a/crates/loom-store/src/crash_recovery.rs
++++ b/crates/loom-store/src/crash_recovery.rs
+@@ -127,7 +127,7 @@ pub struct CrashFiling {
+ /// The filing itself, inside the caller's transaction, AFTER the exit row is written.
+ fn file_exit(conn: &Connection, id: &str, filing: &CrashFiling) -> Result<ExitFiled, StoreError> {
+     let Some(session) = get(conn, id)? else { return Ok(ExitFiled::Nothing) };
+-    if filing.intended {
++    if true {
+         return Ok(if close_open_episode(conn, &session, &filing.roles)? { ExitFiled::EpisodeClosed } else { ExitFiled::Nothing });
+     }
+     if !resumable(&session, &filing.roles) || superseded_by_recycle(conn, id)? {

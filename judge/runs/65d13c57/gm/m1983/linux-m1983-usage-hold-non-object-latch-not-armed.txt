@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=14997708KB min=2621440KB waited=0s at 2026-12-18T12:43:11.223Z
+OK   m1983-usage-hold-non-object-latch-not-armed  exit=1  killed (rule-3 confirmed) by rest-usage-limits-reports-whether-the-usage-hold-latch-is-armed: x a corrupt or non-object latch file reads as armed, so the clear button stays reachable -- expected [["garbage text",true],["an empty file",true],["J  44s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

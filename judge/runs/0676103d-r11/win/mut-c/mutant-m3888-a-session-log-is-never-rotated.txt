@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  session-log-is-rotated-to-one-prior-generation-when-it-is-over-the-size-limit-at-reopen  with a one-byte rotation limit a resume moves the earlier log to <id>.log.1 untouched and starts a new log, and the next resume replaces that file with the log the stop left, keeping one generation  (9 checks, 8366ms)
+        x (rotate 1) the first log is now <id>.log.1 byte for byte -- expected "\n--- session log reopened 2026-12-01T15:44:54.847Z (fresh spawn) ---\n\u001b[?9001h\u001b[?1004h\u001b[?25l\u001b[2J\u001b[m\u001b[H\u001b]0;C:\\WINDOWS\\system32\\cmd.exe \u0007\u001b[?25hJudge fake Claude Code\r\n? for shortcuts\r\njudge-pid 23340\r\n> ^\u001b[?9001l\u001b[?1004lC" got undefined
+        x (rotate 1) the new log does not carry the first log's text and opens with a resume line -- expected [false,["resume"]] got [true,["fresh spawn","resume"]]
+        x (rotate 2) <id>.log.1 is now the second log byte for byte, so only one prior generation stays -- expected [true,false] got [false,false]
+        x (rotate 2) the newest log opens with a resume line and carries neither earlier log -- expected [["resume"],false,false] got [["fresh spawn","resume","resume"],true,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:36500) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] session-log-is-rotated-to-one-prior-generation-when-it-is-over-the-size-limit-at-reopen: kept <home>\AppData\Local\Temp\judge-failures\session-log-is-rotated-to-one-prior-generation-when-it-is-over-the-size-limit-at-1796139900544.log
+
+EXIT=1

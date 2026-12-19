@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-ba86075c413971e80bd2fe36fe7822df8ea48997-b959662a-lane1/packages/daemon/.judge-mutant-m7281-solo-first-sight-ignores-a-rebind-to-another-repo-r38/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  landing-advances-the-watermark-when-the-repopath-is-rebound-to-its-trailing-separator-spelling-while-the-gate-runs  a landing on a seeded project that is PATCHed to the same repo with a trailing separator while its gate runs merges and advances the watermark to the landed tip  (6 checks, 46358ms)
+FAIL  landing-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs  a first landing whose project is PATCHed to a different repo while its gate runs still merges but seeds no watermark under the key that now names the other repo  (6 checks, 26077ms)
+        x no watermark was seeded -- expected null got {"branch":"master","sha":"d4af2bb1f709a9fdb19048974ecee9f317d51252"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:614737) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] landing-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-while-the-gate-runs: kept <home>/loom-judge/r-ba86075c413971e80bd2fe36fe7822df8ea48997-b959662a/out-kept-failures/landing-first-sight-seeds-nothing-when-the-repopath-is-rebound-to-another-repo-w-1797143447114.log
+
+EXIT=1

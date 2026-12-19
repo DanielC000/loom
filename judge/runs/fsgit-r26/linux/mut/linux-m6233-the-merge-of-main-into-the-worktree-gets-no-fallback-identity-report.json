@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6233-the-merge-of-main-into-the-worktree-gets-no-fallback-identity",
+  "firstPass": "killed",
+  "scenario": "merge-main-into-the-worktree-with-no-git-identity-commits-under-the-fallback-identity",
+  "check": "the worktree's head is a merge commit of the branch and main -- expected 3 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the worktree's head is a merge commit of the branch and main -- expected 3 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the worktree's head is a merge commit of the branch and main -- expected 3 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "73ef6b5e53f016d1b39350286a06e9851fa44835",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T03:49:14.735Z"
+ }
+]

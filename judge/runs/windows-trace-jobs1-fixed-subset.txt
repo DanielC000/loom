@@ -1,0 +1,22 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  audit-and-card-policy-reads  audit timelines and card-policy views answer 404 for unknown ids and an empty shape for a card with no policy, and waivers validate their body  (13 checks, 1786ms)
+  TREE n=4 ws=226MB commit=440MB | conhost:2/12/2 daemon:1/157/278 judge:1/57/161
+PASS  audit-surface-and-role-gate  an auditor session mounts exactly the audit tools, and no other role reaches the audit router  (12 checks, 24495ms)
+  TREE n=8 ws=532MB commit=709MB | conhost:2/11/2 daemon:1/178/326 judge:1/59/160 powershell:4/284/222
+PASS  audit-list-sessions-and-transcripts  list_sessions lists sessions across projects as bounded summaries with scope, state and project filters, and transcript_read pages a live or archived transcript and refuses a short prefix and a path escape  (21 checks, 15244ms)
+  TREE n=8 ws=573MB commit=743MB | conhost:2/13/2 daemon:1/200/346 judge:1/63/164 powershell:4/298/232
+PASS  audit-repo-reads  repo_read_file, repo_grep and repo_glob read the source repo with bounds and refuse paths that leave it, binary files and bad patterns  (20 checks, 5330ms)
+  TREE n=6 ws=399MB commit=587MB | conhost:2/10/2 daemon:1/189/310 judge:1/65/168 powershell:2/134/107
+PASS  audit-requests-list  requests_list reads the whole Requests inbox across projects without consuming it, filters, pages and projects fields, and reports the human's answer  (14 checks, 16415ms)
+  TREE n=8 ws=574MB commit=742MB | conhost:2/13/2 daemon:1/211/350 judge:1/67/168 powershell:4/283/222
+PASS  audit-suggest-preset-and-end-me  preset_suggestion_suggest files a pending suggestion once and dedupes against suggestions and presets, and end_me stops the auditor's own session  (8 checks, 9137ms)
+  TREE n=8 ws=470MB commit=748MB | conhost:3/23/4 daemon:2/230/457 judge:1/67/168 powershell:2/150/119
+PASS  audit-file-finding-on-the-dev-platform-home  audit_file_finding files a severity-tagged card onto the reserved Platform board once per title, refuses nothing it should accept, and an end_me with no scan report files its own low-severity finding  (11 checks, 20340ms)
+  TREE n=8 ws=264MB commit=506MB | conhost:4/30/5 daemon:1/144/264 git:2/22/68 judge:1/68/168
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 11233ms)
+  TREE n=8 ws=572MB commit=743MB | conhost:2/16/3 daemon:1/204/352 judge:1/68/168 powershell:4/285/221
+PASS  companion-session-state-scope-and-order  sessions_status state live equals the default, exited and all stay inside the granted project, and an exited page is capped newest first with a true total  (15 checks, 29264ms)
+  TREE n=0 ws=0MB commit=0MB | 
+
+9/9 scenarios green, 127 checks, 0 skipped
+judge exit 0

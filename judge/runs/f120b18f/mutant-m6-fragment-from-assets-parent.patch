@@ -1,0 +1,13 @@
+diff --git a/crates/loom-skills/src/inject/env.rs b/crates/loom-skills/src/inject/env.rs
+--- a/crates/loom-skills/src/inject/env.rs
++++ b/crates/loom-skills/src/inject/env.rs
+@@ -122,7 +122,7 @@ impl InjectEnv {
+     /// (`<home>/tmp`). With no package assets directory there is no fragment: the path is empty, which reads as a missing file (@decision f120b18f).
+     pub fn for_home(store: SkillStore, worktrees_dir: PathBuf) -> Self {
+-        let fragment =
+-            store.package_assets().map_or_else(PathBuf::new, |assets| assets.join("skill-fragments").join("obsidian-preflight.md"));
++        let fragment =
++            store.assets_dir().parent().map_or_else(PathBuf::new, |assets| assets.join("skill-fragments").join("obsidian-preflight.md"));
+         let scratch = store.home().join("tmp");
+         Self::new(store, worktrees_dir, fragment, scratch)
+     }

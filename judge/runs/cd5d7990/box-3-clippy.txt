@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=1833548KB min=524288KB waited=0s at 2026-12-18T12:23:28.872Z
+judgebox run, commit 0a6283c70ac8f561767f06858f433c2e21bad11c tree 1bd68162312441e50f4f7eff31958286cf244542 (card cd5d7990, leg clippy, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 157902348
+MEM MemAvailable: 11158448 kB
+    Checking loom-fspath v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-fspath)
+    Checking loom-sqlite-handle v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-sqlite-handle)
+    Checking loom-pty v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-pty)
+    Checking loom-authz v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-authz)
+    Checking loom-contract v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-contract)
+   Compiling loom v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom)
+    Checking xtask v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/xtask)
+    Checking loom-session v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-session)
+    Checking loom-store v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-store)
+    Checking loom-skills v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-skills)
+    Checking loom-keys v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-keys)
+    Checking loom-setup-host v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-setup-host)
+    Checking loom-engine v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-engine)
+    Checking loom-mcp v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/cd5d7990-clippy-752/crates/loom-gateway)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 28.78s
+EXIT-clippy=0
+EXIT-leg-clippy=0
+EXIT=0

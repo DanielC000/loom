@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7081-a-rebind-keeps-the-withheld-marker",
+  "firstPass": "killed",
+  "scenario": "db-finalize-withheld-marker-is-cleared-by-the-watermark-reset-route-a-repo-path-rebind-and-a-project-delete-and-only-for-that-project",
+  "check": "a rebind of the repo path clears that project's marker and no other -- expected [true,false,false,true] got [true,false,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a rebind of the repo path clears that project's marker and no other -- expected [true,false,false,true] got [true,false,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a rebind of the repo path clears that project's marker and no other -- expected [true,false,false,true] got [true,false,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "87b23935bd2a469eadcc2e27cf93d8fd189d8971",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T10:24:34.594Z"
+ }
+]

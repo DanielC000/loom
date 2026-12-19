@@ -1,0 +1,86 @@
+RAM-GATE FreePhysicalMemory=3632212KB min=524288KB waited=0s at 2026-12-16T19:20:35.506Z
+judgebox run, commit 5d2ae839b54180f7a6642cd49002c486c5c322eb tree a875c5e9729908169774836ddeb0de36a0fa0e1a (card 0cce76a6, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11323260 kB
+== control (unmutated): loom lib orchestration::tests::the_wake_ticker_ends_after  ran=1 failed=0
+== w05 wake-ticker-stopped-before-the-runner  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::the_wake_ticker_ends_after
+-          let scheduler = match self.scheduler {
+            Booted::Running(runner) => Some(runner.stop(bounds.scheduler, forced).await),
+            Booted::Disabled | Booted::GatesMissing => None,
+        };
+        Stopped { scheduler, wake: self.wake.stop(bounds.wake).await }
++          let wake = self.wake.stop(bounds.wake).await;
+        let scheduler = match self.scheduler {
+            Booted::Running(runner) => Some(runner.stop(bounds.scheduler, forced).await),
+            Booted::Disabled | Booted::GatesMissing => None,
+        };
+        Stopped { scheduler, wake }
+w05 KILLED ran=1 failed=1
+test orchestration::tests::the_wake_ticker_ends_after_the_schedule_runner ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1132 filtered out; finished in 30.50s
+thread 'orchestration::tests::the_wake_ticker_ends_after_the_schedule_runner' (2736067) panicked at crates/loom/src/orchestration/tests.rs:82:76:
+== control (unmutated): loom lib park_wake::a_plain_wake_resumes_while_orchestration_is_paused  ran=1 failed=0
+== w13r a-plain-wake-is-held-by-the-pause-at-the-host  file=crates/loom/src/wake/park.rs  filter=park_wake::a_plain_wake_resumes_while_orchestration_is_paused
+-      async fn resume_plain(&self, session_id: &str, decided_at: KillEpoch) -> Result<WakeResume, WakeFailure> {
+
++      async fn resume_plain(&self, session_id: &str, decided_at: KillEpoch) -> Result<WakeResume, WakeFailure> {
+        if self.pause.is_paused(session_id) {
+            return Err(WakeFailure::Deferred(paused_text()));
+        }
+
+w13r KILLED ran=1 failed=1
+test resume::tests::park_wake::a_plain_wake_resumes_while_orchestration_is_paused ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1132 filtered out; finished in 0.56s
+thread 'resume::tests::park_wake::a_plain_wake_resumes_while_orchestration_is_paused' (2740558) panicked at crates/loom/src/resume/tests/park_wake.rs:252:58:
+== control (unmutated): loom lib kill_in_flight::a_park_wake_is_held_by_a_pause_latched_after_its_own_check  ran=1 failed=0
+== w25 a-plain-wake-is-held-by-the-pause-at-the-claim  file=crates/loom/src/wake/park.rs  filter=kill_in_flight::a_park_wake_is_held_by_a_pause_latched_after_its_own_check
+-  pause_exempt: true, ..ResumeOpts::default() };
++  pause_exempt: false, ..ResumeOpts::default() };
+w25 KILLED ran=1 failed=1
+test resume::tests::kill_in_flight::a_park_wake_is_held_by_a_pause_latched_after_its_own_check_and_a_plain_wake_is_not ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1132 filtered out; finished in 0.43s
+thread 'resume::tests::kill_in_flight::a_park_wake_is_held_by_a_pause_latched_after_its_own_check_and_a_plain_wake_is_not' (2742041) panicked at crates/loom/src/resume/tests/kill_in_flight.rs:487:29:
+== control (unmutated): loom lib park_wake::a_wake_decided_after_a_kill_all_that_was_lifted  ran=1 failed=0
+== w26 private-latch-for-the-wake-host  file=crates/loom/src/orchestration.rs  filter=park_wake::a_wake_decided_after_a_kill_all_that_was_lifted
+-  ParkWakeHost::new(store, resume.clone(), self.pause_control(), nudges, plans)
++  ParkWakeHost::new(store, resume.clone(), Arc::new(PauseLatch::new()), nudges, plans)
+w26 KILLED ran=1 failed=1
+test resume::tests::park_wake::a_wake_decided_after_a_kill_all_that_was_lifted_resumes_a_parked_worker_and_a_plain_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1132 filtered out; finished in 0.17s
+thread 'resume::tests::park_wake::a_wake_decided_after_a_kill_all_that_was_lifted_resumes_a_parked_worker_and_a_plain_one' (2743566) panicked at crates/loom/src/resume/tests/park_wake.rs:289:56:
+== control (unmutated): loom lib park_wake::a_pause_that_lands_while_a_park_wake_waits  ran=1 failed=0
+== w27 a-park-wake-claim-reads-no-pause  file=crates/loom/src/spawn/claim.rs  filter=park_wake::a_pause_that_lands_while_a_park_wake_waits
+-  (paused && !admission.pause_exempt).then(
++  (paused && !admission.pause_exempt && mode != ClaimMode::ParkWake).then(
+w27 KILLED ran=1 failed=1
+test resume::tests::park_wake::a_pause_that_lands_while_a_park_wake_waits_for_the_resume_lock_stops_it_spawning ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1132 filtered out; finished in 1.50s
+thread 'resume::tests::park_wake::a_pause_that_lands_while_a_park_wake_waits_for_the_resume_lock_stops_it_spawning' (2744444) panicked at crates/loom/src/resume/tests/park_wake.rs:164:39:
+== control (unmutated): loom lib background::tests  ran=1 failed=0
+== w28 the-stop-order-ends-recovery-before-the-tickers  file=crates/loom/src/background.rs  filter=background::tests
+-  [Stage::Tickers, Stage::Recovery, Stage::Watcher, Stage::Nudges, Stage::Recycler];
++  [Stage::Recovery, Stage::Tickers, Stage::Watcher, Stage::Nudges, Stage::Recycler];
+w28 KILLED ran=1 failed=1
+test background::tests::the_background_ends_tickers_then_recovery_then_watcher_then_nudges_then_recycler ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1132 filtered out; finished in 0.00s
+thread 'background::tests::the_background_ends_tickers_then_recovery_then_watcher_then_nudges_then_recycler' (2747727) panicked at crates/loom/src/background/tests.rs:18:5:
+  left: [Recovery, Tickers, Watcher, Nudges, Recycler]
+ right: [Tickers, Recovery, Watcher, Nudges, Recycler]
+== control (unmutated): loom lib orchestration::tests::the_lifecycle_and_the_claim_builder  ran=1 failed=0
+== w29 private-latch-for-the-claim-builder  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::the_lifecycle_and_the_claim_builder
+-  ClaimBuilder::new(store, runtime, merges, self.pause_control())
++  ClaimBuilder::new(store, runtime, merges, Arc::new(PauseLatch::new()))
+w29 KILLED ran=1 failed=1
+test orchestration::tests::the_lifecycle_and_the_claim_builder_read_the_latch_a_kill_sets ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1132 filtered out; finished in 0.95s
+thread 'orchestration::tests::the_lifecycle_and_the_claim_builder_read_the_latch_a_kill_sets' (2748835) panicked at crates/loom/src/orchestration/tests.rs:275:5:
+  left: (1, 0)
+ right: (1, 1)
+== w30 private-latch-for-the-recycler-lifecycle  file=crates/loom/src/orchestration.rs  filter=orchestration::tests::the_lifecycle_and_the_claim_builder
+-  Lifecycle { draining, boot_seq, pause: self.pause_control() }
++  Lifecycle { draining, boot_seq, pause: Arc::new(PauseLatch::new()) }
+w30 KILLED ran=1 failed=1
+test orchestration::tests::the_lifecycle_and_the_claim_builder_read_the_latch_a_kill_sets ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1132 filtered out; finished in 0.66s
+thread 'orchestration::tests::the_lifecycle_and_the_claim_builder_read_the_latch_a_kill_sets' (2749259) panicked at crates/loom/src/orchestration/tests.rs:274:5:
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=2818768KB min=524288KB waited=0s at 2026-12-08T02:56:19.522Z
+collected 2 files into judge/runs/fsgit-r26/linux/scn
+linux-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=f7eb6cdc3d61abb8cb8278a8503c895e6b50d244	run=unset.unset
+EXIT=0

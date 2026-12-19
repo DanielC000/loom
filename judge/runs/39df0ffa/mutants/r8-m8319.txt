@@ -1,0 +1,102 @@
+RAM-GATE FreePhysicalMemory=4512308KB min=524288KB waited=0s at 2026-12-17T17:43:35.064Z
+# source sha (git get-tar-commit-id of the uploaded archive): 04e7d6c4275a21c6df45742a71d5f220039238bf
+# leg: mutant  args: m8319.patch loom-session actor::tests
+DISK-FREE-KB 119416012
+MEM MemAvailable: 11393816 kB
+ crates/loom-session/src/actor.rs |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+   Compiling syn v3.0.10
+   Compiling log v0.4.35
+   Compiling tracing v0.1.44
+   Compiling portable-pty v0.9.0
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling tokio v1.54.1
+   Compiling thiserror v2.0.21
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/r-39df0ffa-r8/tree-mutant/crates/loom-pty)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/r-39df0ffa-r8/tree-mutant/crates/loom-session)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.56s
+     Running unittests src/lib.rs (<home>/loom-judge/r-39df0ffa-mutant-target/debug/deps/loom_session-96551da4167747c0)
+
+running 48 tests
+test actor::tests::a_command_left_in_the_channel_at_the_end_gets_the_dead_session_answer ... ok
+test actor::tests::a_dead_session_drops_what_it_is_given ... ok
+test actor::tests::a_context_exhausted_block_is_published_with_the_composers_give_up_deadline ... ok
+test actor::tests::a_busy_session_queues_and_the_turn_end_drains_in_order ... ok
+test actor::tests::a_drain_hold_set_while_booting_is_still_in_force_once_ready ... ok
+test actor::tests::a_flush_takes_the_whole_queue_once_oldest_first ... ok
+test actor::tests::a_draft_typed_while_booting_is_still_in_force_once_ready ... ok
+test actor::tests::a_handed_off_arrival_never_runs_its_delivery_marker_and_the_drain_tail_does ... ok
+test actor::tests::a_head_insert_goes_first_without_a_leapfrog ... ok
+test actor::tests::a_human_message_is_refused_by_a_modal_hold_set_while_booting ... ok
+test actor::tests::a_held_entry_waits_while_a_later_arrival_goes_out ... ok
+test actor::tests::a_human_message_is_refused_while_a_modal_holds_the_screen_and_an_agent_one_queues ... ok
+test actor::tests::a_lift_without_the_note_frees_the_session_and_sends_nothing ... ok
+test actor::tests::a_note_that_a_drain_hold_would_race_is_queued_not_written ... ok
+test actor::tests::a_human_submit_hold_queues_an_arrival_until_it_passes ... ok
+test actor::tests::a_parked_session_with_no_turn_to_replay_is_told_so_with_the_ts_text ... ok
+test actor::tests::a_replay_on_a_stopping_session_is_queued_not_written ... ok
+test actor::tests::a_rate_limited_stop_failure_ends_the_turn_and_holds_the_queue_undrained ... ok
+test actor::tests::a_replay_that_a_drain_hold_would_race_is_queued_with_its_sender_and_route_not_written ... ok
+test actor::tests::a_requeued_arrival_is_framed_as_a_possible_duplicate_and_drains_alone ... ok
+test actor::tests::a_resume_lifts_the_hold_and_replays_the_killed_turn_ahead_of_the_held_queue ... ok
+test actor::tests::a_resume_on_a_busy_session_replays_nothing ... ok
+test actor::tests::a_resume_on_an_ended_session_is_false_and_writes_nothing ... ok
+test actor::tests::a_resume_with_no_turn_to_replay_drains_what_was_held_and_queues_the_note_behind_it ... ok
+test actor::tests::a_same_sender_arrival_is_spliced_next_to_its_sender_and_the_run_drains_as_one_turn ... ok
+test actor::tests::a_retry_wait_is_published_with_the_earliest_give_up_deadline ... ok
+test actor::tests::a_second_resume_never_sends_a_finished_turn_again ... ok
+test actor::tests::a_session_stopped_while_booting_stays_not_ready_until_it_is ... ok
+test actor::tests::a_session_that_has_a_turn_to_replay_is_never_sent_the_note ... ok
+test actor::tests::a_stop_clears_the_queue_and_holds_every_later_drain ... ok
+test actor::tests::a_stop_failure_that_is_not_a_cap_ends_the_turn_and_drains_without_holding ... ok
+test actor::tests::a_stop_bumps_the_submit_generation_each_time_it_is_asked ... ok
+test actor::tests::an_actor_started_with_the_hold_queues_every_input_until_the_resume ... ok
+test actor::tests::an_arrival_drained_through_the_queue_behind_a_held_entry_runs_its_delivery_marker ... ok
+test actor::tests::an_enqueue_on_a_stopping_session_is_queued_and_never_dropped ... ok
+test actor::tests::an_exhausted_session_lets_only_the_composer_through ... ok
+test actor::tests::an_idle_ready_session_hands_a_message_over_at_once_as_one_bracketed_paste ... ok
+test actor::tests::every_command_left_at_the_end_gets_the_answer_an_exited_actor_gives ... ok
+test actor::tests::every_drained_member_is_marked_delivered_even_when_a_marker_fails ... ok
+test actor::tests::the_byte_bound_is_measured_at_plan_time_not_at_enqueue ... ok
+test actor::tests::the_drain_clears_an_expired_human_submit_deadline_and_the_viewers_read_does_not ... ok
+test actor::tests::identical_output_chunks_wake_no_snapshot_watcher_and_a_real_change_does ... ok
+test actor::tests::the_exited_phase_carries_the_same_code_as_the_exit_record ... ok
+test actor::tests::the_note_is_not_sent_to_a_busy_session_nor_when_there_was_no_hold_nor_twice ... FAILED
+test actor::tests::the_plan_and_the_write_use_the_generation_before_the_submit_increments_it ... ok
+test actor::tests::two_system_messages_never_share_a_turn ... ok
+test actor::tests::updating_a_queued_messages_hold_is_honoured_by_the_planner ... ok
+test actor::tests::an_exit_ready_with_an_enqueue_ends_the_session_before_the_write ... ok
+
+failures:
+
+---- actor::tests::the_note_is_not_sent_to_a_busy_session_nor_when_there_was_no_hold_nor_twice stdout ----
+
+thread 'actor::tests::the_note_is_not_sent_to_a_busy_session_nor_when_there_was_no_hold_nor_twice' (1957538) panicked at crates/loom-session/src/actor.rs:1246:9:
+nor is the note kept for later
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    actor::tests::the_note_is_not_sent_to_a_busy_session_nor_when_there_was_no_hold_nor_twice
+
+test result: FAILED. 47 passed; 1 failed; 0 ignored; 0 measured; 154 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p loom-session --lib`
+     Running tests/start_with.rs (<home>/loom-judge/r-39df0ffa-mutant-target/debug/deps/start_with-99c12d65182e45a4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 23 filtered out; finished in 0.00s
+
+   Doc-tests loom_session
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-session --lib`
+EXIT-mutant-m8319.patch=101
+EXIT=101
+EXIT=0

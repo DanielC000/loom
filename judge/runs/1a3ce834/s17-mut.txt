@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=2949192KB min=524288KB waited=0s at 2026-12-13T01:18:19.117Z
+judgebox run, commit 8d370b9e68f9bdadf50069b42c3d8960241f87ca tree c51b8f018a29dfd89c12e9722afe78cf2136334c (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7215 m7192
+MEM MemAvailable: 11257000 kB
+== control (unmutated): loom recycle_carry a_durable_message_recorded_between_the_read_and_the_flush  ran=1 failed=0
+== m7215 a durable record written between the read and the flush is not re-read  file=crates/loom/src/recycle/carry.rs  filter=a_durable_message_recorded_between_the_read_and_the_flush
+-  add_late_records(store, old, &mut durable).await;
++  let _ = &mut durable;
+m7215 KILLED ran=1 failed=1
+test a_durable_message_recorded_between_the_read_and_the_flush_is_carried ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.32s
+thread 'a_durable_message_recorded_between_the_read_and_the_flush_is_carried' (4119622) panicked at crates/loom/tests/recycle_carry.rs:289:5:
+== control (unmutated): loom lib a_manager_is_recycled_at_most_once  ran=1 failed=0
+== m7192 the anti-double-recycle check under the gate is dropped  file=crates/loom/src/resume/recycle.rs  filter=a_manager_is_recycled_at_most_once
+-  finds the first one's successor.
+        if inner.store.session_has_successor(old.id.clone()).await? {
++  finds the first one's successor.
+        if inner.store.session_has_successor(old.id.clone()).await? && false {
+m7192 BAD-SPEC old occurs 0 times
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,21 @@
+sourceTree=b0bfa05d8650592dc4fc474923ba5764911a25cb
+snapshotTree=b43df2715a2825c6194e0de5d6559ba8cec513a0
+jobsPlanned=9
+mode=mutants
+tag=r41-mut
+oses=windows
+mutantsRun=m00-control-identity,m7610-own-row-cleanup-only-path-passes-no-expected-branch-tip-r41,m7611-own-row-cleanup-only-path-runs-only-when-the-worktree-is-gone-r41,m7612-git-writer-lease-wrapper-never-resumes-the-lease-r41,m7613-git-writer-checkout-runs-without-the-lease-wrapper-r41,m7614-git-writer-createbranch-runs-without-the-lease-wrapper-r41,m7615-git-writer-commit-runs-without-the-lease-wrapper-r41,m7616-remove-worktree-no-longer-unlocks-before-it-prunes-r41,m7617-boot-pass-b-reuses-pass-a-s-project-map-r41
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=1	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=2749acd909b85fe0d5a384e13a39d92e8ac9bf3d	run=49910590627.1
+windows-m7610-own-row-cleanup-only-path-passes-no-expected-branch-tip-r41	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=2749acd909b85fe0d5a384e13a39d92e8ac9bf3d	run=49910590627.1
+windows-m7611-own-row-cleanup-only-path-runs-only-when-the-worktree-is-gone-r41	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=2749acd909b85fe0d5a384e13a39d92e8ac9bf3d	run=49910590627.1
+windows-m7612-git-writer-lease-wrapper-never-resumes-the-lease-r41	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=2749acd909b85fe0d5a384e13a39d92e8ac9bf3d	run=49910590627.1
+windows-m7613-git-writer-checkout-runs-without-the-lease-wrapper-r41	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=2749acd909b85fe0d5a384e13a39d92e8ac9bf3d	run=49910590627.1
+windows-m7614-git-writer-createbranch-runs-without-the-lease-wrapper-r41	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=2749acd909b85fe0d5a384e13a39d92e8ac9bf3d	run=49910590627.1
+windows-m7615-git-writer-commit-runs-without-the-lease-wrapper-r41	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=2749acd909b85fe0d5a384e13a39d92e8ac9bf3d	run=49910590627.1
+windows-m7616-remove-worktree-no-longer-unlocks-before-it-prunes-r41	EXIT=1	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=2749acd909b85fe0d5a384e13a39d92e8ac9bf3d	run=49910590627.1
+windows-m7617-boot-pass-b-reuses-pass-a-s-project-map-r41	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=2749acd909b85fe0d5a384e13a39d92e8ac9bf3d	run=49910590627.1

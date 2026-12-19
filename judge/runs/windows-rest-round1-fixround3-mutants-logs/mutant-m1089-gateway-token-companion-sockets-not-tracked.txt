@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  e2e-gateway-token-lifecycle-closes-sockets  revoke, pause, rotate and delete each close a token's live sockets with 1008 and a named reason; a name edit closes nothing; the dead credential is refused afterwards  (47 checks, 49008ms)
+        x revoked: /ws/companion is closed 1008 with the named reason -- expected {"code":1008,"reason":"gateway token revoked"} got null
+        x paused: /ws/companion is closed 1008 with the named reason -- expected {"code":1008,"reason":"gateway token paused"} got null
+        x rotated: /ws/companion is closed 1008 with the named reason -- expected {"code":1008,"reason":"gateway token rotated"} got null
+        x deleted: /ws/companion is closed 1008 with the named reason -- expected {"code":1008,"reason":"gateway token deleted"} got null
+
+0/1 scenarios green (stopped at first red: --bail), 47 checks, 0 skipped
+
+--- stderr ---
+(node:1688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m1982-spa-fallback-off/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json  with a built web dist the daemon serves its index shell at the root, a built asset with the javascript content type and its exact bytes, the shell again for an unknown client route and a nested deep link, a JSON 404 (never the shell) for an unknown /api path, and a registered API route still answers beside it  (10 checks, 1087ms)
+        x an unknown client route answers 200 with the shell -- expected [200,"<!doctype html><html><head><title>Loom</title></head><body><div id=\"root\"></div><script type=\"module\" src=\"/assets/index-abc123.js\"></script></body></html>"] got [404,"{\"error\":\"not found\"}"]
+        x a nested deep link answers 200 with the shell -- expected [200,"<!doctype html><html><head><title>Loom</title></head><body><div id=\"root\"></div><script type=\"module\" src=\"/assets/index-abc123.js\"></script></body></html>"] got [404,"{\"error\":\"not found\"}"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3872) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json: kept <home>/work/loom/loom/out-kept-failures-linux-m1982-spa-fallback-off/rest-web-shell-is-served-with-an-spa-fallback-and-api-misses-stay-json-1797653438493.log
+
+EXIT=1

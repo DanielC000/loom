@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=25778372KB min=524288KB waited=0s at 2026-12-19T16:06:10.815Z
+# source sha (git get-tar-commit-id of the uploaded archive): c7d1677855ed47312b66b2ae026c8ae8b88f8586
+# leg: xtask  args: 
+DISK-FREE-KB 115037452
+MEM MemAvailable: 11281580 kB
+xtask check: ok
+EXIT-xtask=0
+EXIT=0
+EXIT=0

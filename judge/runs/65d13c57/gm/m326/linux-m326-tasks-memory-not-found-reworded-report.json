@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m326-tasks-memory-not-found-reworded",
+  "firstPass": "killed",
+  "scenario": "contract-responses-tasks-memory-wake",
+  "check": "golden memory-read-unknown -- contract-responses-tasks-memory-wake.memory-read-unknown.json",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "golden memory-read-unknown -- contract-responses-tasks-memory-wake.memory-read-unknown.json",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "golden memory-read-unknown -- contract-responses-tasks-memory-wake.memory-read-unknown.json",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70bbecb2d20fb5e5bbdf2739995ca316d8baba41",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T12:19:27.311Z"
+ }
+]

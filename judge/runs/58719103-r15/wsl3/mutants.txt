@@ -1,0 +1,13 @@
+RAM-GATE MemAvailable=7460416KB min=2621440KB waited=0s at 2026-12-02T17:41:08.713Z
+SKIP m4121-the-win32-comparison-key-keeps-the-case-of-a-path  SKIPPED (platform): only killable on win32, this host is linux — comparisonKey folds case only on win32; on POSIX the mutant changes nothing and the scenario skips its case-flipped check
+BAD  m4151-the-root-itself-refusal-counts-the-root-as-matched  exit=0  SURVIVED  8s
+OK   m4152-a-no-options-diffbranch-leaves-out-the-patch  exit=1  killed (rule-3 confirmed) by mcp-worker-merge-with-fulldiff-inlines-the-patch-of-a-small-branch: x (4) the diff route of a worker with no worktree answers the branch diff: totals, stat rows, the whole patch, no uncommitted flag -- expected [200,1,  131s
+OK   m4153-memory-list-rows-carry-mentions  exit=1  killed (rule-3 confirmed) by mcp-memory-read-lists-what-a-note-shares-with-another-live-note-by-card-decision-and-path: x (10) memory_list answers the notes, and no row carries a mentions field -- expected [true,false] got [true,true]  43s
+OK   m4154-the-uncommitted-worker-diff-has-an-empty-patch  exit=1  killed (rule-3 confirmed) by mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request: x (5) the diff route of a worker with a live worktree answers the uncommitted diff: totals, the fullDiff file's patch, the flag, no stat rows -- expec  131s
+OK   m4155-a-hung-numstat-call-degrades-to-an-empty-stat  exit=1  killed (rule-3 confirmed) by mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs: x (e) a hung numstat call is intercepted once and the review answers an error, not a stat -- expected [true,"string",null] got [true,"undefined",[]]  423s
+OK   m4161-a-hung-name-status-call-fails-the-review  exit=1  killed (rule-3 confirmed) by mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs: x (d) a hung name-status call leaves the review whole: the stat row with its counts, and no file status -- expected [null,1,[["one.txt",1,0,null]]] go  208s
+OK   m4162-a-hung-patch-call-degrades-to-an-empty-patch  exit=1  killed (rule-3 confirmed) by mcp-worker-merge-review-is-bounded-when-a-git-call-it-makes-hangs: x (c) a hung patch call, the numstat having answered, makes the fullDiff review an error with no stat -- expected [true,"string",null,null] got [true,  253s
+OK   m4150-control-identity-mcp-r15-scenarios  exit=0  (control: must be green)  247s
+
+6/7 mutants killed (rule-3 confirmed) [6 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 1 skipped (platform), 0 skipped (requirement)
+EXIT=1

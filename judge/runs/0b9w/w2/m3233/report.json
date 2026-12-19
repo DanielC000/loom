@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3233-the-claude-engine-is-handed-no-work-directory",
+  "firstPass": "killed",
+  "scenario": "pty-claude-engine-is-handed-its-projects-own-work-directory-which-exists-and-a-second-project-gets-another",
+  "check": "each engine's LOOM_PROJECT_WORK_DIR is its own project's directory beside the daemon's home -- expected [\"<home>/appdata/local/temp/lj-9eruhz/h-projects/e925da6f-c0eb-44b0-a388-5c85ffa5ccc7\",\"<home>/appdata/local/temp/lj-9eruhz/h-projects/7a1cb6e0-7a05-4529-894b-72dad9e22601\"] got [\"undefined\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each engine's LOOM_PROJECT_WORK_DIR is its own project's directory beside the daemon's home -- expected [\"<home>/appdata/local/temp/lj-wfwx7x/h-projects/056bd1fb-07b7-475c-9a5d-472fdb032399\",\"<home>/appdata/local/temp/lj-wfwx7x/h-projects/73ac31e5-0d7d-4f4b-b637-090ae29d336b\"] got [\"undefined\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each engine's LOOM_PROJECT_WORK_DIR is its own project's directory beside the daemon's home -- expected [\"<home>/appdata/local/temp/lj-zdewkr/h-projects/a9a2c302-51a3-42e9-ad47-85e7887c21c6\",\"<home>/appdata/local/temp/lj-zdewkr/h-projects/76c18732-9951-40bb-a982-f1c2142d3270\"] got [\"undefined\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "410cd36657e999907b59c29060956933d9323b04",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T22:59:51.889Z"
+ }
+]

@@ -1,0 +1,3 @@
+OK   m2164-a-held-branch-whose-ref-is-gone-is-released  exit=1  killed (rule-3 confirmed) by merge-batch-keeps-reporting-a-retained-branch-held-after-its-branch-is-deleted-by-hand: x (gone) a hand-deleted branch does not release the hold: still reported held and not started -- expected [false,true,true] got [true,false,false]  291s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

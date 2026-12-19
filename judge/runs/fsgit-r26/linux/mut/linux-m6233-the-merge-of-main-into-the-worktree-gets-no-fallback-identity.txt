@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10545848KB min=2621440KB waited=0s at 2026-12-08T03:52:14.701Z
+OK   m6233-the-merge-of-main-into-the-worktree-gets-no-fallback-identity  exit=1  killed (rule-3 confirmed) by merge-main-into-the-worktree-with-no-git-identity-commits-under-the-fallback-identity: x the worktree's head is a merge commit of the branch and main -- expected 3 got 2  122s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

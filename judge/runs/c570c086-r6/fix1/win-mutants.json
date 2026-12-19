@@ -1,0 +1,310 @@
+[
+ {
+  "id": "m3056-a-landing-hands-the-dropped-report-copies-off-latest-first",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+  "check": "(a) the landed worker's two stored messages were handed off in the order they were queued, the earlier report first -- expected [\"d584d19c-ef25-43fc-ade5-92d72f87d444\",\"b4290b17-5f30-4633-947a-5c08c79",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the landed worker's two stored messages were handed off in the order they were queued, the earlier report first -- expected [\"7b35f940-3d25-4083-bb9b-3e12d06cd8ef\",\"e3244519-64b9-4d0a-bc60-47f10ef",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the landed worker's two stored messages were handed off in the order they were queued, the earlier report first -- expected [\"7c6fe19d-c237-44f2-89a2-1e8ab7b1e1b7\",\"a8945b21-5875-4df1-88f2-8ad0939",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8abc8281e9fbb0260d58a1c96f2df8e46d618ed8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ },
+ {
+  "id": "m3057-a-landing-also-drops-the-queued-messages-that-carry-no-report-id",
+  "firstPass": "killed",
+  "scenario": "report-nudge-held-for-a-busy-manager-is-dropped-for-every-report-of-a-worker-once-its-branch-lands-and-not-for-another-worker",
+  "check": "(a) the queue now holds exactly the human message, which carries no report id, and the other worker's copy, in that order -- expected [2,true,true] got [1,false,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the queue now holds exactly the human message, which carries no report id, and the other worker's copy, in that order -- expected [2,true,true] got [1,false,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the queue now holds exactly the human message, which carries no report id, and the other worker's copy, in that order -- expected [2,true,true] got [1,false,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8abc8281e9fbb0260d58a1c96f2df8e46d618ed8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ },
+ {
+  "id": "m3327-a-manager-s-idle-message-counts-every-live-worker-as-unreported",
+  "firstPass": "killed",
+  "scenario": "manager-idle-message-does-not-call-a-worker-unreported-once-it-reported-done-or-blocked",
+  "check": "(done) it does not call the worker unreported, say nobody else watches it or say there are no live workers -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unreported",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(done) it does not call the worker unreported, say nobody else watches it or say there are no live workers -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unreported",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(done) it does not call the worker unreported, say nobody else watches it or say there are no live workers -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unreported",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8abc8281e9fbb0260d58a1c96f2df8e46d618ed8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ },
+ {
+  "id": "m3328-a-worker-re-engaging-no-longer-drops-the-idle-notice-queued-behind-the-managers-report-turn",
+  "firstPass": "killed",
+  "scenario": "idle-notice-queued-behind-the-turn-a-delivered-report-starts-is-dropped-when-the-manager-replies-and-kept-when-it-does-not",
+  "check": "(answered) the manager is still busy with its report turn and the worker's stale notice is gone from its queue -- expected [true,0] got [true,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(answered) the manager is still busy with its report turn and the worker's stale notice is gone from its queue -- expected [true,0] got [true,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(answered) the manager is still busy with its report turn and the worker's stale notice is gone from its queue -- expected [true,0] got [true,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8abc8281e9fbb0260d58a1c96f2df8e46d618ed8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ },
+ {
+  "id": "m3329-a-blocked-report-is-not-parked-awaiting-a-reply-while-its-card-stays-in-the-active-lane",
+  "firstPass": "killed",
+  "scenario": "manager-idle-message-does-not-call-a-worker-unreported-once-it-reported-done-or-blocked",
+  "check": "(blocked) it does not call the worker unreported, say nobody else watches it or say there are no live workers -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unrepor",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(blocked) it does not call the worker unreported, say nobody else watches it or say there are no live workers -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unrepor",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(blocked) it does not call the worker unreported, say nobody else watches it or say there are no live workers -- [loom:idle] You've been idle ~0 min and your 1 live worker(s) are ALSO idle and unrepor",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8abc8281e9fbb0260d58a1c96f2df8e46d618ed8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ },
+ {
+  "id": "m3330-broken-spawn-note-reports-a-missing-engine-session-as-null",
+  "firstPass": "killed",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the note of the worker with a card names it, calls it not benign, says no engine session was established, reports none, does not claim it will not resolve, and gives the verify-first remedy order -- e",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8abc8281e9fbb0260d58a1c96f2df8e46d618ed8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ },
+ {
+  "id": "m3331-a-broken-spawn-is-reported-to-its-manager-twice",
+  "firstPass": "killed",
+  "scenario": "pty-worker-whose-engine-never-reported-a-session-draws-a-broken-spawn-note-with-or-without-a-card",
+  "check": "each worker drew exactly one broken-spawn note and no other nudge on the manager -- expected [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\"]] got [[\"[loom:worker-spawn-broken]\",\"[loom:w",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "each worker drew exactly one broken-spawn note and no other nudge on the manager -- expected [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\"]] got [[\"[loom:worker-spawn-broken]\",\"[loom:w",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "each worker drew exactly one broken-spawn note and no other nudge on the manager -- expected [[\"[loom:worker-spawn-broken]\"],[\"[loom:worker-spawn-broken]\"]] got [[\"[loom:worker-spawn-broken]\",\"[loom:w",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8abc8281e9fbb0260d58a1c96f2df8e46d618ed8",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T11:02:39.418Z"
+ }
+]

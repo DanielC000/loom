@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none  with a one-minute window a worker that stays in one turn draws the busy-long advisory in its manager's next turn naming the worker, its card and the minutes, and one worker_stuck event, once however many passes follow, while an idle sibling and a worker of a project whose window is 0 draw nothing  (18 checks, 197849ms)
+        x (off) nothing the second manager received names its worker's long turn
+        x (event) one worker_stuck event, for the long-turn worker, filed under its manager, with the reason, the minutes and the context -- expected [["eb4bec3f-3a8a-4f46-8f6f-5e77f35ee67b","1f75d54b-07b5-47b6-88cc-47888b60a22f","busy_no_progress",true,true]] got [["eb4bec3f-3a8a-4f46-8f6f-5e77f35ee67b","1f75d54b-07b5-47b6-88cc-47888b60a22f","busy_no_progress",true,true],["9222b2a2-4b0b-47ff-9a8c-ca563f2c29ed","2babe37b-205a-4a3b-812c-437d13ac5514","busy_no_progress",false,true],["9222b2a2-4b0b-47ff-9a8c-ca563f2c29ed","2babe37b-205a-4a3b-812c-437d13ac5514","
+        x (off) the watchdog never logged the idle sibling or the worker of the project that turned it off -- undefined | [busy-worker-watcher] worker 9222b2a2-4b0b-47ff-9a8c-ca563f2c29ed busy ~0m in one turn → advisory to manager 2babe37b-205a-4a3b-812c-437d13ac5514
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:32844) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-one-worker-stuck-event-and-an-idle-one-or-one-of-a-project-with-the-watchdog-off-draws-none: kept <home>\AppData\Local\Temp\judge-failures\pty-worker-in-one-turn-past-its-projects-window-draws-one-busy-long-advisory-and-1795898253870.log
+
+EXIT=1

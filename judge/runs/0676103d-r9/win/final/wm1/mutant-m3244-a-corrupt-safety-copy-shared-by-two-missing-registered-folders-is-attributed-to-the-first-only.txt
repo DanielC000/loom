@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repository-s-key-to-each-of-its-two-missing-registered-folders-and-writes-nothing  a corrupt safety copy named at the key of a real repository Y that is not registered, whose two registered folders a and b are both missing, is attributed at boot to each of them as a placeholder that is not armed under any walked-up key, and nothing else is written to the directory  (3 checks, 3988ms)
+        x (boot) b is held as a placeholder with the whole reason that it is not armed under any walked-up key -- expected [true,"boot found a CORRUPT/unreadable SAFETY-TMP residue (0628f0d22aa724d757f087ef.json.tmp-safety-999999-abc123) matching this repo's hash, while <home>\\AppData\\Local\\Temp\\ljr-NNCdED\\b did not currently resolve — fail-closed rather than risk discarding a real quarantine, but not arm got [null,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:39028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repository-s-key-to-each-of-its-two-missing-registered-folders-and-writes-nothing: kept <home>\AppData\Local\Temp\judge-failures\merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repositor-1795900877028.log
+
+EXIT=1

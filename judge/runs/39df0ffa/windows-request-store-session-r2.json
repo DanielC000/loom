@@ -1,0 +1,18 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-store", "loom-session"],
+  "testFilter": ["session_limits::tests", "actor::tests::a_lift_without", "actor::tests::a_note", "actor::tests::the_note", "actor::tests::a_parked_session_with_no_turn"],
+  "expectTests": [
+    "session_limits::tests::the_late_resume_setter_never_shortens_raises_on_a_later_value_and_ignores_an_unknown_session",
+    "session_limits::tests::arming_stores_and_returns_the_clamped_deadline_and_an_unknown_session_is_none",
+    "session_limits::tests::a_later_candidate_does_not_push_an_existing_deadline_out",
+    "session_limits::tests::the_clamp_keeps_the_first_deadline_and_raises_it_only_to_until_plus_grace",
+    "actor::tests::a_lift_without_the_note_frees_the_session_and_sends_nothing",
+    "actor::tests::a_note_that_a_drain_hold_would_race_is_queued_not_written",
+    "actor::tests::a_parked_session_with_no_turn_to_replay_is_told_so_with_the_ts_text",
+    "actor::tests::the_note_is_not_sent_to_a_busy_session_nor_when_there_was_no_hold_nor_twice"
+  ],
+  "tag": "39df0ffa-store-session-r2",
+  "retention_days": 7
+}

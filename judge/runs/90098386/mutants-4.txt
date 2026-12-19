@@ -1,0 +1,48 @@
+RAM-GATE FreePhysicalMemory=3304212KB min=524288KB waited=0s at 2026-12-06T06:24:01.786Z
+judgebox run, commit 49571f2b4f864a513f638d858705f7868a914ee3 tree 7c82a1a3b6d2b1f9decb73dca054f3ecaeca02c7 (card 90098386, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10285776 kB
+== control (unmutated): loom-gateway agent_routes::tests  ran=34 failed=0
+== a29 reach-inserted-before-the-fresh-spawn-note  file=crates/loom-gateway/src/agent_routes.rs  filter=agent_routes::tests
+-      if notes.fresh_spawn_note {
+        row.insert("connectionsFreshSpawnNote".into(), Value::from(FRESH_SPAWN_NOTE));
+    }
+    if let Some(reach) = notes.rebind_reach {
+        row.insert("rebindReach".into(), serde_json::to_value(reach).unwrap_or(Value::Null));
+    }
+
++      if let Some(reach) = notes.rebind_reach {
+        row.insert("rebindReach".into(), serde_json::to_value(reach).unwrap_or(Value::Null));
+    }
+    if notes.fresh_spawn_note {
+        row.insert("connectionsFreshSpawnNote".into(), Value::from(FRESH_SPAWN_NOTE));
+    }
+
+a29 KILLED ran=34 failed=1
+test agent_routes::tests::a_rebind_that_widens_and_a_grant_that_is_new_answer_the_note_before_the_reach ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.32s
+thread 'agent_routes::tests::a_rebind_that_widens_and_a_grant_that_is_new_answer_the_note_before_the_reach' (445473) panicked at crates/loom-gateway/src/agent_routes/tests.rs:598:5:
+  left: ["connectionsFreshSpawnNote", "rebindReach"]
+ right: ["rebindReach", "connectionsFreshSpawnNote"]
+== a30 rebind-event-filed-after-the-write  file=crates/loom-store/src/agent_writes.rs  filter=agent_routes::tests
+-              if let Some(event) = &plan.audit {
+                if let Err(e) = events::append(conn, &event.as_new()) {
+                    tracing::warn!(error = %e, agent = %plan.agent_id, "the agent rebind event was not recorded");
+                }
+            }
+            let name_changed = agents::update(conn, &plan.agent_id, &plan.patch)?;
+
++              let name_changed = agents::update(conn, &plan.agent_id, &plan.patch)?;
+            if let Some(event) = &plan.audit {
+                if let Err(e) = events::append(conn, &event.as_new()) {
+                    tracing::warn!(error = %e, agent = %plan.agent_id, "the agent rebind event was not recorded");
+                }
+            }
+
+a30 KILLED ran=34 failed=1
+test agent_routes::tests::a_rebind_files_its_event_before_the_write_so_a_refused_write_leaves_the_event_behind ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 489 filtered out; finished in 0.35s
+thread 'agent_routes::tests::a_rebind_files_its_event_before_the_write_so_a_refused_write_leaves_the_event_behind' (446978) panicked at crates/loom-gateway/src/agent_routes/tests.rs:610:5:
+  left: 0
+ right: 1
+EXIT-mutants=0
+EXIT=0

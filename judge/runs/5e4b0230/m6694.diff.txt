@@ -1,0 +1,5 @@
+m6694: the shutdown mode is dropped, so an exit that end_all caused writes its exit row (spec mutants-r4.json)
+file: crates/loom/src/spawn/run_end.rs, in `RunEndRecorder::record_exit`
+-            if shutting_down {
++            if false {
+red log: mut-r4-m6694.txt (KILLED by a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes: the row is no longer live with its last_activity)

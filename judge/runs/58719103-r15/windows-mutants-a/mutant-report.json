@@ -1,0 +1,278 @@
+[
+ {
+  "id": "m4121-the-win32-comparison-key-keeps-the-case-of-a-path",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "a9c9cbd57283e671ac2088d6bb8a41b4ed655f04",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4122-the-default-worker-merge-review-includes-the-patch",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request",
+  "check": "(1) it carries no patch and no patch file, and its note says it is a diffstat only -- expected [null,null,\"Diffstat only — re-call worker_merge with fullDiff:true for the full unified patch.\"] got [null,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\lj-I4ihRG\\\\h\\\\tmp\\\\scratch\\\\666ade05-b584-4ee4-8e96-",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) it carries no patch and no patch file, and its note says it is a diffstat only -- expected [null,null,\"Diffstat only — re-call worker_merge with fullDiff:true for the full unified patch.\"] got [null,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\lj-piYZft\\\\h\\\\tmp\\\\scratch\\\\b963ea67-152c-4c40-94db-",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) it carries no patch and no patch file, and its note says it is a diffstat only -- expected [null,null,\"Diffstat only — re-call worker_merge with fullDiff:true for the full unified patch.\"] got [null,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\lj-WuMxYt\\\\h\\\\tmp\\\\scratch\\\\6490a232-c4dd-4285-b042-",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9c9cbd57283e671ac2088d6bb8a41b4ed655f04",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4123-the-diffstat-only-note-loses-its-instruction",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request",
+  "check": "(1) it carries no patch and no patch file, and its note says it is a diffstat only -- expected [null,null,\"Diffstat only — re-call worker_merge with fullDiff:true for the full unified patch.\"] got [null,null,\"Diffstat only.\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) it carries no patch and no patch file, and its note says it is a diffstat only -- expected [null,null,\"Diffstat only — re-call worker_merge with fullDiff:true for the full unified patch.\"] got [null,null,\"Diffstat only.\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) it carries no patch and no patch file, and its note says it is a diffstat only -- expected [null,null,\"Diffstat only — re-call worker_merge with fullDiff:true for the full unified patch.\"] got [null,null,\"Diffstat only.\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9c9cbd57283e671ac2088d6bb8a41b4ed655f04",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4124-a-large-patch-is-inlined-instead-of-spilled",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request",
+  "check": "(2) a patch this large is not inlined: it is named by a file and its length instead -- expected [null,\"string\",true] got [\"diff --git a/big-0.txt b/big-0.txt\\nnew file mode 100644\\nindex 0000000..3e67276\\n--- /dev/null\\n+++ b/big-0.txt\\n@@ -0,0 +1,400 @@\\n+file 0 line 0 — padding to mak",
+  "error": "TypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string or an instance of Buffer or URL. Received undefined |     at Object.readFileSync (node:fs:440:14) |     at Object.run (fil<",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) a patch this large is not inlined: it is named by a file and its length instead -- expected [null,\"string\",true] got [\"diff --git a/big-0.txt b/big-0.txt\\nnew file mode 100644\\nindex 0000000..3e67276\\n--- /dev/null\\n+++ b/big-0.txt\\n@@ -0,0 +1,400 @@\\n+file 0 line 0 — padding to mak",
+     "error": "TypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string or an instance of Buffer or URL. Received undefined |     at Object.readFileSync (node:fs:440:14) |     at Object.run (fil<"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) a patch this large is not inlined: it is named by a file and its length instead -- expected [null,\"string\",true] got [\"diff --git a/big-0.txt b/big-0.txt\\nnew file mode 100644\\nindex 0000000..3e67276\\n--- /dev/null\\n+++ b/big-0.txt\\n@@ -0,0 +1,400 @@\\n+file 0 line 0 — padding to mak",
+     "error": "TypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string or an instance of Buffer or URL. Received undefined |     at Object.readFileSync (node:fs:440:14) |     at Object.run (fil<"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9c9cbd57283e671ac2088d6bb8a41b4ed655f04",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4125-the-spilled-patch-file-holds-only-its-first-100000-characters",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request",
+  "check": "(2) the file holds the whole patch: its length is the stated one and it names every file and the last added line -- expected [245810,true,true] got [100000,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the file holds the whole patch: its length is the stated one and it names every file and the last added line -- expected [245810,true,true] got [100000,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the file holds the whole patch: its length is the stated one and it names every file and the last added line -- expected [245810,true,true] got [100000,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9c9cbd57283e671ac2088d6bb8a41b4ed655f04",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4126-the-diffstat-insertion-total-counts-one-too-many",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-reviews-a-large-branch-as-a-bounded-diffstat-without-a-patch-and-returns-the-full-patch-only-on-request",
+  "check": "(1) the default review counts every changed file and the added lines, with none removed -- expected [12,4800,0] got [12,4801,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the default review counts every changed file and the added lines, with none removed -- expected [12,4800,0] got [12,4801,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the default review counts every changed file and the added lines, with none removed -- expected [12,4800,0] got [12,4801,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9c9cbd57283e671ac2088d6bb8a41b4ed655f04",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ },
+ {
+  "id": "m4127-a-small-fulldiff-review-inlines-an-empty-patch",
+  "firstPass": "killed",
+  "scenario": "mcp-worker-merge-with-fulldiff-inlines-the-patch-of-a-small-branch",
+  "check": "(3) with fullDiff the patch is inline, names the file and holds both added lines, and there is no note or patch file -- expected [true,null,null] got [false,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) with fullDiff the patch is inline, names the file and holds both added lines, and there is no note or patch file -- expected [true,null,null] got [false,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) with fullDiff the patch is inline, names the file and holds both added lines, and there is no note or patch file -- expected [true,null,null] got [false,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a9c9cbd57283e671ac2088d6bb8a41b4ed655f04",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T13:16:37.058Z"
+ }
+]

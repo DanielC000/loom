@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7145-the-emergency-interrupt-fires-again-in-a-later-turn",
+  "firstPass": "killed",
+  "scenario": "db-context-emergency-interrupt-fires-once-per-manager-while-it-is-measured-in-every-new-turn-over-the-floor",
+  "check": "the new turn measured at 95% draws no second interrupt: still one event, the first one's -- expected [[90]] got [[95,95,90,90,90,90,90,90,90,90,90]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the new turn measured at 95% draws no second interrupt: still one event, the first one's -- expected [[90]] got [[95,95,90,90,90,90,90,90,90,90,90]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the new turn measured at 95% draws no second interrupt: still one event, the first one's -- expected [[90]] got [[95,95,90,90,90,90,90,90,90,90,90,90]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "036132dfe417d0a56b6d46e7a554f5b6bcc36c60",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T17:19:12.548Z"
+ }
+]

@@ -1,0 +1,21 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8538-boot-escalation-never-fires\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  mcp-parked-large-kickoff-is-escalated-at-the-next-boot-instead-of-nudged-and-never-twice  a large kickoff parked inside its window when the daemon stops draws, at the next boot, one kickoff_confirm_escalated event with source boot and one broken-spawn notice to its manager and no continuation nudge to the worker, and a further boot sends nothing more  (9 checks, 302261ms)
+        x (1) the boot escalated the parked kickoff with a kickoff_confirm_escalated event -- no event within 120 s of the boot
+        x (1) its source is boot -- expected "boot" got undefined
+        x (1) and it names the parked chain's root -- expected "47ce9b23-4d44-46db-978e-4af43d82a670" got undefined
+        x (2) the worker's manager received the broken-spawn notice
+        x (3) the resumed worker, idle again, got no prompt from the boot (no continuation nudge was sent in place of the escalation) -- expected 1 got 3
+        x (4) a further boot appended no second escalation event -- expected 1 got 0
+        x (4) and sent no second notice -- expected 1 got 0
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 9 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:7336) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-parked-large-kickoff-is-escalated-at-the-next-boot-instead-of-nudged-and-never-twice: kept D:\a\loom\loom\out-kept-failures-windows-m8538-boot-escalation-never-fires\mcp-parked-large-kickoff-is-escalated-at-the-next-boot-instead-of-nudged-and-nev-1797563119102.log
+
+EXIT=1

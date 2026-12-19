@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6710-the-first-sight-defer-event-fires-one-boot-late-r33",
+  "firstPass": "killed",
+  "scenario": "boot-first-sight-defer-files-its-one-event-at-the-third-consecutive-deferred-boot-and-not-before-or-after",
+  "check": "exactly one event after boot three: low severity, boot source, the checked-out branch -- expected [[\"primary\",\"low\",\"boot\",[\"first-sight-resolve-deferred\"],\"master\"]] got []",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one event after boot three: low severity, boot source, the checked-out branch -- expected [[\"primary\",\"low\",\"boot\",[\"first-sight-resolve-deferred\"],\"master\"]] got []",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one event after boot three: low severity, boot source, the checked-out branch -- expected [[\"primary\",\"low\",\"boot\",[\"first-sight-resolve-deferred\"],\"master\"]] got []",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "de180711753384b0cd59f0370213f83be8d6a001",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T12:43:31.215Z"
+ }
+]

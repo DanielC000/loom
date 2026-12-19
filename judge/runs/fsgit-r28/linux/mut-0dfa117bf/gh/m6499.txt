@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10960780KB min=2621440KB waited=0s at 2026-12-08T14:16:09.455Z
+OK   m6499-the-batch-pin-follows-the-live-checkout-instead-of-the-watermark  exit=1  killed (rule-3 confirmed) by merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-branch-as-expected: x the batch is refused as a branch divert, landing nothing and starting no fallback -- expected [false,true,[],true] got [true,null,[{"workerSessionId  321s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

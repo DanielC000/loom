@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3033-a-report-copy-carried-to-a-recycled-managers-successor-loses-its-report-id",
+  "firstPass": "killed",
+  "scenario": "report-nudge-carried-to-a-recycled-managers-successor-is-dropped-when-the-successor-reads-the-report",
+  "check": "(carry) the carried message is the worker's report copy and names the report's own event -- expected [\"be87ab73-490c-446b-b407-c3d46ee6f44a\",true,\"893d7b9c-f5ba-4487-abef-c7edb26fdac7\"] got [\"be87ab73",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(carry) the carried message is the worker's report copy and names the report's own event -- expected [\"de0040f5-83b4-4ab1-9430-93176fce2ebd\",true,\"ee80e2aa-921c-4bf9-b578-6555a9c674a2\"] got [\"de0040f5",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(carry) the carried message is the worker's report copy and names the report's own event -- expected [\"a1d71f53-9624-42fc-9973-f6026a3812cb\",true,\"4e7c16ed-e9ab-4a96-bbc8-02329512c85b\"] got [\"a1d71f53",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78084cd995f397a2f27474eef3e96ab03c734c58",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T08:09:25.545Z"
+ }
+]

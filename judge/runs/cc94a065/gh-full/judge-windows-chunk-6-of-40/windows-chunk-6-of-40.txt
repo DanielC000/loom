@@ -1,0 +1,78 @@
+RAM-GATE FreePhysicalMemory=13673880KB min=2621440KB waited=2s at 2026-12-10T06:26:13.361Z
+chunk 6/40: 32 of 1272 scenarios
+board-column-order
+connections-api-key-limits-and-no-tool-surface
+merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result
+db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one
+db-project-config-history-names-the-writer-and-only-real-changes
+db-a-worker-recycle-that-throws-unlinks-and-archives-its-successor-and-can-be-retried
+merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse
+crash-recovery-says-daemon-restarted-and-never-crash-recovered-when-a-clean-stop-marker-is-present
+vault-routes-refuse-a-write-through-a-link-that-resolves-into-the-vaults-own-git
+merge-solo-squash-with-no-git-identity-lands-under-the-fallback-identity
+merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails
+merge-confirm-refuses-to-judge-stranded-work-when-the-worktrees-common-directory-is-redirected-and-never-replays-that-refusal
+merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own
+idle-nudge-for-a-worker-parked-on-its-own-wake-or-task-says-no-reply-is-owed
+mcp-platform-role-is-never-minted-by-an-agent-path
+mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block
+mcp-project-configure-description-lists-only-keys-the-tool-accepts
+mcp-companion-scope-denial-names-the-other-capability-granted-on-the-project
+worker-park-is-refused-while-the-worker-has-a-gate-self-check-running-and-the-gate-and-both-its-wakes-are-left-alone
+pty-resume-and-fork-of-a-plain-session-are-not-widened-by-the-agents-profile-and-a-live-resume-starts-nothing
+pty-restart-resume-brings-back-the-whole-captured-fleet-across-projects-and-counts-the-one-it-could-not
+pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never
+rest-the-clone-guard-refuses-a-platform-or-auditor-rig-and-no-other-role
+ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit
+rest-setup-home-has-no-resolved-lead-on-a-dev-install
+rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes
+companion-board-writes-confirm-and-authored-content
+contract-tools-list-assistant
+presets-crud-and-validation
+internal-update-refused-for-a-from-source-daemon
+rest-project-create-validation
+session-unknown-ids
+
+(node:7924) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  board-column-order  PUT columns/order reorders the columns by key, refuses a stale or malformed list, and an unknown project is 404  (9 checks, 1529ms)
+PASS  connections-api-key-limits-and-no-tool-surface  an API-key create refuses missing and over-long fields without writing a row, and no MCP surface exposes a connection tool  (13 checks, 12575ms)
+        > callSettled b1-db-r13-batch.mjs:10<-b1-db-r13-batch.mjs:64 merge_batch: went pending (op 96b6c523-c500-42cc-8791-eabb1a387fad) 12327ms
+        > callSettled b1-db-r13-batch.mjs:10<-b1-db-r13-batch.mjs:70 merge_batch: answered 2514ms
+PASS  merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result  a second merge_batch for the same candidate set, fired while the first batch's gate is held, attaches to the first: the gate runs once and both callers get the same op id and the same landed commits  (8 checks, 62537ms)
+PASS  db-scheduler-boot-replaces-an-enabled-deferral-with-the-miss-clears-a-disabled-one-and-leaves-a-not-yet-due-one  a restart replaces the deferral of a still-due enabled schedule with a missed-fire record and event and a later due time, clears a disabled schedule's deferral without an event, leaves a deferral whose due time is in the future, and fires nothing  (15 checks, 8204ms)
+PASS  db-project-config-history-names-the-writer-and-only-real-changes  every config writer is recorded as itself (the owner's REST patch, a manager's project_update, the Platform Lead's and the Setup Assistant's project_configure, the Setup Assistant's project_update, and a column re-key through the Lead), a write that changes nothing or is refused records nothing, a multi-key write names its changed keys sorted, the second change to a key records the first as its prior, and the route lists newest first and answers an empty list for a fresh project and 404 for an unknown one  (31 checks, 18035ms)
+PASS  db-a-worker-recycle-that-throws-unlinks-and-archives-its-successor-and-can-be-retried  a worker recycle whose successor cannot start answers an error, leaves the successor exited with the failed-start error, no recycled-from link and archived, files one recycle_failed event naming both sessions, leaves the manager's capacity free, and a second recycle of the same worker once the engine launches succeeds  (7 checks, 26162ms)
+PASS  merge-canonical-edit-on-a-path-main-already-carries-does-not-refuse  when main already carries the branch's content at a path that is edited again in the canonical checkout, the confirm finishes without a gate as ALREADY_MERGED and keeps the newer edit, and with a late commit on a new path the real gate runs, the late content lands and the edit is still kept  (11 checks, 56483ms)
+PASS  crash-recovery-says-daemon-restarted-and-never-crash-recovered-when-a-clean-stop-marker-is-present  after a hard kill of a daemon with a manager and an in-flight worker, the manager's resume note names a crash; after a hard kill whose home also holds a valid stop marker, it names a restart and no crash  (4 checks, 48142ms)
+PASS  vault-routes-refuse-a-write-through-a-link-that-resolves-into-the-vaults-own-git  the vault write, create and delete routes refuse a path through an innocuously named junction or symlink that resolves into the vault's own .git with a traversal refusal and nothing written under .git, while a link to an ordinary folder inside the vault still takes a write  (3 checks, 743ms)
+PASS  merge-solo-squash-with-no-git-identity-lands-under-the-fallback-identity  a solo squash on a host with no git identity anywhere lands with Loom's fallback identity as author and committer  (2 checks, 28501ms)
+        > callSettled b1-fsgit-r29-batch-retry.mjs:91<-runner.mjs:281 merge_batch: answered 7895ms
+PASS  merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails  a three-step gate whose retry passes but whose resumed third step fails refuses the batch with the rescued-then-rejected warning and lands nothing  (5 checks, 54433ms)
+PASS  merge-confirm-refuses-to-judge-stranded-work-when-the-worktrees-common-directory-is-redirected-and-never-replays-that-refusal  a worker that committed to a branch of its own is refused as stranded work, and while its worktree's private common-directory pointer is redirected to a decoy the confirm is refused as strandedVerificationRefused before any gate runs, and once the pointer is restored the re-call is a new op that reaches the real stranded-work refusal naming the worker's branch  (3 checks, 26804ms)
+PASS  merge-quarantine-boot-keeps-a-parent-repository-blocked-when-the-subfolder-that-raised-its-latch-gets-a-repository-of-its-own  a latch of a plain subfolder filed under its parent repository's key stays armed at the parent's key after the subfolder gets its own repository and the daemon boots again, whether or not the latch records the parent's key itself, on the boot and on a later one, and a clear of the parent lifts it  (13 checks, 4742ms)
+PASS  idle-nudge-for-a-worker-parked-on-its-own-wake-or-task-says-no-reply-is-owed  a worker that reported progress and holds a pending wake, or flagged awaiting background, draws a no-reply-owed notice, and the wake wording wins when it has both, each held as an fyi while the manager is idle and delivered inside the manager's next real turn  (21 checks, 82005ms)
+PASS  mcp-platform-role-is-never-minted-by-an-agent-path  a platform-role profile is a legal profile that gives its agent a plain session without the platform router, and the Lead and the Setup Assistant both refuse session_spawn with role platform  (9 checks, 15632ms)
+PASS  mcp-agent-create-and-update-warn-about-a-prompt-tool-outside-the-roles-surface-and-never-block  agent_create and agent_update on the Setup assistant and the Lead answer the saved agent with an exact promptWarning naming each tool the prompt names that the resolved role cannot call (the bare name and the mcp__ form, an off-surface manager tool in a worker prompt, an unconditional connection tool without a connection), and no promptWarning key for an on-surface tool, plain prose, an unknown snake_case word, a companion tool, an empty prompt or a profile-less agent naming only a task tool; a patch that touches only the name or only the profile re-reads the stored prompt against the resolved profile  (17 checks, 10261ms)
+PASS  mcp-project-configure-description-lists-only-keys-the-tool-accepts  the settable-keys sentence of project_configure on the Lead and on the Setup Assistant names keys the tool accepts as top-level keys (an unknown key is the one refused with the valid-key list) and does not advertise keys it refuses: sessionEnv on the Setup Assistant and harness on the Lead  (16 checks, 11782ms)
+PASS  mcp-companion-scope-denial-names-the-other-capability-granted-on-the-project  a companion's board_list on a project it holds only a different capability on is refused with a message naming the granted capability with its mode and the missing one, a project it holds nothing on gets the plain out-of-scope message, a grant with no project id counts for the companion's own project, and a granted project still reads  (6 checks, 3309ms)
+PASS  worker-park-is-refused-while-the-worker-has-a-gate-self-check-running-and-the-gate-and-both-its-wakes-are-left-alone  worker_park of an idle worker whose run_gate self-check is still running is refused gate-in-flight, whole, and cancels neither the gate nor either of the worker's wakes; once the gate has settled the same worker parks  (8 checks, 42702ms)
+PASS  pty-resume-and-fork-of-a-plain-session-are-not-widened-by-the-agents-profile-and-a-live-resume-starts-nothing  a session started plain on an agent whose profile is a worker with an extra allow entry resumes and forks without that entry and in the project's own mode (acceptEdits, not auto) while keeping the task board baseline, whereas a real worker of the same agent resumes with the profile's entry and in auto; a resume of a session that is already live answers with that session and starts no second engine  (15 checks, 7287ms)
+PASS  pty-restart-resume-brings-back-the-whole-captured-fleet-across-projects-and-counts-the-one-it-could-not  a restart intent that names sessions of two projects resumes every one of them: the requester gets the code-is-live turn, a manager of another project whose worker was resumed gets the other-manager turn, each worker gets its task turn, a plain session gets none, a worker's worktree is still there afterwards, and a captured id that no session answers to is counted as unresumable in the boot's fleet line without stopping the rest  (6 checks, 35552ms)
+PASS  pty-worker-report-held-behind-a-recycling-manager-reaches-its-successor-once-after-the-successors-kickoff-turn-ends-and-the-retired-manager-never  a worker report queued behind a busy manager that then recycles is delivered once to the successor, as its own turn after the successor's kickoff turn ended, together with a held human composer line (also once); the retired manager's prompts do not carry it once its engine exited (no mutant kills that last check)  (11 checks, 44312ms)
+PASS  rest-the-clone-guard-refuses-a-platform-or-auditor-rig-and-no-other-role  the Platform Lead's agent_clone refuses an agent whose rig has the platform role or the auditor role (the seeded Platform-audit rig) naming the role, and clones one whose rig has the workspace-auditor, setup, manager or worker role or none (the elevated-role rigs into the workspace home, where they may live), so the Workspace Auditor rig is not one of the elevated ones  (21 checks, 6157ms)
+PASS  ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit  every /ws/term viewer attached before a stop and resume gets, in this order, a reset, the session's engine id and the project's pinned grid, then the successor's own output, and none of them is told the session exited after the successor is up; the stop itself is announced to them with an exit frame first  (19 checks, 8703ms)
+PASS  rest-setup-home-has-no-resolved-lead-on-a-dev-install  on a LOOM_DEV install the setup home still seeds its operator agent but GET /api/setup/home reads resolvedLead {agentId: null, role: null}, with no fallback to the dev Lead  (2 checks, 972ms)
+PASS  rest-a-bailed-live-session-is-reachable-from-both-human-clear-routes  a live session whose loop breaker abandoned auto-resume reads parked-by-bail (no park, a bailed marker, one rate_limit_bailed event), and the per-session clear route and the global clear-hold cascade each clear the marker, resume it and replay its held turn, and a never-parked session's clear answers 200  (16 checks, 37893ms)
+PASS  companion-board-writes-confirm-and-authored-content  board_create and board_update act only on act-granted projects from the owner's own turn with the owner's own words, confirm once then stay warm, authored_content_grant lets one write author its own text, and board_relocate always confirms  (27 checks, 18400ms)
+PASS  contract-tools-list-assistant  a Companion (assistant role) session's mounts, its own loom-tasks list included, are pinned in full  (7 checks, 2965ms)
+PASS  presets-crud-and-validation  preset prompts are created, edited and deleted with field validation, and unknown ids are a 404 on edit  (13 checks, 30ms)
+PASS  internal-update-refused-for-a-from-source-daemon  POST /internal/update refuses with 409 on a daemon that is not a packaged install, and needs the loopback secret  (3 checks, 23ms)
+PASS  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 655ms)
+PASS  session-unknown-ids  unknown session ids are refused cleanly across session routes  (3 checks, 23ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+32/32 scenarios green, 348 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+CHUNK 6/40 EXIT=0
+EXIT=0

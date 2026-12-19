@@ -1,0 +1,6 @@
+mem=4058992
+OK   m3120-a-temp-latch-in-any-name-is-read-at-boot  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched: x (lax) the record under `.tmp-foo` is not armed: its folder is not listed -- expected undefined got {"id":"36e425919d2aff819e9ce662","ids":["36e42591  22s
+OK   m3121-a-safety-temp-latch-is-never-read-at-boot  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-reads-a-foreign-record-in-a-writer-shaped-or-safety-temp-name-and-leaves-one-in-any-other-temp-name-untouched: x (safety) the record under `.tmp-safety-<pid>-<hex>` is armed: its folder is listed once -- expected 1 got 0  12s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

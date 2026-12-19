@@ -1,0 +1,13 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": [
+    "m8210-control-identity-rest-r16-fix-round-scenarios",
+    "m8213-terminal-stop-runs-after-the-codex-dispatch",
+    "m8218-codex-session-stop-is-always-refused",
+    "m8219-usage-poll-gives-up-after-one-second",
+    "m8215-usage-poll-has-no-timeout"
+  ],
+  "tag": "r16fix2-mutants",
+  "retention_days": 7
+}

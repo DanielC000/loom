@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10512984KB min=2621440KB waited=0s at 2026-12-17T09:47:57.292Z
+OK   m8061-source-daemon-asks-the-registry  exit=1  killed (rule-3 confirmed) by rest-update-status-of-a-from-source-daemon-never-asks-the-registry: x a from-source daemon's status is packaged false with the installed version and nothing else -- expected {"packaged":false,"channel":"stable","instal  57s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

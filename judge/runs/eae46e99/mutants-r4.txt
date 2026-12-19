@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=4289536KB min=524288KB waited=1s at 2026-12-10T10:46:22.612Z
+judgebox run, commit 0f736f7f7d4f239b35553e6f9b1fdb2508519e37 tree 55aa4d97763e64b937ec17e37d1850f631acda3f (card eae46e99, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10143148 kB
+== control (unmutated): loom lib current_plan::  ran=22 failed=0
+== m6804 a-check-ignore-that-warned-on-exit-1-reads-as-not-ignored  file=crates/loom/src/current_plan.rs  filter=current_plan::
+-              (Some(1), true) => Ok(false),
++              (Some(1), _) => Ok(false),
+m6804 KILLED ran=22 failed=1
+test current_plan::tests::a_rule_source_git_cannot_read_makes_the_plan_unreadable_never_not_ignored ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 435 filtered out; finished in 5.51s
+thread 'current_plan::tests::a_rule_source_git_cannot_read_makes_the_plan_unreadable_never_not_ignored' (3259714) panicked at crates/loom/src/current_plan/tests.rs:488:9:
+  left: "[loom:current-plan docs/PLAN.md · mtime 2026-12-10T10:48:11.727Z · HEAD e63ef309] This is the project's CURRENT plan, read live from the primary checkout. Authority order: hard limits (the project's CLAUDE.md, your brief) > this plan > project memory notes. If a memory note conflicts with t
+ right: "[loom:current-plan docs/PLAN.md unavailable: unreadable]"
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m3831-a-failed-fire-event-names-the-schedule-as-its-manager-session",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-due-schedule-whose-agent-already-has-a-live-manager-is-refused-and-keeps-its-cadence",
+  "check": "exactly one failure event names the blocked schedule, with an empty manager session, its cron and kind -- expected [1,\"\",\"0 0 1 1 *\",\"manager\"] got [1,\"9c72f572-e21c-4412-952c-4f250ad64cf2\",\"0 0 1 1 *\",\"manager\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one failure event names the blocked schedule, with an empty manager session, its cron and kind -- expected [1,\"\",\"0 0 1 1 *\",\"manager\"] got [1,\"32ea91b2-053b-42b1-8de7-29ffaeaa0c2c\",\"0 0 1 1 *\",\"manager\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one failure event names the blocked schedule, with an empty manager session, its cron and kind -- expected [1,\"\",\"0 0 1 1 *\",\"manager\"] got [1,\"f0040287-bb59-4632-94c0-392e000c7cda\",\"0 0 1 1 *\",\"manager\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4f5161aa503f2becddbdf9e224da5ccb5854f21",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3832-a-failed-fire-event-carries-no-reason",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-due-schedule-whose-agent-already-has-a-live-manager-is-refused-and-keeps-its-cadence",
+  "check": "its error names the live manager that held the agent -- {\"scheduleId\":\"7a457c81-3d73-413b-a548-7d3213b27114\",\"cron\":\"0 0 1 1 *\",\"kind\":\"manager\",\"error\":\"failed\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "its error names the live manager that held the agent -- {\"scheduleId\":\"2ac20264-7a8d-4afa-8f0d-189e36d48480\",\"cron\":\"0 0 1 1 *\",\"kind\":\"manager\",\"error\":\"failed\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "its error names the live manager that held the agent -- {\"scheduleId\":\"c9419f41-424a-41d0-a367-92324f382634\",\"cron\":\"0 0 1 1 *\",\"kind\":\"manager\",\"error\":\"failed\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4f5161aa503f2becddbdf9e224da5ccb5854f21",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3833-a-due-schedule-is-not-claimed-before-its-spawn",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-due-schedule-whose-agent-already-has-a-live-manager-is-refused-and-keeps-its-cadence",
+  "check": "the blocked schedule stays enabled, claims its slot (the next fire moved past the due time and the claim stamped its last fire) -- expected [true,true,\"string\"] got [true,false,\"object\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the blocked schedule stays enabled, claims its slot (the next fire moved past the due time and the claim stamped its last fire) -- expected [true,true,\"string\"] got [true,false,\"object\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the blocked schedule stays enabled, claims its slot (the next fire moved past the due time and the claim stamped its last fire) -- expected [true,true,\"string\"] got [true,false,\"object\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4f5161aa503f2becddbdf9e224da5ccb5854f21",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3834-a-refused-fire-disables-its-schedule",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-due-schedule-whose-agent-already-has-a-live-manager-is-refused-and-keeps-its-cadence",
+  "check": "the blocked schedule stays enabled, claims its slot (the next fire moved past the due time and the claim stamped its last fire) -- expected [true,true,\"string\"] got [false,true,\"string\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the blocked schedule stays enabled, claims its slot (the next fire moved past the due time and the claim stamped its last fire) -- expected [true,true,\"string\"] got [false,true,\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the blocked schedule stays enabled, claims its slot (the next fire moved past the due time and the claim stamped its last fire) -- expected [true,true,\"string\"] got [false,true,\"string\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4f5161aa503f2becddbdf9e224da5ccb5854f21",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ },
+ {
+  "id": "m3835-a-failed-fire-event-is-filed-under-another-kind",
+  "firstPass": "killed",
+  "scenario": "db-scheduler-a-due-schedule-whose-agent-already-has-a-live-manager-is-refused-and-keeps-its-cadence",
+  "check": "exactly one failure event names the blocked schedule, with an empty manager session, its cron and kind -- expected [1,\"\",\"0 0 1 1 *\",\"manager\"] got [0,null,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "exactly one failure event names the blocked schedule, with an empty manager session, its cron and kind -- expected [1,\"\",\"0 0 1 1 *\",\"manager\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "exactly one failure event names the blocked schedule, with an empty manager session, its cron and kind -- expected [1,\"\",\"0 0 1 1 *\",\"manager\"] got [0,null,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d4f5161aa503f2becddbdf9e224da5ccb5854f21",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T10:52:25.904Z"
+ }
+]

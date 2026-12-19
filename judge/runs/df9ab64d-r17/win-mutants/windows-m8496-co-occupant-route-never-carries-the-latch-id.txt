@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13482216KB min=2621440KB waited=3s at 2026-12-18T00:45:54.345Z
+OK   m8496-co-occupant-route-never-carries-the-latch-id  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-of-one-of-two-folders-sharing-a-torn-latch-hands-back-the-other-with-a-route-by-the-latch-id-and-following-it-lifts-it: x (1) the clear names the other folder as the one co-occupant, its route holding the folder and the shared latch id -- expected [{"repoPath":"<home>\\  19s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

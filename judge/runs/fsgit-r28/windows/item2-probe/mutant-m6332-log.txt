@@ -1,0 +1,30 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6332-the-batch-commit-gets-no-fallback-identity\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:280 merge_batch: went pending (op 62b1516c-0236-4c10-a1b5-e44ecb761264) 12533ms
+FAIL  merge-batch-with-no-git-identity-commits-under-the-fallback-identity-and-keeps-the-workers-author  a merge_batch on a host with no git identity lands the candidate's commit with the worker's own author and Loom's fallback identity as committer  (3 checks, 66189ms)
+        x the batch lands both candidates -- expected ["pass",true,2] got ["skipped",false,0]
+        x the commit that added the worker's file is on main with the worker's own author and the expected committer -- expected [true,"judge <judge@loom.test>","Loom <loom@localhost>"] got [true,"Loom <loom@localhost>","Loom <loom@localhost>"]
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:280 merge_batch: answered 10495ms
+PASS  merge-batch-keeps-a-repository-identity-as-the-committer  a merge_batch in a repository that has its own identity lands the commit with that identity as committer, never the fallback  (3 checks, 57977ms)
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:280 merge_batch: answered 8102ms
+PASS  merge-batch-keeps-a-configured-name-with-an-email-from-the-environment-as-the-committer  a merge_batch with the name in the repository config and the email only in the EMAIL variable lands the commit with that name and that address as committer  (3 checks, 56688ms)
+        > callSettled b1-fsgit-r27-batch-identity.mjs:19<-runner.mjs:280 merge_batch: answered 9695ms
+PASS  merge-batch-keeps-an-identity-given-only-by-the-git-variables-as-the-committer  a merge_batch with the identity only in the GIT_AUTHOR_* and GIT_COMMITTER_* variables lands the commit with the committer from them  (3 checks, 56266ms)
+        > callSettled b1-fsgit-r28-probe-batch-fallback.mjs:13<-runner.mjs:280 merge_batch: went pending (op 7f3d45b6-f1d6-4735-bb61-291671a74013) 12475ms
+PROBE verdict {"pending":true,"opId":"7f3d45b6-f1d6-4735-bb61-291671a74013","status":{"state":"settled","gateType":"merge","elapsedMs":null,"idleMs":null,"admittedAt":"2026-12-08T13:04:52.973Z","outcome":"skipped","passed":false,"reason":"the batch gate never ran: every candidate was dropped at assembly and handed to its own worker_merge_confirm (read that op's own gate_status for whether it landed); totalDurationMs includes those fallback runs","batchBranchCount":0,"batchLanded":false,"skipReason":"all-candidates-dropped","settledAt":"2026-12-08T13:05:14.587Z","totalDurationMs":21614,"emittedBuild":"current (running code built 2026-12-08T13:00:08.752Z)"}}
+PROBE main log ["c5044c1|a=Loom <loom@localhost>|c=Loom <loom@localhost>|feat(judge): fsgit worker|Loom-Worker-Branch: loom/3541fe057f2c","Loom-Landed-Tip: 91e260247ff0083fef4c0fa698f63878ff255377","Loom-Worker-Base: dcb965022d79060c7dfe1fff9025e02f39a18e5e","Loom-Worker-PathSet: a8dc526bbeb86daaa902750b8979496367f67a5bc77607c62966d43513352e95","","dcb9650|a=Loom <loom@localhost>|c=Loom <loom@localhost>|feat(judge): fsgit worker|Loom-Worker-Branch: loom/654d9fd5166c","Loom-Landed-Tip: bf87f220876343922f20b8773282836b9bc14aa0","Loom-Worker-Base: e9e450b5d18d28735389b09171f7dd336c4f10dd","Loom-Worker-PathSet: 203518c6be80f9dd67316fa355b0711522f73630acefc9d98eb6d669cdd2fcd4","","e9e450b|a=judge <judge@loom.test>|c=judge <judge@loom.test>|chore(judge): fixture files|","7b4cf65|a=judge <judge@loom.test>|c=judge <judge@loom.test>|init|"]
+PROBE feature.txt commits "dcb9650|a=Loom|c=Loom|feat(judge): fsgit worker"
+FAIL  merge-batch-with-no-git-identity-probe-of-the-commits-and-events-after-a-skipped-batch  probe: what main holds after a batch with no git identity  (1 checks, 68935ms)
+        ! Error: spawnSync git ENOENT |     at Object.spawnSync (node:internal/child_process:1120:20) |     at spawnSync (node:child_process:868:24) |     at execFileSync (node:child_process:911:15)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+3/5 scenarios green, 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:24196) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-with-no-git-identity-commits-under-the-fallback-identity-and-keeps-the-workers-author: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-with-no-git-identity-commits-under-the-fallback-identity-and-keeps-t-1796734875392.log
+[diag] merge-batch-with-no-git-identity-probe-of-the-commits-and-events-after-a-skipped-batch: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-with-no-git-identity-probe-of-the-commits-and-events-after-a-skipped-1796735115277.log
+
+EXIT=1

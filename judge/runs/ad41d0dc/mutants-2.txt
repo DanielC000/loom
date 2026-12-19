@@ -1,0 +1,87 @@
+RAM-GATE FreePhysicalMemory=4952536KB min=524288KB waited=0s at 2026-12-08T11:01:35.635Z
+judgebox run, commit 930a84f5cc7c182b1961cdc638709366ec599ddb tree 75430d8c267ea5da6361ed82d692551144899dd1 (card ad41d0dc, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10334312 kB
+== control (unmutated): loom lib spawn_env  ran=20 failed=0
+== m6388 the-pinned-names-keep-their-inherited-spellings  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-          remove_env_name(env, name, platform);
+
++          let _ = (&env, name, platform);
+
+m6388 KILLED ran=20 failed=5
+test spawn_env::tests::a_credential_cannot_stand_in_for_a_pinned_name ... FAILED
+test spawn_env::tests::a_session_with_no_project_has_no_project_work_dir_even_if_session_env_names_one ... FAILED
+test spawn_env::tests::a_token_that_does_not_ride_leaves_the_name_absent_whatever_the_daemon_or_session_env_hold ... FAILED
+thread 'spawn_env::tests::a_credential_cannot_stand_in_for_a_pinned_name' (3175081) panicked at crates/loom/src/spawn_env/tests.rs:195:5:
+thread 'spawn_env::tests::a_session_with_no_project_has_no_project_work_dir_even_if_session_env_names_one' (3175087) panicked at crates/loom/src/spawn_env/tests.rs:127:9:
+thread 'spawn_env::tests::a_token_that_does_not_ride_leaves_the_name_absent_whatever_the_daemon_or_session_env_hold' (3175088) panicked at crates/loom/src/spawn_env/tests.rs:101:9:
+thread 'spawn_env::tests::every_pinned_name_is_overwritten_by_the_daemons_value_over_the_daemon_env_and_session_env' (3175090) panicked at crates/loom/src/spawn_env/tests.rs:115:9:
+== m6389 pin-env-no-longer-removes-the-old-spellings  file=crates/loom-engine/src/env.rs  filter=spawn_env
+-      remove_env_name(env, key, platform);
+    env.push
++      env.push
+m6389 KILLED ran=20 failed=1
+test spawn_env::tests::on_posix_pwd_is_the_spawn_cwd_and_term_is_the_pty_name_over_anything_inherited_or_from_session_env ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::on_posix_pwd_is_the_spawn_cwd_and_term_is_the_pty_name_over_anything_inherited_or_from_session_env' (3175999) panicked at crates/loom/src/spawn_env/tests.rs:161:5:
+  left: ["TERM=vt100", "TERM=xterm-256color"]
+ right: ["TERM=xterm-256color"]
+== m6390 the-windows-removal-is-case-sensitive  file=crates/loom-engine/src/env.rs  filter=spawn_env
+-  env.retain(|(k, _)| k.to_uppercase() != upper);
+        }
+        EnvPlatform::Posix
++  env.retain(|(k, _)| k != key);
+        }
+        EnvPlatform::Posix
+m6390 KILLED ran=20 failed=1
+test spawn_env::tests::on_windows_every_case_variant_of_a_pinned_name_is_removed_before_the_value_is_set ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::on_windows_every_case_variant_of_a_pinned_name_is_removed_before_the_value_is_set' (3176937) panicked at crates/loom/src/spawn_env/tests.rs:137:9:
+  left: 2
+ right: 1
+== m6391 pwd-is-not-set-on-posix  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-          pin_env(env, "PWD", input.cwd, platform);
+
++  
+m6391 KILLED ran=20 failed=1
+test spawn_env::tests::on_posix_pwd_is_the_spawn_cwd_and_term_is_the_pty_name_over_anything_inherited_or_from_session_env ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::on_posix_pwd_is_the_spawn_cwd_and_term_is_the_pty_name_over_anything_inherited_or_from_session_env' (3177514) panicked at crates/loom/src/spawn_env/tests.rs:162:5:
+  left: ["PWD=/elsewhere"]
+ right: ["PWD=/w/tree"]
+== m6392 term-is-not-set-on-posix  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-          pin_env(env, "TERM", TERM_NAME, platform);
+
++  
+m6392 KILLED ran=20 failed=1
+test spawn_env::tests::on_posix_pwd_is_the_spawn_cwd_and_term_is_the_pty_name_over_anything_inherited_or_from_session_env ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 59 filtered out; finished in 0.00s
+thread 'spawn_env::tests::on_posix_pwd_is_the_spawn_cwd_and_term_is_the_pty_name_over_anything_inherited_or_from_session_env' (3178642) panicked at crates/loom/src/spawn_env/tests.rs:161:5:
+  left: ["TERM=vt100"]
+ right: ["TERM=xterm-256color"]
+== m6394 the-project-work-dir-is-not-pinned  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-          pin_env(env, PROJECT_WORK_DIR_ENV_VAR, dir, platform);
+
++          let _ = dir;
+
+m6394 KILLED ran=20 failed=3
+test spawn_env::tests::every_pinned_name_is_overwritten_by_the_daemons_value_over_the_daemon_env_and_session_env ... FAILED
+test spawn_env::tests::on_posix_a_differently_cased_name_is_a_different_variable_and_stays ... FAILED
+test spawn_env::tests::on_windows_every_case_variant_of_a_pinned_name_is_removed_before_the_value_is_set ... FAILED
+thread 'spawn_env::tests::every_pinned_name_is_overwritten_by_the_daemons_value_over_the_daemon_env_and_session_env' (3179932) panicked at crates/loom/src/spawn_env/tests.rs:118:9:
+  left: []
+ right: ["LOOM_PROJECT_WORK_DIR=/p/proj"]
+thread 'spawn_env::tests::on_posix_a_differently_cased_name_is_a_different_variable_and_stays' (3179933) panicked at crates/loom/src/spawn_env/tests.rs:148:5:
+== m6395 the-daemon-home-is-not-pinned  file=crates/loom/src/spawn_env.rs  filter=spawn_env
+-      pin_env(env, DAEMON_HOME_ENV_VAR, input.loom_home, platform);
+
++  
+m6395 KILLED ran=20 failed=3
+test spawn_env::tests::a_credential_cannot_stand_in_for_a_pinned_name ... FAILED
+test spawn_env::tests::every_pinned_name_is_overwritten_by_the_daemons_value_over_the_daemon_env_and_session_env ... FAILED
+test spawn_env::tests::on_windows_every_case_variant_of_a_pinned_name_is_removed_before_the_value_is_set ... FAILED
+thread 'spawn_env::tests::a_credential_cannot_stand_in_for_a_pinned_name' (3180240) panicked at crates/loom/src/spawn_env/tests.rs:197:5:
+  left: None
+ right: Some("/h/.loom")
+thread 'spawn_env::tests::every_pinned_name_is_overwritten_by_the_daemons_value_over_the_daemon_env_and_session_env' (3180249) panicked at crates/loom/src/spawn_env/tests.rs:117:9:
+EXIT-mutants=0
+EXIT=0

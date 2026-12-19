@@ -1,0 +1,10 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": ["an_explicit_work_root_whose"],
+  "expectTests": ["env::tests::an_explicit_work_root_whose_bad_segment_folds_away_boots_and_is_kept_as_given"],
+  "expectOses": ["windows"],
+  "tag": "home-refusal-7dcabe6d-e",
+  "retention_days": 7
+}

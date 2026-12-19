@@ -1,0 +1,200 @@
+RAM-GATE FreePhysicalMemory=4624088KB min=524288KB waited=0s at 2026-12-06T19:25:33.239Z
+judgebox run, commit b46ff34416633fdafa0a46b87e8ba5c80f2ca556 tree 975ccce8a786c454a4df11f1aadaa5e970f27015 (card c2d3a68f, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10573856 kB
+== control (unmutated): loom-gateway lib listener::tests::a_stop_runs_its_hook  ran=1 failed=0
+== m5760 the-hook-runs-300ms-after-the-drain-began  file=crates/loom-gateway/src/listener/mod.rs  filter=listener::tests::a_stop_runs_its_hook
+-  stop.before_drain().await;
++  { let stop = stop.clone(); tokio::spawn(async move { tokio::time::sleep(std::time::Duration::from_millis(300)).await; stop.before_drain().await; }); }
+m5760 KILLED ran=1 failed=1
+test listener::tests::a_stop_runs_its_hook_with_the_reason_while_the_loopback_port_still_accepts ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 593 filtered out; finished in 0.01s
+thread 'listener::tests::a_stop_runs_its_hook_with_the_reason_while_the_loopback_port_still_accepts' (3164585) panicked at crates/loom-gateway/src/listener/tests.rs:647:5:
+  left: []
+ right: [("SIGTERM", true)]
+== control (unmutated): loom lib shutdown_marker::tests  ran=9 failed=0
+== m5761 no-reason-is-classified-as-a-signal  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests
+-  if HANDLED_SIGNALS.contains(&reason) {
++  if false {
+m5761 KILLED ran=9 failed=2
+test shutdown_marker::tests::a_reason_that_is_not_a_signal_name_is_an_intentional_stop_with_no_signal ... FAILED
+test shutdown_marker::tests::the_record_is_five_fields_in_order_pretty_printed_with_a_closing_newline ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.00s
+thread 'shutdown_marker::tests::a_reason_that_is_not_a_signal_name_is_an_intentional_stop_with_no_signal' (3169133) panicked at crates/loom/src/shutdown_marker.rs:145:13:
+  left: (Intentional, "SIGINT", None)
+ right: (Signal, "SIGINT", Some("SIGINT"))
+thread 'shutdown_marker::tests::the_record_is_five_fields_in_order_pretty_printed_with_a_closing_newline' (3169142) panicked at crates/loom/src/shutdown_marker.rs:158:9:
+== m5762 an-intentional-stop-records-a-signal-name  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests
+-  signal: (kind == Kind::Signal).then(|| reason.to_owned()),
++  signal: Some(reason.to_owned()),
+m5762 KILLED ran=9 failed=3
+test shutdown_marker::tests::a_reason_that_is_not_a_signal_name_is_an_intentional_stop_with_no_signal ... FAILED
+test shutdown_marker::tests::the_record_is_five_fields_in_order_pretty_printed_with_a_closing_newline ... FAILED
+test shutdown_marker::tests::the_writer_records_the_reason_the_gateway_gives_with_this_process_and_a_stamp_from_the_stop ... FAILED
+thread 'shutdown_marker::tests::a_reason_that_is_not_a_signal_name_is_an_intentional_stop_with_no_signal' (3169467) panicked at crates/loom/src/shutdown_marker.rs:142:9:
+  left: (Intentional, "POST /internal/shutdown", Some("POST /internal/shutdown"))
+ right: (Intentional, "POST /internal/shutdown", None)
+thread 'shutdown_marker::tests::the_record_is_five_fields_in_order_pretty_printed_with_a_closing_newline' (3169478) panicked at crates/loom/src/shutdown_marker.rs:153:9:
+== m5763 reason-and-detail-are-swapped  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests
+-  "reason": self.kind.name(), "detail": self.detail,
++  "reason": self.detail, "detail": self.kind.name(),
+m5763 KILLED ran=9 failed=4
+test shutdown_marker::tests::a_written_marker_is_read_back_whole_and_the_file_is_gone ... FAILED
+test shutdown_marker::tests::the_record_is_five_fields_in_order_pretty_printed_with_a_closing_newline ... FAILED
+test shutdown_marker::tests::a_second_write_replaces_the_first_and_makes_a_missing_home ... FAILED
+thread 'shutdown_marker::tests::a_written_marker_is_read_back_whole_and_the_file_is_gone' (3169860) panicked at crates/loom/src/shutdown_marker.rs:167:9:
+  left: None
+ right: Some(Marker { kind: Signal, detail: "SIGHUP", signal: Some("SIGHUP"), at: "2026-12-06T10:00:00.123Z", pid: 99 })
+thread 'shutdown_marker::tests::the_record_is_five_fields_in_order_pretty_printed_with_a_closing_newline' (3169867) panicked at crates/loom/src/shutdown_marker.rs:153:9:
+== control (unmutated): loom lib shutdown_marker::tests::the_writer  ran=1 failed=0
+== m5764 the-writer-records-pid-0  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests::the_writer
+-  Marker::for_stop(reason, std::process::id(), loom_store::iso_now())
++  Marker::for_stop(reason, 0, loom_store::iso_now())
+m5764 KILLED ran=1 failed=1
+test shutdown_marker::tests::the_writer_records_the_reason_the_gateway_gives_with_this_process_and_a_stamp_from_the_stop ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'shutdown_marker::tests::the_writer_records_the_reason_the_gateway_gives_with_this_process_and_a_stamp_from_the_stop' (3170504) panicked at crates/loom/src/shutdown_marker.rs:239:9:
+  left: (Intentional, "POST /internal/shutdown", None, 0)
+ right: (Intentional, "POST /internal/shutdown", None, 3170503)
+== control (unmutated): loom lib shutdown_marker::tests::the_boot_deletes_a_record  ran=1 failed=0
+== m5765 the-boot-deletes-only-a-record-it-can-use  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests::the_boot_deletes_a_record
+-  let _ = tokio::fs::remove_file(&path).await;
++  if Marker::from_text(&String::from_utf8_lossy(&bytes)).is_some() { let _ = tokio::fs::remove_file(&path).await; }
+m5765 KILLED ran=1 failed=1
+test shutdown_marker::tests::the_boot_deletes_a_record_it_cannot_use_and_reports_none ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'shutdown_marker::tests::the_boot_deletes_a_record_it_cannot_use_and_reports_none' (3171138) panicked at crates/loom/src/shutdown_marker.rs:197:13:
+== control (unmutated): loom lib shutdown_marker::tests::the_boot_deletes_a_valid_signal  ran=1 failed=0
+== m5766 the-boot-keeps-a-signal-kind-record  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests::the_boot_deletes_a_valid_signal
+-  let _ = tokio::fs::remove_file(&path).await;
++  if Marker::from_text(&String::from_utf8_lossy(&bytes)).is_none_or(|m| m.kind != Kind::Signal) { let _ = tokio::fs::remove_file(&path).await; }
+m5766 KILLED ran=1 failed=1
+test shutdown_marker::tests::the_boot_deletes_a_valid_signal_record_and_reads_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'shutdown_marker::tests::the_boot_deletes_a_valid_signal_record_and_reads_it' (3171682) panicked at crates/loom/src/shutdown_marker.rs:208:9:
+== m5767 an-unknown-kind-reads-as-intentional  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests::the_boot_deletes_a_record
+-  kind: Kind::parse(record.get("reason")?.as_str()?)?,
++  kind: Kind::parse(record.get("reason")?.as_str()?).unwrap_or(Kind::Intentional),
+m5767 KILLED ran=1 failed=1
+test shutdown_marker::tests::the_boot_deletes_a_record_it_cannot_use_and_reports_none ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'shutdown_marker::tests::the_boot_deletes_a_record_it_cannot_use_and_reports_none' (3171964) panicked at crates/loom/src/shutdown_marker.rs:196:13:
+  left: Some(Marker { kind: Intentional, detail: "x", signal: None, at: "", pid: 1 })
+ right: None
+== m5768 the-record-has-no-pid  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests
+-  "at": self.at, "pid": self.pid });
++  "at": self.at });
+m5768 KILLED ran=9 failed=4
+test shutdown_marker::tests::a_written_marker_is_read_back_whole_and_the_file_is_gone ... FAILED
+test shutdown_marker::tests::a_second_write_replaces_the_first_and_makes_a_missing_home ... FAILED
+test shutdown_marker::tests::the_record_is_five_fields_in_order_pretty_printed_with_a_closing_newline ... FAILED
+thread 'shutdown_marker::tests::a_written_marker_is_read_back_whole_and_the_file_is_gone' (3172344) panicked at crates/loom/src/shutdown_marker.rs:167:9:
+  left: Some(Marker { kind: Signal, detail: "SIGHUP", signal: Some("SIGHUP"), at: "2026-12-06T10:00:00.123Z", pid: 0 })
+ right: Some(Marker { kind: Signal, detail: "SIGHUP", signal: Some("SIGHUP"), at: "2026-12-06T10:00:00.123Z", pid: 99 })
+thread 'shutdown_marker::tests::a_second_write_replaces_the_first_and_makes_a_missing_home' (3172343) panicked at crates/loom/src/shutdown_marker.rs:179:9:
+== control (unmutated): loom lib shutdown_marker::tests::the_record_is_five  ran=1 failed=0
+== m5769 the-record-has-no-closing-newline  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests::the_record_is_five
+-  format!("{}\n", serde_json::to_string_pretty(&record).unwrap_or_default())
++  format!("{}", serde_json::to_string_pretty(&record).unwrap_or_default())
+m5769 KILLED ran=1 failed=1
+test shutdown_marker::tests::the_record_is_five_fields_in_order_pretty_printed_with_a_closing_newline ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'shutdown_marker::tests::the_record_is_five_fields_in_order_pretty_printed_with_a_closing_newline' (3173048) panicked at crates/loom/src/shutdown_marker.rs:153:9:
+  left: "{\n  \"reason\": \"intentional\",\n  \"detail\": \"POST /internal/shutdown\",\n  \"signal\": null,\n  \"at\": \"2026-12-06T10:00:00.123Z\",\n  \"pid\": 4321\n}"
+ right: "{\n  \"reason\": \"intentional\",\n  \"detail\": \"POST /internal/shutdown\",\n  \"signal\": null,\n  \"at\": \"2026-12-06T10:00:00.123Z\",\n  \"pid\": 4321\n}\n"
+== control (unmutated): loom boot_order the_boot_consumes  ran=1 failed=0
+== m5770 the-boot-does-not-read-the-marker  file=crates/loom/src/boot.rs  filter=the_boot_consumes
+-  let shutdown_marker = shutdown_marker::read_and_clear(&env.home).await;
++  let shutdown_marker: Option<Marker> = None;
+m5770 KILLED ran=1 failed=1
+test the_boot_consumes_whatever_marker_the_last_run_left_and_keeps_a_usable_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.24s
+thread 'the_boot_consumes_whatever_marker_the_last_run_left_and_keeps_a_usable_one' (3174847) panicked at crates/loom/tests/boot_order.rs:298:9:
+== control (unmutated): loom-gateway lib api::tests::the_shutdown_route  ran=1 failed=0
+== m5771 the-shutdown-route-records-no-reason  file=crates/loom-gateway/src/api.rs  filter=api::tests::the_shutdown_route
+-  state.stop.request(STOP_REASON);
++  let _ = STOP_REASON;
+m5771 KILLED ran=1 failed=1
+test api::tests::the_shutdown_route_records_why_the_daemon_is_stopping_and_a_refused_call_records_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 593 filtered out; finished in 0.01s
+thread 'api::tests::the_shutdown_route_records_why_the_daemon_is_stopping_and_a_refused_call_records_nothing' (3176111) panicked at crates/loom-gateway/src/api.rs:308:9:
+  left: (202, None)
+ right: (202, Some("POST /internal/shutdown"))
+== control (unmutated): loom boot_order a_stop_by_signal  ran=1 failed=0
+== m5772 a-signal-stop-records-no-reason  file=crates/loom/src/stopping.rs  filter=a_stop_by_signal
+-  state.stop.request(signal);
++  let _ = signal;
+m5772 KILLED ran=1 failed=1
+test a_stop_by_signal_leaves_a_signal_marker_naming_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.23s
+thread 'a_stop_by_signal_leaves_a_signal_marker_naming_it' (3177392) panicked at crates/loom/tests/boot_order.rs:367:5:
+  left: None
+ right: Some("SIGHUP")
+== control (unmutated): loom lib signals::tests  ran=1 failed=0
+== m5773 sighup-is-named-sigterm  file=crates/loom/src/signals.rs  filter=signals::tests
+-  (SignalKind::hangup(), "SIGHUP")
++  (SignalKind::hangup(), "SIGTERM")
+m5773 KILLED ran=1 failed=1
+test signals::tests::each_stop_signal_is_named_as_node_names_it ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'signals::tests::each_stop_signal_is_named_as_node_names_it' (3177920) panicked at crates/loom/src/signals.rs:101:13:
+  left: Some("SIGTERM")
+ right: Some("SIGHUP")
+== m5774 sighup-is-not-a-handled-signal  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests
+-  pub const HANDLED_SIGNALS: [&str; 3] = ["SIGINT", "SIGTERM", "SIGHUP"];
++  pub const HANDLED_SIGNALS: [&str; 2] = ["SIGINT", "SIGTERM"];
+m5774 KILLED ran=9 failed=1
+test shutdown_marker::tests::a_reason_that_is_not_a_signal_name_is_an_intentional_stop_with_no_signal ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.00s
+thread 'shutdown_marker::tests::a_reason_that_is_not_a_signal_name_is_an_intentional_stop_with_no_signal' (3178240) panicked at crates/loom/src/shutdown_marker.rs:145:13:
+  left: (Intentional, "SIGHUP", None)
+ right: (Signal, "SIGHUP", Some("SIGHUP"))
+== m5775 the-time-is-left-empty  file=crates/loom/src/shutdown_marker.rs  filter=shutdown_marker::tests::the_writer
+-  Marker::for_stop(reason, std::process::id(), loom_store::iso_now())
++  Marker::for_stop(reason, std::process::id(), String::new())
+m5775 KILLED ran=1 failed=1
+test shutdown_marker::tests::the_writer_records_the_reason_the_gateway_gives_with_this_process_and_a_stamp_from_the_stop ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.00s
+thread 'shutdown_marker::tests::the_writer_records_the_reason_the_gateway_gives_with_this_process_and_a_stamp_from_the_stop' (3178528) panicked at crates/loom/src/shutdown_marker.rs:243:9:
+== control (unmutated): loom boot_order a_stop_during_boot  ran=1 failed=0
+== m5776 a-stop-during-boot-writes-nothing  file=crates/loom/src/stopping.rs  filter=a_stop_during_boot
+-  shutdown_marker::write(home, &Marker::for_stop(signal, std::process::id(), loom_store::iso_now())).await;
++  let _ = (home, signal);
+m5776 KILLED ran=1 failed=1
+test a_stop_during_boot_leaves_a_signal_marker_and_a_daemon_that_never_stopped_leaves_none ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+== m5777 the-boot-itself-writes-a-marker  file=crates/loom/src/boot.rs  filter=a_stop_during_boot
+-  trace.push(Step::ReadShutdownMarker);
++  trace.push(Step::ReadShutdownMarker); shutdown_marker::write(&env.home, &Marker::for_stop("POST /internal/shutdown", 1, String::new())).await;
+m5777 KILLED ran=1 failed=1
+test a_stop_during_boot_leaves_a_signal_marker_and_a_daemon_that_never_stopped_leaves_none ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.23s
+thread 'a_stop_during_boot_leaves_a_signal_marker_and_a_daemon_that_never_stopped_leaves_none' (3180316) panicked at crates/loom/tests/boot_order.rs:385:5:
+== control (unmutated): scenarios shutdown-marker-records-an-intentional-stop-with-its-reason-and-pid-and-the-next-boot-consumes-any-marker-valid-or-not  ran=0 failed=0
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module 'node-pty'
+Require stack:
+- <home>/loom-judge/c2d3a68f-mutants-3248/packages/daemon/package.json
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at file://<home>/loom-judge/c2d3a68f-mutants-3248/judge/tools/fake-claude-stdin-selftest.mjs:11:93
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '<home>/loom-judge/c2d3a68f-mutants-3248/packages/daemon/package.json'
+  ]
+}
+
+Node.js v22.23.5
+fake-claude-stdin-selftest.mjs failed (exit 1): no scenario was run
+
+CONTROL-FAILED
+EXIT-mutants=4
+EXIT=4

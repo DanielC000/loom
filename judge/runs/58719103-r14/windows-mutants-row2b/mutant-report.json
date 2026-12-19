@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3925-the-squash-site-never-checks-the-subject-for-an-entity",
+  "firstPass": "killed",
+  "scenario": "mcp-a-card-retitled-with-an-html-entity-while-its-gate-runs-is-refused-at-the-squash-and-leaves-main-clean",
+  "check": "(1) the confirm answers not merged with the squash refusal that names the entity, whole -- expected [false,\"squash subject contains an HTML entity (\\\"&lt;\\\") — would become a PERMANENT, unrewritable mainline commit subject (this has already happened once: commit fe2c1c6b). Retitle the card ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the confirm answers not merged with the squash refusal that names the entity, whole -- expected [false,\"squash subject contains an HTML entity (\\\"&lt;\\\") — would become a PERMANENT, unrewritable mainline commit subject (this has already happened once: commit fe2c1c6b). Retitle the card ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the confirm answers not merged with the squash refusal that names the entity, whole -- expected [false,\"squash subject contains an HTML entity (\\\"&lt;\\\") — would become a PERMANENT, unrewritable mainline commit subject (this has already happened once: commit fe2c1c6b). Retitle the card ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d52f3cd8f149a95c17807d7534e22807d08f52f9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ },
+ {
+  "id": "m3926-the-squash-site-refusal-leaves-the-staged-squash-behind",
+  "firstPass": "killed",
+  "scenario": "mcp-a-card-retitled-with-an-html-entity-while-its-gate-runs-is-refused-at-the-squash-and-leaves-main-clean",
+  "check": "(1) the canonical working tree is clean -- expected \"\" got \"A  late.txt\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the canonical working tree is clean -- expected \"\" got \"A  late.txt\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the canonical working tree is clean -- expected \"\" got \"A  late.txt\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d52f3cd8f149a95c17807d7534e22807d08f52f9",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-01T20:59:10.974Z"
+ }
+]

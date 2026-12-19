@@ -1,0 +1,28 @@
+# DELIBERATE UNDER-LOAD run, 24 burners; selftest=judge\tools\reap-engines-selftest.mjs; started 2026-12-01T04:23:38.613Z; FreePhysicalMemory=3237404 KB
+burner pids: 41324,8176,38056,47316,25228,36016,48504,35192,45088,48152,32212,8808,41868,49688,2708,33108,32816,3016,46428,47048,23224,49512,42368,25608
+--- selftest output ---
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: (control) the engines with no followable daemon are running when first looked at, so the exit below is a real exit
++ actual - expected
+
+  [
++   false,
+    true,
+-   true
+  ]
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/88a388b4632f/judge/tools/reap-engines-selftest.mjs:163:10
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ false, true ],
+  expected: [ true, true ],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.16.0
+--- end ---
+exit=1 elapsed=161s burners left alive=0

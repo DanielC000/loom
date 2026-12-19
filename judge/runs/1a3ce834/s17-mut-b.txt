@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=3133132KB min=524288KB waited=0s at 2026-12-13T01:20:11.863Z
+judgebox run, commit 30a0e430ae2491a8572b163581d45c96bbb73229 tree 0f21f7c353a285cb5aed78662f2a572a2fef5ba9 (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7192
+MEM MemAvailable: 11270160 kB
+== control (unmutated): loom lib a_manager_is_recycled_at_most_once  ran=1 failed=0
+== m7192 the anti-double-recycle check under the gate is dropped  file=crates/loom/src/resume/recycle.rs  filter=a_manager_is_recycled_at_most_once
+-  finds the first one's successor.
+        if inner.store.session_has_successor(old.id.clone()).await? {
++  finds the first one's successor.
+        if inner.store.session_has_successor(old.id.clone()).await? && false {
+m7192 SURVIVED ran=1
+EXIT-mutants=0
+EXIT=0

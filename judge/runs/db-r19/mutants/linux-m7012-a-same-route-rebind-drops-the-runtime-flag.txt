@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11092896KB min=2621440KB waited=0s at 2026-12-11T23:36:29.344Z
+OK   m7012-a-same-route-rebind-drops-the-runtime-flag  exit=1  killed (rule-3 confirmed) by db-companion-a-same-route-rebind-keeps-a-planted-non-private-flag-and-a-changed-route-clears-it: x a same-chat same-scope re-bind answers the flag still set and the binding read agrees -- expected [201,["123123123","dm",true],["123123123","dm",tru  7s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

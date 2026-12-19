@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8693-a-flush-on-a-clean-composer-goes-on-to-press-enter",
+  "firstPass": "killed",
+  "scenario": "pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine",
+  "check": "the flush on the clean composer answers exactly composer-empty, resumable, with no earlier flush attributed -- expected {\"ok\":false,\"reason\":\"composer-empty\",\"resumability\":\"resumable\",\"lastFlushAttribution\":null} got {\"ok\":true,\"confirmed\":true,\"recovered\":false,\"resumability\":\"resumable\",\"lastFlushAttributio",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the flush on the clean composer answers exactly composer-empty, resumable, with no earlier flush attributed -- expected {\"ok\":false,\"reason\":\"composer-empty\",\"resumability\":\"resumable\",\"lastFlushAttribution\":null} got {\"ok\":true,\"confirmed\":true,\"recovered\":false,\"resumability\":\"resumable\",\"lastFlushAttributio",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the flush on the clean composer answers exactly composer-empty, resumable, with no earlier flush attributed -- expected {\"ok\":false,\"reason\":\"composer-empty\",\"resumability\":\"resumable\",\"lastFlushAttribution\":null} got {\"ok\":true,\"confirmed\":true,\"recovered\":false,\"resumability\":\"resumable\",\"lastFlushAttributio",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c6b07c6da8e152f7bccc3ca125397e8f95d71855",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T13:43:51.483Z"
+ }
+]

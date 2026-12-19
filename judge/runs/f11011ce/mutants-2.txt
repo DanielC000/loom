@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=5947568KB min=524288KB waited=0s at 2026-12-08T18:59:43.838Z
+judgebox run, commit 153732500e61c8a40208f545a47a24fa25013242 tree 8ad156b81de9f8c00e2de04811fa886b95a05c5b (card f11011ce, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f11011ce/mutants.json m6543
+MEM MemAvailable: 11912868 kB
+== control (unmutated): loom lib a_fifo_named_skill_md  ran=1 failed=0
+== m6543 a-skill-file-is-opened-without-the-regular-file-stat  file=crates/loom/src/spawn/skill_scan.rs  filter=a_fifo_named_skill_md
+-          Ok(meta) if !meta.is_file() => return Head::Unreadable(None),
+        Ok(_) => {}
++          Ok(_) => {}
+m6543 KILLED ran=1 failed=1
+test spawn::skill_scan::tests::a_fifo_named_skill_md_is_incomplete_and_never_blocks_the_scan ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 236 filtered out; finished in 10.00s
+thread 'spawn::skill_scan::tests::a_fifo_named_skill_md_is_incomplete_and_never_blocks_the_scan' (379439) panicked at crates/loom/src/spawn/skill_scan/tests.rs:150:76:
+EXIT-mutants=0
+EXIT=0

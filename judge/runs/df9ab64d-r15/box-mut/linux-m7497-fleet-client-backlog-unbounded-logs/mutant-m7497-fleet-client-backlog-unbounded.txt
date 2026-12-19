@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-d2b06855ca2f0b88e96c1699bf1a07b0f6cc9e47-2fc1220e-lane2/packages/daemon/.judge-mutant-m7497-fleet-client-backlog-unbounded/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  ws-fleet-closes-a-client-that-stops-reading-and-keeps-serving-the-others  a /ws/fleet client that stops reading while far more event frames are pushed than the daemon will buffer is torn down once it reads again (any close frame it gets is 1013) and receives only part of what was pushed, a healthy fleet client gets every frame and stays open, and an event pushed after the drop still reaches it  (8 checks, 26729ms)
+        x (1) the client that stopped reading is torn down by the daemon once it reads again, instead of staying open behind the backlog -- still-open
+        x (1) it received only part of the flood: the daemon stopped sending once its backlog passed the bound -- 40 of 40 flood frames
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3328672) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] ws-fleet-closes-a-client-that-stops-reading-and-keeps-serving-the-others: kept <home>/loom-judge/r-d2b06855ca2f0b88e96c1699bf1a07b0f6cc9e47-2fc1220e/out-kept-failures/ws-fleet-closes-a-client-that-stops-reading-and-keeps-serving-the-others-1797230876856.log
+
+EXIT=1

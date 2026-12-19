@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4209-the-seed-overwrites-an-existing-skill-md",
+  "firstPass": "killed",
+  "scenario": "skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md",
+  "check": "(edited) the edited SKILL.md is byte for byte what the user left -- expected \"---\\nname: edited-b\\ndescription: edited\\n---\\nMY LOCAL EDIT\" got \"---\\nname: edited-b\\ndescription: edited-b desc\\n---\\n\\n# edited-b\\n\\nShipped.\\n\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(edited) the edited SKILL.md is byte for byte what the user left -- expected \"---\\nname: edited-b\\ndescription: edited\\n---\\nMY LOCAL EDIT\" got \"---\\nname: edited-b\\ndescription: edited-b desc\\n---\\n\\n# edited-b\\n\\nShipped.\\n\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(edited) the edited SKILL.md is byte for byte what the user left -- expected \"---\\nname: edited-b\\ndescription: edited\\n---\\nMY LOCAL EDIT\" got \"---\\nname: edited-b\\ndescription: edited-b desc\\n---\\n\\n# edited-b\\n\\nShipped.\\n\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-03T00:54:13.796Z"
+ }
+]

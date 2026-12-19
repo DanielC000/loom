@@ -1,0 +1,8 @@
+Copied by Write from the gated-run log of tip 6c9edb666825af288839562c966d652de40e0801 (the full log, 552 lines, stayed in scratch). Command: node judge/run.mjs --filter boot-sweep-keeps-a-worker-landed-on-main,boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark
+RAM-GATE FreePhysicalMemory=4753840KB min=2621440KB waited=53s at 2026-12-09T02:26:43.161Z
+PASS  boot-sweep-keeps-a-worker-landed-on-main-when-the-watermark-names-a-branch-that-was-deleted-and-files-the-withheld-event
+PASS  boot-sweep-keeps-a-worker-landed-on-main-while-the-watermark-row-is-unreadable-and-finalizes-it-once-the-row-is-repaired
+PASS  boot-sweep-finalizes-a-worker-landed-on-main-when-no-watermark-row-exists
+
+3/3 scenarios green, 19 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+EXIT=0

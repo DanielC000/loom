@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m3541-a-rewind-with-a-raw-reflog-is-no-longer-an-alert",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent",
+  "check": "a bare rewind of main files ONE high boot event with the rewind evidence, the old watermark as from, the rewound tip as to and as the only suspect, and no manager -- expected [1,\"high\",\"boot\",[\"rewind",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a bare rewind of main files ONE high boot event with the rewind evidence, the old watermark as from, the rewound tip as to and as the only suspect, and no manager -- expected [1,\"high\",\"boot\",[\"rewind",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a bare rewind of main files ONE high boot event with the rewind evidence, the old watermark as from, the rewound tip as to and as the only suspect, and no manager -- expected [1,\"high\",\"boot\",[\"rewind",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebd4b2c79d73e0dc07d969f771e3808391a76b9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3542-a-watermark-naming-no-commit-is-explained",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent",
+  "check": "a watermark naming no commit files ONE high boot event with the missing-watermark evidence, the tip as its only suspect and the reason -- expected [1,\"high\",\"boot\",[\"watermark-missing\"],\"0123456789abc",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a watermark naming no commit files ONE high boot event with the missing-watermark evidence, the tip as its only suspect and the reason -- expected [1,\"high\",\"boot\",[\"watermark-missing\"],\"0123456789abc",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a watermark naming no commit files ONE high boot event with the missing-watermark evidence, the tip as its only suspect and the reason -- expected [1,\"high\",\"boot\",[\"watermark-missing\"],\"0123456789abc",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebd4b2c79d73e0dc07d969f771e3808391a76b9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3543-the-loom-branch-signal-is-ignored",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent",
+  "check": "a divergent move onto a loom branch's own commit, under a porcelain-looking message, files ONE high boot event with the loom-branch evidence naming that commit -- expected [1,\"high\",\"boot\",[\"loom-bran",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a divergent move onto a loom branch's own commit, under a porcelain-looking message, files ONE high boot event with the loom-branch evidence naming that commit -- expected [1,\"high\",\"boot\",[\"loom-bran",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a divergent move onto a loom branch's own commit, under a porcelain-looking message, files ONE high boot event with the loom-branch evidence naming that commit -- expected [1,\"high\",\"boot\",[\"loom-bran",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebd4b2c79d73e0dc07d969f771e3808391a76b9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3544-every-reflog-entry-counts-as-raw",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent",
+  "check": "a forward move by a porcelain commit files nothing and the watermark follows it -- expected [0,\"d31d461f63391b500d275b0a004a3eb6320b9abe\"] got [1,\"aae1bc1f43c28d109da62db50ef8a275abe246f5\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a forward move by a porcelain commit files nothing and the watermark follows it -- expected [0,\"a2200f2752de75534912bcb577962aca2ba1fd2f\"] got [1,\"14d1693fa299439c128a424c46d30cfffefce552\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a forward move by a porcelain commit files nothing and the watermark follows it -- expected [0,\"1192db7be80f811ece0a459ba33e6c61fd7c5413\"] got [1,\"53054526ff2d65f1f07e2b2e0469207fb4644197\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "ebd4b2c79d73e0dc07d969f771e3808391a76b9c",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ }
+]

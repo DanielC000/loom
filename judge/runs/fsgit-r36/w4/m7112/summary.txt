@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13576708KB min=2621440KB waited=2s at 2026-12-13T02:30:42.356Z
+OK   m7112-staged-skill-counts-as-work-r35  exit=1  killed (rule-3 confirmed) by boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status: x the boot's worktree pass finished: the four clean workers' worktrees and then their merged branches are gone -- expected true got false  684s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

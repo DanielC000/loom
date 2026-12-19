@@ -1,0 +1,18 @@
+diff --git a/crates/loom-gateway/src/config_routes.rs b/crates/loom-gateway/src/config_routes.rs
+index ea9cf5f26..16832fe16 100644
+--- a/crates/loom-gateway/src/config_routes.rs
++++ b/crates/loom-gateway/src/config_routes.rs
+@@ -192,10 +192,11 @@ pub async fn platform_patch(State(state): State<AppState>, headers: HeaderMap, b
+         Ok(patch) => patch,
+         Err(e) => return ApiError::new(ErrorKind::Invalid, format!("invalid platform config: {e}")).into_response(),
+     };
++    let stale = state.store.platform_config_view().await.map(|(stored, _)| stored).unwrap_or_default();
+     let replaced = state
+         .store
+-        .platform_config_replace("human".into(), move |_, before| -> Result<Value, String> {
+-            let merged = merge_platform_patch(&before.config, &patch);
++        .platform_config_replace("human".into(), move |_, _before| -> Result<Value, String> {
++            let merged = merge_platform_patch(&stale, &patch);
+             validate_platform_config_override(&merged, &env).map_err(|e| format!("invalid platform config: {e}"))
+         })
+         .await;

@@ -1,0 +1,838 @@
+[
+ {
+  "id": "m3125-a-promoted-temp-latch-always-gets-the-repositorys-own-key-as-its-scalar-recorded-key",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-latch-armed-at-the-key-of-a-missing-repository-it-records-after-promoting-a-leftover-temp-file-of-it-over-three-boots",
+  "check": "(promoted, declined) a temp file of a registered repository whose own latch declines the claim keeps its key as the scalar -- expected [\"/tmp/ljr-8aS7gY\",null] got [\"/tmp/ljr-u7uPqk\",null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(promoted, declined) a temp file of a registered repository whose own latch declines the claim keeps its key as the scalar -- expected [\"/tmp/ljr-TsToM6\",null] got [\"/tmp/ljr-tOnCtp\",null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(promoted, declined) a temp file of a registered repository whose own latch declines the claim keeps its key as the scalar -- expected [\"/tmp/ljr-xKWf8A\",null] got [\"/tmp/ljr-6rHTcV\",null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m2996-a-temp-latch-beside-a-clean-final-is-deleted-at-boot-whatever-tokens-it-holds",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-the-token-of-a-temp-latch-that-sits-beside-a-clean-final-latch-and-sweeps-one-the-final-already-covers",
+  "check": "(registered) both tokens survive the boot in some file of the repository's hash -- expected [\"reg-t1\",\"reg-t2\"] got [\"reg-t1\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(registered) both tokens survive the boot in some file of the repository's hash -- expected [\"reg-t1\",\"reg-t2\"] got [\"reg-t1\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(registered) both tokens survive the boot in some file of the repository's hash -- expected [\"reg-t1\",\"reg-t2\"] got [\"reg-t1\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m2997-a-temp-latch-beside-a-clean-final-is-never-deleted-by-the-subset-shortcut",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-the-token-of-a-temp-latch-that-sits-beside-a-clean-final-latch-and-sweeps-one-the-final-already-covers",
+  "check": "(subset) the temp the final already covers is gone and the final is byte for byte as planted -- expected [[\"668e319d16824540ec57a29e.json\"],\"{\\n  \\\"repoPath\\\": \\\"/tmp/ljr-hxgwEA\\\",\\n  \\\"branch\\\": \\\"re",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(subset) the temp the final already covers is gone and the final is byte for byte as planted -- expected [[\"72445f98d7e4fdb736d74b24.json\"],\"{\\n  \\\"repoPath\\\": \\\"/tmp/ljr-CbFUWc\\\",\\n  \\\"branch\\\": \\\"re",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(subset) the temp the final already covers is gone and the final is byte for byte as planted -- expected [[\"e1d4b2318cb21e9aaaeca28d.json\"],\"{\\n  \\\"repoPath\\\": \\\"/tmp/ljr-3sOTXX\\\",\\n  \\\"branch\\\": \\\"re",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m2998-a-union-is-not-marked-unknown-when-the-standing-latch-holds-the-key-by-a-stale-claim",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in",
+  "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text: in full, or up to its advice when the ghost is named as a contributor -- expected [400,\"latch id 'f3efcc4aa1fa3191cdbeff4e'",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text: in full, or up to its advice when the ghost is named as a contributor -- expected [400,\"latch id '6a3ffb7ead44946f92f778ef'",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text: in full, or up to its advice when the ghost is named as a contributor -- expected [400,\"latch id 'c4628dc971630c64e77a2d93'",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m2999-a-union-is-not-marked-unknown-when-the-incoming-latch-claims-the-key-of-another-repository",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in",
+  "check": "(zyf-f) a bare-id clear of F is refused with the incomplete-provenance text: in full, or up to its advice when the ghost is named as a contributor -- expected [400,\"latch id 'ca92245db7bd876ffe720d5e'",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(zyf-f) a bare-id clear of F is refused with the incomplete-provenance text: in full, or up to its advice when the ghost is named as a contributor -- expected [400,\"latch id 'd052fd2949a14fe99791c060'",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(zyf-f) a bare-id clear of F is refused with the incomplete-provenance text: in full, or up to its advice when the ghost is named as a contributor -- expected [400,\"latch id 'e604158ce919fa54c88a1d21'",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3133-a-union-of-two-latches-is-never-marked-of-unknown-provenance-at-boot",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-unions-two-registered-repositories-and-marks-the-union-unknown-whichever-order-an-unregistered-ghost-claim-is-read-in",
+  "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text: in full, or up to its advice when the ghost is named as a contributor -- expected [400,\"latch id '8c9a818715ce7fe7436ef15c'",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text: in full, or up to its advice when the ghost is named as a contributor -- expected [400,\"latch id '87226d2f1dbc00ca9d4215a4'",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(yzf-y) a bare-id clear of F is refused with the incomplete-provenance text: in full, or up to its advice when the ghost is named as a contributor -- expected [400,\"latch id '98e8b5060901d3f5b0bc652d'",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3134-a-genuine-latch-no-longer-evicts-a-stale-claim-so-two-registered-repositories-are-unioned",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-two-registered-repositories-held-apart-when-the-ghost-claim-never-reaches-the-collision",
+  "check": "(yfz-y) Y is held alone: one entry at its own path with its own latch id only -- expected [[\"/tmp/ljr-J8GKYI\"],[[\"166fa47365b6e42f2781221a\"]]] got [[\"/tmp/ljr-J8GKYI\"],[[\"166fa47365b6e42f2781221a\",\"58",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(yfz-y) Y is held alone: one entry at its own path with its own latch id only -- expected [[\"/tmp/ljr-8Z8B4B\"],[[\"af82aa71f7f1d0de69b30e30\"]]] got [[\"/tmp/ljr-8Z8B4B\"],[[\"af82aa71f7f1d0de69b30e30\",\"d4",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(yfz-y) Y is held alone: one entry at its own path with its own latch id only -- expected [[\"/tmp/ljr-4JTTIX\"],[[\"2f7a3e54571d811981cf3de1\"]]] got [[\"/tmp/ljr-4JTTIX\"],[[\"2f7a3e54571d811981cf3de1\",\"88",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3135-a-claim-on-a-latch-file-by-another-repository-s-stale-arm-is-credited-as-its-owner",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-of-a-missing-repository-releases-its-latch-file-although-a-token-in-it-is-uncovered-while-a-real-repository-naming-its-key-stays-held",
+  "check": "(byPath, clear) the clear answers that D was held, and D's own latch file is gone -- expected [true,false] got [true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(byPath, clear) the clear answers that D was held, and D's own latch file is gone -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(byPath, clear) the clear answers that D was held, and D's own latch file is gone -- expected [true,false] got [true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3136-a-new-vault-project-is-not-seeded-with-a-decision-record-store",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-seeds-the-decision-record-store-of-a-git-and-a-vault-project-with-one-generic-readme",
+  "check": "(vault) docs/decisions is a directory and README.md in it a real file too -- expected [true,true] got [false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(vault) docs/decisions is a directory and README.md in it a real file too -- expected [true,true] got [false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(vault) docs/decisions is a directory and README.md in it a real file too -- expected [true,true] got [false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3137-the-decision-record-store-is-seeded-as-an-empty-directory",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-seeds-the-decision-record-store-of-a-git-and-a-vault-project-with-one-generic-readme",
+  "check": "(git) docs/decisions is a directory and README.md in it a real file, not just an empty directory -- expected [true,true] got [true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(git) docs/decisions is a directory and README.md in it a real file, not just an empty directory -- expected [true,true] got [true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(git) docs/decisions is a directory and README.md in it a real file, not just an empty directory -- expected [true,true] got [true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3138-the-seeded-decision-record-readme-names-the-product",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-seeds-the-decision-record-store-of-a-git-and-a-vault-project-with-one-generic-readme",
+  "check": "(git) the README is non-trivial, names no Loom product and points at the worker doctrine -- expected [true,false,true] got [true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(git) the README is non-trivial, names no Loom product and points at the worker doctrine -- expected [true,false,true] got [true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(git) the README is non-trivial, names no Loom product and points at the worker doctrine -- expected [true,false,true] got [true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3139-the-seeded-decision-record-readme-no-longer-points-at-the-worker-doctrine",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-seeds-the-decision-record-store-of-a-git-and-a-vault-project-with-one-generic-readme",
+  "check": "(git) the README is non-trivial, names no Loom product and points at the worker doctrine -- expected [true,false,true] got [true,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(git) the README is non-trivial, names no Loom product and points at the worker doctrine -- expected [true,false,true] got [true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(git) the README is non-trivial, names no Loom product and points at the worker doctrine -- expected [true,false,true] got [true,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3236-the-vault-project-readme-differs-from-the-git-project-readme",
+  "firstPass": "killed",
+  "scenario": "setup-project-init-seeds-the-decision-record-store-of-a-git-and-a-vault-project-with-one-generic-readme",
+  "check": "(vault) the README is byte for byte the git project's README -- expected true got false",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(vault) the README is byte for byte the git project's README -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(vault) the README is byte for byte the git project's README -- expected true got false",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3239-a-moved-stale-key-latch-keeps-its-own-old-file-name-among-the-files-it-needs",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-moves-a-stale-key-latch-and-drops-its-own-file-name-from-the-files-its-entry-still-needs",
+  "check": "(selfref) the project is listed once, armed at the enclosing key, with no needed file named -- expected [1,[\"5be6aea9dd5144800572f8c3\"],[]] got [1,[\"5be6aea9dd5144800572f8c3\"],[\"e9e3ef528e5ae6db832c0a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(selfref) the project is listed once, armed at the enclosing key, with no needed file named -- expected [1,[\"255d6e83189a75f552ccdfdd\"],[]] got [1,[\"255d6e83189a75f552ccdfdd\"],[\"e1cc9e067c7af3f7f6e12b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(selfref) the project is listed once, armed at the enclosing key, with no needed file named -- expected [1,[\"cab511f9171d8beb44013421\"],[]] got [1,[\"cab511f9171d8beb44013421\"],[\"5eb84bf6fe26503d88a28f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3240-a-torn-latch-at-the-key-an-unresolvable-repository-walks-up-to-is-no-longer-attributed-to-it",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-not-registered-to-the-missing-folder-inside-it-and-holds-no-unrelated-repository",
+  "check": "(boot) the torn latch is attributed to X, listed as a placeholder for it, and Z is not held -- expected [true,true,null,1] got [true,true,{\"id\":\"82fe4dfbd6557065b487ad11\",\"ids\":[\"82fe4dfbd6557065b487a",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the torn latch is attributed to X, listed as a placeholder for it, and Z is not held -- expected [true,true,null,1] got [true,true,{\"id\":\"d6ef817b8876bc021289fa77\",\"ids\":[\"d6ef817b8876bc021289f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the torn latch is attributed to X, listed as a placeholder for it, and Z is not held -- expected [true,true,null,1] got [true,true,{\"id\":\"39449bd237654608bc04a960\",\"ids\":[\"39449bd237654608bc04a",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3241-a-torn-latch-healed-in-place-is-deleted-afterwards-as-a-migrated-source",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-heals-a-torn-final-latch-named-at-its-own-repository-s-key-in-place-without-leaving-a-second-file",
+  "check": "(boot) the file still exists, now valid and naming the repository as a placeholder, and the repository is held as one -- expected [\"/tmp/ljr-0eA0iL\",true,true] got [null,null,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the file still exists, now valid and naming the repository as a placeholder, and the repository is held as one -- expected [\"/tmp/ljr-SOcvSx\",true,true] got [null,null,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the file still exists, now valid and naming the repository as a placeholder, and the repository is held as one -- expected [\"/tmp/ljr-aBBZ37\",true,true] got [null,null,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3242-a-corrupt-safety-copy-no-longer-names-itself-among-the-files-its-placeholder-needs-at-an-occupied-key",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-repository-held-after-clearing-the-unrelated-missing-entry-that-occupies-its-key-and-has-a-corrupt-safety-copy",
+  "check": "(boot) X and sub are both held, sub as a placeholder that names the corrupt safety copy among the files it needs -- expected [[\"/tmp/ljr-K9pZ1q\",\"/tmp/ljr-Tjk1RQ/sub\"],true,[\"762d9ae37cd68c92ff9fee5a.",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) X and sub are both held, sub as a placeholder that names the corrupt safety copy among the files it needs -- expected [[\"/tmp/ljr-OPVSa9/sub\",\"/tmp/ljr-T1Xyhw\"],true,[\"302e4273c73e1c8d1efc19a2.",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) X and sub are both held, sub as a placeholder that names the corrupt safety copy among the files it needs -- expected [[\"/tmp/ljr-Nnk3jW/sub\",\"/tmp/ljr-w6PgpK\"],true,[\"20dfd70ff917f6b10ecfeb87.",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3243-a-failed-write-of-a-recovered-safety-copy-is-treated-as-written-and-the-copy-is-deleted",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-keeps-a-repository-held-and-its-corrupt-safety-copy-on-disk-when-the-latch-file-cannot-be-written",
+  "check": "(boot) the corrupt safety copy is still on disk, byte for byte -- expected \"{ torn\" got undefined",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) the corrupt safety copy is still on disk, byte for byte -- expected \"{ torn\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) the corrupt safety copy is still on disk, byte for byte -- expected \"{ torn\" got undefined",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ },
+ {
+  "id": "m3244-a-corrupt-safety-copy-shared-by-two-missing-registered-folders-is-attributed-to-the-first-only",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-diverts-a-corrupt-safety-copy-at-an-unregistered-repository-s-key-to-each-of-its-two-missing-registered-folders-and-writes-nothing",
+  "check": "(boot) b is held as a placeholder with the whole reason that it is not armed under any walked-up key -- expected [true,\"boot found a CORRUPT/unreadable SAFETY-TMP residue (d72843f4d259941ac7474fcb.jso",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) b is held as a placeholder with the whole reason that it is not armed under any walked-up key -- expected [true,\"boot found a CORRUPT/unreadable SAFETY-TMP residue (27d437792c2925d1fed78e55.jso",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) b is held as a placeholder with the whole reason that it is not armed under any walked-up key -- expected [true,\"boot found a CORRUPT/unreadable SAFETY-TMP residue (cb45f6c61d0fea81045299f1.jso",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "f5550344776e0cd806ded5bf4416f34e9777bf7f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T21:24:13.243Z"
+ }
+]

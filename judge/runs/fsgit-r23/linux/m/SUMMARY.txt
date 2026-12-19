@@ -1,0 +1,9 @@
+sourceTree=bb3b77a4fc3ccdb592d9265d19cd432e4ae790b8
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=NOT RUN for linux-m5974-control-identity-fsgit-r23-shared-residue-scenarios: no recorded job and no --request, so the judged daemon was not checked; cite no scenario result from them
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=87dcd80a0223720b236e12d70af8c47e9a55f293	run=unset.unset
+linux-m5972-a-clear-of-one-claimant-does-not-name-a-torn-file-another-claimant-s	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=87dcd80a0223720b236e12d70af8c47e9a55f293	run=unset.unset
+linux-m5973-a-clear-of-one-claimant-forgets-the-claimant-that-holds-a-temp-file	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=87dcd80a0223720b236e12d70af8c47e9a55f293	run=unset.unset
+linux-m5974-control-identity-fsgit-r23-shared-residue-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=87dcd80a0223720b236e12d70af8c47e9a55f293	run=unset.unset

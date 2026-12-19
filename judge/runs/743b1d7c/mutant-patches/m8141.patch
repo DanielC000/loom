@@ -1,0 +1,7 @@
+--- a/crates/loom-session/src/actor.rs
++++ b/crates/loom-session/src/actor.rs
+@@ -228,4 +228,3 @@
+         };
+-        actor.publish();
+         actor
+     }

@@ -1,0 +1,56 @@
+RAM-GATE FreePhysicalMemory=5627636KB min=524288KB waited=0s at 2026-12-10T06:32:11.867Z
+judgebox run, commit dfc8d2f7735c225e2f60e63a52ab0521507dedc7 tree a286d7cce14b7ec17d98f7eba2789ac6c0021e71 (card 0a9c4778, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/0a9c4778/mutants-fix.json 
+MEM MemAvailable: 11499412 kB
+== control (unmutated): loom lib a_session_alive_at_stop_is_ended  ran=1 failed=0
+== m6743 the-reconcile-runs-after-the-bind  file=crates/loom/src/boot.rs  filter=a_session_alive_at_stop_is_ended
+-  let recovered = store.session_recover_stale().await.context("marking the previous run's sessions exited")?;
+    if !recovered.is_empty() {
+        tracing::info!("[boot] reconciled {} stale session(s) -> exited", recovered.len());
+    }
+    trace.push(Step::ReconcileSessions);
+
+    // @decision be79aea2 — read and delete the marker on every boot, whatever this boot does next; no marker means unclassified, not a crash.
+    let shutdown_marker = shutdown_marker::read_and_clear_holding(&env.home, share).await;
+    trace.push(Step::ReadShutdownMarker);
+
+    let listener = TcpListener::bind(SocketAddr::from((Ipv4Addr::LOCALHOST, env.port))).await.context("binding the loopback port")?;
+    trace.push(Step::BindListener);
++  let shutdown_marker = shutdown_marker::read_and_clear_holding(&env.home, share).await;
+    trace.push(Step::ReadShutdownMarker);
+
+    let listener = TcpListener::bind(SocketAddr::from((Ipv4Addr::LOCALHOST, env.port))).await.context("binding the loopback port")?;
+    trace.push(Step::BindListener);
+
+    let recovered = store.session_recover_stale().await.context("marking the previous run's sessions exited")?;
+    if !recovered.is_empty() {
+        tracing::info!("[boot] reconciled {} stale session(s) -> exited", recovered.len());
+    }
+    trace.push(Step::ReconcileSessions);
+m6743 KILLED ran=1 failed=1
+test start::tests::a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 410 filtered out; finished in 0.26s
+thread 'start::tests::a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes' (2070363) panicked at crates/loom/src/start/tests.rs:327:5:
+== control (unmutated): loom lib a_live_duplicate_and_an_ordinary_refusal  ran=1 failed=0
+== m6744 a-live-duplicate-and-a-closed-registry-are-transient  file=crates/loom-session/src/registry.rs  filter=a_live_duplicate_and_an_ordinary_refusal
+-  StartError::Duplicate(_) | StartError::Closed | StartError::Spawn(_) | StartError::Join { .. } => false,
++  StartError::Duplicate(_) | StartError::Closed => true,
+            StartError::Spawn(_) | StartError::Join { .. } => false,
+m6744 KILLED ran=1 failed=1
+test resume::tests::fleet::a_live_duplicate_and_an_ordinary_refusal_are_failures_tried_once ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 410 filtered out; finished in 0.00s
+thread 'resume::tests::fleet::a_live_duplicate_and_an_ordinary_refusal_are_failures_tried_once' (2071184) panicked at crates/loom/src/resume/tests/fleet.rs:44:63:
+== control (unmutated): loom lib a_stop_that_lands_during_an_attempt  ran=1 failed=0
+== m6745 an-attempt-that-fails-after-a-stop-is-classified  file=crates/loom/src/resume/fleet.rs  filter=a_stop_that_lands_during_an_attempt
+-  if cancel.is_cancelled() {
+            return Outcome::Interrupted;
++  if false {
+            return Outcome::Interrupted;
+m6745 KILLED ran=1 failed=1
+test resume::tests::fleet::a_stop_that_lands_during_an_attempt_starts_no_new_one_even_when_the_release_is_ready ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 410 filtered out; finished in 0.00s
+thread 'resume::tests::fleet::a_stop_that_lands_during_an_attempt_starts_no_new_one_even_when_the_release_is_ready' (2071994) panicked at crates/loom/src/resume/tests/fleet.rs:128:9:
+  left: (1, 1)
+ right: (1, 0)
+EXIT-mutants-fix=0
+EXIT=0

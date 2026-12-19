@@ -1,0 +1,9 @@
+sourceTree=d4fd537a8230ab913e29dd00a7603cca923aa4ae
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6b0fd5068ac1a48fdb3e5e53cd0e76fe27be43ab	run=unset.unset
+linux-m6906-a-failed-dirty-tree-read-reads-as-no-work-r34	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6b0fd5068ac1a48fdb3e5e53cd0e76fe27be43ab	run=unset.unset
+linux-m6907-a-timed-out-dirty-tree-read-reads-as-no-work-r34	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6b0fd5068ac1a48fdb3e5e53cd0e76fe27be43ab	run=unset.unset
+linux-m6910-control-identity-fsgit-r34-keep-work-failsafe	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=6b0fd5068ac1a48fdb3e5e53cd0e76fe27be43ab	run=unset.unset

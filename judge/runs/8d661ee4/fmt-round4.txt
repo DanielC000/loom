@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=3190592KB min=524288KB waited=1s at 2026-12-15T23:08:40.155Z
+judgebox run, commit aa7ea34b18a6fdfb4abdd1cfab6d5e9df7ef90ed tree 8d515c96e40dfa7232f972f604e1aff726f08b61 (card 8d661ee4 round 3, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11112624 kB
+Diff in <home>/loom-judge/8d661ee4-r3-fmt-1285/crates/loom/src/resume/tests/durable_nudge.rs:118:
+         .await
+         .unwrap();
+     let sink = sink(&rig);
+-    assert_eq!(sink.send(nudge("manager")).dispatched().await, Dispatch::NotDispatched, "no live queue and no record: nothing took it over");
++    assert_eq!(
++        sink.send(nudge("manager")).dispatched().await,
++        Dispatch::NotDispatched,
++        "no live queue and no record: nothing took it over"
++    );
+     assert!(held(&rig).await.is_empty());
+     assert!(sink.stop(Duration::from_secs(5)).await);
+ }
+EXIT-fmt=1
+EXIT=1

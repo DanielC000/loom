@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-crash-inside-the-parks-stop-window-resumes-the-un-parked-twin-but-neither-resumes-nor-archives-the-parked-worker  a daemon crash while a parked worker's engine still ignores the graceful stop leaves that worker live in the database, and the boot recovery then resumes its un-parked live twin on its own engine session but does not resume, archive or unpark the parked worker, which keeps its one wake  (5 checks, 64186ms)
+        x the parked worker was not resumed, archived or unparked by the recovery, and still holds its wake -- expected [1,"exited",false,0,["b1938ce6-0c0d-42ad-8424-6f53e2ecc08f"]] got [2,"live",false,1,[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:38220) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-crash-inside-the-parks-stop-window-resumes-the-un-parked-twin-but-neither-resumes-nor-archives-the-parked-worker: kept <home>\AppData\Local\Temp\judge-failures\worker-crash-inside-the-parks-stop-window-resumes-the-un-parked-twin-but-neither-1796461943929.log
+
+EXIT=1

@@ -1,0 +1,24 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+PASS  merge-quarantine-internal-routes  the loopback quarantine routes validate their bodies, report nothing quarantined on a clean repo, and list no entries  (13 checks, 1690ms)
+FAIL  contract-internal-routes  the loopback internal routes answer with their full pinned status and body (update refusal, quarantine list/clear, shutdown without credentials, hook refusals)  (8 checks, 21940ms)
+        x golden shutdown-no-credential -- contract-internal-routes.shutdown-no-credential.json
+golden 7 lines, actual 8 lines; first difference at line 2
+    {
+  -   "status": 401,
+  -   "body": {
+  -     "error": "unauthorized — see `loom open` for how to obtain the local access credential"
+  +   "status": 202,
+  +   "body": {
+  +     "ok": true,
+  +     "stopping": true
+      }
+    }
+        ! Error: timed out waiting for session a051a500-7afc-42a0-bd66-0d9a9148d0df engine booted |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/bd35c3ddc1f1/judge/lib/client.mjs:30:9) |     at async Ctx.startSession (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/bd35c3ddc1f1/judge/lib/runner.mjs:118:5) |     at async Ctx.session (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/bd35c3ddc1f1/judge/lib/runner.mjs:103:18)
+
+1/2 scenarios green (stopped at first red: --bail), 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:17028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

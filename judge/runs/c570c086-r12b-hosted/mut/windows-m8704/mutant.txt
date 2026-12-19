@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8704-platform-escalation-card-is-deleted-after-filing\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  lead-parked-by-idle-report-is-woken  a manager's escalation reaches a Lead that called idle_report('waiting') as delivered-live with one escalation notice naming its task, and the same escalation filed while the Lead is mid-turn is queued and still reaches it once  (14 checks, 43379ms)
+        x (L125) the escalation's board card is readable by its id -> HTTP 200 -- got 404: {"error":"task not found"}
+        x (L125) the card is the escalation's own, on the Lead's home project, titled as filed -- expected ["9e4dd0f2-a2e1-4e3d-96f9-9f0490f596d2","930ca053-fa33-4fc8-b170-c22aea21cf5f","gate lane starves while the Lead is parked"] got [null,null,null]
+        x (L125) the card body ends with the detail section holding the filed detail whole -- undefined
+        x (L125) the home board lists the card exactly once -- expected 1 got 0
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 14 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 43 s wall
+
+--- stderr ---
+(node:3392) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] lead-parked-by-idle-report-is-woken: kept D:\a\loom\loom\out-kept-failures-windows-m8704-platform-escalation-card-is-deleted-after-filing\lead-parked-by-idle-report-is-woken-1797682440276.log
+
+EXIT=1

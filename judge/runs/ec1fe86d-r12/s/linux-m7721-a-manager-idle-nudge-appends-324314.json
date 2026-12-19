@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7721-a-manager-idle-nudge-appends-the-linked-fixes-line",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "b78132ff3b6d93550c34975441925577ebacc2b0",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T04:48:05.637Z"
+ }
+]

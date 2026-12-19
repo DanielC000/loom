@@ -1,0 +1,21 @@
+sourceTree=b165e3a4fa719e68320de231023f57db7c341a0d
+snapshotTree=6d3fd1eb17b6d38c5ed234ea961845c80e07df59
+jobsPlanned=9
+mode=mutants
+tag=r38-fix-mut
+oses=windows
+mutantsRun=m00-control-identity,m7281-solo-first-sight-ignores-a-rebind-to-another-repo-r38,m7282-batch-first-sight-ignores-a-rebind-to-another-repo-r38,m7283-solo-first-sight-compares-raw-repopath-strings-r38,m7284-batch-first-sight-compares-raw-repopath-strings-r38,m7285-solo-guard-normalises-only-the-projects-path-r38,m7286-batch-guard-normalises-only-the-projects-path-r38,m7287-solo-guard-normalises-only-the-callers-path-r38,m7288-batch-guard-normalises-only-the-callers-path-r38
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=cffa3c04aa00c002682a4bc0eac5f4719da25f70	run=49084051945.1
+windows-m7281-solo-first-sight-ignores-a-rebind-to-another-repo-r38	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=cffa3c04aa00c002682a4bc0eac5f4719da25f70	run=49084051945.1
+windows-m7282-batch-first-sight-ignores-a-rebind-to-another-repo-r38	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=cffa3c04aa00c002682a4bc0eac5f4719da25f70	run=49084051945.1
+windows-m7283-solo-first-sight-compares-raw-repopath-strings-r38	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=cffa3c04aa00c002682a4bc0eac5f4719da25f70	run=49084051945.1
+windows-m7284-batch-first-sight-compares-raw-repopath-strings-r38	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=cffa3c04aa00c002682a4bc0eac5f4719da25f70	run=49084051945.1
+windows-m7285-solo-guard-normalises-only-the-projects-path-r38	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=cffa3c04aa00c002682a4bc0eac5f4719da25f70	run=49084051945.1
+windows-m7286-batch-guard-normalises-only-the-projects-path-r38	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=cffa3c04aa00c002682a4bc0eac5f4719da25f70	run=49084051945.1
+windows-m7287-solo-guard-normalises-only-the-callers-path-r38	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=cffa3c04aa00c002682a4bc0eac5f4719da25f70	run=49084051945.1
+windows-m7288-batch-guard-normalises-only-the-callers-path-r38	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=cffa3c04aa00c002682a4bc0eac5f4719da25f70	run=49084051945.1

@@ -1,0 +1,7 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -32,3 +32,3 @@
+ /// The largest record read, in bytes.
+-pub const MAX_RECORD_BYTES: u64 = 64 * 1024;
++pub const MAX_RECORD_BYTES: u64 = u64::MAX / 2;
+

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10435128KB min=2621440KB waited=0s at 2026-12-06T21:44:13.301Z
+OK   m5813-control-identity-fsgit-r20-scenarios  exit=0  (control: must be green)  8s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

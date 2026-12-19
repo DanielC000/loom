@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-5970c05ac5d9a0924c2b87b7f8dc6a228d4aaa3c-0bdf4131-lane1/packages/daemon/.judge-mutant-m6240-the-solo-squash-merges-the-bare-branch-name/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit  a tag with the worker branch's exact name pointing at an unrelated commit does not change what a solo confirm lands: the worker's own file lands and the tag's file does not  (1 checks, 27009ms)
+        x the confirm merges and main carries the worker's file and not the tag's -- expected [true,true,false] got [true,false,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 1 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2514168) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-at-an-unrelated-commit: kept <home>/loom-judge/r-5970c05ac5d9a0924c2b87b7f8dc6a228d4aaa3c-0bdf4131/t/judge-failures/merge-confirm-lands-the-workers-commit-when-a-tag-named-like-its-branch-points-a-1796717370150.log
+
+EXIT=1

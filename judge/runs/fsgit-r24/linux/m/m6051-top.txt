@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10865096KB min=2621440KB waited=0s at 2026-12-07T06:09:32.167Z
+OK   m6051-a-failed-move-of-a-stale-latch-does-not-name-the-stale-file-as-needed  exit=1  killed (rule-3 confirmed) by merge-quarantine-failed-migrate-keeps-the-stale-latch-as-owned-so-a-clear-by-its-id-keeps-it-and-a-restart-moves-it: x (boot) the project is listed once, with the planted reason and the stale file named as one its entry still needs -- expected [1,"planted stale-key l  23s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

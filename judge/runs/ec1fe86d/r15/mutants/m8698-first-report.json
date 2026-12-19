@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m8698-the-settle-notice-goes-to-the-session-that-started-the-op",
+  "firstPass": "crash-or-error-only",
+  "scenario": "pty-merge-done-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor",
+  "check": null,
+  "error": "Error: timed out waiting for the successor's [loom:merge-done] |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-pty-r17-settle-lineage.mjs",
+  "confirmation": null,
+  "judgeSha": "67be9ea591183d1c4d6c4720b6b9add353e34573",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T08:46:25.432Z"
+ }
+]

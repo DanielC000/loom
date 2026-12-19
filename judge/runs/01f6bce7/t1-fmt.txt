@@ -1,0 +1,45 @@
+RAM-GATE FreePhysicalMemory=2605564KB min=524288KB waited=1s at 2026-12-12T23:08:54.707Z
+judgebox run, commit 2d976428f76ad9aaee601f02a549b0cdeb77c2a7 tree 406a295de66ca0bf403cf7d9a85fe00312f97793 (card 01f6bce7, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11221876 kB
+Diff in <home>/loom-judge/01f6bce7-fmt-1655/crates/loom-mcp/src/question_ask/tests.rs:460:
+     for n in 0..5 {
+         w.exec(&notice(&format!("n{n}"))).await;
+     }
+-    let out = w.ask_with_commit_after(json!({ "title": "n", "body": "b", "type": "notice" }), READS_BEFORE_A_NOTICE_INSERT, &notice("n5")).await;
++    let out =
++        w.ask_with_commit_after(json!({ "title": "n", "body": "b", "type": "notice" }), READS_BEFORE_A_NOTICE_INSERT, &notice("n5")).await;
+     assert_eq!(
+         out,
+         json!({ "error": "notice rate limit reached: 6 notice(s) per hour per agent lineage (you've already filed 6 in the last hour) — this is a human-tunable project setting, not something you can raise yourself. Consolidate repeated status updates into fewer, more meaningful notices instead of filing one per increment." })
+Diff in <home>/loom-judge/01f6bce7-fmt-1655/crates/loom-store/src/question_insert/tests.rs:130:
+     let admitted = file(&conn, &question("q1", "s", "decision", "t"), None).unwrap();
+     assert_eq!(admitted, Filing::Filed { carve_out: Some("next".into()) });
+     conn.execute("UPDATE sessions SET reached_ready_at = 't' WHERE id = 'next'", []).unwrap();
+-    assert_eq!(file(&conn, &question("q2", "s", "decision", "t"), None).unwrap(), Filing::Superseded, "a ready successor closes the window");
++    assert_eq!(
++        file(&conn, &question("q2", "s", "decision", "t"), None).unwrap(),
++        Filing::Superseded,
++        "a ready successor closes the window"
++    );
+     assert_eq!(filed_count(&conn), 1);
+ }
+ 
+Diff in <home>/loom-judge/01f6bce7-fmt-1655/crates/loom-store/src/question_insert.rs:73:
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub enum Filing {
+     /// Filed. `carve_out` names the successor when the caller was admitted only because that successor never confirmed SessionStart (decision 92c20eb9).
+-    Filed { carve_out: Option<String> },
++    Filed {
++        carve_out: Option<String>,
++    },
+     Superseded,
+-    NoticeCapReached { recent: i64 },
++    NoticeCapReached {
++        recent: i64,
++    },
+ }
+ 
+ fn file(conn: &Connection, q: &NewQuestion, cap: Option<&NoticeCap>) -> Result<Filing, StoreError> {
+EXIT-fmt=1
+EXIT=1

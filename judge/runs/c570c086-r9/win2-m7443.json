@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7443-answered-scanned-and-stamped",
+  "firstPass": "killed",
+  "scenario": "stale-request-escalation-planted",
+  "check": "no other Request was escalated: not the answered one, the 1400-minute one or the fresh one -- expected [] got [\"745cd6f2-f25e-4785-8be6-1efcaff337ee\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "no other Request was escalated: not the answered one, the 1400-minute one or the fresh one -- expected [] got [\"438086c7-3a1b-4070-ad8b-86c6f683cbf2\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "no other Request was escalated: not the answered one, the 1400-minute one or the fresh one -- expected [] got [\"46102784-12ce-4c82-9070-6649f853ddd7\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "652b4ab18afd01a2657d8378b3a365763115f663",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T19:20:59.676Z"
+ }
+]

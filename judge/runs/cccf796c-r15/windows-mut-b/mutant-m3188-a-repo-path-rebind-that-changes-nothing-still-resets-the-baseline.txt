@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not  a no-op repo path rebind or a rename keeps the watermark and files nothing, a rebind to another repo deletes the watermark and files one low rebind event naming both paths, the next boot re-seeds the new repo's tip without an alert, and a stale watermark read against the new repo is a loud alert  (12 checks, 9226ms)
+        x a no-op rebind and a rename keep the watermark and file nothing, and the path is stored as it was spelled -- expected ["e889827288a84d16bf56cac73a706d8dce9417e7",[],"<home>\\AppData\\Local\\Temp\\ljr-fhZK8m/"] got [null,[{"id":"4b340afa-4f9a-447c-a629-41fc0978f084","ts":"2026-11-29T03:04:56.931Z","managerSessionId":"","workerSessionId":null,"taskId":null,"kind":"mainline_moved_outside_loom","detail":{"projectId":"ed1825c2-d83f-435e-9e08-ecd7cecb935f","repoKey":"primary","source":"rebind","severity":"low","res
+        x the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,"low","rebind",true,"primary","<home>\\AppData\\Local\\Temp\\ljr-fhZK8m/","<home>\\AppData\\Local\\Temp\\ljr-r9kEiu"] got [null,1,"low","rebind",true,"primary","<home>\\AppData\\Local\\Temp\\ljr-fhZK8m","<home>\\AppData\\Local\\Temp\\ljr-fhZK8m"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:38048) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-even-1795921501647.log
+
+EXIT=1

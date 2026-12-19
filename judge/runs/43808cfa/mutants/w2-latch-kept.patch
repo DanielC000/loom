@@ -1,0 +1,7 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -82,3 +82,3 @@
+         let usage = Arc::clone(&self.usage);
+-        match tokio::task::spawn_blocking(move || usage.clear()).await {
++        match tokio::task::spawn_blocking(move || Ok::<(), std::io::Error>(drop(usage))).await {
+             Ok(Ok(())) => {}

@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-merge-for-its-task-is-in-flight-and-allowed-after-it-settles  a worker stopped after it reported done cannot be resumed while the merge gate of its task is running (409 naming the merge op and saying to resume after it settles, never to re-spawn), and the same resume is allowed once that merge has settled  (10 checks, 44918ms)
+        x the resume is refused with 409 and the whole reason naming the merge op and saying to resume after it settles -- expected [409,"cannot resume this worker: its task has a merge for this task in flight [op de788ef0-0a7c-40cb-a1be-51aad9e1e8fb]; resume after it settles"] got [409,"cannot resume this worker: its task has a merge for this task in flight [op de788ef0-0a7c-40cb-a1be-51aad9e1e8fb]; re-spawn after it settles"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-merge-for-its-task-is-in-flight-and-allowed-after-it-settles: kept <home>\AppData\Local\Temp\judge-failures\db-task-claim-resume-of-a-stopped-worker-is-refused-while-a-merge-for-its-task-i-1796475726618.log
+
+EXIT=1

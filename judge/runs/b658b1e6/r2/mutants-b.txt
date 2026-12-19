@@ -1,0 +1,126 @@
+RAM-GATE FreePhysicalMemory=4243884KB min=524288KB waited=0s at 2026-12-06T09:47:44.137Z
+# MemAvailable=11584504kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): d2cbeff5ac2ab772de1b74309919d5d4c839d0cc
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 6ec1079da7f08a23537c56d59a0276560159e969
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): ada216323b09892740d9e64e0416a20a72ddac456ca9931715e97f825129c07c
+== control (unmutated): loom-mcp spill::  ran=6 failed=0
+== m5490 the-spill-counts-bytes-not-utf16-units  file=crates/loom-mcp/src/spill.rs  filter=spill::
+-  let chars = units(text);
++  let chars = text.len();
+m5490 KILLED ran=6 failed=1
+test spill::tests::the_cap_counts_utf16_units_not_scalars_or_bytes ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.00s
+thread 'spill::tests::the_cap_counts_utf16_units_not_scalars_or_bytes' (1572402) panicked at crates/loom-mcp/src/spill/tests.rs:39:5:
+  left: Ok(File { file: "<home>/loom-judge/r-b658b1e6-r2/t/loom-mcp-spill-1572397-4/s1/d/k", chars: 8 })
+ right: Ok(Inline)
+== m5491 the-session-id-is-not-checked-as-a-path-segment  file=crates/loom-mcp/src/spill.rs  filter=spill::
+-  for (what, value) in [("session id", session_id), ("subdir", subdir), ("key", key)] {
++  for (what, value) in [("subdir", subdir), ("key", key)] {
+m5491 KILLED ran=6 failed=1
+test spill::tests::a_session_id_subdir_or_key_that_is_not_one_safe_segment_is_refused_even_for_small_text ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.00s
+thread 'spill::tests::a_session_id_subdir_or_key_that_is_not_one_safe_segment_is_refused_even_for_small_text' (1572701) panicked at crates/loom-mcp/src/spill/tests.rs:48:9:
+== m5492 the-scratch-root-layout-drops-tmp  file=crates/loom-mcp/src/spill.rs  filter=spill::
+-  home.join("tmp").join("scratch")
++  home.join("scratch")
+m5492 KILLED ran=6 failed=1
+test spill::tests::the_scratch_root_is_tmp_scratch_under_the_home ... FAILED
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.00s
+thread 'spill::tests::the_scratch_root_is_tmp_scratch_under_the_home' (1573009) panicked at crates/loom-mcp/src/spill/tests.rs:14:5:
+  left: "h/scratch"
+ right: "h/tmp/scratch"
+== control (unmutated): loom-skills permission_guard::  ran=12 failed=0
+== m5493 the-hooks-label-drifts  file=crates/loom-skills/src/permission_guard.rs  filter=permission_guard::
+-  "a frontmatter `hooks:` registration"
++  "a hooks registration"
+m5493 KILLED ran=12 failed=2
+test permission_guard::tests::every_vector_id_is_named_in_plain_words_and_by_id ... FAILED
+test permission_guard::tests::the_refusal_text_is_exact_for_one_vector_and_for_several_in_detector_order ... FAILED
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 232 filtered out; finished in 0.00s
+thread 'permission_guard::tests::every_vector_id_is_named_in_plain_words_and_by_id' (1574319) panicked at crates/loom-skills/src/permission_guard/tests.rs:114:9:
+thread 'permission_guard::tests::the_refusal_text_is_exact_for_one_vector_and_for_several_in_detector_order' (1574320) panicked at crates/loom-skills/src/permission_guard/tests.rs:82:5:
+  left: "skill_write/skill_edit refused: this content carries a hooks registration (hooks) — an agent-written skill may not grant tools, register hooks, or run shell commands outside the normal permission classifier. Remove it and resubmit, or ask a human to add it through the Skills UI."
+ right: "skill_write/skill_edit refused: this content carries a frontmatter `hooks:` registration (hooks) — an agent-written skill may not grant tools, register hooks, or run shell commands outside the normal permission classifier. Remove it and resubmit, or ask a human to add it through the Skills 
+== m5494 the-refusal-tail-drifts  file=crates/loom-skills/src/permission_guard.rs  filter=permission_guard::
+-  Remove it and resubmit, or ask a human to add it through the Skills UI.
++  Remove it.
+m5494 KILLED ran=12 failed=1
+test permission_guard::tests::the_refusal_text_is_exact_for_one_vector_and_for_several_in_detector_order ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 232 filtered out; finished in 0.00s
+thread 'permission_guard::tests::the_refusal_text_is_exact_for_one_vector_and_for_several_in_detector_order' (1574622) panicked at crates/loom-skills/src/permission_guard/tests.rs:82:5:
+  left: "skill_write/skill_edit refused: this content carries a frontmatter `hooks:` registration (hooks) — an agent-written skill may not grant tools, register hooks, or run shell commands outside the normal permission classifier. Remove it."
+ right: "skill_write/skill_edit refused: this content carries a frontmatter `hooks:` registration (hooks) — an agent-written skill may not grant tools, register hooks, or run shell commands outside the normal permission classifier. Remove it and resubmit, or ask a human to add it through the Skills 
+== m5495 the-vector-ids-are-joined-without-a-space  file=crates/loom-skills/src/permission_guard.rs  filter=permission_guard::
+-  vectors.join(", ")
++  vectors.join(",")
+m5495 KILLED ran=12 failed=1
+test permission_guard::tests::the_refusal_text_is_exact_for_one_vector_and_for_several_in_detector_order ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 232 filtered out; finished in 0.00s
+thread 'permission_guard::tests::the_refusal_text_is_exact_for_one_vector_and_for_several_in_detector_order' (1574931) panicked at crates/loom-skills/src/permission_guard/tests.rs:86:5:
+  left: "skill_write/skill_edit refused: this content carries a frontmatter `allowed-tools:` grant, a frontmatter `hooks:` registration, an inline `` !`cmd` `` shell injection, a fenced ` ```! ` shell block (allowed-tools,hooks,shell-inline,shell-fenced) — an agent-written skill may not grant tools,
+ right: "skill_write/skill_edit refused: this content carries a frontmatter `allowed-tools:` grant, a frontmatter `hooks:` registration, an inline `` !`cmd` `` shell injection, a fenced ` ```! ` shell block (allowed-tools, hooks, shell-inline, shell-fenced) — an agent-written skill may not grant too
+== control (unmutated): loom-mcp setup_tools::tests::skills::  ran=12 failed=0
+== m5496 the-bundled-check-runs-before-the-lock-not-inside-the-write-job  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  let SkillWrite { name, content, .. } = a;
+        Ok(match locked(&self.skills, move |store| skill_write_job(store, &name, &content)).await {
++  let SkillWrite { name, content, .. } = a;
+        let bundled = self.skills.bundled_names().contains(&name);
+        Ok(match locked(&self.skills, move |store| if bundled { Ok(Err(bundled_name_error(&name))) } else { store.write_skill(&name, &content, Some(Provenance::Agent)).map(|_| Ok::<Value, String>(json!({"ok": true}))).map_err(|e| e.to_string()) }).await {
+m5496 KILLED ran=12 failed=3
+test setup_tools::tests::skills::a_confirmed_clean_write_answers_the_row_stamps_agent_and_a_second_write_replaces_it ... FAILED
+test setup_tools::tests::skills::a_write_whose_provenance_stamp_fails_answers_the_failure_text_and_writes_nothing ... FAILED
+test setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them ... FAILED
+test result: FAILED. 9 passed; 3 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.07s
+thread 'setup_tools::tests::skills::a_confirmed_clean_write_answers_the_row_stamps_agent_and_a_second_write_replaces_it' (1575784) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:111:5:
+  left: ["ok"]
+ right: ["ok", "name", "bundled", "skill"]
+thread 'setup_tools::tests::skills::a_write_whose_provenance_stamp_fails_answers_the_failure_text_and_writes_nothing' (1575795) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:99:5:
+  left: Object {"ok": Bool(true)}
+ right: Object {"error": String("failed to write \"note\" — could not record its provenance stamp, so nothing was written; try again")}
+thread 'setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them' (1575811) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:221:5:
+  left: Null
+ right: "\"note\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI."
+== m5497 the-bundled-refusal-text-drifts  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  is a bundled Loom skill — skill_write is bounded to USER skills
++  is a bundled skill — skill_write is bounded to USER skills
+m5497 KILLED ran=12 failed=3
+test setup_tools::tests::skills::a_bundled_name_is_refused_with_its_text_and_the_bundled_copy_is_untouched ... FAILED
+test setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them ... FAILED
+test setup_tools::tests::skills::the_refusals_run_in_the_reference_order ... FAILED
+test result: FAILED. 9 passed; 3 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.08s
+thread 'setup_tools::tests::skills::a_bundled_name_is_refused_with_its_text_and_the_bundled_copy_is_untouched' (1576124) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:77:5:
+  left: Object {"error": String("\"worker\" is a bundled skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI.")}
+ right: Object {"error": String("\"worker\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI.")}
+thread 'setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them' (1576150) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:221:5:
+  left: String("\"note\" is a bundled skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI.")
+ right: "\"note\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI."
+thread 'setup_tools::tests::skills::the_refusals_run_in_the_reference_order' (1576154) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:92:5:
+  left: String("\"worker\" is a bundled skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI.")
+ right: "\"worker\" is a bundled Loom skill — skill_write is bounded to USER skills and cannot modify the bundled/dev skill set. Edit a bundled skill via the Skills UI."
+== m5498 the-spill-path-drops-the-session-directory  file=crates/loom-mcp/src/spill.rs  filter=spill::
+-  let dir = scratch_root.join(session_id).join(subdir);
++  let dir = scratch_root.join(subdir);
+m5498 KILLED ran=6 failed=2
+test spill::tests::text_one_unit_over_the_cap_spills_verbatim_to_the_deterministic_path ... FAILED
+test spill::tests::a_write_that_fails_is_an_error ... FAILED
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 116 filtered out; finished in 0.00s
+thread 'spill::tests::text_one_unit_over_the_cap_spills_verbatim_to_the_deterministic_path' (1576461) panicked at crates/loom-mcp/src/spill/tests.rs:30:5:
+  left: File { file: "<home>/loom-judge/r-b658b1e6-r2/t/loom-mcp-spill-1576457-3/skill-list-spills/skills", chars: 22 }
+ right: File { file: "<home>/loom-judge/r-b658b1e6-r2/t/loom-mcp-spill-1576457-3/s1/skill-list-spills/skills", chars: 22 }
+thread 'spill::tests::a_write_that_fails_is_an_error' (1576459) panicked at crates/loom-mcp/src/spill/tests.rs:59:5:
+== m5499 the-write-failure-text-drifts  file=crates/loom-mcp/src/setup_tools/skill_tools.rs  filter=setup_tools::tests::skills::
+-  could not record its provenance stamp, so nothing was written; try again
++  could not write; try again
+m5499 KILLED ran=12 failed=1
+test setup_tools::tests::skills::a_write_whose_provenance_stamp_fails_answers_the_failure_text_and_writes_nothing ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 110 filtered out; finished in 0.07s
+thread 'setup_tools::tests::skills::a_write_whose_provenance_stamp_fails_answers_the_failure_text_and_writes_nothing' (1576766) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:99:5:
+  left: Object {"error": String("failed to write \"note\" — could not write; try again")}
+ right: Object {"error": String("failed to write \"note\" — could not record its provenance stamp, so nothing was written; try again")}
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 6ec1079da7f08a23537c56d59a0276560159e969
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): ada216323b09892740d9e64e0416a20a72ddac456ca9931715e97f825129c07c
+EXIT=0

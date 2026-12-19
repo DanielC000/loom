@@ -1,0 +1,5 @@
+[
+  {"id":"m6481","name":"ready-forgets-the-files-so-exit-never-retries-a-failed-removal","file":"crates/loom/src/spawn/session_files.rs","old":"let Some(files) = self.paths(session_id) else { return };","new":"let Some(files) = self.owned.lock().unwrap_or_else(PoisonError::into_inner).remove(session_id) else { return };","crate":"loom","filter":"a_removal_that_failed_early"},
+  {"id":"m6473","name":"ready-removes-the-settings-file-without-a-session-start","file":"crates/loom/src/spawn/session_files.rs","old":"if session_start_observed {","new":"if true {","crate":"loom","filter":"session_files::tests"},
+  {"id":"m6474","name":"exit-leaves-the-mcp-config-file","file":"crates/loom/src/spawn/session_files.rs","old":"remove_file_quietly(&mcp_config);","new":"let _ = &mcp_config;","crate":"loom","filter":"session_files::tests"}
+]

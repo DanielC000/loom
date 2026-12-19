@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8165-chat-history-read-ignores-the-session-r25\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  db-the-companion-chat-history-is-chronological-isolated-per-session-records-a-reply-with-or-without-a-viewer-and-keeps-the-newest-two-hundred  two companions' histories list their owner lines and replies in the order they happened with the right author, one never shows the other's rows, a reply is stored once with the owner's chat socket attached and again after it is closed, and 205 owner lines leave the newest 200 in order  (5 checks, 16868ms)
+        x (1) the first companion's history lists its owner lines and its reply in the order they happened with their authors (TS L78, L79) -- expected [["user","hist-a-1"],["user","FAKE:MCP loom-orchestration chat_reply {\"text\":\"hist-a-2\"}"],["companion","hist-a-2"],["user","hist-a-3"]] got [["user","hist-a-1"],["user","FAKE:MCP loom-orchestration chat_reply {\"text\":\"hist-a-2\"}"],["companion","hist-a-2"],["user","hist-a-3"],["user","hist-b-1"]]
+        x (1) the second companion's history is only its own line, none of the first's (TS L80 to L86) -- expected [["user","hist-b-1"]] got [["user","hist-a-1"],["user","FAKE:MCP loom-orchestration chat_reply {\"text\":\"hist-a-2\"}"],["companion","hist-a-2"],["user","hist-a-3"],["user","hist-b-1"]]
+        x (1) and the second companion's history did not change -- expected [["user","hist-b-1"]] got [["user","hist-a-1"],["user","FAKE:MCP loom-orchestration chat_reply {\"text\":\"hist-a-2\"}"],["companion","hist-a-2"],["user","hist-a-3"],["user","hist-b-1"],["user","FAKE:SLEEP 20000 hist-a-sleeping"],["companion","hist-a-unwatched"]]
+        x (3) 205 owner lines leave the newest 200, the oldest five dropped, in order (TS L93 to L95) -- expected [["user","cap-005"],["user","cap-006"],["user","cap-007"],["user","cap-008"],["user","cap-009"],["user","cap-010"],["user","cap-011"],["user","cap-012"],["user","cap-013"],["user","cap-014"],["user","cap-015"],["user","cap-016"],["user","cap-017"],["user","cap-018"],["user","cap-019"],["user","cap-0 got [["user","hist-a-1"],["user","FAKE:MCP loom-orchestration chat_reply {\"text\":\"hist-a-2\"}"],["companion","hist-a-2"],["user","hist-a-3"],["user","hist-b-1"],["user","FAKE:SLEEP 20000 hist-a-sleeping"],["companion","hist-a-unwatched"],["user","cap-005"],["user","cap-006"],["user","cap-007"],["user
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2252) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-the-companion-chat-history-is-chronological-isolated-per-session-records-a-reply-with-or-without-a-viewer-and-keeps-the-newest-two-hundred: kept D:\a\loom\loom\out-kept-failures-windows-m8165-chat-history-read-ignores-the-session-r25\db-the-companion-chat-history-is-chronological-isolated-per-session-records-a-re-1797528345199.log
+
+EXIT=1

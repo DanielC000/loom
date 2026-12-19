@@ -1,0 +1,28 @@
+RAM-GATE FreePhysicalMemory=7057232KB min=524288KB waited=0s at 2026-12-07T02:48:37.504Z
+judgebox run, commit 0ee4eb8f9910c40fb6335fb819834118bb5fab20 tree 1d0c830b8d1ef833031d05f5c5b21489710da16f (card efa88b56, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/efa88b56/mutants.json m5855 m5856 m5857
+MEM MemAvailable: 11343972 kB
+== control (unmutated): loom boot_order   ran=31 failed=0
+== m5855 the-dirs-job-is-not-held  file=crates/loom/src/boot.rs  filter=
+-      held(&lock, move || make_home(&to_make, &home_dir)).await.context("making the home directories")??;
++      tokio::task::spawn_blocking(move || make_home(&to_make, &home_dir)).await.context("making the home directories")??;
+m5855 KILLED ran=31 failed=1
+test a_boot_dropped_while_its_directories_job_runs_keeps_the_home_claimed_until_the_job_returns ... FAILED
+test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.93s
+thread 'a_boot_dropped_while_its_directories_job_runs_keeps_the_home_claimed_until_the_job_returns' (4126328) panicked at crates/loom/tests/boot_order.rs:412:9:
+== m5856 the-skill-seed-job-is-not-held  file=crates/loom/src/boot.rs  filter=
+-  held(&lock, move || seeding.lock().run(|| seeding.seed_global_skills()))
++  tokio::task::spawn_blocking(move || seeding.lock().run(|| seeding.seed_global_skills()))
+m5856 KILLED ran=31 failed=1
+test a_boot_dropped_while_its_skill_seed_job_runs_keeps_the_home_claimed_until_the_job_returns ... FAILED
+test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.98s
+thread 'a_boot_dropped_while_its_skill_seed_job_runs_keeps_the_home_claimed_until_the_job_returns' (4126985) panicked at crates/loom/tests/boot_order.rs:412:9:
+== m5857 the-marker-job-is-not-held  file=crates/loom/src/boot.rs  filter=
+-  shutdown_marker::read_and_clear_holding(&env.home, share).await
++  shutdown_marker::read_and_clear(&env.home).await
+m5857 KILLED ran=31 failed=1
+test a_boot_dropped_while_its_marker_job_runs_keeps_the_home_claimed_until_the_job_returns ... FAILED
+test result: FAILED. 30 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.18s
+thread 'a_boot_dropped_while_its_marker_job_runs_keeps_the_home_claimed_until_the_job_returns' (4127639) panicked at crates/loom/tests/boot_order.rs:412:9:
+EXIT-mutants=0
+EXIT=0

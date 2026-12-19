@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13565888KB min=2621440KB waited=3s at 2026-12-17T17:27:17.293Z
+OK   m8158-usage-first-sight-baseline-is-the-cumulative-r25  exit=1  killed (rule-3 confirmed) by db-the-usage-sampler-writes-first-sight-and-incremental-deltas-skips-a-silent-session-samples-the-tail-at-exit-and-rebuilds-after-the-one-shot-reset: x (1) the first tick writes one sample per session with usage, each the whole cumulative of its transcript (TS L125 to L132) -- expected [[1,1000,400,  2251s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

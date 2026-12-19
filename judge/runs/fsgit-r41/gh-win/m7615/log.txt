@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13499044KB min=2621440KB waited=3s at 2026-12-16T21:37:20.664Z
+OK   m7615-git-writer-commit-runs-without-the-lease-wrapper-r41  exit=1  killed (rule-3 confirmed) by human-git-checkout-branch-and-commit-hold-one-vault-pause-lease-while-their-locked-git-call-runs-and-leave-none: x [commit] while its locked git commit is held: one call held, none released, exactly one lease holder -- expected [1,0,1] got [1,0,0]  54s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

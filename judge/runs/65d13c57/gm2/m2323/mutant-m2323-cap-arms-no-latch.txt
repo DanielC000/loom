@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m2323-cap-arms-no-latch/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer  a billing-error StopFailure and a clean Stop park nothing and arm no latch, a StopFailure whose error text only mentions a 429 parks its session for exactly the five-hour default and arms the latch, and one that carries a reset parks it until the reset plus ten seconds and records that reset  (15 checks, 35773ms)
+        x (2) the latch is armed and the file records a hit time but no reset -- expected [true,"string",false] got [false,"undefined",false]
+        x (3) a reset inside the six hour recency window is not written to the latch file, which stays armed by its hit time -- expected [true,false] got [false,false]
+        x (4) the latch file now records that far reset, exactly, and the latch is armed -- expected ["2026-12-19T12:11:13.000Z",true] got [null,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3817) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-or-the-reset-plus-buffer: kept <home>/work/loom/loom/out-kept-failures-linux-m2323-cap-arms-no-latch/hook-usage-limit-detect-parks-only-a-rate-limit-failure-for-the-default-window-o-1797653473052.log
+
+EXIT=1

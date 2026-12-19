@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-e576dd8eba9b7d0a6110307aa6f59861591443d3-d1f28df5-lane1/packages/daemon/.judge-mutant-m7383-every-mainline-git-read-is-bounded-at-1-ms-r39/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read  a landing whose mainline check's head read is held, with the branch renamed since the watermark, while the human reset is answered, files no divert event and no nudge, leaves the adopted watermark and ends in the landing's own branch refusal  (2 checks, 102184ms)
+        x (setup) the seeding landing merges, stores the watermark at the tip and files no mainline event -- expected [true,"8a03623b2307755eafba8eb9251fb6b1ae9ec8b1",[]] got [true,null,[]]
+        ! Error: timed out waiting for the stand-in holding the rev-parse read |     at waitFor (file://<home>/loom-judge/r-e576dd8eba9b7d0a6110307aa6f59861591443d3-d1f28df5-lane1/judge/lib/client.mjs:32:9) |     at async Object.wait (file://<home>/loom-judge/r-e576dd8eba9b7d0a6110307aa6f59861591443d3-d1f28df5-lane1/judge/scenarios/b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:43:25) |     at async landingHeld (file://<home>/loom-judge/r-e576dd8eba9b7d0a6110307aa6f59861591443d3-d1f28df5-lane1/judge/scenarios/b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:68:3)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1806316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read: kept <home>/loom-judge/r-e576dd8eba9b7d0a6110307aa6f59861591443d3-d1f28df5/out-kept-failures/landing-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-durin-1797160856468.log
+
+EXIT=1

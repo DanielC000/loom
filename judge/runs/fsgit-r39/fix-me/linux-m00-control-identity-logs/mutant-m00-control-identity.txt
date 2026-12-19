@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-56fcdcd2d06da8b74e41a1c13a3ba397c4f538f2-32dfa7ce/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+margin: after the checkout 7 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the reset 8 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: after the reset's answer 17 ms after the read was held (the daemon's own bound on it is 10000 ms)
+margin: before the release 18 ms after the read was held (the daemon's own bound on it is 10000 ms)
+        > callSettled b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:229<-b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:69 merge_batch: answered 5218ms
+PASS  merge-batch-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held-and-the-human-reset-lands-on-another-branch  a first batch whose origin/HEAD read is held, with the checkout moved to another branch and the human reset answered meanwhile, leaves that reset's watermark and not its own  (13 checks, 46321ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/1 scenarios green, 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1842495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

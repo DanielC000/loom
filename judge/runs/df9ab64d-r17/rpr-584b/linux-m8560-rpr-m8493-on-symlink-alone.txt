@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11256104KB min=2621440KB waited=0s at 2026-12-18T01:20:27.706Z
+OK   m8560-rpr-m8493-on-symlink-alone  exit=1  killed (rule-3 confirmed) by cli-start-detach-keys-the-start-guard-on-the-real-home-through-a-symlinked-ancestor-whether-or-not-the-home-exists: x (3) once the guard is released, start --detach through the link is no longer refused and writes nothing into the home -- expected [[false,false],[]]  8s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

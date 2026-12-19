@@ -1,0 +1,91 @@
+RAM-GATE FreePhysicalMemory=27559300KB min=524288KB waited=1s at 2026-12-19T12:19:31.806Z
+judgebox run, commit cb99ff48963a8d6319bf6e13fffc569a71fdf9d6 tree f413119af629fa50a6f34c312c0b61b99312ddcf (card 1188ef4d, leg recycle, fresh git archive via box-cargo-leg.sh, --locked, nice 10, foreground)
+DISK-FREE-KB 93196296
+MEM MemAvailable: 11182828 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-pty)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-contract)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/1188ef4d-recycle-cb99ff48963a-tree/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 46.32s
+     Running unittests src/lib.rs (<home>/loom-judge/1188ef4d-target/debug/deps/loom-bcff52a59a79df69)
+
+running 63 tests
+test recycle::continuation::tests::the_continuation_prefix_stays_live ... ok
+test recycle::continuation::tests::a_non_ascii_handoff_loses_only_the_control_characters ... ok
+test recycle::continuation::tests::a_forged_frame_and_a_forged_closing_fence_in_the_handoff_are_escaped ... ok
+test recycle::error::tests::a_store_fault_answers_the_crates_text_and_never_the_cause ... ok
+test recycle::error::tests::every_other_refusal_keeps_its_own_text_and_the_barred_flag ... ok
+test recycle::continuation::tests::a_frame_free_handoff_is_carried_verbatim_after_the_warmup ... ok
+test recycle::finish::tests::the_first_reclaim_answer_wins_and_a_settled_finish_answers_only_when_nothing_was_reclaimed ... ok
+test recycle::finish::tests::only_a_real_finish_is_logged_as_finished ... ok
+test recycle::owed::tests::a_recovery_closes_the_alert ... ok
+test recycle::finish::tests::a_pair_is_claimed_once_and_given_back_when_its_holder_panics ... ok
+test recycle::owed::tests::an_alert_of_another_reason_or_for_another_pair_neither_resets_the_count_nor_stands_for_it ... ok
+test recycle::owed::tests::an_alert_is_not_an_episode_boundary_and_a_marker_is_even_with_the_alert_standing ... ok
+test recycle::lineage::tests::another_lineage_is_never_blocked ... ok
+test recycle::owed::tests::refusals_are_counted_per_pair_and_only_since_the_pairs_latest_marker ... ok
+test recycle::recovery::tests::a_pause_refuses_unless_the_caller_ignores_it ... ok
+test recycle::recovery::tests::a_recorded_trigger_on_an_eligible_session_will_recover ... ok
+test recycle::lineage::tests::a_second_actor_of_one_lineage_waits_for_the_first ... ok
+test recycle::recovery::tests::a_recovery_after_the_trigger_closes_the_episode_and_a_later_trigger_reopens_it ... ok
+test recycle::recovery::tests::a_trigger_and_a_recovery_in_the_same_millisecond_are_told_apart_by_position ... ok
+test recycle::recovery::tests::an_eligible_session_with_no_trigger_will_never_be_woken ... ok
+test recycle::recovery::tests::the_gates_of_eligibility_each_refuse ... ok
+test recycle::recovery::tests::the_attempt_cap_counts_only_the_attempts_since_the_last_recovery ... ok
+test recycle::settle::tests::a_dead_successor_hands_the_fleet_back_and_the_marker_is_cleared_after ... ok
+test recycle::settle::tests::a_failed_hand_back_leaves_the_marker_and_is_reported ... ok
+test recycle::settle::tests::a_daemon_stop_decides_nothing_and_leaves_the_marker ... ok
+test recycle::settle::tests::a_ready_successor_stops_the_predecessor_and_the_marker_is_cleared_last ... ok
+test recycle::settle::tests::nothing_is_decided_before_the_flush_floor_has_passed ... ok
+test recycle::settle::tests::ready_is_checked_before_alive_so_a_ready_then_dead_successor_still_retires_the_predecessor ... ok
+test recycle::settle::tests::the_completion_nudge_names_the_workers_that_moved_and_only_those ... ok
+test recycle::text::tests::the_blocked_nudge_names_the_successor_in_both_places ... ok
+test recycle::text::tests::the_forward_refusal_names_the_steps_the_full_id_and_whether_the_banner_stands ... ok
+test recycle::text::tests::the_live_refusal_is_the_reference_text_in_full ... ok
+test recycle::text::tests::the_orphan_banner_names_the_blocked_successor_twice_and_the_predecessors_full_id_once ... ok
+test recycle::text::tests::the_predecessors_halt_nudge_lists_only_what_is_stranded ... ok
+test recycle::text::tests::the_successors_correction_says_the_worker_claim_is_wrong_only_when_workers_are_stranded ... ok
+test recycle::text::tests::a_forged_frame_in_the_note_is_escaped_and_only_the_notices_own_prefix_is_live ... ok
+test recycle::transfer::tests::a_clean_pass_runs_each_step_once_in_order ... ok
+test recycle::text::tests::the_resolved_handoff_keeps_a_plain_note_whole_after_a_blank_line_behind_a_live_prefix ... ok
+test recycle::transfer::tests::a_step_failing_twice_is_named_and_not_tried_a_third_time ... ok
+test recycle::transfer::tests::the_step_names_are_the_words_the_reference_files ... ok
+test recycle::transfer::tests::only_the_steps_that_failed_run_again ... ok
+test recycle::watch::tests::a_dead_successor_with_nothing_to_keep_is_reclaimed_at_once ... ok
+test recycle::watch::tests::a_ready_successor_closes_the_alert_and_nothing_else_is_done ... ok
+test recycle::watch::tests::a_reclaim_that_fails_midway_is_tried_again_on_the_next_tick ... ok
+test recycle::watch::tests::a_daemon_stop_ends_a_watching_task ... ok
+test recycle::watch::tests::a_resolved_lineage_ends_the_watch_even_when_the_successor_is_dead ... ok
+test recycle::watch::tests::a_resolution_that_lands_mid_watch_ends_it_on_the_next_tick ... ok
+test recycle::settle::tests::the_timeout_raises_the_alert_once_and_the_loop_keeps_watching_until_the_successor_is_ready ... ok
+test recycle::watch::tests::a_waiting_successor_that_stops_being_expected_is_reclaimed_on_a_later_tick ... ok
+test recycle::watch::tests::an_unreadable_successor_decides_nothing ... ok
+test recycle::watch::tests::only_a_marker_naming_this_successor_ends_the_watch ... ok
+test recycle::watch::tests::a_dead_successor_that_will_be_resumed_is_waited_for_then_alerted_once_and_never_reclaimed ... ok
+test recycle::watch::tests::a_successor_that_is_neither_ready_nor_dead_is_alerted_once_at_the_bound ... ok
+test recycle::watch::tests::the_slow_poll_after_the_alert_is_a_bounded_interval_not_a_spin ... ok
+test resume::tests::recycle::a_barred_project_refuses_the_recycle_and_files_the_barred_event_leaving_the_manager_untouched ... ok
+test resume::tests::recycle::a_prompt_that_could_not_be_composed_refuses_the_recycle_and_a_composed_one_passes ... ok
+test resume::tests::recycle::a_manager_is_recycled_at_most_once ... ok
+test resume::tests::recycle::a_blank_handoff_is_refused_before_anything_is_written ... ok
+test resume::tests::recycle::a_failed_spawn_unlinks_and_archives_the_successor_clears_the_marker_and_files_the_failure_under_the_predecessor ... ok
+test resume::tests::recycle::only_a_manager_session_is_recycled ... ok
+test resume::tests::recycle::a_row_pinned_grant_is_carried_from_the_old_row_to_the_successor ... ok
+test resume::tests::recycle::a_recycle_starts_a_linked_marked_successor_one_generation_on_and_hands_it_the_handoff ... ok
+test resume::tests::recycle::the_anti_double_recycle_check_precedes_the_project_and_agent_reads ... ok
+
+test result: ok. 63 passed; 0 failed; 0 ignored; 0 measured; 1282 filtered out; finished in 0.98s
+
+EXIT-recycle=0
+EXIT-leg-recycle=0
+EXIT=0

@@ -1,0 +1,11 @@
+--- a/crates/loom/src/deploy_staleness/source.rs
++++ b/crates/loom/src/deploy_staleness/source.rs
+@@ -50,7 +50,7 @@
+ /// happens to sit in is never measured against. Neither: a packaged install.
+ pub fn resolve_repo_root(exe: Option<&Path>, configured: Option<&Path>) -> Option<PathBuf> {
+     if let Some(root) = configured {
+-        let root = loom_fspath::resolve(root);
++        let root = std::path::absolute(root).unwrap_or_default();
+         return (!loom_fspath::aliases_on_windows(&root) && root.join(".git").exists()).then_some(root);
+     }
+     let is_loom_checkout = |dir: &&Path| dir.join(".git").exists() && dir.join("crates").join("loom").join("Cargo.toml").exists();

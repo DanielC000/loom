@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=4896100KB min=524288KB waited=0s at 2026-12-08T15:53:03.794Z
+judgebox run, commit 0af0bff41d368331fca41fc9178e4eac572726ea tree 2917b06c9ea064a1f69d1e84226d922c1dd6afbc (card 62ab2499, leg mutants2, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/62ab2499/mutants-r2.json m6509 m6510 m6511 m6512 m6513 m6514 m6515 m6516
+MEM MemAvailable: 11651172 kB
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open 'judge/runs/62ab2499/mutants-r2.json'
+    at Object.readFileSync (node:fs:440:20)
+    at file:<home>/loom-judge/62ab2499-mutants2-36463/judge/runs/cc7649ae/mutate.mjs:14:28
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'judge/runs/62ab2499/mutants-r2.json'
+}
+
+Node.js v22.23.5
+EXIT-mutants2=1
+EXIT=1

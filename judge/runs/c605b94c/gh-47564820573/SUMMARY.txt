@@ -1,0 +1,18 @@
+sourceTree=6a47c2a56b61c7b24221562a64b8cfefb9d642b6
+snapshotTree=dc34df5fa0c34039fdb659b56f8a6edee0d2c2eb
+jobsPlanned=2
+mode=cargo
+tag=main-ws
+oses=windows,linux
+workspace=true
+locked=true
+testFilter=none
+expectTests=none
+expectOses=windows,linux
+coverage=the whole workspace
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=1028 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=dcec65d60c99906d128f3330c2e70989a77fcb40	run=47564820573.1
+windows-cargo	EXIT=101	tests=1022 passed, 2 failed, 0 ignored	failedTests=fleet::tests::a_frame_over_the_payload_ceiling_ends_the_connection,token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=dcec65d60c99906d128f3330c2e70989a77fcb40	run=47564820573.1

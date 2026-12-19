@@ -1,0 +1,129 @@
+RAM-GATE FreePhysicalMemory=2990196KB min=524288KB waited=0s at 2026-12-07T06:43:28.940Z
+judgebox run, commit bcf9e566d2361557d9fd83df52abaa7c43478e94 tree b6e7d00d4cd1b6799d4d2aae66512e54865fbccf (card 916002c3, leg reds, fresh git archive, --locked except the lock leg, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/916002c3/reds.json red3 red4 red5 red6 red7 red8 red9 red10 red11 red12 red13 red14 red15
+MEM MemAvailable: 11412620 kB
+== control (unmutated): loom-session lib the_reconcile_tick  ran=1 failed=0
+== red3 the-reconcile-tick-does-nothing  file=crates/loom-session/src/actor.rs  filter=the_reconcile_tick
+-  _ = tick.tick() => self.reconcile(),
++  _ = tick.tick() => {}
+red3 KILLED ran=1 failed=1
+test tests::the_reconcile_tick_drains_a_queue_whose_hold_expired_by_the_clock ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 105 filtered out; finished in 0.00s
+thread 'tests::the_reconcile_tick_drains_a_queue_whose_hold_expired_by_the_clock' (653546) panicked at crates/loom-session/src/tests.rs:59:10:
+== control (unmutated): loom-session lib a_stop_clears_the_queue_and_holds  ran=1 failed=0
+== red4 a-stop-keeps-the-queue  file=crates/loom-session/src/actor.rs  filter=a_stop_clears_the_queue_and_holds
+-  self.entries.clear();
+        self.messages.clear();
+        self.phase = Phase::Stopping { turn, holds, how };
++  self.phase = Phase::Stopping { turn, holds, how };
+red4 BAD-SPEC old occurs 0 times
+== control (unmutated): loom-session lib a_session_whose_process_exited  ran=1 failed=0
+== red5 an-exit-is-not-recorded  file=crates/loom-session/src/actor.rs  filter=a_session_whose_process_exited
+-  self.recorder.record_exit(&self.id, record);
++  let _ = record;
+red5 KILLED ran=1 failed=1
+test tests::a_session_whose_process_exited_is_not_reachable ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 105 filtered out; finished in 0.00s
+thread 'tests::a_session_whose_process_exited_is_not_reachable' (654071) panicked at crates/loom-session/src/tests.rs:206:5:
+  left: []
+ right: [("s1", ExitRecord { reason: Exited, code: Some(3) })]
+== control (unmutated): loom-session lib a_second_actor_for_one_id  ran=1 failed=0
+== red6 a-second-actor-for-one-id-is-accepted  file=crates/loom-session/src/registry.rs  filter=a_second_actor_for_one_id
+-  if sessions.contains_key(session_id) {
++  if false {
+red6 KILLED ran=1 failed=1
+test tests::a_second_actor_for_one_id_is_refused_and_its_child_is_released ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 105 filtered out; finished in 0.00s
+thread 'tests::a_second_actor_for_one_id_is_refused_and_its_child_is_released' (654583) panicked at crates/loom-session/src/tests.rs:214:5:
+== control (unmutated): loom-session lib inbound_mcp_requests  ran=1 failed=0
+== red7 the-census-counts-an-unknown-session  file=crates/loom-session/src/registry.rs  filter=inbound_mcp_requests
+-  if self.get(session_id).is_none() {
++  if false {
+red7 KILLED ran=1 failed=1
+test tests::inbound_mcp_requests_are_counted_per_router_for_live_sessions_only ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 105 filtered out; finished in 0.00s
+thread 'tests::inbound_mcp_requests_are_counted_per_router_for_live_sessions_only' (655101) panicked at crates/loom-session/src/tests.rs:253:5:
+  left: Some(McpSeen { count: 1, first_ms: 400, last_ms: 400 })
+ right: None
+== control (unmutated): loom-session lib text::tests  ran=16 failed=0
+== red8 the-date-divides-toward-zero  file=crates/loom-session/src/text.rs  filter=text::tests
+-  let days = ms.div_euclid(86_400_000);
++  let days = ms / 86_400_000;
+red8 KILLED ran=16 failed=1
+test text::tests::the_iso_form_matches_javascript ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'text::tests::the_iso_form_matches_javascript' (655628) panicked at crates/loom-session/src/text.rs:162:9:
+  left: "1970-01-01T23:59:59.999Z"
+ right: "1969-12-31T23:59:59.999Z"
+== red9 the-hash-runs-over-utf8-bytes  file=crates/loom-session/src/text.rs  filter=text::tests
+-  text.encode_utf16().fold(0x811c_9dc5_u32, |h, unit| (h ^ u32::from(unit)).wrapping_mul(0x0100_0193))
++  text.bytes().map(u16::from).fold(0x811c_9dc5_u32, |h, unit| (h ^ u32::from(unit)).wrapping_mul(0x0100_0193))
+red9 KILLED ran=16 failed=1
+test text::tests::the_hash_is_fnv1a_over_utf16_units ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'text::tests::the_hash_is_fnv1a_over_utf16_units' (655900) panicked at crates/loom-session/src/text.rs:174:9:
+  left: "1e9de8c1"
+ right: "6c0b6c44"
+== red10 trim-start-keeps-the-byte-order-mark  file=crates/loom-session/src/text.rs  filter=text::tests
+-  || c == '\u{feff}'
++  || false
+red10 KILLED ran=16 failed=1
+test text::tests::trim_start_follows_javascript_whitespace ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'text::tests::trim_start_follows_javascript_whitespace' (656172) panicked at crates/loom-session/src/text.rs:317:9:
+  left: "\u{feff}\u{a0} \t\nx"
+ right: "x"
+== control (unmutated): loom-session lib phase::tests  ran=10 failed=0
+== red11 the-viewer-never-names-busy  file=crates/loom-session/src/phase.rs  filter=phase::tests
+-  if turn == Turn::Busy {
++  if false {
+red11 KILLED ran=10 failed=2
+test phase::tests::each_hold_is_named_alone ... FAILED
+test phase::tests::the_viewer_names_the_first_gate_in_its_own_order ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 96 filtered out; finished in 0.00s
+thread 'phase::tests::each_hold_is_named_alone' (656692) panicked at crates/loom-session/src/phase.rs:258:13:
+  left: None
+ right: Some(Busy)
+thread 'phase::tests::the_viewer_names_the_first_gate_in_its_own_order' (656699) panicked at crates/loom-session/src/phase.rs:297:13:
+== control (unmutated): loom-session lib actor::tests  ran=16 failed=0
+== red12 every-sender-escapes-the-exhaustion-hold  file=crates/loom-session/src/entry.rs  filter=actor::tests
+-  sender_id != Some(HUMAN_COMPOSER_SENDER_ID)
++  false
+red12 KILLED ran=16 failed=1
+test actor::tests::an_exhausted_session_lets_only_the_composer_through ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'actor::tests::an_exhausted_session_lets_only_the_composer_through' (657233) panicked at crates/loom-session/src/actor.rs:650:9:
+  left: Ok(HandedOff)
+ right: Ok(Queued { position: 1, busy_for_ms: None })
+== control (unmutated): loom-session lib every_drained_member  ran=1 failed=0
+== red13 a-delivery-marker-never-fires  file=crates/loom-session/src/message.rs  filter=every_drained_member
+-  if let Some(f) = self.on_deliver.take() {
++  if let Some(f) = None::<OnDeliver> {
+red13 KILLED ran=1 failed=1
+test actor::tests::every_drained_member_is_marked_delivered_even_when_a_marker_fails ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 105 filtered out; finished in 0.00s
+thread 'actor::tests::every_drained_member_is_marked_delivered_even_when_a_marker_fails' (657749) panicked at crates/loom-session/src/actor.rs:697:9:
+  left: 0
+ right: 2
+== red14 the-submit-writes-no-enter  file=crates/loom-session/src/actor.rs  filter=actor::tests
+-  for chunk in [BRACKET_PASTE_START, text.as_bytes(), BRACKET_PASTE_END, ENTER] {
++  for chunk in [BRACKET_PASTE_START, text.as_bytes(), BRACKET_PASTE_END] {
+red14 KILLED ran=16 failed=7
+test actor::tests::a_busy_session_queues_and_the_turn_end_drains_in_order ... FAILED
+test actor::tests::a_same_sender_arrival_is_spliced_next_to_its_sender_and_the_run_drains_as_one_turn ... FAILED
+test actor::tests::an_idle_ready_session_hands_a_message_over_at_once_as_one_bracketed_paste ... FAILED
+thread 'actor::tests::a_busy_session_queues_and_the_turn_end_drains_in_order' (658007) panicked at crates/loom-session/src/actor.rs:483:71:
+thread 'actor::tests::a_same_sender_arrival_is_spliced_next_to_its_sender_and_the_run_drains_as_one_turn' (658014) panicked at crates/loom-session/src/actor.rs:533:9:
+  left: ["busy", "\u{1b}[201~"]
+ right: ["busy", "a1\n\n────────\n\na2"]
+== red15 a-modal-is-not-a-boot-dialog-for-the-planner  file=crates/loom-session/src/phase.rs  filter=phase::tests
+-  blocked_on_boot_dialog: holds.boot_dialog_blocked || holds.modal_write_blocked,
++  blocked_on_boot_dialog: holds.boot_dialog_blocked,
+red15 KILLED ran=10 failed=2
+test phase::tests::the_phase_maps_to_the_planners_gates ... FAILED
+test phase::tests::the_immediate_gate_refuses_what_the_drain_refuses ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 96 filtered out; finished in 0.00s
+thread 'phase::tests::the_phase_maps_to_the_planners_gates' (658282) panicked at crates/loom-session/src/phase.rs:396:9:
+thread 'phase::tests::the_immediate_gate_refuses_what_the_drain_refuses' (658281) panicked at crates/loom-session/src/phase.rs:366:13:
+EXIT-reds=0
+EXIT=0

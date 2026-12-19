@@ -1,0 +1,22 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-388d6927713fc1c96ab8de2d773e2dcb2430c28f-df118928-lane1/packages/daemon/.judge-mutant-m4806-events-search-valid-kinds-drop-host-gate/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  contract-responses-orchestration-project  the manager's agent, board column, schedule, request, escalation, event and gate-read tools answer with their full pinned response shapes  (15 checks, 5491ms)
+        x golden events-search -- contract-responses-orchestration-project.events-search.json
+golden 7 lines, actual 7 lines; first difference at line 4
+      "isError": false,
+      "data": {
+  - ...ery_escalated, grants_repinned, harness_default_skipped, harness_role_forced_claude, host_gate, host_job_run, human_draft_discarded, idle_escalated, idle_report, instructions_loade...
+  + ...ery_escalated, grants_repinned, harness_default_skipped, harness_role_forced_claude, host_job_run, human_draft_discarded, idle_escalated, idle_report, instructions_loaded, kickoff_...
+      }
+    }
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 15 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1707588) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] contract-responses-orchestration-project: kept <home>/loom-judge/r-388d6927713fc1c96ab8de2d773e2dcb2430c28f-df118928/t/judge-failures/contract-responses-orchestration-project-1796880486901.log
+
+EXIT=1

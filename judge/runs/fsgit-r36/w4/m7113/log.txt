@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.23.5\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7113-untracked-claude-counts-as-work-r35\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status  after a restart, stopped workers with a tracked edit, a mixed tree or a tracked .claude edit keep their worktree; a clean one, a staged skill file or an untracked .claude path do not  (10 checks, 197236ms)
+        x the boot's worktree pass finished: the four clean workers' worktrees and then their merged branches are gone -- expected true got false
+        x the clean worker, the staged skill file worker and the two untracked .claude path workers lose their directory and their branch -- expected [[false,false,false,false],[true,true,true,true]] got [[false,false,true,true],[true,true,false,false]]
+        x the retained list names exactly the three kept workers -- expected ["3d4c618e-b5e1-4b91-9b07-ce058fa5f2c6","558815fd-5980-4a51-86c2-6c7de3a35aad","78e67b16-1b53-4af7-a6ad-3008892e5ad0"] got ["3d4c618e-b5e1-4b91-9b07-ce058fa5f2c6","558815fd-5980-4a51-86c2-6c7de3a35aad","65b87ddb-bbcb-42ff-af6f-e5535647f7d1","78e67b16-1b53-4af7-a6ad-3008892e5ad0","90b85542-1b6e-44e0-b13f-cd8648cc5375"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:8432) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status: kept D:\a\loom\loom\out-kept-failures\boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status-1797129232954.log
+
+EXIT=1

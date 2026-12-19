@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7436-parked-lead-nudge-skipped",
+  "firstPass": "killed",
+  "scenario": "lead-parked-by-idle-report-is-woken",
+  "check": "the escalation of a parked, idle Lead is delivered live -- expected \"delivered-live\" got \"boarded\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the escalation of a parked, idle Lead is delivered live -- expected \"delivered-live\" got \"boarded\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the escalation of a parked, idle Lead is delivered live -- expected \"delivered-live\" got \"boarded\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6ea29aa19c28b43061e50de2e4acadfd0d2f88ab",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T12:24:23.307Z"
+ }
+]

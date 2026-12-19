@@ -1,0 +1,15 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  worker-done-refused-while-direction-queued  a worker cannot report done while manager direction is unconsumed; the queue is visible over REST and drains once the turn ends  (8 checks, 31729ms)
+        x done is refused and names the queued direction -- {"reported":true,"deliveryStatus":"delivered-live","autoRetired":true}
+        x the card stayed in_progress -- expected "in_progress" got "review"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2293885) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-done-refused-while-direction-queued: kept <home>/loom-judge/r-1514592b484e750b57f342f7e77bbc8cc5048294-c6881163/t/judge-failures/worker-done-refused-while-direction-queued-1796360341704.log
+
+EXIT=1

@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/packages/daemon/.judge-mutant-m6575-the-retry-warnings-lose-the-two-file-and-timeout-wordings/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r30-batch-retry.mjs:31<-runner.mjs:280 merge_batch: answered 2516ms
+PASS  merge-batch-retries-two-failing-files-together-in-one-retry-and-words-the-pass-for-both  a batch gate printing the failure line of two test files is retried for both together in one --only= retry, which passes and lands both branches with the two-file weaker-pass wording  (3 checks, 47065ms)
+        > callSettled b1-fsgit-r30-batch-retry.mjs:42<-runner.mjs:280 merge_batch: answered 3875ms
+FAIL  merge-batch-words-a-failed-two-file-retry-as-ruling-out-the-rest-of-the-suite-only  a batch whose two-file retry fails too lands nothing and its warning rules out pollution from the rest of the suite only, never among the two retried files  (3 checks, 46696ms)
+        x the answer records the retry as failed with the two-file failed-retry warning -- expected ["flaky-two-a,flaky-two-b",false,"⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b') failed too. This means the failure reproduces in isolation — it rules out pollution from the REST of the suite, but NOT pollution A got ["flaky-two-a,flaky-two-b",false,"⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b') failed too. This means the failure reproduces in isolation — it rules out pollution from the REST of the suite, and NOT pollution A
+        x the settled op fails with the same warning -- expected ["fail","⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b') failed too. This means the failure reproduces in isolation — it rules out pollution from the REST of the suite, but NOT pollution AMONG the 2 retried files  got ["fail","⚠ RETRY ALSO FAILED: the first gate attempt failed, and retrying 2 files together in ONE isolated retry ('flaky-two-a', 'flaky-two-b') failed too. This means the failure reproduces in isolation — it rules out pollution from the REST of the suite, and NOT pollution AMONG the 2 retried files 
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1873249) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-words-a-failed-two-file-retry-as-ruling-out-the-rest-of-the-suite-only: kept <home>/loom-judge/r-597e3f5759ad45b0f1e42bda04b99fd22a6fc51a-2fe83b5c/t/judge-failures/merge-batch-words-a-failed-two-file-retry-as-ruling-out-the-rest-of-the-suite-on-1796781496759.log
+
+EXIT=1

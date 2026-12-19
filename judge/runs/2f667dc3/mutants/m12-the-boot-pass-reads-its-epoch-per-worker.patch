@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/recover/execute.rs b/crates/loom/src/recover/execute.rs
+index be1fab0cd..890efbd35 100644
+--- a/crates/loom/src/recover/execute.rs
++++ b/crates/loom/src/recover/execute.rs
+@@ -167,7 +167,7 @@ async fn attempt<R: FleetResumer>(
+     cancel: &CancellationToken,
+ ) -> Attempt {
+     let entry = FleetEntry { session_id: id.to_owned(), role };
+-    let report = resume_fleet_decided(Pass::CrashRecovery, resumer, &[entry], plan.policy, cancel, plan.decided_at).await;
++    let report = resume_fleet_decided(Pass::CrashRecovery, resumer, &[entry], plan.policy, cancel, resumer.kill_epoch()).await;
+     if !report.interrupted.is_empty() {
+         return Attempt::Interrupted;
+     }

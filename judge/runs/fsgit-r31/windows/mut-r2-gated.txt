@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=2848360KB min=2621440KB waited=0s at 2026-12-10T03:51:25.200Z
+OK   m6706-the-in-flight-merged-commit-scan-is-keyed-by-the-repository-path-alone  exit=1  killed (rule-3 confirmed) by boot-sweep-holds-its-watermark-base-scan-while-a-branches-read-of-the-checked-out-base-is-answered: x it reports the worker branch merged (the checked-out base holds its trailer commit) -- expected [true] got [false]  336s
+OK   m6707-a-passing-resumed-step-replaces-the-first-attempts-output  exit=1  killed (rule-3 confirmed) by merge-batch-words-a-timeout-killed-second-step-then-resumes-the-third-and-lands-both: x the batch landed both branches after the retry, with the timeout wording of the weaker pass for the batch of 2 -- expected [true,2,"flaky-batch-mid-  283s
+OK   m6708-control-identity-fsgit-r31-fix-round-scenarios  exit=0  (control: must be green)  197s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

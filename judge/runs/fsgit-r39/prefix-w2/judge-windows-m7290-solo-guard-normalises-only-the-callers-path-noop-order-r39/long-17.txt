@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7290-solo-guard-normalises-only-the-callers-path-noop-order-r39",
+  "firstPass": "killed",
+  "scenario": "landing-advances-the-watermark-after-a-no-op-rebind-to-the-trailing-separator-spelling-and-back-to-the-plain-repo-while-the-gate-runs",
+  "check": "(setup) the seeding landing merges and stores the watermark at the tip -- expected [true,\"3e00a345e9719ffe8a1da104ed594e287632fa18\"] got [true,null]",
+  "error": null,
+  "confirmation": {
+   "status": "unmutated-red",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the seeding landing merges and stores the watermark at the tip -- expected [true,\"e40dfcea138bc2c9585bb74a7b30b1db2436e53a\"] got [true,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the seeding landing merges and stores the watermark at the tip -- expected [true,\"801e6d8c7cb4ecd8a4aedd153e8368fe97389f10\"] got [true,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-UM2H2M\\\\\",{\"branch\":\"master\",\"sha\":\"922805125e3341816dd601f04ad2120b5e2caddd\"},0] got [400,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-UM2H2M\",{\"branch\":\"master",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the PATCH to the trailing-separator spelling is answered, stores it, leaves the watermark at the seed tip and files no mainline alert -- expected [200,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-QY5x4i\\\\\",{\"branch\":\"master\",\"sha\":\"7e263e2875b33bd3077dc47cb520317e71f98486\"},0] got [400,\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-QY5x4i\",{\"branch\":\"master",
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "563bc3ae1a0ae6b6f323aa25fc9569619af87e47",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T10:45:46.714Z"
+ }
+]

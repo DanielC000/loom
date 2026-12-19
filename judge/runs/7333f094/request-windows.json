@@ -1,0 +1,23 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-gateway", "loom-contract"],
+  "testFilter": ["secret::tests::", "atomic_write::"],
+  "expectTests": [
+    "secret::tests::a_file_symlink_to_an_empty_outside_file_is_replaced_not_written_through",
+    "secret::tests::a_hard_link_to_an_empty_outside_file_is_replaced_not_written_through",
+    "secret::tests::a_dangling_symlink_is_replaced_and_its_target_is_never_created",
+    "secret::tests::a_symlink_to_an_outside_file_holding_a_valid_key_is_not_adopted",
+    "secret::tests::a_link_is_seen_as_no_key_even_when_it_points_at_a_valid_one",
+    "secret::tests::a_directory_link_at_the_key_is_never_written_through",
+    "secret::tests::a_real_directory_in_the_key_slot_is_the_one_refusal_and_is_left_untouched",
+    "secret::tests::a_link_is_removed_once_and_the_rename_tried_again_and_its_target_is_left_alone",
+    "secret::tests::a_link_that_blocks_the_rename_is_removed_and_the_rename_then_lands",
+    "secret::tests::a_transient_failure_is_retried_with_the_shared_backoff_and_then_lands",
+    "secret::tests::a_transient_failure_that_never_passes_is_given_up_on_after_the_shared_limit_and_leaves_no_temp",
+    "secret::tests::a_hard_link_planted_at_the_temp_name_is_never_written_through"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "7333f094-cargo",
+  "retention_days": 7
+}

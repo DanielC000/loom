@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=27885128KB min=2621440KB waited=0s at 2026-12-19T11:37:29.066Z
+(node:22516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\039f51dfe346\packages\daemon\dist\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+[diag] mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it: kept <home>\AppData\Local\Temp\judge-failures\mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-1797680317635.log
+FAIL  mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it  a tasked worker with an established engine session and no completed turn that goes idle several times inside the first minute draws no never-started notice for those edges, and exactly one, reporting at least the 60 s holdoff and drawn by the kickoff-confirm recheck timer (a timer-sourced escalation event), once the holdoff has passed  (7 checks, 68161ms)
+        x (2) (setup) at each inside edge the worker's pending queue was empty and the manager was not busy -- [{"atS":21.857,"turnSeq":0,"established":true,"queued":1,"managerBusy":false},{"atS":38.754,"turnSeq":0,"established":true,"queued":1,"managerBusy":false},{"atS":48.756,"turnSeq":0,"established":true,"queued":1,"managerBusy":false}]
+PASS  mcp-parked-large-kickoff-is-escalated-once-at-a-restart-intent-boot-and-nudged-only-at-the-next  a large kickoff parked inside its window when a restart intent is left draws, at the boot over it, one boot-sourced kickoff_confirm_escalated event and one broken-spawn notice and no continuation nudge while its healthy sibling gets one; a second intent boot escalates nothing more and then nudges it  (15 checks, 104044ms)
+PASS  lead-parked-by-idle-report-is-woken  a manager's escalation reaches a Lead that called idle_report('waiting') as delivered-live with one escalation notice naming its task, and the same escalation filed while the Lead is mid-turn is queued and still reaches it once  (14 checks, 44570ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/3 scenarios green, 36 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 217 s wall
+EXIT=1

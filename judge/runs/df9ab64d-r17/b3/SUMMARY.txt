@@ -1,0 +1,12 @@
+sourceTree=bfd4244d58e4c9e45dd1e9bc35adcbbe65434205
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=8b8509854c2a49b62d8400dac705ee6d857f6eb2	run=unset.unset
+linux-m8491-control-identity-rest-r17-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=8b8509854c2a49b62d8400dac705ee6d857f6eb2	run=unset.unset
+linux-m8502-identity-clear-never-reports-a-kept-latch	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=8b8509854c2a49b62d8400dac705ee6d857f6eb2	run=unset.unset
+linux-m8503-every-clear-reports-a-kept-latch	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=8b8509854c2a49b62d8400dac705ee6d857f6eb2	run=unset.unset
+linux-m8560-rpr-m8493-on-symlink-alone	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=8b8509854c2a49b62d8400dac705ee6d857f6eb2	run=unset.unset
+linux-m8561-rpr-identity-clear-sweeps-orphan	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=8b8509854c2a49b62d8400dac705ee6d857f6eb2	run=unset.unset
+linux-m8573-refused-start-detach-calls-npm	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=8b8509854c2a49b62d8400dac705ee6d857f6eb2	run=unset.unset

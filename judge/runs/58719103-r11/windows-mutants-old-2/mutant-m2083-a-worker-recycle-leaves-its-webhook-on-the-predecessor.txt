@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base  a poll job, an event trigger and a webhook endpoint that target a worker follow it to its recycle successor, the successor carries the predecessor's recorded cut base, and a successor of a worker whose cut base is null keeps it null  (8 checks, 49140ms)
+        x the poll job, the trigger and the webhook now target the successor -- expected {"poll":"ab37010e-9bee-4451-8f08-96a5cf4f5156","trigger":"ab37010e-9bee-4451-8f08-96a5cf4f5156","webhook":"ab37010e-9bee-4451-8f08-96a5cf4f5156"} got {"poll":"ab37010e-9bee-4451-8f08-96a5cf4f5156","trigger":"ab37010e-9bee-4451-8f08-96a5cf4f5156","webhook":"ddef01b9-2252-4ba8-896f-f4d6293d2f78"}
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:30128) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base: kept <home>\AppData\Local\Temp\judge-failures\db-a-worker-recycle-moves-its-wake-targets-and-keeps-its-cut-base-1795896302161.log
+
+EXIT=1

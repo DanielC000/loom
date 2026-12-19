@@ -1,0 +1,45 @@
+RAM-GATE FreePhysicalMemory=26832628KB min=524288KB waited=1s at 2026-12-19T17:08:57.473Z
+# source sha (git get-tar-commit-id of the uploaded archive): ab0747507edbe01d005798b503696da78cd0bc41
+# leg: fmt  args: 
+DISK-FREE-KB 110689692
+MEM MemAvailable: 11283320 kB
+Diff in <home>/loom-judge/e0d5fefd-r9/tree-fmt/crates/loom/src/spawn/prepare/tests/deny.rs:141:
+         let fx = Fx::new(&format!("deny-cfg-link-{}", role.as_str()));
+         let scratch = fx.scratch.path().to_string_lossy().into_owned();
+         let unsafe_reason = loom_engine::unsafe_glob_root_reason(&scratch, host_platform());
+-        assert!(unsafe_reason.is_none(), "the scratch dir {scratch} holds {unsafe_reason:?}: run these tests with TMPDIR or TEMP on a plain path");
++        assert!(
++            unsafe_reason.is_none(),
++            "the scratch dir {scratch} holds {unsafe_reason:?}: run these tests with TMPDIR or TEMP on a plain path"
++        );
+         let (cfg, store) = (fx.scratch.path().join("cfg"), fx.scratch.path().join("store"));
+         fs::create_dir_all(&cfg).unwrap();
+         fs::create_dir_all(&store).unwrap();
+Diff in <home>/loom-judge/e0d5fefd-r9/tree-fmt/crates/loom/src/spawn/prepare/tests/unsafe_roots.rs:62:
+     let ctx = Arc::new(raw);
+     let world = |role: SessionRole, others: bool| SpawnWorld {
+         role: Some(role),
+-        other_projects: if others { vec![OtherProject { id: "other-id-42".to_owned(), repo_path: PathBuf::from("/srv/other-repo") }] } else { Vec::new() },
++        other_projects: if others {
++            vec![OtherProject { id: "other-id-42".to_owned(), repo_path: PathBuf::from("/srv/other-repo") }]
++        } else {
++            Vec::new()
++        },
+         ..SpawnWorld::default()
+     };
+     let spawn = |role: SessionRole, others: bool| {
+Diff in <home>/loom-judge/e0d5fefd-r9/tree-fmt/crates/loom/src/spawn/prepare/tests/unsafe_roots.rs:75:
+         let Err(PrepareError::UnsafeDenyRoot(refusal)) = spawn(role.clone(), others) else { panic!("{role:?} {others}: not refused") };
+         assert_eq!(refusal.label, "CLAUDE_CONFIG_DIR", "{role:?} {others}");
+     }
+-    assert!(spawn(SessionRole::Worker, false).is_ok(), "a worker with no other project splices no transcript rule, so the root is not checked");
++    assert!(
++        spawn(SessionRole::Worker, false).is_ok(),
++        "a worker with no other project splices no transcript rule, so the root is not checked"
++    );
+ }
+ 
+ #[test]
+EXIT-fmt=1
+EXIT=1
+EXIT=0

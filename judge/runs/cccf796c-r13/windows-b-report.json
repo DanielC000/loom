@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2920-the-drop-event-never-flags-a-conflict",
+  "firstPass": "killed",
+  "scenario": "merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict",
+  "check": "(3) the conflicting candidate's event is flagged conflict:true under the second batch's op id and names the cherry-pick conflict -- expected [1,true,true,true,true] got [1,false,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the conflicting candidate's event is flagged conflict:true under the second batch's op id and names the cherry-pick conflict -- expected [1,true,true,true,true] got [1,false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the conflicting candidate's event is flagged conflict:true under the second batch's op id and names the cherry-pick conflict -- expected [1,true,true,true,true] got [1,false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0016c1e38d8a47e5fc383421d4c310bcf706826d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:39.018Z"
+ },
+ {
+  "id": "m2921-the-drop-event-carries-a-generic-reason",
+  "firstPass": "killed",
+  "scenario": "merge-batch-files-a-drop-event-per-dropped-candidate-with-its-own-reason-and-flags-a-conflict",
+  "check": "(2) each event carries the same reason as the candidate's fallback row, and the two reasons differ -- expected [true,true,\"string\",true] got [false,false,\"string\",true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) each event carries the same reason as the candidate's fallback row, and the two reasons differ -- expected [true,true,\"string\",true] got [false,false,\"string\",true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) each event carries the same reason as the candidate's fallback row, and the two reasons differ -- expected [true,true,\"string\",true] got [false,false,\"string\",true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0016c1e38d8a47e5fc383421d4c310bcf706826d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:39.018Z"
+ },
+ {
+  "id": "m2922-a-second-merge-batch-gets-its-own-op",
+  "firstPass": "killed",
+  "scenario": "merge-batch-called-twice-for-the-same-candidates-runs-one-batch-and-hands-both-callers-its-result",
+  "check": "both callers see an ok batch that landed both branches -- expected [true,true,2,2] got [true,false,2,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "both callers see an ok batch that landed both branches -- expected [true,true,2,2] got [true,false,2,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "both callers see an ok batch that landed both branches -- expected [true,true,2,2] got [true,false,2,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0016c1e38d8a47e5fc383421d4c310bcf706826d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T05:26:39.018Z"
+ }
+]

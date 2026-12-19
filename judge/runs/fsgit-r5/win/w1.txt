@@ -1,0 +1,4 @@
+OK   m2167-a-gateless-confirm-of-a-branch-whose-landing-main-reverted-lands-it-again  exit=1  killed (rule-3 confirmed) by merge-confirm-on-a-project-without-a-gate-refuses-a-branch-whose-landing-main-reverted-and-brings-nothing-back: x (N) the confirm is refused as landedContentDiverged, not merged -- expected [false,true] got [true,null]  157s
+OK   m2168-a-late-merge-that-carries-its-own-content-is-replayed-as-if-it-were-plain  exit=1  killed (rule-3 confirmed) by merge-batch-retained-branch-with-a-late-merge-carrying-its-own-content-or-from-a-branch-main-lacks-is-refused-by-name-and-nothing-lands: x (content-merge) the review shows no late range and its warning names the merge and its resolution content -- expected [null,true,true] got [{"assemb  609s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

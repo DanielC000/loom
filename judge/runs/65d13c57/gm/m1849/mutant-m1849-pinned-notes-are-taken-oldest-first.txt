@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m1849-pinned-notes-are-taken-oldest-first/index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-was-delivered  with a budget that fits some but not all equal-size pinned notes the first kickoff takes the newest notes and drops the oldest, successive kickoffs rotate so that every note is delivered at least once, and a dropped note is marked as never delivered exactly while no earlier kickoff carried it  (12 checks, 56007ms)
+        x the first kickoff carries the newest notes in newest-first order and drops the oldest -- expected ["rot-f","rot-e","rot-d"] got ["rot-a","rot-b","rot-c"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3565) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-was-delivered: kept <home>/work/loom/loom/out-kept-failures-linux-m1849-pinned-notes-are-taken-oldest-first/pty-kickoff-memory-pinned-notes-come-newest-first-and-rotate-until-every-note-wa-1797598459291.log
+
+EXIT=1

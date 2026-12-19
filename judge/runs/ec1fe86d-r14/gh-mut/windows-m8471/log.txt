@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8471-the-cited-reserve-may-fill-the-whole-token-cap\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-kickoff-memory-cited-reserve-stops-at-half-the-token-cap-and-a-note-past-it-keeps-its-rotation-place  with room for every note, two large cited notes that together exceed half the cap and two small uncited ones, only the first cited note is moved to the front and the second keeps its place behind the first uncited note  (6 checks, 16956ms)
+        x the first cited note is moved to the front and the second stays behind the first uncited note -- expected ["frcc0","frca0","frcc1","frca1"] got ["frcc0","frcc1","frca0","frca1"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 6 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:8112) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-kickoff-memory-cited-reserve-stops-at-half-the-token-cap-and-a-note-past-it-keeps-its-rotation-place: kept D:\a\loom\loom\out-kept-failures-windows-m8471-the-cited-reserve-may-fill-the-whole-token-cap\pty-kickoff-memory-cited-reserve-stops-at-half-the-token-cap-and-a-note-past-it--1797549923908.log
+
+EXIT=1

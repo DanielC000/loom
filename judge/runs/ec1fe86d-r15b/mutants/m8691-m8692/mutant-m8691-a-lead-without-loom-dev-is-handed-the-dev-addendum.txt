@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\83bb2162aa1c\packages\daemon\.judge-mutant-m8691-a-lead-without-loom-dev-is-handed-the-dev-addendum\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  pty-platform-lead-first-turn-carries-no-dev-addendum-without-loom-dev-at-spawn-and-at-recycle  without LOOM_DEV the first turn of a fresh Platform Lead and of its recycle successor never name the dev addendum  (3 checks, 21522ms)
+        x the fresh Lead's first turn carries the resume doc block and the addendum the expected number of times -- expected [true,0] got [true,1]
+        x its recycle successor's first turn carries the resume doc block, the continuation tag, the handoff and the addendum the expected number of times -- expected [true,true,true,0] got [true,true,true,1]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 22 s wall
+
+--- stderr ---
+(node:5072) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-platform-lead-first-turn-carries-no-dev-addendum-without-loom-dev-at-spawn-and-at-recycle: kept <home>\AppData\Local\Temp\judge-failures\pty-platform-lead-first-turn-carries-no-dev-addendum-without-loom-dev-at-spawn-a-1797682361500.log
+
+EXIT=1

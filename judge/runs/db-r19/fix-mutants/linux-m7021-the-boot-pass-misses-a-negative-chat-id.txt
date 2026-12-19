@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10739692KB min=2621440KB waited=0s at 2026-12-12T04:44:13.835Z
+OK   m7021-the-boot-pass-misses-a-negative-chat-id  exit=1  killed (rule-3 confirmed) by db-companion-boot-flags-a-legacy-unflagged-dm-binding-of-a-non-private-shaped-chat-and-spares-the-others: x the first boot flags the negative dm row and the non-numeric dm row and spares the positive dm row and the group-scope row -- expected [false,false,  17s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

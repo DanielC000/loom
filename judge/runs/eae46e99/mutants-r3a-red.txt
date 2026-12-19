@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=5071688KB min=524288KB waited=1s at 2026-12-10T10:17:29.798Z
+judgebox run, commit c955f024efa0d2709f87b7a2eaaf8a943d14c078 tree 0fdf77e5ee2f5f2063731f327fbc0e7b161c397e (card eae46e99, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11165872 kB
+== control (unmutated): loom lib current_plan::  ran=22 failed=1
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/eae46e99-mutants-38598/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/eae46e99-mutants-38598/crates/loom-setup-host)
+   Compiling lazy_static v1.5.1
+   Compiling base64 v0.22.1
+   Compiling matchit v0.8.4
+   Compiling axum v0.8.9
+   Compiling sharded-slab v0.1.7
+   Compiling tokio-rustls v0.26.6
+   Compiling matchers v0.2.0
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/eae46e99-mutants-38598/crates/loom-keys)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/eae46e99-mutants-38598/crates/loom-mcp)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/eae46e99-mutants-38598/crates/loom-authz)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-session v0.0.0 (<home>/loom-judge/eae46e99-mutants-38598/crates/loom-session)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/eae46e99-mutants-38598/crates/loom-gateway)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/eae46e99-mutants-38598/crates/loom-engine)
+   Compiling sysinfo v0.40.5
+   Compiling loom v0.0.0 (<home>/loom-judge/eae46e99-mutants-38598/crates/loom)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 00s
+     Running unittests src/lib.rs (target/debug/deps/loom-b00934adf8def092)
+error: test failed, to rerun pass `-p loom --lib`
+
+CONTROL-FAILED
+EXIT-mutants=4
+EXIT=4

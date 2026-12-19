@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-259584b0bd2ca98a82a5d06f53855c127e7cd915-ce4623e1-lane1/packages/daemon/.judge-mutant-m5977-a-clear-by-project-drops-the-kept-claimants-from-the-answer/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart  a clear by project of the last of 3 missing folders sharing torn json latch file(s) keeps every file, lists only that folder as lifted and all return after a restart  (8 checks, 3615ms)
+        x (clear last alone) the answer says the shared file is kept and names every other folder as still referencing it -- expected [true,true,["<home>/loom-judge/r-259584b0bd2ca98a82a5d06f53855c127e7cd915-ce4623e1/t/ljr-7WvjfC/a","<home>/loom-judge/r-259584b0bd2ca98a82a5d06f53855c127e7cd915-ce4623e1/t/ljr-7WvjfC/b"]] got [true,true,[]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:1158820) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn-json-latch-files-keeps-them-and-all-return-on-a-restart: kept <home>/loom-judge/r-259584b0bd2ca98a82a5d06f53855c127e7cd915-ce4623e1/t/judge-failures/merge-quarantine-clear-by-project-of-the-last-of-3-missing-folders-sharing-torn--1796671267703.log
+
+EXIT=1

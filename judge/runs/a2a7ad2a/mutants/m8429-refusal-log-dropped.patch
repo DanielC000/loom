@@ -1,0 +1,14 @@
+diff --git a/crates/loom-store/src/backup.rs b/crates/loom-store/src/backup.rs
+index e96bb5f78..76407b2ba 100644
+--- a/crates/loom-store/src/backup.rs
++++ b/crates/loom-store/src/backup.rs
+@@ -94,9 +94,6 @@ async fn take_backup_for_home_within(
+             return Ok(None);
+         }
+     };
+-    if let Err(HomeJobError::Refused(refused)) = &taken {
+-        tracing::warn!(reason, "[backup] snapshot refused, nothing was copied or rotated: {refused}");
+-    }
+     taken
+ }
+ 

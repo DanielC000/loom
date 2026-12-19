@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7287-solo-guard-normalises-only-the-callers-path-r38",
+  "firstPass": "killed",
+  "scenario": "landing-advances-the-watermark-when-the-callers-repopath-has-a-trailing-separator-and-the-project-stores-the-plain-repo",
+  "check": "(setup) the seeding landing merges and stores the watermark at the tip -- expected [true,\"ae763218d16cbf3c78e5867cdaf4fa689cb7e135\"] got [true,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the seeding landing merges and stores the watermark at the tip -- expected [true,\"0ad3e3d8fbc6b41d83c1f19a5982ede08c7c7202\"] got [true,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the seeding landing merges and stores the watermark at the tip -- expected [true,\"5e55a7e943b6e2bee505f82098bbf1168802e5c3\"] got [true,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d80e4ca62a8f17fd7ea16d7d8633ac877a22859b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T07:54:09.539Z"
+ }
+]

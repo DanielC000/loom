@@ -1,0 +1,229 @@
+RAM-GATE FreePhysicalMemory=2562280KB min=524288KB waited=0s at 2026-12-06T00:41:57.178Z
+# MemAvailable=11232876kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): d2b9519762691931fb5e2aa1f787b52148a7304e
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 60238871f45690dec791184cdeff07df4512b758
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): bb1a145da77c0db2185693ae26dd0272e2bc12315aac0cc392a4db07cd739f63
+== control (unmutated): loom-mcp only_a_setup_session_mounts  ran=1 failed=0
+== lm01 any-role-mounts-the-setup-surface  file=crates/loom-mcp/src/setup_tools.rs  filter=only_a_setup_session_mounts
+-  caller.role() == Some(&SessionRole::Setup)
++  caller.role().is_some() || caller.role().is_none()
+lm01 KILLED ran=1 failed=1
+test setup_tools::tests::only_a_setup_session_mounts_the_setup_surface ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.02s
+thread 'setup_tools::tests::only_a_setup_session_mounts_the_setup_surface' (3146486) panicked at crates/loom-mcp/src/setup_tools/tests.rs:172:9:
+== control (unmutated): loom-mcp condition  ran=5 failed=0
+== lm02 the-enabled-predicate-is-ignored  file=crates/loom-mcp/src/registry.rs  filter=condition
+-  .filter(move |d| (d.enabled)(ctx))
++  .filter(move |_| true)
+lm02 KILLED ran=5 failed=3
+test registry::tests::a_tool_whose_condition_is_false_is_absent_from_the_list_and_refused_by_name ... FAILED
+test orchestration::tests::each_conditional_manager_tool_is_absent_when_its_condition_is_false_and_present_when_it_holds ... FAILED
+test orchestration::tests::the_manager_surface_carries_the_park_tools_and_five_conditional_ones ... FAILED
+thread 'registry::tests::a_tool_whose_condition_is_false_is_absent_from_the_list_and_refused_by_name' (3147022) panicked at crates/loom-mcp/src/registry.rs:203:9:
+  left: ["a", "b"]
+ right: ["a"]
+thread 'orchestration::tests::each_conditional_manager_tool_is_absent_when_its_condition_is_false_and_present_when_it_holds' (3147020) panicked at crates/loom-mcp/src/orchestration.rs:87:17:
+== control (unmutated): loom-mcp only_the_roles_of_a_group  ran=1 failed=0
+== lm03 a-group-is-seen-by-every-named-role-and-more  file=crates/loom-mcp/src/registry.rs  filter=only_the_roles_of_a_group
+-  (Self::Only(roles), Some(role)) => roles.contains(role),
++  (Self::Only(roles), Some(role)) => roles.contains(role) || !roles.is_empty(),
+lm03 KILLED ran=1 failed=1
+test registry::tests::only_the_roles_of_a_group_see_its_tools ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.00s
+thread 'registry::tests::only_the_roles_of_a_group_see_its_tools' (3147557) panicked at crates/loom-mcp/src/registry.rs:245:13:
+== control (unmutated): loom-mcp setup::tests  ran=7 failed=0
+== lm04 profile-create-allows-platform  file=crates/loom-mcp/src/setup.rs  filter=setup::tests
+-  const ALLOWED_PROFILE_ROLES: [&str; 2] = ["manager", "worker"];
++  const ALLOWED_PROFILE_ROLES: [&str; 3] = ["manager", "worker", "platform"];
+lm04 KILLED ran=7 failed=1
+test setup::tests::every_other_role_is_refused_with_the_role_named ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s
+thread 'setup::tests::every_other_role_is_refused_with_the_role_named' (3148095) panicked at crates/loom-mcp/src/setup.rs:89:13:
+== lm05 profile-create-allows-auditor  file=crates/loom-mcp/src/setup.rs  filter=setup::tests
+-  const ALLOWED_PROFILE_ROLES: [&str; 2] = ["manager", "worker"];
++  const ALLOWED_PROFILE_ROLES: [&str; 3] = ["manager", "worker", "auditor"];
+lm05 KILLED ran=7 failed=1
+test setup::tests::every_other_role_is_refused_with_the_role_named ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s
+thread 'setup::tests::every_other_role_is_refused_with_the_role_named' (3148361) panicked at crates/loom-mcp/src/setup.rs:89:13:
+== lm06 profile-create-allows-workspace-auditor  file=crates/loom-mcp/src/setup.rs  filter=setup::tests
+-  const ALLOWED_PROFILE_ROLES: [&str; 2] = ["manager", "worker"];
++  const ALLOWED_PROFILE_ROLES: [&str; 3] = ["manager", "worker", "workspace-auditor"];
+lm06 KILLED ran=7 failed=1
+test setup::tests::every_other_role_is_refused_with_the_role_named ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s
+thread 'setup::tests::every_other_role_is_refused_with_the_role_named' (3148634) panicked at crates/loom-mcp/src/setup.rs:89:13:
+== lm07 profile-create-allows-assistant  file=crates/loom-mcp/src/setup.rs  filter=setup::tests
+-  const ALLOWED_PROFILE_ROLES: [&str; 2] = ["manager", "worker"];
++  const ALLOWED_PROFILE_ROLES: [&str; 3] = ["manager", "worker", "assistant"];
+lm07 KILLED ran=7 failed=1
+test setup::tests::every_other_role_is_refused_with_the_role_named ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s
+thread 'setup::tests::every_other_role_is_refused_with_the_role_named' (3148907) panicked at crates/loom-mcp/src/setup.rs:89:13:
+== lm08 profile-create-allows-setup  file=crates/loom-mcp/src/setup.rs  filter=setup::tests
+-  const ALLOWED_PROFILE_ROLES: [&str; 2] = ["manager", "worker"];
++  const ALLOWED_PROFILE_ROLES: [&str; 3] = ["manager", "worker", "setup"];
+lm08 KILLED ran=7 failed=1
+test setup::tests::every_other_role_is_refused_with_the_role_named ... FAILED
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 51 filtered out; finished in 0.00s
+thread 'setup::tests::every_other_role_is_refused_with_the_role_named' (3149173) panicked at crates/loom-mcp/src/setup.rs:89:13:
+== control (unmutated): loom-mcp reserved  ran=5 failed=0
+== lm09 the-reserved-project-predicate-never-refuses  file=crates/loom-mcp/src/setup.rs  filter=reserved
+-  project.reserved.then_some(
++  (project.reserved && false).then_some(
+lm09 KILLED ran=5 failed=5
+test setup::tests::a_reserved_project_is_refused_and_an_ordinary_one_is_not ... FAILED
+test setup::tests::an_agent_is_untouchable_when_its_project_is_reserved_or_its_rig_is_locked ... FAILED
+test setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else ... FAILED
+thread 'setup::tests::a_reserved_project_is_refused_and_an_ordinary_one_is_not' (3149711) panicked at crates/loom-mcp/src/setup.rs:115:9:
+thread 'setup::tests::an_agent_is_untouchable_when_its_project_is_reserved_or_its_rig_is_locked' (3149712) panicked at crates/loom-mcp/src/setup.rs:127:9:
+  left: Some("the setup surface cannot edit an agent (via its current rig) — its role is \"assistant\", and it may already carry elevated or locked capabilities (e.g. a Companion's withdrawn restrictedTools, an Auditor's brief, or the Setup Assistant's own rig) that this ungated surface must never r
+ right: None
+== lm10 a-project-writer-ignores-the-reserved-refusal  file=crates/loom-mcp/src/setup_tools.rs  filter=reserved
+-  Some(refused) => Err(refusal(refused)),
++  Some(_) => Ok(project),
+lm10 KILLED ran=5 failed=2
+test setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else ... FAILED
+test setup_tools::tests::project_archive_refuses_a_reserved_project_and_leaves_it_live ... FAILED
+test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 53 filtered out; finished in 0.03s
+thread 'setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else' (3149991) panicked at crates/loom-mcp/src/setup_tools/tests.rs:129:22:
+thread 'setup_tools::tests::project_archive_refuses_a_reserved_project_and_leaves_it_live' (3149992) panicked at crates/loom-mcp/src/setup_tools/tests.rs:280:5:
+== control (unmutated): loom-mcp locked  ran=4 failed=0
+== lm11 the-locked-role-predicate-is-inverted  file=crates/loom-mcp/src/setup.rs  filter=locked
+-  let role = role.filter(|r| LOCKED_PROFILE_ROLES.contains(r))?;
++  let role = role.filter(|r| !LOCKED_PROFILE_ROLES.contains(r))?;
+lm11 KILLED ran=4 failed=4
+test setup::tests::a_locked_role_is_refused_and_the_subject_and_role_are_named ... FAILED
+test setup::tests::an_agent_is_untouchable_when_its_project_is_reserved_or_its_rig_is_locked ... FAILED
+test setup::tests::a_manager_worker_unknown_or_missing_role_is_not_locked ... FAILED
+thread 'setup::tests::a_locked_role_is_refused_and_the_subject_and_role_are_named' (3150530) panicked at crates/loom-mcp/src/setup.rs:97:13:
+thread 'setup::tests::an_agent_is_untouchable_when_its_project_is_reserved_or_its_rig_is_locked' (3150532) panicked at crates/loom-mcp/src/setup.rs:121:9:
+  left: Some("the setup surface cannot edit an agent (via its current rig) — its role is \"manager\", and it may already carry elevated or locked capabilities (e.g. a Companion's withdrawn restrictedTools, an Auditor's brief, or the Setup Assistant's own rig) that this ungated surface must never reb
+ right: None
+== control (unmutated): loom-mcp profile_update_refuses  ran=1 failed=0
+== lm12 profile-update-skips-the-locked-role-refusal  file=crates/loom-mcp/src/setup_tools.rs  filter=profile_update_refuses
+-  let locked = setup_locked_role_error(existing.role.as_ref().map(SessionRole::as_str), "a profile");
++  let locked: Option<String> = None;
+lm12 KILLED ran=1 failed=1
+test setup_tools::tests::profile_update_refuses_a_locked_profile_and_an_unknown_one ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.01s
+thread 'setup_tools::tests::profile_update_refuses_a_locked_profile_and_an_unknown_one' (3151071) panicked at crates/loom-mcp/src/setup_tools/tests.rs:129:22:
+== control (unmutated): loom-mcp spawn  ran=2 failed=0
+== lm13 session-spawn-allows-platform  file=crates/loom-mcp/src/setup.rs  filter=spawn
+-  if role == "manager" || role == "plain" {
++  if role == "manager" || role == "plain" || role == "platform" {
+lm13 KILLED ran=2 failed=2
+test setup::tests::only_manager_and_plain_may_be_spawned ... FAILED
+test setup_tools::tests::session_spawn_refuses_every_role_but_manager_and_plain ... FAILED
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 56 filtered out; finished in 0.01s
+thread 'setup::tests::only_manager_and_plain_may_be_spawned' (3151603) panicked at crates/loom-mcp/src/setup.rs:145:13:
+thread 'setup_tools::tests::session_spawn_refuses_every_role_but_manager_and_plain' (3151604) panicked at crates/loom-mcp/src/setup_tools/tests.rs:129:22:
+== control (unmutated): loom-mcp an_agent_write_refuses  ran=1 failed=0
+== lm14 an-agent-write-ignores-its-reserved-home  file=crates/loom-mcp/src/setup_tools.rs  filter=an_agent_write_refuses
+-  setup_may_touch_agent_error(project.as_ref(),
++  setup_may_touch_agent_error(None,
+lm14 KILLED ran=1 failed=1
+test setup_tools::tests::an_agent_write_refuses_a_standing_agent_a_reserved_home_and_unknown_ids ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.02s
+thread 'setup_tools::tests::an_agent_write_refuses_a_standing_agent_a_reserved_home_and_unknown_ids' (3152142) panicked at crates/loom-mcp/src/setup_tools/tests.rs:129:22:
+== control (unmutated): loom-mcp exactly_the_reference_inventory  ran=1 failed=0
+== lm15 a-setup-tool-is-renamed-in-the-registry-asset  file=crates/loom-mcp/assets/tools-setup.json  filter=exactly_the_reference_inventory
+-  "name": "end_me",
++  "name": "end_me_",
+lm15 KILLED ran=1 failed=1
+test setup_tools::tests::the_setup_tools_list_is_exactly_the_reference_inventory_in_registration_order ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.00s
+thread 'setup_tools::tests::the_setup_tools_list_is_exactly_the_reference_inventory_in_registration_order' (3152671) panicked at crates/loom-mcp/src/setup_tools/tests.rs:156:5:
+  left: ["project_create", "project_init", "project_configure", "project_update", "project_archive", "agent_create", "agent_update", "template_list", "template_apply", "profile_create", "profile_update", "profile_assign", "list_all_projects", "list_all_agents", "list_all_sessions", "agent_get", "pro
+ right: ["project_create", "project_init", "project_configure", "project_update", "project_archive", "agent_create", "agent_update", "template_list", "template_apply", "profile_create", "profile_update", "profile_assign", "list_all_projects", "list_all_agents", "list_all_sessions", "agent_get", "pro
+== control (unmutated): loom-mcp each_conditional_manager_tool  ran=1 failed=0
+== lm16 daemon-restart-is-registered-under-the-wrong-condition  file=crates/loom-mcp/assets/tools-orchestration-manager.json  filter=each_conditional_manager_tool
+-  "when": "supervised"
++  "when": "peerLinks"
+lm16 KILLED ran=1 failed=1
+test orchestration::tests::each_conditional_manager_tool_is_absent_when_its_condition_is_false_and_present_when_it_holds ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.00s
+thread 'orchestration::tests::each_conditional_manager_tool_is_absent_when_its_condition_is_false_and_present_when_it_holds' (3153198) panicked at crates/loom-mcp/src/orchestration.rs:87:17:
+  left: false
+ right: true
+== control (unmutated): loom-mcp no_other_role_sees  ran=1 failed=0
+== lm17 the-platform-role-sees-the-manager-tools  file=crates/loom-mcp/src/orchestration.rs  filter=no_other_role_sees
+-  RoleSet::only([SessionRole::Manager])
++  RoleSet::only([SessionRole::Manager, SessionRole::Platform])
+lm17 KILLED ran=1 failed=1
+test orchestration::tests::no_other_role_sees_an_orchestration_tool ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.00s
+thread 'orchestration::tests::no_other_role_sees_an_orchestration_tool' (3153725) panicked at crates/loom-mcp/src/orchestration.rs:116:13:
+== control (unmutated): loom-mcp codex_provider  ran=1 failed=0
+== lm18 a-full-session-row-is-the-whole-struct  file=crates/loom-mcp/src/views.rs  filter=codex_provider
+-  Value::Object(pick(&with_harness(row(session)), &SESSION_FIELDS))
++  Value::Object(with_harness(row(session)))
+lm18 KILLED ran=1 failed=1
+test setup_tools::tests::a_session_row_never_carries_the_codex_provider_in_a_summary_or_in_full ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.02s
+thread 'setup_tools::tests::a_session_row_never_carries_the_codex_provider_in_a_summary_or_in_full' (3154254) panicked at crates/loom-mcp/src/setup_tools/tests.rs:461:9:
+== lm19 a-session-summary-is-the-whole-struct  file=crates/loom-mcp/src/views.rs  filter=codex_provider
+-  Value::Object(pick(&row(session), &SESSION_SUMMARY_FIELDS))
++  Value::Object(row(session))
+lm19 KILLED ran=1 failed=1
+test setup_tools::tests::a_session_row_never_carries_the_codex_provider_in_a_summary_or_in_full ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.02s
+thread 'setup_tools::tests::a_session_row_never_carries_the_codex_provider_in_a_summary_or_in_full' (3154523) panicked at crates/loom-mcp/src/setup_tools/tests.rs:461:9:
+== control (unmutated): loom-mcp session_env_masked  ran=1 failed=0
+== lm20 the-session-env-mask-is-skipped-on-a-project-read  file=crates/loom-mcp/src/views.rs  filter=session_env_masked
+-  redact_alert_webhook_in_config(&redact_session_env_in_config(&project.config))
++  redact_alert_webhook_in_config(&project.config)
+lm20 KILLED ran=1 failed=1
+test setup_tools::tests::list_all_projects_lists_the_live_projects_with_their_session_env_masked ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.02s
+thread 'setup_tools::tests::list_all_projects_lists_the_live_projects_with_their_session_env_masked' (3155054) panicked at crates/loom-mcp/src/setup_tools/tests.rs:218:5:
+== control (unmutated): loom-mcp end_me_takes_no_target  ran=1 failed=0
+== lm21 end-me-accepts-a-target-session  file=crates/loom-mcp/src/setup_tools.rs  filter=end_me_takes_no_target
+-  struct Empty {}
++  struct Empty {
+    #[serde(rename = "sessionId")]
+    _target: Option<String>,
+}
+lm21 KILLED ran=1 failed=1
+test setup_tools::tests::end_me_takes_no_target_and_ends_nothing_yet ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.01s
+thread 'setup_tools::tests::end_me_takes_no_target_and_ends_nothing_yet' (3155592) panicked at crates/loom-mcp/src/setup_tools/tests.rs:203:5:
+== control (unmutated): loom-mcp project_archive_archives  ran=1 failed=0
+== lm22 project-archive-writes-nothing  file=crates/loom-mcp/src/setup_tools.rs  filter=project_archive_archives
+-  self.store.project_archive(project.id.clone()).await.map_err(|e| store_error(&e))?;
++  let _ = &self.store;
+lm22 KILLED ran=1 failed=1
+test setup_tools::tests::project_archive_archives_a_project_and_reports_its_kept_work_directory ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.01s
+thread 'setup_tools::tests::project_archive_archives_a_project_and_reports_its_kept_work_directory' (3156130) panicked at crates/loom-mcp/src/setup_tools/tests.rs:266:5:
+== control (unmutated): loom-mcp profile_create_refuses  ran=1 failed=0
+== lm23 profile-create-skips-the-role-refusal  file=crates/loom-mcp/src/setup_tools.rs  filter=profile_create_refuses
+-  Ok(setup_role_error(role).map_or_else(|| unsupported("creating a profile"), refusal))
++  Ok(unsupported("creating a profile"))
+lm23 KILLED ran=1 failed=1
+test setup_tools::tests::profile_create_refuses_every_role_but_manager_worker_and_none_and_creates_nothing ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.01s
+thread 'setup_tools::tests::profile_create_refuses_every_role_but_manager_worker_and_none_and_creates_nothing' (3156668) panicked at crates/loom-mcp/src/setup_tools/tests.rs:129:22:
+== control (unmutated): loom-mcp ambiguous_prefix  ran=1 failed=0
+== lm24 a-one-character-id-prefix-resolves  file=crates/loom-mcp/src/views.rs  filter=ambiguous_prefix
+-  if units(reference) >= MIN_ID_PREFIX_LEN {
++  if units(reference) >= 1 {
+lm24 KILLED ran=1 failed=1
+test views::tests::an_ambiguous_prefix_names_every_candidate_and_a_short_or_unknown_one_is_not_found ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.00s
+thread 'views::tests::an_ambiguous_prefix_names_every_candidate_and_a_short_or_unknown_one_is_not_found' (3157197) panicked at crates/loom-mcp/src/views.rs:249:39:
+== control (unmutated): loom-mcp list_all_agents_answers  ran=1 failed=0
+== lm25 a-zero-limit-is-accepted  file=crates/loom-mcp/src/setup_tools.rs  filter=list_all_agents_answers
+-  if limit == Some(0) {
++  if limit == Some(u64::MAX) {
+lm25 KILLED ran=1 failed=1
+test setup_tools::tests::list_all_agents_answers_a_summary_by_default_and_the_whole_row_when_asked ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 57 filtered out; finished in 0.02s
+thread 'setup_tools::tests::list_all_agents_answers_a_summary_by_default_and_the_whole_row_when_asked' (3157726) panicked at crates/loom-mcp/src/setup_tools/tests.rs:431:5:
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 60238871f45690dec791184cdeff07df4512b758
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): bb1a145da77c0db2185693ae26dd0272e2bc12315aac0cc392a4db07cd739f63
+EXIT=0

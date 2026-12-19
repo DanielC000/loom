@@ -1,0 +1,13 @@
+RAM-GATE FreePhysicalMemory=6489240KB min=524288KB waited=0s at 2026-12-16T07:04:30.701Z
+judgebox run, commit d7a55580e3e8691cb0e9ac94809ecac3f32d9684 (card 4efe2dc4, leg loop st 12, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11391584 kB
+run 1 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 71.04s
+run 2 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 69.30s
+run 3 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 68.86s
+run 4 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 69.15s
+run 5 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 71.27s
+run 6 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 70.75s
+run 7 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 69.85s
+run 8 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 71.34s
+RUN-TIMEOUT after 590000ms
+EXIT=124

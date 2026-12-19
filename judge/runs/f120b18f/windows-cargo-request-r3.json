@@ -1,0 +1,25 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-skills", "loom-gateway", "loom"],
+  "testFilter": [
+    "web::tests::a_request_segment",
+    "archive_routes::tests::a_project_id",
+    "vault_guard::tests::a_vault_root_ending",
+    "inject::target::tests::a_cwd_ending",
+    "inject::env::tests",
+    "spawn::canonical_root::tests"
+  ],
+  "expectTests": [
+    "web::tests::a_request_segment_ending_in_a_dot_or_space_names_no_file_as_the_verbatim_candidate_is_literal",
+    "archive_routes::tests::a_project_id_ending_in_a_dot_or_space_has_no_snapshot_though_win32_would_open_the_stripped_directory",
+    "vault_guard::tests::a_vault_root_ending_in_a_dot_or_space_lists_nothing_though_win32_would_list_the_stripped_one",
+    "inject::target::tests::a_cwd_ending_in_a_dot_or_space_is_refused_though_win32_would_open_the_stripped_sibling",
+    "inject::env::tests::the_fragment_never_follows_the_bundled_skills_override",
+    "spawn::canonical_root::tests::a_directory_with_a_trailing_dot_or_space_segment_is_missing_though_win32_would_open_the_stripped_sibling",
+    "spawn::canonical_root::tests::a_dotted_nested_directory_climbs_to_the_enclosing_repository"
+  ],
+  "expectOses": ["windows"],
+  "tag": "dotsites-win-r3-f120b18f",
+  "retention_days": 7
+}

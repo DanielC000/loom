@@ -1,0 +1,17 @@
+OK   4 filters (at most 8)
+OK   14 expectTests (at most 16)
+OK   expected resume::tests::fresh::an_unknown_agent_is_refused_before_anything_is_written is a passing test in the log and selected by a filter
+OK   expected resume::tests::fresh::a_manager_start_inserts_a_live_row_and_spawns_a_fresh_claude is a passing test in the log and selected by a filter
+OK   expected resume::tests::fresh::a_plain_start_forces_plain_and_an_auto_start_follows_the_profile is a passing test in the log and selected by a filter
+OK   expected resume::tests::fresh::a_second_live_manager_of_the_agent_is_refused_naming_the_holder_and_writes_nothing is a passing test in the log and selected by a filter
+OK   expected resume::tests::fresh::a_profile_derived_manager_is_refused_beside_a_live_manager_too is a passing test in the log and selected by a filter
+OK   expected resume::tests::fresh::a_manager_start_in_a_barred_project_is_refused_and_a_plain_one_is_not is a passing test in the log and selected by a filter
+OK   expected resume::tests::fresh::a_manager_start_of_a_worker_profile_with_a_human_grant_is_allowed is a passing test in the log and selected by a filter
+OK   expected resume::tests::fresh::a_failed_spawn_leaves_the_row_exited_with_its_error is a passing test in the log and selected by a filter
+OK   expected resume::tests::fresh::a_start_error_maps_to_the_failure_the_route_answers is a passing test in the log and selected by a filter
+OK   expected session_routes::tests::a_start_answers_each_failure_with_its_own_status is a passing test in the log and selected by a filter
+OK   expected session_routes::tests::a_start_that_succeeds_answers_the_row is a passing test in the log and selected by a filter
+OK   expected session_routes::tests::a_start_dispatches_on_the_role_as_the_reference_does is a passing test in the log and selected by a filter
+OK   expected session_routes::tests::a_run_or_retired_operator_role_is_refused_before_the_session_layer_is_asked is a passing test in the log and selected by a filter
+OK   expected session_routes::tests::an_elevated_role_start_is_answered_as_not_built is a passing test in the log and selected by a filter
+OK   14 tests of the card in the log, all selected

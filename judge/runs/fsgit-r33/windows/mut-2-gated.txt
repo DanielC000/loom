@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=2913436KB min=2621440KB waited=11s at 2026-12-10T13:00:31.324Z
+OK   m6840-the-boot-gc-never-reads-a-dirty-worktree-as-work-r33  exit=1  killed (rule-3 confirmed) by boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise: x the uncommitted-only and the unmerged-commit workers keep worktree, branch, files and card column and get no merge_done -- expected {"kept":[[true,t  854s
+BAD  m6841-the-injected-skills-subtree-counts-as-work-r33  exit=0  SURVIVED  103s
+OK   m6779-control-identity-fsgit-r33-keep-work  exit=0  (control: must be green)  102s
+
+1/2 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

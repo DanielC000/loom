@@ -1,0 +1,12 @@
+{
+  "name": "lifecycle-project",
+  "vaultPath": "",
+  "config": {},
+  "archivedAt": null,
+  "reserved": false,
+  "referenceRepos": [],
+  "noGateByDesign": false,
+  "denyGlobs": [
+    "mockups/**"
+  ]
+}

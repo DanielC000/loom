@@ -1,0 +1,13 @@
+diff --git a/crates/loom-engine/src/claude_usage.rs b/crates/loom-engine/src/claude_usage.rs
+index 505ec6d64..938d0be87 100644
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -154,7 +154,7 @@ impl ClaudeUsageFile {
+         }
+         let text = serde_json::to_string_pretty(&Value::Object(state)).map_err(|error| RecordError::Write(io::Error::other(error)))?;
+         write_file_atomic(&self.path, text.as_bytes(), None, self.retry_limit).map_err(|error| {
+-            if blocked {
++            if blocked && false {
+                 RecordError::Unreadable(error)
+             } else {
+                 RecordError::Write(error)

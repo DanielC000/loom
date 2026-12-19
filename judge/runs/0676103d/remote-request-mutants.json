@@ -1,0 +1,7 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": ["m7601*", "m7602*", "m7603*", "m7604*", "m7606*", "m7607*", "m7608*"],
+  "tag": "r40-mut",
+  "retention_days": 7
+}

@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/backup.rs b/crates/loom/src/backup.rs
+index b8a6ccd38..d9f2162e7 100644
+--- a/crates/loom/src/backup.rs
++++ b/crates/loom/src/backup.rs
+@@ -71,7 +71,9 @@ pub(crate) struct Periodic {
+ impl Periodic {
+     /// The snapshot, or why there is none. A refusal is logged once, by `take_backup_for_home`, and a panic by `run_in_home`.
+     pub async fn attempt(self, held: InFlight) -> Result<Option<PathBuf>, HomeJobError> {
+-        take_backup_for_home(self.home, self.src, self.dir, self.retain, "periodic", held).await
++        take_backup_guarded(self.src, self.dir, self.retain, "periodic", held, Arc::new(|_: &'static str| Ok(())), loom_store::no_opened_check())
++            .await
++            .map_err(HomeJobError::Refused)
+     }
+ 
+     async fn take(self, held: InFlight) -> Option<PathBuf> {

@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=3393596KB min=524288KB waited=0s at 2026-12-15T21:27:45.693Z
+# MemAvailable=10841612kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 21341504190c6eecc132e73def50463d7c90d2b1
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-f948b2f7-r3/tree/crates/loom-store/src/schedules.rs:174:
+ 
+     /// The agent and, when `schedule_id` names a schedule of that very agent, the schedule's `created_by`, read in ONE job so a rebind or a
+     /// provenance reset cannot fall between the two reads. A schedule that is gone or belongs to another agent yields `None`.
+-    pub async fn agent_with_schedule_creator(&self, agent_id: String, schedule_id: String) -> Result<(Option<Agent>, Option<String>), StoreError> {
++    pub async fn agent_with_schedule_creator(
++        &self,
++        agent_id: String,
++        schedule_id: String,
++    ) -> Result<(Option<Agent>, Option<String>), StoreError> {
+         self.call(move |conn| {
+             let agent = crate::agents::get(conn, &agent_id)?;
+             let creator = get(conn, &schedule_id)?.filter(|row| row.agent_id == agent_id).and_then(|row| row.created_by);
+EXIT=1
+EXIT=0

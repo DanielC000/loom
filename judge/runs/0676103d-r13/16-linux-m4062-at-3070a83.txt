@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11290900KB min=2621440KB waited=0s at 2026-12-06T18:50:59.895Z
+OK   m4062-the-graceful-stop-snapshots-a-session-that-has-already-exited  exit=1  killed (rule-3 confirmed) by graceful-stop-leaves-the-archive-of-a-parked-worker-that-already-exited-as-its-exit-wrote-it: x (stop) the parked worker's archive is still the one its exit wrote -- expected "{\"type\":\"user\",\"uuid\":\"40c85a4a-9164-4adf-b270-f9684028575e\"  130s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

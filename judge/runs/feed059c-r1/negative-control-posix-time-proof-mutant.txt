@@ -1,0 +1,27 @@
+# normal RAM-gated run; selftest=tools\reap-engines-selftest.mjs; started 2026-12-01T05:51:47.085Z; FreePhysicalMemory=2636736 KB
+burner pids: none
+--- selftest output ---
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: on POSIX an unread pid created before the logged boot is NOT killed (its start time reads early, so time proves nothing)
++ actual - expected
+
+  [
+    true,
++   true
+-   false
+  ]
+
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/88a388b4632f/judge/tools/reap-engines-selftest.mjs:278:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: [ true, true ],
+  expected: [ true, false ],
+  operator: 'deepStrictEqual'
+}
+
+Node.js v22.16.0
+--- end ---
+exit=1 elapsed=81s burners left alive=0

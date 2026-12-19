@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m7162-first-run-launch-on-an-install-with-a-project-comes-late",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "e29805a4cc18e980d740c64a2d0f42c083cd9397",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T18:19:30.408Z"
+ }
+]

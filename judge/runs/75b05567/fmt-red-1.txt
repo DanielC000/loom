@@ -1,0 +1,53 @@
+RAM-GATE FreePhysicalMemory=2393384KB min=524288KB waited=0s at 2026-12-07T20:13:55.767Z
+judgebox run, commit d0f89aa3c83d075a844ef2777261402271a6bfd4 tree 08eb153b3b6a37b012f0a4a70d0f5521981ff5dc (card 75b05567, leg fmt, fresh git archive, --locked except the lock leg, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11433256 kB
+Diff in <home>/loom-judge/75b05567-fmt-40883/crates/loom-session/src/actor.rs:653:
+     #[tokio::test(start_paused = true)]
+     async fn a_held_entry_waits_while_a_later_arrival_goes_out() {
+         let (mut actor, fake) = ready_actor();
+-        assert_eq!(actor.enqueue_with(agent("w", "held"), held_until(EPOCH + 5_000), false), Ok(EnqueueOutcome::Queued { position: 1, busy_for_ms: None }));
++        assert_eq!(
++            actor.enqueue_with(agent("w", "held"), held_until(EPOCH + 5_000), false),
++            Ok(EnqueueOutcome::Queued { position: 1, busy_for_ms: None })
++        );
+         assert_eq!(actor.enqueue(agent("x", "fresh"), false), Ok(EnqueueOutcome::HandedOff));
+         assert_eq!(turns(&fake), ["fresh"]);
+         assert_eq!(actor.slots.len(), 1);
+Diff in <home>/loom-judge/75b05567-fmt-40883/crates/loom-session/src/phase.rs:180:
+     if queue.iter().all(|slot| slot.entry().is_give_up_held(now_ms)) {
+         return Some(DrainBlock::RetryWait);
+     }
+-    let anything_drains = queue
+-        .iter()
+-        .any(|slot| !slot.entry().is_give_up_held(now_ms) && !exhaustion_hold_applies_to(slot.entry().sender_id.as_deref()));
++    let anything_drains =
++        queue.iter().any(|slot| !slot.entry().is_give_up_held(now_ms) && !exhaustion_hold_applies_to(slot.entry().sender_id.as_deref()));
+     if holds.context_exhausted && !anything_drains {
+         return Some(DrainBlock::ContextExhausted);
+     }
+Diff in <home>/loom-judge/75b05567-fmt-40883/crates/loom-session/src/phase.rs:371:
+             assert!(!one(holds, Turn::Idle), "{holds:?}");
+         }
+         assert!(one(Holds { human_submit_held_until_ms: Some(NOW), ..Holds::default() }, Turn::Idle));
+-        for phase in [
+-            Phase::Booting,
+-            Phase::Stopping { ready: true, turn: Turn::Idle, how: KillMode::Hard },
+-            Phase::Exited(Some(0)),
+-        ] {
++        for phase in [Phase::Booting, Phase::Stopping { ready: true, turn: Turn::Idle, how: KillMode::Hard }, Phase::Exited(Some(0))] {
+             assert!(!idle_eligible(NOW, &phase, &Holds::default(), Some("w"), false), "{phase:?}");
+         }
+     }
+Diff in <home>/loom-judge/75b05567-fmt-40883/crates/loom-session/src/plan_drain.rs:141:
+     if let Some(reason) = hold_reason(now_ms, gates, queue.len()) {
+         return DrainPlan::Hold(reason);
+     }
+-    let Some((start, head)) = queue.iter().enumerate().map(|(index, slot)| (index, slot.entry())).find(|(_, entry)| !entry.is_give_up_held(now_ms))
++    let Some((start, head)) =
++        queue.iter().enumerate().map(|(index, slot)| (index, slot.entry())).find(|(_, entry)| !entry.is_give_up_held(now_ms))
+     else {
+         return DrainPlan::Hold(HoldReason::AllHeld);
+     };
+EXIT-fmt=1
+EXIT=1

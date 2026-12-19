@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9932612KB min=2621440KB waited=0s at 2026-12-17T02:38:43.959Z
+OK   m7724-a-usage-cap-replay-drops-the-turns-reply-route  exit=1  killed (rule-3 confirmed) by pty-companion-turn-killed-by-a-usage-cap-is-replayed-with-its-reply-route-and-owner-text: x the replayed turn's call reaches the confirm step of the pending proposal, the answer a turn with route and owner text gets -- expected ["confirm-mi  64s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,10 @@
+{
+  "mode": "cargo",
+  "oses": ["linux"],
+  "packages": ["loom-setup-host"],
+  "testFilter": ["a_trailing_dot_or_space_is_an_ordinary_name_on_posix"],
+  "expectTests": ["project_validate::paths::tests::a_trailing_dot_or_space_is_an_ordinary_name_on_posix"],
+  "expectOses": ["linux"],
+  "tag": "project-path-posix-647839e6",
+  "retention_days": 7
+}

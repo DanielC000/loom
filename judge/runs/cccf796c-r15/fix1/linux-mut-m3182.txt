@@ -1,0 +1,5 @@
+OK   m3182-a-boot-alert-is-filed-again-at-every-boot  exit=1  killed (rule-3 confirmed) by db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again: x two further boots over the same move file nothing new -- expected 1 got 3  45s
+OK   m3183-the-boot-alert-dedupes-on-the-watermark-alone  exit=1  killed (rule-3 confirmed) by db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again: x a later, different move files again: two alerts, one per tip, both from the same watermark -- expected [["39c2496c2a206a72fb5c8da4c2f71608d5401af3",  22s
+OK   m3184-a-boot-alert-stores-the-watermark-too  exit=1  killed (rule-3 confirmed) by db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again: x a boot alert never stores the watermark: it is still where it was -- expected "3c21362a044ee66731c33c6288f8f027d964f2b5" got "8cd8dc1df12359bca2a2dd  21s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

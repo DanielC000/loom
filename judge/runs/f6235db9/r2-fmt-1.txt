@@ -1,0 +1,50 @@
+RAM-GATE FreePhysicalMemory=4973068KB min=524288KB waited=0s at 2026-12-08T06:17:38.442Z
+judgebox run, commit c6a676b59e2d1ec3e9e7a37497fd158926bafede tree e44025e1e2424fc10056b0bb73926b8b40864b8d (card f6235db9, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10860920 kB
+Diff in <home>/loom-judge/f6235db9-fmt-35035/crates/loom-session/src/claim.rs:154:
+         let tail = match &self.kind {
+             ClaimRefusal::CapFull { cap } => {
+                 return match self.mode {
+-                    ClaimMode::WorkerResume => format!("worker concurrency cap reached ({cap}); retry when a slot frees (a resume is not queued)"),
++                    ClaimMode::WorkerResume => {
++                        format!("worker concurrency cap reached ({cap}); retry when a slot frees (a resume is not queued)")
++                    }
+                     ClaimMode::ParkWake => "park wake deferred: worker cap full".to_owned(),
+                     _ => format!("concurrency cap reached ({cap})"),
+                 }
+Diff in <home>/loom-judge/f6235db9-fmt-35035/crates/loom-session/src/claim.rs:168:
+                 ClaimMode::Recycle => {
+                     return format!("worker_recycle: taskId '{task}' already has a spawn or recycle in flight; retry once it settles")
+                 }
+-                ClaimMode::Resume | ClaimMode::WorkerResume | ClaimMode::ParkWake | ClaimMode::Plain => "has a spawn or recycle in flight; resume after it settles".to_owned(),
++                ClaimMode::Resume | ClaimMode::WorkerResume | ClaimMode::ParkWake | ClaimMode::Plain => {
++                    "has a spawn or recycle in flight; resume after it settles".to_owned()
++                }
+             },
+             ClaimRefusal::LiveWorker => format!(
+                 "already has a live worker ({}); stop or recycle it before {}",
+Diff in <home>/loom-judge/f6235db9-fmt-35035/crates/loom-session/src/registry.rs:56:
+ /// its manager), so a later claim sees a start still in progress as well as a running session.
+ enum Slot {
+     /// `replaces` is the session this start takes the seat of (a recycle's predecessor): while that one still holds, the two are one seat.
+-    Starting { held: Held, replaces: Option<String> },
++    Starting {
++        held: Held,
++        replaces: Option<String>,
++    },
+     Live(Registered),
+ }
+ 
+Diff in <home>/loom-judge/f6235db9-fmt-35035/crates/loom-session/tests/start_with.rs:6:
+ use std::path::PathBuf;
+ use std::sync::atomic::{AtomicBool, Ordering};
+ use std::sync::mpsc as std_mpsc;
+-use std::task::{Context, Wake, Waker};
+ use std::sync::{Arc, Mutex};
++use std::task::{Context, Wake, Waker};
+ use std::time::Duration;
+ 
+ use loom_pty::fake::{fake_child, FakeBackend};
+EXIT-fmt=1
+EXIT=1

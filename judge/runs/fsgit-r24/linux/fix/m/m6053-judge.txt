@@ -1,0 +1,17 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-5f43f96db49118c9f082e61812d48fcf3ba7cd3e-ede984a6/packages/daemon/.judge-mutant-m6053-a-failed-move-of-a-stale-latch-does-not-name-the-stale-file-as-needed-second-scenario/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-quarantine-failed-migrate-then-a-clear-of-the-project-deletes-the-stale-latch-so-it-does-not-come-back  a stale-key latch whose move to the new key could not be written is deleted by a clear of its project, and nothing is armed after a restart  (5 checks, 3498ms)
+        x (boot) the project is listed once, with the planted reason and the stale file named as one its entry still needs -- expected [1,"planted stale-key latch (s2)",["57d81862c807297386e15abd.json"]] got [1,"planted stale-key latch (s2)",[]]
+        x (clear the project) the stale file is deleted and nothing is listed -- expected [[],[]] got [["57d81862c807297386e15abd.json"],[]]
+        x (restart) nothing is listed and the latch directory is empty: the cleared quarantine did not come back -- expected [[],[]] got [[{"id":"dfbd23bea87d285bef811491","ids":["dfbd23bea87d285bef811491"],"repoPath":"<home>/loom-judge/r-5f43f96db49118c9f082e61812d48fcf3ba7cd3e-ede984a6/t/ljr-B9sEcp/team-s2","branch":"s2-branch","reason":"planted stale-key latch (s2)","opId":null,"enteredAt":1796627368747,"orphanLatchFiles":[]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:697924) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-quarantine-failed-migrate-then-a-clear-of-the-project-deletes-the-stale-latch-so-it-does-not-come-back: kept <home>/loom-judge/r-5f43f96db49118c9f082e61812d48fcf3ba7cd3e-ede984a6/t/judge-failures/merge-quarantine-failed-migrate-then-a-clear-of-the-project-deletes-the-stale-la-1796627371032.log
+
+EXIT=1

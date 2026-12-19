@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6495-the-git-writer-commit-is-not-admitted-through-the-canonical-index-lock\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  git-writer-commit-during-a-merge-queues-behind-it-and-finds-nothing-staged-to-steal  a REST git commit sent while a solo merge's own commit is held in a pre-commit hook answers only after the merge landed, with nothing to commit, and no stray commit lands  (4 checks, 34598ms)
+        x the writer's commit did not answer while the merge's commit was held -- expected false got true
+        x the writer's answer is a refusal that there was nothing to commit -- expected [200,false,"nothing to commit (working tree clean)"] got [200,false,"Author identity unknown"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:29144) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] git-writer-commit-during-a-merge-queues-behind-it-and-finds-nothing-staged-to-steal: kept <home>\AppData\Local\Temp\judge-failures\git-writer-commit-during-a-merge-queues-behind-it-and-finds-nothing-staged-to-st-1796743986065.log
+
+EXIT=1

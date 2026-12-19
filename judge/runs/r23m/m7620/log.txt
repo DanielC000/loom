@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10639876KB min=2621440KB waited=0s at 2026-12-16T23:37:02.072Z
+OK   m7620-ledger-direct-row-tip-check-is-off-r23  exit=1  killed (rule-3 confirmed) by db-a-two-candidate-batch-writes-one-ledger-row-and-both-candidates-still-read-as-landed-once-their-branches-are-gone: x a confirm on candidate b answers from the recorded landing -- expected [true,null] got [false,null]  318s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

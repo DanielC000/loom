@@ -1,0 +1,62 @@
+[
+  {
+    "mode": "cargo", "oses": ["windows"], "packages": ["loom"], "testFilter": ["boot::pin_tests::", "shutdown_marker::", "stopping::"],
+    "expectTests": [
+      "boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker",
+      "shutdown_marker::tests::a_refused_write_touches_no_filesystem_entry_not_even_the_directory"
+    ],
+    "expectOses": ["windows"], "tag": "070dec1a-m7668", "retention_days": 7
+  },
+  {
+    "mode": "cargo", "oses": ["windows"], "packages": ["loom"], "testFilter": ["boot::pin_tests::", "shutdown_marker::", "stopping::"],
+    "expectTests": [
+      "boot::pin_tests::a_teardown_stop_after_a_swap_to_another_plain_home_writes_no_marker_and_leaves_that_home_alone",
+      "boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home"
+    ],
+    "expectOses": ["windows"], "tag": "070dec1a-m7669", "retention_days": 7
+  },
+  {
+    "mode": "cargo", "oses": ["windows"], "packages": ["loom"], "testFilter": ["boot::pin_tests::", "shutdown_marker::", "stopping::"],
+    "expectTests": [
+      "boot::pin_tests::a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved",
+      "boot::pin_tests::a_refused_stop_after_the_store_opened_does_not_close_the_store"
+    ],
+    "expectOses": ["windows"], "tag": "070dec1a-m7670", "retention_days": 7
+  },
+  {
+    "mode": "cargo", "oses": ["windows"], "packages": ["loom"], "testFilter": ["boot::pin_tests::", "shutdown_marker::", "stopping::"],
+    "expectTests": ["shutdown_marker::tests::a_hard_link_planted_at_the_marker_is_replaced_and_its_target_is_left_alone"],
+    "expectOses": ["windows"], "tag": "070dec1a-m7671", "retention_days": 7
+  },
+  {
+    "mode": "cargo", "oses": ["windows"], "packages": ["loom"], "testFilter": ["boot::pin_tests::", "shutdown_marker::", "stopping::"],
+    "expectTests": ["shutdown_marker::tests::a_refused_write_touches_no_filesystem_entry_not_even_the_directory"],
+    "expectOses": ["windows"], "tag": "070dec1a-m7672", "retention_days": 7
+  },
+  {
+    "mode": "cargo", "oses": ["windows"], "packages": ["loom"], "testFilter": ["boot::pin_tests::", "shutdown_marker::", "stopping::"],
+    "expectTests": ["shutdown_marker::tests::the_guard_is_asked_when_the_write_runs_not_when_it_is_requested"],
+    "expectOses": ["windows"], "tag": "070dec1a-m7673", "retention_days": 7
+  },
+  {
+    "mode": "cargo", "oses": ["windows"], "packages": ["loom"], "testFilter": ["boot::pin_tests::", "shutdown_marker::", "stopping::"],
+    "expectTests": ["boot::pin_tests::a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved"],
+    "expectOses": ["windows"], "tag": "070dec1a-m7674", "retention_days": 7
+  },
+  {
+    "mode": "cargo", "oses": ["windows"], "packages": ["loom"], "testFilter": ["boot::pin_tests::", "shutdown_marker::", "stopping::"],
+    "expectTests": [
+      "boot::pin_tests::a_teardown_stop_on_an_unswapped_home_writes_the_marker_and_the_close_removes_the_wal",
+      "boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker"
+    ],
+    "expectOses": ["windows"], "tag": "070dec1a-m7675", "retention_days": 7
+  },
+  {
+    "mode": "cargo", "oses": ["windows"], "packages": ["loom"], "testFilter": ["boot::pin_tests::", "shutdown_marker::", "stopping::"],
+    "expectTests": [
+      "boot::pin_tests::a_store_closed_after_a_swap_leaves_the_protected_wal_alone_with_no_stop_involved",
+      "boot::pin_tests::a_refused_stop_after_the_store_opened_does_not_close_the_store"
+    ],
+    "expectOses": ["windows"], "tag": "070dec1a-m7676", "retention_days": 7
+  }
+]

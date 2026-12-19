@@ -1,0 +1,29 @@
+PASS  control: matching prompts by pid alone gives B the earlier engine's three prompts too
+PASS  a reused pid counts only the prompts after its own boot
+PASS  the earlier session keeps its own three prompts
+PASS  a resume of one session, a second boot under another pid, counts both engines in order
+PASS  a session with no boot has no prompts
+PASS  control: events matched by pid alone hand B the earlier engine's sleep and result
+PASS  eventsOfBoot gives B only its own result, and no sleep
+PASS  eventsOfBoot of A stops at the boot that reused its pid
+PASS  eventsOfSession keeps log order and each session's own events only
+PASS  a resumed session's events from both engines come back in order
+PASS  a boot the log does not hold, or none, has no events
+PASS  isBootOf is false for a non-boot record naming the id
+PASS  bareEscapes: an ESC alone in its chunk is bare even when the next chunk opens with [
+PASS  bareEscapes: an ESC followed by [ inside one chunk is a key sequence, not bare
+PASS  bareEscapes: a chunk-final ESC that shares its chunk and is followed by [ in the next chunk is a split key sequence
+PASS  bareEscapes: two ESC in two chunks count two, and a chunk with none counts none
+PASS  arrivedBefore: a needle that arrived before the event is true, and one that arrived after, absent or with the event absent is false
+PASS  rawArrivalIndex: a needle whole inside one chunk is found at that chunk
+FAIL  rawArrivalIndex: a needle split across two chunks, inside its first eight characters, is found where it starts 
+FAIL  rawArrivalIndex: a needle split across three chunks is found where it starts 
+PASS  rawArrivalIndex: a needle split after its eighth character is found where it starts
+FAIL  rawArrivalIndex: a tag sharing the needle's first eight characters that arrives first is not the needle 
+FAIL  rawArrivalIndex: a sharing tag alone, or only the needle's head, is absent 
+PASS  rawArrivalIndex: an absent needle, and a log with no stdin, is -1
+FAIL  rawArrivalIndex: the index counts every event, not only stdin chunks 
+PASS  rawArrivalIndex: a repeated needle gives its first arrival
+FAIL  arrivedBefore: a sharing tag that arrived before the event does not stand in for the needle that arrived after it 
+FAIL  arrivedBefore: a needle split across chunks that starts before the event and completes after it counts as arrived before 
+7 check(s) failed

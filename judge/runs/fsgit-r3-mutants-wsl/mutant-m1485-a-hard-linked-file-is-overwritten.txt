@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  vault-routes-refuse-an-overwrite-of-a-hard-linked-file-but-delete-unlinks-a-hard-link-or-a-link-without-following-it  the vault write route refuses to overwrite a file that shares its inode with a file outside the vault and leaves both untouched while an ordinary overwrite works, the delete route removes a hard-linked vault path and only the vault's own entry, removes an in-vault alias link and a dangling link by unlinking them while the real file stays, a write through that alias is still refused, and a write under a parent that is a dangling directory link creates nothing outside  (16 checks, 1447ms)
+        x (1) overwriting the hard-linked file is a 409 refusal naming the hard link -- expected [409,{"error":"overwrite target is a hard link to another file — refused"}] got [200,{"ok":true,"path":"h.md","committed":true}]
+        x (1) the outside file and the vault's side both still read the original -- expected ["ORIGINAL\n","ORIGINAL\n"] got ["PWNED-H\n","PWNED-H\n"]
+        x (1c) deleting the hard-linked vault path succeeds and removes only the vault's entry -- expected [200,true,false,"ORIGINAL\n"] got [200,true,false,"PWNED-H\n"]
+
+0/1 scenarios green (stopped at first red: --bail), 16 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:1241) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

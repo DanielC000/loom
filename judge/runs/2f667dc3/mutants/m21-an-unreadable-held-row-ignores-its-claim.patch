@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/session_stop.rs b/crates/loom/src/session_stop.rs
+index f4aea4a66..1df3bf598 100644
+--- a/crates/loom/src/session_stop.rs
++++ b/crates/loom/src/session_stop.rs
+@@ -141,7 +141,7 @@ pub(crate) async fn kill_workers_with(host: &impl KillHost) -> Result<KillOutcom
+             Ok(row) => row.is_some_and(|row| row.role.as_deref() == Some("worker")),
+             Err(error) => {
+                 // Only a task or a manager in the slot's own claim names a worker: every claim of another role is `ClaimKey::none()`.
+-                let claimed = host.held_claim(&id).is_some_and(|held| held.task_id.is_some() || held.manager_id.is_some());
++                let claimed = false;
+                 if !claimed {
+                     tracing::error!(%error, session = %id, "kill-all: the row of a held session could not be read and its claim does not name a worker; it is NOT stopped (unverified)");
+                     unverified.push(id.clone());

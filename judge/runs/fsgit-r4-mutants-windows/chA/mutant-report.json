@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m2123-a-gate-run-on-a-detached-head-is-not-refused",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-does-not-reuse-a-self-check-whose-head-was-off-the-branch",
+  "check": "(DR) the merge did not reuse it, re-gated (two runs) and refused that PASS as head-off-branch naming the detached commit -- expected [null,2,false,true,\"9a9916fd3ffbf690069093d97413c68cefa63344\"] got ",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(DR) the merge did not reuse it, re-gated (two runs) and refused that PASS as head-off-branch naming the detached commit -- expected [null,2,false,true,\"e998daca89045e408797a1b3ca01bbdfd1b72a37\"] got ",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(DR) the merge did not reuse it, re-gated (two runs) and refused that PASS as head-off-branch naming the detached commit -- expected [null,2,false,true,\"e30944f8322cb78382852934b0fa2ecb666d53bb\"] got ",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2124-a-self-check-on-a-detached-head-reads-as-current",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-does-not-reuse-a-self-check-whose-head-was-off-the-branch",
+  "check": "(DR) the detached self-check passed but is headCurrent false with a warning that the head differed at read time -- expected [true,false,true] got [true,true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(DR) the detached self-check passed but is headCurrent false with a warning that the head differed at read time -- expected [true,false,true] got [true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(DR) the detached self-check passed but is headCurrent false with a warning that the head differed at read time -- expected [true,false,true] got [true,true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2125-a-branch-moved-off-the-self-check-is-not-a-reuse-refusal-reason",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-does-not-reuse-a-self-check-whose-head-was-off-the-branch",
+  "check": "(BELT) the gate event's reuse refusal reasons name head-off-branch -- {\"passed\":true,\"durationMs\":443,\"gateCap\":1,\"concurrentGates\":1,\"concurrentGatesMax\":1,\"gateSpawned\":true,\"gatedTip\":\"5de2ddc87300",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(BELT) the gate event's reuse refusal reasons name head-off-branch -- {\"passed\":true,\"durationMs\":427,\"gateCap\":1,\"concurrentGates\":1,\"concurrentGatesMax\":1,\"gateSpawned\":true,\"gatedTip\":\"990e9a20deed",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(BELT) the gate event's reuse refusal reasons name head-off-branch -- {\"passed\":true,\"durationMs\":430,\"gateCap\":1,\"concurrentGates\":1,\"concurrentGatesMax\":1,\"gateSpawned\":true,\"gatedTip\":\"fc835aaf6fe0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2126-an-unreadable-branch-is-not-a-reuse-refusal-reason",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-does-not-reuse-a-self-check-whose-head-was-off-the-branch",
+  "check": "(BELT-U) the reuse refusal reasons name head-off-branch-unknown and not head-off-branch -- {\"passed\":true,\"durationMs\":491,\"gateCap\":1,\"concurrentGates\":1,\"concurrentGatesMax\":1,\"gateSpawned\":true,\"re",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(BELT-U) the reuse refusal reasons name head-off-branch-unknown and not head-off-branch -- {\"passed\":true,\"durationMs\":488,\"gateCap\":1,\"concurrentGates\":1,\"concurrentGatesMax\":1,\"gateSpawned\":true,\"re",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(BELT-U) the reuse refusal reasons name head-off-branch-unknown and not head-off-branch -- {\"passed\":true,\"durationMs\":490,\"gateCap\":1,\"concurrentGates\":1,\"concurrentGatesMax\":1,\"gateSpawned\":true,\"re",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ },
+ {
+  "id": "m2133-a-gate-tip-moved-refusal-is-replayed-from-the-cache",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-refuses-a-pass-when-the-branch-or-head-left-the-gated-commit-and-came-back",
+  "check": "(H) never cached: the re-call re-gates for real and merges the gated commit alone -- expected [1,null,true,true,false] got [0,true,false,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(H) never cached: the re-call re-gates for real and merges the gated commit alone -- expected [1,null,true,true,false] got [0,true,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(H) never cached: the re-call re-gates for real and merges the gated commit alone -- expected [1,null,true,true,false] got [0,true,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "64324706fff5c9a1f70565684a7d6f95a0993ba8",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-21T20:59:33.437Z"
+ }
+]

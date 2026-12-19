@@ -1,0 +1,897 @@
+RAM-GATE FreePhysicalMemory=24135260KB min=2621440KB waited=0s at 2026-12-19T16:53:41.034Z
+== node judge/traceability/map-b1.mjs --check
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 866, covered-by 82, covered-by-crate 2, candidate 0, not yet 638, dropped 35; reviewed 784, round rows 827
+exit=0
+== node judge/traceability/build-matrix.mjs --check
+TRACEABILITY.md is current
+superseded (information): worker-idle-wake-parked.mjs: scenario (b1-idle-round1.tsv, round 1) -> scenario (b1-idle-round2.tsv, round 2)
+superseded (information): worker-idle-background-park.mjs: scenario (b1-idle-round1.tsv, round 1) -> scenario (b1-idle-round2.tsv, round 2)
+superseded (information): operational-home-manager-profile-guard.mjs: not yet (b1-mcp-round1.tsv, round 1) -> scenario (b1-mcp-round2.tsv, round 2)
+superseded (information): ws-term-slow-viewer.mjs: not yet (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): gateway-token-socket-ignore-close.mjs: not yet (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): ws-field-type-hardening.mjs: scenario (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): cli-update-no-pid-record.mjs: scenario (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): sessionenv-redact-read-routes.mjs: scenario (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): merge-gate-interval-config.mjs: scenario (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round2.tsv, round 2)
+superseded (information): worker-idle-mid-first-turn.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round3.tsv, round 3)
+superseded (information): worker-idle-merge-parked.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round3.tsv, round 3)
+superseded (information): role-less-taskless-idle-worker.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round3.tsv, round 3)
+superseded (information): idle-worker-watcher.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round4.tsv, round 4)
+superseded (information): fork-point-ancestry.mjs: scenario (b1-fsgit-round4.tsv, round 4) -> scenario (b1-fsgit-round5.tsv, round 5)
+superseded (information): worker-report-nudge.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round5.tsv, round 5)
+superseded (information): idle-worker-nudge-race.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round5.tsv, round 5)
+superseded (information): worker-capacity.mjs: scenario (b1-mcp-round3.tsv, round 3) -> scenario (b1-mcp-round5.tsv, round 5)
+superseded (information): resume-mode-cycles.mjs: not yet (b1-pty-round4.tsv, round 4) -> scenario (b1-pty-round5.tsv, round 5)
+superseded (information): merge-reject-notify-suppress.mjs: scenario (b1-pty-round3.tsv, round 3) -> scenario (b1-pty-round5.tsv, round 5)
+superseded (information): recycle-purges-stale-context-nudge.mjs: not yet (b1-pty-round4.tsv, round 4) -> not yet (b1-pty-round5.tsv, round 5)
+superseded (information): ws-fleet-subscription-cap.mjs: not yet (b1-rest-round1.tsv, round 1) -> not yet (b1-rest-round5.tsv, round 5)
+superseded (information): worker-spawn-prespawn-throw-marks-exited.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): worker-spawn-phantom-stop-honesty.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): session-resume-prespawn-throw-marks-exited.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): session-resume-prespawn-throw-restores-archive-state.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): session-resume-prespawn-throw-preserves-recycled-from.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): worker-recycle-prespawn-throw-marks-exited.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): worker-recycle-retry-after-prespawn-failure.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): manager-recycle-prespawn-throw-unlinks-predecessor.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): session-startmanager-prespawn-throw-marks-exited.mjs: not yet (b1-db-round4.tsv, round 4) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): profile-update-non-clobber.mjs: not yet (b1-db-round2.tsv, round 2) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): sibling-session-sweep.mjs: not yet (b1-db-round2.tsv, round 2) -> scenario (b1-db-round6.tsv, round 6)
+superseded (information): platform-lead-recycle-prespawn-throw-restores-old.mjs: not yet (b1-db-round4.tsv, round 4) -> not yet (b1-db-round6.tsv, round 6)
+superseded (information): resume-retirement-lift-after-spawn-success.mjs: not yet (b1-db-round4.tsv, round 4) -> not yet (b1-db-round6.tsv, round 6)
+superseded (information): reconcile-failed-spawn-kills-live-orphan.mjs: not yet (b1-db-round4.tsv, round 4) -> not yet (b1-db-round6.tsv, round 6)
+superseded (information): createpty-throw-reconciles-live-flip-spawn-sites.mjs: not yet (b1-db-round4.tsv, round 4) -> not yet (b1-db-round6.tsv, round 6)
+superseded (information): batch-merge-late-range-landing.mjs: scenario (b1-fsgit-round5.tsv, round 5) -> scenario (b1-fsgit-round6.tsv, round 6)
+superseded (information): vault-commit-index-lock.mjs: scenario (b1-fsgit-round4.tsv, round 4) -> scenario (b1-fsgit-round6.tsv, round 6)
+superseded (information): worker-idle-merge-parked.mjs: scenario (b1-idle-round3.tsv, round 3) -> scenario (b1-idle-round6.tsv, round 6)
+superseded (information): idle-worker-nudge-race.mjs: scenario (b1-idle-round5.tsv, round 5) -> scenario (b1-idle-round6.tsv, round 6)
+superseded (information): idle-worker-watcher.mjs: scenario (b1-idle-round4.tsv, round 4) -> scenario (b1-idle-round6.tsv, round 6)
+superseded (information): worker-idle-spawn-broken-contradiction.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round6.tsv, round 6)
+superseded (information): recycle-purges-stale-context-nudge.mjs: not yet (b1-pty-round5.tsv, round 5) -> scenario (b1-pty-round6.tsv, round 6)
+superseded (information): platform-lead-recycle-prespawn-throw-restores-old.mjs: not yet (b1-db-round6.tsv, round 6) -> scenario (b1-db-round7.tsv, round 7)
+superseded (information): createpty-throw-reconciles-live-flip-spawn-sites.mjs: not yet (b1-db-round6.tsv, round 6) -> scenario (b1-db-round7.tsv, round 7)
+superseded (information): resume-retirement-lift-after-spawn-success.mjs: not yet (b1-db-round6.tsv, round 6) -> scenario (b1-db-round7.tsv, round 7)
+superseded (information): idle-worker-watcher.mjs: scenario (b1-idle-round6.tsv, round 6) -> scenario (b1-idle-round7.tsv, round 7)
+superseded (information): worker-idle-merge-parked.mjs: scenario (b1-idle-round6.tsv, round 6) -> scenario (b1-idle-round7.tsv, round 7)
+superseded (information): worker-idle-background-park.mjs: scenario (b1-idle-round2.tsv, round 2) -> scenario (b1-idle-round7.tsv, round 7)
+superseded (information): worker-idle-spawn-broken-contradiction.mjs: scenario (b1-idle-round6.tsv, round 6) -> scenario (b1-idle-round7.tsv, round 7)
+superseded (information): worker-report-nudge-purge-on-merge.mjs: scenario (b1-idle-round6.tsv, round 6) -> scenario (b1-idle-round7.tsv, round 7)
+superseded (information): orchestration-fields-projection.mjs: scenario (b1-mcp-round5.tsv, round 5) -> scenario (b1-mcp-round7.tsv, round 7)
+superseded (information): repo-entry-no-gate-by-design.mjs: scenario (b1-mcp-round6.tsv, round 6) -> scenario (b1-mcp-round7.tsv, round 7)
+superseded (information): worker-report-nudge-purge.mjs: scenario (b1-pty-round3.tsv, round 3) -> scenario (b1-pty-round8.tsv, round 8)
+superseded (information): worker-report-nudge-purge-on-merge.mjs: scenario (b1-pty-round3.tsv, round 3) -> scenario (b1-pty-round8.tsv, round 8)
+superseded (information): worktree-retained-backlog.mjs: scenario (b1-rest-round6.tsv, round 6) -> scenario (b1-rest-round8.tsv, round 8)
+superseded (information): worker-report-nudge-purge-on-merge.mjs: scenario (b1-pty-round8.tsv, round 8) -> scenario (b1-pty-round9.tsv, round 9)
+superseded (information): redirect-worker-context-interrupt.mjs: not yet (b1-pty-round5.tsv, round 5) -> scenario (b1-pty-round9.tsv, round 9)
+superseded (information): recycle-purges-stale-context-nudge.mjs: scenario (b1-pty-round6.tsv, round 6) -> scenario (b1-pty-round9.tsv, round 9)
+superseded (information): setup-home.mjs: scenario (b1-db-round9.tsv, round 9) -> scenario (b1-db-round10.tsv, round 10)
+superseded (information): resume-refuses-retired-recycle-successor.mjs: not yet (b1-db-round9.tsv, round 9) -> scenario (b1-db-round10.tsv, round 10)
+superseded (information): recycle-halted-successor-self-recycles.mjs: not yet (b1-db-round9.tsv, round 9) -> not yet (b1-db-round10.tsv, round 10)
+superseded (information): project-init-decision-record-store.mjs: scenario (b1-fsgit-round9.tsv, round 9) -> scenario (b1-fsgit-round10.tsv, round 10)
+superseded (information): merge-quarantine-e7652e06-boot-freshness-discriminator.mjs: scenario (b1-fsgit-round8.tsv, round 8) -> scenario (b1-fsgit-round10.tsv, round 10)
+superseded (information): merge-quarantine-pass1-degraded-key-writes.mjs: scenario (b1-fsgit-round7.tsv, round 7) -> scenario (b1-fsgit-round10.tsv, round 10)
+superseded (information): kickoff-confirm-pending-escalation-e2e.mjs: not yet (b1-idle-round8.tsv, round 8) -> not yet (b1-idle-round10.tsv, round 10)
+superseded (information): recycle-halted-successor-self-recycles.mjs: not yet (b1-db-round10.tsv, round 10) -> scenario (b1-db-round11.tsv, round 11)
+superseded (information): kickoff-confirm-pending-escalation-e2e.mjs: not yet (b1-idle-round10.tsv, round 10) -> scenario (b1-idle-round11.tsv, round 11)
+superseded (information): idle-watcher-stale-request.mjs: scenario (b1-idle-round8.tsv, round 8) -> scenario (b1-idle-round11.tsv, round 11)
+superseded (information): kickoff-confirm-pending-field-expiry.mjs: scenario (b1-idle-round10.tsv, round 10) -> scenario (b1-idle-round11.tsv, round 11)
+superseded (information): pty-handlebusyedge-db-failure-notify.mjs: not yet (b1-idle-round10.tsv, round 10) -> not yet (b1-idle-round11.tsv, round 11)
+superseded (information): broken-spawn-holdoff.mjs: not yet (b1-idle-round8.tsv, round 8) -> not yet (b1-idle-round11.tsv, round 11)
+superseded (information): worker-report-nudge-purge-on-merge.mjs: scenario (b1-pty-round9.tsv, round 9) -> scenario (b1-pty-round11.tsv, round 11)
+superseded (information): card-policy-waiver-route.mjs: scenario (b1-rest-round4.tsv, round 4) -> scenario (b1-rest-round11.tsv, round 11)
+superseded (information): recycle-halted-successor-self-recycles.mjs: scenario (b1-db-round11.tsv, round 11) -> scenario (b1-db-round12.tsv, round 12)
+superseded (information): shutdown-marker.mjs: scenario (b1-fsgit-round11.tsv, round 11) -> scenario (b1-fsgit-round12.tsv, round 12)
+superseded (information): resume-doc-snapshot.mjs: scenario (b1-fsgit-round11.tsv, round 11) -> scenario (b1-fsgit-round12.tsv, round 12)
+superseded (information): periodic-snapshot.mjs: scenario (b1-fsgit-round11.tsv, round 11) -> scenario (b1-fsgit-round12.tsv, round 12)
+superseded (information): shutdown-snapshot.mjs: scenario (b1-fsgit-round11.tsv, round 11) -> scenario (b1-fsgit-round12.tsv, round 12)
+superseded (information): session-log-append-on-reopen.mjs: scenario (b1-fsgit-round11.tsv, round 11) -> scenario (b1-fsgit-round12.tsv, round 12)
+superseded (information): kickoff-confirm-boot-rearm.mjs: scenario (b1-idle-round11.tsv, round 11) -> scenario (b1-idle-round12.tsv, round 12)
+superseded (information): idle-watcher-stale-request.mjs: scenario (b1-idle-round11.tsv, round 11) -> scenario (b1-idle-round12.tsv, round 12)
+superseded (information): platform-escalate-parked-wake.mjs: scenario (b1-idle-round8.tsv, round 8) -> scenario (b1-idle-round12.tsv, round 12)
+superseded (information): broken-spawn-holdoff.mjs: not yet (b1-idle-round11.tsv, round 11) -> scenario (b1-idle-round12.tsv, round 12)
+superseded (information): task-requests-legacy-prefix.mjs: not yet (b1-mcp-round1.tsv, round 1) -> scenario (b1-mcp-round12.tsv, round 12)
+superseded (information): pty-interrupt-redirect.mjs: scenario (b1-pty-round9.tsv, round 9) -> scenario (b1-pty-round12.tsv, round 12)
+superseded (information): recycle-halted-successor-self-recycles.mjs: scenario (b1-db-round12.tsv, round 12) -> scenario (b1-db-round13.tsv, round 13)
+superseded (information): platform-session-id-prefix.mjs: scenario (b1-mcp-round12.tsv, round 12) -> scenario (b1-mcp-round13.tsv, round 13)
+superseded (information): session-message-live-successor-disclosure.mjs: not yet (b1-pty-round4.tsv, round 4) -> scenario (b1-pty-round13.tsv, round 13)
+superseded (information): answered-stuck-watcher.mjs: scenario (b1-pty-round9.tsv, round 9) -> scenario (b1-pty-round13.tsv, round 13)
+superseded (information): companion-recycle-rest.mjs: scenario (b1-rest-round12.tsv, round 12) -> scenario (b1-rest-round13.tsv, round 13)
+superseded (information): companion-reply-status.mjs: scenario (b1-rest-round6.tsv, round 6) -> scenario (b1-rest-round13.tsv, round 13)
+superseded (information): wake-survives-failed-delivery.mjs: not yet (b1-db-round13.tsv, round 13) -> scenario (b1-db-round14.tsv, round 14)
+superseded (information): recycle-reattempt-watch-standdown.mjs: not yet (b1-db-round13.tsv, round 13) -> scenario (b1-db-round14.tsv, round 14)
+superseded (information): idle-nudge-linked-fixes.mjs: scenario (b1-pty-round13.tsv, round 13) -> scenario (b1-pty-round14.tsv, round 14)
+superseded (information): pty-route-coalesce.mjs: not yet (b1-pty-round4.tsv, round 4) -> scenario (b1-pty-round14.tsv, round 14)
+superseded (information): usage-samples.mjs: scenario (b1-rest-round6.tsv, round 6) -> scenario (b1-rest-round14.tsv, round 14)
+superseded (information): companion-media-out-inapp.mjs: scenario (b1-rest-round12.tsv, round 12) -> scenario (b1-rest-round14.tsv, round 14)
+superseded (information): companion-recycle-rest.mjs: scenario (b1-rest-round13.tsv, round 13) -> scenario (b1-rest-round14.tsv, round 14)
+superseded (information): companion-owner-attribution-boundary.mjs: scenario (b1-rest-round10.tsv, round 10) -> scenario (b1-rest-round14.tsv, round 14)
+superseded (information): terminal-respawn-subscriber-migration.mjs: scenario (b1-rest-round12.tsv, round 12) -> scenario (b1-rest-round14.tsv, round 14)
+superseded (information): mainline-watch-rebind-reset.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-boot-dedupe.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-first-sight-no-stray-seed.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-watch-ff-unverified.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): mainline-ledger-landed-tip-migration.mjs: not yet (b1-db-round1.tsv, round 1) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): wake-auto-cancel-on-settle.mjs: scenario (b1-db-round14.tsv, round 14) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): recycle-manager-halted-successor-dies.mjs: scenario (b1-db-round14.tsv, round 14) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): merge-done-crash-recovery.mjs: scenario (b1-db-round7.tsv, round 7) -> scenario (b1-db-round15.tsv, round 15)
+superseded (information): merge-reuse-idle-nudge-purge.mjs: not yet (b1-pty-round4.tsv, round 4) -> scenario (b1-pty-round15.tsv, round 15)
+superseded (information): cli-start-guard-wiring.mjs: not yet (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round15.tsv, round 15)
+superseded (information): start-guard-symlinked-ancestor-key.mjs: not yet (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round15.tsv, round 15)
+superseded (information): start-guard-8dot3-key.mjs: not yet (b1-rest-round1.tsv, round 1) -> scenario (b1-rest-round15.tsv, round 15)
+superseded (information): mainline-watch-reads.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round16.tsv, round 16)
+superseded (information): mainline-watch-boot.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round16.tsv, round 16)
+superseded (information): mainline-watch-batch.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round16.tsv, round 16)
+superseded (information): mainline-watch-branch-divert.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round16.tsv, round 16)
+superseded (information): mainline-worker-branch-migration.mjs: not yet (b1-db-round1.tsv, round 1) -> scenario (b1-db-round16.tsv, round 16)
+superseded (information): skills-provenance-integrity.mjs: not yet (b1-fsgit-round15.tsv, round 15) -> covered-by-crate (b1-fsgit-round16.tsv, round 16)
+superseded (information): merge-reuse-idle-nudge-purge.mjs: scenario (b1-pty-round15.tsv, round 15) -> scenario (b1-pty-round16.tsv, round 16)
+superseded (information): vault-lint.mjs: scenario (b1-pty-round15.tsv, round 15) -> scenario (b1-pty-round16.tsv, round 16)
+superseded (information): recycle-manager-halted-successor-dies.mjs: scenario (b1-db-round15.tsv, round 15) -> scenario (b1-db-round17.tsv, round 17)
+superseded (information): skills-bundled-name-collision-repro.mjs: covered-by-crate (b1-fsgit-round16.tsv, round 16) -> covered-by-crate (b1-fsgit-round17.tsv, round 17)
+superseded (information): start-guard-symlinked-ancestor-key.mjs: scenario (b1-rest-round15.tsv, round 15) -> scenario (b1-rest-round17.tsv, round 17)
+superseded (information): start-guard-race.mjs: scenario (b1-rest-round15.tsv, round 15) -> scenario (b1-rest-round17.tsv, round 17)
+superseded (information): scheduler-fire-failed.mjs: scenario (b1-db-round17.tsv, round 17) -> scenario (b1-db-round18.tsv, round 18)
+superseded (information): shutdown-marker.mjs: scenario (b1-fsgit-round12.tsv, round 12) -> scenario (b1-fsgit-round18.tsv, round 18)
+superseded (information): shutdown-snapshot.mjs: scenario (b1-fsgit-round12.tsv, round 12) -> scenario (b1-fsgit-round18.tsv, round 18)
+superseded (information): resume-doc-snapshot.mjs: scenario (b1-fsgit-round12.tsv, round 12) -> scenario (b1-fsgit-round18.tsv, round 18)
+superseded (information): mainline-watch-race-guards.mjs: not yet (b1-db-round8.tsv, round 8) -> scenario (b1-db-round19.tsv, round 19)
+superseded (information): merge-quarantine-008610d5-samehash-strict-tmp-name.mjs: scenario (b1-fsgit-round8.tsv, round 8) -> scenario (b1-fsgit-round19.tsv, round 19)
+superseded (information): shutdown-marker.mjs: scenario (b1-fsgit-round18.tsv, round 18) -> scenario (b1-fsgit-round19.tsv, round 19)
+superseded (information): merge-quarantine-008610d5-samehash-strict-tmp-name.mjs: scenario (b1-fsgit-round19.tsv, round 19) -> scenario (b1-fsgit-round20.tsv, round 20)
+superseded (information): merge-quarantine-008610d5-samehash-strict-tmp-name.mjs: scenario (b1-fsgit-round20.tsv, round 20) -> scenario (b1-fsgit-round21.tsv, round 21)
+superseded (information): watermark-finalize-withheld.mjs: scenario (b1-db-round21.tsv, round 21) -> scenario (b1-db-round22.tsv, round 22)
+superseded (information): vault-lock-stale-alert.mjs: scenario (b1-db-round21.tsv, round 21) -> scenario (b1-db-round22.tsv, round 22)
+superseded (information): reconcile-pass-a-task-map-live-update.mjs: not yet (b1-db-round13.tsv, round 13) -> scenario (b1-db-round22.tsv, round 22)
+superseded (information): merge-quarantine-008610d5-samehash-strict-tmp-name.mjs: scenario (b1-fsgit-round21.tsv, round 21) -> scenario (b1-fsgit-round22.tsv, round 22)
+superseded (information): merge-quarantine-pass1-degraded-key-writes.mjs: scenario (b1-fsgit-round11.tsv, round 11) -> scenario (b1-fsgit-round22.tsv, round 22)
+superseded (information): platform-prompt-migration.mjs: not yet (b1-db-round1.tsv, round 1) -> scenario (b1-db-round23.tsv, round 23)
+superseded (information): companion-home-migration.mjs: not yet (b1-db-round1.tsv, round 1) -> scenario (b1-db-round23.tsv, round 23)
+superseded (information): pristine-prompt-refresh.mjs: not yet (b1-db-round1.tsv, round 1) -> scenario (b1-db-round24.tsv, round 24)
+superseded (information): platform-prompt-migration.mjs: scenario (b1-db-round23.tsv, round 23) -> scenario (b1-db-round24.tsv, round 24)
+superseded (information): batch-intermediate-candidates-ledger-recorded.mjs: scenario (b1-db-round23.tsv, round 23) -> scenario (b1-db-round24.tsv, round 24)
+superseded (information): companion-home-migration.mjs: scenario (b1-db-round23.tsv, round 23) -> scenario (b1-db-round24.tsv, round 24)
+superseded (information): merge-quarantine-7d767b90-pending-clear-kept-latch-disclosure.mjs: scenario (b1-fsgit-round23.tsv, round 23) -> scenario (b1-fsgit-round24.tsv, round 24)
+superseded (information): merge-quarantine-failed-migrate-latch-owner.mjs: scenario (b1-fsgit-round9.tsv, round 9) -> scenario (b1-fsgit-round24.tsv, round 24)
+superseded (information): platform-prompt-migration.mjs: scenario (b1-db-round24.tsv, round 24) -> scenario (b1-db-round25.tsv, round 25)
+superseded (information): profiles.mjs: scenario (b1-db-round24.tsv, round 24) -> scenario (b1-db-round25.tsv, round 25)
+superseded (information): merge-rest-route-tracked.mjs: scenario (b1-db-round24.tsv, round 24) -> scenario (b1-db-round25.tsv, round 25)
+superseded (information): pristine-prompt-refresh.mjs: scenario (b1-db-round24.tsv, round 24) -> scenario (b1-db-round25.tsv, round 25)
+superseded (information): skill-permission-frontmatter-scan.mjs: scenario (b1-db-round24.tsv, round 24) -> scenario (b1-db-round25.tsv, round 25)
+superseded (information): merge-quarantine-7d767b90-pending-clear-kept-latch-disclosure.mjs: scenario (b1-fsgit-round24.tsv, round 24) -> scenario (b1-fsgit-round25.tsv, round 25)
+superseded (information): merge-quarantine-7d767b90-pending-clear-kept-latch-disclosure.mjs: scenario (b1-fsgit-round25.tsv, round 25) -> scenario (b1-fsgit-round26.tsv, round 26)
+superseded (information): merge-confirm-leaked-worktree-idempotent.mjs: scenario (b1-fsgit-round27.tsv, round 27) -> scenario (b1-fsgit-round28.tsv, round 28)
+superseded (information): branch-identity-ambiguity-2.mjs: scenario (b1-fsgit-round27.tsv, round 27) -> scenario (b1-fsgit-round29.tsv, round 29)
+superseded (information): batch-merge-gate-retry.mjs: scenario (b1-fsgit-round29.tsv, round 29) -> scenario (b1-fsgit-round30.tsv, round 30)
+superseded (information): boot-reconcile-orphan-sweep-watermark-branch-pin.mjs: scenario (b1-fsgit-round29.tsv, round 29) -> scenario (b1-fsgit-round30.tsv, round 30)
+superseded (information): batch-merge-gate-retry-forfeit.mjs: scenario (b1-fsgit-round29.tsv, round 29) -> scenario (b1-fsgit-round30.tsv, round 30)
+superseded (information): batch-merge-gate-resume-remaining-steps.mjs: scenario (b1-fsgit-round29.tsv, round 29) -> scenario (b1-fsgit-round30.tsv, round 30)
+superseded (information): batch-merge-robustness-redundancy.mjs: scenario (b1-fsgit-round29.tsv, round 29) -> scenario (b1-fsgit-round30.tsv, round 30)
+superseded (information): batch-merge-gate-retry.mjs: scenario (b1-fsgit-round30.tsv, round 30) -> scenario (b1-fsgit-round31.tsv, round 31)
+superseded (information): boot-reconcile-orphan-sweep-watermark-branch-pin.mjs: scenario (b1-fsgit-round30.tsv, round 30) -> scenario (b1-fsgit-round31.tsv, round 31)
+superseded (information): batch-merge-gate-resume-remaining-steps.mjs: scenario (b1-fsgit-round30.tsv, round 30) -> scenario (b1-fsgit-round31.tsv, round 31)
+superseded (information): batch-merge-gate-retry.mjs: scenario (b1-fsgit-round31.tsv, round 31) -> scenario (b1-fsgit-round32.tsv, round 32)
+superseded (information): boot-reconcile-orphan-sweep-watermark-branch-pin.mjs: scenario (b1-fsgit-round31.tsv, round 31) -> scenario (b1-fsgit-round32.tsv, round 32)
+superseded (information): batch-merge-robustness-redundancy.mjs: scenario (b1-fsgit-round30.tsv, round 30) -> scenario (b1-fsgit-round32.tsv, round 32)
+round rows: 827 rows reproduce in b1-tests.tsv
+b1-tests.tsv regenerates unchanged: 1623 B1 tests; scenario 866, covered-by 82, covered-by-crate 2, candidate 0, not yet 638, dropped 35; reviewed 784, round rows 827
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 861 pinned rows checked, 103 incomplete (0 in strict rounds)
+exit=0
+== node judge/tools/check-row-notes.mjs
+row notes: not row-disposition files, not checked: b1-followup.tsv, b1-review.tsv, b1-sample.tsv, b1-tests.tsv
+row notes: 861 pinned rows checked, 103 incomplete (0 in strict rounds)
+exit=0
+== node judge/tools/check-row-notes-selftest.mjs
+PASS  synthetic: helper, wrapper and label-less sites; comment and helper bodies skipped
+PASS  synthetic: labels are the leading literal
+PASS  note grammar: asserted and not asserted ranges
+PASS  note grammar: a keyword that does not start a clause counts for nothing
+PASS  note grammar: unparseable range text is an error, not dropped
+PASS  note grammar: a nested parenthesis is dropped whole
+PASS  note grammar: a semicolon and a sentence stop inside a parenthesis do not split the clause
+PASS  note grammar: a semicolon after the closing parenthesis still splits
+PASS  note grammar: an unclosed parenthesis is a loud error
+PASS  note grammar: a stray closing parenthesis is a loud error
+PASS  note grammar: parentheses closed in the wrong order are a loud error
+PASS  a fully pinned row that lists a not-asserted line is a contradiction
+PASS  a pinned in part row may list not-asserted lines
+PASS  real worker-spawn-held-guard: its six sites are extracted
+PASS  real worker-spawn-held-guard: a note with the TS (4) site omitted is flagged at exactly that line (round 1 finding)
+PASS  real worker-spawn-held-guard: the accounted note is clean
+PASS  real worker-spawn-held-guard: a prose-only note is flagged on every site
+PASS  real worker-spawn-agent-name: the foreign-name (4') site left out is flagged (round 1 overclaim)
+PASS  real connections-redact-variants: the probe lines round 2 named are all extracted sites
+PASS  real connections-redact-variants: a note naming only the first sites flags the later probes (round 2 finding)
+PASS  real operational-home-manager-profile-guard: the ancestor (A1) and exact (A1-exact) sites are both extracted
+PASS  real operational-home-manager-profile-guard: leaving the ancestor case out of the note is flagged
+PASS  committed round 1 rows that carry accounting are clean
+PASS  per-family strict-from: mcp and db round 1 are info only, round 2 is strict
+PASS  per-family strict-from: rest round 1 and any unknown family are strict from round 1
+PASS  checkFiles defaults: the committed mcp and db round 1 rows are info only
+PASS  --strict-from override applies to every file
+PASS  over-wide Asserted range: endpoints that are not sites are errors
+PASS  over-wide Not asserted range is an error too
+PASS  a range covers only the sites inside it (L101-L107 leaves L113, L116, L122)
+PASS  a listed line that is not a site is an error
+PASS  a site on both lists is flagged
+PASS  zero-site row fails
+PASS  the failed++ counter shape extracts sites from workspace-trust-dialog-signature.mjs
+PASS  the failed++ counter shape extracts sites from powershell-env.mjs
+PASS  a wrapper with a prefixed label template is a helper: its calls are the sites
+PASS  real ws-fleet-questions-signal: the expectSignal calls are sites (L128-L142 included)
+PASS  a named node:assert import is a helper
+PASS  end to end: a strict row with no anchor exits 1 naming the re-anchor step
+PASS  end to end: --anchor records the sha and the clean row then exits 0
+PASS  end to end: an anchor at another reference sha is STALE and fails a strict row
+PASS  end to end: the same stale row is only information in a non-strict round
+PASS  end to end: an incomplete strict row exits 1 and names its unaccounted sites
+PASS  end to end: --strict-from NaN is a usage error
+PASS  end to end: a b1 tsv that is not a round file is named, not skipped silently
+PASS  rust: a valid clause naming a real test accounts for its lines (positive control)
+PASS  rust: async fn, #[tokio::test(args)] and attributes and doc comments between are accepted; two refs and Asserted: mix
+PASS  rust: a covered-by-crate row with a valid clause is accepted
+PASS  rust: the prefix trap — naming `foo_ba` when only `foo_bar` exists is refused
+PASS  rust: a nonexistent test fn is refused, and the error names the missing fn
+PASS  rust: a real test file outside crates/ is refused
+PASS  rust: a nonexistent file is refused
+PASS  rust: a path outside crates/ is refused
+PASS  rust: a fn with no #[test] above it is refused
+PASS  rust: an #[ignore]d test is refused
+PASS  rust: a real test still leaves an unaccounted assertion refused
+PASS  rust: a covered-by-crate row with no Rust clause is refused
+PASS  rust: a Rust clause with an unparseable range is an error
+PASS  rust: a #[cfg(windows)] test is refused
+PASS  rust: a #[cfg_attr(..)] test is refused
+PASS  rust: #[cfg(test)] is accepted
+PASS  rust: a test inside an inline #[cfg(feature)] mod is refused, and the test after the mod is accepted
+PASS  rust: a file-level #![cfg(unix)] is refused
+PASS  rust: a file its parent declares under #[cfg(windows)] mod is refused
+PASS  rust: a file declared under #[cfg(test)] mod is accepted
+PASS  rust: an orphan file no `mod` declares is refused
+PASS  rust: a file reached through nested/mod.rs is accepted
+PASS  rust: a covered-by-crate row naming scenarios is refused
+PASS  rust: a non-pinned covered-by-crate row is refused (checkRowValues)
+PASS  rust: a pinned covered-by-crate row is accepted (checkRowValues)
+PASS  rust: #![cfg(test)] file is accepted
+PASS  rust: cfg(any(test, ..)) is accepted; cfg(all(test, ..)) and cfg(not(test)) are refused
+PASS  rust: a one-line #[tokio::test(..)] #[cfg(windows)] is refused
+PASS  rust: a cfg above a // comment line or a blank line is still seen
+PASS  rust: a cfg above a // comment above `mod x;` in the parent is seen
+PASS  rust: mod r#type; reaches type.rs (accepted)
+PASS  rust: a test inside #[cfg(windows)] mod r#gated {..} is refused
+PASS  rust: a `mod x;` indented inside an inline mod does not declare src/x.rs
+PASS  rust: a tests/ directory under src/ is an ordinary module dir: an orphan there is refused
+PASS  rust: a src/**/tests/<n>.rs declared through tests.rs is accepted
+PASS  rust: src/wt/tests/mod.rs under a #[cfg(windows)] mod wt; is refused
+PASS  rust: src/bin/<n>.rs and src/bin/<n>/main.rs are roots (accepted)
+PASS  rust: a top-level integration test crates/x/tests/a.rs is accepted
+PASS  rust: tests/common/mod.rs declared by `mod common;` in tests/a.rs is accepted; an undeclared tests/loose/mod.rs is refused
+PASS  rust: tests/<n>/main.rs is a root
+PASS  rust: a #![cfg(windows)] PARENT file refuses a test in its child
+PASS  rust: a #![cfg(windows)] tests/w.rs refuses tests/wcommon/mod.rs
+PASS  rust: a #![cfg(windows)] crate lib.rs refuses everything below it
+PASS  rust: a trailing comment after a cfg attribute does not hide the gate
+PASS  rust: a /* */ line between a cfg attribute and the item does not hide the gate
+PASS  rust: a multi-line #[cfg(\n windows \n)] is read as a gate
+PASS  rust: a multi-line #[cfg(\n test \n)] is accepted
+PASS  rust: a cfg attribute the tool cannot parse is a gate
+PASS  rust: a multi-line cfg on the `mod x;` line in the parent is a gate
+PASS  rust: a column-0 `mod o;` inside a block comment is no declaration
+PASS  rust: a column-0 `mod o;` inside a multi-line string is no declaration
+PASS  rust: a column-0 `mod o;` inside a multi-line raw string is no declaration
+PASS  rust: an unindented `mod o;` inside an inline mod is no declaration
+PASS  rust: a lint-only #![cfg_attr(test, allow(..))] is no gate
+PASS  rust: cfg(any(feature, test)) with test last is accepted
+PASS  rust: a submodule of src/bin/<n>/main.rs is reached through main.rs
+PASS  rust: a #[path] module is refused
+PASS  rust: benches/ and examples/ files are not roots
+PASS  rust: a fixture crate nested under tests/ is not a crate top
+PASS  rust: a gate on an OUTER inline mod around an ungated inner mod is refused
+PASS  rust: a NON-pinned row with a bogus Rust clause is refused
+PASS  rust: a NON-pinned row with a valid Rust clause or none is not reported
+PASS  rust: a bad Rust clause fails the run (exit 1) in a NON-strict round too
+PASS  rust: a Rust range endpoint that is no assertion site fails the run in a NON-strict round
+PASS  rust: a covered-by-crate row without a Rust clause fails the run in a NON-strict round
+PASS  rust: a bad Rust range endpoint is reported under the Rust label
+check-row-notes self-test passed
+exit=0
+== node judge/tools/check-label-length.mjs
+ok: no new check label over 150 characters, no stale allowlist entry
+exit=0
+== node judge/tools/notes-selftest.mjs
+ok   two notes of one tag joined in one turn count two, where counting turns would say one
+ok   each note runs from its own tag onwards
+ok   a note of a different tag between them is not counted, and rides inside the first note
+ok   notes spread over separate turns count the same as when coalesced
+ok   a turn without the tag counts nothing
+ok   an empty list counts nothing
+ok   a duplicated note in one turn is counted twice
+ok   a message duplicated into one turn counts two by occurrence, where counting turns says one
+ok   occurrences add up across turns and a text that is absent counts nothing
+ok   a notice reporting ~22s (the m8701 text) reads as 22, under the 60 s holdoff
+ok   a notice reporting ~60s reads as 60 and passes the holdoff comparison
+ok   a never-started notice with no parseable age reads NaN, so the holdoff comparison fails loud
+ok   a notice of another worker, another tag or another wording is not read
+ok   two notices coalesced into one turn are read as two
+ok   two kickoff-escalation notices riding one turn count two, where counting turns that start with the tag says one
+ok   a notice after a restart note in the same turn is counted, one for another worker or another tag is not
+exit=0
+== node judge/ci/modes-selftest.mjs
+PASS request: a valid cargo request is accepted
+PASS request: a valid workspace cargo request is accepted
+PASS request: a valid scenarios request is accepted
+PASS request: cargo with neither packages nor workspace refused
+PASS request: cargo with both packages and workspace refused
+PASS request: workspace false refused
+PASS request: a crate name with a shell metacharacter refused
+PASS request: an uppercase crate name refused
+PASS request: a repeated crate refused
+PASS request: an empty package list refused
+PASS request: 17 packages refused
+PASS request: a test filter that is an option refused
+PASS request: a test filter with a space refused
+PASS request: an expectTests name with a slash refused
+PASS request: shards in cargo mode refused
+PASS request: mutants in cargo mode refused
+PASS request: scenarios in cargo mode refused
+PASS request: a cargo-only key in scenarios mode refused (packages)
+PASS request: a cargo-only key in scenarios mode refused (expectTests)
+PASS request: a cargo-only key in full mode refused
+PASS request: target in cargo mode refused
+PASS request: scenarios without a target refused
+PASS request: an unknown target refused
+PASS request: full mode accepts target rust and target ts
+PASS request: full mode without a target is still accepted
+PASS request: an unknown or empty target in full mode refused
+PASS request: target in mutants mode refused
+PASS request: scenarios mode without ids refused
+PASS request: a scenario id that is an option refused
+PASS request: 49 scenario ids refused (48 fit a job's cap)
+PASS request: shards in scenarios mode refused
+PASS jobs: 1 and 6 are accepted in scenarios mode
+PASS jobs: 0, 7, 1.5, a string and null are refused
+PASS jobs: refused in full, cargo and mutants mode
+PASS jobs: the plan carries the value on every OS's job, and no jobs key when the request has none
+PASS jobs: control: with the range check removed a jobs of 7 is accepted, so the refusal above is that check's
+PASS corpus: the loader found the judge's scenarios
+PASS corpus: every id is accepted as a scenarios request
+PASS corpus: the longest id (186) leaves a margin of 10 under the cap (200)
+PASS request: an id one over the cap refused
+PASS corpus: a request of the 48 longest ids validates and plans one job per OS carrying them
+PASS corpus: ssh-run's --scenarios accepts the longest id and refuses one over the cap
+PASS request: wholeControl in scenarios mode refused
+PASS request: an unknown mode names the modes
+PASS request: the existing full and mutants requests are still accepted
+PASS plan: cargo plans one job per os, named by os and mode only
+PASS plan: cargo jobs run on the pinned runners and carry a timeout
+PASS plan: a workspace job carries workspace and no packages
+PASS plan: scenarios plans one job per os, named by os and mode only
+PASS plan: scenarios jobs carry the target and the exact ids
+PASS plan: no job name carries a crate, a filter or a scenario id
+PASS plan: a full rust request plans one chunk job per os and shard, each carrying target rust
+PASS plan: a full request without a target plans jobs with no target key (byte-identical to before)
+PASS plan: a full ts request carries target ts
+PASS plan: a single-os cargo request plans one job
+PASS steps: a cargo job is one step into <name>.txt
+PASS steps: cargo test always carries --locked
+PASS steps: the packages become -p flags in request order
+PASS steps: a package job has no --workspace
+PASS steps: a workspace job passes --workspace and no -p
+PASS steps: the test filter comes after a lone -- and every cargo flag before it
+PASS steps: a cargo job runs with LOOM_TEST_NO_SKIP=1
+PASS steps: no other job gets LOOM_TEST_NO_SKIP
+PASS steps: cargo test runs every test binary even after one fails (--no-fail-fast, before the --), so a red run still reports every crate
+PASS steps: no filter, no --
+PASS steps: cargo output is colourless and progress-free so no escape code hides a path from the scrubber
+PASS steps: the cargo test cap is under the job's timeout
+PASS steps: a target-rust scenarios job builds first, then judges
+PASS steps: a failed Rust build stops the job before the judge
+PASS steps: the judge gets the exact ids and one shard process
+PASS steps: a target-rust judge step sets JUDGE_TARGET=rust
+PASS steps: JUDGE_DAEMON_CMD is a JSON array naming the built binary
+PASS steps: a full rust chunk job builds the daemon once first, with the same step a rust scenarios job uses
+PASS steps: a full rust chunk step carries JUDGE_TARGET=rust and JUDGE_DAEMON_CMD naming the built binary (the TS daemon can never be judged by mistake)
+PASS steps: chunk 0 of a full rust job keeps the preflight between the build and the chunk, with no judge env
+PASS steps: a full job without a target is unchanged (preflight and chunk, no build, no env, the old cap)
+PASS steps: a full ts job builds nothing and sets no judge env
+PASS steps: the binary is loom.exe on win32 and loom elsewhere
+PASS steps: a target-ts scenarios job is one judge step with no Rust env and no cargo
+PASS steps: the box's target-less scenarios job is the same as target ts
+PASS cargo-log: a run with passing tests and no expectation is clean
+PASS cargo-log: totals are summed over every test result line
+PASS cargo-log: a log with no test result line is refused
+PASS cargo-log: 0 tests run is refused
+PASS cargo-log: an expected test that ran ok is accepted
+PASS cargo-log: an expected test that never ran is refused by name
+PASS cargo-log: an expected test that is ignored is refused and says ignored
+PASS cargo-log: a red run is not a problem: an expected test that FAILED is a verdict, not a refusal
+PASS cargo-log: the failed test names are listed in full
+PASS cargo-log: a log with CRLF line ends is read the same
+PASS cargo-log: a want that is only a prefix of a test name never ran
+PASS cargo-log: a want that is a suffix inside a name, not on a :: boundary, never ran
+PASS cargo-log: a different module's test never satisfies a want naming a module that has no such test
+PASS cargo-log: a leaf in two modules is refused as ambiguous, naming both tests
+PASS cargo-log: the exact full path of one of those tests is accepted
+PASS cargo-log: a module-qualified tail of the full path is accepted
+PASS cargo-log: an unambiguous leaf is accepted
+PASS cargo-log: a want whose path matches tests in two crate binaries is refused as ambiguous, naming both binaries
+PASS cargo-log: a Windows .exe binary header is read the same
+PASS cargo-log: the same path twice in ONE crate binary is not ambiguous
+PASS cargo-log: a FAILED should_panic test is listed by name in the failed tests
+PASS cargo-log: a should_panic test is found by an expected name
+PASS cargo-log: one test name printed by two test binaries is one test, not ambiguous
+PASS cargo-log: a test with ignored in its name that ran ok is not ignored
+PASS make-snapshot: a cargo and a scenarios request each make a snapshot
+PASS collect: a complete cargo run is collected
+PASS collect: SUMMARY names the cargo scope
+PASS collect: SUMMARY gives each cargo job's test counts
+PASS collect: SUMMARY gives each cargo job's recorded link capabilities
+PASS collect: every collected cargo path is far under the 200-character limit
+PASS collect: a cargo job that ran 0 tests is refused and writes nothing
+PASS collect: an expected test that never ran is refused
+PASS collect: an expected test that is ignored is refused and says so
+PASS collect: a red cargo job is collected, not refused, so a mutant's kill is citable
+PASS collect: SUMMARY gives the red job's EXIT and the full names of its failed tests
+PASS collect: a job the hard cap killed is collected for its log and flagged incomplete, never refused as a log with no test result
+PASS collect: a cargo log with no test result line is refused
+PASS collect: a complete Rust scenarios run is collected
+PASS collect: SUMMARY names the scenarios scope
+PASS collect: a Rust scenarios job without its cargo build log is refused
+PASS collect: a cargo build log with no EXIT= line is refused
+PASS collect --tree --request: a complete run is collected
+PASS collect --tree --request: SUMMARY names the scope, the plan and the tests, and says where the plan came from
+PASS collect --tree --request: the cargo checks run (0 tests refused)
+PASS collect --tree --request: the cargo checks run (a never-run expected test refused)
+PASS collect --tree --request: a planned job that is absent is refused
+PASS collect --tree --request: a request naming another source tree is refused
+PASS collect --tree --request: provenance of another source tree is still refused
+PASS collect: --request is a usage error with --snapshot
+PASS collect: --request with no file is a usage error
+PASS request: expectOses naming an os of the request is accepted
+PASS request: expectOses naming an os the request does not run refused
+PASS request: expectOses without expectTests refused
+PASS request: an empty or repeated expectOses refused
+PASS request: expectOses in scenarios mode refused
+PASS collect --tree --request: with --expect-os windows, a Linux log without the Windows-only test is collected
+PASS collect --tree --request: SUMMARY names expectOses and that it came from the flag
+PASS collect --tree --request: without --expect-os, the same Linux log is refused
+PASS collect --tree --request: --expect-os windows still refuses a Windows log that lacks the test
+PASS request: an expectTests name of more than 80 characters is accepted
+PASS request: a testFilter name of more than 80 characters is accepted
+PASS request: a 200-character name is accepted and a 201-character one refused
+PASS cargo-log: a name of more than 80 characters is found in a log
+PASS collect --tree --request: a request carrying expectOses is refused, the flag is the way
+PASS collect: --expect-os without --request is a usage error
+PASS collect --tree --request: --expect-os naming an OS the request does not run is refused
+PASS collect --tree --request: a request with no sourceTree is refused
+PASS collect --snapshot: a job that received a workspace job where the plan names two packages is refused and writes nothing
+PASS collect --tree --request: the same swap is refused
+PASS collect --tree --request: provenance with no recorded job is refused
+PASS collect --tree --request: a job that ran on another runner than planned is refused
+PASS job-json: key order does not matter, a value does
+PASS provenance: records the JOB json the runner received, canonical
+PASS collect --tree without --request on a cargo download whose provenance records no job: SUMMARY says the cargo checks were NOT run
+PASS collect --tree without --request: a cargo job's recorded job is enough to refuse a log of 0 tests
+PASS collect --tree without --request: a clean cargo download is collected and its cargo checks are said to have run
+PASS collect --tree without --request: a scenarios job's recorded job is enough to demand the daemon line
+PASS collect --tree without --request on a scenarios download whose provenance records no job: SUMMARY says the daemon checks were NOT run
+PASS collect --tree without --request: a mutant job whose id ends in -scenarios does not get the daemonChecks NOT RUN header
+PASS collect --tree without --request: a scenarios-kind job whose recorded name does not match still gets the daemonChecks NOT RUN header
+PASS collect --tree without --request: a mutant job whose id ends in -cargo does not get the cargoChecks NOT RUN header
+PASS collect: a cargo job with EXIT != 0 and 0 FAILED is flagged ABORTED in SUMMARY
+PASS collect: a red job with a FAILED test is not flagged ABORTED
+PASS collect: a scenarios log that never names its daemon is refused
+PASS collect: a target-rust job whose log shows the TS daemon (the env never reached it) is refused
+PASS collect: a target-rust job that names another binary is refused
+PASS collect: a Windows backslash loom.exe path is accepted
+PASS collect: a target-rust job whose daemon is a command ending in the built binary (two elements) is refused
+PASS collect: a target-ts job whose log shows the Rust daemon is refused
+PASS collect: a target-ts job whose second daemon element is the built binary is refused
+PASS collect: a target-ts job showing the TS daemon is collected
+PASS collect: a full rust run whose chunk log names the built binary is collected, and SUMMARY names the target
+PASS collect: a full rust chunk whose log shows the TS daemon (the env never reached it) is refused
+PASS collect: a full rust chunk whose log never names its daemon is refused
+PASS collect: a full rust chunk with no cargo build log is refused
+PASS collect: a full run without a target needs no daemon line (unchanged)
+PASS run.mjs: a judging run names the target, the number of daemon elements and the daemon, the line collect reads
+PASS run.mjs --list prints only id<TAB>title lines, never the judge line (run-chunk.mjs and the selftests read those lines as ids)
+PASS run-chunk.mjs: a chunk names the target and daemon it judges before its scenarios, the line collect reads for a full rust job
+PASS run.mjs: with neither variable set a judging run names target=unset and the two-element TS daemon
+PASS run-job: a target-rust scenarios job's cargo build step gets cargo's env and no judge env
+PASS run-job: a target-rust scenarios job's judge child receives JUDGE_TARGET=rust and JUDGE_DAEMON_CMD naming the built binary
+PASS run-job: a target-ts scenarios job's judge child receives no JUDGE_TARGET and no JUDGE_DAEMON_CMD
+PASS run-job: a cargo job's child receives LOOM_TEST_NO_SKIP=1
+PASS timeouts: windows-cargo (cargo) steps need at most 5700 s, its job allows 7200 s with 600 s kept for setup and sealing
+PASS timeouts: linux-cargo (cargo) steps need at most 5700 s, its job allows 7200 s with 600 s kept for setup and sealing
+PASS timeouts: windows-scenarios (scenarios rust) steps need at most 7800 s, its job allows 10800 s with 600 s kept for setup and sealing
+PASS timeouts: linux-scenarios (scenarios rust) steps need at most 7800 s, its job allows 10800 s with 600 s kept for setup and sealing
+PASS timeouts: windows-scenarios (scenarios ts) steps need at most 3900 s, its job allows 10800 s with 600 s kept for setup and sealing
+PASS timeouts: linux-scenarios (scenarios ts) steps need at most 3900 s, its job allows 10800 s with 600 s kept for setup and sealing
+PASS timeouts: linux-chunk-0-of-2 (chunk) steps need at most 19200 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: linux-chunk-1-of-2 (chunk) steps need at most 17100 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: linux-chunk-0-of-2 (chunk rust) steps need at most 18900 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: linux-chunk-1-of-2 (chunk rust) steps need at most 16800 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: windows-chunk-0-of-2 (chunk rust) steps need at most 18900 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: windows-chunk-1-of-2 (chunk rust) steps need at most 16800 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: linux-m1 (mutant) steps need at most 17100 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: linux-only (only) steps need at most 17100 s, its job allows 21000 s with 600 s kept for setup and sealing
+PASS timeouts: the 48 scenarios a request may name fit one minute each in the judge cap
+PASS links: a refused directory symlink is recorded as failed (EPERM) and the file symlink is unaffected
+PASS privacy: a cargo-shaped line under the runner's home keeps its path tail, loses the home and the user name
+PASS privacy: a bare user name that survives scrubbing refuses the leg (exit 211) and leaves it out of the log
+PASS hard cap: gated-run --run-s kills a hung command and still writes its log with RUN-TIMEOUT and EXIT=124
+PASS hard cap: on Windows the whole process tree is killed, a grandchild included
+PASS links: the probe answers ok or failed for each link kind
+PASS links: the probe leaves nothing behind
+PASS links: an unusable scratch base is reported unavailable, never thrown
+PASS links: provenance records the file symlink and junction outcome and the Rust toolchain versions
+PASS workflow: the Judge job step hands the matrix's jobs to the runner as JUDGE_FILTER_JOBS (empty when the request sets none, which run-job reads as 1)
+PASS workflow: the job timeout comes from the matrix with the old 350 as the default
+PASS workflow: the Rust toolchain is pinned once and installed for cargo, Rust-scenarios and Rust-chunk jobs only
+PASS workflow: a cargo job skips the pnpm install and build, every other job runs them
+PASS workflow: a cargo job does not ask setup-node for a pnpm cache it never fills (run 47529483355: the post step failed both cargo jobs)
+modes-selftest: all passed
+exit=0
+== node judge/tools/check-mutant-finds.mjs
+3377 mutant(s): every find matches exactly once
+exit=0
+== node judge/tools/scrub-selftest.mjs
+PASS  scrubbed: spelling #0 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #0
+PASS  scrubbed: spelling #1 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #1
+PASS  scrubbed: spelling #2 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #2
+PASS  scrubbed: spelling #3 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #3
+PASS  scrubbed: spelling #4 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #4
+PASS  scrubbed: spelling #5 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #5
+PASS  scrubbed: spelling #6 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #6
+PASS  scrubbed: spelling #7 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #7
+PASS  scrubbed: spelling #8 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #8
+PASS  scrubbed: spelling #9 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #9
+PASS  scrubbed: spelling #10 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #10
+PASS  scrubbed: spelling #11 of the home path
+PASS  scrubbed inside a URL/JSON context: spelling #11
+PASS  a POSIX home given as the home dir is scrubbed
+PASS  the placeholder replaces only the path
+PASS  text without the path is unchanged
+PASS  a longer user name sharing the prefix is not partly scrubbed
+PASS  a path at the end of a sentence still scrubs
+PASS  a differently cased spelling is scrubbed when case-insensitive
+PASS  a differently cased Windows-style spelling is scrubbed even when case-sensitive
+PASS  a differently cased POSIX spelling follows the case switch
+PASS  a regex metacharacter in the name is matched literally
+PASS  an empty home and user scrub nothing
+PASS  a German wsl.exe .wslconfig warning is scrubbed as text
+PASS  the same warning as UTF-8 bytes is scrubbed
+PASS  the same warning as UTF-16LE bytes is scrubbed
+PASS  the same warning as BOM-prefixed UTF-16LE bytes is scrubbed
+PASS  control: UTF-16LE bytes read as UTF-8 hide the path from a plain scrub
+PASS  an all-Cyrillic UTF-16LE line (no NUL byte) followed by a path line scrubs the path
+PASS  control: the earlier classifier mangles that path line into text the leak check flags
+PASS  a U+010A (`0a 01`) UTF-16LE line followed by a path line ends scrubbed or refused, never leaked
+PASS  a mixed line (UTF-8 bytes then UTF-16LE, odd parity) is scrubbed
+PASS  a UTF-8 line with a stray NUL inside the home path is scrubbed
+PASS  a UTF-8 line with a stray NUL ahead of it is scrubbed
+PASS  a multi-line UTF-16LE log scrubs every line and keeps their order
+PASS  a UTF-16LE line then a UTF-8 line then a UTF-16LE line each scrub
+PASS  a BOM line with no NUL byte and a character holding `0a` (U+040A) stays one line, the next line scrubs
+PASS  an unterminated BOM line with no NUL byte decodes as UTF-16LE
+PASS  CRLF in UTF-8 and in UTF-16LE is kept
+PASS  an odd trailing byte after a UTF-16LE line, and after an unterminated one, is kept and nothing leaks
+PASS  an empty buffer scrubs to an empty string
+PASS  control (leak check): flags the plain path, the NUL-interleaved path, the byte-swapped path and a bare user name
+PASS  the leak check passes scrubbed text, a user name glued to letters and unrelated CJK
+PASS  the leak check refuses a user name glued to digits only (a collapsed ls -l column)
+PASS  text that still leaks is withheld and replaced by one SCRUB-REFUSED line naming nothing
+PASS  the public hosted-runner user: its home path is scrubbed, the repo file runner.mjs is not a leak, so a stack line naming it is kept
+PASS  control: a real user's bare name is still refused, and the hosted-runner home path alone is still a leak
+PASS  a short-name profile path is scrubbed (native)
+PASS  a short-name profile path is scrubbed (lower case, forward slash, ~12)
+PASS  a short-name profile path is scrubbed (escaped, MSYS, WSL, URL-encoded)
+PASS  a short-name profile path on a drive other than the profile's is scrubbed too (D:, /mnt/e, MSYS)
+PASS  a short name is left alone off Windows
+PASS  another profile's short name is left alone
+PASS  an 8.3-safe name gets no short form
+PASS  a short name followed by a name character is not scrubbed
+PASS  WSL: a /mnt/c/Users/<windows user> path in WSL-side output is scrubbed
+PASS  WSL: an upper-case C:\USERS\<WINDOWS USER> path is scrubbed with ci off
+PASS  WSL: the Linux user's /home path is still scrubbed, case-sensitively
+PASS  WSL: a /mnt/c/users/<windows user> path in any case is scrubbed
+PASS  WSL: an 8.3 short form of a long Windows user name is scrubbed
+PASS  WSL: the fixture phrase with the Linux user's bare name is NOT refused
+PASS  WSL: the Windows user's bare name IS refused
+PASS  WSL: a /mnt/c/Users line and an upper-case C:\USERS line pass the checked scrub, scrubbed
+PASS  control: a scrubber that only knows the Linux user leaves the Windows-side path in WSL output
+PASS  WSL: a Windows path whose user could not be derived is a name-free SCRUB-WARNING
+PASS  WSL identity: the user and profile come from cmd.exe output
+PASS  WSL identity: a profile folder that differs from the user name adds both, on its own drive
+PASS  WSL identity: unexpanded %VARS% and no output derive nothing, never a bogus name
+PASS  WSL identity: a WSLENV USERPROFILE (Windows or /mnt form) and JUDGE_SCRUB_EXTRA_USERS fill in when cmd.exe gave nothing
+PASS  WSL cmd.exe: a non-ASCII user name comes back from `/u` UTF-16LE output exactly
+PASS  WSL cmd.exe: the query names both %USERNAME% and %USERPROFILE%, so a profile folder that differs from the user is found
+PASS  WSL: resolveScrubOpts derives the Windows user through its `run` seam, and that user's non-ASCII paths are then scrubbed
+PASS  WSL: a Cyrillic Windows user is derived and scrubbed the same way
+PASS  WSL: OEM-encoded cmd.exe output (CP850 "José", CP866 Cyrillic) is rejected by the decoder, not decoded into a wrong name
+PASS  WSL: a rejected decode ends in the name-free SCRUB-WARNING, never a wrong name, and the non-ASCII path is not scrubbed
+PASS  WSL identity: a name holding U+FFFD or a control character is rejected, falling back to the next source
+PASS  decoder: UTF-16LE with a BOM is accepted, an odd-length or unterminated buffer is not
+PASS  WSL: the cmd.exe query runs `/u`
+SKIP  WSL live: resolveScrubOpts derivation (not WSL, or no interop)
+PASS  a path split across two lines (UTF-8, LF and CRLF) is refused
+PASS  a path split across two lines in UTF-16LE (NUL-stripped view) is refused
+PASS  control: the same split names without the user are not refused
+PASS  control (non-Latin user): the plain view finds the path, and a clean buffer is not flagged
+PASS  a non-Latin user's UTF-16LE path at an ODD byte offset is found (only the offset-1 views can)
+PASS  a non-Latin user's byte-swapped UTF-16 path is found (only the swapped views can)
+PASS  a non-Latin user's byte-swapped path at an odd offset is found (needs both)
+PASS  control: a per-chunk scrub leaks a path split across chunk boundaries
+PASS  a path split across chunk boundaries is scrubbed, because lines are re-assembled first
+PASS  run.mjs: ran to its normal end with real scrubbing
+PASS  run.mjs: no spelling of the home path survives
+PASS  run.mjs: a placeholder stands in for the path
+PASS  control (run.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-chunk.mjs: ran to its normal end with real scrubbing
+PASS  run-chunk.mjs: no spelling of the home path survives
+PASS  run-chunk.mjs: a placeholder stands in for the path
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  a synchronous throw: ran to its normal end with real scrubbing
+PASS  a synchronous throw: no spelling of the home path survives
+PASS  a synchronous throw: a placeholder stands in for the path
+PASS  control (a synchronous throw): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  an unhandled rejection: ran to its normal end with real scrubbing
+PASS  an unhandled rejection: no spelling of the home path survives
+PASS  an unhandled rejection: a placeholder stands in for the path
+PASS  control (an unhandled rejection): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (stdout): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (stdout): no spelling of the home path survives
+PASS  run-mutants.mjs (stdout): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (stdout)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run-mutants.mjs (log file): ran to its normal end with real scrubbing
+PASS  run-mutants.mjs (log file): no spelling of the home path survives
+PASS  run-mutants.mjs (log file): a placeholder stands in for the path
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the same run leaks, so the clean result above could have failed
+PASS  run.mjs: ssh's known-hosts warning is refused at the writer and does not survive
+PASS  control (run.mjs): with the scrubber stubbed out the warning does reach the output
+PASS  run-chunk.mjs: ssh's known-hosts warning is refused at the writer and does not survive
+PASS  control (run-chunk.mjs): with the scrubber stubbed out the warning does reach the output
+PASS  run-mutants.mjs (log file): ssh's known-hosts warning is refused at the writer and does not survive
+PASS  control (run-mutants.mjs (log file)): with the scrubber stubbed out the warning does reach the output
+PASS  scrubOwnOutput called twice prints a fatal trace once
+PASS  a Buffer write passes through byte-exact and unscrubbed
+PASS  every leaked line keeps its marker and tail after scrubbing (run.mjs)
+PASS  wsl.exe is asked for the user and home, stdin ignored and stderr dropped, bounded
+PASS  WSL user: UTF-8 output derives the home
+PASS  WSL user: UTF-16LE (BOM, CRLF) output derives the same home
+PASS  WSL user: a non-/home HOME is kept next to the /home/<user> form
+PASS  WSL user: a garbled name (U+FFFD or a control character) derives nothing: state failed
+PASS  WSL user: no wsl.exe (ENOENT) is absent, a non-zero exit or empty output is failed
+PASS  WSL user: JUDGE_SCRUB_EXTRA_HOMES adds absolute paths and drops the rest
+PASS  WSL user: derived homes and the explicit list merge without duplicates
+PASS  WSL home: every path spelling is scrubbed on the Windows side
+PASS  WSL home: a path is replaced, its tail kept; a longer user name sharing the prefix is left alone
+PASS  WSL home: a line reaching the checked scrub as UTF-8 and as UTF-16LE is scrubbed
+PASS  WSL home: a path broken across two lines is refused (the joined-lines view)
+PASS  WSL home: the bare name is NOT refused, in text, UTF-16LE or a longer word
+PASS  control: without the derived home the same Windows-side line leaks and is not refused
+PASS  WSL home: only a /home/ mention triggers the query, once, in any encoding
+PASS  WSL home: a failed derivation gives a name-free SCRUB-WARNING, an absent wsl.exe none
+PASS  WSL home: no warning without a /home/ mention, whatever wsl.exe would say
+PASS  WSL home: the derivation is memoized per process
+PASS  separator spelling (derived home): /home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): /home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): \home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): \home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): /home//fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): /home//fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): /home/./fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): /home/./fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): \/home\/fakewsl\/x is scrubbed, never refused
+PASS  separator spelling (derived home): \/home\/fakewsl\/x is flagged by the leak check
+PASS  separator spelling (derived home): \\home\\fakewsl\\x is scrubbed, never refused
+PASS  separator spelling (derived home): \\home\\fakewsl\\x is flagged by the leak check
+PASS  separator spelling (derived home): \home\.\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): \home\.\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): %2Fhome/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): %2Fhome/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): /home%2Ffakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): /home%2Ffakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): %2Fhome%5Cfakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): %2Fhome%5Cfakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): %2fhome%2ffakewsl%2fx is scrubbed, never refused
+PASS  separator spelling (derived home): %2fhome%2ffakewsl%2fx is flagged by the leak check
+PASS  separator spelling (derived home): \\wsl$\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): \\wsl$\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (derived home): //wsl.localhost/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): //wsl.localhost/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): //wsl$/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): //wsl$/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu/home\fakewsl/x is scrubbed, never refused
+PASS  separator spelling (derived home): \\wsl.localhost\Ubuntu/home\fakewsl/x is flagged by the leak check
+PASS  separator spelling (derived home): the trigger sees every shape, so the query runs
+PASS  separator spelling (derived home): a longer user name, another user and the bare name are left alone
+PASS  separator spelling (WSL host): /home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): \home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): \home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): /home//fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home//fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): /home/./fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home/./fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): \/home\/fakewsl\/x is scrubbed, never refused
+PASS  separator spelling (WSL host): \/home\/fakewsl\/x is flagged by the leak check
+PASS  separator spelling (WSL host): \\home\\fakewsl\\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\home\\fakewsl\\x is flagged by the leak check
+PASS  separator spelling (WSL host): \home\.\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \home\.\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): %2Fhome/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): %2Fhome/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): /home%2Ffakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): /home%2Ffakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): %2Fhome%5Cfakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): %2Fhome%5Cfakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): %2fhome%2ffakewsl%2fx is scrubbed, never refused
+PASS  separator spelling (WSL host): %2fhome%2ffakewsl%2fx is flagged by the leak check
+PASS  separator spelling (WSL host): \\wsl$\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\wsl$\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu\home\fakewsl\x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu\home\fakewsl\x is flagged by the leak check
+PASS  separator spelling (WSL host): //wsl.localhost/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): //wsl.localhost/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): //wsl$/Ubuntu/home/fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): //wsl$/Ubuntu/home/fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu/home\fakewsl/x is scrubbed, never refused
+PASS  separator spelling (WSL host): \\wsl.localhost\Ubuntu/home\fakewsl/x is flagged by the leak check
+PASS  separator spelling (WSL host): the trigger sees every shape, so the query runs
+PASS  separator spelling (WSL host): a longer user name, another user and the bare name are left alone
+PASS  separator spelling: a path split across two lines is still refused
+PASS  mixed-separator Windows paths never leak (scrubbed or refused)
+PASS  WSL host: UNC and mixed Windows-side paths for the Windows user never leak
+PASS  an explicit JUDGE_WSL_EXE that does not exist is an absent wsl.exe, which draws no warning
+PASS  the memoized derivation honours the env it is given, not process.env
+PASS  WSL home: scrub-log.mjs warns, name-free, when its query fails (a node stand-in that exits 1 as wsl.exe) and still scrubs an explicit home
+PASS  WSL distro probe: a listed distro counts, in UTF-16LE and UTF-8; the Docker Desktop helper distros do not
+PASS  WSL distro probe: the inbox stub (non-zero exit, or empty output), a missing exe and a timeout count none
+PASS  WSL live: wsl.exe derives a home that is then scrubbed
+PASS  a golden recorded from home-path-bearing values holds no spelling of the home path
+PASS  a golden shows the placeholder where the home path was
+PASS  control (golden): with the scrubber stubbed out the same write leaks
+PASS  the mcp-conformance log is written through scrubHome (source check, not a run)
+PASS  the label-length guard finds a literal label over the cap and its line, and passes one at the cap
+PASS  a NEW over-cap label is red, naming file, line and label
+PASS  an allowlisted over-cap label is green
+PASS  a STALE allowlist entry (label edited, or now within the cap) is red
+PASS  a multi-line over-cap template label measures and keys the same as CRLF and as LF
+PASS  scrubCheck keeps a 202-char label whole and cuts only the detail
+PASS  scrubCheck passes null through and keeps a detail-less label whole
+PASS  live line scrub: a clean line passes byte-identical
+PASS  live line scrub: a leaking line becomes the marker, keeping its terminator
+PASS  live line scrub: only the leaking line of a multi-line string is replaced
+PASS  live line scrub: a scrubbable path is scrubbed, not refused
+PASS  live line scrub: pipe
+PASS  control: the mutant differs from the real module
+PASS  mutant (leak check removed): every leaking-line case fails, so the selftest could fail
+PASS  mutant (leak check removed): the clean-line case still passes, so the leak cases are what discriminate
+PASS  scrubOwnOutput: the leaking line is replaced, the others kept, and the exit code is unchanged
+PASS  a refused check line keeps its indent and status token, so the mutant classifier still sees it
+PASS  a failed WSL home query warns exactly once on stderr across many lines
+PASS  an IPv4 address in extra hosts is scrubbed to a placeholder, bounded by digits and dots only
+PASS  an address glued to a word is also a leak when left unscrubbed
+PASS  an IPv6 address matches in the spelling it was given, bounded by hex digits and colons, and its other spelling is a recorded limitation
+PASS  a malformed JUDGE_SCRUB_EXTRA_HOSTS (space separated, semicolons, an invalid entry) is refused, naming a count and no value
+PASS  control: a well-formed, blank or unset JUDGE_SCRUB_EXTRA_HOSTS is not refused
+PASS  an all-numeric token that is no IP address (a top-level domain is never numeric) and a 0x-prefixed one are refused; real addresses and names are not
+PASS  a trailing-dot host is not an entry the list accepts (ssh -G's own trailing dot is dropped by remoteHosts instead)
+PASS  gated-run.mjs refuses a malformed JUDGE_SCRUB_EXTRA_HOSTS with exit 2, writing no log and not echoing the value
+PASS  scrub-log.mjs refuses a malformed JUDGE_SCRUB_EXTRA_HOSTS with exit 2, writing no log and not echoing the value
+PASS  the refusal marker names what survived by category, never the value
+PASS  a host name is matched case-insensitively, and not inside a longer name
+PASS  control: with no extra hosts the address is neither scrubbed nor refused
+PASS  an address left in text is a leak, in UTF-8, UTF-16LE and byte-swapped UTF-16
+PASS  scrubChecked scrubs an address and does not refuse it
+PASS  extraHosts keeps IPv4, IPv6 and names, lower-cased, and drops blanks and values with spaces
+PASS  an IPv6 address is scrubbed like an IPv4 one
+PASS  the known-hosts warning naming an RFC 5737 address is refused with no extra hosts configured
+PASS  the known-hosts warning naming another address is refused with no extra hosts configured
+PASS  the known-hosts warning naming a host name is refused with no extra hosts configured
+PASS  the known-hosts warning naming an IPv6 address is refused with no extra hosts configured
+PASS  a refused file is replaced by the marker and carries neither the address nor the warning
+PASS  a live line carrying the warning becomes the marker, its neighbours kept
+PASS  the warning in UTF-16LE bytes is refused too
+PASS  lines that merely contain 'added' or 'permanently' are not refused
+PASS  loopback, any-address, documentation and private-range literals are NOT refused (a bare-literal layer was rejected: committed fixtures hold them, and a refusal ends a whole gated-run leg)
+PASS  pin: a bare user name in an ls -l owner column is refused whole-word, glued to digits too, and a longer name is not
+PASS  scrubOwnOutput (run.mjs, run-chunk.mjs): an address is scrubbed from the env, the warning line is refused, the rest kept
+PASS  pipeScrubbed (the run-chunk stream): an address and a warning split across chunks are scrubbed and refused
+PASS  scrub-log: an address from the env is scrubbed and exits 0
+PASS  scrub-log: a file with the warning (no hosts configured) is replaced by the marker and exits 1
+PASS  scrub-log --remote: the address comes from `ssh -G` (a stub), not from the environment
+PASS  scrub-log --remote: an unconfigured alias (ssh echoes it back) adds nothing to scrub and does not fail
+PASS  scrub-log --remote: the login user (id -un over ssh) and ssh -G's user are replaced by <user> as whole words, a longer word is kept
+PASS  scrub-log --remote: ssh could not run the login probe: refused with exit 2, the file untouched
+PASS  scrub-log --remote: the probe answered a banner: refused with exit 2, the file untouched
+PASS  scrub-log: JUDGE_SCRUB_BARE_NAMES alone replaces that name, and nothing derived is added
+PASS  scrub-log: a malformed JUDGE_SCRUB_BARE_NAMES is refused with exit 2, the file untouched and the value not echoed
+PASS  scrub-log --remote: when `ssh -G` fails the run is refused with exit 2 and the file is untouched
+PASS  a configured user name is replaced by <user> as a whole word in any case; a longer word and a name glued to letters are kept
+PASS  a configured user name glued to digits (a collapsed ls -l column) is replaced
+PASS  a configured user name inside a home path is replaced by <home> first, and the replacement text is no leak
+PASS  a configured user name that survives scrubbing is refused: split across two lines, and left by a scrubber that missed it
+PASS  a configured user name in UTF-16LE bytes is decoded, replaced and kept
+PASS  the refusal marker names a category, never the name
+PASS  the Windows user words keep their refuse-only behaviour: the bare name is refused, not replaced
+PASS  no configured user name: nothing is replaced or refused
+PASS  extraBareNames: lower-cased, de-duplicated; an entry under three characters, with a space or a path character is dropped
+PASS  resolveScrubOpts reads JUDGE_SCRUB_BARE_NAMES by default and lets an explicit bareNames win
+PASS  a configured name with a regex metacharacter is matched literally: `a.b` scrubs `a.b` and keeps `axb`
+PASS  a configured name with an unbalanced parenthesis does not throw and is scrubbed: `j(k`
+PASS  isBareName refuses a name made only of the letters a-f in any case (it would match inside a hex sha), through the exit-2 refusal, never echoed; extraBareNames drops it
+PASS  mangledBareNames: a space or semicolon separated list, a path and a name under three characters are refused, never echoed; a good list and none pass
+PASS  control (m4953 host pattern not used for scrubbing): the mutant differs from the real module
+PASS  mutant m4953 (host pattern dropped from the scrub): the address survives scrubbing
+PASS  control (m4954 host pattern not used for refusing): the mutant differs from the real module
+PASS  mutant m4954 (host pattern dropped from the leak check): an address left in text is no longer a leak
+PASS  control (m4955 known-hosts warning not refused): the mutant differs from the real module
+PASS  mutant m4955 (warning shape dropped from the leak check): the warning is no longer refused
+PASS  control (m4956 extra hosts not read from the env): the mutant differs from the real module
+PASS  mutant m4956 (JUDGE_SCRUB_EXTRA_HOSTS ignored): the env address is no longer scrubbed
+PASS  control (m4957 host token boundary dropped): the mutant differs from the real module
+PASS  mutant m4957 (trailing boundary dropped): 192.0.2.70 is half-scrubbed
+PASS  control (m4968 malformed hosts not refused): the mutant differs from the real module
+PASS  mutant m4968 (malformed list not refused): a space separated list passes silently
+PASS  control (m5052 numeric non-IP token accepted): the mutant differs from the real module
+PASS  mutant m5052 (numeric rule dropped): 192.0.2.999 is accepted as a host
+PASS  control (m5054 0x token accepted): the mutant differs from the real module
+PASS  mutant m5054 (0x rule dropped): 0x7f000001 is accepted as a host
+PASS  control (m4969 old word boundaries for an IPv4 address): the mutant differs from the real module
+PASS  mutant m4969 (word boundaries again): an address glued to a word survives scrubbing and is no leak
+scrub selftest ok
+exit=0
+== node packages/daemon/test/working-tree-eol-guard.mjs
+PASS  (fixture) an unpinned text=auto file under core.autocrlf=true resolves to policy "crlf"
+PASS  (fixture) the eol=lf-pinned file resolves to policy "lf" regardless of core.autocrlf
+PASS  (fixture) GREEN: clean.json's own CRLF content evaluates ok before any flip
+PASS  (fixture) GREEN: pinned.md's own LF content evaluates ok (the pinned-file case)
+PASS  (fixture) sanity: the simulated flip actually changed the bytes
+PASS  (fixture) RED PROOF: the flipped bytes are caught against the SAME policy the clean bytes passed
+PASS  (fixture) RED PROOF: a flipped file still passes an "lf" policy (proves this is a targeted check, not a blanket fail)
+PASS  (fixture) RED CASE: a never-`git add`ed new file is now VISIBLE to the untracked-file enumerator (this is the exact blindness the card fixes)
+PASS  (fixture) the untracked enumerator does NOT pick up already-tracked files (clean.json/pinned.md stay out of it — no double-scanning)
+PASS  (fixture) `git check-attr` resolves .gitattributes for an untracked path too (no tracked-status requirement)
+PASS  (fixture) RED PROOF: the never-added bare-LF file evaluates as a real violation once scanned (this is the fix, not just visibility)
+PASS  (fixture) DoD-3(b) NEGATIVE CONTROL: the never-added but CORRECT file does NOT spuriously fail
+PASS  (fixture) DoD-3(c): the tracked-file walk stays byte-identical — still finds exactly .gitattributes + clean.json + pinned.md, unaffected by the two new untracked files
+PASS  (fixture) IGNORED-FILE POLARITY: a .gitignore-matched file is NOT swept into the untracked population, even though its own content would otherwise violate the policy
+PASS  (fixture) sanity: excluding the ignored file didn't also hide the two genuinely-untracked files from the same scan
+PASS  (fixture) NESTED-DIR RECURSION: a brand-new, 2-level-deep untracked directory is fully recursed — the .ts sibling is enumerated individually, never collapsed to one directory-level entry
+PASS  (fixture) card d854889d FIX PROOF: the nested .cs file (the real incident's exact file+shape) is enumerated too — with no extension allowlist left to exclude it
+PASS  (fixture) the nested .ts file's own bare-LF bytes evaluate as a real violation against its resolved crlf policy
+PASS  (fixture) the nested .cs file's own bare-LF bytes evaluate as a real violation too, once it reaches evaluate() at all
+PASS  (fixture) DOTFILE PROOF: an extensionless dotfile is enumerated with no extension filter in the way (path.extname(".customrc") === "" — no allowlist entry could ever have matched it)
+PASS  (fixture) the dotfile's own bare-LF bytes evaluate as a real violation once it reaches evaluate() at all
+PASS  (unit) containsNul detects a real embedded NUL byte
+PASS  (unit) containsNul negative control: an ordinary buffer with no NUL returns false
+PASS  sanity: the tracked-file walk found a non-trivial population (found 40500 file(s), no extension filter)
+[working-tree-eol-guard] population: 1 untracked file(s) found alongside 40500 tracked (state the actual population, not just a bare "found 0")
+PASS  sanity: .gitattributes' real eol=lf pin(s) actually resolve to ≥1 tracked file (found 288) — proves check-attr reads .gitattributes rather than defaulting
+PASS  sanity: .gitattributes' real eol=crlf pin (install.ps1) resolves to ≥1 tracked file (found 1)
+[working-tree-eol-guard] binary-by-content tracked file(s) this guard skipped: 18 (docs/images/hero.png, docs/images/screenshot-board.png, docs/images/screenshot-companion.png, docs/images/screenshot-gates.png, docs/imag
+PASS  card d854889d: every binary-by-content skip this guard made is confirmed binary by git's own ls-files --eol resolution (found 0 unconfirmed: none)
+PASS  card d854889d: nothing git itself resolves as binary (-text) among tracked files was missed by this guard's own skip (found 0 missed: none)
+  EOL-MISMATCH (UNTRACKED — never added to git)  judge/runs/c570c086-r12e-records/landing-checks.txt  expected all-crlf, found CRLF=0 bareLF=1
+  FIX: run this ONE command from the worktree root to rewrite exactly the files listed above to their expected line endings, then re-run the guard:
+       node packages/daemon/test/working-tree-eol-guard.mjs --fix
+FAIL  every tracked text file's WORKING-TREE bytes on disk, AND every untracked-but-present text file's (never added to git — see this file's header for why those are scanned too), match the line-ending policy .gitattr
+
+❌ 1 FAILURE(S).
+exit=1
+EXIT=0

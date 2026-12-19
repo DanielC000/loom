@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2572-the-platform-home-never-reads-its-own-marker",
+  "firstPass": "killed",
+  "scenario": "db-platform-home-marker-names-it-after-a-fresh-boot-survives-a-rename-and-a-lost-marker-is-stamped-back-by-name",
+  "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"a8969fb1-2cd2-45b2-8010-7e84b989e6b6\",{\"ids\":[\"a8969fb1-2cd2-45b2-8010-7e84b989e6b6\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"b007be2f-7c74-4afb-bf91-e8b3af1fc9d2\",{\"ids\":[\"02df799a-ba1f-4087-a04c-f05937f4d8d5\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"8b6e8bb1-f027-4457-afc5-cf2e32b6366d\",{\"ids\":[\"853cb110-5563-497a-a316-dcea34806c26\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ },
+ {
+  "id": "m2573-the-platform-home-has-no-name-to-fall-back-on",
+  "firstPass": "killed",
+  "scenario": "db-platform-home-marker-names-it-after-a-fresh-boot-survives-a-rename-and-a-lost-marker-is-stamped-back-by-name",
+  "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"171683af-2fc1-44f8-a155-e5274d17dfb3\",{\"ids\":[\"0117ed67-08ca-44a3-9a27-d1c6a3c43902\",",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"6972ee60-e4d5-42ca-bd80-551f3f6ed49d\",{\"ids\":[\"6972ee60-e4d5-42ca-bd80-551f3f6ed49d\",",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a home stored without its marker is found by name, gets the marker back and no second home is minted -- expected [\"b0cdf0c4-9a43-4541-8a75-d53af1aee837\",{\"ids\":[\"a2a225e3-025e-4107-9aac-72be57f9b5ec\",",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ },
+ {
+  "id": "m2574-a-platform-marker-naming-an-ordinary-project-is-trusted",
+  "firstPass": "killed",
+  "scenario": "db-platform-home-marker-naming-an-ordinary-project-is-replaced-by-the-platform-homes-own-id",
+  "check": "the platform marker is the Loom Platform home's id again -- expected \"16192283-31d3-4479-a6b4-329a34d68a87\" got \"b8ce1873-2e79-4ab8-8a95-8f6b3547768f\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the platform marker is the Loom Platform home's id again -- expected \"1e516872-884d-428f-8730-30001c115f01\" got \"c804b924-91ff-491a-aa70-4eb080004262\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the platform marker is the Loom Platform home's id again -- expected \"ba76f0e4-8858-43aa-b9e8-028f5646547a\" got \"891ba96b-d62b-41f0-86e5-da8e7b3e90f3\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ },
+ {
+  "id": "m2575-an-archived-platform-home-is-not-found-by-name",
+  "firstPass": "killed",
+  "scenario": "db-platform-home-archived-home-without-a-marker-counts-as-seeded-and-no-live-twin-is-minted",
+  "check": "the archived platform home is still the only Loom Platform row and the marker is stamped onto it -- expected [[[\"3d2496dd-e35f-40f3-b4b5-8ca009779e5e\",\"Loom Platform\",\"2020-01-01T00:00:00.000Z\"]],\"3d2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the archived platform home is still the only Loom Platform row and the marker is stamped onto it -- expected [[[\"52c35bc6-e942-471b-a5c7-dd8944d3d98b\",\"Loom Platform\",\"2020-01-01T00:00:00.000Z\"]],\"52c",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the archived platform home is still the only Loom Platform row and the marker is stamped onto it -- expected [[[\"8484f28a-913f-4082-9726-cdbc60c51e22\",\"Loom Platform\",\"2020-01-01T00:00:00.000Z\"]],\"848",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3d9df88bbb3ed838b24391866d65d6d146dec623",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T21:52:44.688Z"
+ }
+]

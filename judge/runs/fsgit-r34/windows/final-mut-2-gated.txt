@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=4702556KB min=2621440KB waited=0s at 2026-12-11T00:01:54.010Z
+OK   m6906-a-failed-dirty-tree-read-reads-as-no-work-r34  exit=1  killed (rule-3 confirmed) by boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-whose-gitdir-is-corrupt: x the retained list names the corrupt-gitdir worker (the hung worker's entry is classified again when read, and that read finds it clean) -- expected   660s
+BAD  m6907-a-timed-out-dirty-tree-read-reads-as-no-work-r34  exit=0  SURVIVED  134s
+OK   m6908-a-non-timeout-dirty-tree-read-failure-reads-as-no-work-r34  exit=1  killed (rule-3 confirmed) by boot-reconcile-keeps-a-clean-worktree-whose-dirty-tree-read-hangs-or-whose-gitdir-is-corrupt: x the retained list names the corrupt-gitdir worker (the hung worker's entry is classified again when read, and that read finds it clean) -- expected   397s
+BAD  m6909-the-outer-time-bound-on-the-dirty-tree-read-is-lifted-r34  exit=0  SURVIVED  133s
+OK   m6910-control-identity-fsgit-r34-keep-work-failsafe  exit=0  (control: must be green)  134s
+
+2/4 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8580-escalation-timer-fires-30s-late",
+  "firstPass": "killed",
+  "scenario": "mcp-parked-large-kickoff-escalates-on-a-timer-when-its-window-ends-and-a-kickoff-confirmed-inside-the-window-never-does",
+  "check": "(3) and promptly at the window end -- escAt-liveStart=135753 windowMs=105730",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) and promptly at the window end -- escAt-liveStart=135753 windowMs=105730",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) and promptly at the window end -- escAt-liveStart=135749 windowMs=105730",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "446d4760285d68afd048ba7592d417e8384e2603",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T07:03:34.466Z"
+ }
+]

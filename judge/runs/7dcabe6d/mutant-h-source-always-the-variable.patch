@@ -1,0 +1,11 @@
+--- a/crates/loom/src/env.rs
++++ b/crates/loom/src/env.rs
+@@ -223,7 +223,7 @@
+ /// hold the segment: then a relative `raw` took it from the working directory it was resolved against.
+ fn unaddressable(var: &'static str, raw: &Path, folded: &Path) -> Option<EnvError> {
+     let segment = unaddressable_segment(folded)?;
+-    let var = if raw.components().any(|part| part.as_os_str() == segment.as_str()) { var } else { "the working directory" };
++    let var = if raw.components().any(|part| part.as_os_str() == segment.as_str()) { var } else { var };
+     Some(EnvError::TrailingDotOrSpace { var, segment })
+ }
+

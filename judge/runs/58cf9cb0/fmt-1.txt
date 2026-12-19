@@ -1,0 +1,28 @@
+RAM-GATE FreePhysicalMemory=3162884KB min=524288KB waited=0s at 2026-12-08T13:05:31.927Z
+judgebox run, commit e35e2bf83b800bffe07c8242558aa5089f640e16 tree 459d6ecbbc923c725d63ac45bb210b429f6135c8 (card 58cf9cb0, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11479124 kB
+Diff in <home>/loom-judge/58cf9cb0-fmt-20637/crates/loom/src/spawn/attribution.rs:58:
+ 
+     #[test]
+     fn the_oracle_itself_reads_a_server_constant_and_a_row() {
+-        let sample = "export const A_SERVER_ID = \"srv-a\";\n  { tool: \"t1\", server: A_SERVER_ID },\n  { tool: \"t2\", server: A_SERVER_ID },\n";
++        let sample =
++            "export const A_SERVER_ID = \"srv-a\";\n  { tool: \"t1\", server: A_SERVER_ID },\n  { tool: \"t2\", server: A_SERVER_ID },\n";
+         assert_eq!(matcher_from_reference(sample), "mcp__srv-a__t1|mcp__srv-a__t2");
+     }
+ }
+Diff in <home>/loom-judge/58cf9cb0-fmt-20637/crates/loom/src/spawn/session_files.rs:153:
+     #[test]
+     fn only_the_named_sessions_files_are_touched_and_a_repeat_or_unknown_id_is_harmless() {
+         let c = Case::new("files-scope");
+-        let other = SessionFilePaths { settings: c.paths.settings.with_file_name("s2.json"), mcp_config: c.paths.mcp_config.with_file_name("s2.mcp-config.json") };
++        let other = SessionFilePaths {
++            settings: c.paths.settings.with_file_name("s2.json"),
++            mcp_config: c.paths.mcp_config.with_file_name("s2.mcp-config.json"),
++        };
+         std::fs::write(&other.settings, "x").unwrap();
+         std::fs::write(&other.mcp_config, "x").unwrap();
+         c.files.own("s2", other.clone());
+EXIT-fmt=1
+EXIT=1

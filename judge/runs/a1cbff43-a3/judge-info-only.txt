@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=2612796KB min=524288KB waited=1s at 2026-12-05T11:45:59.487Z
+# command: nice -n 10 bash <home>/loom-judge/judge-a1cbff43.sh r-a1cbff43-47091925061 rest-proxy-listener-checks-host-origin-funnel-and-credential,rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell,e2e-gateway-token-lifecycle-closes-sockets
+# cwd: <home>/loom-judge/r-a1cbff43-47091925061
+# TMPDIR: <home>/loom-judge/r-a1cbff43-47091925061-tmp
+# source sha: 7a1bff8530d44afdc34f4469f705f30532c3f242 tree: 9fded9c61bf37587bfc244b34fc2e5ec43cb5d4a
+# MemAvailable kB at start: 10732140
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+(node:1867015) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-proxy-listener-checks-host-origin-funnel-and-credential: kept <home>/loom-judge/r-a1cbff43-47091925061-tmp/judge-failures/rest-proxy-listener-checks-host-origin-funnel-and-credential-1796471160467.log
+FAIL  rest-proxy-listener-checks-host-origin-funnel-and-credential  every request on the trusted-proxy listener is remote-class whatever its Host: the loopback secret is no credential and opens no write, a Host that is not the trusted entry (a loopback one, a trailing dot, userinfo, another or no port) is refused host-header-not-allowed, an Origin that is not the entry's own is refused cross-origin, an absent Origin passes with a token, a Funnel-fronted request is refused, and the same checks hold on a WebSocket upgrade  (2 checks, 577ms)
+        ! TypeError: Cannot read properties of undefined (reading 'includes') |     at Object.run (file://<home>/loom-judge/r-a1cbff43-47091925061/judge/scenarios/b1-rest-r2-proxy.mjs:56:104) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async runScenarios (file://<home>/loom-judge/r-a1cbff43-47091925061/judge/lib/runner.mjs:280:9)
+[diag] rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell: kept <home>/loom-judge/r-a1cbff43-47091925061-tmp/judge-failures/rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell-1796471161207.log
+FAIL  rest-proxy-listener-serves-the-shell-publicly-and-only-the-shell  the trusted-proxy listener serves the web shell and its assets to a trusted Host with no token (and a client-router deep link, and HEAD /), never an API path, an MCP path or another method, still needs the trusted Host and Origin and refuses Funnel, serves nothing outside the web dist or a dotfile inside it, and is not rate limited for static bytes  (16 checks, 737ms)
+        x (S) GET / with a trusted Host and no token is the shell -- expected [200,"<!doctype html><title>loom-shell-marker</title>"] got [403,"{\"error\":\"forbidden\"}"]
+        x (S) a static asset is served the same way -- expected [200,"console.log('shell-asset-marker');"] got [403,"{\"error\":\"forbidden\"}"]
+        x (S) a client-router deep link falls back to the shell -- expected [200,"<!doctype html><title>loom-shell-marker</title>"] got [403,"{\"error\":\"forbidden\"}"]
+        x (S) HEAD / is 200 -- expected 200 got 403
+        x (S) an unknown /api path is never answered with the shell -- expected [404,{"error":"not found"},false] got [403,{"error":"forbidden"},false]
+        x (S) 700 shell requests in waves of 50 are all served (no shared cap on static bytes) -- expected 0 got 700
+[diag] e2e-gateway-token-lifecycle-closes-sockets: kept <home>/loom-judge/r-a1cbff43-47091925061-tmp/judge-failures/e2e-gateway-token-lifecycle-closes-sockets-1796471161543.log
+FAIL  e2e-gateway-token-lifecycle-closes-sockets  revoke, pause, rotate and delete each close a token's live sockets with 1008 and a named reason; a name edit closes nothing; the dead credential is refused afterwards  (0 checks, 336ms)
+        ! Error: project create failed 404: {"error":"not found"} |     at Ctx.project (file://<home>/loom-judge/r-a1cbff43-47091925061/judge/lib/runner.mjs:89:33) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/loom-judge/r-a1cbff43-47091925061/judge/scenarios/e2e-gateway.mjs:58:15)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/3 scenarios green, 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+judge-exit=1
+EXIT=0
+EXIT=0

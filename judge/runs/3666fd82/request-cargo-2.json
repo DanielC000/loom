@@ -1,0 +1,21 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-mcp"],
+  "testFilter": [
+    "start::tests::in_test_mode_the_judges_seeded_session_is_reachable_beside_the_registry",
+    "resume::tests::fresh::a_plain_start_enforces_the_check",
+    "auth::tests::a_table_knows_exactly_the_sessions_it_holds",
+    "the_state_the_daemon_serves_refuses_a_session_with_a_row_and_no_process",
+    "session_spawn_answers_the_reference_session_key_set_not_the_full_row"
+  ],
+  "expectTests": [
+    "start::tests::in_test_mode_the_judges_seeded_session_is_reachable_beside_the_registry",
+    "resume::tests::fresh::a_plain_start_enforces_the_check_and_a_worker_profile_with_a_human_grant_carries_nothing_onto_it",
+    "auth::tests::a_table_knows_exactly_the_sessions_it_holds",
+    "the_state_the_daemon_serves_refuses_a_session_with_a_row_and_no_process",
+    "setup_tools::tests::session_spawn_answers_the_reference_session_key_set_not_the_full_row"
+  ],
+  "tag": "3666fd82-cargo-2",
+  "retention_days": 7
+}

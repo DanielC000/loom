@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=5056796KB min=2621440KB waited=0s at 2026-12-13T10:11:43.033Z
+    Checking loom-store v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\7eb7508ffc29\crates\loom-store)
+    Checking loom-session v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\7eb7508ffc29\crates\loom-session)
+    Checking loom-mcp v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\7eb7508ffc29\crates\loom-mcp)
+    Checking loom-gateway v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\7eb7508ffc29\crates\loom-gateway)
+    Checking loom v0.0.0 (<home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\7eb7508ffc29\crates\loom)
+warning: unused import: `AtomicBool`
+ --> crates\loom\tests\boot_order.rs:9:25
+  |
+9 | use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+  |                         ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom` (test "boot_order") generated 1 warning (run `cargo fix --test "boot_order" -p loom` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 10.26s
+EXIT=0

@@ -1,0 +1,6 @@
+NUL-stripped grep at commit b532fa1a45b3acb32c1a1416a0e5fb8345250859 over the files this branch changes vs 2baedbc7d, by category: the Windows profile name, the profile path prefix, the box home and user, the owner's email, the LAN ranges 192.168 / 10 / 172.16-31. Output is file:line and category only.
+docs/cutover-notes.md:1811 [profile path prefix]
+docs/cutover-notes.md:1598 [box home]
+judge/runs/1c8076fe/cargo-run-48002364354/judge-linux-cargo/linux-cargo-provenance.txt:5 [profile name or email]
+judge/runs/1c8076fe/cargo-run-48002364354/judge-windows-cargo/windows-cargo-provenance.txt:5 [profile name or email]
+The two cutover-notes lines predate this branch (not in its diff). The two provenance lines are each the `repo=` line of a collected GitHub provenance file: the public repository slug, which the judge notes say is not a privacy target and must not be rewritten. No other hit. This file is the only change after that commit.

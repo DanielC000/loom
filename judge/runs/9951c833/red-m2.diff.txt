@@ -1,0 +1,5 @@
+diff --git a/judge/lib/rejection-guard.mjs b/judge/lib/rejection-guard.mjs
+--- a/judge/lib/rejection-guard.mjs
++++ b/judge/lib/rejection-guard.mjs
+@@ -73 +72,0 @@ export function endScenario() {
+-  carry.push(...(running?.leaks ?? []));

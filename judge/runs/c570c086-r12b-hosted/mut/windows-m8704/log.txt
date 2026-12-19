@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13362824KB min=2621440KB waited=2s at 2026-12-19T12:13:16.152Z
+OK   m8704-platform-escalation-card-is-deleted-after-filing  exit=1  killed (rule-3 confirmed) by lead-parked-by-idle-report-is-woken: x (L125) the escalation's board card is readable by its id -> HTTP 200 -- got 404: {"error":"task not found"}  219s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,47 @@
+RAM-GATE FreePhysicalMemory=7245884KB min=524288KB waited=0s at 2026-12-12T20:56:35.969Z
+judgebox run, commit 6d3428f266961e94bb6c449b11c0a2a98b96e226 tree 7bb36fa3c94dc86a941594aabb2d549e45577ee9 (card 700606f3, leg mutants-fix, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10472088 kB
+== control (unmutated): loom lib resume::tests::kickoff  ran=19 failed=0
+== m7199 the-memory-is-touched-before-the-refusals  file=crates/loom/src/resume/fresh.rs  filter=resume::tests::kickoff
+-  let Prepared { agent, project, config, spawn, prompt } = prepared;
++  let Prepared { agent, project, config, spawn, prompt } = prepared;
+        let _ = self.finish_startup_prompt(self.pending_startup_prompt(&project, &config, &spawn).await).await;
+m7199 KILLED ran=19 failed=3
+test resume::tests::kickoff::a_barred_manager_start_is_refused_before_any_note_is_touched ... FAILED
+test resume::tests::kickoff::a_second_live_manager_start_is_refused_before_any_note_is_touched ... FAILED
+test resume::tests::kickoff::a_start_delivers_the_memory_digest_after_the_plan_block_stamps_the_pool_and_marks_the_notes_retrieved ... FAILED
+thread 'resume::tests::kickoff::a_barred_manager_start_is_refused_before_any_note_is_touched' (3438814) panicked at crates/loom/src/resume/tests/kickoff.rs:328:5:
+  left: (1, Some("2026-12-12T20:58:10.127Z"))
+ right: (0, None)
+thread 'resume::tests::kickoff::a_second_live_manager_start_is_refused_before_any_note_is_touched' (3438881) panicked at crates/loom/src/resume/tests/kickoff.rs:316:5:
+== m7200 a-failed-recall-or-stamp-leaves-the-row-live  file=crates/loom/src/resume/fresh.rs  filter=resume::tests::kickoff
+-  let error = ResumeError::Store(error);
++  let error = ResumeError::Store(error);
+                if true { return Err(error); }
+m7200 KILLED ran=19 failed=2
+test resume::tests::kickoff::a_memory_read_that_fails_leaves_an_exited_row_with_its_error_and_spawns_nothing ... FAILED
+test resume::tests::kickoff::a_stamp_that_fails_to_write_leaves_an_exited_row_with_no_digest_and_spawns_nothing ... FAILED
+test result: FAILED. 17 passed; 2 failed; 0 ignored; 0 measured; 674 filtered out; finished in 4.70s
+thread 'resume::tests::kickoff::a_memory_read_that_fails_leaves_an_exited_row_with_its_error_and_spawns_nothing' (3439645) panicked at crates/loom/src/resume/tests/kickoff.rs:338:5:
+thread 'resume::tests::kickoff::a_stamp_that_fails_to_write_leaves_an_exited_row_with_no_digest_and_spawns_nothing' (3439706) panicked at crates/loom/src/resume/tests/kickoff.rs:356:5:
+== control (unmutated): loom-contract lib project_memory::tests  ran=12 failed=0
+== m7201 a-note-key-is-rendered-raw  file=crates/loom-contract/src/project_memory/note.rs  filter=project_memory::tests
+-  neutralise_relayed(key)
++  key.to_owned()
+m7201 KILLED ran=12 failed=1
+test project_memory::tests::a_forged_key_is_escaped_in_the_header_both_pointers_the_dropped_line_and_the_cited_line ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 406 filtered out; finished in 0.19s
+thread 'project_memory::tests::a_forged_key_is_escaped_in_the_header_both_pointers_the_dropped_line_and_the_cited_line' (3440935) panicked at crates/loom-contract/src/project_memory/tests.rs:211:5:
+== m7202 the-notes-that-went-in-are-never-marked-retrieved  file=crates/loom/src/project_memory.rs  filter=resume::tests::kickoff
+-  store.memory_touch_retrieved(composed.included_ids).await?;
++  let _ = composed.included_ids;
+m7202 KILLED ran=19 failed=2
+test resume::tests::kickoff::a_second_live_manager_start_is_refused_before_any_note_is_touched ... FAILED
+test resume::tests::kickoff::a_start_delivers_the_memory_digest_after_the_plan_block_stamps_the_pool_and_marks_the_notes_retrieved ... FAILED
+test result: FAILED. 17 passed; 2 failed; 0 ignored; 0 measured; 674 filtered out; finished in 3.74s
+thread 'resume::tests::kickoff::a_second_live_manager_start_is_refused_before_any_note_is_touched' (3443093) panicked at crates/loom/src/resume/tests/kickoff.rs:316:5:
+  left: 0
+ right: 1
+thread 'resume::tests::kickoff::a_start_delivers_the_memory_digest_after_the_plan_block_stamps_the_pool_and_marks_the_notes_retrieved' (3443116) panicked at crates/loom/src/resume/tests/kickoff.rs:291:5:
+EXIT-mutants-fix=0
+EXIT=0

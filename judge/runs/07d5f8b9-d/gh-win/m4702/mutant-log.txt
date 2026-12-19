@@ -1,0 +1,16 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  seq-finding-resume-ignores-the-task-holder  resuming a stopped worker whose task already has another live worker is refused with a 409 naming that worker and leaves exactly one live worker on the task, as worker_spawn and worker_recycle do (findings F1, fixed upstream by 5c9b9182b, record 936dd348)  (4 checks, 47898ms)
+        x the stopped worker is refused while the task is held -> HTTP 409 -- got 200: {"id":"2db83105-e171-49fc-a6bc-d9027e040cf9","projectId":"b15f32db-f383-4485-8285-f31ad0008dac","agentId":"86b39c11-9671-430b-96fa-db3ebc0a8072","engineSessionId":"d773e68a-155f-4d3f-90f7-b94368d2f518","title":null,"reachedReadyAt":"2026-12-04T18:28:05.720Z","cwd":"<home>\\AppData\\L
+        x the refusal names the live worker on the task and advises stopping or recycling it -- expected true got false
+        x the first worker stays stopped and the second is still the only live one on the task -- expected [true,["5320c33f-a151-4b23-9691-aa281f38da95"]] got [false,["2db83105-e171-49fc-a6bc-d9027e040cf9","5320c33f-a151-4b23-9691-aa281f38da95"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:3004) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] seq-finding-resume-ignores-the-task-holder: kept <home>\AppData\Local\Temp\judge-failures\seq-finding-resume-ignores-the-task-holder-1796408919774.log
+
+EXIT=1

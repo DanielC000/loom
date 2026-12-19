@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=4272756KB min=2621440KB waited=0s at 2026-12-13T20:35:56.581Z
+OK   m7442-control-stale  exit=0  (control: must be green)  12s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

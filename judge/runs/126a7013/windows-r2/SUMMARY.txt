@@ -1,0 +1,17 @@
+sourceTree=428ee07588c747dd3b81dfb3fbc31b2e828c658c
+snapshotTree=34b3528e088d7cbcb354aaae60ae58f6e36779e9
+jobsPlanned=1
+mode=cargo
+tag=work-dir-fold-126a7013-r2
+oses=windows
+packages=loom-engine,loom,loom-gateway
+locked=true
+testFilter=project_work_dir::tests,of_a_dotdot_work_root,names_no_work_dir_so_the_prompt_leaves,a_dotdot_root_removes_the_folded_directory,a_project_id_that_is_not_a_plain_token_is_refused_and_nothing
+expectTests=project_work_dir::tests::a_windows_root_folds_like_path_win32_join,project_work_dir::tests::a_trailing_dot_or_space_that_nothing_pops_stays_in_the_path,project_work_dir::tests::a_root_without_a_drive_or_a_drive_relative_one_is_anchored,project_work_dir::tests::a_relative_root_comes_back_absolute_against_the_daemons_cwd,project_work_dir::tests::an_id_that_is_not_a_plain_token_is_refused_and_never_folded_into_the_path,spawn::prepare::tests::env::the_project_work_dir_a_session_is_handed_is_the_folded_spelling_of_a_dotdot_work_root,resume::tests::kickoff::a_manager_prompt_names_the_folded_work_dir_of_a_dotdot_work_root,resume::tests::kickoff::a_project_id_that_is_not_a_plain_token_names_no_work_dir_so_the_prompt_leaves_the_line_out,spawn_env::tests::a_project_id_that_is_not_a_plain_token_is_refused_and_nothing_is_created,project_dirs::tests::a_dotdot_root_removes_the_folded_directory,project_routes::tests::a_permanent_delete_removes_the_folded_work_directory_of_a_dotdot_work_root,project_routes::tests::an_archive_reports_the_bytes_of_the_folded_work_directory_of_a_dotdot_work_root,setup_mount::tests::project_archive_measures_the_folded_work_directory_of_a_dotdot_work_root
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=14 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=5b9c2e6a88d86a737f1f35d242a5e372ddcdf254	run=49706576314.1

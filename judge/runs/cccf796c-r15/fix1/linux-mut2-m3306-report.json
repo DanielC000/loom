@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3306-the-boot-pass-reads-a-projects-registry-keys-before-its-primary-repo",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-alert-is-filed-once-per-move-across-restarts-and-a-different-move-files-again",
+  "check": "(setup) the boot's first sight stored the watermark at the repo tip and filed nothing -- expected [\"39504ab594156047e1765d557c157fd347a8cf51\",[]] got [null,[]]",
+  "error": "TypeError: Cannot read properties of null (reading 'sha') |     at oneProject (fil<repo>/judge/scenarios/b1-db-r15-mainline.mjs:21:28) |     at process.processTicksAndRejections (node:internal/process",
+  "confirmation": {
+   "status": "unconfirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the pass read the project's primary repo before its registry key, the order every later boot read is anchored on -- expected [\"primary\",\"zz-tail\"] got [\"zz-tail\",\"primary\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the boot's first sight stored the watermark at the repo tip and filed nothing -- expected [\"8f861a2c42bd9757e3854d3a7b2af87d49791bae\",[]] got [null,[]]",
+     "error": "TypeError: Cannot read properties of null (reading 'sha') |     at oneProject (fil<repo>/judge/scenarios/b1-db-r15-mainline.mjs:21:28) |     at process.processTicksAndRejections (node:internal/process"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "b07794305880f186df3e68d14b822e0456b76e43",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T15:07:24.142Z"
+ }
+]

@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=2583944KB min=524288KB waited=1s at 2026-12-16T17:53:43.665Z
+collect: WARNING 10 file(s) would be over 200 characters under judge/runs/col-m1/; re-home them under short names before committing:
+  judge/runs/col-m1/linux-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-i-failure-boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-i-1797443367745.txt (205 characters)
+  judge/runs/col-m1/linux-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-i-failure-boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-i-1797443410331.txt (205 characters)
+  judge/runs/col-m1/linux-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-i-failure-boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-i-1797443452659.txt (205 characters)
+  judge/runs/col-m1/linux-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-i-logs/mutant-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-is-stored-r40.txt (201 characters)
+  judge/runs/col-m1/linux-m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-boo-failure-boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-res-1797443347160.txt (205 characters)
+  judge/runs/col-m1/linux-m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-boo-failure-boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-res-1797443369781.txt (205 characters)
+  judge/runs/col-m1/linux-m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-boo-failure-boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-res-1797443392682.txt (205 characters)
+  judge/runs/col-m1/linux-m7602-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-landi-failure-landing-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held--1797443467464.txt (205 characters)
+  judge/runs/col-m1/linux-m7602-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-landi-failure-landing-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held--1797443495411.txt (205 characters)
+  judge/runs/col-m1/linux-m7602-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-landi-failure-landing-keeps-a-concurrent-watermark-when-its-first-sight-resolver-read-is-held--1797443522907.txt (205 characters)
+collected 25 files into <home>\.loom\tmp\scratch\2dfa580c-67ef-46f2-be8e-bfa5c4665d0a/col-m1
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=02741954de20f70e142fca41340c5194a0ce5987	run=unset.unset
+linux-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-i	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=02741954de20f70e142fca41340c5194a0ce5987	run=unset.unset
+linux-m7601-first-sight-resolver-is-treated-as-failed-without-waiting-on-the-boo	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=02741954de20f70e142fca41340c5194a0ce5987	run=unset.unset
+linux-m7602-first-sight-resolver-is-treated-as-failed-without-waiting-on-a-landi	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=02741954de20f70e142fca41340c5194a0ce5987	run=unset.unset
+EXIT=0

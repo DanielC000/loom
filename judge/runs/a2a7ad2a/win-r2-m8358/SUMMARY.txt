@@ -1,0 +1,17 @@
+sourceTree=ae8de5d4ac70b92fd40d095cb9471a950e94b84c
+snapshotTree=7ef5255b8a8f9487811b2da460ebf99964ed993e
+jobsPlanned=1
+mode=cargo
+tag=a2a7ad2a-r2-m8358
+oses=windows
+packages=loom-gateway
+locked=true
+testFilter=a_pre_delete_backup_the_home_guard_refuses
+expectTests=project_routes::tests::a_pre_delete_backup_the_home_guard_refuses_refuses_the_delete_and_deletes_nothing
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=0 passed, 1 failed, 0 ignored	failedTests=project_routes::tests::a_pre_delete_backup_the_home_guard_refuses_refuses_the_delete_and_deletes_nothing	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6ff2181258ec666827d07f968a9d36f5b77cdcf	run=50142689136.1

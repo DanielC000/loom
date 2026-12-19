@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13749612KB min=2621440KB waited=2s at 2026-12-04T19:13:38.525Z
+OK   m1435-checkout-switches-to-a-branch-with-no-trust-record  exit=1  killed (rule-3 confirmed) by manager-checkout-refuses-a-branch-with-no-trust-record-until-the-owner-adopts-it: x (TRUST) an existing branch with no trust record is refused and canonical stays on main -- expected [false,true,"master"] got [false,null,"master"]  169s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

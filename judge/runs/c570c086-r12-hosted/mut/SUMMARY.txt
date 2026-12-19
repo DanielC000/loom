@@ -1,0 +1,44 @@
+sourceTree=140bdb144dea34fd27e6c56da5d18743df9dd337
+snapshotTree=73ea81f906abfe0a9166aedd693e086572770da2
+jobsPlanned=32
+mode=mutants
+tag=c570c086-r12-mut
+oses=linux,windows
+mutantsRun=m00-control-identity,m8581-restart-intent-boot-never-escalates-a-parked-kickoff,m8540-boot-escalation-then-continuation-nudge,m8700-restart-intent-boot-escalates-again-without-dedupe,m8701-broken-spawn-holdoff-always-elapsed,m8702-broken-spawn-holdoff-never-elapsed,m8704-platform-escalation-card-is-deleted-after-filing,m8536-stale-request-scan-includes-cancelled,m8538-boot-escalation-never-fires,m8539-boot-escalation-without-dedupe,m8541-boot-escalation-recorded-as-timer,m8706-control-restart-intent-boot,m8707-control-boot-rearm-sibling,m8708-control-stale-request-real-cancel,m8709-control-parked-lead-card,m8710-control-broken-spawn-holdoff
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8536-stale-request-scan-includes-cancelled	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8538-boot-escalation-never-fires	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8539-boot-escalation-without-dedupe	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8540-boot-escalation-then-continuation-nudge	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8541-boot-escalation-recorded-as-timer	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8581-restart-intent-boot-never-escalates-a-parked-kickoff	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8700-restart-intent-boot-escalates-again-without-dedupe	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8701-broken-spawn-holdoff-always-elapsed	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8702-broken-spawn-holdoff-never-elapsed	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8704-platform-escalation-card-is-deleted-after-filing	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8706-control-restart-intent-boot	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8707-control-boot-rearm-sibling	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8708-control-stale-request-real-cancel	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8709-control-parked-lead-card	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+linux-m8710-control-broken-spawn-holdoff	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8536-stale-request-scan-includes-cancelled	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8538-boot-escalation-never-fires	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8539-boot-escalation-without-dedupe	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8540-boot-escalation-then-continuation-nudge	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8541-boot-escalation-recorded-as-timer	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8581-restart-intent-boot-never-escalates-a-parked-kickoff	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8700-restart-intent-boot-escalates-again-without-dedupe	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8701-broken-spawn-holdoff-always-elapsed	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8702-broken-spawn-holdoff-never-elapsed	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8704-platform-escalation-card-is-deleted-after-filing	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8706-control-restart-intent-boot	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8707-control-boot-rearm-sibling	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8708-control-stale-request-real-cancel	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8709-control-parked-lead-card	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1
+windows-m8710-control-broken-spawn-holdoff	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=e6992b139df0a80a0bde933977dccab322dfc93c	run=50481215744.1

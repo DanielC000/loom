@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10444016KB min=2621440KB waited=0s at 2026-12-17T06:29:49.526Z
+OK   m7841-pristine-refresh-knows-only-the-first-earlier-value-r24  exit=1  killed (rule-3 confirmed) by db-the-seeded-platform-prompts-refresh-to-the-current-text-from-every-earlier-shipped-value-and-an-edited-or-foreign-prompt-is-left-alone: x (1) earlier Lead text 1 and earlier Auditor text 1 are both refreshed to the current texts (TS L156) -- expected [true,true] got [false,false]  218s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

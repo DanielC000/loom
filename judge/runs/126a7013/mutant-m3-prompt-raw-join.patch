@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/resume/fresh_prompt.rs b/crates/loom/src/resume/fresh_prompt.rs
+index 049ae86ad..d7bc7189a 100644
+--- a/crates/loom/src/resume/fresh_prompt.rs
++++ b/crates/loom/src/resume/fresh_prompt.rs
+@@ -66,7 +66,7 @@ impl PromptFacts {
+ /// The work dir the prompt names: the one the session env carries. A project id that is not a plain token (never a daemon-made one) names none, and a
+ /// manager prompt with no work dir leaves the line out.
+ pub(super) fn prompt_work_dir(root: &Path, project_id: &str) -> String {
+-    project_work_dir(root, project_id).map(|dir| dir.to_string_lossy().into_owned()).unwrap_or_default()
++    root.join(project_id).to_string_lossy().into_owned()
+ }
+
+ /// A fresh start's startup prompt and the stamp of the pinned memory pool it was composed from.

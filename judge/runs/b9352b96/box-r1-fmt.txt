@@ -1,0 +1,80 @@
+RAM-GATE FreePhysicalMemory=32424920KB min=524288KB waited=0s at 2026-12-19T06:23:25.875Z
+judgebox run, commit 357f195b194bf4d8032515127d6a3c1c910ac43a tree 640d13a45ec8dca40922099697a2b5aba274b01f (card b9352b96, leg fmt, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 96961032
+MEM MemAvailable: 10701504 kB
+Diff in <home>/loom-judge/b9352b96-fmt-38238/crates/loom/src/rate_limit/tests.rs:324:
+     assert_eq!(report, TickReport::default(), "nothing was resumed");
+     for id in ["m1", "w1"] {
+         let after = row(&fx.store, id).await;
+-        assert_eq!((after.rate_limited_until, after.rate_limit_deadline.as_deref()), (None, Some(FUTURE)), "{id}: the park is cleared, the deadline kept");
++        assert_eq!(
++            (after.rate_limited_until, after.rate_limit_deadline.as_deref()),
++            (None, Some(FUTURE)),
++            "{id}: the park is cleared, the deadline kept"
++        );
+         let state = fx.store.session_loop_breaker_state(id.to_owned()).await.unwrap().unwrap();
+         assert_eq!(state.last_resumed_at, None, "{id}: no resume instant is stamped");
+     }
+Diff in <home>/loom-judge/b9352b96-fmt-38238/crates/loom/src/resume/tests/recycle.rs:252:
+         (Some(PARK_UNTIL), Some(PARK_DEADLINE), Some(PARK_ERROR))
+     );
+     let state = rig.store.session_loop_breaker_state(fresh.id.clone()).await.unwrap().unwrap();
+-    assert_eq!(state.last_cap_at.as_deref(), Some(CAP_AT), "the cap instant is carried: the watcher compares the account record against it");
++    assert_eq!(
++        state.last_cap_at.as_deref(),
++        Some(CAP_AT),
++        "the cap instant is carried: the watcher compares the account record against it"
++    );
+     assert_eq!((state.recap_count, state.last_resumed_at), (0, None), "a new episode starts clean");
+     assert_eq!(row.rate_limit_bailed_at, None);
+     let handle = rig.svc.inner.start.registry().get(&fresh.id).expect("live");
+Diff in <home>/loom-judge/b9352b96-fmt-38238/crates/loom/src/resume/tests/recycle.rs:305:
+     rig.svc.start_recycle_successor(&old.id, "x").await.expect_err("refused");
+     let failed: Vec<String> = rig
+         .store
+-        .call(|conn| {
+-            Ok(conn.prepare("SELECT id FROM sessions WHERE gen = 1")?.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?)
+-        })
++        .call(|conn| Ok(conn.prepare("SELECT id FROM sessions WHERE gen = 1")?.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?))
+         .await
+         .unwrap();
+     assert_eq!(failed.len(), 1, "{failed:?}");
+Diff in <home>/loom-judge/b9352b96-fmt-38238/crates/loom/src/resume/tests/recycle.rs:315:
+     assert_eq!((row.rate_limited_until, row.rate_limit_deadline), (None, None), "no park on a row that never started");
+     let state = rig.store.session_loop_breaker_state(failed[0].clone()).await.unwrap().unwrap();
+     assert_eq!(state.last_cap_at, None, "nor its cap instant");
+-    assert!(row.last_error.as_deref().is_some_and(|e| e.starts_with("session spawn failed before it could start: ")), "{:?}", row.last_error);
++    assert!(
++        row.last_error.as_deref().is_some_and(|e| e.starts_with("session spawn failed before it could start: ")),
++        "{:?}",
++        row.last_error
++    );
+     assert_eq!(get(&rig, &old.id).await.rate_limited_until.as_deref(), Some(PARK_UNTIL), "the live predecessor keeps its park");
+ }
+ 
+Diff in <home>/loom-judge/b9352b96-fmt-38238/crates/loom-session/src/actor.rs:1429:
+     }
+ 
+     fn held_with_a_kickoff_to_come() -> (Actor, FakeHandle) {
+-        let (mut actor, fake) = actor_with(SessionConfig { initial_rate_limit_hold: true, kickoff_pending: true, ..SessionConfig::default() });
++        let (mut actor, fake) =
++            actor_with(SessionConfig { initial_rate_limit_hold: true, kickoff_pending: true, ..SessionConfig::default() });
+         actor.phase = Phase::Ready { turn: Turn::Idle };
+         (actor, fake)
+     }
+Diff in <home>/loom-judge/b9352b96-fmt-38238/crates/loom-store/src/session_limits/tests.rs:43:
+     assert_eq!(column("rate_limit_loop_last_cap_at").as_deref(), Some("2026-12-01T00:00:00.000Z"));
+     assert_eq!(column("rate_limit_loop_recap_count").as_deref(), Some("0"));
+     assert_eq!((column("rate_limit_loop_last_resumed_at"), column("rate_limit_bailed_at")), (None, None));
+-    assert_eq!(session_column(&conn, "old", "rate_limited_until").as_deref(), Some("2999-01-01T00:00:00.000Z"), "the predecessor keeps its own");
++    assert_eq!(
++        session_column(&conn, "old", "rate_limited_until").as_deref(),
++        Some("2999-01-01T00:00:00.000Z"),
++        "the predecessor keeps its own"
++    );
+ }
+ 
+ #[test]
+EXIT-fmt=1
+EXIT-leg-fmt=1
+EXIT=1

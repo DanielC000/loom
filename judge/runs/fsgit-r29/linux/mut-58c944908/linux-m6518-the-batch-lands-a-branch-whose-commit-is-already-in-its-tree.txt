@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11615428KB min=2621440KB waited=0s at 2026-12-08T17:29:19.638Z
+OK   m6518-the-batch-lands-a-branch-whose-commit-is-already-in-its-tree  exit=1  killed (rule-3 confirmed) by merge-batch-drops-a-multi-commit-branch-whole-when-one-of-its-commits-is-already-in-the-batch-tree: x one drop event names the mixed branch with the same reason, not a conflict -- expected [1,"loom/53c68342d8e4: cherry-pick of 35395a1 produced an emp  331s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

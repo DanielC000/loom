@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=4001608KB min=524288KB waited=0s at 2026-12-15T06:42:19.054Z
+# card 4e3b35f6 leg=ctl-settle-twin commit=e015c2feb1b1d7553f94ccea73ec79c0fcb613e1 tree=6f0c2fcf6c26b26ba90a626858e098fa792ad676
+MemAvailable=10254488 kB (needs >= 6815744)
+253:                        "UPDATE pending_gate_ops SET state = 'settled', verdict = ?1, verdict_payload_json = ?2 WHERE op_id = 'o1' AND state = 'pending'",
+   Compiling loom-store v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.55s
+     Running unittests src/lib.rs (target/debug/deps/loom_store-140c725c3457033d)
+
+running 1 test
+test pending_gate_ops::tests::the_settle_split_into_check_then_write_lets_every_racer_settle ... FAILED
+
+failures:
+
+---- pending_gate_ops::tests::the_settle_split_into_check_then_write_lets_every_racer_settle stdout ----
+
+thread 'pending_gate_ops::tests::the_settle_split_into_check_then_write_lets_every_racer_settle' (63184) panicked at crates/loom-store/src/pending_gate_ops/tests.rs:262:5:
+assertion `left == right` failed: every racer's write changed the row, so every racer would announce a settlement
+  left: [0, 0, 0, 0, 0, 0, 0, 1]
+ right: [1, 1, 1, 1, 1, 1, 1, 1]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    pending_gate_ops::tests::the_settle_split_into_check_then_write_lets_every_racer_settle
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1015 filtered out; finished in 0.16s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+LEG-EXIT=101
+EXIT=0

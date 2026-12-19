@@ -1,0 +1,398 @@
+[
+ {
+  "id": "m4016-a-live-session-with-a-recycle-successor-is-delivered-into",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"791136d8-d4c2-40e4-b308-481085aa0c19\"} got {\"deliveryStatus\":\"delivered-live\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"3e6f6d44-0bf1-42bf-8962-1c3c27b04d5c\"} got {\"deliveryStatus\":\"delivered-live\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"696b96ad-2b54-43e9-b767-53abda175537\"} got {\"deliveryStatus\":\"delivered-live\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dfac545ff0c1524e780f8a9224bd8d64f00de972",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4017-a-live-session-with-a-recycle-successor-is-silently-redirected",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"5aa80ea6-620a-4b4a-a855-06c26856fb13\"} got {\"deliveryStatus\":\"delivered-live\",\"routedTo\":\"5aa80ea6-620a-4b4a-a855-06c26856fb13\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"d61b3b46-4864-4ccc-b6f7-d249e85798aa\"} got {\"deliveryStatus\":\"delivered-live\",\"routedTo\":\"d61b3b46-4864-4ccc-b6f7-d249e85798aa\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"da3b1f97-be55-4187-948b-e0556c06ac0b\"} got {\"deliveryStatus\":\"delivered-live\",\"routedTo\":\"da3b1f97-be55-4187-948b-e0556c06ac0b\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dfac545ff0c1524e780f8a9224bd8d64f00de972",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4018-the-drop-audit-event-does-not-name-the-successor",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "one session_message event was filed on the predecessor, by the Lead's session, naming the successor -- expected [[\"e7dc5e65-360f-4400-8abb-5020c94854c3\"],[\"1177003f-42d1-4d47-acd4-d43b2f3be88f\"]] got [[null],[\"1177003f-42d1-4d47-acd4-d43b2f3be88f\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one session_message event was filed on the predecessor, by the Lead's session, naming the successor -- expected [[\"9f1d34cc-c692-4ed0-83ca-8dd7bf863819\"],[\"452e4068-a3cb-4617-b3ec-fd6d52383064\"]] got [[null],[\"452e4068-a3cb-4617-b3ec-fd6d52383064\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one session_message event was filed on the predecessor, by the Lead's session, naming the successor -- expected [[\"eff96d98-fac7-4dfe-ac23-d65ed7843688\"],[\"9a1dd0e3-767b-4073-b5b7-fdd591a4fab1\"]] got [[null],[\"9a1dd0e3-767b-4073-b5b7-fdd591a4fab1\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dfac545ff0c1524e780f8a9224bd8d64f00de972",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4019-a-dropped-send-is-cached-for-the-dedupe-window",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-after-a-drop-is-not-a-replayed-non-delivery",
+  "check": "the same text again, now that the predecessor is gone, is routed to the successor and is not a replayed drop -- expected [\"delivered-live\",\"c8858966-8943-416e-9ad1-f08ac7a98845\",null] got [\"dropped\",null,true]",
+  "error": "Error: timed out waiting for the retried message reaching the successor's engine |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-pty-r13-",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the same text again, now that the predecessor is gone, is routed to the successor and is not a replayed drop -- expected [\"delivered-live\",\"1505c757-5b59-4868-8ae5-3055961f5aba\",null] got [\"dropped\",null,true]",
+     "error": "Error: timed out waiting for the retried message reaching the successor's engine |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-pty-r13-"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the same text again, now that the predecessor is gone, is routed to the successor and is not a replayed drop -- expected [\"delivered-live\",\"62432ecd-8f5a-47fc-ada0-6f85fe1c59c0\",null] got [\"dropped\",null,true]",
+     "error": "Error: timed out waiting for the retried message reaching the successor's engine |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-pty-r13-"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dfac545ff0c1524e780f8a9224bd8d64f00de972",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4020-a-dropped-result-omits-the-successor-id",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"4642fe89-e75d-4cd4-a697-0162095ef863\"} got {\"deliveryStatus\":\"dropped\"}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"82c88034-f00e-4d52-a72d-a2b7c997f8e4\"} got {\"deliveryStatus\":\"dropped\"}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the Lead's message to the live-but-recycled session is dropped, names the successor and carries nothing else -- expected {\"deliveryStatus\":\"dropped\",\"replacedBy\":\"1fb76752-0a77-4370-8174-360897efe051\"} got {\"deliveryStatus\":\"dropped\"}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dfac545ff0c1524e780f8a9224bd8d64f00de972",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4021-a-dead-session-with-a-live-successor-is-boarded-not-routed",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-after-a-drop-is-not-a-replayed-non-delivery",
+  "check": "a message to an exited session with a live successor is delivered-live, routed to that successor, with no replacedBy -- expected [\"delivered-live\",\"976a3a51-1d04-44b1-95b2-7c62b80293a9\",null] got [\"boarded\",null,null]",
+  "error": "Error: timed out waiting for the routed message reaching the successor's engine |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-pty-r13-s",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a message to an exited session with a live successor is delivered-live, routed to that successor, with no replacedBy -- expected [\"delivered-live\",\"cf9b227f-0802-4bd7-893d-a829e06e8a4e\",null] got [\"boarded\",null,null]",
+     "error": "Error: timed out waiting for the routed message reaching the successor's engine |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-pty-r13-s"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a message to an exited session with a live successor is delivered-live, routed to that successor, with no replacedBy -- expected [\"delivered-live\",\"878d790b-3cb7-46d9-8031-2f9178f07e80\",null] got [\"boarded\",null,null]",
+     "error": "Error: timed out waiting for the routed message reaching the successor's engine |     at waitFor (fil<repo>/judge/lib/client.mjs:32:9) |     at async Object.run (fil<repo>/judge/scenarios/b1-pty-r13-s"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dfac545ff0c1524e780f8a9224bd8d64f00de972",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4022-a-repeated-send-is-not-flagged-as-a-duplicate",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-dead-session-routes-to-its-live-successor-and-a-retry-after-a-drop-is-not-a-replayed-non-delivery",
+  "check": "a third identical send is the cached delivery: duplicate, same routing, and the successor still holds the text once -- expected [true,\"d847b60b-5c88-40eb-b5aa-c74b526c2654\",1] got [null,\"d847b60b-5c88-40eb-b5aa-c74b526c2654\",1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a third identical send is the cached delivery: duplicate, same routing, and the successor still holds the text once -- expected [true,\"d07ed859-0e3e-44c7-8397-bbb53fc5da1e\",1] got [null,\"d07ed859-0e3e-44c7-8397-bbb53fc5da1e\",1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a third identical send is the cached delivery: duplicate, same routing, and the successor still holds the text once -- expected [true,\"5a02ac30-c619-436c-b599-006c93de7ded\",1] got [null,\"5a02ac30-c619-436c-b599-006c93de7ded\",1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dfac545ff0c1524e780f8a9224bd8d64f00de972",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4023-the-companions-drop-files-no-audit-event",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "one audit event on the predecessor, filed by the companion's session, naming the successor -- expected [[\"eb9f37d4-0911-47f3-8a47-e7146bf3adbc\"],[\"367a4968-88f7-4357-96c1-6a9f780c7222\"]] got [[],[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one audit event on the predecessor, filed by the companion's session, naming the successor -- expected [[\"3cb3df6e-9ccc-431b-a63a-30c30b6a67b0\"],[\"1f2fd5f5-7583-42e4-b826-cf8e16dd5a0a\"]] got [[],[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one audit event on the predecessor, filed by the companion's session, naming the successor -- expected [[\"da3e2205-8f86-4ca3-b437-8f6bfe7b155a\"],[\"7ee43f8b-aaa6-4b30-a78f-138905d39e9f\"]] got [[],[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dfac545ff0c1524e780f8a9224bd8d64f00de972",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ },
+ {
+  "id": "m4024-the-companions-own-superseded-check-is-off-for-a-message",
+  "firstPass": "killed",
+  "scenario": "pty-session-message-to-a-live-session-that-has-a-successor-is-dropped-naming-it-and-nothing-is-delivered-redirected-or-boarded-for-the-lead-and-the-companion",
+  "check": "the companion's message to a live-but-recycled session is dropped and names the successor -- expected [\"dropped\",\"bffe8e79-a278-4149-98c0-da343c723d6d\",\"string\",null] got [\"dropped\",\"bffe8e79-a278-4149-98c0-da343c723d6d\",\"undefined\",null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the companion's message to a live-but-recycled session is dropped and names the successor -- expected [\"dropped\",\"5f90732b-5bab-4013-aeee-2bf03fc11975\",\"string\",null] got [\"dropped\",\"5f90732b-5bab-4013-aeee-2bf03fc11975\",\"undefined\",null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the companion's message to a live-but-recycled session is dropped and names the successor -- expected [\"dropped\",\"c2a71e63-5d17-479e-bf38-91837299810f\",\"string\",null] got [\"dropped\",\"c2a71e63-5d17-479e-bf38-91837299810f\",\"undefined\",null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "dfac545ff0c1524e780f8a9224bd8d64f00de972",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-02T05:30:28.779Z"
+ }
+]

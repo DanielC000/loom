@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2782-a-failed-ownership-step-no-longer-halts-the-recycle",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-wake-that-cannot-change-owner-halts-the-handoff-and-leaves-the-predecessor-live-with-its-wake",
+  "check": "recycle_me answers the successor, halted, with the wakes step as the failed one -- expected [null,true,true,[\"wakes\"]] got [null,true,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "recycle_me answers the successor, halted, with the wakes step as the failed one -- expected [null,true,true,[\"wakes\"]] got [null,true,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "recycle_me answers the successor, halted, with the wakes step as the failed one -- expected [null,true,true,[\"wakes\"]] got [null,true,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb6ed4bbea3157db53f6adb8816a01e12a284291",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T13:08:30.810Z"
+ },
+ {
+  "id": "m2783-the-transfer-failed-event-names-no-stranded-wake",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-wake-that-cannot-change-owner-halts-the-handoff-and-leaves-the-predecessor-live-with-its-wake",
+  "check": "one transfer-failed event is filed under the successor, naming the predecessor, the failed step and the stranded wake -- expected [1,\"1bf78713-dcca-40a8-828a-f95a8fda3c60\",[\"wakes\"],[\"4e830a2a-7785-44",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "one transfer-failed event is filed under the successor, naming the predecessor, the failed step and the stranded wake -- expected [1,\"a77328fb-9abd-4879-b29f-bb0cf575dbf4\",[\"wakes\"],[\"a06b953a-5370-42",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "one transfer-failed event is filed under the successor, naming the predecessor, the failed step and the stranded wake -- expected [1,\"db9cf683-b3f0-495e-af87-502520971c5a\",[\"wakes\"],[\"c06bc4e1-0c84-4c",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb6ed4bbea3157db53f6adb8816a01e12a284291",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T13:08:30.810Z"
+ },
+ {
+  "id": "m2784-the-recycle-result-does-not-say-halted",
+  "firstPass": "killed",
+  "scenario": "db-halted-recycle-a-wake-that-cannot-change-owner-halts-the-handoff-and-leaves-the-predecessor-live-with-its-wake",
+  "check": "recycle_me answers the successor, halted, with the wakes step as the failed one -- expected [null,true,true,[\"wakes\"]] got [null,true,null,[\"wakes\"]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "recycle_me answers the successor, halted, with the wakes step as the failed one -- expected [null,true,true,[\"wakes\"]] got [null,true,null,[\"wakes\"]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "recycle_me answers the successor, halted, with the wakes step as the failed one -- expected [null,true,true,[\"wakes\"]] got [null,true,null,[\"wakes\"]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bb6ed4bbea3157db53f6adb8816a01e12a284291",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-27T13:08:30.810Z"
+ }
+]

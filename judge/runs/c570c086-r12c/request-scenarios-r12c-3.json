@@ -1,0 +1,9 @@
+{
+  "mode": "scenarios",
+  "oses": ["linux"],
+  "tag": "c570c086-r12c-scen-3",
+  "scenarios": [
+    "mcp-never-started-worker-draws-no-broken-spawn-notice-before-the-holdoff-and-one-from-the-recheck-timer-after-it"
+  ],
+  "target": "ts"
+}

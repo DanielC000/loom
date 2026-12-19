@@ -1,0 +1,11 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows", "linux"],
+  "target": "ts",
+  "scenarios": [
+    "pty-message-never-confirmed-after-every-redelivery-parks-and-its-sender-is-told-once",
+    "pty-wedged-message-superseded-by-a-newer-directive-parks-without-a-notice-while-the-newer-one-still-gets-its-own"
+  ],
+  "tag": "ec1fe86d-r13b-scen",
+  "retention_days": 7
+}

@@ -1,0 +1,27 @@
+sourceTree=f6f877787e79bcd0bb1363d17d20fe9134484c24
+snapshotTree=438730d0cc88649693373f9ba339ca68e6f3c1b6
+jobsPlanned=17
+mode=mutants
+tag=acff097e-win
+oses=windows
+mutantsRun=m00-control-identity,m1227-forged-base-reaches-git-as-a-flag,m1228-forged-base-unvalidated-but-fenced,m234-batch-may-have-landed-wording,m244-batch-quarantined-outcome-is-cached,m267-batch-commit-kill-raises-no-latch,m3521-batch-quarantine-fallback-reason-is-generic,m3522-batch-not-started-candidate-reported-started,m3531-batch-settle-note-lists-candidates-reversed,m3534-batch-settle-note-swaps-the-candidates-reasons,m4300-solo-squash-step-drops-the-fallback-identity,m4301-batch-fast-forward-latch-carries-no-op-id,m4302-batch-commit-latch-carries-no-op-id,m4303-quarantine-raiser-verdict-is-never-replayed,m4304-quarantine-raiser-verdict-is-served-to-any-batch,m4305-gone-branch-ledger-gate-is-skipped,m4306-adopt-refusal-drops-the-parked-wording
+coverage=PARTIAL, the listed mutants only
+complete=yes
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m1227-forged-base-reaches-git-as-a-flag	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m1228-forged-base-unvalidated-but-fenced	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m234-batch-may-have-landed-wording	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m244-batch-quarantined-outcome-is-cached	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m267-batch-commit-kill-raises-no-latch	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m3521-batch-quarantine-fallback-reason-is-generic	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m3522-batch-not-started-candidate-reported-started	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m3531-batch-settle-note-lists-candidates-reversed	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m3534-batch-settle-note-swaps-the-candidates-reasons	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m4300-solo-squash-step-drops-the-fallback-identity	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m4301-batch-fast-forward-latch-carries-no-op-id	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m4302-batch-commit-latch-carries-no-op-id	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m4303-quarantine-raiser-verdict-is-never-replayed	EXIT=0	image=win25-vs2026/20261123.321.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m4304-quarantine-raiser-verdict-is-served-to-any-batch	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m4305-gone-branch-ledger-gate-is-skipped	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1
+windows-m4306-adopt-refusal-drops-the-parked-wording	EXIT=0	image=win25-vs2026/20261129.326.1	git version 2.56.1.windows.1	node v22.23.5	pnpm 10.6.4	sourceTip=3037806e75001663e4fb544e1506f7c56fba52a9	run=47390973076.1

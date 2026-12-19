@@ -1,0 +1,574 @@
+[
+ {
+  "id": "m3145-foreign-in-app-home-passes-the-guard",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=8fa9a2e0-e757-4d89-8e79-daa2f10b09b6) on session 3d59",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=b233e607-7efd-4abc-b863-922ac128f784) on session e21a",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=c6385457-ed3f-4240-9581-5a50ea08c1f7) on session 3fcb",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3146-config-home-field-skips-the-guard",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(2a) a config POST carrying a foreign in-app home is a 400 with the same message -- expected [400,{\"error\":\"(channel=in-app, chatId=d5f5f9ec-dedf-43ec-968e-e4753d1cb0d4) on session e9f234f6 names a ro",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2a) a config POST carrying a foreign in-app home is a 400 with the same message -- expected [400,{\"error\":\"(channel=in-app, chatId=a627d849-f2bf-4153-b65d-49e413e78985) on session 8f76e43a names a ro",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2a) a config POST carrying a foreign in-app home is a 400 with the same message -- expected [400,{\"error\":\"(channel=in-app, chatId=7ee0dc2c-e79c-4461-8dda-bca8fd89b81e) on session 5ebda967 names a ro",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3147-put-home-skips-the-guard",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=6cd459da-0753-4157-bdc6-b065101ae14d) on session 9427",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=5cfc0911-a204-4317-97d5-7e55646eea7d) on session cef8",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=85b3298d-a986-4c1b-b2d7-0b431bf39654) on session 9bca",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3149-archived-list-oldest-first",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,[\"8a5f623c-5046-46c7-93c3-1eef5ac",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,[\"445c8f7b-c196-4c00-9358-ccec458",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,[\"10f23743-de0f-4752-86fc-93f66f0",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3150-archived-limit-zero-falls-back",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(G) limit=0 is clamped up to one row and reports a limit of 1 -- expected [[\"6119f42b-b5bc-42af-9c5e-e123cb2774ef\"],4,1] got [[\"6119f42b-b5bc-42af-9c5e-e123cb2774ef\",\"437ab5b0-2a9c-43b8-9a58-d136b544c",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(G) limit=0 is clamped up to one row and reports a limit of 1 -- expected [[\"097a3d13-ceb1-4f74-acdc-0ea698bc719f\"],4,1] got [[\"097a3d13-ceb1-4f74-acdc-0ea698bc719f\",\"76cbae6d-17a3-4be8-9a1d-33c53a56f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(G) limit=0 is clamped up to one row and reports a limit of 1 -- expected [[\"d673e085-3e8a-470d-8ae7-a2fb4dd6c680\"],4,1] got [[\"d673e085-3e8a-470d-8ae7-a2fb4dd6c680\",\"0ca52aba-1117-4fa3-beb9-e9e197580",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3151-archived-role-filter-dropped",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(I) role=manager returns only the archived manager with a role-scoped total -- expected [[\"65be9425-ae3f-4ec5-9060-419f3ff47b40\"],1] got [[\"c8234cab-444f-4927-b33a-5fc01425169d\",\"65be9425-ae3f-4ec5-90",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(I) role=manager returns only the archived manager with a role-scoped total -- expected [[\"8d2ecf22-f910-48d0-a7e7-37895c0fe553\"],1] got [[\"41d0fb1c-b00a-4553-9fb8-812cb7fb66cc\",\"8d2ecf22-f910-48d0-a7",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(I) role=manager returns only the archived manager with a role-scoped total -- expected [[\"03118139-9fce-4b5b-b634-cc3a13a015bb\"],1] got [[\"5c6bccdc-2bc3-4297-a2ae-8890ec315cc2\",\"03118139-9fce-4b5b-b6",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3152-archived-unknown-role-filters",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(I) an unknown role is ignored rather than refused -- expected [200,[\"b5cdc12e-f4de-4f53-ab4a-b440fdf13642\",\"97903d5f-a8f9-458e-b0eb-73127f50bbc4\",\"3e38f868-27e3-4b82-b148-01d68ddb5c76\",\"8bfd0893-64db",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(I) an unknown role is ignored rather than refused -- expected [200,[\"433d0d93-ec4c-45cc-96e6-31bfa8bb1840\",\"3124a991-7336-4349-9b82-61e83fe9861d\",\"4174df0b-512f-4e9a-bee9-da0889c71c9e\",\"e9943cce-8630",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(I) an unknown role is ignored rather than refused -- expected [200,[\"f3c9d255-5680-4320-a424-5bb9b9c18cfb\",\"6ff8386a-f1db-47d7-8920-9fae6d65732f\",\"8e0fd0bf-e3bd-4891-b886-5bf8b1388ec6\",\"0baf45fa-5df2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3153-archived-default-limit-is-fifty",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,[\"c65c8e07-72bd-4217-84fc-815fc07",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,[\"a9b876bb-ab36-4c39-950d-752f9b3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(A) the cross-project list answers 200 with the four stopped sessions newest-archived first, a total of four, the default limit, and not the live one -- expected [200,[\"fe04d47f-3283-45b1-874d-51596e8",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3154-by-id-read-serves-a-live-session",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(F) a live session is not an archived one: its by-id read is a 404 -- expected 404 got 200",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(F) a live session is not an archived one: its by-id read is a 404 -- expected 404 got 200",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(F) a live session is not an archived one: its by-id read is a 404 -- expected 404 got 200",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3160-archived-list-rows-lose-archived-at",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(B) every returned row carries an archivedAt between its own stop request and the read that saw it archived -- expected [true,true,true,true] got [false,false,false,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) every returned row carries an archivedAt between its own stop request and the read that saw it archived -- expected [true,true,true,true] got [false,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) every returned row carries an archivedAt between its own stop request and the read that saw it archived -- expected [true,true,true,true] got [false,false,false,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3161-archived-role-filter-after-the-page",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(I) the role filter applies before the page limit: role=manager&limit=1 still returns the manager, which is not the newest row -- expected [[\"669a5201-11a1-48c2-9bc8-52ed9e6f65ce\"],1,1] got [[],1,1]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(I) the role filter applies before the page limit: role=manager&limit=1 still returns the manager, which is not the newest row -- expected [[\"e2c32990-b1a5-4b1f-b4e6-617dc2cc85bd\"],1,1] got [[],1,1]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(I) the role filter applies before the page limit: role=manager&limit=1 still returns the manager, which is not the newest row -- expected [[\"a2f6461e-b2ae-41a5-a78f-dc0cdebcb6c9\"],1,1] got [[],1,1]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3162-archived-by-id-row-loses-archived-at",
+  "firstPass": "killed",
+  "scenario": "rest-archived-sessions-span-projects-newest-archived-first-with-names-pages-by-limit-and-offset-filters-by-role-and-resolves-by-id",
+  "check": "(B) the by-id read carries an archivedAt between its own stop request and the read that saw it archived, equal to the list's -- expected [true,\"2026-11-28T23:58:04.691Z\"] got [false,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(B) the by-id read carries an archivedAt between its own stop request and the read that saw it archived, equal to the list's -- expected [true,\"2026-11-28T23:58:33.260Z\"] got [false,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(B) the by-id read carries an archivedAt between its own stop request and the read that saw it archived, equal to the list's -- expected [true,\"2026-11-28T23:59:01.736Z\"] got [false,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ },
+ {
+  "id": "m3148-foreign-home-message-reworded",
+  "firstPass": "killed",
+  "scenario": "rest-companion-home-writers-refuse-an-in-app-home-naming-another-session-and-keep-the-stored-home",
+  "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=4f737b18-b359-4f02-9640-3a5154fbd36c) on session 202e",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=2acac79f-03f4-421c-9a1a-f69dcab9300e) on session e7f3",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) PUT home naming another session's in-app chat is a 400 with the whole foreign-route message -- expected [400,{\"error\":\"(channel=in-app, chatId=21bbe217-26a7-4e20-85cd-a69cb74c4db0) on session 814b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8192f660e86ecd367bd951f8eb6f7431ebdda8e2",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-28T23:14:59.147Z"
+ }
+]

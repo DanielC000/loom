@@ -1,0 +1,18 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event  a canonical checkout moved to another branch while the daemon is down gives one high boot event with the divert evidence and no watermark change, a nudge to the live manager that names both branches and the remedies, no second event at the next boot, and then a solo landing is refused with nothing moved while the stray branch's new tip files one more event  (13 checks, 72235ms)
+        x the boot leaves the watermark on the main branch at its old tip instead of following the checkout -- expected {"branch":"master","sha":"4dae8021a6f8957fb8b255d3918427de9f4a7dd2"} got {"branch":"judge-stray-branch","sha":"4dae8021a6f8957fb8b255d3918427de9f4a7dd2"}
+        x a second boot over the same divert files no second event and sends the new engine no nudge -- expected [1,0,{"branch":"master","sha":"4dae8021a6f8957fb8b255d3918427de9f4a7dd2"}] got [1,0,{"branch":"judge-stray-branch","sha":"4dae8021a6f8957fb8b255d3918427de9f4a7dd2"}]
+        x a solo landing while the checkout is on the stray branch is refused as a divert -- expected [false,true] got [true,null]
+        x nothing moved: the main ref, the stray branch and the watermark are as they were -- expected ["4dae8021a6f8957fb8b255d3918427de9f4a7dd2","7527e6b8e199d5a9add3eef2fb8d66b1efa11147",{"branch":"master","sha":"4dae8021a6f8957fb8b255d3918427de9f4a7dd2"}] got ["4dae8021a6f8957fb8b255d3918427de9f4a7dd2","9ec02fa11231aa126f1091a4bb815ebc93c40a73",{"branch":"judge-stray-branch","sha":"9ec02fa11231aa126f1091a4bb815ebc93c40a73"}]
+        x the refused landing files ONE more event, from the landing path with no source, for the stray branch's new tip, and one more nudge reaches the manager -- expected [1,["branch-diverted"],"judge-stray-branch","7527e6b8e199d5a9add3eef2fb8d66b1efa11147",1] got [0,null,null,null,0]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:51136) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-landing-refuses-onto-the-stray-branch-and-files-its-own-event: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-divert-boot-alert-is-filed-once-with-the-divert-wording-and-a-solo-l-1796077787825.log
+
+EXIT=1

@@ -1,0 +1,255 @@
+RAM-GATE MemAvailable=14662156KB min=2621440KB waited=0s at 2026-12-08T12:19:12.912Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded fallible-streaming-iterator v0.1.9
+  Downloaded cfg-if v1.0.5
+  Downloaded errno v0.3.15
+  Downloaded itoa v1.0.19
+  Downloaded zerofrom v0.1.8
+  Downloaded foldhash v0.2.0
+  Downloaded pin-project-lite v0.2.17
+  Downloaded serde_path_to_error v0.1.20
+  Downloaded anyhow v1.0.104
+  Downloaded writeable v0.6.4
+  Downloaded bitflags v2.13.2
+  Downloaded icu_locale_core v2.4.0
+  Downloaded once_cell v1.21.4
+  Downloaded serde_derive v1.0.229
+  Downloaded bytes v1.12.1
+  Downloaded memchr v2.8.3
+  Downloaded zerovec v0.11.9
+  Downloaded cc v1.11.2
+  Downloaded icu_properties v2.4.0
+  Downloaded idna v1.1.0
+  Downloaded syn v2.0.119
+  Downloaded pkg-config v0.3.34
+  Downloaded indexmap v2.14.2
+  Downloaded percent-encoding v2.3.2
+  Downloaded icu_properties_data v2.4.0
+  Downloaded hashbrown v0.17.1
+  Downloaded form_urlencoded v1.2.2
+  Downloaded hashlink v0.12.2
+  Downloaded idna_adapter v1.2.2
+  Downloaded potential_utf v0.1.6
+  Downloaded serde v1.0.229
+  Downloaded getrandom v0.4.3
+  Downloaded synstructure v0.14.0
+  Downloaded log v0.4.35
+  Downloaded mio v1.2.5
+  Downloaded zmij v1.0.23
+  Downloaded portable-pty v0.9.0
+  Downloaded quote v1.0.47
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded litemap v0.8.3
+  Downloaded thiserror v2.0.21
+  Downloaded tokio-macros v2.7.2
+  Downloaded smallvec v1.16.5
+  Downloaded yoke-derive v0.8.4
+  Downloaded cfg_aliases v0.1.1
+  Downloaded shlex v2.0.1
+  Downloaded utf8_iter v1.1.0
+  Downloaded downcast-rs v1.2.1
+  Downloaded filedescriptor v0.8.3
+  Downloaded shell-words v1.1.1
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded equivalent v1.0.3
+  Downloaded proc-macro2 v1.0.107
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded serial2 v0.2.39
+  Downloaded thiserror-impl v2.0.21
+  Downloaded tinystr v0.8.5
+  Downloaded tracing-attributes v0.1.31
+  Downloaded utf_types v1.0.0
+  Downloaded zerovec-derive v0.11.7
+  Downloaded displaydoc v0.2.7
+  Downloaded find-msvc-tools v0.1.15
+  Downloaded serde_core v1.0.229
+  Downloaded signal-hook-registry v1.4.8
+  Downloaded thiserror v1.0.69
+  Downloaded thiserror-impl v1.0.69
+  Downloaded unicode-general-category v1.1.0
+  Downloaded unicode-ident v1.0.27
+  Downloaded yoke v0.8.4
+  Downloaded tracing-core v0.1.36
+  Downloaded fallible-iterator v0.3.0
+  Downloaded uuid v1.29.2
+  Downloaded icu_provider v2.4.0
+  Downloaded rusqlite v0.43.0
+  Downloaded socket2 v0.6.5
+  Downloaded icu_collections v2.4.0
+  Downloaded url v2.5.8
+  Downloaded zerotrie v0.2.5
+  Downloaded serde_json v1.0.154
+  Downloaded vcpkg v0.2.15
+  Downloaded nix v0.28.0
+  Downloaded syn v3.0.10
+  Downloaded tracing v0.1.44
+  Downloaded libc v0.2.191
+  Downloaded icu_normalizer v2.4.0
+  Downloaded tokio v1.54.1
+  Downloaded libsqlite3-sys v0.40.0
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling stable_deref_trait v1.2.1
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling utf8_iter v1.1.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling thiserror v2.0.21
+   Compiling icu_properties_data v2.4.0
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling once_cell v1.21.4
+   Compiling pin-project-lite v0.2.17
+   Compiling tracing-core v0.1.36
+   Compiling bytes v1.12.1
+   Compiling errno v0.3.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling smallvec v1.16.5
+   Compiling foldhash v0.2.0
+   Compiling serde_core v1.0.229
+   Compiling hashbrown v0.17.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.2
+   Compiling synstructure v0.14.0
+   Compiling pkg-config v0.3.34
+   Compiling tracing-attributes v0.1.31
+   Compiling zmij v1.0.23
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling thiserror-impl v2.0.21
+   Compiling zerofrom v0.1.8
+   Compiling tokio-macros v2.7.2
+   Compiling yoke v0.8.4
+   Compiling tracing v0.1.44
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling vcpkg v0.2.15
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling libsqlite3-sys v0.40.0
+   Compiling itoa v1.0.19
+   Compiling getrandom v0.4.3
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.154
+   Compiling percent-encoding v2.3.2
+   Compiling icu_provider v2.4.0
+   Compiling serde v1.0.229
+   Compiling icu_normalizer v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling form_urlencoded v1.2.2
+   Compiling indexmap v2.14.2
+   Compiling serde_derive v1.0.229
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling memchr v2.8.3
+   Compiling unicode-general-category v1.1.0
+   Compiling url v2.5.8
+   Compiling hashlink v0.12.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling loom-contract v0.0.0 (<home>/work/loom/loom/crates/loom-contract)
+   Compiling uuid v1.29.2
+   Compiling serde_path_to_error v0.1.20
+   Compiling cfg_aliases v0.1.1
+   Compiling thiserror v1.0.69
+   Compiling nix v0.28.0
+   Compiling thiserror-impl v1.0.69
+   Compiling anyhow v1.0.104
+   Compiling filedescriptor v0.8.3
+   Compiling serial2 v0.2.39
+   Compiling downcast-rs v1.2.1
+   Compiling log v0.4.35
+   Compiling shell-words v1.1.1
+   Compiling portable-pty v0.9.0
+   Compiling loom-pty v0.0.0 (<home>/work/loom/loom/crates/loom-pty)
+   Compiling loom-session v0.0.0 (<home>/work/loom/loom/crates/loom-session)
+   Compiling rusqlite v0.43.0
+   Compiling loom-store v0.0.0 (<home>/work/loom/loom/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 39.88s
+     Running unittests src/lib.rs (target/debug/deps/loom_session-5449e7c1f2d5c525)
+
+running 18 tests
+test actor::tests::a_stop_clears_the_queue_and_holds_every_later_drain ... ok
+test registry::tests::a_later_session_of_the_same_id_neither_inherits_nor_loses_census_rows ... ok
+test tests::a_stop_clears_the_queue_kills_the_tree_and_ends_the_session ... ok
+test tests::every_handle_call_answers_a_gone_session_as_an_exited_actor_does ... ok
+test tests::a_call_whose_actor_dies_before_it_answers_gets_the_exited_answer_per_method ... ok
+test tests_exit_write::a_runtime_dropped_with_an_exit_write_pending_does_not_wait_for_it ... ok
+test tests_exit_write::a_panic_after_the_actors_exit_write_started_holds_the_id_until_that_write_has_ended ... ok
+test tests_exit_write::a_recorder_that_panics_when_called_settles_the_row_as_failed_and_frees_the_id ... ok
+test tests_exit_write::a_writer_that_is_gone_ends_the_write_and_frees_the_id ... ok
+test tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended ... ok
+test tests_exit_write::an_exit_with_a_pid_or_after_a_stop_is_no_spawn_failure ... ok
+test tests_exit_write::an_unrequested_exit_with_no_pid_is_reported_after_the_exit_row ... ok
+test tests_exit_write::the_panic_row_is_written_after_the_actors_own_write_has_ended ... ok
+test tests_intended::a_live_session_is_a_duplicate_and_never_retried ... ok
+test tests_intended::an_exit_nobody_asked_for_is_not_intended ... ok
+test tests_intended::an_exit_after_kill_tree_is_intended ... ok
+test tests_intended::a_kill_tree_of_a_root_with_no_pid_files_no_spawn_failure ... ok
+test tests_intended::only_a_refusal_that_passes_is_transient ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.01s
+
+     Running tests/start_with.rs (target/debug/deps/start_with-4d7de7c18cc66031)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/loom_store-8ca3377986d4739f)
+
+running 6 tests
+test session_exit::tests::a_spawn_failure_sets_the_last_error_and_files_the_event_under_the_parent ... ok
+test session_exit::tests::an_exit_row_marks_the_session_exited_and_not_busy ... ok
+test session_exit::tests::an_exit_row_for_a_session_the_store_does_not_hold_is_no_error ... ok
+test session_exit::tests::a_session_with_no_parent_is_its_own_manager_and_an_unknown_memory_is_null ... ok
+test session_exit::tests::the_last_error_and_the_event_commit_in_one_transaction ... ok
+test session_exit::tests::the_exit_row_and_the_busy_clear_commit_in_one_transaction ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 884 filtered out; finished in 0.36s
+
+     Running tests/home_lock_fork.rs (target/debug/deps/home_lock_fork-d87a4196eb889010)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/home_reclaim.rs (target/debug/deps/home_reclaim-4b1252de1d03ab01)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-791b6b4bd8ad4f40)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_session
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

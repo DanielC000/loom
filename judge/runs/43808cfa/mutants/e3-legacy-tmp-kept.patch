@@ -1,0 +1,7 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -109,3 +109,3 @@
+         let first = remove_entry(&self.path);
+-        let second = remove_entry(&legacy);
++        let second: io::Result<()> = Ok(());
+         first.and(second)

@@ -1,0 +1,12 @@
+diff --git a/crates/loom-gateway/src/gateway_token_routes.rs b/crates/loom-gateway/src/gateway_token_routes.rs
+index 94ac5f778..f04f1bbb3 100644
+--- a/crates/loom-gateway/src/gateway_token_routes.rs
++++ b/crates/loom-gateway/src/gateway_token_routes.rs
+@@ -114,7 +114,6 @@ pub async fn rotate(State(state): State<AppState>, Path(token_id): Path<String>,
+     };
+     match state.store.gateway_token_rotate(token_id.clone(), minted.salt.as_str().to_owned(), minted.hash).await {
+         Ok(Some(token)) => {
+-            state.token_sockets.close_all(&token_id, TokenChange::Rotated);
+             Json(json!({ "token": token, "plaintext": minted.plaintext.as_str() })).into_response()
+         }
+         Ok(None) => not_found(),

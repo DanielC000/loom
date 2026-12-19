@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 4580cb928..d48db603c 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -169,7 +169,7 @@ fn rename_over(
+             _ => Err(error),
+         }
+     };
+-    rename_retrying(temp, path, retry_limit, &mut attempt, sleep)
++    rename_retrying(temp, path, 0, &mut attempt, sleep)
+ }
+ 
+ /// Creates the temp file exclusively under the first of `TEMP_ATTEMPTS` names from `next_temp` that is free: a name that is taken (a leftover of a crashed

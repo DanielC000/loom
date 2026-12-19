@@ -1,0 +1,7 @@
+OK   m308-worker-kickoff-text-reworded  exit=1  killed by contract-worker-kickoff-text: x golden kickoff -- contract-worker-kickoff-text.kickoff.txt  26s
+OK   m309-manager-startup-text-reworded  exit=1  killed by contract-manager-startup-text: x golden startup -- contract-manager-startup-text.startup.txt  12s
+OK   m310-manager-continuation-text-reworded  exit=1  killed by contract-manager-continuation-text: x golden continuation -- contract-manager-continuation-text.continuation.txt  27s
+OK   m311-platform-handoff-text-reworded  exit=1  killed by contract-platform-handoff-text: x golden handoff -- contract-platform-handoff-text.handoff.txt  16s
+OK   m313-spawn-response-drops-capacity  exit=1  killed by contract-responses-orchestration-fleet-and-landing: x golden worker-spawn -- contract-responses-orchestration-fleet-and-landing.worker-spawn.json  35s
+
+5/5 mutants killed; control NOT green / not run

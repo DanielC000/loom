@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7137-the-lock-check-reads-a-worktree-vaults-git-file",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-reads-a-linked-worktree-vaults-lock-and-marker-in-its-private-git-dir-and-files-one-stale-and-one-cleared-event",
+  "check": "the stale event names the worktree vault and the lock in its PRIVATE git dir, not a path under the vault's .git file -- expected [\"014548b2-1ca2-4f2c-ae62-f58b3cd7b6f2\",\"<home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-726087ee/t/ljw-gi1a6r/wt\",\"<home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-7",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the stale event names the worktree vault and the lock in its PRIVATE git dir, not a path under the vault's .git file -- expected [\"967e4793-7569-45ec-8e01-e827e23c44a8\",\"<home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-726087ee/t/ljw-2h0BxU/wt\",\"<home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-7",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the stale event names the worktree vault and the lock in its PRIVATE git dir, not a path under the vault's .git file -- expected [\"21881eb3-8625-4c3b-8d30-9bb6498fe5e5\",\"<home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-726087ee/t/ljw-06hcvS/wt\",\"<home>/loom-judge/r-72532486dcea92c95d2373c2f3232003fd2ed9da-7",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "036132dfe417d0a56b6d46e7a554f5b6bcc36c60",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T17:19:26.256Z"
+ }
+]

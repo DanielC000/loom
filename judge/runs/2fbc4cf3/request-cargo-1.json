@@ -1,0 +1,36 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-store"],
+  "testFilter": [
+    "wake::",
+    "wakes::tests::",
+    "resume::tests::unpark::",
+    "resume::tests::park_wake::",
+    "a_live_gate_refuses_a_managers_resume",
+    "a_tracker_that_cannot_be_read",
+    "a_manager_resume_and_a_park_wake",
+    "a_worker_with_no_parent"
+  ],
+  "expectTests": [
+    "wake::tests::a_due_wake_for_a_live_session_is_claimed_and_delivered_as_its_own_turn",
+    "wake::tests::a_deferred_wake_is_put_back_whole_and_fires_on_a_later_tick",
+    "wake::tests::a_wake_with_a_companion_route_is_never_claimed",
+    "wake::tests::a_tick_that_panics_does_not_end_the_scheduler",
+    "wake::park::tests::only_a_failure_that_clears_by_waiting_defers_a_park_wake",
+    "resume::tests::unpark::a_resume_of_a_parked_worker_ends_the_park_and_deletes_its_own_wake_and_no_other",
+    "resume::tests::unpark::at_a_full_cap_a_park_wake_defers_a_managers_resume_is_refused_and_a_plain_resume_is_not_counted",
+    "resume::tests::unpark::the_narrow_lift_never_passes_a_recycle",
+    "resume::tests::park_wake::a_pause_holds_the_wake_before_the_cap_is_even_looked_at",
+    "resume::tests::park_wake::a_full_cap_defers_the_wake_and_tells_the_manager_once_per_episode",
+    "resume::tests::park_wake::the_episode_ends_when_the_worker_resumes_so_a_later_full_cap_tells_the_manager_again",
+    "resume::tests::park_wake::the_current_plan_of_a_timed_wake_is_read_after_the_resume_and_queued_alone",
+    "wakes::tests::a_delete_reports_whether_this_call_removed_the_row",
+    "a_live_gate_refuses_a_managers_resume_even_for_a_taskless_worker_but_never_a_park_wake",
+    "a_tracker_that_cannot_be_read_refuses_every_start_instead_of_passing_it",
+    "a_manager_resume_and_a_park_wake_carry_the_rows_own_manager_as_cap_and_seat"
+  ],
+  "expectOses": ["windows", "linux"],
+  "tag": "2fbc4cf3-cargo-1",
+  "retention_days": 7
+}

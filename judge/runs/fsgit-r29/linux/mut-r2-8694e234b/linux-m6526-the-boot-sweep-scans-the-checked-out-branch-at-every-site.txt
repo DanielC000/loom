@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11611928KB min=2621440KB waited=0s at 2026-12-08T18:22:13.035Z
+BAD  m6526-the-boot-sweep-scans-the-checked-out-branch-at-every-site  exit=0  SURVIVED  65s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  periodic-snapshot-copies-a-live-session-s-engine-transcript-to-the-archive-and-refreshes-it-when-the-transcript-grows  with a 5 s snapshot tick a live session's transcript appears in the archive byte for byte while the session is still live, and after the transcript grows the archive follows it  (4 checks, 85521ms)
+        x (tick) the archive file appeared while the session was live
+        x (tick) it is the transcript byte for byte -- expected "{\"type\":\"user\",\"uuid\":\"9040bb1e-be5e-4eab-a639-ced560a2e2fb\",\"timestamp\":\"2026-12-01T17:36:59.720Z\",\"sessionId\":\"b8562fb2-bb45-41a4-9848-30241c75f68b\",\"cwd\":\"/tmp/ljr-PaUflF\",\"message\":{\"role\":\"user\",\"content\":\"judge fake session start\"}}\n{\"type\":\"assistant\",\"uui got undefined
+        x (growth) the archive caught up with the longer transcript -- undefined vs 574
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:20190) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] periodic-snapshot-copies-a-live-session-s-engine-transcript-to-the-archive-and-refreshes-it-when-the-transcript-grows: kept /tmp/judge-failures/periodic-snapshot-copies-a-live-session-s-engine-transcript-to-the-archive-and-r-1796146704012.log
+
+EXIT=1

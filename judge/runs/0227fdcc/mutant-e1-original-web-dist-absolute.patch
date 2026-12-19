@@ -1,0 +1,11 @@
+--- a/crates/loom/src/discover.rs
++++ b/crates/loom/src/discover.rs
+@@ -52,7 +52,7 @@
+ /// binary when it holds an `index.html`, else the repository's `packages/web/dist`.
+ pub async fn web_dist(env: &Env) -> PathBuf {
+     if let Some(path) = &env.web_dist {
+-        return loom_fspath::resolve(path);
++        return std::path::absolute(path).unwrap_or_else(|_| path.clone());
+     }
+     web_dist_beside(&binary_dir().unwrap_or_default()).await
+ }

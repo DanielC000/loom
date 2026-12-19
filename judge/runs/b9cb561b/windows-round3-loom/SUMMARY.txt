@@ -1,0 +1,17 @@
+sourceTree=ce03222f8c5583c64245ae8871ea3fffb6806aa8
+snapshotTree=b8d2ee5a99145297ad8b9a4536d6ac461843b832
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom
+locked=true
+testFilter=recycle_settle::halted::finish
+expectTests=resume::tests::recycle_settle::halted::finish::a_claim_that_stopped_before_its_recovery_is_finished_at_the_next_boot_exactly_once,resume::tests::recycle_settle::halted::finish::a_dead_predecessor_is_never_resurrected_and_the_pair_is_alerted_once_across_triggers,resume::tests::recycle_settle::halted::finish::a_finisher_waits_for_a_dead_predecessor_and_finishes_once_it_is_live_again,resume::tests::recycle_settle::halted::finish::the_died_alert_is_deduped_by_its_own_reason_and_filed_once_by_concurrent_paths,resume::tests::recycle_settle::halted::finish::a_boot_finish_moves_the_exited_workers_too_and_its_nudge_says_how_many_came_back_live_and_exited,resume::tests::recycle_settle::halted::finish::a_live_finish_leaves_an_exited_worker_on_the_retired_successor,resume::tests::recycle_settle::halted::finish::a_reattempt_finishes_every_owed_pair_of_its_predecessor,resume::tests::recycle_settle::halted::finish::a_recycle_finishes_what_is_owed_first_and_refuses_while_a_step_still_fails,resume::tests::recycle_settle::halted::finish::a_planted_pair_whose_predecessor_was_superseded_is_closed_by_the_state_alone,resume::tests::recycle_settle::halted::finish::an_archived_predecessor_is_waited_for_and_finished_once_it_is_resumed,resume::tests::recycle_settle::halted::finish::a_pair_retired_before_the_boot_is_finished_with_the_boot_scope_by_a_recycle_too,resume::tests::recycle_settle::halted::finish::a_live_successor_owed_pair_never_blocks_a_recycle,resume::tests::recycle_settle::halted::finish::a_faulting_owed_pair_refuses_three_recycles_and_the_fourth_proceeds_with_an_alert,resume::tests::recycle_settle::halted::finish::a_stop_ends_the_background_finisher_and_leaves_the_hand_back_for_the_next_boot,resume::tests::recycle_settle::halted::finish::a_live_settle_whose_hand_back_fails_after_the_claim_is_finished_by_a_finisher,resume::tests::recycle_settle::halted::finish::the_settle_marker_and_the_retired_key_are_never_apart_across_a_failed_retirement
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=23 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=192dac80f996b501d7e52aba1d3326e0d2afe917	run=49125365472.1

@@ -1,0 +1,48 @@
+RAM-GATE FreePhysicalMemory=3217868KB min=524288KB waited=0s at 2026-12-06T17:21:45.696Z
+judgebox run, commit 420f34bc28d23326a9df7b858f6cb2e2d38afaed tree a2bed5fb2f4a1ef7dfb8f6913731e23ef05d2dd2 (card d75b088d, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11282808 kB
+== control (unmutated): loom-skills lib inject::tests  ran=42 failed=0
+== m5726 deliver-all-drops-the-agent-check  file=crates/loom-skills/src/inject.rs  filter=inject::tests
+-  (!locked_role || trust.trusted_for_locked_role(n)) && passes_capability_gate(n)
++  (!locked_role || trust.is_bundled(n) || trust.provenance(n) == Some(crate::provenance::Provenance::Human)) && passes_capability_gate(n)
+m5726 KILLED ran=42 failed=1
+test inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones ... FAILED
+test result: FAILED. 41 passed; 1 failed; 0 ignored; 0 measured; 223 filtered out; finished in 0.10s
+thread 'inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones' (2820526) panicked at crates/loom-skills/src/inject/tests.rs:276:5:
+  left: ["b-agent", "b-human", "b-pristine", "user-human"]
+ right: ["b-human", "b-pristine", "user-human"]
+== m5727 deliver-all-drops-the-human-branch  file=crates/loom-skills/src/inject.rs  filter=inject::tests
+-  (!locked_role || trust.trusted_for_locked_role(n)) && passes_capability_gate(n)
++  (!locked_role || trust.is_bundled(n) && trust.provenance(n) != Some(crate::provenance::Provenance::Agent)) && passes_capability_gate(n)
+m5727 KILLED ran=42 failed=2
+test inject::tests::a_locked_roles_deliver_all_default_withholds_an_agent_written_or_unstamped_user_skill ... FAILED
+test inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones ... FAILED
+test result: FAILED. 40 passed; 2 failed; 0 ignored; 0 measured; 223 filtered out; finished in 0.04s
+thread 'inject::tests::a_locked_roles_deliver_all_default_withholds_an_agent_written_or_unstamped_user_skill' (2821000) panicked at crates/loom-skills/src/inject/tests.rs:244:5:
+  left: ["worker"]
+ right: ["human-skill", "worker"]
+thread 'inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones' (2820999) panicked at crates/loom-skills/src/inject/tests.rs:276:5:
+== m5728 deliver-all-trusts-only-human-stamps  file=crates/loom-skills/src/inject.rs  filter=inject::tests
+-  (!locked_role || trust.trusted_for_locked_role(n)) && passes_capability_gate(n)
++  (!locked_role || trust.provenance(n) == Some(crate::provenance::Provenance::Human)) && passes_capability_gate(n)
+m5728 KILLED ran=42 failed=2
+test inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones ... FAILED
+test inject::tests::a_locked_roles_deliver_all_default_withholds_an_agent_written_or_unstamped_user_skill ... FAILED
+test result: FAILED. 40 passed; 2 failed; 0 ignored; 0 measured; 223 filtered out; finished in 0.07s
+thread 'inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones' (2821400) panicked at crates/loom-skills/src/inject/tests.rs:276:5:
+  left: ["b-human", "user-human"]
+ right: ["b-human", "b-pristine", "user-human"]
+thread 'inject::tests::a_locked_roles_deliver_all_default_withholds_an_agent_written_or_unstamped_user_skill' (2821401) panicked at crates/loom-skills/src/inject/tests.rs:244:5:
+== m5729 the-human-branch-is-flipped  file=crates/loom-skills/src/inject/trust.rs  filter=inject::tests
+-  || self.provenance(name) == Some(Provenance::Human)
++  || self.provenance(name) != Some(Provenance::Human)
+m5729 KILLED ran=42 failed=3
+test inject::tests::a_bundled_name_that_an_agent_stamped_is_withheld_from_a_locked_role_even_as_the_forced_doctrine_skill ... FAILED
+test inject::tests::a_locked_roles_deliver_all_default_withholds_an_agent_written_or_unstamped_user_skill ... FAILED
+test inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones ... FAILED
+thread 'inject::tests::a_bundled_name_that_an_agent_stamped_is_withheld_from_a_locked_role_even_as_the_forced_doctrine_skill' (2821741) panicked at crates/loom-skills/src/inject/tests.rs:264:5:
+  left: ["other", "platform-lead"]
+ right: ["other"]
+thread 'inject::tests::a_locked_roles_deliver_all_default_withholds_an_agent_written_or_unstamped_user_skill' (2821756) panicked at crates/loom-skills/src/inject/tests.rs:244:5:
+EXIT-mutants=0
+EXIT=0

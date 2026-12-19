@@ -1,0 +1,4 @@
+OK   m232-clear-by-id-drops-the-id  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-id-and-by-path: x clearing an id nothing is latched under lifts nothing and echoes the id -- expected [200,{"ok":true,"wasQuarantined":false,"id":"0000000000000000000  445s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

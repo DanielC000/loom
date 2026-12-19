@@ -1,0 +1,39 @@
+sourceTree=388d6927713fc1c96ab8de2d773e2dcb2430c28f
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m1126-pem-public-key-not-named	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m1127-parsed-public-key-not-refused	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m1128-ssh-parse-message-echoed-raw	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m1129-ssh-fault-response-leaks-the-error	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m1130-ssh-undefined-parse-result-throws	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m300-tool-input-schema-property-renamed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m301-tool-description-changed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m302-orchestration-input-schema-property-renamed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m303-platform-tool-description-changed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m319-worker-surface-description-changed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m320-setup-surface-description-changed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m321-auditor-surface-description-changed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m322-workspace-auditor-surface-description-changed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m323-assistant-surface-description-changed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m324-run-surface-description-changed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m325-only-the-managers-tasks-list-differs	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m327-question-ask-answers-with-another-key	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m335-idle-report-answers-with-keys-in-another-order	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m336-idle-report-same-keys-same-order-rewritten	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m364-manager-daemon-restart-description-changed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m365-platform-daemon-restart-description-changed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m366-linked-manager-peer-list-description-changed	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m4310-worker-park-me-and-job-tools-are-not-registered	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m4312-manager-park-unpark-resume-tools-are-not-registered	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m4380-lead-host-tools-absent-from-the-non-dev-tool-list	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m4381-lead-host-tools-absent-from-the-dev-tool-list	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m4805-gate-queue-drops-hosts	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m4806-events-search-valid-kinds-drop-host-gate	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m6062-the-clear-no-longer-sees-an-active-entry-that-names-a-corrupt-file	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m6063-a-kept-file-with-no-graduated-claimant-gets-the-shared-file-wording	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m6064-the-boot-stops-fanning-an-unmatched-corrupt-file-out-once-another-la	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m6223-the-by-project-kept-text-at-the-reporting-call-site-is-replaced	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset
+linux-m6224-the-pending-branch-kept-text-is-replaced	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=25561aa42e1c4a58f0c74a5b2a99127356f1edf4	run=unset.unset

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7078-the-stale-event-drops-the-project-id",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-files-one-stale-lock-event-per-lock-for-an-idle-vault-and-one-cleared-event-when-it-goes-and-never-removes-a-lock-or-flags-a-fresh-one",
+  "check": "(S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expected [\"ff8d8968-7515-43aa-948b-254a49f2f7d2\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Bv9qyc\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-Bv9qyc\\\\.git\\\\index.lock\",\"Make sure no editor or git GUI is actually mid",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expected [\"b7f737a2-edcb-4ecd-9795-4494e9cc3e3f\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-wTIfoa\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-wTIfoa\\\\.git\\\\index.lock\",\"Make sure no editor or git GUI is actually mid",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(S) the stale event names the project, the repository, the lock, the caveat and the removal command, and carries no message corroboration -- expected [\"654f1563-c421-459f-af29-7f4941820c8e\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-SyAQ3S\",\"<home>\\\\AppData\\\\Local\\\\Temp\\\\ljr-SyAQ3S\\\\.git\\\\index.lock\",\"Make sure no editor or git GUI is actually mid",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "87b23935bd2a469eadcc2e27cf93d8fd189d8971",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T10:24:00.968Z"
+ }
+]

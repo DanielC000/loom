@@ -1,0 +1,54 @@
+RAM-GATE FreePhysicalMemory=2738088KB min=524288KB waited=0s at 2026-12-12T07:35:45.968Z
+judgebox run, commit 7f842330f122c83a771825008f3f999684ece1a8 tree 860510e059fa3ab762deacc718da77602c46210d (card f9e197c0, leg loop, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: sh judge/runs/f9e197c0/loop.sh 400 16 6
+MEM MemAvailable: 10207584 kB
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 55.96s
+  Executable tests/boot_order.rs (target/debug/deps/boot_order-43340e0cc5d20580)
+BIN=<home>/loom-judge/f9e197c0-loop-5380/target/debug/deps/boot_order-43340e0cc5d20580 iterations=400 test-threads=16 burners=6 filter=<whole binary>
+burner pids: 1286920 1286921 1286922 1286923 1286924 1286925
+RUN 6 FAILED rc=101
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-snapshot-mtime-1290790/daemon.lock)
+      1 test recovery::the_archive_backstop_refreshes_an_older_snapshot_and_leaves_a_newer_one ... FAILED
+RUN 8 FAILED rc=101
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-derive-codex-1292051/daemon.lock)
+      1 test recovery::a_codex_worker_with_a_dead_stamp_is_derived_and_keeps_its_stamp ... FAILED
+RUN 10 FAILED rc=101
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-snapshot-link-1293423/daemon.lock)
+      1 test recovery::the_archive_backstop_never_writes_through_a_link_out_of_the_archives ... FAILED
+RUN 19 FAILED rc=101
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-snapshot-mtime-1298009/daemon.lock)
+      1 test recovery::the_archive_backstop_refreshes_an_older_snapshot_and_leaves_a_newer_one ... FAILED
+RUN 33 FAILED rc=101
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-recheck-1306990/daemon.lock)
+      1 test recovery::the_recheck_reads_the_task_the_manager_and_the_stop_fresh ... FAILED
+RUN 41 FAILED rc=101
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-derive-twice-1311394/daemon.lock)
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-reconcile-1311394/daemon.lock)
+      1 test a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them ... FAILED
+      1 test recovery::a_second_boot_derives_nothing_because_nothing_is_left_live ... FAILED
+RUN 47 FAILED rc=101
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-snapshot-link-1314469/daemon.lock)
+      1 test recovery::the_archive_backstop_never_writes_through_a_link_out_of_the_archives ... FAILED
+RUN 56 FAILED rc=101
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-refused-writes-nothing-1319298/daemon.lock)
+      1 test a_boot_refused_by_the_home_lock_writes_nothing_under_the_home ... FAILED
+RUN 73 FAILED rc=101
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-derive-twice-1333554/daemon.lock)
+      1 test recovery::a_second_boot_derives_nothing_because_nothing_is_left_live ... FAILED
+RUN 75 FAILED rc=101
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-derive-codex-1334606/daemon.lock)
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-snapshot-mtime-1334606/daemon.lock)
+      1 test recovery::a_codex_worker_with_a_dead_stamp_is_derived_and_keeps_its_stamp ... FAILED
+      1 test recovery::the_archive_backstop_refreshes_an_older_snapshot_and_leaves_a_newer_one ... FAILED
+RUN 76 FAILED rc=101
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-first-run-has-project-1335086/daemon.lock)
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-snapshot-link-1335086/daemon.lock)
+      1 test an_ordinary_project_stops_the_first_run_and_stamps_nothing_even_when_suppressed ... FAILED
+      1 test recovery::the_archive_backstop_never_writes_through_a_link_out_of_the_archives ... FAILED
+RUN 77 FAILED rc=101
+      1     another daemon already holds this home (<home>/loom-judge/f9e197c0-loop-5380/target/tmp/boot-snapshot-mtime-1335741/daemon.lock)
+      1 test recovery::the_archive_backstop_refreshes_an_older_snapshot_and_leaves_a_newer_one ... FAILED
+BURST-CAP reached after 78 runs
+LOOP-DONE runs=78 failed=12 runs-that-waited-out-a-refusal=0 elapsed=542s
+EXIT-loop=1
+EXIT=1

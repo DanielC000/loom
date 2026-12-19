@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13570908KB min=2621440KB waited=2s at 2026-12-17T09:52:38.717Z
+OK   m8003-pristine-refresh-treats-a-short-prompt-as-stale-r25  exit=1  killed (rule-3 confirmed) by db-the-seeded-platform-prompts-refresh-to-the-current-text-from-every-earlier-shipped-value-and-an-edited-or-foreign-prompt-is-left-alone: x (2) a from-scratch prompt is left untouched (TS L149) -- expected "A prompt the user wrote from scratch." got "Load your **/platform-lead** doctrine  51s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

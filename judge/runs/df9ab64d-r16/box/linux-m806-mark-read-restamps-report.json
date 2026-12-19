@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m806-mark-read-restamps",
+  "firstPass": "killed",
+  "scenario": "db-legacy-questions-columns-migrate-in-place",
+  "check": "marking it again reports nothing updated -- expected {\"updated\":[]} got {\"updated\":[\"9abc590a-d682-4d10-912f-e270fef302a3\"]}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "marking it again reports nothing updated -- expected {\"updated\":[]} got {\"updated\":[\"19d1b0c5-0061-4b52-8083-8257b874463f\"]}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "marking it again reports nothing updated -- expected {\"updated\":[]} got {\"updated\":[\"ab703bf6-5510-4d15-8035-42c167812cea\"]}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8d40915cde7b633b992e92a7e3c048b520ee707b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T09:42:26.791Z"
+ }
+]

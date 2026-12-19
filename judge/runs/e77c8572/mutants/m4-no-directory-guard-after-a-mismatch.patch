@@ -1,0 +1,14 @@
+diff --git a/crates/loom-engine/src/trust_lock.rs b/crates/loom-engine/src/trust_lock.rs
+--- a/crates/loom-engine/src/trust_lock.rs
++++ b/crates/loom-engine/src/trust_lock.rs
+@@ -307,10 +307,6 @@ impl<P: LockPlatform> TrustLock<P> {
+                     },
+                 }
+             }
+-            if stat.is_dir {
+-                reason = Some(directory_reason(lock, skipped));
+-                break;
+-            }
+             let key = format!("{}:{}:{}", lock.display(), stat.identity.dev, stat.identity.ino);
+             if self.known_stuck.lock().unwrap_or_else(PoisonError::into_inner).contains(&key) {
+                 reason = Some(format!(

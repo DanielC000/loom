@@ -1,0 +1,64 @@
+RAM-GATE FreePhysicalMemory=2116508KB min=524288KB waited=1s at 2026-12-10T12:16:26.684Z
+judgebox run, commit 3f78c9c0baf72b2aa45de7252a65d75faaaab6c5 tree 193ecb6ee38166e91f9b65dcc7e42eef7cffa7ac (card d391f809, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10983704 kB
+== control (unmutated): loom lib canonical_git::  ran=22 failed=0
+== m6824 the-optional-locks-pin-is-never-pushed  file=crates/loom/src/canonical_git/env.rs  filter=canonical_git::
+-      out.push((OPTIONAL_LOCKS.into(), "0".into()));
++      let _unpinned = ();
+m6824 KILLED ran=22 failed=2
+test canonical_git::index_lock_tests::canonical_env_pins_optional_locks_to_zero_in_any_windows_spelling_and_keeps_one_entry ... FAILED
+test canonical_git::index_lock_tests::a_canonical_status_on_a_stat_stale_index_leaves_the_index_untouched_even_under_an_ambient_one ... FAILED
+test result: FAILED. 20 passed; 2 failed; 0 ignored; 0 measured; 446 filtered out; finished in 0.54s
+thread 'canonical_git::index_lock_tests::canonical_env_pins_optional_locks_to_zero_in_any_windows_spelling_and_keeps_one_entry' (3807605) panicked at crates/loom/src/canonical_git/index_lock_tests.rs:71:5:
+  left: 0
+ right: 1
+thread 'canonical_git::index_lock_tests::a_canonical_status_on_a_stat_stale_index_leaves_the_index_untouched_even_under_an_ambient_one' (3807603) panicked at crates/loom/src/canonical_git/index_lock_tests.rs:98:5:
+== m6825 an-ambient-optional-locks-is-not-stripped  file=crates/loom/src/canonical_git/env.rs  filter=canonical_git::
+-  || named(k, OPTIONAL_LOCKS, windows)
++  || false
+m6825 KILLED ran=22 failed=1
+test canonical_git::index_lock_tests::canonical_env_pins_optional_locks_to_zero_in_any_windows_spelling_and_keeps_one_entry ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 446 filtered out; finished in 0.54s
+thread 'canonical_git::index_lock_tests::canonical_env_pins_optional_locks_to_zero_in_any_windows_spelling_and_keeps_one_entry' (3808123) panicked at crates/loom/src/canonical_git/index_lock_tests.rs:71:5:
+  left: 2
+ right: 1
+== m6826 the-optional-locks-pin-is-one  file=crates/loom/src/canonical_git/env.rs  filter=canonical_git::
+-  (OPTIONAL_LOCKS.into(), "0".into())
++  (OPTIONAL_LOCKS.into(), "1".into())
+m6826 KILLED ran=22 failed=2
+test canonical_git::index_lock_tests::canonical_env_pins_optional_locks_to_zero_in_any_windows_spelling_and_keeps_one_entry ... FAILED
+test canonical_git::index_lock_tests::a_canonical_status_on_a_stat_stale_index_leaves_the_index_untouched_even_under_an_ambient_one ... FAILED
+test result: FAILED. 20 passed; 2 failed; 0 ignored; 0 measured; 446 filtered out; finished in 0.54s
+thread 'canonical_git::index_lock_tests::canonical_env_pins_optional_locks_to_zero_in_any_windows_spelling_and_keeps_one_entry' (3808858) panicked at crates/loom/src/canonical_git/index_lock_tests.rs:72:5:
+  left: "1"
+ right: "0"
+thread 'canonical_git::index_lock_tests::a_canonical_status_on_a_stat_stale_index_leaves_the_index_untouched_even_under_an_ambient_one' (3808856) panicked at crates/loom/src/canonical_git/index_lock_tests.rs:98:5:
+== m6827 the-auto-refresh-pair-is-dropped-from-the-canonical-config  file=crates/loom/src/canonical_git.rs  filter=canonical_git::
+-  const CANONICAL_CONFIG: [&str; 3] = ["core.useReplaceRefs=false", "core.commitGraph=false", "diff.autoRefreshIndex=false"];
++  const CANONICAL_CONFIG: [&str; 2] = ["core.useReplaceRefs=false", "core.commitGraph=false"];
+m6827 KILLED ran=22 failed=1
+test canonical_git::index_lock_tests::canonical_diffs_on_a_stat_stale_index_leave_the_index_untouched ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 446 filtered out; finished in 0.81s
+thread 'canonical_git::index_lock_tests::canonical_diffs_on_a_stat_stale_index_leave_the_index_untouched' (3809743) panicked at crates/loom/src/canonical_git/index_lock_tests.rs:117:9:
+  left: [68, 73, 82, 67, 0, 0, 0, 2, 0, 0, 0, 40, 107, 26, 152, 159, 44, 233, 121, 118, 107, 26, 152, 214, 44, 246, 212, 174, 0, 1, 3, 2, 0, 244, 1, 50, 0, 0, 129, 164, 0, 0, 3, 232, 0, 0, 3, 232, 0, 0, 0, 2, 88, 123, 230, 180, 195, 249, 63, 147, 196, 137, 192, 17, 27, 186, 85, 150, 20, 122, 38, 203
+ right: [68, 73, 82, 67, 0, 0, 0, 2, 0, 0, 0, 40, 107, 26, 152, 159, 44, 105, 192, 218, 107, 26, 152, 209, 44, 105, 217, 103, 0, 1, 3, 2, 0, 244, 1, 50, 0, 0, 129, 164, 0, 0, 3, 232, 0, 0, 3, 232, 0, 0, 0, 2, 88, 123, 230, 180, 195, 249, 63, 147, 196, 137, 192, 17, 27, 186, 85, 150, 20, 122, 38, 203
+== m6828 the-auto-refresh-pair-says-true  file=crates/loom/src/canonical_git.rs  filter=canonical_git::
+-  "diff.autoRefreshIndex=false"]
++  "diff.autoRefreshIndex=true"]
+m6828 KILLED ran=22 failed=1
+test canonical_git::index_lock_tests::canonical_diffs_on_a_stat_stale_index_leave_the_index_untouched ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 446 filtered out; finished in 0.53s
+thread 'canonical_git::index_lock_tests::canonical_diffs_on_a_stat_stale_index_leave_the_index_untouched' (3810567) panicked at crates/loom/src/canonical_git/index_lock_tests.rs:117:9:
+  left: [68, 73, 82, 67, 0, 0, 0, 2, 0, 0, 0, 40, 107, 26, 152, 163, 20, 143, 194, 209, 107, 26, 152, 218, 20, 161, 9, 118, 0, 1, 3, 2, 0, 244, 1, 86, 0, 0, 129, 164, 0, 0, 3, 232, 0, 0, 3, 232, 0, 0, 0, 2, 88, 123, 230, 180, 195, 249, 63, 147, 196, 137, 192, 17, 27, 186, 85, 150, 20, 122, 38, 203, 
+ right: [68, 73, 82, 67, 0, 0, 0, 2, 0, 0, 0, 40, 107, 26, 152, 163, 20, 67, 119, 212, 107, 26, 152, 213, 20, 82, 92, 115, 0, 1, 3, 2, 0, 244, 1, 86, 0, 0, 129, 164, 0, 0, 3, 232, 0, 0, 3, 232, 0, 0, 0, 2, 88, 123, 230, 180, 195, 249, 63, 147, 196, 137, 192, 17, 27, 186, 85, 150, 20, 122, 38, 203, 0
+== m6829 the-optional-locks-strip-ignores-the-windows-spelling  file=crates/loom/src/canonical_git/env.rs  filter=canonical_git::
+-  || named(k, OPTIONAL_LOCKS, windows)
++  || named(k, OPTIONAL_LOCKS, false)
+m6829 KILLED ran=22 failed=1
+test canonical_git::index_lock_tests::canonical_env_pins_optional_locks_to_zero_in_any_windows_spelling_and_keeps_one_entry ... FAILED
+test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 446 filtered out; finished in 0.56s
+thread 'canonical_git::index_lock_tests::canonical_env_pins_optional_locks_to_zero_in_any_windows_spelling_and_keeps_one_entry' (3811050) panicked at crates/loom/src/canonical_git/index_lock_tests.rs:78:5:
+  left: 2
+ right: 1
+EXIT-mutants=0
+EXIT=0

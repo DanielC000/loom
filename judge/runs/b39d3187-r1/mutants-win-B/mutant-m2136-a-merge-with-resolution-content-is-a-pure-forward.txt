@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-fsgit-r4-batch.mjs:14<-b1-fsgit-r4-batch.mjs:47 merge_batch: went pending (op ef83a64d-ed73-48ef-a8a1-c36d806369a5)
+FAIL  merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main  merge_batch lands a branch whose own merge commit only forwards main, with its own commits and no merge commit on main, and drops a branch whose merge brings a side branch main does not have, naming the merge sha and telling it to rebase onto main, while the good branch still lands  (10 checks, 138420ms)
+        x (3) the hand-resolved merge is left out, its reason naming the merge sha and conflict-resolution content, not unreachability, and the rebase remedy -- [{"workerSessionId":"ed56d0a4-ebd3-42cb-b7a5-32e65541c70b","reason":"loom/d69597c35f20: merge commit f64f015 merges 19977ae, which is not reachable from main — rebase onto main","started":true},{"workerSessionId":"a5d10272-bcd2-49d6-af22-90ae6440e19b","reason":"loom/10cda4250512: conflict cherry-picking 8ddac78 onto the batch","started":true},{"workerSessionId":"f0cfc420-447f-47a1-9b51-46956aa2f613","reason":"loom/9974ead110ba: landed content diverges from the expected merge of its reviewed tip 1f1c951 on 1 path(s) (extra-in-merge.txt) — a merge commit in its range may have reverted content that a non-merge commit then re-landed; dropping this branch","started":true}]
+        x (3b) a textually clean merge that adds a file of its own is left out too, naming resolution content -- [{"workerSessionId":"ed56d0a4-ebd3-42cb-b7a5-32e65541c70b","reason":"loom/d69597c35f20: merge commit f64f015 merges 19977ae, which is not reachable from main — rebase onto main","started":true},{"workerSessionId":"a5d10272-bcd2-49d6-af22-90ae6440e19b","reason":"loom/10cda4250512: conflict cherry-picking 8ddac78 onto the batch","started":true},{"workerSessionId":"f0cfc420-447f-47a1-9b51-46956aa2f613","reason":"loom/9974ead110ba: landed content diverges from the expected merge of its reviewed tip 1f1c951 on 1 path(s) (extra-in-merge.txt) — a merge commit in its range may have reverted content that a non-merge commit then re-landed; dropping this branch","started":true}]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:46424) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-drops-a-branch-whose-merge-commit-is-not-a-pure-forward-of-main-1796065234226.log
+
+EXIT=1

@@ -1,0 +1,14 @@
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  worker-park-is-no-unexpected-exit-and-does-not-resolve-an-awaiting-review-report-while-a-stop-resolves-it  a parked worker draws no exited-without-report event while an ordinary worker that exits unreported does, and the worker_list row of a parked worker whose done report awaits review still reads awaiting review while the row of a worker stopped with the same report does not  (8 checks, 92611ms)
+        x parking left the done report awaiting review, and the parked worker is exited and unarchived -- expected ["done",true,"exited",false] got [null,false,"exited",false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:29568) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] worker-park-is-no-unexpected-exit-and-does-not-resolve-an-awaiting-review-report-while-a-stop-resolves-it: kept <home>\AppData\Local\Temp\judge-failures\worker-park-is-no-unexpected-exit-and-does-not-resolve-an-awaiting-review-report-1796449272064.log
+
+EXIT=1

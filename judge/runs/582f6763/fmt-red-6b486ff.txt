@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=4442136KB min=524288KB waited=0s at 2026-12-16T01:42:03.669Z
+# MemAvailable=7371264kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 6b486ffa604529631b0a4aeaf9c11cf3167ad1ed
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-582f6763-r6/tree/crates/loom/tests/boot_order.rs:1899:
+     pause.pause("m1");
+     assert_eq!(next().await?, serde_json::json!({ "t": "status", "pausedScopes": ["m1"], "schedulerEnabled": true }));
+     state.orchestration.pause.resume("m1");
+-    assert_eq!(next().await?, serde_json::json!({ "t": "status", "pausedScopes": [], "schedulerEnabled": true }), "the state serves the same latch");
++    assert_eq!(
++        next().await?,
++        serde_json::json!({ "t": "status", "pausedScopes": [], "schedulerEnabled": true }),
++        "the state serves the same latch"
++    );
+     state.store.close().await;
+     Ok(())
+ }
+EXIT=1
+EXIT=0

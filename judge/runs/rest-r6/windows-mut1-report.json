@@ -1,0 +1,266 @@
+[
+ {
+  "id": "m2531-notice-dismiss-with-nothing-to-dismiss-signals-two-hundred-ms-late",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-questions-signal-is-one-contentless-frame-per-inbox-change-and-none-for-a-no-op",
+  "check": "(5) a trailing quiet round, after a 1000 ms settle that bounds how late a frame from the last no-op can be, sees no late frame either -- expected [] got [{\"t\":\"questions\"}]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5) a trailing quiet round, after a 1000 ms settle that bounds how late a frame from the last no-op can be, sees no late frame either -- expected [] got [{\"t\":\"questions\"}]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5) a trailing quiet round, after a 1000 ms settle that bounds how late a frame from the last no-op can be, sees no late frame either -- expected [] got [{\"t\":\"questions\"}]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ },
+ {
+  "id": "m2533-permanent-delete-always-reports-no-sessions",
+  "firstPass": "killed",
+  "scenario": "rest-project-and-agent-delete-are-blocked-while-a-session-is-live-then-take-their-own-rows-and-spare-a-sibling",
+  "check": "(E) the permanent delete answers ok with the project id, that its agents went and the one session it still held (the agent delete took the other), and its backup under the pre-purge dir -- expected [2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(E) the permanent delete answers ok with the project id, that its agents went and the one session it still held (the agent delete took the other), and its backup under the pre-purge dir -- expected [2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(E) the permanent delete answers ok with the project id, that its agents went and the one session it still held (the agent delete took the other), and its backup under the pre-purge dir -- expected [2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ },
+ {
+  "id": "m2534-event-frame-carries-a-seq",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-event-push-is-one-frame-per-audit-row-and-equals-the-row-rest-reads",
+  "check": "(1) the idle_report frame's event deep-equals the one row REST reads for that id, which carries no seq -- expected [1,{\"id\":\"ed723867-46e9-44ec-86ae-a420bb8403f0\",\"ts\":\"2026-11-24T06:57:48.149Z\",\"mana",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the idle_report frame's event deep-equals the one row REST reads for that id, which carries no seq -- expected [1,{\"id\":\"01d6f92f-c91e-4f39-a29b-94718351a13b\",\"ts\":\"2026-11-24T06:57:56.267Z\",\"mana",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the idle_report frame's event deep-equals the one row REST reads for that id, which carries no seq -- expected [1,{\"id\":\"f797dac6-3575-451b-8139-19799d1864fa\",\"ts\":\"2026-11-24T06:58:04.475Z\",\"mana",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ },
+ {
+  "id": "m2535-durable-event-frame-is-built-from-the-unstamped-detail",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-event-push-is-one-frame-per-audit-row-and-equals-the-row-rest-reads",
+  "check": "(2) the manager_manage frame's event deep-equals that stamped REST row, detail and all -- expected {\"id\":\"5a4110cd-d352-46a3-9aeb-c7cba52bf9a5\",\"ts\":\"2026-11-24T06:58:30.468Z\",\"managerSessionId\":\"600b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) the manager_manage frame's event deep-equals that stamped REST row, detail and all -- expected {\"id\":\"794dd126-a5f6-40de-a6a9-83a2b5ba7282\",\"ts\":\"2026-11-24T06:58:38.608Z\",\"managerSessionId\":\"bb56",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) the manager_manage frame's event deep-equals that stamped REST row, detail and all -- expected {\"id\":\"644e02d0-c207-4f3d-b095-78ab789193f6\",\"ts\":\"2026-11-24T06:58:46.822Z\",\"managerSessionId\":\"9446",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ },
+ {
+  "id": "m2536-event-frame-names-the-event-id-as-the-manager",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-event-push-is-one-frame-per-audit-row-and-equals-the-row-rest-reads",
+  "check": "(1) the idle_report frame is exactly {t, managerId, event}, its managerId the row's manager -- expected [[\"event\",\"managerId\",\"t\"],\"event\",\"2dad9d03-f003-41d6-ba29-f2d71b3d73d3\"] got [[\"event\",\"manage",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the idle_report frame is exactly {t, managerId, event}, its managerId the row's manager -- expected [[\"event\",\"managerId\",\"t\"],\"event\",\"61359c25-35dd-40df-8ade-7ffa625f3608\"] got [[\"event\",\"manage",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the idle_report frame is exactly {t, managerId, event}, its managerId the row's manager -- expected [[\"event\",\"managerId\",\"t\"],\"event\",\"1439e6c6-ea1b-4e3c-9f42-ead5837a962b\"] got [[\"event\",\"manage",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ },
+ {
+  "id": "m2537-event-frame-is-pushed-twice",
+  "firstPass": "killed",
+  "scenario": "ws-fleet-event-push-is-one-frame-per-audit-row-and-equals-the-row-rest-reads",
+  "check": "(3) each of the two rows was pushed exactly once -- expected [1,1] got [2,2]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) each of the two rows was pushed exactly once -- expected [1,1] got [2,2]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) each of the two rows was pushed exactly once -- expected [1,1] got [2,2]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "754c9495e7e504d3e732f6ab23e087ed1ab34958",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-24T05:34:35.462Z"
+ }
+]

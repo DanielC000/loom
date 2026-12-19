@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=4401300KB min=524288KB waited=0s at 2026-12-13T17:07:26.537Z
+judgebox run, commit ef08dff70acdd0425c588069c7da2a96c23adeba tree 5995aa6acd178d0cbf5167891224937baca9a366 (card b9cb561b, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/b9cb561b/mutants.json m7429
+MEM MemAvailable: 10755492 kB
+== control (unmutated): loom lib a_marker_that_fails_for_one_pair_ends_no_pairs_episode  ran=1 failed=0
+== m7429 T2: the episode markers are written one by one, so one pair's failure leaves another pair's marker  file=crates/loom/src/recycle/owed.rs  filter=a_marker_that_fails_for_one_pair_ends_no_pairs_episode
+-  if let Err(error) = self.store.event_append_all(markers).await {
++  if let Err(error) = async { let markers: Vec<loom_store::EventInput> = markers; for marker in markers { self.store.event_append(marker).await?; } Ok::<(), loom_store::StoreError>(()) }.await {
+m7429 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::halted::owed::a_marker_that_fails_for_one_pair_ends_no_pairs_episode ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 886 filtered out; finished in 0.64s
+thread 'resume::tests::recycle_settle::halted::owed::a_marker_that_fails_for_one_pair_ends_no_pairs_episode' (2596846) panicked at crates/loom/src/resume/tests/recycle_settle/halted/owed.rs:238:5:
+  left: 1
+ right: 0
+EXIT-mutants=0
+EXIT=0

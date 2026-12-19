@@ -1,0 +1,17 @@
+sourceTree=9ce1ee63dceacb170a29004069234ce245f9f76b
+snapshotTree=13ebd594efbbd7b8e96dca98a89f45818a9db0af
+jobsPlanned=1
+mode=cargo
+tag=4deac1f1-r2-session-gateway
+oses=windows
+packages=loom-session,loom-gateway
+locked=true
+testFilter=actor::tests,tests::a_resume,usage_routes
+expectTests=actor::tests::a_rate_limited_stop_failure_ends_the_turn_and_holds_the_queue_undrained,actor::tests::a_resume_lifts_the_hold_and_replays_the_killed_turn_ahead_of_the_held_queue,actor::tests::a_second_resume_never_sends_a_finished_turn_again,actor::tests::a_resume_on_a_busy_session_replays_nothing,actor::tests::a_replay_on_a_stopping_session_is_queued_not_written,actor::tests::a_stop_failure_that_is_not_a_cap_ends_the_turn_and_drains_without_holding,tests::a_resume_dropped_after_its_send_still_replays_the_killed_turn_exactly_once,usage_routes::tests::a_session_clear_that_cannot_drop_the_record_answers_its_text,usage_routes::tests::a_global_clear_that_cannot_drop_the_record_answers_its_text_and_not_a_success
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=52 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=d8e3d98648d649e2659cf4bc90d2a15fb9d97de0	run=49997146006.1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7891-the-persona-reinject-is-typed-twice-after-a-new",
+  "firstPass": "killed",
+  "scenario": "pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history",
+  "check": "and still once after a later owner line has been typed and its turn ended -- expected 1 got 2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "and still once after a later owner line has been typed and its turn ended -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "and still once after a later owner line has been typed and its turn ended -- expected 1 got 2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4aa4e92ae7e5c1398d6c043e8666fae9c0def20f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T07:18:42.840Z"
+ }
+]

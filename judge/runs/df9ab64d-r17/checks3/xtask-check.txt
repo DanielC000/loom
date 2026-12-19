@@ -1,0 +1,3 @@
+RAM-READ FreePhysicalMemory=5566024KB
+xtask check: ok
+EXIT=0

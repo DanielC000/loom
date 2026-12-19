@@ -1,0 +1,15 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "expectTests": [
+    "the_home_is_free_the_moment_a_booted_stores_close_returns",
+    "recovery::the_early_settle_reconcile_runs_before_the_stale_reconcile_so_the_derivation_sees_the_corrected_lineage",
+    "recovery::a_second_boot_derives_nothing_because_nothing_is_left_live",
+    "a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them",
+    "a_refusal_by_the_home_is_retried_and_counted",
+    "any_other_error_is_returned_at_once_and_a_refusal_that_never_ends_fails_at_the_deadline"
+  ],
+  "tag": "f9e197c0-cargo",
+  "retention_days": 7
+}

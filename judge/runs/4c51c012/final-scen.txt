@@ -1,0 +1,37 @@
+RAM-GATE FreePhysicalMemory=6578676KB min=524288KB waited=0s at 2026-12-13T17:28:31.389Z
+MemAvailable MemAvailable:   11002184 kB
+LEG build
+   Compiling loom v0.0.0 (<home>/loom-judge/4c51c012-r1/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 27.02s
+EXIT=0
+LEG install
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.1s using pnpm v10.6.4
+EXIT=0
+LEG scenarios (target rust)
+FAIL  contract-tools-list-manager  a manager session's loom-tasks and loom-orchestration tools/list are pinned in full  (7 checks, 3227ms)
+        x golden tasks -- contract-tools-list-plain.tasks.json
+golden 748 lines, actual 136 lines; first difference at line 3
+        x golden orchestration -- contract-tools-list-manager.orchestration.json
+golden 1699 lines, actual 1516 lines; first difference at line 28
+FAIL  contract-tools-list-worker  a worker session's loom-tasks and loom-orchestration tools/list are pinned in full  (0 checks, 2851ms)
+        ! Error: worker_spawn failed: null |     at Ctx.worker (file://<home>/loom-judge/4c51c012-r1/judge/lib/runner.mjs:224:62) |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async Object.run (file://<home>/loom
+FAIL  contract-tools-list-manager-supervised  a manager's loom-orchestration tools/list on a supervised daemon (LOOM_SUPERVISED=1), with daemon_restart, is pinned in full  (7 checks, 6096ms)
+        x golden tasks -- contract-tools-list-plain.tasks.json
+golden 748 lines, actual 136 lines; first difference at line 3
+        x golden orchestration -- contract-tools-list-manager-supervised.orchestration.json
+golden 1726 lines, actual 1540 lines; first difference at line 28
+FAIL  contract-tools-list-manager-linked  a manager of a project linked to another project also gets the peer tools; its loom-orchestration tools/list is pinned in full  (9 checks, 2930ms)
+        x golden tasks -- contract-tools-list-plain.tasks.json
+golden 748 lines, actual 136 lines; first difference at line 3
+        x golden orchestration -- contract-tools-list-manager-linked.orchestration.json
+golden 1756 lines, actual 1564 lines; first difference at line 28
+FAIL  mcp-conformance-suite  the pinned MCP conformance suite's per-check results against each router mount match the recorded baseline  (4 checks, 8064ms)
+        x golden loom-tasks -- mcp-conformance-suite.loom-tasks.json
+golden 147 lines, actual 147 lines; first difference at line 16
+        x golden loom-orchestration -- mcp-conformance-suite.loom-orchestration.json
+golden 147 lines, actual 147 lines; first difference at line 16
+        ! Error: session start failed 501: {"error":"not supported by this build yet: starting a platform session"} |     at Ctx._startOnce (file://<home>/loom-judge/4c51c012-r1/judge/lib/runner.mjs:143:53) |     at process.processTicksAndRejections (node:inte
+DONE
+EXIT=0

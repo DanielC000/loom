@@ -1,0 +1,32 @@
+RAM-GATE FreePhysicalMemory=31438704KB min=524288KB waited=1s at 2026-12-19T06:45:08.502Z
+judgebox run, commit 0b6a505ab026e6130a2c3ac21f9c2b83748c571b tree 6a70a92b8b6a177e4476a1ad7c7388ef801c45eb (card 2ed7a0d0, leg loom-rest, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 97149992
+MEM MemAvailable: 11061288 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-sqlite-handle)
+   Compiling loom v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-rest-0b6a505ab026/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 30s
+     Running unittests src/lib.rs (<home>/loom-judge/2ed7a0d0-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 1029 tests
+test background::tests::the_background_ends_tickers_then_recovery_then_watchers_then_nudges_then_recycler ... ok
+test boot::pin_tests::a_backup_source_opened_in_another_home_while_the_directories_were_renamed_is_refused_after_they_come_back ... ok
+test boot::pin_tests::a_backup_source_opened_in_another_home_while_the_link_was_away_is_refused_after_the_link_comes_back ... ok
+test boot::pin_tests::a_backup_source_opened_while_the_directories_were_renamed_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_backup_source_opened_while_the_link_was_away_really_holds_the_other_homes_file ... ok
+test boot::pin_tests::a_held_lock_moved_along_with_a_retargeted_home_is_refused_by_the_pin_alone ... ok
+test boot::pin_tests::a_lock_file_swapped_for_a_link_to_the_protected_lock_is_refused_before_the_skill_seed ... ok
+test boot::pin_tests::a_loom_db_that_is_a_link_is_refused_with_its_own_reason ... ok
+RUN-TIMEOUT after 555000ms
+EXIT=124

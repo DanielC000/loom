@@ -1,0 +1,12 @@
+{
+  "mode": "mutants",
+  "oses": [
+    "linux",
+    "windows"
+  ],
+  "mutants": [
+    "m8781-the-settle-notice-goes-to-the-session-that-started-the-op-rejected-only"
+  ],
+  "tag": "ec1fe86d-r15d-mut",
+  "retention_days": 7
+}

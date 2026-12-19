@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8106-pending-field-for-ordinary-kickoffs",
+  "firstPass": "killed",
+  "scenario": "mcp-large-held-kickoff-reads-pending-on-worker-list-and-status-and-an-ordinary-one-does-not",
+  "check": "(4) an ordinary-sized held kickoff reads null on worker_list -- expected null got {\"composerDirtyLen\":772,\"windowMs\":60000,\"sinceMs\":30159}",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) an ordinary-sized held kickoff reads null on worker_list -- expected null got {\"composerDirtyLen\":772,\"windowMs\":60000,\"sinceMs\":26904}",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) an ordinary-sized held kickoff reads null on worker_list -- expected null got {\"composerDirtyLen\":772,\"windowMs\":60000,\"sinceMs\":26127}",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "3a1dc23e226f1c71f605a1760766b7c6c5976c9e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T10:38:18.543Z"
+ }
+]

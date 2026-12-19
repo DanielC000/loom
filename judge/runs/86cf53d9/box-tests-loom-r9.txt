@@ -1,0 +1,522 @@
+RAM-GATE FreePhysicalMemory=30062064KB min=524288KB waited=0s at 2026-12-19T13:03:44.740Z
+# source sha (git get-tar-commit-id of the uploaded archive): 9e6d2396467b0f7e34979738e0b7c7c920758e73
+# leg: tests-loom  args: spawn:: env:: start:: prepare
+DISK-FREE-KB 76696680
+MEM MemAvailable: 11269148 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-sqlite-handle)
+   Compiling loom v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/86cf53d9-r9/tree-tests-loom/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 17s
+     Running unittests src/lib.rs (<home>/loom-judge/86cf53d9-target/debug/deps/loom-bcff52a59a79df69)
+
+running 349 tests
+test env::tests::a_segment_ending_in_a_dot_or_space_is_found_and_dots_that_fold_away_are_not ... ok
+test env::tests::a_bad_segment_is_named_after_the_spelling_that_holds_it_else_the_working_directory ... ok
+test env::tests::an_empty_env_has_the_ts_defaults_for_the_paths ... ok
+test env::tests::a_loom_value_that_is_not_unicode_is_an_error_and_other_names_are_skipped ... ok
+test env::tests::an_infinite_ms_value_is_the_longest_timer_and_an_infinite_count_stays_infinite ... ok
+test env::tests::a_numeric_knob_replaces_zero_blank_and_nan_and_keeps_a_real_value ... ok
+test env::tests::infinity_stays_for_a_tolerance_or_rate_and_clamps_for_a_timer_delay ... ok
+test env::tests::the_debug_output_names_inherited_variables_but_never_their_values ... ok
+test env::tests::the_home_falls_back_to_the_user_home_then_the_os_and_errors_without_either ... ok
+test env::tests::packaged_is_a_three_state ... ok
+test env::tests::the_inherited_snapshot_keeps_every_variable_including_non_loom_ones ... ok
+test env::tests::the_npm_registry_defaults_and_loses_trailing_slashes ... ok
+test env::tests::port_zero_is_a_port_and_blank_is_the_default ... ok
+test env::tests::unix_names_are_case_sensitive ... ok
+test env::tests::finite_positive_reads_fall_back_on_zero_negative_and_infinity ... ok
+test env::tests::the_settle_timeout_defaults_to_the_longer_boot_wait_plus_ten_seconds ... ok
+test spawn::attribution::tests::the_matcher_is_byte_equal_to_the_literal_read_off_the_reference ... ok
+test env::tests::an_optional_interval_is_none_unless_it_is_a_nonzero_number ... ok
+test spawn::attribution::tests::the_oracle_itself_reads_a_server_constant_and_a_row ... ok
+test env::tests::the_prompt_mismatch_window_is_a_positive_timer_length ... ok
+test env::tests::version_and_supervisor_iteration_follow_their_ts_reads ... ok
+test env::tests::a_text_override_is_none_when_empty_or_unset ... ok
+test recover::execute::tests::a_task_that_landed_after_prepare_is_not_resumed_and_counts_as_not_resumed ... ok
+test spawn::canonical_root::tests::the_gitdir_line_is_found_on_any_line_and_trimmed ... ok
+test env::tests::the_integer_clamps_follow_their_ts_helpers ... ok
+test spawn::canonical_root::tests::a_common_dir_that_holds_its_own_dot_git_answers_the_worktree_toplevel ... ok
+test spawn::claude_bin::tests::a_drive_prefix_is_not_part_of_the_extension_test ... ok
+test spawn::canonical_root::tests::a_directory_ending_in_a_dot_or_space_is_an_ordinary_repository_name_off_windows ... ok
+test spawn::canonical_root::tests::a_common_dir_not_named_dot_git_is_returned_as_it_is ... ok
+test spawn::claude_bin::tests::a_name_with_a_separator_resolves_against_the_working_directory_with_dots_folded ... ok
+test spawn::claude_bin::tests::a_posix_absolute_name_is_returned_as_it_is ... ok
+test spawn::claude_bin::tests::a_rooted_windows_name_is_absolute_and_a_drive_relative_one_is_not ... ok
+test spawn::claude_bin::tests::empty_path_entries_are_skipped_and_a_missing_name_is_none ... ok
+test spawn::claude_bin::tests::posix_never_appends_an_extension ... ok
+test spawn::canonical_root::tests::a_next_line_character_after_the_common_dir_is_kept_as_javascript_keeps_it ... ok
+test spawn::canonical_root::tests::a_submodule_answers_its_own_toplevel_not_its_private_git_dir ... ok
+test spawn::claude_bin::tests::the_first_path_directory_with_the_name_wins ... ok
+test spawn::canonical_root::tests::a_linked_worktree_answers_the_main_checkout_not_itself ... ok
+test spawn::claude_bin::tests::windows_candidates_are_joined_as_path_win32_join_does ... ok
+test spawn::canonical_root::tests::a_byte_order_mark_around_the_common_dir_is_trimmed_as_javascript_trims_it ... ok
+test spawn::canonical_root::tests::a_pointer_that_cannot_be_followed_answers_the_toplevel ... ok
+test spawn::claude_bin::tests::windows_leaves_a_name_that_has_an_extension_alone ... ok
+test spawn::claude_bin::tests::windows_tries_the_pathext_entries_in_order_and_defaults_them ... ok
+test spawn::canonical_root::tests::a_directory_in_no_repository_has_no_canonical_root ... ok
+test spawn::canonical_root::tests::a_plain_repository_and_every_directory_in_it_answer_the_repository_itself ... ok
+test spawn::claude_bin::tests::windows_path_entries_split_at_semicolons_in_order_and_keep_their_drive_colons ... ok
+test spawn::canonical_root::tests::the_resolver_the_trust_write_takes_is_this_walk ... ok
+test spawn::canonical_root::tests::a_pointer_written_with_an_alias_spelling_is_answered_as_written ... ok
+test spawn::claude_bin::tests::the_configured_name_wins_over_path ... ok
+test spawn::claude_version::tests::text_without_three_dotted_numbers_has_no_version ... ok
+test spawn::claude_bin::tests::an_empty_path_falls_back_to_the_other_spelling ... ok
+test spawn::claude_version::tests::the_first_version_in_the_text_is_taken ... ok
+test spawn::claude_version::tests::no_system_root_value_gives_a_tree_kill_path_or_a_warning_off_windows ... ok
+test spawn::claude_bin::tests::a_hit_under_a_relative_path_entry_is_resolved_against_the_working_directory ... ok
+test spawn::claude_bin::tests::the_real_path_is_searched_through_the_boot_snapshot ... ok
+test spawn::grants::tests::a_forced_plain_or_profileless_spawn_reads_a_default_profile_and_only_the_agents_own_grants ... ok
+test spawn::grants::tests::a_provider_alone_never_refuses_whatever_the_explicit_role ... ok
+test spawn::grants::tests::a_codex_harness_refuses_a_role_that_does_not_get_the_transcript_root_deny ... ok
+test spawn::grants::tests::a_codex_provider_on_the_bound_profile_is_invisible_to_the_check_as_in_the_reference ... ok
+test spawn::claude_version::tests::the_tree_kill_path_needs_an_absolute_system_root_and_a_rejected_one_warns_without_its_value ... ok
+test spawn::claude_version::tests::a_probe_started_after_the_cancel_never_runs_the_child ... ok
+test spawn::grants::tests::no_divergence_and_no_explicit_role_carry_nothing ... ok
+test spawn::claude_version::tests::the_tree_kill_is_the_system_roots_taskkill_on_windows_only ... ok
+test spawn::hook_consumer::tests::a_refused_engine_id_is_shown_by_its_length_only ... ok
+test spawn::grants::tests::the_other_human_set_grants_still_refuse_a_diverging_explicit_role_with_the_reference_text ... ok
+test spawn::claude_version::tests::a_real_child_that_prints_a_version_fills_the_cache ... ok
+test env::tests::flags_accept_only_the_literal_one ... ok
+test spawn::attribution::tests::the_matcher_is_the_one_the_reference_builds_from_its_own_table ... ok
+test spawn::claude_version::tests::a_cached_version_is_never_probed_again ... ok
+test spawn::claude_version::tests::a_cancel_ends_a_probe_in_flight_within_the_stop_bound_and_reaps_the_child ... ok
+test spawn::claude_version::tests::a_probe_that_floods_stdout_is_cut_at_once_killed_and_caches_nothing ... ok
+test spawn::claude_version::tests::a_failed_probe_caches_nothing_warns_without_a_path_and_a_later_prewarm_retries ... ok
+test spawn::hook_consumer::tests::only_a_stop_failure_that_is_a_usage_limit_is_flagged_rate_limited ... ok
+test spawn::hook_consumer::tests::the_engine_id_is_validated_when_it_is_taken_off_the_hook_and_no_raw_refused_id_is_retained ... ok
+test spawn::claude_version::tests::a_hanging_probe_is_killed_and_reaped_when_the_timeout_expires ... ok
+test spawn::hook_consumer::tests::the_session_layer_never_drops_exactly_what_the_gateway_queue_never_drops ... ok
+test spawn::hook_lane::tests::a_turn_dropped_without_beginning_still_lets_the_next_begin_and_the_last_forgets_the_session ... ok
+test spawn::hook_lane::tests::sessions_do_not_wait_for_each_other ... ok
+test spawn::hook_lane::tests::turns_of_one_session_begin_in_the_order_they_were_taken_whatever_order_they_are_polled_in ... ok
+test spawn::mcp_servers::tests::a_capability_that_could_not_be_resolved_is_skipped_and_never_fails_the_spawn ... ok
+test spawn::mcp_servers::tests::a_catalog_row_cannot_take_a_reserved_name_and_the_legacy_grants_keep_theirs ... ok
+test spawn::mcp_servers::tests::a_codescape_mount_and_a_third_party_http_mcp_mount_are_not_first_party ... ok
+test spawn::mcp_servers::tests::a_codescape_that_is_down_or_has_no_id_is_a_clean_skip_with_no_stdio_fallback ... ok
+test spawn::mcp_servers::tests::a_dropped_pass_through_entry_logs_its_name_part_and_never_a_pasted_secret ... ok
+test spawn::mcp_servers::tests::a_legacy_grant_that_names_another_key_and_a_mount_that_is_not_an_object_are_skipped ... ok
+test spawn::mcp_servers::tests::a_map_of_first_party_mounts_without_a_token_stays_off_the_file_and_a_token_sends_it_there ... ok
+test spawn::mcp_servers::tests::a_map_with_one_wrong_first_party_mount_or_no_first_party_mount_is_refused ... ok
+test spawn::mcp_servers::tests::a_mount_with_no_type_field_is_a_subprocess_too_and_gets_the_blank ... ok
+test spawn::mcp_servers::tests::a_pass_through_name_that_is_reserved_is_dropped_and_any_other_is_kept ... ok
+test spawn::mcp_servers::tests::a_run_session_never_mounts_the_task_server ... ok
+test spawn::mcp_servers::tests::a_session_id_that_is_not_a_plain_token_names_no_route ... ok
+test spawn::mcp_servers::tests::a_subprocess_mount_with_no_command_string_is_refused_never_emitted_unwrapped ... ok
+test spawn::mcp_servers::tests::a_subprocess_without_a_launcher_is_refused_and_so_is_a_malformed_args_field ... ok
+test spawn::mcp_servers::tests::an_empty_id_is_no_id_and_an_empty_worktree_id_is_the_unscoped_route ... ok
+test spawn::mcp_servers::tests::an_empty_repository_path_is_no_repository_and_the_supervisor_is_never_walked ... ok
+test spawn::mcp_servers::tests::an_id_or_a_worktree_id_that_is_not_a_plain_token_skips_the_mount ... ok
+test spawn::mcp_servers::tests::every_role_mounts_the_servers_the_reference_gives_it_at_the_reference_urls ... ok
+test spawn::mcp_servers::tests::every_subprocess_mount_is_wrapped_and_has_its_token_blanked_and_an_http_mount_is_left_alone ... ok
+test spawn::mcp_servers::tests::no_token_and_an_empty_token_add_no_header_at_all ... ok
+test spawn::mcp_servers::tests::only_the_companion_preloads_its_orchestration_tools ... ok
+test spawn::mcp_servers::tests::the_codescape_mount_is_an_http_url_without_the_session_token_scoped_to_its_worktree ... ok
+test spawn::mcp_servers::tests::the_first_party_check_passes_the_token_the_map_was_built_for_and_nothing_else ... ok
+test spawn::mcp_servers::tests::the_launcher_allows_the_names_a_server_declares_but_never_the_tokens_own_name ... ok
+test spawn::mcp_servers::tests::the_mount_order_is_the_reference_insertion_order ... ok
+test spawn::mcp_servers::tests::the_supervisor_check_runs_only_after_every_cheap_gate_holds ... ok
+test spawn::mcp_servers::tests::the_token_rides_a_header_as_a_placeholder_where_it_rides_the_environment_and_as_the_value_where_it_does_not ... ok
+test spawn::node_code::tests::a_missing_path_is_enoent_and_is_what_counts_as_missing ... ok
+test spawn::node_code::tests::a_read_dir_of_a_regular_file_is_enotdir_on_both_oses ... ok
+test spawn::node_code::tests::a_read_of_a_directory_handle_is_eisdir ... ok
+test spawn::node_code::tests::an_errno_libuv_does_not_list_reads_as_nodes_unknown_system_error ... ok
+test spawn::node_code::tests::an_error_with_no_os_code_has_no_node_code ... ok
+test spawn::node_code::tests::the_errno_names_libuv_lists_keep_their_names ... ok
+test spawn::prepare::tests::a_cmd_claude_with_a_cmd_exe_operator_in_its_model_is_refused_by_name_and_removes_its_files ... ok
+test spawn::prepare::tests::a_command_line_over_the_windows_limit_is_refused_and_removes_its_files ... ok
+test spawn::prepare::tests::a_config_that_heals_during_the_pause_lets_the_second_attempt_succeed ... ok
+test spawn::prepare::tests::a_corrupt_engine_config_is_refused_once_after_one_pause_and_left_untouched ... ok
+test spawn::prepare::tests::a_failing_mcp_config_write_removes_the_settings_file_already_written ... ok
+test spawn::prepare::tests::a_free_lock_reports_no_degrade ... ok
+test spawn::prepare::tests::a_lock_that_cannot_be_taken_is_reported_as_data_and_the_spawn_still_goes ... ok
+test spawn::prepare::tests::a_missing_claude_executable_refuses_before_anything_is_written ... ok
+test spawn::prepare::tests::a_real_mcp_token_forces_the_file_even_with_no_capability_secret ... ok
+test spawn::prepare::tests::a_relative_hook_assets_directory_is_refused_and_leaves_no_settings_file ... ok
+test spawn::prepare::tests::a_secret_in_the_map_alone_forces_the_file_whether_it_is_an_env_value_or_a_header ... ok
+test spawn::prepare::tests::a_shape_failure_is_logged_without_the_context_that_names_the_file ... ok
+test spawn::prepare::tests::a_spawn_trusts_the_directory_writes_both_files_and_returns_the_spec ... ok
+test spawn::prepare::tests::a_trust_error_names_its_kind_and_never_its_path ... ok
+test spawn::prepare::tests::a_world_read_for_another_project_is_refused_before_anything_is_written ... ok
+test spawn::prepare::tests::a_world_read_for_another_role_is_refused_before_anything_is_written ... ok
+test spawn::prepare::tests::a_world_read_for_the_spawns_own_project_is_accepted ... ok
+test spawn::prepare::tests::an_installed_claude_too_old_for_the_name_flag_gets_none ... ok
+test spawn::prepare::tests::deny::a_rebound_platform_home_is_denied_at_its_own_root_for_a_role_that_is_not_exempt ... ok
+test spawn::prepare::tests::deny::a_settings_directory_that_is_a_symlink_is_denied_under_its_real_path_too ... ok
+test spawn::prepare::tests::deny::a_worker_is_denied_every_other_projects_transcripts_and_the_reserved_homes_are_among_them ... ok
+test spawn::prepare::tests::deny::another_role_gets_no_other_project_rules ... ok
+test spawn::prepare::tests::deny::no_platform_home_adds_no_rebound_rule ... ok
+test spawn::prepare::tests::deny::the_edit_deny_names_the_directory_the_data_lives_in_for_a_home_spelled_through_a_link_and_dotdot ... ok
+test spawn::prepare::tests::deny::the_settings_directory_and_the_home_are_denied_to_every_role ... ok
+test spawn::prepare::tests::env::a_clean_skills_delivery_reports_nothing ... ok
+test spawn::prepare::tests::env::a_project_id_that_is_not_a_plain_token_is_refused ... ok
+test spawn::prepare::tests::env::a_skills_failure_is_logged_without_a_path_reported_as_data_and_never_stops_the_spawn ... ok
+test spawn::prepare::tests::env::an_empty_preflight_is_replaced_and_a_deliberate_one_wins ... ok
+test spawn::prepare::tests::env::the_daemon_home_a_child_is_stamped_with_is_the_folded_home_of_a_dotdot_spelling ... ok
+test spawn::prepare::tests::env::the_daemon_pinned_names_and_the_project_work_dir_are_set_after_the_merge ... ok
+test spawn::prepare::tests::env::the_env_scrub_warnings_are_logged_by_name_and_never_with_a_value ... ok
+test spawn::prepare::tests::env::the_preflight_flag_is_read_from_the_built_env_so_the_session_env_overrides_the_daemons ... ok
+test spawn::prepare::tests::env::the_project_work_dir_a_session_is_handed_is_the_folded_spelling_of_a_dotdot_work_root ... ok
+test spawn::prepare::tests::env::the_session_env_autostart_flag_hands_the_session_the_preflight_script ... ok
+test spawn::prepare::tests::env::with_autostart_off_or_not_exactly_one_there_is_no_preflight_script ... ok
+test spawn::prepare::tests::missing_hook_assets_refuse_once_and_leave_no_settings_file ... ok
+test spawn::prepare::tests::skills::a_capability_bound_skill_reaches_only_a_granted_session_in_its_own_worktree ... ok
+test spawn::prepare::tests::skills::the_obsidian_fragment_follows_the_sessions_own_env_and_never_the_daemons ... ok
+test spawn::prepare::tests::the_boot_mode_the_disallow_list_and_the_name_flag_follow_their_inputs ... ok
+test spawn::prepare::tests::the_retry_pause_is_the_entropy_mapped_onto_150_to_400_milliseconds ... ok
+test spawn::prepare::tests::the_same_model_on_a_native_claude_exe_is_not_refused ... ok
+test spawn::prepare::tests::the_skills_the_session_claims_are_carried_for_the_permission_scan ... ok
+test spawn::prepare::tests::unsafe_roots::a_home_with_a_glob_character_refuses_by_its_own_label ... ok
+test spawn::prepare::tests::unsafe_roots::a_project_repo_path_with_a_glob_character_still_spawns ... ok
+test spawn::prepare::tests::unsafe_roots::a_safe_root_spawns_without_the_opt_out ... ok
+test spawn::prepare::tests::unsafe_roots::a_settings_directory_with_a_glob_character_refuses_before_trust_skills_or_any_file ... ok
+test spawn::prepare::tests::unsafe_roots::the_context_production_builds_refuses_an_unsafe_home_and_the_environments_opt_out_lets_it_through ... ok
+test spawn::prepare::tests::unsafe_roots::the_opt_out_spawns_and_the_rule_is_emitted_unescaped ... ok
+test spawn::prepare::tests::unsafe_roots::the_opt_out_warns_with_its_name_the_path_and_the_fail_open_cost ... ok
+test spawn::prepare::tests::with_no_token_and_no_secret_the_servers_ride_the_command_line_and_a_stale_file_goes ... ok
+test spawn::resolve::tests::a_default_codex_applies_to_a_worker_and_is_refused_like_any_final_codex ... ok
+test spawn::resolve::tests::a_default_codex_stays_on_claude_for_a_profile_codex_cannot_honour_and_says_why ... ok
+test spawn::resolve::tests::a_diverging_explicit_role_refuses_a_carried_grant_unless_the_check_is_skipped_by_name ... ok
+test spawn::resolve::tests::a_forced_plain_spawn_drops_both_grant_sources_and_a_normal_one_keeps_them ... ok
+test spawn::resolve::tests::a_forced_plain_spawn_ignores_a_profile_it_is_handed_and_judges_the_grants_without_it ... ok
+test spawn::resolve::tests::a_profile_pinned_to_codex_is_refused_and_one_pinned_to_claude_is_not_asked_for_a_default ... ok
+test spawn::resolve::tests::a_resolved_codex_for_a_transcript_root_role_is_forced_to_claude_and_its_provider_dropped ... ok
+test spawn::resolve::tests::a_resume_or_a_recycle_resolves_a_codex_worker_and_a_fresh_mint_is_refused ... ok
+test spawn::resolve::tests::a_resume_or_a_recycle_resolves_an_assistant_row_and_returns_its_permission ... ok
+test spawn::resolve::tests::a_role_less_agent_with_its_own_grants_cannot_be_minted_as_a_worker_even_when_forced_plain ... ok
+test spawn::resolve::tests::a_skills_subset_is_dropped_when_a_locked_session_role_diverges_from_the_profiles ... ok
+test spawn::resolve::tests::an_agent_created_schedule_carries_no_human_authority ... ok
+test spawn::resolve::tests::an_empty_model_and_an_empty_prompt_read_as_unset ... ok
+test spawn::resolve::tests::an_empty_string_profile_harness_is_no_harness_and_the_default_applies ... ok
+test spawn::resolve::tests::only_a_worker_or_assistant_boot_cycle_target_is_pinned_to_auto ... ok
+test spawn::resolve::tests::the_assistant_role_is_refused_on_a_fresh_mint_whether_explicit_or_from_the_profile ... ok
+test spawn::resolve::tests::the_prepare_parts_carry_the_resolution_and_an_empty_capability_seam ... ok
+test spawn::resolve::tests::the_profile_allow_is_layered_in_order_and_the_baseline_is_always_present ... ok
+test spawn::resolve::tests::the_role_is_the_explicit_one_else_the_clamped_profile_role_else_none ... ok
+test spawn::run_end::tests::a_slow_kill_that_outlives_the_registry_still_ends_the_run_and_writes_no_row ... ok
+test spawn::run_end::tests::the_failed_exit_is_forwarded_as_one_write_and_skipped_exactly_when_the_exit_row_is ... ok
+test spawn::runs::tests::a_failed_start_withdraws_its_own_token_and_never_a_later_starts ... ok
+test spawn::runs::tests::a_file_already_gone_is_not_an_error ... ok
+test spawn::runs::tests::a_hook_token_verifies_only_for_its_own_session_and_only_while_the_run_lives ... ok
+test spawn::runs::tests::a_late_own_of_run_one_leaves_the_files_and_the_token_of_run_two ... ok
+test spawn::runs::tests::a_ready_and_a_session_start_seen_before_own_are_applied_when_it_comes ... ok
+test spawn::runs::tests::a_refused_start_that_withdraws_cannot_remove_a_live_runs_token ... ok
+test spawn::runs::tests::a_removal_that_failed_early_is_tried_again_at_exit ... ok
+test spawn::runs::tests::a_session_start_after_ready_removes_the_settings_file_that_ready_kept ... ok
+test spawn::runs::tests::a_session_start_before_ready_removes_nothing ... ok
+test spawn::runs::tests::an_event_for_an_ended_run_does_not_bring_it_back ... ok
+test spawn::runs::tests::an_exit_before_own_removes_the_offered_files_and_token_and_the_own_after_it_only_drops_state ... ok
+test spawn::runs::tests::an_mcp_token_verifies_for_its_own_session_only_and_not_as_the_hook_token ... ok
+test spawn::runs::tests::exit_removes_both_whether_or_not_the_session_ever_got_ready ... ok
+test spawn::runs::tests::nothing_is_removed_while_the_session_boots ... ok
+test spawn::runs::tests::only_the_named_runs_files_are_touched_and_a_repeat_or_unknown_run_is_harmless ... ok
+test spawn::runs::tests::ready_after_session_start_removes_both ... ok
+test spawn::runs::tests::ready_without_session_start_removes_the_mcp_config_and_keeps_the_settings_file ... ok
+test spawn::runs::tests::the_exit_of_a_run_never_removes_the_offer_another_run_has_bound ... ok
+test spawn::runs::tests::the_exit_of_run_one_leaves_the_files_and_the_token_of_run_two ... ok
+test spawn::runs::tests::the_tombstones_are_bounded ... ok
+test spawn::settings_gc::tests::a_dotted_session_id_keeps_its_settings_file_whichever_way_the_name_reads ... ok
+test spawn::settings_gc::tests::a_file_that_is_not_ours_and_a_directory_are_left_alone ... ok
+test spawn::settings_gc::tests::a_file_whose_session_has_no_row_is_reaped_too ... ok
+test spawn::settings_gc::tests::a_missing_directory_is_an_empty_sweep ... ok
+test spawn::settings_gc::tests::a_name_reads_as_the_session_ids_it_could_belong_to ... ok
+test spawn::settings_gc::tests::an_orphaned_file_of_either_kind_is_reaped_and_a_live_sessions_file_is_not ... ok
+test spawn::settings_gc::tests::stale_atomic_write_temps_of_both_kinds_are_reaped_unless_their_session_is_live ... ok
+test spawn::settings_gc::tests::the_mcp_config_of_a_live_session_is_not_read_as_the_settings_of_a_dead_one ... ok
+test spawn::skill_scan::tests::a_claimed_skill_is_trusted_only_while_its_content_still_matches_the_fingerprint_recorded_at_placement ... ok
+test spawn::skill_scan::tests::a_clean_skill_and_a_missing_directory_report_nothing ... ok
+test spawn::skill_scan::tests::a_directory_at_the_cap_is_not_truncated ... ok
+test spawn::skill_scan::tests::a_directory_past_the_entry_cap_reports_what_it_skipped_and_the_true_count ... ok
+test spawn::skill_scan::tests::a_directory_that_cannot_be_listed_is_incomplete_not_clean ... ok
+test spawn::skill_scan::tests::a_fifo_named_skill_md_is_incomplete_and_never_blocks_the_scan ... ok
+test spawn::skill_scan::tests::a_fifo_that_appears_after_the_stat_is_incomplete_and_never_blocks_the_open ... ok
+test spawn::skill_scan::tests::a_frontmatter_block_that_does_not_close_within_the_read_is_a_truncation_but_a_long_body_is_not ... ok
+test spawn::skill_scan::tests::a_read_bytes_truncation_carries_the_files_mtime_as_a_fraction_of_a_millisecond_float ... ok
+test spawn::skill_scan::tests::a_skill_directory_name_cannot_forge_a_log_line ... ok
+test spawn::skill_scan::tests::a_skill_directory_with_no_skill_file_is_silent_and_an_unreadable_one_makes_the_scan_incomplete ... ok
+test spawn::skill_scan::tests::a_skill_md_that_is_a_symlink_loop_is_incomplete_with_eloop_and_not_missing ... ok
+test spawn::skill_scan::tests::a_skill_with_a_permission_field_is_a_finding_with_the_hash_of_the_text_scanned ... ok
+test spawn::skill_scan::tests::a_symlinked_skill_directory_is_never_followed ... ok
+test spawn::skill_scan::tests::an_assistant_always_raises_the_warning_and_every_other_role_only_with_something_to_say ... ok
+test spawn::skill_scan::tests::an_incomplete_entry_carries_nodes_error_code_or_none ... ok
+test spawn::skill_scan::tests::only_a_loom_driven_role_is_scanned ... ok
+test spawn::skill_scan::tests::the_log_lines_carry_the_reference_text_and_never_a_files_content ... ok
+test spawn::skill_scan::tests::the_mtime_in_milliseconds_is_nodes_msfromtimespec_not_a_seconds_float_times_a_thousand ... ok
+test spawn::skill_scan::tests::the_scan_reads_what_the_prepare_claimed ... ok
+test spawn::skill_scan::tests::the_two_shell_forms_are_not_scanned ... ok
+test spawn::sources::tests::a_hook_assets_directory_is_remembered_once_found_and_looked_for_again_until_then ... ok
+test spawn::hook_consumer::tests::a_capture_held_back_while_its_run_ends_writes_nothing_afterwards has been running for over 60 seconds
+test spawn::hook_consumer::tests::a_failed_engine_id_write_flags_the_session_and_it_still_becomes_ready has been running for over 60 seconds
+test spawn::hook_consumer::tests::a_refused_cap_hook_leaves_no_mark_in_flight has been running for over 60 seconds
+test spawn::hook_consumer::tests::a_repeated_session_start_with_the_same_id_changes_and_announces_nothing has been running for over 60 seconds
+test spawn::hook_consumer::tests::a_session_start_for_a_session_the_registry_does_not_hold_does_nothing has been running for over 60 seconds
+test spawn::hook_consumer::tests::a_session_start_is_applied_when_its_gateway_share_is_full_of_never_dropped_hooks has been running for over 60 seconds
+test spawn::hook_consumer::tests::a_session_start_records_the_engine_id_then_the_first_ready_and_announces_each_after_its_commit has been running for over 60 seconds
+test spawn::hook_consumer::tests::a_session_start_that_arrives_while_the_start_is_in_flight_still_takes_effect has been running for over 60 seconds
+test spawn::hook_consumer::tests::a_session_start_that_names_no_engine_id_makes_the_session_ready_and_records_no_id has been running for over 60 seconds
+test spawn::hook_consumer::tests::a_session_start_whose_barrier_times_out_waits_again_and_then_takes_effect has been running for over 60 seconds
+test spawn::hook_consumer::tests::a_session_start_with_another_id_rotates_the_engine_id_and_keeps_the_first_ready_stamp has been running for over 60 seconds
+test spawn::hook_consumer::tests::a_usage_limit_stop_failure_is_reported_to_the_cap_sink_and_no_other_hook_is has been running for over 60 seconds
+test spawn::hook_consumer::tests::an_engine_id_that_is_not_a_plain_token_is_never_recorded_and_the_session_still_becomes_ready has been running for over 60 seconds
+test spawn::hook_consumer::tests::the_cap_ticket_is_taken_before_the_hold_is_delivered has been running for over 60 seconds
+test spawn::hook_consumer::tests::the_rate_limit_host_reads_busy_and_the_cap_hold_from_the_live_session has been running for over 60 seconds
+test spawn::sources::tests::a_stop_with_a_finished_prewarm_returns_at_once_and_the_version_stays_cached has been running for over 60 seconds
+test spawn::hook_consumer::tests::a_refused_cap_hook_leaves_no_mark_in_flight ... ok
+test spawn::hook_consumer::tests::a_usage_limit_stop_failure_is_reported_to_the_cap_sink_and_no_other_hook_is ... ok
+test spawn::hook_consumer::tests::a_session_start_that_names_no_engine_id_makes_the_session_ready_and_records_no_id ... ok
+test spawn::spawn_log::tests::a_config_that_is_not_a_json_object_prints_as_a_marker_and_never_as_itself ... ok
+test spawn::spawn_log::tests::a_fresh_spawn_names_the_session_and_its_arguments_with_the_resume_marker_none ... ok
+test spawn::spawn_log::tests::a_resume_names_the_engine_session ... ok
+test spawn::spawn_log::tests::a_secret_inside_an_inline_config_is_still_redacted ... ok
+test spawn::spawn_log::tests::a_secret_that_contains_another_is_redacted_whole_whatever_the_list_order ... ok
+test spawn::spawn_log::tests::a_secret_that_json_would_escape_is_redacted_from_the_argument_it_sits_in ... ok
+test spawn::spawn_log::tests::a_wrapped_servers_command_and_arguments_print_without_their_absolute_paths_in_either_spelling ... ok
+test spawn::spawn_log::tests::an_empty_secret_list_leaves_the_text_alone ... ok
+test spawn::spawn_log::tests::an_http_url_is_kept_and_a_url_that_is_a_path_or_not_http_is_elided ... ok
+test spawn::spawn_log::tests::an_inline_mcp_config_prints_as_given_since_it_names_no_path ... ok
+test spawn::spawn_log::tests::every_literal_occurrence_of_a_secret_is_redacted_in_every_argument ... ok
+test spawn::spawn_log::tests::every_string_leaf_is_elided_not_only_command_and_args ... ok
+test spawn::spawn_log::tests::text_that_is_not_a_whole_path_prints_as_it_is ... ok
+test spawn::spawn_log::tests::the_elision_runs_before_the_secrets_are_redacted_and_both_hold ... ok
+test spawn::spawn_log::tests::the_secret_a_longer_one_contains_is_not_left_as_a_tail ... ok
+test spawn::spawn_log::tests::the_settings_path_and_a_file_mcp_config_path_never_print ... ok
+test spawn::spawn_log::tests::two_secrets_that_overlap_leave_no_tail_whatever_the_list_order ... ok
+test spawn::hook_consumer::tests::a_capture_held_back_while_its_run_ends_writes_nothing_afterwards ... ok
+test spawn::hook_consumer::tests::a_session_start_records_the_engine_id_then_the_first_ready_and_announces_each_after_its_commit ... ok
+test spawn::start_env::tests::a_newline_in_a_dropped_session_env_key_cannot_forge_a_log_line ... ok
+test spawn::hook_consumer::tests::a_session_start_is_applied_when_its_gateway_share_is_full_of_never_dropped_hooks ... ok
+test spawn::hook_consumer::tests::a_session_start_whose_barrier_times_out_waits_again_and_then_takes_effect ... ok
+test spawn::hook_consumer::tests::the_cap_ticket_is_taken_before_the_hold_is_delivered ... ok
+test spawn::hook_consumer::tests::a_session_start_for_a_session_the_registry_does_not_hold_does_nothing ... ok
+test spawn::sources::tests::a_stop_with_a_finished_prewarm_returns_at_once_and_the_version_stays_cached ... ok
+test spawn::hook_consumer::tests::a_session_start_with_another_id_rotates_the_engine_id_and_keeps_the_first_ready_stamp ... ok
+test spawn::start_env::tests::session_env_keeps_string_entries_and_drops_the_rest_naming_only_the_key ... ok
+test spawn::hook_consumer::tests::a_session_start_that_arrives_while_the_start_is_in_flight_still_takes_effect ... ok
+test spawn::trust_pause::tests::every_pause_in_the_range_is_reachable ... ok
+test spawn::trust_pause::tests::the_pause_reaches_both_bounds_and_never_leaves_them ... ok
+test spawn::hook_consumer::tests::a_failed_engine_id_write_flags_the_session_and_it_still_becomes_ready ... ok
+test spawn_env::tests::a_claude_childs_token_rides_env_on_windows_only_and_only_when_there_is_one ... ok
+test spawn_env::tests::a_codex_child_scrubs_openai_names_unless_the_openai_hatch_is_1_and_a_claude_child_never_applies_the_rule ... ok
+test spawn_env::tests::a_codex_childs_token_rides_env_on_every_os_whenever_there_is_one ... ok
+test spawn_env::tests::a_credential_cannot_stand_in_for_a_pinned_name ... ok
+test spawn_env::tests::a_credential_is_delivered_and_a_session_env_entry_of_the_same_name_wins ... ok
+test spawn_env::tests::a_dropped_session_env_entry_is_logged_by_its_prefix_only_and_never_counts_as_a_credential_name ... ok
+test spawn_env::tests::a_project_id_that_is_not_a_plain_token_is_refused_and_nothing_is_created ... ok
+test spawn_env::tests::a_nameless_call_creates_the_dir_but_leaves_an_existing_marker_untouched ... ok
+test spawn_env::tests::a_project_session_env_override_of_optional_git_locks_wins_for_either_harness ... ok
+test spawn_env::tests::a_session_env_real_home_opt_in_is_dropped_by_its_exact_name_on_posix ... ok
+test spawn_env::tests::a_session_env_real_home_opt_in_is_dropped_with_every_case_variant_on_windows ... ok
+test spawn_env::tests::a_session_with_no_project_has_no_project_work_dir_even_if_session_env_names_one ... ok
+test spawn_env::tests::a_spawn_envs_debug_names_its_variables_and_never_prints_a_secret ... ok
+test spawn_env::tests::a_token_that_does_not_ride_leaves_the_name_absent_whatever_the_daemon_or_session_env_hold ... ok
+test spawn_env::tests::an_unwritable_root_returns_the_path_without_failing ... ok
+test spawn_env::tests::every_pinned_name_is_overwritten_by_the_daemons_value_over_the_daemon_env_and_session_env ... ok
+test spawn_env::tests::every_session_env_for_either_harness_on_either_os_disables_optional_git_locks_and_adds_no_git_config ... ok
+test spawn_env::tests::on_posix_a_differently_cased_name_is_a_different_variable_and_stays ... ok
+test spawn_env::tests::on_posix_pwd_is_the_spawn_cwd_and_term_is_the_pty_name_over_anything_inherited_or_from_session_env ... ok
+test spawn::hook_consumer::tests::the_rate_limit_host_reads_busy_and_the_cap_hold_from_the_live_session ... ok
+test spawn_env::tests::on_windows_every_case_variant_of_a_pinned_name_is_removed_before_the_value_is_set ... ok
+test spawn_env::tests::on_windows_term_and_pwd_are_left_as_the_daemon_and_session_env_have_them ... ok
+test spawn_env::tests::on_windows_the_hatch_name_is_matched_in_any_case ... ok
+test spawn_env::tests::the_anthropic_hatch_opens_only_for_the_literal_1_in_the_daemon_env ... ok
+test spawn_env::tests::the_log_lines_for_a_session_env_entry_the_spawn_drops_never_carry_its_value ... ok
+test spawn_env::tests::the_real_credential_resolver_never_yields_a_reserved_name_so_none_reaches_the_env ... ok
+test spawn_env::tests::the_project_work_dir_is_created_under_the_root_and_a_name_writes_the_marker ... ok
+test spawn::hook_consumer::tests::a_repeated_session_start_with_the_same_id_changes_and_announces_nothing ... ok
+test spawn::hook_consumer::tests::an_engine_id_that_is_not_a_plain_token_is_never_recorded_and_the_session_still_becomes_ready ... ok
+test spawn::sources::tests::the_boot_prewarm_returns_before_the_probe_ends_and_a_stop_ends_the_probe_and_its_child ... ok
+test start::tests::a_failed_spawn_withdraws_its_token_and_leaves_no_file ... ok
+test start::tests::a_caller_that_stops_waiting_before_the_spawn_fails_still_withdraws_its_offer ... ok
+test start::tests::a_caller_that_stops_waiting_mid_start_still_has_its_started_session_owned ... ok
+test start::tests::a_failed_start_and_a_refused_duplicate_leave_the_token_of_no_run_but_the_live_one ... ok
+test start::tests::a_child_that_exited_before_the_launch_leaves_no_file_and_no_token ... ok
+test spawn::sources::tests::resolve_composes_the_executable_version_session_env_and_credentials_of_this_spawn ... ok
+test spawn::start_env::tests::a_corrupt_newest_rotation_leaves_the_older_value_delivered ... ok
+test spawn::start_env::tests::a_lost_key_raises_one_episode_through_the_real_resolver_logs_the_drop_once_and_a_restored_key_clears_it ... ok
+test spawn::start_env::tests::the_async_entry_resolves_on_a_blocking_thread ... ok
+test spawn::start_env::tests::a_project_less_start_reads_no_credentials_even_for_an_empty_project_id ... ok
+test spawn::start_env::tests::delivered_credentials_arrive_decrypted_with_the_newest_rotation_winning ... ok
+test spawn::start_env::tests::a_start_on_a_host_without_the_secret_key_delivers_nothing_mints_no_key_and_delivers_again_once_it_is_restored ... ok
+test spawn::start_env::tests::a_pasted_assignment_or_a_newline_as_a_credential_name_logs_no_value_and_no_forged_line ... ok
+test spawn::start_env::tests::no_log_line_and_no_debug_carries_a_credential_value ... ok
+test spawn::start_env::tests::a_revoked_credential_a_reserved_name_and_a_corrupt_blob_are_not_delivered ... ok
+test start::tests::a_prepare_that_failed_before_the_skill_delivery_never_scans_the_working_directory ... ok
+test start::tests::a_start_task_that_fails_while_another_run_holds_the_id_does_not_report_that_run_as_its_own ... ok
+test start::tests::a_mount_build_failure_refuses_the_start_instead_of_building_header_less_mounts ... ok
+test start::tests::a_start_mints_one_token_per_run_and_the_exit_ends_it ... ok
+test start::tests::a_session_start_hook_makes_the_session_ready_and_removes_both_files ... ok
+test start::tests::a_started_session_owns_its_files_and_token_until_its_exit_row_is_written ... ok
+test start::tests::a_parked_session_whose_own_process_exits_loses_its_usage_limit_episode ... ok
+test start::tests::a_start_task_that_fails_before_any_session_exists_reports_the_join_error ... ok
+test start::tests::a_spawn_world_that_cannot_be_read_refuses_the_spawn_before_anything_is_written ... ok
+test start::tests::a_start_the_registry_refuses_cannot_replace_a_live_runs_token ... ok
+test start::tests::a_stop_of_the_daemon_ends_every_runs_token ... ok
+test start::tests::a_start_task_that_fails_after_the_session_started_reports_it_started ... ok
+test start::tests::a_workers_start_files_the_skill_warning_for_a_skill_it_did_not_place ... ok
+test start::tests::a_slow_kill_does_not_keep_the_other_sessions_from_ending_and_no_run_files_outlive_the_registry ... ok
+test start::tests::a_turn_of_a_session_the_boot_built_context_runs_reaches_the_busy_column ... ok
+test start::tests::a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes ... ok
+test start::tests::an_empty_kickoff_delivers_no_turn ... ok
+test start::tests::an_exit_after_the_draining_token_the_boot_built_context_was_given_fires_files_no_death ... ok
+test start::tests::an_input_that_does_not_carry_the_minted_token_is_refused_before_anything_starts ... ok
+test start::tests::an_input_whose_mounts_were_built_for_no_token_is_refused_though_its_field_carries_the_token ... ok
+test start::tests::an_unexpected_exit_of_a_session_the_boot_built_context_runs_files_the_death_the_watcher_acts_on ... ok
+test start::tests::in_test_mode_the_judges_seeded_session_is_reachable_beside_the_registry ... ok
+test start::tests::parked_hold::a_deadline_with_no_park_does_not_hold ... ok
+test start::tests::parked_hold::a_bail_that_lands_during_the_start_frees_the_session_without_the_no_replay_note ... ok
+test start::tests::parked_hold::a_global_clear_hold_that_lands_during_the_start_still_frees_the_session ... ok
+test start::tests::parked_hold::a_park_whose_instant_has_passed_still_holds_at_the_start ... ok
+test start::tests::parked_hold::a_parked_row_starts_held_and_drains_only_at_the_watchers_resume ... ok
+test start::tests::parked_hold::a_row_that_cannot_be_read_refuses_the_start_instead_of_guessing_the_hold ... ok
+test start::tests::parked_hold::a_session_clear_that_lands_during_the_start_still_frees_the_session ... ok
+test start::tests::parked_hold::a_park_that_cannot_be_read_again_after_the_start_keeps_the_hold ... ok
+test start::tests::parked_hold::an_unparked_row_starts_unheld_and_drains_at_once ... ok
+test start::tests::the_boot_built_context_starts_a_session_over_the_environments_directories ... ok
+test start::tests::the_boot_built_sources_resolve_from_the_boot_environment_and_store ... ok
+test start::tests::the_boot_built_token_check_reads_the_fixed_file_in_test_mode_only ... ok
+test start::tests::the_liveness_the_daemon_serves_asks_the_registry_and_no_seeded_file_outside_test_mode ... ok
+test start::tests::the_mark_a_cap_takes_in_the_hook_consumer_is_the_one_the_watcher_is_given ... ok
+
+test result: ok. 349 passed; 0 failed; 0 ignored; 0 measured; 1003 filtered out; finished in 111.46s
+
+     Running unittests src/main.rs (<home>/loom-judge/86cf53d9-target/debug/deps/loom-e1c507e5ba86ec94)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boot_order.rs (<home>/loom-judge/86cf53d9-target/debug/deps/boot_order-103257ae45fd4a29)
+
+running 1 test
+test the_crash_recovery_runs_after_the_serve_is_accepting_and_not_in_prepare ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 61 filtered out; finished in 0.00s
+
+     Running tests/build_script.rs (<home>/loom-judge/86cf53d9-target/debug/deps/build_script-773b6aa1cf5850ae)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/cap_drain_registry.rs (<home>/loom-judge/86cf53d9-target/debug/deps/cap_drain_registry-41d722de0756238b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/claim_builder.rs (<home>/loom-judge/86cf53d9-target/debug/deps/claim_builder-6799e4c65e464dc5)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running tests/close_releases_home.rs (<home>/loom-judge/86cf53d9-target/debug/deps/close_releases_home-00bc3f4ca87a3d7f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/crash_surface.rs (<home>/loom-judge/86cf53d9-target/debug/deps/crash_surface-5c4f5ff3cadada08)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/env_manifest.rs (<home>/loom-judge/86cf53d9-target/debug/deps/env_manifest-b90962d9f1dc0294)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/failed_boot_release.rs (<home>/loom-judge/86cf53d9-target/debug/deps/failed_boot_release-5ee1381f9999a751)
+
+running 1 test
+test every_boot_that_fails_after_the_claim_has_freed_the_home_when_prepare_returns ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/fleet_signals.rs (<home>/loom-judge/86cf53d9-target/debug/deps/fleet_signals-c73141c12de3417e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/gitignore.rs (<home>/loom-judge/86cf53d9-target/debug/deps/gitignore-a3d952e104786561)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/home_normalised_once.rs (<home>/loom-judge/86cf53d9-target/debug/deps/home_normalised_once-857a101936bdccc2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/real_home_precheck.rs (<home>/loom-judge/86cf53d9-target/debug/deps/real_home_precheck-6e3a23ec8902a264)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/recycle_carry.rs (<home>/loom-judge/86cf53d9-target/debug/deps/recycle_carry-c9f46d8bbf7edf82)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests/recycle_late.rs (<home>/loom-judge/86cf53d9-target/debug/deps/recycle_late-df6cea5e05779f22)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+
+     Running tests/resolve_spawn.rs (<home>/loom-judge/86cf53d9-target/debug/deps/resolve_spawn-ecadca0e2eb0fd69)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/scheduler_surface.rs (<home>/loom-judge/86cf53d9-target/debug/deps/scheduler_surface-8ff334af676546e2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/session_recorder.rs (<home>/loom-judge/86cf53d9-target/debug/deps/session_recorder-d0579b12770e1cd4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 0.00s
+
+     Running tests/skill_warning.rs (<home>/loom-judge/86cf53d9-target/debug/deps/skill_warning-809981a8421b632b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+
+     Running tests/spawn_world.rs (<home>/loom-judge/86cf53d9-target/debug/deps/spawn_world-20fd2eef3edf14ca)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+   Doc-tests loom
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-tests-loom=0
+EXIT=0
+EXIT=0

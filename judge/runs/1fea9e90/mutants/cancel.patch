@@ -1,0 +1,21 @@
+diff --git a/crates/loom-store/src/question_answer.rs b/crates/loom-store/src/question_answer.rs
+index 8922b654a..49485b570 100644
+--- a/crates/loom-store/src/question_answer.rs
++++ b/crates/loom-store/src/question_answer.rs
+@@ -164,12 +164,11 @@ pub enum Transition {
+ /// `cancelled_at` has one format and the string-ordered sweep stays correct. The `WHERE` guard protects the data, and a lost race names the state the row
+ /// now has (@decision sha:b89531d1).
+ pub(crate) fn cancel(conn: &Connection, id: &str, reason: Option<&str>, cancelled_by: &str) -> Result<Transition, StoreError> {
+-    guarded_pending_edit(
+-        conn,
+-        id,
+-        "UPDATE questions SET state = 'cancelled', cancelled_reason = ?, cancelled_by = ?, cancelled_at = ? WHERE id = ? AND state = 'pending'",
++    conn.execute(
++        "UPDATE questions SET state = 'cancelled', cancelled_reason = ?, cancelled_by = ?, cancelled_at = ? WHERE id = ?",
+         params![reason, cancelled_by, iso_now(), id],
+-    )
++    )?;
++    Ok(get(conn, id)?.map_or(Transition::Missing, |q| Transition::Done(Box::new(q))))
+ }
+ 
+ /// Edit a pending Request's wording in place. An omitted field keeps its value; `options` of `Some(None)` or `Some(Some(vec![]))` clears the list to NULL,

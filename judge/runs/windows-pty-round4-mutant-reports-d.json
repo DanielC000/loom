@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m2229-restricted-tools-flag-adds-nothing-to-the-disallowed-tools",
+  "firstPass": "killed",
+  "scenario": "pty-restricted-tools-profile-removes-the-dangerous-native-tools-from-the-engine-and-the-flag-survives-resume-and-recycle",
+  "check": "every one of the nine restricted native tools is disallowed for the restricted worker -- expected [] got [\"Bash\",\"Edit\",\"Write\",\"NotebookEdit\",\"MultiEdit\",\"Task\",\"Agent\",\"WebFetch\",\"WebSearch\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "every one of the nine restricted native tools is disallowed for the restricted worker -- expected [] got [\"Bash\",\"Edit\",\"Write\",\"NotebookEdit\",\"MultiEdit\",\"Task\",\"Agent\",\"WebFetch\",\"WebSearch\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "every one of the nine restricted native tools is disallowed for the restricted worker -- expected [] got [\"Bash\",\"Edit\",\"Write\",\"NotebookEdit\",\"MultiEdit\",\"Task\",\"Agent\",\"WebFetch\",\"WebSearch\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ },
+ {
+  "id": "m2230-restricted-tools-flag-replaces-the-roles-own-disallowed-tools",
+  "firstPass": "killed",
+  "scenario": "pty-restricted-tools-profile-removes-the-dangerous-native-tools-from-the-engine-and-the-flag-survives-resume-and-recycle",
+  "check": "the role's own human-prompt tools are still disallowed beside them (a union, not a replacement) -- expected [] got [\"AskUserQuestion\",\"ExitPlanMode\",\"EnterPlanMode\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the role's own human-prompt tools are still disallowed beside them (a union, not a replacement) -- expected [] got [\"AskUserQuestion\",\"ExitPlanMode\",\"EnterPlanMode\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the role's own human-prompt tools are still disallowed beside them (a union, not a replacement) -- expected [] got [\"AskUserQuestion\",\"ExitPlanMode\",\"EnterPlanMode\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ },
+ {
+  "id": "m2231-resumed-worker-forgets-the-restricted-tools-flag",
+  "firstPass": "killed",
+  "scenario": "pty-restricted-tools-profile-removes-the-dangerous-native-tools-from-the-engine-and-the-flag-survives-resume-and-recycle",
+  "check": "the resumed worker is a resume of the same engine session and has the same disallowed list -- expected [true,[\"Agent\",\"Artifact\",\"AskUserQuestion\",\"Bash\",\"CronCreate\",\"CronDelete\",\"CronList\",\"Edit\",\"E",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the resumed worker is a resume of the same engine session and has the same disallowed list -- expected [true,[\"Agent\",\"Artifact\",\"AskUserQuestion\",\"Bash\",\"CronCreate\",\"CronDelete\",\"CronList\",\"Edit\",\"E",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the resumed worker is a resume of the same engine session and has the same disallowed list -- expected [true,[\"Agent\",\"Artifact\",\"AskUserQuestion\",\"Bash\",\"CronCreate\",\"CronDelete\",\"CronList\",\"Edit\",\"E",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "8be200d0e6408e755f98eaae17c5324e9d019d5b",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T05:38:22.095Z"
+ }
+]

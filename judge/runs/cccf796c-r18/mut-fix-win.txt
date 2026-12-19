@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=2717604KB min=2621440KB waited=1s at 2026-12-02T05:57:05.756Z
+OK   m3971-a-deferral-is-filed-on-every-pass  exit=1  killed (rule-3 confirmed) by db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once: x that later pass deferred the third manager and re-read both earlier deferred schedules, filing nothing more for them and leaving the first one's sta  72s
+OK   m4046-the-scheduler-reads-the-due-schedules-of-one-pass-only  exit=1  killed (rule-3 confirmed) by db-scheduler-the-manager-cap-and-the-auditor-budget-each-defer-only-their-own-kind-and-a-deferral-is-filed-once: x that later pass deferred the third manager and re-read both earlier deferred schedules, filing nothing more for them and leaving the first one's sta  164s
+OK   m4047-a-recovered-predecessor-is-neither-unlinked-early-nor-resumed-late  exit=1  killed (rule-3 confirmed) by db-recycle-boot-a-silent-successor-with-a-resumable-predecessor-hands-the-fleet-back-and-nudges-it: x the predecessor's engine is booted again by the restarted daemon  439s
+
+3/3 mutants killed (rule-3 confirmed) [3 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

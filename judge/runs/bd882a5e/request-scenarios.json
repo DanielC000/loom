@@ -1,0 +1,14 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows"],
+  "target": "rust",
+  "scenarios": [
+    "db-halted-recycle-a-wake-that-cannot-change-owner-halts-the-handoff-and-leaves-the-predecessor-live-with-its-wake",
+    "db-halted-recycle-a-halted-successor-cannot-recycle-itself-until-its-predecessor-resolves-the-handoff",
+    "db-halted-recycle-a-dead-predecessor-is-settled-forward-from-the-successor-side-and-only-once-the-fault-is-gone",
+    "db-halted-recycle-a-killed-and-archived-predecessor-that-stays-split-gets-an-orphaned-fleet-banner-and-one-blocked-event",
+    "db-halted-recycle-a-live-channel-block-does-not-suppress-the-dead-channel-banner-after-the-predecessor-dies"
+  ],
+  "tag": "scenarios",
+  "retention_days": 7
+}

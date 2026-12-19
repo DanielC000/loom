@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-92029a2b6579136ea817714deafdfe235371bb7a-580818ac-lane1/packages/daemon/.judge-mutant-m7891-the-persona-reinject-is-typed-twice-after-a-new/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history  the owner's /new in the in-app chat types the engine /clear and then the persona behind the reinject tag, in that order, leaves only the new-conversation marker in the history and neither stores nor shows the persona  (8 checks, 13472ms)
+        x and still once after a later owner line has been typed and its turn ended -- expected 1 got 2
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 8 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:281444) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history: kept <home>/loom-judge/r-92029a2b6579136ea817714deafdfe235371bb7a-580818ac/out-kept-failures-linux-m7891-the-persona-reinject-is-typed-twice-after-a-new/pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-histor-1797492099531.log
+
+EXIT=1

@@ -1,0 +1,7 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -128,3 +128,3 @@
+             let pass = Arc::clone(&self);
+-            match tokio::spawn(async move { pass.tick(now_ms()).await }).await {
++            match Ok::<_, tokio::task::JoinError>(pass.tick(now_ms()).await) {
+                 Ok(Ok(_)) => {}

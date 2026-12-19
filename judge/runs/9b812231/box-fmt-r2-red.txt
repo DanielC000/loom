@@ -1,0 +1,30 @@
+RAM-GATE FreePhysicalMemory=2786492KB min=524288KB waited=1s at 2026-12-16T16:08:19.002Z
+judgebox run, commit 2202de5f96997bea96ceea967b865622f4038985 tree c83ba1bd5824a0f0513b709abb1653527a7ce59f (card 9b812231, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  330G  115G  75% /
+MEM MemAvailable: 9850720 kB
+Diff in <home>/loom-judge/9b812231-fmt-1793/crates/loom/src/real_home.rs:44:
+         match self {
+             Self::Link => "its daemon.lock is a link, which could lock another home",
+             Self::OtherLinks => "its daemon.lock has other hard links, so it may be another home's lock",
+-            Self::Elsewhere => "the lock this process holds is not the file at its daemon.lock (the home path was redirected while the daemon claimed it)",
++            Self::Elsewhere => {
++                "the lock this process holds is not the file at its daemon.lock (the home path was redirected while the daemon claimed it)"
++            }
+         }
+     }
+ }
+Diff in <home>/loom-judge/9b812231-fmt-1793/crates/loom/src/real_home.rs:169:
+ /// @decision 9b812231 — compare the HELD handle with the path, never the path with itself, and run this only right after the re-check in `boot::run`.
+ #[allow(clippy::disallowed_methods, reason = "blocking by contract: `boot` runs this on the blocking pool")]
+ pub fn lock_is_at_home(lock: &HomeLock, env: &Env) -> Result<(), RealHomeRefused> {
+-    let refused = |problem| RealHomeRefused { marker: NO_AGENT_MARKER, home: env.home_raw.to_string_lossy().into_owned(), kind: RefusalKind::LockNotAtHome(problem) };
++    let refused = |problem| RealHomeRefused {
++        marker: NO_AGENT_MARKER,
++        home: env.home_raw.to_string_lossy().into_owned(),
++        kind: RefusalKind::LockNotAtHome(problem),
++    };
+     let path = HomeLock::lock_path(&env.home);
+     if std::fs::symlink_metadata(&path).is_ok_and(|meta| meta.file_type().is_symlink()) {
+         return Err(refused(LockProblem::Link));
+EXIT-fmt=1
+EXIT=1

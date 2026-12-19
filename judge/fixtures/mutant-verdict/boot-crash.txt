@@ -1,0 +1,5 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  contract-responses-orchestration-project  the manager's agent, board column, schedule, request, escalation, event and gate-read tools answer with their full pinned response shapes  (0 checks, 140ms)
+        ! Error: daemon exited early ({"code":3,"sig":null}):  |     at DaemonProcess.waitReady (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/2e333d72e32a/judge/lib/daemon.mjs:116:30) |     at async DaemonProcess.start (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/2e333d72e32a/judge/lib/daemon.mjs:109:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/2e333d72e32a/judge/lib/runner.mjs:197:27)
+
+0/1 scenarios green (stopped at first red: --bail), 0 checks, 0 skipped

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13554772KB min=2621440KB waited=3s at 2026-12-13T23:00:13.697Z
+OK   m213-project-config-validator-accepts-unknown-keys  exit=1  killed (rule-3 confirmed) by connections-are-not-a-project-config-field: x the PATCH is refused naming the key -- {"id":"e339cc56-263e-4afa-ae67-c1391b9b348c","name":"p-7972-mxmg5kqg-1","repoPath":"<home>\\AppData\\Local\\T  79s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

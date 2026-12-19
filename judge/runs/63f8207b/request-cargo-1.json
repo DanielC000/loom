@@ -1,0 +1,41 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom"
+  ],
+  "testFilter": [
+    "mcp_tokens::",
+    "start::tests::",
+    "resume::tests::",
+    "spawn::runs::",
+    "spawn::run_end::",
+    "spawn::mcp_servers::tests::"
+  ],
+  "expectTests": [
+    "mcp_tokens::tests::the_fixed_file_is_read_in_test_mode_only",
+    "mcp_tokens::tests::a_fixed_entry_never_answers_for_a_session_with_a_run_offer",
+    "mcp_tokens::tests::an_unknown_session_and_an_empty_token_are_refused",
+    "spawn::runs::tests::an_mcp_token_verifies_for_its_own_session_only_and_not_as_the_hook_token",
+    "start::tests::a_start_mints_one_token_per_run_and_the_exit_ends_it",
+    "start::tests::a_stop_of_the_daemon_ends_every_runs_token",
+    "start::tests::a_failed_start_and_a_refused_duplicate_leave_the_token_of_no_run_but_the_live_one",
+    "start::tests::an_input_that_does_not_carry_the_minted_token_is_refused_before_anything_starts",
+    "spawn::run_end::tests::a_slow_kill_that_outlives_the_registry_still_ends_the_run_and_writes_no_row",
+    "start::tests::a_started_session_owns_its_files_and_token_until_its_exit_row_is_written",
+    "start::tests::an_input_whose_mounts_were_built_for_no_token_is_refused_though_its_field_carries_the_token",
+    "start::tests::a_mount_build_failure_refuses_the_start_instead_of_building_header_less_mounts",
+    "start::tests::the_boot_built_token_check_reads_the_fixed_file_in_test_mode_only",
+    "resume::tests::a_resumed_session_carries_a_token_its_mounts_verify_until_its_exit_is_recorded",
+    "resume::tests::a_second_resume_of_a_session_mints_its_own_token_and_the_first_stays_refused",
+    "resume::tests::a_resume_whose_spawn_fails_leaves_no_token_that_verifies"
+  ],
+  "expectOses": [
+    "windows"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

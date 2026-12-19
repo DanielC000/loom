@@ -1,0 +1,91 @@
+RAM-GATE FreePhysicalMemory=6408420KB min=524288KB waited=0s at 2026-12-16T03:32:09.143Z
+# MemAvailable=11172512kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): b233e72666ea7aa4784c2a2b147fb6c133211f2d
+# leg: mutant  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 9d76831fd8bd3224107552b22629ba9fec0f01a1
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 40ce6e20a5b53df9fd2fc4e0fcffce10464563e8b7a5b6321e9928b7f9c17f07
++ git apply --check <home>/loom-judge/r-582f6763-r3/m14-no-sequencing.patch
++ git apply <home>/loom-judge/r-582f6763-r3/m14-no-sequencing.patch
+ crates/loom-gateway/src/pause_latch.rs | 2 --
+ 1 file changed, 2 deletions(-)
++ nice -n 10 cargo test -j 4 --locked -p loom-gateway --no-fail-fast -- --test-threads=4 frames_leave_in_the_order
+   Compiling tokio v1.54.1
+   Compiling ring v0.17.14
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/r-582f6763-r3/tree/crates/loom-skills)
+   Compiling tracing-subscriber v0.3.23
+   Compiling rustls v0.23.47
+   Compiling rustls-webpki v0.103.17
+   Compiling rcgen v0.14.11
+   Compiling tokio-stream v0.1.19
+   Compiling hyper v1.12.0
+   Compiling tokio-util v0.7.20
+   Compiling rmcp v3.10.0
+   Compiling hyper-util v0.1.21
+   Compiling loom-store v0.0.0 (<home>/loom-judge/r-582f6763-r3/tree/crates/loom-store)
+   Compiling tokio-tungstenite v0.29.0
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/r-582f6763-r3/tree/crates/loom-pty)
+   Compiling tower v0.5.3
+   Compiling axum v0.8.9
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/r-582f6763-r3/tree/crates/loom-engine)
+   Compiling tokio-rustls v0.26.6
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/r-582f6763-r3/tree/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/r-582f6763-r3/tree/crates/loom-gateway)
+warning: field `sequencing` is never read
+  --> crates/loom-gateway/src/pause_latch.rs:20:5
+   |
+14 | pub struct PauseLatch {
+   |            ---------- field in this struct
+...
+20 |     sequencing: Mutex<()>,
+   |     ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `loom-gateway` (lib) generated 1 warning
+warning: `loom-gateway` (lib test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 52.57s
+     Running unittests src/lib.rs (target/debug/deps/loom_gateway-f29f8fcf20e83c52)
+
+running 1 test
+test pause_latch::tests::frames_leave_in_the_order_the_changes_were_made_when_a_second_writer_runs_while_the_first_is_in_its_listener ... FAILED
+
+failures:
+
+---- pause_latch::tests::frames_leave_in_the_order_the_changes_were_made_when_a_second_writer_runs_while_the_first_is_in_its_listener stdout ----
+
+thread 'pause_latch::tests::frames_leave_in_the_order_the_changes_were_made_when_a_second_writer_runs_while_the_first_is_in_its_listener' (3279213) panicked at crates/loom-gateway/src/pause_latch/tests.rs:128:5:
+assertion `left == right` failed: the last frame sent is the latch's final state: [[], ["a"]]
+  left: Some(["a"])
+ right: Some([])
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    pause_latch::tests::frames_leave_in_the_order_the_changes_were_made_when_a_second_writer_runs_while_the_first_is_in_its_listener
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 677 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p loom-gateway --lib`
+     Running tests/gateway.rs (target/debug/deps/gateway-86564cb14c49b600)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+   Doc-tests loom_gateway
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-gateway --lib`
+EXIT=101
++ git checkout -- .
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 9d76831fd8bd3224107552b22629ba9fec0f01a1
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 40ce6e20a5b53df9fd2fc4e0fcffce10464563e8b7a5b6321e9928b7f9c17f07
+GIT-DIFF-LINES=0
+EXIT=0

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8496-co-occupant-route-never-carries-the-latch-id",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-of-one-of-two-folders-sharing-a-torn-latch-hands-back-the-other-with-a-route-by-the-latch-id-and-following-it-lifts-it",
+  "check": "(1) the clear names the other folder as the one co-occupant, its route holding the folder and the shared latch id -- expected [{\"repoPath\":\"<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-OytbQu/a\",\"route\":{\"repoPath\":\"<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the clear names the other folder as the one co-occupant, its route holding the folder and the shared latch id -- expected [{\"repoPath\":\"<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-MeRvfc/a\",\"route\":{\"repoPath\":\"<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the clear names the other folder as the one co-occupant, its route holding the folder and the shared latch id -- expected [{\"repoPath\":\"<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/t/ljr-lExIN1/a\",\"route\":{\"repoPath\":\"<home>/loom-judge/r-0c344f34629052441d6c2c6de62f385327e37f02-fa51e074/",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "6420f8f912e45936e549f92384b0af28d6cc2aaa",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T23:59:26.474Z"
+ }
+]

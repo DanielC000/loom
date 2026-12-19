@@ -1,0 +1,18 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-2c2cc35903d447cfa925adb4431abf47ce190400-cc8ac01c-lane1/packages/daemon/.judge-mutant-m805-question-type-defaults-to-input/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  db-legacy-questions-table-created-at-boot  a DB with no questions table gets one at boot with a working ask, answer and pull cycle  (5 checks, 8233ms)
+FAIL  db-legacy-questions-columns-migrate-in-place  a questions table without read_at, acknowledged_until, type, filed_by_session_id or fulfillment_target opens in place: old rows keep their answers, new columns read null or the decision default, and the human writes and pulls work on them  (22 checks, 13020ms)
+        x old rows backfill to the decision type with no task and no credential variable -- expected ["decision","decision",null,null] got ["input","input",null,null]
+        x a pull returns the answered legacy row, intact and typed decision -- {"questions":[{"questionId":"68bb4899-6ebc-408f-aad6-9ca7a71fb7a7","title":"judge ask","type":"input","chosenOption":"yes","note":"go","attachments":[]}],"remaining":0}
+        x and pulls typed decision -- expected [["e25de68e-ff69-4b70-a42d-4f06a0a28b0d","decision"]] got [["e25de68e-ff69-4b70-a42d-4f06a0a28b0d","input"]]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+1/2 scenarios green (stopped at first red: --bail), 27 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:617942) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-legacy-questions-columns-migrate-in-place: kept <home>/loom-judge/r-2c2cc35903d447cfa925adb4431abf47ce190400-cc8ac01c/out-kept-failures-linux-m805-question-type-defaults-to-input/db-legacy-questions-columns-migrate-in-place-1797500844891.log
+
+EXIT=1

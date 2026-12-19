@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=2798252KB min=2621440KB waited=115s at 2026-12-01T14:34:55.280Z
+OK   m2673-solo-landing-stamps-no-gate-op-id  exit=1  killed (rule-3 confirmed) by mcp-merge-gate-provenance-of-a-landed-card-names-the-gate-that-ran-or-the-skip-and-the-same-op-is-on-its-history-row: x (G) the op id is the merge's own -- expected "df30faf0-fe96-4e81-b620-29bc7f4887b8" got null  315s
+OK   m1370-solo-landing-writes-no-started-marker  exit=1  killed (rule-3 confirmed) by db-landing-writes-one-merge-landing-started-before-merge-done-and-none-when-refused: x exactly one merge_landing_started was written -- expected 1 got 0  517s
+OK   m2166-a-batch-candidate-cut-from-another-lineage-is-not-set-aside-before-assembly  exit=1  killed (rule-3 confirmed) by merge-batch-drops-a-candidate-cut-from-another-lineage-and-lands-the-rest: x (D) the stray is left to its own confirm with a reason naming the divergence, that recycling cannot clear it, and a fresh worker -- [{"workerSession  390s
+OK   m3040-a-batch-landing-no-longer-drops-the-landed-workers-queued-report-copies  exit=1  killed (rule-3 confirmed) by report-nudge-held-for-a-busy-manager-is-dropped-for-each-worker-a-batch-landing-lands-and-not-for-another-worker: x (a) both landed workers' copies left the queue and the third worker's copy stayed -- expected [0,0,1] got [1,1,1]  721s
+OK   m2207-rejection-note-leaves-out-the-steps-line  exit=1  killed (rule-3 confirmed) by pty-merge-gate-rejection-carries-phase-step-failing-test-output-and-steps-in-the-sync-result-and-the-manager-note: x (A) the note carries the steps line and the untouched-canonical language, and no multi-match caveat -- [loom:merge-rejected] worker c11e5d9f-f6ab-44  402s
+
+5/5 mutants killed (rule-3 confirmed) [5 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

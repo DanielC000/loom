@@ -1,0 +1,153 @@
+RAM-GATE FreePhysicalMemory=2884428KB min=524288KB waited=0s at 2026-12-06T17:28:25.281Z
+judgebox run, commit 3df641fa173d269e698a9ba4f7a0404e9158846c tree 4ebf4b95bc1641ae3b933beb2f32cc8513fec6c7 (card 82301263, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11434484 kB
+== control (unmutated): loom-mcp lib setup_tools::tests  ran=132 failed=0
+== m5704 update-history-actor-not-the-session  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  format!("setup:{session_id}")
++  "human".to_owned()
+m5704 KILLED ran=132 failed=1
+test setup_tools::tests::project_update::a_config_and_a_name_land_together_with_one_history_row ... FAILED
+test result: FAILED. 131 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.13s
+thread 'setup_tools::tests::project_update::a_config_and_a_name_land_together_with_one_history_row' (2892148) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:177:5:
+  left: "human"
+ right: "setup:s"
+== m5705 update-reply-is-the-raw-project  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  ProjectEdited::Written(project) => data(&project_fields(&project)),
++  ProjectEdited::Written(project) => data(&serde_json::to_value(&*project).unwrap_or_default()),
+m5705 KILLED ran=132 failed=1
+test setup_tools::tests::project_update::a_rename_answers_the_project_fields_with_the_session_env_masked_and_stores_only_the_name ... FAILED
+test result: FAILED. 131 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.12s
+thread 'setup_tools::tests::project_update::a_rename_answers_the_project_fields_with_the_session_env_masked_and_stores_only_the_name' (2892879) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:27:5:
+  left: Object {"id": String("upd"), "name": String("Renamed"), "repoPath": String("/r/upd"), "vaultPath": String("/v/upd"), "config": Object {"sessionEnv": Object {"TOKEN": String("s3cr3t")}, "codescape": Object {"enabled": Bool(true)}}, "createdAt": String("2026-01-01T00:00:00.000Z"), "archivedAt"
+ right: Object {"id": String("upd"), "name": String("Renamed"), "repoPath": String("/r/upd"), "vaultPath": String("/v/upd"), "referenceRepos": Array [], "repos": Array [], "config": Object {"sessionEnv": Object {"TOKEN": String("••••••")}, "codescape": Object {"enabled": Bool(true)}}, "createdAt": S
+== m5706 update-not-found-text-changed  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  ProjectEdited::NotFound => refusal("project not found"),
++  ProjectEdited::NotFound => refusal("no such project"),
+m5706 KILLED ran=132 failed=1
+test setup_tools::tests::project_update::a_project_deleted_between_the_checks_and_the_write_is_not_found ... FAILED
+test result: FAILED. 131 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.15s
+thread 'setup_tools::tests::project_update::a_project_deleted_between_the_checks_and_the_write_is_not_found' (2893571) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:250:5:
+  left: "no such project"
+ right: "project not found"
+== m5707 update-name-never-written  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  Ok(ProjectEdit { name, vault_path: vault, config: merged })
++  Ok(ProjectEdit { name: None, vault_path: vault, config: merged })
+m5707 KILLED ran=132 failed=5
+test setup_tools::tests::project_update::a_config_and_a_name_land_together_with_one_history_row ... FAILED
+test setup_tools::tests::project_update::a_project_that_moves_on_a_fact_the_checks_never_read_is_updated ... FAILED
+test setup_tools::tests::project_update::a_rename_answers_the_project_fields_with_the_session_env_masked_and_stores_only_the_name ... FAILED
+thread 'setup_tools::tests::project_update::a_config_and_a_name_land_together_with_one_history_row' (2894265) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:174:5:
+  left: (Some("project upd"), Object {"codescape": Object {"enabled": Bool(true)}})
+ right: (Some("Both"), Object {"codescape": Object {"enabled": Bool(true)}})
+thread 'setup_tools::tests::project_update::a_project_that_moves_on_a_fact_the_checks_never_read_is_updated' (2894281) panicked at crates/loom-mcp/src/setup_tools/tests/project_update.rs:234:5:
+== m5708 template-project-not-found-text-changed  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-  "project not found".to_owned()
++  "no project".to_owned()
+m5708 KILLED ran=132 failed=2
+test setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else ... FAILED
+test setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 130 passed; 2 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.16s
+thread 'setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else' (2894808) panicked at crates/loom-mcp/src/setup_tools/tests.rs:513:9:
+  left: "no project"
+ right: "project not found"
+thread 'setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2895100) panicked at crates/loom-mcp/src/setup_tools/tests/templates.rs:84:9:
+== m5709 template-reserved-project-allowed  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-  if let Some(refused) = setup_may_touch_project_error(&project) {
++  if let Some(refused) = setup_may_touch_project_error(&project).filter(|_| false) {
+m5709 KILLED ran=132 failed=2
+test setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else ... FAILED
+test setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 130 passed; 2 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.15s
+thread 'setup_tools::tests::every_project_writer_refuses_a_reserved_project_and_an_unknown_one_before_anything_else' (2895512) panicked at crates/loom-mcp/src/setup_tools/tests.rs:504:9:
+thread 'setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2895809) panicked at crates/loom-mcp/src/setup_tools/tests/templates.rs:74:5:
+== m5710 template-unknown-text-changed  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-  return Err(format!("unknown workflow template: \"{}\"", a.template_name));
++  return Err(format!("unknown template: \"{}\"", a.template_name));
+m5710 KILLED ran=132 failed=1
+test setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing ... FAILED
+test result: FAILED. 131 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.14s
+thread 'setup_tools::tests::templates::the_refusals_run_in_the_references_order_and_each_writes_nothing' (2896513) panicked at crates/loom-mcp/src/setup_tools/tests/templates.rs:84:9:
+  left: "unknown template: \"no such \"template\"\""
+ right: "unknown workflow template: \"no such \"template\"\""
+== m5711 template-profile-pre-check-dropped  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-  if let Some(error) = template_assignable_profile_error(template, &profiles) {
++  if let Some(error) = template_assignable_profile_error(template, &profiles).filter(|_| false) {
+m5711 KILLED ran=132 failed=1
+test setup_tools::tests::templates::every_agents_profile_is_judged_before_any_is_planned_with_the_pre_checks_own_text ... FAILED
+test result: FAILED. 131 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.11s
+thread 'setup_tools::tests::templates::every_agents_profile_is_judged_before_any_is_planned_with_the_pre_checks_own_text' (2897212) panicked at crates/loom-mcp/src/setup_tools/tests/templates.rs:96:5:
+  left: "applyWorkflowTemplate: unknown bundled profile \"Orchestrator\" for agent \"Orchestrator\""
+ right: "agent \"Dev\" — cannot assign profile: role \"platform\" is elevated/locked — it may not be bound via this tool (human-only, via the Profiles UI / REST)"
+== m5712 create-fault-propagates-as-a-protocol-error  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  Ok(self.create(a).await.unwrap_or_else(|_| ToolOutput::Error(STORE_FAULT.to_owned())))
++  self.create(a).await
+m5712 KILLED ran=132 failed=1
+test setup_tools::tests::project_create::a_store_fault_is_a_tool_error_with_no_store_text_and_binds_nothing ... FAILED
+test result: FAILED. 131 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.14s
+thread 'setup_tools::tests::project_create::a_store_fault_is_a_tool_error_with_no_store_text_and_binds_nothing' (2897728) panicked at crates/loom-mcp/src/setup_tools/tests/project_create.rs:260:23:
+== m5713 init-fault-propagates-as-a-protocol-error  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  Ok(self.init(a).await.unwrap_or_else(|_| ToolOutput::Error(STORE_FAULT.to_owned())))
++  self.init(a).await
+m5713 KILLED ran=132 failed=3
+test setup_tools::tests::project_init::a_fault_after_the_directory_is_made_removes_it_and_creates_no_project ... FAILED
+test setup_tools::tests::project_init::a_fault_while_the_directory_is_being_made_removes_what_was_made ... FAILED
+test setup_tools::tests::project_init::a_store_fault_on_the_insert_is_a_tool_error_with_no_store_text_and_removes_the_directory ... FAILED
+thread 'tokio-rt-worker' (2898476) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:140:76:
+  left: 1
+ right: 1
+thread 'setup_tools::tests::project_init::a_fault_after_the_directory_is_made_removes_it_and_creates_no_project' (2898475) panicked at crates/loom-mcp/src/setup_tools/tests/project_init.rs:144:23:
+== m5714 update-fault-propagates-as-a-protocol-error  file=crates/loom-mcp/src/setup_tools/project_writers.rs  filter=setup_tools::tests
+-  Ok(self.update(a, session_id).await.unwrap_or_else(|_| refusal(STORE_FAULT)))
++  self.update(a, session_id).await
+m5714 KILLED ran=132 failed=1
+test setup_tools::tests::project_update::a_store_fault_is_an_ordinary_error_result_with_no_store_text_and_writes_nothing ... FAILED
+test result: FAILED. 131 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.31s
+thread 'setup_tools::tests::project_update::a_store_fault_is_an_ordinary_error_result_with_no_store_text_and_writes_nothing' (2899235) panicked at crates/loom-mcp/src/setup_tools/tests.rs:337:22:
+== m5715 apply-fault-propagates-as-a-protocol-error  file=crates/loom-mcp/src/setup_tools/template_tools.rs  filter=setup_tools::tests
+-  Ok(self.apply(a).await.unwrap_or_else(|_| refusal(STORE_FAULT)))
++  self.apply(a).await
+m5715 KILLED ran=132 failed=1
+test setup_tools::tests::templates::a_store_fault_is_an_ordinary_error_result_with_no_store_text_and_stands_up_nothing ... FAILED
+test result: FAILED. 131 passed; 1 failed; 0 ignored; 0 measured; 45 filtered out; finished in 1.16s
+thread 'setup_tools::tests::templates::a_store_fault_is_an_ordinary_error_result_with_no_store_text_and_stands_up_nothing' (2900025) panicked at crates/loom-mcp/src/setup_tools/tests.rs:337:22:
+== control (unmutated): loom-setup-host lib git::tests  ran=10 failed=0
+== m5716 origin-host-not-lower-cased  file=crates/loom-setup-host/src/git.rs  filter=git::tests
+-  host.map(str::to_lowercase)
++  host.map(str::to_owned)
+m5716 KILLED ran=10 failed=1
+test git::tests::an_origin_host_is_read_from_the_scheme_and_scp_forms_and_lower_cased ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.30s
+thread 'git::tests::an_origin_host_is_read_from_the_scheme_and_scp_forms_and_lower_cased' (2901146) panicked at crates/loom-setup-host/src/git/tests.rs:76:9:
+  left: Some("GitHub.com")
+ right: Some("github.com")
+== m5717 a-github-subdomain-is-not-github  file=crates/loom-setup-host/src/git.rs  filter=git::tests
+-  host == "github.com" || host.ends_with(".github.com")
++  host == "github.com"
+m5717 KILLED ran=10 failed=1
+test git::tests::the_host_rule_warns_for_a_noreply_identity_off_github_and_a_real_one_on_it_and_for_nothing_else ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.31s
+thread 'git::tests::the_host_rule_warns_for_a_noreply_identity_off_github_and_a_real_one_on_it_and_for_nothing_else' (2901337) panicked at crates/loom-setup-host/src/git/tests.rs:87:5:
+  left: None
+ right: Some("Commit identity ada@example.com is a real address being published to GitHub (gist.github.com) — consider a @users.noreply.github.com identity to avoid leaking it.")
+== m5718 noreply-test-inverted  file=crates/loom-setup-host/src/git.rs  filter=git::tests
+-  let noreply = email.ends_with(GITHUB_NOREPLY_SUFFIX);
++  let noreply = !email.ends_with(GITHUB_NOREPLY_SUFFIX);
+m5718 KILLED ran=10 failed=2
+test git::tests::a_resolved_identity_is_judged_against_the_origin_host_and_an_unreadable_origin_adds_nothing ... FAILED
+test git::tests::the_host_rule_warns_for_a_noreply_identity_off_github_and_a_real_one_on_it_and_for_nothing_else ... FAILED
+test result: FAILED. 8 passed; 2 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.31s
+thread 'git::tests::a_resolved_identity_is_judged_against_the_origin_host_and_an_unreadable_origin_adds_nothing' (2901529) panicked at crates/loom-setup-host/src/git/tests.rs:108:5:
+thread 'git::tests::the_host_rule_warns_for_a_noreply_identity_off_github_and_a_real_one_on_it_and_for_nothing_else' (2901533) panicked at crates/loom-setup-host/src/git/tests.rs:83:5:
+  left: None
+ right: Some("Commit identity ada@users.noreply.github.com is a GitHub noreply address, but origin (git.example.org) is self-hosted — this email is unroutable there. Consider a real identity for this remote.")
+== m5719 scp-form-needs-no-colon  file=crates/loom-setup-host/src/git.rs  filter=git::tests
+-  let followed = !needs_colon || s[end..].starts_with(':');
++  let followed = true;
+m5719 KILLED ran=10 failed=1
+test git::tests::an_origin_host_is_read_from_the_scheme_and_scp_forms_and_lower_cased ... FAILED
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.31s
+thread 'git::tests::an_origin_host_is_read_from_the_scheme_and_scp_forms_and_lower_cased' (2901727) panicked at crates/loom-setup-host/src/git/tests.rs:76:9:
+  left: Some("no-colon-no-slash")
+ right: None
+EXIT-mutants=0
+EXIT=0

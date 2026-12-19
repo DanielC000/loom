@@ -1,0 +1,222 @@
+spec	class	scenarios	note
+actors-narrow-viewport.spec.ts	ui-only	-	layout overflow checks only
+actors.spec.ts	ui-only	-	tabs, keyboard, redirects, contrast, dev-only gate rendering
+agent-editor-mod-enter.spec.ts	judge-covered	rest-agent-crud	startupPrompt save via POST /api/agents/:id persists
+agent-rename.spec.ts	judge-covered	rest-agent-crud	rename persists; in-flight and conflict states are client-side
+archive-context-usage.spec.ts	gap	-	archived session row keeps ctx tokens null when never measured vs a measured zero
+archive-search.spec.ts	judge-covered	e2e-archive-search-filters-server-side	?q= filters archived sessions server-side by agent name and id, case-insensitive, wildcards literal
+atlas-accents.spec.ts	ui-only	-	theme colours
+atlas-agent-editor.spec.ts	judge-covered	e2e-profile-grant-reach-and-role	POST /api/agents/:id with profileId re-binds the profile (create/prompt/delete covered by rest-agent-crud)
+atlas-agents.spec.ts	ui-only	-	spawns answered in-browser; stop request body captured client-side; roster rendering
+atlas-archived-projects.spec.ts	judge-covered	project-rename-archive-restore,rest-project-lifecycle	restore and permanent delete read back off the store
+atlas-band-row-shape.spec.ts	ui-only	-	layout
+atlas-board-dialog.spec.ts	ui-only	-	dialog focus and routing
+atlas-board-filters.spec.ts	ui-only	-	client-side filters over seeded cards
+atlas-command-palette.spec.ts	ui-only	-	palette ranking and keyboard
+atlas-companion.spec.ts	ui-only	-	tab routing, drafts, frames measured in browser, confirm-before-write UI
+atlas-crumb-collapse.spec.ts	ui-only	-	breadcrumb layout
+atlas-dashboard-disclosure.spec.ts	ui-only	-	client-persisted fold preference
+atlas-deep-links.spec.ts	ui-only	-	query-param routing; grant= inert and confirm-before-write are client behaviour
+atlas-first-run-states.spec.ts	ui-only	-	mocked responses; welcome, lock and notification UI
+atlas-fleet-controls.spec.ts	gap	-	/api/usage/limits reports usageHoldArmed from an armed latch and clear-hold removes it (judge only tests an empty host)
+atlas-home-labels.spec.ts	ui-only	-	labels
+atlas-home.spec.ts	ui-only	-	home tabs and pop-overs over seeded data
+atlas-inline-merge.spec.ts	ui-only	-	merge route mocked
+atlas-keyboard-shortcuts.spec.ts	judge-covered	presets-crud-and-validation,queue-human-entries-edit-reorder-delete,rest-agent-crud	preset, queued-message and startup-prompt saves land
+atlas-kpi-deck.spec.ts	ui-only	-	layout
+atlas-legacy-redirects.spec.ts	ui-only	-	SPA redirects
+atlas-merge-success.spec.ts	ui-only	-	merge response mocked
+atlas-needs-you-fit.spec.ts	ui-only	-	layout
+atlas-node-head.spec.ts	ui-only	-	head pills and layout over seeded data
+atlas-node-kpi-strip.spec.ts	ui-only	-	layout
+atlas-node-tab-overflow.spec.ts	ui-only	-	tab overflow menu
+atlas-only-shell.spec.ts	ui-only	-	shell chrome and preferences
+atlas-overview-status-and-empty.spec.ts	ui-only	-	rendering and empty states
+atlas-page-identity.spec.ts	ui-only	-	heading structure
+atlas-param-routes.spec.ts	ui-only	-	routing
+atlas-plain-language-states.spec.ts	ui-only	-	copy and layout over seeded events
+atlas-platform.spec.ts	judge-covered	preset-suggestions-dedupe-adopt-dismiss	adopt and dismiss of preset suggestions land; rest is view toggles and rendering
+atlas-project-lifecycle.spec.ts	judge-covered	e2e-project-lifecycle-vault-move-and-repo-entries	vaultPath/referenceRepos/repos round-trip and the stale-startup-prompt lint on the save response. WEAKER: the rename-decoy being untouched is not asserted
+atlas-project-overview.spec.ts	ui-only	-	roster rendering and client-stored scope
+atlas-project-parity.spec.ts	judge-covered	session-manager-and-worker-role-guards	end route queues wrap-up and refuses a worker
+atlas-project-selection.spec.ts	ui-only	-	selection
+atlas-project-tabs.spec.ts	ui-only	-	tab rendering and drafts
+atlas-pulse-band-width.spec.ts	ui-only	-	layout
+atlas-pulse-exited-managers.spec.ts	ui-only	-	rendering of seeded events and client request count
+atlas-retired-destinations.spec.ts	ui-only	-	navigation
+atlas-session-node-stability.spec.ts	ui-only	-	layout and fork explanation
+atlas-session-node.spec.ts	ui-only	-	tab shape and drafts; transcript/merge routes mocked
+atlas-sessions-layout.spec.ts	ui-only	-	client-persisted layout
+atlas-sessions-project-filter.spec.ts	ui-only	-	filter UI
+atlas-sessions-quick-start.spec.ts	ui-only	-	spawn request answered in-browser
+atlas-settings-scope.spec.ts	judge-covered	rest-project-config-override,rest-platform-config	project and platform config writes land
+atlas-shell-chrome.spec.ts	ui-only	-	mocked banners and palette
+atlas-tree-drawer.spec.ts	ui-only	-	responsive drawer
+atlas-tree-entities.spec.ts	ui-only	-	tree nesting
+atlas-tree-hierarchy.spec.ts	ui-only	-	tree structure
+atlas-tree-keyboard.spec.ts	ui-only	-	keyboard nav
+atlas-tree-project-order.spec.ts	ui-only	-	tree ordering
+atlas-tree-rows-and-tiles.spec.ts	ui-only	-	labels and tiles
+atlas-tree.spec.ts	ui-only	-	navigation
+atlas-type-scale-and-controls.spec.ts	ui-only	-	type scale and controls
+atlas-wave-replay.spec.ts	ui-only	-	replay scrubber and layout over seeded data
+atlas-workspace-sessions.spec.ts	ui-only	-	listing and terminal mounting
+atlas-workspace-tabs.spec.ts	ui-only	-	tab set, redirects and draft retention
+atlas-workspace-terminals.spec.ts	judge-covered	e2e-terminal-shell-echo	a REST-spawned shell streams a typed command's computed output to a viewer; listed until deleted
+attention-dismiss-every-kind.spec.ts	ui-only	-	dismiss is client-stored; request stays pending
+attention-no-replay-on-load.spec.ts	ui-only	-	notification suppression
+attention-toast-collapse.spec.ts	ui-only	-	toast collapse
+automation.spec.ts	ui-only	-	tabs and redirects
+board-card-dialog-layout.spec.ts	judge-covered	rest-task-relations	add child creates a task with parentId
+board-card-drag.spec.ts	judge-covered	rest-task-crud	drop moves the card to another column
+board-card-reorder.spec.ts	judge-covered	e2e-board-position-priority-writes	POST /api/tasks/:id persists position and priority (finite-number and enum refused, neighbours untouched); the lane ordering itself is a client sort of those two fields
+board-card-worker-links.spec.ts	ui-only	-	links and navigation
+board-done-lane-cap.spec.ts	ui-only	-	client-side done-lane cap
+board-done-window.spec.ts	judge-covered	e2e-board-done-window	doneLimit window, true doneTotal, echoed effective limit, fail-open on garbage, live lanes never windowed
+board-hierarchy.spec.ts	judge-covered	e2e-board-hierarchy-rollups	childCount/childDone and blockedByOpen rollups, parent/children/discovery views, reverse blocks edge, derived resolved flag, cycle refusals
+board-inbox-create-failure.spec.ts	ui-only	-	mocked failure
+board-keyboard-nav.spec.ts	ui-only	-	keyboard nav
+board-lane-order.spec.ts	judge-covered	board-column-order,board-column-layout-contract,rest-task-crud	lane reorder, stale-layout refusal, card move
+board-merge-meter.spec.ts	ui-only	-	mocked merge meter
+board-multi-select.spec.ts	judge-covered	e2e-board-bulk-hold-priority	hold/release and priority writes persist per card with heldBy stamped server-side and never client-suppliable
+board-narrow-chrome.spec.ts	ui-only	-	layout
+board-relations-edit.spec.ts	judge-covered	e2e-board-relation-edits-and-released-edges	whole-set replace clears edges, released deferral edge kept as history and never re-declared, live cycle refused
+board-relations-grid-align.spec.ts	ui-only	-	layout
+board-task-drawer-error.spec.ts	ui-only	-	mocked fetch failures
+board-task-modal.spec.ts	ui-only	-	modal layout and deep link
+board-task-requests-rail.spec.ts	ui-only	-	rendering of seeded requests; prefix fallback is client-side
+board.spec.ts	judge-covered	e2e-board-stale-save-and-defer-release	stale baseVersion 409 with the current row, blind overwrite, hold/defer persisted and released with the reason folded into the body
+button-hover-states.spec.ts	ui-only	-	hover styles
+capability-pass-env.spec.ts	judge-covered	capability-catalog-crud	passEnv edit persists and a reserved name is refused
+capability-provisioning.spec.ts	judge-covered	capability-catalog-crud	capability provisioning read answers
+card-policies.spec.ts	judge-covered	e2e-card-policies-match-unmet-waive	rule stored with full ids, unmet per matching card, waiver needs a reason, revoke restores, unknown id refused
+codex-isolation-gap-attention.spec.ts	ui-only	-	attention rendering from a seeded event
+column-drift.spec.ts	judge-covered	board-column-layout-contract	stale columns save refused with 409
+commit-message-switches.spec.ts	judge-covered	rest-project-config-override	commitTrailers/commitLogBody stored and unset
+companion-auto-recycle.spec.ts	judge-covered	companion-lifecycle-flags-and-logs	auto-recycle PUT persists in the config read
+companion-chat-close-kind.spec.ts	ui-only	-	close injected in page; client classification
+companion-chat-reconnect-reseed.spec.ts	ui-only	-	mocked reconnect re-seed merge
+companion-credential-reattach.spec.ts	ui-only	-	client re-attach and history re-seed
+companion-dead-token-refused.spec.ts	judge-covered	e2e-gateway-token-lifecycle-closes-sockets	a companion upgrade under a revoked/paused/rotated/deleted token is refused 401; with no token it is refused too (gate scenario)
+companion-heartbeat-prompt-default.spec.ts	judge-covered	e2e-companion-heartbeat-default	raw heartbeatPrompt null beside the resolved heartbeatPromptDefault, not pinned on a save, clearable
+companion-home-refused-alert.spec.ts	gap	-	companion status homeRouteRefused flips with a stale home and clears once bound
+companion-initial-chat-scope-hint.spec.ts	gap	-	still uncovered: bindingsSeeded flips true once a binding exists (a provisioned companion reads true from the start, so no flip is observable over REST)
+companion-initial-chat-seed-hint.spec.ts	gap	-	still uncovered: bindingsSeeded flips true once a binding exists (a provisioned companion reads true from the start, so no flip is observable over REST)
+companion-recycle.spec.ts	ui-only	-	mocked recycle
+companion-terminal-readonly.spec.ts	ui-only	-	no composer and no stdin frames client-side
+companion-token-collision-guard.spec.ts	gap	-	a token held by an enabled companion cannot arm a second one: arming needs an enabled companion holding a bot token, which starts a chat-network gateway the judge must not run (the runner now fails any scenario that leaves one)
+companion-unprovisioned.spec.ts	judge-covered	companion-provision-config-and-status,session-stop-resume	provision writes the config; stop issues the real stop
+companion-zero-reply-alert.spec.ts	gap	-	companion status zero-reply detector trips on a silent streak and clears on reply
+companion.spec.ts	gap	-	archived companion conversation listed and readable by seq (judge only asserts empty logs)
+composer-draft-per-session.spec.ts	ui-only	-	client draft
+composer-narrow-width.spec.ts	ui-only	-	layout
+composer-preset-insert.spec.ts	ui-only	-	composer/popover client behaviour only
+composer-presets-toggle-close.spec.ts	ui-only	-	popover open/close and keyboard behaviour
+concurrent-agent-write.spec.ts	judge-covered	rest-project-config-override,profiles-edit-reset-and-adopt-guards,rest-agent-crud	regressions are client delta/conflict logic; daemon side is config deep-merge and profile/agent edits landing
+config-delta-not-echo.spec.ts	gap	-	platform config PATCH of one key preserves the others (e2e-settings-platform-bounds-and-merge); still uncovered: key endpoint-agent grant list and lane extra fields kept
+connections-api-key-header.spec.ts	judge-covered	e2e-connections-api-key-header-and-host-rules	apiKeyHeader stored on create and PATCH, validated, cleared by empty string, refused on a bearer connection
+connections-duplicate-name.spec.ts	judge-covered	connections-api-key-crud-and-validation	409 on duplicate create asserted; duplicate-pair badge is client-derived
+connections-edit.spec.ts	judge-covered	e2e-connections-edit-and-oauth-scopes	bearer PATCH moving the host persists; ssh PUT of only the user keeps the pin, a host move without a new pin is refused
+connections-google-analytics.spec.ts	judge-covered	e2e-connections-edit-and-oauth-scopes	google oauth2 create stores exactly the ticked scopes, unconnected
+connections-invalid-host.spec.ts	gap	-	create refusal naming the scheme covered (e2e-connections-api-key-header-and-host-rules); still uncovered: a stored URL-shaped host flagged invalidHost:true (no REST path can store one)
+connections-plain-http.spec.ts	judge-covered	e2e-connections-api-key-header-and-host-rules	allowPlainHttp opt-in stored and cleared; the daemon also stores it for a public host, so the public-address refusal is client-side
+connections-preset-name.spec.ts	ui-only	-	client form name/preset derivation
+connections-ssh.spec.ts	gap	-	ssh create/edit pin rules covered; still uncovered: a successful host-key re-pin stores exactly the presented fingerprint (needs a live ssh host)
+crash-loop-attention-archived.spec.ts	ui-only	-	attention item derived client-side from seeded events and session rows
+decision-inbox.spec.ts	judge-covered	requests-decision-ask-answer-pull,requests-input-and-note-only-answers,requests-acknowledge-read-and-notices	answer persistence, note-only answers and snooze asserted
+default-harness.spec.ts	gap	-	GET /api/harness/drain derives draining/blocked live workers from stored harness config and session rows (H03, deferred by the owner)
+event-triggers.spec.ts	judge-covered	event-triggers-crud	create, mode-target refusal, enable/disable and list asserted
+file-drop-no-navigate.spec.ts	ui-only	-	client drop handling
+fleet-no-token-bound.spec.ts	judge-covered	e2e-gateway-token-gate-and-tiers	remote /ws/fleet refused without a token (401 or dropped), admitted with one. WEAKER: an absent token not spending the shared failed-auth bucket is not asserted
+fleet-socket-cap-backoff.spec.ts	ui-only	-	1013 refusal simulated with routeWebSocket; asserts client backoff
+gates-override.spec.ts	ui-only	-	override chip disclosure and panel placement
+gates.spec.ts	judge-covered	e2e-gates-history-rows-filter-and-paging	GET /api/gates/history over real run_gate rows: outcome, session, task, branch, duration, gateRan, project filter, paging; the enriched failing-test and batch fields are not asserted (a null failingTest only)
+gateway-dead-token-bound.spec.ts	judge-covered	e2e-gateway-token-lifecycle-closes-sockets	a dead token closes its fleet socket 1008 and is refused 401 on REST and on a new upgrade (the validity probe)
+gateway-lock-led-retry-note.spec.ts	ui-only	-	mocked banner rendering
+gateway-proxy.spec.ts	judge-covered	e2e-gateway-token-gate-and-tiers	token required, absent and wrong tokens get one body, Tier-0 refused to a token holder; the ?gwtoken= capture is client-side, its server half is the bearer verify
+gateway-token-revoked.spec.ts	judge-covered	e2e-gateway-token-lifecycle-closes-sockets	revoke/pause/rotate/delete close live sockets 1008 with the named reason; a name edit closes nothing
+git-branch-filter.spec.ts	ui-only	-	client fold/filter of branch list
+graphite-fonts.spec.ts	ui-only	-	fonts and overflow
+graphite-kit.spec.ts	ui-only	-	component styling and focus
+loopback-token-link.spec.ts	judge-covered	rest-loopback-write-guard	wrong secret refused and right secret accepted for writes; capture logic is client
+memory.spec.ts	judge-covered	mcp-memory-roundtrip,tasks-memory-curation-and-wakes	memory list over REST and pinned annotations asserted; search/sort client
+merge-gate-cadence.spec.ts	judge-covered	merge-gate-status-and-gate-next,rest-project-config-override	status mostly mocked; gate-next POST and mergeGate/interval config set/unset asserted
+multi-repo.spec.ts	judge-covered	e2e-settings-project-repos-and-reference-repos	repo registration, invalid entries refused, a card repoKey surviving de-registration, an unknown repoKey refused, and a repo entry keeping both gateCommand and ungatedLandingCheckCommand across a PATCH
+mutation-error-alert.spec.ts	ui-only	-	mocked failure dialog
+new-build-notice.spec.ts	ui-only	-	mocked webBundle comparison
+no-spawn-guard.spec.ts	ui-only	-	test-harness log pattern self-test
+notification-mutes.spec.ts	judge-covered	e2e-settings-platform-bounds-and-merge	mute set stored, replaced, unknown kind refused, null removes the key
+orchestration-events-push.spec.ts	judge-covered	e2e-fleet-event-push-and-resync	event frame equals the REST row, arrives after the triggering action, missed events resync from REST, push resumes on reconnect
+orchestration-status-feed.spec.ts	judge-covered	e2e-fleet-status-push	pause/resume pushes a status frame equal to GET /api/orchestration/status
+pending-bindings.spec.ts	gap	-	answered credential request creates a pending binding naming the agent; granting clears it
+platform-home-discovery.spec.ts	judge-covered	rest-parameterless-reads-answer,audit-file-finding-on-the-dev-platform-home	GET /api/platform/home status pinned by the sweep
+platform.spec.ts	ui-only	-	section rendering and disclosure
+poll-jobs.spec.ts	pruned	-	C05 poll jobs, pruned by the owner
+profile-codex-provider.spec.ts	pruned	-	H04 codex provider endpoint, pruned by the owner
+profile-grant-reach.spec.ts	judge-covered	e2e-profile-grant-reach-and-role	widening files one profile_grant_reach event with addedKeys, agentCount, agents and roleChange; a non-widening edit files none
+profile-harness-codex-save.spec.ts	judge-covered	e2e-profile-harness-persistence	codex refused alongside restrictedTools, switching with the blockers cleared in the same save lands
+profile-harness.spec.ts	judge-covered	e2e-profile-harness-persistence	harness persists; a partial PUT omitting it keeps it and its siblings
+profiles-agents.spec.ts	judge-covered	e2e-profile-grant-reach-and-role,e2e-profile-document-conversion-and-agent-connection-grant	capability flags persist and a REST profile assignment lands on the agent; documentConversion reads back on a profile GET (m467) and the agent connection grant reads back on the agent while the profile gains nothing (m468)
+project-attention-archived.spec.ts	ui-only	-	attention items derived client-side from seeded rows
+project-partial-failure.spec.ts	ui-only	-	client warning state across project switch
+project-usage.spec.ts	ui-only	-	per-task roll-up computed in the client over seeded usage samples
+questions-signal-push.spec.ts	judge-covered	e2e-fleet-requests-signal-push	contentless {t:questions} on a new and on an answered Request; asker liveness rides session:upsert (ws-fleet-deltas)
+rate-limit-backoff.spec.ts	judge-covered	e2e-gateway-per-token-rate-limit	per-token cap 429 with Retry-After 1..60, other tokens and loopback untouched, recovery after the window
+recycle-lineage-consolidated-attention.spec.ts	ui-only	-	attention consolidation derived client-side from seeded lineage
+reference-repos.spec.ts	judge-covered	e2e-settings-project-repos-and-reference-repos	valid repo persists, invalid path refused naming the entry
+released-skills.spec.ts	gap	-	frozen released skill is listed with reason, diffs, re-adopts, and refuses an edit after diff review
+repin-grants.spec.ts	gap	-	grant-drift reports zero-pinned/partial/restrictedTools drift and re-pin brings sessions in sync
+repository.spec.ts	gap	-	git REST names a broken repo cause, reports swept-in residue on commit, and flags trusted-mainline reset prompt
+request-draft-guard.spec.ts	ui-only	-	client draft retention
+request-pill-layering.spec.ts	ui-only	-	layout layering
+requests-inbox-attachment-viewer.spec.ts	judge-covered	requests-attachments-serve-and-track-opens	attachment serving under sandbox policy asserted; viewer is client
+requests-inbox-attachments-remote.spec.ts	judge-covered	e2e-gateway-remote-vault-and-attachments	attachment refused without a token, served byte-exact with the strict policy and HEAD size with one; an image/png attachment is served inline with its manifest kind and sizeBytes (m469). Not asserted: the web UI's Too-large threshold itself (a client rule)
+requests-inbox-attachments.spec.ts	judge-covered	requests-attachments-serve-and-track-opens	serving and first-open stamp asserted
+requests-inbox.spec.ts	gap	-	a linked taskId is enriched with the card title and column and an unknown card is refused (e2e-requests-linked-card-and-filer); still uncovered: a filer distinct from the routing target and the null filer of a legacy row
+requests-modal-everywhere.spec.ts	ui-only	-	modal routing in the SPA
+review-diff-layout.spec.ts	ui-only	-	mocked diff layout
+role-picker.spec.ts	judge-covered	e2e-profile-grant-reach-and-role	role set via PUT persists, clears back to null, a bogus role is refused
+runs.spec.ts	ui-only	-	renders seeded run rows; keyboard switch
+schedules.spec.ts	gap	-	schedule history filters server-side by outcome/schedule; deferred reason and missed occurrences reported
+segmented-focus-ring.spec.ts	ui-only	-	focus ring styling
+session-end-button.spec.ts	judge-covered	session-manager-and-worker-role-guards	end refused for a worker, accepted for a plain session
+session-harness.spec.ts	ui-only	-	renders seeded harness field
+session-mcp-activity-fill.spec.ts	ui-only	-	mocked layout fill
+session-mcp-activity.spec.ts	judge-covered	session-mcp-call-audit,session-transcript-and-paging	real mcp-calls and transcript routes asserted; rest mocked
+sessions-terminals.spec.ts	judge-covered	shell-terminals-lifecycle,ws-term-attach	shell create/delete and term stream asserted; grouping is client
+settings-loop-breaker.spec.ts	judge-covered	e2e-settings-platform-bounds-and-merge	loop-breaker bounds in raw ms, stored verbatim, backoff base clamped to the ceiling at resolve time; a per-key null clear inside rateLimit removes just that key and it resolves to its default (m466), beside the whole-group clear
+settings-narrow-viewport.spec.ts	ui-only	-	responsive layout
+settings-node-modules-reclaim.spec.ts	judge-covered	platform-housekeeping-routes,rest-parameterless-reads-answer	listing and reclaim routes asserted; rendering mocked
+settings-rate-limit-units.spec.ts	judge-covered	e2e-settings-platform-bounds-and-merge	sub-hour rate-limit floors quoted in raw ms, exactly the floor accepted, group merge keeps siblings
+settings-rotation-markers.spec.ts	judge-covered	e2e-settings-project-config-merge-unset-mask	markers/heading/floor persist, the human route may shrink, unset removes, caseSensitive only when set
+settings-session-env.spec.ts	judge-covered	e2e-settings-project-config-merge-unset-mask	masked on read, untouched secrets kept, replace:true, write+unset collision refused, __proto__ never stored
+settings-timing-rounding.spec.ts	judge-covered	e2e-settings-platform-bounds-and-merge	non-integer ms refused, whole-ms stored under their own keys, over-ceiling quoted
+settings-version-row.spec.ts	judge-covered	rest-version	GET /api/version asserted
+settings-worker-context-ratios.spec.ts	judge-covered	e2e-settings-project-config-merge-unset-mask	ratios under their own keys, 0 stored, >1 refused, unset removes (resolve-time clamp is not asserted over REST)
+settings.spec.ts	gap	-	concurrency-cap and toggle 400s, deploy/memory config and scalar-vs-group merge covered (e2e-settings-*); still uncovered: alertWebhook config persistence
+setup-wizard.spec.ts	judge-covered	e2e-settings-project-repos-and-reference-repos	project create refuses an invalid reference repo naming the entry (template apply covered elsewhere)
+setup.spec.ts	judge-covered	setup-home-templates-and-init	GET /api/setup/home reserved home asserted
+skills.spec.ts	gap	-	bundled file-resolve refuses a stale shippedHash and resolves non-destructively; permission-widening frontmatter flagged
+smoke.spec.ts	ui-only	-	renders a seeded card
+spawn-menu-placement.spec.ts	ui-only	-	menu placement; never reaches daemon
+ssh-approval-clear.spec.ts	gap	-	clear-ssh-approval ends a deny cooldown and revokes a standing grant so the next ssh_exec re-holds
+ssh-approval-request.spec.ts	ui-only	-	expiry choice gating in the dialog
+taskless-guarded-paths.spec.ts	judge-covered	e2e-settings-project-config-merge-unset-mask	guarded paths array persisted, string refused with the rule, unset clears
+terminal-canned-pty.spec.ts	judge-covered	e2e-terminal-pinned-geometry	the geometry frame carries the project's resolved pty grid, an override changes the next attach
+terminal-composer-queued-caption.spec.ts	ui-only	-	caption rendering
+terminal-image-paste.spec.ts	ui-only	-	client paste byte mapping
+terminal-loopback-lock-reattach.spec.ts	judge-covered	e2e-gateway-token-gate-and-tiers	remote /ws/companion without a token is refused at the upgrade (the terminal-close UI wording is client-side)
+terminal-queue-ledger.spec.ts	ui-only	-	tile height layout
+terminal-queue-warning-delete.spec.ts	gap	-	a Loom kind:warning queue entry is deletable by the human (agent entries read-only covered)
+terminal-reattach.spec.ts	judge-covered	e2e-terminal-follows-respawn	reset frame then the new pty's bytes on the same socket after stop/resume
+terminal-remote-readonly.spec.ts	judge-covered	e2e-gateway-remote-terminal-is-view-only	readOnly/remote is the first frame, remote stdin and resize never act, host shells refused 1008
+terminal-resize-at-rest.spec.ts	ui-only	-	terminal geometry rendering
+terminal-tile-fills-card.spec.ts	ui-only	-	grid layout
+terminal-variants.spec.ts	ui-only	-	variant controls rendering
+theme-switch.spec.ts	ui-only	-	theme and contrast
+usage.spec.ts	ui-only	-	renders empty states and a seeded sample
+vault-remote-assets.spec.ts	judge-covered	e2e-gateway-remote-vault-and-attachments	vault raw refused without a token, byte-exact with one, HEAD sizes, SVG forced download, PDF carve-out by Sec-Fetch-Dest
+vault.spec.ts	judge-covered	e2e-gateway-remote-vault-and-attachments	raw PDF carve-out by Sec-Fetch-Dest and hostile SVG forced download
+waiting-on-you.spec.ts	ui-only	-	label derived client-side from seeded request
+worker-diff-staletime.spec.ts	ui-only	-	client cache staleness
+workspace-plan-window.spec.ts	ui-only	-	mocked plan window tile

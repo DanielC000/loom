@@ -1,0 +1,15 @@
+sourceTree=1c46e793b3330d1329831addfbac0a12ff0401a3
+snapshotTree=b1eda22763b3c0c6b34ea5298e8a843d9cffa341
+jobsPlanned=2
+mode=scenarios
+tag=ec1fe86d-r12b-scen
+oses=windows,linux
+target=ts
+scenarios=pty-manager-idle-nudge-carries-no-linked-fixes-line-for-a-landed-fix-escalation-relocated-onto-its-board,pty-usage-cap-park-with-an-empty-queue-holds-a-message-sent-while-parked-until-the-killed-turn-is-replayed,pty-companion-refresh-types-the-persona-again-with-no-clear-and-leaves-history-and-viewer-untouched,pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history
+coverage=PARTIAL, the listed scenarios only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=513d8eb892f191f45b54fec11914867e3f1a5d15	run=50002035764.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=513d8eb892f191f45b54fec11914867e3f1a5d15	run=50002035764.1

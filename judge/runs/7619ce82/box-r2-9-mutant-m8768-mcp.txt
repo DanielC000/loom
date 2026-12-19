@@ -1,0 +1,56 @@
+RAM-GATE FreePhysicalMemory=25290628KB min=524288KB waited=0s at 2026-12-19T13:55:08.509Z
+judgebox run, commit c1ecd976909ccd2d1b26fedaa3a86908487297e1 tree a899d2361621a749d540c2ca9f11dc05e51ce32a (card 7619ce82, leg mutant-m8768-mcp, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 96186544
+MEM MemAvailable: 11251592 kB
+patching file crates/loom-skills/src/store.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8768-mcp-509/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8768-mcp-509/crates/loom-sqlite-handle)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8768-mcp-509/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8768-mcp-509/crates/loom-store)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8768-mcp-509/crates/loom-setup-host)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8768-mcp-509/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8768-mcp-509/crates/loom-skills)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/7619ce82-mutant-m8768-mcp-509/crates/loom-mcp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.06s
+     Running unittests src/lib.rs (<home>/loom-judge/7619ce82-target/debug/deps/loom_mcp-89ef3242b195e2d5)
+
+running 18 tests
+test setup_tools::tests::skills::a_null_confirm_is_invalid_params_like_the_reference_schema_and_writes_nothing ... ok
+test setup_tools::tests::skills::a_missing_or_false_confirm_is_refused_with_the_attestation_text_and_writes_nothing ... ok
+test setup_tools::tests::skills::a_skill_write_into_a_refused_home_answers_the_fixed_text_and_never_the_refusals_own ... FAILED
+test setup_tools::tests::skills::a_bundled_name_is_refused_with_its_text_and_the_bundled_copy_is_untouched ... ok
+test setup_tools::tests::skills::a_case_variant_of_a_bundled_name_is_refused_and_writes_nothing ... ok
+test setup_tools::tests::skills::content_that_widens_permissions_is_refused_naming_the_vector_and_writes_nothing ... ok
+test setup_tools::tests::skills::an_invalid_name_is_refused_with_its_text_and_writes_nothing ... ok
+test setup_tools::tests::skills::a_write_whose_provenance_stamp_fails_answers_the_failure_text_and_writes_nothing ... ok
+test setup_tools::tests::skills::a_confirmed_clean_write_answers_the_row_stamps_agent_and_a_second_write_replaces_it ... ok
+test setup_tools::tests::skills::a_store_write_that_fails_is_a_tool_error_as_a_thrown_handler_is_in_the_reference ... ok
+test setup_tools::tests::skills::an_unreadable_bundled_set_refuses_every_write_with_the_new_text_and_writes_nothing ... ok
+test setup_tools::tests::skills::a_spill_that_cannot_be_written_is_a_tool_error_as_a_thrown_handler_is_in_the_reference ... ok
+test setup_tools::tests::skills::the_bundled_check_and_the_write_are_one_store_call_so_a_seed_cannot_land_between_them ... ok
+test setup_tools::tests::skills::the_refusals_run_in_the_reference_order ... ok
+test setup_tools::tests::skills::skill_list_keeps_the_permission_widening_disclosure_on_a_store_skill ... ok
+test setup_tools::tests::skills::each_skill_call_takes_the_store_lock_exactly_once_and_a_refused_write_never_takes_it ... ok
+test setup_tools::tests::skills::skill_list_marks_a_bundled_skill_read_only_without_content_and_a_user_skill_editable_with_it ... ok
+test setup_tools::tests::skills::skill_list_inlines_at_exactly_the_budget_and_spills_one_unit_over ... ok
+
+failures:
+
+---- setup_tools::tests::skills::a_skill_write_into_a_refused_home_answers_the_fixed_text_and_never_the_refusals_own stdout ----
+
+thread 'setup_tools::tests::skills::a_skill_write_into_a_refused_home_answers_the_fixed_text_and_never_the_refusals_own' (1005166) panicked at crates/loom-mcp/src/setup_tools/tests/skills.rs:272:54:
+internal error: entered unreachable code: a write into a refused home did not fail: Ok(Text("{\"error\":\"failed to write \\\"note\\\" — could not record its provenance stamp, so nothing was written; try again\"}"))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    setup_tools::tests::skills::a_skill_write_into_a_refused_home_answers_the_fixed_text_and_never_the_refusals_own
+
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 232 filtered out; finished in 0.10s
+
+error: test failed, to rerun pass `-p loom-mcp --lib`
+error: 1 target failed:
+    `-p loom-mcp --lib`
+EXIT-mutant-m8768-mcp=101
+EXIT-leg-mutant-m8768-mcp=101
+EXIT=101

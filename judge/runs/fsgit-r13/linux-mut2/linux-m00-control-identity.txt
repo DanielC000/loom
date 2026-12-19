@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9688624KB min=2621440KB waited=0s at 2026-12-03T01:03:04.261Z
+BAD  m00-control-identity  exit=1  (control: must be green)  6711s
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

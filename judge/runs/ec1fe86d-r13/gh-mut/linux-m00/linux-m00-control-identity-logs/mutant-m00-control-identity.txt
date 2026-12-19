@@ -1,0 +1,21 @@
+judge: target=unset elements=2 daemon=/opt/hostedtoolcache/node/22.23.5/x64/bin/node <home>/work/loom/loom/packages/daemon/.judge-mutant-m00-control-identity/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+PASS  pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history  the owner's /new in the in-app chat types the engine /clear and then the persona behind the reinject tag, in that order, leaves only the new-conversation marker in the history and neither stores nor shows the persona  (9 checks, 13221ms)
+PASS  pty-manager-idle-tick-never-reads-the-repo-of-a-landed-fix-linked-to-an-escalation-relocated-onto-its-board  a manager's idle ticks never read the git repo of the project holding the landed fix of an escalation relocated onto the manager's board, while the Lead's ticks do read the repo of the fix of the escalation on the Platform board  (11 checks, 26126ms)
+PASS  pty-worker-idle-while-its-verdict-reusing-merge-confirm-is-in-flight-never-has-its-merge-parked-notice-reach-the-manager  a worker that goes idle while its worker_merge_confirm, reusing the passing self-check, is held in flight at the squash draws a merge-parked notice that is purged when the confirm returns merged inline, so the manager's next turn carries no notice for that worker while a sibling's wake-parked notice still arrives  (10 checks, 52986ms)
+PASS  pty-message-never-confirmed-after-every-redelivery-parks-and-its-sender-is-told-once  a worker_message whose text the worker's engine never confirms is re-delivered until its budget is spent, then recorded as parked and its manager is sent one redelivery-parked notice  (4 checks, 56211ms)
+PASS  pty-wedged-message-superseded-by-a-newer-directive-parks-without-a-notice-while-the-newer-one-still-gets-its-own  a wedging message followed by a different wedging directive to the same worker parks twice, the older one with its notice suppressed as superseded, and the manager is sent one notice  (6 checks, 81887ms)
+PASS  pty-rate-limit-clear-on-a-busy-session-that-was-never-parked-types-nothing-again  POST /api/sessions/:id/rate-limit/clear on a session in the middle of an ordinary turn answers 200 and neither types its last prompt a second time nor queues anything, so the turn ends once and the session goes idle  (5 checks, 13914ms)
+PASS  pty-session-vault-lint-hook-flags-an-append-marker-in-a-vault-note-and-stays-silent-on-a-clean-note-a-non-note-and-a-file-outside-the-vault  the vault-lint hook in a session's settings answers a Write of a vault note holding an UPDATE: marker with exactly one advisory in additionalContext, and answers nothing for a clean note, a file that is not markdown and a markdown file outside the vault  (6 checks, 1157ms)
+PASS  pty-weekly-usage-cap-reply-with-a-clean-stop-parks-the-session-and-holds-its-queue  an engine reply saying it hit the weekly limit and when it resets, ended by a clean Stop, parks the session the way a StopFailure cap does: it is idle with a park deadline and the message queued behind its turn is held, not typed  (5 checks, 13721ms)
+PASS  pty-weekly-limit-prose-without-a-reset-clock-time-is-an-ordinary-reply-and-its-queue-drains  an engine reply that mentions hitting the weekly limit but gives no reset clock time does not park the session: the message queued behind its turn is typed and the session holds no park deadline  (5 checks, 13705ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+9/9 scenarios green, 61 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3603) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=0

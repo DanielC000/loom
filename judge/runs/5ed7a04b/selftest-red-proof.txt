@@ -1,0 +1,29 @@
+RED M1 no whole-token lookahead (prefix trap): 1 failing case(s)
+    FAIL  rust: the prefix trap — naming `foo_ba` when only `foo_bar` exists is refused 
+RED M2 no #[test] requirement: 1 failing case(s)
+    FAIL  rust: a fn with no #[test] above it is refused 
+RED M3 #[ignore] accepted: 1 failing case(s)
+    FAIL  rust: an #[ignore]d test is refused 
+RED M4 fn existence never checked: 1 failing case(s)
+    FAIL  rust: a nonexistent test fn is refused, and the error names the missing fn 
+RED M5 file existence never checked: 0 failing case(s)
+RED M6 crates/ path rule dropped: 1 failing case(s)
+    FAIL  rust: a real test file outside crates/ is refused 
+RED M7 refs never validated: 7 failing case(s)
+    FAIL  rust: the prefix trap — naming `foo_ba` when only `foo_bar` exists is refused 
+    FAIL  rust: a nonexistent test fn is refused, and the error names the missing fn 
+    FAIL  rust: a real test file outside crates/ is refused 
+    FAIL  rust: a nonexistent file is refused 
+    FAIL  rust: a path outside crates/ is refused 
+    FAIL  rust: a fn with no #[test] above it is refused 
+    FAIL  rust: an #[ignore]d test is refused 
+RED M8 Rust ranges not counted as asserted: 4 failing case(s)
+    FAIL  rust: a valid clause naming a real test accounts for its lines (positive control) un
+    FAIL  rust: async fn, #[tokio::test(args)] and attributes and doc comments between are acc
+    FAIL  rust: a covered-by-crate row with a valid clause is accepted 
+    FAIL  rust: a real test still leaves an unaccounted assertion refused 
+RED M9 covered-by-crate needs no clause: 1 failing case(s)
+    FAIL  rust: a covered-by-crate row with no Rust clause is refused 
+RED M10 range errors of a Rust clause dropped: 1 failing case(s)
+    FAIL  rust: a Rust clause with an unparseable range is an error 
+restored: selftest exit 0

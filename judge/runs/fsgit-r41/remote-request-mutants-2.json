@@ -1,0 +1,7 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": ["m7616*"],
+  "tag": "r41b-mut",
+  "retention_days": 7
+}

@@ -1,0 +1,4 @@
+collected 4 files into judge/runs/fsgit-r38/w1
+linux-scenarios	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=19748772a5d7ed8c6477bf231f706507045e8508	run=49078367797.1
+windows-scenarios	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=19748772a5d7ed8c6477bf231f706507045e8508	run=49078367797.1
+EXIT=0

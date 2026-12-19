@@ -1,0 +1,16 @@
+diff --git a/crates/loom-store/src/backup.rs b/crates/loom-store/src/backup.rs
+index e96bb5f78..5b1ed3c3f 100644
+--- a/crates/loom-store/src/backup.rs
++++ b/crates/loom-store/src/backup.rs
+@@ -220,7 +220,10 @@ fn snapshot_asserted(
+         .and_then(|()| std::fs::rename(&partial, &dest).map_err(StoreError::from));
+     match copied {
+         Ok(()) => {}
+-        Err(StoreError::Refused(refused)) => return Err(refused),
++        Err(StoreError::Refused(refused)) => {
++            rotate(dest_dir, keep);
++            return Err(refused);
++        }
+         Err(err) => {
+             tracing::warn!(reason, error = %err, "database backup failed; continuing");
+             std::fs::remove_file(&partial).unwrap_or_default();

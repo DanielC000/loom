@@ -1,0 +1,14 @@
+# test: -p loom-store --lib project_guard::
+diff --git a/a/crates/loom-store/src/project_guard.rs b/b/crates/loom-store/src/project_guard.rs
+index 2d1ae42..07dc320 100644
+--- a/a/crates/loom-store/src/project_guard.rs
++++ b/b/crates/loom-store/src/project_guard.rs
+@@ -83,7 +83,7 @@ pub(crate) fn purge_preview(conn: &Connection, id: &str) -> Result<Vec<(&'static
+         ("agents", "SELECT COUNT(*) FROM agents WHERE project_id = ?1".into()),
+         ("sessions", "SELECT COUNT(*) FROM sessions WHERE project_id = ?1".into()),
+         ("worktree rows", "SELECT COUNT(*) FROM sessions WHERE project_id = ?1 AND worktree_path IS NOT NULL".into()),
+-        ("tasks", "SELECT COUNT(*) FROM tasks WHERE project_id = ?1".into()),
++        ("tasks", "SELECT COUNT(*) FROM tasks WHERE ?1 IS NOT NULL".into()),
+         (
+             "orchestration events",
+             format!("SELECT COUNT(*) FROM orchestration_events WHERE manager_session_id IN {SESSIONS} OR worker_session_id IN {SESSIONS}"),

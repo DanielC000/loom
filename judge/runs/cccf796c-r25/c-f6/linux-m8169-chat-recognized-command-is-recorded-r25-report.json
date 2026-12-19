@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8169-chat-recognized-command-is-recorded-r25",
+  "firstPass": "killed",
+  "scenario": "db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed",
+  "check": "(4) and it is recorded as the only owner line of the history, while no recognized command became one -- expected [\"/frobnicate now\"] got [\"/lang pt-br\",\"/whoami\",\"/voice on\",\"/whoami\",\"/lang EN\",\"/whoami\",\"/voice maybe\",\"/lang\",\"/lang english\",\"/whoami\",\"/voice auto\",\"/whoami\",\"/voice off\",\"/whoami\",\"/f",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(4) and it is recorded as the only owner line of the history, while no recognized command became one -- expected [\"/frobnicate now\"] got [\"/lang pt-br\",\"/whoami\",\"/voice on\",\"/whoami\",\"/lang EN\",\"/whoami\",\"/voice maybe\",\"/lang\",\"/lang english\",\"/whoami\",\"/voice auto\",\"/whoami\",\"/voice off\",\"/whoami\",\"/f",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(4) and it is recorded as the only owner line of the history, while no recognized command became one -- expected [\"/frobnicate now\"] got [\"/lang pt-br\",\"/whoami\",\"/voice on\",\"/whoami\",\"/lang EN\",\"/whoami\",\"/voice maybe\",\"/lang\",\"/lang english\",\"/whoami\",\"/voice auto\",\"/whoami\",\"/voice off\",\"/whoami\",\"/f",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "91fda74a22af54bc33c23620925d56284493bae7",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T13:55:09.196Z"
+ }
+]

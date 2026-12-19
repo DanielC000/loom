@@ -1,0 +1,103 @@
+RAM-GATE FreePhysicalMemory=25029420KB min=524288KB waited=0s at 2026-12-19T17:19:04.276Z
+# source sha (git get-tar-commit-id of the uploaded archive): 539d8124df3675559b541543459e29e51a513b09
+# leg: mutant-loom  args: m8818-prepare-transcript-bases-role-none.patch spawn::prepare::tests
+DISK-FREE-KB 101945956
+MEM MemAvailable: 10739940 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-pty)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-authz)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-contract)
+   Compiling loom v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-session)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-store)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-setup-host)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-engine)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-skills)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/e0d5fefd-r11/tree-mutant/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 04s
+     Running unittests src/lib.rs (<home>/loom-judge/e0d5fefd-mutant-target/debug/deps/loom-56edbead389ddf3a)
+
+running 53 tests
+test spawn::prepare::tests::a_corrupt_engine_config_is_refused_once_after_one_pause_and_left_untouched ... ok
+test spawn::prepare::tests::a_failing_mcp_config_write_removes_the_settings_file_already_written ... ok
+test spawn::prepare::tests::a_cmd_claude_with_a_cmd_exe_operator_in_its_model_is_refused_by_name_and_removes_its_files ... ok
+test spawn::prepare::tests::a_free_lock_reports_no_degrade ... ok
+test spawn::prepare::tests::a_missing_claude_executable_refuses_before_anything_is_written ... ok
+test spawn::prepare::tests::a_command_line_over_the_windows_limit_is_refused_and_removes_its_files ... ok
+test spawn::prepare::tests::a_real_mcp_token_forces_the_file_even_with_no_capability_secret ... ok
+test spawn::prepare::tests::a_relative_hook_assets_directory_is_refused_and_leaves_no_settings_file ... ok
+test spawn::prepare::tests::a_shape_failure_is_logged_without_the_context_that_names_the_file ... ok
+test spawn::prepare::tests::a_spawn_trusts_the_directory_writes_both_files_and_returns_the_spec ... ok
+test spawn::prepare::tests::a_trust_error_names_its_kind_and_never_its_path ... ok
+test spawn::prepare::tests::a_world_read_for_another_project_is_refused_before_anything_is_written ... ok
+test spawn::prepare::tests::a_secret_in_the_map_alone_forces_the_file_whether_it_is_an_env_value_or_a_header ... ok
+test spawn::prepare::tests::a_world_read_for_another_role_is_refused_before_anything_is_written ... ok
+test spawn::prepare::tests::a_world_read_for_the_spawns_own_project_is_accepted ... ok
+test spawn::prepare::tests::an_installed_claude_too_old_for_the_name_flag_gets_none ... ok
+test spawn::prepare::tests::deny::a_rebound_platform_home_is_denied_at_its_own_root_for_a_role_that_is_not_exempt ... ok
+test spawn::prepare::tests::deny::a_relocated_config_dir_whose_projects_is_a_link_is_denied_under_its_real_target_for_a_worker_and_a_manager ... FAILED
+test spawn::prepare::tests::deny::a_settings_directory_that_is_a_symlink_is_denied_under_its_real_path_too ... ok
+test spawn::prepare::tests::deny::another_role_gets_no_other_project_rules ... ok
+test spawn::prepare::tests::deny::a_worker_is_denied_every_other_projects_transcripts_and_the_reserved_homes_are_among_them ... ok
+test spawn::prepare::tests::deny::no_platform_home_adds_no_rebound_rule ... ok
+test spawn::prepare::tests::deny::the_edit_deny_names_the_directory_the_data_lives_in_for_a_home_spelled_through_a_link_and_dotdot ... ok
+test spawn::prepare::tests::deny::the_settings_directory_and_the_home_are_denied_to_every_role ... ok
+test spawn::prepare::tests::env::a_clean_skills_delivery_reports_nothing ... ok
+test spawn::prepare::tests::env::a_project_id_that_is_not_a_plain_token_is_refused ... ok
+test spawn::prepare::tests::env::a_skills_failure_is_logged_without_a_path_reported_as_data_and_never_stops_the_spawn ... ok
+test spawn::prepare::tests::env::an_empty_preflight_is_replaced_and_a_deliberate_one_wins ... ok
+test spawn::prepare::tests::env::the_daemon_home_a_child_is_stamped_with_is_the_folded_home_of_a_dotdot_spelling ... ok
+test spawn::prepare::tests::env::the_daemon_pinned_names_and_the_project_work_dir_are_set_after_the_merge ... ok
+test spawn::prepare::tests::env::the_env_scrub_warnings_are_logged_by_name_and_never_with_a_value ... ok
+test spawn::prepare::tests::env::the_preflight_flag_is_read_from_the_built_env_so_the_session_env_overrides_the_daemons ... ok
+test spawn::prepare::tests::env::the_project_work_dir_a_session_is_handed_is_the_folded_spelling_of_a_dotdot_work_root ... ok
+test spawn::prepare::tests::env::the_session_env_autostart_flag_hands_the_session_the_preflight_script ... ok
+test spawn::prepare::tests::missing_hook_assets_refuse_once_and_leave_no_settings_file ... ok
+test spawn::prepare::tests::env::with_autostart_off_or_not_exactly_one_there_is_no_preflight_script ... ok
+test spawn::prepare::tests::a_config_that_heals_during_the_pause_lets_the_second_attempt_succeed ... ok
+test spawn::prepare::tests::the_boot_mode_the_disallow_list_and_the_name_flag_follow_their_inputs ... ok
+test spawn::prepare::tests::skills::a_capability_bound_skill_reaches_only_a_granted_session_in_its_own_worktree ... ok
+test spawn::prepare::tests::the_retry_pause_is_the_entropy_mapped_onto_150_to_400_milliseconds ... ok
+test spawn::prepare::tests::the_same_model_on_a_native_claude_exe_is_not_refused ... ok
+test spawn::prepare::tests::unsafe_roots::a_glob_unsafe_config_dir_refuses_a_blanket_role_and_a_worker_with_another_project_but_spawns_a_worker_with_none ... FAILED
+test spawn::prepare::tests::the_skills_the_session_claims_are_carried_for_the_permission_scan ... ok
+test spawn::prepare::tests::unsafe_roots::a_home_with_a_glob_character_refuses_by_its_own_label ... ok
+test spawn::prepare::tests::unsafe_roots::a_project_repo_path_with_a_glob_character_still_spawns ... ok
+test spawn::prepare::tests::unsafe_roots::a_safe_root_spawns_without_the_opt_out ... ok
+test spawn::prepare::tests::unsafe_roots::a_settings_directory_with_a_glob_character_refuses_before_trust_skills_or_any_file ... ok
+test spawn::prepare::tests::unsafe_roots::the_context_production_builds_refuses_an_unsafe_home_and_the_environments_opt_out_lets_it_through ... ok
+test spawn::prepare::tests::unsafe_roots::the_opt_out_spawns_and_the_rule_is_emitted_unescaped ... ok
+test spawn::prepare::tests::unsafe_roots::the_opt_out_warns_with_its_name_the_path_and_the_fail_open_cost ... ok
+test spawn::prepare::tests::with_no_token_and_no_secret_the_servers_ride_the_command_line_and_a_stale_file_goes ... ok
+test spawn::prepare::tests::skills::the_obsidian_fragment_follows_the_sessions_own_env_and_never_the_daemons ... ok
+test spawn::prepare::tests::a_lock_that_cannot_be_taken_is_reported_as_data_and_the_spawn_still_goes ... ok
+
+failures:
+
+---- spawn::prepare::tests::deny::a_relocated_config_dir_whose_projects_is_a_link_is_denied_under_its_real_target_for_a_worker_and_a_manager stdout ----
+
+thread 'spawn::prepare::tests::deny::a_relocated_config_dir_whose_projects_is_a_link_is_denied_under_its_real_target_for_a_worker_and_a_manager' (1520920) panicked at crates/loom/src/spawn/prepare/tests/deny.rs:163:9:
+no raw rule <home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/cfg/projects/**): ["Bash(rm:*)", "Read(~/.claude/projects/**)", "Read(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/tmp/settings/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/loom.db)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/loom.db-wal)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/loom.db-shm)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/secret.key)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/gateway-loopback.key)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/.env)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/.gitignore)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/skill-provenance.json)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/restart-intent.json)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/last-shutdown.json)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/crash.log)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/reports/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/daemon-supervisor.pid)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/daemon.pid)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/update-config.json)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/logs/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/skills/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/skill-base/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/companion-skills/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/companion-memory/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/backups/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/attachments/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/codescape/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/python/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/bin/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/node/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/deploy-backup/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/merge-danger-latches/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/merge-quarantines/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/gate-output/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/gate-timing/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/archives/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/codex-rollout-archive/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/tmp/settings/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/tmp/decision-records/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/tmp/companion-audio/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/tmp/claude-usage.json)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/tmp/git-sentinel/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/PLATFORM-LEAD-RESUME*.md)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/CLAUDE.md)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/.claude/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/CLAUDE.local.md)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/.claude/rules/**)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/AGENTS.md)", "Edit(<home>/loom-judge/e0d5fefd-r11/t/spawn-deny-cfg-link-manager-1520900/loom/.claude/AGENTS.md)"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- spawn::prepare::tests::unsafe_roots::a_glob_unsafe_config_dir_refuses_a_blanket_role_and_a_worker_with_another_project_but_spawns_a_worker_with_none stdout ----
+
+thread 'spawn::prepare::tests::unsafe_roots::a_glob_unsafe_config_dir_refuses_a_blanket_role_and_a_worker_with_another_project_but_spawns_a_worker_with_none' (1520945) panicked at crates/loom/src/spawn/prepare/tests/unsafe_roots.rs:79:93:
+Manager false: not refused
+
+
+failures:
+    spawn::prepare::tests::deny::a_relocated_config_dir_whose_projects_is_a_link_is_denied_under_its_real_target_for_a_worker_and_a_manager
+    spawn::prepare::tests::unsafe_roots::a_glob_unsafe_config_dir_refuses_a_blanket_role_and_a_worker_with_another_project_but_spawns_a_worker_with_none
+
+test result: FAILED. 51 passed; 2 failed; 0 ignored; 0 measured; 1322 filtered out; finished in 0.11s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-m8818-prepare-transcript-bases-role-none.patch=101
+EXIT=101
+EXIT=0

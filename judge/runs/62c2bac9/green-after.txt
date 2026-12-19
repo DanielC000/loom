@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=3969968KB min=2621440KB waited=115s at 2026-12-13T13:56:52.326Z
+wrote 22 tools to <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\eefd0ddb46e1\crates\loom-mcp\assets\tools-setup.json
+wrote 12 tools to <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\eefd0ddb46e1\crates\loom-mcp\assets\tools-orchestration-worker.json
+wrote 66 tools to <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\eefd0ddb46e1\crates\loom-mcp\assets\tools-orchestration-manager.json
+script exit=0
+lmd dirs left:
+ls: cannot access '<home>\AppData\Local\Temp/lmd-*': No such file or directory
+EXIT=0

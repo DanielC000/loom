@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2552-retained-worktree-age-is-a-day-too-old",
+  "firstPass": "killed",
+  "scenario": "rest-retained-worktrees-lists-stopped-workers-that-hold-work-with-their-reason-and-excludes-a-clean-one",
+  "check": "(a) the committed worker's worktree is listed as unmerged commits, one ahead -- expected {\"worktreePath\":\"/tmp/lj-60ysCa/h-worktrees/157731f1-c68c-4a88-a455-929d5fb3da99/981dd5c86550\",\"branch\":\"loom/981dd5c86550\",\"sessionId\":\"77ad6a75-4637-4c1a-a60d-ab63aa9f7970\",\"taskId\":\"8667ff",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the committed worker's worktree is listed as unmerged commits, one ahead -- expected {\"worktreePath\":\"/tmp/lj-qeu8U6/h-worktrees/e3856ccd-b4c5-41d8-bf3f-cb74d500adf3/d9e417c76fa9\",\"branch\":\"loom/d9e417c76fa9\",\"sessionId\":\"58cc99f1-ec3e-4784-8086-0fb16db940ae\",\"taskId\":\"ef8431",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the committed worker's worktree is listed as unmerged commits, one ahead -- expected {\"worktreePath\":\"/tmp/lj-Csf9Xd/h-worktrees/5f2054c4-0823-47a9-aa65-e192c8fdeef0/2b7503e310ea\",\"branch\":\"loom/2b7503e310ea\",\"sessionId\":\"e8bc1f80-c3ec-4d93-8eda-87a1fb75805c\",\"taskId\":\"d519db",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "70bbecb2d20fb5e5bbdf2739995ca316d8baba41",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-18T12:50:58.376Z"
+ }
+]

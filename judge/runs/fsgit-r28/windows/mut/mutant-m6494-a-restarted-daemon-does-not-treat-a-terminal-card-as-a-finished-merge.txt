@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6494-a-restarted-daemon-does-not-treat-a-terminal-card-as-a-finished-merge\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+FAIL  merge-confirm-after-a-restart-of-an-already-merged-worker-whose-worktree-directory-is-back-mints-a-fresh-op-that-reports-merged-without-the-gate  a re-confirm after the daemon restarted, with an empty worktree directory planted after the boot, is a fresh op that reports merged true, runs no gate and adds no commit  (4 checks, 39266ms)
+        x (PLANTED directory, after the boot) the re-confirm reports merged true and is a fresh op, not a replay of the first one -- expected [true,null,true] got [false,"worktree has uncommitted changes (or an unreadable state) when the gate was about to spawn (worktree stamp unreadable at confirm time)",true]
+        x the answer is the already-merged shape, not a landing of its own -- expected "ALREADY_MERGED" got undefined
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:22428) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-confirm-after-a-restart-of-an-already-merged-worker-whose-worktree-directory-is-back-mints-a-fresh-op-that-reports-merged-without-the-gate: kept <home>\AppData\Local\Temp\judge-failures\merge-confirm-after-a-restart-of-an-already-merged-worker-whose-worktree-directo-1796738638936.log
+
+EXIT=1

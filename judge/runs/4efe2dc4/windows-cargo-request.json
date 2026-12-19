@@ -1,0 +1,21 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-store", "loom"],
+  "testFilter": [
+    "home_lock::tests::",
+    "boot::tests::",
+    "db_thread::tests::the_lock_outlives",
+    "a_boot_on_a_dotdot_home"
+  ],
+  "expectTests": [
+    "home_lock::tests::a_claim_that_is_never_released_fails_at_the_bound_naming_the_attempts",
+    "home_lock::tests::a_claim_released_meanwhile_is_taken",
+    "home_lock::tests::a_second_holder_on_the_same_home_is_refused",
+    "boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens",
+    "db_thread::tests::the_lock_outlives_the_last_handle_until_the_thread_closes_the_connection",
+    "a_boot_on_a_dotdot_home_makes_the_folded_directory_and_no_stray_one"
+  ],
+  "tag": "4efe2dc4-cargo-1",
+  "retention_days": 7
+}

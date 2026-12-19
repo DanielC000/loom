@@ -1,0 +1,4 @@
+tip: 006f75d9b9fe5eda606e0b158a781e4c28a54dab 24336da085b98004e7ffee9fe24da1e1edf621cc
+tip-tree-text-files-with-CR: 7
+node v22.22.1 git version 2.34.1 pnpm 10.6.4
+wsl distro: Ubuntu-22.04 (WSL2)

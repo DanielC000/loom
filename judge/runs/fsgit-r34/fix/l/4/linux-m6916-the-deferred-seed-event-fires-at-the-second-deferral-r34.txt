@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11279016KB min=2621440KB waited=0s at 2026-12-11T04:29:21.930Z
+OK   m6916-the-deferred-seed-event-fires-at-the-second-deferral-r34  exit=1  killed (rule-3 confirmed) by landing-first-sight-defer-delivers-its-nudge-to-the-manager-at-the-third-deferred-landing: x below the threshold (streak row 2): no deferred event, no nudge text reached the manager, and nothing is seeded -- expected ["2",0,0,null] got ["2",  331s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

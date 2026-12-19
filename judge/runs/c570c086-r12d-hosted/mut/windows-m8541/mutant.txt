@@ -1,0 +1,15 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m8541-boot-escalation-recorded-as-timer\index.js
+reference TS contract: primary main 011789bcace073c480903e597e6c820d759b50d5 (fix(orchestration): keep the parked notice for a resent wedged message), fork point 934382b4
+FAIL  mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice  a large kickoff parked inside its window when the daemon stops draws, at the next boot, one kickoff_confirm_escalated event with source boot and one broken-spawn notice to its manager, and a further boot sends nothing more  (17 checks, 102536ms)
+        x (1) its source is boot -- expected "boot" got "timer"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 17 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries, 103 s wall
+
+--- stderr ---
+(node:9092) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice: kept D:\a\loom\loom\out-kept-failures-windows-m8541-boot-escalation-recorded-as-timer\mcp-parked-large-kickoff-is-escalated-at-the-next-boot-and-never-twice-1797693614087.log
+
+EXIT=1

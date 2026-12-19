@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=2918388KB min=524288KB waited=1s at 2026-12-18T11:49:41.346Z
+DISK-FREE-KB 163775660
+MEM MemAvailable: 11171524 kB
+xtask check: ok
+EXIT-xtask=0
+EXIT=0

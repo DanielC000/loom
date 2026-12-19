@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-session-moves-and-both-requests-lists-show-both-fields  a question's filing session never changes across two manager recycles while its routing session moves to each successor in turn, and the successor's requests_list and the auditor's requests_list both show the routing session as loomSessionId and the original filer as filedBySessionId  (7 checks, 58106ms)
+        x (1) the routing session moved to the successor and the filer is still the asking manager, not the successor -- expected ["5345d61b-817d-4f09-b748-9383c2f03202","cfea6f4e-2653-4eb0-bf43-8fd89230ffe2",false,true] got ["5345d61b-817d-4f09-b748-9383c2f03202","5345d61b-817d-4f09-b748-9383c2f03202",true,true]
+        x (2) the routing session moved again and the filer is still the first asking manager -- expected ["fe782d23-beff-4089-834f-b17c2597384f","cfea6f4e-2653-4eb0-bf43-8fd89230ffe2"] got ["fe782d23-beff-4089-834f-b17c2597384f","fe782d23-beff-4089-834f-b17c2597384f"]
+        x (3) the manager's requests_list shows the routing session and the original filer -- expected ["fe782d23-beff-4089-834f-b17c2597384f","cfea6f4e-2653-4eb0-bf43-8fd89230ffe2"] got ["fe782d23-beff-4089-834f-b17c2597384f","fe782d23-beff-4089-834f-b17c2597384f"]
+        x (4) the auditor's requests_list shows the same two fields -- expected ["fe782d23-beff-4089-834f-b17c2597384f","cfea6f4e-2653-4eb0-bf43-8fd89230ffe2"] got ["fe782d23-beff-4089-834f-b17c2597384f","fe782d23-beff-4089-834f-b17c2597384f"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:8628) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-session-moves-and-both-requests-lists-show-both-fields: kept <home>\AppData\Local\Temp\judge-failures\mcp-a-question-keeps-its-filer-through-two-manager-recycles-while-its-routing-se-1795888511778.log
+
+EXIT=1

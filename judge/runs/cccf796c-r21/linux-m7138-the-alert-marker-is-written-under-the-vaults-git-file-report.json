@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7138-the-alert-marker-is-written-under-the-vaults-git-file",
+  "firstPass": "killed",
+  "scenario": "vault-ticker-reads-a-linked-worktree-vaults-lock-and-marker-in-its-private-git-dir-and-files-one-stale-and-one-cleared-event",
+  "check": "the alert marker lands in the private git dir and names that lock instance's mtime; the vault's .git is still a file -- expected [true,true] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the alert marker lands in the private git dir and names that lock instance's mtime; the vault's .git is still a file -- expected [true,true] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the alert marker lands in the private git dir and names that lock instance's mtime; the vault's .git is still a file -- expected [true,true] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "036132dfe417d0a56b6d46e7a554f5b6bcc36c60",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-12T17:19:29.182Z"
+ }
+]

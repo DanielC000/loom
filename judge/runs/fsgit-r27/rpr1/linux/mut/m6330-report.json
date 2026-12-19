@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m6330-a-merged-worker-with-a-lingering-worktree-directory-is-not-idempotent",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "841d0c2d74c68d011fb62311f42761d965cfb0f6",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T09:01:50.342Z"
+ }
+]

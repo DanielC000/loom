@@ -1,0 +1,18 @@
+sourceTree=de5f09ecbbd30a7d850b729ebecec4ab0c4d6f57
+snapshotTree=bb80e0128fb384ff39c11fabba4487419e3ba3b7
+jobsPlanned=2
+mode=cargo
+tag=5a43c478-cargo-3
+oses=windows,linux
+packages=loom
+locked=true
+testFilter=deploy_staleness::tests::,resume::tests::deploy_staleness::,canonical_git::tests::,build_script::
+expectTests=build_script::a_checkout_bakes_its_head_sha_and_watches_head_the_ref_and_the_reflog,build_script::packed_refs_is_watched_once_it_exists,build_script::a_commit_after_pack_refs_changes_a_file_the_script_watched,build_script::a_branch_moved_from_another_worktree_after_pack_refs_changes_a_file_the_script_watched,build_script::a_tree_inside_a_checkout_bakes_the_enclosing_checkouts_sha,build_script::a_tree_that_is_no_checkout_bakes_unknown_and_the_build_does_not_fail,build_script::a_machine_with_no_git_bakes_unknown_and_the_build_does_not_fail,deploy_staleness::tests::a_shallow_checkout_whose_head_is_the_build_reads_current_and_never_could_not_measure,canonical_git::tests::the_default_env_hides_the_shallow_file_and_only_the_opt_in_env_leaves_it_to_git,canonical_git::tests::a_canonical_call_hides_a_shallow_checkouts_history_unless_it_opts_in,deploy_staleness::tests::a_configured_root_is_made_absolute_so_the_discovery_ceiling_is_never_relative,deploy_staleness::tests::a_configured_root_wins_over_the_walk_and_must_hold_a_dot_git,deploy_staleness::tests::real_git_answers_for_the_repository_asked_about_even_when_the_daemon_environment_names_another,deploy_staleness::tests::real_git_counts_only_the_daemon_commits_after_the_built_commit,deploy_staleness::tests::real_git_that_passes_its_bound_is_a_failed_read_not_a_hang,deploy_staleness::tests::the_nearest_loom_checkout_wins_over_an_enclosing_one
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=69 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=19aed03d47a84ea2ac07885c6bd31220c4a3da0b	run=49100739014.1
+windows-cargo	EXIT=0	tests=70 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=19aed03d47a84ea2ac07885c6bd31220c4a3da0b	run=49100739014.1

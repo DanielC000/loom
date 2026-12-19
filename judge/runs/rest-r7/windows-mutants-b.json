@@ -1,0 +1,178 @@
+[
+ {
+  "id": "m2751-profile-boot-never-backfills-a-missing-base",
+  "firstPass": "killed",
+  "scenario": "rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot",
+  "check": "(8) boot stored the shipped fields as the missing base and left the edited copy alone -- expected [{\"name\":\"Dev\",\"role\":\"worker\",\"description\":\"Worker rig: implements one assigned board task on an iso",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(8) boot stored the shipped fields as the missing base and left the edited copy alone -- expected [{\"name\":\"Dev\",\"role\":\"worker\",\"description\":\"Worker rig: implements one assigned board task on an iso",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(8) boot stored the shipped fields as the missing base and left the edited copy alone -- expected [{\"name\":\"Dev\",\"role\":\"worker\",\"description\":\"Worker rig: implements one assigned board task on an iso",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78ac82590646ca23eec92aacf5892d7282829d4c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T11:57:35.107Z"
+ },
+ {
+  "id": "m2752-profile-reset-keeps-the-capability-flags-the-shipped-profile-omits",
+  "firstPass": "killed",
+  "scenario": "rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot",
+  "check": "(5b) reset clears every flag the shipped profile omits and reads pristine -- expected [200,[false,false,false,false,false],[false,false,false,false,false],[true,false,false]] got [200,[true,true,true,",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5b) reset clears every flag the shipped profile omits and reads pristine -- expected [200,[false,false,false,false,false],[false,false,false,false,false],[true,false,false]] got [200,[true,true,true,",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5b) reset clears every flag the shipped profile omits and reads pristine -- expected [200,[false,false,false,false,false],[false,false,false,false,false],[true,false,false]] got [200,[true,true,true,",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78ac82590646ca23eec92aacf5892d7282829d4c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T11:57:35.107Z"
+ },
+ {
+  "id": "m2753-profile-reset-keeps-the-harness",
+  "firstPass": "killed",
+  "scenario": "rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot",
+  "check": "(5b) reset restores the claude harness and reads pristine -- expected [200,\"claude\",\"claude\",[true,false,false]] got [200,\"codex\",\"codex\",[true,true,false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(5b) reset restores the claude harness and reads pristine -- expected [200,\"claude\",\"claude\",[true,false,false]] got [200,\"codex\",\"codex\",[true,true,false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(5b) reset restores the claude harness and reads pristine -- expected [200,\"claude\",\"claude\",[true,false,false]] got [200,\"codex\",\"codex\",[true,true,false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78ac82590646ca23eec92aacf5892d7282829d4c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T11:57:35.107Z"
+ },
+ {
+  "id": "m2754-profile-missing-base-reads-as-the-copy",
+  "firstPass": "killed",
+  "scenario": "rest-bundled-profile-state-update-diff-merge-preview-adopt-and-reset-follow-a-planted-base-snapshot",
+  "check": "(8) an edited copy with no stored base reads customized with no update (the base falls back to the shipped fields) -- expected [true,true,false] got [true,false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(8) an edited copy with no stored base reads customized with no update (the base falls back to the shipped fields) -- expected [true,true,false] got [true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(8) an edited copy with no stored base reads customized with no update (the base falls back to the shipped fields) -- expected [true,true,false] got [true,false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "78ac82590646ca23eec92aacf5892d7282829d4c",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-25T11:57:35.107Z"
+ }
+]

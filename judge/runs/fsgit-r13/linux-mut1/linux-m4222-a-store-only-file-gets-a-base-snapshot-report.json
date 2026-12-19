@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4222-a-store-only-file-gets-a-base-snapshot",
+  "firstPass": "killed",
+  "scenario": "skill-boot-advances-a-pristine-reference-file-with-a-backup-and-never-an-edited-binary-orphaned-or-line-ending-only-one",
+  "check": "(orphan) a store-only file stays, gets no base snapshot and the skill reads pristine -- expected [\"Still here, orphaned.\\n\",false,false] got [\"Still here, orphaned.\\n\",true,false]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(orphan) a store-only file stays, gets no base snapshot and the skill reads pristine -- expected [\"Still here, orphaned.\\n\",false,false] got [\"Still here, orphaned.\\n\",true,false]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(orphan) a store-only file stays, gets no base snapshot and the skill reads pristine -- expected [\"Still here, orphaned.\\n\",false,false] got [\"Still here, orphaned.\\n\",true,false]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-03T00:54:13.796Z"
+ }
+]

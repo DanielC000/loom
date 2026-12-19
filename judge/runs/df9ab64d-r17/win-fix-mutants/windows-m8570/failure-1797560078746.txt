@@ -1,0 +1,120 @@
+scenario merge-quarantine-project-clear-of-a-latch-strands-the-foreign-orphan-holding-its-token-and-says-so
+error 
+daemon pid=9112 exited=null startedAt=1797560077227
+--- fake engine events (t = epoch ms)
+{"t":1797560076859,"pid":7840,"ev":"version-probe"}
+{"t":1797560076860,"pid":7840,"ev":"engine-exit","code":0}
+{"t":1797560078533,"pid":1368,"ev":"version-probe"}
+{"t":1797560078534,"pid":1368,"ev":"engine-exit","code":0}
+--- daemon output (epoch ms, stream, text)
+1797560074794 out [boot] seeded global skill(s): codescape, ideate, loom-doc-hygiene, loom-pickup, loom-session-end, loom-shadcn, loom-task-start, orchestrate, platform-audit, platform-lead, research, setup-assistant, web-design, worker, workspace-audit
+1797560074878 err [boot] sharedVaultRoots NOT seeded: no shared notes-vault root found — the seed is one-shot and will not run again; add one under Settings if you use a shared vault
+1797560074880 out [boot] seeded default profile(s): Orchestrator, Planning & Triage, Dev, Bugfix, QA Tester, Web Designer, Code Reviewer, Docs & Vault, Content Strategy, Companion, Setup Assistant, Workspace Auditor, Platform-lead
+1797560074882 out [boot] seeded profile base snapshot(s): Bugfix, Code Reviewer, Companion, Content Strategy, Dev, Docs & Vault, Orchestrator, Planning & Triage, Platform-lead, QA Tester, Setup Assistant, Web Designer, Workspace Auditor
+1797560074883 out [boot] seeded capability catalog row(s): github, image-gen, shadcn
+1797560074889 out [boot] seeded setup home: project:Platform, agent:Platform, checklist:5
+1797560074892 out [boot] seeded workspace auditor agent: Workspace Auditor
+1797560074893 out [boot] seeded companion agent: Companion
+1797560074897 out [boot] gate semaphore cap=1
+1797560074998 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797560075012 out [gateway] serving web viewport from D:\a\loom\loom\packages\web\dist (single-process mode)
+1797560075112 out Loom daemon v0.32.0 listening on http://127.0.0.1:60180
+1797560075112 out [gateway] local access: open http://127.0.0.1:60180/?token=<secret>, where <secret> is the contents of <home>\AppData\Local\Temp\lj-MSoB83\h\gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797560075112 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797560075116 out [reconcile] branch-ref sweep starting for 0 repo(s)
+1797560075118 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797560075118 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797560075119 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797560075119 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797560075120 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797560075120 out [boot] wake-up ticker on (tick 60000ms)
+1797560075121 out [boot] poll ticker on (tick 60000ms)
+1797560075121 out [boot] event-trigger dispatcher on
+1797560075121 out [boot] input-queue reconcile on (tick 10000ms)
+1797560075121 out [boot] periodic transcript-snapshot on (tick 420000ms)
+1797560075121 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797560075121 out [boot] mid-turn context sampler on (tick 60000ms)
+1797560075121 out [boot] idle-manager watcher on (tick 60000ms)
+1797560075121 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797560075122 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797560075122 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797560075122 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797560075123 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797560075123 out [boot] db-backup ticker on (every 60m, keep 48)
+1797560075123 out [boot] memory-dedup report ticker on
+1797560075168 err [vault-versioner] project 1b857b34-2aaa-4706-93e2-26a8a3343837 vault (<home>\AppData\Local\Temp\lj-MSoB83\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797560075168 out [boot] vault auto-committer on (0 unique vault(s))
+1797560075169 out [boot] alert-webhook emitter registered (external delivery on configured projects)
+1797560075171 out [boot] first-run: auto-launch suppressed (LOOM_SUPPRESS_FIRST_RUN_LAUNCH=1)
+1797560075482 out [shutdown] graceful stop (POST /internal/shutdown)
+1797560076759 out [db-backup] snapshot (boot) -> <home>\AppData\Local\Temp\lj-MSoB83\h\backups\auto\loom-2026-12-18T02-14-36.688Z.db
+1797560076780 out [boot] gate semaphore cap=1
+1797560076829 err [merge-quarantine] <home>\AppData\Local\Temp\ljr-9kV7YC's own orphanLatchFiles references 90272e2fd6e806dd6e437f32.json, which does not exist on disk and is not migrating anywhere this boot — a known residual (card 5669cb78): some EARLIER boot superseded it in a way this one never observed, so nothing strips it. If this repeats across boots, investigate.
+1797560076830 err [boot] canonical repo <home>\AppData\Local\Temp\ljr-9kV7YC is QUARANTINED (branch 'loom/a-branch', entered 1797560070425): A's own raise — re-armed after this restart; merges/batches/worktree-creates against it will refuse until a human clears it: POST /internal/merge-quarantine/clear
+1797560076880 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797560076895 out [gateway] serving web viewport from D:\a\loom\loom\packages\web\dist (single-process mode)
+1797560076985 out Loom daemon v0.32.0 listening on http://127.0.0.1:60186
+1797560076986 out [gateway] local access: open http://127.0.0.1:60186/?token=<secret>, where <secret> is the contents of <home>\AppData\Local\Temp\lj-MSoB83\h\gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797560076986 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797560076989 out [reconcile] branch-ref sweep starting for 1 repo(s)
+1797560077014 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797560077014 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797560077016 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797560077017 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797560077018 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797560077018 out [boot] wake-up ticker on (tick 60000ms)
+1797560077019 out [boot] poll ticker on (tick 60000ms)
+1797560077019 out [boot] event-trigger dispatcher on
+1797560077019 out [boot] input-queue reconcile on (tick 10000ms)
+[boot] periodic transcript-snapshot on (tick 420000ms)
+1797560077020 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797560077020 out [boot] mid-turn context sampler on (tick 60000ms)
+1797560077020 out [boot] idle-manager watcher on (tick 60000ms)
+1797560077020 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797560077020 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797560077020 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797560077021 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797560077021 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797560077021 out [boot] db-backup ticker on (every 60m, keep 48)
+1797560077021 out [boot] memory-dedup report ticker on
+1797560077077 err [merge-quarantine] arming <home>\AppData\Local\Temp\ljq-orphan-sVJI6y\never-exists as a PENDING quarantine, THIS PROCESS ONLY (its path does not currently resolve), straight from a kept orphan latch (90272e2fd6e806dd6e437f32.json) whose own content this sweep just proved foreign and uncovered; 90272e2fd6e806dd6e437f32.json itself is left untouched on disk.
+1797560077081 err [merge-quarantine] orphan latch 90272e2fd6e806dd6e437f32.json stays on disk, unreferenced by itself — its own content for '<home>\AppData\Local\Temp\ljq-orphan-sVJI6y\never-exists' is ARMED and enforced in this process; reported as a genuine blocked co-occupant, not a content-only keep.
+1797560077094 err [git] resolveMainlineBranch failed for <home>\AppData\Local\Temp\ljr-9kV7YC: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+
+[reconcile] branch-ref sweep permanently inert for 1 repo(s) — no 'origin' remote / no resolvable origin/HEAD (e.g. a project_init'd git-init-only repo). Their loom/* branches will never be automatically reclaimed until an origin remote is added and its HEAD is set (git remote add origin <url> && git remote set-head origin -a).
+1797560077099 err [vault-versioner] project 1b857b34-2aaa-4706-93e2-26a8a3343837 vault (<home>\AppData\Local\Temp\lj-MSoB83\h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+1797560077099 out [boot] vault auto-committer on (0 unique vault(s))
+[boot] alert-webhook emitter registered (external delivery on configured projects)
+1797560077124 err [git] resolveMainlineBranch failed for <home>\AppData\Local\Temp\ljr-9kV7YC: fatal: ref refs/remotes/origin/HEAD is not a symbolic ref
+1797560077164 out [shutdown] graceful stop (POST /internal/shutdown)
+1797560078429 out [db-backup] snapshot (boot) -> <home>\AppData\Local\Temp\lj-MSoB83\h\backups\auto\loom-2026-12-18T02-14-38.372Z.db
+1797560078452 out [boot] gate semaphore cap=1
+1797560078502 err [merge-quarantine] boot-time latch 90272e2fd6e806dd6e437f32.json for <home>\AppData\Local\Temp\ljq-orphan-sVJI6y\never-exists has no recorded resolvedKey and could NOT be verified against its current key — <home>\AppData\Local\Temp\ljq-orphan-sVJI6y\never-exists does not currently resolve on disk — leaving the latch file AS WRITTEN and deferring enforcement to a lazy re-resolve on first query (never guessing a key now that a later remount this boot would not match).
+1797560078504 err [boot] 1 merge-quarantine latch(es) found for repo(s) that are not (or no longer) a registered Loom project — harmless (no merge can ever target them) but will keep re-arming on every boot until cleared: GET /internal/merge-quarantine/list to see them, POST /internal/merge-quarantine/clear-by-path to clear each by repoPath or id.
+1797560078554 out [attachment-gc] boot sweep: scanned 0, reaped 0, refused 0, wedged 0, alreadyGone 0
+1797560078569 out [gateway] serving web viewport from D:\a\loom\loom\packages\web\dist (single-process mode)
+1797560078666 out Loom daemon v0.32.0 listening on http://127.0.0.1:60204
+1797560078666 out [gateway] local access: open http://127.0.0.1:60204/?token=<secret>, where <secret> is the contents of <home>\AppData\Local\Temp\lj-MSoB83\h\gateway-loopback.key (first visit only — the browser remembers the token after). The secret is intentionally NOT printed here — see the comment above.
+1797560078666 out [gateway] dev workflow (pnpm web on a separate origin): ALSO visit http://127.0.0.1:5317/?token=<secret> once (same <secret> as above) — its localStorage is separate from the daemon's own origin.
+1797560078670 out [reconcile] branch-ref sweep starting for 1 repo(s)
+1797560078695 out [boot] Loom Companion off (set LOOM_COMPANION_BOT_TOKEN + LOOM_COMPANION_CHAT_ID + LOOM_COMPANION_SESSION_ID)
+1797560078695 out [boot] scheduler disabled (enable it under Settings → Global / Daemon, or set LOOM_SCHEDULER_ENABLED=1)
+1797560078697 out [boot] usage-limit resume watcher on (tick 60000ms)
+1797560078697 out [boot] plan-usage poller on (GET /api/usage/limits)
+1797560078699 out [boot] update-check watcher on (packaged=false, GET /api/update-status)
+1797560078699 out [boot] wake-up ticker on (tick 60000ms)
+1797560078700 out [boot] poll ticker on (tick 60000ms)
+1797560078700 out [boot] event-trigger dispatcher on
+1797560078701 out [boot] input-queue reconcile on (tick 10000ms)
+[boot] periodic transcript-snapshot on (tick 420000ms)
+1797560078701 out [boot] context-recycle watcher on (per-project ratio, platform default 0.8, tick 60000ms)
+1797560078701 out [boot] mid-turn context sampler on (tick 60000ms)
+1797560078701 out [boot] idle-manager watcher on (tick 60000ms)
+1797560078701 out [boot] busy-worker stuck watchdog on (tick 60000ms)
+1797560078701 out [boot] worktree-vanished watchdog on (tick 60000ms)
+1797560078701 out [boot] resume-doc-size watcher on (tick 60000ms)
+1797560078702 out [boot] session usage sampler on (tick 300000ms, retain 90d)
+1797560078702 out [boot] crash-recovery watchdog on (tick 60000ms)
+1797560078702 out [boot] db-backup ticker on (every 60m, keep 48)
+1797560078703 out [boot] memory-dedup report ticker on
+--- no crash.log

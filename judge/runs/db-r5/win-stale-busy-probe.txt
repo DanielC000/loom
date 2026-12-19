@@ -1,0 +1,7 @@
+(node:3476) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-a-stale-busy-flag-left-by-a-refused-write-is-repaired-without-another-turn  when the database refuses the write that clears busy at the end of a turn, the stored row keeps reading busy while the daemon's own flag is clear, and once the database accepts the write again the daemon's periodic sweep stores busy=false with no further turn  (2 checks, 56598ms)
+        ! Error: timed out waiting for the stored row repaired by the sweep |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/lib/client.mjs:30:9) |     at async own.own [as run] (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/scenarios/b1-db-r5-busy.mjs:36:5) |     at async runScenarios (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/798d6b709cc6/judge/lib/runner.mjs:212:9)
+
+0/1 scenarios green, 2 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck

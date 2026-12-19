@@ -1,0 +1,3 @@
+OK   m3066-a-slow-spawn-that-succeeds-draws-a-spawn-failed-notice  exit=1  killed (rule-3 confirmed) by pty-worker-spawn-that-outlasts-the-synchronous-wait-and-fails-draws-one-spawn-failed-notice-naming-its-op-and-one-that-succeeds-draws-none: x (ok) the success drew no second notice -- expected 1 got 2  191s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

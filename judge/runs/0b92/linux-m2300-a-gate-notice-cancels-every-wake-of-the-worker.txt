@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10603232KB min=2621440KB waited=0s at 2026-12-13T22:13:23.842Z
+OK   m2300-a-gate-notice-cancels-every-wake-of-the-worker  exit=1  killed (rule-3 confirmed) by db-a-a-gate-completion-notice-handed-over-at-once-cancels-the-fallback-wake-set-while-the-gate-ran: x only the wake set before the gate started is left -- expected ["wake before the gate"] got []  188s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

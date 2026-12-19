@@ -1,0 +1,153 @@
+RAM-GATE FreePhysicalMemory=28198112KB min=524288KB waited=0s at 2026-12-19T09:19:40.491Z
+judgebox run, commit c67cb96ef75bf9881c72295428a1c00ad37d643a tree c6fc964178b61ec2786f283e0e2f6a55179a1e90 (card b9352b96, leg mutant-loomrl-m8671-clear-drains-dead-manager, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 85081512
+MEM MemAvailable: 11083248 kB
+patching file crates/loom/src/rate_limit/clear.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-pty)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-authz)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-contract)
+   Compiling loom v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-session)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-skills)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/b9352b96-mutant-loomrl-m8671-clear-drains-dead-manager-35485/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 09s
+     Running unittests src/lib.rs (<home>/loom-judge/b9352b96-mutant-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 108 tests
+test rate_limit::cap::tests::a_failed_write_is_tried_once_more_and_the_second_answer_stands ... ok
+test rate_limit::cap::tests::a_fractional_reset_stays_fractional ... ok
+test rate_limit::cap::tests::a_link_is_never_retried_because_a_link_stays_a_link ... ok
+test rate_limit::cap::tests::a_failed_record_names_its_class_and_carries_no_merged_reset ... ok
+test rate_limit::cap::tests::a_record_that_could_not_be_read_is_tried_once_more_so_a_passing_sharing_violation_loses_no_hit ... ok
+test rate_limit::cap::tests::a_record_that_cannot_be_read_twice_is_held_and_tried_no_third_time ... ok
+test rate_limit::cap::tests::a_record_that_lands_is_not_tried_again ... ok
+test rate_limit::cap::tests::a_write_that_fails_twice_is_tried_no_third_time ... ok
+test rate_limit::cap::tests::the_armed_detail_serialises_a_whole_reset_as_an_integer_and_the_merged_reset_with_it ... ok
+test rate_limit::decide::tests::a_bailed_cap_still_arms_the_global_reset ... ok
+test rate_limit::decide::tests::a_known_reset_parks_to_the_reset_plus_the_buffer_with_a_grace_deadline_and_none_to_the_default_backoff ... ok
+test rate_limit::cap::tests::an_absent_member_omits_its_key_and_is_never_null ... ok
+test rate_limit::decide::tests::a_status_window_with_a_passed_or_missing_reset_is_not_a_reset ... ok
+test rate_limit::decide::tests::a_tripped_backoff_never_shortens_a_known_reset ... ok
+test rate_limit::decide::tests::a_billing_error_is_never_a_rate_limit_and_the_error_text_is_a_backstop ... ok
+test rate_limit::decide::tests::a_status_reset_beyond_the_ceiling_parks_the_session_but_is_never_armed_on_the_account ... ok
+test rate_limit::decide::tests::h1_a_bogus_hook_reset_is_ignored_and_the_status_weekly_reset_wins ... ok
+test rate_limit::decide::tests::h2_a_bogus_hook_reset_with_no_status_is_no_reset ... ok
+test rate_limit::decide::tests::a_reset_is_read_from_the_three_places_a_hook_may_carry_it ... ok
+test rate_limit::decide::tests::c5_a_nine_day_reset_arms_no_global_reset_and_a_seven_day_one_does ... ok
+test rate_limit::decide::tests::only_a_stop_failure_can_be_a_usage_limit ... ok
+test rate_limit::decide::tests::a_type_label_is_a_short_token_and_never_free_text ... ok
+test rate_limit::decide::tests::h3_a_plausible_weekly_hook_reset_still_wins_the_max ... ok
+test rate_limit::decide::tests::h4_the_global_reset_and_the_park_follow_the_weekly_status_reset ... ok
+test rate_limit::decide::tests::the_global_reset_is_armed_only_inside_the_window_floor_and_the_ceiling ... ok
+test rate_limit::decide::tests::the_backoff_is_capped_at_the_ceiling ... ok
+test rate_limit::decide::tests::consecutive_quick_re_caps_escalate_the_backoff_and_the_third_bails ... ok
+test rate_limit::decide::tests::a_near_exhausted_weekly_window_does_not_override_a_hook_reset_but_does_without_one ... ok
+test rate_limit::decide::tests::the_quick_gap_is_inclusive ... ok
+test rate_limit::in_flight::tests::a_session_is_in_flight_from_begin_until_its_last_ticket_drops ... ok
+test rate_limit::decide::tests::the_first_cap_and_a_slow_re_cap_reset_the_streak ... ok
+test rate_limit::tests::a_parked_session_before_its_reset_waits ... ok
+test rate_limit::tests::a_failed_read_before_the_resume_leaves_the_park_in_place_so_the_next_tick_retries ... ok
+test rate_limit::tests::a_failed_loop_breaker_read_alone_leaves_the_park_in_place_so_the_next_tick_retries ... ok
+test rate_limit::tests::a_pass_that_panics_does_not_end_the_ticker ... ok
+test rate_limit::tests::a_reset_exactly_now_is_due ... ok
+test rate_limit::tests::a_park_cleared_over_a_session_that_is_not_held_records_no_resume_but_still_says_the_latch_cleared_and_drains_a_manager ... ok
+test rate_limit::tests::a_recovering_busy_session_past_its_deadline_is_abandoned ... ok
+test rate_limit::tests::a_recovering_idle_session_ends_its_episode_and_a_busy_one_waits ... ok
+test rate_limit::tests::a_parked_session_past_its_deadline_with_its_reset_still_ahead_is_abandoned_not_resumed_and_the_latch_stays ... ok
+test rate_limit::tests::a_parked_session_whose_reset_has_passed_is_resumed_and_the_global_latch_dropped ... ok
+test rate_limit::tests::a_loop_breaker_bail_names_its_own_mechanism_and_a_session_with_no_parent_is_not_nudged ... ok
+test rate_limit::tests::a_session_the_actor_still_holds_is_neither_recovered_nor_replayed ... ok
+test rate_limit::tests::a_resume_still_happens_when_the_usage_record_is_held ... ok
+test rate_limit::tests::a_session_with_no_live_process_is_left_alone_even_when_due ... ok
+test rate_limit::tests::a_time_that_does_not_parse_never_comes_due ... ok
+test rate_limit::tests::a_stop_aborts_a_pass_that_is_hung_in_the_host_once_the_grace_is_over ... ok
+test rate_limit::tests::a_resumed_manager_drains_its_own_cap_queue_and_a_worker_does_not ... ok
+test rate_limit::tests::a_stop_lets_a_pass_that_is_slow_but_finishing_complete_within_the_grace ... ok
+test rate_limit::tests::an_idle_session_whose_resume_was_stamped_before_its_cap_is_an_unfinished_resume ... ok
+test rate_limit::tests::a_stop_during_a_pass_starts_no_further_session_and_lets_the_one_in_flight_finish ... ok
+test rate_limit::tests::a_session_whose_cap_is_being_handled_is_neither_recovered_nor_replayed ... ok
+test rate_limit::tests::an_idle_session_with_no_cap_instant_is_recovered_as_before ... ok
+test rate_limit::tests::an_idle_session_with_no_resume_stamped_since_its_cap_is_resumed_again_not_recovered ... ok
+test rate_limit::tests::another_sessions_later_reset_survives_this_sessions_resume_and_files_no_latch_cleared ... ok
+test rate_limit::tests::a_no_reset_hit_merged_under_an_earlier_reset_is_held_until_its_own_window_ends ... ok
+test rate_limit::tests::cap::a_tick_inside_a_running_cap_handler_recovers_and_replays_nothing_and_the_mark_ends_with_the_handler ... ok
+test rate_limit::tests::cap::a_cap_handler_that_fails_still_ends_its_mark ... ok
+test rate_limit::tests::an_idle_session_whose_resume_was_stamped_at_or_after_its_cap_is_recovered ... ok
+test rate_limit::tests::cap::a_cap_with_no_reset_on_a_clean_home_files_an_empty_detail_and_parks_to_the_default_backoff ... ok
+test rate_limit::tests::cap::a_record_that_cannot_be_written_is_named_in_the_event_and_the_session_is_parked_all_the_same ... ok
+test rate_limit::tests::cap::a_bailed_cap_still_arms_the_record_and_the_event_and_leaves_the_session_bailed_not_parked ... ok
+test rate_limit::tests::cap::an_unreadable_record_is_named_held_in_the_event_and_the_session_is_parked_all_the_same ... ok
+test rate_limit::tests::cap::c5_a_nine_day_reset_is_not_armed_globally_and_the_park_falls_to_the_default_backoff ... ok
+test rate_limit::tests::cap::a_store_failure_before_the_park_still_arms_the_account_record ... ok
+test rate_limit::tests::another_sessions_newer_no_reset_hit_survives_and_the_sessions_own_hit_is_cleared ... ok
+test rate_limit::tests::clear::a_global_clear_of_an_armed_record_files_the_latch_event_even_when_no_session_was_resumed ... ok
+test rate_limit::tests::clear::a_global_clear_whose_record_cannot_be_dropped_fails_closed_before_touching_any_session ... ok
+test rate_limit::tests::cap::s7_a_sessions_own_record_is_cleared_by_its_own_resume_with_one_latch_cleared_event ... ok
+test rate_limit::tests::cap::e1_the_first_arm_files_the_own_and_merged_weekly_reset_and_a_no_reset_hit_files_only_the_kept_one ... ok
+test rate_limit::tests::clear::a_clear_over_a_session_that_is_not_held_still_drains_a_live_manager_and_stamps_no_resume ... FAILED
+test rate_limit::tests::cap::s8_a_later_cap_of_another_session_survives_a_resume_and_files_no_clear ... ok
+test rate_limit::tests::clear::a_global_clear_drops_the_record_clears_every_parked_or_bailed_row_and_resumes_only_the_live_ones ... ok
+test rate_limit::tests::clear::a_global_clear_lifts_an_empty_directory_at_the_record_path_and_files_the_latch_event ... ok
+test rate_limit::tests::clear::a_global_clear_with_a_row_that_cannot_be_cleared_answers_an_error_naming_it_and_still_clears_the_others ... ok
+test rate_limit::tests::clear::a_global_clear_with_no_latch_still_clears_the_parked_rows_but_files_no_latch_event ... ok
+test rate_limit::tests::clear::a_global_clear_with_nothing_armed_and_nothing_parked_files_no_event ... ok
+test rate_limit::tests::clear::a_session_clear_whose_record_cannot_be_dropped_leaves_the_sessions_park_and_files_nothing ... ok
+test rate_limit::tests::clear::a_session_clear_resumes_stamps_and_drains_a_manager ... ok
+test rate_limit::tests::clear::a_session_clear_of_a_bailed_session_counts_as_parked ... ok
+test rate_limit::tests::deadline::s3b_a_later_resume_at_armed_through_the_store_raises_an_earlier_deadline_and_the_watcher_does_not_bail_before_it ... ok
+test rate_limit::tests::deadline::s1b_a_no_reset_backoff_longer_than_the_no_reset_horizon_resumes_the_park_and_never_bails_it ... ok
+test rate_limit::tests::deadline::s1_a_reset_buffer_longer_than_the_grace_resumes_the_park_and_never_bails_it ... ok
+test rate_limit::tests::deadline::s2_a_tripped_backoff_past_the_first_deadline_is_resumed_not_bailed ... ok
+test rate_limit::tests::deadline::s3_a_re_cap_with_a_later_reset_raises_the_deadline_and_records_the_stored_one_and_h_a_hung_turn_still_bails ... ok
+test rate_limit::tests::late::a_failed_rebase_leaves_the_park_in_place_so_the_next_tick_resumes_it ... ok
+test rate_limit::tests::deadline::the_hook_reset_replay_is_ended_by_the_loop_breaker_at_max_recaps_plus_one_caps ... ok
+test rate_limit::tests::late::a_finished_resume_whose_rebase_fails_returns_the_error_and_stamps_no_resume ... ok
+test rate_limit::tests::late::a_grace_shorter_than_the_tick_still_rebases_a_first_tick_ten_seconds_after_the_deadline ... ok
+test rate_limit::tests::late::a_human_lift_between_the_snapshot_and_the_rebase_is_not_re_armed_and_a_busy_tick_does_not_bail ... ok
+test rate_limit::tests::late::a_rebase_that_lands_before_a_failed_park_clear_leaves_the_park_and_the_next_tick_resumes_and_rebases_again ... ok
+test rate_limit::tests::late::c2_the_rebase_uses_the_configured_grace ... ok
+test rate_limit::tests::late::c1_a_late_first_tick_resumes_and_rebases_the_deadline_and_c3_a_hung_turn_bails_only_at_the_new_one ... ok
+test rate_limit::tests::late::c5_a_deadline_passed_with_the_reset_still_ahead_still_bails ... ok
+test rate_limit::tests::late::c4_an_on_time_resume_leaves_the_deadline_untouched ... ok
+test rate_limit::tests::late::c6_a_late_resume_then_an_idle_turn_ends_the_episode ... ok
+test rate_limit::tests::late::c7_a_late_resume_that_re_caps_quickly_reaches_the_loop_breaker_bail_with_one_rebase ... ok
+test rate_limit::tests::late::a_finished_resume_rebases_a_near_deadline_and_leaves_a_distant_one ... ok
+test rate_limit::tests::late::c9_a_first_tick_thirty_seconds_before_the_deadline_is_late_and_its_turn_is_not_bailed_early ... ok
+test rate_limit::tests::late::c9_the_tick_interval_is_the_watchers_own ... ok
+test rate_limit::tests::one_session_whose_step_fails_stalls_neither_the_resume_nor_the_bail_of_the_sessions_after_it ... ok
+test rate_limit::tests::the_park_is_cleared_and_the_latch_dropped_before_the_turn_is_resubmitted ... ok
+test rate_limit::tests::the_tick_after_a_not_lifted_clear_ends_the_episode_instead_of_finishing_a_resume_forever ... ok
+test rate_limit::tests::the_first_pass_comes_one_interval_after_the_start_the_rest_no_sooner_and_a_cancel_ends_it ... ok
+test rate_limit::tests::the_watcher_reads_the_live_session_for_busy_never_the_store_column ... ok
+test rate_limit::tests::clear::a_session_clear_gates_the_two_events_independently ... ok
+test rate_limit::tests::the_own_hit_slack_is_inclusive_at_five_seconds ... ok
+test rate_limit::tests::late::c9_the_late_threshold_is_one_grace_minus_one_tick_and_strict ... ok
+
+failures:
+
+---- rate_limit::tests::clear::a_clear_over_a_session_that_is_not_held_still_drains_a_live_manager_and_stamps_no_resume stdout ----
+
+thread 'rate_limit::tests::clear::a_clear_over_a_session_that_is_not_held_still_drains_a_live_manager_and_stamps_no_resume' (442338) panicked at crates/loom/src/rate_limit/tests/clear.rs:78:5:
+assertion `left == right` failed: the live manager drains; the not-live one and the worker do not
+  left: ["m1", "m2"]
+ right: ["m1"]
+
+
+failures:
+    rate_limit::tests::clear::a_clear_over_a_session_that_is_not_held_still_drains_a_live_manager_and_stamps_no_resume
+
+test result: FAILED. 107 passed; 1 failed; 0 ignored; 0 measured; 1217 filtered out; finished in 27.03s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-loomrl-m8671-clear-drains-dead-manager=101
+EXIT-leg-mutant-loomrl-m8671-clear-drains-dead-manager=101
+EXIT=101

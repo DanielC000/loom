@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-project-config-bounds-every-orchestration-and-memory-number  a human PATCH /api/projects/:id/config accepts and refuses each bounded number at its edges: the context ratios 0..1, the concurrency caps 1..100 whole, the minute and counter fields whole and non-negative, the gate and alert timeouts between their floors and ceilings, the memory budget and report interval whole numbers up to their ceilings, a gate command that splits into at least one step, an unknown key or a platform block never  (4 checks, 1952ms)
+        x every case is accepted (200) or refused (400) exactly as the bounds say -- expected [["recycleAtContextRatio:5",false],["recycleAtContextRatio:-0.1",false],["recycleAtContextRatio:0",true],["recycleAtContextRatio:1",true],["emergencyRecycleAtContextRatio:5",false],["emergencyRecycleAtContextRatio:-0.1",false],["emergencyRecycleAtContextRatio:0",true],["emergencyRecycleAtContextRati got [["recycleAtContextRatio:5",true],["recycleAtContextRatio:-0.1",true],["recycleAtContextRatio:0",true],["recycleAtContextRatio:1",true],["emergencyRecycleAtContextRatio:5",false],["emergencyRecycleAtContextRatio:-0.1",false],["emergencyRecycleAtContextRatio:0",true],["emergencyRecycleAtContextRatio:
+        x a refused ratio's reason names the field -- expected [["recycleAtContextRatio",true],["emergencyRecycleAtContextRatio",true],["workerContextWarnRatio",true],["workerContextInterruptRatio",true]] got [["recycleAtContextRatio",false],["emergencyRecycleAtContextRatio",true],["workerContextWarnRatio",true],["workerContextInterruptRatio",true]]
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:16744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

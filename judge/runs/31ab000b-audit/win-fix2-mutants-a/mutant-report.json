@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m3313-solo-landing-advances-the-watermark-to-the-pre-landing-tip",
+  "firstPass": "killed",
+  "scenario": "merge-solo-landing-commit-message-follows-the-two-project-switches",
+  "check": "(1) both on: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,\"3930d12b4b3d2e03c44bf75ba365b059ee4ad389\",\"maste",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) both on: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,\"cd4dbfb49ca5a044cd84a791aad24d7e38febe76\",\"maste",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) both on: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,\"858e6b2e44bc6ef0a1c06712a4e9e6d6e5d49e59\",\"maste",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "65ed56d5bb36cbff5dd191d1908d2c318231f8ad",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:21:41.892Z"
+ },
+ {
+  "id": "m3315-solo-landing-never-advances-an-established-watermark",
+  "firstPass": "killed",
+  "scenario": "merge-solo-landing-commit-message-follows-the-two-project-switches",
+  "check": "(1) both on: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,\"5b5d197fe2daceac710206acd7af2834829cc715\",\"maste",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) both on: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,\"90d79e16320a0f738f6e8792c6ec494c9ef45481\",\"maste",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) both on: the established mainline watermark advanced from the seeding landing to this one, read as the start of a created branch -- expected [true,\"dccc032be41b35dd784abb219473e6146621458f\",\"maste",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "65ed56d5bb36cbff5dd191d1908d2c318231f8ad",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T02:21:41.892Z"
+ }
+]

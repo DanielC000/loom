@@ -1,0 +1,17 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one  a manager asleep holds the copies of a worker's progress report and its later done report; reading the latest report with worker_report_get drops only that copy, an unrelated queued message survives, reading the earlier report by id drops that copy too, re-reading changes nothing, the dropped copies' stored messages are marked handed off, and a third worker's unread report still reaches the manager  (18 checks, 98003ms)
+        x (b) its copy left the queue as well, the direction and the control's copy stayed -- expected [0,1,1] got [1,1,1]
+        x (b) its stored message is marked handed off once -- expected 1 got 0
+        x (c) reading the latest report again returns it and drops nothing more -- expected ["c1fa4343-ad9d-4bdd-a050-6fc19b2bfead",2,1] got ["c1fa4343-ad9d-4bdd-a050-6fc19b2bfead",3,1]
+        x (d) the manager received neither dropped report once it woke -- expected [false,false] got [false,true]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 18 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:37584) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report-and-not-an-unread-earlier-one: kept <home>\AppData\Local\Temp\judge-failures\report-nudge-held-for-a-busy-manager-is-dropped-when-it-reads-that-exact-report--1795833223279.log
+
+EXIT=1

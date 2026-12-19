@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=7851856KB min=2621440KB waited=0s at 2026-12-10T03:19:39.854Z
+(node:19636) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\f8ebe6791977\packages\daemon\dist\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+[sweep-prune] rest-remote-tier-wall-classifies-every-route (reference target): 298 swept, 0 pruned
+PASS  rest-remote-tier-wall-classifies-every-route  through the trusted-proxy listener every route of the reference's route table is Tier 0 (403 forbidden even with a valid token, and with none) unless it is on the Tier-1 allowlist (401 without a token, past the wall with one), the webhook ingress is not reachable there, and an unmatched write or a spoofed X-Forwarded-For does not get past it  (18 checks, 3924ms)
+[sweep-prune] rest-parameterless-reads-answer (reference target): 56 swept, 0 pruned
+[diag] rest-parameterless-reads-answer: kept <home>\AppData\Local\Temp\judge-failures\rest-parameterless-reads-answer-1796872786476.log
+FAIL  rest-parameterless-reads-answer  every parameterless GET route in the reference inventory answers without a server error, with a pinned status and body kind  (4 checks, 2085ms)
+        x golden status-and-kind -- rest-parameterless-reads-answer.status-and-kind.json
+golden 223 lines, actual 227 lines; first difference at line 110
+        "array"
+      ],
+  +   "/api/secret-key": [
+  +     200,
+  +     "object"
+  +   ],
+      "/api/hosts": [
+        200,
+[sweep-prune] internal-routes-need-loopback-secret (reference target): 6 swept, 0 pruned
+PASS  internal-routes-need-loopback-secret  every /internal route except the hook relay refuses a caller without the loopback secret, reads included, and the secret opens the read-only quarantine list  (14 checks, 20ms)
+[sweep-prune] rest-write-tier-sweep (reference target): 167 swept, 0 pruned
+PASS  rest-write-tier-sweep  every REST write route in the reference inventory is default-denied without the loopback secret  (7 checks, 7550ms)
+[sweep-prune] mcp-mounts-follow-session-role (reference target): 7 swept, 0 pruned
+PASS  mcp-mounts-follow-session-role  each session can reach exactly the MCP mounts its role was given, and no other router  (35 checks, 17263ms)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+4/5 scenarios green, 78 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+EXIT=1

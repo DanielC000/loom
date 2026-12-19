@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m8108-window-outlives-the-first-turn",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "3a1dc23e226f1c71f605a1760766b7c6c5976c9e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T10:35:02.920Z"
+ }
+]

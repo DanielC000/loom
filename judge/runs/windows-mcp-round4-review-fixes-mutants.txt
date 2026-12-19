@@ -1,0 +1,6 @@
+OK   m1561-memory-update-also-gets-a-near-duplicate-advisory  exit=1  killed by mcp-memory-write-flags-a-near-duplicate-of-another-note-only-on-a-new-key: x (3) updating the existing key succeeds and never carries the advisory -- {"id":"e4dd2edf-af9b-4185-8ed5-057151da46c4","projectId":"a9968fcf-a823-497  8s
+OK   m1563-memory-near-duplicate-never-flags  exit=1  killed by mcp-memory-write-flags-a-near-duplicate-of-another-note-only-on-a-new-key: x (1) it carries an advisory naming the existing key -- expected "foo-widget-rollback-procedure" got undefined  7s
+OK   m1562-memory-near-duplicate-coverage-gate-open  exit=1  killed by mcp-memory-write-flags-a-near-duplicate-of-another-note-only-on-a-new-key: x (1 score-only) a text that clears the score gate but not the coverage gate is written with no advisory -- {"key":"phonetic-alphabet-note","score":-4  8s
+OK   m1594-memory-near-duplicate-score-gate-open  exit=1  killed by mcp-memory-write-flags-a-near-duplicate-of-another-note-only-on-a-new-key: x (1 coverage-only) a text that clears the coverage gate but not the score gate is written with no advisory -- {"key":"filler-note-0","score":-0.00000  7s
+
+4/4 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

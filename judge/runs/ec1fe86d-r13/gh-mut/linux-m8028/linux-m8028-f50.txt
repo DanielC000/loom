@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15132724KB min=2621440KB waited=0s at 2026-12-17T11:54:25.273Z
+OK   m8028-the-manager-idle-watcher-refreshes-the-linked-fixes-of-its-own-board  exit=1  killed (rule-3 confirmed) by pty-manager-idle-tick-never-reads-the-repo-of-a-landed-fix-linked-to-an-escalation-relocated-onto-its-board: x no tick read the repo of the fix linked to the escalation relocated onto the manager's board -- expected 0 got 3  132s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

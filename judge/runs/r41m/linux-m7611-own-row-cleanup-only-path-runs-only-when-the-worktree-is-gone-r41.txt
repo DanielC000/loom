@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11161076KB min=2621440KB waited=0s at 2026-12-16T21:08:21.265Z
+OK   m7611-own-row-cleanup-only-path-runs-only-when-the-worktree-is-gone-r41  exit=1  killed (rule-3 confirmed) by boot-removes-the-worktree-and-deletes-the-branch-of-a-worker-whose-landing-is-already-recorded-when-nothing-retains-them: x the worktree directory is removed -- expected false got true  320s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

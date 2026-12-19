@@ -1,0 +1,6 @@
+RAM-GATE FreePhysicalMemory=2038748KB min=524288KB waited=1s at 2026-12-13T10:17:14.314Z
+judgebox run, commit 979ebab155f6aa227592849988c29bcc8ade016b tree fe6b640179c11336536a5d0c2681516a033a1dcd (card b9cb561b, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 8717476 kB
+EXIT-fmt=0
+EXIT=0

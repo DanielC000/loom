@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m6526-the-boot-sweep-scans-the-checked-out-branch-at-every-site",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "894419592c15f3d325d0684b2b2f5f1dd2a0f36d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T18:22:11.206Z"
+ }
+]

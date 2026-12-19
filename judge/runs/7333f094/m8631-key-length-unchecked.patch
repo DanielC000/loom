@@ -1,0 +1,13 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index e410a3332..74650e878 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -31,7 +31,7 @@ static TEMPS: AtomicU64 = AtomicU64::new(0);
+ pub struct LoopbackSecret(Arc<str>);
+ 
+ fn is_key(bytes: &[u8]) -> bool {
+-    bytes.len() == KEY_LEN && bytes.iter().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
++    !bytes.is_empty() && bytes.iter().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
+ }
+ 
+ /// The key on disk, or `None` when there is nothing usable there: nothing at all, a link or other non-file, or content that is not exactly a key

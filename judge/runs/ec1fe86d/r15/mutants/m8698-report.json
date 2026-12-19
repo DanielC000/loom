@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8698-the-settle-notice-goes-to-the-session-that-started-the-op",
+  "firstPass": "killed",
+  "scenario": "pty-merge-done-notice-of-a-confirm-pending-when-the-manager-recycled-reaches-the-successor-and-never-the-predecessor",
+  "check": "the successor is handed [loom:merge-done] once and no other settle notice, and the predecessor was handed none of them -- expected [1,0,0,0] got [0,0,0,0]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the successor is handed [loom:merge-done] once and no other settle notice, and the predecessor was handed none of them -- expected [1,0,0,0] got [0,0,0,0]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the successor is handed [loom:merge-done] once and no other settle notice, and the predecessor was handed none of them -- expected [1,0,0,0] got [0,0,0,0]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "308ee248b8eeb32e9023934978cabe8d79e11ebd",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-19T08:46:25.432Z"
+ }
+]

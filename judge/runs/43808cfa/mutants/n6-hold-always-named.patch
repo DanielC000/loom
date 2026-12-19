@@ -1,0 +1,7 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -103,3 +103,3 @@
+         };
+-        if *noted == held {
++        if false && *noted == held {
+             return None;

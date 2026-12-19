@@ -1,0 +1,134 @@
+[
+ {
+  "id": "m3549-a-batch-over-a-moved-tip-files-no-trust-freeze",
+  "firstPass": "killed",
+  "scenario": "db-mainline-batch-landings-start-silent-and-alert-once-on-a-move-made-between-batches-with-a-trust-freeze",
+  "check": "it files exactly TWO events: the move alert (high, the worker's tip as to and a suspect) and the trust freeze (high, tip-mismatch evidence) -- expected [2,\"high\",true,\"b78dcc7f3f89938c692f6af1514ffc5551762501\",true,\"master\",\"primary\",\"high\",[\"untrusted-tip-mismatch\"]] got [1,\"high\",true,\"b78dcc7f3f89938c692f6af1514ffc5551762501\",true,\"master",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it files exactly TWO events: the move alert (high, the worker's tip as to and a suspect) and the trust freeze (high, tip-mismatch evidence) -- expected [2,\"high\",true,\"81934c9fc421fa8d89cea251c5953ec49177509a\",true,\"master\",\"primary\",\"high\",[\"untrusted-tip-mismatch\"]] got [1,\"high\",true,\"81934c9fc421fa8d89cea251c5953ec49177509a\",true,\"master",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it files exactly TWO events: the move alert (high, the worker's tip as to and a suspect) and the trust freeze (high, tip-mismatch evidence) -- expected [2,\"high\",true,\"0433f94c0bb259735b1cb67f9b5016014e78fbdd\",true,\"master\",\"primary\",\"high\",[\"untrusted-tip-mismatch\"]] got [1,\"high\",true,\"0433f94c0bb259735b1cb67f9b5016014e78fbdd\",true,\"master",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3550-a-corrupt-watermark-refusal-drops-its-flag",
+  "firstPass": "killed",
+  "scenario": "db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched",
+  "check": "a batch over an unreadable watermark row is refused with nothing landed, flagged as that, each candidate named, and the row left byte for byte -- expected [false,0,true,[\"04d7e6d6-bb71-4985-86eb-e8fc8aee0a0b\",\"35989a1a-807e-4bfb-98ef-08061503e2ab\"],\"not json at all\"] got [false,0,false,[\"04d7e6d6-bb71-4985-86eb-e8fc8aee0a0b\",\"35989a1a-807e-4bfb",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a batch over an unreadable watermark row is refused with nothing landed, flagged as that, each candidate named, and the row left byte for byte -- expected [false,0,true,[\"212a615b-9d67-4d61-95b2-214e5c412d13\",\"b4f20726-80c5-48ad-8a6f-5d8fbec28314\"],\"not json at all\"] got [false,0,false,[\"212a615b-9d67-4d61-95b2-214e5c412d13\",\"b4f20726-80c5-48ad",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a batch over an unreadable watermark row is refused with nothing landed, flagged as that, each candidate named, and the row left byte for byte -- expected [false,0,true,[\"53c68a0c-aea4-4364-bb3b-e6fc66a5010a\",\"966ae017-c6d5-4e22-9466-330f0162f1d5\"],\"not json at all\"] got [false,0,false,[\"53c68a0c-aea4-4364-bb3b-e6fc66a5010a\",\"966ae017-c6d5-4e22",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3560-a-first-sight-batch-on-a-stray-branch-files-no-notice",
+  "firstPass": "killed",
+  "scenario": "db-mainline-batch-first-sight-on-a-stray-branch-seeds-with-one-notice-and-a-corrupt-watermark-row-refuses-the-landing-untouched",
+  "check": "a first-sight batch lands, seeds the watermark from the checked-out branch and files ONE low event naming it and the default -- expected [true,2,{\"branch\":\"master\",\"sha\":\"4dee40c8101f5def4cd1d1a7bf724ddcdc217a00\"},1,1,\"low\",\"master\",\"judge-some-other-mainline\"] got [true,2,{\"branch\":\"master\",\"sha\":\"4dee40c8101f5def4cd1d1a7bf72",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a first-sight batch lands, seeds the watermark from the checked-out branch and files ONE low event naming it and the default -- expected [true,2,{\"branch\":\"master\",\"sha\":\"8fbef1fe1d656a197ae29106e475256acd838e1f\"},1,1,\"low\",\"master\",\"judge-some-other-mainline\"] got [true,2,{\"branch\":\"master\",\"sha\":\"8fbef1fe1d656a197ae29106e475",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a first-sight batch lands, seeds the watermark from the checked-out branch and files ONE low event naming it and the default -- expected [true,2,{\"branch\":\"master\",\"sha\":\"3441ce1ddeb68709aa4953a298259a897f16a874\"},1,1,\"low\",\"master\",\"judge-some-other-mainline\"] got [true,2,{\"branch\":\"master\",\"sha\":\"3441ce1ddeb68709aa4953a29825",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ }
+]

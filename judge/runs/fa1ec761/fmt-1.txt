@@ -1,0 +1,98 @@
+RAM-GATE FreePhysicalMemory=2168396KB min=524288KB waited=1s at 2026-12-08T11:37:39.041Z
+judgebox run, commit 2f4f11664afccf7360c0c330cd988b098a80edff tree 1d43ab53845aabb9599aa8953e408632ab34ada8 (card fa1ec761, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11519904 kB
+Diff in <home>/loom-judge/fa1ec761-fmt-11521/crates/loom-engine/src/deny_rules/tests.rs:33:
+ 
+ #[test]
+ fn a_relocated_root_adds_its_absolute_forms_beside_the_home_relative_rule_never_instead_of_it() {
+-    assert_eq!(
+-        transcript_root_read_deny_rules(&relocated_dirs(), POSIX),
+-        ["Read(~/.claude/projects/**)", "Read(//cfg/projects/**)"]
+-    );
++    assert_eq!(transcript_root_read_deny_rules(&relocated_dirs(), POSIX), ["Read(~/.claude/projects/**)", "Read(//cfg/projects/**)"]);
+     let windows = ClaudeDirs::new(Some(r"C:\cfg"), PathBuf::from(r"C:\h"));
+     assert_eq!(
+         transcript_root_read_deny_rules(&windows, WINDOWS),
+Diff in <home>/loom-judge/fa1ec761-fmt-11521/crates/loom-engine/src/deny_rules/tests.rs:96:
+ #[test]
+ fn on_windows_the_two_spellings_are_one_when_only_the_case_or_the_slashes_differ() {
+     let raw = Path::new(r"C:\Users\Me\.loom\tmp\settings");
+-    assert_eq!(settings_dir_read_deny_rules(raw, Path::new("c:/users/me/.loom/tmp/settings"), WINDOWS).len(), 2, "no alias: both forms of the raw one");
+     assert_eq!(
++        settings_dir_read_deny_rules(raw, Path::new("c:/users/me/.loom/tmp/settings"), WINDOWS).len(),
++        2,
++        "no alias: both forms of the raw one"
++    );
++    assert_eq!(
+         settings_dir_read_deny_rules(raw, Path::new(r"D:\real\tmp\settings"), WINDOWS),
+         [
+             "Read(//c/Users/Me/.loom/tmp/settings/**)",
+Diff in <home>/loom-judge/fa1ec761-fmt-11521/crates/loom-engine/src/deny_rules/tests.rs:157:
+ 
+ #[test]
+ fn a_rebound_home_gets_each_entry_at_the_root_its_own_reader_follows_and_never_the_other() {
+-    let rebound = PlatformHomePaths { repo_paths: vec![PathBuf::from("/repo/a"), PathBuf::from("/repo/b")], vault_path: Some(PathBuf::from("/vault/v")) };
++    let rebound = PlatformHomePaths {
++        repo_paths: vec![PathBuf::from("/repo/a"), PathBuf::from("/repo/b")],
++        vault_path: Some(PathBuf::from("/vault/v")),
++    };
+     let rules = home_rules_for(Some(&role("worker")), Some(&rebound));
+     for want in [
+         "Edit(//repo/a/CLAUDE.md)",
+Diff in <home>/loom-judge/fa1ec761-fmt-11521/crates/loom-engine/src/deny_rules/tests.rs:177:
+ #[test]
+ fn a_rebound_root_is_canonicalized_and_one_that_is_the_real_home_adds_nothing() {
+     let alias = |p: &Path| if p == Path::new("/alias/home") { PathBuf::from("/real/.loom") } else { p.to_path_buf() };
+-    let rebound = PlatformHomePaths { repo_paths: vec![PathBuf::from("/alias/home"), PathBuf::new()], vault_path: Some(PathBuf::from("/alias/home")) };
++    let rebound = PlatformHomePaths {
++        repo_paths: vec![PathBuf::from("/alias/home"), PathBuf::new()],
++        vault_path: Some(PathBuf::from("/alias/home")),
++    };
+     let rules = loom_home_write_deny_rules(Path::new("/real/.loom"), Some(&role("worker")), Some(&rebound), &alias, POSIX);
+     assert_eq!(rules.len(), WRITE_DENY_REGISTRY.len() + INSTRUCTION_WRITE_DENY_REGISTRY.len());
+     let resolved = |p: &Path| PathBuf::from("/canon").join(p.file_name().unwrap());
+Diff in <home>/loom-judge/fa1ec761-fmt-11521/crates/loom-engine/src/env_warnings.rs:69:
+             ));
+         }
+         for key in &notes.dropped_invalid_session_env {
+-            out.push(format!("[pty] cwd={cwd} dropping sessionEnv entry \"{key}\" — it is not an environment entry a child process can carry"));
++            out.push(format!(
++                "[pty] cwd={cwd} dropping sessionEnv entry \"{key}\" — it is not an environment entry a child process can carry"
++            ));
+         }
+         out
+     }
+Diff in <home>/loom-judge/fa1ec761-fmt-11521/crates/loom-engine/src/lib.rs:60:
+     SpawnEnv, SpawnEnvInput, SpawnEnvNotes, LOOPBACK_NO_PROXY_HOSTS,
+ };
+ pub use env_warnings::SpawnEnvWarnings;
++pub use exhaustion::{
++    detect_context_exhaustion_in_tail, has_recovery_evidence_in_tail, read_tail, ContextExhaustion, CONTEXT_EXHAUSTION_TAIL_BYTES,
++};
+ pub use fspath::canonical_or_resolved;
+ pub use loom_home_registry::{
+     EntryKind, InstructionDenyEntry, PlatformRoot, WriteDenyEntry, INSTRUCTION_WRITE_DENY_REGISTRY, WRITE_DENY_REGISTRY,
+Diff in <home>/loom-judge/fa1ec761-fmt-11521/crates/loom-engine/src/lib.rs:66:
+ };
+-pub use permission_rules::{claude_absolute_glob, claude_absolute_glob_forms, claude_absolute_rules, union_deny, RuleTool};
+-pub use exhaustion::{
+-    detect_context_exhaustion_in_tail, has_recovery_evidence_in_tail, read_tail, ContextExhaustion, CONTEXT_EXHAUSTION_TAIL_BYTES,
+-};
+ pub use modes::{CliPermissionMode, LandedMode};
++pub use permission_rules::{claude_absolute_glob, claude_absolute_glob_forms, claude_absolute_rules, union_deny, RuleTool};
+ pub use quote::Unquotable;
+ pub use session_name_gate::{gated_session_name, meets_min_version, MIN_SESSION_NAME_VERSION};
+ pub use settings::{
+Diff in <home>/loom-judge/fa1ec761-fmt-11521/crates/loom-engine/src/loom_home_registry/tests.rs:79:
+ 
+ #[test]
+ fn no_path_is_in_a_registry_twice_and_every_rel_is_relative_and_slash_separated() {
+-    let all: Vec<&str> =
+-        WRITE_DENY_REGISTRY.iter().map(|e| e.rel).chain(INSTRUCTION_WRITE_DENY_REGISTRY.iter().map(|e| e.rel)).collect();
++    let all: Vec<&str> = WRITE_DENY_REGISTRY.iter().map(|e| e.rel).chain(INSTRUCTION_WRITE_DENY_REGISTRY.iter().map(|e| e.rel)).collect();
+     for (i, rel) in all.iter().enumerate() {
+         assert!(!rel.starts_with('/') && !rel.contains('\\') && !rel.contains(".."), "{rel}");
+         assert!(!all[i + 1..].contains(rel), "{rel} twice");
+EXIT-fmt=1
+EXIT=1

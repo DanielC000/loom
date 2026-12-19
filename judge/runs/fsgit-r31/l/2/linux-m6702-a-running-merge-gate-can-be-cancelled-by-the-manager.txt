@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10476536KB min=2621440KB waited=0s at 2026-12-10T03:10:15.531Z
+OK   m6702-a-running-merge-gate-can-be-cancelled-by-the-manager  exit=1  killed (rule-3 confirmed) by merge-batch-refuses-the-managers-cancel-of-its-running-retry-and-still-lands-both: x the manager's cancel of the running retry is refused with the whole running-merge-gate reason, naming the same op -- expected ["not_cancelled","canc  242s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

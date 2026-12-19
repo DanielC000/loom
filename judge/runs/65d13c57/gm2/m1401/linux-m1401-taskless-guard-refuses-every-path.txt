@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=15030144KB min=2621440KB waited=0s at 2026-12-19T04:10:31.142Z
+OK   m1401-taskless-guard-refuses-every-path  exit=1  killed (rule-3 confirmed) by merge-taskless-guarded-paths-refuse-a-taskless-landing-only: x (B2) an unguarded taskless path lands -- expected [true,true] got [false,false]  693s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

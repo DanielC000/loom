@@ -1,0 +1,6 @@
+m6687: the runner's retry step drops the default allowance (retriesAllowed) and always allows
+--- a/judge/lib/teardown-retry.mjs
++++ b/judge/lib/teardown-retry.mjs
+@@ -52 +52 @@
+-  return retryTeardownFailures(results, (id) => runOne(byId.get(id)), { log });
++  return retryTeardownFailures(results, (id) => runOne(byId.get(id)), { log, allowed: true });

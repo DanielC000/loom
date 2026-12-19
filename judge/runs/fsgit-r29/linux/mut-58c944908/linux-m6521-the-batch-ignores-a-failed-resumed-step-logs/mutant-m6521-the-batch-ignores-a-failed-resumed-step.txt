@@ -1,0 +1,19 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369-lane2/packages/daemon/.judge-mutant-m6521-the-batch-ignores-a-failed-resumed-step/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r29-batch-retry.mjs:108<-runner.mjs:280 merge_batch: answered 1812ms
+FAIL  merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails  a three-step gate whose retry passes but whose resumed third step fails refuses the batch with the rescued-then-rejected warning and lands nothing  (5 checks, 45041ms)
+        x the batch is refused although its retry passed, naming its op, and records the retry as passed -- expected [false,"string","flaky-batch-mid2",true] got [true,"string","flaky-batch-mid2",true]
+        x the settled op failed and its warning says rescued, then rejected (never a weaker pass) -- expected ["fail",false,"⚠ RESCUED, THEN REJECTED: the first gate attempt's own failure was rescued — retrying 'flaky-batch-mid2' in isolation passed — but the gate is REJECTED anyway: a step the original run's own '&&' chain never reached was resumed afterward and failed for real. This is a genuine rejection got ["pass",true,"⚠ WEAKER PASS: the first gate attempt failed; passed only after retrying 'flaky-batch-mid2' in isolation once. The cause is not established by this signal alone — plausible explanations include a timeout kill, host contention, an order-dependent/cross-test-pollution bug, or a flake; re
+        x the history row records the rejection of a batch of 2 with the passed retry -- expected ["fcda98d7-744f-4b6e-bcc2-8c4c61d2f456",false,true,2,"flaky-batch-mid2",true] got ["fcda98d7-744f-4b6e-bcc2-8c4c61d2f456",true,true,2,"flaky-batch-mid2",true]
+        x main did not move -- expected "ea96ee52ea21dd20a8d5f7a656cc229877adfe56" got "a083ed7e0b4a963f364118444bb473546001d1fe"
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:63370) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails: kept <home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369/t/judge-failures/merge-batch-lands-nothing-when-the-step-resumed-after-a-passing-retry-fails-1796751338879.log
+
+EXIT=1

@@ -1,0 +1,25 @@
+tip sha: f62e7b5d (git archive HEAD, core.autocrlf=false core.eol=lf)
+git 2.34.1 node v22.22.1 Linux 5.15.167.4-microsoft-standard-WSL2
+whole-tree CR count (files with a CR outside node_modules and .git): 7
+CR files not found by text grep (binary), outside node_modules and .git:
+./judge/fixtures/slice/loom.db
+./packages/web/dist/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2
+./packages/web/dist/assets/geist-mono-latin-ext-wght-normal-Bwz-egvJ.woff2
+./packages/web/dist/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2
+./packages/web/dist/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2
+./packages/web/design/mockups/02-workspace.png
+./packages/web/design/mockups/03-board.png
+./packages/web/design/mockups/06-review-panel.png
+./packages/web/design/mockups/05-mission-control.png
+./packages/web/design/mockups/01-orchestration.png
+./packages/web/design/mockups/04-vault.png
+./spikes/pty-host/corpus/windows-plan.bin
+./spikes/pty-host/corpus/linux-acceptEdits.bin
+./spikes/pty-host/corpus/linux-auto.bin
+./spikes/pty-host/corpus/linux-plan.bin
+./spikes/pty-host/corpus/windows-acceptEdits.bin
+./spikes/pty-host/corpus/windows-auto.bin
+./install.ps1
+./docs/images/screenshot-companion.png
+./docs/images/screenshot-gates.png
+judge CR files: 1

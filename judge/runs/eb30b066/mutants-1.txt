@@ -1,0 +1,73 @@
+RAM-GATE FreePhysicalMemory=2072552KB min=524288KB waited=1s at 2026-12-06T12:49:43.663Z
+judgebox run, commit ed511fe6e322d0e56215e69fcb291f1aca40a906 tree c6583fe699bc74d4d48dd186d67329689d8b254c (card eb30b066, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11468388 kB
+== control (unmutated): loom-gateway lib fastify_json::tests  ran=12 failed=0
+== m5600 the-parser-drops-the-record-of-an-overflow  file=crates/loom-gateway/src/fastify_json.rs  filter=fastify_json::tests
+-          out.record(path.clone(), sign);
++          let _ = (&path, sign);
+m5600 KILLED ran=12 failed=2
+test fastify_json::tests::every_overflowing_number_is_recorded_at_its_path_with_its_sign_and_nothing_else_is ... FAILED
+test fastify_json::tests::a_string_that_looks_like_the_stand_in_is_never_read_as_an_infinity ... FAILED
+test result: FAILED. 10 passed; 2 failed; 0 ignored; 0 measured; 570 filtered out; finished in 0.00s
+thread 'fastify_json::tests::every_overflowing_number_is_recorded_at_its_path_with_its_sign_and_nothing_else_is' (1980606) panicked at crates/loom-gateway/src/fastify_json.rs:203:9:
+  left: None
+ right: Some(Positive)
+thread 'fastify_json::tests::a_string_that_looks_like_the_stand_in_is_never_read_as_an_infinity' (1980603) panicked at crates/loom-gateway/src/fastify_json.rs:220:9:
+== m5601 the-parser-reads-a-negative-overflow-as-positive  file=crates/loom-gateway/src/fastify_json.rs  filter=fastify_json::tests
+-              Some("-") => Some(Sign::Negative),
++              Some("-") => Some(Sign::Positive),
+m5601 KILLED ran=12 failed=1
+test fastify_json::tests::every_overflowing_number_is_recorded_at_its_path_with_its_sign_and_nothing_else_is ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 570 filtered out; finished in 0.00s
+thread 'fastify_json::tests::every_overflowing_number_is_recorded_at_its_path_with_its_sign_and_nothing_else_is' (1980929) panicked at crates/loom-gateway/src/fastify_json.rs:204:9:
+  left: Some(Positive)
+ right: Some(Negative)
+== m5602 the-parser-records-an-array-member-at-the-next-index  file=crates/loom-gateway/src/fastify_json.rs  filter=fastify_json::tests
+-                  path.push(i.to_string());
++                  path.push((i + 1).to_string());
+m5602 KILLED ran=12 failed=1
+test fastify_json::tests::every_overflowing_number_is_recorded_at_its_path_with_its_sign_and_nothing_else_is ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 570 filtered out; finished in 0.00s
+thread 'fastify_json::tests::every_overflowing_number_is_recorded_at_its_path_with_its_sign_and_nothing_else_is' (1981259) panicked at crates/loom-gateway/src/fastify_json.rs:205:9:
+  left: None
+ right: Some(Positive)
+== m5603 the-nonce-is-never-checked-against-the-input  file=crates/loom-gateway/src/fastify_json.rs  filter=fastify_json::tests
+-          if !text.contains(&candidate) {
++          if true {
+m5603 KILLED ran=12 failed=1
+test fastify_json::tests::a_nonce_that_the_input_contains_is_skipped_for_another ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 570 filtered out; finished in 0.00s
+thread 'fastify_json::tests::a_nonce_that_the_input_contains_is_skipped_for_another' (1981583) panicked at crates/loom-gateway/src/fastify_json.rs:236:9:
+  left: ("loom-infinity-0000000000000001", [1])
+ right: ("loom-infinity-0000000000000003", [1, 2, 3])
+== m5604 the-nonce-is-the-same-on-every-parse  file=crates/loom-gateway/src/fastify_json.rs  filter=fastify_json::tests
+-      nonce_from(text, || RandomState::new().build_hasher().finish())
++      nonce_from(text, || 1)
+m5604 KILLED ran=12 failed=1
+test fastify_json::tests::a_nonce_that_the_input_contains_is_skipped_for_another ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 570 filtered out; finished in 0.00s
+thread 'fastify_json::tests::a_nonce_that_the_input_contains_is_skipped_for_another' (1981913) panicked at crates/loom-gateway/src/fastify_json.rs:237:9:
+  left: "loom-infinity-0000000000000001"
+ right: "loom-infinity-0000000000000001"
+== control (unmutated): loom-contract lib number::tests  ran=12 failed=0
+== m5605 jsnum-of-never-reports-an-infinity  file=crates/loom-contract/src/number.rs  filter=number::tests
+-          match infinities.at(path) {
++          match None::<Sign> {
+m5605 KILLED ran=12 failed=1
+test number::tests::infinities_are_found_by_exact_path_and_a_member_is_read_as_one_number ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 261 filtered out; finished in 0.00s
+thread 'number::tests::infinities_are_found_by_exact_path_and_a_member_is_read_as_one_number' (1983030) panicked at crates/loom-contract/src/number.rs:390:9:
+  left: None
+ right: Some(Infinite(Positive))
+== control (unmutated): loom-gateway lib key_routes::tests  ran=14 failed=0
+== m5606 key-caps-read-the-member-without-the-record  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-  JsNum::of(v, infinities, &["caps", field])
++  JsNum::of(v, &Infinities::default(), &["caps", field])
+m5606 KILLED ran=14 failed=1
+test key_routes::tests::a_cap_too_large_for_a_double_is_refused_on_every_field_for_create_and_edit_and_writes_nothing ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 568 filtered out; finished in 0.11s
+thread 'key_routes::tests::a_cap_too_large_for_a_double_is_refused_on_every_field_for_create_and_edit_and_writes_nothing' (1984758) panicked at crates/loom-gateway/src/key_routes/tests.rs:408:13:
+  left: (201, Object {"key": Object {"id": String("7eb4da29-e903-44f9-a594-a3290e5c9ad5"), "projectId": String("key-project-p"), "name": String(""), "endpointAgentIds": Array [], "caps": Object {"maxConcurrentRuns": Number(1.7976931348623157e+308), "dailyTokenCap": Null, "dailySpendCap": Null}, "sta
+ right: (400, Object {"error": String("maxConcurrentRuns must be a non-negative number or null")})
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13520284KB min=2621440KB waited=3s at 2026-12-17T07:37:40.629Z
+OK   m7892-the-persona-reinject-reports-success-and-types-nothing-on-new-alone  exit=1  killed (rule-3 confirmed) by pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history: x what was typed for the command is the clear and then the persona behind the reinject tag -- expected true got false  166s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

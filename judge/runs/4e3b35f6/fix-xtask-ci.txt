@@ -1,0 +1,15 @@
+RAM-GATE FreePhysicalMemory=4275292KB min=524288KB waited=0s at 2026-12-15T06:41:19.742Z
+# card 4e3b35f6 leg=xtask commit=e015c2feb1b1d7553f94ccea73ec79c0fcb613e1 tree=6f0c2fcf6c26b26ba90a626858e098fa792ad676
+MemAvailable=10542840 kB (needs >= 6815744)
+xtask check: ok
+xtask ci: cargo check --locked --workspace: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+xtask ci: ok
+    Checking tokio-rustls v0.26.6
+    Checking rcgen v0.14.11
+    Checking loom-gateway v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom-gateway)
+    Checking loom v0.0.0 (<home>/loom-judge/4e3b35f6-r1/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.77s
+LEG-EXIT=0
+EXIT=0

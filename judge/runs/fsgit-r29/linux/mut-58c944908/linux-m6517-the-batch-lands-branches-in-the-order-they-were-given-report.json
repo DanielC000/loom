@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6517-the-batch-lands-branches-in-the-order-they-were-given",
+  "firstPass": "killed",
+  "scenario": "merge-batch-lands-each-branchs-own-commits-contiguously-in-order-of-the-earliest-author-date",
+  "check": "main gained the four commits in author-date order, the two-commit branch's together -- expected [\"sortB\",\"sortA-1\",\"sortA-2\",\"sortC\"] got [\"sortC\",\"sortA-1\",\"sortA-2\",\"sortB\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "main gained the four commits in author-date order, the two-commit branch's together -- expected [\"sortB\",\"sortA-1\",\"sortA-2\",\"sortC\"] got [\"sortC\",\"sortA-1\",\"sortA-2\",\"sortB\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "main gained the four commits in author-date order, the two-commit branch's together -- expected [\"sortB\",\"sortA-1\",\"sortA-2\",\"sortC\"] got [\"sortC\",\"sortA-1\",\"sortA-2\",\"sortB\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "eb58bf49e7e9475831acf9ae737a19f71ff9ed9d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T17:29:15.398Z"
+ }
+]

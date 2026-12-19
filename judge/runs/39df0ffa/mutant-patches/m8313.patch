@@ -1,0 +1,7 @@
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -174,3 +174,3 @@
+     async fn recovery_window(&self, id: &str, now_ms: f64, deadline: Option<&str>, grace_ms: f64) -> Result<RecoveryWindow, StoreError> {
+-        let threshold = (grace_ms - self.interval.as_secs_f64() * 1000.0).max(1.0);
++        let threshold = grace_ms.max(1.0);
+         let late = deadline.and_then(parse_iso_ms).is_some_and(|deadline_ms| deadline_ms - now_ms < threshold);

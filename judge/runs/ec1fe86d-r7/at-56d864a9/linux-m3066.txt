@@ -1,0 +1,7 @@
+SKIP m3066-a-slow-spawn-that-succeeds-draws-a-spawn-failed-notice  SKIPPED (platform): only killable on win32, this host is linux — the engine-start-failure seam throws synchronously only on Windows; on POSIX the scenario skips its checks
+SKIP m3067-the-spawn-failed-notice-names-the-manager-in-place-of-the-op  SKIPPED (platform): only killable on win32, this host is linux — the engine-start-failure seam throws synchronously only on Windows; on POSIX the scenario skips its checks
+SKIP m3068-the-spawn-failed-notice-no-longer-says-to-call-worker-spawn-again  SKIPPED (platform): only killable on win32, this host is linux — the engine-start-failure seam throws synchronously only on Windows; on POSIX the scenario skips its checks
+SKIP m3069-the-spawn-failed-notice-carries-no-start-error  SKIPPED (platform): only killable on win32, this host is linux — the engine-start-failure seam throws synchronously only on Windows; on POSIX the scenario skips its checks
+
+0/0 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 4 skipped (platform), 0 skipped (requirement)
+NOTHING RAN: every selected mutant was skipped for platform or a host requirement (exit 3)

@@ -1,0 +1,12 @@
+sourceTree=b00b5f1ca9e987b5822cb372b87c1eb6383c5461
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b63d9b8758a23e02ddc1ec8e597b76a41424160b	run=unset.unset
+linux-m7843-skill-scan-never-reports-hooks-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b63d9b8758a23e02ddc1ec8e597b76a41424160b	run=unset.unset
+linux-m7844-skill-scan-flags-every-skill-as-allowed-tools-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b63d9b8758a23e02ddc1ec8e597b76a41424160b	run=unset.unset
+linux-m7845-skill-scan-runs-for-every-role-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b63d9b8758a23e02ddc1ec8e597b76a41424160b	run=unset.unset
+linux-m7846-topics-table-is-not-renamed-to-agents-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b63d9b8758a23e02ddc1ec8e597b76a41424160b	run=unset.unset
+linux-m7847-bundled-profile-seed-ignores-existing-names-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b63d9b8758a23e02ddc1ec8e597b76a41424160b	run=unset.unset
+linux-m7848-rest-merge-route-bypasses-the-tracked-confirm-r24	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=b63d9b8758a23e02ddc1ec8e597b76a41424160b	run=unset.unset

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7482-batch-landing-does-not-write-the-watermark",
+  "firstPass": "killed",
+  "scenario": "merge-batch-landing-advances-an-established-mainline-watermark-to-the-batch-head",
+  "check": "the created branch starts at the batch head and names the landed branch as the previous one -- expected [true,\"678556c071dd56a11026c8fea2fe248bf3c465db\",\"master\"] got [false,null,null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the created branch starts at the batch head and names the landed branch as the previous one -- expected [true,\"28a84531b6520d1f6d926992ff108e7311013b96\",\"master\"] got [false,null,null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the created branch starts at the batch head and names the landed branch as the previous one -- expected [true,\"c9799c5116a324b1c3c077d597e715caba7a2b3f\",\"master\"] got [false,null,null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "c10226e9f8e61e71c7fbcbaaed79bcaf91b68150",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-14T05:29:45.904Z"
+ }
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7847-bundled-profile-seed-ignores-existing-names-r24",
+  "firstPass": "killed",
+  "scenario": "db-a-database-with-the-old-topics-table-and-startup-prompt-column-opens-in-place-and-the-bundled-profiles-seed-once",
+  "check": "(a) a second boot keeps the one agent row and (c) seeds no duplicate profile (TS L81 and L228) -- expected [1,15,15] got [1,29,15]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) a second boot keeps the one agent row and (c) seeds no duplicate profile (TS L81 and L228) -- expected [1,15,15] got [1,29,15]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) a second boot keeps the one agent row and (c) seeds no duplicate profile (TS L81 and L228) -- expected [1,15,15] got [1,29,15]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "a56a2cbea23c7e72fe2e547383b209a0c89b8582",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T07:17:48.280Z"
+ }
+]

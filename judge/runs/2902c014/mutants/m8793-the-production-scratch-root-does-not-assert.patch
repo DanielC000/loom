@@ -1,0 +1,13 @@
+diff --git a/crates/loom-skills/src/inject/env.rs b/crates/loom-skills/src/inject/env.rs
+index 832336b80..eeebeb104 100644
+--- a/crates/loom-skills/src/inject/env.rs
++++ b/crates/loom-skills/src/inject/env.rs
+@@ -129,7 +129,7 @@ impl InjectEnv {
+     pub fn for_home(store: SkillStore, worktrees_dir: PathBuf) -> Self {
+         let fragment =
+             store.package_assets().map_or_else(PathBuf::new, |assets| assets.join("skill-fragments").join("obsidian-preflight.md"));
+-        let scratch_home = store.home().staged(PROBE_STAGE);
++        let scratch_home = HomeRoot::new(store.home().to_path_buf());
+         Self::new(store, worktrees_dir, fragment, scratch_home)
+     }
+ 

@@ -1,0 +1,77 @@
+RAM-GATE FreePhysicalMemory=1975276KB min=524288KB waited=1s at 2026-12-08T11:04:52.856Z
+judgebox run, commit e7451e271c4fc89ce16eaf758cad4d59dd50d5c4 tree dd3e8409efc0f29af031369b696c6be9a3e5221e (card 263146cc, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11541800 kB
+Diff in <home>/loom-judge/263146cc-fmt-4217/crates/loom/tests/session_recorder.rs:13:
+ 
+ use loom::session_recorder::{session_config, StoreRecorder};
+ use loom_pty::fake::{fake_child, fake_child_with_pid};
+-use loom_session::{ExitReason, ExitRecord, ExitRow, SessionConfig, SessionHandle, SessionRecorder, SessionRegistry, SpawnFailureInfo, StartError, NO_PID};
++use loom_session::{
++    ExitReason, ExitRecord, ExitRow, SessionConfig, SessionHandle, SessionRecorder, SessionRegistry, SpawnFailureInfo, StartError, NO_PID,
++};
+ use loom_store::Store;
+ 
+ const BOUND: Duration = Duration::from_secs(30);
+Diff in <home>/loom-judge/263146cc-fmt-4217/crates/loom/tests/session_recorder.rs:72:
+ impl Gate {
+     async fn entered(&self) {
+         let entered = Arc::clone(&self.entered);
+-        tokio::task::spawn_blocking(move || entered.lock().unwrap().recv_timeout(BOUND).expect("the DB thread never ran the job")).await.unwrap();
++        tokio::task::spawn_blocking(move || entered.lock().unwrap().recv_timeout(BOUND).expect("the DB thread never ran the job"))
++            .await
++            .unwrap();
+     }
+ 
+     fn release(&self) {
+Diff in <home>/loom-judge/263146cc-fmt-4217/crates/loom/tests/session_recorder.rs:157:
+     fake.exit(0);
+     gate.entered().await;
+     until_row(&handle, ExitRow::Failed).await;
+-    assert!(matches!(registry.adopt("s1", fake_child().0, session_config()), Err(StartError::ExitPending(_))), "settled as failed, still writing");
++    assert!(
++        matches!(registry.adopt("s1", fake_child().0, session_config()), Err(StartError::ExitPending(_))),
++        "settled as failed, still writing"
++    );
+     gate.release();
+     start_again_when_free(&registry, "s1").await;
+     assert_eq!(handle.snapshot().exit_row, ExitRow::Failed, "what the subscribers were told does not change");
+Diff in <home>/loom-judge/263146cc-fmt-4217/crates/loom/tests/session_recorder.rs:169:
+     let (store, _home) = booted("t6").await;
+     seed(&store, "s1").await;
+     store
+-        .call(|conn| Ok(conn.execute_batch("CREATE TRIGGER no_exit BEFORE UPDATE OF process_state ON sessions BEGIN SELECT RAISE(ABORT, 'no'); END;")?))
++        .call(|conn| {
++            Ok(conn
++                .execute_batch("CREATE TRIGGER no_exit BEFORE UPDATE OF process_state ON sessions BEGIN SELECT RAISE(ABORT, 'no'); END;")?)
++        })
+         .await
+         .unwrap();
+     let registry = SessionRegistry::new(Arc::new(StoreRecorder::new(store.clone())));
+Diff in <home>/loom-judge/263146cc-fmt-4217/crates/loom/tests/session_recorder.rs:198:
+     until_row(&handle, ExitRow::Committed).await;
+     assert_eq!(column(&store, "s1", "process_state").await.as_deref(), Some("exited"));
+     let error = column(&store, "s1", "last_error").await.expect("the spawn failure sets the last error");
+-    assert!(error.starts_with("session spawn failed before it could start: the pty exited (code 1) before reporting a process id ("), "{error}");
++    assert!(
++        error.starts_with("session spawn failed before it could start: the pty exited (code 1) before reporting a process id ("),
++        "{error}"
++    );
+     assert!(error.contains("ms after spawn, 3 MB free host memory"), "{error}");
+     let detail = store
+         .call(|conn| {
+Diff in <home>/loom-judge/263146cc-fmt-4217/crates/loom-session/src/tests.rs:749:
+     until(&handle, |s| s.exit_row.is_settled()).await;
+     let snapshot = handle.snapshot();
+     assert_eq!(snapshot.exit_row, ExitRow::Failed);
+-    assert_eq!(snapshot.exit, Some(ExitRecord { reason: ExitReason::Exited, code: Some(7), intended: false }), "the exit is the process's, not a panic's");
++    assert_eq!(
++        snapshot.exit,
++        Some(ExitRecord { reason: ExitReason::Exited, code: Some(7), intended: false }),
++        "the exit is the process's, not a panic's"
++    );
+     let (panicked, _fake) = ready(&registry, "s2", SessionConfig::default()).await;
+     panicked.send(Command::Panic).await.unwrap();
+     until(&panicked, |s| s.exit_row.is_settled()).await;
+EXIT-fmt=1
+EXIT=1

@@ -1,0 +1,31 @@
+RAM-GATE FreePhysicalMemory=4737300KB min=524288KB waited=0s at 2026-12-06T11:58:17.805Z
+# MemAvailable=11521444kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 50e1667f6345904822bbb2b5abd88009cb4dbf93
+# leg: fmt  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ cargo fmt --all --check
+Diff in <home>/loom-judge/r-65acbc2e-r1/tree/crates/loom-skills/src/inject/released/tests.rs:3:
+ use serde_json::json;
+ 
+ use super::*;
+-use crate::inject::testing::*;
+ use crate::fs_guard::is_link_path;
++use crate::inject::testing::*;
+ use crate::testing::{link_dir, link_file, non_surrogate_reparse_file, read, skill_text, unlink_dir, write};
+ use crate::Provenance;
+ 
+Diff in <home>/loom-judge/r-65acbc2e-r1/tree/crates/loom-skills/src/inject/released/tests.rs:134:
+     let one = f.injector.released_skill_diff_file(&f.cwd, "a", "SKILL.md").unwrap();
+     assert_eq!((one.on_disk, one.store), (Some("EDIT 1".to_owned()), None), "the store side served the file the link points at");
+     let d = f.injector.released_skill_diff_summary(&f.cwd, "a").unwrap();
+-    assert!(d.files.iter().any(|x| x.path == "SKILL.md" && x.differs), "a linked store file reads as missing, never as equal: {:?}", d.files);
++    assert!(
++        d.files.iter().any(|x| x.path == "SKILL.md" && x.differs),
++        "a linked store file reads as missing, never as equal: {:?}",
++        d.files
++    );
+ }
+ 
+ #[test]
+EXIT=1
+EXIT=0

@@ -1,0 +1,17 @@
+sourceTree=8cc692c0b8c9789c7f3937415d3e0caa84b64d04
+snapshotTree=74da2c411282bb2cf3659c990f19d36901330ad1
+jobsPlanned=1
+mode=cargo
+tag=86dda757-m6-dirs-guard-2
+oses=windows
+packages=loom
+locked=true
+testFilter=boot::pin_tests::,stopping::
+expectTests=boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order,boot::pin_tests::a_swap_to_the_protected_home_before_ensure_dirs_is_refused,boot::pin_tests::a_swap_to_the_protected_home_before_the_skill_seed_is_refused,boot::pin_tests::a_swap_to_the_protected_home_before_the_backup_is_refused,boot::pin_tests::a_swap_to_the_protected_home_after_the_backup_source_opens_is_refused,boot::pin_tests::a_swap_to_the_protected_home_before_the_db_open_is_refused,boot::pin_tests::a_swap_that_stays_in_place_through_the_db_open_is_refused_before_any_statement,boot::pin_tests::a_swap_to_the_protected_home_after_the_db_open_is_refused_before_any_statement,boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_before_the_skill_seed,boot::pin_tests::a_swap_to_another_plain_home_is_refused_by_the_pin_after_the_db_open,boot::pin_tests::a_stop_after_a_clean_boot_writes_the_marker,boot::pin_tests::a_stop_after_a_pin_refusal_writes_no_marker,boot::pin_tests::a_stop_between_two_stages_of_an_unswapped_boot_writes_the_marker,boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home,boot::pin_tests::a_held_lock_moved_along_with_a_retargeted_home_is_refused_by_the_pin_alone,boot::pin_tests::the_claim_checks_and_the_pin_are_one_awaited_job
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=101	tests=30 passed, 4 failed, 0 ignored	failedTests=boot::pin_tests::a_stop_between_two_stages_of_an_unswapped_boot_writes_the_marker,boot::pin_tests::a_boot_with_no_swap_asserts_at_every_stage_in_order,boot::pin_tests::a_stop_between_two_stages_after_a_swap_writes_no_marker_into_the_swapped_home,boot::pin_tests::a_swap_to_the_protected_home_before_ensure_dirs_is_refused	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=aa64e66dfd3b4afa6eaef9e8bae42fdb628fb581	run=49909082842.1

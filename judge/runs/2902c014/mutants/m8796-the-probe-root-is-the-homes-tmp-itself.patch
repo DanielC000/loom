@@ -1,0 +1,28 @@
+diff --git a/crates/loom-skills/src/fs_guard.rs b/crates/loom-skills/src/fs_guard.rs
+index b9d0e986c..e4961324e 100644
+--- a/crates/loom-skills/src/fs_guard.rs
++++ b/crates/loom-skills/src/fs_guard.rs
+@@ -191,6 +191,10 @@ impl HomeRoot {
+         Self { home: Some(home), ..self }
+     }
+ 
++    pub(crate) fn at(&self, path: PathBuf) -> Self {
++        Self { path, ..self.clone() }
++    }
++
+     /// The same root whose refusals name `stage`, for a caller that is not the skill store itself.
+     pub fn staged(&self, stage: &'static str) -> Self {
+         Self { stage, ..self.clone() }
+diff --git a/crates/loom-skills/src/inject/env.rs b/crates/loom-skills/src/inject/env.rs
+index 832336b80..c7381d882 100644
+--- a/crates/loom-skills/src/inject/env.rs
++++ b/crates/loom-skills/src/inject/env.rs
+@@ -129,7 +129,7 @@ impl InjectEnv {
+     pub fn for_home(store: SkillStore, worktrees_dir: PathBuf) -> Self {
+         let fragment =
+             store.package_assets().map_or_else(PathBuf::new, |assets| assets.join("skill-fragments").join("obsidian-preflight.md"));
+-        let scratch_home = store.home().staged(PROBE_STAGE);
++        let scratch_home = store.home().at(store.home().join("tmp"));
+         Self::new(store, worktrees_dir, fragment, scratch_home)
+     }
+ 

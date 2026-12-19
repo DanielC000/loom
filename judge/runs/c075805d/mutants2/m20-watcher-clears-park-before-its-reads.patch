@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/rate_limit/watcher.rs b/crates/loom/src/rate_limit/watcher.rs
+index 159c08648..a9d01ddc1 100644
+--- a/crates/loom/src/rate_limit/watcher.rs
++++ b/crates/loom/src/rate_limit/watcher.rs
+@@ -90,9 +90,9 @@ impl<H: RateLimitHost + 'static> RateLimitWatcher<H> {
+     /// resume stamp below changes any breaker state.
+     async fn resume(&self, id: &str, until: &str, role: Option<&str>, now_ms: f64) -> Result<(), StoreError> {
+         // Both fallible reads come first: a read that fails after the park is cleared would lose the held turn, since the next tick no longer finds the park.
++        self.store.session_set_rate_limited_until(id.to_owned(), None, None).await?;
+         let window_ms = self.recency_window_ms().await?;
+         let cap_at = self.store.session_loop_breaker_state(id.to_owned()).await?.and_then(|state| state.last_cap_at);
+-        self.store.session_set_rate_limited_until(id.to_owned(), None, None).await?;
+         tracing::info!("[rate-limit-watcher] {id} resume reset={until}");
+         let cleared = self.clear_usage_record(id, now_ms, cap_at, window_ms).await;
+         self.host.resume_after_rate_limit(id).await;

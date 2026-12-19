@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=3147828KB min=524288KB waited=0s at 2026-12-17T16:06:52.351Z
+# source sha (git get-tar-commit-id of the uploaded archive): 48ab1acf64a37dacdd37678cbc969d610ed260ce
+# leg: fmt  args: 
+DISK-FREE-KB 153060512
+MEM MemAvailable: 11064156 kB
+Diff in <home>/loom-judge/r-39df0ffa-q1/tree-fmt/crates/loom/src/rate_limit/tests/late.rs:214:
+     }
+ }
+ 
+-const NO_REBASE: &str = "CREATE TRIGGER no_rebase BEFORE UPDATE OF rate_limit_deadline ON sessions BEGIN SELECT RAISE(ABORT, 'no rebase'); END;";
+-const NO_CLEAR: &str = "CREATE TRIGGER no_clear BEFORE UPDATE OF rate_limited_until ON sessions BEGIN SELECT RAISE(ABORT, 'no clear'); END;";
++const NO_REBASE: &str =
++    "CREATE TRIGGER no_rebase BEFORE UPDATE OF rate_limit_deadline ON sessions BEGIN SELECT RAISE(ABORT, 'no rebase'); END;";
++const NO_CLEAR: &str =
++    "CREATE TRIGGER no_clear BEFORE UPDATE OF rate_limited_until ON sessions BEGIN SELECT RAISE(ABORT, 'no clear'); END;";
+ 
+ async fn first_episode(store: &Store) -> loom_contract::session::Session {
+     store.session_rate_limit_episodes().await.unwrap().remove(0)
+Diff in <home>/loom-judge/r-39df0ffa-q1/tree-fmt/crates/loom/src/rate_limit/tests/late.rs:277:
+     assert!(fx.watcher().step(&session, NOW_MS, &mut report).await.is_err(), "the step fails with the re-base");
+     assert_eq!(report, TickReport::default());
+     assert!(fx.host.resumed.lock().unwrap().is_empty(), "the turn was not replayed");
+-    assert_eq!(fx.store.session_loop_breaker_state("w1".to_owned()).await.unwrap().unwrap().last_resumed_at, None, "and no resume was stamped");
++    assert_eq!(
++        fx.store.session_loop_breaker_state("w1".to_owned()).await.unwrap().unwrap().last_resumed_at,
++        None,
++        "and no resume was stamped"
++    );
+     assert!(events(&fx.store, "rate_limit_resumed").await.is_empty());
+ }
+ 
+EXIT-fmt=1
+EXIT=1
+EXIT=0

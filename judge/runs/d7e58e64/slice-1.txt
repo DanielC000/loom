@@ -1,0 +1,616 @@
+RAM-GATE FreePhysicalMemory=3563880KB min=524288KB waited=0s at 2026-12-06T06:26:55.394Z
+judgebox run, commit 83ca443a61f9014aad9751ebd142b1a6286b5f08 tree e5d1e3bb103fb99a1bbf7c57b52e98daaafca062 (card d7e58e64, leg slice, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11173164 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling pin-project-lite v0.2.17
+   Compiling itoa v1.0.19
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling stable_deref_trait v1.2.1
+   Compiling bytes v1.12.1
+   Compiling serde_core v1.0.229
+   Compiling memchr v2.8.3
+   Compiling futures-core v0.3.34
+   Compiling crypto-common v0.1.7
+   Compiling find-msvc-tools v0.1.15
+   Compiling shlex v2.0.1
+   Compiling smallvec v1.16.5
+   Compiling cc v1.11.2
+   Compiling errno v0.3.15
+   Compiling foldhash v0.2.0
+   Compiling hashbrown v0.17.1
+   Compiling signal-hook-registry v1.4.8
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling serde v1.0.229
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling http v1.5.0
+   Compiling once_cell v1.21.4
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling zmij v1.0.23
+   Compiling futures-sink v0.3.34
+   Compiling synstructure v0.14.0
+   Compiling futures-channel v0.3.34
+   Compiling slab v0.4.12
+   Compiling equivalent v1.0.3
+   Compiling futures-io v0.3.34
+   Compiling serde_json v1.0.154
+   Compiling futures-task v0.3.34
+   Compiling indexmap v2.14.2
+   Compiling getrandom v0.3.4
+   Compiling thiserror v2.0.21
+   Compiling cpufeatures v0.2.17
+   Compiling percent-encoding v2.3.2
+   Compiling form_urlencoded v1.2.2
+   Compiling http-body v1.1.0
+   Compiling tracing-core v0.1.36
+   Compiling hybrid-array v0.4.15
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling zerofrom v0.1.8
+   Compiling displaydoc v0.2.7
+   Compiling yoke v0.8.4
+   Compiling tokio-macros v2.7.2
+   Compiling serde_derive v1.0.229
+   Compiling zerovec v0.11.9
+   Compiling zerotrie v0.2.5
+   Compiling tokio v1.54.1
+   Compiling futures-macro v0.3.34
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling futures-util v0.3.34
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling thiserror-impl v2.0.21
+   Compiling syn v2.0.119
+   Compiling zerocopy v0.8.66
+   Compiling getrandom v0.4.3
+   Compiling rand_core v0.10.1
+   Compiling subtle v2.6.1
+   Compiling idna_adapter v1.2.2
+   Compiling autocfg v1.5.1
+   Compiling zeroize v1.9.2
+   Compiling httparse v1.10.1
+   Compiling cpufeatures v0.3.1
+   Compiling num-traits v0.2.19
+   Compiling idna v1.1.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling ring v0.17.14
+   Compiling tower-service v0.3.3
+   Compiling pkg-config v0.3.34
+   Compiling const-oid v0.10.3
+   Compiling vcpkg v0.2.15
+   Compiling digest v0.11.3
+   Compiling libsqlite3-sys v0.40.0
+   Compiling url v2.5.8
+   Compiling tracing-attributes v0.1.31
+   Compiling rand_core v0.9.5
+   Compiling http-body-util v0.1.5
+   Compiling ppv-lite86 v0.2.21
+   Compiling inout v0.1.4
+   Compiling tracing v0.1.44
+   Compiling block-buffer v0.10.4
+   Compiling log v0.4.35
+   Compiling ref-cast v1.0.27
+   Compiling digest v0.10.7
+   Compiling cipher v0.4.4
+   Compiling rand_chacha v0.9.0
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/d7e58e64-slice-4446/crates/loom-contract)
+   Compiling sha2 v0.11.1
+   Compiling uuid v1.29.2
+   Compiling universal-hash v0.5.1
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling unicode-general-category v1.1.0
+   Compiling opaque-debug v0.3.1
+   Compiling polyval v0.6.2
+   Compiling schemars_derive v1.2.3
+   Compiling chrono v0.4.45
+   Compiling rand v0.9.5
+   Compiling sha1 v0.10.7
+   Compiling chacha20 v0.10.2
+   Compiling rustls-pki-types v1.16.0
+   Compiling futures-executor v0.3.34
+   Compiling serde_path_to_error v0.1.20
+   Compiling hashlink v0.12.2
+   Compiling atomic-waker v1.1.2
+   Compiling sync_wrapper v1.0.2
+   Compiling data-encoding v2.11.1
+   Compiling rmcp v3.10.0
+   Compiling fallible-iterator v0.3.0
+   Compiling dyn-clone v1.0.20
+   Compiling httpdate v1.0.3
+   Compiling tower-layer v0.3.3
+   Compiling rustls v0.23.47
+   Compiling base64 v0.23.1
+   Compiling bitflags v2.13.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling hyper v1.12.0
+   Compiling tungstenite v0.29.0
+   Compiling schemars v1.2.3
+   Compiling rustls-webpki v0.103.17
+   Compiling futures v0.3.34
+   Compiling rand v0.10.4
+   Compiling ghash v0.5.1
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling sse-stream v0.2.6
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling async-trait v0.1.92
+   Compiling aead v0.5.2
+   Compiling rusqlite v0.43.0
+   Compiling ryu v1.0.23
+   Compiling regex-syntax v0.8.11
+   Compiling pastey v0.2.3
+   Compiling mime v0.3.18
+   Compiling axum-core v0.5.6
+   Compiling regex-automata v0.4.18
+   Compiling loom-store v0.0.0 (<home>/loom-judge/d7e58e64-slice-4446/crates/loom-store)
+   Compiling serde_urlencoded v0.7.1
+   Compiling aes-gcm v0.10.3
+   Compiling hyper-util v0.1.21
+   Compiling tokio-tungstenite v0.29.0
+   Compiling tower v0.5.3
+   Compiling lazy_static v1.5.1
+   Compiling matchit v0.8.4
+   Compiling anyhow v1.0.104
+   Compiling base64 v0.22.1
+   Compiling axum v0.8.9
+   Compiling tokio-rustls v0.26.6
+   Compiling sharded-slab v0.1.7
+   Compiling matchers v0.2.0
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/d7e58e64-slice-4446/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/d7e58e64-slice-4446/crates/loom-skills)
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling nu-ansi-term v0.50.3
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/d7e58e64-slice-4446/crates/loom-authz)
+   Compiling tracing-subscriber v0.3.23
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/d7e58e64-slice-4446/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/d7e58e64-slice-4446/crates/loom-gateway)
+   Compiling loom v0.0.0 (<home>/loom-judge/d7e58e64-slice-4446/crates/loom)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 36.41s
+Scope: all 4 workspace projects
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +433
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 433, reused 433, downloaded 0, added 433, done
+
+devDependencies:
++ @modelcontextprotocol/conformance 0.1.16
++ @types/node 22.19.19
++ turbo 2.9.14
++ typescript 5.9.3
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮│                                                                              ││   Ignored build scripts: cpu-features, ssh2.                                 ││   Run "pnpm approve-builds" to pick which dependencies should be allowed     ││   to run scripts.                                                            ││                                                                              │╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 1.2s using pnpm v10.6.4
+
+> @loom/shared@0.0.0 build <home>/loom-judge/d7e58e64-slice-4446/packages/shared
+> node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json
+
+[prune-orphan-dist] <home>/loom-judge/d7e58e64-slice-4446/packages/shared: 0 files pruned (no dist/)
+
+> @loom/daemon@0.0.0 build <home>/loom-judge/d7e58e64-slice-4446/packages/daemon
+> node -e "require('fs').rmSync('tsconfig.tsbuildinfo',{force:true})" && node ../../scripts/prune-orphan-dist.mjs . && tsc -p tsconfig.json && node ../../scripts/sync-claude-skills.mjs
+
+[prune-orphan-dist] <home>/loom-judge/d7e58e64-slice-4446/packages/daemon: 0 files pruned (no dist/)
+[sync-claude-skills] refreshed 15 skill(s) → .claude/skills
+reference argv: ["node","index.js"]
+candidate argv: ["loom"]
+(node:489326) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+RAW-EQUAL   GET profiles (every bundled name, base {}, scrambled rows) -> 200
+RAW-EQUAL   GET update-diff Orchestrator -> 200
+RAW-EQUAL   GET merge-preview Orchestrator -> 200
+RAW-EQUAL   GET update-diff Planning & Triage -> 200
+RAW-EQUAL   GET merge-preview Planning & Triage -> 200
+RAW-EQUAL   GET update-diff Dev -> 200
+RAW-EQUAL   GET merge-preview Dev -> 200
+RAW-EQUAL   GET update-diff Bugfix -> 200
+RAW-EQUAL   GET merge-preview Bugfix -> 200
+RAW-EQUAL   GET update-diff QA Tester -> 200
+RAW-EQUAL   GET merge-preview QA Tester -> 200
+RAW-EQUAL   GET update-diff Web Designer -> 200
+RAW-EQUAL   GET merge-preview Web Designer -> 200
+RAW-EQUAL   GET update-diff Code Reviewer -> 200
+RAW-EQUAL   GET merge-preview Code Reviewer -> 200
+RAW-EQUAL   GET update-diff Docs & Vault -> 200
+RAW-EQUAL   GET merge-preview Docs & Vault -> 200
+RAW-EQUAL   GET update-diff Content Strategy -> 200
+RAW-EQUAL   GET merge-preview Content Strategy -> 200
+RAW-EQUAL   GET update-diff Companion -> 200
+RAW-EQUAL   GET merge-preview Companion -> 200
+RAW-EQUAL   GET update-diff Setup Assistant -> 200
+RAW-EQUAL   GET merge-preview Setup Assistant -> 200
+RAW-EQUAL   GET update-diff Workspace Auditor -> 200
+RAW-EQUAL   GET merge-preview Workspace Auditor -> 200
+RAW-EQUAL   GET update-diff Platform-lead -> 200
+RAW-EQUAL   GET merge-preview Platform-lead -> 200
+RAW-EQUAL   GET update-diff Platform-audit -> 200
+RAW-EQUAL   GET merge-preview Platform-audit -> 200
+RAW-EQUAL   POST reset Orchestrator -> 200
+RAW-EQUAL   POST reset Planning & Triage -> 200
+RAW-EQUAL   POST reset Dev -> 200
+RAW-EQUAL   POST reset Bugfix -> 200
+RAW-EQUAL   POST reset QA Tester -> 200
+RAW-EQUAL   POST reset Web Designer -> 200
+RAW-EQUAL   POST reset Code Reviewer -> 200
+RAW-EQUAL   POST reset Docs & Vault -> 200
+RAW-EQUAL   POST reset Content Strategy -> 200
+RAW-EQUAL   POST reset Companion -> 200
+RAW-EQUAL   POST reset Setup Assistant -> 200
+RAW-EQUAL   POST reset Workspace Auditor -> 200
+RAW-EQUAL   POST reset Platform-lead -> 200
+RAW-EQUAL   POST reset Platform-audit -> 200
+RAW-EQUAL   GET profiles (after every reset: all pristine) -> 200
+RAW-EQUAL   base snapshots after the resets
+RAW-EQUAL   GET update-diff Orchestrator (pristine) -> 200
+RAW-EQUAL   GET update-diff Planning & Triage (pristine) -> 200
+RAW-EQUAL   GET update-diff Dev (pristine) -> 200
+RAW-EQUAL   GET update-diff Bugfix (pristine) -> 200
+RAW-EQUAL   GET update-diff QA Tester (pristine) -> 200
+RAW-EQUAL   GET update-diff Web Designer (pristine) -> 200
+RAW-EQUAL   GET update-diff Code Reviewer (pristine) -> 200
+RAW-EQUAL   GET update-diff Docs & Vault (pristine) -> 200
+RAW-EQUAL   GET update-diff Content Strategy (pristine) -> 200
+RAW-EQUAL   GET update-diff Companion (pristine) -> 200
+RAW-EQUAL   GET update-diff Setup Assistant (pristine) -> 200
+RAW-EQUAL   GET update-diff Workspace Auditor (pristine) -> 200
+RAW-EQUAL   GET update-diff Platform-lead (pristine) -> 200
+RAW-EQUAL   GET update-diff Platform-audit (pristine) -> 200
+RAW-EQUAL   GET Dev (pristine) -> 200
+RAW-EQUAL   GET Dev (customized only) -> 200
+RAW-EQUAL   GET Dev (customized and an update) -> 200
+RAW-EQUAL   GET Dev (an update only) -> 200
+RAW-EQUAL   GET update-diff Dev (description changed) -> 200
+RAW-EQUAL   GET Dev (base unset reads as shipped) -> 200
+RAW-EQUAL   GET Dev (snapshot null) -> 500
+RAW-EQUAL   GET profiles (snapshot null) -> 500
+RAW-EQUAL   GET update-diff Dev (snapshot null) -> 500
+RAW-EQUAL   GET merge-preview Dev (snapshot null) -> 500
+RAW-EQUAL   POST adopt Dev (snapshot null) -> 500
+RAW-DIFFER  POST reset Dev (snapshot null) -> 200 (candidate row is named POST reset Dev (snapshot null) -> 500)
+RAW-EQUAL   GET Dev (snapshot a string) -> 200
+RAW-EQUAL   GET profiles (snapshot a string) -> 200
+RAW-EQUAL   GET update-diff Dev (snapshot a string) -> 200
+RAW-EQUAL   GET merge-preview Dev (snapshot a string) -> 200
+RAW-EQUAL   POST adopt Dev (snapshot a string) -> 200
+RAW-EQUAL   POST reset Dev (snapshot a string) -> 200
+RAW-EQUAL   GET Dev (snapshot an array) -> 200
+RAW-EQUAL   GET profiles (snapshot an array) -> 200
+RAW-EQUAL   GET update-diff Dev (snapshot an array) -> 200
+RAW-EQUAL   GET merge-preview Dev (snapshot an array) -> 200
+RAW-EQUAL   POST adopt Dev (snapshot an array) -> 200
+RAW-EQUAL   POST reset Dev (snapshot an array) -> 200
+RAW-EQUAL   GET Dev (snapshot a number) -> 200
+RAW-EQUAL   GET profiles (snapshot a number) -> 200
+RAW-EQUAL   GET update-diff Dev (snapshot a number) -> 200
+RAW-EQUAL   GET merge-preview Dev (snapshot a number) -> 200
+RAW-EQUAL   POST adopt Dev (snapshot a number) -> 200
+RAW-EQUAL   POST reset Dev (snapshot a number) -> 200
+RAW-EQUAL   GET Dev (unparseable snapshot) -> 500
+RAW-EQUAL   GET /update-diff unknown -> 404
+RAW-EQUAL   GET /update-diff user-made -> 404
+RAW-EQUAL   GET /merge-preview unknown -> 404
+RAW-EQUAL   GET /merge-preview user-made -> 404
+RAW-EQUAL   POST /adopt unknown -> 404
+RAW-EQUAL   POST /adopt user-made -> 404
+RAW-EQUAL   POST /reset unknown -> 404
+RAW-EQUAL   POST /reset user-made -> 404
+RAW-EQUAL   GET merge-preview Dev (no update) -> 409
+RAW-EQUAL   POST adopt Dev (no update) -> 409
+RAW-EQUAL   GET user-made after the refused resets -> 200
+RAW-EQUAL   user-made snapshot after the refused adopt and reset
+RAW-EQUAL   GET merge-preview Dev (clean) -> 200
+RAW-EQUAL   POST adopt Dev (clean) -> 200
+RAW-EQUAL   Dev snapshot after the clean adopt
+RAW-EQUAL   POST adopt Dev (repeat) -> 409
+RAW-EQUAL   GET merge-preview Bugfix (conflict) -> 200
+RAW-EQUAL   POST adopt Bugfix (no body) -> 409
+RAW-EQUAL   POST adopt Bugfix (empty resolutions) -> 409
+RAW-EQUAL   POST adopt Bugfix (bad choice) -> 409
+RAW-EQUAL   POST adopt Bugfix (number choice) -> 409
+RAW-EQUAL   POST adopt Bugfix (null choice) -> 409
+RAW-EQUAL   POST adopt Bugfix (unrelated field) -> 409
+RAW-EQUAL   POST adopt Bugfix (string resolutions) -> 409
+RAW-EQUAL   POST adopt Bugfix (array resolutions) -> 409
+RAW-EQUAL   POST adopt Bugfix (null resolutions) -> 409
+RAW-EQUAL   POST adopt Bugfix (null body) -> 409
+RAW-EQUAL   POST adopt Bugfix (string body) -> 409
+RAW-EQUAL   Bugfix after the refused adopts
+RAW-EQUAL   POST adopt Bugfix (mine) -> 200
+RAW-EQUAL   GET merge-preview Bugfix (conflict again) -> 200
+RAW-EQUAL   POST adopt Bugfix (shipped) -> 200
+RAW-EQUAL   Bugfix snapshot after the adopts
+RAW-EQUAL   GET merge-preview Code Reviewer (three conflicts) -> 200
+RAW-EQUAL   POST adopt Code Reviewer (one choice) -> 409
+RAW-EQUAL   POST adopt Code Reviewer (all choices) -> 200
+RAW-EQUAL   POST reset QA Tester (re-adds browserTesting, clears vaultWrite: a reach of the bound agents) -> 200
+RAW-EQUAL   POST adopt QA Tester (adds browserTesting: a reach) -> 200
+RAW-EQUAL   POST reset QA Tester (narrowing only: no reach) -> 200
+RAW-EQUAL   POST reset QA Tester (a role change is a reach) -> 200
+RAW-EQUAL   GET Companion (heavily edited) -> 200
+RAW-EQUAL   GET update-diff Companion (heavily edited) -> 200
+RAW-EQUAL   POST reset Companion -> 200
+RAW-EQUAL   POST profile named like a bundled one -> 201
+RAW-EQUAL   GET the created Web Designer -> 200
+RAW-EQUAL   GET update-diff the created Web Designer -> 200
+RAW-EQUAL   POST reset the created Web Designer -> 200
+RAW-EQUAL   DELETE the created Web Designer -> 200
+RAW-EQUAL   PUT a GET row of a bundled profile straight back -> 200
+RAW-EQUAL   POST /reset on a bundled profile, malformed JSON -> 400
+RAW-EQUAL   POST /reset on a bundled profile, empty JSON body -> 400
+RAW-EQUAL   POST /reset on a bundled profile, text/xml -> 415
+RAW-EQUAL   POST /reset without the secret -> 401
+RAW-EQUAL   POST /adopt on a bundled profile, malformed JSON -> 400
+RAW-EQUAL   POST /adopt on a bundled profile, empty JSON body -> 400
+RAW-EQUAL   POST /adopt on a bundled profile, text/xml -> 415
+RAW-EQUAL   POST /adopt without the secret -> 401
+RAW-EQUAL   GET update-diff without the secret (reads are open on loopback) -> 200
+RAW-EQUAL   GET merge-preview without the secret -> 409
+RAW-EQUAL   GET profiles (final) -> 200
+RAW-EQUAL   profile_grant_reach events
+compared 151 rows (reference TS daemon vs candidate, same fixture DB with one planted row per bundled name): a difference
+golden 2 lines, actual 2 lines; first difference at line 1
+  - POST reset Dev (snapshot null) -> 200
+  - {"id":"<id:5>","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated wor...
+  + POST reset Dev (snapshot null) -> 500
+  + {"statusCode":500,"error":"Internal Server Error","message":"Cannot read properties of null (reading 'role')"}
+--- reference rows
+### GET profiles (every bundled name, base {}, scrambled rows) -> 200
+[{"id":"d7e58e64-0000-4000-8000-100000000004","name":"Bugfix","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-100000000007","name":"Code Reviewer","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-10000000000a","name":"Companion","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-100000000009","name":"Content Strategy","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-100000000008","name":"Docs & Vault","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-100000000001","name":"Orchestrator","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-100000000002","name":"Planning & Triage","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-10000000000e","name":"Platform-audit","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-10000000000d","name":"Platform-lead","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-100000000005","name":"QA Tester","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-10000000000b","name":"Setup Assistant","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-100000000006","name":"Web Designer","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-10000000000c","name":"Workspace Auditor","role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-100000000080","name":"slice-custom","role":"worker","description":"custom","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":false}]
+
+### GET update-diff Orchestrator -> 200
+{"changed":[{"field":"role","mine":null,"base":null,"shipped":"manager"},{"field":"description","mine":"scrambled","base":"","shipped":"Lead-orchestrator rig: runs as a manager with the loom-orchestration tools — plans board work, spawns and reviews workers, merges their branches. The agent supplies the project specifics."}]}
+
+### GET merge-preview Orchestrator -> 200
+{"clean":false,"merged":{"role":"manager","description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"restrictedTools":false,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Lead-orchestrator rig: runs as a manager with the loom-orchestration tools — plans board work, spawns and reviews workers, merges their branches. The agent supplies the project specifics."}]}
+
+### GET update-diff Planning & Triage -> 200
+{"changed":[{"field":"description","mine":"scrambled","base":"","shipped":"Plain rig (no orchestration role) for triaging incoming work into clear, well-scoped board tasks, each with a sharp definition of done."}]}
+
+### GET merge-preview Planning & Triage -> 200
+{"clean":false,"merged":{"role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"restrictedTools":false,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Plain rig (no orchestration role) for triaging incoming work into clear, well-scoped board tasks, each with a sharp definition of done."}]}
+
+### GET update-diff Dev -> 200
+{"changed":[{"field":"role","mine":null,"base":null,"shipped":"worker"},{"field":"description","mine":"scrambled","base":"","shipped":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report."}]}
+
+### GET merge-preview Dev -> 200
+{"clean":false,"merged":{"role":"worker","description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"restrictedTools":false,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report."}]}
+
+### GET update-diff Bugfix -> 200
+{"changed":[{"field":"role","mine":null,"base":null,"shipped":"worker"},{"field":"description","mine":"scrambled","base":"","shipped":"Worker rig for bug work: reproduce, fix, and verify on a worktree branch, with a regression check, then report."}]}
+
+### GET merge-preview Bugfix -> 200
+{"clean":false,"merged":{"role":"worker","description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"restrictedTools":false,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Worker rig for bug work: reproduce, fix, and verify on a worktree branch, with a regression check, then report."}]}
+
+### GET update-diff QA Tester -> 200
+{"changed":[{"field":"role","mine":null,"base":null,"shipped":"worker"},{"field":"description","mine":"scrambled","base":"","shipped":"Browser-testing worker rig: drives its OWN isolated headless browser (a per-session Playwright MCP) to exercise the running app end-to-end — navigate, click, fill, assert — on a worktree branch, then report. One of the bundled rigs with browser automation enabled (alongside Web Designer)."},{"field":"icon","mine":null,"base":null,"shipped":"🧪"},{"field":"browserTesting","mine":false,"base":false,"shipped":true}]}
+
+### GET merge-preview QA Tester -> 200
+{"clean":false,"merged":{"role":"worker","description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":"🧪","browserTesting":true,"documentConversion":false,"restrictedTools":false,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Browser-testing worker rig: drives its OWN isolated headless browser (a per-session Playwright MCP) to exercise the running app end-to-end — navigate, click, fill, assert — on a worktree branch, then report. One of the bundled rigs with browser automation enabled (alongside Web Designer)."}]}
+
+### GET update-diff Web Designer -> 200
+{"changed":[{"field":"role","mine":null,"base":null,"shipped":"worker"},{"field":"description","mine":"scrambled","base":"","shipped":"Browser-capable frontend worker rig: implements UI/frontend work on a worktree branch and drives its OWN isolated headless browser (a per-session Playwright MCP) to see the running app and iterate on the design — navigate, click, inspect, screenshot — then report. Mirrors QA Tester's browser rig for design/build work (invoke the web-design skill by name)."},{"field":"icon","mine":null,"base":null,"shipped":"🎨"},{"field":"browserTesting","mine":false,"base":false,"shipped":true}]}
+
+### GET merge-preview Web Designer -> 200
+{"clean":false,"merged":{"role":"worker","description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":"🎨","browserTesting":true,"documentConversion":false,"restrictedTools":false,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Browser-capable frontend worker rig: implements UI/frontend work on a worktree branch and drives its OWN isolated headless browser (a per-session Playwright MCP) to see the running app and iterate on the design — navigate, click, inspect, screenshot — then report. Mirrors QA Tester's browser rig for design/build work (invoke the web-design skill by name)."}]}
+
+### GET update-diff Code Reviewer -> 200
+{"changed":[{"field":"role","mine":null,"base":null,"shipped":"worker"},{"field":"description","mine":"scrambled","base":"","shipped":"Read-only reviewer rig: reviews an assigned change on an isolated worktree branch and reports findings WITHOUT committing — its correct contract is 0 files changed. Declared no-commit (noCommit), so reporting done with no commit auto-retires the session and frees the manager's concurrency slot (no manual stop), and the forgot-to-commit guard is suppressed. The no-commit analog of the browser-capable QA Tester / Web Designer rigs."},{"field":"icon","mine":null,"base":null,"shipped":"🧐"},{"field":"noCommit","mine":false,"base":false,"shipped":true}]}
+
+### GET merge-preview Code Reviewer -> 200
+{"clean":false,"merged":{"role":"worker","description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":"🧐","browserTesting":false,"documentConversion":false,"restrictedTools":false,"noCommit":true,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Read-only reviewer rig: reviews an assigned change on an isolated worktree branch and reports findings WITHOUT committing — its correct contract is 0 files changed. Declared no-commit (noCommit), so reporting done with no commit auto-retires the session and frees the manager's concurrency slot (no manual stop), and the forgot-to-commit guard is suppressed. The no-commit analog of the browser-capable QA Tester / Web Designer rigs."}]}
+
+### GET update-diff Docs & Vault -> 200
+{"changed":[{"field":"role","mine":null,"base":null,"shipped":"worker"},{"field":"description","mine":"scrambled","base":"","shipped":"No-commit worker rig for vault-only and pure-analysis work: writes its deliverable as a vault note or report rather than a code change, so reporting done with 0 files changed is its correct contract. Declared no-commit (noCommit), like Code Reviewer, so the session auto-retires cleanly and the forgot-to-commit warning is suppressed."},{"field":"icon","mine":null,"base":null,"shipped":"📚"},{"field":"noCommit","mine":false,"base":false,"shipped":true}]}
+
+### GET merge-preview Docs & Vault -> 200
+{"clean":false,"merged":{"role":"worker","description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":"📚","browserTesting":false,"documentConversion":false,"restrictedTools":false,"noCommit":true,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"No-commit worker rig for vault-only and pure-analysis work: writes its deliverable as a vault note or report rather than a code change, so reporting done with 0 files changed is its correct contract. Declared no-commit (noCommit), like Code Reviewer, so the session auto-retires cleanly and the forgot-to-commit warning is suppressed."}]}
+
+### GET update-diff Content Strategy -> 200
+{"changed":[{"field":"description","mine":"scrambled","base":"","shipped":"Plain rig for content and strategy work, grounded in the project's vault notes."}]}
+
+### GET merge-preview Content Strategy -> 200
+{"clean":false,"merged":{"role":null,"description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"restrictedTools":false,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Plain rig for content and strategy work, grounded in the project's vault notes."}]}
+
+### GET update-diff Companion -> 200
+{"changed":[{"field":"role","mine":null,"base":null,"shipped":"assistant"},{"field":"description","mine":"scrambled","base":"","shipped":"Companion rig: a long-lived, chat-reachable assistant a single user talks to over a chat channel (e.g. Telegram). The default spawn target for the 'New companion' flow. Ships with restricted tools (restrictedTools) — raw shell + host-writes withdrawn — because a companion is driven by untrusted inbound chat; widen it deliberately by turning that off. Seeded as a template only; provision a companion from it to create a live session."},{"field":"icon","mine":null,"base":null,"shipped":"💬"},{"field":"restrictedTools","mine":false,"base":false,"shipped":true}]}
+
+### GET merge-preview Companion -> 200
+{"clean":false,"merged":{"role":"assistant","description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":"💬","browserTesting":false,"documentConversion":false,"restrictedTools":true,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Companion rig: a long-lived, chat-reachable assistant a single user talks to over a chat channel (e.g. Telegram). The default spawn target for the 'New companion' flow. Ships with restricted tools (restrictedTools) — raw shell + host-writes withdrawn — because a companion is driven by untrusted inbound chat; widen it deliberately by turning that off. Seeded as a template only; provision a companion from it to create a live session."}]}
+
+### GET update-diff Setup Assistant -> 200
+{"changed":[{"field":"role","mine":null,"base":null,"shipped":"setup"},{"field":"description","mine":"scrambled","base":"","shipped":"Platform operator rig: the user-facing workspace operator that helps a human stand up and maintain their setup — creating, configuring, and archiving projects, defining agents and profiles, and seeding the first board work — over a curated, fail-closed surface (no elevated or outward capability)."},{"field":"icon","mine":null,"base":null,"shipped":"🧭"}]}
+
+### GET merge-preview Setup Assistant -> 200
+{"clean":false,"merged":{"role":"setup","description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":"🧭","browserTesting":false,"documentConversion":false,"restrictedTools":false,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Platform operator rig: the user-facing workspace operator that helps a human stand up and maintain their setup — creating, configuring, and archiving projects, defining agents and profiles, and seeding the first board work — over a curated, fail-closed surface (no elevated or outward capability)."}]}
+
+### GET update-diff Workspace Auditor -> 200
+{"changed":[{"field":"role","mine":null,"base":null,"shipped":"workspace-auditor"},{"field":"description","mine":"scrambled","base":"","shipped":"Workspace Auditor rig: the on-demand, read-mostly, SUGGEST-ONLY reviewer of the user's OWN workspace. Scans the user's recent session transcripts for vague/ambiguous instructions in their own agent prompts and skills, and recurring prompts worth saving as presets — filing improvement suggestions as board cards on the user's home and emitting preset suggestions, never auto-applying. Reviews the user's own workspace for their benefit."},{"field":"icon","mine":null,"base":null,"shipped":"🔬"}]}
+
+### GET merge-preview Workspace Auditor -> 200
+{"clean":false,"merged":{"role":"workspace-auditor","description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":"🔬","browserTesting":false,"documentConversion":false,"restrictedTools":false,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Workspace Auditor rig: the on-demand, read-mostly, SUGGEST-ONLY reviewer of the user's OWN workspace. Scans the user's recent session transcripts for vague/ambiguous instructions in their own agent prompts and skills, and recurring prompts worth saving as presets — filing improvement suggestions as board cards on the user's home and emitting preset suggestions, never auto-applying. Reviews the user's own workspace for their benefit."}]}
+
+### GET update-diff Platform-lead -> 200
+{"changed":[{"field":"role","mine":null,"base":null,"shipped":"platform"},{"field":"description","mine":"scrambled","base":"","shipped":"Platform-lead rig: runs with the loom-platform tools to stand up and configure projects + agents so the orchestration queue has well-formed work to drain."},{"field":"icon","mine":null,"base":null,"shipped":"🛰️"}]}
+
+### GET merge-preview Platform-lead -> 200
+{"clean":false,"merged":{"role":"platform","description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":"🛰️","browserTesting":false,"documentConversion":false,"restrictedTools":false,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Platform-lead rig: runs with the loom-platform tools to stand up and configure projects + agents so the orchestration queue has well-formed work to drain."}]}
+
+### GET update-diff Platform-audit -> 200
+{"changed":[{"field":"role","mine":null,"base":null,"shipped":"auditor"},{"field":"description","mine":"scrambled","base":"","shipped":"Platform-audit rig: the scheduled, read-and-file-only transcript reviewer. Scans recent session transcripts across projects for Loom bugs, agent friction, and vague skill/prompt instructions, and files structured findings onto the Platform backlog. Lower-privilege than the Lead by design (it reads untrusted content)."},{"field":"icon","mine":null,"base":null,"shipped":"🔎"}]}
+
+### GET merge-preview Platform-audit -> 200
+{"clean":false,"merged":{"role":"auditor","description":"scrambled","allowDelta":[],"skills":null,"model":null,"icon":"🔎","browserTesting":false,"documentConversion":false,"restrictedTools":false,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[{"field":"description","mine":"scrambled","base":"","shipped":"Platform-audit rig: the scheduled, read-and-file-only transcript reviewer. Scans recent session transcripts across projects for Loom bugs, agent friction, and vague skill/prompt instructions, and files structured findings onto the Platform backlog. Lower-privilege than the Lead by design (it reads untrusted content)."}]}
+
+### POST reset Orchestrator -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000001","name":"Orchestrator","role":"manager","description":"Lead-orchestrator rig: runs as a manager with the loom-orchestration tools — plans board work, spawns and reviews workers, merges their branches. The agent supplies the project specifics.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false,"grantReach":{"addedKeys":["role"],"agentCount":0,"agents":[],"roleChange":{"from":null,"to":"manager"}}}
+
+### POST reset Planning & Triage -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000002","name":"Planning & Triage","role":null,"description":"Plain rig (no orchestration role) for triaging incoming work into clear, well-scoped board tasks, each with a sharp definition of done.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false}
+
+### POST reset Dev -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false,"grantReach":{"addedKeys":["role"],"agentCount":0,"agents":[],"roleChange":{"from":null,"to":"worker"}}}
+
+### POST reset Bugfix -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000004","name":"Bugfix","role":"worker","description":"Worker rig for bug work: reproduce, fix, and verify on a worktree branch, with a regression check, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false,"grantReach":{"addedKeys":["role"],"agentCount":0,"agents":[],"roleChange":{"from":null,"to":"worker"}}}
+
+### POST reset QA Tester -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000005","name":"QA Tester","role":"worker","description":"Browser-testing worker rig: drives its OWN isolated headless browser (a per-session Playwright MCP) to exercise the running app end-to-end — navigate, click, fill, assert — on a worktree branch, then report. One of the bundled rigs with browser automation enabled (alongside Web Designer).","allowDelta":[],"skills":null,"model":null,"icon":"🧪","browserTesting":true,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false,"grantReach":{"addedKeys":["browserTesting","role"],"agentCount":5,"agents":[{"id":"8b7dc3ce-036e-41eb-bca3-4e7b5b3af556","name":"Platform","projectId":"2c2ed6a9-0e62-4db3-a2f2-25457f2d6fd1","projectName":"Platform"},{"id":"0f445f9a-0d84-430a-9a41-ecfc4df77330","name":"Workspace Auditor","projectId":"2c2ed6a9-0e62-4db3-a2f2-25457f2d6fd1","projectName":"Platform"},{"id":"6ef928cc-a740-4ee9-b5c7-579a5ce5c38e","name":"Companion","projectId":"2c2ed6a9-0e62-4db3-a2f2-25457f2d6fd1","projectName":"Platform"},{"id":"18b84ef4-2748-4042-aec5-836fe77e51bc","name":"slice-agent-a","projectId":"f0c3f696-4a6c-4bd6-a748-bafd20d62855","projectName":"slice-alpha"},{"id":"99c7ba59-bcc6-4c51-bda1-a8985142306e","name":"slice-agent-b","projectId":"abff76d7-8028-4347-ae77-33def297bf53","projectName":"slice-beta"}],"roleChange":{"from":null,"to":"worker"}}}
+
+### POST reset Web Designer -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000006","name":"Web Designer","role":"worker","description":"Browser-capable frontend worker rig: implements UI/frontend work on a worktree branch and drives its OWN isolated headless browser (a per-session Playwright MCP) to see the running app and iterate on the design — navigate, click, inspect, screenshot — then report. Mirrors QA Tester's browser rig for design/build work (invoke the web-design skill by name).","allowDelta":[],"skills":null,"model":null,"icon":"🎨","browserTesting":true,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false,"grantReach":{"addedKeys":["browserTesting","role"],"agentCount":0,"agents":[],"roleChange":{"from":null,"to":"worker"}}}
+
+### POST reset Code Reviewer -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000007","name":"Code Reviewer","role":"worker","description":"Read-only reviewer rig: reviews an assigned change on an isolated worktree branch and reports findings WITHOUT committing — its correct contract is 0 files changed. Declared no-commit (noCommit), so reporting done with no commit auto-retires the session and frees the manager's concurrency slot (no manual stop), and the forgot-to-commit guard is suppressed. The no-commit analog of the browser-capable QA Tester / Web Designer rigs.","allowDelta":[],"skills":null,"model":null,"icon":"🧐","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":true,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false,"grantReach":{"addedKeys":["role"],"agentCount":0,"agents":[],"roleChange":{"from":null,"to":"worker"}}}
+
+### POST reset Docs & Vault -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000008","name":"Docs & Vault","role":"worker","description":"No-commit worker rig for vault-only and pure-analysis work: writes its deliverable as a vault note or report rather than a code change, so reporting done with 0 files changed is its correct contract. Declared no-commit (noCommit), like Code Reviewer, so the session auto-retires cleanly and the forgot-to-commit warning is suppressed.","allowDelta":[],"skills":null,"model":null,"icon":"📚","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":true,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false,"grantReach":{"addedKeys":["role"],"agentCount":0,"agents":[],"roleChange":{"from":null,"to":"worker"}}}
+
+### POST reset Content Strategy -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000009","name":"Content Strategy","role":null,"description":"Plain rig for content and strategy work, grounded in the project's vault notes.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false}
+
+### POST reset Companion -> 200
+{"id":"d7e58e64-0000-4000-8000-10000000000a","name":"Companion","role":"assistant","description":"Companion rig: a long-lived, chat-reachable assistant a single user talks to over a chat channel (e.g. Telegram). The default spawn target for the 'New companion' flow. Ships with restricted tools (restrictedTools) — raw shell + host-writes withdrawn — because a companion is driven by untrusted inbound chat; widen it deliberately by turning that off. Seeded as a template only; provision a companion from it to create a live session.","allowDelta":[],"skills":null,"model":null,"icon":"💬","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":true,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false,"grantReach":{"addedKeys":["role"],"agentCount":0,"agents":[],"roleChange":{"from":null,"to":"assistant"}}}
+
+### POST reset Setup Assistant -> 200
+{"id":"d7e58e64-0000-4000-8000-10000000000b","name":"Setup Assistant","role":"setup","description":"Platform operator rig: the user-facing workspace operator that helps a human stand up and maintain their setup — creating, configuring, and archiving projects, defining agents and profiles, and seeding the first board work — over a curated, fail-closed surface (no elevated or outward capability).","allowDelta":[],"skills":null,"model":null,"icon":"🧭","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false,"grantReach":{"addedKeys":["role"],"agentCount":0,"agents":[],"roleChange":{"from":null,"to":"setup"}}}
+
+### POST reset Workspace Auditor -> 200
+{"id":"d7e58e64-0000-4000-8000-10000000000c","name":"Workspace Auditor","role":"workspace-auditor","description":"Workspace Auditor rig: the on-demand, read-mostly, SUGGEST-ONLY reviewer of the user's OWN workspace. Scans the user's recent session transcripts for vague/ambiguous instructions in their own agent prompts and skills, and recurring prompts worth saving as presets — filing improvement suggestions as board cards on the user's home and emitting preset suggestions, never auto-applying. Reviews the user's own workspace for their benefit.","allowDelta":[],"skills":null,"model":null,"icon":"🔬","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false,"grantReach":{"addedKeys":["role"],"agentCount":0,"agents":[],"roleChange":{"from":null,"to":"workspace-auditor"}}}
+
+### POST reset Platform-lead -> 200
+{"id":"d7e58e64-0000-4000-8000-10000000000d","name":"Platform-lead","role":"platform","description":"Platform-lead rig: runs with the loom-platform tools to stand up and configure projects + agents so the orchestration queue has well-formed work to drain.","allowDelta":[],"skills":null,"model":null,"icon":"🛰️","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false,"grantReach":{"addedKeys":["role"],"agentCount":0,"agents":[],"roleChange":{"from":null,"to":"platform"}}}
+
+### POST reset Platform-audit -> 200
+{"id":"d7e58e64-0000-4000-8000-10000000000e","name":"Platform-audit","role":"auditor","description":"Platform-audit rig: the scheduled, read-and-file-only transcript reviewer. Scans recent session transcripts across projects for Loom bugs, agent friction, and vague skill/prompt instructions, and files structured findings onto the Platform backlog. Lower-privilege than the Lead by design (it reads untrusted content).","allowDelta":[],"skills":null,"model":null,"icon":"🔎","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false,"grantReach":{"addedKeys":["role"],"agentCount":0,"agents":[],"roleChange":{"from":null,"to":"auditor"}}}
+
+### GET profiles (after every reset: all pristine) -> 200
+[{"id":"d7e58e64-0000-4000-8000-100000000004","name":"Bugfix","role":"worker","description":"Worker rig for bug work: reproduce, fix, and verify on a worktree branch, with a regression check, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000007","name":"Code Reviewer","role":"worker","description":"Read-only reviewer rig: reviews an assigned change on an isolated worktree branch and reports findings WITHOUT committing — its correct contract is 0 files changed. Declared no-commit (noCommit), so reporting done with no commit auto-retires the session and frees the manager's concurrency slot (no manual stop), and the forgot-to-commit guard is suppressed. The no-commit analog of the browser-capable QA Tester / Web Designer rigs.","allowDelta":[],"skills":null,"model":null,"icon":"🧐","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":true,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-10000000000a","name":"Companion","role":"assistant","description":"Companion rig: a long-lived, chat-reachable assistant a single user talks to over a chat channel (e.g. Telegram). The default spawn target for the 'New companion' flow. Ships with restricted tools (restrictedTools) — raw shell + host-writes withdrawn — because a companion is driven by untrusted inbound chat; widen it deliberately by turning that off. Seeded as a template only; provision a companion from it to create a live session.","allowDelta":[],"skills":null,"model":null,"icon":"💬","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":true,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000009","name":"Content Strategy","role":null,"description":"Plain rig for content and strategy work, grounded in the project's vault notes.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000008","name":"Docs & Vault","role":"worker","description":"No-commit worker rig for vault-only and pure-analysis work: writes its deliverable as a vault note or report rather than a code change, so reporting done with 0 files changed is its correct contract. Declared no-commit (noCommit), like Code Reviewer, so the session auto-retires cleanly and the forgot-to-commit warning is suppressed.","allowDelta":[],"skills":null,"model":null,"icon":"📚","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":true,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000001","name":"Orchestrator","role":"manager","description":"Lead-orchestrator rig: runs as a manager with the loom-orchestration tools — plans board work, spawns and reviews workers, merges their branches. The agent supplies the project specifics.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000002","name":"Planning & Triage","role":null,"description":"Plain rig (no orchestration role) for triaging incoming work into clear, well-scoped board tasks, each with a sharp definition of done.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-10000000000e","name":"Platform-audit","role":"auditor","description":"Platform-audit rig: the scheduled, read-and-file-only transcript reviewer. Scans recent session transcripts across projects for Loom bugs, agent friction, and vague skill/prompt instructions, and files structured findings onto the Platform backlog. Lower-privilege than the Lead by design (it reads untrusted content).","allowDelta":[],"skills":null,"model":null,"icon":"🔎","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-10000000000d","name":"Platform-lead","role":"platform","description":"Platform-lead rig: runs with the loom-platform tools to stand up and configure projects + agents so the orchestration queue has well-formed work to drain.","allowDelta":[],"skills":null,"model":null,"icon":"🛰️","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000005","name":"QA Tester","role":"worker","description":"Browser-testing worker rig: drives its OWN isolated headless browser (a per-session Playwright MCP) to exercise the running app end-to-end — navigate, click, fill, assert — on a worktree branch, then report. One of the bundled rigs with browser automation enabled (alongside Web Designer).","allowDelta":[],"skills":null,"model":null,"icon":"🧪","browserTesting":true,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-10000000000b","name":"Setup Assistant","role":"setup","description":"Platform operator rig: the user-facing workspace operator that helps a human stand up and maintain their setup — creating, configuring, and archiving projects, defining agents and profiles, and seeding the first board work — over a curated, fail-closed surface (no elevated or outward capability).","allowDelta":[],"skills":null,"model":null,"icon":"🧭","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000006","name":"Web Designer","role":"worker","description":"Browser-capable frontend worker rig: implements UI/frontend work on a worktree branch and drives its OWN isolated headless browser (a per-session Playwright MCP) to see the running app and iterate on the design — navigate, click, inspect, screenshot — then report. Mirrors QA Tester's browser rig for design/build work (invoke the web-design skill by name).","allowDelta":[],"skills":null,"model":null,"icon":"🎨","browserTesting":true,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-10000000000c","name":"Workspace Auditor","role":"workspace-auditor","description":"Workspace Auditor rig: the on-demand, read-mostly, SUGGEST-ONLY reviewer of the user's OWN workspace. Scans the user's recent session transcripts for vague/ambiguous instructions in their own agent prompts and skills, and recurring prompts worth saving as presets — filing improvement suggestions as board cards on the user's home and emitting preset suggestions, never auto-applying. Reviews the user's own workspace for their benefit.","allowDelta":[],"skills":null,"model":null,"icon":"🔬","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000080","name":"slice-custom","role":"worker","description":"custom","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":false}]
+
+### base snapshots after the resets
+[{"id":"d7e58e64-0000-4000-8000-100000000001","base_snapshot":"{\"name\":\"Orchestrator\",\"role\":\"manager\",\"description\":\"Lead-orchestrator rig: runs as a manager with the loom-orchestration tools — plans board work, spawns and reviews workers, merges their branches. The agent supplies the project specifics.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}"},{"id":"d7e58e64-0000-4000-8000-100000000002","base_snapshot":"{\"name\":\"Planning & Triage\",\"role\":null,\"description\":\"Plain rig (no orchestration role) for triaging incoming work into clear, well-scoped board tasks, each with a sharp definition of done.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}"},{"id":"d7e58e64-0000-4000-8000-100000000003","base_snapshot":"{\"name\":\"Dev\",\"role\":\"worker\",\"description\":\"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}"},{"id":"d7e58e64-0000-4000-8000-100000000004","base_snapshot":"{\"name\":\"Bugfix\",\"role\":\"worker\",\"description\":\"Worker rig for bug work: reproduce, fix, and verify on a worktree branch, with a regression check, then report.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}"},{"id":"d7e58e64-0000-4000-8000-100000000005","base_snapshot":"{\"name\":\"QA Tester\",\"role\":\"worker\",\"description\":\"Browser-testing worker rig: drives its OWN isolated headless browser (a per-session Playwright MCP) to exercise the running app end-to-end — navigate, click, fill, assert — on a worktree branch, then report. One of the bundled rigs with browser automation enabled (alongside Web Designer).\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":\"🧪\",\"browserTesting\":true}"},{"id":"d7e58e64-0000-4000-8000-100000000006","base_snapshot":"{\"name\":\"Web Designer\",\"role\":\"worker\",\"description\":\"Browser-capable frontend worker rig: implements UI/frontend work on a worktree branch and drives its OWN isolated headless browser (a per-session Playwright MCP) to see the running app and iterate on the design — navigate, click, inspect, screenshot — then report. Mirrors QA Tester's browser rig for design/build work (invoke the web-design skill by name).\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":\"🎨\",\"browserTesting\":true}"},{"id":"d7e58e64-0000-4000-8000-100000000007","base_snapshot":"{\"name\":\"Code Reviewer\",\"role\":\"worker\",\"description\":\"Read-only reviewer rig: reviews an assigned change on an isolated worktree branch and reports findings WITHOUT committing — its correct contract is 0 files changed. Declared no-commit (noCommit), so reporting done with no commit auto-retires the session and frees the manager's concurrency slot (no manual stop), and the forgot-to-commit guard is suppressed. The no-commit analog of the browser-capable QA Tester / Web Designer rigs.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":\"🧐\",\"noCommit\":true}"},{"id":"d7e58e64-0000-4000-8000-100000000008","base_snapshot":"{\"name\":\"Docs & Vault\",\"role\":\"worker\",\"description\":\"No-commit worker rig for vault-only and pure-analysis work: writes its deliverable as a vault note or report rather than a code change, so reporting done with 0 files changed is its correct contract. Declared no-commit (noCommit), like Code Reviewer, so the session auto-retires cleanly and the forgot-to-commit warning is suppressed.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":\"📚\",\"noCommit\":true}"},{"id":"d7e58e64-0000-4000-8000-100000000009","base_snapshot":"{\"name\":\"Content Strategy\",\"role\":null,\"description\":\"Plain rig for content and strategy work, grounded in the project's vault notes.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":null}"},{"id":"d7e58e64-0000-4000-8000-10000000000a","base_snapshot":"{\"name\":\"Companion\",\"role\":\"assistant\",\"description\":\"Companion rig: a long-lived, chat-reachable assistant a single user talks to over a chat channel (e.g. Telegram). The default spawn target for the 'New companion' flow. Ships with restricted tools (restrictedTools) — raw shell + host-writes withdrawn — because a companion is driven by untrusted inbound chat; widen it deliberately by turning that off. Seeded as a template only; provision a companion from it to create a live session.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":\"💬\",\"restrictedTools\":true}"},{"id":"d7e58e64-0000-4000-8000-10000000000b","base_snapshot":"{\"name\":\"Setup Assistant\",\"role\":\"setup\",\"description\":\"Platform operator rig: the user-facing workspace operator that helps a human stand up and maintain their setup — creating, configuring, and archiving projects, defining agents and profiles, and seeding the first board work — over a curated, fail-closed surface (no elevated or outward capability).\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":\"🧭\"}"},{"id":"d7e58e64-0000-4000-8000-10000000000c","base_snapshot":"{\"name\":\"Workspace Auditor\",\"role\":\"workspace-auditor\",\"description\":\"Workspace Auditor rig: the on-demand, read-mostly, SUGGEST-ONLY reviewer of the user's OWN workspace. Scans the user's recent session transcripts for vague/ambiguous instructions in their own agent prompts and skills, and recurring prompts worth saving as presets — filing improvement suggestions as board cards on the user's home and emitting preset suggestions, never auto-applying. Reviews the user's own workspace for their benefit.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":\"🔬\"}"},{"id":"d7e58e64-0000-4000-8000-10000000000d","base_snapshot":"{\"name\":\"Platform-lead\",\"role\":\"platform\",\"description\":\"Platform-lead rig: runs with the loom-platform tools to stand up and configure projects + agents so the orchestration queue has well-formed work to drain.\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":\"🛰️\"}"},{"id":"d7e58e64-0000-4000-8000-10000000000e","base_snapshot":"{\"name\":\"Platform-audit\",\"role\":\"auditor\",\"description\":\"Platform-audit rig: the scheduled, read-and-file-only transcript reviewer. Scans recent session transcripts across projects for Loom bugs, agent friction, and vague skill/prompt instructions, and files structured findings onto the Platform backlog. Lower-privilege than the Lead by design (it reads untrusted content).\",\"allowDelta\":[],\"skills\":null,\"model\":null,\"icon\":\"🔎\"}"},{"id":"d7e58e64-0000-4000-8000-100000000080","base_snapshot":null}]
+
+### GET update-diff Orchestrator (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff Planning & Triage (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff Dev (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff Bugfix (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff QA Tester (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff Web Designer (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff Code Reviewer (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff Docs & Vault (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff Content Strategy (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff Companion (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff Setup Assistant (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff Workspace Auditor (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff Platform-lead (pristine) -> 200
+{"changed":[]}
+
+### GET update-diff Platform-audit (pristine) -> 200
+{"changed":[]}
+
+### GET Dev (pristine) -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false}
+
+### GET Dev (customized only) -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":"🔧","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":true,"updateAvailable":false}
+
+### GET Dev (customized and an update) -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":"🔧","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":true,"updateAvailable":true}
+
+### GET Dev (an update only) -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":true,"updateAvailable":true}
+
+### GET update-diff Dev (description changed) -> 200
+{"changed":[{"field":"description","mine":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","base":"OLD","shipped":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report."}]}
+
+### GET Dev (base unset reads as shipped) -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false}
+
+### GET Dev (snapshot null) -> 500
+{"statusCode":500,"error":"Internal Server Error","message":"Cannot read properties of null (reading 'role')"}
+
+### GET profiles (snapshot null) -> 500
+{"statusCode":500,"error":"Internal Server Error","message":"Cannot read properties of null (reading 'role')"}
+
+### GET update-diff Dev (snapshot null) -> 500
+{"statusCode":500,"error":"Internal Server Error","message":"Cannot read properties of null (reading 'role')"}
+
+### GET merge-preview Dev (snapshot null) -> 500
+{"statusCode":500,"error":"Internal Server Error","message":"Cannot read properties of null (reading 'role')"}
+
+### POST adopt Dev (snapshot null) -> 500
+{"statusCode":500,"error":"Internal Server Error","message":"Cannot read properties of null (reading 'role')"}
+
+### POST reset Dev (snapshot null) -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false}
+
+### GET Dev (snapshot a string) -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":true,"updateAvailable":true}
+
+### GET profiles (snapshot a string) -> 200
+[{"id":"d7e58e64-0000-4000-8000-100000000004","name":"Bugfix","role":"worker","description":"Worker rig for bug work: reproduce, fix, and verify on a worktree branch, with a regression check, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000007","name":"Code Reviewer","role":"worker","description":"Read-only reviewer rig: reviews an assigned change on an isolated worktree branch and reports findings WITHOUT committing — its correct contract is 0 files changed. Declared no-commit (noCommit), so reporting done with no commit auto-retires the session and frees the manager's concurrency slot (no manual stop), and the forgot-to-commit guard is suppressed. The no-commit analog of the browser-capable QA Tester / Web Designer rigs.","allowDelta":[],"skills":null,"model":null,"icon":"🧐","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":true,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-10000000000a","name":"Companion","role":"assistant","description":"Companion rig: a long-lived, chat-reachable assistant a single user talks to over a chat channel (e.g. Telegram). The default spawn target for the 'New companion' flow. Ships with restricted tools (restrictedTools) — raw shell + host-writes withdrawn — because a companion is driven by untrusted inbound chat; widen it deliberately by turning that off. Seeded as a template only; provision a companion from it to create a live session.","allowDelta":[],"skills":null,"model":null,"icon":"💬","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":true,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000009","name":"Content Strategy","role":null,"description":"Plain rig for content and strategy work, grounded in the project's vault notes.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":true,"updateAvailable":true},{"id":"d7e58e64-0000-4000-8000-100000000008","name":"Docs & Vault","role":"worker","description":"No-commit worker rig for vault-only and pure-analysis work: writes its deliverable as a vault note or report rather than a code change, so reporting done with 0 files changed is its correct contract. Declared no-commit (noCommit), like Code Reviewer, so the session auto-retires cleanly and the forgot-to-commit warning is suppressed.","allowDelta":[],"skills":null,"model":null,"icon":"📚","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":true,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000001","name":"Orchestrator","role":"manager","description":"Lead-orchestrator rig: runs as a manager with the loom-orchestration tools — plans board work, spawns and reviews workers, merges their branches. The agent supplies the project specifics.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000002","name":"Planning & Triage","role":null,"description":"Plain rig (no orchestration role) for triaging incoming work into clear, well-scoped board tasks, each with a sharp definition of done.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-10000000000e","name":"Platform-audit","role":"auditor","description":"Platform-audit rig: the scheduled, read-and-file-only transcript reviewer. Scans recent session transcripts across projects for Loom bugs, agent friction, and vague skill/prompt instructions, and files structured findings onto the Platform backlog. Lower-privilege than the Lead by design (it reads untrusted content).","allowDelta":[],"skills":null,"model":null,"icon":"🔎","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-10000000000d","name":"Platform-lead","role":"platform","description":"Platform-lead rig: runs with the loom-platform tools to stand up and configure projects + agents so the orchestration queue has well-formed work to drain.","allowDelta":[],"skills":null,"model":null,"icon":"🛰️","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000005","name":"QA Tester","role":"worker","description":"Browser-testing worker rig: drives its OWN isolated headless browser (a per-session Playwright MCP) to exercise the running app end-to-end — navigate, click, fill, assert — on a worktree branch, then report. One of the bundled rigs with browser automation enabled (alongside Web Designer).","allowDelta":[],"skills":null,"model":null,"icon":"🧪","browserTesting":true,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-10000000000b","name":"Setup Assistant","role":"setup","description":"Platform operator rig: the user-facing workspace operator that helps a human stand up and maintain their setup — creating, configuring, and archiving projects, defining agents and profiles, and seeding the first board work — over a curated, fail-closed surface (no elevated or outward capability).","allowDelta":[],"skills":null,"model":null,"icon":"🧭","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000006","name":"Web Designer","role":"worker","description":"Browser-capable frontend worker rig: implements UI/frontend work on a worktree branch and drives its OWN isolated headless browser (a per-session Playwright MCP) to see the running app and iterate on the design — navigate, click, inspect, screenshot — then report. Mirrors QA Tester's browser rig for design/build work (invoke the web-design skill by name).","allowDelta":[],"skills":null,"model":null,"icon":"🎨","browserTesting":true,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-10000000000c","name":"Workspace Auditor","role":"workspace-auditor","description":"Workspace Auditor rig: the on-demand, read-mostly, SUGGEST-ONLY reviewer of the user's OWN workspace. Scans the user's recent session transcripts for vague/ambiguous instructions in their own agent prompts and skills, and recurring prompts worth saving as presets — filing improvement suggestions as board cards on the user's home and emitting preset suggestions, never auto-applying. Reviews the user's own workspace for their benefit.","allowDelta":[],"skills":null,"model":null,"icon":"🔬","browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000080","name":"slice-custom","role":"worker","description":"custom","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"bundled":false}]
+
+### GET update-diff Dev (snapshot a string) -> 200
+{"changed":[{"field":"role","mine":"worker","base":null,"shipped":"worker"},{"field":"description","mine":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","base":"","shipped":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report."}]}
+
+### GET merge-preview Dev (snapshot a string) -> 200
+{"clean":true,"merged":{"role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"restrictedTools":false,"noCommit":false,"vaultWrite":false,"harness":"claude","codexProvider":null},"conflicts":[]}
+
+### POST adopt Dev (snapshot a string) -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false}
+
+### POST reset Dev (snapshot a string) -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false}
+
+### GET Dev (snapshot an array) -> 200
+{"id":"d7e58e64-0000-4000-8000-100000000003","name":"Dev","role":"worker","description":"Worker rig: implements one assigned board task on an isolated worktree branch — small, focused change, build/tests, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":true,"updateAvailable":true}
+
+### GET profiles (snapshot an array) -> 200
+[{"id":"d7e58e64-0000-4000-8000-100000000004","name":"Bugfix","role":"worker","description":"Worker rig for bug work: reproduce, fix, and verify on a worktree branch, with a regression check, then report.","allowDelta":[],"skills":null,"model":null,"icon":null,"browserTesting":false,"documentConversion":false,"vaultWrite":false,"restrictedTools":false,"noCommit":false,"harness":"claude","bundled":true,"customized":false,"updateAvailable":false},{"id":"d7e58e64-0000-4000-8000-100000000007","name":"Code Reviewer","role":"worker","description":"Read-only reviewer rig: reviews an assigned change on an isEXIT-slice=1
+EXIT=1

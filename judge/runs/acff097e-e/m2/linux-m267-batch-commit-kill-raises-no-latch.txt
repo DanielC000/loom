@@ -1,0 +1,4 @@
+RAM-GATE MemAvailable=10708000KB min=2621440KB waited=0s at 2026-12-04T16:56:32.228Z
+NON-UNIQUE FIND m267-batch-commit-kill-raises-no-latch: 0 match(es) in git/batch-merge.js, need exactly 1
+refusing to run: a find that is not unique mutates the wrong site
+EXIT=2

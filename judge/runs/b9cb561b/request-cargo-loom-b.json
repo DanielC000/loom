@@ -1,0 +1,28 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom"],
+  "testFilter": [
+    "recycle_settle::halted::finish::two_owed_pairs",
+    "recycle_settle::a_successor_that_dies_before_ready",
+    "recycle_settle::a_hand_back_whose_durable_read_fails",
+    "recycle::settle::tests",
+    "recycle::finish::tests",
+    "recycle_settle::halted::finish::the_boot_finish_waits",
+    "recycle_settle::halted::finish::a_boot_finish_started",
+    "recycle_settle::halted::finish::a_reattempt_that_finishes_one_pair"
+  ],
+  "expectTests": [
+    "resume::tests::recycle_settle::halted::finish::two_owed_pairs_of_a_dead_predecessor_are_alerted_once_each_across_many_polls",
+    "resume::tests::recycle_settle::a_successor_that_dies_before_ready_hands_the_fleet_back_and_is_retired",
+    "resume::tests::recycle_settle::a_hand_back_whose_durable_read_fails_files_no_recovery_and_no_nudge_but_still_clears_the_marker",
+    "recycle::settle::tests::the_completion_nudge_names_the_workers_that_moved_and_only_those",
+    "recycle::finish::tests::a_pair_is_claimed_once_and_given_back_when_its_holder_panics",
+    "recycle::finish::tests::the_first_reclaim_answer_wins_and_a_settled_finish_answers_only_when_nothing_was_reclaimed",
+    "resume::tests::recycle_settle::halted::finish::the_boot_finish_waits_for_the_recovery_pass_to_end",
+    "resume::tests::recycle_settle::halted::finish::a_boot_finish_started_before_the_recovery_pass_resumed_the_predecessor_files_no_died_alert",
+    "resume::tests::recycle_settle::halted::finish::a_reattempt_that_finishes_one_pair_and_faults_on_another_names_both"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

@@ -1,0 +1,93 @@
+RAM-GATE FreePhysicalMemory=4641440KB min=524288KB waited=0s at 2026-12-06T12:28:28.745Z
+# MemAvailable=11204124kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): fcdaf9ad364ce6184226984c7a4744b4119b9e10
+# leg: mutantsr3  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): cd33c1a3a87bdb98849f6602f634c0a781ef26ec
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 2e084389d0ac3b9a53c6ea0a3a2c9f9433fb4dbc0c6e1f5eec2c7ddde8beb2f8
+== control (unmutated): loom-skills fs_guard::  ran=20 failed=0
+== m5586 the-walk-lists-a-non-surrogate-reparse-entry  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::
+-                  (Scan::Lenient, true) => continue,
++                  (Scan::Lenient, true) => {}
+m5586 KILLED ran=20 failed=1
+test fs_guard::tests::the_walk_skips_a_non_surrogate_reparse_file_and_never_descends_into_a_reparse_directory ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 230 filtered out; finished in 0.37s
+thread 'fs_guard::tests::the_walk_skips_a_non_surrogate_reparse_file_and_never_descends_into_a_reparse_directory' (1910642) panicked at crates/loom-skills/src/fs_guard/tests.rs:195:5:
+  left: ["SKILL.md", "cache/inner.md", "references/cloud.md", "references/r.md"]
+ right: ["SKILL.md", "references/r.md"]
+== control (unmutated): loom-skills inject::fingerprint::  ran=9 failed=0
+== m5587 the-fingerprint-reads-a-non-surrogate-reparse-entry-instead-of-giving-none  file=crates/loom-skills/src/fs_guard.rs  filter=inject::fingerprint::
+-                  (Scan::Strict, true) => return None,
++                  (Scan::Strict, true) => {}
+m5587 KILLED ran=9 failed=1
+test inject::fingerprint::tests::a_non_surrogate_reparse_file_or_directory_in_a_copy_gives_no_fingerprint ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 241 filtered out; finished in 0.00s
+thread 'inject::fingerprint::tests::a_non_surrogate_reparse_file_or_directory_in_a_copy_gives_no_fingerprint' (1911250) panicked at crates/loom-skills/src/inject/fingerprint/tests.rs:81:5:
+  left: Some("d2fbbb74e82a5b6489b11acd2c692cbfb4cbbb9077cd754724fb1b2a9e26c22e")
+ right: None
+== control (unmutated): loom-skills inject::released::  ran=21 failed=0
+== m5588 the-readopt-gate-lets-a-copy-with-no-fingerprint-through  file=crates/loom-skills/src/inject/released.rs  filter=inject::released::
+-  if fingerprint_skill_dir(&UserRoot(dest.clone())).as_deref() != Some(expected) {
++  if fingerprint_skill_dir(&UserRoot(dest.clone())).as_deref().is_some_and(|fp| fp != expected) {
+m5588 KILLED ran=21 failed=1
+test inject::released::tests::a_copy_holding_a_non_surrogate_reparse_entry_has_no_fingerprint_and_refuses_a_readopt_until_it_is_gone ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 229 filtered out; finished in 0.02s
+thread 'inject::released::tests::a_copy_holding_a_non_surrogate_reparse_entry_has_no_fingerprint_and_refuses_a_readopt_until_it_is_gone' (1911871) panicked at crates/loom-skills/src/inject/released/tests.rs:170:78:
+== m5589 the-store-side-of-a-diff-read-uses-a-user-directorys-rule  file=crates/loom-skills/src/inject/released.rs  filter=inject::released::
+-  (read_text_unlinked(&store_dir, rel), read_text_unlinked(&UserRoot(dest.to_path_buf()), rel))
++  (read_text_unlinked(&UserRoot(store_dir), rel), read_text_unlinked(&UserRoot(dest.to_path_buf()), rel))
+m5589 KILLED ran=21 failed=1
+test inject::released::tests::each_side_of_a_diff_read_follows_the_rule_of_its_own_root ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 229 filtered out; finished in 0.02s
+thread 'inject::released::tests::each_side_of_a_diff_read_follows_the_rule_of_its_own_root' (1912213) panicked at crates/loom-skills/src/inject/released/tests.rs:151:5:
+  left: (Some("EDIT 1"), Some("---\nname: a\ndescription: a skill\n---\n\nv1\n"))
+ right: (Some("EDIT 1"), None)
+== m5590 the-copy-side-of-a-diff-read-uses-the-stores-rule  file=crates/loom-skills/src/inject/released.rs  filter=inject::released::
+-  (read_text_unlinked(&store_dir, rel), read_text_unlinked(&UserRoot(dest.to_path_buf()), rel))
++  (read_text_unlinked(&store_dir, rel), read_text_unlinked(&dest.to_path_buf(), rel))
+m5590 KILLED ran=21 failed=1
+test inject::released::tests::each_side_of_a_diff_read_follows_the_rule_of_its_own_root ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 229 filtered out; finished in 0.02s
+thread 'inject::released::tests::each_side_of_a_diff_read_follows_the_rule_of_its_own_root' (1912539) panicked at crates/loom-skills/src/inject/released/tests.rs:153:5:
+  left: (None, Some("ref"))
+ right: (Some("ref"), Some("ref"))
+== m5591 the-unlinked-read-ignores-the-rule-of-its-root  file=crates/loom-skills/src/fs_guard.rs  filter=fs_guard::
+-          if is_link_path_under(base.rule(), &path) {
++          if is_link_path_under(LinkRule::NameSurrogate, &path) {
+m5591 KILLED ran=20 failed=1
+test fs_guard::tests::a_read_below_a_base_refuses_a_link_under_the_rule_of_the_base_root ... FAILED
+test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 230 filtered out; finished in 0.37s
+thread 'fs_guard::tests::a_read_below_a_base_refuses_a_link_under_the_rule_of_the_base_root' (1912855) panicked at crates/loom-skills/src/fs_guard/tests.rs:210:5:
+  left: Some("y")
+ right: None
+== m5592 the-fingerprint-refuses-a-skill-directory-that-is-a-non-surrogate-reparse-point  file=crates/loom-skills/src/inject/fingerprint.rs  filter=inject::fingerprint::
+-      if is_link_path_under(dir.rule(), dir.path()) {
++      if is_link_path_under(crate::fs_guard::LinkRule::AnyReparsePoint, dir.path()) {
+m5592 KILLED ran=9 failed=1
+test inject::fingerprint::tests::a_copy_directory_that_is_itself_a_non_surrogate_reparse_point_is_opened_through ... FAILED
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 241 filtered out; finished in 0.00s
+thread 'inject::fingerprint::tests::a_copy_directory_that_is_itself_a_non_surrogate_reparse_point_is_opened_through' (1913167) panicked at crates/loom-skills/src/inject/fingerprint/tests.rs:97:5:
+  left: None
+ right: Some("64b322826ff7c4e81c3423cd9be81fca0b3cfcc3289a1fbc96b808fe4190ee5a")
+== m5593 an-unreadable-subdirectory-is-an-empty-one-to-the-fingerprint  file=crates/loom-skills/src/fs_guard.rs  filter=inject::fingerprint::
+-              Err(_) => return None,
+        };
+        for entry in entries {
++              Err(_) => return Some(()),
+        };
+        for entry in entries {
+m5593 KILLED ran=9 failed=2
+test inject::fingerprint::tests::a_changed_added_or_renamed_file_changes_the_fingerprint_and_a_missing_directory_has_none ... FAILED
+test inject::fingerprint::tests::a_subdirectory_that_cannot_be_read_is_no_fingerprint_never_an_empty_one ... FAILED
+test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 241 filtered out; finished in 0.00s
+thread 'inject::fingerprint::tests::a_changed_added_or_renamed_file_changes_the_fingerprint_and_a_missing_directory_has_none' (1913465) panicked at crates/loom-skills/src/inject/fingerprint/tests.rs:54:5:
+  left: Some("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855")
+ right: None
+thread 'inject::fingerprint::tests::a_subdirectory_that_cannot_be_read_is_no_fingerprint_never_an_empty_one' (1913471) panicked at crates/loom-skills/src/inject/fingerprint/tests.rs:116:5:
+  left: Some("64b322826ff7c4e81c3423cd9be81fca0b3cfcc3289a1fbc96b808fe4190ee5a")
+ right: None
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): cd33c1a3a87bdb98849f6602f634c0a781ef26ec
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 2e084389d0ac3b9a53c6ea0a3a2c9f9433fb4dbc0c6e1f5eec2c7ddde8beb2f8
+EXIT=0

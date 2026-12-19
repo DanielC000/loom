@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m4892-a-resume-of-a-live-worker-is-refused-by-neither-liveness-guard",
+  "firstPass": "killed",
+  "scenario": "worker-resume-guards-refuse-another-managers-worker-a-live-worker-a-merged-task-a-missing-worktree-a-missing-branch-and-a-claimed-task-and-change-nothing",
+  "check": "a live worker: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"already-live\",\"message\":\"that worker is already live\"},{\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[],\"boots",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a live worker: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"already-live\",\"message\":\"that worker is already live\"},{\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[],\"boots",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a live worker: refused whole, and nothing changed -- expected [false,{\"resumed\":false,\"refused\":true,\"reason\":\"already-live\",\"message\":\"that worker is already live\"},{\"processState\":\"live\",\"parked\":false,\"parkedWakeAt\":null,\"wakes\":[],\"events\":[],\"boots",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "7fc156a97377dada0f2eee135877e4606146ce93",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-05T00:40:26.262Z"
+ }
+]

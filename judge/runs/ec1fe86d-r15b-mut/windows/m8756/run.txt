@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13384772KB min=2621440KB waited=3s at 2026-12-19T13:44:44.795Z
+OK   m8756-a-flush-on-a-clean-composer-reasserts-the-paste-boundary-and-still-answers-composer-empty  exit=1  killed (rule-3 confirmed) by pty-worker-flush-on-a-clean-composer-answers-composer-empty-and-writes-nothing-to-the-engine: x before the anchor the engine got only the message's own opening: an optional paste start and plain text, no paste end, no second marker, no Enter --  141s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

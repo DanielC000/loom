@@ -1,0 +1,14 @@
+diff --git a/crates/loom/src/session_stop.rs b/crates/loom/src/session_stop.rs
+index b571c341b..528d8013c 100644
+--- a/crates/loom/src/session_stop.rs
++++ b/crates/loom/src/session_stop.rs
+@@ -142,7 +142,8 @@ pub(crate) async fn kill_workers_with(host: &impl KillHost) -> Result<KillOutcom
+         let read = read_held_row(host, &id).await;
+         let is_worker = match &read {
+             Ok(Some(row)) => row.role.as_deref() == Some("worker"),
+-            Ok(None) | Err(_) => {
++            Ok(None) => false,
++            Err(_) => {
+                 let claimed = host.held_claim(&id).is_some_and(|held| held.worker);
+                 if !claimed {
+                     tracing::error!(session = %id, row = ?read.as_ref().map(|row| row.is_some()), "kill-all: the row of a held session is unreadable or gone and its claim does not name a worker; it is NOT stopped (unverified)");

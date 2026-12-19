@@ -1,0 +1,153 @@
+RAM-GATE FreePhysicalMemory=13836640KB min=2621440KB waited=3s at 2026-12-08T10:15:29.346Z
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded form_urlencoded v1.2.2
+  Downloaded equivalent v1.0.3
+  Downloaded writeable v0.6.4
+  Downloaded synstructure v0.14.0
+  Downloaded foldhash v0.2.0
+  Downloaded hashbrown v0.17.1
+  Downloaded displaydoc v0.2.7
+  Downloaded icu_normalizer_data v2.4.0
+  Downloaded percent-encoding v2.3.2
+  Downloaded indexmap v2.14.2
+  Downloaded proc-macro2 v1.0.107
+  Downloaded litemap v0.8.3
+  Downloaded potential_utf v0.1.6
+  Downloaded unicode-ident v1.0.27
+  Downloaded icu_collections v2.4.0
+  Downloaded itoa v1.0.19
+  Downloaded serde_core v1.0.229
+  Downloaded stable_deref_trait v1.2.1
+  Downloaded yoke v0.8.4
+  Downloaded yoke-derive v0.8.4
+  Downloaded zerofrom v0.1.8
+  Downloaded idna_adapter v1.2.2
+  Downloaded utf8_iter v1.1.0
+  Downloaded tinystr v0.8.5
+  Downloaded utf_types v1.0.0
+  Downloaded zerofrom-derive v0.1.8
+  Downloaded zerovec-derive v0.11.7
+  Downloaded zmij v1.0.23
+  Downloaded quote v1.0.47
+  Downloaded serde_derive v1.0.229
+  Downloaded smallvec v1.16.5
+  Downloaded icu_locale_core v2.4.0
+  Downloaded icu_provider v2.4.0
+  Downloaded url v2.5.8
+  Downloaded memchr v2.8.3
+  Downloaded serde v1.0.229
+  Downloaded zerotrie v0.2.5
+  Downloaded zerovec v0.11.9
+  Downloaded icu_properties v2.4.0
+  Downloaded idna v1.1.0
+  Downloaded serde_json v1.0.154
+  Downloaded icu_normalizer v2.4.0
+  Downloaded icu_properties_data v2.4.0
+  Downloaded syn v3.0.10
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling smallvec v1.16.5
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling percent-encoding v2.3.2
+   Compiling hashbrown v0.17.1
+   Compiling serde_json v1.0.154
+   Compiling syn v3.0.10
+   Compiling serde v1.0.229
+   Compiling equivalent v1.0.3
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.3
+   Compiling foldhash v0.2.0
+   Compiling synstructure v0.14.0
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerovec-derive v0.11.7
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.4
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling tinystr v0.8.5
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_locale_core v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (D:\a\loom\loom\crates\loom-contract)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.73s
+     Running unittests src\lib.rs (target\debug\deps\loom_contract-9f11113e54199d5b.exe)
+
+running 21 tests
+test agent_name::tests::re_saving_the_current_name_passes_even_when_it_is_reserved ... ok
+test profile::grant_reach::tests::each_grant_key_is_reported_when_it_is_newly_granted ... ok
+test profile::agent_guard::tests::a_non_empty_skills_subset_on_a_locked_role_is_refused_but_clearing_it_is_not ... ok
+test js_json::tests::nesting_beyond_serde_jsons_limit_is_refused_a_named_deviation_from_node ... ok
+test profile::grant_reach::tests::the_default_harness_is_not_a_grant_and_a_move_back_to_it_is_not_either ... ok
+test profile::rebind_guard::tests::a_profile_edit_is_free_when_no_bound_agent_carries_a_grant_or_nothing_widens ... ok
+test profile::rebind_guard::tests::a_profile_edit_is_refused_while_any_bound_agent_carries_a_grant ... ok
+test profile::rebind_guard::tests::a_rebind_is_free_without_a_grant_or_without_a_widening_axis ... ok
+test profile::rebind_guard::tests::a_rebind_under_a_carried_grant_is_refused_with_the_reference_text ... ok
+test profile::rebind_guard::tests::only_the_removal_of_restricted_tools_is_a_widening_rebind ... ok
+test profile::rebind_guard::tests::the_axes_are_a_role_change_and_a_restriction_removed ... ok
+test profile::session_grants::tests::a_diverging_role_refuses_a_profile_grant_naming_it_with_its_own_reason ... ok
+test profile::session_grants::tests::a_diverging_role_refuses_the_agent_rows_own_grants_before_the_profiles ... ok
+test profile::session_grants::tests::a_harness_grant_is_exempt_for_a_transcript_root_deny_role_but_not_for_others ... ok
+test profile::session_grants::tests::a_locked_session_role_drops_a_subset_from_a_profile_of_another_role ... ok
+test profile::session_grants::tests::a_role_less_profile_minted_as_worker_is_judged_on_the_agent_rows_grants_only ... ok
+test profile::session_grants::tests::a_subset_is_kept_when_the_roles_agree_or_the_session_role_is_not_locked ... ok
+test profile::session_grants::tests::fanned_out_grants_keep_their_exemption_on_the_role_less_worker_leg_only ... ok
+test profile::session_grants::tests::no_explicit_role_or_no_divergence_carries_nothing ... ok
+test profile::session_grants::tests::no_subset_and_an_empty_subset_are_both_nothing_to_drop ... ok
+test profile::session_grants::tests::the_dropped_reason_names_both_roles_and_a_missing_profile_role_as_null ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 312 filtered out; finished in 0.00s
+
+     Running tests\config_tiers.rs (target\debug\deps\config_tiers-f01497d4d2cb4bb3.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+     Running tests\config_vectors.rs (target\debug\deps\config_vectors-fee4773b90aaa949.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests\obsidian_auto_start.rs (target\debug\deps\obsidian_auto_start-f15db755c82d7267.exe)
+
+running 2 tests
+test it_is_off_by_default_and_follows_the_projects_own_override ... ok
+test it_is_exactly_resolve_configs_answer_for_every_input_so_the_two_paths_cannot_diverge ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\validator_vectors.rs (target\debug\deps\validator_vectors-9daf4b4285c1a457.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_contract
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT=0

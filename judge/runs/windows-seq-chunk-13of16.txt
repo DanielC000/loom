@@ -1,0 +1,43 @@
+chunk 13/16: 19 of 303 scenarios
+released-skills-views
+companion-lead-mode-flag-rules
+event-triggers-watermark-seed-allowlist-and-atomic-edits
+platform-cross-project-task-unknown-column-unknown-project-and-prefix
+tasks-version-counter-is-content-only
+connections-oauth-create-and-consent-url
+contract-manager-startup-text
+e2e-board-relation-edits-and-released-edges
+e2e-profile-grant-reach-and-role
+requests-attachments-serve-and-track-opens
+mcp-platform-surface
+orch-events-search-and-idle-report
+orch-worker-self-check-gate
+persist-graceful-shutdown-exit
+rest-project-create-validation
+seq-board-state-machine
+session-start-ready
+surfaces-reserved-home-and-elevated-rig-asymmetry
+vault-write-tree-raw-and-guards
+
+PASS  released-skills-views  a project with no released skills lists none, a diff or readopt for a skill that is not released is refused, and an unknown project is 404  (6 checks, 1869ms)
+PASS  companion-lead-mode-flag-rules  lead mode toggles on and off, is per companion, validates its body and target, and takes effect on the very next lever call  (13 checks, 11950ms)
+PASS  event-triggers-watermark-seed-allowlist-and-atomic-edits  an event trigger's watermark is seeded to the bus max on create and re-enable and not on a no-op enable, rate_limit_bailed is allowed while its siblings are not, rejected edits change nothing, and target normalisation follows the mode  (21 checks, 33008ms)
+PASS  platform-cross-project-task-unknown-column-unknown-project-and-prefix  the Lead's project_task_update refuses an unknown column and leaves the card, the task tools refuse an unknown project, and a project id prefix resolves  (20 checks, 7245ms)
+PASS  tasks-version-counter-is-content-only  the task version advances on title/body writes only, a stale or omitted baseVersion returns the current task with distinct wording, and field moves never invalidate a composer's base  (16 checks, 5140ms)
+PASS  connections-oauth-create-and-consent-url  an OAuth connection is validated and created, and its consent step answers a PKCE authorisation URL carrying a fresh state each time; the SonarQube validator checks its inputs  (14 checks, 47ms)
+PASS  contract-manager-startup-text  the startup prompt a manager's engine receives when its session starts is pinned in full  (3 checks, 10691ms)
+PASS  e2e-board-relation-edits-and-released-edges  relation sets are whole-set replaces: edges clear on edit, a released edge stays history and is never re-declared  (19 checks, 315ms)
+PASS  e2e-profile-grant-reach-and-role  widening a profile's grants or role files one profile_grant_reach event naming the added keys, the bound agents and the role change; a non-widening edit files none; role clears back to null  (23 checks, 228ms)
+PASS  requests-attachments-serve-and-track-opens  a file attached to an ask is served with a sandbox policy, HEAD answers headers only, ids are shape-checked, and the first open is stamped once  (20 checks, 6621ms)
+PASS  mcp-platform-surface  a platform session mounts loom-platform with its documented tool set  (4 checks, 5106ms)
+PASS  orch-events-search-and-idle-report  events_search filters by kind and session, validates kinds, and idle_report records a snooze  (8 checks, 6058ms)
+PASS  orch-worker-self-check-gate  run_gate runs the project's gate command in the worker's worktree and records it; without a gate command it says nothing ran; gate_status, gate_history, gate_queue and gate_cancel read it back  (19 checks, 48846ms)
+PASS  persist-graceful-shutdown-exit  POST /internal/shutdown stops the process cleanly with exit code 0  (4 checks, 2244ms)
+PASS  rest-project-create-validation  project create rejects missing name, non-git and missing repo  (4 checks, 228ms)
+PASS  seq-board-state-machine  seeded random board sequences (seeds 111,110,106,104, 28 steps each): every accepted and refused write matches the model, versions only move on title/body writes, and the dependency graph stays acyclic  (94 checks, 26579ms)
+PASS  session-start-ready  a session boots the external engine, captures its engine id via the hook and reaches ready  (5 checks, 5049ms)
+PASS  surfaces-reserved-home-and-elevated-rig-asymmetry  the Platform Lead and the Setup Assistant share writers but not guards: each surface's refusal of the reserved home, elevated rigs and forbidden spawns is asserted on its own  (29 checks, 11670ms)
+PASS  vault-write-tree-raw-and-guards  vault files are created, overwritten, read, served raw under a sandbox policy and deleted, each write commits to the vault's git, and escapes and gaps are refused  (26 checks, 1601ms)
+
+19/19 scenarios green, 348 checks, 0 skipped
+CHUNK 13/16 EXIT=0

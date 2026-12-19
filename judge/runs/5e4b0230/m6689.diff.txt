@@ -1,0 +1,5 @@
+m6689: the live session runs are not ended before the store closes (spec mutants-r2-teardown.json)
+file: crates/loom/src/fleet_signals.rs, in `end_sessions_then_close_store`
+-    if !start.end_sessions(bound).await {
++    if false {
+red log: mut-r3-m6689.txt (KILLED by a_session_alive_at_stop_is_ended_and_its_files_removed_before_the_store_closes)

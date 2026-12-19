@@ -1,0 +1,53 @@
+RAM-GATE FreePhysicalMemory=2277084KB min=524288KB waited=0s at 2026-12-08T01:42:05.051Z
+judgebox run, commit 6dca953091e37e8476d526e687756906785a649f tree 5bc4da7b30ca6a1bba37e589b56e522c3424e209 (card fcd0fa07, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11047824 kB
+Diff in <home>/loom-judge/fcd0fa07-fmt-59125/crates/loom-session/src/handle.rs:56:
+ 
+     /// A session that is gone, before the send or before the answer, is one answer per call: the one an actor that had already exited would
+     /// have given (TS answers every dead-session call with a silent no-op, `enqueueStdin` h:11749, `drainPending`, `stop`, `markReady`).
+-    async fn call_or<T>(&self, exited: T, command: impl FnOnce(oneshot::Sender<Result<T, SessionError>>) -> Command) -> Result<T, SessionError> {
++    async fn call_or<T>(
++        &self,
++        exited: T,
++        command: impl FnOnce(oneshot::Sender<Result<T, SessionError>>) -> Command,
++    ) -> Result<T, SessionError> {
+         match self.call(command).await {
+             Err(SessionError::ActorGone) => Ok(exited),
+             answered => answered?,
+Diff in <home>/loom-judge/fcd0fa07-fmt-59125/crates/loom-session/src/registry.rs:223:
+             .unwrap_or_else(PoisonError::into_inner)
+             .insert(reservation.session_id.clone(), Slot::Live(Registered { handle: handle.clone(), token }));
+         drop(reservation);
+-        tokio::spawn(supervise(Supervised { id, token, join, tree, snapshot: snapshot_tx, record_timeout, registry: Arc::downgrade(&self.inner) }));
++        tokio::spawn(supervise(Supervised {
++            id,
++            token,
++            join,
++            tree,
++            snapshot: snapshot_tx,
++            record_timeout,
++            registry: Arc::downgrade(&self.inner),
++        }));
+         handle
+     }
+ 
+Diff in <home>/loom-judge/fcd0fa07-fmt-59125/crates/loom-session/src/tests.rs:479:
+     let after = queue_enqueue(&handle, "c");
+     release.send(()).unwrap();
+     assert_eq!(seq, Some(1));
+-    assert!(matches!(before.await.unwrap(), Ok(EnqueueOutcome::Queued { position: 1, .. })), "queued behind the turn the Stop had not yet ended");
+-    assert!(matches!(after.await.unwrap(), Ok(EnqueueOutcome::Queued { position: 1, .. })), "the Stop delivered b, so c finds the session busy");
++    assert!(
++        matches!(before.await.unwrap(), Ok(EnqueueOutcome::Queued { position: 1, .. })),
++        "queued behind the turn the Stop had not yet ended"
++    );
++    assert!(
++        matches!(after.await.unwrap(), Ok(EnqueueOutcome::Queued { position: 1, .. })),
++        "the Stop delivered b, so c finds the session busy"
++    );
+     assert_eq!(turns(&fake), ["a", "b"]);
+ }
+ 
+EXIT-fmt=1
+EXIT=1

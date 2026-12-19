@@ -1,0 +1,8 @@
+sourceTree=297893dea8ac63d891db3a6deb0537120986907d
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d136a835b8aaeb64b2990ac3397d07ab3af59555	run=unset.unset
+linux-m7720-the-manager-idle-watcher-also-refreshes-the-linked-fixes-line-for-a-	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d136a835b8aaeb64b2990ac3397d07ab3af59555	run=unset.unset
+linux-m7721-a-manager-idle-nudge-appends-the-linked-fixes-line	EXIT=1	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=d136a835b8aaeb64b2990ac3397d07ab3af59555	run=unset.unset

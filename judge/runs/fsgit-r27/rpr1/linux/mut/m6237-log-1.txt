@@ -1,0 +1,23 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-37daa46768a420d1d9e659335d0ca7894252deaa-84df6128-lane2/packages/daemon/.judge-mutant-m6237-the-owed-landing-commit-keeps-the-ambient-transport-variables/index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r27-owed.mjs:24<-runner.mjs:280 merge_batch: answered 1796ms
+PASS  merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity  the owed-landing commit of a held branch on a host with no git identity is made under Loom's fallback identity as author and committer  (7 checks, 46708ms)
+        > callSettled b1-fsgit-r27-owed.mjs:24<-runner.mjs:280 merge_batch: answered 1376ms
+PASS  merge-main-into-the-worktree-of-a-held-branch-keeps-an-author-from-the-environment-and-gives-the-committer-the-fallback  the owed-landing commit with the author given by GIT_AUTHOR_NAME and GIT_AUTHOR_EMAIL and nothing given for the committer keeps the author and gives only the committer the fallback  (7 checks, 44417ms)
+        > callSettled b1-fsgit-r27-owed.mjs:24<-runner.mjs:280 merge_batch: answered 1931ms
+FAIL  merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variable  the owed-landing commit is still made, with the author kept and the committer under the fallback, when the daemon's environment carries a GIT_ASKPASS  (7 checks, 44333ms)
+        x the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,"build gate failed",true] got [false,"late-range union of main into the worktree failed: Use of \"GIT_ASKPASS\" is not permitted without enabling allowUnsafeAskPass",true]
+        x the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected ["8fc42556227dbfe5bd5513cbf76d11859eed6205","dcbab8f9751af474cf78eb97af0e01ef054e21d4"] got ["b64577d857f5c0e70431c44f74a5851a044b34ea"]
+        x the owed-landing commit's author and committer -- expected ["AskpassAuthor <askpass-author@example.com>","Loom <loom@localhost>"] got ["judge <judge@loom.test>","judge <judge@loom.test>"]
+        x the worktree holds the late commit and main's work -- expected [true,true] got [true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+2/3 scenarios green (stopped at first red: --bail), 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:2717555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variable: kept <home>/loom-judge/r-37daa46768a420d1d9e659335d0ca7894252deaa-84df6128/t/judge-failures/merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variab-1796720661922.log
+
+EXIT=1

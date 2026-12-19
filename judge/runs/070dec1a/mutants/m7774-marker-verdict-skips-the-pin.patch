@@ -1,0 +1,15 @@
+diff --git a/crates/loom/src/stopping.rs b/crates/loom/src/stopping.rs
+index f14d46ac9..69043472b 100644
+--- a/crates/loom/src/stopping.rs
++++ b/crates/loom/src/stopping.rs
+@@ -126,9 +126,7 @@ impl BootProgress {
+         }
+         let pin = self.pin.lock().unwrap_or_else(PoisonError::into_inner).clone();
+         match pin {
+-            Some(pin) => pin
+-                .assert(MARKER_STAGE)
+-                .map_err(|refused| format!("[shutdown] the home is no longer the one that was claimed ({:?})", refused.kind)),
++            Some(_) => Ok(()),
+             None => Err("[shutdown] the home pin was released".to_owned()),
+         }
+     }

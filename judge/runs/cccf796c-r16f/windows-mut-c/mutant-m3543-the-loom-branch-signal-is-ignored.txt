@@ -1,0 +1,14 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent  at boot a bare rewind of main, a watermark naming no commit and a porcelain-looking move onto a loom branch's own commit each file one high alert naming their evidence and leave the watermark alone, while a forward commit, a porcelain reset and an amend file nothing and move the watermark  (13 checks, 17312ms)
+        x a divergent move onto a loom branch's own commit under a porcelain-looking message files ONE high boot event, loom-branch evidence -- expected [1,"high","boot",["loom-branch-reachable"],"660f32977ae8f835c9011282a7a62ae93e5c1511","5f2ee5a6acd2e27ffb1a7d914fc2e079c6e7cb45","",["5f2ee5a6acd2e27ffb1a7d914fc2e079c6e7cb45"]] got [0,null,null,null,null,null,null,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 13 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:49308) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-as-high-alerts-and-keeps-porcelain-moves-silent: kept <home>\AppData\Local\Temp\judge-failures\db-mainline-boot-reads-a-rewind-a-dangling-watermark-and-a-forged-divergent-move-1796076040376.log
+
+EXIT=1

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10952976KB min=2621440KB waited=0s at 2026-12-08T14:15:39.778Z
+OK   m6500-the-worktrees-folder-is-nested-inside-the-daemon-home  exit=1  killed (rule-3 confirmed) by a-workers-worktree-is-cut-in-a-sibling-of-the-daemon-home-never-inside-the-home-s-own-git-repository: x (PLANTED git repository in the home) the worktree lies under the sibling folder named after the home and is not inside the home -- expected [true,fa  30s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

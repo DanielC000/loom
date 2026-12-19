@@ -1,0 +1,9 @@
+# card 025abafa round 1 judgebox run, commit 1dd92422867c3b3030b5dd48ddda5f38657723ff
+# box MemAvailable: 10937620 kB
+## cargo --locked xtask ci
+xtask check: ok
+xtask ci: cargo check -p loom-gateway alone: ok
+xtask ci cargo steps: ok
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+xtask ci: ok
+EXIT=0

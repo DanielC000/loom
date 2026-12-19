@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11141316KB min=2621440KB waited=0s at 2026-12-04T19:32:29.551Z
+OK   m4308-quarantine-raiser-verdict-outlives-its-latch  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x the same batch is a real attempt now and lands both branches -- expected [true,2,["4ea520db-0bcf-43b4-a56f-8bc5767f8e2c","695f6879-2cfd-4247-9c3c-f1  477s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11304412KB min=2621440KB waited=0s at 2026-12-04T16:53:22.376Z
+OK   m234-batch-may-have-landed-wording  exit=1  killed (rule-3 confirmed) by merge-quarantine-batch-raise: x the manager's settle note says the batch landed nothing, states main may already be at the target, and lists both candidates, in the order the batch  480s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

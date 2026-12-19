@@ -1,0 +1,22 @@
+RAM-GATE FreePhysicalMemory=2916140KB min=524288KB waited=1s at 2026-12-04T12:55:04.874Z
+RAM-GATE box MemAvailable=11477136kB min=6815744kB
+# mutants, group json, tree of commit 112d1ea448ca90eb24c8d24133447aee90c0f1eb (each line: one seeded source edit in the box copy, cargo test -p loom-gateway --lib <filter>, edit restored; rc=101 with failing=[...] is RED)
+MUTANT proto-key-allowed rc=101 did-not-compile=0 failing=[fastify_json::tests::a_prototype_poisoned_body_is_refused_wherever_the_key_sits_and_however_it_is_spelled,]
+MUTANT constructor-prototype-allowed rc=101 did-not-compile=0 failing=[fastify_json::tests::a_prototype_poisoned_body_is_refused_wherever_the_key_sits_and_however_it_is_spelled,]
+MUTANT poison-walk-not-recursive rc=101 did-not-compile=0 failing=[fastify_json::tests::a_prototype_poisoned_body_is_refused_wherever_the_key_sits_and_however_it_is_spelled,]
+MUTANT poison-walk-skips-arrays rc=101 did-not-compile=0 failing=[fastify_json::tests::a_prototype_poisoned_body_is_refused_wherever_the_key_sits_and_however_it_is_spelled,]
+MUTANT poison-by-text-search rc=101 did-not-compile=0 failing=[fastify_json::tests::a_body_that_only_mentions_the_poisoned_names_is_accepted,fastify_json::tests::a_prototype_poisoned_body_is_refused_wherever_the_key_sits_and_however_it_is_spelled,]
+MUTANT bom-not-skipped rc=101 did-not-compile=0 failing=[fastify_json::tests::a_leading_byte_order_mark_and_invalid_utf8_are_tolerated_the_way_node_does,]
+MUTANT invalid-utf8-rejected rc=101 did-not-compile=0 failing=[fastify_json::tests::a_leading_byte_order_mark_and_invalid_utf8_are_tolerated_the_way_node_does,]
+MUTANT lone-surrogate-kept rc=101 did-not-compile=0 failing=[fastify_json::tests::a_lone_surrogate_inside_an_object_key_is_replaced_too,fastify_json::tests::an_unpaired_surrogate_escape_becomes_the_replacement_character_and_a_pair_is_kept,fastify_json::tests::a_surrogate_escape_is_read_in_its_own_string_context,]
+MUTANT surrogate-pair-replaced rc=101 did-not-compile=0 failing=[fastify_json::tests::an_unpaired_surrogate_escape_becomes_the_replacement_character_and_a_pair_is_kept,]
+MUTANT lone-low-surrogate-kept rc=101 did-not-compile=0 failing=[fastify_json::tests::an_unpaired_surrogate_escape_becomes_the_replacement_character_and_a_pair_is_kept,]
+MUTANT escape-context-ignored rc=101 did-not-compile=0 failing=[fastify_json::tests::a_number_too_large_for_a_double_becomes_null_and_everything_else_is_untouched,fastify_json::tests::a_surrogate_escape_is_read_in_its_own_string_context,]
+MUTANT malformed-number-rewritten rc=101 did-not-compile=0 failing=[fastify_json::tests::only_a_token_of_the_json_number_grammar_is_rewritten_so_a_malformed_one_is_still_refused,]
+MUTANT fraction-digits-optional rc=101 did-not-compile=0 failing=[fastify_json::tests::only_a_token_of_the_json_number_grammar_is_rewritten_so_a_malformed_one_is_still_refused,]
+MUTANT exponent-digits-optional rc=101 did-not-compile=0 failing=[fastify_json::tests::only_a_token_of_the_json_number_grammar_is_rewritten_so_a_malformed_one_is_still_refused,]
+MUTANT leading-zeros-allowed rc=101 did-not-compile=0 failing=[fastify_json::tests::only_a_token_of_the_json_number_grammar_is_rewritten_so_a_malformed_one_is_still_refused,]
+MUTANT overflowing-number-kept rc=101 did-not-compile=0 failing=[fastify_json::tests::a_number_too_large_for_a_double_becomes_null_and_everything_else_is_untouched,fastify_json::tests::only_a_token_of_the_json_number_grammar_is_rewritten_so_a_malformed_one_is_still_refused,]
+MUTANT numbers-rewritten-inside-strings rc=101 did-not-compile=0 failing=[fastify_json::tests::a_number_too_large_for_a_double_becomes_null_and_everything_else_is_untouched,]
+MUTANTS-DONE
+EXIT=0

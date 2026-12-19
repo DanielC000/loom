@@ -1,0 +1,33 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\79193176150c\packages\daemon\.judge-mutant-m6236-the-owed-landing-commit-gets-no-fallback-identity\index.js
+reference TS contract: primary main 12c61c67773d8a571360ce270394f8699441526f (feat(web): let a human discard a stranded terminal draft from the session page, after a confirm that shows the draft), fork point 934382b4
+        > callSettled b1-fsgit-r27-owed.mjs:24<-runner.mjs:280 merge_batch: answered 5925ms
+FAIL  merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity  the owed-landing commit of a held branch on a host with no git identity is made under Loom's fallback identity as author and committer  (7 checks, 56023ms)
+        x the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,"build gate failed",true] got [false,"late-range union of main into the worktree failed: Author identity unknown",true]
+        x the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected ["5a2cfdd8be529e26c208c11384503f23b8d58753","411928fc2e41cf74aa502270962c3a39772f9ace"] got ["08310447c8b0b2ae44b6d809984714ae7c0eb7ad"]
+        x the owed-landing commit's author and committer -- expected ["Loom <loom@localhost>","Loom <loom@localhost>"] got ["judge <judge@loom.test>","judge <judge@loom.test>"]
+        x the worktree holds the late commit and main's work -- expected [true,true] got [true,false]
+        > callSettled b1-fsgit-r27-owed.mjs:24<-runner.mjs:280 merge_batch: answered 6303ms
+FAIL  merge-main-into-the-worktree-of-a-held-branch-keeps-an-author-from-the-environment-and-gives-the-committer-the-fallback  the owed-landing commit with the author given by GIT_AUTHOR_NAME and GIT_AUTHOR_EMAIL and nothing given for the committer keeps the author and gives only the committer the fallback  (7 checks, 55198ms)
+        x the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,"build gate failed",true] got [false,"late-range union of main into the worktree failed: Committer identity unknown",true]
+        x the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected ["41d4c90ffa34040690495a27e7ee61d105a8e446","27714c5c43e252420b6f3016b9c4bb632c029e25"] got ["90781af46c37be3ca3b5bb846cd51c0ddfedc915"]
+        x the owed-landing commit's author and committer -- expected ["Alice <alice@real>","Loom <loom@localhost>"] got ["judge <judge@loom.test>","judge <judge@loom.test>"]
+        x the worktree holds the late commit and main's work -- expected [true,true] got [true,false]
+        > callSettled b1-fsgit-r27-owed.mjs:24<-runner.mjs:280 merge_batch: answered 5681ms
+FAIL  merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variable  the owed-landing commit is still made, with the author kept and the committer under the fallback, when the daemon's environment carries a GIT_ASKPASS  (7 checks, 54392ms)
+        x the failing gate refuses the confirm of the held branch (reason: build gate failed) and keeps the worktree -- expected [false,"build gate failed",true] got [false,"late-range union of main into the worktree failed: Committer identity unknown",true]
+        x the worktree's head is a merge commit whose parents are the branch tip and main's head -- expected ["97cffe6df7d485c5fb945ba4650de8b7486845ac","cf23ce3e7dd82ce3462d8f1e8170ebaf3b6e55fc"] got ["23c48a7984683853de4c10c230402aa40eef78af"]
+        x the owed-landing commit's author and committer -- expected ["AskpassAuthor <askpass-author@example.com>","Loom <loom@localhost>"] got ["judge <judge@loom.test>","judge <judge@loom.test>"]
+        x the worktree holds the late commit and main's work -- expected [true,true] got [true,false]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/3 scenarios green, 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:18060) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-the-fallback-identity: kept <home>\AppData\Local\Temp\judge-failures\merge-main-into-the-worktree-of-a-held-branch-with-no-git-identity-commits-under-1796723000086.log
+[diag] merge-main-into-the-worktree-of-a-held-branch-keeps-an-author-from-the-environment-and-gives-the-committer-the-fallback: kept <home>\AppData\Local\Temp\judge-failures\merge-main-into-the-worktree-of-a-held-branch-keeps-an-author-from-the-environme-1796723055269.log
+[diag] merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variable: kept <home>\AppData\Local\Temp\judge-failures\merge-main-into-the-worktree-of-a-held-branch-survives-an-ambient-askpass-variab-1796723109689.log
+
+EXIT=1

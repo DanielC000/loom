@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7822-boot-without-a-legacy-key-clears-the-companion-homes-r24",
+  "firstPass": "killed",
+  "scenario": "db-the-legacy-global-companion-home-is-backfilled-onto-the-only-companion-and-dropped-when-there-are-none-two-or-an-unreadable-blob-and-the-migration-runs-once",
+  "check": "(e) a further boot leaves the backfilled home unchanged and does not bring the key back -- expected [[200,{\"channel\":\"telegram\",\"chatId\":\"legacy-home\"}],null] got [[200,null],null]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(e) a further boot leaves the backfilled home unchanged and does not bring the key back -- expected [[200,{\"channel\":\"telegram\",\"chatId\":\"legacy-home\"}],null] got [[200,null],null]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(e) a further boot leaves the backfilled home unchanged and does not bring the key back -- expected [[200,{\"channel\":\"telegram\",\"chatId\":\"legacy-home\"}],null] got [[200,null],null]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "4bd2453bd46c91b019ac0091ce897d1e01b3e6d4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T04:37:18.377Z"
+ }
+]

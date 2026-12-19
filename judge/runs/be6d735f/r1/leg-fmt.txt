@@ -1,0 +1,8 @@
+RAM-GATE FreePhysicalMemory=2934076KB min=524288KB waited=1s at 2026-12-05T13:44:11.949Z
+# command: nice -n 10 cargo fmt --all --check
+# cwd: <home>/loom-judge/r-be6d735f-2573312353
+# TMPDIR: <home>/loom-judge/r-be6d735f-2573312353-tmp
+# source sha: 83a79697decdf562fd385b55ff2c587849f38564 tree: df7dacbe43cccca5cd163d9dbe9682416f90dca9
+# MemAvailable kB at start: 11502700
+EXIT=0
+EXIT=0

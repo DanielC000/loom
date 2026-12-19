@@ -1,0 +1,7 @@
+{
+  "mode": "mutants",
+  "oses": ["windows"],
+  "mutants": ["m2093-the-emergency-kill-does-not-retire-the-workers-it-stops", "m2095-a-crashed-worker-loses-its-wakes", "m213-project-config-validator-accepts-unknown-keys", "m2235-gate-child-gets-no-project-work-dir", "m2237-gate-stamp-drops-the-callers-own-env-override", "m2238-gate-child-env-override-clobbers-the-git-prompt-guard", "m2300-a-gate-notice-cancels-every-wake-of-the-worker", "m2301-a-gate-notice-cancels-only-the-wakes-set-before-the-gate", "m2345-gate-child-work-dir-is-the-project-worktree-root", "m3029-retained-nothing-protects-a-live-workers-worktree", "m3173-the-settle-wake-reap-takes-every-wake-of-the-session", "m3217-a-redirect-to-an-idle-worker-interrupts-the-turn-it-just-started", "m3232-the-claude-engine-is-handed-a-work-directory-that-was-never-made", "m3233-the-claude-engine-is-handed-no-work-directory", "m504-seq-live-worker-claim-ignored"],
+  "tag": "finds-repin-2",
+  "retention_days": 7
+}

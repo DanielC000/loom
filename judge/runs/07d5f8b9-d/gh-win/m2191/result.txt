@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13575684KB min=2621440KB waited=3s at 2026-12-04T18:27:42.643Z
+OK   m2191-a-recycle-never-sweeps-the-sibling-sessions  exit=1  killed (rule-3 confirmed) by db-a-recycle-retires-a-second-live-session-bound-to-the-same-task: x exactly one live session remains for the task: the successor -- expected ["53a83eb4-a659-4014-bed4-7c79d49a4191"] got ["53a83eb4-a659-4014-bed4-7c79  323s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

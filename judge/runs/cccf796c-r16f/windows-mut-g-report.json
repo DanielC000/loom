@@ -1,0 +1,222 @@
+[
+ {
+  "id": "m3293-an-explained-move-is-an-alert",
+  "firstPass": "killed",
+  "scenario": "db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts",
+  "check": "a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,\"4c709e4115ba0b6434090f4f9fb848cbbc1364d8\",\"4c709e4115ba0b6434090f4f9fb848cbbc1364d8\"] got [1,\"8842428886b84e3657831953c9ab2479c89b8798\",\"4c709e4115ba0b6434090f4f9fb848cbbc1364d8\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,\"45873495c9400ee5e2816385809789bc41001868\",\"45873495c9400ee5e2816385809789bc41001868\"] got [1,\"a539d3edb8c563e97322ce87b4951771c3b41cb5\",\"45873495c9400ee5e2816385809789bc41001868\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,\"a418decadf996d7ae532742818d33d682632833f\",\"a418decadf996d7ae532742818d33d682632833f\"] got [1,\"ffd34010b58558a2c3f96559783a40d05966304c\",\"a418decadf996d7ae532742818d33d682632833f\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3294-a-raw-write-over-trailered-commits-carries-other-evidence",
+  "firstPass": "killed",
+  "scenario": "db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts",
+  "check": "control: the same rewind with an untrailered raw write on top is a high alert with the raw-write evidence, naming the bypass as the tip -- expected [1,\"high\",true,\"5da8469548665ee4fed9c75ec4f2b208a892ddf1\"] got [1,\"high\",false,\"5da8469548665ee4fed9c75ec4f2b208a892ddf1\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "control: the same rewind with an untrailered raw write on top is a high alert with the raw-write evidence, naming the bypass as the tip -- expected [1,\"high\",true,\"a58970fc2ff0bc45b72469716a897b6ae2e98d9f\"] got [1,\"high\",false,\"a58970fc2ff0bc45b72469716a897b6ae2e98d9f\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "control: the same rewind with an untrailered raw write on top is a high alert with the raw-write evidence, naming the bypass as the tip -- expected [1,\"high\",true,\"f922eb6778a173e9818f5132ee4e28069e7a7f1e\"] got [1,\"high\",false,\"f922eb6778a173e9818f5132ee4e28069e7a7f1e\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3300-the-boot-check-stores-the-watermark-only-on-first-sight",
+  "firstPass": "killed",
+  "scenario": "db-mainline-landed-batch-with-a-lost-watermark-advance-reads-as-explained-and-a-bypass-in-the-same-window-alerts",
+  "check": "a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,\"fb2ad49eed5815e37eb980fda49d89c825e1057a\",\"fb2ad49eed5815e37eb980fda49d89c825e1057a\"] got [0,\"a17d27b2b8a73240be68495759d6a5a1be08a118\",\"fb2ad49eed5815e37eb980fda49d89c825e1057a\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,\"d51ba647233d8fffc714f67fb8629e43251b9732\",\"d51ba647233d8fffc714f67fb8629e43251b9732\"] got [0,\"39a023835205631f45f4f346aa6c8e2cec1d6b61\",\"d51ba647233d8fffc714f67fb8629e43251b9732\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a landed, trailered range behind the watermark is explained: no alert, the watermark catches up to the tip, and main itself was not moved -- expected [0,\"c226ad52afce42c5f7d0388fb83a9d78533e6ca2\",\"c226ad52afce42c5f7d0388fb83a9d78533e6ca2\"] got [0,\"f6044aeeec5e84093ffa96b2cdad3fc7ef8512f8\",\"c226ad52afce42c5f7d0388fb83a9d78533e6ca2\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3558-a-landing-writes-no-worker-branch",
+  "firstPass": "killed",
+  "scenario": "db-mainline-ledger-worker-branch-column-is-added-once-to-a-table-that-has-the-worker-tip-and-a-landing-then-fills-it-branch-keyed",
+  "check": "it wrote a row with the squash commit, the worker's head and its branch beside the untouched old rows -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"0000000000000000000000000000000000000000\",\"worker_landed_tip\":null,\"worker_branch\":null},{\"tip\":\"22222222222222222222222222222222222",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it wrote a row with the squash commit, the worker's head and its branch beside the untouched old rows -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"0000000000000000000000000000000000000000\",\"worker_landed_tip\":null,\"worker_branch\":null},{\"tip\":\"22222222222222222222222222222222222",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it wrote a row with the squash commit, the worker's head and its branch beside the untouched old rows -- expected [{\"tip\":\"1111111111111111111111111111111111111111\",\"base\":\"0000000000000000000000000000000000000000\",\"worker_landed_tip\":null,\"worker_branch\":null},{\"tip\":\"22222222222222222222222222222222222",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ },
+ {
+  "id": "m3559-a-clean-boot-over-a-stored-watermark-does-not-store",
+  "firstPass": "killed",
+  "scenario": "db-mainline-boot-clean-boot-moves-the-watermark-and-the-next-landing-freezes-trust-once-and-a-move-made-while-down-is-alerted-once-and-re-detected-by-the-next-landing",
+  "check": "a human commit made while down files nothing at boot and the watermark moves to it -- expected [0,\"6b8adf9ef7b996de9b44e4a29e5ca14187db4a09\"] got [0,\"f9213f89a18d3575e2f79386b77cce6a53dc800f\"]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "a human commit made while down files nothing at boot and the watermark moves to it -- expected [0,\"c08c731a27d49d63342f2e238d8c6cade798c0e5\"] got [0,\"20bbfc3f9e5e56d0848fe25a7ed90b909658afec\"]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "a human commit made while down files nothing at boot and the watermark moves to it -- expected [0,\"0ec9a14e79242a5a3cee877f2954470542dfb402\"] got [0,\"b935fd26b75aac40102da6f68997109412766943\"]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "11589260d462d80aa4009beb3704fa4a7bfadbec",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-30T03:13:09.216Z"
+ }
+]

@@ -1,0 +1,172 @@
+RAM-GATE FreePhysicalMemory=3601524KB min=524288KB waited=0s at 2026-12-16T04:01:15.318Z
+judgebox run, commit 2525a106d1f7c625c2f0f5c2385901329707923c tree 75a3ab71b6f44786d1cad7da1c56b08b94eb0e3e (card 0227fdcc, leg mutant, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10359020 kB
+patching file crates/loom-store/src/commondir.rs
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling libc v0.2.191
+   Compiling writeable v0.6.4
+   Compiling litemap v0.8.3
+   Compiling utf_types v1.0.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling serde_core v1.0.229
+   Compiling foldhash v0.2.0
+   Compiling smallvec v1.16.5
+   Compiling hashbrown v0.17.1
+   Compiling syn v3.0.10
+   Compiling shlex v2.0.1
+   Compiling autocfg v1.5.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling num-traits v0.2.19
+   Compiling cc v1.11.2
+   Compiling zmij v1.0.23
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling percent-encoding v2.3.2
+   Compiling itoa v1.0.19
+   Compiling getrandom v0.4.3
+   Compiling libsqlite3-sys v0.40.0
+   Compiling equivalent v1.0.3
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.154
+   Compiling unicode-general-category v1.1.0
+   Compiling indexmap v2.14.2
+   Compiling form_urlencoded v1.2.2
+   Compiling synstructure v0.14.0
+   Compiling errno v0.3.15
+   Compiling syn v2.0.119
+   Compiling cfg-if v1.0.5
+   Compiling pin-project-lite v0.2.17
+   Compiling once_cell v1.21.4
+   Compiling iana-time-zone v0.1.65
+   Compiling tinyvec v1.13.3
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling zerotrie v0.2.5
+   Compiling zerovec v0.11.9
+   Compiling serde_derive v1.0.229
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_provider v2.4.0
+   Compiling icu_collections v2.4.0
+   Compiling memchr v2.8.3
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling thiserror v2.0.21
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling tracing-attributes v0.1.31
+   Compiling url v2.5.8
+   Compiling unicode-normalization v0.1.24
+   Compiling thiserror-impl v2.0.21
+   Compiling tokio-macros v2.7.2
+   Compiling chrono v0.4.45
+   Compiling tracing-core v0.1.36
+   Compiling signal-hook-registry v1.4.8
+   Compiling hashlink v0.12.2
+   Compiling mio v1.2.5
+   Compiling socket2 v0.6.5
+   Compiling fallible-iterator v0.3.0
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/0227fdcc-mutant-3524/crates/loom-fspath)
+   Compiling bytes v1.12.1
+   Compiling bitflags v2.13.2
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/0227fdcc-mutant-3524/crates/loom-contract)
+   Compiling rusqlite v0.43.0
+   Compiling uuid v1.29.2
+   Compiling tokio v1.54.1
+   Compiling tracing v0.1.44
+   Compiling serde_path_to_error v0.1.20
+   Compiling loom-store v0.0.0 (<home>/loom-judge/0227fdcc-mutant-3524/crates/loom-store)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 51.66s
+     Running unittests src/lib.rs (target/debug/deps/loom_store-88043c1f635216b4)
+
+running 21 tests
+test commondir::tests::a_trailing_dot_or_space_is_part_of_the_key_on_every_platform_as_node_path_resolve_keeps_it ... ok
+test commondir::tests::an_empty_path_keeps_the_empty_key_and_never_shares_one_with_the_working_directory ... ok
+test commondir::tests::a_partial_pin_the_live_walk_does_not_confirm_or_with_no_toplevel_refuses_the_bind ... ok
+test commondir::tests::a_pin_records_the_toplevel_and_owner_and_the_index_names_the_path ... ok
+test commondir::tests::a_foreign_pin_is_never_overwritten_but_the_index_row_is_still_written ... ok
+test commondir::tests::a_conflict_needs_a_foreign_pin_whose_toplevel_the_live_walk_does_not_confirm ... ok
+test commondir::tests::backfill_pins_only_unpinned_repos_of_live_and_archived_projects_and_reports_each ... ok
+test commondir::tests::a_partial_pin_naming_the_caller_as_owner_is_owned_and_rewritten ... ok
+test commondir::tests::the_literal_key_drops_trailing_separators_and_dot_segments_and_never_touches_the_filesystem ... FAILED
+test commondir::tests::a_partial_pin_whose_toplevel_the_live_walk_confirms_binds_but_is_never_overwritten ... ok
+test commondir::tests::a_stale_index_row_is_never_a_handoff_target_and_is_deleted_on_sight ... ok
+test commondir::tests::a_stored_value_that_does_not_parse_or_is_json_falsy_is_absent ... ok
+test commondir::tests::a_partial_pin_the_leaving_project_owns_is_released_and_one_another_project_owns_is_not ... ok
+test commondir::tests::an_unresolved_or_empty_path_pins_nothing_and_drops_its_index_row ... ok
+test commondir::tests::registered_paths_cover_live_reserved_and_archived_projects_once_each ... ok
+test commondir::tests::repin_discloses_every_other_live_holder_and_refuses_a_foreign_owner ... ok
+test commondir::tests::repin_checks_conflict_then_walk_then_the_expected_toplevel_and_is_a_no_op_when_unchanged ... ok
+test commondir::tests::the_owner_leaving_hands_the_pin_to_another_registered_holder_and_records_it ... ok
+test commondir::tests::deleting_a_whole_project_skips_its_own_other_repos_as_handoff_targets ... ok
+test commondir::tests::concurrent_repins_of_one_path_have_exactly_one_winner ... ok
+test commondir::tests::a_repin_split_into_check_then_write_lets_both_projects_in ... ok
+
+failures:
+
+---- commondir::tests::the_literal_key_drops_trailing_separators_and_dot_segments_and_never_touches_the_filesystem stdout ----
+
+thread 'commondir::tests::the_literal_key_drops_trailing_separators_and_dot_segments_and_never_touches_the_filesystem' (3405008) panicked at crates/loom-store/src/commondir/tests.rs:27:5:
+assertion `left == right` failed
+  left: "/never/exists/b/../a"
+ right: "/never/exists/a"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    commondir::tests::the_literal_key_drops_trailing_separators_and_dot_segments_and_never_touches_the_filesystem
+
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 1184 filtered out; finished in 15.74s
+
+error: test failed, to rerun pass `-p loom-store --lib`
+     Running tests/home_lock_fork.rs (target/debug/deps/home_lock_fork-daf6bd5cf6464cce)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/home_reclaim.rs (target/debug/deps/home_reclaim-900c7270da07118b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/question_api_names.rs (target/debug/deps/question_api_names-7cb0a60385e93400)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/question_inbox_api_names.rs (target/debug/deps/question_inbox_api_names-c9b4962127e2602c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/two_process.rs (target/debug/deps/two_process-4e6f9ecca98e4873)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+   Doc-tests loom_store
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `-p loom-store --lib`
+MUTANT mutant-c-absolute-without-fold.patch killed
+EXIT=0

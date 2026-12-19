@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6841-the-injected-skills-subtree-counts-as-work-r33",
+  "firstPass": "killed",
+  "scenario": "boot-reconcile-keeps-uncommitted-and-unmerged-worktrees-and-finishes-landed-ones-even-with-injected-skill-noise",
+  "check": "the three landed workers, noisy ones included, are finalized: worktree and branch gone, card done, one merge_done each -- expected {\"landed\":[[false,false],[false,false],[false,false]],\"landedColumns\":[\"done\",\"done\",\"done\"],\"landedMergeDone\":[1,1,1]} got {\"landed\":[[false,false],[false,false],[true,true]],\"landedColumns\"",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the three landed workers, noisy ones included, are finalized: worktree and branch gone, card done, one merge_done each -- expected {\"landed\":[[false,false],[false,false],[false,false]],\"landedColumns\":[\"done\",\"done\",\"done\"],\"landedMergeDone\":[1,1,1]} got {\"landed\":[[false,false],[false,false],[true,true]],\"landedColumns\"",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the three landed workers, noisy ones included, are finalized: worktree and branch gone, card done, one merge_done each -- expected {\"landed\":[[false,false],[false,false],[false,false]],\"landedColumns\":[\"done\",\"done\",\"done\"],\"landedMergeDone\":[1,1,1]} got {\"landed\":[[false,false],[false,false],[true,true]],\"landedColumns\"",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "bcf8d0f337ed0ec090163450d56a95f68f34fbb7",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T15:49:31.622Z"
+ }
+]

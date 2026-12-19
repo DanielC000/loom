@@ -1,0 +1,12 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  db-scheduler-off-leaves-a-due-schedule-alone  with the scheduler off (the judge's default) the status reports it, and a schedule that falls due while the daemon is up is neither fired nor given a manager nor rescheduled over two tick intervals after it fell due (the enabled sibling scenario, same cadence, fires it)  (3 checks, 38858ms)
+        x the due schedule was neither fired nor rescheduled -- expected ["2026-11-18T07:48:27.532Z",null] got ["2026-12-31T23:00:00.000Z","2026-11-18T07:48:29.005Z"]
+        x no schedule_fired event names it and no manager was started in its agent -- expected [0,0] got [1,1]
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped
+
+--- stderr ---
+(node:20408) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7603-solo-advance-files-the-seeded-stray-notice-before-its-compare-and-set-r40",
+  "firstPass": "killed",
+  "scenario": "landing-files-no-seeded-stray-notice-when-the-human-reset-lands-during-its-held-resolver-read-and-the-default-branch-disagrees",
+  "check": "the whole list of mainline events is exactly the reset's own -- expected [{\"projectId\":\"0ae401e7-a44a-40a3-9f5c-aef76af4a43e\",\"repoKey\":\"primary\",\"source\":\"human-reset\",\"severity\":\"low\",\"reset\":true,\"reason\":\"mainline watermark reset by a human\",\"adoptedTrust\":{\"b",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the whole list of mainline events is exactly the reset's own -- expected [{\"projectId\":\"b3f00032-1e8d-4a72-96b3-8053498395c7\",\"repoKey\":\"primary\",\"source\":\"human-reset\",\"severity\":\"low\",\"reset\":true,\"reason\":\"mainline watermark reset by a human\",\"adoptedTrust\":{\"b",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the whole list of mainline events is exactly the reset's own -- expected [{\"projectId\":\"a3a3d858-b42b-44d8-a2a5-2a9f10afe4a6\",\"repoKey\":\"primary\",\"source\":\"human-reset\",\"severity\":\"low\",\"reset\":true,\"reason\":\"mainline watermark reset by a human\",\"adoptedTrust\":{\"b",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "81253c7c237eac67c70682eda4366c8394b5d7c4",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-16T17:57:10.062Z"
+ }
+]

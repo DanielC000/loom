@@ -1,0 +1,21 @@
+RAM-GATE FreePhysicalMemory=3898272KB min=524288KB waited=0s at 2026-12-16T14:28:54.572Z
+judgebox run, commit 048af0fe024eab54fab1c4605e9bd71d477771db tree c1eb10568c1f0380e59ae19dc6cb9d4b26e2130c (card 0cce76a6, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11311504 kB
+Diff in <home>/loom-judge/0cce76a6-fmt-1356/crates/loom/src/orchestration.rs:67:
+         let Plan { scheduler: settings, wake_ms, store, schedule_host, next_fire, wake_host, recovered, draining } = plan;
+         let gates = Gates { pause: self.pause_control(), usage: Arc::clone(&self.usage) };
+         let scheduler = scheduler::boot(settings, store.clone(), schedule_host, next_fire, Some(gates), draining.child_token());
+-        let wake = WakeTicker::start(store, wake_host, Arc::clone(&self.usage), crate::runtime::every(wake_ms, TICK_INTERVAL), recovered, draining.child_token());
++        let wake = WakeTicker::start(
++            store,
++            wake_host,
++            Arc::clone(&self.usage),
++            crate::runtime::every(wake_ms, TICK_INTERVAL),
++            recovered,
++            draining.child_token(),
++        );
+         tracing::info!("[boot] wake-up ticker on (tick {}ms)", loom_contract::number::js_number_text(wake_ms));
+         Tickers { scheduler, wake }
+     }
+EXIT-fmt=1
+EXIT=1

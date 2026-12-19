@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13360852KB min=2621440KB waited=2s at 2026-12-13T22:47:45.604Z
+OK   m1495-a-card-with-a-live-worker-is-claimed-again-by-an-id-prefix  exit=1  killed (rule-3 confirmed) by worker-spawn-on-a-card-with-a-live-worker-is-replayed-for-the-same-manager-refused-for-another-and-new-once-the-worker-is-stopped: x (1p) the same manager's spawn by id prefix is refused with the live-worker text naming the full card id and the first worker -- expected "worker_spa  83s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

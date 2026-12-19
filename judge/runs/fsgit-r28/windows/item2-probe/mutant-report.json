@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m6332-the-batch-commit-gets-no-fallback-identity",
+  "firstPass": "killed",
+  "scenario": "merge-batch-with-no-git-identity-commits-under-the-fallback-identity-and-keeps-the-workers-author",
+  "check": "the batch lands both candidates -- expected [\"pass\",true,2] got [\"skipped\",false,0]",
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "0906a995ec0e1983a56a43dc809929c8c5a23e7d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T12:57:02.848Z"
+ }
+]

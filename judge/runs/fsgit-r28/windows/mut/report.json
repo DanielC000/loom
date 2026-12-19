@@ -1,0 +1,310 @@
+[
+ {
+  "id": "m6494-a-restarted-daemon-does-not-treat-a-terminal-card-as-a-finished-merge",
+  "firstPass": "killed",
+  "scenario": "merge-confirm-after-a-restart-of-an-already-merged-worker-whose-worktree-directory-is-back-mints-a-fresh-op-that-reports-merged-without-the-gate",
+  "check": "(PLANTED directory, after the boot) the re-confirm reports merged true and is a fresh op, not a replay of the first one -- expected [true,null,true] got [false,\"worktree has uncommitted changes (or an unreadable state) when the gate was about to spawn (worktree stamp unreadable at confirm time)\",true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(PLANTED directory, after the boot) the re-confirm reports merged true and is a fresh op, not a replay of the first one -- expected [true,null,true] got [false,\"worktree has uncommitted changes (or an unreadable state) when the gate was about to spawn (worktree stamp unreadable at confirm time)\",true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(PLANTED directory, after the boot) the re-confirm reports merged true and is a fresh op, not a replay of the first one -- expected [true,null,true] got [false,\"worktree has uncommitted changes (or an unreadable state) when the gate was about to spawn (worktree stamp unreadable at confirm time)\",true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0dfa117bff944487dbe996e27f30bc2ac9435614",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T12:57:02.848Z"
+ },
+ {
+  "id": "m6495-the-git-writer-commit-is-not-admitted-through-the-canonical-index-lock",
+  "firstPass": "killed",
+  "scenario": "git-writer-commit-during-a-merge-queues-behind-it-and-finds-nothing-staged-to-steal",
+  "check": "the writer's commit did not answer while the merge's commit was held -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the writer's commit did not answer while the merge's commit was held -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the writer's commit did not answer while the merge's commit was held -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0dfa117bff944487dbe996e27f30bc2ac9435614",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T12:57:02.848Z"
+ },
+ {
+  "id": "m6496-the-git-writer-create-branch-is-not-admitted-through-the-canonical-index-lock",
+  "firstPass": "killed",
+  "scenario": "git-writer-create-branch-during-a-merge-queues-behind-it-and-the-landing-stays-on-the-mainline-branch",
+  "check": "the branch creation did not answer while the merge's commit was held -- expected false got true",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the branch creation did not answer while the merge's commit was held -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the branch creation did not answer while the merge's commit was held -- expected false got true",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0dfa117bff944487dbe996e27f30bc2ac9435614",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T12:57:02.848Z"
+ },
+ {
+  "id": "m6497-the-batch-fast-forward-does-not-check-for-an-index-lock",
+  "firstPass": "killed",
+  "scenario": "merge-batch-refuses-an-index-lock-that-appears-during-its-gate-with-the-real-gate-verdict-and-lands-on-a-re-call",
+  "check": "it is refused as an index-lock refusal after the gate ran once, landing nothing -- expected [false,true,1,[]] got [false,null,1,[]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "it is refused as an index-lock refusal after the gate ran once, landing nothing -- expected [false,true,1,[]] got [false,null,1,[]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "it is refused as an index-lock refusal after the gate ran once, landing nothing -- expected [false,true,1,[]] got [false,null,1,[]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0dfa117bff944487dbe996e27f30bc2ac9435614",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T12:57:02.848Z"
+ },
+ {
+  "id": "m6498-the-worktree-cut-is-not-admitted-through-the-canonical-index-lock",
+  "firstPass": "killed",
+  "scenario": "two-worker-spawns-into-one-repository-cut-their-worktrees-one-after-the-other",
+  "check": "the hook's lines come as START, END of one branch, then START, END of the other, never interleaved -- expected [[\"START\",\"END\",true],[\"START\",\"END\",true]] got [[\"START\",\"START\",false],[\"END\",\"END\",false]]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the hook's lines come as START, END of one branch, then START, END of the other, never interleaved -- expected [[\"START\",\"END\",true],[\"START\",\"END\",true]] got [[\"START\",\"START\",false],[\"END\",\"END\",false]]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the hook's lines come as START, END of one branch, then START, END of the other, never interleaved -- expected [[\"START\",\"END\",true],[\"START\",\"END\",true]] got [[\"START\",\"START\",false],[\"END\",\"END\",false]]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0dfa117bff944487dbe996e27f30bc2ac9435614",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T12:57:02.848Z"
+ },
+ {
+  "id": "m6499-the-batch-pin-follows-the-live-checkout-instead-of-the-watermark",
+  "firstPass": "killed",
+  "scenario": "merge-batch-refuses-a-divert-that-predates-the-batch-and-names-the-watermarks-branch-as-expected",
+  "check": "the batch is refused as a branch divert, landing nothing and starting no fallback -- expected [false,true,[],true] got [true,null,[{\"workerSessionId\":\"c568fbe3-3e99-44b4-9256-7bbde61fc9ef\",\"taskId\":\"cb79fa35-d113-4c6a-ba27-e22140582275\",\"branch\":\"loom/aa1712fc5ba6\",\"sha\":\"e1b3c1c2befd",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the batch is refused as a branch divert, landing nothing and starting no fallback -- expected [false,true,[],true] got [true,null,[{\"workerSessionId\":\"e078aec3-1419-4365-b812-f3dfb73cc7b8\",\"taskId\":\"3b8d924b-c23d-4699-9408-ace28b10a3d3\",\"branch\":\"loom/168f13d08941\",\"sha\":\"b17a96c912b8",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the batch is refused as a branch divert, landing nothing and starting no fallback -- expected [false,true,[],true] got [true,null,[{\"workerSessionId\":\"e309ebf2-11c6-4295-b72a-dc6db91b4181\",\"taskId\":\"62ca9f0f-76cd-469c-8399-3527fae27071\",\"branch\":\"loom/b8b80a57d6b3\",\"sha\":\"02b9a5d58e55",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0dfa117bff944487dbe996e27f30bc2ac9435614",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T12:57:02.848Z"
+ },
+ {
+  "id": "m6500-the-worktrees-folder-is-nested-inside-the-daemon-home",
+  "firstPass": "killed",
+  "scenario": "a-workers-worktree-is-cut-in-a-sibling-of-the-daemon-home-never-inside-the-home-s-own-git-repository",
+  "check": "(PLANTED git repository in the home) the worktree lies under the sibling folder named after the home and is not inside the home -- expected [true,false] got [false,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(PLANTED git repository in the home) the worktree lies under the sibling folder named after the home and is not inside the home -- expected [true,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(PLANTED git repository in the home) the worktree lies under the sibling folder named after the home and is not inside the home -- expected [true,false] got [false,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0dfa117bff944487dbe996e27f30bc2ac9435614",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T12:57:02.848Z"
+ }
+]

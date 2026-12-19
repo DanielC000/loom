@@ -1,0 +1,121 @@
+RAM-GATE FreePhysicalMemory=4470264KB min=524288KB waited=1s at 2026-12-06T10:01:47.766Z
+judgebox run, commit 7160edb5395488830f3c0f418684e89f8e081da5 tree 9d105be624721049a0ed004b4fdcc4113f23810a (card 4fd576b1, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11466836 kB
+Diff in <home>/loom-judge/4fd576b1-fmt-1219/crates/loom/src/boot.rs:124:
+         tracing::info!("[boot] migrated the 'github' capability off the archived npx package to the Loom-managed github-mcp-server binary");
+     }
+     if report.migrated_image_gen_capability {
+-        tracing::info!("[boot] migrated the 'image-gen' capability off the npx-resolved mcp-imagenate package to a Loom-managed npm-pinned install");
++        tracing::info!(
++            "[boot] migrated the 'image-gen' capability off the npx-resolved mcp-imagenate package to a Loom-managed npm-pinned install"
++        );
+     }
+     if report.bumped_image_gen_pin {
+         tracing::info!("[boot] bumped the 'image-gen' capability's pinned mcp-imagenate version to the current pin");
+Diff in <home>/loom-judge/4fd576b1-fmt-1219/crates/loom-store/src/seed/capabilities/tests.rs:9:
+ use crate::Store;
+ 
+ const LEGACY_GITHUB: &str = r#"{"kind":"bundled","command":"npx","args":["-y","@modelcontextprotocol/server-github"]}"#;
+-const LEGACY_IMAGE_GEN: &str = r#"{"kind":"bundled","command":"npx","args":["-y","mcp-imagenate@0.2.1"],"outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#;
++const LEGACY_IMAGE_GEN: &str =
++    r#"{"kind":"bundled","command":"npx","args":["-y","mcp-imagenate@0.2.1"],"outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#;
+ const STALE_IMAGE_GEN: &str = r#"{"kind":"npm-pinned","package":"mcp-imagenate","version":"0.2.1","binRelativeToPackageJson":"dist/index.js","outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#;
+ const CURRENT_IMAGE_GEN: &str = r#"{"kind":"npm-pinned","package":"mcp-imagenate","version":"0.9.0","binRelativeToPackageJson":"dist/index.js","outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#;
+ const CURRENT_GITHUB: &str = r#"{"kind":"github-binary","version":"1.5.0"}"#;
+Diff in <home>/loom-judge/4fd576b1-fmt-1219/crates/loom-store/src/seed/capabilities/tests.rs:54:
+     assert_eq!((github.description.len(), fnv1a64(&github.description)), (372, 0xf788_31b1_bea3_2816), "seed.ts 144");
+ 
+     let image = def_of(&defs, "image-gen");
+-    assert_eq!((image.name.as_str(), image.transport.as_str(), image.kind.as_str()), ("Image Generation (Gemini/Imagen)", "stdio", "npm-pinned"));
++    assert_eq!(
++        (image.name.as_str(), image.transport.as_str(), image.kind.as_str()),
++        ("Image Generation (Gemini/Imagen)", "stdio", "npm-pinned")
++    );
+     assert_eq!(image.provision_json, CURRENT_IMAGE_GEN, "seed.ts 166 to 172, pin at 96");
+     assert_eq!(image.tool_allowlist_json, r#"["mcp__image-gen__generate_image"]"#, "seed.ts 180, decision b7d6b7f3");
+     assert_eq!((image.wants_scratch_dir, image.requires_connection), (true, true));
+Diff in <home>/loom-judge/4fd576b1-fmt-1219/crates/loom-store/src/seed/capabilities/tests.rs:147:
+         ("bundled", r#"{"kind":"bundled","command":"npx","args":["-y","mcp-imagenate@0.9.0"],"outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#),
+         ("bundled", r#"{"kind":"bundled","command":"npx","args":["-y","mcp-imagenate@0.2.1"]}"#),
+         ("bundled", r#"{"kind":"bundled","command":"npx","args":["-y","mcp-imagenate@0.2.1"],"outputDirEnvVar":"OTHER"}"#),
+-        ("bundled", r#"{"kind":"bundled","command":"node","args":["-y","mcp-imagenate@0.2.1"],"outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#),
++        (
++            "bundled",
++            r#"{"kind":"bundled","command":"node","args":["-y","mcp-imagenate@0.2.1"],"outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#,
++        ),
+         ("bundled", r#"{"kind":"bundled","command":"npx","args":["mcp-imagenate@0.2.1"],"outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#),
+         ("bundled", "{"),
+         ("npm-pinned", LEGACY_IMAGE_GEN),
+Diff in <home>/loom-judge/4fd576b1-fmt-1219/crates/loom-store/src/seed/capabilities/tests.rs:170:
+     assert!(!bump_image_gen_pin(&conn).unwrap());
+ 
+     let cases = [
+-        ("npm-pinned", r#"{"kind":"npm-pinned","package":"mcp-imagenate","version":"0.5.0","binRelativeToPackageJson":"dist/index.js","outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#),
+-        ("npm-pinned", r#"{"kind":"npm-pinned","package":"other","version":"0.2.1","binRelativeToPackageJson":"dist/index.js","outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#),
+-        ("npm-pinned", r#"{"kind":"npm-pinned","package":"mcp-imagenate","version":"0.2.1","binRelativeToPackageJson":"bin/x.js","outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#),
++        (
++            "npm-pinned",
++            r#"{"kind":"npm-pinned","package":"mcp-imagenate","version":"0.5.0","binRelativeToPackageJson":"dist/index.js","outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#,
++        ),
++        (
++            "npm-pinned",
++            r#"{"kind":"npm-pinned","package":"other","version":"0.2.1","binRelativeToPackageJson":"dist/index.js","outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#,
++        ),
++        (
++            "npm-pinned",
++            r#"{"kind":"npm-pinned","package":"mcp-imagenate","version":"0.2.1","binRelativeToPackageJson":"bin/x.js","outputDirEnvVar":"NANO_BANANA_OUTPUT_DIR"}"#,
++        ),
+         ("npm-pinned", r#"{"kind":"npm-pinned","package":"mcp-imagenate","version":"0.2.1","binRelativeToPackageJson":"dist/index.js"}"#),
+         ("npm-pinned", "[1]"),
+         ("bundled", STALE_IMAGE_GEN),
+Diff in <home>/loom-judge/4fd576b1-fmt-1219/crates/loom-store/src/seed/capabilities/tests.rs:197:
+         let (store, home) = booted(if dev { "cap-dev" } else { "cap-nodev" }).await;
+         let first = store.seed_boot(dev, "/loom-home".into(), Walks::new()).await.unwrap();
+         assert!(first.warnings.is_empty(), "{:?}", first.warnings);
+-        assert_eq!(seed_report_shape(&first), (vec!["github".into(), "image-gen".into(), "shadcn".into()], false, false, false), "dev={dev}");
++        assert_eq!(
++            seed_report_shape(&first),
++            (vec!["github".into(), "image-gen".into(), "shadcn".into()], false, false, false),
++            "dev={dev}"
++        );
+         let rows = store.capability_defs_list().await.unwrap();
+         assert_eq!(rows.len(), 3);
+ 
+Diff in <home>/loom-judge/4fd576b1-fmt-1219/crates/loom-store/src/seed/capabilities/tests.rs:206:
+         let second = store.seed_boot(dev, "/loom-home".into(), Walks::new()).await.unwrap();
+         assert_eq!(seed_report_shape(&second), (Vec::new(), false, false, false), "dev={dev}");
+         assert_eq!(store.capability_defs_list().await.unwrap(), rows, "the second boot rewrote nothing, dev={dev}");
+-        per_state.push(rows.into_iter().map(|r| (r.slug, r.kind, r.provision_json, r.tool_allowlist_json, r.description)).collect::<Vec<_>>());
++        per_state
++            .push(rows.into_iter().map(|r| (r.slug, r.kind, r.provision_json, r.tool_allowlist_json, r.description)).collect::<Vec<_>>());
+     }
+     assert_eq!(per_state[0], per_state[1], "nothing in the catalogue is LOOM_DEV-gated");
+ }
+Diff in <home>/loom-judge/4fd576b1-fmt-1219/crates/loom-store/src/seed/capabilities.rs:102:
+ 
+ /// `args` is exactly these strings, in order.
+ fn args_are(recipe: &Value, expected: &[&str]) -> bool {
+-    recipe.get("args").and_then(Value::as_array).is_some_and(|args| {
+-        args.len() == expected.len() && args.iter().zip(expected).all(|(got, want)| got.as_str() == Some(*want))
+-    })
++    recipe
++        .get("args")
++        .and_then(Value::as_array)
++        .is_some_and(|args| args.len() == expected.len() && args.iter().zip(expected).all(|(got, want)| got.as_str() == Some(*want)))
+ }
+ 
+ fn is_legacy_npx_github(recipe: &Value) -> bool {
+Diff in <home>/loom-judge/4fd576b1-fmt-1219/crates/loom-store/src/seed.rs:58:
+             let capabilities = best_effort(&mut warnings, "capability catalog seed", || capabilities::seed_default_capabilities(conn));
+             let migrated_github_capability =
+                 best_effort(&mut warnings, "github capability provisioning migration", || capabilities::migrate_github_to_binary(conn));
+-            let migrated_image_gen_capability =
+-                best_effort(&mut warnings, "image-gen capability provisioning migration", || capabilities::migrate_image_gen_to_npm_pinned(conn));
++            let migrated_image_gen_capability = best_effort(&mut warnings, "image-gen capability provisioning migration", || {
++                capabilities::migrate_image_gen_to_npm_pinned(conn)
++            });
+             let bumped_image_gen_pin =
+                 best_effort(&mut warnings, "image-gen npm-pinned version bump migration", || capabilities::bump_image_gen_pin(conn));
+             let renamed_setup_home = best_effort(&mut warnings, "setup-home rename", || setup::rename_legacy_home(conn));
+EXIT-fmt=1
+EXIT=1

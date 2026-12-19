@@ -1,0 +1,90 @@
+[
+ {
+  "id": "m6773-the-merged-commit-map-cache-ignores-the-base-r32-three-workers",
+  "firstPass": "killed",
+  "scenario": "boot-sweep-reads-two-bases-for-one-repository-when-two-projects-share-its-path",
+  "check": "project 2's worker, read against the checked-out stray branch, was finalized -- expected [1,\"done\",false] got [0,\"review\",true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "project 2's worker, read against the checked-out stray branch, was finalized -- expected [1,\"done\",false] got [0,\"review\",true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "project 2's worker, read against the checked-out stray branch, was finalized -- expected [1,\"done\",false] got [0,\"review\",true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "837670f67e9cacb70a54329ec5ab6f007ca7898e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T01:56:32.503Z"
+ },
+ {
+  "id": "m6774-the-batch-build-gate-event-duration-is-recomputed-at-settle-r32",
+  "firstPass": "killed",
+  "scenario": "merge-batch-retry-keeps-its-gate-slot-so-a-merge-queued-from-another-project-waits-behind-it",
+  "check": "the row and the settled op carry the first attempt's own time read while the retry was held, and the total span is longer (TS L233-L235) -- expected [true,true,true,true] got [false,true,true,true]",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "the row and the settled op carry the first attempt's own time read while the retry was held, and the total span is longer (TS L233-L235) -- expected [true,true,true,true] got [false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "the row and the settled op carry the first attempt's own time read while the retry was held, and the total span is longer (TS L233-L235) -- expected [true,true,true,true] got [false,true,true,true]",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "837670f67e9cacb70a54329ec5ab6f007ca7898e",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-10T01:56:32.503Z"
+ }
+]

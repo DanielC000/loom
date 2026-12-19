@@ -1,0 +1,11 @@
+--- a/judge/ci/request.mjs
++++ b/judge/ci/request.mjs
+@@ -73,7 +73,7 @@
+     const chunks = req.chunks ?? Array.from({ length: req.shards }, (_, i) => i);
+     for (const os of req.oses) for (const i of chunks) include.push({ os, runner: RUNNERS[os], kind: "chunk", shard: i, shards: req.shards, name: `${os}-chunk-${i}-of-${req.shards}` });
+   } else if (req.mode === "cargo") {
+-    for (const os of req.oses) include.push({ os, runner: RUNNERS[os], kind: "cargo", name: `${os}-cargo`, timeoutMinutes: CARGO_TIMEOUT_MINUTES, ...(req.workspace ? { workspace: true } : { packages: req.packages }), ...(req.testFilter ? { testFilter: req.testFilter } : {}) });
++    for (const os of req.oses) include.push({ os, runner: RUNNERS[os], kind: "cargo", name: `${os}-cargo-${(req.packages ?? ["workspace"]).join("-")}`, timeoutMinutes: CARGO_TIMEOUT_MINUTES, ...(req.workspace ? { workspace: true } : { packages: req.packages }), ...(req.testFilter ? { testFilter: req.testFilter } : {}) });
+   } else if (req.mode === "scenarios") {
+     for (const os of req.oses) include.push({ os, runner: RUNNERS[os], kind: "scenarios", target: req.target, ids: req.scenarios, name: `${os}-scenarios`, timeoutMinutes: SCENARIOS_TIMEOUT_MINUTES });
+   } else {

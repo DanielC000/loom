@@ -1,0 +1,17 @@
+sourceTree=9457db6f98689c83f4f5841e4eda4c2e57ad422c
+snapshotTree=f7cfd7cf59976dfe6a60460ef9507eea094ee59e
+jobsPlanned=1
+mode=cargo
+tag=cargo
+oses=windows
+packages=loom-store
+locked=true
+testFilter=recycle_finish::tests,recycle_guard::tests::the_settle_marker_leaves_in_the_transaction,recycle_guard::tests::a_claim_clears_only_the_marker
+expectTests=recycle_finish::tests::a_predecessor_with_no_row_is_not_listed,recycle_finish::tests::a_recovered_event_naming_the_successor_finishes_it_and_another_successors_does_not,recycle_finish::tests::a_resolved_lineage_is_not_owed,recycle_finish::tests::a_retired_successor_without_a_completion_is_unfinished,recycle_finish::tests::the_read_can_be_scoped_to_one_predecessor,recycle_finish::tests::the_anti_join_probes_the_indexes,recycle_finish::tests::a_pair_a_boot_marker_names_is_left_to_that_boot_reconcile,recycle_finish::tests::a_stranded_or_consolidated_completion_finishes_it_too,recycle_finish::tests::the_rust_predicate_and_the_sql_agree_on_every_completion,recycle_guard::tests::the_settle_marker_leaves_in_the_transaction_that_retires_the_successor,recycle_guard::tests::a_claim_clears_only_the_marker_naming_its_own_successor
+expectOses=windows
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-cargo	EXIT=0	tests=11 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=823bb90072132f19c230401c03cf4d0f629dc8e2	run=49094403108.1

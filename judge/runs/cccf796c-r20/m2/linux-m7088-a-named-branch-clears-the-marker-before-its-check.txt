@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10638916KB min=2621440KB waited=0s at 2026-12-12T09:13:37.595Z
+OK   m7088-a-named-branch-clears-the-marker-before-its-check  exit=1  killed (rule-3 confirmed) by db-boot-sweep-files-one-finalize-withheld-event-and-nudge-per-break-not-per-worker-or-boot-and-files-again-after-a-repair: x boot 5 over the same deleted-branch break: still two events in all, no nudge, and the marker is the one boot 4 stored -- expected [2,0,{"cause":"ref  1121s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=5170584KB min=524288KB waited=0s at 2026-12-11T02:44:48.407Z
+judgebox run, commit 5ca6a02a0d442c85495c6ad50922bd2f73cb6a5f tree 874e752b83bb49f28ad9313905059e0bc1e44ae0 (card 2d4a5938, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 9475092 kB
+== control (unmutated): loom-contract lib a_precomposed_stroke  ran=1 failed=0
+== m6989 l-with-stroke-reads-as-x  file=crates/loom-contract/src/current_plan/frame_tables.rs  filter=a_precomposed_stroke
+-      (0x0142, 'l'),
++      (0x0142, 'x'),
+m6989 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::a_precomposed_stroke_or_hook_letter_is_escaped_in_the_slot_of_the_letter_it_imitates ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 389 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::a_precomposed_stroke_or_hook_letter_is_escaped_in_the_slot_of_the_letter_it_imitates' (2628365) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:218:5:
+== m6990 t-with-stroke-reads-as-x  file=crates/loom-contract/src/current_plan/frame_tables.rs  filter=a_precomposed_stroke
+-      (0x0167, 't'),
++      (0x0167, 'x'),
+m6990 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::a_precomposed_stroke_or_hook_letter_is_escaped_in_the_slot_of_the_letter_it_imitates ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 389 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::a_precomposed_stroke_or_hook_letter_is_escaped_in_the_slot_of_the_letter_it_imitates' (2628806) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:218:5:
+== m6991 d-with-stroke-reads-as-x  file=crates/loom-contract/src/current_plan/frame_tables.rs  filter=a_precomposed_stroke
+-      (0x0111, 'd'),
++      (0x0111, 'x'),
+m6991 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::a_precomposed_stroke_or_hook_letter_is_escaped_in_the_slot_of_the_letter_it_imitates ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 389 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::a_precomposed_stroke_or_hook_letter_is_escaped_in_the_slot_of_the_letter_it_imitates' (2629338) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:218:5:
+== m6992 o-with-stroke-reads-as-x  file=crates/loom-contract/src/current_plan/frame_tables.rs  filter=a_precomposed_stroke
+-      (0x00F8, 'o'),
++      (0x00F8, 'x'),
+m6992 KILLED ran=1 failed=1
+test current_plan::neutralise::tests::a_precomposed_stroke_or_hook_letter_is_escaped_in_the_slot_of_the_letter_it_imitates ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 389 filtered out; finished in 0.00s
+thread 'current_plan::neutralise::tests::a_precomposed_stroke_or_hook_letter_is_escaped_in_the_slot_of_the_letter_it_imitates' (2629661) panicked at crates/loom-contract/src/current_plan/neutralise/tests.rs:218:5:
+EXIT-mutants=0
+EXIT=0

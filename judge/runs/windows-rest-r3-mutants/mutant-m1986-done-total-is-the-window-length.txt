@@ -1,0 +1,13 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  rest-board-done-window-trims-only-the-terminal-lane-and-fails-open  GET /api/projects/:id/board with ?doneLimit=N ships the N most recently done cards of the terminal-role lane (whatever its key) newest first with the lane's true doneTotal and the limit echoed, leaves every other lane whole, a limit past the lane returns it all and 0 is a real empty window, a fraction floors, a malformed limit answers the exact bytes of the no-parameter board, which carries no window keys, and a parent's child counts ignore the window  (12 checks, 2337ms)
+        x doneTotal is the lane's true length and doneLimit echoes the window -- expected [12,5] got [5,5]
+        x doneLimit=0 is a real empty window -- expected [0,12,0] got [0,0,0]
+        x the terminal-role lane is windowed whatever its key, newest first, and its total is reported -- expected [["s6","s5"],7] got [["s6","s5"],2]
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck
+
+--- stderr ---
+(node:21152) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT=1

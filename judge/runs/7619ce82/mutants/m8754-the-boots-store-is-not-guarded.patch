@@ -1,0 +1,9 @@
+--- a/crates/loom/src/home_guard.rs
++++ b/crates/loom/src/home_guard.rs
+@@ -52,5 +52,5 @@
+     /// a guard built earlier would read every write as released.
+     pub fn guard_skills(&self, store: SkillStore, _cleared: &HomeClearance) -> SkillStore {
+-        store.guarded(Arc::new(self.clone()))
++        store
+     }
+

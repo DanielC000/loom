@@ -1,0 +1,7 @@
+RAM-GATE FreePhysicalMemory=4250848KB min=2621440KB waited=0s at 2026-12-08T07:58:47.557Z
+BAD  m6330-a-merged-worker-with-a-lingering-worktree-directory-is-not-idempotent  exit=0  SURVIVED  34s
+OK   m6332-the-batch-commit-gets-no-fallback-identity  exit=1  killed (rule-3 confirmed) by merge-batch-with-no-git-identity-commits-under-the-fallback-identity-and-keeps-the-workers-author: x the batch lands both candidates -- expected ["pass",true,2] got ["skipped",false,0]  434s
+OK   m6333-control-identity-fsgit-r27-batch-and-landing-scenarios  exit=0  (control: must be green)  484s
+
+1/2 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

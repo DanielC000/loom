@@ -1,0 +1,72 @@
+RAM-GATE FreePhysicalMemory=4697708KB min=524288KB waited=1s at 2026-12-10T13:22:14.473Z
+judgebox run, commit 1e09fb4231561150ec501e65abb3b52e19917269 tree dd4b648a94872426c56066cf0a359c39f739f484 (card 052e6315, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11001888 kB
+Diff in <home>/loom-judge/052e6315-fmt-20234/crates/loom/src/canonical_git/tests.rs:322:
+     let env: EnvVars = vec![kv("ONLY", "this")];
+     let command = canonical_command(Path::new("/r/repo"), &env, &["-c".to_owned(), "x=y".to_owned()], &["status", "--porcelain"]);
+     let args: Vec<_> = command.get_args().map(|a| a.to_string_lossy().into_owned()).collect();
+-    let expected: Vec<String> =
+-        CANONICAL_CONFIG.iter().flat_map(|c| ["-c".to_owned(), (*c).to_owned()]).chain(["-c", "x=y", "status", "--porcelain"].map(String::from)).collect();
++    let expected: Vec<String> = CANONICAL_CONFIG
++        .iter()
++        .flat_map(|c| ["-c".to_owned(), (*c).to_owned()])
++        .chain(["-c", "x=y", "status", "--porcelain"].map(String::from))
++        .collect();
+     assert_eq!(args, expected);
+     assert!(CANONICAL_CONFIG.contains(&"diff.autoRefreshIndex=false"));
+-    let envs: Vec<_> = command.get_envs().map(|(k, v)| (k.to_string_lossy().into_owned(), v.map(|v| v.to_string_lossy().into_owned()))).collect();
++    let envs: Vec<_> =
++        command.get_envs().map(|(k, v)| (k.to_string_lossy().into_owned(), v.map(|v| v.to_string_lossy().into_owned()))).collect();
+     assert_eq!(envs, vec![("ONLY".to_owned(), Some("this".to_owned()))]);
+ }
+ 
+Diff in <home>/loom-judge/052e6315-fmt-20234/crates/loom-setup-host/src/git/run/tests.rs:57:
+     let started = Instant::now();
+     let result = run_bounded(fixture("hold"), Duration::from_millis(300));
+     assert_eq!(result.unwrap_err(), RunError::Timeout);
+-    assert!(started.elapsed() < HOLD / 2, "the call returned at its bound with the child killed, not at the child's end: {:?}", started.elapsed());
++    assert!(
++        started.elapsed() < HOLD / 2,
++        "the call returned at its bound with the child killed, not at the child's end: {:?}",
++        started.elapsed()
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/052e6315-fmt-20234/crates/loom-setup-host/src/git/run/tests.rs:66:
+     let started = Instant::now();
+     let result = run_bounded(fixture("grandchild"), bound);
+     assert_eq!(result.unwrap_err(), RunError::Timeout);
+-    assert!(started.elapsed() < HOLD / 2, "returned at the bound plus a small grace, not when the descendant ended: {:?}", started.elapsed());
++    assert!(
++        started.elapsed() < HOLD / 2,
++        "returned at the bound plus a small grace, not when the descendant ended: {:?}",
++        started.elapsed()
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/052e6315-fmt-20234/crates/loom-setup-host/src/git/tests.rs:224:
+     for i in 0..FILES {
+         std::fs::write(dir.join(format!("f{i}.txt")), "x\n").unwrap();
+     }
+-    for args in [&["add", "-A"][..], &["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "commit", "-q", "-m", "first"]] {
++    for args in
++        [&["add", "-A"][..], &["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "commit", "-q", "-m", "first"]]
++    {
+         assert_eq!(git.run(&dir, args).unwrap().code, Some(0), "git {args:?}");
+     }
+     (dir, git)
+Diff in <home>/loom-judge/052e6315-fmt-20234/crates/loom-setup-host/src/lib.rs:14:
+ 
+ pub use bootstrap::{bootstrap_project_dir, ensure_vault_root, remove_created, DECISION_RECORD_README};
+ pub use git::{
+-    check_commit_identity, commit_identity_host_warning, git_init, origin_host, read_only_env, run_bounded, Git, GitOutput, RealGit, RunError,
+-    GIT_TIMEOUT, SCRUBBED_GIT_ENV,
++    check_commit_identity, commit_identity_host_warning, git_init, origin_host, read_only_env, run_bounded, Git, GitOutput, RealGit,
++    RunError, GIT_TIMEOUT, SCRUBBED_GIT_ENV,
+ };
+ pub use target::{project_init_leaf, resolve_project_init_target, slugify_project_dir};
+ 
+EXIT-fmt=1
+EXIT=1

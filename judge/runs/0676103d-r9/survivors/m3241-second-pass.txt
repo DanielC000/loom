@@ -1,0 +1,5 @@
+mem=3831416
+OK   m3240-a-torn-latch-at-the-key-an-unresolvable-repository-walks-up-to-is-no-longer-attributed-to-it  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-attributes-a-torn-latch-at-the-key-of-a-repository-that-is-not-registered-to-the-missing-folder-inside-it-and-holds-no-unrelated-repository: x (boot) the torn latch is attributed to X, listed as a placeholder for it, and Z is not held -- expected [true,true,null,1] got [true,true,{"id":"cf6  21s
+BAD  m3241-a-torn-latch-healed-in-place-is-deleted-afterwards-as-a-migrated-source  exit=0  SURVIVED  5s
+
+1/2 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)

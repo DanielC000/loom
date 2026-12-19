@@ -1,0 +1,6 @@
+original	new	sha256
+judge-linux-scenarios\linux-scenarios-provenance.txt	linux-scenarios-provenance.txt	217ce7bb0a50b5185077c87a83af95c48202f67e9319eec99a4fddd876f824a1
+judge-linux-scenarios\linux-scenarios.txt	linux-scenarios.txt	781658122ffa6fc1faf691ae6ac017f13562c00f3721f424eedf867635c8c5ca
+judge-windows-scenarios\windows-scenarios-provenance.txt	windows-scenarios-provenance.txt	a9640590f61dcc5854f9ad8c15f8a8b99851d0c717ed7d02652a414bbf43f284
+judge-windows-scenarios\windows-scenarios.txt	windows-scenarios.txt	8e83164656b89ce994374fe23848f08fc8a934decdfcd0e9dfbd5c3b40393454
+SUMMARY.txt	SUMMARY.txt	8ebf35cbb17f53ca13a5b76079b65df891244812ae03823a62ca25890c4180b4

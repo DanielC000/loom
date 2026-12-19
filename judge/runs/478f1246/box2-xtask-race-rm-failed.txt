@@ -1,0 +1,4 @@
+RAM-GATE FreePhysicalMemory=3762388KB min=524288KB waited=0s at 2026-12-16T16:26:15.385Z
+judgebox run, commit 491b4c9c86a2e5c71516fdb676e13f5fb9af0979 (card 478f1246, leg xtask idle 100, --locked, nice 10, TMPDIR outside the checkout)
+rm: cannot remove '<home>/loom-judge/478f1246-box/target/debug/deps': Directory not empty
+EXIT=1

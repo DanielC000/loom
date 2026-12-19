@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m2377-the-merge-parked-notice-grows-a-trailing-sentence",
+  "firstPass": "killed",
+  "scenario": "idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action",
+  "check": "(a) the whole notice is read to its closing sentence, past the merge-done tag it names, and the span ends with that sentence -- [loom:worker-idle] worker 8a515a3a-524b-4866-b125-d92ddd887ac1 (task 350",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(a) the whole notice is read to its closing sentence, past the merge-done tag it names, and the span ends with that sentence -- [loom:worker-idle] worker 6c2a2968-8419-4c02-b377-4a26760b58ab (task b66",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(a) the whole notice is read to its closing sentence, past the merge-done tag it names, and the span ends with that sentence -- [loom:worker-idle] worker d05655c2-2016-45ee-9f77-56e8f55ccc72 (task 082",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "0e177cf57b48b9861f92a02c0c9b1e515f89fa2a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-23T22:33:47.175Z"
+ }
+]

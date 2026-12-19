@@ -1,0 +1,287 @@
+RAM-GATE FreePhysicalMemory=2629216KB min=524288KB waited=0s at 2026-12-08T04:24:03.101Z
+judgebox run, commit 381a81e65de3ad527bced9ade4ccbc4ac01597df tree a2c0514c6c342e9d852aa4815630d930a344cc17 (card 1c8076fe, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 11437776 kB
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-contract/src/lib.rs:29:
+ pub mod seed_text;
+ pub mod session;
+ pub mod task;
+-pub mod usage;
+ #[cfg(any(test, feature = "test-support"))]
+ pub mod test_support;
++pub mod usage;
+ pub mod workflow_template;
+ pub mod worktree_keys;
+ 
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/lib.rs:119:
+ pub use queued_messages::Resolution;
+ pub use recycle::{HaltedReparent, PendingLineage};
+ pub use reserved_home::{HomePage, SetupFacts};
+-pub use rusqlite::Transaction;
+ pub use run_events::RUN_EVENTS_DEFAULT_LIMIT;
+ pub use runs::{RunClaim, RunFailure, RunInsertError, RunTeardown};
++pub use rusqlite::Transaction;
+ pub use seed::{LeadUpgrade, RetireOperatorResult, SeedReport};
+ pub use session_archive::ArchivedPage;
+ pub use session_lifecycle::{CutBaseRestamp, LifecycleWrite, Retirement, RetirementEvent, SessionDeleted};
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/run_events.rs:34:
+ 
+ /// Newest first; events written in the same instant list in reverse insertion order.
+ pub(crate) fn list_run_events(conn: &Connection, project_id: &str, limit: i64) -> Result<Vec<RunEvent>, StoreError> {
+-    query_all(conn, "SELECT * FROM run_events WHERE project_id = ? ORDER BY created_at DESC, rowid DESC LIMIT ?", params![project_id, limit], event_from_row)
++    query_all(
++        conn,
++        "SELECT * FROM run_events WHERE project_id = ? ORDER BY created_at DESC, rowid DESC LIMIT ?",
++        params![project_id, limit],
++        event_from_row,
++    )
+ }
+ 
+ impl Store {
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/run_usage/tests.rs:24:
+     }
+     conn.execute("UPDATE projects SET name = 'Proj' WHERE id = 'p'", []).unwrap();
+     conn.execute("UPDATE agents SET name = 'Dev' WHERE id = 'a'", []).unwrap();
+-    run(&conn, "r1", "p", "a", "2026-01-02T00:00:00.000Z", Some(json!({"inputTokens": 10, "outputTokens": 1, "cacheCreationTokens": 2, "cacheReadTokens": 3, "costUsd": 0.5})));
++    run(
++        &conn,
++        "r1",
++        "p",
++        "a",
++        "2026-01-02T00:00:00.000Z",
++        Some(json!({"inputTokens": 10, "outputTokens": 1, "cacheCreationTokens": 2, "cacheReadTokens": 3, "costUsd": 0.5})),
++    );
+     run(&conn, "r2", "p", "a", "2026-01-03T00:00:00.000Z", Some(json!({"inputTokens": 32, "costUsd": 0.5})));
+     run(&conn, "in-flight", "p", "a", "2026-01-03T00:00:00.000Z", None);
+     run(&conn, "old", "p", "a", "2026-01-01T00:00:00.000Z", Some(json!({"inputTokens": 1000, "costUsd": 100})));
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/run_usage/tests.rs:58:
+     assert_eq!(projects, [("q", 1), ("p", 2)], "the costlier project first");
+     assert_eq!(usage.by_project[1].project_name.as_deref(), Some("Proj"));
+     let agent = &usage.by_agent[1];
+-    assert_eq!((agent.agent_id.as_str(), agent.agent_name.as_deref(), agent.project_id.as_deref(), agent.project_name.as_deref()), ("a", Some("Dev"), Some("p"), Some("Proj")));
++    assert_eq!(
++        (agent.agent_id.as_str(), agent.agent_name.as_deref(), agent.project_id.as_deref(), agent.project_name.as_deref()),
++        ("a", Some("Dev"), Some("p"), Some("Proj"))
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/runs/tests.rs:111:
+     let conn = seeded();
+     insert_run(&conn, &keyed("a", "k", "i")).unwrap();
+     assert!(matches!(insert_run(&conn, &keyed("b", "k", "i")), Err(RunInsertError::IdempotencyConflict)));
+-    assert!(matches!(insert_run(&conn, &run("a", "2026-01-01T00:00:00.000Z")), Err(RunInsertError::Store(_))), "a duplicate id is not an idempotency conflict");
++    assert!(
++        matches!(insert_run(&conn, &run("a", "2026-01-01T00:00:00.000Z")), Err(RunInsertError::Store(_))),
++        "a duplicate id is not an idempotency conflict"
++    );
+     fail_run(&conn, "a", "boom", RunFailure::Failed, None).unwrap();
+     insert_run(&conn, &keyed("b", "k", "i")).unwrap();
+     insert_run(&conn, &keyed("c", "k2", "i")).unwrap();
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/runs/tests.rs:152:
+     insert_run(&conn, &AgentRun { started_at: Some("2026-01-01T00:00:05.000Z".into()), ..run("r", "2026-01-01T00:00:00.000Z") }).unwrap();
+     set_run_status(&conn, "r", "running", None).unwrap();
+     let read = get_run(&conn, "r").unwrap().unwrap();
+-    assert_eq!((read.status.as_str(), read.started_at.as_deref()), ("running", Some("2026-01-01T00:00:05.000Z")), "a status change keeps started_at");
++    assert_eq!(
++        (read.status.as_str(), read.started_at.as_deref()),
++        ("running", Some("2026-01-01T00:00:05.000Z")),
++        "a status change keeps started_at"
++    );
+     set_run_status(&conn, "r", "starting", Some("2026-01-02T00:00:00.000Z")).unwrap();
+     assert_eq!(stored(&conn, "started_at", "r").as_deref(), Some("2026-01-02T00:00:00.000Z"));
+ }
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/runs/tests.rs:165:
+     }
+     record_run_result(&conn, "a", &json!({"answer": 42}), Some("2026-02-01T00:00:00.000Z")).unwrap();
+     let a = get_run(&conn, "a").unwrap().unwrap();
+-    assert_eq!((a.status.as_str(), a.result, a.ended_at.as_deref()), ("completed", json!({"answer": 42}), Some("2026-02-01T00:00:00.000Z")));
++    assert_eq!(
++        (a.status.as_str(), a.result, a.ended_at.as_deref()),
++        ("completed", json!({"answer": 42}), Some("2026-02-01T00:00:00.000Z"))
++    );
+     record_run_result(&conn, "b", &Value::Null, None).unwrap();
+     assert_eq!(stored(&conn, "result_json", "b").as_deref(), Some("null"), "a null result is stored as the text null, not SQL NULL");
+     assert!(stored(&conn, "ended_at", "b").is_some_and(|t| t.ends_with('Z')), "an absent end time is the clock");
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/runs/tests.rs:172:
+-    for (id, status, name) in [("c", RunFailure::Failed, "failed"), ("d", RunFailure::TimedOut, "timed_out"), ("e", RunFailure::Cancelled, "cancelled")] {
++    for (id, status, name) in
++        [("c", RunFailure::Failed, "failed"), ("d", RunFailure::TimedOut, "timed_out"), ("e", RunFailure::Cancelled, "cancelled")]
++    {
+         fail_run(&conn, id, "why", status, Some("2026-03-01T00:00:00.000Z")).unwrap();
+         let read = get_run(&conn, id).unwrap().unwrap();
+-        assert_eq!((read.status.as_str(), read.error.as_deref(), read.ended_at.as_deref()), (name, Some("why"), Some("2026-03-01T00:00:00.000Z")));
++        assert_eq!(
++            (read.status.as_str(), read.error.as_deref(), read.ended_at.as_deref()),
++            (name, Some("why"), Some("2026-03-01T00:00:00.000Z"))
++        );
+     }
+ }
+ 
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/runs/tests.rs:182:
+     insert_run(&conn, &run("r", "2026-01-01T00:00:00.000Z")).unwrap();
+     record_run_result(&conn, "r", &json!(1), None).unwrap();
+     fail_run(&conn, "r", "late", RunFailure::Cancelled, None).unwrap();
+-    assert_eq!(get_run(&conn, "r").unwrap().map(|r| r.status), Some("cancelled".into()), "TS has no terminal guard; see docs/cutover-notes.md");
++    assert_eq!(
++        get_run(&conn, "r").unwrap().map(|r| r.status),
++        Some("cancelled".into()),
++        "TS has no terminal guard; see docs/cutover-notes.md"
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/runs/tests.rs:189:
+ fn a_teardown_patch_changes_only_the_columns_it_names() {
+     let conn = seeded();
+-    insert_run(&conn, &AgentRun { usage: json!({"turns": 1}), transcript_ref: Some("t0".into()), ..run("r", "2026-01-01T00:00:00.000Z") }).unwrap();
++    insert_run(&conn, &AgentRun { usage: json!({"turns": 1}), transcript_ref: Some("t0".into()), ..run("r", "2026-01-01T00:00:00.000Z") })
++        .unwrap();
+     set_run_teardown(&conn, "r", &RunTeardown::default()).unwrap();
+     set_run_teardown(&conn, "r", &RunTeardown { usage: Some(json!({"turns": 2})), transcript_ref: None }).unwrap();
+     let read = get_run(&conn, "r").unwrap().unwrap();
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/runs/tests.rs:212:
+     ] {
+         insert_run(&conn, &AgentRun { status: status.into(), key_id: Some("k".into()), ..run(id, at) }).unwrap();
+     }
+-    insert_run(&conn, &AgentRun { status: "running".into(), key_id: Some("other".into()), ..run("x", "2026-01-06T00:00:00.000Z") }).unwrap();
++    insert_run(&conn, &AgentRun { status: "running".into(), key_id: Some("other".into()), ..run("x", "2026-01-06T00:00:00.000Z") })
++        .unwrap();
+     let ids = |runs: Vec<AgentRun>| runs.into_iter().map(|r| r.id).collect::<Vec<_>>();
+     assert_eq!(ids(list_interrupted_runs(&conn).unwrap()), ["a", "b", "c", "x"]);
+     assert_eq!(ids(list_in_flight_runs_for_key(&conn, "k").unwrap()), ["a", "b", "c"]);
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/runs.rs:167:
+ /// Stores the result and ends the run as completed, whatever its status was.
+ pub(crate) fn record_run_result(conn: &Connection, id: &str, result: &Value, ended_at: Option<&str>) -> Result<(), StoreError> {
+     let ended_at = ended_at.map_or_else(iso_now, str::to_owned);
+-    conn.execute("UPDATE runs SET result_json = ?, status = 'completed', ended_at = ? WHERE id = ?", params![result.to_string(), ended_at, id])?;
++    conn.execute(
++        "UPDATE runs SET result_json = ?, status = 'completed', ended_at = ? WHERE id = ?",
++        params![result.to_string(), ended_at, id],
++    )?;
+     Ok(())
+ }
+ 
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/session_usage/tests.rs:53:
+     let by_task = usage.by_task.unwrap();
+     let mut tasks: Vec<_> = by_task.iter().map(|t| (t.task_id.as_str(), t.task_title.as_deref(), t.totals.samples)).collect();
+     tasks.sort_unstable();
+-    assert_eq!(tasks, [("t1", Some("One"), 1), ("t2", Some("Two"), 1), ("t9", None, 1)], "t1 holds the worker's sample only; t9's task row is gone");
++    assert_eq!(
++        tasks,
++        [("t1", Some("One"), 1), ("t2", Some("Two"), 1), ("t9", None, 1)],
++        "t1 holds the worker's sample only; t9's task row is gone"
++    );
+     let overhead = usage.orchestration_overhead.unwrap();
+     let unattributed = usage.unattributed.unwrap();
+     assert_eq!((overhead.samples, unattributed.samples), (1, 2), "the manager's, and the plain and purged sessions' without a task");
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/session_usage/tests.rs:90:
+     conn.execute("UPDATE projects SET name = 'Proj' WHERE id = 'p'", []).unwrap();
+     conn.execute("UPDATE agents SET name = 'Dev' WHERE id = 'a'", []).unwrap();
+     put(&conn, "in-p", "wk", "2026-01-02T00:00:00.000Z", None);
+-    insert_usage_sample(&conn, &UsageSample { project_id: "q".into(), agent_id: Some("b".into()), ..sample_usage("in-q", "wk", "2026-01-02T00:00:00.000Z") }).unwrap();
++    insert_usage_sample(
++        &conn,
++        &UsageSample { project_id: "q".into(), agent_id: Some("b".into()), ..sample_usage("in-q", "wk", "2026-01-02T00:00:00.000Z") },
++    )
++    .unwrap();
+     let scoped = aggregate_session_usage(&conn, &window(Some("p")), false).unwrap();
+     assert_eq!((scoped.totals.samples, scoped.by_project.len(), scoped.by_agent.len(), scoped.by_session.len()), (1, 1, 1, 1));
+     assert_eq!(aggregate_session_usage(&conn, &window(Some("all")), false).unwrap().totals.samples, 2);
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/session_usage/tests.rs:123:
+     assert_eq!(usage.unattributed.unwrap().samples, 0);
+     put(&conn, "a", "wk", "2026-01-02T00:00:00.000Z", None);
+     let text = serde_json::to_string(&aggregate_session_usage(&conn, &window(None), false).unwrap().totals).unwrap();
+-    assert_eq!(text, r#"{"samples":1,"inputTokens":1,"outputTokens":2,"cacheCreationTokens":3,"cacheReadTokens":4,"costUsd":0.5,"cacheHitRatio":0.5}"#);
++    assert_eq!(
++        text,
++        r#"{"samples":1,"inputTokens":1,"outputTokens":2,"cacheCreationTokens":3,"cacheReadTokens":4,"costUsd":0.5,"cacheHitRatio":0.5}"#
++    );
+ }
+ 
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/session_usage.rs:102:
+         },
+     )?;
+ 
+-    let mut usage = SessionUsage { totals, by_project, by_agent, by_day, by_session, by_task: None, orchestration_overhead: None, unattributed: None };
++    let mut usage =
++        SessionUsage { totals, by_project, by_agent, by_day, by_session, by_task: None, orchestration_overhead: None, unattributed: None };
+     if !task_breakdown {
+         return Ok(usage);
+     }
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/session_usage.rs:124:
+         |r| Ok(SessionUsageTask { task_id: r.get(0)?, task_title: r.get(1)?, task_column_key: r.get(2)?, totals: measures(r, 3)? }),
+     )?);
+     usage.orchestration_overhead =
+-        Some(conn.query_row(&format!("SELECT {eff_sums} FROM ({eff}) eff WHERE eff.role IN ('manager', 'platform')"), bind(), |r| measures(r, 0))?);
++        Some(conn.query_row(&format!("SELECT {eff_sums} FROM ({eff}) eff WHERE eff.role IN ('manager', 'platform')"), bind(), |r| {
++            measures(r, 0)
++        })?);
+     usage.unattributed = Some(conn.query_row(
+         &format!("SELECT {eff_sums} FROM ({eff}) eff WHERE eff.effTaskId IS NULL AND (eff.role IS NULL OR eff.role NOT IN ('manager', 'platform'))"),
+         bind(),
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/usage_samples/tests.rs:34:
+     insert_usage_sample(&conn, &sample("a", "s", "2026-01-01T00:00:00.000Z")).unwrap();
+     insert_usage_sample(&conn, &sample("b", "s", "2026-01-02T00:00:00.000Z")).unwrap();
+     insert_usage_sample(&conn, &sample("c", "other", "2026-01-02T00:00:00.000Z")).unwrap();
+-    assert_eq!(get_usage_activity_since(&conn, "s", "2026-01-01T00:00:00.000Z").unwrap(), Some(UsageActivity { total_tokens: 20, sample_count: 2 }));
+-    assert_eq!(get_usage_activity_since(&conn, "s", "2026-01-02T00:00:00.000Z").unwrap(), Some(UsageActivity { total_tokens: 10, sample_count: 1 }));
++    assert_eq!(
++        get_usage_activity_since(&conn, "s", "2026-01-01T00:00:00.000Z").unwrap(),
++        Some(UsageActivity { total_tokens: 20, sample_count: 2 })
++    );
++    assert_eq!(
++        get_usage_activity_since(&conn, "s", "2026-01-02T00:00:00.000Z").unwrap(),
++        Some(UsageActivity { total_tokens: 10, sample_count: 1 })
++    );
+     assert_eq!(get_usage_activity_since(&conn, "s", "2026-01-03T00:00:00.000Z").unwrap(), None);
+ }
+ 
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/usage_samples/tests.rs:42:
+ #[test]
+ fn a_sample_with_every_token_count_zero_is_activity_of_zero_and_not_none() {
+     let conn = mem();
+-    let zero = UsageSample { input_tokens: 0, output_tokens: 0, cache_creation_tokens: 0, cache_read_tokens: 0, ..sample("z", "s", "2026-01-01T00:00:00.000Z") };
++    let zero = UsageSample {
++        input_tokens: 0,
++        output_tokens: 0,
++        cache_creation_tokens: 0,
++        cache_read_tokens: 0,
++        ..sample("z", "s", "2026-01-01T00:00:00.000Z")
++    };
+     insert_usage_sample(&conn, &zero).unwrap();
+-    assert_eq!(get_usage_activity_since(&conn, "s", "2026-01-01T00:00:00.000Z").unwrap(), Some(UsageActivity { total_tokens: 0, sample_count: 1 }));
++    assert_eq!(
++        get_usage_activity_since(&conn, "s", "2026-01-01T00:00:00.000Z").unwrap(),
++        Some(UsageActivity { total_tokens: 0, sample_count: 1 })
++    );
+ }
+ 
+ #[test]
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/usage_samples/tests.rs:75:
+     let w = |project: Option<&str>| UsageWindow { since_iso: "t".into(), project_id: project.map(Into::into) };
+     assert_eq!(w(None).filter("s.ts", "s.project_id"), ("s.ts >= ?1".to_owned(), vec!["t".to_owned()]));
+     assert_eq!(w(Some("all")).filter("s.ts", "s.project_id").1.len(), 1);
+-    assert_eq!(w(Some("p")).filter("s.ts", "s.project_id"), ("s.ts >= ?1 AND s.project_id = ?2".to_owned(), vec!["t".to_owned(), "p".to_owned()]));
++    assert_eq!(
++        w(Some("p")).filter("s.ts", "s.project_id"),
++        ("s.ts >= ?1 AND s.project_id = ?2".to_owned(), vec!["t".to_owned(), "p".to_owned()])
++    );
+ }
+ 
+Diff in <home>/loom-judge/1c8076fe-fmt-16279/crates/loom-store/src/usage_samples.rs:96:
+          FROM session_usage_samples GROUP BY session_id",
+     )?;
+     let rows = stmt.query_map([], |r| {
+-        let totals = TokenTotals { input_tokens: r.get(1)?, output_tokens: r.get(2)?, cache_creation_tokens: r.get(3)?, cache_read_tokens: r.get(4)? };
++        let totals = TokenTotals {
++            input_tokens: r.get(1)?,
++            output_tokens: r.get(2)?,
++            cache_creation_tokens: r.get(3)?,
++            cache_read_tokens: r.get(4)?,
++        };
+         Ok((r.get::<_, String>(0)?, totals))
+     })?;
+     Ok(rows.collect::<Result<_, _>>()?)
+EXIT-fmt=1
+EXIT=1

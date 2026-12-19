@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-d0b073d9e8e9095d7cbcf1dd909362a45d400981-5a567a5c-lane1/packages/daemon/.judge-mutant-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-is-stored-r40/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read  a boot whose mainline check's head read is held, with the branch renamed since the watermark, while the human reset is answered, files no divert event and leaves the adopted watermark  (3 checks, 42111ms)
+        x (setup) the boot's mainline pass reached the project's trailing repo key (the trailing key's own read, if cut off, leaves it unwritten) -- expected true got false
+        ! Error: the boot's mainline pass never reached the trailing repo key of project 86acef0d-3fbb-4a06-83d0-f1cb5244b81b |     at runPass (file://<home>/loom-judge/r-d0b073d9e8e9095d7cbcf1dd909362a45d400981-5a567a5c-lane1/judge/lib/mainline.mjs:92:27) |     at async oneProject (file://<home>/loom-judge/r-d0b073d9e8e9095d7cbcf1dd909362a45d400981-5a567a5c-lane1/judge/lib/mainline.mjs:123:3) |     at async Object.run (file://<home>/loom-judge/r-d0b073d9e8e9095d7cbcf1dd909362a45d400981-5a567a5c-lane1/judge/scenarios/b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:125:15)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 3 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:2343462) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-its-held-head-read: kept <home>/loom-judge/r-d0b073d9e8e9095d7cbcf1dd909362a45d400981-5a567a5c/out-kept-failures-linux-m7600-checkmainlinemove-does-not-wait-for-its-head-read-when-a-watermark-i/boot-files-nothing-off-the-old-watermark-when-a-human-reset-is-answered-during-i-1797443367745.log
+
+EXIT=1

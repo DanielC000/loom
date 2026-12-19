@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m6230-the-boot-reason-of-a-tmp-residue-uses-the-json-files-wording",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-tmp-latch-files-each-carry-their-own-files-wording",
+  "check": "(boot) each folder is listed with the wording of the json file and the wording of the residue, each naming its own file -- expected [[\"boot found a CORRUPT/unparsable quarantine latch (7e4afabf032e83cce531bfda.json) matching this repo's hash, while <home>/loom-judge/r-0eaf7973226fa578a7311f52358d15c2ec274fb5-73fe8f2d/t/lj",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(boot) each folder is listed with the wording of the json file and the wording of the residue, each naming its own file -- expected [[\"boot found a CORRUPT/unparsable quarantine latch (f4e0a9f34e2a8ab964f8e574.json) matching this repo's hash, while <home>/loom-judge/r-0eaf7973226fa578a7311f52358d15c2ec274fb5-73fe8f2d/t/lj",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(boot) each folder is listed with the wording of the json file and the wording of the residue, each naming its own file -- expected [[\"boot found a CORRUPT/unparsable quarantine latch (1206affe27eee210416db302.json) matching this repo's hash, while <home>/loom-judge/r-0eaf7973226fa578a7311f52358d15c2ec274fb5-73fe8f2d/t/lj",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "73ef6b5e53f016d1b39350286a06e9851fa44835",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T03:49:14.735Z"
+ }
+]

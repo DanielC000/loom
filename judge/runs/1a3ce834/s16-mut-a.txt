@@ -1,0 +1,65 @@
+RAM-GATE FreePhysicalMemory=7557000KB min=524288KB waited=0s at 2026-12-13T00:52:57.797Z
+judgebox run, commit a823808275a17823f0754864a6e55ece02006c85 tree b290557547144385d2a2883fa3e88ef6cb4eee58 (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7237 m7238 m7239 m7240 m7241 m7196
+MEM MemAvailable: 10717136 kB
+== control (unmutated): loom recycle_carry a_durable_message_recorded_between_the_read_and_the_flush  ran=1 failed=0
+== m7237 no record is stale, so a stale record only the late re-read found is carried  file=crates/loom/src/recycle/carry.rs  filter=a_durable_message_recorded_between_the_read_and_the_flush
+-  durable.into_iter().partition(|record| record_text(record).is_some_and(is_stale_context_nudge));
++  durable.into_iter().partition(|record| record_text(record).is_some_and(|_| false));
+m7237 KILLED ran=1 failed=1
+test a_durable_message_recorded_between_the_read_and_the_flush_is_carried ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.25s
+thread 'a_durable_message_recorded_between_the_read_and_the_flush_is_carried' (4047882) panicked at crates/loom/tests/recycle_carry.rs:292:5:
+  left: ["[loom:context] S, record only", "[loom:context] S2, entry too", "read before the flush", "recorded during the flush"]
+ right: ["read before the flush", "recorded during the flush"]
+== control (unmutated): loom lib a_late_ready_resolves  ran=3 failed=0
+== m7238 the live settle closes only a non-halted timeout alert  file=crates/loom/src/recycle/settle.rs  filter=a_late_ready_resolves
+-  let Some(alert) = open_unresolved_fleet_alert(&events, fresh) else { return };
++  let Some(alert) = loom_store::latest_matching_unresolved_settle_event(&events, fresh) else { return };
+m7238 KILLED ran=3 failed=2
+test resume::tests::recycle_settle::a_late_ready_resolves_a_non_timeout_alert ... FAILED
+test resume::tests::recycle_settle::a_late_ready_resolves_a_halted_alert ... FAILED
+test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 722 filtered out; finished in 0.42s
+thread 'resume::tests::recycle_settle::a_late_ready_resolves_a_non_timeout_alert' (4049429) panicked at crates/loom/src/resume/tests/recycle_settle.rs:324:5:
+  left: []
+ right: [Object {"successorId": String("4e7ff9e5-b7c2-4da3-9a6d-7493e9aa6ae3")}]
+thread 'resume::tests::recycle_settle::a_late_ready_resolves_a_halted_alert' (4049428) panicked at crates/loom/src/resume/tests/recycle_settle.rs:324:5:
+== control (unmutated): loom recycle_carry a_handed_off_re_arm_resolves  ran=1 failed=0
+== m7239 a handed-off re-arm leaves the durable record unresolved  file=crates/loom/src/recycle/carry.rs  filter=a_handed_off_re_arm_resolves
+-  if let Err(error) = resolve_record(store, from, record, None).await {
++  if let Err(error) = Ok::<(), loom_store::StoreError>(()) {
+m7239 KILLED ran=1 failed=1
+test a_handed_off_re_arm_resolves_the_durable_record_itself ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.22s
+thread 'a_handed_off_re_arm_resolves_the_durable_record_itself' (4051194) panicked at crates/loom/tests/recycle_carry.rs:353:5:
+== control (unmutated): loom lib a_hand_back_whose_durable_read_fails  ran=1 failed=0
+== m7240 a failed durable read on the hand-back reads as an empty inbox  file=crates/loom/src/recycle/carry.rs  filter=a_hand_back_whose_durable_read_fails
+-  let records = store.queued_messages_unresolved_for_worker(from.to_owned()).await?;
++  let records = store.queued_messages_unresolved_for_worker(from.to_owned()).await.unwrap_or_default();
+m7240 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::a_hand_back_whose_durable_read_fails_files_no_recovery_and_no_nudge_but_still_clears_the_marker ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 724 filtered out; finished in 0.22s
+thread 'resume::tests::recycle_settle::a_hand_back_whose_durable_read_fails_files_no_recovery_and_no_nudge_but_still_clears_the_marker' (4052074) panicked at crates/loom/src/resume/tests/recycle_settle.rs:244:5:
+== control (unmutated): loom lib when_both_managers_die  ran=1 failed=0
+== m7241 a both-dead settle unlinks and archives the dead successor  file=crates/loom/src/recycle/settle.rs  filter=when_both_managers_die
+-  let detail = json!({ "deadSuccessorId": fresh, "oldStillLive": false, "reason": "successor-died" });
++  let _ = unlink_and_archive_dead_successor(self.store, old, fresh).await;
+            let detail = json!({ "deadSuccessorId": fresh, "oldStillLive": false, "reason": "successor-died" });
+m7241 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::when_both_managers_die_the_loss_is_filed_and_the_dead_successor_is_left_exactly_as_it_was ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 724 filtered out; finished in 0.21s
+thread 'resume::tests::recycle_settle::when_both_managers_die_the_loss_is_filed_and_the_dead_successor_is_left_exactly_as_it_was' (4053380) panicked at crates/loom/src/resume/tests/recycle_settle.rs:359:5:
+  left: (None, true)
+ right: (Some("d085143e-acc8-4aea-9a23-577a622078c4"), false)
+== control (unmutated): loom recycle_carry a_stale_context_nudge_still_in_the_live_queue  ran=1 failed=0
+== m7196 a stale context nudge is carried  file=crates/loom/src/recycle/carry.rs  filter=a_stale_context_nudge_still_in_the_live_queue
+-  if !is_stale_context_nudge(&message.text) {
++  if true || !is_stale_context_nudge(&message.text) {
+m7196 KILLED ran=1 failed=1
+test a_stale_context_nudge_still_in_the_live_queue_is_dropped_and_the_others_are_carried ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.23s
+thread 'a_stale_context_nudge_still_in_the_live_queue_is_dropped_and_the_others_are_carried' (4054971) panicked at crates/loom/tests/recycle_carry.rs:388:5:
+  left: ["a worker report", "[loom:context] you are at 80% of your context"]
+ right: ["a worker report"]
+EXIT-mutants=0
+EXIT=0

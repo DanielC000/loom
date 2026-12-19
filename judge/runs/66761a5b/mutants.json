@@ -1,0 +1,6 @@
+[
+  {"id":"m7005","name":"cmdline-quotes-a-lone-space-argument","file":"crates/loom-pty/src/cmdline.rs","old":"spaced && arg.chars().count() > 1 && (lopsided || no_enclosing_quotes)","new":"spaced && (lopsided || no_enclosing_quotes)","crate":"loom-pty","filter":"cmdline::tests::spaces_empty_and_quotes"},
+  {"id":"m7006","name":"cmdline-does-not-double-trailing-backslashes-in-a-quoted-arg","file":"crates/loom-pty/src/cmdline.rs","old":"line.extend(std::iter::repeat_n('\\\\', backslashes * 2));","new":"line.extend(std::iter::repeat_n('\\\\', backslashes));","crate":"loom-pty","filter":"cmdline::tests::backslashes_double_only"},
+  {"id":"m7007","name":"cmdline-separates-arguments-with-an-underscore","file":"crates/loom-pty/src/cmdline.rs","old":"line.push(' ');","new":"line.push('_');","crate":"loom-pty","filter":"cmdline::tests::a_program_is_quoted_only"},
+  {"id":"m7008","name":"cmdline-escapes-a-quote-without-its-extra-backslash","file":"crates/loom-pty/src/cmdline.rs","old":"line.extend(std::iter::repeat_n('\\\\', backslashes * 2 + 1));","new":"line.extend(std::iter::repeat_n('\\\\', backslashes * 2));","crate":"loom-pty","filter":"cmdline::tests::spaces_empty_and_quotes"}
+]

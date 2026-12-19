@@ -1,0 +1,18 @@
+RAM-GATE FreePhysicalMemory=7825936KB min=524288KB waited=0s at 2026-12-16T03:37:00.437Z
+judgebox run, commit 24fbddb8bc9090014e5967fea11c84432c74e871 tree f47496806730809d655b4017e45d4ed0b87d7f98 (card 2886c540, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11357108 kB
+Diff in <home>/loom-judge/2886c540-fmt-494/crates/loom/src/boot.rs:492:
+             Some(RefusalKind::RealHome),
+             "the swapped home was refused at the re-check: {error}"
+         );
+-        assert_eq!(names_in(&stamp), ["daemon.lock"], "only the claim's own lock file reached the swapped-to home: no store, skills or logs");
++        assert_eq!(
++            names_in(&stamp),
++            ["daemon.lock"],
++            "only the claim's own lock file reached the swapped-to home: no store, skills or logs"
++        );
+         assert!(HomeLock::acquire(&stamp).await.is_ok(), "the refused boot released its claim");
+     }
+ 
+EXIT-fmt=1
+EXIT=1

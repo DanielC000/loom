@@ -1,0 +1,108 @@
+RAM-GATE FreePhysicalMemory=3447996KB min=524288KB waited=0s at 2026-12-06T02:39:57.918Z
+# MemAvailable=11235672kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 1b129523ff902246597ebe405e673216ed52c1e2
+# leg: mutantsscn  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): cc92e12e327e0681c172416471010de15f50019f
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 9cecb31c52948847ad428ba112d4c9fbcd5d861183b0f937e15823c6f1693af2
+== control (unmutated): scenarios skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one  ran=1 failed=0
+== m5220 a-customized-skill-advances-at-boot  file=crates/loom-skills/src/seed.rs  scenarios=skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one
+-  if !v.customized() && v.update_available() {
++  if v.update_available() {
+m5220 KILLED ran=1 failed=1
+FAIL  skill-boot-advances-a-pristine-bundled-skill-to-the-shipped-text-and-never-an-edited-one  a boot advances a skill whose copy equals its base (up to line endings and trailing blanks) to the shipp
+        x (custom) the edited copy is byte for byte what the user left -- expected "---\nname: custom\ndescription: custom desc\n---\n\n# custom\n\nLine one - EDITED BY THE USER.\nLine two.\n" got "---\nname: custom\ndescription: custom desc\n---\n\n# custom\n\nLine one.\nNEW doctrine A.\nLine two.\
+        x (custom) it still reads customized with its update waiting -- expected {"customized":true,"updateAvailable":true} got {"customized":false,"updateAvailable":false}
+== control (unmutated): scenarios skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one  ran=1 failed=0
+== m5221 the-retire-removes-a-customized-dir  file=crates/loom-skills/src/seed.rs  scenarios=skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one
+-  if normalize_for_compare(&mine) != normalize_for_compare(&base) {
++  if false {
+m5221 KILLED ran=1 failed=1
+FAIL  skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one  a boot removes the store directory and base snapshot of a retir
+        x (boot) the skills left are the edited retired one, the user's one and the shipped one -- expected ["doc-hygiene","my-custom-notes","task-start"] got ["my-custom-notes","task-start"]
+        x (boot) the edited retired skill is byte for byte what the user left -- expected "---\nname: doc-hygiene\ndescription: doc-hygiene desc\n---\n\n# doc-hygiene\n\nOriginal. EDITED BY THE USER.\n" got undefined
+== m5222 the-retire-removes-a-still-bundled-name  file=crates/loom-skills/src/seed.rs  scenarios=skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one
+-  if bundled.contains(name) {
++  if false {
+m5222 KILLED ran=1 failed=1
+FAIL  skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one  a boot removes the store directory and base snapshot of a retir
+        x (boot) the skills left are the edited retired one, the user's one and the shipped one -- expected ["doc-hygiene","my-custom-notes","task-start"] got ["doc-hygiene","my-custom-notes"]
+        x (boot) the shipped retired name is untouched -- expected "---\nname: task-start\ndescription: task-start desc\n---\n\n# task-start\n\nShipped again.\n" got undefined
+== m5223 the-retire-derives-its-names-from-the-store  file=crates/loom-skills/src/seed.rs  scenarios=skill-boot-retires-only-a-pristine-retired-bundled-name-that-has-no-asset-and-keeps-an-edited-one-a-user-one-and-a-re-shipped-one
+-  for name in RETIRED_BUNDLED_SKILL_NAMES {
++  for name in fs::read_dir(self.skills_dir()).into_iter().flatten().flatten().filter_map(|e| e.file_name().into_string().ok()).map(|n| &*Box::leak(n.into_boxed_str())) {
+m5223 SURVIVED ran=1
+== control (unmutated): scenarios skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md  ran=1 failed=0
+== m5224 the-seed-overwrites-a-present-skill-md  file=crates/loom-skills/src/seed.rs  scenarios=skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md
+-  copy_tree(&src, self.home(), &[SKILLS, &name], false)
++  copy_tree(&src, self.home(), &[SKILLS, &name], true)
+m5224 KILLED ran=1 failed=1
+FAIL  skill-boot-refills-a-hollow-skill-directory-and-backfills-a-new-bundled-file-without-touching-an-edited-skill-md  a boot restores the SKILL.md of an empty store directory, keeps an edited SKILL.
+        x (edited) the edited SKILL.md is byte for byte what the user left -- expected "---\nname: edited-b\ndescription: edited\n---\nMY LOCAL EDIT" got "---\nname: edited-b\ndescription: edited-b desc\n---\n\n# edited-b\n\nShipped.\n"
+        x (stale) the edited SKILL.md beside it is untouched -- expected "---\nname: stale-c\ndescription: edited\n---\nMY LOCAL EDIT" got "---\nname: stale-c\ndescription: stale-c desc\n---\n\n# stale-c\n\nShipped.\n"
+== control (unmutated): scenarios skill-reset-refreshes-the-base-of-every-file-and-adopt-is-allowed-when-only-a-reference-file-has-an-update  ran=1 failed=0
+== m5225 a-reset-skips-the-per-file-base-resync  file=crates/loom-skills/src/store.rs  scenarios=skill-reset-refreshes-the-base-of-every-file-and-adopt-is-allowed-when-only-a-reference-file-has-an-update
+-  self.write_file_base(name, &rel, &shipped)?;
++  let _ = (&rel, &shipped);
+m5225 KILLED ran=1 failed=1
+FAIL  skill-reset-refreshes-the-base-of-every-file-and-adopt-is-allowed-when-only-a-reference-file-has-an-update  POST /api/skills/:name/reset rewrites an edited reference file to the shipped text and
+        x (reset) the reference file and its base are both the shipped text -- expected ["SHIPPED reset content.\n","SHIPPED reset content.\n"] got ["SHIPPED reset content.\n","OLD base content.\n"]
+        x (reset) the skill reads pristine with no update pending -- expected {"customized":false,"updateAvailable":false,"mdCustomized":false,"mdUpdateAvailable":false} got {"customized":true,"updateAvailable":true,"mdCustomized":false,"mdUpdateAvailable":false}
+        x (reset, next boot) a boot after the reset leaves the skill pristine -- expected {"customized":false,"updateAvailable":false,"mdCustomized":false,"mdUpdateAvailable":false} got {"customized":true,"updateAvailable":true,"mdCustomized":false,"mdUpdateAvailable":false}
+== control (unmutated): scenarios skill-adopt-writes-the-resolved-text-and-advances-a-pristine-reference-file-and-a-second-adopt-answers-409  ran=1 failed=0
+== m5226 the-adopt-skips-the-pristine-extra-files  file=crates/loom-skills/src/store.rs  scenarios=skill-adopt-writes-the-resolved-text-and-advances-a-pristine-reference-file-and-a-second-adopt-answers-409
+-  if let Err(e) = self.advance_pristine_extra_files(name) {
++  if let Err(e) = Ok::<Vec<String>, GuardError>(Vec::new()) {
+m5226 KILLED ran=1 failed=1
+FAIL  skill-adopt-writes-the-resolved-text-and-advances-a-pristine-reference-file-and-a-second-adopt-answers-409  after a boot that recorded the base of a reference file, a shipped change to it is tak
+        x (adopt, resolved text) the stored SKILL.md is the resolved text and the pristine reference file advanced to the shipped one -- expected ["---\nname: adoptmanual\ndescription: adoptmanual desc\n---\n\n# adoptmanual\n\nOriginal - user edit.\nNEW shipped SKILL.md line.\n","NEW adopt doctrine.
+        x (adopt, reference only) the pristine reference file advanced -- expected "NEW adopt doctrine.\n" got "OLD adopt doctrine.\n"
+        x (adopt, second) a second adopt of the same skill answers 409 no update available -- expected [409,{"error":"no update available"}] got [200,{"name":"adoptref","content":"---\nname: adoptref\ndescription: adoptref desc\n---\n\n# adoptref\n\nBody.\n"}]
+== control (unmutated): scenarios rest-skill-file-diff-and-file-resolve-keep-a-diverged-reference-file-or-take-the-shipped-one-and-refuse-stale-hashes-and-untracked-paths  ran=1 failed=0
+== m5227 a-stale-shipped-hash-resolves  file=crates/loom-skills/src/store.rs  scenarios=rest-skill-file-diff-and-file-resolve-keep-a-diverged-reference-file-or-take-the-shipped-one-and-refuse-stale-hashes-and-untracked-paths
+-  if expected_hash != current {
++  if false {
+m5227 KILLED ran=1 failed=1
+FAIL  rest-skill-file-diff-and-file-resolve-keep-a-diverged-reference-file-or-take-the-shipped-one-and-refuse-stale-hashes-and-untracked-paths  the update-diff of a bundled skill lists SKILL.md first 
+        x (d) a wrong hash is a 409 for either take and hands back the current hash -- expected [409,"974384b62ab54300",409,"974384b62ab54300"] got [200,null,409,null]
+        x (d) the refusals changed neither the copy nor the base -- expected ["USER EDITED.\n","ORIGINAL.\n"] got ["# UI / dev-server self-verification (`browserTesting`-only)\n\nRead this before driving a browser to verify a UI/visual change — it is unreachable from a task that\nnever touches a ren
+        x (e) before it, the skill's own update flag is lit by the diverged file -- expected true got false
+        x (e) take mine answers 200 naming the take -- expected [200,true,"mine"] got [409,null,null]
+== m5228 any-path-is-a-tracked-file  file=crates/loom-skills/src/tracked.rs  scenarios=rest-skill-file-diff-and-file-resolve-keep-a-diverged-reference-file-or-take-the-shipped-one-and-refuse-stale-hashes-and-untracked-paths
+-  (rel == "SKILL.md" || self.extra_file_rel_paths(name).iter().any(|p| p == rel))
++  true
+m5228 KILLED ran=1 failed=1
+FAIL  rest-skill-file-diff-and-file-resolve-keep-a-diverged-reference-file-or-take-the-shipped-one-and-refuse-stale-hashes-and-untracked-paths  the update-diff of a bundled skill lists SKILL.md first 
+        x (c) traversal, a backslash traversal, an absolute path, an untracked file and a ./-prefixed spelling are each a 404 -- expected [[404,{"error":"not a tracked file of this skill"}],[404,{"error":"not a tracked file of this skill"}],[404,{"error":"not a tracked file of this skill"}],[404,{"e
+== control (unmutated): scenarios skills-user-skill-lifecycle  ran=1 failed=0
+== m5229 publish-is-allowed-outside-a-dev-build  file=crates/loom-gateway/src/skills_routes.rs  scenarios=skills-user-skill-lifecycle
+-  if !state.skills.dev {
++  if false {
+m5229 KILLED ran=1 failed=1
+FAIL  skills-user-skill-lifecycle  a user skill is created, read, edited and deleted, names are validated, and the bundled-only operations refuse it  (23 checks, 315ms)
+        x publish is a dev-only feature -> HTTP 403 -- got 404: {"error":"no bundled version for this skill"}
+== control (unmutated): scenarios skill-adopt-writes-the-resolved-text-and-advances-a-pristine-reference-file-and-a-second-adopt-answers-409,rest-skill-adopt-fast-forwards-a-never-edited-copy-keeps-a-real-edit-and-reset-recovers-a-copy-behind-both  ran=2 failed=0
+== m5230 the-adopt-leaves-the-base-unadvanced  file=crates/loom-skills/src/store.rs  scenarios=skill-adopt-writes-the-resolved-text-and-advances-a-pristine-reference-file-and-a-second-adopt-answers-409,rest-skill-adopt-fast-forwards-a-never-edited-copy-keeps-a-real-edit-and-reset-recovers-a-copy-behind-both
+-  self.write_base(name, &v.shipped)?;
++  
+m5230 KILLED ran=2 failed=1
+FAIL  rest-skill-adopt-fast-forwards-a-never-edited-copy-keeps-a-real-edit-and-reset-recovers-a-copy-behind-both  for a bundled skill whose store copy differs from its base only cosmetically the merge
+        x (1) the store copy and the base are now the shipped text and both flags are clear -- expected [true,true,{"bundled":true,"customized":false,"updateAvailable":false}] got [true,false,{"bundled":true,"customized":true,"updateAvailable":true}]
+        x (1) adopting again is refused with no update available -- expected [409,{"error":"no update available"}] got [200,{"name":"loom-task-start","content":"---\nname: loom-task-start\ndescription: Use when starting a new task, feature, bugfix, or refactor in a Loom project — \"let's start\", \"
+        x (2) adopt writes that merge, advances the base and keeps the copy customized with no update left -- expected [200,true,true,{"bundled":true,"customized":true,"updateAvailable":false}] got [200,true,false,{"bundled":true,"customized":true,"updateAvailable":true}]
+== control (unmutated): scenarios skills-bundled-edit-and-reset,skill-reset-refreshes-the-base-of-every-file-and-adopt-is-allowed-when-only-a-reference-file-has-an-update  ran=2 failed=0
+== m5231 a-reset-leaves-the-old-store-directory-in-place  file=crates/loom-skills/src/store.rs  scenarios=skills-bundled-edit-and-reset,skill-reset-refreshes-the-base-of-every-file-and-adopt-is-allowed-when-only-a-reference-file-has-an-update
+-  remove_tree(self.home(), &[SKILLS, name])?;
+        copy_tree(&src,
++  copy_tree(&src,
+m5231 SURVIVED ran=2
+== control (unmutated): scenarios rest-skills-seeded,skills-user-skill-lifecycle  ran=2 failed=0
+== m5232 the-list-sorts-descending  file=crates/loom-skills/src/store.rs  scenarios=rest-skills-seeded,skills-user-skill-lifecycle
+-  rows.sort_by(|a, b| a.0.cmp(&b.0));
++  rows.sort_by(|a, b| b.0.cmp(&a.0));
+m5232 SURVIVED ran=2
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): cc92e12e327e0681c172416471010de15f50019f
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 9cecb31c52948847ad428ba112d4c9fbcd5d861183b0f937e15823c6f1693af2
+EXIT=0

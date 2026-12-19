@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m7383-every-mainline-git-read-is-bounded-at-1-ms-r39",
+  "firstPass": "killed",
+  "scenario": "boot-first-sight-stores-nothing-when-the-repopath-is-rebound-during-its-held-resolver-read",
+  "check": "(setup) the stand-in held the symbolic-ref read in flight -- expected true got false",
+  "error": "Error: the symbolic-ref read was never held |     at Object.wait (fil<repo>/judge/scenarios/b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:46:24) |     at async Object.run (fil<repo>/judge/scen",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(setup) the stand-in held the symbolic-ref read in flight -- expected true got false",
+     "error": "Error: the symbolic-ref read was never held |     at Object.wait (fil<repo>/judge/scenarios/b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:46:24) |     at async Object.run (fil<repo>/judge/scen"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(setup) the stand-in held the symbolic-ref read in flight -- expected true got false",
+     "error": "Error: the symbolic-ref read was never held |     at Object.wait (fil<repo>/judge/scenarios/b1-fsgit-r39-landing-held-git-read-vs-human-reset.mjs:46:24) |     at async Object.run (fil<repo>/judge/scen"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "d992221607dc1863072452cb180a69e0d74a754f",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-13T11:53:40.541Z"
+ }
+]

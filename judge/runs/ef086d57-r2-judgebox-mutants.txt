@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=3536380KB min=524288KB waited=0s at 2026-12-04T07:46:44.555Z
+# card ef086d57 round 2 mutants on judgebox, commit af7ddff8840d733c2cc2aa623c6ac9ee5a868113 tree dca2694eaff06916dd43eb33dd80e6d10bb84bc8
+warning: in the working copy of 'crates/loom-gateway/src/web.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant s1: -        Component::Normal(name) => !name.to_string_lossy().starts_with('.'), +        Component::Normal(_) => true, 
+test web::tests::a_link_inside_the_dist_to_a_dotfile_or_a_dot_directory_is_not_served ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+warning: in the working copy of 'crates/loom-gateway/src/guard.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant s2: -        IpAddr::V4(a) => a == Ipv4Addr::LOCALHOST, +        IpAddr::V4(a) => a.is_loopback() || a == Ipv4Addr::LOCALHOST, 
+test guard::tests::only_a_known_loopback_address_is_a_loopback_peer ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+warning: in the working copy of 'crates/loom-gateway/src/tier.rs', LF will be replaced by CRLF the next time Git touches it
+## mutant s3: -        let rows: &[Verb] = if verb == Verb::Get { &[Verb::Get, Verb::Head] } else { &[verb] }; +        let rows: &[Verb] = if verb == Verb::Get && !conditional { &[Verb::Get, Verb::Head] } else { &
+test tier::tests::a_flag_gated_get_lists_its_head_and_both_are_refused_at_its_tier ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+dirty files after: 3
+EXIT=0

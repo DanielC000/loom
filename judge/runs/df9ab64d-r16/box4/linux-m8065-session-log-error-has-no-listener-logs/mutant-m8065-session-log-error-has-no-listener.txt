@@ -1,0 +1,40 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4-lane1/packages/daemon/.judge-mutant-m8065-session-log-error-has-no-listener/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  rest-a-session-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives  when the daemon's logs directory is replaced by a file, a session started afterwards is still accepted and reaches ready, the daemon stays up and answers, it reports that it disabled that session's log, and a session started with the logs directory back gets its log file  (5 checks, 46052ms)
+        x (3) the session still reaches ready -- null
+        x (4) the daemon process is still the one that was running -- expected [null,1011634] got [{"code":1,"sig":null},1011634]
+        x (4) and it still answers -- expected 200 got 0
+        x (5, premise) the failure was induced: the daemon reports it disabled that session's on-disk log -- 464faaa8410b48d33fca728a2e-00bafea4/t/lj-LcR5La/h/logs/b13b5ca3-58d5-4208-8fdd-9ef17db57de2.log'] {
+  errno: -20,
+  code: 'ENOTDIR',
+  syscall: 'open',
+  path: '<home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-LcR5La/h/logs/b13b5ca3-58d5-4208-8fdd-9ef17db57de2.log'
+}
+
+        ! TypeError: fetch failed |     at node:internal/deps/undici/undici:15456:13 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async globalThis.fetch (file://<home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4-lane1/judge/lib/coverage.mjs:34:17) | the daemon exited (code 1, signal null); stderr tail: 9cf8b8201 vault (<home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-LcR5La/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+[crashlog] fatal uncaughtException: [Error: ENOTDIR: not a directory, open '<home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-LcR5La/h/logs/b13b5ca3-58d5-4208-8fdd-9ef17db57de2.log'] {
+  errno: -20,
+  code: 'ENOTDIR',
+  syscall: 'open',
+  path: '<home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-LcR5La/h/logs/b13b5ca3-58d5-4208-8fdd-9ef17db57de2.log'
+}
+
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 5 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:1011625) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] rest-a-session-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives: the daemon exited (code 1, signal null); stderr tail: 9cf8b8201 vault (<home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-LcR5La/h) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.
+[crashlog] fatal uncaughtException: [Error: ENOTDIR: not a directory, open '<home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-LcR5La/h/logs/b13b5ca3-58d5-4208-8fdd-9ef17db57de2.log'] {
+  errno: -20,
+  code: 'ENOTDIR',
+  syscall: 'open',
+  path: '<home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/t/lj-LcR5La/h/logs/b13b5ca3-58d5-4208-8fdd-9ef17db57de2.log'
+}
+
+[diag] rest-a-session-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives: kept <home>/loom-judge/r-60e2d24deb11d1464faaa8410b48d33fca728a2e-00bafea4/out-kept-failures-linux-m8065-session-log-error-has-no-listener/rest-a-session-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives-1797509445309.log
+
+EXIT=1

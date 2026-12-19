@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3977-task-rows-ranked-cheapest-first",
+  "firstPass": "killed",
+  "scenario": "rest-usage-history-task-partition-puts-each-session-in-exactly-one-of-task-overhead-and-unattributed",
+  "check": "(2) byTask ranks the tasks by cost with each title and column, the review worker's usage summed into the task it reviewed -- expected [{\"taskId\":\"77a01282-991e-4650-9a2f-b69b8c90e9e7\",\"taskTitle\":\"feat(judge): usage task two\",\"taskColumnKey\":\"in_progress\",\"samples\":1,\"inputTokens\":4000,\"outputTokens\":1000,\"cacheCreationToke",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(2) byTask ranks the tasks by cost with each title and column, the review worker's usage summed into the task it reviewed -- expected [{\"taskId\":\"5481d3e9-6ba9-4e7a-924c-675c9c0b9979\",\"taskTitle\":\"feat(judge): usage task two\",\"taskColumnKey\":\"in_progress\",\"samples\":1,\"inputTokens\":4000,\"outputTokens\":1000,\"cacheCreationToke",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(2) byTask ranks the tasks by cost with each title and column, the review worker's usage summed into the task it reviewed -- expected [{\"taskId\":\"44e19cfc-2863-4f3c-9fef-60b24d590acb\",\"taskTitle\":\"feat(judge): usage task two\",\"taskColumnKey\":\"in_progress\",\"samples\":1,\"inputTokens\":4000,\"outputTokens\":1000,\"cacheCreationToke",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": null,
+  "judgeDirty": null,
+  "packagesDirty": null,
+  "distBuiltAt": "2026-12-02T03:30:47.888Z"
+ }
+]

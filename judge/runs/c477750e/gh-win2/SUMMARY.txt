@@ -1,0 +1,18 @@
+sourceTree=9b902e2de3d6d752620423c1821996bf507276e2
+snapshotTree=1a6876af8370515ab7e5d623101045faf5c33bba
+jobsPlanned=2
+mode=cargo
+tag=c477750e-cargo
+oses=windows,linux
+packages=loom-engine,loom
+locked=true
+testFilter=claude_usage::tests::,boot::pin_tests::usage_guard::,rate_limit::cap::tests::,rate_limit::tests::home_check::,real_home::tests::
+expectTests=claude_usage::tests::a_record_in_a_refused_home_writes_nothing_and_says_so_and_a_clean_record_stays_absent,claude_usage::tests::a_resume_clear_in_a_refused_home_removes_nothing_and_the_control_clears,claude_usage::tests::a_human_clear_in_a_refused_home_removes_the_record_and_its_legacy_temp_file_never,claude_usage::tests::a_record_holds_the_share_until_the_record_is_written,claude_usage::tests::a_resume_clear_holds_the_share_until_the_record_is_removed,claude_usage::tests::a_human_clear_holds_the_share_until_the_record_is_removed,boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back,boot::pin_tests::usage_guard::a_record_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused,boot::pin_tests::usage_guard::the_share_the_usage_check_hands_out_keeps_the_home_locked_until_it_is_dropped,boot::pin_tests::usage_guard::a_human_clear_over_a_swapped_home_tells_the_client_nothing_about_the_home,rate_limit::cap::tests::a_refused_home_is_never_retried,rate_limit::tests::home_check::a_cap_in_a_refused_home_parks_the_session_and_files_the_class_but_records_nothing,rate_limit::tests::home_check::a_resume_in_a_refused_home_leaves_the_record_and_files_no_clear_but_still_resumes,rate_limit::tests::home_check::a_human_clear_in_a_refused_home_fails_closed_and_touches_no_session,real_home::tests::a_real_home_refusal_of_a_runtime_write_is_worded_for_the_running_daemon,real_home::tests::an_ambiguous_home_refusal_of_a_runtime_write_is_worded_for_the_running_daemon
+expectOses=windows,linux
+coverage=PARTIAL, the listed packages or filter only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-cargo	EXIT=0	tests=131 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=d6c86b259babbd212c5f9fdf8537ac581db6c152	run=50466532693.1
+windows-cargo	EXIT=0	tests=127 passed, 0 failed, 0 ignored	fileSymlink=ok	dirSymlink=ok	junction=ok	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=d6c86b259babbd212c5f9fdf8537ac581db6c152	run=50466532693.1

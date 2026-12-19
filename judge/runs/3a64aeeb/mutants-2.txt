@@ -1,0 +1,36 @@
+RAM-GATE FreePhysicalMemory=5859268KB min=524288KB waited=0s at 2026-12-08T22:09:02.085Z
+judgebox run, commit e541d7c1028cc1a6e81b614ab303fdb931f00221 tree 3b9112f4d18baf91772b326b2790483c5930a41f (card 3a64aeeb, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3400 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/3a64aeeb/mutants.json m6611 m6612 m6613
+MEM MemAvailable: 10893052 kB
+== control (unmutated): loom lib only_the_companion_preloads  ran=1 failed=0
+== m6611 the-companion-does-not-preload-its-orchestration-tools  file=crates/loom/src/spawn/mcp_servers.rs  filter=only_the_companion_preloads
+-  orchestration.insert("alwaysLoad".into(), json!(true));
++  let _ = &orchestration;
+m6611 KILLED ran=1 failed=1
+test spawn::mcp_servers::tests::only_the_companion_preloads_its_orchestration_tools ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 276 filtered out; finished in 0.00s
+thread 'spawn::mcp_servers::tests::only_the_companion_preloads_its_orchestration_tools' (1101406) panicked at crates/loom/src/spawn/mcp_servers/tests.rs:81:9:
+  left: false
+ right: true
+== control (unmutated): loom lib every_role_mounts_the_servers  ran=1 failed=0
+== m6612 an-auditor-mounts-the-platform-server  file=crates/loom/src/spawn/mcp_servers.rs  filter=every_role_mounts_the_servers
+-  servers.insert(AUDIT_ID.into(), mount("mcp-audit"));
++  servers.insert(PLATFORM_ID.into(), mount("mcp-platform"));
+m6612 KILLED ran=1 failed=1
+test spawn::mcp_servers::tests::every_role_mounts_the_servers_the_reference_gives_it_at_the_reference_urls ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 276 filtered out; finished in 0.00s
+thread 'spawn::mcp_servers::tests::every_role_mounts_the_servers_the_reference_gives_it_at_the_reference_urls' (1102444) panicked at crates/loom/src/spawn/mcp_servers/tests.rs:59:9:
+  left: ["loom-tasks", "loom-platform"]
+ right: ["loom-tasks", "loom-audit"]
+== control (unmutated): loom lib the_codescape_mount_is_an_http_url  ran=1 failed=0
+== m6613 the-codescape-mount-carries-an-authorization-header  file=crates/loom/src/spawn/mcp_servers.rs  filter=the_codescape_mount_is_an_http_url
+-  Some(json!({ "type": "http", "url": format!("http://127.0.0.1:{port}/mcp/{scope}") }))
++  Some(json!({ "type": "http", "url": format!("http://127.0.0.1:{port}/mcp/{scope}"), "headers": { "Authorization": "Bearer x" } }))
+m6613 KILLED ran=1 failed=1
+test spawn::mcp_servers::tests::the_codescape_mount_is_an_http_url_without_the_session_token_scoped_to_its_worktree ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 276 filtered out; finished in 0.00s
+thread 'spawn::mcp_servers::tests::the_codescape_mount_is_an_http_url_without_the_session_token_scoped_to_its_worktree' (1103388) panicked at crates/loom/src/spawn/mcp_servers/tests.rs:262:5:
+  left: Object {"type": String("http"), "url": String("http://127.0.0.1:7000/mcp/cs-1/wt-2"), "headers": Object {"Authorization": String("Bearer x")}}
+ right: Object {"type": String("http"), "url": String("http://127.0.0.1:7000/mcp/cs-1/wt-2")}
+EXIT-mutants=0
+EXIT=0

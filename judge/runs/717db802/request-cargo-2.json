@@ -1,0 +1,34 @@
+{
+  "mode": "cargo",
+  "oses": [
+    "windows",
+    "linux"
+  ],
+  "packages": [
+    "loom",
+    "loom-store"
+  ],
+  "testFilter": [
+    "recovery::",
+    "lineage::tests::",
+    "session_parked::tests::"
+  ],
+  "expectTests": [
+    "recovery::the_halted_event_pass_sorts_each_lineage_and_leaves_an_ordinary_recycle_alone",
+    "recovery::a_halted_marker_left_by_a_prior_boot_is_continued_and_a_stale_one_is_cleared",
+    "recovery::each_pending_settle_lands_in_its_own_bucket_and_a_row_that_fails_aborts_nothing",
+    "recovery::a_codex_worker_with_a_dead_stamp_is_derived_and_keeps_its_stamp",
+    "recovery::the_archive_backstop_snapshots_each_recovered_transcript_a_parked_worker_included_and_a_failed_copy_aborts_nothing",
+    "recovery::the_derivation_keeps_exactly_the_workers_and_managers_a_crash_recovery_may_resume",
+    "recovery::the_archive_backstop_spares_a_parked_worker_and_a_run_and_the_backfill_never_touches_a_session_about_to_be_recovered",
+    "lineage::tests::an_event_naming_the_session_only_as_the_manager_is_not_a_halt_of_its_own_lineage",
+    "session_parked::tests::a_worker_whose_latest_park_is_unanswered_holds_the_task",
+    "session_parked::tests::an_unpark_after_the_park_releases_the_task_and_a_later_park_takes_it_again",
+    "session_parked::tests::a_retirement_after_the_park_ends_the_epoch_for_good_even_once_it_is_lifted",
+    "session_parked::tests::a_recycled_worker_is_never_parked_again",
+    "session_parked::tests::only_a_resumable_unarchived_exited_worker_of_this_task_counts",
+    "session_parked::tests::the_excluded_session_is_skipped_and_the_next_parked_one_is_named"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

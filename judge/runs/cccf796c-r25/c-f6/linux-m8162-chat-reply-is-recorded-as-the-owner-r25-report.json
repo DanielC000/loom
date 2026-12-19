@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8162-chat-reply-is-recorded-as-the-owner-r25",
+  "firstPass": "killed",
+  "scenario": "db-the-companion-chat-history-is-chronological-isolated-per-session-records-a-reply-with-or-without-a-viewer-and-keeps-the-newest-two-hundred",
+  "check": "(1) the first companion's history lists its owner lines and its reply in the order they happened with their authors (TS L78, L79) -- expected [[\"user\",\"hist-a-1\"],[\"user\",\"FAKE:MCP loom-orchestration chat_reply {\\\"text\\\":\\\"hist-a-2\\\"}\"],[\"companion\",\"hist-a-2\"],[\"user\",\"hist-a-3\"]] got [[\"user\",\"hist-a-1\"],[\"user\",\"FAKE:MCP loom-or",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the first companion's history lists its owner lines and its reply in the order they happened with their authors (TS L78, L79) -- expected [[\"user\",\"hist-a-1\"],[\"user\",\"FAKE:MCP loom-orchestration chat_reply {\\\"text\\\":\\\"hist-a-2\\\"}\"],[\"companion\",\"hist-a-2\"],[\"user\",\"hist-a-3\"]] got [[\"user\",\"hist-a-1\"],[\"user\",\"FAKE:MCP loom-or",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the first companion's history lists its owner lines and its reply in the order they happened with their authors (TS L78, L79) -- expected [[\"user\",\"hist-a-1\"],[\"user\",\"FAKE:MCP loom-orchestration chat_reply {\\\"text\\\":\\\"hist-a-2\\\"}\"],[\"companion\",\"hist-a-2\"],[\"user\",\"hist-a-3\"]] got [[\"user\",\"hist-a-1\"],[\"user\",\"FAKE:MCP loom-or",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "91fda74a22af54bc33c23620925d56284493bae7",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T13:53:50.011Z"
+ }
+]

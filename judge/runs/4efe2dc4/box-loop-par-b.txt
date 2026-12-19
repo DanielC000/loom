@@ -1,0 +1,44 @@
+RAM-GATE FreePhysicalMemory=4331580KB min=524288KB waited=0s at 2026-12-16T06:57:57.409Z
+judgebox run, commit d7a55580e3e8691cb0e9ac94809ecac3f32d9684 (card 4efe2dc4, leg loop par 20, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10813112 kB
+run 1 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 33.23s
+run 2 exit=101 test result: FAILED. 1042 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 23.57s
+thread 'real_home::tests::physical::posix::a_symlink_dotdot_spelling_contends_with_the_plain_home_it_names_lexically' (10674) panicked at crates/loom/src/real_home/tests/physical.rs:99:9:
+control: once released, the same spelling locks
+
+run 3 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.97s
+run 4 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.44s
+run 5 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.13s
+run 6 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.92s
+run 7 exit=101 test result: FAILED. 1042 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.48s
+thread 'boot::tests::a_home_swapped_for_a_link_between_the_check_and_the_claim_is_refused_before_any_store_opens' (24686) panicked at crates/loom/src/boot.rs:504:9:
+the refused boot released its claim
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+run 8 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.93s
+run 9 exit=101 test result: FAILED. 1042 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.42s
+thread 'real_home::tests::physical::posix::a_symlink_dotdot_spelling_contends_with_the_plain_home_it_names_lexically' (31129) panicked at crates/loom/src/real_home/tests/physical.rs:99:9:
+control: once released, the same spelling locks
+
+run 10 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.58s
+run 11 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.79s
+run 12 exit=101 test result: FAILED. 1042 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.63s
+thread 'real_home::tests::physical::posix::the_canonical_form_is_the_directory_the_daemon_locks_and_puts_its_database_in' (39849) panicked at crates/loom/src/real_home/tests/physical.rs:73:59:
+the home locks: HomeLocked("<home>/loom-judge/4efe2dc4-tmp/loom-rh-cross-39224/acct/.loom/daemon.lock")
+
+run 13 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.91s
+run 14 exit=101 test result: FAILED. 1042 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.64s
+thread 'real_home::tests::physical::posix::the_canonical_form_is_the_directory_the_daemon_locks_and_puts_its_database_in' (45700) panicked at crates/loom/src/real_home/tests/physical.rs:73:59:
+the home locks: HomeLocked("<home>/loom-judge/4efe2dc4-tmp/loom-rh-cross-45071/acct/.loom/daemon.lock")
+
+run 15 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.21s
+run 16 exit=101 test result: FAILED. 1042 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.72s
+thread 'real_home::tests::physical::posix::a_symlink_dotdot_spelling_contends_with_the_plain_home_it_names_lexically' (51547) panicked at crates/loom/src/real_home/tests/physical.rs:99:9:
+control: once released, the same spelling locks
+
+run 17 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.78s
+run 18 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.31s
+run 19 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.44s
+run 20 exit=0 test result: ok. 1043 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.40s
+REDS=6 of 20 mode=par
+EXIT-loop=0
+EXIT=0

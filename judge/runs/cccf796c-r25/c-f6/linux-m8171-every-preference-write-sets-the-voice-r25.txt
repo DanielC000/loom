@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10833700KB min=2621440KB waited=0s at 2026-12-17T14:12:32.728Z
+OK   m8171-every-preference-write-sets-the-voice-r25  exit=1  killed (rule-3 confirmed) by db-companion-lang-and-voice-commands-write-the-per-route-preference-row-keep-each-others-field-and-answer-a-usage-line-when-malformed: x (2) and writes one row for the in-app route with both languages and voice replies off (TS L109) -- expected [200,[{"channel":"in-app","chatId":"546f  70s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

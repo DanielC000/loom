@@ -1,0 +1,7 @@
+OK   m1026-operational-home-toplevel-probe-never-refuses  exit=1  killed by rest-git-writes-refuse-the-operational-home-and-leave-it-alone: x checkout is refused with ok:false naming the operational home -- 200 {"ok":true,"branch":"main","sha":"3230d5df075b2dd3c57c4bbf15cb7e2200dce3c9"}  5s
+OK   m1027-shell-stop-refusal-not-answered  exit=1  killed by rest-session-input-and-stop-refuse-a-host-shell-and-a-token-cannot-delete-one: x loopback stop on a shell id is refused 409 -- expected 409 got 200  6s
+OK   m1028-shell-input-refusal-not-answered  exit=1  killed by rest-session-input-and-stop-refuse-a-host-shell-and-a-token-cannot-delete-one: x loopback input on a shell id is refused 409 -- expected 409 got 200  5s
+OK   m1029-auditor-roles-become-mintable-by-profile-write  exit=1  killed by rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable: x REST refuses role workspace-auditor -- 201 {"id":"b88ce99c-cc01-46bf-84ae-35909b63ef27","name":"role-8596-mwkhpl02-1","role":"workspace-auditor","de  7s
+OK   m1030-setup-may-mint-a-platform-profile  exit=1  killed by rest-profile-roles-workspace-auditor-and-auditor-are-not-mintable: x the Setup Assistant's profile_create refuses role platform -- {"id":"c473aac9-1651-4be1-b9cb-a322605b58b7","name":"setup-role-21564-mwkhpv8t-10","ro  7s
+
+5/5 mutants killed; 0 no-op rewrite(s) 0 green; control NOT green / not run

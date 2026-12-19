@@ -1,0 +1,19 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom"],
+  "testFilter": [
+    "resume::tests::a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_and_its_bookkeeping_done",
+    "resume::tests::recycle_settle::halted::owed::every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert",
+    "resume::tests::recycle_settle::halted::a_live_watch_files_nothing_more_once_a_reattempt_has_finished_the_hand_back",
+    "resume::tests::recycle_settle::halted::a_halted_successor_that_dies_before_ready_is_reclaimed_by_the_watch_and_the_predecessor_is_never_stopped"
+  ],
+  "expectTests": [
+    "resume::tests::a_caller_that_is_dropped_after_the_flip_still_gets_its_session_started_and_its_bookkeeping_done",
+    "resume::tests::recycle_settle::halted::owed::every_episode_of_a_reopened_pair_gets_a_fresh_three_refusals_and_no_second_alert",
+    "resume::tests::recycle_settle::halted::a_live_watch_files_nothing_more_once_a_reattempt_has_finished_the_hand_back",
+    "resume::tests::recycle_settle::halted::a_halted_successor_that_dies_before_ready_is_reclaimed_by_the_watch_and_the_predecessor_is_never_stopped"
+  ],
+  "tag": "1188ef4d-cargo",
+  "retention_days": 7
+}

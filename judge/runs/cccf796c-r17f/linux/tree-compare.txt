@@ -1,0 +1,10 @@
+DIFF install.ps1
+equal=11925 different=1 missing=0
+text files containing CR (excluding node_modules, dist, .turbo, target):
+./install.ps1
+./spikes/pty-host/corpus/linux-acceptEdits.bin
+./spikes/pty-host/corpus/linux-auto.bin
+./spikes/pty-host/corpus/linux-plan.bin
+./spikes/pty-host/corpus/windows-acceptEdits.bin
+./spikes/pty-host/corpus/windows-auto.bin
+./spikes/pty-host/corpus/windows-plan.bin

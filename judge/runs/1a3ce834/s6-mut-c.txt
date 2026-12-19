@@ -1,0 +1,44 @@
+RAM-GATE FreePhysicalMemory=2253832KB min=524288KB waited=1s at 2026-12-12T20:33:16.519Z
+judgebox run, commit 1506c537662af6c5868c052507219c1d808318b3 tree 379abccb9eb787cee1ff45af16259804343a5fb9 (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7195 m7196 m7197 m7198
+MEM MemAvailable: 11170960 kB
+== control (unmutated): loom recycle_carry a_flush_that_succeeded_is_never_run_again  ran=1 failed=0
+== m7195 the flush runs again after it succeeded  file=crates/loom/src/recycle/carry.rs  filter=a_flush_that_succeeded_is_never_run_again
+-  Ok(flushed) => return Some(flushed),
++  Ok(flushed) => {
+                let _ = old_box.flush().await;
+                return Some(flushed);
+            }
+m7195 KILLED ran=1 failed=1
+test a_flush_that_succeeded_is_never_run_again ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.23s
+thread 'a_flush_that_succeeded_is_never_run_again' (3318476) panicked at crates/loom/tests/recycle_carry.rs:216:5:
+  left: 2
+ right: 1
+== control (unmutated): loom recycle_carry a_stale_context_nudge_is_resolved_and_never_carried  ran=1 failed=0
+== m7196 a stale context nudge is carried  file=crates/loom/src/recycle/carry.rs  filter=a_stale_context_nudge_is_resolved_and_never_carried
+-  flushed.into_iter().filter(|message| message.is_durable() || !is_stale_context_nudge(&message.text)).collect();
++  flushed;
+m7196 SURVIVED ran=1
+== control (unmutated): loom lib recycle::settle  ran=6 failed=0
+== m7197 the settle stops the predecessor before the successor is ready  file=crates/loom/src/recycle/settle.rs  filter=recycle::settle
+-  if fleet.ready(fresh).await {
++  if true || fleet.ready(fresh).await {
+m7197 KILLED ran=6 failed=3
+test recycle::settle::tests::a_daemon_stop_decides_nothing_and_leaves_the_marker ... FAILED
+test recycle::settle::tests::a_dead_successor_hands_the_fleet_back_and_the_marker_is_cleared_after ... FAILED
+test recycle::settle::tests::the_timeout_raises_the_alert_once_and_the_loop_keeps_watching_until_the_successor_is_ready ... FAILED
+thread 'recycle::settle::tests::a_daemon_stop_decides_nothing_and_leaves_the_marker' (3320356) panicked at crates/loom/src/recycle/settle/tests.rs:119:5:
+  left: SuccessorReady
+ right: Cancelled
+thread 'recycle::settle::tests::a_dead_successor_hands_the_fleet_back_and_the_marker_is_cleared_after' (3320357) panicked at crates/loom/src/recycle/settle/tests.rs:90:5:
+== control (unmutated): loom-mcp lib only_a_manager_may_recycle  ran=1 failed=0
+== m7198 recycle_me is dispatched for a non-manager role  file=crates/loom-mcp/src/recycle_me.rs  filter=only_a_manager_may_recycle
+-  if who.role() != Some(&SessionRole::Manager) {
++  if false && who.role() != Some(&SessionRole::Manager) {
+m7198 KILLED ran=1 failed=1
+test recycle_me::tests::only_a_manager_may_recycle_and_nothing_is_asked_of_the_recycler_for_anyone_else ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 211 filtered out; finished in 0.00s
+thread 'recycle_me::tests::only_a_manager_may_recycle_and_nothing_is_asked_of_the_recycler_for_anyone_else' (3322384) panicked at crates/loom-mcp/src/recycle_me/tests.rs:80:9:
+EXIT-mutants=0
+EXIT=0

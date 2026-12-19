@@ -1,0 +1,19 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom", "loom-gateway"],
+  "testFilter": [
+    "usage::tests::",
+    "orchestration_routes::tests::",
+    "pause_latch::tests::",
+    "a_due_wake_waits_while_the_real_usage_record"
+  ],
+  "expectTests": [
+    "usage::tests::an_unreadable_record_is_not_limited_a_directory_at_the_path_a_bom_and_crlf_included",
+    "usage::tests::the_gate_reads_tmp_claude_usage_json_under_the_home_it_was_given",
+    "usage::tests::the_window_is_read_live_from_the_platform_config_on_every_call",
+    "orchestration_routes::tests::pause_and_resume_need_the_loopback_secret_and_a_refused_call_changes_nothing"
+  ],
+  "tag": "582f6763-cargo-1",
+  "retention_days": 7
+}

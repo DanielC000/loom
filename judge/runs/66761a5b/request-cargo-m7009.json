@@ -1,0 +1,13 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "packages": ["loom-pty"],
+  "testFilter": [
+    "a_cmd_program_runs_and_its_child_sees_the_exact_argv"
+  ],
+  "expectTests": [
+    "a_cmd_program_runs_and_its_child_sees_the_exact_argv"
+  ],
+  "tag": "m7009",
+  "retention_days": 7
+}

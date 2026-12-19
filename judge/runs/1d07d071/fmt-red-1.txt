@@ -1,0 +1,149 @@
+RAM-GATE FreePhysicalMemory=3857256KB min=524288KB waited=0s at 2026-12-06T02:53:49.505Z
+judgebox run, commit f48392b9ba83a42a68fac0c3a578ab491ec34092 tree 95b82c9ce4ab6c5aee0fc4af9681059c17fe6800 (card 1d07d071, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10776828 kB
+Diff in <home>/loom-judge/1d07d071-fmt-5042/crates/loom-contract/src/companion.rs:100:
+     use super::*;
+ 
+     const ODD: &[&str] = &[
+-        "", " ", "-0", "0", "-1001", " -5 ", "\u{feff}-5\u{a0}", "-1e3", "1e3", "-0x10", "0x10", "-.5", ".5", "Infinity", "-Infinity",
+-        "+Infinity", "NaN", "@chan", "12abc", "1_0", "-", "--1", "\u{85}-5",
++        "",
++        " ",
++        "-0",
++        "0",
++        "-1001",
++        " -5 ",
++        "\u{feff}-5\u{a0}",
++        "-1e3",
++        "1e3",
++        "-0x10",
++        "0x10",
++        "-.5",
++        ".5",
++        "Infinity",
++        "-Infinity",
++        "+Infinity",
++        "NaN",
++        "@chan",
++        "12abc",
++        "1_0",
++        "-",
++        "--1",
++        "\u{85}-5",
+     ];
+ 
+     fn group(id: &str) -> bool {
+Diff in <home>/loom-judge/1d07d071-fmt-5042/crates/loom-store/examples/companion.rs:119:
+     }
+ 
+     async fn redeem(&self, op: &Value, code_id: String) -> Result<Value, StoreError> {
+-        let secret = if text(op, "secret") == "right" { self.secrets.get(&code_id).cloned().unwrap_or_default() } else { "wrong".to_owned() };
++        let secret =
++            if text(op, "secret") == "right" { self.secrets.get(&code_id).cloned().unwrap_or_default() } else { "wrong".to_owned() };
+         let input = RedeemInput {
+             code_id,
+             secret: Secret::from(secret),
+Diff in <home>/loom-judge/1d07d071-fmt-5042/crates/loom-store/src/companion_bindings/tests.rs:258:
+         let session = if i % 2 == 0 { "a" } else { "b" };
+         async move {
+             s.call(move |c| {
+-                Ok(c.execute("INSERT OR IGNORE INTO companion_bindings (session_id, channel, chat_id) VALUES (?, 'telegram', '42')", [session])?)
++                Ok(c.execute(
++                    "INSERT OR IGNORE INTO companion_bindings (session_id, channel, chat_id) VALUES (?, 'telegram', '42')",
++                    [session],
++                )?)
+             })
+             .await
+             .unwrap();
+Diff in <home>/loom-judge/1d07d071-fmt-5042/crates/loom-store/src/companion_bindings/tests.rs:265:
+             gate.wait().await;
+-            s.call(move |c| Ok(c.execute("UPDATE companion_config SET bindings_seeded = 1 WHERE session_id = ?", [session])?)).await.unwrap();
++            s.call(move |c| Ok(c.execute("UPDATE companion_config SET bindings_seeded = 1 WHERE session_id = ?", [session])?))
++                .await
++                .unwrap();
+         }
+     })
+     .await;
+Diff in <home>/loom-judge/1d07d071-fmt-5042/crates/loom-store/src/companion_bindings.rs:90:
+     }
+     let before = existing(conn, &new.session_id, &new.channel)?;
+     let created_at = before.as_ref().and_then(|b| b.created_at.clone()).unwrap_or_else(iso_now);
+-    let same_route =
+-        before.as_ref().is_some_and(|b| b.chat_id == new.chat_id && b.scope.as_deref().unwrap_or("dm") == new.scope.as_str());
++    let same_route = before.as_ref().is_some_and(|b| b.chat_id == new.chat_id && b.scope.as_deref().unwrap_or("dm") == new.scope.as_str());
+     let kept_flag = same_route && before.as_ref().is_some_and(|b| b.flagged != 0);
+     let flagged_non_private = (dm && is_likely_group_telegram_chat_id(&new.channel, &new.chat_id)) || kept_flag;
+     let written = conn.execute(
+Diff in <home>/loom-judge/1d07d071-fmt-5042/crates/loom-store/src/companion_pairing/tests.rs:129:
+ #[test]
+ fn a_dm_bind_may_repeat_its_chat_and_add_another_channel_but_never_moves_a_bound_one() {
+     let same_chat = fixture();
+-    companion_bindings::upsert(&same_chat, &NewBinding { session_id: "s1".into(), channel: "telegram".into(), chat_id: "42".into(), scope: ChatScope::Dm })
+-        .unwrap();
++    companion_bindings::upsert(
++        &same_chat,
++        &NewBinding { session_id: "s1".into(), channel: "telegram".into(), chat_id: "42".into(), scope: ChatScope::Dm },
++    )
++    .unwrap();
+     assert!(matches!(redeem(&same_chat, &dm_input(), NOW, verify).unwrap(), Redeemed::Bound(_)));
+     assert_eq!(bindings(&same_chat), 1);
+ 
+Diff in <home>/loom-judge/1d07d071-fmt-5042/crates/loom-store/src/companion_pairing/tests.rs:137:
+     let other_channel = fixture();
+-    companion_bindings::upsert(&other_channel, &NewBinding { session_id: "s1".into(), channel: "in-app".into(), chat_id: "s1".into(), scope: ChatScope::Dm })
+-        .unwrap();
++    companion_bindings::upsert(
++        &other_channel,
++        &NewBinding { session_id: "s1".into(), channel: "in-app".into(), chat_id: "s1".into(), scope: ChatScope::Dm },
++    )
++    .unwrap();
+     assert!(matches!(redeem(&other_channel, &dm_input(), NOW, verify).unwrap(), Redeemed::Bound(_)));
+     assert_eq!(bindings(&other_channel), 2);
+ 
+Diff in <home>/loom-judge/1d07d071-fmt-5042/crates/loom-store/src/companion_pairing/tests.rs:143:
+     let moved = fixture();
+-    companion_bindings::upsert(&moved, &NewBinding { session_id: "s1".into(), channel: "telegram".into(), chat_id: "99".into(), scope: ChatScope::Dm })
+-        .unwrap();
++    companion_bindings::upsert(
++        &moved,
++        &NewBinding { session_id: "s1".into(), channel: "telegram".into(), chat_id: "99".into(), scope: ChatScope::Dm },
++    )
++    .unwrap();
+     assert_eq!(redeem(&moved, &dm_input(), NOW, verify).unwrap(), Redeemed::Rejected);
+     assert_eq!(companion_bindings::for_session(&moved, "s1").unwrap()[0].chat_id, "99");
+ }
+Diff in <home>/loom-judge/1d07d071-fmt-5042/crates/loom-store/src/companion_pairing/tests.rs:216:
+         (case.setup)(&conn);
+         let mut presented = dm_input();
+         (case.tweak)(&mut presented);
+-        let before = (strikes(&conn), bindings(&conn), count(&conn, "SELECT COUNT(*) FROM companion_pairing_codes WHERE consumed_at IS NOT NULL"));
++        let before =
++            (strikes(&conn), bindings(&conn), count(&conn, "SELECT COUNT(*) FROM companion_pairing_codes WHERE consumed_at IS NOT NULL"));
+         let reply = redeem(&conn, &presented, case.now, verify).unwrap();
+         assert_eq!(reply, Redeemed::Rejected, "{}", case.name);
+         let after = (
+Diff in <home>/loom-judge/1d07d071-fmt-5042/crates/loom-store/src/companion_pairing/tests.rs:232:
+ #[test]
+ fn a_failure_after_the_grant_was_written_rolls_the_whole_redemption_back() {
+     let conn = fixture();
+-    conn.execute_batch("CREATE TRIGGER no_consume BEFORE UPDATE ON companion_pairing_codes BEGIN SELECT RAISE(ABORT, 'boom'); END").unwrap();
++    conn.execute_batch("CREATE TRIGGER no_consume BEFORE UPDATE ON companion_pairing_codes BEGIN SELECT RAISE(ABORT, 'boom'); END")
++        .unwrap();
+     assert!(redeem(&conn, &dm_input(), NOW, verify).is_err());
+     assert_eq!((bindings(&conn), consumed(&conn, "c1"), strikes(&conn)), (0, false, 0));
+ }
+Diff in <home>/loom-judge/1d07d071-fmt-5042/crates/loom-store/src/companion_pairing/tests.rs:331:
+ fn a_mint_that_fails_leaves_the_purge_undone() {
+     let conn = mem();
+     mint(&conn, &NewPairingCode { ttl_ms: 100, ..code("old", "s1", "telegram", GrantType::DmBind) }, 0).unwrap();
+-    conn.execute_batch("CREATE TRIGGER no_new BEFORE INSERT ON companion_pairing_codes WHEN NEW.code_id = 'new' BEGIN SELECT RAISE(ABORT, 'boom'); END")
+-        .unwrap();
++    conn.execute_batch(
++        "CREATE TRIGGER no_new BEFORE INSERT ON companion_pairing_codes WHEN NEW.code_id = 'new' BEGIN SELECT RAISE(ABORT, 'boom'); END",
++    )
++    .unwrap();
+     assert!(mint(&conn, &code("new", "s1", "telegram", GrantType::DmBind), MINTED_AT).is_err());
+     assert!(get(&conn, "old").unwrap().is_some());
+ }
+EXIT-fmt=1
+EXIT=1

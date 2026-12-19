@@ -1,0 +1,36 @@
+RAM-GATE FreePhysicalMemory=1584572KB min=524288KB waited=1s at 2026-12-05T21:00:31.643Z
+1
+1
+test token_sockets::tests::a_dropped_registration_leaves_the_registry ... ok
+test token_sockets::tests::close_all_tells_only_that_tokens_sockets_and_forgets_them ... ok
+test token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen ... FAILED
+test token_sockets::tests::a_token_that_changed_before_the_registration_is_refused_with_the_reason_its_route_would_have_sent ... FAILED
+
+failures:
+
+---- token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen stdout ----
+
+thread 'token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen' (2822093) panicked at crates/loom-gateway/src/token_sockets.rs:251:9:
+assertion `left == right` failed: the stamp did not move, the secret did
+  left: None
+ right: Some(Changed(Rotated))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- token_sockets::tests::a_token_that_changed_before_the_registration_is_refused_with_the_reason_its_route_would_have_sent stdout ----
+
+thread 'token_sockets::tests::a_token_that_changed_before_the_registration_is_refused_with_the_reason_its_route_would_have_sent' (2822094) panicked at crates/loom-gateway/src/token_sockets.rs:218:9:
+assertion `left == right` failed: verified before the rotation
+  left: None
+ right: Some(Changed(Rotated))
+
+
+failures:
+    token_sockets::tests::a_rotation_in_the_same_millisecond_as_the_verified_one_is_still_seen
+    token_sockets::tests::a_token_that_changed_before_the_registration_is_refused_with_the_reason_its_route_would_have_sent
+
+test result: FAILED. 4 passed; 2 failed; 0 ignored; 0 measured; 279 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p loom-gateway --lib`
+CARGO-EXIT=101
+0
+EXIT=1

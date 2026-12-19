@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=C:\Program Files\nodejs\node.exe <home>\.loom-worktrees\c36e8691-44d8-44ae-91ed-1bae3c632b33\rust-port\4ec14ab22ae7\packages\daemon\.judge-mutant-m7483-batch-landing-sets-the-watermark-to-the-pre-batch-tip\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-fsgit-r40-batch-watermark.mjs:18<-runner.mjs:283 merge_batch: answered 5972ms
+FAIL  merge-batch-landing-advances-an-established-mainline-watermark-to-the-batch-head  after a solo landing has established the mainline watermark, a two-worker merge_batch landing moves it to the batch head on the same branch, read as the start of a created branch  (4 checks, 76958ms)
+        x the created branch starts at the batch head and names the landed branch as the previous one -- expected [true,"4a0e2773ad4682ae84647c19ebe149bfcbdb5fff","master"] got [false,null,null]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 4 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:29120) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] merge-batch-landing-advances-an-established-mainline-watermark-to-the-batch-head: kept <home>\AppData\Local\Temp\judge-failures\merge-batch-landing-advances-an-established-mainline-watermark-to-the-batch-head-1797227854216.log
+
+EXIT=1

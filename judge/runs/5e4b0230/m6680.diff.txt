@@ -1,0 +1,5 @@
+m6680: a panicking probe reads as "not there" and stamps the row dead (spec mutants-r2.json)
+file: crates/loom/src/resume/checks.rs, in `Checks::probe`
+-        tokio::task::spawn_blocking(probe).await.map_err(|_| ResumeError::ProbeFailed)
++        Ok(tokio::task::spawn_blocking(probe).await.unwrap_or_default())
+red log: mut-r3-a.txt (KILLED by a_probe_that_panics_refuses_without_stamping_the_row_dead)

@@ -1,0 +1,58 @@
+[
+ {
+  "id": "m9990-probe-busy-edge-clear-neutered",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "9b149c379c33edc1a97363e8548b50c2c5116b5d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ },
+ {
+  "id": "m9991-probe-both-clears-removed",
+  "firstPass": "killed",
+  "scenario": "rest-companion-recycle-answers-the-session-on-an-exhausted-companion-and-refuses-an-unknown-a-non-companion-and-a-healthy-one-without-touching-the-engine",
+  "check": "(1) the exhaustion mark is already cleared when the 200 returns, before the fresh engine has taken a turn (its first turn would clear it too), and the session is live -- expected [null,\"live\"] got [\"2",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(1) the exhaustion mark is already cleared when the 200 returns, before the fresh engine has taken a turn (its first turn would clear it too), and the session is live -- expected [null,\"live\"] got [\"2",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(1) the exhaustion mark is already cleared when the 200 returns, before the fresh engine has taken a turn (its first turn would clear it too), and the session is live -- expected [null,\"live\"] got [\"2",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "9b149c379c33edc1a97363e8548b50c2c5116b5d",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T17:44:27.126Z"
+ }
+]

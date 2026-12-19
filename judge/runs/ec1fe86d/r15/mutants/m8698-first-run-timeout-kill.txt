@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=27746884KB min=2621440KB waited=0s at 2026-12-19T10:33:37.776Z
+BAD  m8698-the-settle-notice-goes-to-the-session-that-started-the-op  exit=1  NOT KILLED (crash/error only): ! Error: timed out waiting for the successor's [loom:merge-done] |     at waitFor (file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33  182s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

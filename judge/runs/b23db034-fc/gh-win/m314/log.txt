@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13702188KB min=2621440KB waited=4s at 2026-12-04T19:31:55.308Z
+OK   m314-board-read-drops-first-column  exit=1  killed (rule-3 confirmed) by contract-rest-project-reads: x golden board -- contract-rest-project-reads.board.json  49s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

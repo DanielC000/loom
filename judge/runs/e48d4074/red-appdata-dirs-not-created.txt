@@ -1,0 +1,17 @@
+RAM-GATE FreePhysicalMemory=2905512KB min=2621440KB waited=1s at 2026-12-10T02:02:27.645Z
+node:fs:1740
+  const stats = binding.stat(
+                        ^
+
+Error: ENOENT: no such file or directory, stat '<home>\AppData\Local\Temp\lj-HzEDBm\u\AppData\Local'
+    at Object.statSync (node:fs:1740:25)
+    at file:///<home>/.loom-worktrees/c36e8691-44d8-44ae-91ed-1bae3c632b33/rust-port/b37355a63f7c/judge/tools/sandbox-env-selftest.mjs:33:16
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'stat',
+  path: '<home>\\AppData\\Local\\Temp\\lj-HzEDBm\\u\\AppData\\Local'
+}
+
+Node.js v22.16.0
+EXIT=1

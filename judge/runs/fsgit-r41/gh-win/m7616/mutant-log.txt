@@ -1,0 +1,20 @@
+judge: target=unset elements=2 daemon=C:\hostedtoolcache\windows\node\22.24.0\x64\node.exe D:\a\loom\loom\packages\daemon\.judge-mutant-m7616-remove-worktree-no-longer-unlocks-before-it-prunes-r41\index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+        > callSettled b1-fsgit-r41-locked-residue.mjs:13<-b1-fsgit-r41-locked-residue.mjs:36 worker_merge_confirm: answered 4139ms
+        > callSettled b1-fsgit-r41-locked-residue.mjs:13<-b1-fsgit-r41-locked-residue.mjs:44 worker_merge_confirm: answered 3456ms
+FAIL  forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory  worker_merge_confirm with forceRemoveWorktree removes a locked dirty worktree with its admin record so the path can be added again, removes a plain dirty one, and removes a directory git does not know  (12 checks, 72876ms)
+        x (locked) the admin record is gone, no ghost residue -- expected false got true
+        x (locked) git worktree list no longer names the worktree and lists no locked one -- expected [false,false] got [true,true]
+        x (locked) a fresh worktree add at the same path succeeds (a probe by git, not a product route) -- expected true got false
+        ! Error: Command failed: git -c user.email=judge@loom.test -c user.name=judge -c commit.gpgsign=false worktree remove --force <home>\AppData\Local\Temp\lj-Mk58Mi\h-worktrees\272f57bf-258d-4d0a-91b7-6caab7b03108\ff3aa59831ee | error: failed to delete '<home>/AppData/Local/Temp/lj-Mk58Mi/h-worktrees/272f57bf-258d-4d0a-91b7-6caab7b03108/ff3aa59831ee': Permission denied |  |     at genericNodeError (node:internal/errors:983:15)
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 12 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:3816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-dirty-one-and-sweeps-an-unregistered-directory: kept D:\a\loom\loom\out-kept-failures-windows-m7616-remove-worktree-no-longer-unlocks-before-it-prunes-r41\forced-confirm-clears-the-admin-record-of-a-locked-dirty-worktree-and-a-plain-di-1797457133778.log
+
+EXIT=1

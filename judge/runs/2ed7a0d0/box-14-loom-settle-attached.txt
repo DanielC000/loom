@@ -1,0 +1,45 @@
+RAM-GATE FreePhysicalMemory=32607328KB min=524288KB waited=0s at 2026-12-19T06:20:39.823Z
+judgebox run, commit 0b6a505ab026e6130a2c3ac21f9c2b83748c571b tree 6a70a92b8b6a177e4476a1ad7c7388ef801c45eb (card 2ed7a0d0, leg loom-settle, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 104432520
+MEM MemAvailable: 10168412 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-pty)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-authz)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-contract)
+   Compiling loom v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-session)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/2ed7a0d0-loom-settle-0b6a505ab026/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 11s
+     Running unittests src/lib.rs (<home>/loom-judge/2ed7a0d0-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 88 tests
+test resume::tests::recycle_settle::a_halt_names_the_question_that_stayed_with_the_predecessor has been running for over 60 seconds
+test resume::tests::recycle_settle::a_hand_back_whose_durable_read_fails_files_no_recovery_and_no_nudge_but_still_clears_the_marker has been running for over 60 seconds
+test resume::tests::recycle_settle::a_late_ready_resolves_a_halted_alert has been running for over 60 seconds
+test resume::tests::recycle_settle::a_late_ready_resolves_a_non_timeout_alert has been running for over 60 seconds
+test resume::tests::recycle_settle::a_hand_back_whose_durable_read_fails_files_no_recovery_and_no_nudge_but_still_clears_the_marker ... ok
+test resume::tests::recycle_settle::a_halt_names_the_question_that_stayed_with_the_predecessor ... ok
+test resume::tests::recycle_settle::a_late_ready_resolves_a_halted_alert ... ok
+test resume::tests::recycle_settle::a_late_ready_resolves_a_non_timeout_alert ... ok
+test resume::tests::recycle_settle::a_parked_worker_rides_the_recycle_and_an_exited_unparked_one_stays ... ok
+test resume::tests::recycle_settle::a_ready_successor_owns_the_fleet_and_the_predecessor_is_then_stopped_and_the_marker_cleared ... ok
+test resume::tests::recycle_settle::a_successor_that_dies_before_ready_hands_the_fleet_back_and_is_retired ... ok
+test resume::tests::recycle_settle::a_successor_that_never_confirms_raises_the_timeout_alert_and_a_late_ready_resolves_it_and_cancels_the_stale_question ... ok
+test resume::tests::recycle_settle::an_incomplete_handoff_halts_with_both_managers_live_the_marker_cleared_and_the_halt_event_filed ... ok
+test resume::tests::recycle_settle::halted::a_clean_reattempt_resolves_hands_the_note_on_and_retires_the_predecessor ... ok
+test resume::tests::recycle_settle::halted::a_forward_settle_queues_behind_an_actor_that_is_inside_its_move ... ok
+test resume::tests::recycle_settle::halted::a_dead_predecessors_handoff_is_settled_forward_from_the_successor_only_once_the_fault_is_gone ... ok
+test resume::tests::recycle_settle::halted::a_forward_settle_whose_resolution_cannot_be_recorded_refuses_without_the_store_error has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::a_halt_files_both_nudge_rows_whole_and_leaves_the_halted_marker_to_the_boot has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::a_halted_successor_that_dies_before_ready_is_reclaimed_by_the_watch_and_the_predecessor_is_never_stopped has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::a_halted_successors_self_recycle_is_refused_once_per_channel_while_its_predecessor_is_live has been running for over 60 seconds
+test resume::tests::recycle_settle::halted::a_halt_files_both_nudge_rows_whole_and_leaves_the_halted_marker_to_the_boot ... ok
+RUN-TIMEOUT after 555000ms
+EXIT=124

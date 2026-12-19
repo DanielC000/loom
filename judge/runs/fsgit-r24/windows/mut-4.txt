@@ -1,0 +1,4 @@
+OK   m6064-the-boot-stops-fanning-an-unmatched-corrupt-file-out-once-another-latch-file-exists  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-keeps-an-unmatched-corrupt-latch-file-the-other-repository-still-needs-and-says-the-cleared-one-will-not-re-divert: x (restart) A is listed AGAIN and B still is: the text that A will not re-divert is false, the boot fans the file out to every repository -- expected   31s
+OK   m6061-control-identity-fsgit-r24-kept-referencer-check  exit=0  (control: must be green)  6s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control green; 0 skipped (platform), 0 skipped (requirement)

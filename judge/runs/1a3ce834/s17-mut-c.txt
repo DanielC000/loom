@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=3229316KB min=524288KB waited=0s at 2026-12-13T01:22:00.399Z
+judgebox run, commit 68af4d59b67e99316dbb16cf0e3c8e29957a2352 tree 9bd986691a2112231af0793a879e06af76b7bba4 (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7192
+MEM MemAvailable: 11226484 kB
+== control (unmutated): loom lib the_anti_double_recycle_check_precedes  ran=1 failed=0
+== m7192 the early anti-double-recycle check is dropped  file=crates/loom/src/resume/recycle.rs  filter=the_anti_double_recycle_check_precedes
+-  and the insert are one decision.
+        if inner.store.session_has_successor(old.id.clone()).await? {
++  and the insert are one decision.
+        if inner.store.session_has_successor(old.id.clone()).await? && false {
+m7192 KILLED ran=1 failed=1
+test resume::tests::recycle::the_anti_double_recycle_check_precedes_the_project_and_agent_reads ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 724 filtered out; finished in 0.17s
+thread 'resume::tests::recycle::the_anti_double_recycle_check_precedes_the_project_and_agent_reads' (4132573) panicked at crates/loom/src/resume/tests/recycle.rs:103:5:
+EXIT-mutants=0
+EXIT=0

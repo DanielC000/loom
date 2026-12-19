@@ -1,0 +1,7 @@
+--- a/crates/loom-engine/src/claude_usage.rs
++++ b/crates/loom-engine/src/claude_usage.rs
+@@ -129,3 +129,3 @@
+         Err(error) if error.kind() == io::ErrorKind::NotFound => return Snapshot::Missing,
+-        Err(error) => return Snapshot::Held(Hold::Unreadable(error.kind())),
++        Err(_) => return Snapshot::Missing,
+         Ok(meta) if !meta.is_file() => return Snapshot::Held(Hold::NotRegular),

@@ -1,0 +1,11 @@
+--- a/judge/ci/collect.mjs
++++ b/judge/ci/collect.mjs
+@@ -130,7 +130,7 @@
+     const totals = cargoTotals(text);
+     if (totals) tests = `\ttests=${totals.passed} passed, ${totals.failed} failed, ${totals.ignored} ignored${exit !== "0" && !totals.failed && !incomplete.includes(p.job) ? `\tABORTED=EXIT!=0 with 0 FAILED: a test binary crashed or aborted` : ""}${totals.failed ? `\tfailedTests=${cargoFailedTests(text).join(",")}` : ""}\tfileSymlink=${p.fileSymlink ?? "unrecorded"}\tdirSymlink=${p.dirSymlink ?? "unrecorded"}\tjunction=${p.junction ?? "unrecorded"}`;
+   }
+-  if (job?.kind === "scenarios" && text !== null && !incomplete.includes(p.job)) {
++  if (false) {
+     const named = /^judge: target=(\S+) elements=(\d+) daemon=(.*)$/m.exec(text);
+     if (!named) problems.push(`job ${p.job}: its log never names the daemon it judged (no "judge: target=... elements=... daemon=..." line)`);
+     else if (job.target === "rust" && !(named[1] === "rust" && named[2] === "1" && BUILT.test(named[3].trim()))) problems.push(`job ${p.job}: a target-rust job must judge the built target/debug/loom binary, its log names target=${named[1]} elements=${named[2]} daemon=${named[3]}`);

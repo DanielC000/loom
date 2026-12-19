@@ -1,0 +1,21 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-session", "loom-gateway"],
+  "testFilter": [
+    "tests::a_kill_that_fails",
+    "tests::the_exit_row_records",
+    "actor::tests::a_retry_wait_is_published",
+    "actor::tests::a_context_exhausted_block_is_published",
+    "lone_surrogate_escape"
+  ],
+  "expectTests": [
+    "tests::a_kill_that_fails_is_an_error_and_not_an_already_exited_answer",
+    "tests::the_exit_row_records_the_exit_code_of_the_process",
+    "actor::tests::a_retry_wait_is_published_with_the_earliest_give_up_deadline",
+    "actor::tests::a_context_exhausted_block_is_published_with_the_composers_give_up_deadline",
+    "hook::tests::a_hook_whose_payload_holds_a_lone_surrogate_escape_is_accepted_and_handed_on"
+  ],
+  "tag": "cargo",
+  "retention_days": 7
+}

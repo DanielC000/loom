@@ -1,0 +1,5 @@
+RAM-GATE FreePhysicalMemory=13476776KB min=2621440KB waited=3s at 2026-12-17T07:37:41.805Z
+OK   m7891-the-persona-reinject-is-typed-twice-after-a-new  exit=1  killed (rule-3 confirmed) by pty-companion-new-clears-then-types-the-persona-again-and-starts-an-empty-history: x and still once after a later owner line has been typed and its turn ended -- expected 1 got 2  79s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

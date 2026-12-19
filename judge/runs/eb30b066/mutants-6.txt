@@ -1,0 +1,34 @@
+RAM-GATE FreePhysicalMemory=2341708KB min=524288KB waited=1s at 2026-12-06T16:20:56.074Z
+judgebox run, commit 34931eca9e957716ccf3c2d8c1503cc9cd9a8f03 tree 5969c6b4dcb1acdc658f3aa0b4360b1365a312fd (card eb30b066, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 10478332 kB
+== control (unmutated): loom-gateway lib template_routes::tests::a_number_too_large_for_a_double  ran=1 failed=0
+== m5682 template-apply-prints-the-stand-in-for-an-infinite-template-name  file=crates/loom-gateway/src/template_routes.rs  filter=template_routes::tests::a_number_too_large_for_a_double
+-  js_string_at(t, &infinities, &mut vec!["templateName".to_owned()])
++  js_string_at(t, &loom_contract::number::Infinities::default(), &mut vec!["templateName".to_owned()])
+m5682 KILLED ran=1 failed=1
+test template_routes::tests::a_number_too_large_for_a_double_is_infinity_as_a_template_name_and_a_project_id ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 620 filtered out; finished in 0.02s
+thread 'template_routes::tests::a_number_too_large_for_a_double_is_infinity_as_a_template_name_and_a_project_id' (2588383) panicked at crates/loom-gateway/src/template_routes/tests.rs:141:9:
+  left: (400, "unknown workflow template: \"1.7976931348623157e+308\"")
+ right: (400, "unknown workflow template: \"Infinity\"")
+== control (unmutated): loom-gateway lib project_init_routes::tests::a_number_too_large_for_a_double  ran=1 failed=0
+== m5683 project-init-prints-the-stand-in-for-an-infinite-dir-name  file=crates/loom-gateway/src/project_init_routes.rs  filter=project_init_routes::tests::a_number_too_large_for_a_double
+-  js_string_at(other, infinities, &mut vec!["dirName".to_owned()])
++  js_string_at(other, &Infinities::default(), &mut vec!["dirName".to_owned()])
+m5683 KILLED ran=1 failed=1
+test project_init_routes::tests::a_number_too_large_for_a_double_is_infinity_as_a_dir_name_and_in_the_config ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 620 filtered out; finished in 0.02s
+thread 'project_init_routes::tests::a_number_too_large_for_a_double_is_infinity_as_a_dir_name_and_in_the_config' (2589415) panicked at crates/loom-gateway/src/project_init_routes/tests.rs:64:9:
+  left: (400, Object {"error": String("invalid directory name \"1.7976931348623157e+308\" — must be a single path segment (no separators, no \"..\", not absolute)")})
+ right: (400, Object {"error": String("invalid directory name \"Infinity\" — must be a single path segment (no separators, no \"..\", not absolute)")})
+== m5684 project-init-validates-its-config-without-the-record  file=crates/loom-gateway/src/project_init_routes.rs  filter=project_init_routes::tests::a_number_too_large_for_a_double
+-  &infinities.under("config")
++  &Infinities::default()
+m5684 KILLED ran=1 failed=1
+test project_init_routes::tests::a_number_too_large_for_a_double_is_infinity_as_a_dir_name_and_in_the_config ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 620 filtered out; finished in 0.02s
+thread 'project_init_routes::tests::a_number_too_large_for_a_double_is_infinity_as_a_dir_name_and_in_the_config' (2589976) panicked at crates/loom-gateway/src/project_init_routes/tests.rs:66:9:
+  left: (400, Some("invalid config: pty.cols: Too big: expected int to be <=9007199254740991; pty.cols: Too big: expected number to be <=2000"))
+ right: (400, Some("invalid config: pty.cols: Invalid input: expected number, received number"))
+EXIT-mutants=0
+EXIT=0

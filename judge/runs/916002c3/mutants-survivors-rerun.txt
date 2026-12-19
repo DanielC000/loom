@@ -1,0 +1,26 @@
+RAM-GATE FreePhysicalMemory=2379336KB min=524288KB waited=0s at 2026-12-07T05:12:25.793Z
+judgebox run, commit fa01b2f392a43b511b839a4412361fe2f17c1fda tree 933c70629a12eac4852781a3cbf5bcd7ad977b49 (card 916002c3, leg mutants, fresh git archive, --locked except the lock leg, nice 10, TMPDIR outside the checkout)
+COMMAND: nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/916002c3/mutants.json m5988 m5994
+MEM MemAvailable: 11420792 kB
+== control (unmutated): loom-session lib actor::tests  ran=16 failed=0
+== m5988 the-plan-reads-the-generation-after-the-increment  file=crates/loom-session/src/actor.rs  filter=actor::tests
+-  let generation = self.submit_generation;
++  let generation = self.submit_generation + 1;
+m5988 KILLED ran=16 failed=1
+test actor::tests::the_plan_and_the_write_use_the_generation_before_the_submit_increments_it ... FAILED
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 90 filtered out; finished in 0.00s
+thread 'actor::tests::the_plan_and_the_write_use_the_generation_before_the_submit_increments_it' (311633) panicked at crates/loom-session/src/actor.rs:598:9:
+  left: ["busy", "a1"]
+ right: ["busy", "a1\n\n────────\n\na2"]
+== control (unmutated): loom-session lib the_command_channel  ran=1 failed=0
+== m5994 the-command-channel-holds-one-more  file=crates/loom-session/src/actor.rs  filter=the_command_channel
+-  pub const COMMAND_QUEUE: usize = 256;
++  pub const COMMAND_QUEUE: usize = 257;
+m5994 KILLED ran=1 failed=1
+test tests::the_command_channel_holds_exactly_its_bound_and_a_caller_waits_for_room ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 105 filtered out; finished in 0.00s
+thread 'tests::the_command_channel_holds_exactly_its_bound_and_a_caller_waits_for_room' (312141) panicked at crates/loom-session/src/tests.rs:134:5:
+  left: 257
+ right: 256
+EXIT-mutants=0
+EXIT=0

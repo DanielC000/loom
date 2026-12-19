@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/stopping.rs b/crates/loom/src/stopping.rs
+index 596ee7c54..6a5f63af6 100644
+--- a/crates/loom/src/stopping.rs
++++ b/crates/loom/src/stopping.rs
+@@ -93,7 +93,7 @@ impl BootProgress {
+     /// Whether a stop that arrived during the boot may write its marker into the home: the home is locked, cleared and not refused, and while the
+     /// boot's pin is held it still holds (asserted on a blocking thread, as the boot's own writes are). A refusal sets `home_refused`.
+     async fn may_write_marker(&self) -> bool {
+-        if !(self.home_locked() && self.home_cleared() && !self.home_refused()) {
++        if !(self.home_locked() && self.home_cleared()) {
+             return false;
+         }
+         let pin = self.pin.lock().unwrap_or_else(PoisonError::into_inner).clone();

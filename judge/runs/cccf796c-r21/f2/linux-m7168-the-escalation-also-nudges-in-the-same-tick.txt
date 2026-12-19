@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=11245360KB min=2621440KB waited=0s at 2026-12-12T19:20:19.873Z
+OK   m7168-the-escalation-also-nudges-in-the-same-tick  exit=1  killed (rule-3 confirmed) by db-context-watcher-nudge-state-persists-across-a-restart-paces-the-renudge-by-the-cadence-and-escalates-once-at-the-cap: x inside the cadence no nudge repeats, a planted-escalated manager is silent, and the escalated capped manager is not nudged by a later tick -- expect  388s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

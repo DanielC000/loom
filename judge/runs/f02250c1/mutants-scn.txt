@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=2639808KB min=524288KB waited=0s at 2026-12-10T05:41:07.925Z
+judgebox run, commit 6570e05bc778d7bc705e578b63705fe32fde4502 tree 498cb97777d66bf00b065fe0f626614f1f3bdccd (card f02250c1, leg mutants-scn, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: pnpm install --frozen-lockfile >/dev/null && timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f02250c1/mutants.json m6733
+MEM MemAvailable: 11219564 kB
+== control (unmutated): scenarios boot-prewarms-the-claude-version-with-a-version-probe-that-is-not-an-engine  ran=1 failed=0
+== m6733 main-cancels-the-version-cache-before-it-starts-the-prewarm  file=crates/loom/src/main.rs  scenarios=boot-prewarms-the-claude-version-with-a-version-probe-that-is-not-an-engine
+-  let prewarm = sources.start_prewarm();
++  sources.version().cancel();
+    let prewarm = sources.start_prewarm();
+m6733 KILLED ran=1 failed=1
+FAIL  boot-prewarms-the-claude-version-with-a-version-probe-that-is-not-an-engine  a freshly booted daemon, with no session started by this scenario, runs the configured claude with exactly --version,
+        x the booted daemon ran the configured claude as a version probe -- no version-probe event within the wait
+        x the probe was run with exactly the one argument --version -- expected ["--version"] got undefined
+        x the probe's process never booted as an engine -- expected 0 got null
+EXIT-mutants-scn=0
+EXIT=0

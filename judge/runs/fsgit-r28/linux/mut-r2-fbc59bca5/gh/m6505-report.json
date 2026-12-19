@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m6505-the-batch-pin-follows-the-live-checkout-seen-by-the-during-gate-scenario-alone",
+  "firstPass": "survived",
+  "scenario": null,
+  "check": null,
+  "error": null,
+  "confirmation": null,
+  "judgeSha": "74c95c75d58f5aa8d366999a404f965598477a6a",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T15:25:54.869Z"
+ }
+]

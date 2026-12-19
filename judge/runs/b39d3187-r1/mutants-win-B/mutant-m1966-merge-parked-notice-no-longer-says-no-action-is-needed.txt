@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+        > callSettled b1-idle-r2-parks.mjs:92<-runner.mjs:278 worker_merge_confirm: went pending (op ab34f105-4b7f-48b8-b7b4-306b79cf0490)
+FAIL  idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action  a worker that reported progress, was answered by its manager and then went idle while its own branch sat in a merge gate draws the fyi notice naming that gate and its running phase and saying no action is needed, held on an idle manager and delivered inside its next real turn, while the same worker state with no merge in flight draws the did-NOT-report notice  (21 checks, 90973ms)
+        x (a) it says no action is needed and that a merge-done or merge-failed notice follows -- [loom:worker-idle] worker 98bb47be-69ee-4cb6-a1b5-acbc6a90ae7f (task bfd7ba32-c893-4a46-8b1f-054f84b57595) is idle while its merge gate ab34f105-4b7f-48b8-b7b4-306b79cf0490 (running) runs on its own branch — it will settle on its own and you'll get a [loom:merge-done]/[loom:merge-failed] nudge when it does. Only step in if you want to check on it: gate_status(ab34f105-4b7f-48b8-b7b4-306b79cf0490) / gate_queue, or worker_transcript 98bb47be-69ee-4cb6-a1b5-acbc6a90ae7f.
+
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 21 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:10608) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and-needs-no-action: kept <home>\AppData\Local\Temp\judge-failures\idle-notice-for-a-worker-whose-own-branch-is-in-a-merge-gate-names-the-gate-and--1796067584921.log
+
+EXIT=1

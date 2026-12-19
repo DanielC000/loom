@@ -1,0 +1,19 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit  every /ws/term viewer attached before a stop and resume gets, in this order, a reset, the session's engine id and the project's pinned grid, then the successor's own output, and none of them is told the session exited after the successor is up; the stop itself is announced to them with an exit frame first  (19 checks, 40690ms)
+        x (3) viewer 0 is told to reset -- no matching frame; got [{"type":"sessionId","id":"9fd10eed-d2e4-43d9-9ea2-533602db72c0"},{"type":"geometry","cols":70,"rows":20},{"binary":"\u001b[?9001h\u001b[?1004h"},{"binary":"\u001b[?25l\u001b[2J\u001b[m\u001b[H\u001b]0;C:\\WINDOWS\\system32\\cmd.exe \u0007\u001b[?25h"},{"binary":"Judge fake Claude Code\r\n? for shor
+        x (3)(4)(4b) viewer 0: the control frames from the reset on are reset, then the engine id, then the pinned grid -- expected [{"type":"reset"},{"type":"sessionId","id":"9fd10eed-d2e4-43d9-9ea2-533602db72c0"},{"type":"geometry","cols":70,"rows":20}] got []
+        x (5) viewer 0: the first engine's banner is not replayed after the reset -- expected 0 got 1
+        x (3) viewer 1 is told to reset -- no matching frame; got [{"type":"sessionId","id":"9fd10eed-d2e4-43d9-9ea2-533602db72c0"},{"type":"geometry","cols":70,"rows":20},{"binary":"\u001b[?9001h\u001b[?1004h"},{"binary":"\u001b[?25l\u001b[2J\u001b[m\u001b[H\u001b]0;C:\\WINDOWS\\system32\\cmd.exe \u0007\u001b[?25h"},{"binary":"Judge fake Claude Code\r\n? for shor
+        x (3)(4)(4b) viewer 1: the control frames from the reset on are reset, then the engine id, then the pinned grid -- expected [{"type":"reset"},{"type":"sessionId","id":"9fd10eed-d2e4-43d9-9ea2-533602db72c0"},{"type":"geometry","cols":70,"rows":20}] got []
+        x (5) viewer 1: the first engine's banner is not replayed after the reset -- expected 0 got 1
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 19 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:12468) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session-id-then-the-grid-and-then-receive-the-successors-bytes-without-an-exit: kept <home>\AppData\Local\Temp\judge-failures\ws-term-viewers-attached-before-a-resume-are-told-reset-then-the-engine-session--1795975947521.log
+
+EXIT=1

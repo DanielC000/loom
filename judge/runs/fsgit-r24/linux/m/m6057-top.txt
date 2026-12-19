@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10533984KB min=2621440KB waited=0s at 2026-12-07T06:09:44.504Z
+OK   m6057-a-clear-by-project-lists-nothing-as-lifted  exit=1  killed (rule-3 confirmed) by merge-quarantine-clear-by-project-of-one-of-two-missing-folders-sharing-a-torn-latch-keeps-the-file-and-reports-only-the-cleared-folder-as-lifted: x (clear project w2) the whole liftedRepoPaths is the cleared folder alone -- expected ["<home>/loom-judge/r-7954f6916181ed64eff753f0f1c7811658a348fe-  18s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

@@ -1,0 +1,22 @@
+sourceTree=61a3f49399158a9d23efe1754df9844351f9f935
+snapshotTree=8875283def22b32539bbd8f460c52e45107adbf9
+jobsPlanned=10
+mode=mutants
+tag=c570c086-r12c-mut
+oses=linux,windows
+mutantsRun=m00-control-identity,m8701-broken-spawn-holdoff-always-elapsed,m8702-broken-spawn-holdoff-never-elapsed,m8751-recheck-timer-records-its-escalation-as-immediate,m8710-control-broken-spawn-holdoff
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=d7c1fe9aed4b78e4b98e862997b57df1a64eafa0	run=50491377488.1
+linux-m8701-broken-spawn-holdoff-always-elapsed	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=d7c1fe9aed4b78e4b98e862997b57df1a64eafa0	run=50491377488.1
+linux-m8702-broken-spawn-holdoff-never-elapsed	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=d7c1fe9aed4b78e4b98e862997b57df1a64eafa0	run=50491377488.1
+linux-m8710-control-broken-spawn-holdoff	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=d7c1fe9aed4b78e4b98e862997b57df1a64eafa0	run=50491377488.1
+linux-m8751-recheck-timer-records-its-escalation-as-immediate	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=d7c1fe9aed4b78e4b98e862997b57df1a64eafa0	run=50491377488.1
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=d7c1fe9aed4b78e4b98e862997b57df1a64eafa0	run=50491377488.1
+windows-m8701-broken-spawn-holdoff-always-elapsed	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=d7c1fe9aed4b78e4b98e862997b57df1a64eafa0	run=50491377488.1
+windows-m8702-broken-spawn-holdoff-never-elapsed	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=d7c1fe9aed4b78e4b98e862997b57df1a64eafa0	run=50491377488.1
+windows-m8710-control-broken-spawn-holdoff	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=d7c1fe9aed4b78e4b98e862997b57df1a64eafa0	run=50491377488.1
+windows-m8751-recheck-timer-records-its-escalation-as-immediate	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=d7c1fe9aed4b78e4b98e862997b57df1a64eafa0	run=50491377488.1

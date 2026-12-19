@@ -1,0 +1,14 @@
+[
+ {
+  "id": "m6523-the-respawn-counts-a-branch-ahead-by-its-bare-name",
+  "firstPass": "crash-or-error-only",
+  "scenario": "respawn-onto-a-branch-with-unmerged-work-keeps-it-when-a-tag-named-like-the-branch-points-at-main",
+  "check": null,
+  "error": "Error: ENOENT: no such file or directory, open '<home>/loom-judge/r-d9fa702064c5ceb13e1f7532d69726588b8dd1ae-1fba1369/t/lj-Ds92sT/h-worktrees/dfca3fb1-3a7a-4017-b006-7eae03da5613/43bac7457dff/real-unm",
+  "confirmation": null,
+  "judgeSha": "eb58bf49e7e9475831acf9ae737a19f71ff9ed9d",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-08T17:29:15.398Z"
+ }
+]

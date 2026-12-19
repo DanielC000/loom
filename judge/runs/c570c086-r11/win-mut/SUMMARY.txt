@@ -1,0 +1,44 @@
+sourceTree=77e694e94bb6fcaf727c22c885c5a4558edf3afb
+snapshotTree=23ad181c72c607d793c48c470bb03cb82145f783
+jobsPlanned=32
+mode=mutants
+tag=c570c086-r11-mut
+oses=linux,windows
+mutantsRun=m00-control-identity,m8525-escalation-timer-never-fires,m8526-escalation-fires-at-the-park,m8527-escalation-recorded-as-immediate,m8529-completed-turn-guard-dropped-alone,m8535-stale-request-refires-every-pass,m8536-stale-request-scan-includes-cancelled,m8537-stale-request-one-per-pass,m8538-boot-escalation-never-fires,m8539-boot-escalation-without-dedupe,m8540-boot-escalation-then-continuation-nudge,m8541-boot-escalation-recorded-as-timer,m8546-control-boot-rearm,m8547-control-escalation,m8548-control-stale-request,m8549-control-resumed-size
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8525-escalation-timer-never-fires	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8526-escalation-fires-at-the-park	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8527-escalation-recorded-as-immediate	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8529-completed-turn-guard-dropped-alone	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8535-stale-request-refires-every-pass	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8536-stale-request-scan-includes-cancelled	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8537-stale-request-one-per-pass	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8538-boot-escalation-never-fires	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8539-boot-escalation-without-dedupe	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8540-boot-escalation-then-continuation-nudge	EXIT=1	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8541-boot-escalation-recorded-as-timer	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8546-control-boot-rearm	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8547-control-escalation	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8548-control-stale-request	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+linux-m8549-control-resumed-size	EXIT=0	image=ubuntu24/20261129.29.1	git version 2.56.1	node v22.23.5	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8525-escalation-timer-never-fires	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8526-escalation-fires-at-the-park	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8527-escalation-recorded-as-immediate	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8529-completed-turn-guard-dropped-alone	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8535-stale-request-refires-every-pass	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8536-stale-request-scan-includes-cancelled	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8537-stale-request-one-per-pass	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8538-boot-escalation-never-fires	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8539-boot-escalation-without-dedupe	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8540-boot-escalation-then-continuation-nudge	EXIT=1	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8541-boot-escalation-recorded-as-timer	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8546-control-boot-rearm	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8547-control-escalation	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8548-control-stale-request	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1
+windows-m8549-control-resumed-size	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=f33a18d1290f892ddc663eeffc9792a38dea27db	run=50213317393.1

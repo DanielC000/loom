@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/rate_limit/cap.rs b/crates/loom/src/rate_limit/cap.rs
+index 00e6b50d8..86d360de5 100644
+--- a/crates/loom/src/rate_limit/cap.rs
++++ b/crates/loom/src/rate_limit/cap.rs
+@@ -33,7 +33,7 @@ pub struct CapHandler<H: RateLimitHost> {
+ /// lose the hit), never of a link, which stays a link, and never a second retry. A record that still cannot be read holds the account.
+ fn record_with_one_retry(mut attempt: impl FnMut() -> Result<Option<i64>, RecordError>) -> Result<Option<i64>, RecordError> {
+     match attempt() {
+-        Err(RecordError::Write(_) | RecordError::Unreadable(_)) => attempt(),
++        Err(RecordError::Write(_)) => attempt(),
+         other => other,
+     }
+ }

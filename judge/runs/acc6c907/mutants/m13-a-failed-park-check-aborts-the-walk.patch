@@ -1,0 +1,8 @@
+diff --git a/crates/loom/src/session_stop.rs b/crates/loom/src/session_stop.rs
+--- a/crates/loom/src/session_stop.rs
++++ b/crates/loom/src/session_stop.rs
+@@ -105,3 +105,3 @@
+             Ok(false) => {}
+-            Err(error) => tracing::warn!(%error, worker = %worker.id, "kill-all: the park check of a worker failed"),
++            Err(error) => return Err(error),
+         }

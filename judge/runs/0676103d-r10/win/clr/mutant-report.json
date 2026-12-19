@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m3360-a-clear-deletes-a-temp-file-whose-record-names-no-repository",
+  "firstPass": "killed",
+  "scenario": "merge-quarantine-clear-sweeps-a-temp-file-that-only-repeats-the-cleared-tokens-and-keeps-one-with-no-repository-and-one-of-a-folder-that-shares-the-key",
+  "check": "(clear) R's own file and the subset temp file are gone, the other two temp files are still there -- expected [\"19d06d3e6527466226c39e77.json.tmp-88881-cafed001\",\"19d06d3e6527466226c39e77.json.tmp-8888",
+  "error": null,
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(clear) R's own file and the subset temp file are gone, the other two temp files are still there -- expected [\"d7ef777e2ce0f04c3b7c9db7.json.tmp-88881-cafed001\",\"d7ef777e2ce0f04c3b7c9db7.json.tmp-8888",
+     "error": null
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(clear) R's own file and the subset temp file are gone, the other two temp files are still there -- expected [\"4b9d2e1884a57fdfe2719836.json.tmp-88881-cafed001\",\"4b9d2e1884a57fdfe2719836.json.tmp-8888",
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "392608413e43610b5345d1be281c6a3004e02387",
+  "judgeDirty": true,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-11-29T12:54:21.877Z"
+ }
+]

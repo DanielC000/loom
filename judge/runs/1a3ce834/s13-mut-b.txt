@@ -1,0 +1,42 @@
+RAM-GATE FreePhysicalMemory=3464512KB min=524288KB waited=1s at 2026-12-12T23:32:58.745Z
+judgebox run, commit 3c0fb151dfd340dfe2215c6219aa37eddf3fc24f tree bdc41c58066bb784dcd8deb2b9a747f527747cbd (card 1a3ce834, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/1a3ce834/mutants.json m7218 m7219 m7220 m7221
+MEM MemAvailable: 11190608 kB
+== control (unmutated): loom lib a_successor_that_never_confirms  ran=1 failed=0
+== m7218 the timeout nudge text is wrong  file=crates/loom/src/recycle/settle.rs  filter=a_successor_that_never_confirms
+-  within {seconds}s of spawning
++  within {seconds}s of boot
+m7218 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::a_successor_that_never_confirms_raises_the_timeout_alert_and_a_late_ready_resolves_it_and_cancels_the_stale_question ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 722 filtered out; finished in 0.33s
+thread 'resume::tests::recycle_settle::a_successor_that_never_confirms_raises_the_timeout_alert_and_a_late_ready_resolves_it_and_cancels_the_stale_question' (3726991) panicked at crates/loom/src/resume/tests/recycle_settle.rs:264:5:
+  left: [("[loom:recycle-failed] your successor e04e3a7c never confirmed reaching SessionStart within 0s of boot — its fate is unknown and your fleet is still parented to it; Loom recorded this and is still watching. A human is alerted only if attention-push or an alertWebhook is configured for this
+ right: [("[loom:recycle-failed] your successor e04e3a7c never confirmed reaching SessionStart within 0s of spawning — its fate is unknown and your fleet is still parented to it; Loom recorded this and is still watching. A human is alerted only if attention-push or an alertWebhook is configured for 
+== m7219 the resolved event names the wrong successor  file=crates/loom/src/recycle/settle.rs  filter=a_successor_that_never_confirms
+-  json!({ "successorId": fresh })
++  json!({ "successorId": old })
+m7219 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::a_successor_that_never_confirms_raises_the_timeout_alert_and_a_late_ready_resolves_it_and_cancels_the_stale_question ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 722 filtered out; finished in 0.33s
+thread 'resume::tests::recycle_settle::a_successor_that_never_confirms_raises_the_timeout_alert_and_a_late_ready_resolves_it_and_cancels_the_stale_question' (3727312) panicked at crates/loom/src/resume/tests/recycle_settle.rs:276:5:
+  left: [Object {"successorId": String("a63f29e6-1187-4e9e-8763-ee26ee77e54a")}]
+ right: [Object {"successorId": String("a032cb76-4445-4db0-810e-d294e6ea76c5")}]
+== m7220 the stale escalation question is not cancelled when the successor turns ready  file=crates/loom/src/recycle/settle.rs  filter=a_successor_that_never_confirms
+-  cancel_stale_escalation_questions(self.store, old, fresh, &alerted_at).await;
++  let _ = &alerted_at;
+m7220 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::a_successor_that_never_confirms_raises_the_timeout_alert_and_a_late_ready_resolves_it_and_cancels_the_stale_question ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 722 filtered out; finished in 0.35s
+thread 'resume::tests::recycle_settle::a_successor_that_never_confirms_raises_the_timeout_alert_and_a_late_ready_resolves_it_and_cancels_the_stale_question' (3727640) panicked at crates/loom/src/resume/tests/recycle_settle.rs:277:5:
+  left: "pending"
+ right: "cancelled"
+== control (unmutated): loom lib when_both_managers_die  ran=1 failed=0
+== m7221 a dead successor is handed back although the predecessor died too  file=crates/loom/src/recycle/settle.rs  filter=when_both_managers_die
+-  if !self.alive_now(old) {
++  if false && !self.alive_now(old) {
+m7221 KILLED ran=1 failed=1
+test resume::tests::recycle_settle::when_both_managers_die_the_loss_is_filed_and_the_dead_successor_is_left_exactly_as_it_was ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 722 filtered out; finished in 10.18s
+thread 'resume::tests::recycle_settle::when_both_managers_die_the_loss_is_filed_and_the_dead_successor_is_left_exactly_as_it_was' (3728290) panicked at crates/loom/src/resume/tests/recycle_settle.rs:51:9:
+EXIT-mutants=0
+EXIT=0

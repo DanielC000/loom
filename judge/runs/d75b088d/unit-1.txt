@@ -1,0 +1,121 @@
+RAM-GATE FreePhysicalMemory=2821964KB min=524288KB waited=1s at 2026-12-06T17:20:39.263Z
+judgebox run, commit 420f34bc28d23326a9df7b858f6cb2e2d38afaed tree a2bed5fb2f4a1ef7dfb8f6913731e23ef05d2dd2 (card d75b088d, leg unit, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11397668 kB
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling stable_deref_trait v1.2.1
+   Compiling utf_types v1.0.0
+   Compiling litemap v0.8.3
+   Compiling writeable v0.6.4
+   Compiling utf8_iter v1.1.0
+   Compiling icu_properties_data v2.4.0
+   Compiling icu_normalizer_data v2.4.0
+   Compiling smallvec v1.16.5
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling syn v3.0.10
+   Compiling serde_json v1.0.154
+   Compiling hashbrown v0.17.1
+   Compiling hybrid-array v0.4.15
+   Compiling serde v1.0.229
+   Compiling equivalent v1.0.3
+   Compiling percent-encoding v2.3.2
+   Compiling block-buffer v0.12.1
+   Compiling form_urlencoded v1.2.2
+   Compiling crypto-common v0.2.2
+   Compiling indexmap v2.14.2
+   Compiling syn v2.0.119
+   Compiling itoa v1.0.19
+   Compiling const-oid v0.10.3
+   Compiling synstructure v0.14.0
+   Compiling once_cell v1.21.4
+   Compiling memchr v2.8.3
+   Compiling foldhash v0.2.0
+   Compiling tracing-core v0.1.36
+   Compiling zerofrom-derive v0.1.8
+   Compiling yoke-derive v0.8.4
+   Compiling zerofrom v0.1.8
+   Compiling zerovec-derive v0.11.7
+   Compiling yoke v0.8.4
+   Compiling displaydoc v0.2.7
+   Compiling serde_derive v1.0.229
+   Compiling zerotrie v0.2.5
+   Compiling digest v0.11.3
+   Compiling zerovec v0.11.9
+   Compiling pin-project-lite v0.2.17
+   Compiling cpufeatures v0.3.1
+   Compiling cfg-if v1.0.5
+   Compiling sha2 v0.11.1
+   Compiling tinystr v0.8.5
+   Compiling icu_locale_core v2.4.0
+   Compiling potential_utf v0.1.6
+   Compiling icu_collections v2.4.0
+   Compiling icu_provider v2.4.0
+   Compiling tracing-attributes v0.1.31
+   Compiling icu_properties v2.4.0
+   Compiling icu_normalizer v2.4.0
+   Compiling tracing v0.1.44
+   Compiling idna_adapter v1.2.2
+   Compiling idna v1.1.0
+   Compiling url v2.5.8
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/d75b088d-unit-1862/crates/loom-contract)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/d75b088d-unit-1862/crates/loom-skills)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16.85s
+     Running unittests src/lib.rs (target/debug/deps/loom_skills-68b30dfda2a8256b)
+
+running 42 tests
+test inject::tests::a_directory_no_session_claims_is_the_repos_own_and_is_never_touched_or_claimed ... ok
+test inject::tests::a_dot_claude_that_resolves_outside_the_working_directory_receives_nothing ... ok
+test inject::tests::a_dot_claude_link_that_resolves_inside_the_working_directory_still_gets_its_skills ... ok
+test inject::tests::a_copy_another_session_hand_edited_survives_a_first_time_claimant_and_is_not_claimed_by_it ... ok
+test inject::tests::a_corrupt_manifest_or_sidecar_is_read_as_empty_and_rewritten ... ok
+test inject::tests::a_claimed_copy_is_refreshed_from_the_store_while_it_is_still_the_one_loom_placed ... ok
+test inject::tests::a_bundled_copy_is_stripped_only_once_it_has_drifted_from_the_shipped_text ... ok
+test inject::tests::a_legacy_array_manifest_is_adopted_as_the_current_sessions_record ... ok
+test inject::tests::a_copy_that_cannot_land_is_reported_after_everything_else_is_persisted_and_leaves_the_old_copy_intact ... ok
+test inject::tests::a_bundled_name_that_an_agent_stamped_is_withheld_from_a_locked_role_even_as_the_forced_doctrine_skill ... ok
+test inject::tests::a_locked_role_deliver_all_withholds_an_agent_stamped_bundled_name_and_delivers_human_stamped_and_pristine_bundled_ones ... ok
+test inject::tests::a_capability_bound_skill_needs_both_the_grant_and_a_worktree_cwd_unless_a_subset_names_it ... ok
+test inject::tests::a_hand_edited_copy_survives_a_resume_of_the_same_session_and_is_released_as_modified ... ok
+test inject::tests::a_link_at_a_claimed_skill_dir_is_kept_and_never_written_through_and_its_target_survives ... ok
+test inject::tests::a_legacy_claim_with_no_recorded_fingerprint_is_pruned_only_when_identical_to_what_placement_would_write ... ok
+test inject::tests::a_real_shape_sidecar_and_manifest_read_and_written_back_equal_the_text_json_stringify_writes ... ok
+test inject::tests::a_planted_manifest_cannot_name_a_path_outside_the_skills_directory ... ok
+test inject::tests::a_name_another_live_session_still_claims_is_never_pruned ... ok
+test inject::tests::a_skills_directory_that_resolves_outside_the_working_directory_receives_nothing ... ok
+test inject::tests::a_locked_roles_deliver_all_default_withholds_an_agent_written_or_unstamped_user_skill ... ok
+test inject::tests::a_skill_that_cannot_be_stripped_clean_is_withheld_and_quarantined_not_delivered ... ok
+test inject::tests::a_store_with_no_skills_directory_injects_nothing_and_creates_nothing ... ok
+test inject::tests::an_explicit_subset_bypasses_the_locked_role_filter_because_only_a_human_sets_it ... ok
+test inject::tests::an_added_file_alone_makes_a_claimed_copy_hand_modified ... ok
+test inject::tests::a_name_dropped_from_the_session_is_pruned_while_unedited_and_kept_and_released_once_edited ... ok
+test inject::tests::pruning_a_skill_dir_that_contains_a_nested_junction_leaves_the_target_untouched ... ok
+test inject::tests::the_locked_roles_are_exactly_the_five_profile_roles_other_than_manager_and_worker ... ok
+test inject::tests::a_released_name_is_cleared_once_a_live_session_places_it_again ... ok
+test inject::tests::a_skills_directory_link_that_resolves_inside_the_working_directory_still_gets_its_skills ... ok
+test inject::tests::inject_waits_while_a_rest_write_holds_the_store_lock_and_runs_once_it_is_released ... ok
+test inject::tests::only_a_name_this_process_placed_carries_a_fingerprint_in_the_claim_result ... ok
+test inject::tests::a_session_gets_an_independent_copy_of_every_store_skill_recorded_in_its_manifest_and_sidecar_and_hidden_from_git ... ok
+test inject::tests::a_session_literally_named_proto_is_an_ordinary_entry_and_integer_like_ids_list_first ... ok
+test inject::tests::a_session_that_may_throw_for_one_id_keeps_that_entry_and_a_dead_one_is_pruned_from_the_manifest ... ok
+test inject::tests::a_released_name_is_cleared_once_its_unwanted_copy_is_pruned ... ok
+test inject::tests::a_permission_widening_construct_is_stripped_from_an_agent_stamped_copy_and_never_from_a_human_one ... ok
+test inject::tests::the_exclude_entries_land_in_the_common_dir_of_a_linked_worktree_and_are_written_once ... ok
+test inject::tests::without_a_liveness_check_no_session_is_ever_pruned ... ok
+test inject::tests::the_liveness_check_is_asked_about_every_other_session_and_never_about_the_calling_one ... ok
+test inject::tests::the_role_doctrine_skill_is_forced_into_a_subset_when_the_store_has_it_and_skipped_when_it_does_not ... ok
+test inject::tests::the_obsidian_fragment_goes_on_the_two_skills_that_take_it_after_the_whole_body_and_only_when_enabled ... ok
+test inject::tests::the_released_and_readopted_records_are_each_bounded_to_two_hundred_and_the_oldest_go_first ... ok
+
+test result: ok. 42 passed; 0 failed; 0 ignored; 0 measured; 223 filtered out; finished in 0.05s
+
+   Doc-tests loom_skills
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT-unit=0
+EXIT=0

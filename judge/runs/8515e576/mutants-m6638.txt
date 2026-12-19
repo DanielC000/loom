@@ -1,0 +1,16 @@
+RAM-GATE FreePhysicalMemory=1851528KB min=524288KB waited=1s at 2026-12-08T23:41:58.589Z
+judgebox run, commit 3c6106022fe60a05244357acae60e3efd6d75b14 tree 22d49bf7a88459c729f3700bde6cf0cea5e7e6f2 (card 8515e576, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/8515e576/mutants.json m6638
+MEM MemAvailable: 10419664 kB
+== control (unmutated): loom-gateway lib a_live_row_is_an_upsert_with_the_judge_key_set  ran=1 failed=0
+== m6638 the-upsert-drops-the-drain-block-key  file=crates/loom-gateway/src/session_feed.rs  filter=a_live_row_is_an_upsert_with_the_judge_key_set
+-  ["pendingMerge", "modalHold", "drainBlock"]
++  ["pendingMerge", "modalHold"]
+m6638 KILLED ran=1 failed=1
+test session_feed::tests::a_live_row_is_an_upsert_with_the_judge_key_set_the_rest_row_and_the_three_null_projections ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 594 filtered out; finished in 0.04s
+thread 'session_feed::tests::a_live_row_is_an_upsert_with_the_judge_key_set_the_rest_row_and_the_three_null_projections' (1503107) panicked at crates/loom-gateway/src/session_feed/tests.rs:83:5:
+  left: ["agentId", "agentName", "archivedAt", "branch", "browserTesting", "busy", "capabilities", "companionLeadMode", "connections", "contextExhaustedAt", "createdAt", "ctxInputTokens", "ctxTurns", "ctxUpdatedAt", "cutBaseSha", "cwd", "documentConversion", "engineSessionId", "forcedPlain", "gen", 
+ right: ["agentId", "agentName", "archivedAt", "branch", "browserTesting", "busy", "capabilities", "companionLeadMode", "connections", "contextExhaustedAt", "createdAt", "ctxInputTokens", "ctxTurns", "ctxUpdatedAt", "cutBaseSha", "cwd", "documentConversion", "drainBlock", "engineSessionId", "forcedP
+EXIT-mutants=0
+EXIT=0

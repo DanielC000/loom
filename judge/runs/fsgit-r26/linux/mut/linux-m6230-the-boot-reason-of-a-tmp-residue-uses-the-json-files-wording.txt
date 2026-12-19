@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=9758480KB min=2621440KB waited=0s at 2026-12-08T03:51:59.999Z
+OK   m6230-the-boot-reason-of-a-tmp-residue-uses-the-json-files-wording  exit=1  killed (rule-3 confirmed) by merge-quarantine-boot-reasons-of-two-missing-folders-sharing-json-and-tmp-latch-files-each-carry-their-own-files-wording: x (boot) each folder is listed with the wording of the json file and the wording of the residue, each naming its own file -- expected [["boot found a   14s
+
+1/1 mutants killed (rule-3 confirmed) [1 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=0

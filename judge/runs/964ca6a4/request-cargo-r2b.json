@@ -1,0 +1,20 @@
+{
+  "mode": "cargo",
+  "oses": ["windows", "linux"],
+  "packages": ["loom-engine"],
+  "expectTests": [
+    "modal::tests::the_fixture_constants_load_from_the_ts_files",
+    "modal::tests::the_synthetic_screens_name_what_hand_derivation_says",
+    "modal::tests::ordinary_output_and_half_footers_are_not_modals",
+    "modal::tests::the_real_trust_dialog_and_its_quoted_reply",
+    "modal::tests::bare_question_text_with_the_live_chrome_after_it_is_quoted",
+    "modal::tests::option_rows_count_as_structure_and_a_box_after_the_last_of_it_is_stale",
+    "modal::tests::the_last_footer_and_every_hint_wording_count",
+    "modal::tests::only_a_full_screen_erase_resets_the_frame",
+    "modal::tests::the_tail_is_capped_at_three_thousand_code_units",
+    "modal::tests::dismissal_is_a_composer_box_after_the_last_footer",
+    "dialog::tests::a_question_ends_at_the_later_of_its_patterns"
+  ],
+  "tag": "964ca6a4-cargo-r2b",
+  "retention_days": 7
+}

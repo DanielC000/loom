@@ -1,0 +1,8 @@
+diff --git a/crates/loom-gateway/src/session_control.rs b/crates/loom-gateway/src/session_control.rs
+--- a/crates/loom-gateway/src/session_control.rs
++++ b/crates/loom-gateway/src/session_control.rs
+@@ -74,3 +74,3 @@
+     fn kill_all_workers(&self) -> ControlFuture<Result<usize, String>> {
+-        Box::pin(async { Err("the session layer is not available".to_owned()) })
++        Box::pin(async { Ok(0) })
+     }

@@ -1,0 +1,27 @@
+diff --git a/crates/loom-gateway/src/secret.rs b/crates/loom-gateway/src/secret.rs
+index 9077f30b5..8115503db 100644
+--- a/crates/loom-gateway/src/secret.rs
++++ b/crates/loom-gateway/src/secret.rs
+@@ -75,11 +75,11 @@ fn open_checked(path: &Path, checked: &fs::Metadata) -> io::Result<fs::File> {
+     #[cfg(windows)]
+     std::os::windows::fs::OpenOptionsExt::custom_flags(&mut options, loom_store::NO_FOLLOW_FLAG);
+     let file = options.open(path)?;
+-    if loom_store::opened_a_link(&file) {
++    if false && loom_store::opened_a_link(&file) {
+         return Err(io::Error::other("the loopback key path is a link"));
+     }
+     let opened = file.metadata()?;
+-    if !opened.is_file() || !same_file(checked, &opened) {
++    if !same_file(checked, &opened) {
+         return Err(io::Error::other("the loopback key path changed while it was read"));
+     }
+     Ok(file)
+@@ -88,7 +88,7 @@ fn open_checked(path: &Path, checked: &fs::Metadata) -> io::Result<fs::File> {
+ /// The key on disk, or `None` when there is nothing usable there: nothing at all, a link or other non-file, a file that cannot be read, or content that
+ /// is not exactly a key (apart from trailing white space). Whatever is unusable is logged without its content and regenerated, never refused.
+ fn read_existing(path: &Path) -> Option<String> {
+-    let meta = match fs::symlink_metadata(path) {
++    let meta = match fs::metadata(path) {
+         Ok(meta) => meta,
+         Err(e) if e.kind() == io::ErrorKind::NotFound => return None,
+         Err(e) => {

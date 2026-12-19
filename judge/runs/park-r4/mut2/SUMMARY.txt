@@ -1,0 +1,9 @@
+sourceTree=a4ddcf13addac516d5b16cc60bd73f3aa3f3da93
+completeness=UNCHECKED, a --tree run has no request to plan from
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a1af0654dd8812aed625765e01b0f5bec1f2fb29	run=unset.unset
+linux-m4927-a-dropped-park-wake-sends-no-manager-notice	EXIT=2	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a1af0654dd8812aed625765e01b0f5bec1f2fb29	run=unset.unset
+linux-m4931-the-retirement-refusal-of-a-wake-names-another-reason	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a1af0654dd8812aed625765e01b0f5bec1f2fb29	run=unset.unset
+linux-m4932-a-park-wake-checks-the-global-pause-and-not-the-managers-own	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a1af0654dd8812aed625765e01b0f5bec1f2fb29	run=unset.unset
+linux-m4933-a-dead-parked-row-still-holds-its-task	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a1af0654dd8812aed625765e01b0f5bec1f2fb29	run=unset.unset
+linux-m4949-control-identity-park-r3-scenarios	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=a1af0654dd8812aed625765e01b0f5bec1f2fb29	run=unset.unset

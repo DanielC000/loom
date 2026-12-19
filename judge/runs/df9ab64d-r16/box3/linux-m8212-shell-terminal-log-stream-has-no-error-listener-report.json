@@ -1,0 +1,46 @@
+[
+ {
+  "id": "m8212-shell-terminal-log-stream-has-no-error-listener",
+  "firstPass": "killed",
+  "scenario": "rest-a-host-shell-whose-log-cannot-be-opened-keeps-running-and-the-daemon-survives",
+  "check": "(3) the shell is still listed alive after its log broke -- expected true got undefined",
+  "error": "TypeError: fetch failed |     at node:internal/deps/undici/undici:15456:13 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async globalThis.fetch (fil<rep",
+  "confirmation": {
+   "status": "confirmed",
+   "runs": [
+    {
+     "kind": "mutated",
+     "run": 1,
+     "class": "assertion",
+     "check": "(3) the shell is still listed alive after its log broke -- expected true got undefined",
+     "error": "TypeError: fetch failed |     at node:internal/deps/undici/undici:15456:13 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async globalThis.fetch (fil<rep"
+    },
+    {
+     "kind": "mutated",
+     "run": 2,
+     "class": "assertion",
+     "check": "(3) the shell is still listed alive after its log broke -- expected true got undefined",
+     "error": "TypeError: fetch failed |     at node:internal/deps/undici/undici:15456:13 |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5) |     at async globalThis.fetch (fil<rep"
+    },
+    {
+     "kind": "unmutated",
+     "run": 1,
+     "class": "survived",
+     "check": null,
+     "error": null
+    },
+    {
+     "kind": "unmutated",
+     "run": 2,
+     "class": "survived",
+     "check": null,
+     "error": null
+    }
+   ]
+  },
+  "judgeSha": "05e3f6279823c874c40a70e88ca9e038c78ee50e",
+  "judgeDirty": false,
+  "packagesDirty": false,
+  "distBuiltAt": "2026-12-17T11:52:12.878Z"
+ }
+]

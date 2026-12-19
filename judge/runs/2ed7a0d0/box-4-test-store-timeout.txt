@@ -1,0 +1,10 @@
+RAM-GATE FreePhysicalMemory=28290240KB min=524288KB waited=0s at 2026-12-19T04:57:40.449Z
+judgebox run, commit 0b6a505ab026e6130a2c3ac21f9c2b83748c571b tree 6a70a92b8b6a177e4476a1ad7c7388ef801c45eb (card 2ed7a0d0, leg test-store, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 123593408
+MEM MemAvailable: 10983928 kB
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/2ed7a0d0-test-store-30798/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/2ed7a0d0-test-store-30798/crates/loom-sqlite-handle)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/2ed7a0d0-test-store-30798/crates/loom-contract)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/2ed7a0d0-test-store-30798/crates/loom-store)
+RUN-TIMEOUT after 540000ms
+EXIT=124

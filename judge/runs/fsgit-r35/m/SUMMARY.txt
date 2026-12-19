@@ -1,0 +1,23 @@
+sourceTree=846dce5a849a46a4698008080fab03708a1f7913
+completeness=UNCHECKED, a --tree run has no request to plan from
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+linux-m00-control-identity	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m6906-a-failed-dirty-tree-read-reads-as-no-work-r34	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m6907-a-timed-out-dirty-tree-read-reads-as-no-work-r34	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m6908-a-non-timeout-dirty-tree-read-failure-reads-as-no-work-r34	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m6909-the-outer-time-bound-on-the-dirty-tree-read-is-lifted-r34	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m6910-control-identity-fsgit-r34-keep-work-failsafe	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m7104-alert-delivery-never-delivers-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m7105-first-call-no-longer-delivers-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m7106-delivered-alert-delivered-again-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m7107-claim-never-marks-delivered-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m7108-alert-claimed-with-no-manager-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m7109-status-read-bound-is-two-secs-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m7110-tracked-edit-is-not-work-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m7111-every-status-reads-as-work-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m7112-staged-skill-counts-as-work-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m7113-untracked-claude-counts-as-work-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m7114-tracked-claude-edit-is-noise-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset
+linux-m7115-control-status-shapes-r35	EXIT=0	image=unset/unset	git version 2.43.0	node v22.23.5	pnpm 10.6.4	sourceTip=3c88ced2f918a7fbe6650044ca2c55070a98f2f3	run=unset.unset

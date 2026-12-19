@@ -1,0 +1,49 @@
+RAM-GATE FreePhysicalMemory=30875420KB min=524288KB waited=0s at 2026-12-19T07:44:33.160Z
+judgebox run, commit ea33fea79cb4a18b3e3b867ef6822107fda78e96 tree bc792e510d32189d1f934af75bc5da23703dc6b5 (card c477750e, leg mutant-loomu-m8652-the-check-drops-the-claim-before-the-write, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 88669060
+MEM MemAvailable: 11139876 kB
+patching file crates/loom/src/home_guard.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-fspath)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-pty)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-sqlite-handle)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-contract)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-session)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-store)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-skills)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write-45485/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 47s
+     Running unittests src/lib.rs (<home>/loom-judge/c477750e-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 5 tests
+test boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back ... ok
+test boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back ... ok
+test boot::pin_tests::usage_guard::the_share_the_usage_check_hands_out_keeps_the_home_locked_until_it_is_dropped ... FAILED
+test boot::pin_tests::usage_guard::a_human_clear_over_a_swapped_home_tells_the_client_nothing_about_the_home ... ok
+test boot::pin_tests::usage_guard::a_record_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... ok
+
+failures:
+
+---- boot::pin_tests::usage_guard::the_share_the_usage_check_hands_out_keeps_the_home_locked_until_it_is_dropped stdout ----
+
+thread 'boot::pin_tests::usage_guard::the_share_the_usage_check_hands_out_keeps_the_home_locked_until_it_is_dropped' (242496) panicked at crates/loom/src/boot/pin_tests/usage_guard.rs:134:5:
+the share did not hold the home
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    boot::pin_tests::usage_guard::the_share_the_usage_check_hands_out_keeps_the_home_locked_until_it_is_dropped
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 1324 filtered out; finished in 9.51s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write=101
+EXIT-leg-mutant-loomu-m8652-the-check-drops-the-claim-before-the-write=101
+EXIT=101

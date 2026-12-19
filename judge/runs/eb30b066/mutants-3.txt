@@ -1,0 +1,58 @@
+RAM-GATE FreePhysicalMemory=2655696KB min=524288KB waited=0s at 2026-12-06T12:53:16.799Z
+judgebox run, commit ed511fe6e322d0e56215e69fcb291f1aca40a906 tree c6583fe699bc74d4d48dd186d67329689d8b254c (card eb30b066, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+MEM MemAvailable: 11350580 kB
+== control (unmutated): loom-gateway lib skills_routes::tests  ran=34 failed=0
+== m5614 a-skill-content-error-prints-the-stand-in-for-infinity  file=crates/loom-gateway/src/skills_routes.rs  filter=skills_routes::tests
+-  JsNum::of(v, infinities, path).map_or_else
++  JsNum::of(v, &Infinities::default(), path).map_or_else
+m5614 KILLED ran=34 failed=1
+test skills_routes::tests::a_number_too_large_for_a_double_is_infinity_as_a_skill_name_and_as_content ... FAILED
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 548 filtered out; finished in 0.48s
+thread 'skills_routes::tests::a_number_too_large_for_a_double_is_infinity_as_a_skill_name_and_as_content' (2002862) panicked at crates/loom-gateway/src/skills_routes/tests.rs:191:9:
+  left: String("The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type number (1.7976931348623157e+308)")
+ right: String("The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received type number (Infinity)")
+== control (unmutated): loom-gateway lib preset_routes::tests  ran=11 failed=0
+== m5615 the-preset-position-is-read-without-the-record  file=crates/loom-gateway/src/preset_routes.rs  filter=preset_routes::tests
+-  match JsNum::of(position, infinities, &["position"]) {
++  match JsNum::of(position, &Infinities::default(), &["position"]) {
+m5615 KILLED ran=11 failed=1
+test preset_routes::tests::an_update_answers_404_before_it_checks_the_bodys_members_and_then_checks_label_prompt_position_in_order ... FAILED
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 571 filtered out; finished in 0.08s
+thread 'preset_routes::tests::an_update_answers_404_before_it_checks_the_bodys_members_and_then_checks_label_prompt_position_in_order' (2003624) panicked at crates/loom-gateway/src/preset_routes/tests.rs:7:46:
+== control (unmutated): loom-gateway lib key_routes::tests  ran=14 failed=0
+== m5616 a-key-name-is-printed-without-the-record  file=crates/loom-gateway/src/key_routes.rs  filter=key_routes::tests
+-  js_string_at(n, &infinities, &mut vec!["name".to_owned()])
++  js_string_at(n, &Infinities::default(), &mut vec!["name".to_owned()])
+m5616 KILLED ran=14 failed=1
+test key_routes::tests::a_name_too_large_for_a_double_is_the_text_infinity ... FAILED
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 568 filtered out; finished in 0.11s
+thread 'key_routes::tests::a_name_too_large_for_a_double_is_the_text_infinity' (2004354) panicked at crates/loom-gateway/src/key_routes/tests.rs:424:9:
+  left: (201, String("1.7976931348623157e+308"))
+ right: (201, String("Infinity"))
+== control (unmutated): loom-gateway lib project_write_routes::tests  ran=39 failed=0
+== m5617 project-create-validates-its-config-without-the-record  file=crates/loom-gateway/src/project_validate/create.rs  filter=project_write_routes::tests
+-          raw.config_infinities.unwrap_or(&no_infinities),
++          &no_infinities,
+m5617 KILLED ran=39 failed=1
+test project_write_routes::tests::a_number_too_large_for_a_double_is_refused_as_any_other_number_is_for_name_and_paths ... FAILED
+test result: FAILED. 38 passed; 1 failed; 0 ignored; 0 measured; 543 filtered out; finished in 0.26s
+thread 'project_write_routes::tests::a_number_too_large_for_a_double_is_refused_as_any_other_number_is_for_name_and_paths' (2005197) panicked at crates/loom-gateway/src/project_write_routes/tests.rs:332:9:
+  left: (400, "invalid config: pty.cols: Too big: expected int to be <=9007199254740991; pty.cols: Too big: expected number to be <=2000")
+ right: (400, "invalid config: pty.cols: Invalid input: expected number, received number")
+== control (unmutated): loom-contract lib number::tests  ran=12 failed=0
+== m5618 under-keeps-the-infinities-of-every-member  file=crates/loom-contract/src/number.rs  filter=number::tests
+-  .filter(|(p, _)| p.first().is_some_and(|k| k == key))
++  .filter(|(p, _)| p.first().is_some())
+m5618 KILLED ran=12 failed=1
+test number::tests::infinities_are_found_by_exact_path_and_a_member_is_read_as_one_number ... FAILED
+test result: FAILED. 11 passed; 1 failed; 0 ignored; 0 measured; 261 filtered out; finished in 0.00s
+thread 'number::tests::infinities_are_found_by_exact_path_and_a_member_is_read_as_one_number' (2006451) panicked at crates/loom-contract/src/number.rs:401:9:
+  left: (Some(Positive), None, false)
+ right: (Some(Positive), None, true)
+== control (unmutated): loom-contract lib schema::tests  ran=12 failed=0
+== m5619 a-root-infinity-is-an-empty-body  file=crates/loom-contract/src/config/schema.rs  filter=schema::tests
+-      if raw.is_null() && infinities.at::<&str>(&[]).is_none() {
++      if raw.is_null() {
+m5619 SURVIVED ran=12
+EXIT-mutants=0
+EXIT=0

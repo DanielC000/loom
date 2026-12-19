@@ -1,0 +1,11 @@
+{
+  "mode": "scenarios",
+  "oses": ["windows"],
+  "target": "rust",
+  "scenarios": [
+    "rest-a-profile-spawn-never-confers-the-workspace-auditor-role",
+    "rest-stop-ends-a-started-session-and-leaves-no-engine-alive"
+  ],
+  "tag": "start-stop-win",
+  "retention_days": 7
+}

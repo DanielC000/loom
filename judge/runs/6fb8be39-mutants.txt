@@ -1,0 +1,159 @@
+NOTE: mutant passes on judgebox against the committed tree (cargo test -p loom-store --lib <filter>, one source mutation each, restored after). Pass 1 ran before the project write tests were compiled in (a missing mod line), so its m13 to m17 matched no test and m01, m06, m11 mutated nothing or did not compile: they are superseded by pass 2 and 3 below and kept as run. Pass 2 m14 SURVIVED: see the line after it.
+===== pass 1 =====
+tree 485afa035b85
+MUTANT m01-repoint-not-one-tx: DID NOT COMPILE
+error[E0308]: mismatched types
+error: could not compile `loom-store` (lib test) due to 1 previous error; 1 warning emitted
+MUTANT m02-boundary-seeded-every-row: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+    RED test mainline::tests::the_first_ledger_row_of_a_scope_seeds_the_boundary_once ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+MUTANT m03-verified-tip-not-fail-closed: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+    RED test mainline::tests::the_verified_landed_tip_fails_closed_on_disagreement_and_ignores_unstamped_rows ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+MUTANT m04-ledger-walk-cap-off-by-one: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+    RED test mainline::tests::the_ledger_walk_follows_base_links_per_branch_and_caps_the_hops ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+MUTANT m05-nudged-alert-still-unread: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+    RED test mainline::tests::an_alert_already_nudged_or_unparseable_is_not_unread ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+MUTANT m06-purge-keeps-finalize-skip: SED CHANGED NOTHING
+MUTANT m07-solo-does-not-win-a-tie: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+    RED test mainline::tests::the_branch_only_lookup_takes_the_newest_landing_across_both_ledgers_and_solo_wins_a_tie ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+MUTANT m08-lazy-boundary-not-persisted: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+    RED test mainline::tests::the_boundary_is_seeded_lazily_from_the_oldest_row_when_a_scope_predates_it ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+MUTANT m09-pin-conflict-never-found: test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 167 filtered out; finished in 0.08s
+    RED test commondir::tests::a_conflict_needs_a_foreign_pin_whose_toplevel_the_live_walk_does_not_confirm ... FAILED
+    RED test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 167 filtered out; finished in 0.08s
+MUTANT m10-foreign-pin-overwritten: test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 167 filtered out; finished in 0.08s
+    RED test commondir::tests::a_foreign_pin_is_never_overwritten_but_the_index_row_is_still_written ... FAILED
+    RED test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 167 filtered out; finished in 0.08s
+MUTANT m11-handoff-never: SED CHANGED NOTHING
+MUTANT m12-stale-index-kept: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+    RED test commondir::tests::a_stale_index_row_is_never_a_handoff_target_and_is_deleted_on_sight ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+MUTANT m13-insert-not-atomic: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.00s
+MUTANT m14-rebind-keeps-ledger: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.00s
+MUTANT m15-cosmetic-change-is-a-rebind: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.00s
+MUTANT m16-removed-entry-keeps-index: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.00s
+MUTANT m17-update-skips-conflict-check: test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 169 filtered out; finished in 0.00s
+MUTANT m18-repin-skips-expected-check: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+    RED test commondir::tests::repin_checks_conflict_then_walk_then_the_expected_toplevel_and_is_a_no_op_when_unchanged ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+MUTANT m19-repin-always-changed: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+    RED test commondir::tests::repin_checks_conflict_then_walk_then_the_expected_toplevel_and_is_a_no_op_when_unchanged ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+MUTANT m20-backfill-overwrites-existing: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+    RED test commondir::tests::backfill_pins_only_unpinned_repos_of_live_and_archived_projects_and_reports_each ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+MUTANT m21-event-seq-reused: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+    RED test events::tests::seq_increases_and_is_never_reused_after_a_delete ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 168 filtered out; finished in 0.05s
+DONE
+===== pass 2 (after the project write tests were compiled in; k-names are pass 1 mutants re-run) =====
+tree 485afa035b85
+MUTANT m01-repoint-not-one-tx: test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.09s
+    RED test mainline::tests::a_failed_event_append_rolls_the_reset_and_the_repoint_back ... FAILED
+    RED test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.09s
+MUTANT m02-reset-not-one-tx: test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.10s
+    RED test mainline::tests::a_failed_event_append_rolls_the_reset_and_the_repoint_back ... FAILED
+    RED test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.10s
+MUTANT m03-record-landed-not-one-tx: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test mainline::tests::a_failed_boundary_seed_takes_the_ledger_row_with_it ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT m04-insert-not-one-tx: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test project_write::tests::a_failed_pin_write_takes_the_inserted_row_and_the_earlier_pins_with_it ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT m05-update-not-one-tx: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test project_write::tests::a_failed_event_append_rolls_back_the_row_the_pins_and_the_baseline_reset ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT m06-purge-keeps-finalize-skip: DID NOT COMPILE
+error: expected one of `!`, `(`, `::`, `;`, `<`, `=`, or `where`, found `[`
+error: could not compile `loom-store` (lib test) due to 1 previous error
+MUTANT m07-handoff-never: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+    RED test commondir::tests::the_owner_leaving_hands_the_pin_to_another_registered_holder_and_records_it ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+MUTANT m08-rebind-keeps-ledger: SED CHANGED NOTHING
+MUTANT m09-cosmetic-change-is-a-rebind: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+    RED test project_write::tests::a_cosmetic_path_change_is_not_a_rebind ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+MUTANT m10-removed-entry-keeps-index: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+    RED test project_write::tests::adding_and_removing_a_registry_entry_pins_it_and_releases_it ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+MUTANT m11-update-skips-conflict-check: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+    RED test project_write::tests::update_onto_a_foreign_pin_is_refused_and_the_row_keeps_its_path ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+MUTANT m12-update-race-skips-conflict-check: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.21s
+    RED test project_write::tests::concurrent_rebinds_onto_one_path_have_exactly_one_winner ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.21s
+MUTANT m13-insert-race-skips-conflict-check: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.17s
+    RED test project_write::tests::concurrent_inserts_onto_one_path_have_exactly_one_winner ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.17s
+MUTANT m14-repin-race-skips-conflict-check: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.16s
+MUTANT m15-repoint-chain-read-outside-the-closure: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.18s
+    RED test mainline::tests::concurrent_repoints_each_name_the_watermark_they_replaced ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.18s
+MUTANT m16-insert-without-pins: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test project_write::tests::insert_writes_the_row_and_pins_every_repo_with_an_index_row_each ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT m17-update-without-pin-release: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test project_write::tests::rebinding_a_repo_moves_the_pin_and_clears_only_that_repos_baseline ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT k02-boundary-seeded-every-row: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test mainline::tests::the_first_ledger_row_of_a_scope_seeds_the_boundary_once ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT k03-verified-tip-not-fail-closed: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test mainline::tests::the_verified_landed_tip_fails_closed_on_disagreement_and_ignores_unstamped_rows ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT k04-ledger-walk-cap-off-by-one: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test mainline::tests::the_ledger_walk_follows_base_links_per_branch_and_caps_the_hops ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT k05-nudged-alert-still-unread: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test mainline::tests::an_alert_already_nudged_or_unparseable_is_not_unread ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT k07-solo-does-not-win-a-tie: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test mainline::tests::the_branch_only_lookup_takes_the_newest_landing_across_both_ledgers_and_solo_wins_a_tie ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT k08-lazy-boundary-not-persisted: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test mainline::tests::the_boundary_is_seeded_lazily_from_the_oldest_row_when_a_scope_predates_it ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT k09-pin-conflict-never-found: test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.08s
+    RED test commondir::tests::a_conflict_needs_a_foreign_pin_whose_toplevel_the_live_walk_does_not_confirm ... FAILED
+    RED test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 188 filtered out; finished in 0.08s
+MUTANT k10-foreign-pin-overwritten: test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 187 filtered out; finished in 0.11s
+    RED test commondir::tests::a_foreign_pin_is_never_overwritten_but_the_index_row_is_still_written ... FAILED
+    RED test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 187 filtered out; finished in 0.11s
+MUTANT k12-stale-index-kept: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test commondir::tests::a_stale_index_row_is_never_a_handoff_target_and_is_deleted_on_sight ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT k18-repin-skips-expected-check: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test commondir::tests::repin_checks_conflict_then_walk_then_the_expected_toplevel_and_is_a_no_op_when_unchanged ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT k19-repin-always-changed: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test commondir::tests::repin_checks_conflict_then_walk_then_the_expected_toplevel_and_is_a_no_op_when_unchanged ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT k20-backfill-overwrites-existing: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test commondir::tests::backfill_pins_only_unpinned_repos_of_live_and_archived_projects_and_reports_each ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT k21-event-seq-reused: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test events::tests::seq_increases_and_is_never_reused_after_a_delete ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+DONE
+NOTE m14: survives because pin() refuses a non-owner write on its own, so removing the up-front conflict check from repin leaves exactly one winner. The atomicity of repin is what the split test shows (check, barrier, write clears all 8 racers).
+===== pass 3 (m06 after the reset test named its five key families itself, m08 with a working mutation) =====
+tree 485afa035b85
+MUTANT m06-purge-keeps-finalize-skip: test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+MUTANT m08-rebind-keeps-ledger: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+    RED test project_write::tests::rebinding_a_repo_moves_the_pin_and_clears_only_that_repos_baseline ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+DONE
+(the m06 line above survived: the test iterated the production list, so shrinking the list shrank the assertion)
+tree 485afa035b85
+MUTANT m06-purge-keeps-finalize-skip: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+    RED test mainline::tests::reset_discards_every_watermark_key_family_and_files_one_event_with_the_unread_alert ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.05s
+MUTANT m08-rebind-keeps-ledger: test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+    RED test project_write::tests::rebinding_a_repo_moves_the_pin_and_clears_only_that_repos_baseline ... FAILED
+    RED test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.07s
+DONE

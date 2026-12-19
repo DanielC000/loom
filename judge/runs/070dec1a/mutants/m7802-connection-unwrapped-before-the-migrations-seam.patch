@@ -1,0 +1,18 @@
+diff --git a/crates/loom-store/src/db_thread.rs b/crates/loom-store/src/db_thread.rs
+--- a/crates/loom-store/src/db_thread.rs
++++ b/crates/loom-store/src/db_thread.rs
+@@ -130,6 +130,7 @@ impl Store {
+             guard("the DB open")?;
+             let conn = ManuallyDrop::new(open_connection(&path, OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_CREATE)?);
+             guard("loom.db migrations")?;
++            let conn = ManuallyDrop::into_inner(conn);
+             crate::migrate::run(&conn)?;
+             #[cfg(feature = "test-hooks")]
+             let _ = guard("loom.db migrated");
+@@ -138,5 +139,5 @@ impl Store {
+         .await
+         .map_err(|_| StoreError::Panicked)??;
+-        Self::start(conn, Some((lock, permit)))
++        Self::start(ManuallyDrop::new(conn), Some((lock, permit)))
+     }
+

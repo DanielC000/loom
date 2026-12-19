@@ -1,0 +1,11 @@
+--- a/crates/loom-store/src/question_inbox.rs
++++ b/crates/loom-store/src/question_inbox.rs
+@@ -100,7 +100,7 @@ const INBOX_SELECT: &str = "SELECT q.*, a.name AS agent_name, p.name AS project_name, s.process_state AS session_process_state,
+               s.resumability AS session_resumability, t.column_key AS linked_task_column_key, t.title AS linked_task_title
+        FROM questions q
+        LEFT JOIN sessions s ON q.session_id = s.id
+-       LEFT JOIN sessions fs ON q.filed_by_session_id = fs.id
++       LEFT JOIN sessions fs ON q.session_id = fs.id
+        LEFT JOIN agents a ON fs.agent_id = a.id
+        LEFT JOIN projects p ON q.project_id = p.id
+        LEFT JOIN tasks t ON q.task_id = t.id";

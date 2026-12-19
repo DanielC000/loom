@@ -1,0 +1,67 @@
+RAM-GATE FreePhysicalMemory=30587488KB min=524288KB waited=0s at 2026-12-19T07:47:06.147Z
+judgebox run, commit ea33fea79cb4a18b3e3b867ef6822107fda78e96 tree bc792e510d32189d1f934af75bc5da23703dc6b5 (card c477750e, leg mutant-loomu-m8626-the-injected-check-always-passes, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 84690076
+MEM MemAvailable: 10228160 kB
+patching file crates/loom/src/home_guard.rs
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-pty)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-contract)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-session)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-store)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/c477750e-mutant-loomu-m8626-the-injected-check-always-passes-45603/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 27s
+     Running unittests src/lib.rs (<home>/loom-judge/c477750e-target/debug/deps/loom-d4c6d81e9ff8f20a)
+
+running 5 tests
+test boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back ... FAILED
+test boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back ... FAILED
+test boot::pin_tests::usage_guard::a_human_clear_over_a_swapped_home_tells_the_client_nothing_about_the_home ... FAILED
+test boot::pin_tests::usage_guard::the_share_the_usage_check_hands_out_keeps_the_home_locked_until_it_is_dropped ... ok
+test boot::pin_tests::usage_guard::a_record_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused ... FAILED
+
+failures:
+
+---- boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back stdout ----
+
+thread 'boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back' (251129) panicked at crates/loom/src/boot/pin_tests/usage_guard.rs:72:9:
+internal error: entered unreachable code: a record while the home led elsewhere was accepted: Ok(None)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back stdout ----
+
+thread 'boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back' (251130) panicked at crates/loom/src/boot/pin_tests/usage_guard.rs:72:9:
+internal error: entered unreachable code: a record while the home led elsewhere was accepted: Ok(None)
+
+---- boot::pin_tests::usage_guard::a_human_clear_over_a_swapped_home_tells_the_client_nothing_about_the_home stdout ----
+
+thread 'boot::pin_tests::usage_guard::a_human_clear_over_a_swapped_home_tells_the_client_nothing_about_the_home' (251127) panicked at crates/loom/src/boot/pin_tests/usage_guard.rs:152:46:
+called `Result::unwrap_err()` on an `Ok` value: HoldCleared { resumed: 0 }
+
+---- boot::pin_tests::usage_guard::a_record_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused stdout ----
+
+thread 'boot::pin_tests::usage_guard::a_record_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused' (251128) panicked at crates/loom/src/boot/pin_tests/usage_guard.rs:118:66:
+internal error: entered unreachable code: a record after the close was accepted: Ok(None)
+
+
+failures:
+    boot::pin_tests::usage_guard::a_human_clear_over_a_swapped_home_tells_the_client_nothing_about_the_home
+    boot::pin_tests::usage_guard::a_record_after_the_store_closed_is_refused_as_a_released_pin_and_does_not_mark_the_home_refused
+    boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_directories_were_renamed_touch_neither_home_and_work_once_they_are_back
+    boot::pin_tests::usage_guard::a_record_and_both_clears_while_the_home_led_elsewhere_touch_neither_home_and_work_once_it_is_back
+
+test result: FAILED. 1 passed; 4 failed; 0 ignored; 0 measured; 1324 filtered out; finished in 35.59s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-loomu-m8626-the-injected-check-always-passes=101
+EXIT-leg-mutant-loomu-m8626-the-injected-check-always-passes=101
+EXIT=101

@@ -1,0 +1,42 @@
+RAM-GATE FreePhysicalMemory=29892512KB min=524288KB waited=0s at 2026-12-19T07:55:55.201Z
+judgebox run, commit 5bdbd44d3980b49bc53284491e9d2af237fa9183 tree 300b873656982290d91b8c8957680df650393286 (card cd5d7990, leg test-loom-it, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 89806880
+MEM MemAvailable: 10135120 kB
+    Blocking waiting for file lock on package cache
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-pty)
+   Compiling loom v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-contract)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-authz)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-session)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-keys)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-skills)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-setup-host)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-store)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-engine)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/cd5d7990-test-loom-it-46244/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3m 11s
+     Running tests/boot_order.rs (<home>/loom-judge/cd5d7990-target/debug/deps/boot_order-485806f5288b91f1)
+
+running 62 tests
+test a_boot_refused_on_a_fresh_home_creates_no_directory ... ok
+test a_boot_dropped_after_the_claim_frees_the_home ... ok
+test a_boot_that_fails_after_the_claim_frees_the_home ... ok
+test a_link_at_the_skills_directory_fails_the_boot_naming_the_path_and_the_reason ... ok
+test a_boot_dropped_while_its_directories_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_refusal_by_the_home_is_retried_and_counted ... ok
+test a_boot_dropped_while_its_skill_seed_job_runs_keeps_the_home_claimed_until_the_job_returns ... ok
+test a_boot_dropped_while_its_marker_job_runs_keeps_the_home_claimed_until_the_job_returns has been running for over 60 seconds
+test a_boot_dropped_while_its_snapshot_job_runs_keeps_the_home_claimed_until_the_job_returns has been running for over 60 seconds
+test a_boot_marks_the_sessions_the_last_run_left_live_exited_and_returns_them has been running for over 60 seconds
+test a_boot_refused_by_the_home_lock_writes_nothing_under_the_home has been running for over 60 seconds
+test a_cancelled_serving_task_with_no_stop_request_leaves_no_marker has been running for over 60 seconds
+test a_first_boot_writes_no_snapshot_and_starts_the_ticker has been running for over 60 seconds
+test a_flag_off_first_boot_stamps_nothing_and_asks_for_the_launch has been running for over 60 seconds
+test a_fleet_socket_connected_across_the_stop_is_closed_by_it_and_the_store_still_closes has been running for over 60 seconds
+test a_permanent_delete_over_a_swapped_home_is_refused_by_the_boots_pin_and_deletes_nothing has been running for over 60 seconds
+test a_reboot_waits_out_a_child_that_holds_the_claim_and_a_bare_boot_is_refused has been running for over 60 seconds
+RUN-TIMEOUT after 570000ms
+EXIT=124

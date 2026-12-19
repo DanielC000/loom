@@ -1,0 +1,33 @@
+sourceTree=f67c59aa81829ada37950b1192eecb124c5ace0f
+snapshotTree=128e070e0ae2d708b201d200d2add40a454ea4d6
+jobsPlanned=21
+mode=mutants
+tag=r24-mut
+oses=windows
+mutantsRun=m00-control-identity,m7810-seeded-platform-lead-prompt-carries-a-phase-sentence-r24,m7811-seeded-platform-auditor-prompt-carries-a-phase-sentence-r24,m7812-platform-prompt-migration-skips-its-marker-after-a-rewrite-r24,m7813-first-sight-solo-landing-records-no-ledger-row-r24,m7814-batch-reports-only-its-first-landed-candidate-r24,m7815-branch-delete-after-a-landing-is-skipped-r24,m7816-third-branch-delete-after-a-landing-is-skipped-r24,m7820-corrupt-legacy-companion-home-is-replaced-by-a-default-r24,m7821-wrong-shape-legacy-companion-home-is-filled-with-defaults-r24,m7822-boot-without-a-legacy-key-clears-the-companion-homes-r24,m7830-fresh-live-keeps-the-stale-bailed-marker-r24,m7840-pristine-refresh-rewrites-a-customized-prompt-r24,m7841-pristine-refresh-knows-only-the-first-earlier-value-r24,m7842-platform-refresh-reaches-other-projects-r24,m7843-skill-scan-never-reports-hooks-r24,m7844-skill-scan-flags-every-skill-as-allowed-tools-r24,m7845-skill-scan-runs-for-every-role-r24,m7846-topics-table-is-not-renamed-to-agents-r24,m7847-bundled-profile-seed-ignores-existing-names-r24,m7848-rest-merge-route-bypasses-the-tracked-confirm-r24
+coverage=PARTIAL, the listed mutants only
+complete=yes
+cargoChecks=n/a
+daemonChecks=n/a
+preflight=NOT RUN, chunk 0 is not in this run (a chunk subset without chunk 0 skips it)
+windows-m00-control-identity	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7810-seeded-platform-lead-prompt-carries-a-phase-sentence-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7811-seeded-platform-auditor-prompt-carries-a-phase-sentence-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7812-platform-prompt-migration-skips-its-marker-after-a-rewrite-r24	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7813-first-sight-solo-landing-records-no-ledger-row-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7814-batch-reports-only-its-first-landed-candidate-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7815-branch-delete-after-a-landing-is-skipped-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7816-third-branch-delete-after-a-landing-is-skipped-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7820-corrupt-legacy-companion-home-is-replaced-by-a-default-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7821-wrong-shape-legacy-companion-home-is-filled-with-defaults-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7822-boot-without-a-legacy-key-clears-the-companion-homes-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7830-fresh-live-keeps-the-stale-bailed-marker-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7840-pristine-refresh-rewrites-a-customized-prompt-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7841-pristine-refresh-knows-only-the-first-earlier-value-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7842-platform-refresh-reaches-other-projects-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7843-skill-scan-never-reports-hooks-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7844-skill-scan-flags-every-skill-as-allowed-tools-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7845-skill-scan-runs-for-every-role-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7846-topics-table-is-not-renamed-to-agents-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7847-bundled-profile-seed-ignores-existing-names-r24	EXIT=0	image=win25-vs2026/20261213.340.1	git version 2.56.1.windows.2	node v22.24.0	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1
+windows-m7848-rest-merge-route-bypasses-the-tracked-confirm-r24	EXIT=0	image=win25-vs2026/20261207.335.1	git version 2.56.1.windows.2	node v22.23.5	pnpm 10.6.4	sourceTip=b77f9e3370fe1f2dd6d04889f837d9ccdf3d1e70	run=49999184925.1

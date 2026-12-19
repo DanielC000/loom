@@ -1,0 +1,9 @@
+RAM-GATE FreePhysicalMemory=2434656KB min=524288KB waited=1s at 2026-12-05T18:03:40.406Z
+# MemAvailable=10871548kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 44258ecec718b6d138ffbe0e9a8f85703ae65f2e
+# leg: xtask  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
++ nice -n 10 cargo xtask check
+xtask check: ok
+EXIT=0
+EXIT=0

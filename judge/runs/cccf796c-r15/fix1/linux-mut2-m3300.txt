@@ -1,0 +1,5 @@
+SKIP m3300-the-boot-check-stores-the-watermark-only-on-first-sight  SKIPPED (requirement): needs git >=2.38, this host has 2.34
+OK   m3301-a-rebind-event-is-always-high  exit=1  killed (rule-3 confirmed) by db-mainline-rebind-of-the-repo-path-resets-the-baseline-and-files-one-audit-event-and-a-no-op-rebind-does-not: x the rebind deletes the watermark and files one low rebind event naming both paths -- expected [null,1,"low","rebind",true,"primary","/tmp/ljr-d1yH1j  28s
+OK   m3302-the-stray-branch-nudge-is-enqueued-twice-on-the-first-landing  exit=1  killed (rule-3 confirmed) by db-mainline-first-landing-on-a-stray-branch-seeds-the-watermark-and-files-one-low-event-and-one-nudge-once: x one nudge reached the manager and it names both branches and the remedy -- expected [1,true,true,true] got [2,true,true,true]  223s
+
+2/2 mutants killed (rule-3 confirmed) [2 confirmed, 0 unconfirmed, 0 order-dependent, 0 unmutated-red]; 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 1 skipped (requirement)

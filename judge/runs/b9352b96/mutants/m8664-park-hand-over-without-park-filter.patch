@@ -1,0 +1,11 @@
+--- a/crates/loom-store/src/session_limits.rs
++++ b/crates/loom-store/src/session_limits.rs
+@@ -145,7 +145,7 @@
+     type Park = (String, Option<String>, Option<String>, Option<String>);
+     let park: Option<Park> = conn
+         .query_row(
+-            "SELECT rate_limited_until, rate_limit_deadline, last_error, rate_limit_loop_last_cap_at FROM sessions WHERE id = ? AND rate_limited_until IS NOT NULL",
++            "SELECT rate_limited_until, rate_limit_deadline, last_error, rate_limit_loop_last_cap_at FROM sessions WHERE id = ?",
+             [predecessor],
+             |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?)),
+         )

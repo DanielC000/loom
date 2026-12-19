@@ -1,0 +1,62 @@
+RAM-GATE FreePhysicalMemory=2947772KB min=524288KB waited=0s at 2026-12-06T04:18:37.752Z
+# MemAvailable=10959480kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 7f12729c58d91d8841150a11b5194b3e818f4358
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): 2a2abdfafb1c0b58df66376b2fa9ee57e1392fd8
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 76aec7428ea368be78c64173447dcf6486752aedda4a21b77675d9dfe498c86c
+== control (unmutated): loom-skills store::tests::concurrent_human_writes  ran=1 failed=0
+== sk46 the-store-lock-is-not-taken  file=crates/loom-skills/src/paths.rs  filter=store::tests::concurrent_human_writes
+-  let _held = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        job()
++  job()
+sk46 KILLED ran=1 failed=1
+test store::tests::concurrent_human_writes_under_the_store_lock_all_end_stamped_human ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 92 filtered out; finished in 0.01s
+thread 'store::tests::concurrent_human_writes_under_the_store_lock_all_end_stamped_human' (4027706) panicked at crates/loom-skills/src/store/tests.rs:148:9:
+  left: None
+ right: Some(Human)
+== control (unmutated): loom-gateway skills_routes::tests::concurrent_puts  ran=1 failed=0
+== sk47 the-routes-run-a-store-call-without-the-lock  file=crates/loom-gateway/src/skills_routes.rs  filter=skills_routes::tests::concurrent_puts
+-  tokio::task::spawn_blocking(move || lock.run(job))
++  tokio::task::spawn_blocking(move || { let _ = &lock; job() })
+sk47 KILLED ran=1 failed=1
+test skills_routes::tests::concurrent_puts_of_many_skills_each_end_stamped_human ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.03s
+thread 'skills_routes::tests::concurrent_puts_of_many_skills_each_end_stamped_human' (4029708) panicked at crates/loom-gateway/src/skills_routes/tests.rs:229:9:
+  left: Null
+ right: String("human")
+== control (unmutated): loom-skills store::tests::a_store_call_waits  ran=1 failed=0
+== sk56 the-store-lock-is-not-taken-deterministic-exclusion  file=crates/loom-skills/src/paths.rs  filter=store::tests::a_store_call_waits
+-  let _held = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        job()
++  job()
+sk56 KILLED ran=1 failed=1
+test store::tests::a_store_call_waits_while_another_holds_the_lock_and_runs_once_it_is_released ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 92 filtered out; finished in 0.00s
+thread 'store::tests::a_store_call_waits_while_another_holds_the_lock_and_runs_once_it_is_released' (4030223) panicked at crates/loom-skills/src/store/tests.rs:179:5:
+  left: Ok(())
+ right: Err(Timeout)
+thread '<unnamed>' (4030224) panicked at crates/loom-skills/src/store/tests.rs:166:35:
+== control (unmutated): loom-gateway skills_routes::tests::a_put_waits  ran=1 failed=0
+== sk57 the-routes-run-a-store-call-without-the-lock-deterministic-exclusion  file=crates/loom-gateway/src/skills_routes.rs  filter=skills_routes::tests::a_put_waits
+-  tokio::task::spawn_blocking(move || lock.run(job))
++  tokio::task::spawn_blocking(move || { let _ = &lock; job() })
+sk57 KILLED ran=1 failed=1
+test skills_routes::tests::a_put_waits_while_the_store_lock_is_held_and_completes_once_it_is_released ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 457 filtered out; finished in 0.02s
+thread 'skills_routes::tests::a_put_waits_while_the_store_lock_is_held_and_completes_once_it_is_released' (4031033) panicked at crates/loom-gateway/src/skills_routes/tests.rs:253:5:
+thread '<unnamed>' (4031037) panicked at crates/loom-gateway/src/skills_routes/tests.rs:246:31:
+== control (unmutated): loom-skills seed::tests::a_link_at_the_skills  ran=1 failed=0
+== sk58 a-link-error-names-no-reason  file=crates/loom-skills/src/fs_guard.rs  filter=seed::tests::a_link_at_the_skills
+-  , and Loom never writes through one: replace it with a real directory or file
++  
+sk58 KILLED ran=1 failed=1
+test seed::tests::a_link_at_the_skills_or_the_base_directory_fails_the_seed_naming_the_path_and_the_reason ... FAILED
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 92 filtered out; finished in 0.00s
+thread 'seed::tests::a_link_at_the_skills_or_the_base_directory_fails_the_seed_naming_the_path_and_the_reason' (4031544) panicked at crates/loom-skills/src/seed/tests.rs:213:9:
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): 2a2abdfafb1c0b58df66376b2fa9ee57e1392fd8
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 76aec7428ea368be78c64173447dcf6486752aedda4a21b77675d9dfe498c86c
+EXIT=0

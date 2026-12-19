@@ -1,0 +1,23 @@
+RAM-GATE FreePhysicalMemory=5398720KB min=524288KB waited=0s at 2026-12-15T21:50:49.989Z
+# MemAvailable=11129648kB min=6815744kB
+# source sha (git get-tar-commit-id of the uploaded archive): 3152756b5b7fb08a28d6c94ff9f8e3a8b0b6adac
+# leg: mutants  args: 
+# rustc 1.99.0 (b940084d7 2026-09-28)
+TREE BEFORE
+tree-hash-1 (sha1 of git ls-files -s): e1c4febbba69256445a4538ee86d843dc7200a46
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 7719ec819151725694eda8d5a7f809f44b0b6e16469bfbb4f8f71ef0b15aeb4f
++ node judge/tools/scheduler-mutate.mjs next-fire-on-the-runtime,usage-read-on-the-runtime,start-trusts-any-schedule,start-never-vouches-for-the-human --detail
+RED       next-fire-on-the-runtime  [predicted-killer-failed] <- scheduler::tests::the_next_fire_is_computed_off_the_runtime_thread
+          panicked at crates/loom/src/scheduler/tests.rs:273:5: | the runtime stayed free while the matcher ran, so the test task could release it
+RED       usage-read-on-the-runtime  [predicted-killer-failed] <- scheduler::tests::the_usage_read_is_made_off_the_runtime_thread
+          panicked at crates/loom/src/scheduler/tests.rs:290:5: | the runtime stayed free while the usage read ran, so the test task could release it
+RED       start-trusts-any-schedule  [predicted-killer-failed] <- resume::tests::scheduled::only_a_schedule_a_human_created_carries_a_human_set_grant_onto_the_manager_role
+          panicked at crates/loom/src/resume/tests/scheduled.rs:77:93: | refused: Session { id: "1741ffcd-bb7f-4ffb-b8b0-0bb3727d1a01", project_id: "p", agent_id: "bound", engine_session_id: None, title: None, reached_ready_at: None, cwd: "<home>/loom-judge/r-f948b2f7-r3b/t/spawn-scheduled-authority-2039152/work", process_state: "live", resumability: "unknown", busy: false, created_at: "2026-12-15T21:51:29.013Z", last_activity: "2026-12-15T21:51:29.013Z", last_error: None, role: Some("manager"), browser_testing: false, document_conversion: false, restricted_tools: false, no_commit: false, skills: None, connections: [], vault_write: true, companion_lead_mode: false, scheduled_spawn: true, capabilities: [], harness: None, codex_provider: None, parent_session_id: None, task_id: None, worktree_path: None, branch: None, review_base_sha: None, cut_base_sha: None, review_of_task_id: None, repo_key: None, gen: 0, recycled_from: None, ctx_input_tokens: None, ctx_turns: None, turn_seq: 0, ctx_updated_at: None, model: None, rate_limited_until: None, rate_limit_deadline: None, rate_limit_bailed_at: None, context_exhausted_at: None, archived_at: None, forced_plain: None }
+RED       start-never-vouches-for-the-human  [predicted-killer-failed] <- resume::tests::scheduled::only_a_schedule_a_human_created_carries_a_human_set_grant_onto_the_manager_role
+          panicked at crates/loom/src/resume/tests/scheduled.rs:81:99: | called `Result::unwrap()` on an `Err` value: Resolve(GrantCarryover("cannot spawn as role \"manager\": the bound profile's own role is \"worker\" and it (or this agent) carries human-set vaultWrite (it grants write access into a human-reviewed vault corpus) — ask the human to authorize this spawn, or rebind a profile without them"))
+EXIT=0
+TREE AFTER
+tree-hash-1 (sha1 of git ls-files -s): e1c4febbba69256445a4538ee86d843dc7200a46
+tree-hash-2 (sha256 of sorted per-file sha256 of crates/**/*.rs): 7719ec819151725694eda8d5a7f809f44b0b6e16469bfbb4f8f71ef0b15aeb4f
+GIT-DIFF-LINES=0
+EXIT=0

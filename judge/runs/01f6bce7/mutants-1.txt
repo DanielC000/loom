@@ -1,0 +1,87 @@
+RAM-GATE FreePhysicalMemory=600592KB min=524288KB waited=0s at 2026-12-12T18:26:19.512Z
+judgebox run, commit 57163f4de782bffc3eeba6ec5fdb68738249c864 tree 7068bc97b97b2c5091877b5ddd840221d2e66918 (card 01f6bce7, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/01f6bce7/mutants.json m7153 m7154 m7155 m7156 m7157 m7158 m7159 m7160
+MEM MemAvailable: 10652672 kB
+== control (unmutated): loom-mcp lib question_ask  ran=21 failed=0
+== m7153 supersede-cancels-the-old-ask-before-the-new-one-is-filed  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-      store.question_insert(question.clone()).await.map_err(|e| store_error(&e))?;
+    let supersede = match a.supersedes.as_deref().filter(|s| !s.is_empty()) {
+        Some(old) => Some(supersede(store, session_id, old, &question).await?),
+        None => None,
+    };
+
++      let supersede = match a.supersedes.as_deref().filter(|s| !s.is_empty()) {
+        Some(old) => Some(supersede(store, session_id, old, &question).await?),
+        None => None,
+    };
+    store.question_insert(question.clone()).await.map_err(|e| store_error(&e))?;
+
+m7153 BAD-SPEC old occurs 0 times
+== m7154 the-unresolved-settle-match-admits-a-halted-alert  file=crates/loom-store/src/lineage.rs  filter=question_ask
+-  text("reason") == Some("timeout") && !halted && text("deadSuccessorId")
++  text("reason") == Some("timeout") && text("deadSuccessorId")
+m7154 KILLED ran=21 failed=1
+test question_ask::tests::the_carve_out_closes_for_a_halted_alert_a_ready_successor_and_another_successors_alert ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.18s
+thread 'question_ask::tests::the_carve_out_closes_for_a_halted_alert_a_ready_successor_and_another_successors_alert' (2833885) panicked at crates/loom-mcp/src/question_ask/tests.rs:391:5:
+  left: Null
+ right: "you are being retired (recycled); your successor successor-1 owns the fleet"
+== m7155 the-unresolved-settle-carve-out-ignores-a-ready-successor  file=crates/loom-store/src/lineage.rs  filter=question_ask
+-  if fresh.reached_ready_at.is_some() {
+        return Ok(None);
+    }
+    let events = for_session(conn, session_id)?;
+    Ok(latest_matching
++  if false && fresh.reached_ready_at.is_some() {
+        return Ok(None);
+    }
+    let events = for_session(conn, session_id)?;
+    Ok(latest_matching
+m7155 BAD-SPEC old occurs 0 times
+== m7156 a-retiring-manager-is-refused-even-in-the-unresolved-settle-window  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  if unresolved.is_none() && store.session_superseded_by_recycle
++  if store.session_superseded_by_recycle
+m7156 KILLED ran=21 failed=2
+test question_ask::tests::a_predecessor_whose_successor_never_confirmed_start_may_ask_and_is_told_what_to_ask_for ... FAILED
+test question_ask::tests::the_carve_out_closes_for_a_halted_alert_a_ready_successor_and_another_successors_alert ... FAILED
+test result: FAILED. 19 passed; 2 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.18s
+thread 'question_ask::tests::a_predecessor_whose_successor_never_confirmed_start_may_ask_and_is_told_what_to_ask_for' (2834530) panicked at crates/loom-mcp/src/question_ask/tests.rs:380:5:
+  left: Null
+ right: "your successor successor-1 has not confirmed reaching SessionStart since the settle timeout — call question_ask to ask a human to hard-stop it (POST /api/sessions/successor-1/stop with body {\"mode\":\"hard\"}, or the Sessions UI's stop action), which will trigger the existing automatic fle
+thread 'question_ask::tests::the_carve_out_closes_for_a_halted_alert_a_ready_successor_and_another_successors_alert' (2834554) panicked at crates/loom-mcp/src/question_ask/tests.rs:395:5:
+== m7157 a-notice-is-filed-in-the-answered-state  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  state: if kind == Kind::Notice { "notice" } else { "pending" }.to_owned(),
++  state: if kind == Kind::Notice { "answered" } else { "pending" }.to_owned(),
+m7157 KILLED ran=21 failed=1
+test question_ask::tests::a_notice_files_in_its_own_terminal_state_never_pending_or_answered ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.18s
+thread 'question_ask::tests::a_notice_files_in_its_own_terminal_state_never_pending_or_answered' (2834896) panicked at crates/loom-mcp/src/question_ask/tests.rs:207:5:
+  left: (Some("answered"), None, None)
+ right: (Some("notice"), None, None)
+== m7158 a-permission-ask-without-an-action-is-accepted  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  if kind == Kind::Permission && blank(a.action.as_deref()) {
++  if false && kind == Kind::Permission && blank(a.action.as_deref()) {
+m7158 KILLED ran=21 failed=1
+test question_ask::tests::a_permission_needs_an_action_and_may_not_open_with_the_daemons_ssh_hold_prefix ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.21s
+thread 'question_ask::tests::a_permission_needs_an_action_and_may_not_open_with_the_daemons_ssh_hold_prefix' (2835272) panicked at crates/loom-mcp/src/question_ask/tests.rs:180:5:
+  left: Null
+ right: "type:\"permission\" requires a non-empty `action` describing what you want authorized"
+== m7159 the-notice-cap-admits-one-notice-past-the-limit  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  unwrap_or(i32::MAX)) < limit {
++  unwrap_or(i32::MAX)) <= limit {
+m7159 KILLED ran=21 failed=1
+test question_ask::tests::the_seventh_notice_in_an_hour_is_refused_and_the_sixth_is_not ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.19s
+thread 'question_ask::tests::the_seventh_notice_in_an_hour_is_refused_and_the_sixth_is_not' (2835690) panicked at crates/loom-mcp/src/question_ask/tests.rs:231:31:
+== m7160 an-ask-with-attachments-has-them-silently-dropped  file=crates/loom-mcp/src/question_ask.rs  filter=question_ask
+-  if a.attachments.as_ref().is_some_and(|list| !list.is_empty()) {
++  if false && a.attachments.as_ref().is_some_and(|list| !list.is_empty()) {
+m7160 KILLED ran=21 failed=1
+test question_ask::tests::an_ask_with_attachments_is_refused_and_files_nothing_while_an_empty_list_is_no_attachments ... FAILED
+test result: FAILED. 20 passed; 1 failed; 0 ignored; 0 measured; 205 filtered out; finished in 0.34s
+thread 'question_ask::tests::an_ask_with_attachments_is_refused_and_files_nothing_while_an_empty_list_is_no_attachments' (2836080) panicked at crates/loom-mcp/src/question_ask/tests.rs:303:5:
+  left: Null
+ right: "attachments are not supported by this build yet — file the ask without `attachments` and name the files in the body"
+EXIT-mutants=0
+EXIT=0

@@ -1,0 +1,16 @@
+reference TS contract: primary main 7166e73fc7cf0c57fbfc7e5c953fde47dcd8d334 (fix(git): carry git's own error tail on a non-conflict squash refusal), fork point 934382b4
+FAIL  mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one  session_message, session_reap and session_stop on the Lead each act on the session an eight-character prefix names, refuse a prefix two sessions share with an error naming both in id order, refuse a prefix shorter than eight characters with the too-short error, and answer session not found for an unknown id  (7 checks, 27947ms)
+        x session_message: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected ["ambiguous session id-prefix 'dddddddd' — it matches dddddddd-aaaa-4a1a-8000-000000000001, dddddddd-bbbb-4a1a-8000-000000000002; pass more characters or the full id","ambiguous or too-short session id-prefix — pass the full session UUID","session not found"] got ["ambiguous session id-prefix 'dddddddd' — it matches dddddddd-aaaa-4a1a-8000-000000000001; pass more characters or the full id","ambiguous or too-short session id-prefix — pass the full session UUID","session not found"]
+        x session_reap: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected ["ambiguous session id-prefix 'dddddddd' — it matches dddddddd-aaaa-4a1a-8000-000000000001, dddddddd-bbbb-4a1a-8000-000000000002; pass more characters or the full id","ambiguous or too-short session id-prefix — pass the full session UUID","session not found"] got ["ambiguous session id-prefix 'dddddddd' — it matches dddddddd-aaaa-4a1a-8000-000000000001; pass more characters or the full id","ambiguous or too-short session id-prefix — pass the full session UUID","session not found"]
+        x session_stop: a prefix two sessions share errors naming both, a prefix under eight characters errors too-short, and an unknown id errors session not found -- expected ["ambiguous session id-prefix 'dddddddd' — it matches dddddddd-aaaa-4a1a-8000-000000000001, dddddddd-bbbb-4a1a-8000-000000000002; pass more characters or the full id","ambiguous or too-short session id-prefix — pass the full session UUID","session not found"] got ["ambiguous session id-prefix 'dddddddd' — it matches dddddddd-aaaa-4a1a-8000-000000000001; pass more characters or the full id","ambiguous or too-short session id-prefix — pass the full session UUID","session not found"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 7 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries
+
+--- stderr ---
+(node:70024) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-stop-and-names-an-ambiguous-one: kept /tmp/judge-failures/mcp-the-lead-resolves-an-eight-character-session-prefix-for-message-reap-and-sto-1795983914917.log
+
+EXIT=1

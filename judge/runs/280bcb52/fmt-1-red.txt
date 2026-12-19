@@ -1,0 +1,75 @@
+RAM-GATE FreePhysicalMemory=3382652KB min=524288KB waited=0s at 2026-12-10T08:25:30.349Z
+judgebox run, commit df1bfc829d10b4e428f0744ac64b20bc740618b9 tree 46e03345a2df7f1f1b1561aa37ae146314ed3dd3 (card 280bcb52, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: cargo fmt --all -- --check
+MEM MemAvailable: 10509136 kB
+Diff in <home>/loom-judge/r-280bcb52-fmt-960/crates/loom/src/spawn/start_env/tests.rs:45:
+ 
+     /// An empty `plain` stores a blob that is no envelope at all.
+     fn deliver(&self, project: &str, id: &str, var: &str, plain: &str, at: &str, revoked: bool) {
+-        let blob = if plain.is_empty() { "v1:not:a:blob".to_owned() } else { encrypt_secret(plain, &NO_SEALED_ROWS, &secret_key_path(&self.home)).unwrap() };
++        let blob = if plain.is_empty() {
++            "v1:not:a:blob".to_owned()
++        } else {
++            encrypt_secret(plain, &NO_SEALED_ROWS, &secret_key_path(&self.home)).unwrap()
++        };
+         self.sql(format!(
+             "INSERT INTO delivered_credentials (id, project_id, credential_env_var, secret_blob, delivered_at)
+              VALUES ('{id}', '{project}', '{var}', '{blob}', '{at}')"
+Diff in <home>/loom-judge/r-280bcb52-fmt-960/crates/loom-keys/src/envelope.rs:15:
+ 
+ use aes_gcm::aead::Aead;
+ use aes_gcm::{Aes256Gcm, KeyInit, Nonce};
+-use loom_contract::secret::{Secret, SealedProbe};
++use loom_contract::secret::{SealedProbe, Secret};
+ use zeroize::Zeroizing;
+ 
+ use crate::codec::{base64_decode, base64_encode, hex_encode};
+Diff in <home>/loom-judge/r-280bcb52-fmt-960/crates/loom-keys/src/envelope.rs:133:
+     let fresh = Zeroizing::new(random_bytes::<KEY_LEN>()?);
+     let key: KeyBytes = Zeroizing::new(fresh.to_vec());
+     create_key_file(path, &key, link)?;
+-    read_key_if_present(path)?
+-        .ok_or_else(|| read_failed(&io::Error::new(io::ErrorKind::NotFound, "key file vanished after create")))
++    read_key_if_present(path)?.ok_or_else(|| read_failed(&io::Error::new(io::ErrorKind::NotFound, "key file vanished after create")))
+ }
+ 
+ fn load_or_create_key(path: &Path, sealed: &dyn SealedProbe) -> Result<KeyBytes, KeysError> {
+Diff in <home>/loom-judge/r-280bcb52-fmt-960/crates/loom-keys/src/envelope.rs:648:
+             return; // root reads anything: nothing to prove there
+         }
+         let got = encrypt_secret("x", &path).expect_err("unreadable");
+-        assert!(matches!(got, KeysError::KeyFileIo { op: KeyFileOp::Read, kind: io::ErrorKind::PermissionDenied, os_code: Some(_) }), "{got:?}");
++        assert!(
++            matches!(got, KeysError::KeyFileIo { op: KeyFileOp::Read, kind: io::ErrorKind::PermissionDenied, os_code: Some(_) }),
++            "{got:?}"
++        );
+         assert_path_free(&dir, &got);
+     }
+ 
+Diff in <home>/loom-judge/r-280bcb52-fmt-960/crates/loom-keys/src/envelope.rs:669:
+             return; // root ignores directory modes
+         }
+         let got = encrypt_secret("x", &dir.key()).expect_err("cannot create");
+-        assert!(matches!(got, KeysError::KeyFileIo { op: KeyFileOp::Write, kind: io::ErrorKind::PermissionDenied, os_code: Some(_) }), "{got:?}");
++        assert!(
++            matches!(got, KeysError::KeyFileIo { op: KeyFileOp::Write, kind: io::ErrorKind::PermissionDenied, os_code: Some(_) }),
++            "{got:?}"
++        );
+         assert_eq!(got.refusal_code(), Some("SECRET_KEY_UNWRITABLE"));
+         assert!(got.to_string().contains("could not be written"));
+         assert_path_free(&dir, &got);
+Diff in <home>/loom-judge/r-280bcb52-fmt-960/crates/loom-store/src/connections.rs:634:
+     #[tokio::test]
+     async fn the_seal_and_the_edit_planner_are_handed_a_probe_that_sees_the_rows_sealed_so_far() {
+         let (store, _home) = booted("conn-create-probe").await;
+-        let asked = |first: bool| move |probe: &dyn SealedProbe| Ok::<_, ()>(Secret::from(if probe.has_sealed_secret_rows().unwrap() == first { "ok" } else { "WRONG" }));
++        let asked = |first: bool| {
++            move |probe: &dyn SealedProbe| {
++                Ok::<_, ()>(Secret::from(if probe.has_sealed_secret_rows().unwrap() == first { "ok" } else { "WRONG" }))
++            }
++        };
+         let empty = store.connection_create_sealed(sealed_new("first"), asked(false)).await.unwrap();
+         assert!(matches!(&empty, CreateOutcome::Created(row) if row.secret_blob.as_str() == "ok"), "{empty:?}");
+         let second = store.connection_create_sealed(sealed_new("second"), asked(true)).await.unwrap();
+EXIT-fmt=1
+EXIT=1

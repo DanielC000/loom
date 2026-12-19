@@ -1,0 +1,16 @@
+judge: target=unset elements=2 daemon=<home>/loom-judge/tools/node-v22.23.5-linux-x64/bin/node <home>/loom-judge/r-24809c290cd11ecaf3b515d6f0118774a2f928ae-a12694a4-lane1/packages/daemon/.judge-mutant-m7114-tracked-claude-edit-is-noise-r35/index.js
+reference TS contract: primary main 313af381655078fe7b7ad1956e0cdafe2132f7bc (fix(web): correct two Settings copy slips in Pending bindings and Secret key), fork point 934382b4
+FAIL  boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status  after a restart, stopped workers with a tracked edit, a mixed tree or a tracked .claude edit keep their worktree; a clean one, a staged skill file or an untracked .claude path do not  (10 checks, 26586ms)
+        x the workers with a tracked edit, a mixed tree and a tracked .claude edit keep their directory and their branch -- expected [[true,true,true],[true,true,true]] got [[true,true,false],[true,true,false]]
+        x the retained list names exactly the three kept workers -- expected ["10ba4097-38d4-4da4-9988-fdb0080e9a6d","466e5317-fda3-4431-82b0-6e423eb3ee1e","4c3b0832-dc90-4cdf-8b6c-addfb1052b1f"] got ["466e5317-fda3-4431-82b0-6e423eb3ee1e","4c3b0832-dc90-4cdf-8b6c-addfb1052b1f"]
+
+pid-reuse verdicts (this process only; a shard prints its own): 0 distinct pids judged, 0 reused
+
+0/1 scenarios green (stopped at first red: --bail), 10 checks, 0 skipped, 0 engines outlived a stop, 0 engines stuck, 0 start retries, 0 teardown retries
+
+--- stderr ---
+(node:107274) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[diag] boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status: kept <home>/loom-judge/r-24809c290cd11ecaf3b515d6f0118774a2f928ae-a12694a4/out-kept-failures/boot-reconcile-classifies-a-stopped-worktree-by-the-shape-of-its-git-status-1797128230778.log
+
+EXIT=1

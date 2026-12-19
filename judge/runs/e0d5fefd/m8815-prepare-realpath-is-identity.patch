@@ -1,0 +1,13 @@
+diff --git a/crates/loom/src/spawn/prepare.rs b/crates/loom/src/spawn/prepare.rs
+index df6f118c3..9f17403cb 100644
+--- a/crates/loom/src/spawn/prepare.rs
++++ b/crates/loom/src/spawn/prepare.rs
+@@ -197,7 +197,7 @@ impl<P: LockPlatform> Prepare<'_, P> {
+             !others.is_empty(),
+             &ctx.dirs,
+             ctx.platform,
+-            &canonical_or_resolved,
++            &|path: &Path| path.to_path_buf(),
+             ctx.allow_unsafe_deny_roots,
+         )?;
+         let worker_project_rules: Vec<String> = others

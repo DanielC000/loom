@@ -1,0 +1,87 @@
+RAM-GATE FreePhysicalMemory=2196236KB min=524288KB waited=1s at 2026-12-08T04:35:34.610Z
+judgebox run, commit 9af47a409384a772eef8056418e05d7af6b73f28 tree 3bd16fff27c272c0a5d7aad227686a6975f471b6 (card f6235db9, leg mutants, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+COMMAND: timeout 3000 nice -n 10 node judge/runs/cc7649ae/mutate.mjs judge/runs/f6235db9/mutants.json m6282 m6283 m6284 m6285 m6286 m6287 m6288 m6289 m6290
+MEM MemAvailable: 10928264 kB
+== control (unmutated): loom-session lib tests  ran=160 failed=0
+== m6282 a-boot-task-claim-skip-counts-as-a-failure  file=crates/loom-session/src/claim.rs  filter=tests
+-  role_is_worker && reason.starts_with(TASK_CLAIM_RESUME_REFUSAL_PREFIX)
++  false
+m6282 KILLED ran=160 failed=1
+test claim::tests::the_409_mapping_and_the_boot_skip_read_the_prefix_and_nothing_looser ... FAILED
+test result: FAILED. 159 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'claim::tests::the_409_mapping_and_the_boot_skip_read_the_prefix_and_nothing_looser' (2042416) panicked at crates/loom-session/src/claim.rs:233:9:
+== control (unmutated): loom-session start_with _  ran=8 failed=0
+== m6283 a-failed-start-leaves-its-files  file=crates/loom-session/src/written.rs  filter=_
+-              remove(&path);
++              let _ = &path;
+m6283 KILLED ran=8 failed=1
+test every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id' (2043631) panicked at crates/loom-session/tests/start_with.rs:306:5:
+== m6284 a-successful-start-loses-its-files  file=crates/loom-session/src/registry.rs  filter=_
+-  let files = written.keep();
++  let files = Vec::new();
+m6284 KILLED ran=8 failed=1
+test a_second_start_of_an_id_is_refused_before_any_write ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'a_second_start_of_an_id_is_refused_before_any_write' (2044263) panicked at crates/loom-session/tests/start_with.rs:142:5:
+  left: []
+ right: ["<home>/loom-judge/f6235db9-mutants-18558/target/tmp/start-with-dup-2044261/first.json"]
+== m6285 a-failed-start-keeps-its-id  file=crates/loom-session/src/registry.rs  filter=_
+-  if matches!(sessions.get(&self.session_id), Some(Slot::Starting(_))) {
++  if false {
+m6285 KILLED ran=8 failed=2
+test every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id ... FAILED
+test facts_run_after_the_slot_is_visible_and_a_refusal_there_frees_it ... FAILED
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'every_way_a_start_can_fail_or_be_abandoned_removes_its_files_and_frees_its_id' (2044672) panicked at crates/loom-session/tests/start_with.rs:307:68:
+thread 'facts_run_after_the_slot_is_visible_and_a_refusal_there_frees_it' (2044673) panicked at crates/loom-session/tests/start_with.rs:373:68:
+== m6286 the-claim-facts-are-ignored  file=crates/loom-session/src/registry.rs  filter=_
+-  if let Some(refusal) = facts.and_then(|facts| facts()) {
++  if let Some(refusal) = None::<ClaimRefused> {
+m6286 KILLED ran=8 failed=1
+test facts_run_after_the_slot_is_visible_and_a_refusal_there_frees_it ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+thread 'facts_run_after_the_slot_is_visible_and_a_refusal_there_frees_it' (2045078) panicked at crates/loom-session/tests/start_with.rs:365:20:
+== m6287 the-cap-admits-one-too-many  file=crates/loom-session/src/registry.rs  filter=_
+-  if in_use >= cap {
++  if in_use > cap {
+m6287 KILLED ran=8 failed=2
+test the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them ... FAILED
+test concurrent_starts_cannot_overshoot_the_cap ... FAILED
+test result: FAILED. 6 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.00s
+thread 'the_cap_and_the_task_claim_are_scoped_as_the_reference_scopes_them' (2045724) panicked at crates/loom-session/tests/start_with.rs:244:5:
+thread 'concurrent_starts_cannot_overshoot_the_cap' (2045713) panicked at crates/loom-session/tests/start_with.rs:102:18:
+== m6288 a-resume-checks-the-live-holder-first  file=crates/loom-session/src/registry.rs  filter=_
+-  if claim.mode == ClaimMode::Resume { [&spawn_in_flight, &live_holder] }
++  if claim.mode == ClaimMode::Recycle { [&spawn_in_flight, &live_holder] }
+m6288 KILLED ran=8 failed=1
+test the_checks_run_in_the_order_the_reference_runs_them_for_each_path ... FAILED
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+thread 'the_checks_run_in_the_order_the_reference_runs_them_for_each_path' (2046851) panicked at crates/loom-session/tests/start_with.rs:268:5:
+  left: LiveWorker
+ right: SpawnInFlight
+== m6289 the-exit-write-is-aborted-at-the-bound  file=crates/loom-session/src/api.rs  filter=tests
+-  tracing::error!(session = %id, "the exit row has not committed in time; settling the exit as failed and holding the id until the write ends");
++  self.write.abort();
+m6289 KILLED ran=160 failed=2
+test tests_exit_write::a_writer_that_is_gone_ends_the_write_and_frees_the_id ... FAILED
+test tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended ... FAILED
+test result: FAILED. 158 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+thread 'tests_exit_write::a_writer_that_is_gone_ends_the_write_and_frees_the_id' (2047498) panicked at crates/loom-session/src/tests_exit_write.rs:124:5:
+  left: ["start"]
+ right: ["exit-row-ended", "start"]
+thread 'tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended' (2047504) panicked at crates/loom-session/src/tests_exit_write.rs:100:9:
+== m6290 the-id-is-freed-without-waiting-for-the-write  file=crates/loom-session/src/api.rs  filter=tests
+-  if !self.finished {
++  if false {
+m6290 KILLED ran=160 failed=2
+test tests_exit_write::a_writer_that_is_gone_ends_the_write_and_frees_the_id ... FAILED
+test tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended ... FAILED
+test result: FAILED. 158 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+thread 'tests_exit_write::a_writer_that_is_gone_ends_the_write_and_frees_the_id' (2048082) panicked at crates/loom-session/src/tests_exit_write.rs:124:5:
+  left: ["start"]
+ right: ["exit-row-ended", "start"]
+thread 'tests_exit_write::an_id_stays_held_after_the_bound_until_the_slow_write_has_ended' (2048089) panicked at crates/loom-session/src/tests_exit_write.rs:100:9:
+EXIT-mutants=0
+EXIT=0

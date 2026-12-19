@@ -1,0 +1,52 @@
+RAM-GATE FreePhysicalMemory=29506628KB min=524288KB waited=0s at 2026-12-19T15:13:06.195Z
+judgebox run, commit 4ea6f4d6d3adde071180ba275d73f42fd147cff4 tree bc48c0b0f062efdfd47e50647c90643c995333ff (card d2651e9e, leg mutant-m8780-the-orchestration-wires-the-bare-usage-check, fresh git archive via box-cargo-leg.sh, --locked, nice 10)
+DISK-FREE-KB 116043084
+MEM MemAvailable: 10654236 kB
+patching file crates/loom/src/orchestration.rs
+Hunk #1 succeeded at 54 with fuzz 1 (offset 1 line).
+   Compiling loom-fspath v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-fspath)
+   Compiling loom-sqlite-handle v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-sqlite-handle)
+   Compiling loom-pty v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-pty)
+   Compiling loom-authz v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-authz)
+   Compiling loom v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom)
+   Compiling loom-contract v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-contract)
+   Compiling loom-session v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-session)
+   Compiling loom-store v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-store)
+   Compiling loom-setup-host v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-setup-host)
+   Compiling loom-keys v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-keys)
+   Compiling loom-engine v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-engine)
+   Compiling loom-skills v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-skills)
+   Compiling loom-mcp v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-mcp)
+   Compiling loom-gateway v0.0.0 (<home>/loom-judge/d2651e9e-mutant-m8780-the-orchestration-wires-the-bare-usage-check-15749/crates/loom-gateway)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 28s
+     Running unittests src/lib.rs (<home>/loom-judge/d2651e9e-target/debug/deps/loom-56edbead389ddf3a)
+
+running 5 tests
+test boot::pin_tests::usage_gate::a_refused_cap_record_holds_the_gate_and_the_hold_outlives_the_swap ... ok
+test boot::pin_tests::usage_gate::the_gate_the_orchestration_builds_stays_held_after_a_refused_swap_and_is_open_on_an_untouched_home ... FAILED
+test boot::pin_tests::usage_gate::a_swap_no_assertion_has_seen_yet_holds_the_gate_and_marks_the_home_refused ... ok
+test boot::pin_tests::usage_gate::a_gate_read_after_the_store_closed_holds_and_does_not_mark_the_home_refused ... ok
+test boot::pin_tests::usage_gate::an_unswapped_home_leaves_the_gate_as_the_record_and_the_window_say ... ok
+
+failures:
+
+---- boot::pin_tests::usage_gate::the_gate_the_orchestration_builds_stays_held_after_a_refused_swap_and_is_open_on_an_untouched_home stdout ----
+
+thread 'boot::pin_tests::usage_gate::the_gate_the_orchestration_builds_stays_held_after_a_refused_swap_and_is_open_on_an_untouched_home' (1120881) panicked at crates/loom/src/boot/pin_tests/usage_gate.rs:117:5:
+assertion `left == right` failed: the daemon's gate reopened when the path led home again: it is not wired to the sticky check
+  left: Ok(false)
+ right: Ok(true)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    boot::pin_tests::usage_gate::the_gate_the_orchestration_builds_stays_held_after_a_refused_swap_and_is_open_on_an_untouched_home
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 1375 filtered out; finished in 6.33s
+
+error: test failed, to rerun pass `-p loom --lib`
+error: 1 target failed:
+    `-p loom --lib`
+EXIT-mutant-m8780-the-orchestration-wires-the-bare-usage-check=101
+EXIT-leg-mutant-m8780-the-orchestration-wires-the-bare-usage-check=101
+EXIT=101

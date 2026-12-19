@@ -1,0 +1,5 @@
+RAM-GATE MemAvailable=10856808KB min=2621440KB waited=0s at 2026-12-07T06:09:32.213Z
+BAD  m6052-a-failed-move-of-a-stale-latch-is-treated-as-a-success  exit=0  SURVIVED  8s
+
+0/1 mutants killed (rule-3 confirmed); 0 no-op rewrite(s) 0 green; control NOT green / not run; 0 skipped (platform), 0 skipped (requirement)
+EXIT=1

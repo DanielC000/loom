@@ -1,0 +1,7 @@
+{
+  "mode": "cargo",
+  "oses": ["windows"],
+  "workspace": true,
+  "tag": "cargo",
+  "retention_days": 7
+}

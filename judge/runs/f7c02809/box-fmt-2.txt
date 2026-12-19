@@ -1,0 +1,20 @@
+RAM-GATE FreePhysicalMemory=6926568KB min=524288KB waited=0s at 2026-12-17T06:23:28.405Z
+judgebox run, commit a40c9211c911d7a96e5f4eb8a347238886424919 tree 04c3ea31f5c87dd13317434e5e5125c4c0878567 (card f7c02809, leg fmt, fresh git archive, --locked, nice 10, TMPDIR outside the checkout)
+/dev/nvme0n1p2  468G  298G  147G  67% /
+DISK-FREE-KB 153840788
+MEM MemAvailable: 9886976 kB
+Diff in <home>/loom-judge/f7c02809-fmt-26803/crates/loom-sqlite-handle/src/lib.rs:27:
+ impl<'conn> OpenedDb<'conn> {
+     pub fn of(conn: &'conn Connection) -> Self {
+         Self {
+-            path: conn
+-                .path()
+-                .filter(|path| !path.is_empty())
+-                .map(PathBuf::from)
+-                .ok_or_else(|| "SQLite reports no path".to_string()),
++            path: conn.path().filter(|path| !path.is_empty()).map(PathBuf::from).ok_or_else(|| "SQLite reports no path".to_string()),
+             #[cfg(windows)]
+             file: win_handle::main_file(conn),
+             connection: PhantomData,
+EXIT-fmt=1
+EXIT=1
