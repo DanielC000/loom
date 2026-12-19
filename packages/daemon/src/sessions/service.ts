@@ -11461,7 +11461,7 @@ export class SessionService {
     // one.
     const liveWorkers = this.db.listWorkers(managerSessionId).filter((w) => w.processState === "live").length;
     const cap = config.orchestration.maxConcurrentWorkers;
-    const inFlightForManager = this.inFlightSpawnCountByManager.get(managerSessionId) ?? 0;
+    const inFlightForManager = this.inFlightSpawnCountForLineage(managerSessionId);
     if (liveWorkers + inFlightForManager >= cap) {
       // internal.skipCapQueueRecord (maybeDrainCapQueue's own re-call): the caller already holds the
       // ORIGINAL popped entry and re-queues THAT at the front itself — record()-ing a fresh one here would
@@ -11546,6 +11546,9 @@ export class SessionService {
       // for a taskless spawn (no stable id to register under) — skipped, degrading to the bare project route.
       this.fireCodescapeRegisterWorktree(project.id, resolveCodescapeConfig(project.config).enabled, project.repoPath, codescapeWorktreeId(taskId), worktreePath, branch);
 
+      // @decision 5a6607be — resolve the owner here, no await before insertSession/live flip: a recycle
+      // during the awaits above reparented a set without this row, so the captured id would strand it.
+      const ownerSessionId = this.resolveSpawnOwner(managerSessionId);
       const now = new Date().toISOString();
       const worker: Session = {
         id: workerId,
@@ -11572,7 +11575,7 @@ export class SessionService {
         connections, // profile-pinned authenticated-egress allowlist for the worker ([] ⇒ no access)
         vaultWrite, // profile-pinned confined vault-write grant for the worker (false ⇒ no access)
         harness, // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI for the worker (undefined ⇒ "claude")
-        parentSessionId: managerSessionId,
+        parentSessionId: ownerSessionId,
         taskId,
         worktreePath,
         branch,
@@ -11673,7 +11676,7 @@ export class SessionService {
           //
           // A revive passes NO sessionName, like forkSession(): `-n` alongside --resume/--fork-session is
           // an untested engine combination (card dc13bcf1).
-          sessionName: internal?.revive ? undefined : composeWorkerSessionName(project.name, workerAgent.name, taskTitle, worker.id, this.siblingWorkerSessionNames(managerSessionId, project.name, new Set([worker.id]))),
+          sessionName: internal?.revive ? undefined : composeWorkerSessionName(project.name, workerAgent.name, taskTitle, worker.id, this.siblingWorkerSessionNames(ownerSessionId, project.name, new Set([worker.id]))),
         });
       } catch (e) {
         // @decision 6ca4155f — anything in this try can throw SYNCHRONOUSLY before any Live entry is
@@ -11760,11 +11763,12 @@ export class SessionService {
         // @decision e3c6ec8a — the drain already holds its popped entry's own opId; clear by that EXACT
         // key rather than the agentId+review heuristic below, which can't tell apart two sibling PLAIN
         // taskless entries for the same agent.
-        else if (internal?.clearCapQueueOpId) this.capQueue.clearByOpId(managerSessionId, internal.clearCapQueueOpId);
+        // @decision 5a6607be — clear under the caller AND the owner: a recycle reparented the queue to the owner.
+        else if (internal?.clearCapQueueOpId) for (const m of new Set([managerSessionId, ownerSessionId])) this.capQueue.clearByOpId(m, internal.clearCapQueueOpId);
         // @decision beb6f2b5 — matched on agentId alone, this used to ALSO delete a sibling taskless
         // entry queued for a DIFFERENT review target; scope the clear to THIS spawn's own review
         // identity so a sibling review spawn survives.
-        else this.capQueue.clearTasklessForAgent(managerSessionId, workerAgent.id, { reviewOfWorkerSessionId: opts.reviewOfWorkerSessionId, reviewOfTaskId: opts.reviewOfTaskId });
+        else for (const m of new Set([managerSessionId, ownerSessionId])) this.capQueue.clearTasklessForAgent(m, workerAgent.id, { reviewOfWorkerSessionId: opts.reviewOfWorkerSessionId, reviewOfTaskId: opts.reviewOfTaskId });
       });
       const reviewOf = reviewForkFrom ? { branch: reviewForkFrom.branch, headSha: reviewForkFrom.headSha } : undefined;
       // Card 548a0c7e: live capacity on the SUCCESS response — this is the exact moment a manager
@@ -11776,7 +11780,7 @@ export class SessionService {
       // 1 from that (docs/decisions/16637a9e-worker-spawn-cap-claim-released-on-live-not-finally.md)
       // @decision 2fd55955 — best-effort, result-fallback NULL (never an all-zero snapshot — that would
       // be FALSE DATA claiming the fleet is full when it's really just unreadable right now).
-      const capacity = this.bestEffortPostSpawnResultSync("computing worker capacity", worker.id, () => this.getWorkerCapacity(managerSessionId), null);
+      const capacity = this.bestEffortPostSpawnResultSync("computing worker capacity", worker.id, () => this.getWorkerCapacity(ownerSessionId), null);
       return { ...worker, processState: "live", shippedMatch, reusedDirtyWorktree, discardedOnRecut, staleBase, reviewOf, harnessDefaultSkipped: workerSpawn.harnessDefaultSkipped, capacity };
     } finally {
       // Release the per-taskId (or taskless per-call) claim. By here the row is either live (liveHolder now
@@ -11993,9 +11997,46 @@ export class SessionService {
     if (!manager || !project) return { cap: 0, live: 0, inFlight: 0, free: 0 };
     const cap = resolveConfig(project.config).orchestration.maxConcurrentWorkers;
     const live = this.db.listWorkers(managerSessionId).filter((w) => w.processState === "live").length;
-    const inFlight = this.inFlightSpawnCountByManager.get(managerSessionId) ?? 0;
+    const inFlight = this.inFlightSpawnCountForLineage(managerSessionId);
     const free = Math.max(0, cap - live - inFlight);
     return { cap, live, inFlight, free };
+  }
+
+  /**
+   * @decision 5a6607be — the owner a fresh worker row is parented to: the live end of the successor chain
+   * when `isSupersededByRecycle` (a HALTED recycle is not superseded, so it keeps the caller).
+   * Read synchronously beside the insert; sound because recycleManager links the successor before its transfer.
+   */
+  private resolveSpawnOwner(managerSessionId: string): string {
+    // Walk forward while the current session is superseded; the first NOT-superseded one is the owner if it
+    // is live, else the LAST LIVE node seen on the walk (a dead head must not strand the claim on a retired
+    // caller), else the caller. A live-but-superseded middle is only ever that fallback, never a first choice.
+    const seen = new Set<string>();
+    let lastLive: string | null = null;
+    let cur = this.db.getSession(managerSessionId);
+    while (cur && !seen.has(cur.id) && isSupersededByRecycle(this.db, cur.id)) {
+      seen.add(cur.id);
+      if (cur.processState === "live") lastLive = cur.id;
+      cur = this.db.getSuccessor(cur.id);
+    }
+    if (cur && !seen.has(cur.id) && cur.processState === "live") return cur.id;
+    return lastLive ?? managerSessionId;
+  }
+
+  /**
+   * @decision 5a6607be — an in-flight spawn claim or pending op keeps the key that started it; a key counts
+   * for `ownerId` exactly when `resolveSpawnOwner(key) === ownerId`, so the cost scales with in-flight spawns.
+   */
+  private spawnKeyCountsFor(key: string, ownerId: string): boolean {
+    return key === ownerId || this.resolveSpawnOwner(key) === ownerId;
+  }
+
+  private inFlightSpawnCountForLineage(managerSessionId: string): number {
+    let n = 0;
+    for (const [key, count] of this.inFlightSpawnCountByManager) {
+      if (this.spawnKeyCountsFor(key, managerSessionId)) n += count;
+    }
+    return n;
   }
 
   /** @decision fb8df559 — spawnWorkerTracked dedups on the RAW caller taskId string, not the resolved
@@ -12168,7 +12209,10 @@ export class SessionService {
    *  (`spawn:taskless:<uuid>`, see spawnWorkerTracked) decodes to `taskId: null` here — never the raw
    *  synthetic uuid, which is an internal dedup token, not a real task id. */
   listPendingSpawns(managerSessionId: string): Array<PendingOpView & { taskId: string | null }> {
-    return this.pendingOps.listByManager(managerSessionId, "spawn").map((op) => {
+    // @decision 5a6607be — include spawns a recycle predecessor started (keyed by the running ops).
+    const counts = new Map<string, boolean>(); // one resolveSpawnOwner per distinct owning key per call
+    const countsFor = (key: string) => { let v = counts.get(key); if (v === undefined) { v = this.spawnKeyCountsFor(key, managerSessionId); counts.set(key, v); } return v; };
+    return this.pendingOps.listAllOfKind("spawn").filter((op) => countsFor(op.managerSessionId)).map((op) => {
       const raw = op.key.slice("spawn:".length);
       return { ...op, taskId: raw.startsWith("taskless:") || raw.startsWith("review:") ? null : raw };
     });

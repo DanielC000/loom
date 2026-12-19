@@ -6335,6 +6335,9 @@ export const CHANGED_TS_TEXT_SCANNER_REPO_PATHS = [
   "packages/daemon/test/epipe-tolerant-stdio-supervisor-parity.mjs",
   "packages/daemon/test/project-memory.mjs",
   "packages/daemon/test/session-archive.mjs",
+  // Card 5a6607be: (H) scans comment-stripped real src/sessions/service.ts SOURCE for "no await" between two
+  // points; a trailing `code; // ...` comment survives that strip, so a comment-only edit can flip it.
+  "packages/daemon/test/worker-spawn-settles-across-recycle.mjs",
   // card fab07aba — real packages/daemon/src/**/*.ts readers, same trigger as the dist/** readers above.
   "packages/daemon/test/companion-lead-mode.mjs",
   "packages/daemon/test/decisions-for-tool.mjs",

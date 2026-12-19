@@ -4127,7 +4127,10 @@ export class OrchestrationMcpRouter {
           // caller-visible way this cap was previously observable was by provoking CapQueueRejectedError
           // (see that class's own message). This is the exact moment a manager decides whether to
           // dispatch again, so it's on the SUCCESS response, not just the rejection.
-          return ok({ workerSessionId: worker.id, branch: worker.branch, worktreePath: worker.worktreePath, ...shipped, ...dirty, ...discarded, ...stale, ...review, ...harnessSkipped, ...reused, capacity: worker.capacity });
+          // A cache hit's `worker.capacity` is the snapshot taken at the ORIGINAL settle (possibly for a
+          // predecessor manager id), so re-read it live for this caller.
+          const capacity = r.cacheHit ? (sessions.getWorkerCapacity?.(managerSessionId) ?? worker.capacity) : worker.capacity;
+          return ok({ workerSessionId: worker.id, branch: worker.branch, worktreePath: worker.worktreePath, ...shipped, ...dirty, ...discarded, ...stale, ...review, ...harnessSkipped, ...reused, capacity });
         } catch (e) {
           // Other refusals (paused / over-cap / bad task) stay a bare { error } string — same envelope as
           // the sibling lifecycle tools.
