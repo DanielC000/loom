@@ -14,7 +14,11 @@ import { claudeAbsoluteRules, assertGlobSafeRoot, unsafeGlobRootReason, ALLOW_UN
  * symlink-alias gap this comment used to name: it now resolves its own real path the same way, via
  * `SETTINGS_DIR_REAL`/`SETTINGS_DIR_READ_DENY_RULES`. See record.
  */
-export const LOOM_HOME_REAL = canonicalizeExistingPath(LOOM_HOME).replace(/\\/g, "/");
+export const LOOM_HOME_REAL_UNFOLDED = canonicalizeExistingPath(LOOM_HOME);
+// The forward-slashed twin of LOOM_HOME_REAL_UNFOLDED: comparison + rule text ONLY, never the glob-safety assert
+// (on POSIX the fold would erase a real `\` filename character before the check sees it).
+// @decision 4719181f — assert on the UNFOLDED realpath.
+export const LOOM_HOME_REAL = LOOM_HOME_REAL_UNFOLDED.replace(/\\/g, "/");
 
 /**
  * One-time BOOT line (index.ts) when LOOM_HOME itself (raw or real) is unsafe to splice into a deny rule, so the
@@ -23,7 +27,7 @@ export const LOOM_HOME_REAL = canonicalizeExistingPath(LOOM_HOME).replace(/\\/g,
  * @decision 4719181f — see record for the refusal and its opt-out.
  */
 export function loomHomeUnsafeDenyRootBootLine(
-  paths: readonly string[] = [LOOM_HOME, LOOM_HOME_REAL],
+  paths: readonly string[] = [LOOM_HOME, LOOM_HOME_REAL_UNFOLDED],
   platform: NodeJS.Platform = process.platform,
   env: NodeJS.ProcessEnv = process.env,
 ): string | null {
@@ -120,7 +124,7 @@ export function loomHomeWriteDenyRules(opts: LoomHomeDenyOptions): string[] {
   const rules = new Set<string>();
   // @decision 4719181f — refuse a root whose path would be read as a gitignore pattern (deny fails open).
   // `{ }` and `( )` are literal in gitignore and deliberately not refused.
-  assertGlobSafeRoot("LOOM_HOME", [LOOM_HOME, LOOM_HOME_REAL]);
+  assertGlobSafeRoot("LOOM_HOME", [LOOM_HOME, LOOM_HOME_REAL_UNFOLDED]);
   for (const entry of LOOM_HOME_WRITE_DENY_REGISTRY) {
     for (const r of rulesFor(path.join(LOOM_HOME_REAL, entry.relPath), entry.kind)) rules.add(r);
   }
@@ -134,11 +138,14 @@ export function loomHomeWriteDenyRules(opts: LoomHomeDenyOptions): string[] {
         : (opts.platformHomePaths?.vaultPath ? [opts.platformHomePaths.vaultPath] : []);
       for (const candidate of candidates) {
         if (!candidate) continue;
-        const reboundReal = canonicalizeExistingPath(candidate).replace(/\\/g, "/");
-        if (comparisonKey(reboundReal) !== comparisonKey(LOOM_HOME_REAL)) {
+        const reboundRealUnfolded = canonicalizeExistingPath(candidate);
+        // Forward-slashed twin of reboundRealUnfolded: rule text only, never the assert or the equality check
+        // (on POSIX `/x/we\ird` and `/x/we/ird` are different dirs that fold equal).
+        const reboundReal = reboundRealUnfolded.replace(/\\/g, "/");
+        if (comparisonKey(reboundRealUnfolded) !== comparisonKey(LOOM_HOME_REAL_UNFOLDED)) {
           assertGlobSafeRoot(
             entry.platformRoot === "repoPath" ? "Platform repo path" : "Platform vault path",
-            [candidate, reboundReal],
+            [candidate, reboundRealUnfolded],
           );
           for (const r of rulesFor(path.join(reboundReal, entry.relPath), entry.kind)) rules.add(r);
         }

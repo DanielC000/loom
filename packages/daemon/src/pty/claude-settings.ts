@@ -462,7 +462,10 @@ export function mcpTokenRidesEnv(platform: NodeJS.Platform = process.platform): 
  * @decision f2bb9dbe — `SETTINGS_DIR_READ_DENY_RULE` alone, built from the raw string, can be bypassed
  * via a junction/symlink alias to LOOM_HOME — see record.
  */
-export const SETTINGS_DIR_REAL = canonicalizeExistingPath(SETTINGS_DIR).replace(/\\/g, "/");
+export const SETTINGS_DIR_REAL_UNFOLDED = canonicalizeExistingPath(SETTINGS_DIR);
+// The forward-slashed twin of SETTINGS_DIR_REAL_UNFOLDED: comparison + rule text ONLY, never the glob-safety assert.
+// @decision 4719181f — assert on the UNFOLDED realpath.
+export const SETTINGS_DIR_REAL = SETTINGS_DIR_REAL_UNFOLDED.replace(/\\/g, "/");
 
 /**
  * Every `Read()` rule needed to cover SETTINGS_DIR against a junction/symlink alias — the RAW rule
@@ -491,7 +494,7 @@ export const SETTINGS_DIR_READ_DENY_RULE: string = SETTINGS_DIR_READ_DENY_RULES[
  */
 export function withSettingsDirDenyForSpawn(permission: PermissionPolicy): PermissionPolicy {
   // @decision 4719181f — refuse (never emit a rule that fails open) when the root has a glob metacharacter.
-  assertGlobSafeRoot("settings directory (under LOOM_HOME)", [SETTINGS_DIR, SETTINGS_DIR_REAL]);
+  assertGlobSafeRoot("settings directory (under LOOM_HOME)", [SETTINGS_DIR, SETTINGS_DIR_REAL_UNFOLDED]);
   const missing = SETTINGS_DIR_READ_DENY_RULES.filter((r) => !permission.deny.includes(r));
   if (!missing.length) return permission;
   return { ...permission, deny: [...permission.deny, ...missing] };

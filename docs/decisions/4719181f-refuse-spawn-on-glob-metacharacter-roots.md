@@ -20,6 +20,19 @@ Refuse the spawn (throw, loud and human-readable, never warn-only) when a root a
 
 A project repo path with `[` still spawns ordinary workers, because no rule splices it. `{ }` and `( )` are literal in gitignore and are not refused. The codex harness does not use these builders, so it is not refused.
 
+## The check runs on the UNFOLDED realpath (card `04ded6eb`)
+
+A root's realpath is forward-slashed for comparison and rule text, but the assert must see it BEFORE that fold. On POSIX a `\` is a real filename character, so a symlinked root whose realpath holds `\` passed the check once folded, and the emitted rule (`/` where the real name has `\`) matched nothing: a silent fail-open. On win32 the helper folds `\` to `/` itself before testing, so folded and unfolded checks give the same verdict there and nothing changes.
+
+All four assert sites now see the unfolded value:
+
+- `LOOM_HOME_REAL_UNFOLDED` (`pty/loom-home-deny.ts`) in `loomHomeWriteDenyRules`, and the same value in `loomHomeUnsafeDenyRootBootLine`'s default paths.
+- The rebound Platform repo/vault realpath in `loomHomeWriteDenyRules`: asserted unfolded, and its skip-when-equal-to-LOOM_HOME check also compares the UNFOLDED realpaths (comparing folded values would skip a `/x/we\ird` rebound root whose fold equals LOOM_HOME `/x/we/ird`, so neither the assert nor its rules would run). The fold is used for rule text only.
+- `SETTINGS_DIR_REAL_UNFOLDED` (`pty/claude-settings.ts`) in `withSettingsDirDenyForSpawn`.
+- `transcriptRootReadDenyRules` / `otherProjectTranscriptDenyRules` (`pty/claude-transcript.ts`) never folded anything, so they were already correct.
+
+`LOOM_HOME_REAL` and `SETTINGS_DIR_REAL` remain the forward-slashed twins, byte-identical to before, for comparison and rule text only. Parity reference: the Rust port (card `86cf53d9`) checks all three realpaths unfolded. Test: `glob-metachar-root-refusal-backslash-realpath.mjs` (POSIX-only legs, run on a Linux host; the Windows merge gate skips them).
+
 ## Opt-out: `LOOM_ALLOW_UNSAFE_DENY_ROOTS=1`
 
 A user whose LOOM_HOME sits under a path such as `C:\Users\Jo [Admin]\.loom` would otherwise spawn nothing, the first-run Platform Lead included. The human-only opt-out is the env var `LOOM_ALLOW_UNSAFE_DENY_ROOTS`, literal `1` only, read from the daemon's own env (`assertGlobSafeRoot`, `pty/permission-rules.ts`).
@@ -45,4 +58,5 @@ Escaping (Option A) is not done: the CLI documents no escape syntax and whether 
 - Do not forward `LOOM_ALLOW_UNSAFE_DENY_ROOTS` into a session or gate child env, and do not let a project `sessionEnv` set it.
 - Do not add a builder that splices a host path into a rule without calling `assertGlobSafeRoot` for it.
 - Do not escape the path in the helper until the engine's escape handling is measured on POSIX and Windows.
+- Do not pass a forward-slashed realpath to `assertGlobSafeRoot` or `unsafeGlobRootReason`: assert on the unfolded one, or a POSIX `\` filename character is erased before the check.
 - Do not refuse a spawn over a path that no deny rule splices (a project's own repo path, a codex spawn).
