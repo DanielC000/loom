@@ -7310,7 +7310,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // worker report / manager direction) — those stay read-only. The human's own composed turns AND Loom's
   // own kind:"warning" operational nudges (e.g. [loom:worker-idle]) are delete/reorder-able (see
   // isHumanMutable); EDIT is narrower (see isHumanEditable) — a warning nudge's wording is Loom's own,
-  // not the human's, so PATCH refuses it while DELETE/reorder still allow it.
+  // not the human's, so PATCH refuses it while DELETE/reorder still allow it. A DELETE is final across a
+  // restart: it retires the entry's durable row, so boot recovery never re-enqueues it.
   app.delete("/api/sessions/:id/queue/:entryId", async (req, reply) => {
     const { id, entryId } = req.params as { id: string; entryId: string };
     if (!deps.db.getSession(id)) return reply.code(404).send({ error: "session not found" });

@@ -13267,6 +13267,8 @@ export class PtyHost {
    * `refused:true` (the REST layer maps that to a 403) and leaves the entry untouched, so an agent's
    * queued message can never be deleted, rewritten, or reordered out from under it. (A missing id stays
    * a plain false with no `refused` — it's not a boundary violation, just a lost race with the drain.)
+   * A delete is final across a restart: it retires the entry's durable row (`onDeliver("deleted")`), so boot
+   * recovery never brings a deleted message back.
    */
   deleteQueued(sessionId: string, id: string): { deleted: boolean; refused?: boolean } {
     const live = this.findAnyLive(sessionId);
@@ -13274,7 +13276,10 @@ export class PtyHost {
     const i = live.pending.findIndex((m) => m.id === id);
     if (i < 0) return { deleted: false }; // already drained / unknown id — safe no-op
     if (!this.isHumanMutable(live.pending[i]!)) return { deleted: false, refused: true }; // agent-authored — read-only
-    live.pending.splice(i, 1);
+    const [removed] = live.pending.splice(i, 1);
+    // A delete is final across a restart: a durable entry's `session_message_queued` row is retired
+    // ("deleted") so boot recovery never re-enqueues what the human cleared. Non-durable entries have no onDeliver.
+    if (removed?.onDeliver) { try { removed.onDeliver("deleted"); } catch { /* a resolution fault must never fail the delete */ } }
     return { deleted: true };
   }
 
