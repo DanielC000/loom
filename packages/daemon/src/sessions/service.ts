@@ -5445,6 +5445,11 @@ export class SessionService {
       }
       throw e;
     }
+    // @decision 730b9710 — replay what a failed companion upgrade set aside (best-effort: never turn a live spawn into a failure).
+    try { this.replayStrandedCompanionCarry(session.id); } catch (err) {
+      // eslint-disable-next-line no-console
+      console.warn(`[companion] replaying stranded carried messages for ${session.id} failed: ${err instanceof Error ? err.message : String(err)}`);
+    }
     // @decision 5a56bb0a — a successful spawn proves any prior "dead" stamp wrong (mirrors
     // crash-orphaned-workers.ts's own self-heal); it does NOT lift a retirement on its own — see
     // shouldLiftRetirement immediately below for the write that actually does.
@@ -5814,11 +5819,40 @@ export class SessionService {
       resumed = this.resume(sessionId);
     } catch (e) {
       if (parkSnapshot) { this.db.clearRateLimit(sessionId); this.db.clearRateLimitLoopBreakerState(sessionId); }
+      // @decision 730b9710 — the old pty is dead and resume() refused before it spawned, so there is no Live to requeue
+      // onto (enqueueStdin drops on a dead session). Set the non-durable carried entries aside for the NEXT successful
+      // resume() to replay once; durable ones are re-driven from the DB there. Never rethrow before this stash.
+      this.stashCarriedForNextResume(sessionId, carried);
       throw e;
     }
     // @decision f25bf3bf — preserve the give-up hold across this resume too: the resumed transcript
     // already reflects what the predecessor's engine did, so an immediate replay is exactly the
     // confusing-duplicate shape the hold exists to delay. Do NOT carry this to the recycle path (opposite conclusion there).
+    this.requeueCarriedAcrossResume(sessionId, carried);
+    return resumed;
+  }
+
+  /** @decision 730b9710 — non-durable messages an upgrade drained, then lost the pty under (its resume() threw pre-spawn). In-memory by design:
+   *  a durable entry is re-driven from the DB, and a non-durable one never survived a daemon restart anyway. Bounded per session. */
+  private readonly strandedCompanionCarry = new Map<string, QueuedMessage[]>();
+
+  private stashCarriedForNextResume(sessionId: string, carried: QueuedMessage[]): void {
+    const keep = carried.filter((m) => !m.onDeliver);
+    if (keep.length === 0) return;
+    const merged = [...(this.strandedCompanionCarry.get(sessionId) ?? []), ...keep];
+    while (merged.length > 100) merged.shift();
+    this.strandedCompanionCarry.set(sessionId, merged);
+  }
+
+  /** Replay (once: the entry is removed first) whatever a failed upgrade stashed for this session. Called from `resume()` right after a successful spawn. */
+  private replayStrandedCompanionCarry(sessionId: string): void {
+    const stash = this.strandedCompanionCarry.get(sessionId);
+    if (!stash) return;
+    this.strandedCompanionCarry.delete(sessionId);
+    this.requeueCarriedAcrossResume(sessionId, stash);
+  }
+
+  private requeueCarriedAcrossResume(sessionId: string, carried: QueuedMessage[]): void {
     for (const msg of carried) {
       if (msg.onDeliver) continue;
       // @decision ccb407eb — carry msg.onGiveUpExhausted through this requeue too, even though it's
@@ -5835,7 +5869,6 @@ export class SessionService {
         ownerTextSeq: null, // DELIBERATELY NULLED — fresh Live's ownerAttributionSeq restarts at 0 too (see comment above)
       });
     }
-    return resumed;
   }
 
   /**
