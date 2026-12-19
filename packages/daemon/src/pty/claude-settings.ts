@@ -478,11 +478,7 @@ export const SETTINGS_DIR_REAL = SETTINGS_DIR_REAL_UNFOLDED.replace(/\\/g, "/");
  * only the tool-dispatch (Read/Glob) path, not a filesystem boundary.
  */
 export const SETTINGS_DIR_READ_DENY_RULES: readonly string[] = Object.freeze(
-  // @decision 4719181f — compare the UNFOLDED paths: on POSIX `/x/we/ird` and `/x/we\ird` are different dirs
-  // that fold equal, so a folded compare drops the real dir's rules under the opt-out. win32 keeps the
-  // slash-fold (`\` is a separator there); `comparisonKey` itself case-folds on win32 only.
-  comparisonKey(process.platform === "win32" ? SETTINGS_DIR_REAL : SETTINGS_DIR_REAL_UNFOLDED) ===
-    comparisonKey(process.platform === "win32" ? SETTINGS_DIR.replace(/\\/g, "/") : SETTINGS_DIR)
+  comparisonKey(SETTINGS_DIR_REAL) === comparisonKey(SETTINGS_DIR.replace(/\\/g, "/"))
     ? claudeAbsoluteRules("Read", SETTINGS_DIR, "/**")
     : [...claudeAbsoluteRules("Read", SETTINGS_DIR, "/**"), ...claudeAbsoluteRules("Read", SETTINGS_DIR_REAL, "/**")],
 );
