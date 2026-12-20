@@ -414,6 +414,11 @@ export function sanitizeCompanionName(raw: string): string {
  * exported so a hermetic test can assert the redaction directly without booting a real pino logger.
  */
 const REDACTED_QUERY_KEYS = new Set(["token", "gwtoken"]);
+/** The ONLY body keys `POST /api/tasks/:id` copies from a client (card f339cc44); anything else is ignored. */
+const REST_TASK_UPDATE_KEYS = [
+  "title", "body", "columnKey", "position", "priority", "held", "deferred", "repoKey", "deferredReason", "deferredUntilEvent",
+  "baseVersion", "deferredUntilTaskId", "parentId", "blockedBy", "blocks", "related", "discoveredFrom",
+] as const;
 
 function redactTokenFromLoggedUrl(url: string | undefined): string | undefined {
   if (url === undefined) return undefined;
@@ -6953,7 +6958,14 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // MCP task tools read/write, so UI and agent never diverge).
   app.post("/api/tasks/:id", async (req, reply) => {
     const id = (req.params as { id: string }).id;
-    const b = (req.body ?? {}) as Partial<Pick<Task, "title" | "body" | "columnKey" | "position" | "priority" | "held" | "deferred" | "heldBy" | "repoKey" | "deferredReason" | "deferredAt" | "deferredUntilEvent">> & { baseVersion?: number; deferredUntilTaskId?: string | string[] | null } & TaskStructureInput;
+    // Client-writable allowlist (card f339cc44): this raw body is NOT schema-validated, and it used to flow
+    // whole into db.updateTask — so `id`, merged-state, heldRequestId, deferredStuck, deferredAt and
+    // mergedStampSource were all client-writable. Copy ONLY the keys a client may legitimately send; every
+    // other key is silently ignored (unlike the agent tool's strict schema, so older clients keep working).
+    // heldBy/deferredAt are derived by this route below, never read from the client.
+    const rawBody = (req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {}) as Record<string, unknown>;
+    const b: Partial<Pick<Task, "title" | "body" | "columnKey" | "position" | "priority" | "held" | "deferred" | "heldBy" | "repoKey" | "deferredReason" | "deferredAt" | "deferredUntilEvent">> & { baseVersion?: number; deferredUntilTaskId?: string | string[] | null } & TaskStructureInput = {};
+    for (const k of REST_TASK_UPDATE_KEYS) if (Object.prototype.hasOwnProperty.call(rawBody, k)) (b as Record<string, unknown>)[k] = rawBody[k];
     // Card 3df86c87: pull the parent/relation fields OUT of the raw body before it reaches db.updateTask —
     // parentId in particular must only ever be written through the validator (planTaskStructure/applyTaskPlan below, planned after this route's last await).
     const structure: TaskStructureInput = { parentId: b.parentId, blockedBy: b.blockedBy, blocks: b.blocks, related: b.related, discoveredFrom: b.discoveredFrom };

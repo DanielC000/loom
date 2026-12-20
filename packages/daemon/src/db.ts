@@ -10217,7 +10217,10 @@ export class Db {
     if (patch.title !== undefined && next.title !== t.title) this.recordTitlePolicyMatches(id, t.projectId, t.title);
     this.db.prepare(
       "UPDATE tasks SET title=@title, body=@body, column_key=@columnKey, position=@position, priority=@priority, held=@held, deferred=@deferred, held_by=@heldBy, held_request_id=@heldRequestId, updated_at=@updatedAt, repo_key=@repoKey, merged_sha=@mergedSha, merged_repo_key=@mergedRepoKey, merged_date=@mergedDate, merged_verification=@mergedVerification, merged_stamp_source=@mergedStampSource, parent_id=@parentId, deferred_stuck=@deferredStuck, deferred_at=@deferredAt, deferred_reason=@deferredReason, deferred_until_event=@deferredUntilEvent, version=@version WHERE id=@id",
-    ).run({ ...next, held: next.held ? 1 : 0, deferred: next.deferred ? 1 : 0, heldBy: next.heldBy ?? null, heldRequestId: next.heldRequestId ?? null, repoKey: next.repoKey ?? null, mergedSha: next.mergedSha ?? null, mergedRepoKey: next.mergedRepoKey ?? null, mergedDate: next.mergedDate ?? null, mergedVerification: next.mergedVerification ?? null,
+    ).run({ ...next,
+      // Card f339cc44: WHERE binds the `id` ARGUMENT, never an `id` key a patch smuggled into `next`.
+      id,
+      held: next.held ? 1 : 0, deferred: next.deferred ? 1 : 0, heldBy: next.heldBy ?? null, heldRequestId: next.heldRequestId ?? null, repoKey: next.repoKey ?? null, mergedSha: next.mergedSha ?? null, mergedRepoKey: next.mergedRepoKey ?? null, mergedDate: next.mergedDate ?? null, mergedVerification: next.mergedVerification ?? null,
       // Card 494332aa: a patch that names mergedSha is a REAL landing write — it supersedes any read-time
       // (backfilled) stamp, so the provenance marker is cleared; any other patch carries it forward.
       mergedStampSource: patch.mergedSha !== undefined ? null : (t.mergedStampSource ?? null),
