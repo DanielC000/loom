@@ -21,7 +21,8 @@ Contrast case, measured directly (throwaway clone, same repo HEAD, same host): o
 ## Do not
 
 - Do not lower `WORKTREE_ADD_TIMEOUT_MS` back toward `GIT_OP_TIMEOUT_MS` — the checkout is a bulk filesystem write, not a ref op, and 15s already confirmed-killed two real adds under ordinary (not pathological) foreign-gate host load.
-- Do not raise it further without re-measuring the canonical-lock hold-time cost this creates for every other `withCanonicalIndexLock` caller — the 60s figure was chosen to match `NODE_MODULES_RECLAIM_TIMEOUT_MS`'s order of magnitude for a comparable bulk-filesystem op while staying well short of it, not re-derived from a fresh load test.
+- 60s is now only the FLOOR: `@decision 091be55d` scales the bound up with tracked-file count for large repos.
+- Do not raise the floor further without re-measuring the canonical-lock hold-time cost this creates for every other `withCanonicalIndexLock` caller — the 60s figure was chosen to match `NODE_MODULES_RECLAIM_TIMEOUT_MS`'s order of magnitude for a comparable bulk-filesystem op while staying well short of it, not re-derived from a fresh load test.
 - Do not widen `prune`/`branch --list`'s own timeout to match — they are genuine ref ops and should keep failing a wedged attempt fast, unchanged.
 - Do not assume a shorter deadline exists anywhere else on `withCanonicalIndexLock`'s queue — it was verified (not assumed) that no acquirer has one; a future change adding one must re-derive this trade-off's safety.
 - Do not attribute the slowdown to `.git/worktrees` admin-lock contention from the wedged-dir sweep — `removeWorktree` is deliberately unlocked (`@decision c6a6f405`) and never contends on `withCanonicalIndexLock`; the measured contention is OS-level CPU/disk load, not a JS mutex race.

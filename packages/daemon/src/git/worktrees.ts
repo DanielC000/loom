@@ -140,6 +140,19 @@ export const GIT_OP_TIMEOUT_MS = 15_000; // exported so a test can assert the fl
 // foreign-gate host load. Do not raise it past this without re-measuring the canonical-lock hold-time cost.
 export const WORKTREE_ADD_TIMEOUT_MS = 60_000; // exported so a test can assert the floored value, not restate it
 
+// @decision 091be55d — `worktree add`'s bound scales with the repo's tracked-file count (the checkout cost is
+// per-file), floored at WORKTREE_ADD_TIMEOUT_MS and capped; a count failure falls back to the floor. Not a config key.
+export const WORKTREE_ADD_BASE_MS = 30_000;
+export const WORKTREE_ADD_PER_FILE_MS = 3;
+export const WORKTREE_ADD_MAX_TIMEOUT_MS = 600_000;
+
+/** clamp(WORKTREE_ADD_TIMEOUT_MS, 30s + N × 3ms, 600s); a null/NaN/negative count yields the floor. */
+export function worktreeAddTimeoutForFileCount(fileCount: number | null | undefined): number {
+  if (typeof fileCount !== "number" || !Number.isFinite(fileCount) || fileCount < 0) return WORKTREE_ADD_TIMEOUT_MS;
+  const scaled = WORKTREE_ADD_BASE_MS + fileCount * WORKTREE_ADD_PER_FILE_MS;
+  return Math.min(WORKTREE_ADD_MAX_TIMEOUT_MS, Math.max(WORKTREE_ADD_TIMEOUT_MS, scaled));
+}
+
 /**
  * Injectable seam for the bounded git ops. Lets a test simulate a hanging git child with a tiny budget
  * and assert the call returns/throws within the window (not never). `gitFactory` defaults to a simpleGit
@@ -1526,7 +1539,7 @@ export async function createWorktree(
   const timeoutMs = gitDeps.timeoutMs ?? GIT_OP_TIMEOUT_MS;
   // @decision f2c976ea — `add` alone gets its own, larger budget (see WORKTREE_ADD_TIMEOUT_MS's own doc);
   // `prune`/`branch --list` below stay on `timeoutMs`, unchanged.
-  const addTimeoutMs = gitDeps.addWorktreeTimeoutMs ?? WORKTREE_ADD_TIMEOUT_MS;
+  let addTimeoutMs = gitDeps.addWorktreeTimeoutMs ?? WORKTREE_ADD_TIMEOUT_MS;
   fs.mkdirSync(path.dirname(worktreePath), { recursive: true });
   // @decision 2fcd5eae — serialize prune -> branch --list -> add per canonical repo under
   // withCanonicalIndexLock; never wrap provisionWorktreeDeps in it (an install can take minutes and would
@@ -1545,6 +1558,19 @@ export async function createWorktree(
     // @decision 7eac6366 — `--end-of-options` must sit immediately before the bare `branch` token, never
     // before `--list`/`-D` themselves (there it is swallowed as the branch name instead, measured).
     const exists = (await boundedLockedRaw(["branch", "--list", "--end-of-options", branch], "git branch --list")).trim() !== "";
+    if (gitDeps.addWorktreeTimeoutMs === undefined) {
+      // @decision 091be55d — size the add's bound from the index's tracked-file count (NUL count of
+      // `ls-files -z`), bounded by the ordinary ref-op ceiling; any failure keeps the 60s floor.
+      try {
+        const listing = await boundedLockedRaw(["ls-files", "-z"], "git ls-files");
+        let n = 0;
+        for (let i = listing.indexOf("\0"); i !== -1; i = listing.indexOf("\0", i + 1)) n++;
+        addTimeoutMs = worktreeAddTimeoutForFileCount(n);
+      } catch (countErr) {
+        // eslint-disable-next-line no-console
+        console.warn(`[worktree] tracked-file count failed (${(countErr as Error).message?.split("\n")[0]?.slice(0, 120)}) — using the ${WORKTREE_ADD_TIMEOUT_MS}ms worktree-add bound`);
+      }
+    }
     try {
       firePhase("worktree-add");
       // git >= 2.48 CAN write a relative gitdir/commondir pointer (checkCommondirTrust now correctly
