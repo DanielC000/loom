@@ -1783,6 +1783,8 @@ export function canonicalFailureMessage(d: { text: string; refusal: boolean; com
  */
 export interface CheckCommondirTrustOpts {
   commondirCheck?: "advisory-read";
+  /** TEST SEAM ONLY (card 9300bb11): replaces the realpath/read of the FILE-shape walk so a hermetic test can simulate a mapped-drive root resolving to UNC or an unreadable `.git` file. Never set in production. */
+  _fs?: { realpath?: (p: string) => string; readFile?: (p: string) => string };
 }
 
 /**
@@ -1842,6 +1844,29 @@ function hasDisallowedDotSegment(rawValue: string): boolean {
 }
 
 /**
+ * @decision 9300bb11 — the ONE parse+resolve for a `gitdir:` value, shared by the `.git` pointer and the
+ * registry back-pointer so the two grammars cannot drift; never duplicate it at a call site.
+ *
+ * `value` is the text after the prefix (trailing CR/LF already stripped): strict single-line, no `.`/`..`
+ * segment outside a leading `..` run, no drive-less rooted path on win32, no UNC unless the trusted root is
+ * UNC (realpath on an attacker-chosen `\\host\share` can block the event loop). A relative value is
+ * concatenated onto `baseDir` raw, never `path.resolve`d (3a5c5d4a round 4, B-2).
+ */
+function parseGitdirPointerValue(value: string, baseDir: string, allowUnc: boolean): { ok: true; resolved: string } | { ok: false; why: string } {
+  if (value.length === 0 || /^\s/.test(value) || /\s$/.test(value) || /[\r\n]/.test(value)) {
+    return { ok: false, why: "is not a strictly-formed single-line path (leading/trailing whitespace, an embedded CR/LF, or an empty value)" };
+  }
+  if (hasDisallowedDotSegment(value)) return { ok: false, why: `carries a "." or ".." path segment outside a leading run of ".."` };
+  if (process.platform === "win32" && path.isAbsolute(value) && !isAbsoluteWindowsExePath(value) && !value.startsWith("\\\\") && !value.startsWith("//")) {
+    return { ok: false, why: "is a drive-less rooted path on win32 (Node and a spawned git child can resolve it against different drives)" };
+  }
+  if (!allowUnc && (value.startsWith("\\\\") || value.startsWith("//"))) {
+    return { ok: false, why: "is a UNC path while the trusted main checkout is not (resolving it could block on a network timeout)" };
+  }
+  return { ok: true, resolved: path.isAbsolute(value) ? value : `${baseDir}${path.sep}${value}` };
+}
+
+/**
  * @decision 3a5c5d4a (round 4, B-1) — walks up from `startPath` to the FIRST ancestor carrying a `.git`,
  * requires it to be a plain directory with no `commondir`, returns its realpath. Supports a project
  * legitimately BOUND to a subdirectory of its repo — see {@link checkCommondirTrust}'s own P4 branch.
@@ -1884,6 +1909,8 @@ export function checkCommondirTrust(
   const gitPath = path.join(repoPath, ".git");
   const caseFold = (p: string): string => (process.platform === "win32" ? p.toLowerCase() : p);
   const normalizeExisting = (p: string): string => caseFold(findExistingAncestorRealpath(p));
+  const realpath = opts?._fs?.realpath ?? ((p: string): string => fs.realpathSync.native(p));
+  const readText = opts?._fs?.readFile ?? ((p: string): string => fs.readFileSync(p, "utf8"));
   const stripAllTrailingCRLF = (s: string): string => {
     let out = s;
     while (out.endsWith("\n") || out.endsWith("\r")) out = out.slice(0, -1);
@@ -1998,7 +2025,11 @@ export function checkCommondirTrust(
   }
 
   let pointerRaw: string;
-  try { pointerRaw = fs.readFileSync(gitPath, "utf8"); } catch { return { ok: true }; }
+  try { pointerRaw = readText(gitPath); }
+  catch {
+    // @decision 9300bb11 — an lstat-confirmed .git FILE that cannot be read is refused, never passed: git fails on it anyway.
+    return { ok: false, kind: "redirect", reason: `canonicalGit: refusing — "${gitPath}" is a .git FILE that cannot be read, so its gitdir pointer cannot be verified (docs/decisions/9300bb11).` };
+  }
 
   // Strict grammar (B1), byte-0 "gitdir: ". S1/P6 (round 3 correction): strip ALL trailing CR/LF, not
   // just one line-ending sequence — measured against the real reviewer probe that a real, untouched
@@ -2012,52 +2043,26 @@ export function checkCommondirTrust(
   if (!stripped.startsWith(GITDIR_PREFIX)) return { ok: true }; // not the `gitdir: <path>` shape at byte 0 — not this check's job; git itself will fail to open a repo here
 
   const rawValue = stripped.slice(GITDIR_PREFIX.length);
-  if (rawValue.length === 0 || /^\s/.test(rawValue) || /\s$/.test(rawValue) || /[\r\n]/.test(rawValue)) {
+  // @decision 9300bb11 — "UNC allowed" is decided from the REALPATH form of the root a value is compared
+  // against, never the raw string: a mapped drive (`Z:\repo`) is written by git as `//server/share/...`.
+  const isUncPath = (p: string): boolean => /^(\\\\|\/\/)/.test(p);
+  let pointerAllowsUnc: boolean;
+  try { pointerAllowsUnc = isUncPath(realpath(trustedMainRoot)); } catch { pointerAllowsUnc = isUncPath(trustedMainRoot); }
+  const parsedPointer = parseGitdirPointerValue(rawValue, path.dirname(gitPath), pointerAllowsUnc);
+  if (!parsedPointer.ok) {
     return {
       ok: false,
       kind: "redirect",
-      reason: `canonicalGit: refusing — "${gitPath}"'s gitdir pointer is not a strictly-formed single-line path (leading/trailing whitespace, an embedded CR/LF, or an empty value) — refusing a loosely-parsed pointer rather than guessing which bytes to trim (docs/decisions/3a5c5d4a).`,
+      // JSON-quoted: a value refused for an embedded CR/LF must not put worker text on a second line of the reason.
+      reason: `canonicalGit: refusing — "${gitPath}"'s gitdir pointer (${JSON.stringify(rawValue)}) ${parsedPointer.why} — refusing rather than guessing (docs/decisions/3a5c5d4a).`,
     };
   }
-
-  // @decision 3a5c5d4a (round 4, B-2) — refuse any embedded "." or ".." segment OUTSIDE a leading ".."
-  // run before doing anything else with the value; see {@link hasDisallowedDotSegment}'s own doc.
-  if (hasDisallowedDotSegment(rawValue)) {
-    return {
-      ok: false,
-      kind: "redirect",
-      reason: `canonicalGit: refusing — "${gitPath}"'s gitdir pointer ("${rawValue}") carries a "." or ".." path segment outside a leading run of ".." — refusing rather than resolving a pointer whose physical (symlink-aware) resolution can differ from its lexical one (docs/decisions/3a5c5d4a).`,
-    };
-  }
-
-  // S1 (round 3 correction): git >= 2.48 can write a RELATIVE gitdir pointer (`worktree.useRelativePaths`
-  // / `--relative-paths`) — the round-2 code refused every relative value outright, a false refusal on a
-  // real, current git shape. Resolve it exactly as git's own `read_gitfile_gently` does: against the
-  // `.git` FILE's own containing directory, never against `repoPath` or any other base.
-  //
-  // @decision 3a5c5d4a (round 4, B-2) — NEVER `path.resolve()` this: it lexically collapses "J/.."
-  // before realpath sees it, while a real kernel resolves it PHYSICALLY through a symlink `J` —
-  // concatenate the raw string; `fs.realpathSync.native` below does the one real resolution.
-  const resolvedGitdirValue = path.isAbsolute(rawValue) ? rawValue : `${path.dirname(gitPath)}${path.sep}${rawValue}`;
-
-  // S2 (win32): an ORIGINALLY-absolute value with no drive letter or UNC root (e.g. "gitdir: /proj/...")
-  // is genuinely ambiguous on Windows — Node's own path resolution (and `fs.realpathSync`) resolves a
-  // drive-less rooted path against THIS process's current drive, while a spawned git child resolves it
-  // against ITS OWN (which can differ, e.g. a different working directory on another drive). Refuse
-  // rather than silently picking one. A RELATIVE value never hits this: `path.resolve` above already
-  // anchored it to `gitPath`'s own (real, drive-qualified) directory.
-  if (process.platform === "win32" && path.isAbsolute(rawValue) && !isAbsoluteWindowsExePath(rawValue) && !rawValue.startsWith("\\\\") && !rawValue.startsWith("//")) {
-    return {
-      ok: false,
-      kind: "redirect",
-      reason: `canonicalGit: refusing — "${gitPath}"'s gitdir pointer ("${rawValue}") is a drive-less rooted path on win32 — Node and a spawned git child can resolve this against DIFFERENT drives; refusing rather than guessing which one (docs/decisions/3a5c5d4a).`,
-    };
-  }
+  const resolvedGitdirValue = parsedPointer.resolved;
 
   // realpath the resolved value — never a SECOND path.resolve() against repoPath; resolvedGitdirValue is
   // already absolute (either the raw value itself, or already anchored to gitPath's own directory above).
   let realGitdir: string;
-  try { realGitdir = fs.realpathSync.native(resolvedGitdirValue); }
+  try { realGitdir = realpath(resolvedGitdirValue); }
   catch {
     return {
       ok: false,
@@ -2069,7 +2074,7 @@ export function checkCommondirTrust(
   const trustedGitDir = path.join(trustedMainRoot, ".git");
   const trustedWorktreesDir = path.join(trustedGitDir, "worktrees");
   let realTrustedWorktreesDir: string;
-  try { realTrustedWorktreesDir = fs.realpathSync.native(trustedWorktreesDir); }
+  try { realTrustedWorktreesDir = realpath(trustedWorktreesDir); }
   catch {
     return {
       ok: false,
@@ -2115,7 +2120,7 @@ export function checkCommondirTrust(
   // refused it), so a BARE registry entry reaching here with no commondir is exactly the shape a
   // worker-planted "evil" directory with no internal structure takes, not a legitimate alternative.
   let commondirPointerRaw: string;
-  try { commondirPointerRaw = fs.readFileSync(path.join(realGitdir, "commondir"), "utf8"); }
+  try { commondirPointerRaw = readText(path.join(realGitdir, "commondir")); }
   catch {
     return {
       ok: false,
@@ -2135,7 +2140,7 @@ export function checkCommondirTrust(
   }
 
   let realResolvedCommonDir: string;
-  try { realResolvedCommonDir = fs.realpathSync.native(path.resolve(realGitdir, commondirStripped)); }
+  try { realResolvedCommonDir = realpath(path.resolve(realGitdir, commondirStripped)); }
   catch {
     return {
       ok: false,
@@ -2144,7 +2149,7 @@ export function checkCommondirTrust(
     };
   }
   let realTrustedGitDir: string;
-  try { realTrustedGitDir = fs.realpathSync.native(trustedGitDir); }
+  try { realTrustedGitDir = realpath(trustedGitDir); }
   catch {
     return {
       ok: false,
@@ -2159,7 +2164,56 @@ export function checkCommondirTrust(
       reason: `canonicalGit: refusing — "${realGitdir}"'s commondir resolves to "${realResolvedCommonDir}", not the trusted main checkout's own "${trustedGitDir}" — refusing rather than trusting an unverified commondir pointer (docs/decisions/3a5c5d4a).`,
     };
   }
+
+  // @decision 9300bb11 — the registry entry must point back at THIS worktree's .git; a sibling's entry
+  // passes every check above. Raises the bar for a naive repoint only, never a shared-.git writer.
+  // The back-pointer is compared against the WORKTREES dir's realpath, so UNC-ness follows THAT root.
+  const backPointer = verifyWorktreeBackPointer(realGitdir, gitPath, stripAllTrailingCRLF, caseFold, isUncPath(realTrustedWorktreesDir), realpath, readText);
+  if (!backPointer.ok) {
+    return { ok: false, kind: "redirect", reason: backPointer.reason };
+  }
   return { ok: true };
+}
+
+/**
+ * @decision 9300bb11 — does the registry entry's own `gitdir` name `worktreeGitFile`? Equality is realpath
+ * strings only (case-folded on win32); NEVER add a file-identity (dev+ino) fallback — it widens a PASS and a
+ * hardlink of a sibling's `.git` then passes. A missing file refuses, as does a `.git` FILE with nlink > 1.
+ *
+ * This raises the bar for an accidental or naive repoint; it is not a defence against a worker with write
+ * access to the shared `.git` (see the decision record's Limits).
+ */
+function verifyWorktreeBackPointer(
+  entryDir: string,
+  worktreeGitFile: string,
+  stripAllTrailingCRLF: (s: string) => string,
+  caseFold: (p: string) => string,
+  allowUnc: boolean,
+  realpath: (p: string) => string,
+  readText: (p: string) => string,
+): { ok: true } | { ok: false; reason: string } {
+  const gitdirFile = path.join(entryDir, "gitdir");
+  const refuse = (why: string): { ok: false; reason: string } => ({
+    ok: false,
+    reason: `canonicalGit: refusing — the worktree registry entry "${entryDir}" that "${worktreeGitFile}" leads to ${why} — refusing rather than letting this worktree act on another worktree's branch and index (docs/decisions/9300bb11).`,
+  });
+  // A real worktree's `.git` file has exactly one link; a hardlink of another worktree's `.git` has two.
+  try { if (fs.lstatSync(worktreeGitFile).nlink > 1) return refuse(`is reached through a hardlinked "${worktreeGitFile}" (more than one link)`); }
+  catch { return refuse(`cannot be compared because "${worktreeGitFile}" cannot be lstat-ed`); }
+  let raw: string;
+  try { raw = readText(gitdirFile); }
+  catch { return refuse(`has no readable "gitdir" back-pointer file`); }
+  const value = stripAllTrailingCRLF(raw);
+  const parsed = parseGitdirPointerValue(value, entryDir, allowUnc);
+  if (!parsed.ok) return refuse(`has a "gitdir" back-pointer (${JSON.stringify(value)}) that ${parsed.why}`);
+  let realBack: string;
+  let realSelf: string;
+  try { realBack = realpath(parsed.resolved); }
+  catch { return refuse(`has a "gitdir" back-pointer ("${value}") that does not resolve to an existing path`); }
+  try { realSelf = realpath(worktreeGitFile); }
+  catch { return refuse(`cannot be compared because "${worktreeGitFile}" does not resolve`); }
+  if (caseFold(realBack) === caseFold(realSelf)) return { ok: true };
+  return refuse(`has a "gitdir" back-pointer ("${value}", resolved "${realBack}") naming a DIFFERENT worktree than "${worktreeGitFile}"`);
 }
 
 // @decision 62c4953a (round 6) — routes through the SAME walkGitGlobalPrefix() summarizeGitArgsForLog

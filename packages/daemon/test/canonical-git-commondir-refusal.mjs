@@ -200,6 +200,7 @@ check("(fixture) A and B really do have different HEADs", aHeadBaseline !== bHea
   fs.mkdirSync(fakeWt6, { recursive: true });
   const fakeWt6GitFile = path.join(fakeWt6, ".git");
   const writePointer = (raw) => fs.writeFileSync(fakeWt6GitFile, raw);
+  fs.writeFileSync(path.join(privateDir6, "gitdir"), fakeWt6GitFile + "\n"); // round 7 (9300bb11): the back-pointer a real `git worktree add` writes
 
   // Baseline: a correct, freshly-built pointer (real subdir of the trusted worktrees dir, correct
   // commondir) is allowed — so the malformed cases below are compared against a confirmed-good baseline.
@@ -276,6 +277,7 @@ check("(fixture) A and B really do have different HEADs", aHeadBaseline !== bHea
     fs.rmSync(privateDir7, { recursive: true, force: true });
     fs.mkdirSync(privateDir7, { recursive: true });
     fs.writeFileSync(path.join(privateDir7, "commondir"), "../..\n");
+    fs.writeFileSync(path.join(privateDir7, "gitdir"), path.join(fakeWt7, ".git") + "\n"); // round 7 (9300bb11) back-pointer
     check("(7) control: the SAME structure with a REAL directory (no symlink) is allowed", checkCommondirTrust(fakeWt7, A).ok === true);
   }
 }
@@ -586,6 +588,7 @@ if (process.platform === "win32") {
   fs.mkdirSync(fakeWt15a, { recursive: true });
   const relToTrusted = path.relative(fakeWt15a, privateDir15).split(path.sep).join("/");
   fs.writeFileSync(path.join(fakeWt15a, ".git"), `gitdir: ${relToTrusted}\n`);
+  fs.writeFileSync(path.join(privateDir15, "gitdir"), path.join(fakeWt15a, ".git") + "\n"); // round 7 (9300bb11) back-pointer
   check("(15a) ALLOWS a relative gitdir pointer that resolves under the trusted main's own .git/worktrees/", checkCommondirTrust(fakeWt15a, A).ok === true);
 
   // (15b) a relative pointer resolving OUTSIDE the trusted worktrees dir — refused, same as an absolute one.
