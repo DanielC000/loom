@@ -39,6 +39,10 @@ const WC = addWt("wc");
 const verdict = (w) => checkCommondirTrust(w.dir, MAIN);
 // win32 marks a worktree's `.git` file hidden, and a truncating open of a hidden file fails EPERM — rewrite in place.
 const put = (p, data) => { if (!fs.existsSync(p)) { fs.writeFileSync(p, data); return; } const fd = fs.openSync(p, "r+"); try { fs.ftruncateSync(fd, 0); fs.writeSync(fd, data, 0); } finally { fs.closeSync(fd); } };
+// Seam guard: a UNC-looking path that reaches a `_fs` seam below and is not explicitly mapped THROWS. This covers ONLY
+// calls routed through `_fs`; code that uses the real fs directly (e.g. normalizeExisting on the trusted root) is not
+// covered, so no fixture here may pass a UNC-form root there — local `\\?\C:\` device forms only.
+const noUnc = (p) => { if (/^[\\/]{2}/.test(p)) throw new Error(`unmapped UNC path ${p} (hermetic seam refuses)`); return p; };
 const restore = (w) => { put(w.gitFile, w.original); put(w.backFile, w.backOriginal); };
 
 // (1) correct pairs pass — controls for everything below.
@@ -188,7 +192,7 @@ check("(10) WC (never touched) passes", verdict(WC).ok === true);
   const vre = /^[\\/]{1,2}srv[\\/]share[\\/]s/i;
   const toReal = (p) => (vre.test(p) ? realScratch + p.replace(vre, "") : p);
   const toVirt = (p) => (p.toLowerCase().startsWith(realScratch.toLowerCase()) ? virt + p.slice(realScratch.length).split(path.sep).join("/") : p);
-  const seam = { realpath: (p) => toVirt(fs.realpathSync.native(toReal(p))), readFile: (p) => fs.readFileSync(toReal(p), "utf8") };
+  const seam = { realpath: (p) => toVirt(fs.realpathSync.native(noUnc(toReal(p)))), readFile: (p) => fs.readFileSync(noUnc(toReal(p)), "utf8") };
   const WM = addWt("wm");
   put(WM.gitFile, `gitdir: ${virt}/main/.git/worktrees/wm\n`);
   put(WM.backFile, `${virt}/wm/.git\n`);
@@ -207,8 +211,76 @@ check("(10) WC (never touched) passes", verdict(WC).ok === true);
       put(WM.backFile, alias + "\n");
       const t0 = Date.now();
       const r = checkCommondirTrust(WM.dir, MAIN);
-      check(`(11d) alias form ${JSON.stringify(alias)} under a non-UNC root is REFUSED fast`, r.ok === false && /UNC/.test(r.reason) && Date.now() - t0 < 2000);
+      check(`(11d) alias form ${JSON.stringify(alias)} under a non-UNC root is REFUSED fast, by the UNC rule's own wording`, r.ok === false && /is a UNC path while/.test(r.reason) && Date.now() - t0 < 2000);
     }
+  }
+  // (11e) ONLY the worktree side maps to UNC (main + its worktrees dir stay plain): the back-pointer allowance
+  // follows realpath(<worktree>/.git), so a UNC back-pointer on that same share PASSES. Kills "allowance from the main root".
+  const realWm = fs.realpathSync(WM.dir);
+  // Maps ONLY `<vwx>` (e.g. `//srv/share/w`) to the real worktree dir; ANY other UNC path THROWS, so a regression
+  // can never reach a live SMB lookup through this seam.
+  const mkSeamW = (vwx) => {
+    const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const reW = new RegExp("^[\\\\/]+" + vwx.slice(2).split("/").map(esc).join("[\\\\/]+"), "i");
+    const toRealW = (p) => (reW.test(p) ? realWm + p.replace(reW, "") : p);
+    const toVirtW = (p) => (p.toLowerCase().startsWith(realWm.toLowerCase()) ? vwx + p.slice(realWm.length).split(path.sep).join("/") : p);
+    return { realpath: (p) => toVirtW(fs.realpathSync.native(noUnc(toRealW(p)))), readFile: (p) => fs.readFileSync(noUnc(toRealW(p)), "utf8") };
+  };
+  const vw = "//srv/share/w";
+  const seamW = mkSeamW(vw);
+  restore(WM);
+  put(WM.backFile, `${vw}/.git\n`);
+  check("(11e) worktree-only UNC (plain main): a UNC back-pointer on the worktree's own share PASSES", checkCommondirTrust(WM.dir, MAIN, { _fs: seamW }).ok === true);
+  put(WM.backFile, `//SRV/Share/w/.git\n`);
+  check("(11e) control: the share compare is case-insensitive", checkCommondirTrust(WM.dir, MAIN, { _fs: seamW }).ok === true);
+  // (11g) under a UNC compared root, a UNC value on ANY other share/host is refused without resolving it.
+  const otherShares = ["//srv/sharex/w/.git", "//srv/share.evil/w/.git", "//other/share/w/.git", "\\\\?\\UNC\\srv\\share\\w\\.git", "\\\\.\\UNC\\srv\\share\\w\\.git"];
+  // The `\\.\UNC\...` device form is refused by the dot-segment rule (its `.` server segment) before the share
+  // rule is reached; `\\?\UNC\...` reaches the share rule, where uncShareKey yields null for the `?` device form.
+  for (const v of otherShares) {
+    put(WM.backFile, v + "\n");
+    const t0 = Date.now();
+    const r = checkCommondirTrust(WM.dir, MAIN, { _fs: seamW });
+    check(`(11g) UNC value ${JSON.stringify(v)} outside the root's own share is REFUSED fast by the share rule`, r.ok === false && (v.startsWith("\\\\.\\") ? /"\." or "\.\."/ : /outside the compared root's own share/).test(r.reason) && Date.now() - t0 < 2000);
+  }
+  // (11h) the share compare is ASCII-case-insensitive ONLY. Each look-alike is a distinct host that a full-Unicode fold
+  // would equate with the ASCII root: U+212A KELVIN SIGN lower-folds to `k`; U+017F (long s) and U+0131 (dotless i)
+  // UPPER-fold to `S` / `I`. All three are refused because they are non-ASCII.
+  const seamK = mkSeamW("//kelvin/share/w");
+  put(WM.backFile, `//KELVIN/Share/w/.git\n`);
+  check("(11h) control: an ASCII-case-different spelling of the root's share PASSES", checkCommondirTrust(WM.dir, MAIN, { _fs: seamK }).ok === true);
+  const lookAlikes = [
+    [seamK, "//\u212Aelvin/share/w/.git"],
+    [seamK, "//kelvin/\u017Fhare/w/.git"],
+    [mkSeamW("//island/share/w"), "//\u0131sland/share/w/.git"],
+  ];
+  for (const [seam, v] of lookAlikes) {
+    put(WM.backFile, v + "\n");
+    const r = checkCommondirTrust(WM.dir, MAIN, { _fs: seam });
+    check(`(11h) non-ASCII look-alike ${JSON.stringify(v)} is REFUSED by the share rule`, r.ok === false && /outside the compared root's own share/.test(r.reason));
+  }
+  // (11i) ROOT-side `?` guard on a LOCAL device form (never a UNC form: normalizeExisting(trustedMainRoot) uses the
+  // real fs). With realpath(main) throwing the raw `\\?\C:\...` root is used; without the guard root and value both
+  // key as `?/c:` and the value is admitted (then refused only by "does not resolve").
+  {
+    const base = process.platform === "win32" ? `\\\\?\\${SCRATCH}` : "\\\\?\\C:\\loom-wtbp";
+    const rawRoot = `${base}\\main`;
+    put(WC.gitFile, `gitdir: ${base}\\other\\main\\.git\\worktrees\\wc\n`);
+    const seamQ = { realpath: (p) => { if (p === rawRoot) throw new Error("ENOENT (injected)"); return fs.realpathSync.native(noUnc(p)); }, readFile: (p) => fs.readFileSync(noUnc(p), "utf8") };
+    const r = checkCommondirTrust(WC.dir, rawRoot, { _fs: seamQ });
+    check("(11i) a raw `\\\\?\\C:\\...` root with realpath throwing refuses a `\\\\?\\C:\\<other dir>` pointer by the share rule", r.ok === false && /outside the compared root's own share/.test(r.reason));
+    restore(WC);
+  }
+  // (11j) the `\\.\C:\` form on the root side: its `.` server guard is redundant with the value-side dot-segment rule
+  // (every `\\.\...` value is refused by that rule first), so this row pins the REFUSAL, not the guard itself.
+  {
+    const base = process.platform === "win32" ? `\\\\.\\${SCRATCH}` : "\\\\.\\C:\\loom-wtbp";
+    const rawRoot = `${base}\\main`;
+    put(WC.gitFile, `gitdir: ${base}\\other\\main\\.git\\worktrees\\wc\n`);
+    const seamD = { realpath: (p) => { if (p === rawRoot) throw new Error("ENOENT (injected)"); return fs.realpathSync.native(noUnc(p)); }, readFile: (p) => fs.readFileSync(noUnc(p), "utf8") };
+    const r = checkCommondirTrust(WC.dir, rawRoot, { _fs: seamD });
+    check("(11j) a raw `\\\\.\\C:\\...` root with realpath throwing refuses a `\\\\.\\C:\\<other dir>` pointer", r.ok === false && /"\." or "\.\."/.test(r.reason));
+    restore(WC);
   }
   restore(WM);
 }
@@ -227,6 +299,45 @@ check("(10) WC (never touched) passes", verdict(WC).ok === true);
   const r = checkCommondirTrust(WC.dir, MAIN, { _fs: { readFile: (p) => { if (p === WC.gitFile) throw new Error("EACCES (injected)"); return fs.readFileSync(p, "utf8"); } } });
   check("(13) an unreadable .git FILE is REFUSED (kind redirect), not passed", r.ok === false && r.kind === "redirect" && /cannot be read/.test(r.reason));
   check("(13) control: the same worktree passes with the real read", checkCommondirTrust(WC.dir, MAIN).ok === true);
+}
+
+// (14) a back-pointer with an embedded newline is refused with a ONE-LINE reason (the echo is JSON-quoted).
+{
+  put(WA.backFile, `${WA.gitFile}\nworker-written-second-line\n`);
+  const r = checkCommondirTrust(WA.dir, MAIN);
+  check("(14) an embedded-newline back-pointer is REFUSED, the reason is ONE line and names the CR/LF rule", r.ok === false && !/[\r\n]/.test(r.reason) && /embedded CR\/LF/.test(r.reason));
+  restore(WA);
+}
+
+// (15) a .git FILE that is not a `gitdir: ` pointer is refused (was a pass-through).
+{
+  for (const junk of ["garbage\n", "", "gitdir:no-space\n"]) {
+    put(WC.gitFile, junk);
+    const r = checkCommondirTrust(WC.dir, MAIN);
+    check(`(15) a .git FILE with content ${JSON.stringify(junk)} is REFUSED (kind redirect)`, r.ok === false && r.kind === "redirect" && /does not start with "gitdir: "/.test(r.reason));
+  }
+  restore(WC);
+  check("(15) control: the real pointer passes again", checkCommondirTrust(WC.dir, MAIN).ok === true);
+}
+
+// (16) realpath(trustedMainRoot) THROWS: the fallback is the raw (non-UNC) root, so a UNC .git pointer still refuses by the UNC rule.
+{
+  put(WC.gitFile, `gitdir: //srv/share/main/.git/worktrees/wc\n`);
+  const seam = { realpath: (p) => { if (p === MAIN) throw new Error("ENOENT (injected)"); return fs.realpathSync.native(noUnc(p)); } };
+  const r = checkCommondirTrust(WC.dir, MAIN, { _fs: seam });
+  check("(16) realpath(main) throwing + a UNC .git pointer is REFUSED by the UNC rule (fail-closed fallback)", r.ok === false && /is a UNC path while/.test(r.reason));
+  restore(WC);
+  check("(16) control: realpath(main) throwing with a plain pointer still passes", checkCommondirTrust(WC.dir, MAIN, { _fs: seam }).ok === true);
+}
+
+// (17) the `_fs` test seam lives on a production type: it must appear in src ONLY in git/bounded.ts.
+{
+  const srcRoot = path.resolve(import.meta.dirname, "..", "src");
+  const hits = fs.readdirSync(srcRoot, { recursive: true })
+    .map((f) => String(f).split(path.sep).join("/"))
+    .filter((f) => f.endsWith(".ts") && /\b_fs\b/.test(fs.readFileSync(path.join(srcRoot, f), "utf8")));
+  check("(17) positive control: the scan sees `_fs` in git/bounded.ts", hits.includes("git/bounded.ts"));
+  check(`(17) \`_fs\` appears in src only in git/bounded.ts (found: ${hits.join(", ")})`, hits.length === 1 && hits[0] === "git/bounded.ts");
 }
 
 finishAndExit(failures);

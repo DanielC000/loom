@@ -1843,16 +1843,37 @@ function hasDisallowedDotSegment(rawValue: string): boolean {
   return segments.slice(i).some((seg) => seg === "." || seg === "..");
 }
 
+const isUncPath = (p: string): boolean => /^(\\\\|\/\/)/.test(p);
+
+/**
+ * @decision 9300bb11 — `server/share` (lower-cased, whole segments) of a UNC path, else null. The `\\?\` and
+ * `\\.\` device forms (`\\?\UNC\srv\share`) are aliases and yield null, never a normalised share.
+ */
+function uncShareKey(p: string): string | null {
+  if (!isUncPath(p)) return null;
+  const [server, share] = p.slice(2).split(/[\\/]+/);
+  // `?`/`.` guard: matters on the ROOT side — a raw `\\?\UNC\...` root (realpath(main) threw, so the raw string is
+  // used) would otherwise key as `?/unc` and admit `\\?\UNC\<any host>`.
+  if (!server || !share || server === "?" || server === ".") return null;
+  // ASCII-only fold: a non-ASCII segment is refused (null) so full-Unicode case folding (U+212A KELVIN SIGN -> "k")
+  // can never make a different host key equal.
+  const fold = (s: string): string | null => (/[^\x00-\x7f]/.test(s) ? null : s.toLowerCase());
+  const fs0 = fold(server);
+  const fs1 = fold(share);
+  return fs0 === null || fs1 === null ? null : `${fs0}/${fs1}`;
+}
+
 /**
  * @decision 9300bb11 — the ONE parse+resolve for a `gitdir:` value, shared by the `.git` pointer and the
  * registry back-pointer so the two grammars cannot drift; never duplicate it at a call site.
  *
  * `value` is the text after the prefix (trailing CR/LF already stripped): strict single-line, no `.`/`..`
- * segment outside a leading `..` run, no drive-less rooted path on win32, no UNC unless the trusted root is
- * UNC (realpath on an attacker-chosen `\\host\share` can block the event loop). A relative value is
+ * segment outside a leading `..` run, no drive-less rooted path on win32, no UNC unless `uncRoot` (the realpath
+ * of the root the value is compared against) is UNC AND the value sits on that root's own `\\server\share`
+ * (realpath on an attacker-chosen `\\host\share` can block the event loop). A relative value is
  * concatenated onto `baseDir` raw, never `path.resolve`d (3a5c5d4a round 4, B-2).
  */
-function parseGitdirPointerValue(value: string, baseDir: string, allowUnc: boolean): { ok: true; resolved: string } | { ok: false; why: string } {
+function parseGitdirPointerValue(value: string, baseDir: string, uncRoot: string): { ok: true; resolved: string } | { ok: false; why: string } {
   if (value.length === 0 || /^\s/.test(value) || /\s$/.test(value) || /[\r\n]/.test(value)) {
     return { ok: false, why: "is not a strictly-formed single-line path (leading/trailing whitespace, an embedded CR/LF, or an empty value)" };
   }
@@ -1860,8 +1881,15 @@ function parseGitdirPointerValue(value: string, baseDir: string, allowUnc: boole
   if (process.platform === "win32" && path.isAbsolute(value) && !isAbsoluteWindowsExePath(value) && !value.startsWith("\\\\") && !value.startsWith("//")) {
     return { ok: false, why: "is a drive-less rooted path on win32 (Node and a spawned git child can resolve it against different drives)" };
   }
-  if (!allowUnc && (value.startsWith("\\\\") || value.startsWith("//"))) {
-    return { ok: false, why: "is a UNC path while the trusted main checkout is not (resolving it could block on a network timeout)" };
+  if (isUncPath(value)) {
+    if (!isUncPath(uncRoot)) {
+      return { ok: false, why: "is a UNC path while the trusted main checkout is not (resolving it could block on a network timeout)" };
+    }
+    // @decision 9300bb11 — under a UNC root a UNC value is accepted only on the root's OWN `\\server\share`.
+    const rootShare = uncShareKey(uncRoot);
+    if (rootShare === null || uncShareKey(value) !== rootShare) {
+      return { ok: false, why: "is a UNC path outside the compared root's own share (resolving another host could block on a network timeout)" };
+    }
   }
   return { ok: true, resolved: path.isAbsolute(value) ? value : `${baseDir}${path.sep}${value}` };
 }
@@ -2040,15 +2068,17 @@ export function checkCommondirTrust(
   let stripped = stripAllTrailingCRLF(pointerRaw);
 
   const GITDIR_PREFIX = "gitdir: ";
-  if (!stripped.startsWith(GITDIR_PREFIX)) return { ok: true }; // not the `gitdir: <path>` shape at byte 0 — not this check's job; git itself will fail to open a repo here
+  if (!stripped.startsWith(GITDIR_PREFIX)) {
+    // @decision 9300bb11 — an lstat-confirmed .git FILE that is not a `gitdir: <path>` pointer is refused, like the unreadable one.
+    return { ok: false, kind: "redirect", reason: `canonicalGit: refusing — "${gitPath}" is a .git FILE that does not start with "gitdir: ", so its pointer cannot be verified (docs/decisions/9300bb11).` };
+  }
 
   const rawValue = stripped.slice(GITDIR_PREFIX.length);
-  // @decision 9300bb11 — "UNC allowed" is decided from the REALPATH form of the root a value is compared
+  // @decision 9300bb11 — UNC handling is decided from the REALPATH form of the root a value is compared
   // against, never the raw string: a mapped drive (`Z:\repo`) is written by git as `//server/share/...`.
-  const isUncPath = (p: string): boolean => /^(\\\\|\/\/)/.test(p);
-  let pointerAllowsUnc: boolean;
-  try { pointerAllowsUnc = isUncPath(realpath(trustedMainRoot)); } catch { pointerAllowsUnc = isUncPath(trustedMainRoot); }
-  const parsedPointer = parseGitdirPointerValue(rawValue, path.dirname(gitPath), pointerAllowsUnc);
+  let pointerUncRoot: string;
+  try { pointerUncRoot = realpath(trustedMainRoot); } catch { pointerUncRoot = trustedMainRoot; }
+  const parsedPointer = parseGitdirPointerValue(rawValue, path.dirname(gitPath), pointerUncRoot);
   if (!parsedPointer.ok) {
     return {
       ok: false,
@@ -2167,8 +2197,8 @@ export function checkCommondirTrust(
 
   // @decision 9300bb11 — the registry entry must point back at THIS worktree's .git; a sibling's entry
   // passes every check above. Raises the bar for a naive repoint only, never a shared-.git writer.
-  // The back-pointer is compared against the WORKTREES dir's realpath, so UNC-ness follows THAT root.
-  const backPointer = verifyWorktreeBackPointer(realGitdir, gitPath, stripAllTrailingCRLF, caseFold, isUncPath(realTrustedWorktreesDir), realpath, readText);
+  // The back-pointer is compared against realpath(<worktree>/.git), so UNC handling follows THAT path.
+  const backPointer = verifyWorktreeBackPointer(realGitdir, gitPath, stripAllTrailingCRLF, caseFold, realpath, readText);
   if (!backPointer.ok) {
     return { ok: false, kind: "redirect", reason: backPointer.reason };
   }
@@ -2188,7 +2218,6 @@ function verifyWorktreeBackPointer(
   worktreeGitFile: string,
   stripAllTrailingCRLF: (s: string) => string,
   caseFold: (p: string) => string,
-  allowUnc: boolean,
   realpath: (p: string) => string,
   readText: (p: string) => string,
 ): { ok: true } | { ok: false; reason: string } {
@@ -2204,16 +2233,17 @@ function verifyWorktreeBackPointer(
   try { raw = readText(gitdirFile); }
   catch { return refuse(`has no readable "gitdir" back-pointer file`); }
   const value = stripAllTrailingCRLF(raw);
-  const parsed = parseGitdirPointerValue(value, entryDir, allowUnc);
-  if (!parsed.ok) return refuse(`has a "gitdir" back-pointer (${JSON.stringify(value)}) that ${parsed.why}`);
-  let realBack: string;
+  // realSelf first: the UNC allowance follows the path the back-pointer is compared against.
   let realSelf: string;
-  try { realBack = realpath(parsed.resolved); }
-  catch { return refuse(`has a "gitdir" back-pointer ("${value}") that does not resolve to an existing path`); }
   try { realSelf = realpath(worktreeGitFile); }
   catch { return refuse(`cannot be compared because "${worktreeGitFile}" does not resolve`); }
+  const parsed = parseGitdirPointerValue(value, entryDir, realSelf);
+  if (!parsed.ok) return refuse(`has a "gitdir" back-pointer (${JSON.stringify(value)}) that ${parsed.why}`);
+  let realBack: string;
+  try { realBack = realpath(parsed.resolved); }
+  catch { return refuse(`has a "gitdir" back-pointer ("${value}") that does not resolve to an existing path`); }
   if (caseFold(realBack) === caseFold(realSelf)) return { ok: true };
-  return refuse(`has a "gitdir" back-pointer ("${value}", resolved "${realBack}") naming a DIFFERENT worktree than "${worktreeGitFile}"`);
+  return refuse(`has a "gitdir" back-pointer ("${value}", resolved ${JSON.stringify(realBack)}) naming a DIFFERENT worktree than "${worktreeGitFile}"`);
 }
 
 // @decision 62c4953a (round 6) — routes through the SAME walkGitGlobalPrefix() summarizeGitArgsForLog

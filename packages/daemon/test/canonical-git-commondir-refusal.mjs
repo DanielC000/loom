@@ -237,10 +237,12 @@ check("(fixture) A and B really do have different HEADs", aHeadBaseline !== bHea
   writePointer(`gitdir: ${privateDir6}\r\n`);
   check("(6f) ALLOWS an otherwise well-formed gitdir pointer terminated by CRLF (strips exactly one trailing line-ending, nothing more)", checkCommondirTrust(fakeWt6, A).ok === true);
 
-  // (6g) not the "gitdir: " shape at byte 0 at all (leading garbage before the prefix) — not this check's
-  // job; git itself will refuse to treat this as a valid gitfile, so no refusal is needed here either.
+  // (6g) not the "gitdir: " shape at byte 0 at all (leading garbage before the prefix). git's own read_gitfile
+  // rejects such a file ("invalid gitfile format"), so a pass-through never let a call succeed; card b4aec6af
+  // refuses it up front, like an unreadable .git FILE, and names the cause.
   writePointer(`not-gitdir: ${privateDir6}\n`);
-  check("(6g) a pointer that doesn't start with the literal \"gitdir: \" at byte 0 is left to git itself (not a refusal)", checkCommondirTrust(fakeWt6, A).ok === true);
+  const r6g = checkCommondirTrust(fakeWt6, A);
+  check("(6g) a pointer that doesn't start with the literal \"gitdir: \" at byte 0 is REFUSED (kind redirect), naming the prefix", r6g.ok === false && r6g.kind === "redirect" && /does not start with "gitdir: "/.test(r6g.reason));
 
   writePointer(`gitdir: ${privateDir6}\n`);
   check("(6) cleanup: a correct pointer is allowed again", checkCommondirTrust(fakeWt6, A).ok === true);

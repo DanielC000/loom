@@ -6513,6 +6513,9 @@ export const CHANGED_TS_TEXT_SCANNER_REPO_PATHS = [
   // Card cdc262b5: reads real src/sessions/service.ts TEXT (comment-stripped) and pins the advisory-coverage expressions; split out of
   // the slow behavioural dist-importer-supersede-coverage.mjs so the text pin runs on the changed-compiled-.ts trigger.
   "packages/daemon/test/dist-importer-supersede-coverage-source-pin.mjs",
+  // Card b4aec6af: case (17) scans RAW src/**/*.ts text for the underscore-fs test-seam field name (its confinement to bounded.ts) — a
+  // whole-file, comment-sensitive ABSENCE scan (not shape (2) AST-region, (3) comment-stripped, or (4) presence-only), so a comment-only diff naming it flips it.
+  "packages/daemon/test/canonical-git-worktree-backpointer.mjs",
 ];
 
 /** @decision f862f9c5 — never fold this list into {@link CHANGED_TS_TEXT_SCANNER_REPO_PATHS} or its
