@@ -12,6 +12,32 @@ import { resolveGitDirsSync } from "../git/repo-lock.js";
 import { canonicalGit, withTimeout } from "../git/bounded.js";
 import { comparisonKey } from "../projects/repos.js";
 import { writeJsonAtomic } from "../write-json-atomic.js";
+import {
+  readBoundedRegularFileSync, openRegularNoBlockSync, readFdBoundedSync, writeNewFileExclusiveSync, copyTreeExclusiveSync,
+  type RegularFileRefusal,
+} from "../fs-bounded-read.js";
+
+// @decision 9a6776fb — never a bare `fs.readFileSync` on a worker-writable path (a FIFO blocks the event
+// loop): read through `../fs-bounded-read.js` with one of these caps (exported for the Rust parity check).
+/** The session manifest {@link MANIFEST}. A few KB in practice. */
+export const SKILL_MANIFEST_MAX_BYTES = 1024 * 1024;
+/** The fingerprints sidecar {@link FINGERPRINTS_FILE}. */
+export const SKILL_FINGERPRINTS_MAX_BYTES = 1024 * 1024;
+/** One file inside a placed skill dir, when fingerprinting. */
+export const SKILL_FILE_MAX_BYTES = 8 * 1024 * 1024;
+/** Entries (files AND directories) walked under one placed skill dir, when fingerprinting. */
+export const SKILL_DIR_MAX_ENTRIES = 4096;
+/** Total bytes hashed across one placed skill dir, when fingerprinting. */
+export const SKILL_DIR_MAX_TOTAL_BYTES = 32 * 1024 * 1024;
+/** A placed `SKILL.md` read for the strip/fragment steps, and the text side of the human diff REST. */
+export const SKILL_TEXT_MAX_BYTES = 1024 * 1024;
+/** The shared `info/exclude` read before the one-handle append. */
+export const GIT_EXCLUDE_MAX_BYTES = 1024 * 1024;
+
+/** Log a refusal from a bounded read (never for plain `absent`). The caller decides the policy. */
+function logRefusedRead(what: string, p: string, reason: RegularFileRefusal): void {
+  console.log(`[skills] refusing to read ${what} at ${p}: ${reason}`);
+}
 
 const MANIFEST = ".loom-skills.json"; // records which skill names EACH session injected into the doctrine dir's skills subtree
 // CR round 3 (card 31f997e7): a SEPARATE sidecar file, never merged into MANIFEST's own shape — keeps
@@ -545,9 +571,13 @@ function sanitizeFingerprint(raw: unknown): string | null {
  *  fingerprints live in the separate {@link FINGERPRINTS_FILE} sidecar instead — see `readFingerprintsFile`
  *  — specifically so every existing reader of this file stays byte-for-byte unaffected). */
 function readManifest(manifestPath: string, sessionId: string): Manifest {
-  let text: string;
-  try { text = fs.readFileSync(manifestPath, "utf8"); }
-  catch { return new Map(); } // no manifest yet — normal first run, not an error worth surfacing
+  // A refusal (link / FIFO / oversize / unreadable) reads as EMPTY — keep everything, never delete on unknown.
+  const read = readBoundedRegularFileSync(manifestPath, SKILL_MANIFEST_MAX_BYTES);
+  if (!read.ok) {
+    if (read.reason !== "absent") logRefusedRead("manifest", manifestPath, read.reason);
+    return new Map(); // absent = no manifest yet — normal first run, not an error worth surfacing
+  }
+  const text = read.text;
   let raw: unknown;
   try { raw = JSON.parse(text); }
   catch (e) { console.log(`[skills] ignoring corrupt manifest at ${manifestPath}: ${(e as Error).message}`); return new Map(); }
@@ -638,9 +668,12 @@ function sanitizePendingReclaimMap(raw: unknown): PendingReclaimMap {
  *  @decision f4e93dbf — {@link PENDING_RECLAIM_KEY} is never iterated as a legacy per-session record; a
  *  real session id is minted by the orchestration DB and never equals this reserved literal. */
 function readFingerprintsFile(fingerprintsPath: string): FingerprintsFileData {
-  let text: string;
-  try { text = fs.readFileSync(fingerprintsPath, "utf8"); }
-  catch { return emptyFingerprintsFile(); }
+  const read = readBoundedRegularFileSync(fingerprintsPath, SKILL_FINGERPRINTS_MAX_BYTES);
+  if (!read.ok) {
+    if (read.reason !== "absent") logRefusedRead("fingerprints file", fingerprintsPath, read.reason);
+    return emptyFingerprintsFile(); // a refusal reads as empty: fail toward keeping, never toward deleting
+  }
+  const text = read.text;
   let raw: unknown;
   try { raw = JSON.parse(text); }
   catch (e) { console.log(`[skills] ignoring corrupt fingerprints file at ${fingerprintsPath}: ${(e as Error).message}`); return emptyFingerprintsFile(); }
@@ -718,10 +751,12 @@ function copySkillAtomic(src: string, dest: string): boolean {
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
       // Clear a stale tmp DIR from a prior crash so we never MERGE old store content into the fresh copy.
-      // A stale tmp FILE is anomalous (we only ever create tmp dirs) — leave it so cpSync surfaces the type
-      // mismatch rather than us blindly deleting an unexpected file at our temp path.
+      // A stale tmp FILE is anomalous (we only ever create tmp dirs) — leave it so the exclusive mkdir below
+      // refuses it rather than us blindly deleting an unexpected file at our temp path.
       try { if (fs.statSync(tmp).isDirectory()) fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* no stale tmp */ }
-      fs.cpSync(src, tmp, { recursive: true });           // build the new copy off to the side
+      // @decision 9a6776fb — NOT `fs.cpSync`: `tmp` sits in a worker-writable dir and cpSync's file copy
+      // opens an existing FIFO/link at a destination path. Every entry is created exclusively (EEXIST throws).
+      copyTreeExclusiveSync(src, tmp);                    // build the new copy off to the side
       fs.rmSync(dest, { recursive: true, force: true });  // retire the old copy ONLY now the new one is ready
       fs.renameSync(tmp, dest);                            // atomic swap into place
       return true;
@@ -743,12 +778,20 @@ const FINGERPRINT_MAX_LEN = 128;
  *  error (missing dir, EPERM, …); the caller treats that as "cannot fingerprint," never as "empty." */
 function listFilesRecursiveSorted(dir: string): string[] {
   const out: string[] = [];
+  let entries = 0;
   const walk = (d: string, prefix: string) => {
-    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      const rel = prefix ? `${prefix}/${e.name}` : e.name;
-      if (e.isDirectory()) walk(path.join(d, e.name), rel);
-      else if (e.isFile()) out.push(rel);
-    }
+    // `opendirSync` streams entries so a directory with millions of children is cut off at the cap instead
+    // of being materialised whole by `readdirSync`. A `Dirent` from it is lstat-typed: a symlink/junction
+    // child is neither isDirectory() nor isFile(), so a linked directory is never descended into.
+    const handle = fs.opendirSync(d);
+    try {
+      for (let e = handle.readSync(); e !== null; e = handle.readSync()) {
+        if (++entries > SKILL_DIR_MAX_ENTRIES) throw new Error(`more than ${SKILL_DIR_MAX_ENTRIES} entries under the skill dir`);
+        const rel = prefix ? `${prefix}/${e.name}` : e.name;
+        if (e.isDirectory()) walk(path.join(d, e.name), rel);
+        else if (e.isFile()) out.push(rel);
+      }
+    } finally { try { handle.closeSync(); } catch { /* nothing to do */ } }
   };
   walk(dir, "");
   return out.sort();
@@ -770,9 +813,15 @@ export function fingerprintSkillDir(dir: string): string | null {
   let rels: string[];
   try { rels = listFilesRecursiveSorted(dir); } catch { return null; }
   const h = crypto.createHash("sha256");
+  let totalBytes = 0;
   for (const rel of rels) {
-    let content: Buffer;
-    try { content = fs.readFileSync(path.join(dir, ...rel.split("/"))); } catch { return null; }
+    // Any refusal (link, FIFO, oversize, unreadable) or an over-budget dir ⇒ "cannot verify": the caller
+    // keeps the copy. A file is never half-hashed.
+    const read = readBoundedRegularFileSync(path.join(dir, ...rel.split("/")), SKILL_FILE_MAX_BYTES);
+    if (!read.ok) return null;
+    totalBytes += read.bytes.length;
+    if (totalBytes > SKILL_DIR_MAX_TOTAL_BYTES) return null;
+    const content = read.bytes;
     h.update(`${rel}:${crypto.createHash("sha256").update(content).digest("hex")}\n`);
   }
   return h.digest("hex");
@@ -865,9 +914,14 @@ function wouldPlaceFingerprint(name: string, obsidianEnabled: boolean): string |
  */
 function appendObsidianFragment(skillDir: string, fragment: string): void {
   const skillMd = path.join(skillDir, "SKILL.md");
-  let body: string;
-  try { body = fs.readFileSync(skillMd, "utf8"); }
-  catch { return; } // no SKILL.md to extend (a fragment-target skill with no SKILL.md) — nothing to do
+  const read = readBoundedRegularFileSync(skillMd, SKILL_TEXT_MAX_BYTES);
+  if (!read.ok) {
+    // absent: no SKILL.md to extend (a fragment-target skill with no SKILL.md) — nothing to do. Any other
+    // refusal (link / FIFO / oversize) also skips the fragment: it is a pure enhancement.
+    if (read.reason !== "absent") logRefusedRead("SKILL.md for the obsidian fragment", skillMd, read.reason);
+    return;
+  }
+  const body = read.text;
   // Exactly the store base bytes, then a single blank-line separator, then the fragment verbatim. This is
   // the ONLY delta from the off (byte-identical) case, so the test can reconstruct it deterministically.
   const combined = `${body.endsWith("\n") ? body : `${body}\n`}\n${fragment}`;
@@ -875,7 +929,7 @@ function appendObsidianFragment(skillDir: string, fragment: string): void {
   let lastErr: unknown;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      fs.writeFileSync(tmp, combined);
+      writeNewFileExclusiveSync(tmp, combined); // never open a planted FIFO/link at the fixed tmp name
       fs.renameSync(tmp, skillMd); // atomic swap over the fresh base copy (rename replaces on win32 + posix)
       return;
     } catch (e) { lastErr = e; }
@@ -901,10 +955,9 @@ function appendObsidianFragment(skillDir: string, fragment: string): void {
 function needsPermissionStrip(name: string, skillDir: string): boolean {
   if (skillProvenance(name) === "human") return false;
   if (!isBundledSkill(name)) return true;
-  let mine: string;
-  try { mine = fs.readFileSync(path.join(skillDir, "SKILL.md"), "utf8"); }
-  catch { return true; } // can't verify pristine — fail closed
-  return !isPristineBundledContent(name, mine);
+  const read = readBoundedRegularFileSync(path.join(skillDir, "SKILL.md"), SKILL_TEXT_MAX_BYTES);
+  if (!read.ok) return true; // can't verify pristine (absent, link, FIFO, oversize, unreadable) — fail closed
+  return !isPristineBundledContent(name, read.text);
 }
 
 /**
@@ -929,13 +982,13 @@ function needsPermissionStrip(name: string, skillDir: string): boolean {
  */
 function stripPermissionWideningFile(skillDir: string, isProbe = false): boolean {
   const skillMd = path.join(skillDir, "SKILL.md");
-  let body: string;
-  try { body = fs.readFileSync(skillMd, "utf8"); }
-  catch (e) {
-    if ((e as NodeJS.ErrnoException).code === "ENOENT") return true; // no SKILL.md — nothing to strip
-    console.log(`[skills] failed to read ${skillMd} to check for permission-widening content: ${(e as Error).message}`);
-    return false; // can't verify clean — fail closed
+  const read = readBoundedRegularFileSync(skillMd, SKILL_TEXT_MAX_BYTES);
+  if (!read.ok) {
+    if (read.reason === "absent") return true; // no SKILL.md — nothing to strip
+    console.log(`[skills] failed to read ${skillMd} to check for permission-widening content: ${read.reason}${read.error ? ` (${read.error.message})` : ""}`);
+    return false; // can't verify clean (link, FIFO, oversize, unreadable) — fail closed
   }
+  const body = read.text;
   const stripped = stripPermissionWidening(body);
   if (stripped === body) return true; // clean — never touch the file for a no-op
   if (stripped === null) {
@@ -948,7 +1001,7 @@ function stripPermissionWideningFile(skillDir: string, isProbe = false): boolean
   let lastErr: unknown;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      fs.writeFileSync(tmp, stripped);
+      writeNewFileExclusiveSync(tmp, stripped); // never open a planted FIFO/link at the fixed tmp name
       fs.renameSync(tmp, skillMd); // atomic swap over the fresh base copy (rename replaces on win32 + posix)
       return true;
     } catch (e) { lastErr = e; }
@@ -1015,7 +1068,12 @@ function quarantineUndeliverableDest(dest: string, name: string, claudeDir: stri
   try {
     const stub = `Loom withheld "${name}"'s real content: a permission-widening construct could not be ` +
       "safely stripped, and the delivered copy could not be removed or relocated. See the daemon log.\n";
-    fs.writeFileSync(path.join(dest, "SKILL.md"), stub);
+    // Exclusive tmp + rename (a plain writeFileSync onto `dest/SKILL.md` opens whatever a worker planted there,
+    // a FIFO included). Matches the strip/fragment tmp discipline above.
+    const stubTmp = path.join(dest, "SKILL.md.loom-quarantine-tmp");
+    writeNewFileExclusiveSync(stubTmp, stub);
+    try { fs.renameSync(stubTmp, path.join(dest, "SKILL.md")); }
+    catch (e) { try { fs.rmSync(stubTmp, { force: true }); } catch { /* best effort */ } throw e; }
     console.log(`[skills] quarantine: could not remove or relocate ${dest}; overwrote its SKILL.md with a neutral stub instead`);
     return true;
   } catch (e) {
@@ -1583,12 +1641,35 @@ function hideFromGit(cwd: string, entries: string[]): void {
   const infoDir = path.join(gitDir, "info");
   try { fs.mkdirSync(infoDir, { recursive: true }); } catch { /* ignore */ }
   const excludePath = path.join(infoDir, "exclude");
-  let cur = ""; try { cur = fs.readFileSync(excludePath, "utf8"); } catch { /* none */ }
-  const want = doctrineGitExcludeEntries(entries);
-  const missing = want.filter((p) => !cur.split(/\r?\n/).includes(p));
-  if (missing.length === 0) return;
-  const prefix = cur === "" || cur.endsWith("\n") ? "" : "\n";
-  try { fs.appendFileSync(excludePath, `${prefix}# loom-managed exclusions (injected per session; do not commit)\n${missing.join("\n")}\n`); } catch { /* ignore */ }
+  // ONE handle for the read AND the append (card 9a6776fb): the file is vetted by fstat on this fd (regular,
+  // nlink 1, within the cap), read from it, and appended through it with O_APPEND — never reopened by path,
+  // so a path swapped after the read cannot redirect the append to another file. O_APPEND makes every
+  // write land at the end whatever the offset.
+  const opened = openRegularNoBlockSync(excludePath, {
+    maxBytes: GIT_EXCLUDE_MAX_BYTES, create: true, mode: 0o644, refuseHardLinks: true,
+    access: fs.constants.O_RDWR | fs.constants.O_APPEND,
+  });
+  if (!opened.ok) {
+    // Best effort by policy — but loud: with no exclude entry this spawn's injected skills are NOT hidden
+    // from `git add -A` (the exposure card f452ac4f closed), so say so.
+    console.log(`[skills] WARNING: not hiding injected skills from git — refusing ${excludePath}: ${opened.reason}${opened.error ? ` (${opened.error.message})` : ""}; a blind \`git add -A\` in ${cwd} may stage them`);
+    return;
+  }
+  try {
+    const bytes = readFdBoundedSync(opened.fd, GIT_EXCLUDE_MAX_BYTES);
+    if (bytes === null) { console.log(`[skills] WARNING: not hiding injected skills from git — ${excludePath} grew past ${GIT_EXCLUDE_MAX_BYTES} bytes while being read; a blind \`git add -A\` in ${cwd} may stage them`); return; }
+    const cur = bytes.toString("utf8");
+    const want = doctrineGitExcludeEntries(entries);
+    const present = new Set(cur.split(/\r?\n/));
+    const missing = want.filter((p) => !present.has(p));
+    if (missing.length === 0) return;
+    const prefix = cur === "" || cur.endsWith("\n") ? "" : "\n";
+    fs.writeSync(opened.fd, `${prefix}# loom-managed exclusions (injected per session; do not commit)\n${missing.join("\n")}\n`);
+  } catch (e) {
+    console.log(`[skills] WARNING: failed to update ${excludePath}: ${(e as Error).message}`);
+  } finally {
+    try { fs.closeSync(opened.fd); } catch { /* nothing to do */ }
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------
@@ -1602,7 +1683,8 @@ function hideFromGit(cwd: string, entries: string[]): void {
  *  `store.ts`'s own `readFileOrNull`, kept as a tiny local copy rather than widening that file's export
  *  surface for a single cross-module caller. */
 function readTextOrNull(p: string): string | null {
-  try { return fs.readFileSync(p, "utf8"); } catch { return null; }
+  const read = readBoundedRegularFileSync(p, SKILL_TEXT_MAX_BYTES);
+  return read.ok ? read.text : null; // a link / FIFO / oversize file reads as "no content", like a missing one
 }
 
 /** Every relative file path under `dir`, recursively — `null`/missing reads as "no files" (never throws). */

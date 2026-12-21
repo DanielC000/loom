@@ -13,6 +13,10 @@ import { CLAUDE_DOCTRINE_DIR } from "./claude-dirname.js";
 // use (withTrustLock's own retry logic shares this same bounded-retry budget by design).
 import { writeJsonAtomic, __setRenameSyncForTest, transientFsRetryLimit, isTransientFsError, sleepSync } from "../write-json-atomic.js";
 export { writeJsonAtomic, __setRenameSyncForTest, transientFsRetryLimit, isTransientFsError };
+import { readBoundedRegularFileSync } from "../fs-bounded-read.js";
+
+/** Cap on one `.mcp.json` read by {@link discoverProjectMcpServerNames} (card 9a6776fb; exported for the Rust parity check). */
+export const MCP_JSON_MAX_BYTES = 1024 * 1024;
 
 /**
  * Resolve the base `CLAUDE_CONFIG_DIR` relocates to when set, or `os.homedir()` when it's unset — the
@@ -152,8 +156,13 @@ export function claudeCliProjectKey(dir: string): string {
 
 /** Pull the mcpServers names out of one .mcp.json (canonical shape `{mcpServers:{<name>:…}}`). */
 function readMcpServerNames(mcpJsonPath: string, into: Set<string>): void {
+  // card 9a6776fb: an `.mcp.json` in the worker's own worktree (or any ancestor up to home) is
+  // worker-writable — read it bounded and only if a regular file, never a bare readFileSync (a FIFO there
+  // blocks the daemon's event loop). A refusal skips that file, same as a missing/invalid one.
+  const read = readBoundedRegularFileSync(mcpJsonPath, MCP_JSON_MAX_BYTES);
+  if (!read.ok) return;
   try {
-    const j = JSON.parse(fs.readFileSync(mcpJsonPath, "utf8")) as { mcpServers?: Record<string, unknown> };
+    const j = JSON.parse(read.text) as { mcpServers?: Record<string, unknown> };
     if (j.mcpServers && typeof j.mcpServers === "object") for (const n of Object.keys(j.mcpServers)) into.add(n);
   } catch { /* no/invalid .mcp.json here — best-effort */ }
 }

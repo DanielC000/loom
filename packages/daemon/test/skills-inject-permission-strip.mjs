@@ -464,7 +464,9 @@ try {
     if (typeof file === "string" && file.includes("agent-log-fail") && file.endsWith(".loom-permstrip-tmp")) {
       throw Object.assign(new Error("EISDIR: simulated strip-write failure"), { code: "EISDIR" });
     }
-    if (typeof file === "string" && path.resolve(file) === path.resolve(path.join(logFailDest, "SKILL.md"))) {
+    // card 9a6776fb: the stub is now written to an exclusive tmp and renamed over SKILL.md, so the stub-write
+    // fault targets that tmp name (the old plain write onto SKILL.md itself no longer exists).
+    if (typeof file === "string" && path.resolve(file) === path.resolve(path.join(logFailDest, "SKILL.md.loom-quarantine-tmp"))) {
       logFailStubWriteTripped = true;
       throw Object.assign(new Error("EACCES: simulated stub-write failure"), { code: "EACCES" });
     }

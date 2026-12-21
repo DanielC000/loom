@@ -6,6 +6,7 @@ import { claudeSkillsDir } from "../pty/claude-doctrine.js";
 import { CLAUDE_DOCTRINE_DIR, CWD_SKILLS_SCAN_SCOPE } from "../pty/claude-dirname.js";
 import { detectPermissionWidening, frontmatterReadIncomplete, VECTOR_TEXT } from "./permissionWidening.js";
 import { fingerprintSkillDir } from "./inject.js";
+import { openRegularNoBlockSync } from "../fs-bounded-read.js";
 
 /** Card 015fdb23 — bounds for the spawn-time cwd-skills permission-frontmatter scan, so a pathological
  *  `.claude/skills` directory can't add unbounded latency to every in-scope spawn. See the decision
@@ -239,13 +240,18 @@ function readHead(
   file: string,
   maxBytes: number,
 ): { ok: true; content: string; truncated: boolean; size: number; mtimeMs: number } | { ok: false; reason: "missing" | "error"; errno: string | null } {
-  let fd: number;
-  try {
-    fd = fs.openSync(file, "r");
-  } catch (e) {
-    const errno = (e as NodeJS.ErrnoException)?.code ?? null;
-    return { ok: false, reason: errno === "ENOENT" ? "missing" : "error", errno };
+  // card 9a6776fb: this SKILL.md is worker-writable. A bare `openSync(file, "r")` on a planted FIFO blocks
+  // the daemon's event loop forever, so open through the shared helper: regular files only, O_NONBLOCK, the
+  // fstat check on the same fd. `maxBytes: Infinity` + a fixed-size read below keeps the existing "head of a
+  // possibly larger file, `truncated` from fstat" semantics, and `followLinks` keeps the existing
+  // behaviour of reading through a symlinked SKILL.md (the target is still vetted by fstat). A refusal
+  // (FIFO, device, swapped) reads as the existing "error" => `incomplete` scan gap, never a clean result.
+  const opened = openRegularNoBlockSync(file, { maxBytes: Infinity, followLinks: true });
+  if (!opened.ok) {
+    if (opened.reason === "absent") return { ok: false, reason: "missing", errno: "ENOENT" };
+    return { ok: false, reason: "error", errno: opened.error?.code ?? opened.reason };
   }
+  const fd = opened.fd;
   try {
     const buf = Buffer.alloc(maxBytes);
     const n = fs.readSync(fd, buf, 0, buf.length, 0);
