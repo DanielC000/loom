@@ -10,7 +10,9 @@ import { installCrashHandlers, installEpipeTolerantStdio, hadCrashLogAtBoot as c
 import { writeShutdownMarker, readAndClearShutdownMarker } from "./shutdown-marker.js";
 import { HANDLED_SIGNALS, makeBootShutdownStub, makeGuardedShutdownMarkerWriter } from "./boot-shutdown-stub.js";
 import { Db, declareDaemonProcess } from "./db.js";
-import { registerCommondirTrustPinLookup } from "./git/bounded.js";
+import { registerCommondirTrustPinLookup, registerWorktreeIdentityStore, type WorktreeIdentityStore } from "./git/bounded.js";
+import { backfillWorktreeIdentities } from "./git/worktree-identity-backfill.js";
+import { worktreeIdentityKey } from "./git/worktrees.js";
 import { startGatewayListeners, type RemoteEndpointRef } from "./gateway/remote-listener.js";
 import { getOrCreateLoopbackSecret } from "./gateway/loopback-secret.js";
 import { sweepDeadSessions, watchClaudeProjects, watchCodexSessions } from "./sessions/liveness.js";
@@ -208,6 +210,30 @@ async function main(): Promise<void> {
   // that could issue a canonical git call (boot-reconcile included); an unregistered resolver fails
   // closed for a subdir-bound repo, so ordering here only ever widens protection, never narrows it.
   registerCommondirTrustPinLookup((repoPath) => db.getCommondirTrustPin(repoPath));
+  // @decision 65d35189 — the worktree identity store, registered right after the pin lookup for the same reason
+  // (before anything can issue a canonical git call); the TOFU backfill below records only worktrees whose
+  // full trust walk passes. Never gates boot.
+  {
+    const store: WorktreeIdentityStore = {
+      get: (p) => db.getWorktreeIdentity(worktreeIdentityKey(p)),
+      put: (p, rec) => db.putWorktreeIdentity(worktreeIdentityKey(p), rec),
+      forget: (p) => db.deleteWorktreeIdentity(worktreeIdentityKey(p)),
+    };
+    registerWorktreeIdentityStore(store);
+    try {
+      const r = backfillWorktreeIdentities({
+        rows: db.listSessionWorktreePaths(),
+        repoPathFor: (projectId, repoKey) => {
+          const project = db.getProject(projectId);
+          if (!project) return undefined;
+          if (!repoKey || repoKey === "primary") return project.repoPath;
+          return project.repos?.find((x) => x.key === repoKey)?.path;
+        },
+        store,
+      });
+      if (r.recorded > 0 || r.refused > 0) console.log(`[boot] worktree-identity: recorded ${r.recorded}, refused ${r.refused}, kept ${r.kept}, skipped ${r.skipped}`);
+    } catch (err) { console.error(`[boot] worktree-identity backfill failed: ${(err as Error).message}`); }
+  }
   {
     // `Db.backfillCommondirTrustPins` files its own `commondir_trust_pinned` durable event when it
     // backfills anything — this is only the console echo of that same fact.

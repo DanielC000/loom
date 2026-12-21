@@ -1673,6 +1673,16 @@ export class CanonicalGitPinMismatchRefusal extends CanonicalGitCommondirRefusal
 }
 
 /**
+ * A worktree no longer matches the identity Loom recorded for it (card 65d35189). A SUBCLASS of
+ * {@link CanonicalGitCommondirRefusal} so every `commondirRedirect` consumer keeps matching, with its own
+ * `identityMismatch` flag so {@link canonicalFailureMessage} can say the real remedy instead of "remove the
+ * planted commondir pointer" (there is none).
+ */
+export class CanonicalGitWorktreeIdentityRefusal extends CanonicalGitCommondirRefusal {
+  constructor(message: string) { super(message); this.name = "CanonicalGitWorktreeIdentityRefusal"; }
+}
+
+/**
  * ANOTHER distinct subclass of {@link CanonicalGitRefusal} (Code Review round 2, S1) — thrown when
  * {@link checkCommondirTrust} refuses because `trustedMainRoot` resolves to the SAME path as `repoPath`
  * for a FILE-shaped `.git` (the bound repo is itself a linked git worktree — card ec4afbe9 — OR a caller
@@ -1698,7 +1708,7 @@ export class CanonicalGitUnpinnedRefusal extends CanonicalGitRefusal {
 }
 
 /** One shared way to describe a git failure in a result `reason`: the first line of the message (capped), whether it was a {@link CanonicalGitRefusal} (nothing changed), and three narrower flags nested inside that — whether it was specifically a {@link CanonicalGitCommondirRefusal} (a commondir redirect, not a merge-driver refusal), a {@link CanonicalGitBoundWorktreeRefusal} (the bound repo is itself a linked worktree), or a {@link CanonicalGitUnpinnedRefusal} (a subdir-bound repo with no durable pin yet) — so a caller can render each case distinctly rather than the generic "refused, nothing changed". */
-export function describeGitFailure(e: unknown): { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; pinnedToplevel?: string; liveToplevel?: string } {
+export function describeGitFailure(e: unknown): { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; identityMismatch: boolean; pinnedToplevel?: string; liveToplevel?: string } {
   const text = String((e as Error)?.message ?? e).split(/\r?\n/, 1)[0]!.slice(0, 400);
   // @decision a8bc0404 — a CanonicalGitPinMismatchRefusal IS-A CanonicalGitCommondirRefusal (manager
   // amendment A3), so `commondirRedirect` below is also true for it; `pinMismatch` exists for
@@ -1713,6 +1723,7 @@ export function describeGitFailure(e: unknown): { text: string; refusal: boolean
     boundRepoIsWorktree: e instanceof CanonicalGitBoundWorktreeRefusal,
     unpinned: e instanceof CanonicalGitUnpinnedRefusal,
     pinMismatch: asPinMismatch !== undefined,
+    identityMismatch: e instanceof CanonicalGitWorktreeIdentityRefusal,
     // Code Review M1 — structured, never-truncated fields; canonicalFailureMessage leads with these
     // rather than relying on `.text` (capped at 400 chars) to still contain the live toplevel intact.
     ...(asPinMismatch ? { pinnedToplevel: asPinMismatch.pinnedToplevel, liveToplevel: asPinMismatch.liveToplevel } : {}),
@@ -1740,7 +1751,12 @@ export function describeGitFailure(e: unknown): { text: string; refusal: boolean
  * sentence off mid-word there.
  * @decision 3a5c5d4a (round 3, S4) — the escalation sentence lives in the fixed template, never the raw reason.
  */
-export function canonicalFailureMessage(d: { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; pinnedToplevel?: string; liveToplevel?: string }, fallbackText: string): string {
+export function canonicalFailureMessage(d: { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; identityMismatch?: boolean; pinnedToplevel?: string; liveToplevel?: string }, fallbackText: string): string {
+  // @decision 65d35189 — checked BEFORE d.commondirRedirect (subclass, also true): there is no planted commondir pointer
+  // to remove here, so never the redirect wording. The remedy is a human's inspect-and-rename-aside.
+  if (d.identityMismatch) {
+    return `refused, nothing changed: ${d.text}. This worktree no longer matches the identity Loom recorded when it cut it (it was swapped, repointed, moved behind a junction or restored from a backup). A human should inspect it, then rename the worktree directory aside (and any worktree it was swapped with, or the reattach fails "already checked out"): the next spawn fresh-cuts and reattaches the branch, and uncommitted work survives in the aside directory — do not retry as is.`;
+  }
   // @decision a8bc0404 (Code Review C1/M1) — checked BEFORE d.commondirRedirect (subclass, also true);
   // only reached for a VALID repo at a DIFFERENT toplevel — never presents re-pinning as the default
   // remedy, since a worker running `git init` in a pinned subdir looks identical.
@@ -1783,8 +1799,79 @@ export function canonicalFailureMessage(d: { text: string; refusal: boolean; com
  */
 export interface CheckCommondirTrustOpts {
   commondirCheck?: "advisory-read";
-  /** TEST SEAM ONLY (card 9300bb11): replaces the realpath/read of the FILE-shape walk so a hermetic test can simulate a mapped-drive root resolving to UNC or an unreadable `.git` file. Never set in production. */
-  _fs?: { realpath?: (p: string) => string; readFile?: (p: string) => string };
+  /** TEST SEAM ONLY (card 9300bb11; `lstat` added by card 65d35189): replaces the realpath/read/root-lstat of the FILE-shape walk so a hermetic test can simulate a mapped-drive root resolving to UNC or an unreadable `.git` file. Never set in production. */
+  _fs?: { realpath?: (p: string) => string; readFile?: (p: string) => string; lstat?: (p: string) => WorktreeRootStat };
+  /** Card 65d35189: skip the stored-identity comparison (used ONLY by {@link recordWorktreeIdentity}, whose whole job is to take a fresh snapshot). The root-link refusal and every other check still run. */
+  ignoreIdentityRecord?: boolean;
+  /** TEST SEAM ONLY (card 65d35189): an identity store used instead of the process-global one. Never set in production. */
+  _identityStore?: WorktreeIdentityStore;
+}
+
+/** The slice of a bigint `lstat` the worktree-root check reads. `dev`/`ino` are bigint: a 64-bit NTFS file id does not survive a JS number. */
+export interface WorktreeRootStat { isSymbolicLink(): boolean; dev: bigint; ino: bigint }
+
+/**
+ * A worker worktree's identity as recorded when Loom cut it (or, for an older one, first saw it).
+ * @decision 65d35189 — identity only ever WIDENS a refusal, never a pass; `rootDev` is enforced on win32 only.
+ */
+export interface WorktreeIdentityRecord {
+  adminEntryName: string;
+  rootDev: string;
+  rootIno: string;
+  gitFileIno: string;
+  /** The registry ENTRY directory's own id: a rename-swap of two entries keeps every name and every worktree-side id. */
+  entryIno: string;
+  recordedAt: string;
+  source: "cut" | "reuse" | "boot-backfill";
+}
+
+/** What a passing FILE-shape walk observed, handed back so {@link recordWorktreeIdentity} never re-walks. */
+export interface WorktreeIdentitySnapshot { adminEntryName: string; rootDev: string; rootIno: string; gitFileIno: string; entryIno: string }
+
+export interface WorktreeIdentityStore {
+  get(worktreePath: string): WorktreeIdentityRecord | null;
+  put(worktreePath: string, rec: WorktreeIdentityRecord): void;
+  forget(worktreePath: string): void;
+}
+
+let worktreeIdentityStore: WorktreeIdentityStore | undefined;
+
+/**
+ * The ONE registration point (same shape as {@link registerCommondirTrustPinLookup}, same db.ts import-cycle
+ * reason) wiring the durable `worktree_identity` table in at boot. Unregistered ⇒ no record is ever found, so
+ * every check below behaves exactly as before this card, except the root-link refusal, which needs no store.
+ */
+export function registerWorktreeIdentityStore(store: WorktreeIdentityStore | undefined): void {
+  worktreeIdentityStore = store;
+}
+
+/**
+ * Take a fresh identity snapshot of a worktree and store it. Runs the FULL {@link checkCommondirTrust} walk
+ * first (ignoring any existing record) and records ONLY when it passes, so a record never blesses a worktree
+ * that fails today's checks. Never throws; a failure is returned, not recorded.
+ * @decision 65d35189 — callers: a fresh cut / reattach OVERWRITES; a reuse and the boot backfill record only
+ * when none exists (never launder a record that already disagrees with the disk).
+ */
+export function recordWorktreeIdentity(
+  worktreePath: string, trustedMainRoot: string, source: WorktreeIdentityRecord["source"], store: WorktreeIdentityStore | undefined = worktreeIdentityStore,
+  opts?: CheckCommondirTrustOpts,
+): { recorded: true } | { recorded: false; reason: string } {
+  if (!store) return { recorded: false, reason: "no worktree identity store registered" };
+  try {
+    if (source !== "cut" && store.get(worktreePath)) return { recorded: false, reason: "a record already exists (kept: only a fresh cut overwrites)" };
+    const r = checkCommondirTrust(worktreePath, trustedMainRoot, { ...opts, ignoreIdentityRecord: true });
+    if (!r.ok) return { recorded: false, reason: r.reason };
+    if (!r.identity) return { recorded: false, reason: "walk passed without a FILE-shaped .git (not a linked worktree)" };
+    store.put(worktreePath, { ...r.identity, recordedAt: new Date().toISOString(), source });
+    return { recorded: true };
+  } catch (err) {
+    return { recorded: false, reason: `identity record failed: ${(err as Error).message}` };
+  }
+}
+
+/** Drop the identity record for a worktree being removed. Never throws. */
+export function forgetWorktreeIdentity(worktreePath: string, store: WorktreeIdentityStore | undefined = worktreeIdentityStore): void {
+  try { store?.forget(worktreePath); } catch { /* best-effort: a stale record is overwritten by the next cut at this path */ }
 }
 
 /**
@@ -1932,7 +2019,7 @@ export function checkCommondirTrust(
   repoPath: string,
   trustedMainRoot?: string,
   opts?: CheckCommondirTrustOpts,
-): { ok: true } | { ok: false; reason: string; kind: "redirect" | "boundRepoIsWorktree" | "unpinned" }
+): { ok: true; identity?: WorktreeIdentitySnapshot } | { ok: false; reason: string; kind: "redirect" | "boundRepoIsWorktree" | "unpinned" | "identityMismatch" }
   | { ok: false; reason: string; kind: "pinMismatch"; pinnedToplevel: string; liveToplevel: string } {
   const gitPath = path.join(repoPath, ".git");
   const caseFold = (p: string): string => (process.platform === "win32" ? p.toLowerCase() : p);
@@ -1976,8 +2063,8 @@ export function checkCommondirTrust(
 
   // @decision 3a5c5d4a (round 5) — a MISSING `.git` with NO pin refuses, full stop; `trustedMainRoot`
   // plays no role here any more — round 4's walk-and-compare-to-itself was vacuous, never a real check.
-  let lstatSelf: fs.Stats;
-  try { lstatSelf = fs.lstatSync(gitPath); }
+  let lstatSelf: fs.BigIntStats;
+  try { lstatSelf = fs.lstatSync(gitPath, { bigint: true }); }
   catch {
     if (opts?.commondirCheck === "advisory-read") return { ok: true };
     return {
@@ -2050,6 +2137,19 @@ export function checkCommondirTrust(
       kind: "redirect",
       reason: `canonicalGit: refusing — "${repoPath}" has a FILE-shaped .git (a linked worktree or --separate-git-dir pointer) and this call supplied no trustedMainRoot to verify it against — refusing rather than trusting an unverified pointer by default (docs/decisions/3a5c5d4a). Pass trustedMainRoot, or opts.commondirCheck:"advisory-read" for a reviewed read-only call site.`,
     };
+  }
+
+  // @decision 65d35189 — the worktree ROOT itself must not be a symlink/junction (an ancestor may be: that is
+  // deliberately allowed). Otherwise `mv wa wa.old && ln -s ../wb wa` makes `wa/.git` realpath to wb's own
+  // `.git`, which is consistent with wb's entry and passes every check below.
+  const lstatRoot = opts?._fs?.lstat ?? ((p: string): WorktreeRootStat => fs.lstatSync(p, { bigint: true }));
+  let rootStat: WorktreeRootStat;
+  try { rootStat = lstatRoot(repoPath); }
+  catch {
+    return { ok: false, kind: "redirect", reason: `canonicalGit: refusing — the worktree root "${repoPath}" cannot be lstat-ed, so it cannot be shown to be a real directory (docs/decisions/65d35189).` };
+  }
+  if (rootStat.isSymbolicLink()) {
+    return { ok: false, kind: "redirect", reason: `canonicalGit: refusing — the worktree root "${repoPath}" is itself a symlink/junction, so git "in" it would act on whatever it points at (docs/decisions/65d35189).` };
   }
 
   let pointerRaw: string;
@@ -2125,8 +2225,8 @@ export function checkCommondirTrust(
   // worker planted so the realpath match above comes out true vacuously (B1).
   const worktreeName = path.basename(realGitdir);
   const literalWorktreeEntry = path.join(trustedWorktreesDir, worktreeName);
-  let entryLstat: fs.Stats;
-  try { entryLstat = fs.lstatSync(literalWorktreeEntry); }
+  let entryLstat: fs.BigIntStats;
+  try { entryLstat = fs.lstatSync(literalWorktreeEntry, { bigint: true }); }
   catch {
     return {
       ok: false,
@@ -2202,7 +2302,32 @@ export function checkCommondirTrust(
   if (!backPointer.ok) {
     return { ok: false, kind: "redirect", reason: backPointer.reason };
   }
-  return { ok: true };
+
+  // @decision 65d35189 — compare against the identity Loom recorded for THIS worktree path. Identity only ever
+  // widens a refusal: every check above still has to pass, and a missing record changes nothing.
+  const identity: WorktreeIdentitySnapshot = {
+    adminEntryName: path.basename(realGitdir), rootDev: rootStat.dev.toString(), rootIno: rootStat.ino.toString(), gitFileIno: lstatSelf.ino.toString(), entryIno: entryLstat.ino.toString(),
+  };
+  if (!opts?.ignoreIdentityRecord) {
+    const rec = (opts?._identityStore ?? worktreeIdentityStore)?.get(repoPath);
+    if (rec) {
+      // @decision 65d35189 — the remedy is stated here (and in canonicalFailureMessage's fixed template), never the
+      // commondir text: there is no planted commondir pointer to find. A legitimate trigger is a worktrees dir moved
+      // behind a junction or restored from a backup (same path key, new ids).
+      const mismatch = (what: string, recorded: string, live: string): { ok: false; kind: "identityMismatch"; reason: string } => ({
+        ok: false, kind: "identityMismatch",
+        reason: `canonicalGit: refusing — the worktree "${repoPath}" no longer matches the identity Loom recorded for it (${what}: recorded ${JSON.stringify(recorded)}, now ${JSON.stringify(live)}). It was swapped, repointed, moved or restored; a human should inspect it, rename the directory aside (and any worktree it was swapped with), and the next spawn fresh-cuts it and reattaches the branch (uncommitted work survives in the aside dir) (docs/decisions/65d35189).`,
+      });
+      if (caseFold(rec.adminEntryName) !== caseFold(identity.adminEntryName)) return mismatch("registry entry", rec.adminEntryName, identity.adminEntryName);
+      // "0" = a filesystem that reports no stable id (FAT-like): nothing to compare, so skip rather than refuse.
+      if (rec.rootIno !== "0" && rec.rootIno !== identity.rootIno) return mismatch("root directory id", rec.rootIno, identity.rootIno);
+      if (rec.gitFileIno !== "0" && rec.gitFileIno !== identity.gitFileIno) return mismatch(".git file id", rec.gitFileIno, identity.gitFileIno);
+      if (rec.entryIno !== "0" && rec.entryIno !== identity.entryIno) return mismatch("registry entry directory id", rec.entryIno, identity.entryIno);
+      // st_dev is only stable across reboots on win32 (a volume serial); a Linux device number can change.
+      if (process.platform === "win32" && rec.rootDev !== "0" && rec.rootDev !== identity.rootDev) return mismatch("root volume", rec.rootDev, identity.rootDev);
+    }
+  }
+  return { ok: true, identity };
 }
 
 /**
@@ -2333,6 +2458,8 @@ export async function canonicalRaw(
       ? new CanonicalGitUnpinnedRefusal(commondirCheck.reason)
       : commondirCheck.kind === "pinMismatch"
       ? new CanonicalGitPinMismatchRefusal(commondirCheck.reason, commondirCheck.pinnedToplevel, commondirCheck.liveToplevel)
+      : commondirCheck.kind === "identityMismatch"
+      ? new CanonicalGitWorktreeIdentityRefusal(commondirCheck.reason)
       : new CanonicalGitCommondirRefusal(commondirCheck.reason);
   }
   let prefix: string[] = [];

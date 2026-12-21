@@ -8,7 +8,7 @@ import type { SimpleGit } from "simple-git";
 import { WORKTREES_DIR } from "../paths.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
-import { withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, describeGitFailure, canonicalFailureMessage, isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, type CheckCommondirTrustOpts } from "./bounded.js";
+import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, describeGitFailure, canonicalFailureMessage, isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, type CheckCommondirTrustOpts } from "./bounded.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync } from "./repo-lock.js";
 import { enterMergeDangerWindow, exitMergeDangerWindow } from "./merge-danger-window.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
@@ -541,6 +541,7 @@ export function renameWorktreeDirAside(targetPath: string): RenameAsideResult {
   const staleAside = `${targetPath}.stale-${Date.now()}`;
   try {
     renameDirAsideImpl(targetPath, staleAside);
+    forgetWorktreeIdentity(targetPath); // @decision 65d35189 — the path no longer holds that worktree
     return { ok: true, staleAside };
   } catch (e) {
     return { ok: false, staleAside, error: e as Error };
@@ -1522,6 +1523,8 @@ export async function createWorktree(
     // Without this, a worktree reused after a reclaim would silently ship with no (or partial) deps and
     // nothing to trigger installing them.
     if (forwarded || !hasIntactNodeModules(worktreePath)) await provisionWorktreeDeps(worktreePath, deps);
+    // @decision 65d35189 — a reused worktree records only when it has none (never launders a mismatching record).
+    pinWorktreeIdentity(repoPath, worktreePath, "reuse");
     firePhase("done");
     return {
       worktreePath, branch, mainSha, forkedFromReviewed: false, // reuse path — forkFrom was never consulted
@@ -1536,6 +1539,8 @@ export async function createWorktree(
 
   // BOUNDED (card c801d688) — same rationale as the rev-parse above: no local catch, so a timeout
   // propagates exactly like any other git failure already did, just bounded instead of unbounded.
+  // @decision 65d35189 — no worktree is at this path any more (the reuse branch above returned), so any record here is stale.
+  forgetWorktreeIdentity(worktreePath);
   const timeoutMs = gitDeps.timeoutMs ?? GIT_OP_TIMEOUT_MS;
   // @decision f2c976ea — `add` alone gets its own, larger budget (see WORKTREE_ADD_TIMEOUT_MS's own doc);
   // `prune`/`branch --list` below stay on `timeoutMs`, unchanged.
@@ -1626,6 +1631,9 @@ export async function createWorktree(
     }
     return exists;
   });
+  // @decision 65d35189 — a fresh cut/reattach OVERWRITES the record at this path, BEFORE the recut below runs git in it
+  // (a stale record from an earlier worktree at this path must never block the new one).
+  pinWorktreeIdentity(repoPath, worktreePath, "cut");
   let staleBase: StaleBaseInfo | undefined;
   let reattachRecut = false;
   if (branchExists) {
@@ -1660,6 +1668,20 @@ export async function createWorktree(
     ? { worktreePath, branch, mainSha, staleBase, forkedFromReviewed, cutBaseAdvanced }
     : { worktreePath, branch, mainSha, forkedFromReviewed, cutBaseAdvanced };
   } // end doCut
+}
+
+/**
+ * Record a just-cut/reused worker worktree's identity (best-effort; a failed walk records nothing, i.e.
+ * today's behaviour). Batch worktrees are cut by the same `createWorktree` and are recorded too, which is
+ * harmless: nothing ever repoints them, and a daemon-only worktree has no agent able to tamper with it.
+ * @decision 65d35189 — never throws, never gates a cut.
+ */
+function pinWorktreeIdentity(repoPath: string, worktreePath: string, source: "cut" | "reuse"): void {
+  const r = recordWorktreeIdentity(worktreePath, defaultTrustedMainRoot(repoPath), source);
+  if (!r.recorded && source === "cut") {
+    // eslint-disable-next-line no-console
+    console.warn(`[worktree] no identity record for ${worktreePath}: ${r.reason.split("\n")[0]!.slice(0, 200)}`);
+  }
 }
 
 /**
@@ -2218,6 +2240,8 @@ export async function removeWorktree(
     // eslint-disable-next-line no-console
     console.warn(`[worktree] could not remove dir ${worktreePath} (${reason})`);
   }
+  // @decision 65d35189 — every removal drops the worktree's identity record; a stale one must not outlive its directory.
+  if (removed) forgetWorktreeIdentity(worktreePath);
   // The dir is gone (if `removed`), so `prune` alone would leave a LOCKED record (a killed-mid-checkout
   // marker) behind: unlock first, best-effort (a not-locked worktree makes this exit non-zero, which is
   // fine). Never `worktree remove` here — it recurses through junctions.
@@ -3677,7 +3701,10 @@ export interface WorktreeWorkCheck {
 /** @decision fa56549d (round 2, NIT2) — names the real refusal kind (redirect vs other) so a caller never
  *  defaults every classified refusal to "commondir". Exported for sessions/service.ts's own warnings. */
 export function classifiedRefusalKindText(e: unknown): string {
-  return describeGitFailure(e).commondirRedirect ? "a redirected commondir" : "a classified git refusal";
+  const d = describeGitFailure(e);
+  // @decision 65d35189 — an identity mismatch IS-A commondir redirect (subclass), so it is checked FIRST.
+  if (d.identityMismatch) return "a worktree identity mismatch";
+  return d.commondirRedirect ? "a redirected commondir" : "a classified git refusal";
 }
 
 /** @decision 9cb0287a — SAFE-TO-DISCARD guard for boot-reconcile Pass B (the 2026-06-05 P0 data-loss fix);

@@ -7,7 +7,7 @@ import { DB_PATH, DAEMON_TEST_DIR, questionAttachmentDir } from "./paths.js";
 import type { EmitCompareNotApplicableKind, GoneBranchLedgerFacts, WorkerTipLedgerFacts } from "./git/worktrees.js";
 import { worktreeIdentityKey } from "./git/worktrees.js";
 import { parseMainlineWatermark, mainlineWatermarkKey, MAINLINE_DIVERT_EPISODE_PREFIX, MAINLINE_DEFER_STREAK_PREFIX, MAINLINE_BRANCH_TRUST_PREFIX, mainlineBranchTrustKey, goneBranchLedgerBoundaryKey, GONE_BRANCH_LEDGER_BOUNDARY_PREFIX, type MainlineWatermark } from "./git/mainline-watch.js";
-import { resolveTrustedToplevel, type CommondirTrustPin } from "./git/bounded.js";
+import { resolveTrustedToplevel, type CommondirTrustPin, type WorktreeIdentityRecord } from "./git/bounded.js";
 import { literalRepoPathKey } from "./git/repo-lock.js";
 // `secretEnvelopeByteLength` (card 82b22817) is the ONE deliberate exception to this file never touching
 // crypto: it derives a SIZE from the ciphertext's own structure, never decrypts, never sees plaintext —
@@ -1028,6 +1028,22 @@ CREATE TABLE IF NOT EXISTS app_meta (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL,
   updated_at TEXT NOT NULL
+);
+-- Card 65d35189: the cut-time IDENTITY record of each worker worktree (git/bounded.ts's WorktreeIdentityRecord) —
+-- the admin entry name its .git points at plus the dev/ino of the worktree root and of its .git file, re-checked at
+-- every canonical git call so a swapped root directory or a consistently rewritten .git/entry pair fails closed.
+-- Brand-new table ⇒ this CREATE TABLE IF NOT EXISTS is itself the additive migration (no ALTER, NO index, nothing
+-- referencing a migrate*()-added column). Keyed by the normalized worktree path (worktreeIdentityKey). dev/ino are
+-- TEXT (a 64-bit NTFS file id does not survive a JS number). Plain daemon-internal state: no MCP path, no REST.
+CREATE TABLE IF NOT EXISTS worktree_identity (
+  path_key TEXT PRIMARY KEY,
+  admin_entry TEXT NOT NULL,
+  root_dev TEXT NOT NULL,
+  root_ino TEXT NOT NULL,
+  git_ino TEXT NOT NULL,
+  entry_ino TEXT NOT NULL,
+  recorded_at TEXT NOT NULL,
+  source TEXT NOT NULL
 );
 -- Card 6f13746c: the per-project MERGE-GATE INTERVAL state (see orchestration/merge-gate-interval.ts) — the durable
 -- ungated-landing counter, the "gate owed" flag, the last passing gate and a ring of the last 6 periodic/owed gate
@@ -4543,6 +4559,30 @@ export class Db {
     const raw = this.getMeta(commondirTrustPinKey(repoPath));
     if (raw === undefined) return null;
     try { return JSON.parse(raw) as CommondirTrustPin; } catch { return null; }
+  }
+  /** Card 65d35189 — the worktree identity record for `pathKey` (already normalized by the caller), or null. */
+  getWorktreeIdentity(pathKey: string): WorktreeIdentityRecord | null {
+    const r = this.db.prepare("SELECT admin_entry, root_dev, root_ino, git_ino, entry_ino, recorded_at, source FROM worktree_identity WHERE path_key = ?").get(pathKey) as
+      { admin_entry: string; root_dev: string; root_ino: string; git_ino: string; entry_ino: string; recorded_at: string; source: string } | undefined;
+    if (!r) return null;
+    return { adminEntryName: r.admin_entry, rootDev: r.root_dev, rootIno: r.root_ino, gitFileIno: r.git_ino, entryIno: r.entry_ino, recordedAt: r.recorded_at, source: r.source as WorktreeIdentityRecord["source"] };
+  }
+  /** Card 65d35189 — create-or-OVERWRITE the identity record for `pathKey`. */
+  putWorktreeIdentity(pathKey: string, rec: WorktreeIdentityRecord): void {
+    this.db.prepare(
+      "INSERT INTO worktree_identity (path_key, admin_entry, root_dev, root_ino, git_ino, entry_ino, recorded_at, source) VALUES (?, ?, ?, ?, ?, ?, ?, ?) " +
+      "ON CONFLICT(path_key) DO UPDATE SET admin_entry = excluded.admin_entry, root_dev = excluded.root_dev, root_ino = excluded.root_ino, git_ino = excluded.git_ino, entry_ino = excluded.entry_ino, recorded_at = excluded.recorded_at, source = excluded.source",
+    ).run(pathKey, rec.adminEntryName, rec.rootDev, rec.rootIno, rec.gitFileIno, rec.entryIno, rec.recordedAt, rec.source);
+  }
+  /** Card 65d35189 — drop the identity record for `pathKey` (every worktree removal). Idempotent. */
+  deleteWorktreeIdentity(pathKey: string): void {
+    this.db.prepare("DELETE FROM worktree_identity WHERE path_key = ?").run(pathKey);
+  }
+  /** Card 65d35189 — every distinct non-null worker worktree path on a session row, with its project and repoKey (boot backfill input). */
+  listSessionWorktreePaths(): Array<{ worktreePath: string; projectId: string; repoKey: string | null }> {
+    return (this.db.prepare("SELECT DISTINCT worktree_path, project_id, repo_key FROM sessions WHERE worktree_path IS NOT NULL AND worktree_path != ''").all() as
+      Array<{ worktree_path: string; project_id: string; repo_key: string | null }>)
+      .map((r) => ({ worktreePath: r.worktree_path, projectId: r.project_id, repoKey: r.repo_key }));
   }
   /**
    * HUMAN-ONLY: refresh THIS (project, repoKey)'s own commondir-trust pin from a fresh live walk of
