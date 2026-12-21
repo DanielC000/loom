@@ -1141,7 +1141,7 @@ type ConfirmMergeResult = {
    *  on a "kill"/"timeout" classification, mutually exclusive with the single-file retry per attempt, see
    *  that retry's own doc) — used to be "absorbed silently" on a pass: nothing on this return, and nothing
    *  in the `[loom:merge-done]` nudge, told a reader that `concurrentGates`/`concurrentGatesMax` right
-   *  beside it describe the RETRY's own (later) admission rather than attempt 1's, even though a genuine
+   *  beside it describe the retry chain's single admission (attempt 1's snapshot / the chain max), even though a genuine
    *  full-suite attempt had just failed and only the retry came back green — the exact "weaker pass" shape
    *  `retryPassed` exists to flag for the single-file case. `true` here closes that gap for this case too:
    *  set ONLY on a merge that reached `merged:true` via this retry (a still-failing retry rejects instead,
@@ -7116,8 +7116,8 @@ export class SessionService {
      *  `[loom:merge-done]` nudge already renders live for this exact op (`formatTransientRetryWarning()`,
      *  the ONE shared formatter both surfaces call — never a second, independently-worded copy, mirroring
      *  `retryWarning`'s own `formatWeakerPassWarning` precedent exactly). Explains, in plain language, that
-     *  the concurrency triple beside this note describes the RETRY's own (later) admission, not attempt
-     *  1's. Absent (never an empty string) whenever `transientRetried` is `false` or `undefined`. */
+     *  the concurrency triple beside this note describes the retry chain's single admission
+     *  (`concurrentGates` = attempt 1's admission snapshot, `concurrentGatesMax` = max across the chain). Absent (never an empty string) whenever `transientRetried` is `false` or `undefined`. */
     transientRetryWarning?: string;
   } {
     const scoped = scopeSessionId != null || scopeProjectId != null;

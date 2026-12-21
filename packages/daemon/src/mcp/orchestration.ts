@@ -786,7 +786,7 @@ function registerGateStatus(server: McpServer, sessions: SessionService, db: Db,
       "`transientRetried` is `true`: the SAME `formatTransientRetryWarning()` text the live nudge already " +
       "renders for this exact op — one shared formatter, so a caller who only ever reads `gate_status` gets " +
       "the identical warning, never a paraphrase. Same \"the concurrency triple beside this note describes " +
-      "the RETRY's own admission, not attempt 1's\" caveat the live nudge's wording already carries. " +
+      "the retry chain's single admission\" caveat the live nudge's wording already carries. " +
       "⚠️ `gate_history[].transientRetried` means something DIFFERENT: there it names which ROW IS the " +
       "retry's own row (true on a pass OR a rejection), never a weaker-verdict signal — don't carry this " +
       "field's meaning across surfaces. " +

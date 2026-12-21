@@ -1414,7 +1414,7 @@ export function formatRetryRescuedButGateRejectedWarning(retriedFile: string, ba
  * sibling and {@link formatGateStepsDiagnostic}.
  */
 export function formatTransientRetryWarning(): string {
-  return "⚠ WEAKER PASS: the first gate attempt was killed/timed out; passed only after one automatic full-suite retry (card bcba83a1). The concurrency triple beside this note describes the RETRY's own (later) admission, not attempt 1's — treat this differently from an ordinary clean pass.";
+  return "⚠ WEAKER PASS: the first gate attempt was killed/timed out; passed only after one automatic full-suite retry (card bcba83a1). The concurrency triple beside this note describes the retry chain's single admission (concurrentGates is attempt 1's admission snapshot; concurrentGatesMax is the max across the whole chain) — treat this differently from an ordinary clean pass.";
 }
 
 /** The subset of `EmitCompareGateResult` (git/worktrees.ts) {@link formatReducedGateWarning} needs — named
