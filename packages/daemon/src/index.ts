@@ -49,6 +49,9 @@ import { AuditMcpRouter } from "./mcp/audit.js";
 import { WorkspaceAuditMcpRouter } from "./mcp/user-audit.js";
 import { SetupMcpRouter } from "./mcp/setup.js";
 import { RunMcpRouter } from "./mcp/run.js";
+import { MailMcpRouter } from "./mcp/mail.js";
+import { MailService } from "./mail/access.js";
+import { findProfileDir as findThunderbirdProfileDir } from "./mail/thunderbird.js";
 import { OrchestrationControl } from "./orchestration/control.js";
 import { Scheduler } from "./orchestration/scheduler.js";
 import { RateLimitWatcher } from "./orchestration/rate-limit-watcher.js";
@@ -859,6 +862,7 @@ async function main(): Promise<void> {
     // the rate-limit callback above). A failed decrypt (corrupt/wrong key) degrades to "no secret" rather
     // than throwing into the spawn hot path — the capability just spawns without its credential.
     getCapabilityCatalog: () => db.listCapabilityDefs(),
+    getSessionMailAccess: (sid) => db.getSession(sid)?.mailAccess ?? null,
     // Card f2abce7e: fail-closed project scope check BEFORE decrypting — a project-scoped connection
     // resolves ONLY when this spawn's own projectId matches (null on the connection = global, unchanged
     // from today). A cross-project grant (a reused Profile, an owner misconfiguration) silently gets no
@@ -1242,6 +1246,9 @@ async function main(): Promise<void> {
   // Run MCP (Agent Runs R2) — the ephemeral run's restricted submit_result surface. Needs the registry
   // (resolve session→run) AND SessionService (validate + record + teardown). Gets NO git/vault timeouts.
   const runMcp = new RunMcpRouter(db, sessions);
+  // Read-only Thunderbird mail MCP: the allowlist is the session's pinned `mailAccess`, re-read on every call.
+  const mailService = new MailService({ findProfileDir: () => findThunderbirdProfileDir() });
+  const mailMcp = new MailMcpRouter(mailService, (sid) => db.getSession(sid)?.mailAccess ?? null);
 
   // Account-wide Claude plan-usage poller — one shared cached fetch of the OAuth usage endpoint, served
   // read-only to Mission Control via GET /api/usage/limits. Created here so the gateway can read its
@@ -1356,7 +1363,7 @@ async function main(): Promise<void> {
   let openVaultBootGate: () => void = () => undefined;
   let vaultRescanChain: Promise<void> = new Promise<void>((resolve) => { openVaultBootGate = resolve; });
   const app = await buildServer({
-    db, pty, sessions, mcp, orchMcp, platformMcp, auditMcp, userAuditMcp, setupMcp, runMcp, control, usageStatus,
+    db, pty, sessions, mcp, orchMcp, platformMcp, auditMcp, userAuditMcp, setupMcp, runMcp, mailMcp, mailService, control, usageStatus,
     schedulerEnabled,
     companion: companionController, inApp: inAppChannel, requestShutdown: () => gracefulShutdown?.("POST /internal/shutdown"),
     // daa5d02f: serialized (a second PATCH waits for the first) so one root is never started twice.

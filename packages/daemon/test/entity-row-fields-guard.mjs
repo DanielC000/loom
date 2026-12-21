@@ -48,6 +48,7 @@ const profileRow = {
   allowDelta: ["Bash(npm run *)"], skills: ["worker"], model: "claude-opus-4-8", icon: "🛠",
   browserTesting: true, documentConversion: false, restrictedTools: false, noCommit: false,
   connections: ["conn-1"], capabilities: [{ slug: "github-binary" }], vaultWrite: true,
+  mailAccess: { folders: [{ account: "imap:a@example.test", path: "INBOX" }] },
   futureColumnFromTheDb: "leak-me",
 };
 
@@ -66,6 +67,7 @@ const EXPECTED_PROFILE_KEYS = [
   "documentConversion", "restrictedTools", "noCommit", "vaultWrite",
   "harness", // multi-harness epic df1f94b0 Phase 1 (card 353f6dc4)
   "codexProvider", // card 2ef54430: a connection REFERENCE + endpoint URL, never a secret (same posture as connections ids)
+  "mailAccess", // card dd0f334b: account ids + folder paths (names only — no path on disk, message or credential)
 ];
 
 const projected = {

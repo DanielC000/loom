@@ -352,6 +352,8 @@ const ROUTER_SOURCE_FILE_GROUPS = {
   TaskMcpRouter: ["mcp/server.ts", "mcp/decisions.ts"],
   SetupMcpRouter: ["mcp/setup.ts"],
   RunMcpRouter: ["mcp/run.ts"],
+  // Card dd0f334b: the read-only Thunderbird mail router ships to every install whose Profile grants mailAccess.
+  MailMcpRouter: ["mcp/mail.ts"],
   // repo-read.ts's literal registerTool() names are shared by its DEV (mcp/audit.ts, excluded below) and
   // END-USER (mcp/user-audit.ts) call sites under the SAME three names (repo_read_file/repo_grep/
   // repo_glob) — the structural-coverage scan can't tell the two variants apart by name alone; see task
@@ -553,6 +555,8 @@ const { OrchestrationMcpRouter } = await import("../dist/mcp/orchestration.js");
 const { TaskMcpRouter } = await import("../dist/mcp/server.js");
 const { SetupMcpRouter } = await import("../dist/mcp/setup.js");
 const { RunMcpRouter } = await import("../dist/mcp/run.js");
+const { MailMcpRouter } = await import("../dist/mcp/mail.js");
+const { MailService } = await import("../dist/mail/access.js");
 const { WorkspaceAuditMcpRouter } = await import("../dist/mcp/user-audit.js");
 const { WakeService } = await import("../dist/orchestration/wake.js");
 const { McpServer } = await import("@modelcontextprotocol/sdk/server/mcp.js");
@@ -978,6 +982,15 @@ const SHIPPED_END_USER_MCP_SURFACES = [
       // handler does, at CALL time) — no fake session row needed for this one.
       const router = new RunMcpRouter(fx.db, fx.svc);
       return renderToolsViaRealClient(router.buildServer("fake-run-session"));
+    },
+  },
+  {
+    label: "MailMcpRouter",
+    render: async (fx) => {
+      // The router reads only the session's pinned allowlist (an injected lookup) and a MailService that is never
+      // called at render time — no DB row, no Thunderbird profile.
+      const router = new MailMcpRouter(new MailService({ findProfileDir: async () => null }), () => ({ folders: [{ account: "imap:render@example.test", path: "INBOX" }] }));
+      return renderToolsViaRealClient(router.buildServer("fake-mail-session"));
     },
   },
   {

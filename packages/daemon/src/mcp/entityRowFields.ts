@@ -91,6 +91,10 @@ const PROFILE_FIELDS: Record<keyof Profile, 1> = {
   // Card 2ef54430: {id, baseUrl?, connectionId?} — a connection REFERENCE and an endpoint URL, never a secret
   // (same disclosure posture as connection ids elsewhere); absent when none is set.
   codexProvider: 1,
+  // Card dd0f334b: the folder allowlist is an owner's mail-folder selection (account + folder names). Profile
+  // rows are visible to agent-facing project/platform tools, so it is projected like every other Profile key
+  // — these are names, never mail content or a path — but it is writable ONLY by a human (AGENT_FORBIDDEN_PROFILE_KEYS).
+  mailAccess: 1,
 };
 const PROFILE_KEYS = Object.keys(PROFILE_FIELDS) as (keyof Profile)[];
 

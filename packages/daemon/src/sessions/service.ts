@@ -16,7 +16,7 @@ import {
 // Card 66b1b40d: its own statement (not folded into the import above). orchestration-mcp-role-guard.mjs now matches the
 // `usesOrchestrationMcp` import as a whole statement, so the split is no longer load-bearing for that guard.
 import { resolveHarnessConfig, harnessDefaultForRole, TASKLESS_WORKTREE_IDLE_RECLAIM_MS } from "@loom/shared";
-import type { SessionModalHold, SessionDrainBlock } from "@loom/shared";
+import type { SessionModalHold, SessionDrainBlock, MailAccess } from "@loom/shared";
 import { CODEX_RESTRICTED_TOOLS_REASON, codexIncompatibilities, TRANSCRIPT_ROOT_DENY_ROLES, codexTranscriptRoleForcedClaudeReason, isForcedRoleFreshStart, type CodexCompatInput, type CodexIncompatibility } from "../profiles/codex-compat.js";
 import { agentAssignableProfileError, agentRebindRestrictedToolsWideningError, agentCredentialGrantRoleChangeOnRebindError, boundAgentCredentialGrantRoleChangeError, explicitRoleGrantCarryoverError, sessionSkillsForRole, lockedRoleSkillsDroppedReason } from "../profiles/validate.js";
 import { grantFieldsOf, PROFILE_DELETE_BACKSTOP_FIELDS, computeProfileDeleteGrantReach, fileProfileDeleteGrantReachEvent, recordAgentProfileRebindReach, rebindWideningFields, type AgentRebindReach } from "../profiles/grantReach.js";
@@ -2970,8 +2970,8 @@ async function defaultDistImporterCheckBuild(worktreePath: string, cancelSignal?
  * spurious change against the patch's own default.
  */
 function diffCapabilitySurfaceFields(
-  old: Pick<Session, "browserTesting" | "documentConversion" | "capabilities" | "restrictedTools" | "noCommit" | "skills" | "connections" | "vaultWrite">,
-  patch: { browserTesting: boolean; documentConversion: boolean; capabilities: CapabilityGrant[]; restrictedTools: boolean; noCommit: boolean; skills: string[] | null; connections: string[]; vaultWrite: boolean },
+  old: Pick<Session, "browserTesting" | "documentConversion" | "capabilities" | "restrictedTools" | "noCommit" | "skills" | "connections" | "vaultWrite" | "mailAccess">,
+  patch: { browserTesting: boolean; documentConversion: boolean; capabilities: CapabilityGrant[]; restrictedTools: boolean; noCommit: boolean; skills: string[] | null; connections: string[]; vaultWrite: boolean; mailAccess: MailAccess | null },
 ): Record<string, { old: unknown; new: unknown }> {
   const diff: Record<string, { old: unknown; new: unknown }> = {};
   const push = (key: string, oldVal: unknown, newVal: unknown) => {
@@ -2985,6 +2985,7 @@ function diffCapabilitySurfaceFields(
   push("skills", old.skills ?? null, patch.skills);
   push("connections", old.connections ?? [], patch.connections);
   push("vaultWrite", old.vaultWrite ?? false, patch.vaultWrite);
+  push("mailAccess", old.mailAccess ?? null, patch.mailAccess);
   return diff;
 }
 
@@ -4019,7 +4020,7 @@ export class SessionService {
     // check below; see the decision record for which callers pass which, and why.
     // `quiet` (the read-only grant-drift dry-run, polled every 15s per mount) suppresses the diagnostic console line only.
     opts?: { spawnHumanAuthorized?: boolean; skipGrantCarryoverCheck?: boolean; quiet?: boolean },
-  ): { role: SessionRole | undefined; startupPrompt: string | undefined; permission: PermissionPolicy; browserTesting: boolean; documentConversion: boolean; capabilities: CapabilityGrant[]; restrictedTools: boolean; noCommit: boolean; model: string | undefined; skills: string[] | null; profileRole: SessionRole | null; connections: string[]; vaultWrite: boolean; harness: "claude" | "codex" | undefined; harnessDefaultSkipped: CodexIncompatibility[] | undefined; harnessRoleForced: { role: SessionRole; agentId: string; profileId: string | null; reason: string } | undefined; codexProviderDropped: { agentId: string; profileId: string | null; providerId: string; connectionId: string | null; reason: string } | undefined; skillsDropped: { sessionRole: SessionRole; agentId: string; profileId: string | null; profileRole: SessionRole | null } | undefined } {
+  ): { role: SessionRole | undefined; startupPrompt: string | undefined; permission: PermissionPolicy; browserTesting: boolean; documentConversion: boolean; capabilities: CapabilityGrant[]; restrictedTools: boolean; noCommit: boolean; model: string | undefined; skills: string[] | null; profileRole: SessionRole | null; connections: string[]; vaultWrite: boolean; mailAccess: MailAccess | null; harness: "claude" | "codex" | undefined; harnessDefaultSkipped: CodexIncompatibility[] | undefined; harnessRoleForced: { role: SessionRole; agentId: string; profileId: string | null; reason: string } | undefined; codexProviderDropped: { agentId: string; profileId: string | null; providerId: string; connectionId: string | null; reason: string } | undefined; skillsDropped: { sessionRole: SessionRole; agentId: string; profileId: string | null; profileRole: SessionRole | null } | undefined } {
     // forcePlain drops the profile lookup → resolveProfile's backstop yields role null, the agent's
     // own prompt, and NO allow delta (exactly a profile-less agent's "+New").
     const profile = (forcePlain || !agent.profileId) ? undefined : this.db.getProfile(agent.profileId);
@@ -4151,6 +4152,9 @@ export class SessionService {
       // Profile-pinned confined vault-write grant (backstop false under forcePlain / no profile / an
       // unset field) — mirrors connections: read LIVE by TaskMcpRouter, never threaded to pty.spawn.
       vaultWrite: resolved.vaultWrite,
+      // Card dd0f334b: profile-pinned read-only Thunderbird folder allowlist (null ⇒ no mail surface), pinned on
+      // the session row; read LIVE by the loom-mail router and PtyHost's getSessionMailAccess seam.
+      mailAccess: resolved.mailAccess,
       // Multi-harness epic (df1f94b0) Phase 1, card 353f6dc4: profile-pinned vendor-CLI selection →
       // spawn recipe. `|| undefined` mirrors the model coercion (null/absent ⇒ "engine default", i.e.
       // "claude") — RESOLVED ONCE HERE, at the same chokepoint as every other profile-conferred field;
@@ -4192,6 +4196,7 @@ export class SessionService {
     const items = codexIncompatibilities({
       restrictedTools: resolved.restrictedTools, browserTesting: resolved.browserTesting,
       documentConversion: resolved.documentConversion, capabilities: resolved.capabilities,
+      mailAccess: resolved.mailAccess,
       permissionDeny: resolved.permissionDeny,
     });
     return items.length > 0 ? { harness: undefined, skipped: items } : { harness: candidate, skipped: undefined };
@@ -4577,7 +4582,7 @@ export class SessionService {
     // prompt is always the agent's own). No caller role here (plain "+New"), so the profile's role
     // applies when present. No profile ⇒ role undefined, the config permission unchanged — today's session.
     // forcePlain (P3) pins role to undefined even on a profile agent (see resolveAgentSpawn).
-    const { role, startupPrompt, permission, browserTesting, documentConversion, capabilities, restrictedTools, noCommit, model, skills, connections, vaultWrite, harness, harnessDefaultSkipped, harnessRoleForced, codexProviderDropped, skillsDropped } = this.resolveAgentSpawn(agent, config, undefined, opts.forcePlain ?? false, opts.companionName);
+    const { role, startupPrompt, permission, browserTesting, documentConversion, capabilities, restrictedTools, noCommit, model, skills, connections, vaultWrite, mailAccess, harness, harnessDefaultSkipped, harnessRoleForced, codexProviderDropped, skillsDropped } = this.resolveAgentSpawn(agent, config, undefined, opts.forcePlain ?? false, opts.companionName);
     // @decision 37e15c26 — round 2: a role-omitted "+New"/poll/webhook spawn can ALSO resolve role==="manager"
     // via a Profile — refuse it here too, at the same resolved-role chokepoint startManager now uses.
     this.refuseManagerIntoReservedHome(role, project);
@@ -4608,6 +4613,7 @@ export class SessionService {
       skills, // profile-conferred skill subset, pinned (null ⇒ deliver all — today's behavior)
       connections, // profile-conferred authenticated-egress allowlist, pinned ([] ⇒ no access — today's behavior)
       vaultWrite, // profile-conferred confined vault-write grant, pinned (false ⇒ no access — today's behavior)
+      mailAccess, // profile-conferred read-only Thunderbird folder allowlist, pinned (null ⇒ no mail surface — today's behavior)
       harness, // multi-harness epic df1f94b0 P1: profile-conferred vendor CLI, pinned (undefined ⇒ "claude")
       // @decision 963462f5 — real human intent is known directly here; never leave this undefined/null
       // on a fresh row (only a pre-migration row stays null).
@@ -4737,7 +4743,7 @@ export class SessionService {
     // layers its prompt + allowDelta. No profile ⇒ byte-identical to today's manager spawn.
     // @decision acd3c688 — spawnHumanAuthorized (set ONLY by the human-REST session-start route) bypasses the
     // explicit-role-grant-carryover check; every other caller (session_spawn, the Scheduler) is checked.
-    const { role, startupPrompt, permission, browserTesting, documentConversion, capabilities, restrictedTools, noCommit, model, skills, connections, vaultWrite, harness, harnessRoleForced, codexProviderDropped, skillsDropped } = this.resolveAgentSpawn(agent, config, "manager", false, undefined, { spawnHumanAuthorized: opts?.spawnHumanAuthorized });
+    const { role, startupPrompt, permission, browserTesting, documentConversion, capabilities, restrictedTools, noCommit, model, skills, connections, vaultWrite, mailAccess, harness, harnessRoleForced, codexProviderDropped, skillsDropped } = this.resolveAgentSpawn(agent, config, "manager", false, undefined, { spawnHumanAuthorized: opts?.spawnHumanAuthorized });
     // @decision 37e15c26 — round 2: refuse at the RESOLVED role, not the explicit-role call site, so
     // startNew's profile-derived manager role is covered too. See the shared helper's own doc.
     this.refuseManagerIntoReservedHome(role, project);
@@ -4768,6 +4774,7 @@ export class SessionService {
       skills, // profile-pinned skill subset, pinned on the row (null ⇒ deliver all — today's behavior)
       connections, // profile-pinned authenticated-egress allowlist, pinned on the row ([] ⇒ no access)
       vaultWrite, // profile-pinned confined vault-write grant, pinned on the row (false ⇒ no access)
+      mailAccess, // profile-pinned read-only Thunderbird folder allowlist, pinned on the row (null ⇒ no mail surface)
       scheduledSpawn: !!opts?.scheduled, // card 53edd8d5: true ONLY for the Scheduler's own spawn call
       harness, // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI (undefined ⇒ "claude")
     };
@@ -4871,7 +4878,7 @@ export class SessionService {
     // prompt + allowDelta. No profile ⇒ byte-identical to today's platform-lead spawn.
     // @decision acd3c688 — spawnHumanAuthorized bypasses the explicit-role-grant-carryover check; today's
     // only caller is the human-REST session-start route, which passes it.
-    const { role, startupPrompt, permission, browserTesting, documentConversion, capabilities, restrictedTools, noCommit, model, skills, connections, vaultWrite, harness, harnessRoleForced, codexProviderDropped, skillsDropped } = this.resolveAgentSpawn(agent, config, "platform", false, undefined, { spawnHumanAuthorized: opts?.spawnHumanAuthorized });
+    const { role, startupPrompt, permission, browserTesting, documentConversion, capabilities, restrictedTools, noCommit, model, skills, connections, vaultWrite, mailAccess, harness, harnessRoleForced, codexProviderDropped, skillsDropped } = this.resolveAgentSpawn(agent, config, "platform", false, undefined, { spawnHumanAuthorized: opts?.spawnHumanAuthorized });
 
     const now = new Date().toISOString();
     const session: Session = {
@@ -4896,6 +4903,7 @@ export class SessionService {
       skills, // profile-pinned skill subset, pinned on the row (null ⇒ deliver all — today's behavior)
       connections, // profile-pinned authenticated-egress allowlist, pinned on the row ([] ⇒ no access)
       vaultWrite, // profile-pinned confined vault-write grant, pinned on the row (false ⇒ no access)
+      mailAccess, // profile-pinned read-only Thunderbird folder allowlist, pinned on the row (null ⇒ no mail surface)
       harness, // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI (undefined ⇒ "claude")
     };
     this.db.insertSession(session);
@@ -4965,7 +4973,7 @@ export class SessionService {
     // allowDelta. The locked role — NOT the profile role — drives the restricted loom-audit surface.
     // @decision acd3c688 — spawnHumanAuthorized (human-REST only) bypasses the grant-carryover check; the
     // Scheduler (schedule_create kind:"auditor") is NOT authorized and stays checked.
-    const { role, startupPrompt, permission, browserTesting, documentConversion, capabilities, restrictedTools, noCommit, model, skills, connections, vaultWrite, harness, harnessRoleForced, codexProviderDropped, skillsDropped } = this.resolveAgentSpawn(agent, config, "auditor", false, undefined, { spawnHumanAuthorized: opts?.spawnHumanAuthorized });
+    const { role, startupPrompt, permission, browserTesting, documentConversion, capabilities, restrictedTools, noCommit, model, skills, connections, vaultWrite, mailAccess, harness, harnessRoleForced, codexProviderDropped, skillsDropped } = this.resolveAgentSpawn(agent, config, "auditor", false, undefined, { spawnHumanAuthorized: opts?.spawnHumanAuthorized });
     const codescapeEnabled = resolveCodescapeConfig(project.config).enabled; // card C2: Codescape MCP wiring, per-project opt-in
 
     const now = new Date().toISOString();
@@ -4991,6 +4999,7 @@ export class SessionService {
       skills, // profile-pinned skill subset, pinned on the row (null ⇒ deliver all — today's behavior)
       connections, // profile-pinned authenticated-egress allowlist, pinned on the row ([] ⇒ no access)
       vaultWrite, // profile-pinned confined vault-write grant, pinned on the row (false ⇒ no access)
+      mailAccess, // profile-pinned read-only Thunderbird folder allowlist, pinned on the row (null ⇒ no mail surface)
       harness, // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI (undefined ⇒ "claude")
     };
     this.db.insertSession(session);
@@ -5045,7 +5054,7 @@ export class SessionService {
     // prompt + allowDelta. The locked role — NOT the profile role — drives the loom-user-audit surface.
     // @decision acd3c688 — spawnHumanAuthorized (human-REST only) bypasses the grant-carryover check; the
     // Scheduler (schedule_create kind:"workspace-auditor") is NOT authorized and stays checked.
-    const { role, startupPrompt, permission, browserTesting, documentConversion, capabilities, restrictedTools, noCommit, model, skills, connections, vaultWrite, harness, harnessRoleForced, codexProviderDropped, skillsDropped } = this.resolveAgentSpawn(agent, config, "workspace-auditor", false, undefined, { spawnHumanAuthorized: opts?.spawnHumanAuthorized });
+    const { role, startupPrompt, permission, browserTesting, documentConversion, capabilities, restrictedTools, noCommit, model, skills, connections, vaultWrite, mailAccess, harness, harnessRoleForced, codexProviderDropped, skillsDropped } = this.resolveAgentSpawn(agent, config, "workspace-auditor", false, undefined, { spawnHumanAuthorized: opts?.spawnHumanAuthorized });
     const codescapeEnabled = resolveCodescapeConfig(project.config).enabled; // card C2: Codescape MCP wiring, per-project opt-in
 
     const now = new Date().toISOString();
@@ -5071,6 +5080,7 @@ export class SessionService {
       skills, // profile-pinned skill subset, pinned on the row (null ⇒ deliver all — today's behavior)
       connections, // profile-pinned authenticated-egress allowlist, pinned on the row ([] ⇒ no access)
       vaultWrite, // profile-pinned confined vault-write grant, pinned on the row (false ⇒ no access)
+      mailAccess, // profile-pinned read-only Thunderbird folder allowlist, pinned on the row (null ⇒ no mail surface)
       harness, // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI (undefined ⇒ "claude")
     };
     this.db.insertSession(session);
@@ -5146,7 +5156,7 @@ export class SessionService {
     // allowDelta. The locked role — NOT the profile role — drives the curated loom-setup surface.
     // @decision acd3c688 — spawnHumanAuthorized (today's only caller, the human-REST route) bypasses the
     // grant-carryover check; today's only caller passes it.
-    const { role, startupPrompt, permission, browserTesting, documentConversion, capabilities, restrictedTools, noCommit, model, skills, connections, vaultWrite, harness, harnessRoleForced, codexProviderDropped, skillsDropped } = this.resolveAgentSpawn(agent, config, "setup", false, undefined, { spawnHumanAuthorized: opts?.spawnHumanAuthorized });
+    const { role, startupPrompt, permission, browserTesting, documentConversion, capabilities, restrictedTools, noCommit, model, skills, connections, vaultWrite, mailAccess, harness, harnessRoleForced, codexProviderDropped, skillsDropped } = this.resolveAgentSpawn(agent, config, "setup", false, undefined, { spawnHumanAuthorized: opts?.spawnHumanAuthorized });
 
     const now = new Date().toISOString();
     const session: Session = {
@@ -5171,6 +5181,7 @@ export class SessionService {
       skills, // profile-pinned skill subset, pinned on the row (null ⇒ deliver all — today's behavior)
       connections, // profile-pinned authenticated-egress allowlist, pinned on the row ([] ⇒ no access)
       vaultWrite, // profile-pinned confined vault-write grant, pinned on the row (false ⇒ no access)
+      mailAccess, // profile-pinned read-only Thunderbird folder allowlist, pinned on the row (null ⇒ no mail surface)
       harness, // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI (undefined ⇒ "claude")
     };
     this.db.insertSession(session);
@@ -5652,7 +5663,7 @@ export class SessionService {
   private repinCapabilitySurface(session: Session, agent: Agent, config: ResolvedConfig): {
     patch: {
       browserTesting: boolean; documentConversion: boolean; capabilities: CapabilityGrant[]; restrictedTools: boolean;
-      noCommit: boolean; skills: string[] | null; connections: string[]; vaultWrite: boolean;
+      noCommit: boolean; skills: string[] | null; connections: string[]; vaultWrite: boolean; mailAccess: MailAccess | null;
     };
     skillsDropped: { sessionRole: SessionRole; agentId: string; profileId: string | null; profileRole: SessionRole | null } | undefined;
   } {
@@ -5667,18 +5678,18 @@ export class SessionService {
   private resolveRepinSurface(session: Session, agent: Agent, config: ResolvedConfig, dryRun = false): {
     patch: {
       browserTesting: boolean; documentConversion: boolean; capabilities: CapabilityGrant[]; restrictedTools: boolean;
-      noCommit: boolean; skills: string[] | null; connections: string[]; vaultWrite: boolean;
+      noCommit: boolean; skills: string[] | null; connections: string[]; vaultWrite: boolean; mailAccess: MailAccess | null;
     };
     skillsDropped: { sessionRole: SessionRole; agentId: string; profileId: string | null; profileRole: SessionRole | null } | undefined;
   } {
     // @decision 6745e4bc round 2 — resolved from THIS session's OWN row, never a caller-supplied
     // parameter: the caller can only ever re-pin the role this session already has, not a different one.
-    const { browserTesting, documentConversion, capabilities, restrictedTools, noCommit, skills, connections, vaultWrite, skillsDropped } =
+    const { browserTesting, documentConversion, capabilities, restrictedTools, noCommit, skills, connections, vaultWrite, mailAccess, skillsDropped } =
       this.resolveAgentSpawn(agent, config, session.role ?? undefined, false, undefined, { skipGrantCarryoverCheck: true, quiet: dryRun });
     // Card b94fcb72: the row's harness stays pinned, and codex ignores restrictedTools — re-pinning `true` onto a
     // codex row would resume UNrestricted while reading as restricted. Refuse BEFORE any write.
     if (restrictedTools === true && session.harness === "codex") throw new RepinGrantsRefusalError(CODEX_RESTRICTED_TOOLS_REASON);
-    const patch = { browserTesting, documentConversion, capabilities, restrictedTools, noCommit, skills, connections, vaultWrite };
+    const patch = { browserTesting, documentConversion, capabilities, restrictedTools, noCommit, skills, connections, vaultWrite, mailAccess };
     return { patch, skillsDropped };
   }
 
@@ -6146,7 +6157,8 @@ export class SessionService {
     // already pins other connections still gains it for the first time — the same resolver, both lists.
     const sshAbsent = resolveUsableSshConnections(this.db, session.connections ?? [], session.projectId).length === 0;
     const sshPresentNow = resolveUsableSshConnections(this.db, patch.connections, session.projectId).length > 0;
-    const firstTimeGrant = (pinnedConns === 0 && patch.connections.length > 0) || (!pinnedVault && patch.vaultWrite) || (sshAbsent && sshPresentNow);
+    const pinnedMail = session.mailAccess?.folders.length ?? 0;
+    const firstTimeGrant = (pinnedConns === 0 && patch.connections.length > 0) || (!pinnedVault && patch.vaultWrite) || (sshAbsent && sshPresentNow) || (pinnedMail === 0 && (patch.mailAccess?.folders.length ?? 0) > 0);
     // Spawn-time fields mount only at spawn (createPty/buildMcpServers); a change to any of them reaches the
     // session only after its next resume, adds and revocations alike.
     const SPAWN_TIME_FIELDS = ["capabilities", "browserTesting", "documentConversion", "restrictedTools", "skills"];
@@ -6157,12 +6169,13 @@ export class SessionService {
       connections: { pinned: pinnedConns, current: patch.connections.length },
       capabilities: { pinned: pinnedCaps, current: patch.capabilities.length },
       vaultWrite: { pinned: pinnedVault, current: patch.vaultWrite },
+      mailAccess: { pinned: pinnedMail, current: patch.mailAccess?.folders.length ?? 0 },
       restrictedTools: { pinned: session.restrictedTools ?? false, current: patch.restrictedTools },
       noCommit: { pinned: session.noCommit ?? false, current: patch.noCommit },
       browserTesting: { pinned: session.browserTesting ?? false, current: patch.browserTesting },
       documentConversion: { pinned: session.documentConversion ?? false, current: patch.documentConversion },
       skills: { pinned: skillsCount(session.skills), current: skillsCount(patch.skills) },
-      otherChanged: Object.keys(diff).filter((k) => k !== "connections" && k !== "capabilities" && k !== "vaultWrite"),
+      otherChanged: Object.keys(diff).filter((k) => k !== "connections" && k !== "capabilities" && k !== "vaultWrite" && k !== "mailAccess"),
       firstTimeGrant,
       spawnTimeChanged,
     };
@@ -10676,6 +10689,7 @@ export class SessionService {
       skills: forkSkills,
       connections: src.connections ?? [], // a fork inherits the source's authenticated-egress allowlist
       vaultWrite: src.vaultWrite ?? false, // a fork inherits the source's confined vault-write grant
+      mailAccess: src.mailAccess ?? null, // a fork inherits the source's pinned read-only mail allowlist
       harness: src.harness ?? undefined, // a fork inherits the source's pinned vendor CLI (undefined ⇒ "claude")
       // @decision 963462f5 — the resolved value computed above, pinned onto the fork's own row.
       forcedPlain: forkForcedPlain,
@@ -11450,6 +11464,7 @@ export class SessionService {
     const skills = workerSpawn.skills;
     const connections = workerSpawn.connections; // authenticated-egress allowlist (profile-pinned; [] ⇒ no access)
     const vaultWrite = workerSpawn.vaultWrite; // confined vault-write grant (profile-pinned; false ⇒ no access)
+    const mailAccess = workerSpawn.mailAccess; // read-only mail allowlist (profile-pinned; null ⇒ no mail surface)
     // A revive PINS the harness to the SOURCE row's (card dc13bcf1), bypassing the profile/default-harness
     // re-resolution: a re-resolved codex would boot a FRESH memory-less session (codex has no fork primitive)
     // under a kickoff that says the conversation is remembered. Defence in depth: refuse if the pinned
@@ -11631,6 +11646,7 @@ export class SessionService {
         skills, // profile-pinned skill subset for the worker (null ⇒ all); pinned so resume/recycle honor it
         connections, // profile-pinned authenticated-egress allowlist for the worker ([] ⇒ no access)
         vaultWrite, // profile-pinned confined vault-write grant for the worker (false ⇒ no access)
+        mailAccess, // profile-pinned read-only mail allowlist for the worker (null ⇒ no mail surface)
         harness, // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI for the worker (undefined ⇒ "claude")
         parentSessionId: ownerSessionId,
         taskId,
@@ -18589,6 +18605,7 @@ export class SessionService {
         skills: old.skills ?? null, // a recycled worker keeps its pinned skill subset (null ⇒ all)
         connections: old.connections ?? [], // a recycled worker keeps its authenticated-egress allowlist
         vaultWrite: old.vaultWrite ?? false, // a recycled worker keeps its confined vault-write grant
+        mailAccess: old.mailAccess ?? null, // a recycled worker keeps its pinned read-only mail allowlist
         harness: old.harness ?? undefined, // a recycled worker keeps its pinned vendor CLI (undefined ⇒ "claude")
         codexProvider: old.codexProvider, // card 2ef54430: and its pinned codex model-provider endpoint
         parentSessionId: ownerSessionId,
@@ -20114,6 +20131,7 @@ export class SessionService {
       skills: old.skills ?? null, // carry the pinned skill subset forward (null ⇒ all)
       connections: old.connections ?? [], // carry the authenticated-egress allowlist forward
       vaultWrite: old.vaultWrite ?? false, // carry the confined vault-write grant forward
+      mailAccess: old.mailAccess ?? null, // carry the pinned read-only mail allowlist forward
       harness: managerHarness, // re-resolved on recycle (undefined ⇒ "claude"), not carried from old
       scheduledSpawn: old.scheduledSpawn ?? false, // card 53edd8d5: a scheduler-spawned manager can't
       // dodge its own manager-cap budget by self-recycling — the successor still counts against it.
@@ -20600,6 +20618,7 @@ export class SessionService {
       skills: leadSkills, // @decision 509176c8 — the TRUST-RE-VALIDATED value, never the raw old one
       connections: old.connections ?? [], // carry the authenticated-egress allowlist forward
       vaultWrite: old.vaultWrite ?? false, // carry the confined vault-write grant forward
+      mailAccess: old.mailAccess ?? null, // carry the pinned read-only mail allowlist forward
       harness: leadHarness, // re-resolved on recycle (undefined ⇒ "claude"), not carried from old
       gen: newGen,
       recycledFrom: old.id,

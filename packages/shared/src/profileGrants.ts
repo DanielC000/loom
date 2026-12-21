@@ -33,6 +33,8 @@ export const AGENT_FORBIDDEN_PROFILE_KEYS = [
   "allowDelta",
   // Card 2ef54430: a custom codex endpoint bills the key in the referenced Connection — a spend surface.
   "codexProvider",
+  // Card dd0f334b: read access to the owner's private mail (Thunderbird folders).
+  "mailAccess",
 ] as const;
 
 export type AgentForbiddenProfileKey = (typeof AGENT_FORBIDDEN_PROFILE_KEYS)[number];
@@ -97,7 +99,15 @@ const GRANT_ADDED: Record<
   // Value-level (spend reach): a new or CHANGED endpoint/connection hands the rig a different billed key
   // target; removing it, or re-saving it unchanged, grants nothing new.
   codexProvider: (b, a) => !!a.codexProvider && codexProviderKey(b.codexProvider) !== codexProviderKey(a.codexProvider),
+  // Value-level (private-mail reach): a NEW folder reaching every bound agent is a grant; removing a folder
+  // or re-saving the same set grants nothing new.
+  mailAccess: (b, a) => hasNewEntry((b.mailAccess?.folders ?? []).map(mailFolderKey), (a.mailAccess?.folders ?? []).map(mailFolderKey)),
 };
+
+/** A mail folder's identity for "is this a NEW folder" — account + path, NUL-joined (neither may contain NUL). */
+export function mailFolderKey(f: { account: string; path: string }): string {
+  return `${f.account}\u0000${f.path}`;
+}
 
 function codexProviderKey(p: Profile["codexProvider"]): string {
   return p ? `${p.id}\u0000${p.baseUrl ?? ""}\u0000${p.connectionId ?? ""}` : "";
@@ -239,6 +249,7 @@ export const AGENT_FORBIDDEN_PROFILE_KEY_LABELS: Record<AgentForbiddenProfileKey
   documentConversion: "document conversion",
   allowDelta: "permission allowlist delta",
   codexProvider: "codex model endpoint (bills a stored connection's key)",
+  mailAccess: "read access to chosen Thunderbird mail folders",
 };
 
 /**

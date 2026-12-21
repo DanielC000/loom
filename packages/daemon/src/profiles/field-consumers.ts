@@ -374,6 +374,26 @@ export const PROFILE_FIELD_CONSUMERS: Record<string, FieldConsumption> = {
     ],
   },
 
+  // Card dd0f334b: the read-only Thunderbird mail allowlist. Claude only (v1): createPty resolves the session's
+  // pinned allowlist and buildMcpServers mounts the in-daemon `loom-mail` HTTP MCP; validateProfile REFUSES
+  // mailAccess on a codex-harness profile (mailCodexUnsupportedError), so the exemption cannot hide a
+  // silently-ignored value.
+  mailAccess: {
+    kind: "consumed",
+    proofs: [
+      {
+        harnesses: ["claude"],
+        file: "packages/daemon/src/pty/host.ts",
+        region: "claude-create-pty",
+        pattern: `mailAccess: opts.mailAccess ?? this.getSessionMailAccess(opts.sessionId),`,
+        note: "createPty passes the session's pinned allowlist into buildMcpServers, which mounts loom-mail iff it is non-empty (and createPty allowlists mcp__loom-mail on the same condition).",
+      },
+    ],
+    exempt: [
+      { harness: "codex", reason: "harness-lacks-equivalent-mechanism", note: "v1 mounts the read-only mail MCP for the claude harness only (loom-mail is deliberately not in CODEX_AUTO_APPROVE_MCP_SERVER_IDS); validateProfile rejects mailAccess on a harness:\"codex\" profile and the default-harness resolver skips codex for an agent carrying one (codexIncompatibilities)." },
+    ],
+  },
+
   noCommit: {
     kind: "consumed",
     proofs: [

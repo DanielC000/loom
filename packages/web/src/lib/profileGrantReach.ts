@@ -42,6 +42,8 @@ export interface ProfileGrantFormValues {
   restrictedTools: boolean;
   /** The codex model-provider endpoint (card 2ef54430); `null` = none. A spend grant, so read LIVE below. */
   codexProvider: ProfileWideningFields["codexProvider"];
+  /** The read-only Thunderbird folder allowlist (card dd0f334b); `null` = none. A private-mail grant, so read LIVE below. */
+  mailAccess: ProfileWideningFields["mailAccess"];
 }
 
 /** The editor's textarea spelling of `allowDelta`, normalized to the array the wire carries. */
@@ -68,6 +70,7 @@ export function grantFieldsOfValues(v: ProfileGrantFormValues): ProfileWideningF
     role: v.role || null,
     restrictedTools: v.restrictedTools,
     codexProvider: v.codexProvider,
+    mailAccess: v.mailAccess,
   };
 }
 
@@ -88,6 +91,7 @@ export function grantFieldsOfProfile(p: ProfileWideningFields): ProfileWideningF
     role: p.role,
     restrictedTools: p.restrictedTools,
     codexProvider: p.codexProvider,
+    mailAccess: p.mailAccess,
   };
 }
 

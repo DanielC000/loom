@@ -37,6 +37,9 @@ import { createHash } from "node:crypto";
 
 let mcpLogSeq = 0;
 
+/** Routers whose tool arguments are user content (not ids): never hash them into the shared log. */
+const CONTENT_ARGS_ROUTERS: ReadonlySet<string> = new Set(["mail"]);
+
 function shortHash(text: string): string {
   return createHash("sha1").update(text).digest("hex").slice(0, 10);
 }
@@ -92,9 +95,16 @@ export function logInboundMcpRequest(
     let shape = "";
     if (rpc?.params?.arguments !== undefined) {
       const argsText = JSON.stringify(rpc.params.arguments);
-      const hash = shortHash(argsText);
-      shape = ` argsLen=${argsText.length} argsHash=${hash}`;
-      if (onRepeatedCall && tool !== "-") onRepeatedCall(sessionId, tool, hash);
+      if (CONTENT_ARGS_ROUTERS.has(router)) {
+        // The arguments are mail search terms / folder names: a short unsalted hash of them is dictionary-reversible
+        // and the daemon log is shared across tenants, so only the length is logged and no hash is derived at all
+        // (which also keeps these calls out of the hash-keyed repeated-call tracker).
+        shape = ` argsLen=${argsText.length}`;
+      } else {
+        const hash = shortHash(argsText);
+        shape = ` argsLen=${argsText.length} argsHash=${hash}`;
+        if (onRepeatedCall && tool !== "-") onRepeatedCall(sessionId, tool, hash);
+      }
     }
     let attribution = "";
     if (attribute && tool !== "-") {

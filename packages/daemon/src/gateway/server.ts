@@ -45,6 +45,8 @@ import type { AuditMcpRouter } from "../mcp/audit.js";
 import type { WorkspaceAuditMcpRouter } from "../mcp/user-audit.js";
 import type { SetupMcpRouter } from "../mcp/setup.js";
 import type { RunMcpRouter } from "../mcp/run.js";
+import type { MailMcpRouter } from "../mcp/mail.js";
+import type { MailService } from "../mail/access.js";
 import { logInboundMcpRequest } from "../mcp/inbound-log.js";
 import { WATCHED_TOOL_NAMES, extractWatchedToolCalls, LOOM_TASKS_SERVER_ID, LOOM_ORCHESTRATION_SERVER_ID, type ToolAttributionResult } from "../pty/tool-attribution.js";
 import type { CompanionControl } from "../companion/controller.js";
@@ -281,6 +283,9 @@ export interface GatewayDeps {
   userAuditMcp: WorkspaceAuditMcpRouter;
   setupMcp: SetupMcpRouter;
   runMcp: RunMcpRouter;
+  mailMcp: MailMcpRouter;
+  /** Human-only folder-picker source (`GET /api/mail/thunderbird`) — never reachable from an agent MCP tool. */
+  mailService: MailService;
   control: OrchestrationControl;
   usageStatus: UsageStatusPoller;
   /** Whether the cron Scheduler ticker is actually running (the boot-time gate:
@@ -1163,6 +1168,21 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     reply.hijack();
     await deps.runMcp.handle(req.raw, reply.raw, sessionId, req.body);
   });
+
+  // --- Read-only Thunderbird mail MCP (`loom-mail`). Gated server-side on the session's pinned mail
+  // allowlist (a session without one 404s); authenticated by the same /mcp* onRequest hook as every route
+  // above. The inbound log line carries tool name + arg shape only — never mail content. ---
+  app.all("/mcp-mail/:sessionId", async (req, reply) => {
+    const { sessionId } = req.params as { sessionId: string };
+    logInboundMcpRequest("mail", sessionId, req.body, undefined, recordRepeatedCall, recordMcpSeen);
+    reply.hijack();
+    await deps.mailMcp.handle(req.raw, reply.raw, sessionId, req.body);
+  });
+
+  // --- Human-only Thunderbird folder picker (card dd0f334b): the detected profile's accounts + folder paths, for
+  // the Profiles UI's mail-access picker. Loopback REST under the same /api onRequest auth as every human route;
+  // NOT an MCP tool and not reachable from an agent session. Names only — never a path, message or credential. ---
+  app.get("/api/mail/thunderbird", async () => deps.mailService.describeProfile());
 
   // --- Orchestration safety rails (§17a): pause/kill switch + status. These gate worker_spawn
   // (server-side, in spawnWorker); kill also hard-stops in-flight workers. scope = "global"

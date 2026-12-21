@@ -6,7 +6,7 @@ import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { spawn as spawnProcess, execFileSync } from "node:child_process";
 import { CODEX_RESTRICTED_TOOLS_REASON, TRANSCRIPT_ROOT_DENY_ROLES, codexPermissionDenyReason, CodexRoleSpawnRefusedError } from "../profiles/codex-compat.js";
 import { spawn, type IPty } from "node-pty";
-import type { PermissionPolicy, PtyGeometry, SessionRole, CompanionRoute, CapabilityGrant, CodexProvider } from "@loom/shared";
+import type { PermissionPolicy, PtyGeometry, SessionRole, CompanionRoute, CapabilityGrant, CodexProvider, MailAccess } from "@loom/shared";
 import { CODEX_PROVIDER_KEY_ENV_VAR, isBuiltinCodexProviderId, codexProviderBindingError } from "../profiles/codex-provider.js";
 import type { TerminalControl, StopMode, SessionDrainBlockReason } from "@loom/shared";
 import { composerBoxEstablished } from "@loom/shared";
@@ -35,7 +35,7 @@ import { ensureTrustedResilient, isClaudeConfigDirEnvKey } from "./claude-config
 import { envKeysNamed } from "../env-key-match.js";
 import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
 import { ALLOW_UNSAFE_DENY_ROOTS_ENV } from "./permission-rules.js";
-import { ToolAttributionTracker, WATCHED_TOOL_NAMES, SubagentDriftTracker, LOOM_TASKS_SERVER_ID, LOOM_ORCHESTRATION_SERVER_ID, LOOM_PLATFORM_SERVER_ID, LOOM_AUDIT_SERVER_ID, LOOM_USER_AUDIT_SERVER_ID, LOOM_SETUP_SERVER_ID, LOOM_RUN_SERVER_ID, type ToolAttributionResult } from "./tool-attribution.js";
+import { ToolAttributionTracker, WATCHED_TOOL_NAMES, SubagentDriftTracker, LOOM_TASKS_SERVER_ID, LOOM_ORCHESTRATION_SERVER_ID, LOOM_PLATFORM_SERVER_ID, LOOM_AUDIT_SERVER_ID, LOOM_USER_AUDIT_SERVER_ID, LOOM_SETUP_SERVER_ID, LOOM_RUN_SERVER_ID, LOOM_MAIL_SERVER_ID, type ToolAttributionResult } from "./tool-attribution.js";
 import { RepeatedCallTracker, REPEATED_CALL_THRESHOLD } from "./repeated-call-tracker.js";
 import { injectSkills } from "../skills/inject.js";
 import { scanCwdSkillsForPermissionFrontmatter, CWD_SKILLS_SCAN_SCOPE, skillPermissionFindingPath, SKILL_PERMISSION_FIELD_LABEL } from "../skills/permission-scan.js";
@@ -2801,6 +2801,9 @@ export function buildMcpServers(o: {
    * codex's own translation only checks the header's SHAPE, never its value) still gets correct behavior.
    */
   mcpTokenRidesEnv?: boolean;
+  /** The session's pinned mail allowlist: a non-empty one mounts `loom-mail` (an in-daemon http mount, like
+   *  the other first-party ones — so it gets the same auth header). Omitted/empty ⇒ byte-identical map. */
+  mailAccess?: MailAccess | null;
 }): Record<string, unknown> {
   // Card 280b1e44: built ONCE, spread onto every first-party mount below (including the `run` early
   // return). `undefined` when no token was passed ⇒ every entry stays byte-identical (no `headers` key).
@@ -2867,6 +2870,9 @@ export function buildMcpServers(o: {
   // loom-tasks) — NEVER loom-platform/orchestration/audit. A tool not registered there can't be reached.
   if (wantsSetup) {
     mcpServers[LOOM_SETUP_SERVER_ID] = { type: "http", url: `http://127.0.0.1:${o.port}/mcp-setup/${o.sessionId}`, ...authHeaders };
+  }
+  if (o.mailAccess && o.mailAccess.folders.length > 0) {
+    mcpServers[LOOM_MAIL_SERVER_ID] = { type: "http", url: `http://127.0.0.1:${o.port}/mcp-mail/${o.sessionId}`, ...authHeaders };
   }
   // Agent-tooling P4: ONE generalized loop over every resolved registry-capability grant (the bridged
   // legacy booleans + the new capabilities array). byte-identical-when-none: an empty resolved list is a
@@ -4662,6 +4668,13 @@ export interface SpawnOpts {
    * allowlist its tool surface. Default OFF — every existing spawn is byte-identical when unset/false.
    */
   documentConversion?: boolean;
+  /**
+   * Opt-in read-only Thunderbird mail access (resolved from the session's Profile, pinned on the session row,
+   * human-set only). A non-empty allowlist mounts the in-daemon `loom-mail` HTTP MCP (the allowlist itself is
+   * re-read SERVER-SIDE from the session row on every tool call — it never rides argv/env). Absent/null/empty
+   * ⇒ every existing spawn is byte-identical. Claude harness only (codex profiles are refused at save time).
+   */
+  mailAccess?: MailAccess | null;
   /**
    * Multi-harness epic (df1f94b0) Phase 1, card 353f6dc4: which vendor CLI to spawn (resolved from the
    * session's Profile, pinned on the session row). Undefined/`"claude"` ⇒ today's only harness, byte-
@@ -7504,6 +7517,13 @@ export class PtyHost {
   private readonly getCapabilityCatalog: () => CapabilityDefRow[];
   private readonly resolveConnectionSecret: (connectionId: string, projectId?: string) => string | undefined;
   /**
+   * Card dd0f334b: the session row's pinned read-only mail allowlist, wired in by index.ts at boot (it holds
+   * `db`; PtyHost does not). Consulted PER-SPAWN inside createPty when `opts.mailAccess` is not passed, so
+   * every spawn path (fresh/resume/fork/recycle/boot) for an existing row mounts `loom-mail` from the SAME
+   * pinned value the router later re-reads on every call — one source, never threaded site by site.
+   */
+  private readonly getSessionMailAccess: (sessionId: string) => MailAccess | null;
+  /**
    * Card 8dc5ebb9: read access to the DB-persisted host-tool integration paths
    * (`PlatformConfigOverride.integrations`), wired in by index.ts at boot (it holds `db`; PtyHost
    * deliberately does not — mirrors `getCapabilityCatalog` above). Called PER-SPAWN inside createPty
@@ -7595,6 +7615,7 @@ export class PtyHost {
       busyStaleMs?: number; coalesceAgentMessages?: boolean;
       getCapabilityCatalog?: () => CapabilityDefRow[];
       resolveConnectionSecret?: (connectionId: string, projectId?: string) => string | undefined;
+      getSessionMailAccess?: (sessionId: string) => MailAccess | null;
       getIntegrationPaths?: () => { codescape?: string };
       getCodescapeSupervisorState?: () => { port: number | null; resolveProjectId: (repoPath: string) => string | null };
       getOtherProjects?: (projectId: string) => Array<{ id: string; repoPath: string }>;
@@ -7611,6 +7632,7 @@ export class PtyHost {
     this.coalesceAgentMessages = opts?.coalesceAgentMessages ?? false;
     this.getCapabilityCatalog = opts?.getCapabilityCatalog ?? (() => []);
     this.resolveConnectionSecret = opts?.resolveConnectionSecret ?? (() => undefined);
+    this.getSessionMailAccess = opts?.getSessionMailAccess ?? (() => null);
     this.getIntegrationPaths = opts?.getIntegrationPaths ?? (() => ({}));
     this.getCodescapeSupervisorState = opts?.getCodescapeSupervisorState ?? (() => ({ port: null, resolveProjectId: () => null }));
     this.getOtherProjects = opts?.getOtherProjects ?? (() => []);
@@ -10216,6 +10238,7 @@ export class PtyHost {
       mcpToken, // card 280b1e44: adds Authorization: Bearer headers to the 8 first-party mounts only
       mcpTokenRidesEnv: tokenRidesEnv, // card a50b8afd: platform-split placeholder-vs-literal decision
       integrationPaths: this.getIntegrationPaths(),
+      mailAccess: opts.mailAccess ?? this.getSessionMailAccess(opts.sessionId),
     });
     // Card C2: the Codescape MCP tools ALSO need allowlisting (acceptEdits doesn't auto-approve MCP tools —
     // the §9 lesson), gated on the mcpServers map actually carrying the entry (not re-derived here).
@@ -10223,6 +10246,9 @@ export class PtyHost {
       ...roleAllow,
       ...capabilityAllow,
       ...(mcpServers.codescape ? CODESCAPE_TOOL_ALLOW : []),
+      // acceptEdits doesn't auto-approve MCP tools (the §9 lesson): allow the read-only mail server's tools,
+      // gated on the map actually carrying the mount.
+      ...(mcpServers[LOOM_MAIL_SERVER_ID] ? [`mcp__${LOOM_MAIL_SERVER_ID}`] : []),
     ];
     const permissionWithAllow = extraAllow.length
       ? { ...opts.permission, allow: [...opts.permission.allow, ...extraAllow] }

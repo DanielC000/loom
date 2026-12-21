@@ -208,6 +208,12 @@ export interface UpdateStatus {
   checkedAt: string | null;
 }
 
+/** `GET /api/mail/thunderbird` — the detected Thunderbird profile's accounts and folder paths (names only). */
+export interface MailThunderbirdProfile {
+  profileFound: boolean;
+  accounts: Array<{ id: string; name: string; type: string; storeType: "mbox" | "maildir"; folders: string[] }>;
+}
+
 // The shared Loom-managed Python venv provisioning status (GET /api/python/provisioning). ONE venv backs
 // every `documentConversion` rig, so this is a CAPABILITY-wide status, not per-profile. `failed` carries a
 // classified `reason` + the captured ~4KB `errorTail` (the real proxy/SSL/resolver cause). Human-only
@@ -1394,6 +1400,9 @@ export const api = {
   // there is NO agent MCP path. `pythonProvisioning` reads the live status (poll while `installing`);
   // `retryPythonProvisioning` re-kicks it off the daemon's event loop and returns the same status shape. ---
   pythonProvisioning: (signal?: AbortSignal) => get<CapabilityProvisioning>("/api/python/provisioning", signal),
+  // Card dd0f334b: the Thunderbird accounts + folder names the Profiles mail-access picker offers. Human-only
+  // loopback REST (names only — never a path, message or credential); NOT an agent MCP tool.
+  mailThunderbird: (signal?: AbortSignal) => get<MailThunderbirdProfile>("/api/mail/thunderbird", signal),
   retryPythonProvisioning: () => post<CapabilityProvisioning>("/api/python/provisioning/retry"),
 
   // --- GENERIC per-slug capability provisioning (card e7d6e43b's REST pair; card cd9a78bc's reader).

@@ -15,6 +15,8 @@ export interface CodexCompatInput {
   browserTesting?: boolean;
   documentConversion?: boolean;
   capabilities?: readonly unknown[];
+  /** Card dd0f334b: a non-empty read-only Thunderbird mail allowlist (`loom-mail` is not mounted on codex in v1). */
+  mailAccess?: { folders: readonly unknown[] } | null;
   /**
    * @decision 7955458e — the AUTHORED PROJECT `permission.deny` value (PROJECT-only; no profile/platform
    * layer exists). codex drops any deny rule silently, so this is a codex-incompatibility (skip to
@@ -109,6 +111,9 @@ export function codexStdioCapabilityReason(offending: readonly string[]): string
   return `${offending.join(" and ")} ${offending.length > 1 ? "are" : "is"} not supported on harness "codex" — ${offending.length > 1 ? "these all resolve" : "this resolves"} to a stdio MCP server (Playwright/markitdown/any registry capability), and codex can only mount {type:"http"} servers, so this combination cannot be honoured. Leave ${offending.join(" and ")} unset/false/empty for a codex profile, or use harness "claude".`;
 }
 
+/** Card dd0f334b: v1 mounts the read-only mail MCP for the claude harness only (no codex auto-approve, no codex wiring). */
+export const CODEX_MAIL_ACCESS_REASON = `mailAccess is not supported on harness "codex" in v1 — the read-only Thunderbird mail MCP (loom-mail) is only mounted for the claude harness, so a codex session would silently get no mail access. Use the claude harness for a rig that reads mail.`;
+
 /** The stdio-capability field names set in `input` (ordering fixed: browserTesting, documentConversion, capabilities). */
 export function codexStdioOffenders(input: CodexCompatInput): string[] {
   return [
@@ -126,6 +131,7 @@ export function codexIncompatibilities(input: CodexCompatInput): CodexIncompatib
   const items: CodexIncompatibility[] = [];
   if (input.restrictedTools === true) items.push({ id: "restrictedTools", reason: CODEX_RESTRICTED_TOOLS_REASON });
   for (const field of codexStdioOffenders(input)) items.push({ id: field, reason: codexStdioCapabilityReason([field]) });
+  if (input.mailAccess && input.mailAccess.folders.length > 0) items.push({ id: "mailAccess", reason: CODEX_MAIL_ACCESS_REASON });
   if (input.permissionDeny && input.permissionDeny.length > 0) {
     items.push({ id: "permissionDeny", reason: codexPermissionDenyReason(input.permissionDeny.length) });
   }

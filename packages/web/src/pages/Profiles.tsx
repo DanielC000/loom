@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import type { Profile, ProfileSummary, ProfileMergeResult, ProfileFieldMerge, ProfileGrantReach, SessionRole, CodexProvider } from "@loom/shared";
+import type { Profile, ProfileSummary, ProfileMergeResult, ProfileFieldMerge, ProfileGrantReach, SessionRole, CodexProvider, MailAccess } from "@loom/shared";
 import { CodexProviderField } from "../components/CodexProviderField";
+import { MailAccessPicker, mailAccessKeys } from "../components/MailAccessPicker";
 import type { CapabilitySummary } from "@loom/shared";
 import { api, type ProfileFieldResolution } from "../lib/api";
 import {
@@ -398,6 +399,8 @@ interface ProfileFields {
   harness: Harness;
   /** Card 2ef54430: the codex model-provider endpoint; `null` = codex's default. Only meaningful on codex. */
   codexProvider: CodexProvider | null;
+  /** Card dd0f334b: the read-only Thunderbird folder allowlist; `null` = no mail access. Claude harness only. */
+  mailAccess: MailAccess | null;
   skills: string[];
 }
 
@@ -416,6 +419,7 @@ const profileFieldsOf = (p: ProfileSummary): ProfileFields => ({
   noCommit: p.noCommit ?? false,
   harness: harnessOf(p.harness),
   codexProvider: p.codexProvider ?? null,
+  mailAccess: p.mailAccess ?? null,
   skills: p.skills ?? [],
 });
 
@@ -438,6 +442,8 @@ const PROFILE_FIELD_COMPARERS: FieldComparers<ProfileFields> = {
   // Normalizes exactly as `submit` does (empty optional strings ⇒ absent, trimmed URL), so an untouched
   // custom row never reads as a human edit.
   codexProvider: (a, b) => JSON.stringify(normCodexProvider(a)) === JSON.stringify(normCodexProvider(b)),
+  // Order-insensitive folder set; `null` and an empty list are the same stored value (no access).
+  mailAccess: (a, b) => JSON.stringify(mailAccessKeys(a)) === JSON.stringify(mailAccessKeys(b)),
 };
 
 /** The wire spelling of the editor's provider value: empty optional strings dropped, URL trimmed, a blank id ⇒ none. */
@@ -475,6 +481,8 @@ function ProfileEditor({ profile, onSave, saving, saved, saveError, onDelete, de
   // `profiles/field-consumers.ts` proves the loom-tasks router reads it LIVE per request on BOTH
   // harnesses, so unlike the capability grants above there is nothing for codex to drop.
   const [vaultWrite, setVaultWrite] = useState(profile.vaultWrite ?? false);
+  // Read-only Thunderbird mail allowlist (card dd0f334b). HUMAN-only (AGENT_FORBIDDEN_PROFILE_KEYS); claude harness only.
+  const [mailAccess, setMailAccess] = useState<MailAccess | null>(profile.mailAccess ?? null);
   const [restrictedTools, setRestrictedTools] = useState(profile.restrictedTools ?? false);
   const [noCommit, setNoCommit] = useState(profile.noCommit ?? false);
   // Which vendor CLI this rig spawns (card fa2277b6). Absent on the row ⇒ "claude", so an untouched
@@ -551,14 +559,14 @@ function ProfileEditor({ profile, onSave, saving, saved, saveError, onDelete, de
   // The live field values, as ONE record — what gets diffed, reconciled and narrowed into a patch below.
   const values: ProfileFields = {
     name, role, description, allowText, icon, model, browserTesting, documentConversion, vaultWrite,
-    restrictedTools, noCommit, harness, codexProvider, skills,
+    restrictedTools, noCommit, harness, codexProvider, mailAccess, skills,
   };
   const applyFields = (v: ProfileFields) => {
     setName(v.name); setRole(v.role); setDescription(v.description); setAllowText(v.allowText);
     setIcon(v.icon); setModel(v.model); setBrowserTesting(v.browserTesting);
     setDocumentConversion(v.documentConversion); setVaultWrite(v.vaultWrite);
     setRestrictedTools(v.restrictedTools);
-    setNoCommit(v.noCommit); setHarness(v.harness); setCodexProvider(v.codexProvider); setSkills(v.skills);
+    setNoCommit(v.noCommit); setHarness(v.harness); setCodexProvider(v.codexProvider); setMailAccess(v.mailAccess); setSkills(v.skills);
   };
 
   // Seed / delta / re-sync / conflict bookkeeping, shared with Settings' ConfigEditor and AgentEditor
@@ -638,6 +646,9 @@ function ProfileEditor({ profile, onSave, saving, saved, saveError, onDelete, de
     // null clears (updateProfile: undefined leaves the column). Sent when the provider changed OR the harness
     // did — switching a rig OFF codex must clear a stored provider in the same save, or the merge is refused.
     if (delta.has("codexProvider") || delta.has("harness")) patch.codexProvider = sent.codexProvider;
+    // Card dd0f334b: sent when the selection changed OR the harness did — a rig switched ONTO codex must clear a
+    // stored allowlist in the same save (the daemon refuses mailAccess on a codex profile). An empty list = none.
+    if (delta.has("mailAccess") || delta.has("harness")) patch.mailAccess = sent.harness === "codex" || !sent.mailAccess || sent.mailAccess.folders.length === 0 ? null : sent.mailAccess;
     if (delta.has("skills")) patch.skills = sent.skills.length ? sent.skills : null;
 
     // Card 3c4e0df6 (grants) + be447b3f (role change / restrictedTools relaxing). Profiles are GLOBAL, so
@@ -835,6 +846,10 @@ function ProfileEditor({ profile, onSave, saving, saved, saveError, onDelete, de
           </span>
         </span>
       </label>
+
+      {/* Read-only Thunderbird mail (card dd0f334b): which mail folders a session under this rig may read. The
+          picker carries its own privacy warning and the detected store format; it is claude-only in v1. */}
+      <MailAccessPicker value={mailAccess} onChange={setMailAccess} disabled={harness === "codex"} />
 
       {/* Opt-in restricted tools: a session under this rig spawns with the dangerous NATIVE tools (raw
           shell + host-writes) removed from the model's tool list. Blast-radius control for a chat-reachable
@@ -1139,7 +1154,7 @@ const FIELD_DISPLAY: Record<string, string> = {
   ...HARNESS_FIELD_LABELS,
   role: "Role", description: "Description", icon: "Icon",
   noCommit: "No-commit role", connections: "Connections", harness: "Harness",
-  vaultWrite: "Vault write",
+  vaultWrite: "Vault write", mailAccess: "Thunderbird mail access",
   // The editor's own ProfileFields keys that have no schema-field twin above (card 65aa951c's conflict
   // notice names fields by this map, and `allowDelta` is held in the form as raw text).
   name: "Name", allowText: HARNESS_FIELD_LABELS.allowDelta,

@@ -281,6 +281,12 @@ export interface Profile {
    */
   vaultWrite?: boolean;
   /**
+   * The human-chosen read-only Thunderbird folder allowlist (`loom-mail` MCP, card `dd0f334b`). HUMAN-set
+   * only (Profiles UI/REST), never an agent MCP tool — it is in `AGENT_FORBIDDEN_PROFILE_KEYS`. Absent/null/
+   * empty ⇒ no mail surface and a byte-identical spawn. Not valid with `harness:"codex"` (v1).
+   */
+  mailAccess?: MailAccess | null;
+  /**
    * Opt-in CLI-harness selection (multi-harness epic `df1f94b0`, Phase 1, card `353f6dc4`): which
    * vendor CLI a session under this rig spawns as. Default absent = `"claude"` (today's only harness,
    * byte-identical spawn) — fully additive. Lives HERE on the Profile, same tier as `model` (the `Agent`
@@ -313,6 +319,21 @@ export interface CodexProvider {
   id: string;
   baseUrl?: string;
   connectionId?: string;
+}
+
+/**
+ * One folder a human selected for the read-only Thunderbird mail capability (`Profile.mailAccess`).
+ * `account` is the stable server identity the daemon derives from the profile's prefs.js
+ * (`<type>:<user>@<host>`); `path` is the `/`-separated folder path under that account. Never a file path.
+ */
+export interface MailFolderRef {
+  account: string;
+  path: string;
+}
+
+/** The human-chosen Thunderbird mail allowlist: exactly these folders are readable, nothing else. */
+export interface MailAccess {
+  folders: MailFolderRef[];
 }
 
 /**
@@ -833,6 +854,8 @@ export interface SessionGrantDrift {
   connections: { pinned: number; current: number };
   capabilities: { pinned: number; current: number };
   vaultWrite: { pinned: boolean; current: boolean };
+  /** Mail-folder counts only — never a folder or account name. */
+  mailAccess: { pinned: number; current: number };
   /** The remaining patch fields, still counts/booleans only (skills: the subset size, `null` = unrestricted). */
   restrictedTools: { pinned: boolean; current: boolean };
   noCommit: { pinned: boolean; current: boolean };
@@ -1065,6 +1088,12 @@ export interface Session {
    * so every respawn path (resume/fork/recycle) carries the same grant forward unchanged.
    */
   vaultWrite?: boolean;
+  /**
+   * The human-chosen read-only Thunderbird folder allowlist (`loom-mail` MCP). HUMAN-set only (Profiles
+   * UI/REST), never an agent MCP tool — same trust class as `vaultWrite`/`connections`. Absent/null/empty ⇒
+   * no mail surface and a byte-identical spawn. On a Session it is the pinned copy, so resume/fork/recycle keep it.
+   */
+  mailAccess?: MailAccess | null;
   /**
    * Opt-in Companion "lead mode" (Option B, no guardrails): when true, this companion's
    * `resolveCompanionGrant` reads (companion/capabilities.ts) short-circuit to a SYNTHESIZED full

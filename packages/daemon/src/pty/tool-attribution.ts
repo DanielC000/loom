@@ -66,6 +66,8 @@ export const LOOM_AUDIT_SERVER_ID = "loom-audit";
 export const LOOM_USER_AUDIT_SERVER_ID = "loom-user-audit";
 export const LOOM_SETUP_SERVER_ID = "loom-setup";
 export const LOOM_RUN_SERVER_ID = "loom-run";
+/** The read-only Thunderbird mail server, mounted only for a session whose Profile carries a mail allowlist. */
+export const LOOM_MAIL_SERVER_ID = "loom-mail";
 
 /** Card a6598c1e: every MCP server id `buildMcpServers` can mint, for `capabilities/registry.ts`'s
  *  `RESERVED_CAPABILITY_SLUGS` to reserve — widen HERE, never in that reserved-slugs array directly. */
@@ -77,6 +79,7 @@ export const LOOM_FIRST_PARTY_SERVER_IDS: readonly string[] = [
   LOOM_USER_AUDIT_SERVER_ID,
   LOOM_SETUP_SERVER_ID,
   LOOM_RUN_SERVER_ID,
+  LOOM_MAIL_SERVER_ID,
 ];
 
 /**

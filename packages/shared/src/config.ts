@@ -1,6 +1,6 @@
 // Config model: platform default -> per-project override, resolved through ONE merge fn.
 // This is also the machine-writable schema phase-2 AI-driven project creation will target.
-import type { Profile, SessionRole, OrchestrationEventKind, CapabilityGrant, CodexProvider } from "./types.js";
+import type { Profile, SessionRole, OrchestrationEventKind, CapabilityGrant, CodexProvider, MailAccess } from "./types.js";
 
 /**
  * Semantic role a board column plays in the worker lifecycle. Columns are identified by stable ROLE,
@@ -2099,6 +2099,8 @@ export interface ResolvedProfile {
   /** Opt-in confined vault-write grant for the `vault_write` tool (loom-tasks MCP) — write-only, scoped
    *  to this session's OWN project vault root. Backstops to false. */
   vaultWrite: boolean;
+  /** The human-set read-only Thunderbird mail allowlist (card `dd0f334b`). Backstops to null (no mail surface). */
+  mailAccess: MailAccess | null;
   /**
    * Agent-tooling P4: the profile's OWN `capabilities` grants, a RAW passthrough — mirrors
    * `connections`/`skills` (no derived merging here). Backstops to `[]`. Deliberately does NOT fold in
@@ -2202,7 +2204,7 @@ export function resolveProfile(
   if (!profile) {
     // The backstop: a null/absent profile confers NO browser/document capability (false) — today's
     // behavior. No profile also means nothing to union with — the agent's own grants stand alone.
-    return { role: null, startupPrompt, allow: [], skills: null, model: null, icon: null, browserTesting: false, documentConversion: false, restrictedTools: false, noCommit: false, connections: agentConnections, vaultWrite: false, capabilities: agentCapabilities, harness: null, codexProvider: null };
+    return { role: null, startupPrompt, allow: [], skills: null, model: null, icon: null, browserTesting: false, documentConversion: false, restrictedTools: false, noCommit: false, connections: agentConnections, vaultWrite: false, mailAccess: null, capabilities: agentCapabilities, harness: null, codexProvider: null };
   }
   return {
     role: profile.role ?? null,
@@ -2223,6 +2225,8 @@ export function resolveProfile(
     connections: agentConnections,
     // Confined vault-write grant for the vault_write tool. Backstop false.
     vaultWrite: profile.vaultWrite ?? false,
+    // Read-only Thunderbird mail allowlist (human-set, pinned on the session). Backstop null (no mail surface).
+    mailAccess: profile.mailAccess && profile.mailAccess.folders.length > 0 ? profile.mailAccess : null,
     // Registry-capability grants — the UNION of the profile's + the agent's own (see above). Backstop [].
     capabilities: agentCapabilities,
     // Multi-harness epic (df1f94b0) Phase 1: which vendor CLI to spawn. Backstop null (engine default,

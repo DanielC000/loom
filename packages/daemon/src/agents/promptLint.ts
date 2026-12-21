@@ -135,6 +135,9 @@ export const ALL_KNOWN_TOOL_NAMES: ReadonlySet<string> = new Set([
   TASKS_VAULT_WRITE_TOOL, TASKS_AUTHENTICATED_REQUEST_TOOL, TASKS_SSH_EXEC_TOOL, DOCUMENT_CONVERSION_TOOL,
 ]);
 
+/** The loom-mail server's tools (card dd0f334b) — pinned equal to mcp/mail.ts's MAIL_TOOL_NAMES by test/mail-surface.mjs. */
+const MAIL_TOOLS = ["mail_list_folders", "mail_list", "mail_search", "mail_read"] as const;
+
 /** The resolved-profile inputs the surface depends on — mirrors buildMcpServers' inputs (pty/host.ts)
  *  plus the two loom-tasks conditional flags (vaultWrite, connections) that live outside the
  *  registry-capabilities system. */
@@ -143,6 +146,8 @@ export interface ToolSurfaceProfile {
   browserTesting?: boolean | null;
   documentConversion?: boolean | null;
   vaultWrite?: boolean | null;
+  /** Card dd0f334b: a non-empty read-only mail allowlist mounts the loom-mail server (4 read-only tools). */
+  mailAccess?: { folders: readonly unknown[] } | null;
   connections?: readonly string[] | null;
   /** True iff `resolveUsableSshConnections` is non-empty for these grants — gates ssh_exec. Precomputed by
    *  toolSurfaceProfileForAgentProfile (needs the db + project); absent/false = ssh_exec not on the surface. */
@@ -164,6 +169,7 @@ export function resolveKnownToolSurface(profile: ToolSurfaceProfile): Set<string
   for (const t of TASKS_UNIVERSAL_TOOLS) surface.add(t);
   if (role === "assistant") for (const t of TASKS_ASSISTANT_EXCLUDED_TOOLS) surface.delete(t);
   if (profile.vaultWrite) surface.add(TASKS_VAULT_WRITE_TOOL);
+  if (profile.mailAccess && profile.mailAccess.folders.length > 0) for (const t of MAIL_TOOLS) surface.add(t);
   if (profile.connections && profile.connections.length > 0) {
     surface.add(TASKS_AUTHENTICATED_REQUEST_TOOL);
   }
@@ -212,6 +218,7 @@ export function toolSurfaceProfileForAgentProfile(
     browserTesting: profile.browserTesting,
     documentConversion: profile.documentConversion,
     vaultWrite: profile.vaultWrite,
+    mailAccess: profile.mailAccess,
     connections: resolveProfile(agentLike, profile).connections,
   });
 }

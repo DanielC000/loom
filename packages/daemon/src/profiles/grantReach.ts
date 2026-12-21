@@ -146,6 +146,7 @@ export const PROFILE_DELETE_BACKSTOP_FIELDS: ProfileWideningFields = (() => {
   const backstop = resolveProfile({ startupPrompt: null }, null);
   return {
     vaultWrite: backstop.vaultWrite,
+    mailAccess: backstop.mailAccess,
     harness: backstop.harness ?? undefined,
     browserTesting: backstop.browserTesting,
     documentConversion: backstop.documentConversion,
@@ -197,6 +198,7 @@ export function setupVisibleGrantReach(
 export function grantFieldsOf(p: ProfileWideningFields): ProfileWideningFields {
   return {
     vaultWrite: p.vaultWrite,
+    mailAccess: p.mailAccess,
     harness: p.harness,
     browserTesting: p.browserTesting,
     documentConversion: p.documentConversion,

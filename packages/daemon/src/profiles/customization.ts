@@ -53,6 +53,9 @@ const MERGEABLE_INCLUSION = {
   // refuses. Shipped profiles never carry one, so a reset clears it; the 3-way merge protects a user's own
   // endpoint across an adopt (mine != base, shipped == base).
   codexProvider: true,
+  // Card dd0f334b: true — shipped profiles never carry a mail allowlist, so a reset clears it (the safe
+  // direction); the 3-way merge protects a user's own folder selection across an adopt.
+  mailAccess: true,
 } as const satisfies Record<Exclude<keyof Profile, "id">, boolean>;
 
 /** The subset of `MERGEABLE_INCLUSION`'s keys marked `true` — derived, not hand-copied, so this can
@@ -72,7 +75,7 @@ export const MERGEABLE_PROFILE_FIELDS = (Object.keys(MERGEABLE_INCLUSION) as (ke
 type _ExpectedMergeableField =
   | "role" | "description" | "allowDelta" | "skills" | "model" | "icon"
   | "browserTesting" | "documentConversion" | "restrictedTools" | "noCommit"
-  | "vaultWrite" | "harness" | "codexProvider";
+  | "vaultWrite" | "harness" | "codexProvider" | "mailAccess";
 type _AssertMergeableFieldUnchanged = [MergeableField] extends [_ExpectedMergeableField]
   ? [_ExpectedMergeableField] extends [MergeableField] ? true : never
   : never;
@@ -97,6 +100,11 @@ function fieldEqual(field: string, a: unknown, b: unknown): boolean {
   if (field === "codexProvider") { // single object | null — key-sorted JSON compare
     if (a == null || b == null) return a === b;
     return JSON.stringify(a, Object.keys(a as object).sort()) === JSON.stringify(b, Object.keys(b as object).sort());
+  }
+  if (field === "mailAccess") { // { folders: {account,path}[] } | null — order-insensitive set compare of folder keys
+    if (a == null || b == null) return a === b;
+    const keys = (m: unknown) => ((m as { folders: Array<{ account: string; path: string }> }).folders ?? []).map((f) => `${f.account}\u0000${f.path}`).sort();
+    return JSON.stringify(keys(a)) === JSON.stringify(keys(b));
   }
   if (OBJECT_ARRAY_FIELDS.has(field)) {
     if (a == null || b == null) return a === b;
@@ -140,6 +148,7 @@ function normalizeFields(p: Partial<Profile>): Record<MergeableField, unknown> {
     // absence — not a null — is how "claude" (the shipped default) is expressed.
     harness: p.harness ?? "claude",
     codexProvider: p.codexProvider ?? null, // null = none (also the shape updateProfile needs to CLEAR it)
+    mailAccess: p.mailAccess && p.mailAccess.folders.length > 0 ? p.mailAccess : null, // null = none (also the shape updateProfile needs to CLEAR it)
   };
 }
 

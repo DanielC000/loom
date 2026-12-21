@@ -127,7 +127,7 @@ import type {
 import type { CapabilityDefRow } from "./capabilities/registry.js";
 import { edgesAfterPatch, type EdgeBits, type EdgePatch } from "./tasks/edge-state.js";
 import { matchingCardPolicyIds } from "./tasks/title-guard.js";
-import type { MergeGateOutcomeEntry } from "@loom/shared";
+import type { MergeGateOutcomeEntry, MailAccess } from "@loom/shared";
 import { emptyMergeGateState, type MergeGateState } from "./orchestration/merge-gate-interval.js";
 import { clampRateLimitDeadline } from "./orchestration/usage-limit.js";
 import type { ComputeHostRow, HostJobRow, HostRole, JobArgSpec, ProjectHostSettingRow } from "./hosts/types.js";
@@ -414,7 +414,10 @@ CREATE TABLE IF NOT EXISTS profiles (
   harness TEXT,
   -- Card 2ef54430: opt-in custom codex model-provider endpoint (JSON {id,baseUrl?,connectionId?}). NULL =
   -- none. HUMAN-set only. Holds a Connection REFERENCE, never a key.
-  codex_provider TEXT
+  codex_provider TEXT,
+  -- Card dd0f334b: the human-chosen read-only Thunderbird folder allowlist (JSON {folders:[{account,path}]}).
+  -- NULL = no mail access. HUMAN-set only. No index on this column.
+  mail_access TEXT
 );
 CREATE TABLE IF NOT EXISTS agents (
   id TEXT PRIMARY KEY,
@@ -590,6 +593,9 @@ CREATE TABLE IF NOT EXISTS sessions (
   -- Card 2ef54430: the codex model-provider endpoint pinned at spawn (JSON {id,baseUrl?,connectionId?}),
   -- carried across resume/recycle like harness. NULL on every legacy row. No index on this column.
   codex_provider TEXT,
+  -- Card dd0f334b: the pinned read-only Thunderbird folder allowlist (JSON), read LIVE by the loom-mail
+  -- router on every call. NULL on every legacy row. No index on this column.
+  mail_access TEXT,
   parent_session_id TEXT,
   task_id TEXT,
   worktree_path TEXT,
@@ -2386,6 +2392,8 @@ const SESSION_ADDED_COLUMNS: Record<string, string> = {
   harness: "TEXT",
   // Card 2ef54430: pinned codex model-provider endpoint (JSON). Nullable; NULL on every legacy row.
   codex_provider: "TEXT",
+  // Card dd0f334b: pinned read-only Thunderbird folder allowlist (JSON). Nullable; NULL on every legacy row.
+  mail_access: "TEXT",
   parent_session_id: "TEXT",
   task_id: "TEXT",
   worktree_path: "TEXT",
@@ -2533,6 +2541,8 @@ const PROFILE_ADDED_COLUMNS: Record<string, string> = {
   harness: "TEXT",
   // Card 2ef54430: opt-in codex model-provider endpoint (JSON). Nullable; legacy rows = NULL = none.
   codex_provider: "TEXT",
+  // Card dd0f334b: human-chosen read-only Thunderbird folder allowlist (JSON). Nullable; legacy rows = NULL.
+  mail_access: "TEXT",
 };
 
 /** Columns added to `schedules` after phase-2; applied to existing DBs by migrateSchedules(). */
@@ -7768,8 +7778,8 @@ export class Db {
   }
   insertProfile(p: Profile): void {
     this.db.prepare(
-      `INSERT INTO profiles (id,name,role,description,allow_delta,skills,model,icon,browser_testing,document_conversion,vault_write,restricted_tools,no_commit,harness,codex_provider)
-       VALUES (@id,@name,@role,@description,@allowDelta,@skills,@model,@icon,@browserTesting,@documentConversion,@vaultWrite,@restrictedTools,@noCommit,@harness,@codexProvider)`,
+      `INSERT INTO profiles (id,name,role,description,allow_delta,skills,model,icon,browser_testing,document_conversion,vault_write,restricted_tools,no_commit,harness,codex_provider,mail_access)
+       VALUES (@id,@name,@role,@description,@allowDelta,@skills,@model,@icon,@browserTesting,@documentConversion,@vaultWrite,@restrictedTools,@noCommit,@harness,@codexProvider,@mailAccess)`,
     ).run({
       id: p.id, name: p.name, role: p.role ?? null, description: p.description,
       // string[] columns persist as JSON text; skills NULL means "deliver all".
@@ -7783,6 +7793,7 @@ export class Db {
       noCommit: p.noCommit ? 1 : 0, // boolean ↔ INTEGER; absent ⇒ 0 (off)
       harness: p.harness ?? null, // NULL = "claude" (absent ⇒ today's only harness)
       codexProvider: p.codexProvider ? JSON.stringify(p.codexProvider) : null, // card 2ef54430; NULL = none
+      mailAccess: serializeMailAccess(p.mailAccess), // card dd0f334b; NULL = no mail access
       // COMPILE-TIME FIELD TOTALITY (card 4dfa3c04, extending 635e347e's write-path coverage down to the
       // DB-binding layer itself): forces every key of Profile (id included — this literal binds it too)
       // to be named above. Unlike validate.ts's Omit<Profile,"id"> literal, this one binds `id` as well,
@@ -7816,11 +7827,42 @@ export class Db {
       harness: { column: "harness", value: patch.harness === undefined ? undefined : patch.harness ?? null },
       // Card 2ef54430: undefined leaves the column, null (an explicit clear) writes NULL.
       codexProvider: { column: "codex_provider", value: patch.codexProvider === undefined ? undefined : patch.codexProvider === null ? null : JSON.stringify(patch.codexProvider) },
+      // Card dd0f334b: undefined leaves the column, null / an empty list writes NULL (no mail access).
+      mailAccess: { column: "mail_access", value: patch.mailAccess === undefined ? undefined : serializeMailAccess(patch.mailAccess) },
     } satisfies Record<keyof Omit<Profile, "id">, { column: string; value: unknown }>;
     const entries = Object.values(bindings).filter((b) => b.value !== undefined);
     if (entries.length === 0) return;
     const set = entries.map((b) => `${b.column} = ?`).join(", ");
     this.db.prepare(`UPDATE profiles SET ${set} WHERE id = ?`).run(...entries.map((b) => b.value), id);
+    if (patch.mailAccess !== undefined) this.narrowSessionMailAccessForProfile(id);
+  }
+  /**
+   * REVOCATION (card dd0f334b): a profile edit that NARROWS or clears `mailAccess` takes effect on the sessions
+   * already pinned under that profile AT ONCE (the loom-mail router re-reads the row on every call), and an edit
+   * NEVER widens one — each pinned row becomes pinned ∩ profile, so a folder added to the profile reaches only
+   * sessions spawned afterwards (or a human re-pin). Runs inside `updateProfile`, the one write chokepoint every
+   * REST/MCP/customization edit goes through, so no caller can forget it. Returns the rows changed.
+   *
+   * @decision dd0f334b — never replace the intersection with a plain copy of the profile value: that would turn
+   * every profile edit into a live widening of an already-granted session.
+   */
+  narrowSessionMailAccessForProfile(profileId: string): number {
+    const profile = this.getProfile(profileId);
+    const allowed = new Set((profile?.mailAccess?.folders ?? []).map((f) => `${f.account}\u0000${f.path}`));
+    const rows = this.db.prepare(
+      "SELECT s.id AS id, s.mail_access AS mail_access FROM sessions s JOIN agents a ON a.id = s.agent_id WHERE a.profile_id = ? AND s.mail_access IS NOT NULL",
+    ).all(profileId) as Array<{ id: string; mail_access: string }>;
+    let changed = 0;
+    for (const r of rows) {
+      const pinned = parseMailAccessColumn(r.mail_access);
+      const next = pinned ? { folders: pinned.folders.filter((f) => allowed.has(`${f.account}\u0000${f.path}`)) } : null;
+      const nextSerialized = serializeMailAccess(next);
+      if (nextSerialized === r.mail_access) continue;
+      this.db.prepare("UPDATE sessions SET mail_access = ? WHERE id = ?").run(nextSerialized, r.id);
+      this.notifySessionChanged(r.id);
+      changed++;
+    }
+    return changed;
   }
   /**
    * Card 7f6c1cbb: demote every stored `operator`-role session row to plain (NULL role). The role was
@@ -7844,7 +7886,10 @@ export class Db {
    * `profiles/grantReach.ts`'s compute/file helpers — this method itself has no widening logic.
    */
   deleteProfile(id: string): void {
+    // A deleted profile grants nothing: with the row gone `allowed` is empty, so the narrowing below clears every
+    // mail allowlist still pinned under it (agents keep their dangling profile_id, which is the join it uses).
     this.db.prepare("DELETE FROM profiles WHERE id = ?").run(id);
+    this.narrowSessionMailAccessForProfile(id);
   }
   /**
    * Read a profile's bundled-customization `base` snapshot (raw JSON text of the shipped def at last
@@ -8254,12 +8299,12 @@ export class Db {
       `INSERT INTO sessions (
          id,project_id,agent_id,engine_session_id,title,cwd,process_state,resumability,busy,
          created_at,last_activity,last_error,
-         role,browser_testing,document_conversion,vault_write,restricted_tools,no_commit,skills,connections,capabilities,harness,codex_provider,parent_session_id,task_id,worktree_path,branch,review_base_sha,cut_base_sha,review_of_task_id,repo_key,gen,recycled_from,
+         role,browser_testing,document_conversion,vault_write,restricted_tools,no_commit,skills,connections,capabilities,harness,codex_provider,mail_access,parent_session_id,task_id,worktree_path,branch,review_base_sha,cut_base_sha,review_of_task_id,repo_key,gen,recycled_from,
          ctx_input_tokens,ctx_turns,ctx_updated_at,model,rate_limited_until,rate_limit_deadline,scheduled_spawn,forced_plain)
        VALUES (
          @id,@projectId,@agentId,@engineSessionId,@title,@cwd,@processState,@resumability,@busy,
          @createdAt,@lastActivity,@lastError,
-         @role,@browserTesting,@documentConversion,@vaultWrite,@restrictedTools,@noCommit,@skills,@connections,@capabilities,@harness,@codexProvider,@parentSessionId,@taskId,@worktreePath,@branch,@reviewBaseSha,@cutBaseSha,@reviewOfTaskId,@repoKey,@gen,@recycledFrom,
+         @role,@browserTesting,@documentConversion,@vaultWrite,@restrictedTools,@noCommit,@skills,@connections,@capabilities,@harness,@codexProvider,@mailAccess,@parentSessionId,@taskId,@worktreePath,@branch,@reviewBaseSha,@cutBaseSha,@reviewOfTaskId,@repoKey,@gen,@recycledFrom,
          @ctxInputTokens,@ctxTurns,@ctxUpdatedAt,@model,@rateLimitedUntil,@rateLimitDeadline,@scheduledSpawn,@forcedPlain)`,
     ).run({
       ...s,
@@ -8287,6 +8332,7 @@ export class Db {
       browserTesting: s.browserTesting ? 1 : 0, // off (0) on every plain session literal
       documentConversion: s.documentConversion ? 1 : 0, // off (0) on every plain session literal
       vaultWrite: s.vaultWrite ? 1 : 0, // off (0) on every plain session literal
+      mailAccess: serializeMailAccess(s.mailAccess), // card dd0f334b: NULL = no mail access on every plain session literal
       restrictedTools: s.restrictedTools ? 1 : 0, // off (0) on every plain session literal
       noCommit: s.noCommit ? 1 : 0, // off (0) on every plain session literal
       scheduledSpawn: s.scheduledSpawn ? 1 : 0, // off (0) on every non-scheduler session literal
@@ -8486,7 +8532,7 @@ export class Db {
   setSessionCapabilitySurface(id: string, patch: {
     browserTesting?: boolean; documentConversion?: boolean;
     capabilities?: CapabilityGrant[]; restrictedTools?: boolean; noCommit?: boolean;
-    skills?: string[] | null; connections?: string[]; vaultWrite?: boolean;
+    skills?: string[] | null; connections?: string[]; vaultWrite?: boolean; mailAccess?: MailAccess | null;
   }): void {
     const cols: Record<string, unknown> = {
       browser_testing: patch.browserTesting === undefined ? undefined : patch.browserTesting ? 1 : 0,
@@ -8497,6 +8543,7 @@ export class Db {
       capabilities: patch.capabilities === undefined ? undefined : JSON.stringify(patch.capabilities),
       connections: patch.connections === undefined ? undefined : JSON.stringify(patch.connections),
       vault_write: patch.vaultWrite === undefined ? undefined : patch.vaultWrite ? 1 : 0,
+      mail_access: patch.mailAccess === undefined ? undefined : serializeMailAccess(patch.mailAccess),
     };
     const names = Object.keys(cols).filter((k) => cols[k] !== undefined);
     if (names.length === 0) return;
@@ -13108,7 +13155,29 @@ function toProfile(r0: unknown): Profile {
     // multi-harness epic Phase 1 (card 353f6dc4): NULL ⇒ undefined = "claude" (today's only harness).
     harness: (r.harness as "claude" | "codex" | null) ?? undefined,
     codexProvider: parseCodexProviderColumn(r.codex_provider),
+    mailAccess: parseMailAccessColumn(r.mail_access),
   };
+}
+/**
+ * Card dd0f334b: the mail allowlist as stored JSON. An absent/empty list is stored as NULL (never `{"folders":[]}`)
+ * so "no access" has ONE representation. Folder entries are re-validated structurally on read AND write.
+ */
+export function serializeMailAccess(m: MailAccess | null | undefined): string | null {
+  const folders = m?.folders?.filter((f) => typeof f?.account === "string" && typeof f?.path === "string") ?? [];
+  return folders.length > 0 ? JSON.stringify({ folders: folders.map((f) => ({ account: f.account, path: f.path })) }) : null;
+}
+/**
+ * FAIL CLOSED: NULL, empty, or ANY malformed/unexpected stored value reads as `undefined` (no mail access) —
+ * the opposite default of the codex provider sentinel, because here "no value" is the safe direction.
+ */
+export function parseMailAccessColumn(raw: unknown): MailAccess | undefined {
+  if (typeof raw !== "string" || !raw) return undefined;
+  try {
+    const v = JSON.parse(raw) as { folders?: unknown };
+    if (!v || !Array.isArray(v.folders)) return undefined;
+    const folders = v.folders.filter((f): f is { account: string; path: string } => !!f && typeof f.account === "string" && typeof f.path === "string");
+    return folders.length > 0 ? { folders } : undefined;
+  } catch { return undefined; }
 }
 /** Card 2ef54430: NULL / empty reads as undefined (no custom provider); a NON-empty malformed value reads as an always-invalid sentinel so the spawn fails closed. */
 function parseCodexProviderColumn(raw: unknown): CodexProvider | undefined {
@@ -13156,6 +13225,8 @@ function toSession(r0: unknown): Session {
     // pinned vendor-CLI selection (multi-harness epic Phase 1, card 353f6dc4); NULL ⇒ undefined = "claude".
     harness: (r.harness as "claude" | "codex" | null) ?? undefined,
     codexProvider: parseCodexProviderColumn(r.codex_provider),
+    // Card dd0f334b: pinned read-only Thunderbird allowlist; NULL/malformed ⇒ undefined (no mail access).
+    mailAccess: parseMailAccessColumn(r.mail_access),
     parentSessionId: (r.parent_session_id as string) ?? null,
     taskId: (r.task_id as string) ?? null,
     worktreePath: (r.worktree_path as string) ?? null,

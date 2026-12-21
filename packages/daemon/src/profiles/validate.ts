@@ -1,8 +1,27 @@
 import { z } from "zod";
 import type { Profile, ProfileWideningFields, SessionRole } from "@loom/shared";
 import { AGENT_FORBIDDEN_PROFILE_KEYS, RETIRED_PROFILE_CREDENTIAL_KEYS } from "@loom/shared";
-import { CODEX_RESTRICTED_TOOLS_REASON, codexStdioCapabilityReason, codexStdioOffenders, TRANSCRIPT_ROOT_DENY_ROLES, codexTranscriptRoleUnsupportedReason } from "./codex-compat.js";
+import { CODEX_MAIL_ACCESS_REASON, CODEX_RESTRICTED_TOOLS_REASON, codexStdioCapabilityReason, codexStdioOffenders, TRANSCRIPT_ROOT_DENY_ROLES, codexTranscriptRoleUnsupportedReason } from "./codex-compat.js";
 import { codexProviderShapeError } from "./codex-provider.js";
+import { folderPathSegments } from "../mail/thunderbird.js";
+
+/** Card dd0f334b: structural check of a mail allowlist (folder-path shape; never touches disk). */
+export function mailAccessShapeError(m: { folders: ReadonlyArray<{ account: string; path: string }> }): string | null {
+  const seen = new Set<string>();
+  for (const f of m.folders) {
+    if (!folderPathSegments(f.path)) return `mailAccess folder path ${JSON.stringify(f.path)} is not a valid folder path (no empty, "." or ".." segments, no backslashes or reserved characters)`;
+    if (/[\0]/.test(f.account)) return "mailAccess account id contains an invalid character";
+    const k = `${f.account}\u0000${f.path}`;
+    if (seen.has(k)) return `mailAccess lists the folder ${JSON.stringify(f.path)} of one account twice`;
+    seen.add(k);
+  }
+  return null;
+}
+
+/** Card dd0f334b: a codex-harness profile may not carry a mail allowlist (v1). */
+export function mailCodexUnsupportedError(harness: string | undefined | null): string | null {
+  return harness === "codex" ? CODEX_MAIL_ACCESS_REASON : null;
+}
 
 /**
  * The ONE spelling of the harness enum's runtime values. Shared by the profile validator below and the
@@ -120,6 +139,12 @@ const profileSchema = z
       baseUrl: z.string().optional(),
       connectionId: z.string().optional(),
     }).strict().nullable().optional(), // null = clear (updateProfile: undefined leaves the column, null clears it)
+    // Card dd0f334b: the human-chosen read-only Thunderbird folder allowlist. Human-only
+    // (AGENT_FORBIDDEN_PROFILE_KEYS): it grants an agent read access to the owner's private mail. Shape
+    // rules (folder-path segments, no traversal shapes) live in `mailAccessShapeError`. null = clear.
+    mailAccess: z.object({
+      folders: z.array(z.object({ account: z.string().min(1).max(300), path: z.string().min(1).max(1024) }).strict()).max(200),
+    }).strict().nullable().optional(),
   })
   .strict();
 
@@ -176,6 +201,7 @@ const AGENT_FORBIDDEN_PROFILE_KEY_REASONS: Record<(typeof AGENT_FORBIDDEN_PROFIL
   documentConversion: "it launches a host subprocess (markitdown) capability",
   allowDelta: "an unreviewed entry (e.g. \"Bash(*)\") widens a rig's spawn permission allowlist — the same trust class as gateCommand",
   codexProvider: "it points the codex harness at a model endpoint billed to a stored Connection's API key — a spend surface",
+  mailAccess: "it grants an agent read access to chosen folders of the owner's private Thunderbird mail",
 };
 
 /**
@@ -213,6 +239,7 @@ const AGENT_FORBIDDEN_PROFILE_KEY_CARRIED: Record<
   documentConversion: (existing) => !!existing.documentConversion,
   allowDelta: (existing) => existing.allowDelta.length > 0,
   codexProvider: (existing) => !!existing.codexProvider,
+  mailAccess: (existing) => (existing.mailAccess?.folders.length ?? 0) > 0,
 };
 
 /**
@@ -484,7 +511,7 @@ export function boundAgentCredentialGrantRoleChangeError(
  * non-empty allowDelta; browserTesting stays deliberately unchecked. See the decision record for why.
  */
 export function agentAssignableProfileError(
-  profile: Pick<Profile, "role" | "vaultWrite" | "documentConversion" | "harness" | "allowDelta"> & Partial<Pick<Profile, "codexProvider">>,
+  profile: Pick<Profile, "role" | "vaultWrite" | "documentConversion" | "harness" | "allowDelta"> & Partial<Pick<Profile, "codexProvider" | "mailAccess">>,
   opts?: { allowElevatedRoles?: boolean; skipRoleCheck?: boolean; humanAuthorized?: boolean },
 ): string | null {
   if (!opts?.allowElevatedRoles && !opts?.skipRoleCheck && profile.role != null && LOCKED_PROFILE_ROLES.has(profile.role)) {
@@ -504,6 +531,9 @@ export function agentAssignableProfileError(
   // named on its own so this predicate stays correct if that coupling is ever relaxed.
   if (profile.codexProvider) {
     return "cannot assign profile: it carries a codexProvider (a model endpoint billed to a stored connection's key) — human-only, via the Profiles UI / REST";
+  }
+  if (profile.mailAccess && profile.mailAccess.folders.length > 0) {
+    return "cannot assign profile: it carries mailAccess (read access to chosen folders of the owner's private Thunderbird mail) — human-only, via the Profiles UI / REST";
   }
   if (profile.allowDelta && profile.allowDelta.length > 0) {
     return "cannot assign profile: it carries a non-empty allowDelta (widens the rig's spawn permission allowlist — the same trust class as gateCommand) — human-only, via the Profiles UI / REST";
@@ -703,6 +733,12 @@ export function validateProfile(
     const providerError = codexProviderShapeError(d.codexProvider);
     if (providerError) return { ok: false, error: providerError };
   }
+  // Card dd0f334b: the mail allowlist must be well-formed, and a codex-harness profile may not carry one (v1:
+  // loom-mail is an in-daemon HTTP MCP the codex harness is not wired to; refuse at save, never mount nothing).
+  if (d.mailAccess && d.mailAccess.folders.length > 0) {
+    const mailError = mailAccessShapeError(d.mailAccess) ?? mailCodexUnsupportedError(d.harness);
+    if (mailError) return { ok: false, error: mailError };
+  }
   // COMPILE-TIME FIELD TOTALITY (card 1059b3b9): the `satisfies Record<keyof Omit<Profile,"id">,
   // unknown>` below forces every key of Omit<Profile,"id"> to be named in this literal — the write-path
   // counterpart of entityRowFields.ts's `PROFILE_FIELDS: Record<keyof Profile, 1>` on the READ path. A
@@ -746,6 +782,8 @@ export function validateProfile(
       // Card 2ef54430: normalized to null (not undefined) so an explicit clear reaches updateProfile, whose
       // undefined means "leave the column as-is"; toProfile maps a stored NULL back to absent.
       codexProvider: d.codexProvider ?? null,
+      // Card dd0f334b: normalized to null (an empty list is "none") so an explicit clear reaches updateProfile.
+      mailAccess: d.mailAccess && d.mailAccess.folders.length > 0 ? d.mailAccess : null,
     } satisfies Record<keyof Omit<Profile, "id">, unknown>,
   };
 }

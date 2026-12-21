@@ -23,7 +23,7 @@
 import { test as base, type Locator, type Page } from "@playwright/test";
 import { type ChildProcess, execFileSync, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -653,6 +653,22 @@ export const test = base.extend<{ loomPage: Page; autoIsolation: void }, { loomD
     const seedRoot = path.join(scratchRoot, "seed");
     mkdirSync(seedRoot, { recursive: true });
 
+    // Card dd0f334b: a SYNTHETIC Thunderbird profile (invented example.test names, empty mbox files) for the
+    // Profiles mail-access picker spec, handed to the daemon via the human-only LOOM_THUNDERBIRD_PROFILE override
+    // so `GET /api/mail/thunderbird` never touches a real profile. Inert for every other spec.
+    const tbProfile = path.join(scratchRoot, "thunderbird-profile");
+    mkdirSync(path.join(tbProfile, "ImapMail", "imap.example.test", "INBOX.sbd"), { recursive: true });
+    writeFileSync(path.join(tbProfile, "prefs.js"), [
+      'user_pref("mail.account.account1.server", "server1");',
+      'user_pref("mail.server.server1.type", "imap");',
+      'user_pref("mail.server.server1.hostname", "imap.example.test");',
+      'user_pref("mail.server.server1.userName", "alice");',
+      'user_pref("mail.server.server1.name", "Alice IMAP");',
+      'user_pref("mail.server.server1.directory-rel", "[ProfD]ImapMail/imap.example.test");',
+      "",
+    ].join("\n"));
+    for (const f of ["INBOX", "Secret", path.join("INBOX.sbd", "Receipts")]) writeFileSync(path.join(tbProfile, "ImapMail", "imap.example.test", f), "");
+
     // 1. Pre-stamp the first-run marker BEFORE the daemon ever boots against this LOOM_HOME.
     execFileSync(process.execPath, [PRESTAMP_SCRIPT], {
       env: { ...process.env, LOOM_HOME: loomHome, LOOM_TEST: "1" },
@@ -674,6 +690,7 @@ export const test = base.extend<{ loomPage: Page; autoIsolation: void }, { loomD
         USERPROFILE: userHome,
         LOOM_PORT: "0",
         LOOM_WEB_DIST: WEB_DIST,
+        LOOM_THUNDERBIRD_PROFILE: tbProfile,
         LOOM_DEV: "0",
         LOOM_SCHEDULER_ENABLED: "0",
         LOOM_PYTHON_NO_PROVISION: "1",

@@ -56,6 +56,9 @@ export function driftChanges(d: SessionGrantDrift): DriftChange[] {
   if (d.vaultWrite.pinned !== d.vaultWrite.current) {
     out.push({ key: "vaultWrite", loosening: false, text: d.vaultWrite.current ? "vault write newly granted" : "vault write revoked" });
   }
+  if (d.mailAccess.pinned !== d.mailAccess.current) {
+    out.push({ key: "mailAccess", loosening: false, text: `${d.mailAccess.pinned} → ${d.mailAccess.current} mail folders readable` });
+  }
   if (d.restrictedTools.pinned !== d.restrictedTools.current) {
     out.push(d.restrictedTools.current
       ? { key: "restrictedTools", loosening: false, text: "tool restriction turned ON" }
