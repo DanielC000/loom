@@ -7,7 +7,7 @@ import type { Db, StoredQuestionAttachment } from "../db.js";
 import { resolveAlias } from "./arg-alias.js";
 import { PROFILE_FIELD_NAMES } from "../profiles/validate.js";
 import { isValidCredentialEnvVarName, describeReservedEnvVarNames } from "../keys/credentialSessionEnv.js";
-import { SPILL_INLINE_BUDGET_CHARS } from "../spill.js";
+import { SPILL_INLINE_BUDGET_CHARS, spillTextIfLarge } from "../spill.js";
 import { questionAttachmentDir } from "../paths.js";
 import { prepareQuestionAttachments, type AttachmentInput } from "./attachments.js";
 
@@ -484,17 +484,77 @@ export function computeFulfillment(db: Db, q: Question): { state: "unknown" | "u
  * "permission" entry also surfaces `fulfillment: {state, detail}` (card 3880f783, `computeFulfillment`) —
  * whether the authorized write was actually OBSERVED to happen, computed fresh from `db` on every call.
  */
-export function questionPullItem(q: Question, db: Db): Record<string, unknown> {
+export function questionPullItem(q: Question, db: Db, noteFile?: string | null): Record<string, unknown> {
   if (q.type === "credential") {
     return { questionId: q.id, title: q.title, type: q.type, ack: credentialAck(q), attachments: q.attachments };
   }
   if (q.type === "permission") {
     return {
-      questionId: q.id, title: q.title, type: q.type, approved: q.chosenOption === PERMISSION_ANSWERS[0], note: q.note,
+      questionId: q.id, title: q.title, type: q.type, approved: q.chosenOption === PERMISSION_ANSWERS[0], ...noteFields(q.note, noteFile),
       ...permissionGrant(q), fulfillment: computeFulfillment(db, q), attachments: q.attachments,
     };
   }
-  return { questionId: q.id, title: q.title, type: q.type, chosenOption: q.chosenOption, note: q.note, attachments: q.attachments };
+  return { questionId: q.id, title: q.title, type: q.type, chosenOption: q.chosenOption, ...noteFields(q.note, noteFile), attachments: q.attachments };
+}
+
+/**
+ * Longest answer `note` any Requests read tool inlines, in chars. An owner's answer can be a pasted
+ * document; past this the read surfaces return a `[TRUNCATED n of m chars]` excerpt plus `noteChars`
+ * (the full length), and — where the full text is needed (`question_pull`, `task_request_get`) — a
+ * `noteFile` pointing at the verbatim UTF-8 text in the CALLER's own Loom scratch dir. Sized well under
+ * {@link SPILL_INLINE_BUDGET_CHARS} so a few such notes still fit one pull / one list page.
+ */
+export const NOTE_INLINE_MAX_CHARS = 12_000;
+
+/**
+ * Hard cap on an owner's answer `note` at the human REST answer route, in chars. Sized for the largest
+ * legitimate answer (a pasted spec/log of ~40K words) with room to spare, yet far below the 465k-char
+ * paste that was lost; anything bigger is refused 413 instead of being stored.
+ */
+export const REQUEST_ANSWER_NOTE_MAX_CHARS = 200_000;
+/** Fastify body limit for the answer route: the note cap at 4 UTF-8 bytes/char worst case, plus slack. */
+export const REQUEST_ANSWER_BODY_LIMIT_BYTES = 1_048_576 + REQUEST_ANSWER_NOTE_MAX_CHARS * 4;
+
+const NOTE_SPILL_SUBDIR = "request-note-spills";
+
+/** `{note}` as-is when within budget (byte-identical to the unbounded shape); otherwise the excerpt with its
+ *  `[TRUNCATED n of m chars]` marker, plus `noteChars` and (when given) `noteFile`. Never logs the content. */
+function noteFields(note: string | null, noteFile?: string | null): Record<string, unknown> {
+  if (note === null || note.length <= NOTE_INLINE_MAX_CHARS) return { note };
+  let cut = NOTE_INLINE_MAX_CHARS;
+  const last = note.charCodeAt(cut - 1);
+  if (last >= 0xd800 && last <= 0xdbff) cut -= 1; // never split a surrogate pair
+  const where = noteFile ? ` — full text at noteFile` : ` — full text not available inline`;
+  return {
+    note: `${note.slice(0, cut)}\n[TRUNCATED ${cut} of ${note.length} chars${where}]`,
+    noteChars: note.length,
+    ...(noteFile ? { noteFile } : {}),
+  };
+}
+
+/** Write an oversized `note` verbatim (UTF-8) to the caller's own scratch dir and verify it landed. Returns the
+ *  file path, `null` when within budget (nothing to spill), or `undefined` when the spill FAILED. */
+function spillNote(sessionId: string, questionId: string, note: string): string | null | undefined {
+  try {
+    const r = spillTextIfLarge(sessionId, NOTE_SPILL_SUBDIR, `${questionId}.txt`, note, NOTE_INLINE_MAX_CHARS);
+    if (r.inline) return null;
+    if (fs.statSync(r.file).size !== Buffer.byteLength(note, "utf8")) return undefined;
+    return r.file;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The `note` fragment appended to a question_pull result (shared by both routers' callers). */
+export function pullResultNote(remaining: number, spillFailedIds: string[]): string | undefined {
+  const parts: string[] = [];
+  if (remaining - spillFailedIds.length > 0) {
+    parts.push(`${remaining - spillFailedIds.length} more answered request(s) exist but didn't fit this pull's inline budget — they stay 'answered' (not lost, not re-nudged); call question_pull again to fetch them.`);
+  }
+  if (spillFailedIds.length > 0) {
+    parts.push(`${spillFailedIds.length} answered request(s) (${spillFailedIds.join(", ")}) carry a note too large to inline and could not be written to your scratch dir, so they were NOT consumed — they stay 'answered'. Retry question_pull later, or read one non-consumingly with task_request_get.`);
+  }
+  return parts.length > 0 ? parts.join(" ") : undefined;
 }
 
 /**
@@ -525,13 +585,28 @@ export const QUESTION_PULL_BUDGET_CHARS = SPILL_INLINE_BUDGET_CHARS;
  * purged out from under it.
  */
 export function pullQuestionsForAgent(
-  db: Db, agentId: string, consumedAt: string,
-): { items: Record<string, unknown>[]; consumedIds: string[]; remaining: number } {
+  db: Db, agentId: string, consumedAt: string, callerSessionId: string,
+): { items: Record<string, unknown>[]; consumedIds: string[]; remaining: number; spillFailedIds: string[] } {
+  // ORDER IS THE SAFETY PROPERTY: an over-budget note is written verbatim to the CALLER's scratch dir
+  // from inside `sizeOf`, i.e. BEFORE the DB layer flips that row to 'consumed'. A failed spill returns
+  // null, which leaves the row 'answered' (un-consumed) so it can be pulled again.
+  const files = new Map<string, string>();
+  const spillFailedIds: string[] = [];
   const { consumed, remaining } = db.pullAnsweredQuestionsForAgentBounded(
     agentId, consumedAt, QUESTION_PULL_BUDGET_CHARS,
-    (q) => JSON.stringify(questionPullItem(q, db)).length,
+    (q) => {
+      if (q.note !== null && q.note.length > NOTE_INLINE_MAX_CHARS && !files.has(q.id)) {
+        const file = spillNote(callerSessionId, q.id, q.note);
+        if (file === undefined) { if (!spillFailedIds.includes(q.id)) spillFailedIds.push(q.id); return null; }
+        if (file !== null) files.set(q.id, file);
+      }
+      return JSON.stringify(questionPullItem(q, db, files.get(q.id))).length;
+    },
   );
-  return { items: consumed.map((q) => questionPullItem(q, db)), consumedIds: consumed.map((q) => q.id), remaining };
+  return {
+    items: consumed.map((q) => questionPullItem(q, db, files.get(q.id))),
+    consumedIds: consumed.map((q) => q.id), remaining, spillFailedIds,
+  };
 }
 
 /**
@@ -546,7 +621,7 @@ export function pullQuestionsForAgent(
  * (`approved:false`, a fabricated credential ack) — surface `null`, so "never answered" is never misread
  * as "denied" or an empty ack.
  */
-export function questionAnswerByType(q: Question, db: Db): Record<string, unknown> {
+export function questionAnswerByType(q: Question, db: Db, noteFile?: string | null): Record<string, unknown> {
   const hasAnswer = q.state === "answered" || q.state === "consumed";
   // Card 432765ab — attachments are an ASK-time fact, independent of answer state/type, so every branch
   // surfaces the SAME `q.attachments` (the already-redacted public shape — see `toQuestion`'s own
@@ -556,11 +631,11 @@ export function questionAnswerByType(q: Question, db: Db): Record<string, unknow
   }
   if (q.type === "permission") {
     return {
-      approved: hasAnswer ? q.chosenOption === PERMISSION_ANSWERS[0] : null, note: q.note,
+      approved: hasAnswer ? q.chosenOption === PERMISSION_ANSWERS[0] : null, ...noteFields(q.note, noteFile),
       ...permissionGrant(q), fulfillment: computeFulfillment(db, q), attachments: q.attachments,
     };
   }
-  return { chosenOption: q.chosenOption, note: q.note, attachments: q.attachments };
+  return { chosenOption: q.chosenOption, ...noteFields(q.note, noteFile), attachments: q.attachments };
 }
 
 /**
@@ -578,13 +653,17 @@ export function questionAnswerByType(q: Question, db: Db): Record<string, unknow
  * credential ask, or a non-credential type) so callers don't have to branch on its absence; every field is
  * null/"none" when provisioning was never requested.
  */
-export function taskRequestGetItem(q: Question, db: Db): Record<string, unknown> {
+export function taskRequestGetItem(q: Question, db: Db, callerSessionId?: string): Record<string, unknown> {
+  // An oversized note is clamped inline; the full text goes to the caller's own scratch dir (a non-consuming
+  // read, so a failed spill just leaves the excerpt — nothing is lost, the note stays in the DB).
+  const file = callerSessionId && q.note !== null && q.note.length > NOTE_INLINE_MAX_CHARS
+    ? spillNote(callerSessionId, q.id, q.note) : null;
   return {
     id: q.id, type: q.type, title: q.title, body: q.body,
     options: q.options, recommendation: q.recommendation,
     state: q.state, taskId: q.taskId,
     createdAt: q.createdAt, answeredAt: q.answeredAt,
-    ...questionAnswerByType(q, db),
+    ...questionAnswerByType(q, db, file ?? null),
     provisioning: provisioningAudit(q),
     // question_cancel/dismiss — null unless state:"cancelled". Surfaced here (and in auditRequestItem
     // below) so a task/audit reader can tell WHY a request left the pending inbox without an answer.

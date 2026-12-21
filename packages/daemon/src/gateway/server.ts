@@ -69,7 +69,7 @@ import { runDoctor } from "../hosts/doctor.js";
 import type { HostRole } from "../hosts/types.js";
 import { sshApprovalAnswerNudge, sshApprovalConnectionId, sshApprovalNudgeTarget } from "../connections/sshApproval.js";
 import { performSshExec } from "../connections/sshExec.js";
-import { isSshApprovalAction } from "../mcp/questionTool.js";
+import { isSshApprovalAction, REQUEST_ANSWER_NOTE_MAX_CHARS, REQUEST_ANSWER_BODY_LIMIT_BYTES } from "../mcp/questionTool.js";
 import { listCapabilitySummaries, createCapabilityDef, deleteCapabilityDef, getCapabilityProvisionStatus, resolveCapabilityServer, updateCapabilityDefPassEnv, requirePassEnvKey, resetCapabilityProvisionStatus } from "../capabilities/registry.js";
 import { encryptSecret, decryptSecret, SecretKeyFileError, SecretKeyMissingError } from "../keys/envelope.js";
 import { readSecretKeyStatus, startFreshKey } from "../keys/secretKeyStatus.js";
@@ -7753,12 +7753,20 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     if (r.refused) return reply.code(409).send({ error: r.refused });
     return r;
   });
-  app.post("/api/questions/:id/answer", async (req, reply) => {
+  // An explicit body limit sized for the note cap below (Fastify's default would silently decide it), so an
+  // over-cap answer is refused with a message the UI can show instead of being stored unreadably (card 7553400c).
+  app.post("/api/questions/:id/answer", { bodyLimit: REQUEST_ANSWER_BODY_LIMIT_BYTES }, async (req, reply) => {
     const { id } = req.params as { id: string };
     const question = deps.db.getQuestion(id);
     if (!question) return reply.code(404).send({ error: "question not found" });
     if (question.state !== "pending")
       return reply.code(400).send({ error: `question is already ${question.state}, not pending` });
+    const rawNote = (req.body as { note?: unknown } | null | undefined)?.note;
+    if (typeof rawNote === "string" && rawNote.length > REQUEST_ANSWER_NOTE_MAX_CHARS) {
+      return reply.code(413).send({
+        error: `answer note is ${rawNote.length} chars — over the ${REQUEST_ANSWER_NOTE_MAX_CHARS}-char limit; shorten it, or save the long text as a file and refer to it from the note (nothing was submitted)`,
+      });
+    }
     const answeredAt = new Date().toISOString();
     // Requests-object generalization (card 695ebab0): the answer SHAPE branches by `type`. Every branch
     // still ends in a single human-only write (answerQuestion or, for credential, its own

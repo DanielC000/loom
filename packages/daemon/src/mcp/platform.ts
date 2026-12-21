@@ -22,7 +22,7 @@ import { isClaudeConfigDirEnvKey } from "../pty/claude-config.js";
 import { MODAL_RELEASE_REASON_MAX, validateModalReleaseReason } from "../pty/modal-hold-text.js";
 import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
 import { ALLOW_UNSAFE_DENY_ROOTS_ENV } from "../pty/permission-rules.js";
-import { QUESTION_ASK_INPUT_SHAPE, buildQuestionAsk, finalizeQuestionAsk, appendQuestionAskedEvent, pullQuestionsForAgent, cancelQuestionForAgent, amendQuestionForAgent, resolveQuestionForAgent, resolveOwnerTextForQuestionResolve, applySupersede, noticeOwnerActionAdvisory } from "./questionTool.js";
+import { QUESTION_ASK_INPUT_SHAPE, buildQuestionAsk, finalizeQuestionAsk, appendQuestionAskedEvent, pullQuestionsForAgent, pullResultNote, cancelQuestionForAgent, amendQuestionForAgent, resolveQuestionForAgent, resolveOwnerTextForQuestionResolve, applySupersede, noticeOwnerActionAdvisory } from "./questionTool.js";
 import { resolveAlias, strictShape } from "./arg-alias.js";
 import { instrumentServer } from "./call-record.js";
 import { isGitRepo } from "../git/reader.js";
@@ -3822,16 +3822,14 @@ export class PlatformMcpRouter {
         if (!asker) return ok({ error: "session not found" });
         // card 91fef05a: BOUNDED, NO-LOSS pull — see pullQuestionsForAgent's own doc. `remaining` rows
         // stay exactly 'answered' (never touched here), so their push-nudges stay live too.
-        const { items, consumedIds, remaining } = pullQuestionsForAgent(db, asker.agentId, new Date().toISOString());
+        const { items, consumedIds, remaining, spillFailedIds } = pullQuestionsForAgent(db, asker.agentId, new Date().toISOString(), callerSessionId);
         // Purge any OTHER still-queued answer-nudge for a question this same pull just consumed — mirrors
         // the manager path's card bbc46336 follow-up (see orchestration.ts question_pull). Never touches a
         // `remaining` row's nudge — that row is still 'answered', still worth re-nudging.
         if (consumedIds.length > 0) {
           sessions.purgeAnsweredQuestionNudges(callerSessionId, consumedIds);
         }
-        const note = remaining > 0
-          ? `${remaining} more answered request(s) exist but didn't fit this pull's inline budget — they stay 'answered' (not lost, not re-nudged); call question_pull again to fetch them.`
-          : undefined;
+        const note = pullResultNote(remaining, spillFailedIds);
         return ok(note !== undefined ? { questions: items, remaining, note } : { questions: items, remaining });
       },
     );

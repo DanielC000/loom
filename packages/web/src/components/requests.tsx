@@ -1163,7 +1163,7 @@ function DecisionControl({ q }: { q: QuestionInboxItem }) {
         <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3}
           placeholder={hasOptions ? "add context for the manager…" : "your decision — e.g. “go ahead”, “hold off, do X first”…"}
           style={textareaStyle} />
-        <SubmitRow label="Submit answer" disabled={!canSubmit} pending={answer.isPending} success={answer.isSuccess} onSubmit={() => answer.mutate()} />
+        <SubmitRow label="Submit answer" disabled={!canSubmit} pending={answer.isPending} success={answer.isSuccess} onSubmit={() => answer.mutate()} error={answer.error} />
       </Panel>
     </div>
   );
@@ -1181,7 +1181,7 @@ function InputControl({ q }: { q: QuestionInboxItem }) {
       <SectionLabel style={{ margin: 0 }}>Your answer (required)</SectionLabel>
       <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={4}
         placeholder="type your answer…" style={textareaStyle} />
-      <SubmitRow label="Submit answer" disabled={note.trim().length === 0} pending={answer.isPending} success={answer.isSuccess} onSubmit={() => answer.mutate()} />
+      <SubmitRow label="Submit answer" disabled={note.trim().length === 0} pending={answer.isPending} success={answer.isSuccess} onSubmit={() => answer.mutate()} error={answer.error} />
     </Panel>
   );
 }
@@ -1270,6 +1270,7 @@ function PermissionControl({ q }: { q: QuestionInboxItem }) {
           <span style={{ fontSize: fs.sm, color: color.text3 }}>Sends your decision to agent <span style={{ fontFamily: font.mono }}>{q.sessionId.slice(0, 8)}</span>.</span>
         </div>
         {(authorize.isSuccess || deny.isSuccess) && <span style={{ fontSize: fs.sm, color: color.liveFg }}>✓ answered — the manager was nudged to pull it.</span>}
+        {!answered && !!(authorize.error ?? deny.error) && <span role="alert" data-testid="answer-error" style={{ fontSize: fs.sm, color: color.danger }}>Not submitted: {errorText(authorize.error ?? deny.error)}</span>}
       </Panel>
     </div>
   );
@@ -1329,8 +1330,8 @@ function CredentialControl({ q }: { q: QuestionInboxItem }) {
 }
 
 // The shared submit row (decision / input): a primary button + a one-line explainer + a success flash.
-function SubmitRow({ label, disabled, pending, success, onSubmit }:
-  { label: string; disabled: boolean; pending: boolean; success: boolean; onSubmit: () => void }) {
+function SubmitRow({ label, disabled, pending, success, onSubmit, error }:
+  { label: string; disabled: boolean; pending: boolean; success: boolean; onSubmit: () => void; error?: unknown }) {
   return (
     <>
       <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -1338,6 +1339,7 @@ function SubmitRow({ label, disabled, pending, success, onSubmit }:
         <span style={{ fontSize: fs.sm, color: color.text3 }}>Records your answer and nudges the manager to pull it.</span>
       </div>
       {success && <span style={{ fontSize: fs.sm, color: color.liveFg }}>✓ answered — the manager was nudged to pull it.</span>}
+      {!!error && !success && <span role="alert" data-testid="answer-error" style={{ fontSize: fs.sm, color: color.danger }}>Not submitted: {errorText(error)}</span>}
     </>
   );
 }

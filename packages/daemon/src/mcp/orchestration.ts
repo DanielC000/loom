@@ -6,7 +6,7 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
 import { contextWindowForModel, contextPercentFor, resolveConfig, resolveProfile, QUESTION_STATES, QUESTION_TYPES, type SessionRole, type KanbanColumn, type Session, type OrchestrationEvent, type GateType } from "@loom/shared";
-import { QUESTION_ASK_INPUT_SHAPE, buildQuestionAsk, finalizeQuestionAsk, appendQuestionAskedEvent, pullQuestionsForAgent, auditRequestItem, pageRequests, cancelQuestionForAgent, amendQuestionForAgent, resolveQuestionForAgent, resolveOwnerTextForQuestionResolve, applySupersede, noticeOwnerActionAdvisory } from "./questionTool.js";
+import { QUESTION_ASK_INPUT_SHAPE, buildQuestionAsk, finalizeQuestionAsk, appendQuestionAskedEvent, pullQuestionsForAgent, pullResultNote, auditRequestItem, pageRequests, cancelQuestionForAgent, amendQuestionForAgent, resolveQuestionForAgent, resolveOwnerTextForQuestionResolve, applySupersede, noticeOwnerActionAdvisory } from "./questionTool.js";
 import { DEFAULT_REQUESTS_LIST_CAP } from "./audit.js";
 // Card 40f4cae9 — the `fields:[...]` projection carried forward from `tasks_list` (card 23fde5f8): reuse
 // the SAME generic `pickFields` (mcp/tasks.ts) rather than writing a second projector — see that
@@ -4713,7 +4713,7 @@ export class OrchestrationMcpRouter {
         if (!asker) return ok({ error: "session not found" });
         // card 91fef05a: BOUNDED, NO-LOSS pull — see pullQuestionsForAgent's own doc. `remaining` rows
         // stay exactly 'answered' (never touched here), so their push-nudges stay live too.
-        const { items, consumedIds, remaining } = pullQuestionsForAgent(db, asker.agentId, new Date().toISOString());
+        const { items, consumedIds, remaining, spillFailedIds } = pullQuestionsForAgent(db, asker.agentId, new Date().toISOString(), managerSessionId);
         // Purge any OTHER still-queued answer-nudge for a question this same pull just consumed — a
         // multi-answer batch enqueues one nudge per answer, but this pull drains them all atomically, so
         // every nudge past the first is now stale (card bbc46336 follow-up). Does not touch the nudge for
@@ -4722,9 +4722,7 @@ export class OrchestrationMcpRouter {
         if (consumedIds.length > 0) {
           sessions.purgeAnsweredQuestionNudges(managerSessionId, consumedIds);
         }
-        const note = remaining > 0
-          ? `${remaining} more answered request(s) exist but didn't fit this pull's inline budget — they stay 'answered' (not lost, not re-nudged); call question_pull again to fetch them.`
-          : undefined;
+        const note = pullResultNote(remaining, spillFailedIds);
         return ok(note !== undefined ? { questions: items, remaining, note } : { questions: items, remaining });
       },
     );

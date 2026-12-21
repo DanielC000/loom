@@ -12229,7 +12229,7 @@ export class Db {
    * pull of the SAME agent lineage.
    */
   pullAnsweredQuestionsForAgentBounded(
-    agentId: string, consumedAt: string, budgetChars: number, sizeOf: (q: Question) => number,
+    agentId: string, consumedAt: string, budgetChars: number, sizeOf: (q: Question) => number | null,
   ): { consumed: Question[]; remaining: number } {
     return this.db.transaction((): { consumed: Question[]; remaining: number } => {
       // A `type:"notice"` row excludes itself (state = 'notice', never 'answered') — same as
@@ -12243,6 +12243,8 @@ export class Db {
       let used = 0;
       for (const r of rows) {
         const size = sizeOf(r);
+        // `null` = the caller could not make this row readable (a failed note spill): leave it 'answered'.
+        if (size === null) continue;
         if (consumed.length > 0 && used + size > budgetChars) break; // always take >=1
         consumed.push(r);
         used += size;

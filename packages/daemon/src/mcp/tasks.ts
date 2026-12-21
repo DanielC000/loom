@@ -1225,7 +1225,7 @@ function resolveProjectQuestionId(db: Db, projectId: string, id: string): Questi
  * returning a request tied to a different one.
  */
 export function getProjectTaskRequest(
-  db: Db, projectId: string, id: string, taskId?: string,
+  db: Db, projectId: string, id: string, taskId?: string, callerSessionId?: string,
 ): Record<string, unknown> | { error: string } {
   const resolved = resolveProjectQuestionId(db, projectId, id);
   if ("error" in resolved) return resolved;
@@ -1238,7 +1238,7 @@ export function getProjectTaskRequest(
     const linked = q.taskId === owned.id || (!!q.taskId && q.taskId.length === 8 && owned.id.startsWith(`${q.taskId}-`));
     if (!linked) return { error: "request is not connected to that task" };
   }
-  return taskRequestGetItem(q, db);
+  return taskRequestGetItem(q, db, callerSessionId);
 }
 
 // checkTitleHtmlEntities (card 267fd215) now lives in ../tasks/title-guard.js — a leaf module reused by

@@ -339,7 +339,7 @@ export class TaskMcpRouter {
           "from a request that doesn't exist anywhere.",
         inputSchema: strictShape({ id: z.string(), taskId: z.string().optional(), projectId: z.string().optional() }),
       },
-      async ({ id, taskId }) => ok(getProjectTaskRequest(db, projectId, id, taskId)),
+      async ({ id, taskId }) => ok(getProjectTaskRequest(db, projectId, id, taskId, sessionId)),
     );
     // An "assistant" (Companion) session gets NEITHER tool — its only card-write path is the separately
     // grant-checked `board_create`/`board_update` (companion/capabilities.ts, mounted on loom-orchestration),

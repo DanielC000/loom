@@ -131,7 +131,9 @@ try {
 
     const result = await pull();
     check("(C) the oversized row is STILL delivered in one pull (never withheld)", result.questions.length === 1 && result.questions[0].questionId === "q-huge");
-    check("(C) the oversized row's full note survived, untruncated (never spilled, never cut)", result.questions[0].note === hugeNote);
+    // Card 7553400c: an over-budget note is now an excerpt inline + the FULL text in the caller's scratch file
+    // (written before the row was consumed) — never lost. request-note-bound.mjs covers it in depth.
+    check("(C) the oversized row's full note survived in the spill file, byte-identical", result.questions[0].noteChars === hugeNote.length && fs.readFileSync(result.questions[0].noteFile, "utf8") === hugeNote);
     check("(C) remaining is 0 (nothing else queued)", result.remaining === 0);
     check("(C) the oversized row was consumed", e.db.getQuestion("q-huge")?.state === "consumed");
 
