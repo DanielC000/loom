@@ -6316,6 +6316,12 @@ export const CHANGED_TS_TEXT_SCANNER_REPO_PATHS = [
   // Card da1a4a1b: its last assertion regex-scans real src/pty/host.ts TEXT for the writeSessionSettings
   // guard-flag argument (whitespace-tolerant, but a comment spliced between the args would still flip it).
   "packages/daemon/test/bash-loom-home-guard.mjs",
+  // Card 35625b35: scans real src/home-lock.ts TEXT (probeOwner's body) for any write to its pipe socket, through
+  // test/_strip-comments.mjs — a LINE-based stripper, not a tokenizer (its header names the gaps: a `//` or an unescaped
+  // `/*` inside a regex literal, a `*`-led line inside a multi-line template), so a comment-only edit that lands on one
+  // of those can still change the verdict. No such edit exists in probeOwner today (not measured beyond that body).
+  // (Its bin/lib/start-guard.mjs half is outside the reduced-gate scope: a diff touching that file already forces the full gate.)
+  "packages/daemon/test/home-lock-probe-never-writes-guard.mjs",
   "packages/daemon/test/event-trigger-mcp-absence.mjs",
   "packages/daemon/test/gateway-token.mjs",
   // Card 8ef582d0: raw-reads real src/mcp/*.ts + src/index.ts SOURCE (comment-stripped) for the

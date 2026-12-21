@@ -58,8 +58,13 @@ export class HomeOwnedError extends Error {
   }
 }
 
-/** Ask the endpoint's current holder who it is. Resolves {held:false} on ECONNREFUSED/ENOENT (nobody listening). */
-function probeOwner(endpoint: string, timeoutMs: number): Promise<{ held: boolean; pid: number | null }> {
+/**
+ * Ask the endpoint's current holder who it is. Resolves {held:false} on ECONNREFUSED/ENOENT (nobody listening).
+ *
+ * @decision 35625b35 — this probe only connects and READS, and must never write to the socket (nor hand it to a helper or stream).
+ * libuv opens a pipe client without SECURITY_SQOS_PRESENT, so a squatter of the pipe name could impersonate us once it has read a byte from us.
+ */
+export function probeOwner(endpoint: string, timeoutMs: number): Promise<{ held: boolean; pid: number | null }> {
   return new Promise((resolve) => {
     const sock = net.connect(endpoint);
     let buf = "";

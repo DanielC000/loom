@@ -60,7 +60,8 @@ export async function acquireStartGuard({ loomHome, port }) {
   return bindGuard(target);
 }
 
-function legacyGuardHeld(target) {
+// @decision 35625b35 — connect and destroy only; never write to the socket (a pipe squatter can impersonate a client that has written).
+export function legacyGuardHeld(target) {
   return new Promise((resolve) => {
     const sock = net.connect(target);
     sock.once("connect", () => { sock.destroy(); resolve(true); });
