@@ -811,7 +811,12 @@ check("the exact read/write split is unchanged by card 66b9e590's fail-closed fi
   // side: 263→265 total, 154→156 writes, reads unchanged.
   // Card dd0f334b then added ONE READ, `mailThunderbird` (GET /api/mail/thunderbird — the Profiles mail-access
   // picker's folder list; human-only loopback REST, names only, no MCP path): 265→266 total, 109→110 reads.
-  assert.equal(API_MEMBERS.total, 266, `api.ts now has ${API_MEMBERS.total} members, not 266`);
+  // Card ce4b3b31 added the Settings → Inbound webhooks four (human-only loopback REST, no MCP path): ONE READ
+  // (`webhookEndpoints`, GET /api/webhook-endpoints, metadata only) and THREE WRITES (`createWebhookEndpoint`,
+  // `setWebhookEndpointEnabled`, `deleteWebhookEndpoint`): 266→270 total, 110→111 reads, 156→159 writes.
+  assert.equal(API_MEMBERS.total, 270, `api.ts now has ${API_MEMBERS.total} members, not 270`);
+  assert.ok(API_MEMBERS.reads.has("webhookEndpoints"), "api.webhookEndpoints must classify as a READ (card ce4b3b31)");
+  for (const m of ["createWebhookEndpoint", "setWebhookEndpointEnabled", "deleteWebhookEndpoint"]) assert.ok(API_MEMBERS.writes.has(m), `api.${m} must classify as a WRITE (card ce4b3b31)`);
   for (const m of ["mergeQuarantineList", "mergeQuarantineClearByPath"]) assert.ok(API_MEMBERS.writes.has(m), `api.${m} must classify as a WRITE (card 77986602)`);
   assert.ok(API_MEMBERS.reads.has("mailThunderbird"), "api.mailThunderbird must classify as a READ (card dd0f334b)");
   assert.ok(API_MEMBERS.reads.has("secretKeyStatus"), "api.secretKeyStatus must classify as a READ (card 6ad95cfe)");
@@ -835,8 +840,8 @@ check("the exact read/write split is unchanged by card 66b9e590's fail-closed fi
   assert.ok(API_MEMBERS.writes.has("repinSessionGrants"), "api.repinSessionGrants must classify as a WRITE (card 158cb01a)");
   assert.ok(API_MEMBERS.writes.has("dismissNotices"), "api.dismissNotices must classify as a WRITE (card f549a0ae)");
   assert.ok(API_MEMBERS.writes.has("updateConnection"), "api.updateConnection must classify as a WRITE (card 923dfc9d)");
-  assert.equal(API_MEMBERS.reads.size, 110, `api.ts now has ${API_MEMBERS.reads.size} reads, not 110`);
-  assert.equal(API_MEMBERS.writes.size, 156, `api.ts now has ${API_MEMBERS.writes.size} writes, not 156`);
+  assert.equal(API_MEMBERS.reads.size, 111, `api.ts now has ${API_MEMBERS.reads.size} reads, not 111`);
+  assert.equal(API_MEMBERS.writes.size, 159, `api.ts now has ${API_MEMBERS.writes.size} writes, not 159`);
   assert.ok(API_MEMBERS.writes.has("addAgentConnection"), "api.addAgentConnection must classify as a WRITE (card b1df40f2)");
   // Card 61d32daf, pinned by name: the two reads are Tier-1 routes (gateway/trust-tier.ts) and the waiver pair is
   // the human-only escape from a card policy. A flipped verdict means re-reviewing that route's trust posture.

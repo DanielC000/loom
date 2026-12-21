@@ -11498,11 +11498,18 @@ export class Db {
     ).run({ ...row, enabled: 1 });
     return row;
   }
-  /** Delete a webhook endpoint by id (idempotent — a missing id matches nothing). Its delivery-dedupe
-   *  rows are left as harmless orphans (webhook_deliveries carries no FK-cascade); a deleted endpoint's
-   *  path can never be reused (path is a random opaque slug, never recycled). */
+  /** Delete a webhook endpoint by id (idempotent — a missing id matches nothing), together with its
+   *  delivery-dedupe rows, in ONE transaction. `webhook_deliveries.endpoint_id` is an ENFORCED foreign key
+   *  to this table with no ON DELETE CASCADE, so deleting the endpoint alone throws
+   *  SQLITE_CONSTRAINT_FOREIGNKEY whenever a delivery is still inside its retention window (card
+   *  ce4b3b31). Dropping those rows is safe: they exist only to dedupe and replay-guard deliveries to THIS
+   *  endpoint's path, and that path dies with it (a random opaque slug, never reused), so nothing can ever
+   *  be checked against them again. Same order the project purge uses for an agent's endpoints. */
   deleteWebhookEndpoint(id: string): void {
-    this.db.prepare("DELETE FROM webhook_endpoints WHERE id = ?").run(id);
+    this.db.transaction(() => {
+      this.db.prepare("DELETE FROM webhook_deliveries WHERE endpoint_id = ?").run(id);
+      this.db.prepare("DELETE FROM webhook_endpoints WHERE id = ?").run(id);
+    })();
   }
   setWebhookEndpointEnabled(id: string, enabled: boolean): void {
     this.db.prepare("UPDATE webhook_endpoints SET enabled = ? WHERE id = ?").run(enabled ? 1 : 0, id);

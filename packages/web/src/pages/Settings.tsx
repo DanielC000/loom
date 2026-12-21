@@ -54,6 +54,7 @@ import {
   UNIT_MS, msFromUnit, msInUnit, msRangeError, msRangeErrors, msRangeHint, msStr, type Unit,
 } from "../lib/msUnits";
 import { HostsPanel, ProjectHostsPanel } from "../components/hosts";
+import { InboundWebhooksPanel } from "../components/inboundWebhooks";
 import { ReenterBadge, SecretKeyPanel, useReenterIds, useSecretKeyStatus } from "../components/secretKey";
 import { MergeGateCadencePanel, MergeGateStrip, CommitMessagePanel, cadenceDraftFrom, type CadenceDraft } from "../components/mergeGate";
 import { ReleasedSkillsPanel } from "../components/releasedSkills";
@@ -170,6 +171,11 @@ export const SETTINGS_SECTIONS: SettingsSection[] = [
   // Poll-job triggers (agent-tooling epic P3) — daemon-global scheduled polls that wake or spawn a
   // session on a new item. HUMAN-only, like Connections above (which each job binds).
   { key: "poll-jobs", label: "Poll Jobs", scope: "workspace", render: () => <PollJobsPanel /> },
+
+  // Inbound webhooks (card ce4b3b31): the endpoints an outside service POSTs to (`/hooks/<path>`) to wake
+  // a session or spawn an agent. WORKSPACE by row 2's rule: `/api/webhook-endpoints` is daemon-global and
+  // takes no project id, and a target may be any project's session or agent. HUMAN-only, like Poll Jobs.
+  { key: "inbound-webhooks", label: "Inbound webhooks", scope: "workspace", render: () => <InboundWebhooksPanel /> },
 
   // Capability registry catalog (agent-tooling epic P4 + follow-on): the two BUILTIN capabilities
   // PLUS owner-added rows, in ONE unified list. HUMAN-only, like Connections/Poll Jobs above — a

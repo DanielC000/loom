@@ -170,6 +170,47 @@ try {
     db.close();
   }
 
+  // ============ Part 3 — deleting an endpoint that has FIRED (card ce4b3b31) ============
+  // webhook_deliveries.endpoint_id is an enforced FK to webhook_endpoints(id). Deleting only the endpoint
+  // row threw SQLITE_CONSTRAINT_FOREIGNKEY (a REST 500) for any endpoint with a delivery still inside its
+  // retention window, so the owner could not delete an endpoint that had recently fired.
+  {
+    const db = new Db(dbFile("p3.db"));
+    const p3NowIso = new Date().toISOString();
+    db.insertProject({ id: "p3-proj", name: "p3", repoPath: "p3-proj", vaultPath: "p3-proj", config: {}, createdAt: p3NowIso, archivedAt: null });
+    db.insertAgent({ id: "p3-agent", projectId: "p3-proj", name: "target-agent", startupPrompt: "", position: 0 });
+    const mk = (name) => createWebhookEndpoint(db, { name, sourceType: "generic", secret: PLAINTEXT, mode: "spawn", targetSessionId: null, agentId: "p3-agent" });
+    const longAgo = new Date(0).toISOString();
+    const fired = mk("fired");
+    const sibling = mk("sibling");
+    const neverFired = mk("never fired");
+    db.recordWebhookDelivery(fired.id, "generic:d1", p3NowIso, longAgo);
+    db.recordWebhookDelivery(fired.id, "generic:d2", p3NowIso, longAgo);
+    db.recordWebhookDelivery(sibling.id, "generic:s1", p3NowIso, longAgo);
+    check("p3 precondition: the fired endpoint holds two delivery rows", db.hasWebhookDelivery(fired.id, "generic:d1") && db.hasWebhookDelivery(fired.id, "generic:d2"));
+
+    let threw = null;
+    try { deleteWebhookEndpoint(db, fired.id); } catch (e) { threw = e; }
+    check(`delete a FIRED endpoint: does not throw (got ${threw ? `${threw.code ?? ""} ${threw.message}` : "no error"})`, threw === null);
+    check("delete a FIRED endpoint: the endpoint row is gone", db.getWebhookEndpoint(fired.id) === undefined);
+    check("delete a FIRED endpoint: no delivery row survives for its id", !db.hasWebhookDelivery(fired.id, "generic:d1") && !db.hasWebhookDelivery(fired.id, "generic:d2"));
+    check("delete a FIRED endpoint: a sibling endpoint and its delivery row are untouched", db.getWebhookEndpoint(sibling.id) !== undefined && db.hasWebhookDelivery(sibling.id, "generic:s1"));
+
+    let threwNever = null;
+    try { deleteWebhookEndpoint(db, neverFired.id); } catch (e) { threwNever = e; }
+    check("delete a NEVER-fired endpoint: still works", threwNever === null && db.getWebhookEndpoint(neverFired.id) === undefined);
+
+    // The same path through the real REST route: 200, not the 500 the FK used to surface as.
+    const stub = {};
+    const app = await buildServer({ db, pty: stub, sessions: stub, mcp: stub, orchMcp: stub, platformMcp: stub, auditMcp: stub, userAuditMcp: stub, setupMcp: stub, runMcp: stub, control: stub, usageStatus: stub });
+    db.recordWebhookDelivery(sibling.id, "generic:s2", p3NowIso, longAgo);
+    const del = await app.inject({ method: "DELETE", url: `/api/webhook-endpoints/${sibling.id}` });
+    check(`REST DELETE of a FIRED endpoint: 200 (got ${del.statusCode})`, del.statusCode === 200 && db.getWebhookEndpoint(sibling.id) === undefined);
+    check("REST DELETE of a FIRED endpoint: its delivery rows are gone", !db.hasWebhookDelivery(sibling.id, "generic:s1") && !db.hasWebhookDelivery(sibling.id, "generic:s2"));
+    await app.close();
+    db.close();
+  }
+
   console.log(failures === 0
     ? "\n✅ ALL PASS — webhook endpoints: encrypted at rest (envelope), a random non-guessable opaque path per endpoint, metadata-only list/get (secret absent from every shape), human-only REST CRUD (secret never in a response body, mode<->target coherence enforced, over-length bounds enforced), and an enable/disable toggle that leaves the endpoint's path/config intact."
     : `\n❌ ${failures} FAILURE(S).`);

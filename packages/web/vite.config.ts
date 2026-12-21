@@ -18,8 +18,20 @@ const logProxyTarget: Plugin = {
 };
 
 // Web is a stateless viewport; the daemon owns sessions. Dev-proxy REST + ws to the daemon.
+// `__LOOM_DAEMON_ORIGIN__` is defined ONLY for the dev server, where the page origin is Vite's own port
+// rather than the daemon's. Anything that shows a user a daemon URL to call from OUTSIDE this page (the
+// inbound-webhook URL, card ce4b3b31) reads it; a production build leaves it undefined, because the daemon
+// serves the app itself and the page origin IS the daemon's. A plugin hook rather than a config function,
+// so the default export stays a plain object (test/vite-proxy-target.mjs reads it).
+const devDaemonOrigin: Plugin = {
+  name: "dev-daemon-origin",
+  config(_config, { command }) {
+    return command === "serve" ? { define: { __LOOM_DAEMON_ORIGIN__: JSON.stringify(DAEMON) } } : {};
+  },
+};
+
 export default defineConfig({
-  plugins: [react(), logProxyTarget],
+  plugins: [react(), logProxyTarget, devDaemonOrigin],
   build: {
     // Emit dist/.vite/manifest.json: the authoritative list of every file THIS build intended to
     // produce (every entry's chunk + its transitive dynamic-import chunks + css + assets) — used by

@@ -1,4 +1,4 @@
-import type { Project, RepoRegistryEntry, Agent, AgentListItem, AgentId, SessionRole, Session, Task, BoardTask, SessionListItem, ArchivedSessionListItem, ArchivedSessionsPage, ScheduleHistoryPage, VaultEntry, KanbanColumn, OrchestrationEvent, OrchestrationEventKind, Wake, SkillSummary, SkillPermissionVector, Profile, ProfileSummary, ProfileMergeResult, ProfileFieldMerge, Schedule, ShellTerminal, ProjectConfigOverride, PlatformConfig, PlatformConfigOverride, PlatformConfigPatch, RemoteAccessConfig, UsageLimitsStatus, UsageHistory, SessionUsageHistory, AgentRun, RunEvent, ApiKey, ApiKeyCaps, ApiKeyStatus, PresetPrompt, PresetPromptSuggestion, AuditTimeline, AuditDiff, AuditScope, CompanionConfigMasked, CompanionReplyStatus, CompanionBinding, CompanionAllowedSender, CompanionCapabilityGrant, CompanionCoGrantWarning, CompanionConversationSummary, CompanionMessage, CapabilityGrant, ConnectionMetadata, ConnectionAuthScheme, SshCommandRule, OAuthProviderSlug, CapabilitySummary, CapabilityProvisionKind, PollJob, Question, QuestionInboxItem, PendingBinding, PermissionAnswer, PermissionScope, ProjectLink, EventTrigger, EventTriggerEventKind, ProjectMemoryEntry, ProjectMemoryEntryWithBacklinks, GatesActive, GateHistoryPage, StalePromptWarning, ProfileGrantReach, PolicyRequirementKind, SessionGrantDrift, SecretKeyStatus } from "@loom/shared";
+import type { Project, RepoRegistryEntry, Agent, AgentListItem, AgentId, SessionRole, Session, Task, BoardTask, SessionListItem, ArchivedSessionListItem, ArchivedSessionsPage, ScheduleHistoryPage, VaultEntry, KanbanColumn, OrchestrationEvent, OrchestrationEventKind, Wake, SkillSummary, SkillPermissionVector, Profile, ProfileSummary, ProfileMergeResult, ProfileFieldMerge, Schedule, ShellTerminal, ProjectConfigOverride, PlatformConfig, PlatformConfigOverride, PlatformConfigPatch, RemoteAccessConfig, UsageLimitsStatus, UsageHistory, SessionUsageHistory, AgentRun, RunEvent, ApiKey, ApiKeyCaps, ApiKeyStatus, PresetPrompt, PresetPromptSuggestion, AuditTimeline, AuditDiff, AuditScope, CompanionConfigMasked, CompanionReplyStatus, CompanionBinding, CompanionAllowedSender, CompanionCapabilityGrant, CompanionCoGrantWarning, CompanionConversationSummary, CompanionMessage, CapabilityGrant, ConnectionMetadata, ConnectionAuthScheme, SshCommandRule, OAuthProviderSlug, CapabilitySummary, CapabilityProvisionKind, PollJob, Question, QuestionInboxItem, PendingBinding, PermissionAnswer, PermissionScope, ProjectLink, EventTrigger, EventTriggerEventKind, ProjectMemoryEntry, ProjectMemoryEntryWithBacklinks, GatesActive, GateHistoryPage, StalePromptWarning, ProfileGrantReach, PolicyRequirementKind, SessionGrantDrift, SecretKeyStatus, WebhookEndpointMetadata, WebhookSourceType } from "@loom/shared";
 import type { UsageLimitsResponse, SessionDrainBlock } from "@loom/shared";
 import type { CardPolicyVerdict, CardPolicyCardStatus } from "./cardPolicies";
 // Type-only — the durable in-app chat history row shape, owned by the chat panel's transport module. Erased
@@ -1761,6 +1761,17 @@ export const api = {
     mode?: PollJob["mode"]; sessionId?: string; agentId?: string; enabled?: boolean;
   }) => postErr<PollJob>(`/api/poll-jobs/${encodeURIComponent(id)}`, patch),
   deletePollJob: (id: string) => del<{ ok: boolean }>(`/api/poll-jobs/${encodeURIComponent(id)}`),
+
+  // --- Inbound webhook endpoints (card ce4b3b31 over card 8fbedcac's routes): a signed POST to
+  // `/hooks/<path>` wakes a session or spawns an agent. HUMAN-only loopback REST, no agent MCP path. Every
+  // read is metadata only; the signing secret goes IN on create and is never returned by any route. ---
+  webhookEndpoints: (signal?: AbortSignal) => get<WebhookEndpointMetadata[]>("/api/webhook-endpoints", signal),
+  createWebhookEndpoint: (b: {
+    name: string; sourceType: WebhookSourceType; secret: string; mode: "wake" | "spawn"; targetSessionId?: string; agentId?: string;
+  }) => postErr<WebhookEndpointMetadata>("/api/webhook-endpoints", b),
+  setWebhookEndpointEnabled: (id: string, enabled: boolean) =>
+    postErr<{ ok: boolean }>(`/api/webhook-endpoints/${encodeURIComponent(id)}/enabled`, { enabled }),
+  deleteWebhookEndpoint: (id: string) => delErr<{ ok: boolean }>(`/api/webhook-endpoints/${encodeURIComponent(id)}`),
 
   // --- Capability registry catalog (agent-tooling epic P4): the two BUILTIN capabilities PLUS any
   // owner-added rows, as ONE unified list — the Profile editor's capability picker + a future Settings

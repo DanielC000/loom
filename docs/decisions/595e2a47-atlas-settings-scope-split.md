@@ -32,6 +32,7 @@ Added since, by the same rule (the call its component makes), and not part of th
 | # | Section | Write call(s) | Read call(s) | Placement |
 |---|---|---|---|---|
 | 2a | Project Lifecycle (card `c9b78d80`, `atlasOnly`) | `updateProject(id,…)` · `archiveProject(id)` · `deleteProjectPermanent(id)` | `allSessions()` | **project** |
+| 6a | Inbound webhooks (card `ce4b3b31`) | `createWebhookEndpoint` · `setWebhookEndpointEnabled` · `deleteWebhookEndpoint` | `webhookEndpoints()` · `allSessions()` · `allAgents()` | **workspace** |
 
 Sub-sections, following their parent: **project** — Repository Binding (in `RepoPathEditor`); Board Columns, Permission Allowlist, Orchestration Caps, Merge gate, Resume Doc Rotation, Default Harness, Doc Lint, Python, Session Environment, Memory (in `ConfigEditor`). **workspace** — Rate Limits, Watcher Cadences, Timeouts, Authenticated Request Guard, Message Delivery, Browser notifications, Scheduler, Default Harness, Gate Concurrency, Backups & Telemetry, Elevated Operator, Remote Access (in `GlobalConfigForm`); plus the 6 list headers inside the Connections / Pending bindings / Poll Jobs / Capabilities / Project Links / Disk Reclaim panels.
 
