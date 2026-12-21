@@ -8,7 +8,7 @@
 // PRE-STAMPED so no Setup Assistant (a real claude) ever starts, LOOM_DEV/LOOM_SCHEDULER_ENABLED off, and the
 // boot log checked by assertNoRealClaudeSpawn. `stop()` kills only the child THIS launcher spawned, by its
 // own handle, then removes its scratch dir.
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -35,6 +35,10 @@ export interface IsolatedDaemon {
   /** A fetch against this daemon that carries the loopback bearer on every call. */
   api: (url: string, init?: { method?: string; body?: unknown }) => Promise<Response>;
   log: () => string;
+  /** Stop THIS daemon's child (by its own handle), run `beforeBoot` against the SAME home, and boot a fresh
+   *  child on it. For state a daemon only reads at boot (e.g. merge-quarantine latch files). `baseURL`,
+   *  `loopbackSecret` and `api` follow the new child; the home and its DB carry over. */
+  restart: (beforeBoot?: (loomHome: string) => void | Promise<void>) => Promise<void>;
   stop: () => Promise<void>;
 }
 
@@ -50,48 +54,71 @@ export async function startIsolatedDaemon(prefix: string): Promise<IsolatedDaemo
   execFileSync(process.execPath, [PRESTAMP_SCRIPT], { env: { ...process.env, LOOM_HOME: loomHome, LOOM_TEST: "1" }, stdio: "pipe", timeout: 20_000 });
 
   let log = "";
-  const child = spawn(process.execPath, [DAEMON_INDEX], {
-    env: {
-      ...process.env,
-      LOOM_HOME: loomHome, HOME: userHome, USERPROFILE: userHome,
-      LOOM_PORT: "0", LOOM_WEB_DIST: WEB_DIST,
-      LOOM_DEV: "0", LOOM_SCHEDULER_ENABLED: "0", LOOM_PYTHON_NO_PROVISION: "1", LOOM_SUPPRESS_USAGE_POLLER: "1", LOOM_TEST: "1",
-    },
-    stdio: ["ignore", "pipe", "pipe"],
-  });
-  child.stdout?.on("data", (c: Buffer) => { log += c.toString(); });
-  child.stderr?.on("data", (c: Buffer) => { log += c.toString(); });
+  let child: ChildProcess | null = null;
 
-  const stop = async (): Promise<void> => {
-    if (child.exitCode === null) {
-      const exited = new Promise<void>((resolve) => child.once("exit", () => resolve()));
-      try { child.kill(); } catch { /* already gone */ }
+  const killChild = async (): Promise<void> => {
+    const c = child;
+    if (c && c.exitCode === null) {
+      const exited = new Promise<void>((resolve) => c.once("exit", () => resolve()));
+      try { c.kill(); } catch { /* already gone */ }
       await Promise.race([exited, new Promise<void>((r) => setTimeout(r, 8_000))]);
     }
+  };
+  const stop = async (): Promise<void> => {
+    await killChild();
     try { rmSync(scratch, { recursive: true, force: true }); } catch { /* best-effort: Windows may hold a handle briefly */ }
   };
 
-  let baseURL: string;
-  try {
-    baseURL = await new Promise<string>((resolve, reject) => {
+  const boot = async (): Promise<string> => {
+    log = "";
+    const c = spawn(process.execPath, [DAEMON_INDEX], {
+      env: {
+        ...process.env,
+        LOOM_HOME: loomHome, HOME: userHome, USERPROFILE: userHome,
+        LOOM_PORT: "0", LOOM_WEB_DIST: WEB_DIST,
+        LOOM_DEV: "0", LOOM_SCHEDULER_ENABLED: "0", LOOM_PYTHON_NO_PROVISION: "1", LOOM_SUPPRESS_USAGE_POLLER: "1", LOOM_TEST: "1",
+      },
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    child = c;
+    c.stdout?.on("data", (d: Buffer) => { log += d.toString(); });
+    c.stderr?.on("data", (d: Buffer) => { log += d.toString(); });
+    const url = await new Promise<string>((resolve, reject) => {
       const timer = setTimeout(() => reject(new Error(`isolated daemon did not listen within ${LISTEN_TIMEOUT_MS}ms:\n${log}`)), LISTEN_TIMEOUT_MS);
       const onData = () => { const m = /listening on (https?:\/\/\S+)/.exec(log); if (m?.[1]) { clearTimeout(timer); resolve(m[1]); } };
-      child.stdout?.on("data", onData);
-      child.stderr?.on("data", onData);
-      child.once("exit", (code) => { clearTimeout(timer); reject(new Error(`isolated daemon exited early (code ${code}):\n${log}`)); });
+      c.stdout?.on("data", onData);
+      c.stderr?.on("data", onData);
+      c.once("exit", (code) => { clearTimeout(timer); reject(new Error(`isolated daemon exited early (code ${code}):\n${log}`)); });
     });
     await new Promise((r) => setTimeout(r, POST_LISTEN_GRACE_MS));
     assertNoRealClaudeSpawn(log, "isolated daemon post-boot");
+    return url;
+  };
+
+  const self = {} as IsolatedDaemon;
+  const attach = async (): Promise<void> => {
+    self.baseURL = await boot();
+    self.loopbackSecret = readFileSync(path.join(loomHome, "gateway-loopback.key"), "utf8").trim();
+  };
+  try {
+    await attach();
   } catch (err) {
     await stop();
     throw err;
   }
 
-  const loopbackSecret = readFileSync(path.join(loomHome, "gateway-loopback.key"), "utf8").trim();
-  const api = (url: string, init?: { method?: string; body?: unknown }) => fetch(baseURL + url, {
+  self.loomHome = loomHome;
+  self.api = (url, init) => fetch(self.baseURL + url, {
     method: init?.method ?? "GET",
-    headers: { ...(init?.body === undefined ? {} : { "content-type": "application/json" }), authorization: `Bearer ${loopbackSecret}` },
+    headers: { ...(init?.body === undefined ? {} : { "content-type": "application/json" }), authorization: `Bearer ${self.loopbackSecret}` },
     body: init?.body === undefined ? undefined : JSON.stringify(init.body),
   });
-  return { baseURL, loomHome, loopbackSecret, api, log: () => log, stop };
+  self.log = () => log;
+  self.stop = stop;
+  self.restart = async (beforeBoot) => {
+    await killChild();
+    await beforeBoot?.(loomHome);
+    await attach();
+  };
+  return self;
 }

@@ -13,6 +13,8 @@ import type { CapabilityProvisioning } from "./capabilityProvisioning";
 import type { MergeGateStatus } from "./mergeGate";
 // Type-only — the clear-hold answer (card c42b98b6), owned by the JSX-free module that also owns its copy.
 import type { ClearUsageHoldAnswer } from "./usageHold";
+// Type-only — the merge-quarantine wire shapes (card 77986602), owned by its JSX-free lib module.
+import type { MergeQuarantineList, MergeQuarantineClearResponse } from "./mergeQuarantine";
 // The per-call MCP record's wire shape and row limit (card d4d3481e), owned by the strip's record mapper.
 import { MCP_RECORD_LIMIT, type McpCallRecordPage } from "./mcpCallRecord";
 // Card 093981dd — the loopback credential's storage + the "writes are locked" signal (JSX-free, so it
@@ -433,6 +435,28 @@ async function patchErr<T>(url: string, body: unknown): Promise<T> {
     let msg = `${url} -> ${r.status}`;
     try { const j = (await r.json()) as { error?: string }; if (j?.error) msg = j.error; } catch { /* non-JSON */ }
     throw new Error(msg);
+  }
+  return r.json() as Promise<T>;
+}
+
+// Card 77986602 — the merge-quarantine routes live under /internal/*, which the daemon guards DEFAULT-DENY:
+// a GET needs the loopback bearer too (an ordinary `get` sends none). A refusal there is often a plain-text
+// body ("forbidden"), so the thrown error keeps the status and the raw body text rather than only `{error}`.
+export class InternalRouteError extends Error {
+  constructor(message: string, readonly status: number, readonly bodyText: string) { super(message); }
+}
+async function internalCall<T>(url: string, init: { method: "GET" | "POST"; body?: unknown; signal?: AbortSignal }): Promise<T> {
+  const r = await guardedFetch(url, {
+    method: init.method,
+    headers: init.body === undefined ? authHeaders() : { "content-type": "application/json", ...authHeaders() },
+    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+    ...(init.signal ? { signal: init.signal } : null),
+  });
+  if (!r.ok) {
+    const text = await r.text().catch(() => "");
+    let msg = text.trim() || `${url} -> ${r.status}`;
+    try { const j = JSON.parse(text) as { error?: string }; if (j?.error) msg = j.error; } catch { /* plain-text body */ }
+    throw new InternalRouteError(msg, r.status, text.trim());
   }
   return r.json() as Promise<T>;
 }
@@ -1229,6 +1253,11 @@ export const api = {
   // (a source daemon 409s); NOT an agent MCP tool — same trust boundary as /internal/shutdown. The daemon
   // acks then restarts, so this connection drops mid-flight — the caller treats that as "update started".
   triggerUpdate: () => postErr<{ ok: boolean; updating?: boolean }>("/internal/update"),
+  // Card 77986602 — merge quarantine (human-only, loopback + bearer; NOT an agent MCP tool). Every row clears
+  // by its exact recorded repoPath; the response is shown verbatim by components/mergeQuarantine.tsx.
+  mergeQuarantineList: (signal?: AbortSignal) => internalCall<MergeQuarantineList>("/internal/merge-quarantine/list", { method: "GET", signal }),
+  mergeQuarantineClearByPath: (repoPath: string) =>
+    internalCall<MergeQuarantineClearResponse>("/internal/merge-quarantine/clear-by-path", { method: "POST", body: { repoPath } }),
   // The user's REAL Claude plan-usage (account-wide rate-limit headroom) — one daemon-side cached
   // poll of the OAuth usage endpoint. Always 200; `available:false`+reason when the daemon can't fetch it.
   usageLimits: (signal?: AbortSignal) => get<UsageLimitsResponse>("/api/usage/limits", signal),

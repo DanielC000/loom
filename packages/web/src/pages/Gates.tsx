@@ -4,6 +4,7 @@ import type { GateRun, GateHistoryRow, GateType, GateOutcome, TaskPriority } fro
 import { api } from "../lib/api";
 import { useFrameOwnsNodeIdentity } from "../lib/atlasNodeHead";
 import { Panel, Button, SectionLabel } from "../components/ui";
+import { MergeQuarantineSection } from "../components/mergeQuarantine";
 import { color, font, radius, space, wash, fs } from "../theme";
 
 // Gates page (card a1c86452) — the god-eye view of Loom's daemon-executed gates (merge, worker run_gate,
@@ -366,6 +367,13 @@ export default function Gates() {
         projects={(projects.data ?? []).map((p) => ({ id: p.id, name: p.name }))}
         value={filter}
         onChange={setFilter}
+      />
+
+      {/* Card 77986602 (owner pick C): a quarantined repo is why a landing refuses, so it sits above the lanes. */}
+      <MergeQuarantineSection
+        projects={projects.data ?? []}
+        projectFilter={filter}
+        filterLabel={filter === "*" ? null : projectName(filter)}
       />
 
       <section>

@@ -4,6 +4,7 @@ import { errorText } from "../lib/loopbackCredential";
 import type { RepoRegistryEntry } from "@loom/shared";
 import { api, type MainlineTrustRepo } from "../lib/api";
 import { useActiveProject } from "../lib/activeProject";
+import { MergeQuarantinePointer } from "../components/mergeQuarantine";
 import { Panel, SectionLabel, Dot, Button, Input } from "../components/ui";
 import { color, font, fs } from "../theme";
 
@@ -115,6 +116,10 @@ export default function Git() {
             <MainlineTrustBanner key={r.repoKey} repo={r} multiRepo={mainlineTrust.data!.repos.length > 1 || r.repoKey !== "primary"}
               pending={resetMainlineTrust.isPending} onReadopt={() => resetMainlineTrust.mutate({ repoKey: r.repoKey, ...(r.checkedOutBranch && r.checkedOutTip ? { expected: { branch: r.checkedOutBranch, tip: r.checkedOutTip } } : {}) })} />
           ))}
+
+          {/* Card 77986602 (A's pointer): one line while any of this project's repos is quarantined; the
+              list and its clears live on the Gates page. */}
+          <MergeQuarantinePointer projectId={projectId} projects={projects} />
 
           <Panel style={{ marginTop: 12 }}>
             <SectionLabel>Branches</SectionLabel>

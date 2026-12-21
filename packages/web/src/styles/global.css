@@ -634,6 +634,20 @@ body {
   background: var(--loom-selected);
   color: var(--loom-accent-fg);
 }
+/* The filled destructive action inside a confirm step (card 77986602's "Clear quarantine"): the danger
+   signal's own fill under its on-colour, so the irreversible choice is the loudest thing in the box. */
+.loom-btn-danger-solid {
+  background: var(--loom-danger-fill);
+  border-color: var(--loom-danger-fill);
+  color: var(--loom-on-danger);
+}
+.loom-btn-danger-solid:not(:disabled):hover {
+  background: color-mix(in oklab, var(--loom-danger-fill) 85%, var(--loom-text));
+  border-color: color-mix(in oklab, var(--loom-danger-fill) 85%, var(--loom-text));
+}
+.loom-btn-danger-solid:not(:disabled):active {
+  background: color-mix(in oklab, var(--loom-danger-fill) 75%, var(--loom-text-3));
+}
 /* A filled on-state is a SELECTION, so it is the accent: the selected fill, an accent edge and label. */
 .loom-btn-on {
   background: var(--loom-selected);
