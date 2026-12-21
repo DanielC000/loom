@@ -8,7 +8,8 @@ import { performance } from "node:perf_hooks";
 import { simpleGit, type SimpleGit, type SimpleGitOptions } from "simple-git";
 import { killGateProcessTree } from "../orchestration/gate-runner.js";
 import { assertRepoNotQuarantined } from "./merge-quarantine.js";
-import { RepoQuarantinedError, findExistingAncestorRealpath, resolveGitDirsSync } from "./repo-lock.js";
+import { RepoQuarantinedError, findExistingAncestorRealpath, resolveGitDirsSync, readGitPointerFileSync, GIT_POINTER_FILE_MAX_BYTES } from "./repo-lock.js";
+import { openRegularNoBlockSync } from "../fs-bounded-read.js";
 import { WIN_JOB_LAUNCHER_PATH, LOOM_HOME } from "../paths.js";
 import { envKeysNamed as sharedEnvKeysNamed, deleteEnvKeys as sharedDeleteEnvKeys } from "../env-key-match.js";
 
@@ -2015,6 +2016,13 @@ export function resolveTrustedToplevel(startPath: string): { ok: true; toplevel:
   }
 }
 
+/** The refusal class of a pointer-file read (a fixed word, never file content) for refusal messages; an error
+ *  from a test seam carries no class and reads as "unreadable". */
+function pointerRefusalWhy(e: unknown): string {
+  const code = (e as { code?: unknown })?.code;
+  return typeof code === "string" && code.startsWith("LOOM_POINTER_") ? code.slice("LOOM_POINTER_".length).toLowerCase().replace(/_/g, "-") : "unreadable";
+}
+
 export function checkCommondirTrust(
   repoPath: string,
   trustedMainRoot?: string,
@@ -2025,7 +2033,14 @@ export function checkCommondirTrust(
   const caseFold = (p: string): string => (process.platform === "win32" ? p.toLowerCase() : p);
   const normalizeExisting = (p: string): string => caseFold(findExistingAncestorRealpath(p));
   const realpath = opts?._fs?.realpath ?? ((p: string): string => fs.realpathSync.native(p));
-  const readText = opts?._fs?.readFile ?? ((p: string): string => fs.readFileSync(p, "utf8"));
+  // @decision d7b1c969 — the default pointer read is bounded + regular-only and THROWS on any refusal, so
+  // every call site's existing catch still refuses; never restore a bare `fs.readFileSync` here.
+  const readText = opts?._fs?.readFile ?? ((p: string): string => {
+    const r = readGitPointerFileSync(p);
+    if (!r.ok) throw Object.assign(new Error(`pointer file refused: ${r.reason}`), { code: `LOOM_POINTER_${r.reason.toUpperCase().replace(/-/g, "_")}` });
+    return r.text;
+  });
+  const whyRefused = pointerRefusalWhy;
   const stripAllTrailingCRLF = (s: string): string => {
     let out = s;
     while (out.endsWith("\n") || out.endsWith("\r")) out = out.slice(0, -1);
@@ -2154,9 +2169,9 @@ export function checkCommondirTrust(
 
   let pointerRaw: string;
   try { pointerRaw = readText(gitPath); }
-  catch {
+  catch (e) {
     // @decision 9300bb11 — an lstat-confirmed .git FILE that cannot be read is refused, never passed: git fails on it anyway.
-    return { ok: false, kind: "redirect", reason: `canonicalGit: refusing — "${gitPath}" is a .git FILE that cannot be read, so its gitdir pointer cannot be verified (docs/decisions/9300bb11).` };
+    return { ok: false, kind: "redirect", reason: `canonicalGit: refusing — "${gitPath}" is a .git FILE that cannot be read (${whyRefused(e)}), so its gitdir pointer cannot be verified (docs/decisions/9300bb11).` };
   }
 
   // Strict grammar (B1), byte-0 "gitdir: ". S1/P6 (round 3 correction): strip ALL trailing CR/LF, not
@@ -2251,11 +2266,11 @@ export function checkCommondirTrust(
   // worker-planted "evil" directory with no internal structure takes, not a legitimate alternative.
   let commondirPointerRaw: string;
   try { commondirPointerRaw = readText(path.join(realGitdir, "commondir")); }
-  catch {
+  catch (e) {
     return {
       ok: false,
       kind: "redirect",
-      reason: `canonicalGit: refusing — "${realGitdir}" (a verified entry directly under the trusted main's own .git/worktrees/) carries no readable commondir file — a real \`git worktree add\` worktree always has one; refusing rather than trusting a bare registry entry as a self-contained repo (docs/decisions/3a5c5d4a).`,
+      reason: `canonicalGit: refusing — "${realGitdir}" (a verified entry directly under the trusted main's own .git/worktrees/) carries no readable commondir file (${whyRefused(e)}) — a real \`git worktree add\` worktree always has one; refusing rather than trusting a bare registry entry as a self-contained repo (docs/decisions/3a5c5d4a).`,
     };
   }
 
@@ -2352,11 +2367,18 @@ function verifyWorktreeBackPointer(
     reason: `canonicalGit: refusing — the worktree registry entry "${entryDir}" that "${worktreeGitFile}" leads to ${why} — refusing rather than letting this worktree act on another worktree's branch and index (docs/decisions/9300bb11).`,
   });
   // A real worktree's `.git` file has exactly one link; a hardlink of another worktree's `.git` has two.
-  try { if (fs.lstatSync(worktreeGitFile).nlink > 1) return refuse(`is reached through a hardlinked "${worktreeGitFile}" (more than one link)`); }
-  catch { return refuse(`cannot be compared because "${worktreeGitFile}" cannot be lstat-ed`); }
+  // The count comes from fstat on a handle opened without following links or blocking (a FIFO or link
+  // planted at `.git` is refused here, never opened for a read).
+  const pointerHandle = openRegularNoBlockSync(worktreeGitFile, { maxBytes: GIT_POINTER_FILE_MAX_BYTES, refuseHardLinks: true });
+  if (!pointerHandle.ok) {
+    return pointerHandle.reason === "hardlink"
+      ? refuse(`is reached through a hardlinked "${worktreeGitFile}" (more than one link)`)
+      : refuse(`cannot be compared because "${worktreeGitFile}" cannot be opened as a bounded regular file (${pointerHandle.reason})`);
+  }
+  try { fs.closeSync(pointerHandle.fd); } catch { /* nothing to do */ }
   let raw: string;
   try { raw = readText(gitdirFile); }
-  catch { return refuse(`has no readable "gitdir" back-pointer file`); }
+  catch (e) { return refuse(`has no readable "gitdir" back-pointer file (${pointerRefusalWhy(e)})`); }
   const value = stripAllTrailingCRLF(raw);
   // realSelf first: the UNC allowance follows the path the back-pointer is compared against.
   let realSelf: string;

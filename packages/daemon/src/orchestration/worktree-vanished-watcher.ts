@@ -4,6 +4,7 @@ import path from "node:path";
 import type { Db } from "../db.js";
 import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 import type { OrchestrationControl } from "./control.js";
+import { readGitPointerFileSync } from "../git/repo-lock.js";
 
 /** The slice of PtyHost the watcher needs (injectable so the tick logic unit-tests claude-free). */
 export interface WorktreeVanishedPty {
@@ -56,12 +57,15 @@ export function classifyWorktreeIntegrity(worktreePath: string | null | undefine
     return { status: "at-risk", reason: "git_file_missing" };
   }
   if (stat.isDirectory()) return { status: "indeterminate", detail: "not-a-worktree-pointer" };
-  let content: string;
-  try {
-    content = fs.readFileSync(gitFile, "utf8");
-  } catch {
-    return { status: "at-risk", reason: "git_file_missing" };
+  // @decision d7b1c969 — bounded regular-only read (a FIFO `.git` would block the loop on every tick and
+  // boot); only ABSENT is a vanish, any other refusal is "indeterminate", never "intact" nor "gone".
+  const read = readGitPointerFileSync(gitFile);
+  if (!read.ok) {
+    return read.reason === "absent"
+      ? { status: "at-risk", reason: "git_file_missing" }
+      : { status: "indeterminate", detail: "unrecognized-git-content" };
   }
+  const content = read.text;
   const m = content.match(/^gitdir:\s*(.+?)\s*$/m);
   if (!m) return { status: "indeterminate", detail: "unrecognized-git-content" };
   const target = path.isAbsolute(m[1]!) ? m[1]! : path.resolve(worktreePath, m[1]!);

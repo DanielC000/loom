@@ -137,10 +137,11 @@ const DIST_ROOT = path.join(__dirname, "..", "dist");
 // Closure, enumerated by hand from each file's own `^import` lines (never re-derive this by grepping a
 // different pattern later — re-read the imports yourself if `merge-quarantine.js`'s own import graph ever
 // changes): merge-quarantine.js -> repo-lock.js (same dir) + ../paths.js; repo-lock.js -> merge-quarantine.js
-// (circular, already covered); paths.js -> ./pty/resolve-bin.js + ./pty/claude-dirname.js (both node:*-only
-// leaves, zero further relative imports).
+// (circular, already covered) + ../fs-bounded-read.js (a node:*-only leaf, card d7b1c969); paths.js ->
+// ./pty/resolve-bin.js + ./pty/claude-dirname.js (both node:*-only leaves, zero further relative imports).
 const CLOSURE_RELATIVE_FILES = [
   "paths.js",
+  "fs-bounded-read.js",
   path.join("pty", "resolve-bin.js"),
   path.join("pty", "claude-dirname.js"),
   path.join("git", "repo-lock.js"),

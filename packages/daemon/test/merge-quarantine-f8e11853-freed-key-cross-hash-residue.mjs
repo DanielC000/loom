@@ -95,6 +95,7 @@ function restoreDirSnapshot(dir, snap) {
 const DIST_ROOT = path.join(__dirname, "..", "dist");
 const CLOSURE_RELATIVE_FILES = [
   "paths.js",
+  "fs-bounded-read.js", // repo-lock.js's own import (card d7b1c969): a node:*-only leaf
   path.join("pty", "resolve-bin.js"),
   path.join("pty", "claude-dirname.js"),
   path.join("git", "repo-lock.js"),

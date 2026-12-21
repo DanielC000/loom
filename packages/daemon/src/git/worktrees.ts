@@ -9,7 +9,7 @@ import { WORKTREES_DIR } from "../paths.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
 import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, describeGitFailure, canonicalFailureMessage, isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, type CheckCommondirTrustOpts } from "./bounded.js";
-import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync } from "./repo-lock.js";
+import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync, readGitPointerFile } from "./repo-lock.js";
 import { enterMergeDangerWindow, exitMergeDangerWindow } from "./merge-danger-window.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 import { isDoctrineArtifactPath, isDoctrineSkillsPath } from "../pty/claude-doctrine.js";
@@ -9210,18 +9210,17 @@ export async function resolveGitDirs(repoPath: string): Promise<{ privateDir: st
   let stat: import("node:fs").Stats;
   try { stat = await fs.promises.stat(gitPath); } catch { return null; }
   if (stat.isDirectory()) return { privateDir: gitPath, commonDir: gitPath };
-  let pointer: string;
-  try { pointer = await fs.promises.readFile(gitPath, "utf8"); } catch { return null; }
-  const m = pointer.match(/^gitdir:\s*(.+?)\s*$/m);
+  // @decision d7b1c969 — same bounded, regular-only pointer reads and the same policy as the sync twin.
+  const pointerRead = await readGitPointerFile(gitPath);
+  if (!pointerRead.ok) return null;
+  const m = pointerRead.text.match(/^gitdir:\s*(.+?)\s*$/m);
   if (!m || !m[1]) return null; // not the `gitdir: <path>` shape every real .git FILE has
   const privateDir = path.resolve(repoPath, m[1]);
   try { await fs.promises.stat(path.join(privateDir, "HEAD")); } catch { return null; } // bad pointer target
-  try {
-    const commondirRaw = (await fs.promises.readFile(path.join(privateDir, "commondir"), "utf8")).trim();
-    return { privateDir, commonDir: path.resolve(privateDir, commondirRaw) };
-  } catch {
-    return { privateDir, commonDir: privateDir }; // submodule / --separate-git-dir: no indirection
-  }
+  const commondirRead = await readGitPointerFile(path.join(privateDir, "commondir"));
+  if (commondirRead.ok) return { privateDir, commonDir: path.resolve(privateDir, commondirRead.text.trim()) };
+  if (commondirRead.reason === "absent") return { privateDir, commonDir: privateDir }; // submodule / --separate-git-dir: no indirection
+  return null; // present but not a bounded regular file: fail closed
 }
 
 /** The canonical repo's current HEAD sha, resolved via fs only (handles both symbolic and detached HEAD,

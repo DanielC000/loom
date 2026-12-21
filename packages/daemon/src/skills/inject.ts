@@ -9,11 +9,12 @@ import { isValidSkillName, isBundledSkill, skillProvenance, isPristineBundledCon
 import { stripPermissionWidening } from "./permissionGuard.js";
 import { LOCKED_PROFILE_ROLES } from "../profiles/validate.js";
 import { resolveGitDirsSync } from "../git/repo-lock.js";
+import { GIT_EXCLUDE_MAX_BYTES, appendMissingExcludeLinesSync } from "../git/exclude-file.js";
 import { canonicalGit, withTimeout } from "../git/bounded.js";
 import { comparisonKey } from "../projects/repos.js";
 import { writeJsonAtomic } from "../write-json-atomic.js";
 import {
-  readBoundedRegularFileSync, openRegularNoBlockSync, readFdBoundedSync, writeNewFileExclusiveSync, copyTreeExclusiveSync,
+  readBoundedRegularFileSync, writeNewFileExclusiveSync, copyTreeExclusiveSync,
   type RegularFileRefusal,
 } from "../fs-bounded-read.js";
 
@@ -31,8 +32,8 @@ export const SKILL_DIR_MAX_ENTRIES = 4096;
 export const SKILL_DIR_MAX_TOTAL_BYTES = 32 * 1024 * 1024;
 /** A placed `SKILL.md` read for the strip/fragment steps, and the text side of the human diff REST. */
 export const SKILL_TEXT_MAX_BYTES = 1024 * 1024;
-/** The shared `info/exclude` read before the one-handle append. */
-export const GIT_EXCLUDE_MAX_BYTES = 1024 * 1024;
+// The shared `info/exclude` cap now lives with its one bounded appender (`git/exclude-file.ts`); re-exported.
+export { GIT_EXCLUDE_MAX_BYTES };
 
 /** Log a refusal from a bounded read (never for plain `absent`). The caller decides the policy. */
 function logRefusedRead(what: string, p: string, reason: RegularFileRefusal): void {
@@ -1638,38 +1639,15 @@ export function injectSkills(
 function hideFromGit(cwd: string, entries: string[]): void {
   const gitDir = resolveGitDirsSync(cwd)?.commonDir ?? null;
   if (!gitDir) return; // no .git resolvable — nothing to hide from
-  const infoDir = path.join(gitDir, "info");
-  try { fs.mkdirSync(infoDir, { recursive: true }); } catch { /* ignore */ }
-  const excludePath = path.join(infoDir, "exclude");
-  // ONE handle for the read AND the append (card 9a6776fb): the file is vetted by fstat on this fd (regular,
-  // nlink 1, within the cap), read from it, and appended through it with O_APPEND — never reopened by path,
-  // so a path swapped after the read cannot redirect the append to another file. O_APPEND makes every
-  // write land at the end whatever the offset.
-  const opened = openRegularNoBlockSync(excludePath, {
-    maxBytes: GIT_EXCLUDE_MAX_BYTES, create: true, mode: 0o644, refuseHardLinks: true,
-    access: fs.constants.O_RDWR | fs.constants.O_APPEND,
-  });
-  if (!opened.ok) {
-    // Best effort by policy — but loud: with no exclude entry this spawn's injected skills are NOT hidden
-    // from `git add -A` (the exposure card f452ac4f closed), so say so.
-    console.log(`[skills] WARNING: not hiding injected skills from git — refusing ${excludePath}: ${opened.reason}${opened.error ? ` (${opened.error.message})` : ""}; a blind \`git add -A\` in ${cwd} may stage them`);
-    return;
-  }
-  try {
-    const bytes = readFdBoundedSync(opened.fd, GIT_EXCLUDE_MAX_BYTES);
-    if (bytes === null) { console.log(`[skills] WARNING: not hiding injected skills from git — ${excludePath} grew past ${GIT_EXCLUDE_MAX_BYTES} bytes while being read; a blind \`git add -A\` in ${cwd} may stage them`); return; }
-    const cur = bytes.toString("utf8");
-    const want = doctrineGitExcludeEntries(entries);
-    const present = new Set(cur.split(/\r?\n/));
-    const missing = want.filter((p) => !present.has(p));
-    if (missing.length === 0) return;
-    const prefix = cur === "" || cur.endsWith("\n") ? "" : "\n";
-    fs.writeSync(opened.fd, `${prefix}# loom-managed exclusions (injected per session; do not commit)\n${missing.join("\n")}\n`);
-  } catch (e) {
-    console.log(`[skills] WARNING: failed to update ${excludePath}: ${(e as Error).message}`);
-  } finally {
-    try { fs.closeSync(opened.fd); } catch { /* nothing to do */ }
-  }
+  const excludePath = path.join(gitDir, "info", "exclude");
+  // ONE handle for the read AND the append (cards 9a6776fb, d7b1c969) — see `appendMissingExcludeLinesSync`.
+  const out = appendMissingExcludeLinesSync(excludePath, doctrineGitExcludeEntries(entries), "# loom-managed exclusions (injected per session; do not commit)");
+  if (out.ok) return;
+  // Best effort by policy — but loud: with no exclude entry this spawn's injected skills are NOT hidden
+  // from `git add -A` (the exposure card f452ac4f closed), so say so.
+  if (out.why === "refused") console.log(`[skills] WARNING: not hiding injected skills from git — refusing ${excludePath}: ${out.reason}${out.error ? ` (${out.error.message})` : ""}; a blind \`git add -A\` in ${cwd} may stage them`);
+  else if (out.why === "grew") console.log(`[skills] WARNING: not hiding injected skills from git — ${excludePath} grew past ${GIT_EXCLUDE_MAX_BYTES} bytes while being read; a blind \`git add -A\` in ${cwd} may stage them`);
+  else console.log(`[skills] WARNING: failed to update ${excludePath}: ${out.error.message}`);
 }
 
 // ---------------------------------------------------------------------------------------------------------

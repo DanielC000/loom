@@ -8,6 +8,8 @@ import { resolveExecutable, resolveCodexLaunchTarget, isOpenAiSpawnEnvKey } from
 import { SKILLS_DIR, isPassOpenAiEnvEnabled } from "../paths.js";
 import { roleDoctrineSkillName } from "../skills/inject.js";
 import { resolveGitDirsSync } from "../git/repo-lock.js";
+import { GIT_EXCLUDE_MAX_BYTES, appendMissingExcludeLinesSync } from "../git/exclude-file.js";
+import { readBoundedRegularFile, readBoundedRegularFileSync } from "../fs-bounded-read.js";
 import { resolveGitBinaryForSpawn } from "../git/bounded.js";
 import { CLAUDE_DOCTRINE_DIR } from "./claude-dirname.js";
 import { QUARANTINED_SKILLS_DIRNAME } from "./claude-doctrine.js";
@@ -585,13 +587,13 @@ const LOOM_EXCLUDE_HEADER = "# loom-managed exclusions (injected per session; do
  *  there, since there is only one worktree. A genuinely LINKED worktree gets no exclude at all; see
  *  {@link hideCodexDoctrineFromGit}'s own doc for why. */
 function appendToSharedExclude(commonDir: string, entry: string): void {
-  const infoDir = path.join(commonDir, "info");
-  try { fs.mkdirSync(infoDir, { recursive: true }); } catch { /* ignore */ }
-  const excludePath = path.join(infoDir, "exclude");
-  let cur = ""; try { cur = fs.readFileSync(excludePath, "utf8"); } catch { /* none */ }
-  if (cur.split(/\r?\n/).includes(entry)) return;
-  const prefix = cur === "" || cur.endsWith("\n") ? "" : "\n";
-  try { fs.appendFileSync(excludePath, `${prefix}${LOOM_EXCLUDE_HEADER}\n${entry}\n`); } catch { /* ignore */ }
+  const excludePath = path.join(commonDir, "info", "exclude");
+  // @decision d7b1c969 — the shared exclude is worker-writable: read + append go through the ONE bounded,
+  // one-handle helper; a non-regular/oversize/linked exclude is left untouched (warned), never appended to.
+  const out = appendMissingExcludeLinesSync(excludePath, [entry], LOOM_EXCLUDE_HEADER);
+  if (out.ok) return;
+  const why = out.why === "refused" ? `refusing it: ${out.reason}` : out.why === "grew" ? `it grew past ${GIT_EXCLUDE_MAX_BYTES} bytes while being read` : out.error.message;
+  console.log(`[codex-doctrine] WARNING: not hiding the injected ${entry} from git — left ${excludePath} untouched (${why})`);
 }
 
 /**
@@ -792,12 +794,17 @@ export async function pruneStaleCodexDoctrineExclude(
   let buf: Buffer;
   let mode: number | null;
   try {
-    const [b, stat] = await withTimeout(
-      Promise.all([fs.promises.readFile(excludePath), fs.promises.stat(excludePath)]),
-      PRUNE_EXCLUDE_IO_TIMEOUT_MS,
-      `reading ${excludePath}`,
-    );
-    buf = b;
+    // @decision d7b1c969 — a bounded, regular-only read of the shared (worker-writable) exclude. A
+    // non-regular/oversize/linked one is left untouched with a warning (never rewritten); only a MISSING
+    // file is "no-file".
+    const read = await withTimeout(readBoundedRegularFile(excludePath, GIT_EXCLUDE_MAX_BYTES), PRUNE_EXCLUDE_IO_TIMEOUT_MS, `reading ${excludePath}`);
+    if (!read.ok) {
+      if (read.reason === "absent") return "no-file"; // never marked done — see store's own doc
+      console.log(`[codex-doctrine] stale-exclude prune leaving ${excludePath} untouched: refusing it (${read.reason})`);
+      return "error";
+    }
+    const stat = await withTimeout(fs.promises.stat(excludePath), PRUNE_EXCLUDE_IO_TIMEOUT_MS, `statting ${excludePath}`);
+    buf = read.bytes;
     mode = stat.mode;
   } catch (e) {
     if ((e as NodeJS.ErrnoException)?.code === "ENOENT") return "no-file"; // never marked done — see store's own doc
@@ -855,8 +862,8 @@ export async function pruneStaleCodexDoctrineExclude(
     if (mode !== null) { try { await fs.promises.chmod(tmp, mode); } catch { /* best effort — e.g. unsupported on this fs */ } }
     // Round 4, item 1: the final check and the commit MUST be one synchronous block — see this function's
     // own doc for why round 3's async re-read-then-await-chain still lost a concurrent in-process write.
-    const current = fs.readFileSync(excludePath);
-    if (!current.equals(buf)) {
+    const currentRead = readBoundedRegularFileSync(excludePath, GIT_EXCLUDE_MAX_BYTES);
+    if (!currentRead.ok || !currentRead.bytes.equals(buf)) {
       try { fs.rmSync(tmp, { force: true }); } catch { /* best effort */ }
       console.log(`[codex-doctrine] stale-exclude prune aborting for ${excludePath}: the file changed since it was read (likely a concurrent write) — leaving it for the next boot`);
       return "lost-update";

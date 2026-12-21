@@ -12,7 +12,7 @@ import { comparisonKey } from "../projects/repos.js";
 import { withTimeout, boundedSimpleGit, localReadGitEnv, readOnlyGitEnv, isNotAGitRepositoryError, stripRepoLocationEnv, killableCanonicalRaw, treeDeathUnconfirmed, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, resolveGitIdentityFallbackArgs, buildGitIdentityFallbackEnv, isGitIdentityUnresolvedError } from "../git/bounded.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "../git/merge-quarantine.js";
 import { isSharedVaultRoot, canonicalSharedRootKey } from "./shared-roots.js";
-import { canonicalRepoLockKey, withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitToplevelSync, resolveGitMainCheckoutRootSync } from "../git/repo-lock.js";
+import { canonicalRepoLockKey, withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitToplevelSync, resolveGitMainCheckoutRootSync, readGitPointerFileSync } from "../git/repo-lock.js";
 
 /**
  * Default oversized-file threshold for auto-commit (card 614dfbef, origin finding 4ae8a3c9): a vault was
@@ -1427,9 +1427,11 @@ export function resolveLeaseGitDir(commitPath: string): string | null {
   if (stat.isDirectory()) return gitPath;
   // Linked worktree: .git is a FILE containing `gitdir: <path>` — resolve to that real private gitdir
   // rather than mkdirSync-ing over the file itself (which would throw).
-  let pointer: string;
-  try { pointer = fs.readFileSync(gitPath, "utf8"); } catch { return null; }
-  const m = pointer.match(/^gitdir:\s*(.+?)\s*$/m);
+  // @decision d7b1c969 — bounded regular-only read (a FIFO `.git` must never block the commit tick); a
+  // refusal is "not a usable repo", i.e. no lease — the same outcome as an unreadable file always had.
+  const pointerRead = readGitPointerFileSync(gitPath);
+  if (!pointerRead.ok) return null;
+  const m = pointerRead.text.match(/^gitdir:\s*(.+?)\s*$/m);
   if (!m || !m[1]) return null; // not the worktree .git file shape we expect
   const privateDir = path.resolve(toplevel, m[1]);
   return fs.existsSync(privateDir) ? privateDir : null;

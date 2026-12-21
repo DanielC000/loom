@@ -1,6 +1,27 @@
 import fs from "node:fs";
 import path from "node:path";
 import { assertRepoNotQuarantined } from "./merge-quarantine.js";
+import { readBoundedRegularFileSync, readBoundedRegularFile, type BoundedReadResult } from "../fs-bounded-read.js";
+
+/**
+ * The cap for every git worktree POINTER file the daemon reads (`<worktree>/.git`, `<entry>/commondir`,
+ * `<entry>/gitdir`). A real one is well under 200 bytes; a worker can write all three, so a read of one
+ * must be regular-file-only and bounded (a FIFO blocks the event loop, `/dev/zero` is unbounded). Fixed at
+ * 4096 for parity with the Rust port; the ONE definition every pointer reader imports.
+ *
+ * @decision d7b1c969 — never read a pointer file with a bare `fs.readFileSync`/`fs.promises.readFile`.
+ */
+export const GIT_POINTER_FILE_MAX_BYTES = 4096;
+
+/** Bounded read of one worktree pointer file (see {@link GIT_POINTER_FILE_MAX_BYTES}). Never throws. */
+export function readGitPointerFileSync(p: string): BoundedReadResult {
+  return readBoundedRegularFileSync(p, GIT_POINTER_FILE_MAX_BYTES);
+}
+
+/** Async twin of {@link readGitPointerFileSync}. */
+export function readGitPointerFile(p: string): Promise<BoundedReadResult> {
+  return readBoundedRegularFile(p, GIT_POINTER_FILE_MAX_BYTES);
+}
 
 // @decision e076d2a2 — every writer touching a canonical repo's index (a merge, or GitWriter's
 // commit/checkout/createBranch, widened by e41dbb58) must hold this per-repo lock, or the
@@ -150,18 +171,18 @@ export function resolveGitDirsSync(repoPath: string): { privateDir: string; comm
   let stat: fs.Stats;
   try { stat = fs.statSync(gitPath); } catch { return null; }
   if (stat.isDirectory()) return { privateDir: gitPath, commonDir: gitPath };
-  let pointer: string;
-  try { pointer = fs.readFileSync(gitPath, "utf8"); } catch { return null; }
-  const m = pointer.match(/^gitdir:\s*(.+?)\s*$/m);
+  // @decision d7b1c969 — both pointer reads are bounded + regular-only; a refusal (FIFO, link, oversize,
+  // unreadable) is `null`, never a fall-through. ONLY an ABSENT `commondir` keeps the privateDir fallback.
+  const pointerRead = readGitPointerFileSync(gitPath);
+  if (!pointerRead.ok) return null;
+  const m = pointerRead.text.match(/^gitdir:\s*(.+?)\s*$/m);
   if (!m || !m[1]) return null; // not the `gitdir: <path>` shape every real .git FILE has
   const privateDir = path.resolve(repoPath, m[1]);
   try { fs.statSync(path.join(privateDir, "HEAD")); } catch { return null; } // bad pointer target
-  try {
-    const commondirRaw = fs.readFileSync(path.join(privateDir, "commondir"), "utf8").trim();
-    return { privateDir, commonDir: path.resolve(privateDir, commondirRaw) };
-  } catch {
-    return { privateDir, commonDir: privateDir }; // submodule / --separate-git-dir: no indirection
-  }
+  const commondirRead = readGitPointerFileSync(path.join(privateDir, "commondir"));
+  if (commondirRead.ok) return { privateDir, commonDir: path.resolve(privateDir, commondirRead.text.trim()) };
+  if (commondirRead.reason === "absent") return { privateDir, commonDir: privateDir }; // submodule / --separate-git-dir: no indirection
+  return null; // a commondir that is there but not a bounded regular file: fail closed
 }
 
 /**
@@ -217,14 +238,16 @@ export function resolveGitMainCheckoutRootSync(bp: string): string | null {
   let stat: fs.Stats;
   try { stat = fs.statSync(gitPath); } catch { return null; } // no `.git` anywhere up to the fs root
   if (stat.isDirectory()) return toplevel; // ordinary repo (or bare .git dir) — toplevel IS the main checkout
-  let pointer: string;
-  try { pointer = fs.readFileSync(gitPath, "utf8"); } catch { return toplevel; }
-  const m = pointer.match(/^gitdir:\s*(.+?)\s*$/m);
+  // @decision d7b1c969 — bounded, regular-only pointer reads; this is a key derivation (not a trust
+  // decision), so ANY refusal keeps the documented fall-back to the toplevel.
+  const pointerRead = readGitPointerFileSync(gitPath);
+  if (!pointerRead.ok) return toplevel;
+  const m = pointerRead.text.match(/^gitdir:\s*(.+?)\s*$/m);
   if (!m || !m[1]) return toplevel; // not the worktree `.git` file shape we expect
   const privateDir = path.resolve(toplevel, m[1]);
-  let commondirRaw: string;
-  try { commondirRaw = fs.readFileSync(path.join(privateDir, "commondir"), "utf8").trim(); }
-  catch { return toplevel; } // e.g. a submodule pointer — no commondir file; fall back to its own toplevel
+  const commondirRead = readGitPointerFileSync(path.join(privateDir, "commondir"));
+  if (!commondirRead.ok) return toplevel; // e.g. a submodule pointer — no commondir file; fall back to its own toplevel
+  const commondirRaw = commondirRead.text.trim();
   const commonDir = path.resolve(privateDir, commondirRaw);
   if (path.basename(commonDir) === ".git") return path.dirname(commonDir);
   // Not a `.git`-named common dir (bare repo / `--separate-git-dir`, normally returned as-is below) —
