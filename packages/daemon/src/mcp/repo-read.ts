@@ -182,21 +182,80 @@ function globToRegExp(glob: string): RegExp {
   return new RegExp(re + "$");
 }
 
-/** Walk every regular FILE under `root`, skipping SKIP_DIRS and symlinks, bounded by MAX_WALK_FILES. */
-function* walkFiles(root: string): Generator<string> {
-  let count = 0;
-  const stack: string[] = [root];
+/** Live counters of one walk: `count` files yielded, `capped` once MAX_WALK_FILES stopped it early. */
+interface WalkStats { count: number; capped: boolean }
+
+/** Where a glob-pruned walk starts and how deep it may go; `null` start = nothing under the root can match. */
+interface WalkPlan { start: string | null; startDepth: number; maxDepth: number; only?: string }
+
+/**
+ * Derive a walk plan from a glob: start at the glob's static literal directory prefix (the leading segments
+ * with no `*`/`?`) and, when the glob has no `**`, stop at the glob's own segment count (`*`/`?` never cross
+ * a `/`, so a file deeper than that cannot match). Every prefix segment must be a plain directory entry found
+ * BY EXACT NAME (case-sensitive, like the glob regex), never a symlink, never a SKIP_DIRS name — exactly the
+ * set the full walk would have reached — so pruning can only drop files the glob could not have matched.
+ * Anything that is not a plain relative segment (`..`, `.`, empty, absolute / drive-letter / UNC / backslash
+ * forms) cannot be a prefix of any repo-relative path the glob is matched against: clamp to an unpruned walk
+ * from the root (the glob then simply matches nothing, as before) — never resolve it off the root.
+ */
+function planWalk(root: string, glob: string | undefined): WalkPlan {
+  const unpruned: WalkPlan = { start: root, startDepth: 0, maxDepth: Infinity };
+  if (!glob) return unpruned;
+  const segs = glob.split("/");
+  const isWild = (s: string) => s.includes("*") || s.includes("?");
+  const bad = (s: string) => s === "" || s === "." || s === ".." || s.includes("\\") || s.includes(":");
+  const maxDepth = glob.includes("**") ? Infinity : segs.length;
+  let wildAt = segs.findIndex(isWild);
+  const allLiteral = wildAt < 0;
+  if (allLiteral) wildAt = segs.length - 1; // a literal file path: dirs are every segment but the last
+  const prefix = segs.slice(0, wildAt);
+  if (prefix.some(bad) || (allLiteral && bad(segs[segs.length - 1]!))) return unpruned;
+  let dir = root;
+  for (const seg of prefix) {
+    if (SKIP_DIRS.has(seg)) return { start: null, startDepth: 0, maxDepth };
+    let hit: fs.Dirent | undefined;
+    try { hit = fs.readdirSync(dir, { withFileTypes: true }).find((e) => e.name === seg); } catch { hit = undefined; }
+    if (!hit || hit.isSymbolicLink() || !hit.isDirectory()) return { start: null, startDepth: 0, maxDepth };
+    dir = path.join(dir, seg);
+  }
+  if (allLiteral) {
+    // A glob with no wildcard names exactly one file: look it up by exact name and walk nothing else.
+    const last = segs[segs.length - 1]!;
+    let hit: fs.Dirent | undefined;
+    try { hit = fs.readdirSync(dir, { withFileTypes: true }).find((e) => e.name === last); } catch { hit = undefined; }
+    if (!hit || !hit.isFile() || hit.isSymbolicLink()) return { start: null, startDepth: 0, maxDepth };
+    return { start: dir, startDepth: prefix.length, maxDepth, only: path.join(dir, last) };
+  }
+  return { start: dir, startDepth: prefix.length, maxDepth };
+}
+
+/**
+ * Walk every regular FILE under `root` (or under `plan.start`, a pruned subtree), skipping SKIP_DIRS and
+ * symlinks, bounded by MAX_WALK_FILES. `stats` (optional) reports how many files were yielded and whether
+ * the cap — rather than running out of tree — ended the walk.
+ */
+function* walkFiles(root: string, plan?: WalkPlan, stats?: WalkStats): Generator<string> {
+  const start = plan ? plan.start : root;
+  if (start === null) return;
+  const maxDepth = plan?.maxDepth ?? Infinity;
+  const st = stats ?? { count: 0, capped: false };
+  if (plan?.only !== undefined) { st.count++; yield plan.only; return; }
+  // A dir at depth k holds files at depth k+1, so it is worth reading only while k+1 <= maxDepth.
+  const stack: Array<[string, number]> = [[start, plan?.startDepth ?? 0]];
   while (stack.length > 0) {
-    const dir = stack.pop()!;
+    const [dir, depth] = stack.pop()!;
+    if (depth + 1 > maxDepth) continue;
     let entries: fs.Dirent[];
     try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch { continue; }
     for (const e of entries) {
       if (e.isSymbolicLink()) continue; // never follow a symlink out of the tree
       const full = path.join(dir, e.name);
       if (e.isDirectory()) {
-        if (!SKIP_DIRS.has(e.name)) stack.push(full);
+        if (!SKIP_DIRS.has(e.name)) stack.push([full, depth + 1]);
       } else if (e.isFile()) {
-        if (++count > MAX_WALK_FILES) return;
+        if (maxDepth !== Infinity && depth + 1 !== maxDepth) continue; // too shallow for a no-`**` glob
+        if (st.count >= MAX_WALK_FILES) { st.capped = true; return; }
+        st.count++;
         yield full;
       }
     }
@@ -271,13 +330,18 @@ async function doGrep(root: string, pattern: string, glob?: string, ignoreCase?:
   const vmContext = vm.createContext(); // one reused, fs/require-free sandbox for every timedFileGrep call
   const grepStart = Date.now();
   let timedOut = false;
-  for (const full of walkFiles(root)) {
+  let filesMatchedGlob = 0;
+  // The walk starts at the glob's static prefix and skips subtrees the glob cannot reach (see planWalk), so a
+  // narrow glob neither spends the walk cap nor the total budget on files it would reject anyway.
+  const walkStats: WalkStats = { count: 0, capped: false };
+  for (const full of walkFiles(root, planWalk(root, glob), walkStats)) {
     if (matches.length >= cap) break;
     // TOTAL budget — a plain Date.now() check BETWEEN files (cheap; not itself a vm crossing), so a repo
     // full of individually-timed-out pathological files can't chain per-file timeouts unboundedly.
     if (Date.now() - grepStart > GREP_TOTAL_BUDGET_MS) { timedOut = true; break; }
     const rel = relPosix(root, full);
     if (fileFilter && !fileFilter.test(rel)) continue;
+    filesMatchedGlob++;
     // @decision 2da42e7f — same bounded, regular-only read as doReadFile (one open, no stat-then-read window).
     const read = await readBoundedRegularFile(full, MAX_SCAN_FILE_BYTES);
     if (!read.ok) {
@@ -300,7 +364,10 @@ async function doGrep(root: string, pattern: string, glob?: string, ignoreCase?:
       matches.push({ file: rel, line: i + 1, text: clampLine(lines[i]!) });
     }
   }
-  return { matches, capped: matches.length >= cap, timedOut, skipped, skippedCount };
+  return {
+    matches, capped: matches.length >= cap, timedOut, skipped, skippedCount,
+    walkCapped: walkStats.capped, filesScanned: walkStats.count, filesMatchedGlob,
+  };
 }
 
 /** Core of `repo_glob` — confined + bounded. */
@@ -363,8 +430,12 @@ export function registerRepoReadTools(server: McpServer): void {
         "time budget is skipped; if enough chain to blow the OVERALL budget the search stops early and " +
         "returns `timedOut:true` with the partial matches — narrow the glob. `skipped` is a bounded " +
         "sample of {file, reason} for every file NOT fully searched (binary, unreadable, over the size " +
-        "cap, or a per-file scan-timeout); `skippedCount` is the true total. Returns " +
-        "{matches, capped, timedOut, skipped, skippedCount} or {error} on a bad regex.",
+        "cap, or a per-file scan-timeout); `skippedCount` is the true total. The walk starts at the glob's " +
+        "literal directory prefix and skips subtrees the glob cannot match; `walkCapped:true` means the " +
+        `${MAX_WALK_FILES}-file walk cap ended it early (the tree was NOT fully searched — narrow the glob), ` +
+        "`filesScanned` is how many files the walk visited and `filesMatchedGlob` how many of those passed " +
+        "the glob. Returns {matches, capped, timedOut, skipped, skippedCount, walkCapped, filesScanned, " +
+        "filesMatchedGlob} or {error} on a bad regex.",
       inputSchema: strictShape({
         pattern: z.string(),
         glob: z.string().optional(),
@@ -459,8 +530,12 @@ export function registerScopedRepoReadTools(server: McpServer, resolveRoot: Scop
         "OVERALL budget the search stops early and returns `timedOut:true` with the partial matches — " +
         "narrow the glob. `skipped` is a bounded sample of {file, reason} for every file NOT fully " +
         "searched (binary, unreadable, over the size cap, or a per-file scan-timeout); " +
-        "`skippedCount` is the true total. Returns " +
-        "{matches, capped, timedOut, skipped, skippedCount} or {error} on a bad regex, an unknown " +
+        "`skippedCount` is the true total. The walk starts at the glob's literal directory prefix and " +
+        "skips subtrees the glob cannot match; `walkCapped:true` means the " +
+        `${MAX_WALK_FILES}-file walk cap ended it early (the tree was NOT fully searched — narrow the glob), ` +
+        "`filesScanned` is how many files the walk visited and `filesMatchedGlob` how many of those passed " +
+        "the glob. Returns {matches, capped, timedOut, skipped, skippedCount, walkCapped, filesScanned, " +
+        "filesMatchedGlob} or {error} on a bad regex, an unknown " +
         "projectId, or a project with no readable repo root.",
       inputSchema: strictShape({
         projectId: z.string(),
