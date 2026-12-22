@@ -8,7 +8,8 @@
  * web's copy would drift silently, because nothing on the daemon side type-checks it. `AGENT_FORBIDDEN_PROFILE_KEYS`
  * therefore lives here, with `profiles/validate.ts` importing it rather than declaring its own.
  */
-import type { AgentListItem, Profile, ProfileId } from "./types.js";
+import { normalizeMailAddress, normalizeMailDomain } from "./mailAddress.js";
+import type { AgentListItem, MailSendGrant, Profile, ProfileId } from "./types.js";
 
 /**
  * Profile fields that NO agent-facing MCP tool may ever write — only a human, via the Profiles UI or the
@@ -99,10 +100,39 @@ const GRANT_ADDED: Record<
   // Value-level (spend reach): a new or CHANGED endpoint/connection hands the rig a different billed key
   // target; removing it, or re-saving it unchanged, grants nothing new.
   codexProvider: (b, a) => !!a.codexProvider && codexProviderKey(b.codexProvider) !== codexProviderKey(a.codexProvider),
-  // Value-level (private-mail reach): a NEW folder reaching every bound agent is a grant; removing a folder
-  // or re-saving the same set grants nothing new.
-  mailAccess: (b, a) => hasNewEntry((b.mailAccess?.folders ?? []).map(mailFolderKey), (a.mailAccess?.folders ?? []).map(mailFolderKey)),
+  // Value-level (private-mail reach): a NEW folder reaching every bound agent is a grant, and so is any
+  // widening of the send grant (see `mailSendWidened`); removing a folder, narrowing the send grant or
+  // re-saving the same set grants nothing new.
+  mailAccess: (b, a) =>
+    hasNewEntry((b.mailAccess?.folders ?? []).map(mailFolderKey), (a.mailAccess?.folders ?? []).map(mailFolderKey))
+    || mailSendWidened(b.mailAccess?.send, a.mailAccess?.send),
 };
+
+/**
+ * Did this edit WIDEN the mail send grant (card `28d28ae5`)? True for: a send grant appearing (either mode);
+ * draft→send; anyRecipient →true; a recipient that would NEWLY be allowed; a different connection; any of the
+ * three caps raised. Narrowing (grant removed, send→draft, anyRecipient→false, a recipient or a cap dropped)
+ * is never a widening.
+ *
+ * Recipients are compared with the SAME normaliser the server's matcher uses (`normalizeMailAddress`: domain
+ * lower-cased, local part case-SIGNIFICANT; `normalizeMailDomain`: lower-case), so "added" means exactly
+ * "would newly be allowed". An entry the normaliser rejects keeps its raw text as its key (the save would be
+ * refused anyway; the confirm just errs towards asking).
+ *
+ * @decision 28d28ae5 — raised caps and a connectionId change count; do not hand-roll a second normaliser here.
+ */
+function mailSendWidened(b: MailSendGrant | undefined | null, a: MailSendGrant | undefined | null): boolean {
+  if (!a) return false;
+  if (!b) return true;
+  if (a.connectionId !== b.connectionId) return true;
+  if (b.mode === "draft" && a.mode === "send") return true;
+  if (!b.anyRecipient && a.anyRecipient === true) return true;
+  if (a.maxPerHour > b.maxPerHour || a.maxPerHourProfile > b.maxPerHourProfile || a.maxRecipientsPerMail > b.maxRecipientsPerMail) return true;
+  const addr = (xs: readonly string[] | undefined) => (xs ?? []).map((x) => normalizeMailAddress(x) ?? x);
+  const dom = (xs: readonly string[] | undefined) => (xs ?? []).map(normalizeMailDomain);
+  return hasNewEntry(addr(b.recipients?.addresses), addr(a.recipients?.addresses))
+    || hasNewEntry(dom(b.recipients?.domains), dom(a.recipients?.domains));
+}
 
 /** A mail folder's identity for "is this a NEW folder" — account + path, NUL-joined (neither may contain NUL). */
 export function mailFolderKey(f: { account: string; path: string }): string {

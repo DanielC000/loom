@@ -217,6 +217,21 @@ check("ADAPTER: NO grant key is pinned — each one alone is detected as added",
   }
 });
 
+check("a mail SEND widening (card 28d28ae5) plans a confirm through the adapters; a narrowing plans a plain save", () => {
+  const folders = [{ account: "imap:a@b.example.test", path: "INBOX" }];
+  const send = { connectionId: "c1", mode: "draft", recipients: { addresses: [], domains: ["example.com"] }, maxPerHour: 10, maxPerHourProfile: 30, maxRecipientsPerMail: 5 };
+  const stored = grantFieldsOfProfile({ ...form(), allowDelta: [], role: null, id: "rig", mailAccess: { folders, send } });
+  const widen = (over) => planGrantSave(stored, grantFieldsOfValues(form({ mailAccess: { folders, send: { ...send, ...over } } })), "rig", AGENTS, true);
+  for (const over of [{ mode: "send" }, { anyRecipient: true }, { connectionId: "c2" }, { maxPerHour: 11 }, { recipients: { addresses: ["x@y.test"], domains: ["example.com"] } }]) {
+    const plan = widen(over);
+    assert.equal(plan.kind, "confirm", JSON.stringify(over));
+    assert.deepEqual(plan.addedKeys, ["mailAccess"]);
+  }
+  assert.equal(widen({}).kind, "save");
+  assert.equal(widen({ maxPerHour: 9 }).kind, "save");
+  assert.equal(planGrantSave(stored, grantFieldsOfValues(form({ mailAccess: { folders } })), "rig", AGENTS, true).kind, "save");
+});
+
 check("ADAPTER: allowText is PARSED, so a whitespace-only edit grants nothing", () => {
   const before = grantFieldsOfValues(form({ allowText: "Read(*)\nBash(pnpm *)" }));
   const after = grantFieldsOfValues(form({ allowText: "  Read(*)  \n\n  Bash(pnpm *)\n" }));

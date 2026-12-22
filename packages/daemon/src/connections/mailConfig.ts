@@ -6,40 +6,17 @@
  * @decision 20eee6b2 — a mail connection is TLS-only (no plaintext fallback member in the type) and its
  * From identity is the fixed `fromAddress`; do not add a transport-security value or a caller-set sender.
  */
+import { MAIL_ADDRESS_MAX, isValidMailAddress, normalizeMailAddress } from "@loom/shared";
 import type { MailConnectionConfig, MailConnectionSecurity } from "@loom/shared";
 
 export const MAIL_USER_MAX = 256;
 export const MAIL_FROM_NAME_MAX = 100;
 export const MAIL_FOLDER_NAME_MAX = 200;
-/** RFC 5321 path limit. */
-export const MAIL_ADDRESS_MAX = 254;
+// The addr-spec validator + normaliser live in `@loom/shared` (one copy, shared with the grant-reach predicate).
+export { MAIL_ADDRESS_MAX, isValidMailAddress, normalizeMailAddress };
 
 // eslint-disable-next-line no-control-regex
 const CONTROL = /[\x00-\x1f\x7f]/;
-
-/** One mailbox as a bare addr-spec: dot-atom local part + a DNS-ish domain. Deliberately narrower than RFC
- *  5322 (no quoted local parts, no comments, no domain literals, no display name) so nothing that survives it
- *  can carry a second recipient, a header break or a command separator. ASCII only (no SMTPUTF8 in v1). */
-const ADDR_SPEC = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/;
-
-/** True for a single bare addr-spec (see ADDR_SPEC). Exported: the send-side recipient policy reuses it. */
-export function isValidMailAddress(v: unknown): v is string {
-  if (typeof v !== "string" || v.length === 0 || v.length > MAIL_ADDRESS_MAX) return false;
-  const at = v.lastIndexOf("@");
-  if (at < 1 || at > 64) return false; // local part max 64
-  // `%` and `!` are atext, but they are the percent-hack / bang-path relay routing characters: refuse them.
-  if (/[%!]/.test(v.slice(0, at))) return false;
-  // `=?` opens an RFC 2047 encoded word, which a receiving client may decode into a different address.
-  if (v.slice(0, at).includes("=?")) return false;
-  return ADDR_SPEC.test(v);
-}
-
-/** A validated addr-spec with its domain lower-cased (the local part is case-significant and kept as is). */
-export function normalizeMailAddress(v: unknown): string | undefined {
-  if (!isValidMailAddress(v)) return undefined;
-  const at = v.lastIndexOf("@");
-  return `${v.slice(0, at)}@${v.slice(at + 1).toLowerCase()}`;
-}
 
 function isPort(v: unknown): v is number {
   return typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= 65535;

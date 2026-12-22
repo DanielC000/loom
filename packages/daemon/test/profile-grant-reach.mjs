@@ -123,6 +123,48 @@ check("(B) harness codex -> claude is not a grant", added({ harness: "codex" }, 
 check("(B) an unrelated save on a rig already pinned to codex is not a grant",
   added({ harness: "codex", vaultWrite: true }, { harness: "codex", vaultWrite: true }).length === 0);
 
+// ===================== (M) mailAccess.send widenings (card 28d28ae5) =====================
+// Each WIDENING case below must be RED against the pre-fix `GRANT_ADDED.mailAccess` (folders only); each
+// NARROWING/neutral case is the negative control that keeps the predicate from being always-true.
+{
+  const F = [{ account: "imap:a@b.example.test", path: "INBOX" }];
+  const SEND = { connectionId: "c1", mode: "send", recipients: { addresses: ["Bob@Example.com"], domains: ["example.com"] }, maxPerHour: 10, maxPerHourProfile: 30, maxRecipientsPerMail: 5 };
+  const mail = (send, folders = F) => ({ mailAccess: { folders, ...(send ? { send } : {}) } });
+  const isAdded = (b, a) => added(b, a).includes("mailAccess");
+  const w = (over) => ({ ...SEND, ...over });
+  const rec = (addresses, domains) => ({ addresses, domains });
+  check("(M) a send grant appearing (mode send) is a grant", isAdded(mail(), mail(SEND)));
+  check("(M) a send grant appearing (mode draft) is a grant", isAdded(mail(), mail(w({ mode: "draft" }))));
+  check("(M) a send-only grant (no folders) appearing on a folder-less profile is a grant", isAdded(mail(undefined, []), mail(SEND, [])));
+  check("(M) a send grant appearing on a profile with NO mailAccess at all is a grant", isAdded({ mailAccess: null }, mail(SEND, [])));
+  check("(M) mode draft -> send is a grant", isAdded(mail(w({ mode: "draft" })), mail(SEND)));
+  check("(M) anyRecipient false -> true is a grant", isAdded(mail(SEND), mail(w({ anyRecipient: true }))));
+  check("(M) an added address is a grant", isAdded(mail(SEND), mail(w({ recipients: rec(["Bob@Example.com", "carol@x.test"], ["example.com"]) }))));
+  check("(M) an added domain is a grant", isAdded(mail(SEND), mail(w({ recipients: rec(["Bob@Example.com"], ["example.com", "other.test"]) }))));
+  check("(M) a connectionId change is a grant", isAdded(mail(SEND), mail(w({ connectionId: "c2" }))));
+  check("(M) a raised maxPerHour is a grant", isAdded(mail(SEND), mail(w({ maxPerHour: 11 }))));
+  check("(M) a raised maxPerHourProfile is a grant", isAdded(mail(SEND), mail(w({ maxPerHourProfile: 31 }))));
+  check("(M) a raised maxRecipientsPerMail is a grant", isAdded(mail(SEND), mail(w({ maxRecipientsPerMail: 6 }))));
+  check("(M) a case change in the LOCAL part is a different (new) address: it counts (server matcher is case-sensitive there)",
+    isAdded(mail(SEND), mail(w({ recipients: rec(["bob@Example.com"], ["example.com"]) }))));
+  check("(M) a case-only change in the address DOMAIN does NOT count (server lower-cases it)",
+    !isAdded(mail(SEND), mail(w({ recipients: rec(["Bob@EXAMPLE.com"], ["example.com"]) }))));
+  check("(M) a case-only change in a recipient DOMAIN entry does NOT count",
+    !isAdded(mail(SEND), mail(w({ recipients: rec(["Bob@Example.com"], ["EXAMPLE.COM"]) }))));
+  check("(M) widened() reports mailAccess for a send widening (the planner/audit entry point)", widened(mail(SEND), mail(w({ maxPerHour: 11 }))).join() === "mailAccess");
+  // negative controls: narrowing / neutral
+  check("(M) NEG: re-saving the identical send grant is not a grant", !isAdded(mail(SEND), mail(w({}))));
+  check("(M) NEG: removing the send grant is not a grant", !isAdded(mail(SEND), mail()));
+  check("(M) NEG: mode send -> draft is not a grant", !isAdded(mail(SEND), mail(w({ mode: "draft" }))));
+  check("(M) NEG: anyRecipient true -> false is not a grant", !isAdded(mail(w({ anyRecipient: true })), mail(SEND)));
+  check("(M) NEG: removing an address/domain is not a grant", !isAdded(mail(SEND), mail(w({ recipients: rec([], ["example.com"]) }))) && !isAdded(mail(SEND), mail(w({ recipients: rec(["Bob@Example.com"], []) }))));
+  check("(M) NEG: lowering any cap is not a grant",
+    !isAdded(mail(SEND), mail(w({ maxPerHour: 9, maxPerHourProfile: 29, maxRecipientsPerMail: 4 }))));
+  check("(M) NEG: reordering recipients is not a grant", !isAdded(mail(w({ recipients: rec(["a@x.test", "b@x.test"], ["a.test", "b.test"]) })), mail(w({ recipients: rec(["b@x.test", "a@x.test"], ["b.test", "a.test"]) }))));
+  check("(M) NEG: a folder-only mailAccess re-save is still not a grant", !isAdded(mail(), mail()));
+  check("(M) a NEW folder is still a grant (existing behaviour kept)", isAdded(mail(SEND), mail(SEND, [...F, { account: "imap:a@b.example.test", path: "Sent" }])));
+}
+
 // ===================== (J) profileWideningsOf: role + restrictedTools (card be447b3f) =====================
 check("(J) profileWideningsOf is a strict superset of addedProfileGrants — a plain grant alone is unchanged",
   widened({}, { vaultWrite: true }).join() === "vaultWrite");

@@ -6,7 +6,7 @@
  * @decision 20eee6b2 — a grant is human-only, `anyRecipient` is an explicit `true` and is never inferred from
  * empty lists, and a live session's pinned grant only ever narrows (see `narrowSendGrant`).
  */
-import { MAIL_SEND_LIMITS, type MailSendGrant } from "@loom/shared";
+import { MAIL_SEND_LIMITS, normalizeMailDomain, type MailSendGrant } from "@loom/shared";
 import { normalizeMailAddress } from "../connections/mailConfig.js";
 
 const DOMAIN = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
@@ -38,7 +38,7 @@ export function checkSendGrant(v: unknown): SendGrantCheck {
   }
   const domains = new Set<string>();
   for (const d of r.domains) {
-    const n = typeof d === "string" ? d.toLowerCase() : "";
+    const n = normalizeMailDomain(d);
     if (!n || n.length > 253 || !DOMAIN.test(n)) return bad("mailAccess.send.recipients.domains contains an invalid domain (a bare domain such as example.com, no @ and no wildcard)");
     domains.add(n);
   }
