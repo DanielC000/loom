@@ -66,6 +66,7 @@ import { composeRunStartupPrompt } from "../runs/prompt.js";
 import { composeManagerStartupPrompt, appendScheduledPrompt } from "./manager-prompt.js";
 import { composePlatformLeadStartupPrompt, composeResumeDocOperationalNotes, resolvePlatformLeadResumeDocPath } from "./platform-lead-prompt.js";
 import { lineageResolvedPendingOp, lineageRootId, liveLineageSuccessor } from "./lineage.js";
+import { getHostLoad, type HostLoad } from "../orchestration/host-load.js";
 import { composeWorkerStartupPrompt, buildWorkerRepoContext, type WorkerRepoContext, type ReviewOfInfo } from "./worker-prompt.js";
 import { composeReviveKickoff, type ReviveSpawnSpec } from "./worker-revive.js";
 import { composeAssistantStartupPrompt, appendMemoryRecallToStartupPrompt } from "./assistant-prompt.js";
@@ -497,6 +498,9 @@ export interface GateQueueSnapshot {
    *  an automatic dist-importer advisory check, i.e. a `daemon_restart` would interrupt no merge/deploy/
    *  worker-self-check work (it cancels advisories itself and re-fires one after boot). */
   restartSafe: boolean;
+  /** Whole-box CPU load (cached, never blocks; `null` = no fresh reading). The one signal this snapshot's
+   *  semaphore fields cannot give: they see only admitted gate runs, never hand-run tests or other load. */
+  hostLoad: HostLoad | null;
 }
 
 /** The near-free identity {@link SessionService.reconcileOrchestrationOnBoot}'s Pass B already has in
@@ -1287,6 +1291,10 @@ const SPAWN_OP_RETAIN_MS = 10 * 60_000; // 10 minutes
 /** Card 69246a6e — bounds the thrown error text embedded in a `[loom:spawn-failed]` completion nudge; a
  *  thrown Error's `.message` has no size limit of its own. */
 const SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS = 300;
+/** How long a FAILED spawn's kickoff stays replayable via `worker_spawn({retryOpId})`. */
+export const FAILED_SPAWN_RETRY_TTL_MS = 30 * 60_000;
+/** Hard cap on retained failed-spawn kickoffs (oldest evicted first). */
+const FAILED_SPAWN_RETRY_MAX = 50;
 
 /** @decision 7f96aa09 — `runWorkerGate` routes the worker DoD self-gate through the daemon
  *  `GateSemaphore`/`maxConcurrentGates` cap, so N parallel workers self-gating can't structurally
@@ -2332,6 +2340,9 @@ export interface WorkerCapacity {
   live: number;
   inFlight: number;
   free: number;
+  /** Whole-box CPU load from the cached reader (`orchestration/host-load.ts`); `null` = no fresh reading
+   *  (cold cache, failed measurement) — never a fake 0. NOT per-project: the same box figure for every manager. */
+  hostLoad: HostLoad | null;
 }
 
 /** One escalation's manager-facing status (orchestration `escalation_status`) — a compact, honest read of
@@ -3208,6 +3219,17 @@ export class SessionService {
    *  the real one-live-worker guard sets this small and sleeps just past it, rather than waiting out the
    *  real production window. */
   private readonly spawnOpRetainMs: number;
+  /** Failed `worker_spawn` ops keyed by opId, holding the manager-authored kickoff so `worker_spawn({retryOpId})`
+   *  can replay it verbatim instead of the manager re-pasting it. IN-MEMORY ONLY (a daemon restart drops it and
+   *  `retryOpId` then answers "unknown or expired"). Written ONLY when the op FAILS; never for a success. An
+   *  entry is deleted when a replay is accepted, and otherwise evicted after {@link FAILED_SPAWN_RETRY_TTL_MS}
+   *  (swept on every write/read); the map is also capped at {@link FAILED_SPAWN_RETRY_MAX}. */
+  private readonly failedSpawnOps = new Map<string, {
+    managerSessionId: string;
+    taskRef: string;
+    opts: { taskId?: string; agentId?: string; kickoffPrompt: string; reviewOfWorkerSessionId?: string; reviewOfTaskId?: string };
+    at: number;
+  }>();
   private readonly heldProbeGitFactory?: BoundedGitDeps["gitFactory"];
   /** TEST SEAM (card b801bad0, fix round 3): git factory threaded into `runBatchedMerge`'s own `deps.gitFactory`
    *  — i.e. it replaces `runBatchedMerge`'s WHOLE git surface (assembly's cherry-pick/reset/commit calls too,
@@ -7773,7 +7795,7 @@ export class SessionService {
       hostId: h.hostId, hostName: this.db.getComputeHost(h.hostId)?.name ?? h.hostId, cap: h.cap, active: h.active, queued: h.queued,
       entries: h.entries.filter((e) => isCallerProject(e.projectId)).map((e) => ({ opId: e.opId, projectId: e.projectId, phase: e.phase, elapsedMs: Date.now() - (e.startedAt ?? e.enqueuedAt) })),
     }));
-    return { cap, activeCount: snap.active, queuedCount: snap.queued, running, queued, repoGuardOnly, squashing, declarations, waitingOnSelfCheck, hosts, restartSafe };
+    return { cap, activeCount: snap.active, queuedCount: snap.queued, running, queued, repoGuardOnly, squashing, declarations, waitingOnSelfCheck, hosts, restartSafe, hostLoad: getHostLoad() };
   }
 
   /**
@@ -12361,14 +12383,14 @@ export class SessionService {
   getWorkerCapacity(managerSessionId: string): WorkerCapacity {
     const manager = this.db.getSession(managerSessionId);
     const project = manager ? this.db.getProject(manager.projectId) : undefined;
-    if (!manager || !project) return { cap: 0, live: 0, inFlight: 0, free: 0 };
+    if (!manager || !project) return { cap: 0, live: 0, inFlight: 0, free: 0, hostLoad: null };
     const cap = resolveConfig(project.config).orchestration.maxConcurrentWorkers;
     // @decision 683d7f60 — pair-shared while a recycle halt is unresolved; the partner's load shows up here.
     const scope = this.capacityScopeIds(managerSessionId);
     const live = this.liveWorkerCountForScope(scope);
     const inFlight = this.inFlightSpawnCountForScope(scope);
     const free = Math.max(0, cap - live - inFlight);
-    return { cap, live, inFlight, free };
+    return { cap, live, inFlight, free, hostLoad: getHostLoad() };
   }
 
   /**
@@ -12499,10 +12521,11 @@ export class SessionService {
         const target = this.resolveSettleNudgeTarget(managerSessionId);
         const rawError = outcome.error instanceof Error ? outcome.error.message : String(outcome.error);
         const lastError = rawError.length > SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS ? `${rawError.slice(0, SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS)}…` : rawError;
+        this.rememberFailedSpawn(opId, managerSessionId, taskRef, opts);
         try {
           this.enqueueDurableMessage(
             target,
-            `[loom:spawn-failed] task ${taskRef || "(taskless)"} [op ${opId}]: ${lastError}; re-call worker_spawn` + this.settleNudgeAttribution(target, managerSessionId),
+            `[loom:spawn-failed] task ${taskRef || "(taskless)"} [op ${opId}]: ${lastError}; re-call worker_spawn with {retryOpId:"${opId}"} to replay the same kickoff (kept ~${Math.round(FAILED_SPAWN_RETRY_TTL_MS / 60_000)} min), no need to re-paste it` + this.settleNudgeAttribution(target, managerSessionId),
             { sender: "system", taskId: taskRef || null, kind: "warning" },
           );
         } catch (e) { logManagerNudgeFailure(target, e); /* best-effort, mirrors every other completion nudge */ }
@@ -12531,6 +12554,51 @@ export class SessionService {
       },
       this.spawnOwnerCheck(managerSessionId, taskRef),
     );
+  }
+
+  private rememberFailedSpawn(opId: string, managerSessionId: string, taskRef: string, opts: { taskId?: string; agentId?: string; kickoffPrompt: string; reviewOfWorkerSessionId?: string; reviewOfTaskId?: string }): void {
+    this.sweepFailedSpawnOps();
+    this.failedSpawnOps.set(opId, { managerSessionId, taskRef, opts: { ...opts }, at: Date.now() });
+    while (this.failedSpawnOps.size > FAILED_SPAWN_RETRY_MAX) {
+      const oldest = this.failedSpawnOps.keys().next().value;
+      if (oldest === undefined) break;
+      this.failedSpawnOps.delete(oldest);
+    }
+  }
+
+  private sweepFailedSpawnOps(): void {
+    const cutoff = Date.now() - FAILED_SPAWN_RETRY_TTL_MS;
+    for (const [id, e] of this.failedSpawnOps) if (e.at < cutoff) this.failedSpawnOps.delete(id);
+  }
+
+  /** Resolves `worker_spawn({retryOpId})` to the failed op's stored spawn args, or a refusal. Scoped to the SAME
+   *  manager lineage that minted the op (an unrelated manager gets the same "unknown" answer, never a hint the op
+   *  exists). Refuses when the task already has a live worker, or is held / terminal / gone. A successful
+   *  resolve CONSUMES the entry (one replay per failure; a failed replay mints its own new retryOpId). */
+  resolveSpawnRetry(managerSessionId: string, retryOpId: string): { ok: true; opts: { taskId?: string; agentId?: string; kickoffPrompt: string; reviewOfWorkerSessionId?: string; reviewOfTaskId?: string } } | { ok: false; error: string } {
+    this.sweepFailedSpawnOps();
+    const id = retryOpId.trim();
+    const entry = this.failedSpawnOps.get(id);
+    if (!entry || !this.sameManagerLineage(managerSessionId, entry.managerSessionId)) {
+      return { ok: false, error: `retryOpId '${id}' is unknown or expired — only a spawn that FAILED within the last ${Math.round(FAILED_SPAWN_RETRY_TTL_MS / 60_000)} min (and this daemon has not restarted since) is replayable; re-call worker_spawn with the full kickoffPrompt instead` };
+    }
+    const manager = this.db.getSession(managerSessionId);
+    if (entry.taskRef && manager) {
+      const exact = this.db.getTask(entry.taskRef);
+      let task = exact && exact.projectId === manager.projectId ? exact : undefined;
+      if (!task) {
+        const r = resolveIdPrefix(this.db.listTasks(manager.projectId), entry.taskRef);
+        if (r.kind === "found") task = r.record;
+      }
+      if (!task) return { ok: false, error: `retryOpId '${id}' refused: task '${entry.taskRef}' no longer resolves in this project` };
+      const liveId = this.db.liveSessionIdForTask(task.id);
+      if (liveId) return { ok: false, error: `retryOpId '${id}' refused: task '${task.id}' already has a live worker (${liveId}) — read worker_list instead of replaying` };
+      if (task.held) return { ok: false, error: `retryOpId '${id}' refused: task '${task.id}' is now held — release it before spawning` };
+      const terminalKey = this.columnKeyForProjectRole(manager.projectId, "terminal");
+      if (terminalKey !== undefined && task.columnKey === terminalKey) return { ok: false, error: `retryOpId '${id}' refused: task '${task.id}' is now in the terminal column ('${task.columnKey}')` };
+    }
+    this.failedSpawnOps.delete(id);
+    return { ok: true, opts: { ...entry.opts } };
   }
 
   /** Card dc13bcf1: the tracked twin of {@link reviveWorker} — same pending-op key/retention shape as

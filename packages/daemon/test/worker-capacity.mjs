@@ -194,7 +194,7 @@ try {
   await client2.connect(clientT2);
   const list2 = JSON.parse((await client2.callTool({ name: "worker_list", arguments: {} })).content[0].text);
   check("(5) a stub sessions object with no getWorkerCapacity does NOT throw — worker_list still returns rows", Array.isArray(list2) && list2.length === 1);
-  check("(5) the row carries a DEFENSIVE all-zero capacity rather than crashing or omitting the field", JSON.stringify(list2[0].capacity) === JSON.stringify({ cap: 0, live: 0, inFlight: 0, free: 0 }));
+  check("(5) the row carries a DEFENSIVE all-zero capacity rather than crashing or omitting the field", JSON.stringify(list2[0].capacity) === JSON.stringify({ cap: 0, live: 0, inFlight: 0, free: 0, hostLoad: null }));
   db2.close();
   try { fs.rmSync(dbFile2, { force: true }); } catch { /* best-effort */ }
 }
