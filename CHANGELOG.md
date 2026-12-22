@@ -29,6 +29,7 @@ All notable changes to Loom (the umbrella `loom` package) are recorded here. The
 - **node-pty 1.2.0-beta.18 has no winpty fallback**, so spawning fails outright on a Windows host below build 17763, and builds 17763-18308 have ConPTY but are untested and unsupported. The 18309 floor itself is unchanged, and the installer and README now say so.
 - **`served_status` and `GET /api/deploy-status` are bounded** so they answer under load, and Request answer notes are bounded with an oversized one never consumed inline.
 - **Taskless landings take their commit subject from the worker's last non-merge commit**, and a solo landing on a host with no git identity uses the Loom fallback instead of being refused.
+- **The automatic dist-importer advisory check no longer holds the gate slot while a merge or landing waits.** After an ungated landing that touches daemon source, the advisory test run is now cancelled for queued merge or landing work and held out of admission until that work is done. A per-project switch in Settings → (project) → Merge gate (`orchestration.distImporterAdvisory`, `auto` or `off`) turns the check off, and a cancel is no longer echoed back to the session that made it.
 
 ### Fixed
 - **The daemon no longer crashes with an access violation (exit 0xC0000005) when a session is stopped on Windows.** node-pty 1.1.0 kept an unlocked global list of its pseudo-terminals that one session's exit-watcher thread edited while another session's stop read it, a use-after-free inside the daemon itself. Loom now ships node-pty 1.2.0-beta.18, which locks that list.
@@ -36,6 +37,7 @@ All notable changes to Loom (the umbrella `loom` package) are recorded here. The
 - **Manager and worker recycles keep their place.** A recycled worker is parented to its live manager, a spawn that settles across a manager recycle is owned correctly, a halted manager's recycle stays within the fleet worker cap, and a dead manager's crash episode is closed on a stop.
 - **Terminal input is safer.** The composer stays held after a lone Esc or an uncertain Enter, quoted dialog-footer text no longer raises a false modal hold, and a confirmed raw-terminal owner reply is attributed correctly.
 - **Windows session start-up.** A session whose name contains `cmd.exe` metacharacters now starts on a `.cmd` claude, and a stale engine pid is no longer signalled after a hard stop.
+- **On Linux, a secret key whose parent path is a plain file now reports as unwritable** instead of "could not be read", matching what Windows already did.
 - **Smaller fixes.** Session id-prefix lookups escape LIKE wildcards, run caps are reserved before a run starts, `POST /api/tasks/:id` passes only allowlisted fields, and a Windows UNC loopback home resolves to one home lock.
 - **Many smaller internal test and reliability fixes** are not listed individually.
 
