@@ -946,6 +946,10 @@ export interface Session {
    * non-startNew/forkSession spawn; never "pre-migration" alone.
    */
   forcedPlain?: boolean | null;
+  /**
+   * @decision 4b43a21c — true ONLY for a human-started role-less session; anything but explicit true is locked down.
+   */
+  humanInteractive?: boolean | null;
   // Card af87a9ff: the manager CURRENTLY responsible for this worker — reparented onto a recycle
   // successor for a worker that was still live at the moment its manager recycled (db.ts's
   // `reparentLiveWorkers`/`relinkWorkerToManager`). Live fleet views (Overview/Mission Control/
@@ -2542,6 +2546,11 @@ export type OrchestrationEventKind =
   // delivery itself still files its own ordinary event_trigger_fired/poll_fired/wake-nudge activity
   // record at the (redirected) live id, so no orchestration decision or activity tally needs this one.
   | "wake_target_redirected"
+  // @decision 4b43a21c — a wake-mode webhook/event-trigger fire REFUSED at fire time because its target is a
+  // role-less session a human started interactively (it keeps cross-session messaging). Nothing was
+  // resumed or enqueued. `detail`: { source: "event-trigger" | "webhook", endpointId | eventTriggerId, reason }.
+  // Audit-only, same exclusions as `wake_target_redirected`.
+  | "wake_target_refused"
   // @decision b8196f51 — a SPAWN-mode delivery refused for a live holder (0368c784's
   // `SecondLiveManagerError`) is redirected to that holder as a message, never dropped or stalled.
   // `detail`: { source: "event-trigger" | "webhook" | "poll", agentId }.
@@ -2649,6 +2658,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   spawn_failed_no_pid: true,
   trust_lock_degraded: true,
   wake_target_redirected: true,
+  wake_target_refused: true,
   spawn_target_redirected: true,
   landing_trailer_displaced: true,
   worker_cut_base_restamped: true,

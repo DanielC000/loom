@@ -31,6 +31,7 @@ import type { Db, StoredQuestionAttachment } from "../db.js";
 import { inTestMode, PENDING_OWNER_MSG_EXCERPT_MAX_CHARS, CommondirPinConflictError } from "../db.js";
 import type { PtyHost, HumanDraftDiscardRefusal } from "../pty/host.js";
 import { detectDefaultShell, HUMAN_COMPOSER_SENDER_ID } from "../pty/host.js";
+import { wakeTargetRefusal } from "../sessions/wake-target-guard.js";
 import type { SessionService } from "../sessions/service.js";
 import { filterRetainedWorktreesByProject, CodexForkUnsupportedError, SETUP_SESSION_FORK_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR, TASK_CLAIM_RESUME_REFUSAL_PREFIX, PLATFORM_SESSION_FORK_BARRED_ERROR, SecondLiveManagerError, ForkLiveManagerError, RepinGrantsRefusalError, AdoptOrphanedWorkersRefusalError } from "../sessions/service.js";
 import { deleteAgentCore } from "../sessions/delete-agent-core.js";
@@ -3582,9 +3583,13 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
    */
   const validatePollTarget = (
     mode: PollJob["mode"], sessionId: string | null | undefined, agentId: string | null | undefined,
+    opts: { skipWakeRefusal?: boolean } = {},
   ): { ok: true; sessionId: string | null; agentId: string | null } | { ok: false; status: number; error: string } => {
     if (mode === "wake") {
-      if (!sessionId || !deps.db.getSession(sessionId)) return { ok: false, status: 404, error: "mode 'wake' requires an existing sessionId" };
+      const row = sessionId ? deps.db.getSession(sessionId) : null;
+      if (!sessionId || !row) return { ok: false, status: 404, error: "mode 'wake' requires an existing sessionId" };
+      const refusal = opts.skipWakeRefusal ? null : wakeTargetRefusal(row, "poll job"); // @decision 4b43a21c
+      if (refusal) return { ok: false, status: 400, error: refusal };
       return { ok: true, sessionId, agentId: null };
     }
     if (!agentId || !deps.db.getAgent(agentId)) return { ok: false, status: 404, error: "mode 'spawn' requires an existing agentId" };
@@ -3639,7 +3644,10 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     const effectiveMode: PollJob["mode"] = isPollMode(b.mode) ? b.mode : existing.mode;
     const effectiveSessionId = b.sessionId !== undefined ? b.sessionId : existing.sessionId;
     const effectiveAgentId = b.agentId !== undefined ? b.agentId : existing.agentId;
-    const target = validatePollTarget(effectiveMode, effectiveSessionId, effectiveAgentId);
+    // @decision 4b43a21c — a PATCH that only DISABLES a pre-existing (now-refused) wake job must still land.
+    const target = validatePollTarget(effectiveMode, effectiveSessionId, effectiveAgentId, {
+      skipWakeRefusal: b.enabled === false && b.mode === undefined && b.sessionId === undefined,
+    });
     if (!target.ok) return reply.code(target.status).send({ error: target.error });
     deps.db.updatePollJob(id, {
       path: b.path, method: b.method, intervalMs: b.intervalMs, itemsPath: b.itemsPath, idPath: b.idPath,
@@ -3662,9 +3670,13 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
    *  update must enforce, called with the EFFECTIVE post-patch mode/targetSessionId/agentId. */
   const validateEventTriggerTarget = (
     mode: EventTrigger["mode"], targetSessionId: string | null | undefined, agentId: string | null | undefined,
+    opts: { skipWakeRefusal?: boolean } = {},
   ): { ok: true; targetSessionId: string | null; agentId: string | null } | { ok: false; status: number; error: string } => {
     if (mode === "wake") {
-      if (!targetSessionId || !deps.db.getSession(targetSessionId)) return { ok: false, status: 404, error: "mode 'wake' requires an existing targetSessionId" };
+      const row = targetSessionId ? deps.db.getSession(targetSessionId) : null;
+      if (!targetSessionId || !row) return { ok: false, status: 404, error: "mode 'wake' requires an existing targetSessionId" };
+      const refusal = opts.skipWakeRefusal ? null : wakeTargetRefusal(row, "trigger"); // @decision 4b43a21c
+      if (refusal) return { ok: false, status: 400, error: refusal };
       return { ok: true, targetSessionId, agentId: null };
     }
     if (!agentId || !deps.db.getAgent(agentId)) return { ok: false, status: 404, error: "mode 'spawn' requires an existing agentId" };
@@ -3719,7 +3731,10 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     const effectiveMode: EventTrigger["mode"] = isEventTriggerMode(b.mode) ? b.mode : existing.mode;
     const effectiveTargetSessionId = b.targetSessionId !== undefined ? b.targetSessionId : existing.targetSessionId;
     const effectiveAgentId = b.agentId !== undefined ? b.agentId : existing.agentId;
-    const target = validateEventTriggerTarget(effectiveMode, effectiveTargetSessionId, effectiveAgentId);
+    // @decision 4b43a21c — a PATCH that only DISABLES a pre-existing (now-refused) wake trigger must still land.
+    const target = validateEventTriggerTarget(effectiveMode, effectiveTargetSessionId, effectiveAgentId, {
+      skipWakeRefusal: b.enabled === false && b.mode === undefined && b.targetSessionId === undefined,
+    });
     if (!target.ok) return reply.code(target.status).send({ error: target.error });
     // RE-ENABLE BASELINE RESEED (CR fix f5d07121-T2-③, same theme as create's ①): a disabled->enabled
     // transition re-seeds lastSeq to the CURRENT bus max too — otherwise re-enabling replays whatever
@@ -3758,9 +3773,12 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     let targetSessionId: string | null = null;
     let agentId: string | null = null;
     if (b.mode === "wake") {
-      if (typeof b.targetSessionId !== "string" || !deps.db.getSession(b.targetSessionId)) {
+      const wakeRow = typeof b.targetSessionId === "string" ? deps.db.getSession(b.targetSessionId) : null;
+      if (typeof b.targetSessionId !== "string" || !wakeRow) {
         return reply.code(404).send({ error: "mode 'wake' requires an existing targetSessionId" });
       }
+      const wakeRefusal = wakeTargetRefusal(wakeRow, "webhook"); // @decision 4b43a21c
+      if (wakeRefusal) return reply.code(400).send({ error: wakeRefusal });
       targetSessionId = b.targetSessionId;
     } else {
       if (typeof b.agentId !== "string" || !deps.db.getAgent(b.agentId)) {
@@ -7301,8 +7319,9 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       // P3 force-plain override (web "Spawn → force plain"): a VANILLA session even in an agent with a
       // manager/platform profile — bypasses the profile entirely (role null, agent's own prompt, no allow
       // delta). Absent/undefined role = auto (the profile's role applies — P2 default).
-      if (role === "plain") return await deps.sessions.startNewWithPrefetch(id, { forcePlain: true });
-      return await deps.sessions.startNewWithPrefetch(id);
+      // @decision 4b43a21c — the ONLY human-interactive start of a role-less session; every other spawn path stays locked down.
+      if (role === "plain") return await deps.sessions.startNewWithPrefetch(id, { forcePlain: true, humanInteractive: true });
+      return await deps.sessions.startNewWithPrefetch(id, { humanInteractive: true });
     } catch (e) {
       if (e instanceof SecondLiveManagerError) return reply.code(409).send({ error: e.message, holderSessionId: e.holderSessionId });
       // An unknown agent id is a 404, never a generic 500 (every start* method throws this same message).

@@ -3155,7 +3155,7 @@ export class OrchestrationMcpRouter {
     // modalHold (card 91d182c6) is excluded too: a REST/WS projection for the human session page, never a DB
     // row column; agents already read the same hold as `midSessionModalSince` below. drainBlock (card c0990900)
     // likewise: a human-page projection of in-memory drain state, never a row column.
-    const SESSION_ROW_FIELDS: Record<Exclude<keyof Session, "pendingMerge" | "reachedReadyAt" | "forcedPlain" | "cutBaseSha" | "reviewOfTaskId" | "codexProvider" | "modalHold" | "drainBlock" | "mailAccess">, 1> = {
+    const SESSION_ROW_FIELDS: Record<Exclude<keyof Session, "pendingMerge" | "reachedReadyAt" | "forcedPlain" | "humanInteractive" | "cutBaseSha" | "reviewOfTaskId" | "codexProvider" | "modalHold" | "drainBlock" | "mailAccess">, 1> = {
       id: 1, projectId: 1, agentId: 1, engineSessionId: 1, title: 1, cwd: 1, processState: 1,
       resumability: 1, busy: 1, createdAt: 1, lastActivity: 1, lastError: 1, role: 1,
       parentSessionId: 1, taskId: 1, worktreePath: 1, branch: 1, reviewBaseSha: 1, repoKey: 1,

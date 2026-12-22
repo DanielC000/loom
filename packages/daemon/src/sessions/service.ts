@@ -4583,7 +4583,7 @@ export class SessionService {
    * prompt via `composeWorkerStartupPrompt`'s brief+"---"+dynamicPart shape (reused verbatim, no new
    * compose path) — omitted ⇒ byte-identical to today.
    */
-  startNew(agentId: string, opts: { forcePlain?: boolean; companionName?: string; kickoffPrompt?: string; deployStaleness?: DeployStalenessResult; currentPlanBlock?: string | null } = {}): Session {
+  startNew(agentId: string, opts: { forcePlain?: boolean; humanInteractive?: boolean; companionName?: string; kickoffPrompt?: string; deployStaleness?: DeployStalenessResult; currentPlanBlock?: string | null } = {}): Session {
     const agent = this.db.getAgent(agentId);
     if (!agent) throw new Error("agent not found");
     const project = this.db.getProject(agent.projectId);
@@ -4629,6 +4629,8 @@ export class SessionService {
       // @decision 963462f5 — real human intent is known directly here; never leave this undefined/null
       // on a fresh row (only a pre-migration row stays null).
       forcedPlain: opts.forcePlain ?? false,
+      // @decision 4b43a21c — fail closed: only an explicit human REST start sets true.
+      humanInteractive: opts.humanInteractive === true,
     };
     this.db.insertSession(session);
     // Card 961da6c6: a human "+New" on a worker-role agent also takes the default harness and is guarded, so it files the same
@@ -4707,6 +4709,7 @@ export class SessionService {
         : composeRoleSessionName(role, project.name);
       this.pty.spawn({
         sessionId: session.id,
+        humanInteractive: session.humanInteractive === true, // @decision 4b43a21c — pinned on the row just built
         cwd: session.cwd,
         permission,
         geometry: config.pty,
@@ -5413,6 +5416,7 @@ export class SessionService {
       this.fireCodescapeRegisterWorktree(project.id, resolveCodescapeConfig(project.config).enabled, project.repoPath, codescapeWorktreeId(session.taskId), session.worktreePath ?? session.cwd, session.branch ?? "");
       this.pty.spawn({
         sessionId: session.id,
+        humanInteractive: session.humanInteractive === true, // @decision 4b43a21c — from the ROW; NULL (legacy) ⇒ locked down
         cwd: session.cwd, // SAME cwd — Claude keys sessions to the project dir
         // @decision f05e4897 — do not give --resume a blind Shift-Tab count (or blind startupModeCycles:0
         // alone); pass resumeModeTarget explicitly so a resumed session converges to wherever a FRESH
@@ -5618,6 +5622,7 @@ export class SessionService {
     try {
       this.pty.spawn({
         sessionId: session.id,
+        humanInteractive: session.humanInteractive === true, // @decision 4b43a21c — read from the ROW, never re-derived
         cwd: session.cwd,
         permission: { ...permission, startupModeCycles: permission.startupModeCycles ?? 0 },
         geometry: config.pty,
@@ -10727,6 +10732,7 @@ export class SessionService {
       harness: src.harness ?? undefined, // a fork inherits the source's pinned vendor CLI (undefined ⇒ "claude")
       // @decision 963462f5 — the resolved value computed above, pinned onto the fork's own row.
       forcedPlain: forkForcedPlain,
+      humanInteractive: src.humanInteractive === true, // @decision 4b43a21c — a fork never escalates its source's origin
       // Multi-repo epic (49136451) phase 2, Code Review Minor 4: `taskId`/`worktreePath`/`branch` are
       // deliberately NOT carried (a fork is a conversation branch, not a worker — see this method's own
       // doc), but `cwd` IS carried, and for a worker `cwd` === its worktree. `repoKey` alone (with no
@@ -10761,6 +10767,7 @@ export class SessionService {
       this.fireCodescapeRegisterWorktree(project.id, resolveCodescapeConfig(project.config).enabled, project.repoPath, codescapeWorktreeId(src.taskId), src.cwd, src.branch ?? "");
       this.pty.spawn({
         sessionId: session.id,
+        humanInteractive: session.humanInteractive === true, // @decision 4b43a21c — copied from the source onto the fork row
         cwd: session.cwd,
         permission: forkPermission,
         geometry: config.pty,
@@ -12524,7 +12531,7 @@ export class SessionService {
    * HERE once, never re-implemented per caller. `forcePlain` spawns a role-less session, which renders neither
    * value, so they are skipped (no reads).
    */
-  async startNewWithPrefetch(agentId: string, opts: { forcePlain?: boolean; companionName?: string; kickoffPrompt?: string } = {}): Promise<Session> {
+  async startNewWithPrefetch(agentId: string, opts: { forcePlain?: boolean; humanInteractive?: boolean; companionName?: string; kickoffPrompt?: string } = {}): Promise<Session> {
     // Only a start whose role renders a prefetched value ({@link rendersPrefetchedKickoff}) prefetches. Every
     // other role (assistant, plain, role-less, a missing agent) calls the core with NO await and NO I/O, so a
     // caller whose surrounding span is otherwise synchronous (the companion create route) is never opened to

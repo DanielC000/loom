@@ -48,7 +48,7 @@ process.env.HOME = sandboxHome;        // POSIX: os.homedir() reads HOME
 delete process.env.CLAUDE_CONFIG_DIR;
 
 const { Db } = await import("../dist/db.js");
-const { PtyHost, buildSpawnArgs, disallowedToolsForRole, disallowedToolsForSpawn, RESTRICTED_NATIVE_TOOLS, HUMAN_PROMPT_TOOLS, HARNESS_SCHEDULING_TOOLS, WORKER_UNUSED_HARNESS_TOOLS } = await import("../dist/pty/host.js");
+const { PtyHost, buildSpawnArgs, disallowedToolsForRole, disallowedToolsForSpawn, RESTRICTED_NATIVE_TOOLS, HUMAN_PROMPT_TOOLS, HARNESS_SCHEDULING_TOOLS, WORKER_UNUSED_HARNESS_TOOLS, HARNESS_CROSS_SESSION_TOOLS } = await import("../dist/pty/host.js");
 const { createSeamHost } = await import("./_seam-host-fixture.mjs");
 const { SessionService } = await import("../dist/sessions/service.js");
 const { OrchestrationControl } = await import("../dist/orchestration/control.js");
@@ -75,9 +75,9 @@ check("(P) RESTRICTED_NATIVE_TOOLS is frozen (immutable)", Object.isFrozen(RESTR
 // OFF: disallowedToolsForSpawn(role, false) is EXACTLY disallowedToolsForRole(role) — byte-identical.
 for (const role of ["worker", "assistant", "manager", null, undefined]) {
   check(`(P) OFF role '${String(role)}': disallowedToolsForSpawn == disallowedToolsForRole (byte-identical)`,
-    eq(disallowedToolsForSpawn(role, false), disallowedToolsForRole(role)));
+    eq(disallowedToolsForSpawn(role, false, false, false, false, true), disallowedToolsForRole(role)));
   check(`(P) absent restrictedTools arg role '${String(role)}': also byte-identical`,
-    eq(disallowedToolsForSpawn(role), disallowedToolsForRole(role)));
+    eq(disallowedToolsForSpawn(role, undefined, undefined, undefined, undefined, true), disallowedToolsForRole(role)));
 }
 // ON, worker: the union is the role's FULL base disallow (human-prompt tools + the separate
 // harness-self-scheduling disallow, card 7a624213 — see disallow-harness-scheduling-tools.mjs)
@@ -85,7 +85,7 @@ for (const role of ["worker", "assistant", "manager", null, undefined]) {
 {
   const merged = disallowedToolsForSpawn("worker", true);
   check("(P) ON worker: union = human-prompt + harness-scheduling tools + restricted native set (role tools first)",
-    eq(merged, [...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...WORKER_UNUSED_HARNESS_TOOLS, ...RESTRICTED]));
+    eq(merged, [...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...WORKER_UNUSED_HARNESS_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS, ...RESTRICTED]));
   check("(P) ON worker: every restricted native tool present", RESTRICTED.every((t) => merged.includes(t)));
   check("(P) ON worker: the human-prompt disallow is STILL present (union, not replacement)",
     HUMAN_PROMPT_TOOLS.every((t) => merged.includes(t)));
@@ -95,7 +95,7 @@ for (const role of ["worker", "assistant", "manager", null, undefined]) {
 // (manager is no longer a zero-base-disallow example — it separately carries the task-tracking disallow;
 // see disallow-task-tools.mjs. Asserted here instead: manager's ON union still contains its own base.)
 check("(P) ON null role: only the restricted native set (orthogonal to role)",
-  eq(disallowedToolsForSpawn(null, true), RESTRICTED));
+  eq(disallowedToolsForSpawn(null, true, false, false, false, true), RESTRICTED)); // humanInteractive:true — a non-human plain spawn also carries the cross-session pair (card 4b43a21c)
 check("(P) ON manager: union = manager's task-tracking base tools + restricted native set (role tools first)",
   eq(disallowedToolsForSpawn("manager", true), [...disallowedToolsForRole("manager"), ...RESTRICTED]));
 // The returned array is a fresh copy (no shared-state mutation of the frozen constant / role list).
@@ -142,7 +142,7 @@ check("(P) ON manager: union = manager's task-tracking base tools + restricted n
   // (fully additive). manager is no longer this example — it carries its task-tracking base regardless
   // of restrictedTools (see disallow-task-tools.mjs).
   const base = buildSpawnArgs({ settingsPath: "S", mode: "acceptEdits", mcpServers, startupPrompt: "x" });
-  const plainOff = buildSpawnArgs({ settingsPath: "S", mode: "acceptEdits", mcpServers, startupPrompt: "x", disallowedTools: disallowedToolsForSpawn(null, false) });
+  const plainOff = buildSpawnArgs({ settingsPath: "S", mode: "acceptEdits", mcpServers, startupPrompt: "x", disallowedTools: disallowedToolsForSpawn(null, false, false, false, false, true) });
   check("(A) OFF plain: NO --disallowedTools flag (byte-identical to the no-arg argv)", eq(plainOff, base));
 }
 
@@ -230,7 +230,7 @@ try {
   check("(e2e) companion: returned session.restrictedTools === true", sC.restrictedTools === true);
   check("(e2e) companion: DB persists restricted_tools=1 (pins it for respawns)", db.getSession(sC.id).restrictedTools === true);
   check("(e2e) companion: the spawn's disallow list = human-prompt + harness-scheduling + restricted union (dangerous native tools removed)",
-    eq(disallowedToolsForSpawn(oC.role, oC.restrictedTools), [...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...RESTRICTED]));
+    eq(disallowedToolsForSpawn(oC.role, oC.restrictedTools), [...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS, ...RESTRICTED]));
 
   // startNew on a plain agent → false, byte-identical (no restriction beyond role).
   const sPlain = svc.startNew("agentPlain");
@@ -238,7 +238,10 @@ try {
   check("(e2e) plain agent: spawn opts.restrictedTools is falsy", !oPlain?.restrictedTools);
   check("(e2e) plain agent: DB persists restricted_tools=0", db.getSession(sPlain.id).restrictedTools === false);
   check("(e2e) plain agent: disallow list is byte-identical to today (no restriction)",
-    eq(disallowedToolsForSpawn(oPlain?.role, oPlain?.restrictedTools), disallowedToolsForRole(oPlain?.role)));
+    // svc.startNew WITHOUT humanInteractive is the non-human shape ⇒ locked down; pass the row's own origin through.
+    eq(disallowedToolsForSpawn(oPlain?.role, oPlain?.restrictedTools, false, false, false, true), disallowedToolsForRole(oPlain?.role))
+      && oPlain?.humanInteractive === false
+      && HARNESS_CROSS_SESSION_TOOLS.every((t) => disallowedToolsForSpawn(oPlain?.role, oPlain?.restrictedTools, false, false, false, oPlain?.humanInteractive).includes(t)));
 
   // RESUME the companion → the restriction is re-passed (carried from the pinned row), like role.
   const engId = "11111111-2222-3333-4444-555555555555";
@@ -263,7 +266,7 @@ try {
   check("(e2e) spawnWorker(restricted rig): spawn opts.restrictedTools === true", oWRW?.restrictedTools === true);
   check("(e2e) spawnWorker(restricted rig): DB row persists restricted_tools=1", db.getSession(wRW.id).restrictedTools === true);
   check("(e2e) spawnWorker(restricted rig): the worker disallow list unions human-prompt + harness-scheduling + restricted set",
-    eq(disallowedToolsForSpawn(oWRW.role, oWRW.restrictedTools), [...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...WORKER_UNUSED_HARNESS_TOOLS, ...RESTRICTED]));
+    eq(disallowedToolsForSpawn(oWRW.role, oWRW.restrictedTools), [...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...WORKER_UNUSED_HARNESS_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS, ...RESTRICTED]));
 
   // RECYCLE the restricted worker → the successor carries the restriction from the old row.
   host.capture.length = 0;

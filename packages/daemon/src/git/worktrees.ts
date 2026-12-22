@@ -6341,6 +6341,9 @@ export const ASSET_READING_TEST_REPO_PATHS = [
  */
 export const CHANGED_TS_TEXT_SCANNER_REPO_PATHS = [
   "packages/daemon/test/agent-runs-keys.mjs",
+  // Card 4b43a21c: its wiring block regex-scans real src/pty/host.ts TEXT for the crossSessionLockdown(...) /
+  // opts.humanInteractive call-site arguments (whitespace-tolerant; a comment spliced between the args would flip it).
+  "packages/daemon/test/cross-session-lockdown.mjs",
   // Card da1a4a1b: its last assertion regex-scans real src/pty/host.ts TEXT for the writeSessionSettings
   // guard-flag argument (whitespace-tolerant, but a comment spliced between the args would still flip it).
   "packages/daemon/test/bash-loom-home-guard.mjs",

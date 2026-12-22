@@ -9,7 +9,7 @@
 // for the third, separate harness-self-scheduling disallow (manager/auditor carry that one too, platform
 // does not — this file's own exact-equality checks below account for that union rather than re-deriving it).
 // Run: node test/disallow-task-tools.mjs
-import { buildSpawnArgs, disallowedToolsForRole, TASK_TRACKING_TOOLS, HUMAN_PROMPT_TOOLS, HARNESS_SCHEDULING_TOOLS } from "../dist/pty/host.js";
+import { buildSpawnArgs, disallowedToolsForRole, TASK_TRACKING_TOOLS, HUMAN_PROMPT_TOOLS, HARNESS_SCHEDULING_TOOLS, HARNESS_CROSS_SESSION_TOOLS } from "../dist/pty/host.js";
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -33,14 +33,15 @@ for (const role of ["manager", "platform", "auditor"]) {
 // (board-driven), AND harness-scheduling (Loom-driven — see HARNESS_SCHEDULING_TOOLS) — unioned in that order.
 check("role 'auditor': carries human-prompt AND task-tracking AND harness-scheduling disallow",
   JSON.stringify(disallowedToolsForRole("auditor")) ===
-    JSON.stringify([...HUMAN_PROMPT_TOOLS, ...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS]));
-// platform carries ONLY the task-tracking disallow (never human-prompt, never harness-scheduling — it's
-// the human-driven Platform Lead). manager carries task-tracking AND harness-scheduling, but never
-// human-prompt (a manager legitimately surfaces decisions to the human — see disallow-prompt-tools.mjs).
-check("role 'platform': task-tracking disallow ONLY (no human-prompt, no harness-scheduling)",
-  JSON.stringify(disallowedToolsForRole("platform")) === JSON.stringify([...TASK_TRACKING_TOOLS]));
-check("role 'manager': task-tracking AND harness-scheduling disallow (no human-prompt)",
-  JSON.stringify(disallowedToolsForRole("manager")) === JSON.stringify([...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS]));
+    JSON.stringify([...HUMAN_PROMPT_TOOLS, ...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
+// platform carries the task-tracking disallow + the cross-session pair (card 4b43a21c; never human-prompt,
+// never harness-scheduling — it's the human-driven Platform Lead). manager carries task-tracking AND
+// harness-scheduling (+ cross-session), but never human-prompt (a manager legitimately surfaces decisions
+// to the human — see disallow-prompt-tools.mjs).
+check("role 'platform': task-tracking + cross-session disallow (no human-prompt, no harness-scheduling)",
+  JSON.stringify(disallowedToolsForRole("platform")) === JSON.stringify([...TASK_TRACKING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
+check("role 'manager': task-tracking AND harness-scheduling AND cross-session disallow (no human-prompt)",
+  JSON.stringify(disallowedToolsForRole("manager")) === JSON.stringify([...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
 
 // OUT of scope: every role whose real task surface isn't the board the same way — worker/setup/
 // workspace-auditor/run/assistant (Loom-driven, human-prompt-disallowed, but NOT task-tracking-disallowed)

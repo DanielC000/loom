@@ -242,6 +242,9 @@ export function writeSessionSettings(
   // Card da1a4a1b: same LOOM_DRIVEN_ROLES signal as above — wires the PreToolUse(Bash) guard that refuses a
   // command naming the real LOOM_HOME's DB/backups/secret.key. OMITTED/false ⇒ byte-identical to before.
   guardLoomHomeFromBash?: boolean,
+  // Card 4b43a21c: true for EVERY Loom-spawned role (a role-less plain session omits it) — receive side of the
+  // cross-session lock-down (send side: HARNESS_CROSS_SESSION_TOOLS in host.ts). OMITTED/false ⇒ byte-identical.
+  refuseCrossSessionInbound?: boolean,
 ): string {
   const hookCmd = {
     hooks: [{ type: "command", command: `node "${RELAY_SCRIPT}" ${sessionId} ${PORT} ${hookToken}` }],
@@ -320,6 +323,7 @@ export function writeSessionSettings(
     ...AUTO_MODE_ENTRY_WARNING_OVERRIDE,
     ...AUTO_MODE_SETUP_OFFER_OVERRIDE,
     ...(disableSkillShellExecution ? { disableSkillShellExecution: true } : {}),
+    ...(refuseCrossSessionInbound ? { crossSessionInbound: "refuse" } : {}),
   };
   // Card ea2fbcca DoD item 1: validate BEFORE this reaches disk. See assertValidHooksShape's own doc for
   // the shape asserted and the deliberate fail-loud-and-refuse posture.

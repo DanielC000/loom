@@ -6,6 +6,7 @@ import type { OrchestrationControl } from "./control.js";
 import { isLikelyNearClaudeUsageLimit } from "./usage-awareness.js";
 import { formatEventTriggerBlock } from "./event-trigger-format.js";
 import { SecondLiveManagerError } from "../sessions/service.js";
+import { wakeTargetRefusal } from "../sessions/wake-target-guard.js";
 
 /** Mirrors PollService's PollPty seam — the slice of PtyHost this service needs. */
 export interface EventTriggerPty {
@@ -166,7 +167,8 @@ export class EventTriggerService {
         // looping one — this ordering is what makes the anti-loop guarantee crash-safe, not just
         // tick-to-tick-safe.
         this.deps.db.advanceEventTriggerSeq(trigger.id, lastScannedSeq, now.toISOString());
-        const { sessionId } = await this.fire(trigger, matches);
+        const { sessionId, refused } = await this.fire(trigger, matches);
+        if (refused) continue; // wake_target_refused already filed; no "fired" record for a non-delivery
         this.emit(sessionId, now, "event_trigger_fired", { eventTriggerId: trigger.id, matchedCount: matches.length, mode: trigger.mode });
       } catch (e) {
         // eslint-disable-next-line no-console
@@ -177,7 +179,7 @@ export class EventTriggerService {
 
   /** Deliver one already-matched batch: wake the existing session, or spawn a fresh one. Throws (never
    *  internally swallowed) so the caller's per-trigger try/catch covers this too. */
-  private async fire(trigger: EventTrigger, matches: EventWithSeq[]): Promise<{ sessionId: string }> {
+  private async fire(trigger: EventTrigger, matches: EventWithSeq[]): Promise<{ sessionId: string; refused?: true }> {
     const capped = matches.slice(0, MAX_ITEMS_PER_FIRE);
     const overflow = matches.length - capped.length;
     const block = formatEventTriggerBlock(capped, trigger.eventKind, overflow);
@@ -185,6 +187,19 @@ export class EventTriggerService {
     if (trigger.mode === "wake") {
       const configuredSessionId = trigger.targetSessionId!;
       let sessionId = configuredSessionId;
+      // @decision 4b43a21c — fire-time twin of the create-time refusal (a trigger saved before the rule, or a
+      // row whose state changed): a role-less human-started session keeps cross-session messaging, so an
+      // unattended event payload must never be resumed into / enqueued onto it. Durable event, no delivery.
+      const refuseWake = (id: string): boolean => {
+        const reason = wakeTargetRefusal(this.deps.db.getSession(id), "trigger");
+        if (!reason) return false;
+        this.deps.db.appendEvent({
+          id: randomUUID(), ts: new Date().toISOString(), managerSessionId: id, kind: "wake_target_refused",
+          detail: { source: "event-trigger", eventTriggerId: trigger.id, reason },
+        });
+        return true;
+      };
+      if (refuseWake(sessionId)) return { sessionId, refused: true };
       // Card af165ec7: the ALIVE check stays `deps.pty` (never SessionService's own internal pty) — a
       // test double that stubs `deps.pty` independently (to skip resume() without a real spawn) must
       // keep working unchanged; resolveWakeTarget only runs once THIS check has already said not-alive.
@@ -203,6 +218,7 @@ export class EventTriggerService {
           await this.deps.resume(sessionId);
         }
       }
+      if (sessionId !== configuredSessionId && refuseWake(sessionId)) return { sessionId, refused: true };
       // kind:"agent" — a trigger-driven nudge is its own turn, never mashed with anything else queued.
       // Card 90b9e904: MCP-seen-gated + durable dispatch via the injected enqueueDurableNudge (see its own
       // doc) when wired (production); ABSENT falls back to the pre-90b9e904 raw enqueueStdin, unchanged.

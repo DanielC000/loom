@@ -2507,6 +2507,9 @@ const SESSION_ADDED_COLUMNS: Record<string, string> = {
   // no DEFAULT: every legacy row backfills to NULL = "unknown, fall back to the interim rule" (see
   // Session.forcedPlain's own doc + SessionService.effectiveForcePlain). No index references this column.
   forced_plain: "INTEGER",
+  // @decision 4b43a21c — tri-state: 1 only for a human-started role-less session; NULL/0 are locked down.
+  // Nullable, no DEFAULT (legacy rows backfill NULL). No index references this column.
+  human_interactive: "INTEGER",
   // Card 66ff7321 — terminal context-exhaustion mark, see Session.contextExhaustedAt's own doc.
   // Nullable, no DEFAULT: every legacy row backfills to NULL = "not exhausted". No index references
   // this column.
@@ -8439,12 +8442,12 @@ export class Db {
          id,project_id,agent_id,engine_session_id,title,cwd,process_state,resumability,busy,
          created_at,last_activity,last_error,
          role,browser_testing,document_conversion,vault_write,restricted_tools,no_commit,skills,connections,capabilities,harness,codex_provider,mail_access,parent_session_id,task_id,worktree_path,branch,review_base_sha,cut_base_sha,review_of_task_id,repo_key,gen,recycled_from,
-         ctx_input_tokens,ctx_turns,ctx_updated_at,model,rate_limited_until,rate_limit_deadline,scheduled_spawn,forced_plain)
+         ctx_input_tokens,ctx_turns,ctx_updated_at,model,rate_limited_until,rate_limit_deadline,scheduled_spawn,forced_plain,human_interactive)
        VALUES (
          @id,@projectId,@agentId,@engineSessionId,@title,@cwd,@processState,@resumability,@busy,
          @createdAt,@lastActivity,@lastError,
          @role,@browserTesting,@documentConversion,@vaultWrite,@restrictedTools,@noCommit,@skills,@connections,@capabilities,@harness,@codexProvider,@mailAccess,@parentSessionId,@taskId,@worktreePath,@branch,@reviewBaseSha,@cutBaseSha,@reviewOfTaskId,@repoKey,@gen,@recycledFrom,
-         @ctxInputTokens,@ctxTurns,@ctxUpdatedAt,@model,@rateLimitedUntil,@rateLimitDeadline,@scheduledSpawn,@forcedPlain)`,
+         @ctxInputTokens,@ctxTurns,@ctxUpdatedAt,@model,@rateLimitedUntil,@rateLimitDeadline,@scheduledSpawn,@forcedPlain,@humanInteractive)`,
     ).run({
       ...s,
       busy: s.busy ? 1 : 0,
@@ -8454,6 +8457,7 @@ export class Db {
       // @decision 963462f5 — genuine TRI-STATE bind: undefined (every pre-existing literal) AND an
       // explicit null both bind as NULL; only a real true/false bind as 1/0.
       forcedPlain: s.forcedPlain == null ? null : (s.forcedPlain ? 1 : 0),
+      humanInteractive: s.humanInteractive == null ? null : (s.humanInteractive ? 1 : 0), // @decision 4b43a21c — tri-state
       harness: s.harness ?? null, // NULL = "claude" (absent ⇒ today's only harness) on every plain session literal
       // Card 2ef54430: the pin is written at the ONE insert chokepoint rather than threaded through the ~15
       // session-literal sites. An explicit `s.codexProvider` (a worker recycle carrying its predecessor's pin)
@@ -13425,6 +13429,7 @@ function toSession(r0: unknown): Session {
     // @decision 963462f5 — genuine TRI-STATE: NULL must stay null (legacy/unknown), never collapse to
     // false like the NOT-NULL boolean columns above.
     forcedPlain: r.forced_plain == null ? null : (r.forced_plain as number) === 1,
+    humanInteractive: r.human_interactive == null ? null : (r.human_interactive as number) === 1,
   };
 }
 function toOrchestrationEvent(r0: unknown): OrchestrationEvent {

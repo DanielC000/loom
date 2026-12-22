@@ -7,6 +7,7 @@ import type { OrchestrationControl } from "./control.js";
 import { isLikelyNearClaudeUsageLimit } from "./usage-awareness.js";
 import { formatPollItemsBlock } from "./poll-format.js";
 import { SecondLiveManagerError } from "../sessions/service.js";
+import { wakeTargetRefusal } from "../sessions/wake-target-guard.js";
 
 /** The slice of PtyHost PollService needs (mirrors WakePty, minus companion-route capture — a poll fire
  *  is never companion-origin). */
@@ -176,6 +177,9 @@ export class PollService {
         console.error(`[poll] job ${job.id} disabled — target session ${job.sessionId} no longer exists`);
         continue;
       }
+      // @decision 4b43a21c — fire-time twin of the save-time refusal (a job saved before the rule, or a row
+      // whose state changed): checked BEFORE the claim/fetch so a refused job does no network work.
+      if (job.mode === "wake" && this.refuseWake(job, job.sessionId!)) continue;
       if (job.mode === "spawn" && !this.deps.db.getAgent(job.agentId ?? "")) {
         this.deps.db.updatePollJob(job.id, { enabled: false });
         // eslint-disable-next-line no-console
@@ -233,7 +237,8 @@ export class PollService {
         // poll — a transient spawn/resume failure never silently drops an item.
         const capped = fresh.slice(0, MAX_ITEMS_PER_FIRE);
         const overflowItems = fresh.slice(MAX_ITEMS_PER_FIRE);
-        const { sessionId } = await this.fire(job, capped.map((i) => i.raw), overflowItems.length);
+        const { sessionId, refused } = await this.fire(job, capped.map((i) => i.raw), overflowItems.length);
+        if (refused) continue; // refuseWake already filed the event + disabled the job; cursor stays, no poll_fired
         // Commit the cursor EXCLUDING the still-undelivered overflow tail: an item is only marked "seen"
         // once it has actually been delivered (the SAME at-least-once principle as the delivery-failure
         // path above, applied per-item instead of per-tick) — so the overflow re-surfaces as "fresh" again
@@ -259,7 +264,7 @@ export class PollService {
 
   /** Deliver one already-deduped, already-capped fire: wake the existing session, or spawn a fresh one.
    *  Throws (never internally swallowed) so the caller's single failure/backoff path covers this too. */
-  private async fire(job: PollJob, items: unknown[], overflow: number): Promise<{ sessionId: string }> {
+  private async fire(job: PollJob, items: unknown[], overflow: number): Promise<{ sessionId: string; refused?: true }> {
     const conn = this.deps.db.getConnection(job.connectionId)!; // existence already checked this tick
     const block = formatPollItemsBlock(items, conn.host, overflow);
 
@@ -273,6 +278,8 @@ export class PollService {
       // out-of-scope edge case) falls back to the stale snapshot, unchanged from before this fix.
       const rereadSessionId = this.deps.db.getPollJob(job.id)?.sessionId ?? job.sessionId!;
       let sessionId = rereadSessionId;
+      // Re-check the re-read (mid-fetch recycle/reparent) target too, and the resolved one below.
+      if (rereadSessionId !== job.sessionId && this.refuseWake(job, rereadSessionId)) return { sessionId: rereadSessionId, refused: true };
       // Card af165ec7: the ALIVE check stays `deps.pty` (never SessionService's own internal pty) — a
       // test double that stubs `deps.pty` independently (to skip resume() without a real spawn) must
       // keep working unchanged; resolveWakeTarget only runs once THIS check has already said not-alive.
@@ -293,6 +300,7 @@ export class PollService {
           await this.deps.resume(sessionId); // throws → caller's backoff path
         }
       }
+      if (sessionId !== rereadSessionId && this.refuseWake(job, sessionId)) return { sessionId, refused: true };
       // kind:"agent" — a poll-triggered nudge carries a specific external item the target must reason
       // about as its own turn, never mashed with anything else queued behind it.
       // Card 61a012ce: DURABLE dispatch (was a bare `pty.enqueueStdin`) — see `enqueueDurable`'s doc.
@@ -332,6 +340,21 @@ export class PollService {
       });
       return { sessionId: holderSessionId };
     }
+  }
+
+  /** Refuse (and DISABLE, so it neither re-fetches nor re-files the event every tick) a wake job whose target
+   *  is a role-less human-started session. Files a durable `wake_target_refused`; true when refused. */
+  private refuseWake(job: PollJob, targetSessionId: string): boolean {
+    const reason = wakeTargetRefusal(this.deps.db.getSession(targetSessionId), "poll job");
+    if (!reason) return false;
+    this.deps.db.updatePollJob(job.id, { enabled: false });
+    this.deps.db.appendEvent({
+      id: randomUUID(), ts: new Date().toISOString(), managerSessionId: targetSessionId, kind: "wake_target_refused",
+      detail: { source: "poll", pollJobId: job.id, reason },
+    });
+    // eslint-disable-next-line no-console
+    console.error(`[poll] job ${job.id} disabled — ${reason}`);
+    return true;
   }
 
   private emit(

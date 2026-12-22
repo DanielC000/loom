@@ -4724,6 +4724,11 @@ export interface SpawnOpts {
    */
   restrictedTools?: boolean;
   /**
+   * @decision 4b43a21c — true ONLY for a role-less session a human started interactively; anything else
+   * (undefined included) is locked down by {@link crossSessionLockdown}. Threaded from the pinned session row.
+   */
+  humanInteractive?: boolean;
+  /**
    * Profile-resolved skill-name SUBSET pinned on the session row (mirrors browserTesting): injectSkills
    * delivers ONLY these skills. null/empty/absent ⇒ ALL store skills (byte-identical to today). Threaded
    * on EVERY spawn path (fresh/resume/fork/recycle/boot) — read from the row, never re-resolved — so the
@@ -5044,6 +5049,35 @@ export const TASK_TRACKING_TOOLS: readonly string[] = ["TaskCreate", "TaskGet", 
 export const HARNESS_SCHEDULING_TOOLS: readonly string[] = ["ScheduleWakeup", "CronCreate", "CronDelete", "CronList", "RemoteTrigger"];
 
 /**
+ * The harness's OWN cross-session messaging SEND side — `ListAgents` enumerates every live session on the
+ * host (other projects' managers and the Lead included) and `SendMessage` delivers into any of them with
+ * no Loom routing, audit or scoping. Loom's sanctioned channels (`worker_message`/`peer_message`/
+ * `session_message`) are MCP tools, unaffected by this native-tool disallow. The RECEIVE side is the
+ * `crossSessionInbound: "refuse"` key `writeSessionSettings` writes for the same set of roles.
+ *
+ * ⚠️ Deliberately a DIFFERENT role scope than {@link HARNESS_SCHEDULING_TOOLS}: that list excludes
+ * `run`/`platform` for scheduling-specific reasons (no idle boundary to collide at / human-driven). The
+ * hazard here is cross-session REACH, which applies to EVERY Loom-spawned role — the Platform Lead most of
+ * all, as an inbound target. Do not "align" the two lists. A role-less session is exempt ONLY when a human
+ * started it interactively (see {@link crossSessionLockdown}).
+ *
+ * @decision 4b43a21c — every Loom-spawned claude session except a human-started plain one. Codex is NOT
+ * covered: it ships its own send_message/list_agents tools and has no per-tool disallow lever (card 7e993344).
+ */
+export const HARNESS_CROSS_SESSION_TOOLS: readonly string[] = ["ListAgents", "SendMessage"];
+
+/**
+ * Whether a spawn gets the cross-session lock-down (send-side disallow + inbound refuse). Every role'd
+ * session does; a role-less one does UNLESS a human started it interactively (`humanInteractive === true`).
+ * Fail closed: undefined/null/false (webhook, poll, event, agent-minted, legacy NULL row) are locked down.
+ *
+ * @decision 4b43a21c — keys on HOW a session was spawned, never on role alone; never default this to false.
+ */
+export function crossSessionLockdown(role?: SessionRole | null, humanInteractive?: boolean | null): boolean {
+  return !!role || humanInteractive !== true;
+}
+
+/**
  * Heavy harness tools a `worker` never uses — a PROMPT-SIZE disallow, a different class than the
  * hazard-driven lists above: nothing here is dangerous, these are inline (non-deferred) tool schemas
  * (`Artifact` publishes a claude.ai page; `Workflow` orchestrates sub-agents outside Loom's depth-1
@@ -5088,6 +5122,7 @@ export function disallowedToolsForRole(role?: SessionRole | null): string[] {
       break; // platform / run / operator / plain — human-driven, owner-interactive, or untouched by design (see HARNESS_SCHEDULING_TOOLS's own doc)
   }
   if (role === "worker") out.push(...WORKER_UNUSED_HARNESS_TOOLS);
+  if (role) out.push(...HARNESS_CROSS_SESSION_TOOLS); // every role; a role-less spawn is handled in disallowedToolsForSpawn (needs the origin) — see crossSessionLockdown
   return out;
 }
 
@@ -5150,8 +5185,11 @@ export const RESTRICTED_NATIVE_TOOLS: readonly string[] = Object.freeze([
  * exported so the spawn-args test asserts the union + the byte-identical-off invariant with no real
  * claude.
  */
-export function disallowedToolsForSpawn(role?: SessionRole | null, restrictedTools?: boolean, codescapeMounted?: boolean, playwrightMounted?: boolean, imageGenMounted?: boolean | readonly string[]): string[] {
+export function disallowedToolsForSpawn(role?: SessionRole | null, restrictedTools?: boolean, codescapeMounted?: boolean, playwrightMounted?: boolean, imageGenMounted?: boolean | readonly string[], humanInteractive?: boolean): string[] {
   const base = disallowedToolsForRole(role);
+  // A role-less session that is NOT an explicit human start (webhook/poll/event/agent-minted) gets the pair too;
+  // a role'd session already carries it from disallowedToolsForRole.
+  if (!role && crossSessionLockdown(role, humanInteractive)) base.push(...HARNESS_CROSS_SESSION_TOOLS);
   const imageGenKeys: readonly string[] = Array.isArray(imageGenMounted) ? imageGenMounted : imageGenMounted ? ["image-gen"] : [];
   if (!restrictedTools && !codescapeMounted && !playwrightMounted && imageGenKeys.length === 0) return base; // OFF: exactly the role's disallow list (byte-identical to today)
   const merged = [...base];
@@ -10303,7 +10341,7 @@ export class PtyHost {
     // from the session's own cwd). See writeSessionSettings's own doc for the staleness window this implies.
     // Card 015fdb23: every LOOM_DRIVEN_ROLES role, never manager/platform/a plain session — see
     // isLoomDrivenRole's own doc + the decision record for why `assistant` needs no special-casing here.
-    const settingsPath = writeSessionSettings(opts.sessionId, { ...permission, mode: bootMode }, hookToken ?? "", opts.vaultPath, opts.cwd, opts.docLint, isLoomDrivenRole(opts.role), isLoomDrivenRole(opts.role));
+    const settingsPath = writeSessionSettings(opts.sessionId, { ...permission, mode: bootMode }, hookToken ?? "", opts.vaultPath, opts.cwd, opts.docLint, isLoomDrivenRole(opts.role), isLoomDrivenRole(opts.role), crossSessionLockdown(opts.role, opts.humanInteractive));
     // Card ed0757d6 Code Review fix, WIDENED by card a50b8afd's own Code Review: everything from HERE
     // (not just from the eventual node-pty spawn call) can throw — in particular `writeSessionMcpConfig`
     // below (a Windows renameSync EPERM, a real documented footgun) — and a throw anywhere in this whole
@@ -10345,7 +10383,7 @@ export class PtyHost {
     const imageGenMountKeys = mcpServers["image-gen"] && !imageGenPackageKeys.includes("image-gen")
       ? [...imageGenPackageKeys, "image-gen"]
       : imageGenPackageKeys;
-    const disallowedTools = disallowedToolsForSpawn(opts.role, opts.restrictedTools, !!mcpServers.codescape, !!mcpServers.playwright, imageGenMountKeys);
+    const disallowedTools = disallowedToolsForSpawn(opts.role, opts.restrictedTools, !!mcpServers.codescape, !!mcpServers.playwright, imageGenMountKeys, opts.humanInteractive);
     // Card f9b47cd1: gate `-n <name>` on the installed claude version HERE (the single spawn chokepoint),
     // NOT in the caller — an older claude REJECTS the unknown flag and would break EVERY spawn (the
     // load-bearing gate-free recipe). getCachedClaudeVersion() is a NON-BLOCKING read (see its doc) —

@@ -10,7 +10,7 @@
 // disallow-harness-scheduling-tools-real-spawn.mjs for the real-spawn proof that a real claude actually
 // honors this (this file only proves the pure argv-construction layer).
 // Run: node test/disallow-harness-scheduling-tools.mjs
-import { buildSpawnArgs, disallowedToolsForRole, HARNESS_SCHEDULING_TOOLS, HUMAN_PROMPT_TOOLS, TASK_TRACKING_TOOLS, WORKER_UNUSED_HARNESS_TOOLS } from "../dist/pty/host.js";
+import { buildSpawnArgs, disallowedToolsForRole, HARNESS_SCHEDULING_TOOLS, HARNESS_CROSS_SESSION_TOOLS, HUMAN_PROMPT_TOOLS, TASK_TRACKING_TOOLS, WORKER_UNUSED_HARNESS_TOOLS } from "../dist/pty/host.js";
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -40,24 +40,25 @@ for (const role of ["platform", "run", null, undefined]) {
 
 // --- Exact composition per role: harness-scheduling rides LAST in the union (human-prompt, then
 // task-tracking, then harness-scheduling — see disallowedToolsForRole's own switch order) -------------
-check("role 'worker': EXACTLY human-prompt + harness-scheduling + worker-unused (card 61b3a150; no task-tracking)",
-  JSON.stringify(disallowedToolsForRole("worker")) === JSON.stringify([...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...WORKER_UNUSED_HARNESS_TOOLS]));
-check("role 'manager': EXACTLY task-tracking + harness-scheduling (no human-prompt)",
-  JSON.stringify(disallowedToolsForRole("manager")) === JSON.stringify([...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS]));
-check("role 'auditor': EXACTLY human-prompt + task-tracking + harness-scheduling (all three)",
+// Card 4b43a21c: HARNESS_CROSS_SESSION_TOOLS rides LAST for every role (a different scope than scheduling).
+check("role 'worker': EXACTLY human-prompt + harness-scheduling + worker-unused + cross-session (card 61b3a150; no task-tracking)",
+  JSON.stringify(disallowedToolsForRole("worker")) === JSON.stringify([...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...WORKER_UNUSED_HARNESS_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
+check("role 'manager': EXACTLY task-tracking + harness-scheduling + cross-session (no human-prompt)",
+  JSON.stringify(disallowedToolsForRole("manager")) === JSON.stringify([...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
+check("role 'auditor': EXACTLY human-prompt + task-tracking + harness-scheduling + cross-session",
   JSON.stringify(disallowedToolsForRole("auditor")) ===
-    JSON.stringify([...HUMAN_PROMPT_TOOLS, ...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS]));
-check("role 'run': EXACTLY human-prompt (harness-scheduling deliberately excluded)",
-  JSON.stringify(disallowedToolsForRole("run")) === JSON.stringify([...HUMAN_PROMPT_TOOLS]));
-check("role 'platform': EXACTLY task-tracking (harness-scheduling deliberately excluded)",
-  JSON.stringify(disallowedToolsForRole("platform")) === JSON.stringify([...TASK_TRACKING_TOOLS]));
+    JSON.stringify([...HUMAN_PROMPT_TOOLS, ...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
+check("role 'run': EXACTLY human-prompt + cross-session (harness-scheduling deliberately excluded)",
+  JSON.stringify(disallowedToolsForRole("run")) === JSON.stringify([...HUMAN_PROMPT_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
+check("role 'platform': EXACTLY task-tracking + cross-session (harness-scheduling deliberately excluded)",
+  JSON.stringify(disallowedToolsForRole("platform")) === JSON.stringify([...TASK_TRACKING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
 
 // The returned array is a fresh COPY (a caller can't mutate the shared constant).
 {
   const a = disallowedToolsForRole("worker");
   a.push("Mutated");
   check("disallowedToolsForRole returns a fresh array (no shared-state mutation)",
-    disallowedToolsForRole("worker").length === HUMAN_PROMPT_TOOLS.length + HARNESS_SCHEDULING_TOOLS.length + WORKER_UNUSED_HARNESS_TOOLS.length);
+    disallowedToolsForRole("worker").length === HUMAN_PROMPT_TOOLS.length + HARNESS_SCHEDULING_TOOLS.length + WORKER_UNUSED_HARNESS_TOOLS.length + HARNESS_CROSS_SESSION_TOOLS.length);
 }
 
 // --- buildSpawnArgs: the flag is emitted + ordered correctly, on a role with ONLY this dimension -------

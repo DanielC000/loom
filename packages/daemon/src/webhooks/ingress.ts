@@ -19,6 +19,7 @@ import { SecondLiveManagerError, type SessionService } from "../sessions/service
 import { decryptWebhookSecret } from "./store.js";
 import { verifyWebhookSignature, webhookDeliveryRetentionMs, type WebhookHeaders } from "./verify.js";
 import { formatWebhookEventBlock } from "./format.js";
+import { wakeTargetRefusal } from "../sessions/wake-target-guard.js";
 import { SlidingWindowCounter } from "../gateway/remote-rate-limit.js";
 
 /** 1 MB — the spike's guidance is 64-256KB; 1MB is a safe practical ceiling that still covers a
@@ -96,6 +97,19 @@ async function fireWebhookTarget(deps: WebhookIngressDeps, endpoint: WebhookEndp
   if (endpoint.mode === "wake") {
     const configuredSessionId = endpoint.targetSessionId!;
     let sessionId = configuredSessionId;
+    // @decision 4b43a21c — fire-time twin of the create-time refusal (a config saved before the rule, or a
+    // row whose state changed). Checked on the configured target BEFORE any resume and again on the
+    // resolved target BEFORE the enqueue; a refusal is a durable event + a non-delivery, never a resume.
+    const refuseWake = (id: string): boolean => {
+      const reason = wakeTargetRefusal(deps.db.getSession(id), "webhook");
+      if (!reason) return false;
+      deps.db.appendEvent?.({
+        id: randomUUID(), ts: nowIso, managerSessionId: id, kind: "wake_target_refused",
+        detail: { source: "webhook", endpointId: endpoint.id, endpointName: endpoint.name, reason },
+      });
+      return true;
+    };
+    if (refuseWake(sessionId)) return;
     // Card af165ec7: the ALIVE check stays `deps.pty` (never SessionService's own internal pty) — a
     // test double that stubs `deps.pty` independently (to skip resume() without a real spawn) must keep
     // working unchanged; resolveWakeTarget only runs once THIS check has already said not-alive.
@@ -114,6 +128,7 @@ async function fireWebhookTarget(deps: WebhookIngressDeps, endpoint: WebhookEndp
         await deps.sessions.resume(sessionId);
       }
     }
+    if (sessionId !== configuredSessionId && refuseWake(sessionId)) return;
     const role = deps.db.getSession(sessionId)?.role ?? null;
     await new Promise<void>((resolve, reject) => {
       deps.sessions.enqueueDurableNudge(sessionId, role, kickoff, null, {
