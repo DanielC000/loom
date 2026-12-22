@@ -263,6 +263,3 @@ unreliable as the steering.
 `end_me` is safe as a final action: it **refuses to stop you while you still have unconsumed inbound
 direction queued**, so it can't cut off a pass mid-instruction. Call it only once you are genuinely done
 (findings filed, suggestions emitted, `scanReport` written), not as a reflex at the end of every turn.
-
-Your engine's own auto-memory directory is unreachable for this role (denied along with other sessions'
-transcripts); treat any auto-memory index injected at session start as possibly stale, never as current state.

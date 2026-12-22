@@ -72,7 +72,7 @@ check("a role'd session is locked down even when humanInteractive is true (the f
 {
   const hostSrc = fs.readFileSync(new URL("../src/pty/host.ts", import.meta.url), "utf8");
   check("wiring: host.ts passes crossSessionLockdown(opts.role, opts.humanInteractive) as the refuseCrossSessionInbound arg",
-    /writeSessionSettings\([^;]*?,\s*crossSessionLockdown\(opts\.role,\s*opts\.humanInteractive\)\s*(?:,\s*pinsAutoCompactOff\(opts\.role\)\s*)?\)/.test(hostSrc));
+    /writeSessionSettings\([^;]*?,\s*crossSessionLockdown\(opts\.role,\s*opts\.humanInteractive\)\s*(?:,\s*pinsAutoCompactOff\(opts\.role\)\s*(?:,\s*pinsAutoMemoryOff\(opts\.role\)\s*)?)?\)/.test(hostSrc));
   check("wiring: host.ts passes opts.humanInteractive into disallowedToolsForSpawn",
     /disallowedToolsForSpawn\([^;]*?,\s*opts\.humanInteractive\s*\)/.test(hostSrc));
 }

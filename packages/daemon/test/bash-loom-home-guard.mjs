@@ -216,7 +216,7 @@ const hostSrc = fs.readFileSync(path.join(here, "..", "src", "pty", "host.ts"), 
 check("wiring: host.ts passes isLoomDrivenRole(opts.role) as the guard flag",
   // Whitespace-tolerant so a re-wrap of the call does not flip this (it is also a member of the
   // text-scanner lists in worktrees.ts for the same reason).
-  /writeSessionSettings\([^;]*?isLoomDrivenRole\(opts\.role\)\s*,\s*isLoomDrivenRole\(opts\.role\)\s*(?:,\s*crossSessionLockdown\(opts\.role,\s*opts\.humanInteractive\)\s*(?:,\s*pinsAutoCompactOff\(opts\.role\)\s*)?)?\)/.test(hostSrc));
+  /writeSessionSettings\([^;]*?isLoomDrivenRole\(opts\.role\)\s*,\s*isLoomDrivenRole\(opts\.role\)\s*(?:,\s*crossSessionLockdown\(opts\.role,\s*opts\.humanInteractive\)\s*(?:,\s*pinsAutoCompactOff\(opts\.role\)\s*(?:,\s*pinsAutoMemoryOff\(opts\.role\)\s*)?)?)?\)/.test(hostSrc));
 
 console.log(failures ? `\n${failures} FAILED` : "\nALL PASS");
 finishAndExit(failures);

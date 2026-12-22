@@ -47,6 +47,16 @@ export function pinsAutoCompactOff(role: string | undefined): boolean {
   return role === "manager" || role === "worker";
 }
 
+/**
+ * Card 75a5c5ef — whether a session's per-session settings pin the harness's own auto-memory OFF: every
+ * Loom-spawned (role-bearing) session, never a plain session. Loom's project memory is the one memory
+ * store for these sessions; the harness's per-repo auto-memory directory is shared by every worktree of a
+ * repo, goes stale, and costs prompt tokens on every spawn.
+ */
+export function pinsAutoMemoryOff(role: string | null | undefined): boolean {
+  return !!role;
+}
+
 /** @decision ea2fbcca — validates settings.hooks shape in-process; do not shell out to `claude doctor`
  *  instead (measured to exit 0 on an invalid file, 3 CLI versions × 2 arms). Models only the ONE
  *  nesting-depth invariant the 2026-08-25 incident violated — do not widen to chase the CLI's full schema. */
@@ -263,6 +273,9 @@ export function writeSessionSettings(
   // Card 1e4f6dba: true for a role in `pinsAutoCompactOff` — writes `autoCompactEnabled:false` (a documented
   // settings.json key; `--settings` outranks user settings). OMITTED/false ⇒ no such key, byte-identical.
   disableAutoCompact?: boolean,
+  // Card 75a5c5ef: true for any Loom-spawned role (see `pinsAutoMemoryOff`) — writes `autoMemoryEnabled:false`
+  // (a documented settings.json key; `--settings` outranks project/local settings). OMITTED/false ⇒ no such key.
+  disableAutoMemory?: boolean,
 ): string {
   const hookCmd = {
     hooks: [{ type: "command", command: `node "${RELAY_SCRIPT}" ${sessionId} ${PORT} ${hookToken}` }],
@@ -343,6 +356,7 @@ export function writeSessionSettings(
     ...(disableSkillShellExecution ? { disableSkillShellExecution: true } : {}),
     ...(refuseCrossSessionInbound ? { crossSessionInbound: "refuse" } : {}),
     ...(disableAutoCompact ? { autoCompactEnabled: false } : {}),
+    ...(disableAutoMemory ? { autoMemoryEnabled: false } : {}),
   };
   // Card ea2fbcca DoD item 1: validate BEFORE this reaches disk. See assertValidHooksShape's own doc for
   // the shape asserted and the deliberate fail-loud-and-refuse posture.

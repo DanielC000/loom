@@ -52,6 +52,4 @@ mechanics: `project-memory.md`.
    authority once it outlives the pending state; later readers check the LIVE state via the
    non-consuming `task_requests_list` / `task_request_get`. **Also pass that id via `memory_write`'s
    `requestIds` param**: every read then re-resolves it and appends `[linked request <id>: <STATE> as
-   of <date>]`. **Your engine's own auto-memory directory is unreachable for this role**: record
-   durable facts with the project memory tool or your resume doc, and treat any auto-memory index
-   injected at session start as possibly stale.
+   of <date>]`.

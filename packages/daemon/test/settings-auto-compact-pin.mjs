@@ -42,7 +42,7 @@ try {
   // Call-site wiring (source text of the real host.ts): the createPty call passes the role through the helper.
   const host = fs.readFileSync(new URL("../src/pty/host.ts", import.meta.url), "utf8");
   check("host.ts createPty passes pinsAutoCompactOff(opts.role) into writeSessionSettings",
-    /writeSessionSettings\([^;]*pinsAutoCompactOff\(opts\.role\)\)/.test(host));
+    /writeSessionSettings\([^;]*pinsAutoCompactOff\(opts\.role\)(?:,\s*pinsAutoMemoryOff\(opts\.role\))?\)/.test(host));
 } finally {
   try { fs.rmSync(tmpHome, { recursive: true, force: true }); } catch { /* ignore */ }
 }
