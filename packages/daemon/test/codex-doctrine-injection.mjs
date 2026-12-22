@@ -678,23 +678,29 @@ let firstBlock = null;
     const excludePath = path.join(cwd, ".git", "info", "exclude");
     const commonDir = path.join(cwd, ".git");
 
-    const originalWriteFile = fs.promises.writeFile;
-    fs.promises.writeFile = async (...args) => {
+    // The tmp file is now created exclusively and written SYNCHRONOUSLY (`writeNewFileExclusiveSync` →
+    // `fs.openSync(tmp, "wx")`, card 2da42e7f), so the injection hooks that open — still strictly inside the
+    // window between the prune's initial read and its final sync compare+rename.
+    const originalOpenSync = fs.openSync;
+    let injected = false;
+    fs.openSync = (...args) => {
       const [target] = args;
-      // Trigger only for THIS function's own tmp-file write, not any other writeFile call that might run
+      // Trigger only for THIS function's own tmp-file create, not any other open that might run
       // concurrently in the same process — simulating hideFromGit landing exactly inside that window.
       if (typeof target === "string" && target.endsWith(".loom-tmp")) {
         fs.appendFileSync(excludePath, "/added-concurrently\n");
+        injected = true;
       }
-      return originalWriteFile.apply(fs.promises, args);
+      return originalOpenSync.apply(fs, args);
     };
     let outcome;
     const store = makeMemMetaStore();
     try {
       outcome = await pruneStaleCodexDoctrineExclude(commonDir, store);
     } finally {
-      fs.promises.writeFile = originalWriteFile;
+      fs.openSync = originalOpenSync;
     }
+    check("round 4 item 1: the injection hook actually fired (a hook on a seam the code no longer uses would pass nothing)", injected);
     check("round 4 item 1: a concurrent write landing INSIDE the tmp write aborts with 'lost-update'", outcome === "lost-update");
     const after = fs.readFileSync(excludePath, "utf8");
     check("round 4 item 1: the concurrently-added line survives (never clobbered)", after.includes("/added-concurrently"));
