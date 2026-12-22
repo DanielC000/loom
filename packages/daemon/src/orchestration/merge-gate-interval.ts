@@ -139,7 +139,14 @@ export function counterNote(state: MergeGateState, orch: { mergeGate: "on" | "of
     return `this was the periodic gated landing (gate green ⇒ ungated counter reset to ${state.ungatedSinceLastPass}${of})`;
   }
   if (opts.gatedLanding) return undefined;
-  return `ungated ${state.ungatedSinceLastPass}${of} since the last passing gate${state.gateOwed ? " (a gate is OWED — the next landing runs it)" : ""}`;
+  const owed = state.gateOwed ? " (a gate is OWED — the next landing runs it)" : "";
+  if (interval) {
+    const used = state.ungatedSinceLastPass;
+    // decideMergeGate gates when ungated + pending + K > N, so once N ungated landings are used the NEXT landing (the N+1th) runs the gate.
+    if (used >= interval) return `${used}/${interval} ungated used; the next landing runs the gate${owed}`;
+    return `ungated ${used}/${interval}; the gate runs after ${interval - used} more${owed}`;
+  }
+  return `ungated ${state.ungatedSinceLastPass} since the last passing gate${owed}`;
 }
 
 export function applyUngatedLanding(state: MergeGateState, landed: number): MergeGateState {

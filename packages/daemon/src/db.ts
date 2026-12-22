@@ -3146,6 +3146,11 @@ export interface PendingGateOpVerdict {
      *  must go enumerate the named file rather than treat this one line as the whole story. */
     failingTestCount?: number;
     failingTestReason?: string;
+    /** Card d25d5b9a: advisory tag on a failing periodic/owed merge gate — whether the same file(s) already failed on another
+     *  branch's gate at an ancestor of this main base (`pre-existing-on-main`), a covering full pass at main's exact sha says the
+     *  branch brought it (`introduced-by-branch`), or neither is provable (`unknown`, the default). Absent under cadence `every`
+     *  and on rows that predate it. Never an input to any verdict. */
+    mainBaseline?: { verdict: "pre-existing-on-main" | "introduced-by-branch" | "unknown"; evidence: string; evidenceOpId?: string; evidenceBranch?: string; evidenceSha?: string };
     exitCode?: number | null;
     signal?: string | null;
     timedOut?: boolean;

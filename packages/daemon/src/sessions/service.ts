@@ -123,6 +123,7 @@ import { evaluateCardPolicies, dbPolicyEvidence, describePolicyRefusal, hasActiv
 import { CapQueueRegistry, CapQueueRejectedError, CAP_QUEUE_TTL_MS, type CapQueuedSpawn, type CapQueueCancelResult } from "../orchestration/cap-queue.js";
 import { readFailedNamesForOp } from "../orchestration/gate-timing-band.js";
 import { deferredTriggerNotice } from "../orchestration/deferred-trigger-notice.js";
+import { classifyAgainstMain, mainBaselineLine, type MainBaseline, type BaselineCandidate } from "../orchestration/main-baseline.js";
 import { mergeConfigOverride, validateAgentProjectConfigOverride, isHumanSetPermissionMode, humanSetPermissionModeRejectionMessage } from "../mcp/platform.js";
 import { appendTaskBodySection, checkTitleHtmlEntities } from "../mcp/tasks.js";
 import { cancelQuestionForAgent } from "../mcp/questionTool.js";
@@ -722,6 +723,8 @@ type GateRejectionDetail = {
    *  55cba5c5), so a consumer can tell "genuinely unattributable" apart from a field that was never
    *  populated at all. Never a substitute for a fabricated best-guess test name. */
   failingTestReason?: string;
+  /** Card d25d5b9a: the advisory main-baseline tag of a failing periodic/owed gate (absent when the cadence is `every`). */
+  mainBaseline?: MainBaseline;
   stderrTail?: string;
   exitCode?: number | null;
   signal?: NodeJS.Signals | null;
@@ -1542,6 +1545,7 @@ function deriveMergeGateVerdict(
         // covers a PASS too; this one mirrors the rejection's own push-notify text), never two signals to
         // reconcile against each other. See `PendingGateOpVerdict.gateDetail.stderrTail`'s own doc.
         stderrTail: v.gateDetail.stderrTail, steps: v.gateDetail.steps,
+        ...(v.gateDetail.mainBaseline ? { mainBaseline: v.gateDetail.mainBaseline } : {}),
       } }),
     },
   };
@@ -25491,11 +25495,15 @@ export class SessionService {
         //  variable, not tacked onto the notify call separately, so it rides both of that variable's
         //  downstream consumers; never wire it at only one gate-outcome nudge site.
         const deferredTriggerAppendix = deferredTriggerNotice(this.db, worker.projectId, await readFailedNamesForOp(thisOpId));
+        // Card d25d5b9a: advisory main-baseline tag, only for a REAL periodic/owed gate red (cadence != every); never throws.
+        const mainBaseline = gate && mergeGateDecision.cadence !== "every" ? await this.mainBaselineFor(project.id, worker.repoKey ?? "primary", repoPath, thisOpId, branch) : undefined;
+        const mainBaselineAppendix = mainBaseline ? mainBaselineLine(mainBaseline) : "";
         const dirtyNote = gateWorktreeChanged ? ` NOTE: the worktree changed while the gate ran (${gateWorktreeChanged}), so this verdict matches no commit and is NOT cached — a re-call re-gates for real.` : "";
-        const detailText = `${headline}${detailBits ? ` (${detailBits})` : ""}; squash phase never reached, canonical repo untouched, worktree retained.${dirtyNote}${stepsLine}${tailBlock}${deferredTriggerAppendix}`;
+        const detailText = `${headline}${detailBits ? ` (${detailBits})` : ""}; squash phase never reached, canonical repo untouched, worktree retained.${dirtyNote}${stepsLine}${tailBlock}${deferredTriggerAppendix}${mainBaselineAppendix}`;
         const { suppressed, sha } = await rejectNotify("gate", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
         evt("merge_rejected", {
           reason: "gate", sha, phase, failedStep: gateResult.failedStep, failingTest, failingTestCount, failingTestReason,
+          ...(mainBaseline ? { mainBaseline } : {}),
           exitCode: gateResult.failedStatus, signal: gateResult.failedSignal, timedOut: gateResult.failedTimedOut,
           killClass: finalClass, retried: gateRetried, ...(retryNotRunDirty ? { retryNotRun: "worktree-dirty" } : {}),
           gateCap, concurrentGates: concurrentAtStart, concurrentGatesMax,
@@ -25533,6 +25541,7 @@ export class SessionService {
             phase, failedStep: gateResult.failedStep, failingTest, failingTestCount, failingTestReason, stderrTail: outputTail,
             exitCode: gateResult.failedStatus, signal: gateResult.failedSignal, timedOut: gateResult.failedTimedOut,
             steps: gateStepsResult,
+            ...(mainBaseline ? { mainBaseline } : {}),
           },
           notified: !suppressed,
           opId: thisOpId,
@@ -29305,6 +29314,32 @@ export class SessionService {
       const toSha = (await resolveGitRef(f.repoPath, "HEAD", { timeoutMs: this.gitOpMs })) ?? null;
       this.db.putMergeGateState(projectId, applyGateFail(this.db.getMergeGateState(projectId, f.repoKey), { at: new Date().toISOString(), opId: f.opId, toSha, periodic: f.periodic, ...(f.branchTip !== undefined ? { branchTip: f.branchTip } : {}), ...(f.branch !== undefined ? { branch: f.branch } : {}), ...(f.candidates ? { candidates: f.candidates } : {}) }), f.repoKey);
     } catch (err) { console.warn(`[merge-gate] failed to record a gate failure (non-fatal): ${err instanceof Error ? err.message : String(err)}`); }
+  }
+  /** Card d25d5b9a: the advisory main-baseline tag for a failing periodic/owed gate, from RECORDED verdicts only (the ring joined to
+   *  each op's settled row and run-summary `failedNames`). Never throws, never re-runs a gate; any read failure is `unknown`. */
+  private async mainBaselineFor(projectId: string, repoKey: string, repoPath: string, thisOpId: string, branch: string): Promise<MainBaseline> {
+    try {
+      const ring = this.db.getMergeGateState(projectId, repoKey).recent;
+      const failing = await readFailedNamesForOp(thisOpId);
+      const mainBase = ring.find((e) => e.opId === thisOpId && e.result === "fail")?.toSha ?? ((await resolveGitRef(repoPath, "HEAD", { timeoutMs: this.gitOpMs })) ?? null);
+      const ids = ring.filter((e) => e.opId && e.opId !== thisOpId).map((e) => e.opId as string);
+      const rows = new Map(this.db.listPendingGateOpsByOpIds(ids).map((o) => [o.opId, o]));
+      const candidates: BaselineCandidate[] = [];
+      for (const e of ring) {
+        if (!e.opId || e.opId === thisOpId || (e.result !== "pass" && e.result !== "fail")) continue;
+        if (e.result === "fail") {
+          candidates.push({ result: "fail", opId: e.opId, branch: e.branch ?? null, toSha: e.toSha, failedNames: await readFailedNamesForOp(e.opId) });
+          continue;
+        }
+        const row = rows.get(e.opId);
+        const p = row?.verdictPayload;
+        const full = !!row && row.kind === "merge" && row.verdict === "pass" && !!p && p.emitCompareReduced !== true && p.skipReason === undefined && p.where === undefined && (p.steps?.length ?? 0) > 0;
+        candidates.push({ result: "pass", opId: e.opId, toSha: e.toSha, fullCoverage: full, retriedFiles: p?.retriedFile ? p.retriedFile.split(",").filter(Boolean) : [] });
+      }
+      return await classifyAgainstMain({ failing, thisOpId, thisBranch: branch, mainBase, candidates, isAncestor: (a, d) => isAncestorCommit(repoPath, a, d, this.gitOpMs ?? 15_000) });
+    } catch (err) {
+      return { verdict: "unknown", evidence: `the baseline could not be read (${err instanceof Error ? err.message.split("\n", 1)[0]?.slice(0, 120) : "error"})` };
+    }
   }
   private mergeGateNoteFor(projectId: string, opts: { gatedLanding: boolean; periodic: boolean; inertSkip?: boolean }, repoKey = "primary"): string | undefined {
     const o = this.mergeGateOrch(projectId);

@@ -105,6 +105,13 @@ const tip = (repo, branch) => execSync(`git rev-parse ${branch}`, { cwd: repo })
   const av = M.agentViewOf(st({ ungatedSinceLastPass: 3 }), off3);
   check("(U) agentViewOf: nextLandingGated computed for a single branch (3+1>3 ⇒ true), key set exact (incl. repoKey)", av.nextLandingGated === true && av.repoKey === "primary" && JSON.stringify(Object.keys(av).sort()) === JSON.stringify(["cadence", "gateOwed", "interval", "nextLandingGated", "repoKey", "ungatedSinceLastPass"]));
   check("(U) counterNote: never for cadence every; 'ungated 2/3' for an ungated interval landing", M.counterNote(st(), on, { gatedLanding: true, periodic: false }) === undefined && /ungated 0\/3/.test(M.counterNote(st(), off3, { gatedLanding: false, periodic: false })));
+  {
+    const note = (n, opts = { gatedLanding: false, periodic: false }) => M.counterNote(st({ ungatedSinceLastPass: n }), off3, opts);
+    check("(U) counterNote wording N=3: 0/3 and N-1 (2/3) still have landings to go", note(0) === "ungated 0/3; the gate runs after 3 more" && note(2) === "ungated 2/3; the gate runs after 1 more");
+    check("(U) counterNote wording N=3: at N/N the NEXT landing runs the gate (agrees with decideMergeGate: 3+1>3)", note(3) === "3/3 ungated used; the next landing runs the gate" && D(st({ ungatedSinceLastPass: 3 }), off3).gate && !D(st({ ungatedSinceLastPass: 2 }), off3).gate);
+    check("(U) counterNote wording N=3: the gated landing itself says it was the periodic gated landing", /^this was the periodic gated landing \(gate green ⇒ ungated counter reset to 0\/3\)$/.test(M.counterNote(st(), off3, { gatedLanding: true, periodic: true })));
+    check("(U) counterNote wording: owed suffix kept; cadence never keeps the no-/N form", /^ungated 1\/3; the gate runs after 2 more \(a gate is OWED/.test(M.counterNote(st({ ungatedSinceLastPass: 1, gateOwed: true }), off3, { gatedLanding: false, periodic: false })) && M.counterNote(st({ ungatedSinceLastPass: 1 }), off, { gatedLanding: false, periodic: false }) === "ungated 1 since the last passing gate");
+  }
   // Card 62e107fa: counterNote has THREE shapes for a gated-and-periodic landing, keyed on `inertSkip` —
   // not just two (pass vs ungated) keyed on `gatedLanding` alone. A landing can be DUE (gatedLanding:true)
   // and still have no gate run at all (the inert-docs-only-diff skip, card db9b0130).
@@ -209,7 +216,7 @@ try {
     reset(ctx);
 
     const v2 = await confirm(ctx.sessions, P.mgrId, ws[1].workerId);
-    check("(S2) landing 2: still ungated, note \"ungated 2/2\", gate never called", v2.skipReason === "gate-interval" && /ungated 2\/2/.test(v2.mergeGateNote ?? "") && ctx.gate.calls === 0);
+    check("(S2) landing 2: still ungated, note \"ungated 2/2\", gate never called", v2.skipReason === "gate-interval" && /2\/2 ungated used; the next landing runs the gate/.test(v2.mergeGateNote ?? "") && ctx.gate.calls === 0);
     check("(S2) the agent view now says the NEXT landing is gated", ctx.sessions.mergeGateAgentView(P.projId).nextLandingGated === true && ctx.sessions.mergeGateAgentView(P.projId).ungatedSinceLastPass === 2);
     // restart persistence: a FRESH Db on the same file sees the same durable state
     const db2 = new Db(); dbs.push(db2);

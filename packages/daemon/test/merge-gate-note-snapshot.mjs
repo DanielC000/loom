@@ -92,7 +92,7 @@ const confirm = async (sessions, mgrId, workerId) => {
   const r = await awaitTrackedSettle(() => sessions.confirmWorkerMergeTracked(mgrId, workerId), { label: "confirmWorkerMergeTracked", timeoutMs: 240_000, pendingOps: sessions.pendingOps });
   return r.ok ? r.value : { __unsettled: r };
 };
-const ungatedNotes = (vs) => vs.filter((v) => v.skipReason === "gate-interval").map((v) => (/ungated (\d+)\/5/.exec(v.mergeGateNote ?? "") ?? [])[1]).sort();
+const ungatedNotes = (vs) => vs.filter((v) => v.skipReason === "gate-interval").map((v) => (/^ungated (\d+)\/5;|^(\d+)\/5 ungated used;/.exec(v.mergeGateNote ?? "") ?? []).slice(1).find(Boolean)).sort();
 
 const dbs = [];
 try {
