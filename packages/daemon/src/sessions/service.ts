@@ -98,7 +98,7 @@ import { recordIntendedStop, recordUndeliveredReport, isCrashRecoveryEligible, l
 import { waitForMergeDangerWindowsToClear, listActiveMergeDangerWindows, MERGE_DANGER_SHUTDOWN_GRACE_MS } from "../git/merge-danger-window.js";
 import { assertRepoNotQuarantined, INTERNAL_ROUTE_CREDENTIAL_HINT } from "../git/merge-quarantine.js";
 import { canonicalRepoLockKey, withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, checkCanonicalIndexLockNotPresent, literalRepoPathKey } from "../git/repo-lock.js";
-import { isRetirableAssistantExhaustionTitle, CONTEXT_RECYCLE_NUDGE_PREFIX, CONTEXT_EMERGENCY_REDIRECT_TAG, RECYCLE_WIND_DOWN_INSTRUCTIONS, WORKER_CONTEXT_INTERRUPT_TAG } from "../orchestration/context-watcher.js";
+import { isRetirableAssistantExhaustionTitle, CONTEXT_RECYCLE_NUDGE_PREFIX, CONTEXT_EMERGENCY_REDIRECT_TAG, buildRecycleWindDownInstructions, WORKER_CONTEXT_INTERRUPT_TAG } from "../orchestration/context-watcher.js";
 import { isSupersededByRecycle, currentHaltedSuccessor, isSanctionedHaltedPartner, retiredCallerMessage, latestMatchingUnresolvedSettleEvent, openUnresolvedRecycleFleetAlert, type CrashOrphanedWorker } from "../orchestration/crash-orphaned-workers.js";
 import { deriveAwaitingReview } from "../orchestration/report-resolution.js";
 import { classifyWorktreeIntegrity } from "../orchestration/worktree-vanished-watcher.js";
@@ -4509,10 +4509,10 @@ export class SessionService {
     const nudged: string[] = [];
     const skippedBusy: string[] = [];
     const skippedNotLive: string[] = [];
-    const msg =
-      `${CONTEXT_RECYCLE_NUDGE_PREFIX} The default harness for this fleet changed and this session is still on the old one — ` +
-      `recycle to switch over. ` + RECYCLE_WIND_DOWN_INSTRUCTIONS;
     for (const p of candidates) {
+      const msg =
+        `${CONTEXT_RECYCLE_NUDGE_PREFIX} The default harness for this fleet changed and this session is still on the old one — ` +
+        `recycle to switch over. ` + buildRecycleWindDownInstructions(this.db.getProject(p.projectId)?.vaultPath);
       if (!this.pty.isAlive(p.sessionId)) { skippedNotLive.push(p.sessionId); continue; }
       if (this.pty.isBusy(p.sessionId)) { skippedBusy.push(p.sessionId); continue; }
       try {

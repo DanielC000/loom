@@ -103,11 +103,36 @@ export const CONTEXT_RECYCLE_NUDGE_PREFIX = "[loom:context]";
  * The "how to hand off" tail shared by every ordinary recycle nudge (ratio path, turn-count path, and
  * `SessionService.switchHarnessNow`) — one literal so the wording cannot drift between them.
  */
-export const RECYCLE_WIND_DOWN_INSTRUCTIONS =
-  `Wind down NOW: run /loom-session-end to log progress to the vault, then call recycle_me with a ` +
-  `self-contained continuation prompt for your successor (current goal, what's done, your in-flight ` +
-  `workers + their tasks/status, next steps, key decisions). Your successor boots with this agent's ` +
-  `warm-up + your continuation and inherits your workers — finish merges/reviews you can close quickly first.`;
+export function buildRecycleWindDownInstructions(vaultPath: string | null | undefined): string {
+  return (
+    `Wind down NOW: ${windDownLogStep(vaultPath)}, then call recycle_me with a ` +
+    `self-contained continuation prompt for your successor (current goal, what's done, your in-flight ` +
+    `workers + their tasks/status, next steps, key decisions). Your successor boots with this agent's ` +
+    `warm-up + your continuation and inherits your workers — finish merges/reviews you can close quickly first.`
+  );
+}
+
+/**
+ * The ONE place that decides whether a wind-down names the vault session-end step. A project with no vault
+ * (empty `vaultPath`) has nowhere to log to, so it is told to put the handoff in its board task /
+ * continuation prompt instead. Used by every wind-down text (ordinary nudges and the emergency interrupt).
+ */
+function windDownLogStep(vaultPath: string | null | undefined): string {
+  return vaultPath
+    ? "run /loom-session-end to log progress to the vault"
+    : "write the handoff into your board task / continuation prompt";
+}
+
+/** The emergency interrupt's own wind-down tail (same vault decision as `buildRecycleWindDownInstructions`). */
+export function buildEmergencyWindDownTail(vaultPath: string | null | undefined): string {
+  const step = vaultPath ? "run /loom-session-end" : "write the handoff into your board task / continuation prompt";
+  return (
+    `then immediately ${step} and call recycle_me with a ` +
+    `self-contained continuation prompt for your successor (current goal, what's done, your in-flight ` +
+    `workers + their tasks/status, next steps, key decisions). Do not resume normal orchestration after ` +
+    `this message — hand off now.`
+  );
+}
 
 /**
  * The emergency (Trigger A) interrupt's own wire tag — see `checkEmergencyOccupancy`'s doc for why this
@@ -211,7 +236,7 @@ export class ContextWatcher {
       // on the null alone — a claude manager that merely hasn't completed a Stop yet is also null and must
       // stay on the plain `continue` (claude behaviour byte-identical).
       if (m.ctxInputTokens == null) {
-        if (!contextTelemetryFor(m.harness)) this.checkTurnCountRecycle(db, pty, m, cfg, envOverride, nowMs, nowIso);
+        if (!contextTelemetryFor(m.harness)) this.checkTurnCountRecycle(db, pty, m, cfg, envOverride, nowMs, nowIso, project.vaultPath);
         continue;
       }
 
@@ -223,7 +248,7 @@ export class ContextWatcher {
       // nudge is disabled for this project (ratio 0) or already escalated (policy 'escalated'), and it
       // must not share that nudge's re-nudge cadence — a stuck-mid-turn manager needs the interrupt on
       // ITS OWN de-dup, not queued behind the routine nudge's cooldown.
-      this.checkEmergencyOccupancy(db, m, cfg, r, window, nowIso);
+      this.checkEmergencyOccupancy(db, m, cfg, r, window, nowIso, project.vaultPath);
 
       // Per-project threshold: an env force override wins for every project; otherwise this project's
       // OWN resolved recycleAtContextRatio (resolveConfig already folds the platform default under any
@@ -266,7 +291,7 @@ export class ContextWatcher {
 
       const msg =
         `${CONTEXT_RECYCLE_NUDGE_PREFIX} Your context is ~${pct}% of your ${kw}k window — hand off before it fills. ` +
-        RECYCLE_WIND_DOWN_INSTRUCTIONS;
+        buildRecycleWindDownInstructions(project.vaultPath);
       // Card 49fdcbbc: use the return value instead of discarding it. `delivered:true` (handed straight
       // to submit()) and `delivered:false, queued:true` (durably held — the doc on EnqueueResult says
       // this WILL land at the next turn boundary unless redelivery is later exhausted, an async failure
@@ -308,7 +333,7 @@ export class ContextWatcher {
       const project = db.getProject(lead.projectId);
       if (!project) continue;
       const cfg = resolveConfig(project.config).orchestration;
-      this.checkTurnCountRecycle(db, pty, lead, cfg, envOverride, nowMs, nowIso);
+      this.checkTurnCountRecycle(db, pty, lead, cfg, envOverride, nowMs, nowIso, project.vaultPath);
     }
 
     // COMPANION (assistant-role) context-exhaustion — detection + owner notice ONLY. A Companion has no
@@ -362,7 +387,7 @@ export class ContextWatcher {
    * `recycleAtTurnsNoTelemetry`. A project that disabled recycle nudging (`recycleAtContextRatio` 0, no env
    * force) disables this too.
    */
-  private checkTurnCountRecycle(db: Db, pty: ContextPty, m: Session, cfg: OrchestrationConfig, envOverride: number | undefined, nowMs: number, nowIso: string): void {
+  private checkTurnCountRecycle(db: Db, pty: ContextPty, m: Session, cfg: OrchestrationConfig, envOverride: number | undefined, nowMs: number, nowIso: string, vaultPath: string | null | undefined): void {
     const limit = cfg.recycleAtTurnsNoTelemetry;
     if (limit <= 0) return; // fallback disabled for this project
     if (!(envOverride && envOverride > 0) && cfg.recycleAtContextRatio <= 0) return; // recycle nudging disabled
@@ -392,7 +417,7 @@ export class ContextWatcher {
     const msg =
       `${CONTEXT_RECYCLE_NUDGE_PREFIX} You have completed ${turns} turns this session and your harness reports no ` +
       `context telemetry, so your context can't be measured — hand off before it fills. ` +
-      RECYCLE_WIND_DOWN_INSTRUCTIONS;
+      buildRecycleWindDownInstructions(vaultPath);
     let result: { delivered: boolean; queued?: boolean };
     let threw = false;
     try { result = pty.enqueueStdin(m.id, msg); } catch { threw = true; result = { delivered: false, queued: false }; }
@@ -768,7 +793,7 @@ export class ContextWatcher {
    *   successive per-turn keys — per-reading, `lastActivity`, `turnSeq` — each reopened the same
    *   cascade from a different direction). A recycle mints a fresh session id, which re-arms naturally.
    */
-  private checkEmergencyOccupancy(db: Db, m: Session, cfg: OrchestrationConfig, r: number, window: number, nowIso: string): void {
+  private checkEmergencyOccupancy(db: Db, m: Session, cfg: OrchestrationConfig, r: number, window: number, nowIso: string, vaultPath: string | null | undefined): void {
     if (cfg.emergencyRecycleAtContextRatio <= 0) return; // disabled for this project
     if (r < cfg.emergencyRecycleAtContextRatio) return; // under the emergency floor
     if (!this.deps.pty.isAlive(m.id)) return;
@@ -785,10 +810,7 @@ export class ContextWatcher {
       `Your context is ~${pct}% of your ${kw}k window — this is the EMERGENCY floor, not the routine ` +
       `recycle nudge. This interrupt may have landed mid-edit or mid-tool-call: first finish or safely ` +
       `abandon the single step that was in flight (reconcile your working tree if you were mid-edit; do ` +
-      `not start anything new), then immediately run /loom-session-end and call recycle_me with a ` +
-      `self-contained continuation prompt for your successor (current goal, what's done, your in-flight ` +
-      `workers + their tasks/status, next steps, key decisions). Do not resume normal orchestration after ` +
-      `this message — hand off now.`;
+      `not start anything new), ` + buildEmergencyWindDownTail(vaultPath);
 
     const outcome = this.deps.emergencyInterrupt(m.id, msg);
     if (!outcome.fired) {

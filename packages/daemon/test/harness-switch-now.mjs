@@ -43,7 +43,7 @@ const { SessionService } = await import("../dist/sessions/service.js");
 const { OrchestrationControl } = await import("../dist/orchestration/control.js");
 const { buildServer } = await import("../dist/gateway/server.js");
 const { routeTier } = await import("../dist/gateway/trust-tier.js");
-const { CONTEXT_RECYCLE_NUDGE_PREFIX, RECYCLE_WIND_DOWN_INSTRUCTIONS } = await import("../dist/orchestration/context-watcher.js");
+const { CONTEXT_RECYCLE_NUDGE_PREFIX, buildRecycleWindDownInstructions } = await import("../dist/orchestration/context-watcher.js");
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -67,7 +67,7 @@ const host = new FakeHost({ onEngineSessionId() {}, onBusy() {}, onContextStats(
 const svc = new SessionService(db, host, new OrchestrationControl());
 
 db.insertProject({ id: "pA", name: "pA", repoPath: TMP, vaultPath: TMP, config: {}, createdAt: now, archivedAt: null });
-db.insertProject({ id: "pB", name: "pB", repoPath: TMP, vaultPath: TMP, config: {}, createdAt: now, archivedAt: null });
+db.insertProject({ id: "pB", name: "pB", repoPath: TMP, vaultPath: "" /* pB is VAULT-LESS (card 32171fe7) */, config: {}, createdAt: now, archivedAt: null });
 db.insertProfile({ id: "profMgrCodex", name: "profMgrCodex", role: "manager", description: "", allowDelta: [], skills: null, model: null, icon: null, harness: "codex" });
 db.insertProfile({ id: "profWCodex", name: "profWCodex", role: "worker", description: "", allowDelta: [], skills: null, model: null, icon: null, harness: "codex" });
 const agent = (id, projectId, profileId) => db.insertAgent({ id, projectId, name: id, startupPrompt: id, position: 0, profileId });
@@ -104,7 +104,7 @@ try {
   check("(1) both idle off-target managers nudged; result names exactly them", same(r.nudged.sort(), ["m-idle", "m-restricted"]));
   const sent = calls.enqueue.find((c) => c.id === "m-idle");
   check("(1) nudge is the ordinary one: shared prefix + shared wind-down tail (imported, not copied)",
-    !!sent && sent.text.startsWith(CONTEXT_RECYCLE_NUDGE_PREFIX) && sent.text.endsWith(RECYCLE_WIND_DOWN_INSTRUCTIONS));
+    !!sent && sent.text.startsWith(CONTEXT_RECYCLE_NUDGE_PREFIX) && sent.text.endsWith(buildRecycleWindDownInstructions(TMP)) && sent.text.includes("/loom-session-end"));
   check("(2) busy manager skipped and counted, never enqueued", same(r.skippedBusy, ["m-busy"]) && !calls.enqueue.some((c) => c.id === "m-busy"));
   check("(3) interrupt path never called (interruptForRedirect + flushPending both untouched)", calls.interrupt.length === 0 && calls.flush.length === 0);
   check("(4) blocked is 0 — restrictedTools no longer exempts a manager from anything (the role-force already decided it)", r.blocked === 0);
@@ -126,6 +126,12 @@ try {
   reset();
   const restFleet = JSON.parse((await post("/api/harness/switch-now", {})).body);
   check("(6) POST {} (fleet) → nudges both projects' idle managers", same(restFleet.nudged.sort(), ["m-idle", "m-idle-pB", "m-restricted"]));
+  const sentB = calls.enqueue.find((c) => c.id === "m-idle-pB");
+  check("(7) vault-less project's nudge uses the board/continuation wind-down, never names /loom-session-end or the vault",
+    !!sentB && sentB.text.endsWith(buildRecycleWindDownInstructions("")) && !sentB.text.includes("/loom-session-end") && !sentB.text.includes("vault") &&
+    sentB.text.includes("board task / continuation prompt"));
+  check("(7) CONTROL: the vaulted project's nudge in the same call still names /loom-session-end",
+    calls.enqueue.filter((c) => c.id === "m-idle").every((c) => c.text.includes("/loom-session-end")) && calls.enqueue.some((c) => c.id === "m-idle"));
   check("(6) unknown project → 404", (await post("/api/harness/switch-now", { projectId: "nope" })).statusCode === 404);
   check("(6) the route is Tier 0 (loopback-only)", routeTier("POST", "/api/harness/switch-now") === 0);
 

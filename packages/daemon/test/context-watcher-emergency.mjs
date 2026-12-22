@@ -26,13 +26,13 @@ import { ContextWatcher } from "../dist/orchestration/context-watcher.js";
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
 
-function makeEnv({ projectConfig, emergencyInterruptImpl } = {}) {
+function makeEnv({ projectConfig, emergencyInterruptImpl, vaultless = false } = {}) {
   const dbFile = path.join(os.tmpdir(), `loom-ctx-emergency-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.db`);
   const db = new Db(dbFile);
   const projId = `cp-${Math.random().toString(36).slice(2, 8)}`;
   const agentId = `ct-${Math.random().toString(36).slice(2, 8)}`;
   const now = new Date().toISOString();
-  db.insertProject({ id: projId, name: "CtxEmergency", repoPath: projId, vaultPath: projId, config: projectConfig ?? {}, createdAt: now, archivedAt: null });
+  db.insertProject({ id: projId, name: "CtxEmergency", repoPath: projId, vaultPath: vaultless ? "" : projId, config: projectConfig ?? {}, createdAt: now, archivedAt: null });
   db.insertAgent({ id: agentId, projectId: projId, name: "t", startupPrompt: "orchestrate", position: 0 });
   const alive = new Set();
   const enqueued = [];
@@ -91,6 +91,23 @@ const OVER_FLOOR_CTX = 900_000;
   check("the interrupt hook was actually called exactly once", e.interrupts.length === 1);
   check("the interrupt text names the percentage and tells the manager to recycle_me", /90%/.test(e.interrupts[0].text) && /recycle_me/.test(e.interrupts[0].text));
   cleanup(e);
+}
+
+// Card 32171fe7 — the emergency text follows the project's vault: vaulted names /loom-session-end (control),
+// vault-less names the board task / continuation prompt instead.
+{
+  const v = makeEnv({ projectConfig: { orchestration: { emergencyRecycleAtContextRatio: 0.85 } } });
+  seedManager(v, "mgr-v", { busy: true, ctx: OVER_FLOOR_CTX, ctxUpdatedAt: new Date().toISOString() });
+  v.watcher.tick();
+  check("vaulted emergency text names /loom-session-end (control)", /\/loom-session-end/.test(v.interrupts[0]?.text ?? ""));
+  cleanup(v);
+  const n = makeEnv({ projectConfig: { orchestration: { emergencyRecycleAtContextRatio: 0.85 } }, vaultless: true });
+  seedManager(n, "mgr-n", { busy: true, ctx: OVER_FLOOR_CTX, ctxUpdatedAt: new Date().toISOString() });
+  n.watcher.tick();
+  const t = n.interrupts[0]?.text ?? "";
+  check("vault-less emergency text: fired, no /loom-session-end, names board task / continuation prompt + recycle_me",
+    n.interrupts.length === 1 && !t.includes("/loom-session-end") && t.includes("board task / continuation prompt") && t.includes("recycle_me"));
+  cleanup(n);
 }
 
 // Under the emergency floor (but this test sets no ordinary ratio, so no ordinary nudge either): no

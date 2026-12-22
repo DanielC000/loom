@@ -12,7 +12,7 @@ import { ContextWatcher } from "../dist/orchestration/context-watcher.js";
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
 
-function makeEnv(ratio = 0.8, { projectConfig } = {}) {
+function makeEnv(ratio = 0.8, { projectConfig, vaultless = false } = {}) {
   const dbFile = path.join(os.tmpdir(), `loom-ctx-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.db`);
   const db = new Db(dbFile);
   const projId = `cp-${Math.random().toString(36).slice(2, 8)}`;
@@ -20,7 +20,7 @@ function makeEnv(ratio = 0.8, { projectConfig } = {}) {
   const now = new Date().toISOString();
   // ratio here is the ENV-style global force override (0 = none, per-project cfg governs instead — see
   // ContextWatcherDeps.ratio). projectConfig lets a test set this project's OWN recycleAtContextRatio.
-  db.insertProject({ id: projId, name: "Ctx", repoPath: projId, vaultPath: projId, config: projectConfig ?? {}, createdAt: now, archivedAt: null });
+  db.insertProject({ id: projId, name: "Ctx", repoPath: projId, vaultPath: vaultless ? "" : projId, config: projectConfig ?? {}, createdAt: now, archivedAt: null });
   db.insertAgent({ id: agentId, projectId: projId, name: "t", startupPrompt: "orchestrate", position: 0 });
   const alive = new Set();
   const enqueued = [];
@@ -56,6 +56,18 @@ function cleanup(e) {
   check("per-model: 200k-window manager at 170k (85%) is nudged", e.enqueued.some((x) => x.id === "mgr-200k"));
   check("per-model: 1M Opus manager at 170k (17%) is NOT nudged", !e.enqueued.some((x) => x.id === "mgr-opus"));
   check("nudge text steers to /loom-session-end + recycle_me", e.enqueued[0]?.text.includes("/loom-session-end") && e.enqueued[0]?.text.includes("recycle_me"));
+  cleanup(e);
+}
+
+// Card 32171fe7 — ratio path, VAULT-LESS project: no vault step named; hands off via the board task /
+// continuation prompt. (Negative control = the vaulted case on the line above, which still names it.)
+{
+  const e = makeEnv(0.8, { vaultless: true });
+  seedManager(e, "mgr-novault", { ctx: 170_000, model: null });
+  e.watcher.tick();
+  const t = e.enqueued[0]?.text ?? "";
+  check("vault-less ratio nudge: nudged, does NOT name /loom-session-end or the vault", e.enqueued.length === 1 && !t.includes("/loom-session-end") && !/vault/i.test(t));
+  check("vault-less ratio nudge: names board task / continuation prompt + recycle_me", t.includes("board task / continuation prompt") && t.includes("recycle_me"));
   cleanup(e);
 }
 
