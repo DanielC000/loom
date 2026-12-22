@@ -67,6 +67,8 @@ import { useFormSync } from "../lib/useFormSync";
 import { color, font, tone, type Tone, fs, radius } from "../theme";
 import { errorText } from "../lib/loopbackCredential";
 import { SshConnectionFields, SshConnectionRowDetail, buildSshCreateBody, emptySshDraft, type SshDraft } from "../components/sshConnection";
+import { MailConnectionFields, MailConnectionRowDetail, buildMailCreateBody, emptyMailDraft, type MailDraft } from "../components/mailConnection";
+import { MailSendLog, useMailSendEvents } from "../components/MailSendLog";
 import { PASS_ENV_MAX_KEYS, duplicatePassEnvIndexes, passEnvEntryError, validatePassEnv } from "../lib/passEnv";
 
 // ── The section list ───────────────────────────────────────────────────────────────────────────
@@ -2493,6 +2495,8 @@ function oauthStatus(c: { connected?: boolean; needsReauth?: boolean; tokenExpir
 
 /** The ssh create mutation's cache key — the handle its on-success eviction finds it by. */
 const SSH_CREATE_MUTATION_KEY = ["connections", "ssh-create"] as const;
+/** The mail create mutation's cache key — same eviction posture as ssh's (its variables carry the password). */
+const MAIL_CREATE_MUTATION_KEY = ["connections", "mail-create"] as const;
 
 function ConnectionsPanel() {
   const qc = useQueryClient();
@@ -2511,6 +2515,9 @@ function ConnectionsPanel() {
   // cross-project agent list — no dedicated backend surface. An auto-provisioned connection reads
   // `unbound` until granted.
   const allAgentsForBound = useAllAgents();
+  // The agent mail log's own query (shared cache entry with MailSendLog): the log stays reachable after the last
+  // mail account is revoked, which is exactly when the owner needs to see what was sent through it.
+  const mailLedger = useMailSendEvents();
   const boundConnectionIds = new Set((allAgentsForBound.data ?? []).flatMap((a) => a.connections ?? []));
 
   // A re-saved secret clears its own "re-enter" flag (derived by the daemon), so re-read the key status too.
@@ -2544,6 +2551,18 @@ function ConnectionsPanel() {
       for (const m of cache.findAll({ mutationKey: SSH_CREATE_MUTATION_KEY })) cache.remove(m);
     },
   });
+  // Mail (card 4e8d6e1c): the variables carry the password, so the same gcTime:0 + remove-on-success as ssh above.
+  const createMail = useMutation({
+    meta: { inlineError: true },
+    mutationKey: MAIL_CREATE_MUTATION_KEY,
+    gcTime: 0,
+    mutationFn: (b: Parameters<typeof api.createMailConnection>[0]) => api.createMailConnection(b),
+    onSuccess: () => {
+      setAdding(false); invalidate(); createMail.reset();
+      const cache = qc.getMutationCache();
+      for (const m of cache.findAll({ mutationKey: MAIL_CREATE_MUTATION_KEY })) cache.remove(m);
+    },
+  });
   // Grant reach for an ssh row: which AGENTS carry it in their own credential grants (card caca806c — ssh
   // connections are bound on the agent, never the profile). `null` until the list has really loaded, so a
   // pending fetch never renders as "Not granted".
@@ -2571,7 +2590,8 @@ function ConnectionsPanel() {
         <p style={{ color: color.text3, fontSize: fs.sm, margin: 0, lineHeight: 1.5 }}>
           Owner-only credentials for connecting Loom to external services. Secrets are encrypted at rest
           and never shown again after creation. There is no agent-facing tool that can read, list, or use
-          them directly — an allowlisted session can only reach one THROUGH the authenticated_request tool.
+          them directly — an allowlisted session can only reach one THROUGH a Loom tool that uses it on the
+          session's behalf (authenticated_request, ssh_exec, or the mail send and draft tools).
         </p>
       </Panel>
 
@@ -2579,7 +2599,7 @@ function ConnectionsPanel() {
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
           <SectionLabel style={{ margin: 0 }}>Connections ({rows.length})</SectionLabel>
           <span style={{ flex: 1 }} />
-          {!adding && <Button variant="primary" onClick={() => { setAdding(true); create.reset(); createOAuth.reset(); createSsh.reset(); }}>New connection</Button>}
+          {!adding && <Button variant="primary" onClick={() => { setAdding(true); create.reset(); createOAuth.reset(); createSsh.reset(); createMail.reset(); }}>New connection</Button>}
         </div>
 
         {isLoading && <Hint>loading connections…</Hint>}
@@ -2588,13 +2608,14 @@ function ConnectionsPanel() {
         {adding && (
           <div style={{ marginBottom: 10, padding: 12, background: color.inset, border: `1px solid ${color.line}`, borderRadius: radius.sm }}>
             <ConnectionForm
-              pending={create.isPending || createOAuth.isPending || createSsh.isPending}
-              error={(create.error ? errorText(create.error) : null) ?? (createOAuth.error ? errorText(createOAuth.error) : null) ?? (createSsh.error ? errorText(createSsh.error) : null)}
+              pending={create.isPending || createOAuth.isPending || createSsh.isPending || createMail.isPending}
+              error={(create.error ? errorText(create.error) : null) ?? (createOAuth.error ? errorText(createOAuth.error) : null) ?? (createSsh.error ? errorText(createSsh.error) : null) ?? (createMail.error ? errorText(createMail.error) : null)}
               projects={projects ?? []}
               onSubmit={(v) => create.mutate(v)}
               onSubmitOAuth={(v) => createOAuth.mutate(v)}
               onSubmitSsh={(v) => createSsh.mutate(v)}
-              onCancel={() => { setAdding(false); create.reset(); createOAuth.reset(); createSsh.reset(); }}
+              onSubmitMail={(v) => createMail.mutate(v)}
+              onCancel={() => { setAdding(false); create.reset(); createOAuth.reset(); createSsh.reset(); createMail.reset(); }}
             />
           </div>
         )}
@@ -2608,8 +2629,8 @@ function ConnectionsPanel() {
             return (
               <div key={c.id} data-testid={`connection-row-${c.id}`} style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 10px", background: color.inset, border: `1px solid ${color.line}`, borderRadius: radius.sm, flexWrap: "wrap" }}>
                 <span style={{ fontSize: fs.body, color: color.text }}>{c.name}</span>
-                {/* An ssh row names its full user@host:port target on its own detail line below. */}
-                {c.authScheme !== "ssh" && <span style={{ fontFamily: font.mono, fontSize: fs.mono, color: color.text3 }}>{c.host}</span>}
+                {/* An ssh row names its full user@host:port target, and a mail row its SMTP/IMAP servers, on its own detail line below. */}
+                {c.authScheme !== "ssh" && c.authScheme !== "mail" && <span style={{ fontFamily: font.mono, fontSize: fs.mono, color: color.text3 }}>{c.host}</span>}
                 <span style={{ fontSize: fs.sm, color: color.text2 }}>
                   {c.authScheme}{c.provider ? ` · ${c.provider}` : ""}
                 </span>
@@ -2653,7 +2674,7 @@ function ConnectionsPanel() {
                     {c.connected && !c.needsReauth ? "Reconnect" : "Connect"}
                   </Button>
                 )}
-                {c.authScheme !== "ssh" && editingId !== c.id && (
+                {c.authScheme !== "ssh" && c.authScheme !== "mail" && editingId !== c.id && (
                   <Button variant="ghost" data-testid={`connection-edit-open-${c.id}`} onClick={() => setEditingId(c.id)}>Edit</Button>
                 )}
                 <Button variant="danger" disabled={remove.isPending}
@@ -2661,7 +2682,8 @@ function ConnectionsPanel() {
                   Revoke
                 </Button>
                 {c.authScheme === "ssh" && <SshConnectionRowDetail c={c} grantedTo={grantedTo(c.id)} />}
-                {c.authScheme !== "ssh" && editingId === c.id && (
+                {c.authScheme === "mail" && <MailConnectionRowDetail c={c} />}
+                {c.authScheme !== "ssh" && c.authScheme !== "mail" && editingId === c.id && (
                   <ConnectionEditForm c={c} onDone={() => { setEditingId(null); invalidate(); }} onCancel={() => setEditingId(null)} />
                 )}
               </div>
@@ -2669,6 +2691,12 @@ function ConnectionsPanel() {
           })}
         </div>
       </Panel>
+
+      {/* Card 4e8d6e1c: what agents sent or drafted through a mail connection. Shown while a mail account exists OR
+          the ledger has rows, so revoking the last account never hides what was sent through it. */}
+      {(rows.some((c) => c.authScheme === "mail") || (mailLedger.data?.events.length ?? 0) > 0) && (
+        <MailSendLog connectionName={(id) => rows.find((c) => c.id === id)?.name ?? null} />
+      )}
     </div>
   );
 }
@@ -2867,7 +2895,7 @@ function PendingBindingsPanel() {
 // preset is UX-only: it POSTs the SAME /api/connections/oauth surface, just with the fields pre-shaped.
 // v1 uses USER-supplied client id/secret (the user registers their own Google Cloud OAuth app) — a
 // shared Loom-owned OAuth app is a separate owner-liability decision, not built here.
-type ConnectorMode = "google-analytics" | "sonarqube" | "ssh" | "custom";
+type ConnectorMode = "google-analytics" | "sonarqube" | "ssh" | "mail" | "custom";
 // Card 7fba8d90: the Name each preset pre-fills. "custom" has no product name of its own, so its
 // preset-derived default is the EMPTY string — the field's own placeholder ("e.g. GitHub personal token")
 // is the guidance there, and an empty box is honest where a borrowed product name would be a lie.
@@ -2876,6 +2904,7 @@ const CONNECTOR_PRESET_NAMES: Record<ConnectorMode, string> = {
   "google-analytics": "Google Analytics",
   sonarqube: "SonarQube",
   ssh: "",
+  mail: "",
   custom: "",
 };
 // GA products span several googleapis.com hosts (analyticsdata / searchconsole / adsense); host is
@@ -2889,17 +2918,20 @@ function normalizeSonarQubeHost(raw: string): string {
   return raw.trim().replace(/^https?:\/\//i, "").replace(/\/+$/, "");
 }
 
-function ConnectionForm({ pending, error, projects, onSubmit, onSubmitOAuth, onSubmitSsh, onCancel }: {
+function ConnectionForm({ pending, error, projects, onSubmit, onSubmitOAuth, onSubmitSsh, onSubmitMail, onCancel }: {
   pending: boolean; error: string | null;
   projects: { id: string; name: string }[];
   onSubmit: (v: { name: string; host: string; authScheme: ConnectionAuthScheme; secret: string; projectId: string | null; allowPlainHttp?: boolean; apiKeyHeader?: string }) => void;
   onSubmitOAuth: (v: { name: string; host: string; provider: OAuthProviderSlug; clientId: string; clientSecret: string; authUrl?: string; tokenUrl?: string; scopes?: string[]; projectId: string | null }) => void;
   onSubmitSsh: (v: Parameters<typeof api.createSshConnection>[0]) => void;
+  onSubmitMail: (v: Parameters<typeof api.createMailConnection>[0]) => void;
   onCancel: () => void;
 }) {
   // SSH draft (card b5565d4c) — held HERE, not in SshConnectionFields, so switching presets away and back
   // never discards a pasted key (decision 2790ce05: credential fields persist across a preset switch).
   const [sshDraft, setSshDraft] = useState<SshDraft>(emptySshDraft);
+  // Mail draft (card 4e8d6e1c) — held here for the same reason: a preset switch never discards a typed password.
+  const [mailDraft, setMailDraft] = useState<MailDraft>(emptyMailDraft);
   const [mode, setMode] = useState<ConnectorMode>("google-analytics");
   const [name, setName] = useState(CONNECTOR_PRESET_NAMES["google-analytics"]);
   // Card 7fba8d90: switching presets used to leave the PREVIOUS preset's Name in place, so a SonarQube
@@ -2940,6 +2972,12 @@ function ConnectionForm({ pending, error, projects, onSubmit, onSubmitOAuth, onS
       const built = buildSshCreateBody(name, host, sshDraft, scopeProjectId || null);
       if (!built.ok) { setLocalErr(built.error); return; }
       onSubmitSsh(built.body);
+      return;
+    }
+    if (mode === "mail") {
+      const built = buildMailCreateBody(name, host, mailDraft, scopeProjectId || null);
+      if (!built.ok) { setLocalErr(built.error); return; }
+      onSubmitMail(built.body);
       return;
     }
     if (mode === "sonarqube") {
@@ -3024,6 +3062,7 @@ function ConnectionForm({ pending, error, projects, onSubmit, onSubmitOAuth, onS
           {modeBtn("google-analytics", "Google Analytics")}
           {modeBtn("sonarqube", "SonarQube")}
           {modeBtn("ssh", "SSH host")}
+          {modeBtn("mail", "Email account")}
           {modeBtn("custom", "Custom")}
         </div>
       </div>
@@ -3044,6 +3083,14 @@ function ConnectionForm({ pending, error, projects, onSubmit, onSubmitOAuth, onS
             <Input value={name} onChange={(e) => onNameChange(e.target.value)} placeholder="e.g. Homelab NAS" />
           </label>
           <SshConnectionFields host={host} setHost={setHost} draft={sshDraft} setDraft={setSshDraft} />
+        </>
+      ) : mode === "mail" ? (
+        <>
+          <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            <span style={fieldLabel}>Name</span>
+            <Input aria-label="Connection name" data-testid="mail-create-name" value={name} onChange={(e) => onNameChange(e.target.value)} placeholder="e.g. Work mail" />
+          </label>
+          <MailConnectionFields host={host} setHost={setHost} draft={mailDraft} setDraft={setMailDraft} />
         </>
       ) : mode === "sonarqube" ? (
         <>

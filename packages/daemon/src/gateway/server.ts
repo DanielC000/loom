@@ -4300,6 +4300,14 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
         // it can never pass the `/mcp*` per-session token + liveness hook; this lets a spec observe what the
         // tool does next (held / refused / dispatched) without minting a token. Each result is echoed in order.
         sshExecCalls?: { sessionId: string; connectionId: string; command: string }[];
+        // (card 4e8d6e1c) Agent mail ledger rows for the Connections page's mail log. A send reaches this table only
+        // through the mail send service over real SMTP, which a hermetic spec cannot drive, so this writes through the SAME
+        // ledger writers the service uses: `reserveMailSend` (generous limits) then `finishMailSend` for a finished
+        // send/draft, or `insertMailSendRefusal` for a `refused-*` outcome. `tsAgoMs` back-dates the row.
+        mailSendEvents?: {
+          sessionId: string; connectionId: string; profileId?: string | null; mode?: "send" | "draft";
+          recipients?: string[]; subject?: string; outcome: string; accepted?: number; copy?: string; tsAgoMs?: number;
+        }[];
       };
       const usageSampleIds: string[] = [];
       for (const s of b.usageSamples ?? []) {
@@ -4756,12 +4764,30 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
         const guard = resolveConfig(undefined, deps.db.getPlatformConfig()).platform.connections;
         sshExecResults.push(await performSshExec({ db: deps.db, sessionId: session.id, projectId: session.projectId, guard }, session.connections ?? [], { connectionId: c.connectionId, command: c.command }));
       }
+      const mailSendEventIds: string[] = [];
+      for (const m of b.mailSendEvents ?? []) {
+        if (typeof m.sessionId !== "string" || typeof m.connectionId !== "string" || typeof m.outcome !== "string") {
+          return reply.code(400).send({ error: "mailSendEvents[].sessionId, connectionId and outcome are required strings" });
+        }
+        const id = randomUUID();
+        const now = Date.now() - (typeof m.tsAgoMs === "number" ? m.tsAgoMs : 0);
+        const base = { id, now, sessionId: m.sessionId, profileId: m.profileId ?? null, connectionId: m.connectionId, mode: m.mode ?? "send", recipients: m.recipients ?? [], subject: m.subject ?? "" };
+        if (m.outcome.startsWith("refused-")) {
+          deps.db.insertMailSendRefusal({ ...base, outcome: m.outcome });
+        } else {
+          const big = 1_000_000;
+          const r = deps.db.reserveMailSend({ ...base, dupKey: id, limits: { perSession: big, perProfile: big, perConnection: big, windowMs: 3_600_000, dupWindowMs: 60_000 } });
+          if (!r.ok) return reply.code(400).send({ error: `mailSendEvents[]: reserve refused (${r.reason})` });
+          if (m.outcome !== "attempting") deps.db.finishMailSend(id, { now, outcome: m.outcome, accepted: m.accepted, copy: m.copy });
+        }
+        mailSendEventIds.push(id);
+      }
       return reply.code(201).send({
         ok: true, usageSampleIds, runIds,
         companionSessionIds, companionConfigSessionIds, companionMemoryNames, companionReminderIds, companionTurnsRun,
         companionMessageIds,
         liveSessionIds, wakeIds, enqueued, respawnedSessionIds, archivedSessionIds, orchestrationEventIds, questionIds,
-        projectMemoryIds, scheduleDeferralIds, rawProjectConfigIds, mainlineWatermarkIds, sshExecResults,
+        projectMemoryIds, scheduleDeferralIds, rawProjectConfigIds, mainlineWatermarkIds, sshExecResults, mailSendEventIds,
       });
     });
 

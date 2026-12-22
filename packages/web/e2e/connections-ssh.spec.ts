@@ -25,6 +25,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { expect, test, type Locator, type Page } from "./fixtures/daemon";
 import { generateParseableEd25519 } from "./fixtures/ssh-keys";
+import { installQueryClientProbe, mutationCacheCarries } from "./fixtures/query-client-probe";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -70,45 +71,6 @@ function keyMarker(pem: string): string {
   const mid = lines[Math.floor(lines.length / 2)]!;
   if (mid.length < 50) throw new Error("keyMarker: expected a full-width base64 body line");
   return mid.slice(5, 45);
-}
-
-/** Test-only access to the page's QueryClient, with NO hook shipped in the app: a minimal React DevTools
- *  global hook (installed before React loads) records each committed fiber root, and the probe walks the
- *  tree to the QueryClientProvider's `client` prop. Must run before the first navigation. */
-async function installQueryClientProbe(page: Page) {
-  await page.addInitScript(() => {
-    const roots = new Set<unknown>();
-    (window as unknown as { __REACT_DEVTOOLS_GLOBAL_HOOK__: unknown }).__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
-      supportsFiber: true, isDisabled: false, renderers: new Map(),
-      inject: () => 1, checkDCE: () => {}, onScheduleFiberRoot: () => {}, onCommitFiberUnmount: () => {}, onPostCommitFiberRoot: () => {},
-      onCommitFiberRoot: (_id: number, root: unknown) => { roots.add(root); },
-    };
-    (window as unknown as { __e2eFiberRoots: Set<unknown> }).__e2eFiberRoots = roots;
-  });
-}
-
-/** Does any mutation in the page's MutationCache carry `needle` in its variables? Throws when the
- *  QueryClient can't be found, so a broken probe never reads as "absent". Also returns the cache size. */
-function mutationCacheCarries(page: Page, needle: string): Promise<{ carries: boolean; size: number }> {
-  return page.evaluate((n) => {
-    type Fiber = { child: Fiber | null; sibling: Fiber | null; memoizedProps?: { client?: { getMutationCache?: () => { getAll: () => { state: { variables?: unknown } }[] } } } };
-    const roots = (window as unknown as { __e2eFiberRoots?: Set<{ current: Fiber }> }).__e2eFiberRoots;
-    if (!roots || roots.size === 0) throw new Error("query-client probe: no React root recorded (install it before navigating)");
-    for (const root of roots) {
-      const stack: Fiber[] = [root.current];
-      while (stack.length) {
-        const f = stack.pop()!;
-        const client = f.memoizedProps?.client;
-        if (client && typeof client.getMutationCache === "function") {
-          const all = client.getMutationCache().getAll();
-          return { carries: all.some((m) => JSON.stringify(m.state.variables ?? null).includes(n)), size: all.length };
-        }
-        if (f.sibling) stack.push(f.sibling);
-        if (f.child) stack.push(f.child);
-      }
-    }
-    throw new Error("query-client probe: no QueryClientProvider found in the fiber tree");
-  }, needle);
 }
 
 function field(page: Page, labelText: string) {

@@ -461,6 +461,16 @@ export interface LoomDaemon {
    */
   seedMainlineWatermark: (w: { projectId: string; repoKey?: string; branch: string; sha: string }) => Promise<string>;
   /**
+   * Seed agent mail ledger rows (card 4e8d6e1c: the Connections page's agent mail log) via POST /internal/test/seed.
+   * A real row is written only by MailSendService after real SMTP/IMAP, which this hermetic fixture never drives, so
+   * the seed goes through the SAME ledger writers the service uses (reserve + finish, or the refusal writer). The
+   * ledger has no delete path, so rows outlive the spec: assert on a spec-unique subject. Returns the row ids.
+   */
+  seedMailSendEvents: (rows: {
+    sessionId: string; connectionId: string; profileId?: string | null; mode?: "send" | "draft";
+    recipients?: string[]; subject?: string; outcome: string; accepted?: number; copy?: string; tsAgoMs?: number;
+  }[]) => Promise<string[]>;
+  /**
    * Seed a manager→human DECISION INBOX question (card 8701bdbb, child B e2e) via POST /internal/test/seed —
    * the ONLY way an e2e spec can drive the decision surfaces (the attention item, the /question/:id answer
    * page, the global inbox, the fleet affordance). Inserted straight through deps.db.insertQuestion (the
@@ -935,6 +945,12 @@ export const test = base.extend<{ loomPage: Page; autoIsolation: void }, { loomD
       return firstOrThrow(res.mainlineWatermarkIds, "mainlineWatermarkId");
     };
 
+    const seedMailSendEvents: LoomDaemon["seedMailSendEvents"] = async (rows) => {
+      const res = await apiPost<{ mailSendEventIds: string[] }>(baseURL, "/internal/test/seed", { mailSendEvents: rows });
+      if (res.mailSendEventIds.length !== rows.length) throw new Error(`seedMailSendEvents: seeded ${res.mailSendEventIds.length} of ${rows.length}`);
+      return res.mailSendEventIds;
+    };
+
     const seedScheduleDeferral: LoomDaemon["seedScheduleDeferral"] = async (d) => {
       const res = await apiPost<{ scheduleDeferralIds: string[] }>(baseURL, "/internal/test/seed", {
         scheduleDeferrals: [d],
@@ -1075,7 +1091,7 @@ export const test = base.extend<{ loomPage: Page; autoIsolation: void }, { loomD
       }
     };
 
-    await use({ baseURL, loomHome, loopbackSecret, createProject, createTask, seedProjectMemory, seedUsageSample, seedCompanion, seedCompanionTurns, seedCompanionReplyDelivered, seedCompanionHome, seedCompanionConversations, seedLiveSession, exitSeededSession, respawnSeededPty, enqueueMessage, seedOrchestrationEvent, seedScheduleDeferral, seedMainlineWatermark, seedQuestion, spawnShell, killSpawnedShells, archiveSeededSessions, deleteSeededCompanionConfigs, resolveSeededQuestions, supersedeSeededCrashAbandonments });
+    await use({ baseURL, loomHome, loopbackSecret, createProject, createTask, seedProjectMemory, seedUsageSample, seedCompanion, seedCompanionTurns, seedCompanionReplyDelivered, seedCompanionHome, seedCompanionConversations, seedLiveSession, exitSeededSession, respawnSeededPty, enqueueMessage, seedOrchestrationEvent, seedScheduleDeferral, seedMainlineWatermark, seedMailSendEvents, seedQuestion, spawnShell, killSpawnedShells, archiveSeededSessions, deleteSeededCompanionConfigs, resolveSeededQuestions, supersedeSeededCrashAbandonments });
 
     // Teardown: assert nothing spawned a real claude across the WHOLE session (defense in depth beyond
     // the post-boot check), then shut down gracefully, hard-kill as a backstop, and clean up disk.

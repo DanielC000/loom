@@ -214,6 +214,24 @@ export interface MailThunderbirdProfile {
   accounts: Array<{ id: string; name: string; type: string; storeType: "mbox" | "maildir"; folders: string[] }>;
 }
 
+// One row of the agent mail send/draft ledger (card 20eee6b2, `GET /api/mail/send-events`). Human-only loopback
+// REST; the body is never stored, so it cannot be listed. `outcome` is the daemon's MailSendOutcome code, shown
+// as stored; `copy` is the Sent/Drafts copy outcome ("none" | "saved" | "failed:<code>").
+export interface MailSendEventRow {
+  id: string; ts: number; sessionId: string; profileId: string | null; connectionId: string; mode: "send" | "draft";
+  recipients: string[]; subject: string; outcome: string; accepted: number | null; messageId: string | null;
+  copy: string | null; finishedTs: number | null;
+}
+
+// The create/edit body of a `mail` connection (card 20eee6b2's POST /api/connections/mail and PUT
+// /api/connections/:id/mail). The password is WRITE-ONLY: sent on create (required) and on edit (blank or
+// omitted = keep), never returned by any read. `imapHost` null/blank = follow the SMTP host.
+export interface MailConnectionBody {
+  name?: string; host?: string; password?: string;
+  smtpPort?: number; smtpSecurity?: "tls" | "starttls"; imapHost?: string | null; imapPort?: number; user?: string;
+  fromAddress?: string; fromName?: string | null; saveSentCopy?: boolean; sentFolder?: string | null; draftsFolder?: string | null;
+}
+
 // The shared Loom-managed Python venv provisioning status (GET /api/python/provisioning). ONE venv backs
 // every `documentConversion` rig, so this is a CAPABILITY-wide status, not per-profile. `failed` carries a
 // classified `reason` + the captured ~4KB `errorTail` (the real proxy/SSL/resolver cause). Human-only
@@ -1403,6 +1421,9 @@ export const api = {
   // Card dd0f334b: the Thunderbird accounts + folder names the Profiles mail-access picker offers. Human-only
   // loopback REST (names only — never a path, message or credential); NOT an agent MCP tool.
   mailThunderbird: (signal?: AbortSignal) => get<MailThunderbirdProfile>("/api/mail/thunderbird", signal),
+  // Card 4e8d6e1c: the agent mail send/draft audit (time, session, recipients, subject, outcome; never a body).
+  // Human-only loopback REST on no MCP router.
+  mailSendEvents: (signal?: AbortSignal, limit = 200) => get<{ events: MailSendEventRow[] }>(`/api/mail/send-events?limit=${limit}`, signal),
   retryPythonProvisioning: () => post<CapabilityProvisioning>("/api/python/provisioning/retry"),
 
   // --- GENERIC per-slug capability provisioning (card e7d6e43b's REST pair; card cd9a78bc's reader).
@@ -1728,6 +1749,11 @@ export const api = {
   // (write-only, never returned); oauth2 takes name/host only; scope (projectId) is immutable.
   updateConnection: (id: string, b: { name?: string; host?: string; authScheme?: ConnectionAuthScheme; secret?: string; allowPlainHttp?: boolean; apiKeyHeader?: string | null }) =>
     patchErr<ConnectionMetadata>(`/api/connections/${encodeURIComponent(id)}`, b),
+  // Mail connections (card 20eee6b2, UI card 4e8d6e1c). The daemon's validator error comes back verbatim.
+  createMailConnection: (b: MailConnectionBody & { name: string; host: string; password: string; projectId: string | null }) =>
+    postErr<ConnectionMetadata>("/api/connections/mail", b),
+  updateMailConnection: (id: string, b: MailConnectionBody) =>
+    putErr<ConnectionMetadata>(`/api/connections/${encodeURIComponent(id)}/mail`, b),
   // Card 1e8e9b1e: a live pre-save probe for the SonarQube preset — never persists anything. The preset's
   // "Create connection" submit calls this FIRST and only proceeds to createConnection() once it resolves.
   validateSonarQubeConnection: (b: { host: string; token: string }) =>
