@@ -31,12 +31,35 @@ const moduleOverride = process.argv[4];
 const parentDateNowSkewMs = process.argv[5] !== undefined && process.argv[5] !== "" ? Number(process.argv[5]) : null;
 const { armHardShutdownWatchdog } = await import(moduleOverride || "../../dist/graceful-teardown.js");
 
+// LOOM_TEST_ARMED_MARKER (optional, card ae72e3ef): a path this fixture writes IMMEDIATELY BEFORE arming,
+// holding `{pid, workerStartMs}`. A parent that times the watchdog off its own spawn() clock also times this
+// child's node startup + dist import (seconds under host load) — it measures scheduler latency, not the
+// watchdog. The marker's OS mtime is a spawn-independent "armed" instant; `workerStartMs` is an IN-CHILD
+// control (how long a trivial Worker took to start and answer under the CURRENT load, measured here before
+// arming, before any Date.now skew) that the parent adds to its early-fire bound. Unset => no extra work,
+// byte-identical for every other caller.
+const armedMarkerPath = process.env.LOOM_TEST_ARMED_MARKER;
+let workerStartMs = null;
+if (armedMarkerPath) {
+  const { Worker } = await import("node:worker_threads");
+  const t = performance.now();
+  await new Promise((resolve) => {
+    const w = new Worker("require('node:worker_threads').parentPort.postMessage(1)", { eval: true });
+    w.once("message", () => { workerStartMs = performance.now() - t; void w.terminate().then(resolve, resolve); });
+    w.once("error", resolve);
+  });
+}
+
 if (parentDateNowSkewMs !== null) {
   const realDateNow = Date.now.bind(Date);
   Date.now = function () { return realDateNow() + parentDateNowSkewMs; };
 }
 
 console.log(`[fixture] pid=${process.pid} arming watchdog hardExitMs=${hardExitMs} intendedExitCode=${intendedExitCode}`);
+if (armedMarkerPath) {
+  const fsMod = await import("node:fs");
+  fsMod.writeFileSync(armedMarkerPath, JSON.stringify({ pid: process.pid, workerStartMs }));
+}
 const watchdog = armHardShutdownWatchdog({ hardExitMs, intendedExitCode, label: "test-sync-hang" });
 watchdog.step("about-to-hang");
 

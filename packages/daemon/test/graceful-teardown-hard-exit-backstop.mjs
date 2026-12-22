@@ -436,20 +436,31 @@ function fakeArm(events) {
 // (2) REAL CHILD PROCESSES against the REAL armHardShutdownWatchdog
 // ---------------------------------------------------------------------------------------------------
 
+// `elapsedMs` is measured from the parent's spawn() and therefore includes the child's node startup + dist
+// import (seconds under host load): use it ONLY for lower bounds ("survived at least N ms"), which load can
+// only make larger. For an UPPER bound ("died/exited within N ms of arming") use `sinceFirstOutMs`, measured
+// from the parent's receipt of the child's first output line — every fixture prints that line right before
+// arming, so it excludes startup (it still carries the parent's pipe-read latency, which is why it is
+// paired with ceilings that have a wide separation from the failure value, never a tight one).
+// `killAfterMs` is only a runaway guard for this test's own child, so it is generous: hitting it means the
+// watchdog never fired, which the callers assert as `timedOut === false`.
 function runChild(scriptPath, args, killAfterMs) {
   return new Promise((resolve) => {
     const t0 = performance.now();
+    let tFirstOut = null;
     const child = spawn(process.execPath, [scriptPath, ...args], { stdio: "pipe" });
     let out = "";
-    child.stdout.on("data", (d) => { out += d; });
-    child.stderr.on("data", (d) => { out += d; });
+    const onData = (d) => { if (tFirstOut === null) tFirstOut = performance.now(); out += d; };
+    child.stdout.on("data", onData);
+    child.stderr.on("data", onData);
+    const sinceFirstOut = () => (tFirstOut === null ? null : performance.now() - tFirstOut);
     const safetyTimer = setTimeout(() => {
       try { child.kill("SIGKILL"); } catch { /* best-effort cleanup of this test's own child */ }
-      resolve({ timedOut: true, elapsedMs: performance.now() - t0, out });
+      resolve({ timedOut: true, elapsedMs: performance.now() - t0, sinceFirstOutMs: sinceFirstOut(), out });
     }, killAfterMs);
     child.on("exit", (code, signal) => {
       clearTimeout(safetyTimer);
-      resolve({ code, signal, elapsedMs: performance.now() - t0, out, timedOut: false });
+      resolve({ code, signal, elapsedMs: performance.now() - t0, sinceFirstOutMs: sinceFirstOut(), out, timedOut: false });
     });
   });
 }
@@ -501,7 +512,7 @@ for (const intendedExitCode of [0, 75]) {
   // host — see docs/decisions/347b3584-graceful-teardown-hard-exit-backstop.md), and CI/host load can add
   // more on top (CLAUDE.md's own monotonic-clock timing-flake note) — this is a lower-bound-on-death
   // check, not a tight upper bound, so slack is intentionally wide.
-  const r = await runChild(SYNC_HANG, [String(hardExitMs), String(intendedExitCode)], hardExitMs + 15_000);
+  const r = await runChild(SYNC_HANG, [String(hardExitMs), String(intendedExitCode)], hardExitMs + 45_000);
   check(`[real sync-blocked, intendedExitCode=${intendedExitCode}] child actually died (watchdog fired, this test's own safety-kill never had to)`, r.timedOut === false);
   if (process.platform === "win32") {
     check(`[real sync-blocked, intendedExitCode=${intendedExitCode}] the exact requested exit code survived (win32)`, r.code === intendedExitCode);
@@ -587,7 +598,7 @@ for (const intendedExitCode of [0, 75]) {
 {
   const hardExitMs = 1500;
   const surviveMs = hardExitMs + 1000; // matches the fixture's own setTimeout delay
-  const r = await runChild(DISARM_THEN_EXIT, [String(hardExitMs)], surviveMs + 15_000);
+  const r = await runChild(DISARM_THEN_EXIT, [String(hardExitMs)], surviveMs + 45_000);
   check(
     "[real clean path] child survived PAST hardExitMs and exited on its own (a no-op disarm() would instead " +
     "have been killed by the still-live watchdog before this point — see the decision note above)",
@@ -608,11 +619,18 @@ for (const intendedExitCode of [0, 75]) {
 // instead strand the process until the worker's own timeout elapses and force-kills it.
 {
   const hardExitMs = 10_000; // generous — a broken .unref() would make this test wait (near) this long
-  const r = await runChild(CLEAN, [String(hardExitMs)], 5_000);
-  check("[unref honest] never disarmed, yet the process still exited on its own, nowhere near hardExitMs", r.timedOut === false && r.elapsedMs < hardExitMs / 2);
+  // Card ae72e3ef: the upper bound is measured from the child's first output (printed right before arming),
+  // never from spawn() — node startup + the dist import are scheduler latency, not the property under test.
+  // A broken .unref() exits at ~hardExitMs after arming (== ~hardExitMs on this clock), so the half-way
+  // ceiling keeps a ~5s separation from it. The runaway guard is generous: a hit means it never exited.
+  const r = await runChild(CLEAN, [String(hardExitMs)], hardExitMs + 45_000);
+  check(
+    "[unref honest] never disarmed, yet the process still exited on its own, nowhere near hardExitMs",
+    r.timedOut === false && r.sinceFirstOutMs !== null && r.sinceFirstOutMs < hardExitMs / 2,
+  );
   check("[unref honest] exit code 0 — a natural Node exit, never the force-kill path", r.code === 0);
   check("[unref honest] stdout never shows a HARD BACKSTOP firing (the natural exit beat the watchdog, it wasn't raced)", !r.out.includes("HARD BACKSTOP"));
-  console.log(`  (elapsedMs=${Math.round(r.elapsedMs)}, hardExitMs=${hardExitMs})`);
+  console.log(`  (elapsedMs=${Math.round(r.elapsedMs)}, sinceFirstOutMs=${Math.round(r.sinceFirstOutMs ?? -1)}, hardExitMs=${hardExitMs})`);
 }
 
 // (D) round 2 finding 1 — PER-STEP budgets: a step with an explicit LONG override survives past the
@@ -648,7 +666,7 @@ for (const intendedExitCode of [0, 75]) {
   const promptDeathFloorMs = surviveBlockMs + defaultHardExitMs; // expected GREEN-path death time
   const PROMPT_UPPER_BOUND_GAP_FRACTION = 0.5; // upper bound sits halfway between the GREEN floor and the RED (longBudgetMs) ceiling
   const promptUpperBoundMs = promptDeathFloorMs + (longBudgetMs - promptDeathFloorMs) * PROMPT_UPPER_BOUND_GAP_FRACTION;
-  const r = await runChild(PER_STEP_BUDGET, [String(defaultHardExitMs), String(longBudgetMs), String(surviveBlockMs)], surviveBlockMs + longBudgetMs + 15_000);
+  const r = await runChild(PER_STEP_BUDGET, [String(defaultHardExitMs), String(longBudgetMs), String(surviveBlockMs)], surviveBlockMs + longBudgetMs + 45_000);
   check("[per-step budget] the long-budget step was NOT killed during its own override window, past the short default", r.out.includes("long-step survived past the short default"));
   check("[per-step budget] the process still eventually died (the short-budget step's hang was caught)", r.timedOut === false);
   check(
@@ -659,7 +677,8 @@ for (const intendedExitCode of [0, 75]) {
     "[per-step budget] death happened PROMPTLY on the short-budget step's own default, not after sleeping through " +
     "to the stale long deadline (this is the check that catches a missing step()-side wake-up — see the decision note above; " +
     "the bound is the midpoint between the GREEN floor and the RED ceiling, not a hand-picked absolute slack)",
-    r.elapsedMs < promptUpperBoundMs,
+    // Card ae72e3ef: measured from the child's first output line, not spawn() — see runChild's own doc.
+    r.sinceFirstOutMs !== null && r.sinceFirstOutMs < promptUpperBoundMs,
   );
   console.log(`  (elapsedMs=${Math.round(r.elapsedMs)}, defaultHardExitMs=${defaultHardExitMs}, longBudgetMs=${longBudgetMs}, surviveBlockMs=${surviveBlockMs}, promptUpperBoundMs=${Math.round(promptUpperBoundMs)})`);
 }
@@ -755,7 +774,7 @@ if (process.platform === "win32") {
       child.stderr.on("data", (d) => { out += d; });
       child.on("exit", (code, signal) => { exited = true; exitInfo = { code, signal }; });
 
-      const sawMarker = await pollUntil(() => fs.existsSync(WIN32_DECISION_MARKER_PATH), { timeoutMs: hardExitMs + 10_000, intervalMs: 20 });
+      const sawMarker = await pollUntil(() => fs.existsSync(WIN32_DECISION_MARKER_PATH), { timeoutMs: hardExitMs + 60_000, intervalMs: 20 }); // card ae72e3ef: the clock includes node startup + dist import, so it must tolerate a loaded host; a hit means "never reached the decision point"
       const exitedWithinGrace = sawMarker ? await pollUntil(() => exited, { timeoutMs: graceMs, intervalMs: 20 }) : exited;
 
       if (!exited) {
@@ -976,20 +995,47 @@ if (process.platform === "win32") {
   // record before spawning (the path is shared across this whole test file's run). Bounded by `windowMs`
   // via pollUntil. Reaps the child afterward for hygiene only — a "does not fire" case is left genuinely
   // alive until killed here; that cleanup is never itself asserted on.
+  //
+  // Card ae72e3ef: every timing here is measured against the CHILD's own armed instant, never the parent's
+  // spawn() clock. The old version started its clock (and its observation window) at spawn(), so it also
+  // timed the child's node startup + the dist-closure import — seconds under host load — and failed on
+  // scheduler latency while the watchdog itself was correct (a late-starting child made the "fixed" record
+  // look absent or late, and made the "legacy fires early" record look not-early). Now:
+  //   - the fixture writes an ARMED MARKER file immediately before arming (LOOM_TEST_ARMED_MARKER);
+  //   - `windowMs` is counted from the moment the parent sees that marker (a late child cannot eat it);
+  //   - the reported duration is `mtime(record) - mtime(marker)`: both are OS file times, so it carries
+  //     neither the parent's poll latency nor the fixture's own (shimmed) Date.now;
+  //   - the fixture also reports `workerStartMs`, an in-child control: how long a trivial Worker took to
+  //     start and answer under the load present at that moment. Callers add it to their early-fire bound.
+  // A child that never reaches arming reports `armed:false`, which every caller must check first so a
+  // "does NOT fire" assertion can never pass vacuously on a child that never started the watchdog.
+  let armedMarkerSeq = 0;
   async function spawnAndObserveRecord(modulePath, hardExitMsArg, parentSkewMs, windowMs) {
     try { fs.unlinkSync(HARD_SHUTDOWN_WATCHDOG_RECORD_PATH); } catch { /* fine if it doesn't exist yet */ }
-    const t0 = performance.now();
+    const markerPath = path.join(loomHome, `armed-marker-${process.pid}-${armedMarkerSeq++}.json`);
     const args = [SYNC_HANG, String(hardExitMsArg), "0", modulePath ?? ""];
     if (parentSkewMs !== null) args.push(String(parentSkewMs));
-    const child = spawn(process.execPath, args, { stdio: "pipe" });
+    const child = spawn(process.execPath, args, { stdio: "pipe", env: { ...process.env, LOOM_TEST_ARMED_MARKER: markerPath } });
     let out = "";
     child.stdout.on("data", (d) => { out += d; });
     child.stderr.on("data", (d) => { out += d; });
     let exited = false;
     child.on("exit", () => { exited = true; });
 
-    const recordAppeared = await pollUntil(() => fs.existsSync(HARD_SHUTDOWN_WATCHDOG_RECORD_PATH), { timeoutMs: windowMs, intervalMs: 20 });
-    const elapsedAtRecordMs = recordAppeared ? performance.now() - t0 : null;
+    let markerInfo = null;
+    await pollUntil(() => {
+      if (exited && !fs.existsSync(markerPath)) return true;
+      try { markerInfo = JSON.parse(fs.readFileSync(markerPath, "utf8")); return true; } catch { return false; }
+    }, { timeoutMs: 60_000, intervalMs: 20 });
+    const armed = markerInfo !== null;
+    const markerMtimeMs = armed ? fs.statSync(markerPath).mtimeMs : null;
+
+    const recordAppeared = armed && await pollUntil(() => fs.existsSync(HARD_SHUTDOWN_WATCHDOG_RECORD_PATH), { timeoutMs: windowMs, intervalMs: 20 });
+    let elapsedAtRecordMs = null;
+    if (recordAppeared) {
+      try { elapsedAtRecordMs = fs.statSync(HARD_SHUTDOWN_WATCHDOG_RECORD_PATH).mtimeMs - markerMtimeMs; } catch { /* record raced away: leave null */ }
+    }
+    const workerStartMs = typeof markerInfo?.workerStartMs === "number" ? markerInfo.workerStartMs : null;
 
     if (!exited) {
       await pollUntil(() => exited, { timeoutMs: 3000, intervalMs: 20 });
@@ -999,22 +1045,32 @@ if (process.platform === "win32") {
       await pollUntil(() => exited, { timeoutMs: 3000, intervalMs: 20 });
     }
     try { fs.unlinkSync(HARD_SHUTDOWN_WATCHDOG_RECORD_PATH); } catch { /* best-effort — the next sub-test pre-clears anyway */ }
-    return { recordAppeared, elapsedAtRecordMs, out };
+    try { fs.unlinkSync(markerPath); } catch { /* best-effort */ }
+    return { armed, recordAppeared, elapsedAtRecordMs, workerStartMs, out };
   }
 
   const clockHardExitMs = 3000;
   const forwardJumpMs = 300_000; // +5min
   const backwardJumpMs = -300_000; // -5min
-  // The record-file signal carries none of the win32-kill-overhead variance process-exit timing would —
-  // this window only needs to cover real deadline-check evaluation plus OS thread-scheduling jitter.
-  const clockWindowMs = clockHardExitMs + 1500;
+  // Both windows are counted from the child's ARMED marker (see spawnAndObserveRecord), so neither pays for
+  // node startup or the dist-closure import. A watchdog that should fire gets a generous allowance past its
+  // deadline (a starved worker thread still fires, just late — lateness is not the property under test);
+  // a "must NOT fire" window only needs to be comfortably longer than the correct deadline.
+  const clockFireWindowMs = clockHardExitMs + 10_000;
+  const clockNoFireWindowMs = clockHardExitMs + 3000;
+  // A correct (on-time) record can NEVER precede the deadline, whatever the load: this floor is the one
+  // bound that is monotonic in load (load only makes the measured value larger), so it stays absolute.
   const greenFloorMs = clockHardExitMs - 400;
-  const redCeilingMs = clockHardExitMs * 0.5;
+  // "Fired early" ceiling: the legacy bug fires as soon as the worker thread runs, so its measured value is
+  // ~ the worker's own start latency. Allow half the deadline PLUS the in-child control measurement of that
+  // very latency (workerStartMs), but keep it strictly clear of the on-time value (hardExit) so the check
+  // still discriminates early from on-time even when the control is large.
+  const earlyCeilingMs = (r) => Math.min(clockHardExitMs * 0.5 + (r.workerStartMs ?? 0), clockHardExitMs - 600);
 
   // --- WORKER-READ side ----------------------------------------------------------------------------
 
   {
-    const r = await withWorkerReadClockJump("legacy", forwardJumpMs, (mod) => spawnAndObserveRecord(mod, clockHardExitMs, null, clockWindowMs));
+    const r = await withWorkerReadClockJump("legacy", forwardJumpMs, (mod) => spawnAndObserveRecord(mod, clockHardExitMs, null, clockFireWindowMs));
     check(
       "[round 6, worker-read, forward jump, legacy] the pre-fix (Date.now()-based) worker's deadline " +
       "record fires EARLY — the deadline reads as already elapsed against the jumped wall clock (RED: " +
@@ -1023,13 +1079,13 @@ if (process.platform === "win32") {
     );
     check(
       "[round 6, worker-read, forward jump, legacy] it fired WELL before the correct hardExitMs mark",
-      r.recordAppeared && r.elapsedAtRecordMs < redCeilingMs,
+      r.recordAppeared && r.elapsedAtRecordMs < earlyCeilingMs(r),
     );
-    console.log(`  (elapsedAtRecordMs=${r.recordAppeared ? Math.round(r.elapsedAtRecordMs) : "never"}, hardExitMs=${clockHardExitMs} — expected early)`);
+    console.log(`  (elapsedAtRecordMs=${r.recordAppeared ? Math.round(r.elapsedAtRecordMs) : "never"}, workerStartMs=${Math.round(r.workerStartMs ?? -1)}, hardExitMs=${clockHardExitMs} — expected early)`);
   }
 
   {
-    const r = await withWorkerReadClockJump("fixed", forwardJumpMs, (mod) => spawnAndObserveRecord(mod, clockHardExitMs, null, clockWindowMs));
+    const r = await withWorkerReadClockJump("fixed", forwardJumpMs, (mod) => spawnAndObserveRecord(mod, clockHardExitMs, null, clockFireWindowMs));
     check(
       "[round 6, worker-read, forward jump, fixed] the real monotonic-clock worker's record is UNAFFECTED " +
       "by the forward jump — still fires (GREEN)",
@@ -1043,18 +1099,19 @@ if (process.platform === "win32") {
   }
 
   {
-    const r = await withWorkerReadClockJump("legacy", backwardJumpMs, (mod) => spawnAndObserveRecord(mod, clockHardExitMs, null, clockWindowMs));
+    const r = await withWorkerReadClockJump("legacy", backwardJumpMs, (mod) => spawnAndObserveRecord(mod, clockHardExitMs, null, clockNoFireWindowMs));
     check(
       "[round 6, worker-read, backward jump, legacy] the pre-fix worker's record does NOT appear within a " +
-      "generous bounded window — the deadline reads as minutes away (RED: reintroduces the original " +
-      "unbounded-hang incident this whole backstop exists to prevent)",
-      !r.recordAppeared,
+      "generous bounded window after the child armed — the deadline reads as minutes away (RED: reintroduces " +
+      "the original unbounded-hang incident this whole backstop exists to prevent; `armed` guards against a " +
+      "vacuous pass from a child that never started the watchdog)",
+      r.armed && !r.recordAppeared,
     );
-    console.log(`  (recordAppeared=${r.recordAppeared} within windowMs=${clockWindowMs} — expected false)`);
+    console.log(`  (armed=${r.armed}, recordAppeared=${r.recordAppeared} within windowMs=${clockNoFireWindowMs} of arming — expected false)`);
   }
 
   {
-    const r = await withWorkerReadClockJump("fixed", backwardJumpMs, (mod) => spawnAndObserveRecord(mod, clockHardExitMs, null, clockWindowMs));
+    const r = await withWorkerReadClockJump("fixed", backwardJumpMs, (mod) => spawnAndObserveRecord(mod, clockHardExitMs, null, clockFireWindowMs));
     check(
       "[round 6, worker-read, backward jump, fixed] a backward jump does NOT prevent firing on the fixed " +
       "code — the record still appears (GREEN)",
@@ -1070,7 +1127,7 @@ if (process.platform === "win32") {
   // --- MAIN-THREAD-WRITE side ----------------------------------------------------------------------
 
   {
-    const r = await withMainThreadWriteVariant("legacy-main", (mod) => spawnAndObserveRecord(mod, clockHardExitMs, backwardJumpMs, clockWindowMs));
+    const r = await withMainThreadWriteVariant("legacy-main", (mod) => spawnAndObserveRecord(mod, clockHardExitMs, backwardJumpMs, clockFireWindowMs));
     check(
       "[round 6, main-thread write, backward skew, legacy-main] the pre-fix (Date.now()-based) ARM/step() " +
       "writes compute a deadline that already reads as elapsed against the real (unskewed) worker clock — " +
@@ -1080,13 +1137,13 @@ if (process.platform === "win32") {
     );
     check(
       "[round 6, main-thread write, backward skew, legacy-main] it fired WELL before the correct hardExitMs mark",
-      r.recordAppeared && r.elapsedAtRecordMs < redCeilingMs,
+      r.recordAppeared && r.elapsedAtRecordMs < earlyCeilingMs(r),
     );
-    console.log(`  (elapsedAtRecordMs=${r.recordAppeared ? Math.round(r.elapsedAtRecordMs) : "never"}, hardExitMs=${clockHardExitMs} — expected early)`);
+    console.log(`  (elapsedAtRecordMs=${r.recordAppeared ? Math.round(r.elapsedAtRecordMs) : "never"}, workerStartMs=${Math.round(r.workerStartMs ?? -1)}, hardExitMs=${clockHardExitMs} — expected early)`);
   }
 
   {
-    const r = await withMainThreadWriteVariant("fixed", (mod) => spawnAndObserveRecord(mod, clockHardExitMs, backwardJumpMs, clockWindowMs));
+    const r = await withMainThreadWriteVariant("fixed", (mod) => spawnAndObserveRecord(mod, clockHardExitMs, backwardJumpMs, clockFireWindowMs));
     check(
       "[round 6, main-thread write, backward skew, fixed] the real monotonic-clock ARM/step() writes are " +
       "UNAFFECTED by the parent's skewed Date.now() — still fires (GREEN)",
@@ -1100,18 +1157,19 @@ if (process.platform === "win32") {
   }
 
   {
-    const r = await withMainThreadWriteVariant("legacy-main", (mod) => spawnAndObserveRecord(mod, clockHardExitMs, forwardJumpMs, clockWindowMs));
+    const r = await withMainThreadWriteVariant("legacy-main", (mod) => spawnAndObserveRecord(mod, clockHardExitMs, forwardJumpMs, clockNoFireWindowMs));
     check(
       "[round 6, main-thread write, forward skew, legacy-main] the pre-fix ARM/step() writes compute a " +
       "deadline minutes away relative to the real worker clock — does NOT appear within a generous " +
-      "bounded window (RED: the write-side mirror of the unbounded-hang shape)",
-      !r.recordAppeared,
+      "bounded window after the child armed (RED: the write-side mirror of the unbounded-hang shape; " +
+      "`armed` guards against a vacuous pass from a child that never started the watchdog)",
+      r.armed && !r.recordAppeared,
     );
-    console.log(`  (recordAppeared=${r.recordAppeared} within windowMs=${clockWindowMs} — expected false)`);
+    console.log(`  (armed=${r.armed}, recordAppeared=${r.recordAppeared} within windowMs=${clockNoFireWindowMs} of arming — expected false)`);
   }
 
   {
-    const r = await withMainThreadWriteVariant("fixed", (mod) => spawnAndObserveRecord(mod, clockHardExitMs, forwardJumpMs, clockWindowMs));
+    const r = await withMainThreadWriteVariant("fixed", (mod) => spawnAndObserveRecord(mod, clockHardExitMs, forwardJumpMs, clockFireWindowMs));
     check(
       "[round 6, main-thread write, forward skew, fixed] a forward skew on the parent's Date.now() does " +
       "NOT prevent firing on the fixed code — the record still appears (GREEN)",
