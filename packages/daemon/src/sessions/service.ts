@@ -23701,6 +23701,8 @@ export class SessionService {
     let gateBaseMainHead: string | undefined;
     // @decision cdc262b5 — true only for a gate that genuinely ran+passed, full configured command, union (not preLanded) base; see reportAdvisoryCoverage.
     let advisoryFullGatePassed = false;
+    // @decision 6f13746c — the merge note's counter is THIS landing's own snapshot taken at its record; never re-read it live after an await.
+    let mergeGateSnap: { note: string | undefined; ungated: number } | undefined;
     // @decision eda70da6 — companion capture, preLanded producer only: an unchanged branch tip inside the
     //  lock SKIPS the requireCanonicalHead re-check entirely, so a routine preLanded re-confirm isn't
     //  spuriously refused just because main moved during an 8-14min gate.
@@ -25678,6 +25680,11 @@ export class SessionService {
         void this.kickDistImporterCheck(project.id, worker.repoKey ?? "primary", targetRepo.path, managerSessionId, merge.sha);
       }
     }
+    // @decision 6f13746c — snapshot in the SAME synchronous span as the record above; finalize awaits before the result is built, so a live read there picks up an overlapping landing's increment.
+    if (merge.ok && !merge.noop) {
+      const snapRepoKey = worker.repoKey ?? "primary";
+      mergeGateSnap = { note: this.mergeGateNoteFor(project.id, { gatedLanding: !gateDisabled, periodic: mergeGateDecision.cadence !== "every", inertSkip }, snapRepoKey), ungated: this.db.getMergeGateState(project.id, snapRepoKey).ungatedSinceLastPass };
+    }
     } finally {
       // Mirrors the `beginSquash` guard above exactly — `gateRan` is the same precise proxy for "this op
       // actually holds (or could hold) repoPath via `runExclusive`/`admit`", so a reuse/gateless op never
@@ -25997,9 +26004,9 @@ export class SessionService {
     // return — persisted onto the task alongside the rest of finalize's bookkeeping.
     // @decision cc9bce38 — pin finalize to the tip the squash landed (the landing pin, else mergeBranchLocked's frozen resolve); a late worker commit retains the branch.
     const soloTipGuard = this.soloFinalizeTipGuard({ opId: thisOpId, managerSessionId: owner, workerSessionId, taskId, branch, landedTip: expectedTipForLanding(landingPin) ?? merge.landedTip, landedSha: merge.sha ?? null, repoKey: worker.repoKey ?? null });
-    const finalizeResult = await this.finalizeMerge({ managerSessionId: owner, workerSessionId, taskId, worktreePath, branch, repoPath, projectId: project.id, forceRemoveWorktree, releaseHold: true, expectedBranchTip: soloTipGuard.expectedBranchTip, onBranchRetained: soloTipGuard.onBranchRetained, mergedSha: merge.sha ?? null, repoKey: worker.repoKey ?? null, mergedVerification: merge.sha ? "content" : null, ...(gateDisabled && inertSkip ? { gateSkipReason: mergeSkipReason } : {}), ...(appliedOverrideReason !== undefined ? { overrideReason: appliedOverrideReason } : {}), ...(mergeGateDecision.redSelfCheck ? { redSelfCheckOpId: mergeGateDecision.redSelfCheck.opId } : {}), gateProvenance: { gateRan, gateOpId: gateRan ? thisOpId : (reusedOpId ?? null), gatedTip: (gateRan ? gatedTip : undefined) ?? null, skipReason: gateRan ? null : reusedOpId ? "reused-self-check" : inertSkip ? (gateDisabled ? mergeSkipReason : "inert-docs-only-diff") : null }, ...(worker.cutBaseSha == null ? { cutBaseUnknown: true } : {}) });
+    const finalizeResult = await this.finalizeMerge({ managerSessionId: owner, workerSessionId, taskId, worktreePath, branch, repoPath, projectId: project.id, forceRemoveWorktree, releaseHold: true, expectedBranchTip: soloTipGuard.expectedBranchTip, onBranchRetained: soloTipGuard.onBranchRetained, mergedSha: merge.sha ?? null, repoKey: worker.repoKey ?? null, mergedVerification: merge.sha ? "content" : null, ...(gateDisabled && inertSkip ? { gateSkipReason: mergeSkipReason } : {}), ...(appliedOverrideReason !== undefined ? { overrideReason: appliedOverrideReason } : {}), ...(mergeGateDecision.redSelfCheck ? { redSelfCheckOpId: mergeGateDecision.redSelfCheck.opId } : {}), gateProvenance: { gateRan, gateOpId: gateRan ? thisOpId : (reusedOpId ?? null), gatedTip: (gateRan ? gatedTip : undefined) ?? null, skipReason: gateRan ? null : reusedOpId ? "reused-self-check" : inertSkip ? (gateDisabled ? mergeSkipReason : "inert-docs-only-diff") : null }, ...(worker.cutBaseSha == null ? { cutBaseUnknown: true } : {}), ...(mergeGateSnap ? { ungatedAtLanding: mergeGateSnap.ungated } : {}) });
     // Card 6f13746c: the counter line for the merge result / [loom:merge-done] (read AFTER the landing was recorded, at the squash above).
-    const mergeGateNote = this.mergeGateNoteFor(project.id, { gatedLanding: !gateDisabled, periodic: mergeGateDecision.cadence !== "every", inertSkip }, worker.repoKey ?? "primary");
+    const mergeGateNote = mergeGateSnap ? mergeGateSnap.note : this.mergeGateNoteFor(project.id, { gatedLanding: !gateDisabled, periodic: mergeGateDecision.cadence !== "every", inertSkip }, worker.repoKey ?? "primary");
     // SKILL-LIVENESS WARNING (card 64a30c79): a merge that just landed a change under
     // `packages/daemon/assets/skills/<name>/**` reaches ZERO agents right now — `skills/inject.ts` mirrors
     // sessions from the STORE, never `assets/` (see CLAUDE.md's "Caveat" section) — so surface that here,
@@ -32377,6 +32384,8 @@ export class SessionService {
     /** @decision 0eaaa693 — stamped onto `merge_done` when this landing's worker carried no recorded
      *  `cutBaseSha` (a legacy worker) — the fork-point ancestry check was grandfathered, not enforced. */
     cutBaseUnknown?: boolean;
+    /** The ungated counter this landing's own record left, stamped on `merge_done` so the nudge's "ungated n/N" can be checked from the record. */
+    ungatedAtLanding?: number;
     /**
      * Card 42daa283 — the branch tip the caller's landing was built from (a batch landing states `assembledTip`;
      * every other caller omits it, byte-identical to before). When present, finalize re-reads the live tip (the
@@ -32547,7 +32556,7 @@ export class SessionService {
           const mergeDoneSeq = this.db.appendEvent({
             id: randomUUID(), ts: new Date().toISOString(),
             managerSessionId: args.managerSessionId, workerSessionId: args.workerSessionId,
-            taskId: args.taskId, kind: "merge_done", detail: { branch: args.branch, repoKey: args.repoKey, ...(args.mergedSha ? { mergedSha: args.mergedSha } : {}), ...(args.gateSkipReason ? { skipReason: args.gateSkipReason } : {}), ...(args.overrideReason !== undefined ? { overrideReason: args.overrideReason } : {}), ...(args.redSelfCheckOpId ? { redSelfCheckOpId: args.redSelfCheckOpId } : {}), ...(args.gateProvenance ? { gateProvenance: args.gateProvenance } : {}),...(args.gateSkipped ? { gateSkipped: args.gateSkipped, landedSha: args.attributedSha ?? args.mergedSha ?? null } : {}), ...(args.cutBaseUnknown ? { cutBaseUnknown: true } : {}) },
+            taskId: args.taskId, kind: "merge_done", detail: { branch: args.branch, repoKey: args.repoKey, ...(args.mergedSha ? { mergedSha: args.mergedSha } : {}), ...(args.gateSkipReason ? { skipReason: args.gateSkipReason } : {}), ...(args.overrideReason !== undefined ? { overrideReason: args.overrideReason } : {}), ...(args.redSelfCheckOpId ? { redSelfCheckOpId: args.redSelfCheckOpId } : {}), ...(args.gateProvenance ? { gateProvenance: args.gateProvenance } : {}),...(args.gateSkipped ? { gateSkipped: args.gateSkipped, landedSha: args.attributedSha ?? args.mergedSha ?? null } : {}), ...(args.cutBaseUnknown ? { cutBaseUnknown: true } : {}), ...(args.ungatedAtLanding !== undefined ? { ungatedAtLanding: args.ungatedAtLanding } : {}) },
           });
           args.onMergeDoneAppended?.(args.branch, args.repoKey, mergeDoneSeq);
         }
