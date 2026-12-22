@@ -15,9 +15,14 @@ async function seedRequests(loomDaemon: LoomDaemon) {
   const mgr = await loomDaemon.seedLiveSession({ role: "manager", agentName: `NeedsFit-${short}` });
   const longTitle = `Which ${short} bucket should the nightly export write to before we prune cold snapshots older than ninety days?`;
   const types = ["decision", "input", "permission", "decision", "input", "decision", "permission", "decision", "input", "decision"] as const;
+  // The panel's order is the server's `ORDER BY created_at DESC`, which keeps insertion order for rows
+  // stamped in the same millisecond, so on a fast host the last two asks can tie and the long title (the
+  // newest) would not lead. Explicit, strictly increasing stamps make "newest" a fact rather than a race.
+  const base = Date.now() - 60_000;
   for (const [i, type] of types.entries()) {
     await loomDaemon.seedQuestion({
       sessionId: mgr.sessionId, projectId: mgr.projectId, type,
+      createdAt: new Date(base + i * 1000).toISOString(),
       title: i === types.length - 1 ? longTitle : `${short} ask ${i}`,
       ...(type === "decision" ? { options: ["A", "B"] } : {}),
       ...(type === "permission" ? { permissionAction: "git push origin hotfix", permissionScopeHint: "once" as const } : {}),

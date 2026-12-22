@@ -511,9 +511,10 @@ test("`__proto__` is refused as a name, because the config store silently drops 
 // caps, Memory, everything, with no control they could touch to recover.
 test("a legacy stored name (blank / whitespace-padded) does NOT brick the whole Settings Save on mount", async ({ page, loomDaemon }) => {
   const project = await loomDaemon.createProject(`settings-senv-legacy-${Date.now()}`);
-  // Both are storable through the real validator today: `z.record(z.string(), z.string())` accepts any
-  // string key, so these can already exist from a REST or elevated-MCP write.
-  await seedConfig(loomDaemon.baseURL, project.id, { sessionEnv: { "": "empty-named", " PADDED ": "padded-named", OK: "fine" } });
+  // The write-time validator now refuses an empty / padded name, so every real write route (including
+  // `seedConfig`) rejects these. They are legacy rows from before that rejection, so seed them below the
+  // validator, the way an old DB would hold them.
+  await seedRawProjectConfig(loomDaemon.baseURL, project.id, { sessionEnv: { "": "empty-named", " PADDED ": "padded-named", OK: "fine" } });
   await pinActiveProject(page, project.id);
   await page.goto(`${loomDaemon.baseURL}/settings`);
 

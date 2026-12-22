@@ -99,7 +99,7 @@ test("an UNRECOGNISED 1008 reason reads as refused, never as a revoked token", a
 
   // Send is off, because the state is terminal — `canSend` gates on "connected".
   await page.getByRole("textbox", { name: "Message" }).fill("should not be sendable");
-  await expect(page.getByRole("button", { name: "Send" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeDisabled();
 
   // No credential surface was raised: the whole point is that this token is fine.
   await expect(page.getByText("This access token was")).toHaveCount(0);
@@ -117,5 +117,5 @@ test("CONTROL: a gateway-token 1008 on the SAME socket still reads as a revoked 
   await expect(chat.getByText("refused", { exact: true })).toHaveCount(0);
   await expect(chat.getByText("connected", { exact: true })).toHaveCount(0);
   await page.getByRole("textbox", { name: "Message" }).fill("should not be sendable");
-  await expect(page.getByRole("button", { name: "Send" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Send", exact: true })).toBeDisabled();
 });
