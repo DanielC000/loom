@@ -2316,6 +2316,10 @@ When the rebind finds no W and no marker but DID delete at least one trust row, 
 
 `rebind-wipes-trust-without-watermark.mjs`: CONTROL (W present), BUG (trust-only rebind wipes trust, files the `trustOnly` event, no marker), DIVERT-ONLY, DEFER-ONLY, NOOP. RED proven on the pre-fix tree.
 
+## Round 27 (card `59af786c`) — OWNER REVERSAL: the reset/re-adopt is no longer human-ONLY; a forward-only agent re-adopt exists
+
+Owner directive 2026-12-22: re-adopting the current head "does not need to be a human-only action; the leads should be able to do that." This round REVERSES the "human-only, never an MCP tool" ruling above (§3, rounds 3/7/9/18 wording) for exactly one shape: a **forward-only** re-adopt of the repo's **mainline** branch by a manager (own project) or the Platform Lead (explicit projectId), via `mainline_readopt`. Everything else stays human-only: a rewrite/force-move, a renamed mainline, a detached/unreadable head (pure purge), and a different branch. Design, safeguards and `Do not` list: `docs/decisions/59af786c-agent-mainline-readopt.md` (read it before touching either path). The human route keeps its request/response shape and status codes; it now runs through the same function, under the canonical lock.
+
 ## Note carried over from CLAUDE.md (docs relocation, card `e0ba98c1`)
 
 `project_checkout_branch`'s unmerged-worker-branch refusal (round 6, S1) covers a worker branch that is LIVE or whose worktree still exists on disk. An EXITED worker whose worktree was already removed is excluded from that check; card `0eaaa693`'s merge-time fork-point backstop is the landing-time net for that excluded case, not this tool.

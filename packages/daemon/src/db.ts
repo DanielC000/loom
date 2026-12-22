@@ -2152,13 +2152,26 @@ export const MAX_EVENTS_SEARCH_PAGE = 200;
  *  `build_gate_retry_attempt` carries no outcome, so it is deliberately excluded. */
 const GATE_HISTORY_KINDS = ["worker_gate", "build_gate", "build_gate_retry", "deploy"] as const;
 
+/** The agent re-adopt path's audit payload for {@link Db.resetMainlineWatermark} (card 59af786c; see its `audit` doc). */
+export interface MainlineReadoptAudit {
+  actor: { sessionId: string; role: string };
+  reason: string;
+  from: { branch: string; sha: string } | null;
+  /** A LOWER BOUND when `commitCountTruncated` (the listing was capped); `null` when the range could not be read. */
+  commitCount: number | null;
+  commitCountTruncated?: boolean;
+  /** The open mainline alert (any delivery state) this re-adopt cleared, so the durable events name it even when the marker was already delivered. */
+  clearedAlert?: { branch: string; from: string; to: string; evidence: string[] };
+  /** Set only when the branch's live tip differed from the blessed tip when the range was listed (the sha it then pointed at, or null if unreadable). */
+  liveTipMovedDuringReadopt?: string | null;
+}
 // @decision 9f7f2b50 — do not delete these kinds in deleteAgent's cascade, and do not add a kind here
 // without also stamping detail.projectId for it in appendEvent — an excluded row that keeps a session-only
 // projectId derivation goes unfindable the instant its session is gone (deleteProject still purges all of it).
 const DURABLE_AUDIT_EVENT_KINDS: ReadonlySet<OrchestrationEventKind> = new Set<OrchestrationEventKind>([
   // Security / trust-boundary
   "credential_revoked", "credential_undeliverable", "manager_manage", "deploy", "worker_gate", "host_gate", "host_job_run", "discovery_block_injection",
-  "engine_session_rotated", "engine_session_id_refused", "engine_session_id_collision", "codex_auto_commit", "restart_orphaned_ops", "mainline_moved_outside_loom", "vault_autocommit_refused_code_repo",
+  "engine_session_rotated", "engine_session_id_refused", "engine_session_id_collision", "codex_auto_commit", "restart_orphaned_ops", "mainline_moved_outside_loom", "mainline_readopted", "vault_autocommit_refused_code_repo",
   "vault_index_lock_stale", "vault_index_lock_cleared", "agent_profile_rebind", "grants_repinned", "orphaned_workers_adopted", "ssh_command_run", "ssh_host_key_repinned",
   // Cross-board / cross-project escalation trail
   "platform_escalate", "escalation_triaged", "audit_finding", "workspace_audit_suggestion",
@@ -4867,7 +4880,7 @@ export class Db {
         // is the episode boundary the refusal dedupes key on. Same source/severity as the full event; no marker, no nudge.
         if (trustRows.length > 0) {
           this.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: "", kind: "mainline_moved_outside_loom", detail: {
-            projectId: id, repoKey, source: "rebind", severity: "low", reset: true, trustOnly: true, fromPath: from, toPath: to ?? null,
+            projectId: id, repoKey, source: "rebind", severity: "low", reset: true, trustOnly: true, fromPath: from, toPath: to ?? null, ledgerMaxId: this.mainlineLedgerMaxId(),
             reason: `${to === undefined ? "repo registry entry removed" : "repo rebound"}: ${trustRows.length} per-branch trust record(s) for the old repo cleared (no watermark or alert marker was present)`,
           } });
         }
@@ -4881,7 +4894,7 @@ export class Db {
       // (divert-episode, defer-streak and per-branch trust are already purged above, before the W/marker early-continue.)
       const what = to === undefined ? "repo registry entry removed: mainline baseline reset" : "repo rebound: mainline baseline reset";
       this.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: "", kind: "mainline_moved_outside_loom", detail: {
-        projectId: id, repoKey, source: "rebind", severity: unread ? "high" : "low", reset: true, fromPath: from, toPath: to ?? null,
+        projectId: id, repoKey, source: "rebind", severity: unread ? "high" : "low", reset: true, fromPath: from, toPath: to ?? null, ledgerMaxId: this.mainlineLedgerMaxId(),
         reason: unread ? `${what}; an unread mainline alert for the old repo was discarded by the rebind` : what,
         ...(unread ? { discardedAlert: { branch: unread.branch, from: unread.from, to: unread.to, evidence: unread.evidence, suspectShas: unread.suspectShas } } : {}),
       } });
@@ -4929,26 +4942,42 @@ export class Db {
    * @decision 2a6a292a round 24 — a reset WITH a valid `adopt` writes W = `{adopt.branch, adopt.sha}`, never leaves it purged,
    * so the human's mainline choice is durable and no first sight re-guesses it. Only a reset with no `adopt` is a pure purge.
    */
-  resetMainlineWatermark(projectId: string, repoKey: string, adopt?: { branch: string; sha: string }): { reset: boolean } {
+  resetMainlineWatermark(projectId: string, repoKey: string, adopt?: { branch: string; sha: string }, audit?: MainlineReadoptAudit): { reset: boolean; readoptEventId?: string } {
     // One transaction: a crash between the purge and the write must not leave W without trust (or the reverse).
-    return this.runInTransaction(() => this.resetMainlineWatermarkInner(projectId, repoKey, adopt));
+    return this.runInTransaction(() => this.resetMainlineWatermarkInner(projectId, repoKey, adopt, audit));
   }
-  private resetMainlineWatermarkInner(projectId: string, repoKey: string, adopt?: { branch: string; sha: string }): { reset: boolean } {
+  /**
+   * @decision 59af786c — `audit` is passed ONLY by the agent re-adopt path (`adopt` always set there): it relabels
+   * the companion row `source:"agent-readopt"` and appends `mainline_readopted` in the SAME transaction as the trust
+   * write. Without `audit` this is byte-identical to the human route's pre-card behaviour.
+   */
+  private resetMainlineWatermarkInner(projectId: string, repoKey: string, adopt?: { branch: string; sha: string }, audit?: MainlineReadoptAudit): { reset: boolean; readoptEventId?: string } {
     const { hadAnything, previousWatermark, previousWatermarkRaw, unread } = this.purgeMainlineWatermarkState(projectId, repoKey);
     if (adopt) {
       this.setMeta(mainlineWatermarkKey(projectId, repoKey), JSON.stringify({ branch: adopt.branch, sha: adopt.sha } satisfies MainlineWatermark));
       this.setMainlineBranchTrust(projectId, repoKey, adopt.branch, adopt.sha);
     }
     if (!hadAnything && !adopt) return { reset: false };
-    this.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: "", kind: "mainline_moved_outside_loom", detail: {
-      projectId, repoKey, source: "human-reset", severity: unread ? "high" : "low", reset: true,
-      reason: unread ? "mainline watermark reset by a human; an unread mainline alert was discarded by the reset" : "mainline watermark reset by a human",
+    const who = audit ? `an agent (${audit.actor.role} session ${audit.actor.sessionId.slice(0, 8)})` : "a human";
+    this.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: audit?.actor.sessionId ?? "", kind: "mainline_moved_outside_loom", detail: {
+      projectId, repoKey, source: audit ? "agent-readopt" : "human-reset", severity: unread ? "high" : "low", reset: true,
+      reason: unread ? `mainline watermark reset by ${who}; an unread mainline alert was discarded by the reset` : `mainline watermark reset by ${who}`,
       ...(previousWatermark ? { previousWatermark } : {}),
       ...(previousWatermarkRaw !== undefined ? { previousWatermarkRaw } : {}),
-      ...(unread ? { discardedAlert: { branch: unread.branch, from: unread.from, to: unread.to, evidence: unread.evidence, suspectShas: unread.suspectShas } } : {}),
-      ...(adopt ? { adoptedTrust: adopt } : {}),
+      ...(unread ? { discardedAlert: { branch: unread.branch, from: unread.from, to: unread.to, evidence: unread.evidence, suspectShas: unread.suspectShas } } : audit?.clearedAlert ? { discardedAlert: audit.clearedAlert } : {}),
+      ...(adopt ? { adoptedTrust: adopt, ledgerMaxId: this.mainlineLedgerMaxId() } : {}),
+      ...(audit ? { actor: audit.actor, readoptReason: audit.reason } : {}),
+      ...(audit?.liveTipMovedDuringReadopt !== undefined ? { liveTipMovedDuringReadopt: true } : {}),
     } });
-    return { reset: true };
+    if (!audit || !adopt) return { reset: true };
+    const readoptEventId = randomUUID();
+    this.appendEvent({ id: readoptEventId, ts: new Date().toISOString(), managerSessionId: audit.actor.sessionId, kind: "mainline_readopted", detail: {
+      projectId, repoKey, actor: audit.actor, reason: audit.reason,
+      from: audit.from, to: adopt, commitCount: audit.commitCount, commitCountTruncated: audit.commitCountTruncated === true,
+      ...(audit.liveTipMovedDuringReadopt !== undefined ? { liveTipMovedDuringReadopt: true, liveTipAtListTime: audit.liveTipMovedDuringReadopt } : {}),
+      ...(unread ? { discardedAlert: { branch: unread.branch, from: unread.from, to: unread.to, evidence: unread.evidence } } : audit.clearedAlert ? { discardedAlert: audit.clearedAlert } : {}),
+    } });
+    return { reset: true, readoptEventId };
   }
 
   /**
@@ -5237,10 +5266,76 @@ export class Db {
     const row = this.db.prepare(
       `SELECT ts FROM orchestration_events WHERE kind = 'mainline_moved_outside_loom'
          AND json_extract(detail_json,'$.projectId') = ? AND json_extract(detail_json,'$.repoKey') = ?
-         AND json_extract(detail_json,'$.source') IN ('human-reset','rebind')
+         AND json_extract(detail_json,'$.source') IN ('human-reset','rebind','agent-readopt')
          ORDER BY ts DESC, seq DESC LIMIT 1`,
     ).get(projectId, repoKey) as { ts: string } | undefined;
     return row?.ts ?? null;
+  }
+  /** Highest `mainline_landed_commits.id` (monotonic, never reused: AUTOINCREMENT), `0` when empty; stamped on a re-adopt boundary event as `ledgerMaxId`. */
+  mainlineLedgerMaxId(projectId?: string, repoKey?: string, branch?: string): number {
+    const row = (projectId === undefined
+      ? this.db.prepare("SELECT COALESCE(MAX(id), 0) AS m FROM mainline_landed_commits").get()
+      : this.db.prepare("SELECT COALESCE(MAX(id), 0) AS m FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ? AND branch = ?").get(projectId, repoKey, branch)) as { m: number };
+    return row.m;
+  }
+  /**
+   * @decision 59af786c — the refusal windows compare by MONOTONIC order (event `seq`, ledger `id`), never wall clock; a pure-purge human reset is NOT a boundary.
+   *
+   * Resolved ONCE per call. The boundary is the newest rebind, agent re-adopt, or human reset that ADOPTED a head (`adoptedTrust`); a no-adopt reset blessed
+   * nothing (it stays a dedupe-episode boundary, {@link lastMainlineEpisodeBoundaryTs}). `ledgerAfterId` is the high-water mark the boundary stamped; `null` (a
+   * rebind, which also clears the ledger) falls back to `landed_at >= ts`.
+   */
+  mainlineReadoptWindow(projectId: string, repoKey: string): { eventSeq: number; ts: string | null; ledgerAfterId: number | null } {
+    const row = this.db.prepare(
+      `SELECT seq, ts, json_extract(detail_json,'$.ledgerMaxId') AS ledgerMaxId FROM orchestration_events WHERE kind = 'mainline_moved_outside_loom'
+         AND json_extract(detail_json,'$.projectId') = ? AND json_extract(detail_json,'$.repoKey') = ?
+         AND (json_extract(detail_json,'$.source') IN ('rebind','agent-readopt')
+              OR (json_extract(detail_json,'$.source') = 'human-reset' AND json_extract(detail_json,'$.adoptedTrust') IS NOT NULL))
+         ORDER BY seq DESC LIMIT 1`,
+    ).get(projectId, repoKey) as { seq: number; ts: string; ledgerMaxId: number | null } | undefined;
+    return row ? { eventSeq: row.seq, ts: row.ts, ledgerAfterId: typeof row.ledgerMaxId === "number" ? row.ledgerMaxId : null } : { eventSeq: 0, ts: null, ledgerAfterId: null };
+  }
+  /**
+   * @decision 59af786c — read raw-write evidence from these DURABLE events, never only the alert marker (a landing files no marker).
+   * Bounded by the `kind` index + `limit`; only events AFTER `afterSeq` (the {@link mainlineReadoptWindow} boundary, monotonic — never a timestamp).
+   * `raw-ref-write` has no producer in this tree today (only the two reflog-derived tags are filed); it stays listed as a defensive match for a future filer.
+   */
+  mainlineRawWriteEventsSince(projectId: string, repoKey: string, branch: string, afterSeq: number, limit = 20): { ts: string; from: string; to: string; evidence: string[] }[] {
+    const rows = this.db.prepare(
+      `SELECT ts, detail_json FROM orchestration_events WHERE kind = 'mainline_moved_outside_loom'
+         AND json_extract(detail_json,'$.projectId') = ? AND json_extract(detail_json,'$.repoKey') = ?
+         AND json_extract(detail_json,'$.branch') = ?
+         AND seq > ?
+         AND EXISTS (SELECT 1 FROM json_each(detail_json,'$.evidence') WHERE value IN ('reflog-raw-write','rewind-raw-write','raw-ref-write'))
+         ORDER BY seq DESC LIMIT ?`,
+    ).all(projectId, repoKey, branch, afterSeq, limit) as { ts: string; detail_json: string }[];
+    const out: { ts: string; from: string; to: string; evidence: string[] }[] = [];
+    for (const r of rows) {
+      try {
+        const d = JSON.parse(r.detail_json) as { from?: string; to?: string; evidence?: unknown };
+        const evidence = Array.isArray(d.evidence) ? d.evidence.filter((e): e is string => typeof e === "string" && /raw-(ref-)?write$/.test(e)) : [];
+        out.push({ ts: r.ts, from: String(d.from ?? ""), to: String(d.to ?? ""), evidence });
+      } catch { /* an unparsable row cannot be read back as evidence; the json_each match already required a parse */ }
+    }
+    return out;
+  }
+  /**
+   * @decision 59af786c — the Loom-OWNED ledger tips recorded on `branch` since its trust record was last stamped: rows after the newest row
+   * whose tip IS `trust` (when it is a ledger tip), else rows after the window boundary (`ledgerAfterId` by id; a boundary with none falls back to
+   * `landed_at >= ts`; no boundary = all). Fetches at most `cap + 1` so the caller can tell "too many to check" (fail closed) from a complete set.
+   * Uses idx_mainline_landed_commits_branch_id.
+   */
+  mainlineLedgerTipsSinceTrust(projectId: string, repoKey: string, branch: string, trust: string | null, window: { ts: string | null; ledgerAfterId: number | null }, cap: number): { tips: string[]; overflow: boolean } {
+    const anchor = trust
+      ? (this.db.prepare("SELECT MAX(id) AS id FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ? AND branch = ? AND tip = ?").get(projectId, repoKey, branch, trust) as { id: number | null }).id
+      : null;
+    const rows = (anchor !== null
+      ? this.db.prepare("SELECT tip FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ? AND branch = ? AND id > ? ORDER BY id ASC LIMIT ?").all(projectId, repoKey, branch, anchor, cap + 1)
+      : window.ledgerAfterId !== null
+        ? this.db.prepare("SELECT tip FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ? AND branch = ? AND id > ? ORDER BY id ASC LIMIT ?").all(projectId, repoKey, branch, window.ledgerAfterId, cap + 1)
+        : this.db.prepare("SELECT tip FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ? AND branch = ? AND id > 0 AND landed_at >= ? ORDER BY id ASC LIMIT ?").all(projectId, repoKey, branch, window.ts ?? "", cap + 1)) as { tip: string }[];
+    const tips = [...new Set(rows.map((r) => r.tip))];
+    return { tips: tips.slice(0, cap), overflow: rows.length > cap };
   }
   /** Replace a project's config override (Pillar C project_configure / PATCH config). */
   setProjectConfig(id: string, config: ProjectConfigOverride): void {
@@ -12278,6 +12373,21 @@ export class Db {
     }
     if (updated.length > 0) this.notifyQuestionsChanged();
     return updated;
+  }
+  /** Card 59af786c — the id of the newest still-UNDISMISSED notice whose id starts with `idPrefix`, else `null`. */
+  findOpenNoticeIdByPrefix(idPrefix: string): string | null {
+    const row = this.db.prepare(
+      "SELECT id FROM questions WHERE state = 'notice' AND dismissed_at IS NULL AND substr(id, 1, ?) = ? ORDER BY created_at DESC LIMIT 1",
+    ).get(idPrefix.length, idPrefix) as { id: string } | undefined;
+    return row?.id ?? null;
+  }
+  /** Card 59af786c — rewrite an UNDISMISSED notice in place (title/body) and mark it unread again; `false` when it is gone/dismissed. */
+  refreshOpenNotice(id: string, title: string, body: string): boolean {
+    const changed = this.db.prepare(
+      "UPDATE questions SET title = ?, body = ?, read_at = NULL WHERE id = ? AND state = 'notice' AND dismissed_at IS NULL",
+    ).run(title, body, id).changes > 0;
+    if (changed) this.notifyQuestionsChanged();
+    return changed;
   }
   /**
    * Read ONE stored attachment's INTERNAL shape (`StoredQuestionAttachment`, carrying `storedFilename`)

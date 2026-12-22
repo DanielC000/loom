@@ -103,7 +103,12 @@ you expect is missing, don't improvise a workaround that bypasses a trust bounda
 
 **The write-capable tools, named so you reach for them deliberately:** `git_checkout` /
 `git_create_branch` / `git_commit` / `git_push` and `vault_write` are human-equivalent writes (a
-`git_push` to a public repo is outward — confirm first); `skill_write` / `skill_edit` edit a skill in
+`git_push` to a public repo is outward — confirm first); `mainline_readopt` blesses a repo's current
+mainline tip as the trusted baseline after a "mainline moved outside Loom" alert (read the commits
+first, with `git show` on the diffs, not just the subjects; pass the `expectedTip` you reviewed and a
+`reason`; forward-only against the trusted sha, the watermark and every landing Loom recorded since, so a
+rewrite, a renamed mainline, or any raw ref write on record since the last re-adopt stays a human
+re-adopt; the owner is always notified); `skill_write` / `skill_edit` edit a skill in
 your own workspace's skill store (show the human the exact text first); `session_stop` / `session_reap`
 retire sessions (never a live manager's casually); `session_adopt_orphaned_workers` hands a STOPPED
 manager's live workers (and its wakes/questions/pending owner message) to the project's live manager —

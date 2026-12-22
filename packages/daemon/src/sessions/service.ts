@@ -41,7 +41,7 @@ import { resolveEscalationDestMerged } from "../orchestration/linked-fixes.js";
 import { detectUnanchoredAddedCommentBlocks, formatUnanchoredCommentBlocksAdvisory } from "../git/unanchored-comment-blocks.js";
 import type { SimpleGit } from "simple-git";
 import { boundedSimpleGit, canonicalGit, isNotAGitRepositoryError, withTimeout, detectShallowCanonicalRepo, defaultTrustedMainRoot, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal } from "../git/bounded.js";
-import { classifyMainlineMove, mainlineWatermarkKey, mainlineBootAlertKey, mainlineDivertEpisodeKey, mainlineDeferStreakKey, MAINLINE_FIRST_SIGHT_DEFER_ALERT_THRESHOLD, parseMainlineWatermark, readMainlineWatermarkStrict, parseMainlineBootAlert, mainlineMovedNudgeText, MAINLINE_BOOT_ALERT_PREFIX, MAINLINE_WATERMARK_MISSING_REASON, MAINLINE_LOOM_TIP_CAP_REASON, type MainlineBootAlert, type MainlineEvidence, isAncestorCommit, readFirstParent, readMainlineFacts, readMainlineHead, mergeOfMainHeadSet, MainlineDeadlineError } from "../git/mainline-watch.js";
+import { classifyMainlineMove, mainlineWatermarkKey, mainlineBootAlertKey, mainlineDivertEpisodeKey, mainlineDeferStreakKey, MAINLINE_FIRST_SIGHT_DEFER_ALERT_THRESHOLD, parseMainlineWatermark, readMainlineWatermarkStrict, parseMainlineBootAlert, mainlineMovedNudgeText, MAINLINE_BOOT_ALERT_PREFIX, MAINLINE_WATERMARK_MISSING_REASON, MAINLINE_LOOM_TIP_CAP_REASON, type MainlineBootAlert, type MainlineEvidence, isAncestorCommit, readFirstParent, readMainlineFacts, readMainlineHead, readMainlineTrustGap, mergeOfMainHeadSet, MainlineDeadlineError } from "../git/mainline-watch.js";
 import { GitReader } from "../git/reader.js";
 import { GitWriter, unsafeBranchNameReason } from "../git/writer.js";
 import { resolveRepo, resolveRepoByKey, UnknownRepoKeyError, type ResolvedRepo } from "../projects/resolve-repo.js";
@@ -434,6 +434,17 @@ export interface LiveGateOpNotice {
 export type CheckoutProjectBranchResult =
   | { ok: true; noop: boolean; branch: string; sha: string; repoKey: string; previousBranch: string | null; created?: boolean }
   | { ok: false; error: string; refused?: true; liveGateOps?: LiveGateOpNotice[]; unmergedWorkers?: { workerSessionId: string; taskId: string | null; branch: string }[] };
+
+/** Longest `reason` a `mainline_readopt` call may carry (card 59af786c); a longer one is refused, never truncated. */
+export const MAINLINE_READOPT_REASON_MAX = 500;
+/** Most Loom-ledger tips `readoptMainline` will ancestor-check one by one; more than this ⇒ refused (fail closed). */
+export const MAINLINE_READOPT_LEDGER_CHECK_CAP = 50;
+/** {@link SessionService.readoptMainline}'s result (card 59af786c): the human route maps `status`/`error` straight to its HTTP reply. */
+export type ReadoptMainlineResult =
+  | { ok: true; reset: boolean; adopted?: { branch: string; sha: string };
+      readopt?: { eventId: string; repoKey: string; branch: string; previousTrustedSha: string; newSha: string; commits: { sha: string; subject: string }[]; commitsTruncated: boolean; commitsUnavailable?: true; noticeId: string | null;
+      discardedAlert?: { branch: string; from: string; to: string; evidence: string[] }; liveTipMovedDuringReadopt?: true; liveTipNow?: string | null } }
+  | { ok: false; status: 400 | 404 | 409; error: string; refused?: true; liveTip?: string };
 
 /** {@link SessionService.restampWorkerCutBase}'s result (card cc788ae4). `noop:true` = the session's
  *  current `cutBaseSha` already equals the (freshly re-verified) current target tip — the checks still
@@ -8094,7 +8105,7 @@ export class SessionService {
     // a stale claim the m4 fix above was built to stop making.
     return {
       ok: false,
-      error: `refusing: branch "${a.branch}"'s live tip (${liveTip.slice(0, 8)}) does not match its own trusted baseline (${trustedSha.slice(0, 8)}) exactly — only an EXACT match to the trust record is adopted, never a descendant or any other move (a mainline_moved_outside_loom event ${alreadyFiled ? "already exists for this episode" : "was just filed"}, HIGH severity). This ALSO fires after a perfectly ordinary manual \`git commit\` on "${a.branch}" made outside Loom (e.g. by the owner directly in the canonical repo), or after a genuine Loom landing whose own trust stamp was skipped with no recoverable record of it (e.g. a crash between the squash and the ledger write, card aa7677fa round 20) — Loom cannot tell any of these apart from a forged move, by design (card f683a5ad). Ask the owner to review it, check out "${a.branch}" THEMSELVES, and only then re-adopt that head with the Git page's "Re-adopt current head" button (human-only; the route behind it: POST /api/projects/:id/mainline-watermark/reset) — that route reads whatever is CURRENTLY checked out, so it must be called AFTER the checkout, never before — before retrying`,
+      error: `refusing: branch "${a.branch}"'s live tip (${liveTip.slice(0, 8)}) does not match its own trusted baseline (${trustedSha.slice(0, 8)}) exactly — only an EXACT match to the trust record is adopted, never a descendant or any other move (a mainline_moved_outside_loom event ${alreadyFiled ? "already exists for this episode" : "was just filed"}, HIGH severity). This ALSO fires after a perfectly ordinary manual \`git commit\` on "${a.branch}" made outside Loom (e.g. by the owner directly in the canonical repo), or after a genuine Loom landing whose own trust stamp was skipped with no recoverable record of it (e.g. a crash between the squash and the ledger write, card aa7677fa round 20) — Loom cannot tell any of these apart from a forged move, by design (card f683a5ad). If the move is a plain FORWARD one you have reviewed yourself (read the diffs with git show, not just the subjects), a manager or the Platform Lead can re-adopt it with mainline_readopt (a reason and the reviewed tip; audited and reported to the owner). A rewrite/force-move, a renamed mainline, or an alert whose evidence shows a raw ref write stays with the owner: ask them to review it, check out "${a.branch}" THEMSELVES, and only then re-adopt that head with the Git page's "Re-adopt current head" button (the route behind it: POST /api/projects/:id/mainline-watermark/reset) — that route reads whatever is CURRENTLY checked out, so it must be called AFTER the checkout, never before — before retrying`,
     };
   }
 
@@ -8147,7 +8158,7 @@ export class SessionService {
     );
     return {
       ok: false, refused: true,
-      error: `refusing: the current mainline watermark ("${w.branch}" at ${w.sha.slice(0, 8)}) does not match its own trust record (${trusted.slice(0, 8)}) exactly — branching a new name from it would inherit whatever moved it there with no Loom verification (a mainline_moved_outside_loom event ${alreadyFiled ? "already exists for this episode" : "was just filed"}, HIGH severity). This ALSO fires after a perfectly ordinary manual \`git commit\` on "${w.branch}" made outside Loom (e.g. by the owner), or after a genuine Loom landing whose own trust stamp was skipped with no recoverable record of it — Loom cannot tell any of these apart from a forged move, by design (card f683a5ad). Ask the owner to review it, check out "${w.branch}" THEMSELVES, and only then re-adopt that head with the Git page's "Re-adopt current head" button (human-only; the route behind it: POST /api/projects/:id/mainline-watermark/reset) before retrying`,
+      error: `refusing: the current mainline watermark ("${w.branch}" at ${w.sha.slice(0, 8)}) does not match its own trust record (${trusted.slice(0, 8)}) exactly — branching a new name from it would inherit whatever moved it there with no Loom verification (a mainline_moved_outside_loom event ${alreadyFiled ? "already exists for this episode" : "was just filed"}, HIGH severity). This ALSO fires after a perfectly ordinary manual \`git commit\` on "${w.branch}" made outside Loom (e.g. by the owner), or after a genuine Loom landing whose own trust stamp was skipped with no recoverable record of it — Loom cannot tell any of these apart from a forged move, by design (card f683a5ad). If it is a plain FORWARD move you have reviewed yourself (read the diffs with git show, not just the subjects), a manager or the Platform Lead can re-adopt it with mainline_readopt (a reason and the reviewed tip; audited and reported to the owner). A rewrite/force-move, a renamed mainline, or an alert whose evidence shows a raw ref write stays with the owner: ask them to review it, check out "${w.branch}" THEMSELVES, and only then re-adopt that head with the Git page's "Re-adopt current head" button (the route behind it: POST /api/projects/:id/mainline-watermark/reset) before retrying`,
     };
   }
 
@@ -8244,7 +8255,7 @@ export class SessionService {
     { ok: true; classifiedTip: string } | { ok: false; error: string; refused: true; liveGateOps?: LiveGateOpNotice[]; unmergedWorkers?: { workerSessionId: string; taskId: string | null; branch: string }[] }
   > {
     if (this.hasUnresolvedMainlineAlert(a.projectId, a.repoKey)) {
-      return { ok: false, refused: true, error: `refusing: an unresolved mainline alert already exists for this repo — ask the owner to review it and re-adopt the current head with the Git page's "Re-adopt current head" button (human-only; the route behind it: POST /api/projects/:id/mainline-watermark/reset) before retrying; a manager cannot silently clear it` };
+      return { ok: false, refused: true, error: `refusing: an unresolved mainline alert already exists for this repo — ask the owner to review it and re-adopt the current head with the Git page's "Re-adopt current head" button (the owner's route: POST /api/projects/:id/mainline-watermark/reset) before retrying. For a plain FORWARD move you have reviewed yourself (read the diffs with git show, not just the subjects), a manager or the Platform Lead can clear it with mainline_readopt (a reason and the reviewed tip, audited and reported to the owner); a rewrite, a rename, or an alert whose evidence shows a raw ref write stays with the owner` };
     }
     const liveGates = this.liveGateOpsForRepoPath(a.repoPath);
     if (liveGates.length > 0) {
@@ -8325,7 +8336,7 @@ export class SessionService {
     // checkoutProjectBranchPrecondition's identical addition), not just once in checkoutProjectBranch.
     const nonCreatePrecondition = async (): Promise<{ ok: true } | { ok: false; error: string; refused?: true; liveGateOps?: LiveGateOpNotice[]; unmergedWorkers?: { workerSessionId: string; taskId: string | null; branch: string }[] }> => {
       if (this.hasUnresolvedMainlineAlert(projectId, repoKey)) {
-        return { ok: false, refused: true, error: `refusing: an unresolved mainline alert already exists for this repo — ask the owner to review it and re-adopt the current head with the Git page's "Re-adopt current head" button (human-only; the route behind it: POST /api/projects/:id/mainline-watermark/reset) before retrying; a manager cannot silently clear it` };
+        return { ok: false, refused: true, error: `refusing: an unresolved mainline alert already exists for this repo — ask the owner to review it and re-adopt the current head with the Git page's "Re-adopt current head" button (the owner's route: POST /api/projects/:id/mainline-watermark/reset) before retrying. For a plain FORWARD move you have reviewed yourself (read the diffs with git show, not just the subjects), a manager or the Platform Lead can clear it with mainline_readopt (a reason and the reviewed tip, audited and reported to the owner); a rewrite, a rename, or an alert whose evidence shows a raw ref write stays with the owner` };
       }
       const liveGates = this.liveGateOpsForRepoPath(repoPath);
       if (liveGates.length > 0) {
@@ -8393,6 +8404,209 @@ export class SessionService {
     if (!result.ok) return structuredInLockRefusal ?? { ok: false, error: result.error };
     this.db.repointMainlineWatermark(projectId, repoKey, branch, freshStartSha, managerSessionId);
     return { ok: true, noop: false, branch, sha: freshStartSha, repoKey, previousBranch: w.branch, created: true };
+  }
+
+  /**
+   * @decision 59af786c — the ONE re-adopt implementation behind the human reset route AND `mainline_readopt`; never write a second
+   * copy. Head re-read, CAS and trust write all run in the canonical lock. The git reads are awaited, so W / trust / the open alert
+   * are re-read in one synchronous section immediately before the write and a difference refuses; only that final section is `await`-free.
+   */
+  /** Test seam only (card 59af786c): lets a test move a ref / W / trust at a named point of {@link readoptMainline}. Never set in production. */
+  private readoptTestHook?: (stage: "before-classifier" | "before-gap-read" | "before-write" | "after-write") => void | Promise<void>;
+  async readoptMainline(args: {
+    projectId: string; repoKey?: string | null;
+    /** human route: the `{branch, tip}` its page displayed (both or neither; a mismatch is a 409). */
+    expectedBranch?: string; expectedTip?: string;
+    agent?: { sessionId: string; role: string; reason: string; expectedTip: string };
+  }): Promise<ReadoptMainlineResult> {
+    const project = this.db.getProject(args.projectId);
+    if (!project) return { ok: false, status: 404, error: "project not found" };
+    let resolvedRepo: ResolvedRepo;
+    try {
+      resolvedRepo = resolveRepoByKey(project, args.repoKey ?? null);
+    } catch (e) {
+      if (e instanceof UnknownRepoKeyError) return { ok: false, status: 404, error: args.agent ? e.message : "repo not found" };
+      throw e;
+    }
+    const { path: repoPath, key: repoKey } = resolvedRepo;
+    const agent = args.agent;
+    if (agent) {
+      const reason = agent.reason?.trim() ?? "";
+      if (!reason) return { ok: false, status: 400, refused: true, error: "refusing: a non-empty `reason` is required" };
+      if (reason.length > MAINLINE_READOPT_REASON_MAX) return { ok: false, status: 400, refused: true, error: `refusing: \`reason\` is ${reason.length} characters; the limit is ${MAINLINE_READOPT_REASON_MAX}` };
+      if (!/^[0-9a-f]{40,64}$/.test(agent.expectedTip ?? "")) return { ok: false, status: 400, refused: true, error: "refusing: `expectedTip` must be the full 40+ hex sha you reviewed" };
+      if (isLoomHomeOrAncestor(repoPath)) return { ok: false, status: 400, refused: true, error: OPERATIONAL_HOME_GIT_WRITE_ERROR };
+    }
+    const ms = this.mainlineGitMs();
+    try {
+      return await withCanonicalIndexLock(repoPath, async (): Promise<ReadoptMainlineResult> => {
+        let head: { branch: string; tip: string } | null = null;
+        try { head = await readMainlineHead(repoPath, ms); } catch { /* best-effort — a failed read is "no head" */ }
+        if (!agent) {
+          // Human route (unchanged semantics): a null head is a pure purge, never a failure.
+          const hasExpected = args.expectedBranch !== undefined || args.expectedTip !== undefined;
+          if (hasExpected && (!head || head.branch !== args.expectedBranch || head.tip !== args.expectedTip)) {
+            return { ok: false, status: 409, error: "The checked-out branch changed since you loaded this page; reload and check again before re-adopting." };
+          }
+          const adopt = head ? { branch: head.branch, sha: head.tip } : undefined;
+          const res = this.db.resetMainlineWatermark(project.id, repoKey, adopt);
+          return { ok: true, reset: res.reset, ...(adopt ? { adopted: adopt } : {}) };
+        }
+        const refuse = (error: string, extra: { liveTip?: string } = {}): ReadoptMainlineResult => ({ ok: false, status: 409, refused: true, error: `refusing: ${error}`, ...extra });
+        if (!head) return refuse("the canonical checkout has a detached or unreadable HEAD — Loom will not re-adopt from it on an agent's say-so (that is a pure purge of trust state); ask the owner to check out the mainline branch and re-adopt from the Git page");
+        // The mainline branch: the watermark's own branch, else the repo's resolvable origin/HEAD — never "whatever is checked out".
+        // @decision 77b8319b — a present-but-unreadable W is never read as "absent": that would fall back to origin/HEAD and let this tool bless over a corrupted baseline.
+        const wRead = readMainlineWatermarkStrict(this.db.getMeta(mainlineWatermarkKey(project.id, repoKey)));
+        if (wRead.state === "unreadable") return refuse("the mainline watermark row is present but unreadable (corrupt) — Loom will not re-adopt over it on an agent's say-so; ask the owner to re-adopt from the Git page", { liveTip: head.tip });
+        const w = wRead.state === "ok" ? wRead.watermark : null;
+        let mainline: string | null = w?.branch ?? null;
+        if (!mainline) {
+          const st = await resolveMainlineBranchState(repoPath);
+          mainline = st.state === "resolved" ? st.branch : null;
+        }
+        if (!mainline) return refuse("this repo's mainline branch cannot be determined (no readable mainline watermark and no resolvable origin/HEAD); ask the owner to re-adopt from the Git page");
+        if (head.branch !== mainline) return refuse(`the checked-out branch is "${head.branch}" but this repo's mainline is "${mainline}" — re-adopt only blesses the mainline branch. If "${mainline}" was genuinely renamed, that stays a human re-adopt on the Git page`, { liveTip: head.tip });
+        if (head.tip !== agent.expectedTip) return refuse(`the checked-out tip is ${head.tip}, not the ${agent.expectedTip} you reviewed — nothing was written. Re-read the new tip's commits and call again with it`, { liveTip: head.tip });
+        // N4 (card 59af786c CR): an open alert whose evidence is a raw ref write is the forgery tell — never blessable on an agent's say-so.
+        const alertKey = mainlineBootAlertKey(project.id, repoKey);
+        const alertRaw = this.db.getMeta(alertKey);
+        const openAlert = parseMainlineBootAlert(alertRaw);
+        const rawWriteEvidence = openAlert?.evidence.filter((e) => /raw-(ref-)?write$/.test(e)) ?? [];
+        if (openAlert && rawWriteEvidence.length) return refuse(`an open mainline alert (${openAlert.from.slice(0, 8)} → ${openAlert.to.slice(0, 8)}) carries evidence ${rawWriteEvidence.join(", ")} — a ref was written outside Loom, which is HUMAN-ONLY to bless: ask the owner to review it and re-adopt from the Git page`, { liveTip: head.tip });
+        // @decision 59af786c — the marker is not the record: a landing-path detection files only a durable event, and a later landing drops a delivered boot marker. Refuse on ANY raw-write event for this branch since the last re-adopt boundary.
+        // Windows are compared by monotonic order (event seq / ledger id), resolved once here and read in this ONE synchronous block together with the ledger snapshot used by the final re-check.
+        const window = this.db.mainlineReadoptWindow(project.id, repoKey);
+        const rawEvents = this.db.mainlineRawWriteEventsSince(project.id, repoKey, head.branch, window.eventSeq);
+        const ledgerMaxAtRead = this.db.mainlineLedgerMaxId(project.id, repoKey, head.branch);
+        const trust = this.db.getMainlineBranchTrust(project.id, repoKey, head.branch);
+        const ledger = this.db.mainlineLedgerTipsSinceTrust(project.id, repoKey, head.branch, trust, window, MAINLINE_READOPT_LEDGER_CHECK_CAP);
+        if (rawEvents.length) return refuse(`the audit log records a ref written outside Loom on "${head.branch}" since the last re-adopt (${rawEvents.map((e) => `${e.from.slice(0, 8)} → ${e.to.slice(0, 8)}: ${e.evidence.join(", ")}`).slice(0, 3).join("; ")}) — blessing a tip after a raw ref write is HUMAN-ONLY: ask the owner to review it and re-adopt from the Git page`, { liveTip: head.tip });
+        // B1 (card 59af786c CR): EVERY known baseline must be an ancestor of the tip — the branch's trust record AND W's sha when W is on this
+        // branch (during a freeze W keeps advancing past trust, so trust alone would let a force-move that drops Loom's own landings pass).
+        const wSha = w?.sha ?? null; // a present W names the mainline (`mainline = w.branch`) and `head.branch === mainline` was just checked, so W is always on this branch
+        const baselines = [...new Set([trust, wSha].filter((s): s is string => !!s))];
+        const fromSha = trust ?? wSha;
+        if (!fromSha) return refuse("there is no previously trusted sha on record for this branch, so a forward-only move cannot be proven; ask the owner to re-adopt from the Git page");
+        for (const base of baselines) {
+          let forward: boolean;
+          try { forward = await isAncestorCommit(repoPath, base, head.tip, ms); } catch { return refuse(`the known baseline ${base} could not be compared with the tip (git read failed); retry, or ask the owner to re-adopt from the Git page`); }
+          if (!forward) return refuse(`the known baseline ${base} (${base === trust ? "the branch's trust record" : "the mainline watermark"}) is NOT an ancestor of the tip ${head.tip} — re-adopting would drop commits Loom already recorded (a rewrite or force-move), which stays HUMAN-ONLY: ask the owner to review it and re-adopt from the Git page`, { liveTip: head.tip });
+        }
+        // @decision 59af786c — REFUSAL-ONLY classifier pass: a raw `update-ref` no landing/boot check has seen yet leaves no durable event, but its empty reflog message still shows between each baseline and the tip. Evidence refuses; nothing here ever accepts.
+        await this.readoptTestHook?.("before-classifier");
+        for (const base of baselines) {
+          let raw: string[];
+          try { raw = classifyMainlineMove(base, await readMainlineFacts(repoPath, base, head, ms)).evidence.filter((e) => e === "reflog-raw-write" || e === "rewind-raw-write"); }
+          catch { return refuse(`the move from ${base} to the tip ${head.tip} could not be classified (git read failed); retry, or ask the owner to re-adopt from the Git page`); }
+          if (raw.length) return refuse(`the reflog shows a ref written outside Loom between the known baseline ${base} and the tip ${head.tip} (${raw.join(", ")}) — blessing a tip after a raw ref write is HUMAN-ONLY: ask the owner to review it and re-adopt from the Git page`, { liveTip: head.tip });
+        }
+        // @decision 59af786c — W is forgeable (a porcelain-looking reflog line is stored silently), so also require EVERY Loom-ledger tip recorded on this branch since trust was stamped to be an ancestor of the tip. Over the bound ⇒ refuse (fail closed).
+        if (ledger.overflow) return refuse(`more than ${MAINLINE_READOPT_LEDGER_CHECK_CAP} Loom landings were recorded on "${head.branch}" since its trust record, too many to verify against the tip — ask the owner to review and re-adopt from the Git page`, { liveTip: head.tip });
+        for (const lt of ledger.tips) {
+          if (baselines.includes(lt)) continue; // already proven above
+          let fwd: boolean;
+          try { fwd = await isAncestorCommit(repoPath, lt, head.tip, ms); } catch { return refuse(`the Loom-recorded landing ${lt} could not be compared with the tip (git read failed); retry, or ask the owner to re-adopt from the Git page`); }
+          if (!fwd) return refuse(`the Loom-recorded landing ${lt} is NOT an ancestor of the tip ${head.tip} — re-adopting would drop a commit Loom itself landed (a rewrite or force-move), which stays HUMAN-ONLY: ask the owner to review it and re-adopt from the Git page`, { liveTip: head.tip });
+        }
+        await this.readoptTestHook?.("before-gap-read");
+        // B2: list the range BY SHA (never re-resolving the branch name); `gap.liveTip` is the live ref read at list time.
+        const gap = await readMainlineTrustGap(repoPath, head.branch, fromSha, ms, head.tip);
+        const commits = (gap.commits ?? []).map((c) => ({ sha: c.hash, subject: c.subject }));
+        const adopt = { branch: head.branch, sha: head.tip };
+        await this.readoptTestHook?.("before-write");
+        // N1: everything from here to the write is ONE synchronous section (no `await`), so nothing interleaves — but the git reads above
+        // were awaited, so W / trust / the alert may have changed since the checks; re-read them now and refuse on any difference.
+        const wNowRead = readMainlineWatermarkStrict(this.db.getMeta(mainlineWatermarkKey(project.id, repoKey)));
+        if (wNowRead.state === "unreadable") return refuse("the mainline watermark row became unreadable (corrupt) while the re-adopt was being checked — nothing was written; ask the owner to re-adopt from the Git page", { liveTip: head.tip });
+        const wNow = wNowRead.state === "ok" ? wNowRead.watermark : null;
+        if ((wNow?.sha ?? null) !== (w?.sha ?? null) || (wNow?.branch ?? null) !== (w?.branch ?? null) || this.db.getMainlineBranchTrust(project.id, repoKey, head.branch) !== trust || this.db.getMeta(alertKey) !== alertRaw) {
+          return refuse("the mainline watermark, the branch's trust record or the open alert changed while the re-adopt was being checked — nothing was written. Re-read the state and call again", { liveTip: head.tip });
+        }
+        // @decision 59af786c — the W/trust/alert compare above does not see a raw-write EVENT or a ledger ROW filed during the awaits (not every writer also moves W or the marker), so re-check both against the snapshot taken at read time.
+        if (this.db.mainlineReadoptWindow(project.id, repoKey).eventSeq !== window.eventSeq || this.db.mainlineRawWriteEventsSince(project.id, repoKey, head.branch, window.eventSeq).length > 0 || this.db.mainlineLedgerMaxId(project.id, repoKey, head.branch) !== ledgerMaxAtRead) {
+          return refuse("a raw-write event, a Loom landing or a re-adopt boundary was recorded while the re-adopt was being checked — nothing was written. Re-read the state and call again", { liveTip: head.tip });
+        }
+        const movedDuring = gap.liveTip !== head.tip;
+        // N5: commitCount is a LOWER BOUND when the listing was truncated (never length+1, which reads as an exact count).
+        const commitCount = gap.commits === null ? null : commits.length;
+        const res = this.db.resetMainlineWatermark(project.id, repoKey, adopt, {
+          actor: { sessionId: agent.sessionId, role: agent.role }, reason: agent.reason.trim(),
+          from: { branch: head.branch, sha: fromSha }, commitCount, commitCountTruncated: gap.truncated,
+          ...(openAlert ? { clearedAlert: { branch: openAlert.branch, from: openAlert.from, to: openAlert.to, evidence: openAlert.evidence } } : {}),
+          ...(movedDuring ? { liveTipMovedDuringReadopt: gap.liveTip } : {}),
+        });
+        const eventId = res.readoptEventId ?? "";
+        // Post-write: the live ref once more — a move after the write still names a tip nobody reviewed.
+        await this.readoptTestHook?.("after-write");
+        let postTip: string | null = null;
+        try { postTip = (await readMainlineTrustGap(repoPath, head.branch, null, ms)).liveTip; } catch { /* best-effort */ } // refs/heads/<branch>, the same read as the list-time liveTip (never HEAD)
+        const liveTipMoved = movedDuring || (postTip !== null && postTip !== head.tip);
+        const liveTipNow = movedDuring ? gap.liveTip : postTip;
+        const discardedAlert = openAlert ? { branch: openAlert.branch, from: openAlert.from, to: openAlert.to, evidence: openAlert.evidence } : undefined;
+        const noticeId = this.fileMainlineReadoptNotice({
+          projectId: project.id, projectName: project.name, repoKey, branch: head.branch, actor: { sessionId: agent.sessionId, role: agent.role },
+          reason: agent.reason.trim(), fromSha, toSha: head.tip, commits, truncated: gap.truncated, unavailable: gap.commits === null,
+          liveTipMoved: liveTipMoved ? liveTipNow : undefined, discardedAlert,
+        });
+        return { ok: true, reset: res.reset, adopted: adopt, readopt: {
+          eventId, repoKey, branch: head.branch, previousTrustedSha: fromSha, newSha: head.tip, commits, commitsTruncated: gap.truncated,
+          ...(gap.commits === null ? { commitsUnavailable: true as const } : {}), noticeId,
+          ...(discardedAlert ? { discardedAlert } : {}),
+          ...(liveTipMoved ? { liveTipMovedDuringReadopt: true as const, liveTipNow: liveTipNow ?? null } : {}),
+        } };
+      });
+    } catch (e) {
+      if (e instanceof RepoQuarantinedError) return { ok: false, status: 409, ...(agent ? { refused: true as const } : {}), error: e.message };
+      throw e;
+    }
+  }
+
+  /**
+   * @decision 59af786c — owner FYI per agent re-adopt: refreshes a still-undismissed notice in place (bounded), else files a new one.
+   * Never throws and never gates the re-adopt; the `mainline_readopted` event is the audit record.
+   */
+  private fileMainlineReadoptNotice(a: {
+    projectId: string; projectName: string; repoKey: string; branch: string; actor: { sessionId: string; role: string };
+    reason: string; fromSha: string; toSha: string; commits: { sha: string; subject: string }[]; truncated: boolean; unavailable: boolean;
+    liveTipMoved?: string | null; discardedAlert?: { branch: string; from: string; to: string; evidence: string[] };
+  }): string | null {
+    try {
+      const prefix = `mainline-readopt:${a.projectId}:${a.repoKey}:`;
+      const title = `A ${a.actor.role} re-adopted ${a.projectName}'s ${a.repoKey} mainline at ${a.toSha.slice(0, 8)}`;
+      const section = [
+        `${new Date().toISOString()} — ${a.actor.role} session ${a.actor.sessionId.slice(0, 8)} blessed "${a.branch}": ${a.fromSha.slice(0, 8)} → ${a.toSha.slice(0, 8)}.`,
+        `Reason: ${a.reason}`,
+        a.unavailable ? "Commits in between: could not be read." : `Commits in between (${a.commits.length}${a.truncated ? "+" : ""}): ${a.commits.length ? a.commits.map((c) => `${c.sha.slice(0, 8)} ${c.subject}`).join("; ") : "none"}`,
+        ...(a.discardedAlert ? [`Discarded mainline alert: ${a.discardedAlert.from.slice(0, 8)} → ${a.discardedAlert.to.slice(0, 8)} on "${a.discardedAlert.branch}", evidence: ${a.discardedAlert.evidence.join(", ") || "none"}.`] : []),
+        ...(a.liveTipMoved !== undefined ? [`⚠ LIVE TIP MOVED DURING RE-ADOPT: the branch is now at ${a.liveTipMoved ? a.liveTipMoved.slice(0, 8) : "(unreadable)"}, not the blessed ${a.toSha.slice(0, 8)} — review it before trusting it.`] : []),
+      ].join("\n");
+      const openId = this.db.findOpenNoticeIdByPrefix(prefix);
+      if (openId) {
+        const prior = this.db.getQuestion(openId);
+        const body = `${section}\n\n— earlier —\n${prior?.body ?? ""}`.slice(0, 4000);
+        if (this.db.refreshOpenNotice(openId, title, body)) return openId;
+      }
+      const id = `${prefix}${randomUUID()}`;
+      const now = new Date().toISOString();
+      this.db.insertQuestion({
+        id, sessionId: a.actor.sessionId, filedBySessionId: a.actor.sessionId, projectId: a.projectId, type: "notice",
+        title, body: section,
+        options: null, recommendation: null, taskId: null,
+        permissionAction: null, permissionScopeHint: null, permissionExpiresAt: null,
+        decidedScope: null, decidedExpiresAt: null,
+        credentialEnvVar: null, credentialByteLength: null, provisionTarget: null, fulfillmentTarget: null,
+        provisionConnectionId: null, provisionBindingState: "none",
+        state: "notice", chosenOption: null, note: null,
+        createdAt: now, answeredAt: now, consumedAt: null,
+        cancelledReason: null, cancelledBy: null, cancelledAt: null,
+        escalatedAt: null, acknowledgedUntil: null, readAt: null, dismissedAt: null, attachments: [],
+      });
+      return id;
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.warn(`[mainline-readopt] owner notice failed (the audit event is already written): ${(e as Error).message}`);
+      return null;
+    }
   }
 
   /**
@@ -28205,7 +28419,7 @@ export class SessionService {
       detail: {
         projectId: a.projectId, repoKey: a.repoKey, branch: a.branch, from, to, severity: "high",
         evidence, suspectShas: [to], rawReflogMessages: [], source: "landing-trust-freeze",
-        reason: `a real landing squashed/fast-forwarded on top of a tip (${to.slice(0, 8)}) that does not EXACTLY match branch "${a.branch}"'s own trusted baseline (${from.slice(0, 8)}), and the gap between them could not be proven to be entirely Loom's own landed history either (card aa7677fa round 20's own ledger walk) — the watermark still advanced (this is detection, never a landing block), but the per-branch trust record was deliberately left unstamped rather than laundering an unverified tip into it. This also fires after a perfectly ordinary manual commit on "${a.branch}" made outside Loom, or after a genuine Loom landing whose own trust stamp was skipped with no recoverable record of it (e.g. a crash between the squash and the ledger write); it is not necessarily a forgery. Ask the owner to review it, check out "${a.branch}" THEMSELVES, and only then re-adopt that head with the Git page's "Re-adopt current head" button (human-only; the route behind it: POST /api/projects/:id/mainline-watermark/reset) — after that, the NEXT real landing stamps trust again normally, no further human step needed.`,
+        reason: `a real landing squashed/fast-forwarded on top of a tip (${to.slice(0, 8)}) that does not EXACTLY match branch "${a.branch}"'s own trusted baseline (${from.slice(0, 8)}), and the gap between them could not be proven to be entirely Loom's own landed history either (card aa7677fa round 20's own ledger walk) — the watermark still advanced (this is detection, never a landing block), but the per-branch trust record was deliberately left unstamped rather than laundering an unverified tip into it. This also fires after a perfectly ordinary manual commit on "${a.branch}" made outside Loom, or after a genuine Loom landing whose own trust stamp was skipped with no recoverable record of it (e.g. a crash between the squash and the ledger write); it is not necessarily a forgery. Review it (read the diffs with git show, not just the subjects). If it is a plain FORWARD move, a manager or the Platform Lead can re-adopt it with mainline_readopt (a reason and the reviewed tip; audited and reported to the owner); a rewrite/force-move, a renamed mainline, or an alert whose evidence shows a raw ref write stays with the owner, who checks out "${a.branch}" THEMSELVES and then uses the Git page's "Re-adopt current head" button (the route behind it: POST /api/projects/:id/mainline-watermark/reset). After either, the NEXT real landing stamps trust again normally, no further human step needed.`,
       },
     });
     try {

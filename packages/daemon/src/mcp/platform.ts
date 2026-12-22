@@ -4039,6 +4039,34 @@ export class PlatformMcpRouter {
       },
     );
 
+    // @decision 59af786c — the Lead's twin of the manager's `mainline_readopt` (explicit projectId); same SessionService.readoptMainline.
+    server.registerTool(
+      "mainline_readopt",
+      {
+        description:
+          "Bless a project's canonical repo's CURRENT mainline head as the new trusted baseline: rewrites the mainline watermark and that " +
+          "branch's trust record to the checked-out tip and clears the mainline-moved alert/freeze state, so landings stop refusing against " +
+          "the old baseline. Use it ONLY after you have read the commits that moved main. Explicit projectId; optional repoKey (omit or " +
+          "\"primary\" = the primary repo). `expectedTip` (required): the full sha you reviewed; refused if the live checked-out tip " +
+          "differs at the moment of the write. `reason` (required, at most 500 characters): why this tip is safe; recorded and shown to the " +
+          "owner. REFUSES (nothing written, {ok:false, refused:true, error, liveTip?}): a detached or unreadable HEAD; a checked-out branch " +
+          "other than the repo's mainline (the watermark's branch, else origin/HEAD; an in-place branch rename stays a human re-adopt on the " +
+          "Git page); a tip that differs from `expectedTip`; no previously trusted sha on record; and any move that is not FORWARD-ONLY " +
+          "(EVERY known baseline, the branch's trust record and the mainline watermark, must be an ancestor of the tip; a rewrite or force-move that " +
+          "drops commits Loom already recorded is human-only), and an open mainline alert whose evidence shows a raw ref write is human-only. " +
+          "Read the actual diffs (git show), not just the subjects, before calling. Every success files a durable " +
+          "audit event naming you, the old and new sha and your reason, AND an owner-visible notice (repeats collapse into one open notice). " +
+          "On success returns {ok:true, readopt:{eventId, repoKey, branch, previousTrustedSha, newSha, commits:[{sha, subject}] (bounded; " +
+          "what you just blessed), commitsTruncated, commitsUnavailable?, noticeId, discardedAlert? (the alert you just cleared, with its evidence), " +
+          "liveTipMovedDuringReadopt? (true = the branch moved while the re-adopt ran: review the new tip)}}. 404-shaped {error} if the project is unknown.",
+        inputSchema: strictShape({ projectId: z.string(), expectedTip: z.string(), reason: z.string(), repoKey: z.string().nullable().optional() }),
+      },
+      async ({ projectId, expectedTip, reason, repoKey }) => {
+        if (!callerSessionId) return ok({ error: "no calling session" });
+        return ok(await sessions.readoptMainline({ projectId, repoKey, agent: { sessionId: callerSessionId, role: "platform", reason, expectedTip } }));
+      },
+    );
+
     server.registerTool(
       "git_create_branch",
       {

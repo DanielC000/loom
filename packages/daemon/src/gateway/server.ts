@@ -5898,8 +5898,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     return { repos };
   });
   // @decision 2a6a292a round 3 — the ONLY way to clear a persistent branch-mismatch alert caused by a
-  // deliberate in-place mainline rename. Same trust class as the git writes above: loopback, human-only,
-  // never an MCP tool — absent from every MCP router by construction, nothing for a drift test to check.
+  // deliberate in-place mainline rename, and the only route that accepts a non-forward (rewrite) re-adopt. Loopback, human REST.
+  // Since card 59af786c a manager/Lead can ALSO re-adopt a forward-only move via the `mainline_readopt` MCP tool (same code path).
   app.post("/api/projects/:id/mainline-watermark/reset", async (req, reply) => {
     const p = deps.db.getProject((req.params as { id: string }).id);
     if (!p) return reply.code(404).send({ error: "project not found" });
@@ -5911,21 +5911,15 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     if (hasExpected && (typeof body.expectedBranch !== "string" || typeof body.expectedTip !== "string")) {
       return reply.code(400).send({ error: "expectedBranch and expectedTip must be sent together, as strings" });
     }
-    // @decision 2a6a292a round 7 (M2) — read the canonical checkout's LIVE head (the human is expected to
-    // have already checked it out) and pass it as `adopt`, so the reset ALSO re-stamps that branch's own
-    // trust record. Best-effort: a failed/null read (detached HEAD) just means no adopt, never a failure.
-    let adopt: { branch: string; sha: string } | undefined;
-    try {
-      let repoPath = p.repoPath;
-      if (repoKey !== "primary") { const r = resolveRepoByKey(p, repoKey); repoPath = r.path; }
-      const head = await readMainlineHead(repoPath, gitWriteTimeouts.gitLocalMs);
-      if (head) adopt = { branch: head.branch, sha: head.tip };
-    } catch { /* best-effort — see doc above */ }
-    if (hasExpected && (!adopt || adopt.branch !== body.expectedBranch || adopt.sha !== body.expectedTip)) {
-      return reply.code(409).send({ error: "The checked-out branch changed since you loaded this page; reload and check again before re-adopting." });
-    }
-    const res = deps.db.resetMainlineWatermark(p.id, repoKey, adopt);
-    return adopt ? { ...res, adopted: adopt } : res;
+    // @decision 59af786c — the live-head read, the expected-head 409 and the reset itself now live in the ONE shared
+    // `SessionService.readoptMainline` (also behind the agent `mainline_readopt` tool), run under the canonical lock.
+    // This route's request/response shape and status codes are unchanged; its trust class (loopback human REST) is too.
+    const res = await deps.sessions.readoptMainline({
+      projectId: p.id, repoKey,
+      ...(hasExpected ? { expectedBranch: body.expectedBranch as string, expectedTip: body.expectedTip as string } : {}),
+    });
+    if (!res.ok) return reply.code(res.status).send({ error: res.error });
+    return res.adopted ? { reset: res.reset, adopted: res.adopted } : { reset: res.reset };
   });
   // @decision a8bc0404 — the ONLY way to refresh an EXISTING commondir-trust pin; same trust class as the
   // writes above: loopback, human-only, never an MCP tool. `expectedToplevel` is required — a prior

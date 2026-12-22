@@ -147,7 +147,14 @@ the rule that must fire unprompted: review every artifact before it merges, neve
        recoverable verdict. NOT a failure; re-fire it.
      - `[loom:mainline-moved]`: a tripwire, NOT a refusal (nothing was blocked; a merge you confirmed
        still went ahead). Not always a real move: read its evidence tag first. For a genuine move, check
-       `git log`/`git reflog` for the shas it names and ask the owner whether it was theirs.
+       `git log`/`git reflog` for the shas it names and ask the owner whether it was theirs. If the
+       move is genuinely fine and your platform has `mainline_readopt`, read the actual diffs of the
+       commits it names (`git show`, not just the subjects), then call it with the tip you reviewed
+       (`expectedTip`) and a `reason`: it blesses that tip as the new baseline, is forward-only
+       against the trusted sha, the watermark and every landing Loom recorded since (a rewrite, a
+       renamed mainline, or any raw ref write on record since the last re-adopt stays a human
+       re-adopt), and always tells the owner what you blessed.
+       Never call it just to make a refusal go away.
      - `[loom:worker-idle]`: pick up its report / next step. `[loom:already-merged]`: no action.
      - `[loom:auto-recovered]` / `[loom:crash-recovered]`: **Loom has ALREADY recovered the worker**
        (resumed in place); do NOT re-spawn or stop it.

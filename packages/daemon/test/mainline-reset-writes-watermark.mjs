@@ -35,7 +35,7 @@ const PASS = { passed: true, steps: [{ step: "gate", durationMs: 1, status: 0 }]
 const db = new Db();
 const sessions = new SessionService(db, ptyStub, new OrchestrationControl(), { syncAttachBudgetMs: 60_000, runGate: async () => PASS, reapWorktreeProcesses: noReap });
 const stub = {};
-const app = await buildServer({ db, pty: stub, sessions: stub, mcp: stub, orchMcp: stub, platformMcp: stub, auditMcp: stub, control: stub, usageStatus: stub });
+const app = await buildServer({ db, pty: stub, sessions, mcp: stub, orchMcp: stub, platformMcp: stub, auditMcp: stub, control: stub, usageStatus: stub });
 
 let n = 0;
 function scenario(tag) {

@@ -53,7 +53,11 @@ try {
   const base = commit("init");
   const db = new Db(path.join(tmpHome, "mtrust.db"));
   const stub = {};
-  const app = await buildServer({ db, pty: stub, sessions: stub, mcp: stub, orchMcp: stub, platformMcp: stub, auditMcp: stub, control: stub, usageStatus: stub });
+  // Card 59af786c — the reset route delegates to the shared `SessionService.readoptMainline`, so this needs a real service.
+  const { SessionService } = await import("../dist/sessions/service.js");
+  const { OrchestrationControl } = await import("../dist/orchestration/control.js");
+  const realSessions = new SessionService(db, { stop() {}, isAlive() { return false; }, enqueueStdin() {} }, new OrchestrationControl(), { syncAttachBudgetMs: 60_000, runGate: async () => ({ passed: true, steps: [] }), reapWorktreeProcesses: async () => ({ killedPids: [] }) });
+  const app = await buildServer({ db, pty: stub, sessions: realSessions, mcp: stub, orchMcp: stub, platformMcp: stub, auditMcp: stub, control: stub, usageStatus: stub });
   const read = async (id = "pT") => { const r = await app.inject({ method: "GET", url: `/api/projects/${id}/mainline-trust` }); return { status: r.statusCode, body: r.json() }; };
   const primary = (b) => b.repos.find((r) => r.repoKey === "primary");
   try {

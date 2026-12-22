@@ -56,7 +56,11 @@ fs.mkdirSync(realRepo, { recursive: true });
 try {
   const db = new Db(path.join(tmpHome, "mwreset.db"));
   const stub = {};
-  const app = await buildServer({ db, pty: stub, sessions: stub, mcp: stub, orchMcp: stub, platformMcp: stub, auditMcp: stub, control: stub, usageStatus: stub });
+  // Card 59af786c — the route now delegates to the shared `SessionService.readoptMainline`, so it needs a real service (not a stub).
+  const { SessionService } = await import("../dist/sessions/service.js");
+  const { OrchestrationControl } = await import("../dist/orchestration/control.js");
+  const realSessions = new SessionService(db, { stop() {}, isAlive() { return false; }, enqueueStdin() {} }, new OrchestrationControl(), { syncAttachBudgetMs: 60_000, runGate: async () => ({ passed: true, steps: [] }), reapWorktreeProcesses: async () => ({ killedPids: [] }) });
+  const app = await buildServer({ db, pty: stub, sessions: realSessions, mcp: stub, orchMcp: stub, platformMcp: stub, auditMcp: stub, control: stub, usageStatus: stub });
   try {
     db.insertProject({
       id: "pReset", name: "Reset", repoPath: repoPathStub, vaultPath: repoPathStub,

@@ -296,7 +296,7 @@ export const MAINLINE_TRUST_GAP_CAP = 20;
  * unresolvable branch reads `liveTip:null`; an unreadable range (trusted sha gone after a force-push + gc)
  * reads `commits:null`. Display only — trust is decided elsewhere and this must never feed a trust write.
  */
-export async function readMainlineTrustGap(repoPath: string, branch: string, trustedSha: string | null, timeoutMs: number): Promise<{
+export async function readMainlineTrustGap(repoPath: string, branch: string, trustedSha: string | null, timeoutMs: number, listToSha?: string): Promise<{
   liveTip: string | null; commits: { hash: string; subject: string; author: string; date: string }[] | null; truncated: boolean;
 }> {
   const git = canonicalGit(repoPath, timeoutMs);
@@ -305,9 +305,12 @@ export async function readMainlineTrustGap(repoPath: string, branch: string, tru
     const out = (await withTimeout(git.raw(["rev-parse", "--verify", "--quiet", "--end-of-options", `refs/heads/${branch}`]), timeoutMs, "git rev-parse")).trim();
     liveTip = /^[0-9a-f]{40,64}$/.test(out) ? out : null;
   } catch { liveTip = null; }
-  if (!liveTip || !trustedSha || liveTip === trustedSha) return { liveTip, commits: liveTip && trustedSha ? [] : null, truncated: false };
+  // Card 59af786c — `listToSha` (the re-adopt path) pins the listed range's upper end to a sha the caller already verified, so a ref
+  // that moves after that verification changes `liveTip` (reported) but never WHICH commits get listed. Without it: the live tip.
+  const upper = listToSha ?? liveTip;
+  if (!upper || !trustedSha || upper === trustedSha) return { liveTip, commits: upper && trustedSha ? [] : null, truncated: false };
   try {
-    const out = await withTimeout(git.raw(["log", `--max-count=${MAINLINE_TRUST_GAP_CAP + 1}`, "--format=%H%x1f%an%x1f%aI%x1f%s", "--end-of-options", `${trustedSha}..${liveTip}`]), timeoutMs, "git log");
+    const out = await withTimeout(git.raw(["log", `--max-count=${MAINLINE_TRUST_GAP_CAP + 1}`, "--format=%H%x1f%an%x1f%aI%x1f%s", "--end-of-options", `${trustedSha}..${upper}`]), timeoutMs, "git log");
     const rows = out.split("\n").filter(Boolean).map((l) => { const [hash = "", author = "", date = "", subject = ""] = l.split("\x1f"); return { hash, author, date, subject }; });
     return { liveTip, commits: rows.slice(0, MAINLINE_TRUST_GAP_CAP), truncated: rows.length > MAINLINE_TRUST_GAP_CAP };
   } catch { return { liveTip, commits: null, truncated: false }; }

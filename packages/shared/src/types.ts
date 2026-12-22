@@ -2368,6 +2368,13 @@ export type OrchestrationEventKind =
   // @decision 3a5c5d4a (round 5) — never read a backfilled pin as pre-attack-verified; it proves only
   // "the live toplevel matched this value at THIS boot", never "before any worker ever touched it".
   | "commondir_trust_pinned"
+  // A manager or the Platform Lead re-adopted a repo's CURRENT mainline head (`mainline_readopt`): trust record +
+  // watermark rewritten to the checked-out tip. `detail` carries {projectId, repoKey, actor:{sessionId, role},
+  // from:{branch, sha}|null, to:{branch, sha}, reason, commitCount}. Audit-only marker, same bucket as
+  // `mainline_moved_outside_loom` (its companion row, `source:"agent-readopt"`) — deliberately NOT added to
+  // EVENT_TRIGGER_EVENT_KINDS/GATE_HISTORY_KINDS/ORCH_ACTIVITY_KINDS/REPORT_RESOLVED_EVENT_KINDS; IS in
+  // `DURABLE_AUDIT_EVENT_KINDS` (db.ts).
+  | "mainline_readopted"
   // Card f224632d (round 2) — a solo squash commit kept VERIFIED (ledger + trust) despite a commit-msg
   // hook moving/obscuring its trailer paragraph ("displaced"/"unreadable" — see
   // `verifyLoomTrailersExactAndReadable`'s own doc, `git/worktrees.ts`, for why both kinds already imply
@@ -2637,7 +2644,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   deploy: true, worker_gate: true, host_gate: true, host_job_run: true, assistant_relay_message: true, paste_length_loss: true,
   paste_tripwire_give_up: true, prompt_mismatch_unresolved: true, fleet_resume_failed: true,
   manager_crash_resume_failed: true, parked_manager_workers_unresumed: true, crash_recovery_nul_filled: true, fleet_resume_entry_failed: true, setup_resume_superseded: true,
-  repeated_tool_call: true, batch_merge_forfeited: true, batch_merge_branch_diverted: true, batch_merge_head_moved: true, batch_merge_ff_unverified: true, batch_merge_dropped: true, batch_merge_branch_retained: true, merge_branch_retained: true, mainline_moved_outside_loom: true, watermark_finalize_withheld: true, commondir_trust_pinned: true, engine_session_rotated: true, engine_session_id_refused: true, engine_session_id_collision: true,
+  repeated_tool_call: true, batch_merge_forfeited: true, batch_merge_branch_diverted: true, batch_merge_head_moved: true, batch_merge_ff_unverified: true, batch_merge_dropped: true, batch_merge_branch_retained: true, merge_branch_retained: true, mainline_moved_outside_loom: true, watermark_finalize_withheld: true, commondir_trust_pinned: true, mainline_readopted: true,engine_session_rotated: true, engine_session_id_refused: true, engine_session_id_collision: true,
   discovery_block_injection: true,
   codex_submit_unconfirmed: true, codex_boot_stuck: true, claude_boot_dialog_stuck: true, claude_boot_dialog_resolved: true, modal_hold_released: true, skill_permission_frontmatter_warning: true, codex_unsupported_capability: true, harness_default_skipped: true, harness_role_forced_claude: true, codex_provider_dropped: true, locked_role_skills_dropped: true, codex_isolation_gap_disclosed: true,
   codex_auto_commit: true, trigger_checklist_fired: true, trigger_checklist_answered: true, trigger_checklist_skipped: true, ssh_command_run: true, code_graph_memory_recycled: true, code_graph_memory_recycle_suspended: true,
