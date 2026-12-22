@@ -10474,7 +10474,21 @@ export class SessionService {
       // redelivery that is STRUCTURALLY INCAPABLE of ever being flagged as one. `text` itself stays
       // pristine for `onGiveUpExhausted` below — that closure's own re-mint applies this same framing
       // itself (see handleGiveUpExhausted's doc: it needs the UNFRAMED original).
-      const redrivenText = framePossibleDuplicate(text, rootMsgId);
+      // Card 351f2234: a row stamped `neverWritten` (queued while no pty existed) is ONLY ambiguous once a
+      // redrive has itself been attempted — so the FIRST redrive delivers it plain, and records a durable
+      // `session_message_redrive_attempted` marker BEFORE enqueueing so any later redrive (crash between the
+      // physical write and the delivered marker) tags it. A marker write failure falls back to tagging.
+      let firstAttemptPlain = false;
+      if (e.detail?.neverWritten === true && !this.db.hasQueuedMessageRedriveAttempt(msgId)) {
+        try {
+          this.db.appendEvent({
+            id: randomUUID(), ts: new Date().toISOString(), managerSessionId: e.managerSessionId, workerSessionId: recipientId,
+            taskId: e.taskId ?? null, kind: "session_message_redrive_attempted", detail: { msgId },
+          });
+          firstAttemptPlain = true;
+        } catch { /* cannot record the attempt → keep the conservative tag */ }
+      }
+      const redrivenText = firstAttemptPlain ? text : framePossibleDuplicate(text, rootMsgId);
       const r = this.pty.enqueueStdin(
         recipientId, redrivenText, "system", (reason?: string) => {
           this.clearRedriveInFlight(msgId);
@@ -13975,7 +13989,10 @@ export class SessionService {
           // @decision a5987cf3 — `joinedOntoParkedRoot` joins the persisted redrive field list; never
           // omit it or a restart/recycle mid-give-up drops the flag and wrongly suppresses the resend's
           // own eventual park as a moot duplicate of the root's earlier one.
-          detail: { msgId, text: framedText, sender: ctx.sender, kind, rootMsgId, chainDepth, giveUpHeldUntil: ctx.giveUpHeldUntil, route: ctx.route, reportEventId: ctx.reportEventId, joinedOntoParkedRoot },
+          // `neverWritten` — the host reported "session-dead" (no live pty: parked / stopped / exited), so this
+          // text has provably never been written to any engine. The redrive keys its possible-duplicate framing
+          // on it (see redriveQueuedMessage); absent on a held-on-a-live-pty row, which stays ambiguous.
+          detail: { msgId, text: framedText, sender: ctx.sender, kind, rootMsgId, chainDepth, giveUpHeldUntil: ctx.giveUpHeldUntil, route: ctx.route, reportEventId: ctx.reportEventId, joinedOntoParkedRoot, ...(r.reason === "session-dead" ? { neverWritten: true } : {}) },
         });
       } catch (e) {
         // Append the cause's own message — every existing catch site that logs `(e as Error).message`

@@ -50,6 +50,7 @@ const LABELS: Record<string, string> = {
   session_message_queued: "Message queued",
   session_message_delivered: "Message delivered",
   session_message_gave_up: "Message not delivered",
+  session_message_redrive_attempted: "Message redelivery attempted",
   manager_exited_with_live_workers: "Manager exited, workers live",
   wake_scheduled: "Wake scheduled",
   wake_fired: "Woke up",

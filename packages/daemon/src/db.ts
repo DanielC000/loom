@@ -10134,6 +10134,13 @@ export class Db {
        ORDER BY ts, rowid`,
     ).all() as Row[]).map(toOrchestrationEvent);
   }
+  /** True once a `session_message_redrive_attempted` marker exists for this msgId (card 351f2234). Rare-path
+   *  unindexed `json_extract` scan on the kind index, same precedent as the other redrive-time lookups. */
+  hasQueuedMessageRedriveAttempt(msgId: string): boolean {
+    return !!this.db.prepare(
+      "SELECT 1 FROM orchestration_events WHERE kind = 'session_message_redrive_attempted' AND json_extract(detail_json, '$.msgId') = ? LIMIT 1",
+    ).get(msgId);
+  }
   /** True once a `session_message_delivered` marker exists for this msgId — the idempotency guard the
    *  delivery callback uses so a queued message resolves EXACTLY once (a re-fired onDeliver is a no-op).
    *  Card db316c89: sqlite's planner already picks idx_orch_events_delivered_msgid unassisted for this
