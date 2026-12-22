@@ -75,6 +75,10 @@ const { maybeAutoLaunchSetup, SETUP_FIRST_RUN_KEY } = await import("../dist/setu
 // instead of the real outcome under test. Case (8) still manages the flag itself (set, then delete) to
 // test the SUPPRESSED path on its own terms.
 delete process.env.LOOM_SUPPRESS_FIRST_RUN_LAUNCH;
+// Card 8c87d719: an agent-session marker in the env also suppresses the launch (this test usually runs INSIDE an
+// agent session). Clear them so the unsuppressed cases see the real outcome; case (11) sets one back on purpose.
+const AGENT_MARKERS = ["LOOM_WORKTREE", "LOOM_SCRATCH_DIR", "LOOM_PROJECT_WORK_DIR"];
+for (const k of AGENT_MARKERS) delete process.env[k];
 
 const now = new Date().toISOString();
 
@@ -216,6 +220,25 @@ try {
   check("(9) flag unset → fresh install still auto-launches (default OFF, additive)", r9.launched === true && typeof r9.sessionId === "string");
   check("(9) flag unset → ONE pty spawned", hostUnsuppressed.spawned.length === 1);
   dbUnsuppressed.close();
+
+  // ===== (11) card 8c87d719 — an agent-session marker in the env suppresses the spawn (marker still stamped) =====
+  const dbMarker = new Db(path.join(tmpHome, "marker.db"));
+  seedDefaultProfiles(dbMarker);
+  seedSetupHome(dbMarker);
+  const hostMarker = new SeamHost(events);
+  process.env.LOOM_PROJECT_WORK_DIR = tmpHome;
+  const r11 = maybeAutoLaunchSetup(dbMarker, new SessionService(dbMarker, hostMarker, new OrchestrationControl()));
+  delete process.env.LOOM_PROJECT_WORK_DIR;
+  check("(11) agent-session marker set, flag unset → NOT launched (reason 'suppressed')", r11.launched === false && r11.reason === "suppressed");
+  check("(11) one-time marker NOT stamped (a later unmarked boot can still launch), NO pty spawned", !dbMarker.getMeta(SETUP_FIRST_RUN_KEY) && hostMarker.spawned.length === 0);
+  // Control: the explicit var, even WITH a marker present, still stamps (case 8's behaviour is unchanged).
+  process.env.LOOM_PROJECT_WORK_DIR = tmpHome;
+  process.env.LOOM_SUPPRESS_FIRST_RUN_LAUNCH = "1";
+  const r11b = maybeAutoLaunchSetup(dbMarker, new SessionService(dbMarker, hostMarker, new OrchestrationControl()));
+  delete process.env.LOOM_PROJECT_WORK_DIR;
+  delete process.env.LOOM_SUPPRESS_FIRST_RUN_LAUNCH;
+  check("(11) explicit var + marker → suppressed AND stamped", r11b.reason === "suppressed" && typeof dbMarker.getMeta(SETUP_FIRST_RUN_KEY) === "string");
+  dbMarker.close();
 
   // ===== (10) card 5dff8d08 — a human rename of the reserved home does not break first-run resolution =====
   const dbRenamed = new Db(path.join(tmpHome, "renamed.db"));

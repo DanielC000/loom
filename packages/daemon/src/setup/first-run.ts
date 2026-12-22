@@ -3,6 +3,7 @@ import type { SessionService } from "../sessions/service.js";
 import { resolveLiveSetupHome, SETUP_AGENT_NAME } from "./seed.js";
 import { resolveHomeLeadAgent } from "../projects/live-lead-home.js";
 import { isFirstRunLaunchSuppressed } from "../paths.js";
+import { AGENT_SESSION_ENV_MARKERS } from "../boot-precheck.js";
 
 /**
  * Setup Assistant E1-6 — FIRST-RUN auto-launch of the Setup Assistant.
@@ -48,9 +49,14 @@ export function maybeAutoLaunchSetup(db: Db, sessions: SessionService): FirstRun
   // when it resolves nothing (e.g. a dev install, where resolveHomeLeadAgent is always undefined).
   const agent = home ? (resolveHomeLeadAgent(db) ?? db.listAgents(home.id).find((a) => a.name === SETUP_AGENT_NAME)) : undefined;
   if (!agent) return { launched: false, reason: "agent-missing" };
+  // A daemon booted FROM an agent session (marker env present) never auto-launches a real claude, and does NOT
+  // stamp the marker: an owner launching a fresh daemon from a Loom-spawned shell must not lose that home's
+  // first-run launch (a throwaway home is simply re-suppressed on every boot).
+  const explicit = isFirstRunLaunchSuppressed();
+  if (!explicit && AGENT_SESSION_ENV_MARKERS.some((k) => (process.env[k] ?? "") !== "")) return { launched: false, reason: "suppressed" };
   // Stamp FIRST — the exactly-once guarantee must hold even if the spawn below throws.
   db.setMeta(SETUP_FIRST_RUN_KEY, new Date().toISOString());
-  if (isFirstRunLaunchSuppressed()) return { launched: false, reason: "suppressed" };
+  if (explicit) return { launched: false, reason: "suppressed" };
   // f437d4e9 C5: the home operator agent may now be bound to the ungated "Platform-lead" profile
   // (role "platform") instead of "Setup Assistant" (role "setup") — resolve which start path matches
   // its ACTUAL current profile role rather than hardcoding startSetup. A dev install's Getting-Started

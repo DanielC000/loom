@@ -55,6 +55,9 @@ export function hermeticSpawnEnv({ loomHome, loomHomeEnv, unreachableUncHomeEnv,
     }
   }
   const env = { ...process.env, LOOM_HOME: unreachableUncHomeEnv ?? loomHomeEnv ?? loomHome };
+  // A launched daemon on a fresh home would otherwise auto-launch a REAL first-run claude session (card 8c87d719).
+  // Default it off; a test that deliberately wants the launch passes `extra: { LOOM_SUPPRESS_FIRST_RUN_LAUNCH: undefined }`.
+  env.LOOM_SUPPRESS_FIRST_RUN_LAUNCH = "1";
   // CODEX_HOME is sandboxed in EVERY mode (incl. keepHome): a booting daemon's archiveOldCodexRollouts would
   // otherwise MOVE the owner's real >3-day-old ~/.codex/sessions rollouts into the temp home, which the test
   // then deletes. Only HOME has to stay ambient for claude auth. `extra.CODEX_HOME` overrides.

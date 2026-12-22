@@ -187,7 +187,7 @@ End users install globally — `npm i -g loomctl` (command stays `loom`) — and
 - **Caveat (supervisor code is NOT `daemon_restart`-deployable):** `daemon_restart` only rebuilds +
   relaunches the daemon *process*; the **supervisor** (`scripts/daemon-supervisor.mjs`) and anything it loads are NOT re-read across exit `75` (the same running supervisor execs the new `dist/`). A merge that edits the supervisor needs a **human Ctrl-C + re-run of `pnpm daemon:stable`** to go live — a manager must flag that human action in its done-report (mirrors the unsupervised `restarting:false` refusal). If `daemon_restart`'s result (or the post-restart resume nudge) instead carries `supervisorCheckFailed` — the check itself failed, not a confirmed unchanged — flag that supervisor-liveness is **unknown**, not confirmed-fine; the check couldn't tell you either way, so don't assume the human step is unnecessary.
 
-**Isolated-daemon testing on Windows (a throwaway daemon for UI/API review):** a throwaway daemon launched from an agent session MUST carry its own `LOOM_HOME` (and ideally a sandboxed `HOME`/`USERPROFILE`): the daemon refuses to boot on the real default home when an agent-session marker is in its env (card `dcc09144`, `docs/decisions/dcc09144-*.md`), so a lost `LOOM_HOME` fails loudly instead of running boot recovery against the live DB. Spinning up a second, disposable daemon (own `LOOM_HOME`, non-default port) to eyeball a change has burned cycles across worker sessions on these six footguns:
+**Isolated-daemon testing on Windows (a throwaway daemon for UI/API review):** a throwaway daemon launched from an agent session MUST carry its own `LOOM_HOME` (and ideally a sandboxed `HOME`/`USERPROFILE`): the daemon refuses to boot on the real default home when an agent-session marker is in its env (card `dcc09144`, `docs/decisions/dcc09144-*.md`), so a lost `LOOM_HOME` fails loudly instead of running boot recovery against the live DB. Spinning up a second, disposable daemon (own `LOOM_HOME`, non-default port) to eyeball a change has burned cycles across worker sessions on these seven footguns:
 - A bash `run_in_background` PID is the **shell's** PID, not the daemon's — `taskkill //PID <that-pid>`
   fails. Find the real node listener with `netstat -ano | grep :<port>`, then `taskkill //F //T //PID <that-pid>`, and confirm the port actually freed. (This identifies which PID holds the port, not how many listeners are on it — a matching row count is not a listener count.)
 - A helper `.mjs` must **LIVE under `packages/daemon`** for its deps (e.g. `ws`, `better-sqlite3`) to
@@ -215,6 +215,11 @@ End users install globally — `npm i -g loomctl` (command stays `loom`) — and
   in `pty/host.ts`) still point at whatever was live at import time, aiming them at the REAL daemon on
   4317 instead of your throwaway one. Symptom: SessionStart never fires and the MCP client sits at
   "connecting…" with no error.
+- Set `LOOM_SUPPRESS_FIRST_RUN_LAUNCH=1` (exact value; read in `paths.ts` › `isFirstRunLaunchSuppressed`) in the
+  throwaway daemon's env — a fresh `LOOM_HOME` with no ordinary projects otherwise auto-launches a REAL
+  first-run Platform/Setup `claude` session on boot (`setup/first-run.ts`; it still stamps the one-time marker).
+  A test builds this env with `hermeticSpawnEnv`, which sets it by default; the daemon also skips the launch
+  itself when an agent-session marker is in its env (that case does NOT stamp the one-time marker; the explicit var does).
 
 ## Load-bearing invariants (validated in the spike — do not regress)
 - **Drive the REAL interactive `claude` via node-pty.** Never `claude -p`/headless.
