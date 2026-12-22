@@ -30,7 +30,7 @@ import {
   ago, badgeForInterval, bisectLabel, cadenceConfigWrite, cadenceOf, commitMessageNote, gateFailureAttentionText,
   intervalError, intervalFieldOf, isEscalatedFailure, landingLabel, readMergeGate, RECENT_VERDICT_CAP,
   shortSha, showsTicks, TICK_TRACK_MAX, verdictMark, weakeningNote, type CommitMessageDraft, type CommitMessageKey,
-  type CommitMessageSwitch, type MergeGateCadence, type MergeGateStatus, type MergeGateVerdict,
+  type CommitMessageSwitch, type DistImporterAdvisory, type MergeGateCadence, type MergeGateStatus, type MergeGateVerdict,
 } from "../lib/mergeGate";
 
 // ── Shared query ─────────────────────────────────────────────────────────────────────────────────────
@@ -279,6 +279,28 @@ export function CommitMessagePanel({ draft, onChange }: {
       </div>
       <CommitMessageWeakening k="trailers" value={draft.trailers} />
       <CommitMessageWeakening k="logBody" value={draft.logBody} />
+    </div>
+  );
+}
+
+/** Card d0d9326f: the per-project switch for the automatic dist-importer advisory run after an ungated landing. */
+export function DistImporterAdvisoryPanel({ value, onChange }: { value: DistImporterAdvisory; onChange: (next: DistImporterAdvisory) => void }) {
+  return (
+    <div data-testid="dist-advisory-panel" style={{ display: "flex", flexDirection: "column", gap: 5, minWidth: 0 }}>
+      <FieldLabel>After an ungated landing</FieldLabel>
+      <Segmented<DistImporterAdvisory>
+        value={value}
+        onChange={onChange}
+        items={[{ key: "auto", label: "Run advisory check" }, { key: "off", label: "Off" }]}
+        ariaLabel="Dist-importer advisory"
+        data-testid="dist-advisory"
+      />
+      <Hint>
+        {value === "off"
+          ? "No automatic test check is started after an ungated landing in this project. Nothing else changes: it was never a gate."
+          : "Runs the tests that import the changed daemon modules in a separate worktree, only when a merge skipped the gate. It never blocks or refuses a merge, and yields its slot to queued merge work."}
+        {" "}· human or Platform Lead
+      </Hint>
     </div>
   );
 }

@@ -2823,6 +2823,9 @@ export interface GateRun {
    *  real worker self-check, and a DIFFERENT mechanism from `landingCheckOnly` above); the Gates page's
    *  active lane must label it distinctly too. `false` on every other run. */
   distImporterCheckOnly: boolean;
+  /** Card 64ec5bef: `true` ONLY on a QUEUED advisory held back because a merge/landing check is queued — it waits by design. The
+   *  Gates page labels it so it never reads as stuck. Absent (not `false`) on every other run. */
+  advisoryDeferred?: boolean;
   /** The RESOLVED per-project `orchestration.gateCommandTimeoutMs` (ms), read server-side so a
    *  per-project override is reflected. `null` means genuinely UNKNOWN — ⛔ not a measured zero, never
    *  substitute a default. ⚠️ This is the RAW configured value, not the ~2× effective ceiling a first

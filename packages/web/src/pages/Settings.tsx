@@ -56,12 +56,12 @@ import {
 import { HostsPanel, ProjectHostsPanel } from "../components/hosts";
 import { InboundWebhooksPanel } from "../components/inboundWebhooks";
 import { ReenterBadge, SecretKeyPanel, useReenterIds, useSecretKeyStatus } from "../components/secretKey";
-import { MergeGateCadencePanel, MergeGateStrip, CommitMessagePanel, cadenceDraftFrom, type CadenceDraft } from "../components/mergeGate";
+import { MergeGateCadencePanel, MergeGateStrip, CommitMessagePanel, DistImporterAdvisoryPanel, cadenceDraftFrom, type CadenceDraft } from "../components/mergeGate";
 import { ReleasedSkillsPanel } from "../components/releasedSkills";
 // The project lifecycle controls (rename / vaultPath / reference repos / registered repos / archive /
 // permanent delete), the archived-projects tier (restore / permanent delete) and their four writes.
 import { ArchivedProjects, ProjectManage, useProjectLifecycleWrites } from "../components/projectLifecycle";
-import { cadenceConfigWrite, commitMessageConfigWrite, commitMessageDraftFrom, intervalError, type CommitMessageDraft } from "../lib/mergeGate";
+import { cadenceConfigWrite, commitMessageConfigWrite, commitMessageDraftFrom, distAdvisoryConfigWrite, distAdvisoryFrom, intervalError, type CommitMessageDraft, type DistImporterAdvisory } from "../lib/mergeGate";
 import { type FieldComparers } from "../lib/formSync";
 import { useFormSync } from "../lib/useFormSync";
 import { color, font, tone, type Tone, fs, radius } from "../theme";
@@ -584,6 +584,8 @@ interface ProjectConfigFields {
   kickoffPlanFile: string;
   cadence: CadenceDraft;
   commitMessage: CommitMessageDraft;
+  /** Card d0d9326f: `orchestration.distImporterAdvisory` — "auto" is stored as the ABSENCE of the key. */
+  distAdvisory: DistImporterAdvisory;
   maxWorkers: string;
   maxManagers: string;
   recycle: string;
@@ -638,6 +640,7 @@ function projectConfigFieldsOf(ov: ProjectConfigOverride): ProjectConfigFields {
     kickoffPlanFile: orch?.kickoffPlanFile ?? "",
     cadence: cadenceDraftFrom(orch),
     commitMessage: commitMessageDraftFrom(orch),
+    distAdvisory: distAdvisoryFrom(orch),
     maxWorkers: numStr(orch?.maxConcurrentWorkers),
     maxManagers: numStr(orch?.maxConcurrentManagers),
     recycle: numStr(orch?.recycleAtContextRatio),
@@ -718,6 +721,7 @@ const PROJECT_CONFIG_COMPARERS: FieldComparers<ProjectConfigFields> = {
   // trip through the same `unset`) instead of as a pending save.
   commitMessage: (a, b) =>
     JSON.stringify(commitMessageConfigWrite(a)) === JSON.stringify(commitMessageConfigWrite(b)),
+  distAdvisory: (a, b) => a === b,
 };
 
 // What each field is CALLED ON SCREEN — the conflict notice names fields the reader can go and look at,
@@ -730,6 +734,7 @@ const PROJECT_CONFIG_FIELD_LABELS: Record<keyof ProjectConfigFields, string> = {
   kickoffPlanFile: "Current-plan file",
   cadence: "Merge gate",
   commitMessage: "Commit message",
+  distAdvisory: "Dist-importer advisory",
   maxWorkers: "Max workers / manager",
   maxManagers: "Max managers",
   recycle: "Recycle @ ctx ratio",
@@ -798,6 +803,7 @@ function ConfigEditor({ project }: { project: Project }) {
   // able to loosen its own governor), so the agent config validator rejects both and this REST path is
   // the only route. "on" is stored as the ABSENCE of the key, exactly like the `every` cadence.
   const [commitMessage, setCommitMessage] = useState<CommitMessageDraft>(mounted.commitMessage);
+  const [distAdvisory, setDistAdvisory] = useState<DistImporterAdvisory>(mounted.distAdvisory);
   const [maxWorkers, setMaxWorkers] = useState(mounted.maxWorkers);
   const [maxManagers, setMaxManagers] = useState(mounted.maxManagers);
   const [recycle, setRecycle] = useState(mounted.recycle);
@@ -864,7 +870,7 @@ function ConfigEditor({ project }: { project: Project }) {
 
   // The live field values, as ONE record — what gets diffed, reconciled and narrowed into a payload below.
   const values: ProjectConfigFields = {
-    allowText, gateCommand, ungatedLandingCheckCommand, ungatedLandingCheckTimeout, kickoffPlanFile, cadence, commitMessage, maxWorkers, maxManagers, recycle, emergencyRecycle,
+    allowText, gateCommand, ungatedLandingCheckCommand, ungatedLandingCheckTimeout, kickoffPlanFile, cadence, commitMessage, distAdvisory, maxWorkers, maxManagers, recycle, emergencyRecycle,
     workerCtxWarn, workerCtxInterrupt, idleNudge,
     stuckWorker, blindTurn, maxUnanswered, idleSnooze, docLint, pythonInterpreter, gateTimeout,
     webhookTimeout, deployCommand, deployTimeout, alertWebhookUrl, alertWebhookEventsText,
@@ -878,6 +884,7 @@ function ConfigEditor({ project }: { project: Project }) {
     setKickoffPlanFile(v.kickoffPlanFile);
     setCadence(v.cadence);
     setCommitMessage(v.commitMessage);
+    setDistAdvisory(v.distAdvisory);
     setMaxWorkers(v.maxWorkers); setMaxManagers(v.maxManagers); setRecycle(v.recycle);
     setEmergencyRecycle(v.emergencyRecycle);
     setWorkerCtxWarn(v.workerCtxWarn); setWorkerCtxInterrupt(v.workerCtxInterrupt);
@@ -961,6 +968,12 @@ function ConfigEditor({ project }: { project: Project }) {
       const commitWrite = commitMessageConfigWrite(commitMessage);
       Object.assign(orch, commitWrite.set);
       unset.push(...commitWrite.unset);
+    }
+    // Card d0d9326f: "auto" CLEARS the key (the default is never stored back as an override), "off" stores it.
+    if (include("distAdvisory")) {
+      const w = distAdvisoryConfigWrite(distAdvisory);
+      Object.assign(orch, w.set);
+      unset.push(...w.unset);
     }
     if (include("gateTimeout")) applyMs(orch, "gateCommandTimeoutMs", gateTimeout, "s", unset);
     if (include("deployCommand")) {
@@ -1377,6 +1390,11 @@ function ConfigEditor({ project }: { project: Project }) {
           <div style={{ marginTop: 14, paddingTop: 12, borderTop: `1px solid ${color.line}` }}>
             <SectionLabel style={{ margin: "0 0 8px" }}>Commit message</SectionLabel>
             <CommitMessagePanel draft={commitMessage} onChange={setCommitMessage} />
+          </div>
+          {/* The automatic advisory test check after an ungated landing (card d0d9326f). */}
+          <div style={{ marginTop: 14, paddingTop: 12, borderTop: `1px solid ${color.line}` }}>
+            <SectionLabel style={{ margin: "0 0 8px" }}>Dist-importer advisory</SectionLabel>
+            <DistImporterAdvisoryPanel value={distAdvisory} onChange={setDistAdvisory} />
           </div>
         </div>
         <div style={{ marginTop: 12 }}>

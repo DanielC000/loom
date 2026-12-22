@@ -158,6 +158,16 @@ export function normalizeRepoPathForCompare(p: string, platform: string = proces
   return s.length > 1 ? s.replace(/\/+$/, "") : s;
 }
 
+/**
+ * @decision 64ec5bef — the abort reason (a `cancelSignal.reason` string) a RUNNING advisory dist-importer check carries when real
+ * work (a merge, or a landing check) queued behind it and took its slot. Prefix-matched by `SessionService` to settle the
+ * advisory as CANCELLED + preempted (never a failure) and re-queue it behind that work.
+ */
+export const ADVISORY_PREEMPT_REASON_PREFIX = "preempted by queued ";
+export function isAdvisoryPreemptReason(reason: unknown): reason is string {
+  return typeof reason === "string" && reason.startsWith(ADVISORY_PREEMPT_REASON_PREFIX);
+}
+
 /** The callback shape {@link GateSemaphore.runExclusive} runs once admitted — one per chain link. */
 export type GateRunFn<T> = (
   startedAt: number, cancelSignal: AbortSignal, hooks: GateLivenessHooks,
@@ -235,6 +245,9 @@ export interface GateSnapshotEntry {
   /** Echoed from {@link GateDescriptor.distImporterCheckOnly} — see its own doc. `false` on every
    *  ordinary merge/worker/deploy/batch gate AND on a `landingCheckOnly` run. */
   distImporterCheckOnly: boolean;
+  /** Card 64ec5bef — `true` ONLY for a QUEUED advisory that is deliberately not being admitted because a merge/landing-check
+   *  is queued (see {@link GateSemaphore.realWorkQueued}); it waits, it is not stuck. `false` on everything else. */
+  advisoryDeferred: boolean;
 }
 
 /** The whole live picture: the counter/queue depth plus a detail entry per in-flight run. */
@@ -503,9 +516,11 @@ export class GateSemaphore {
    *  which asks right back — a genuine mutual dependency, not merely deep recursion — so this checks
    *  only worktree/repo admissibility for the foreign candidate, never its own fairness eligibility. */
   private hasAdmissibleForeignWaiter(projectId: string): boolean {
+    const realQueued = this.realWorkQueued();
     for (const tier of [this.highWaiters, this.lowWaiters]) {
       for (const w of tier) {
         if (w.entry.descriptor.projectId === projectId) continue;
+        if (this.advisoryHeld(w.entry, realQueued)) continue; // @decision 64ec5bef — a held advisory cannot run, so it must not reserve a slot
         if (this.worktreeFree(w.entry) && this.mergeRepoFree(w.entry)) return true;
       }
     }
@@ -525,14 +540,22 @@ export class GateSemaphore {
    *  projects) before ever looking at `lowWaiters`. Callers combine this with `cap`/`active`/worktree/repo
    *  separately, same composition {@link acquire}/{@link grantNext} use for {@link worktreeFree}. */
   private projectSlotFree(entry: RegistryEntry, cap: number): boolean {
-    const projectId = entry.descriptor.projectId;
-    if (!this.hasAdmissibleForeignWaiter(projectId)) return true;
+    return this.projectShareHeadroom(entry.descriptor.projectId, cap, false) > 0;
+  }
+
+  /** How many more slots `projectId` may take under the fair-share ceiling (`Infinity` while no admissible foreign waiter exists).
+   *  `discountAdvisories` (@decision 64ec5bef): judge as if the project's own RUNNING advisories were already gone — the preempt asks this, because
+   *  that advisory is exactly what it is about to abort, so it must never be what blocks the waiter that justifies aborting it. */
+  private projectShareHeadroom(projectId: string, cap: number, discountAdvisories: boolean): number {
+    if (!this.hasAdmissibleForeignWaiter(projectId)) return Infinity;
     const perProjectCap = Math.max(1, Math.ceil(cap / 2));
     let activeForProject = 0;
     for (const e of this.registry.values()) {
-      if (e.startedAt != null && e.descriptor.projectId === projectId) activeForProject++;
+      if (e.startedAt == null || e.descriptor.projectId !== projectId) continue;
+      if (discountAdvisories && e.descriptor.distImporterCheckOnly === true) continue;
+      activeForProject++;
     }
-    return activeForProject < perProjectCap;
+    return perProjectCap - activeForProject;
   }
 
   /** Card b9e07a4a Code Review: the identity {@link activeMergeRepos} stores for an `admit()`-ed entry —
@@ -635,7 +658,8 @@ export class GateSemaphore {
    *  how a worktree-blocked (or fairness-blocked) waiter is later found and admitted once eligible, out of
    *  arrival order if necessary. */
   private acquire(cap: number, priority: GatePriority, entry: RegistryEntry): Promise<AcquireOutcome> {
-    if (this.active < cap && this.worktreeFree(entry) && this.mergeRepoFree(entry) && this.projectSlotFree(entry, cap)) {
+    // @decision 64ec5bef — an advisory never takes the fast path while real work (merge / landing check) is queued.
+    if (this.active < cap && !this.advisoryHeld(entry) && this.worktreeFree(entry) && this.mergeRepoFree(entry) && this.projectSlotFree(entry, cap)) {
       this.admit(entry);
       return Promise.resolve({ admitted: true });
     }
@@ -647,7 +671,74 @@ export class GateSemaphore {
         cancel: (kind, detail, supersededByOpId) => resolve({ admitted: false, kind, detail, ...(supersededByOpId !== undefined ? { supersededByOpId } : {}) }),
       };
       (priority === "high" ? this.highWaiters : this.lowWaiters).push(waiter);
+      // @decision 64ec5bef — real work that cannot get a slot because the cap is full takes one from a running advisory.
+      this.preemptForAdmissibleRealWork();
     });
+  }
+
+  /** @decision 64ec5bef — THE one predicate for "this queued advisory is deliberately held out": it is an advisory and real work
+   *  is queued. Used at all three sites (acquire fast path, grantNext, hasAdmissibleForeignWaiter) so a held advisory is never
+   *  admitted AND never counted as an admissible foreign waiter for cross-project fair share. `realQueued` lets a scan compute it once. */
+  private advisoryHeld(entry: RegistryEntry, realQueued: boolean = this.realWorkQueued()): boolean {
+    return entry.descriptor.distImporterCheckOnly === true && realQueued;
+  }
+
+  /** @decision 64ec5bef — "real work": a queued entry an advisory must never delay — any HIGH-tier entry (merge/deploy) or a
+   *  `landingCheckOnly` safety-net check. Never an advisory itself, and never a plain low-tier worker self-check. */
+  private isRealWork(entry: RegistryEntry): boolean {
+    if (entry.descriptor.distImporterCheckOnly === true) return false;
+    return entry.priority === "high" || entry.descriptor.landingCheckOnly === true;
+  }
+
+  /** True while any real-work entry is waiting in either tier. Advisories are held out of admission for as long as this holds. */
+  private realWorkQueued(): boolean {
+    return this.highWaiters.some((w) => this.isRealWork(w.entry)) || this.lowWaiters.some((w) => this.isRealWork(w.entry));
+  }
+
+  /** @decision 64ec5bef — abort one running advisory per queued real-work waiter that could USE a freed slot; never for a waiter blocked by worktree/repo/fair share.
+   *
+   *  Re-evaluated on every {@link grantNext}, so a waiter that becomes admissible later still preempts. The abort is a request: the advisory exits at its next phase boundary. */
+  private preemptForAdmissibleRealWork(): void {
+    const cap = this.lastKnownCap;
+    if (cap === undefined) return;
+    const waiters: RegistryEntry[] = [];
+    // Waiters that exclude each other count once: one per repo (a merge excludes every same-repo entry), one per worktree, and one per
+    // free fair-share slot within a project — otherwise two same-repo merges would abort two advisories for one usable slot.
+    const mergeRepos = new Set<string>();
+    const workerRepos = new Set<string>();
+    const worktrees = new Set<string>();
+    const shareUsed = new Map<string, number>();
+    for (const tier of [this.highWaiters, this.lowWaiters]) {
+      for (const w of tier) {
+        const e = w.entry;
+        if (!this.isRealWork(e) || !this.worktreeFree(e) || !this.mergeRepoFree(e)) continue;
+        const d = e.descriptor;
+        const headroom = this.projectShareHeadroom(d.projectId, cap, true); // own advisories discounted: they are what we are about to abort
+        if (headroom <= (shareUsed.get(d.projectId) ?? 0)) continue;
+        if (d.worktreePath != null && worktrees.has(d.worktreePath)) continue;
+        if (d.repoPath != null) {
+          if (d.gateType === "merge" && (mergeRepos.has(d.repoPath) || workerRepos.has(d.repoPath))) continue;
+          if (d.gateType === "worker" && mergeRepos.has(d.repoPath)) continue;
+        }
+        if (d.worktreePath != null) worktrees.add(d.worktreePath);
+        if (d.repoPath != null) (d.gateType === "merge" ? mergeRepos : workerRepos).add(d.repoPath);
+        shareUsed.set(d.projectId, (shareUsed.get(d.projectId) ?? 0) + 1);
+        waiters.push(e);
+      }
+    }
+    if (waiters.length === 0) return;
+    const running = [...this.registry.values()].filter((e) => e.startedAt != null && e.descriptor.distImporterCheckOnly === true);
+    let needed = waiters.length - Math.max(0, cap - this.active) - running.filter((e) => e.controller.signal.aborted).length;
+    // Victim choice: prefer the WAITER'S OWN project's advisory (it may only qualify because that advisory was discounted — aborting a
+    // foreign project's advisory would free a slot the waiter still cannot take under fair share), then fall back to any other.
+    while (needed > 0) {
+      const waiter = waiters[waiters.length - needed]!;
+      const live = running.filter((e) => !e.controller.signal.aborted);
+      const victim = live.find((e) => e.descriptor.projectId === waiter.descriptor.projectId) ?? live[0];
+      if (!victim) return;
+      victim.controller.abort(`${ADVISORY_PREEMPT_REASON_PREFIX}${waiter.descriptor.landingCheckOnly ? "landing check" : waiter.descriptor.gateType} ${(waiter.descriptor.opId ?? waiter.id).slice(0, 8)}`);
+      needed--;
+    }
   }
 
   /** Release a held slot (identified by the SAME entry `runExclusive` admitted, so its worktree — if any
@@ -945,10 +1036,12 @@ export class GateSemaphore {
    *  release-shaped — `releaseMergeRepoGuard`/`endSquash` frees a REPO guard, not a cap slot, so a
    *  cap-blind grant here could over-admit past `cap`. */
   private grantNext(): boolean {
-    if (this.lastKnownCap !== undefined && this.active >= this.lastKnownCap) return false;
+    if (this.lastKnownCap !== undefined && this.active >= this.lastKnownCap) { this.preemptForAdmissibleRealWork(); return false; }
+    const realQueued = this.realWorkQueued(); // @decision 64ec5bef
     for (const tier of [this.highWaiters, this.lowWaiters]) {
       for (let i = 0; i < tier.length; i++) {
         const w = tier[i]!;
+        if (this.advisoryHeld(w.entry, realQueued)) continue;
         if (!this.worktreeFree(w.entry) || !this.mergeRepoFree(w.entry)) continue;
         if (this.lastKnownCap !== undefined && !this.projectSlotFree(w.entry, this.lastKnownCap)) continue;
         tier.splice(i, 1);
@@ -1119,7 +1212,8 @@ export class GateSemaphore {
         // mergeWaitingOnRepo}) with no slot released, so workers it was holding back would sit idle beside
         // free cap until some unrelated release — grant every now-eligible waiter (only a merge waiter can
         // change eligibility here, so this is a no-op for a cancelled worker).
-        if (gateType === "merge") this.grantEligible();
+        // @decision 64ec5bef — a cancelled real-work waiter can be the last thing holding queued advisories back.
+        if (gateType === "merge" || this.isRealWork(w!.entry)) this.grantEligible();
         return true;
       }
     }
@@ -1218,6 +1312,7 @@ export class GateSemaphore {
       priorAttemptMs: e.descriptor.priorAttemptMs ?? null,
       landingCheckOnly: e.descriptor.landingCheckOnly ?? false,
       distImporterCheckOnly: e.descriptor.distImporterCheckOnly ?? false,
+      advisoryDeferred: phase === "queued" && this.advisoryHeld(e),
       attemptStartedAt: phase === "running" ? e.attemptStartedAt : null,
       phase,
       since: phase === "running" ? e.startedAt! : e.enqueuedAt,

@@ -111,7 +111,7 @@ import { runGateSequential, classifyGatePhase, extractFailingTest, classifyGateF
 import { gateSpillPath, gateOnlyListPath, pruneGateSpills, listGateSpillOpIds, GATE_SPILL_DIR, GATE_SPILL_RETAIN_COUNT, GATE_SPILL_MAX_TOTAL_BYTES, GATE_SPILL_PROTECTED_RETAIN_COUNT } from "../orchestration/gate-spill.js";
 import { decideMergeGate, redSelfCheckOnTip, applyUngatedLanding, applyGatePass, applyGateFail, applyGateNext, applyCadenceCleared, agentViewOf, statusOf, counterNote, type MergeGateDecision, type RedSelfCheck } from "../orchestration/merge-gate-interval.js";
 import { touchedDistPathsFor, computeDistImporterCap, rankAndCapRunSet, newDistImporterCheckQueueState, enqueueLanding, drainFollowUp, formatDistImporterResultNudge, formatDistImporterMechanismFailureNudge, formatDistImporterBuildFailureReason, formatDistImporterCancelledNudge, formatDistImporterSupersededNudge, type DistImporterCheckQueueState } from "../orchestration/dist-importer-check.js";
-import { GateSemaphore, GateCancelledError, isMergeGateRed, type GateContinuation, type GateDescriptor, type GateSnapshotEntry, type GateCancelKind } from "../orchestration/gate-semaphore.js";
+import { GateSemaphore, GateCancelledError, isMergeGateRed, isAdvisoryPreemptReason, type GateContinuation, type GateDescriptor, type GateSnapshotEntry, type GateCancelKind } from "../orchestration/gate-semaphore.js";
 import { GateIntentRegistry, INTENT_MAX_LEAD_MS, type GateIntentRow } from "../orchestration/gate-intent.js";
 import { checkDeployRateLimit, DEPLOY_RATE_LIMIT_MAX, DEPLOY_RATE_LIMIT_WINDOW_MS } from "../orchestration/deploy.js";
 import { PendingOpRegistry, SYNC_ATTACH_BUDGET_MS, type AttachResult, type PendingOpView, type OwnerCheck } from "../orchestration/pending-ops.js";
@@ -216,6 +216,9 @@ export interface GateQueueEntry {
    *  merge/worker/deploy/batch gate, and for a `landingCheckOnly` run. Same visibility tier as
    *  `landingCheckOnly` above — a reader deriving a real merge-gate fact must check this too. */
   distImporterCheckOnly: boolean;
+  /** Card 64ec5bef: present (as `true`) ONLY on a QUEUED advisory held back because a merge/landing check is queued — it waits by
+   *  design, it is not stuck or failed. Absent everywhere else (so every other entry's key set is unchanged). */
+  advisoryDeferred?: true;
   taskId?: string | null;
   branch?: string | null;
   workerLabel?: string | null;
@@ -3327,6 +3330,9 @@ export class SessionService {
    *  (bounded) and nudges the manager for any still unresolved — a kick dying with the process must never be silent. */
   private readonly distImporterKicksInFlight = new Map<number, { projectId: string; repoKey: string; managerSessionId: string; landedSha: string; settled: Promise<void>; resolve: () => void; uncoveredNudged: boolean }>();
   private distImporterKickSeq = 0;
+  /** Card d0d9326f: advisory opId -> the session whose `gate_cancel` is cancelling it. The cancel notice is not pushed to that
+   *  session (it just issued the cancel; the notice only wakes it again). Set in `cancelGateOp`, dropped when the run settles. */
+  private readonly distImporterCancelledBy = new Map<string, string>();
   /** Card c9a21e8f — set once the restart intent's refire list is final (just before the exit is scheduled); an arrival
    *  after that point can no longer be carried, so it is surfaced to its manager by nudge instead. */
   private distImporterRefireSealed = false;
@@ -6887,6 +6893,7 @@ export class SessionService {
         batchBranches: e.batchBranches,
         landingCheckOnly: e.landingCheckOnly,
         distImporterCheckOnly: e.distImporterCheckOnly,
+        ...(e.advisoryDeferred ? { advisoryDeferred: true } : {}),
         // Card fd9edb87: this run's OWN project's resolved gate timeout, so a cross-project reader can
         // scale a long-run cue per ROW instead of against one page-level constant. Resolved through the
         // SAME resolveConfig(project.config, platformConfig) path the merge/worker gates themselves use
@@ -7582,6 +7589,7 @@ export class SessionService {
         repoContended: e.repoContended,
         landingCheckOnly: e.landingCheckOnly,
         distImporterCheckOnly: e.distImporterCheckOnly,
+        ...(e.advisoryDeferred ? { advisoryDeferred: true as const } : {}),
         // Card 99a1cf6f: unconditional, same tier as idleMs/extended/repoContended above — a retry
         // attempt number and its prior attempt's duration carry no more task/branch identity than the
         // elapsed-time fields already visible cross-project, so there's no reason to gate them behind
@@ -8906,14 +8914,19 @@ export class SessionService {
     if (entry.gateType === "merge" && entry.phase === "running") {
       return { outcome: "not_cancelled", reason: "cancelling a RUNNING merge gate is not supported — interrupting one risks leaving staged residue in the canonical checkout that fails closed and needs a HUMAN to clear it by hand before any further merge on this repo succeeds; a QUEUED merge gate can still be cancelled cleanly (nothing was ever spawned for it)", opId: entry.opId ?? opId };
     }
+    // Card d0d9326f: remember WHO cancelled an advisory (only once the cancel actually took, so nothing stale is ever recorded) so
+    // its settle can skip the cancel notice to that same manager lineage, and treat it as a MANUAL cancel (never re-queued).
+    const noteAdvisoryCanceller = (): void => { if (entry.distImporterCheckOnly && entry.opId != null) this.distImporterCancelledBy.set(entry.opId, callerSessionId); };
     if (entry.phase === "queued") {
       const cancelled = this.gateSemaphore.cancelQueued(entry.id, "manual", detail);
       if (!cancelled) return { outcome: "not_cancelled", reason: "no longer queued (it was admitted or settled moments ago) — re-check gate_queue", opId: entry.opId ?? opId };
+      noteAdvisoryCanceller();
       return { outcome: "cancelled", phase: "queued", opId: entry.opId ?? opId, gateType: entry.gateType };
     }
     // RUNNING — gateType already checked above.
     const aborted = this.gateSemaphore.cancelRunning(entry.id, detail);
     if (!aborted) return { outcome: "not_cancelled", reason: "no longer running (it settled moments ago)", opId: entry.opId ?? opId };
+    noteAdvisoryCanceller();
     // @decision cee17efe — only the plain worker self-check (isWorkerSelfCheckGate) attaches under
     // `gate:<sessionId>`; default to the semaphore's own settle promise so any OTHER gate kind (including
     // a future one) gets real verification rather than silently inheriting a vacuous wait (card 02c5311d).
@@ -28630,9 +28643,17 @@ export class SessionService {
    * caller — every failure here is logged and swallowed, since this is advisory-only and must never be
    * able to affect a merge response.
    */
+  /** Card d0d9326f: the project's resolved `orchestration.distImporterAdvisory` is "off" — no advisory is ever started, queued or re-fired for it. */
+  private distImporterAdvisoryOff(projectId: string): boolean {
+    const project = this.db.getProject(projectId);
+    if (!project) return false; // a vanished project is reported by runOneDistImporterCheck itself, as before
+    return resolveConfig(project.config, this.db.getPlatformConfig()).orchestration.distImporterAdvisory === "off";
+  }
+
   private kickDistImporterCheck(
     projectId: string, repoKey: string, repoPath: string, managerSessionId: string, landedSha: string,
   ): Promise<void> {
+    if (this.distImporterAdvisoryOff(projectId)) return Promise.resolve(); // card d0d9326f: switched off for this project
     // Returns its own promise (never rejects — every failure is caught and logged below) so a test can
     // await "this kick has fully settled" instead of guessing a timeout; the production call site at
     // confirmWorkerMergeTracked's squash deliberately does not await it (never delays or can fail a
@@ -28670,6 +28691,7 @@ export class SessionService {
   private async enqueueDistImporterCheck(
     projectId: string, repoKey: string, repoPath: string, managerSessionId: string, landedSha: string, touchedDistPaths: string[],
   ): Promise<void> {
+    if (this.distImporterAdvisoryOff(projectId)) return; // card d0d9326f: also covers a post-restart re-fire and a superseded re-run
     if (this.distImporterPaused) {
       // @decision c9a21e8f — never drop a landing that arrives during the pause: fold it into the pending refire set.
       this.foldPausedDistImporterArrival(projectId, repoKey, managerSessionId, landedSha, touchedDistPaths);
@@ -28906,6 +28928,7 @@ export class SessionService {
       try {
         const project = this.db.getProject(entry.projectId);
         if (!project) continue;
+        if (this.distImporterAdvisoryOff(entry.projectId)) continue; // card d0d9326f: before ANY re-fire nudge, not just before the enqueue
         const repoPath = resolveRepoByKey(project, entry.repoKey).path;
         const head = await readMainlineHead(repoPath, this.mainlineGitMs());
         if (!head) {
@@ -28938,13 +28961,26 @@ export class SessionService {
     let touchedDistPaths = firstTouchedDistPaths;
     for (;;) {
       try {
-        await this.runOneDistImporterCheck(projectId, repoKey, repoPath, managerSessionId, sha, touchedDistPaths);
+        const settled = await this.runOneDistImporterCheck(projectId, repoKey, repoPath, managerSessionId, sha, touchedDistPaths);
+        if (settled?.preempted) {
+          // @decision 64ec5bef — a preempted run is not lost: fold it back at the FRONT of the pending batch (so a newer landing that
+          // arrived meanwhile stays the newest sha) and let the drain below re-queue it — it waits behind the work that took its slot.
+          // While a restart pre-empt is in force the drain below never runs, so the landing rides the restart's refire set instead.
+          if (this.distImporterAdvisoryOff(projectId)) { /* switched off meanwhile: nothing to re-queue (card d0d9326f M3) */ }
+          else if (this.distImporterPaused) this.foldPausedDistImporterArrival(projectId, repoKey, managerSessionId, sha, touchedDistPaths);
+          else {
+            q.pendingShas.unshift(sha);
+            for (const p of touchedDistPaths) q.pendingTouchedDistPaths.add(p);
+          }
+        }
       } catch (err) {
         console.warn(`[dist-importer-check] a run threw unexpectedly for ${sha} (non-fatal, queue continues): ${err instanceof Error ? err.message : String(err)}`);
       }
       // @decision c9a21e8f — a restart pre-empt has already captured this queue's pending follow-up into the
       // restart intent; draining it here would start the very run the pre-empt just cancelled.
       if (this.distImporterPaused) { this.distImporterCheckQueues.delete(key); return; }
+      // Card d0d9326f (M3): "off" also stops the follow-up drain — folded landings are dropped, never run for an "off" project.
+      if (this.distImporterAdvisoryOff(projectId)) { this.distImporterCheckQueues.delete(key); return; }
       const next = drainFollowUp(q);
       if (!next) { this.distImporterCheckQueues.delete(key); return; }
       sha = next.sha;
@@ -28968,11 +29004,28 @@ export class SessionService {
    */
   private async runOneDistImporterCheck(
     projectId: string, repoKey: string, repoPath: string, managerSessionId: string, landedSha: string, touchedDistPaths: string[],
-  ): Promise<void> {
+  ): Promise<{ preempted: boolean } | void> {
     const opId = randomUUID();
+    try {
+      return await this.runOneDistImporterCheckWithOp(opId, projectId, repoKey, repoPath, managerSessionId, landedSha, touchedDistPaths);
+    } finally {
+      this.distImporterCancelledBy.delete(opId); // card d0d9326f: bounded by the run's own lifetime
+    }
+  }
+
+  private async runOneDistImporterCheckWithOp(
+    opId: string, projectId: string, repoKey: string, repoPath: string, managerSessionId: string, landedSha: string, touchedDistPaths: string[],
+  ): Promise<{ preempted: boolean } | void> {
     const pushNudge = (text: string) => {
       try { this.enqueueDurableMessage(managerSessionId, text, { sender: "system", taskId: null, kind: "warning" }); }
       catch (err) { console.warn(`[dist-importer-check] could not push nudge (non-fatal): ${err instanceof Error ? err.message : String(err)}`); }
+    };
+    // Card d0d9326f: the cancel notice is NOT pushed to the session that issued the `gate_cancel` (it would only wake the canceller again); the
+    // settle event is still recorded by every caller, and a cancel by anyone else (or by the daemon) still notifies the confirming manager.
+    const pushCancelNudge = (text: string): void => {
+      const canceller = this.distImporterCancelledBy.get(opId);
+      if (canceller !== undefined && this.sameManagerLineage(canceller, managerSessionId)) return;
+      pushNudge(text);
     };
     const project = this.db.getProject(projectId);
     if (!project) {
@@ -28998,7 +29051,7 @@ export class SessionService {
     type Outcome =
       | { kind: "mechanism-failure"; reason: string }
       | { kind: "nothing-to-run" }
-      | { kind: "cancelled"; reason: string }
+      | { kind: "cancelled"; reason: string; silent?: true }
       | { kind: "gate"; gate: GateSequentialResult; ranSize: number; matchedSize: number; corpusSize: number };
     let worktreePath: string | undefined;
     let branch: string | undefined;
@@ -29030,6 +29083,9 @@ export class SessionService {
         async (startedAt, cancelSignal, hooks): Promise<Outcome> => {
           gateStartedAt = startedAt;
           cancelSignalRef = cancelSignal;
+          // Card d0d9326f: a check that was QUEUED in the semaphore when the project was switched to "off" is admitted, sees the switch and
+          // settles as cancelled before cutting anything (silently — nobody asked for it any more).
+          if (this.distImporterAdvisoryOff(projectId)) return { kind: "cancelled", reason: "the project's distImporterAdvisory was switched off while this check was queued", silent: true };
           const cutWorktree = this.distImporterCheckCreateWorktree ?? createWorktree;
           let info: Awaited<ReturnType<typeof createWorktree>>;
           try {
@@ -29096,7 +29152,7 @@ export class SessionService {
         recordEvent({ cancelled: true, cancelDetail: err.detail ?? "no reason given", gateSpawned: false });
         // @decision cee17efe (LEAD round-2 ruling 8) — no SILENT cancel: the confirming manager gets a
         // short nudge rather than nothing at all.
-        pushNudge(formatDistImporterCancelledNudge({ landedSha, reason: err.detail ?? "no reason given" }));
+        pushCancelNudge(formatDistImporterCancelledNudge({ landedSha, reason: err.detail ?? "no reason given" }));
         return;
       }
       this.db.settlePendingGateOp(opId, { kind: "error", payload: { reason: err instanceof Error ? err.message.split("\n", 1)[0]?.slice(0, 200) : String(err) } });
@@ -29173,8 +29229,20 @@ export class SessionService {
     }
     if (outcome.kind === "cancelled") {
       this.db.settlePendingGateOp(opId, { kind: "cancelled", payload: { reason: outcome.reason } });
+      if (outcome.silent) { recordEvent({ cancelled: true, switchedOff: true, cancelDetail: outcome.reason, gateSpawned: false }); return; }
+      // @decision 64ec5bef — preempted by queued real work: a cancelled-and-requeued record, never a failure, and no nudge (the re-run's own result nudge follows).
+      if (isAdvisoryPreemptReason(cancelSignalRef?.reason)) {
+        // A manager's explicit gate_cancel that landed after the preempt wins: a manual cancel, never re-queued (card d0d9326f M2).
+        if (!this.distImporterCancelledBy.has(opId)) {
+          recordEvent({ cancelled: true, preempted: true, cancelDetail: outcome.reason, gateSpawned: false });
+          return { preempted: true };
+        }
+        recordEvent({ cancelled: true, preempted: true, manualCancelAfterPreempt: true, cancelDetail: outcome.reason, gateSpawned: false });
+        pushCancelNudge(formatDistImporterCancelledNudge({ landedSha, reason: "cancelled by a manager's gate_cancel while it was being preempted" }));
+        return;
+      }
       recordEvent({ cancelled: true, cancelDetail: outcome.reason, gateSpawned: false });
-      pushNudge(formatDistImporterCancelledNudge({ landedSha, reason: outcome.reason }));
+      pushCancelNudge(formatDistImporterCancelledNudge({ landedSha, reason: outcome.reason }));
       return;
     }
     if (outcome.kind === "nothing-to-run") {
@@ -29189,8 +29257,17 @@ export class SessionService {
       // @decision cee17efe (LEAD round-4 ruling 3) — gateSpawned:true: this cancel was discovered INSIDE
       // the "gate" outcome, i.e. runGateSequential was genuinely entered, unlike every mid-phase/queued
       // cancel above (gateSpawned:false there — nothing had reached the real gate call yet).
+      if (isAdvisoryPreemptReason(cancelSignalRef?.reason)) {
+        if (!this.distImporterCancelledBy.has(opId)) {
+          recordEvent({ cancelled: true, preempted: true, cancelDetail: reason, ranSize, matchedSize, corpusSize, gateSpawned: true });
+          return { preempted: true };
+        }
+        recordEvent({ cancelled: true, preempted: true, manualCancelAfterPreempt: true, cancelDetail: reason, ranSize, matchedSize, corpusSize, gateSpawned: true });
+        pushCancelNudge(formatDistImporterCancelledNudge({ landedSha, reason: "cancelled by a manager's gate_cancel while it was being preempted" }));
+        return;
+      }
       recordEvent({ cancelled: true, cancelDetail: reason, ranSize, matchedSize, corpusSize, gateSpawned: true });
-      pushNudge(formatDistImporterCancelledNudge({ landedSha, reason }));
+      pushCancelNudge(formatDistImporterCancelledNudge({ landedSha, reason }));
       return;
     }
     // @decision cee17efe — a genuine timeout is excluded from mechanismLike; reported as a timeout, never folded into the mechanism-failure nudge.

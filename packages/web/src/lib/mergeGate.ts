@@ -386,6 +386,20 @@ export function commitMessageConfigWrite(draft: CommitMessageDraft): {
   return { set, unset };
 }
 
+// ── The automatic dist-importer advisory switch (card d0d9326f) ──────────────────────────────────────
+// `orchestration.distImporterAdvisory`: "auto" (default, stored as the ABSENCE of the key) or "off". It governs only an
+// advisory test signal after an ungated landing — never a gate — so it carries no weakening note. Project-level, no platform layer.
+export type DistImporterAdvisory = "auto" | "off";
+
+export function distAdvisoryFrom(override: Partial<OrchestrationConfig> | undefined): DistImporterAdvisory {
+  return override?.distImporterAdvisory ?? "auto";
+}
+
+/** {set, unset} like `commitMessageConfigWrite`: "auto" CLEARS the key rather than storing the default back. */
+export function distAdvisoryConfigWrite(v: DistImporterAdvisory): { set: { distImporterAdvisory?: "off" }; unset: string[] } {
+  return v === "off" ? { set: { distImporterAdvisory: "off" }, unset: [] } : { set: {}, unset: ["orchestration.distImporterAdvisory"] };
+}
+
 /**
  * The note a non-default value carries, same {tone, text} shape as `weakeningNote` and rendered by the
  * same box. `null` at "on", which weakens nothing.

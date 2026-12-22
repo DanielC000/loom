@@ -90,6 +90,7 @@ function mkEnv(opts = {}) {
   n++;
   const P = { projId: `dirp-p${n}-${sfx}`, agentId: `dirp-a${n}-${sfx}`, mgrId: `dirp-m${n}-${sfx}` };
   const db = new Db(path.join(os.tmpdir(), `lm-dirp-db${n}-${sfx}.db`)); dbs.push(db);
+  if (opts.cap) db.setPlatformConfig({ maxConcurrentGates: opts.cap });
   db.insertProject({ id: P.projId, name: "DIRP", repoPath: REPO, vaultPath: REPO, config: { orchestration: { gateCommand: "pnpm gate" } }, createdAt: now, archivedAt: null });
   db.insertAgent({ id: P.agentId, projectId: P.projId, name: "t", startupPrompt: "", position: 0 });
   db.insertSession({ id: P.mgrId, projectId: P.projId, agentId: P.agentId, engineSessionId: null, title: null, cwd: os.tmpdir(), processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });
@@ -131,11 +132,11 @@ function mkEnv(opts = {}) {
   sessions.enqueueDurableMessage = (id, text, ctx) => { rec.nudges.push({ id, text }); return origEnq(id, text, ctx); };
   const cap = sessions.gateQueueForManager(P.projId).cap;
   /** A non-advisory occupant of a real semaphore slot, held until `release()`. */
-  const hold = (gateType, extra = {}) => {
+  const hold = (gateType, extra = {}, priority = "high") => {
     const d = deferred();
     const state = { signal: null, started: deferred() };
     const run = sessions.gateSemaphore.runExclusive(cap, { gateType, projectId: P.projId, sessionId: P.mgrId, taskId: null, branch: null, opId: `${gateType}-op-${Math.random().toString(36).slice(2, 8)}`, ...extra },
-      async (_s, signal) => { state.signal = signal; state.started.resolve(); await d.promise; return "ok"; }, "high").catch(() => "rejected");
+      async (_s, signal) => { state.signal = signal; state.started.resolve(); await d.promise; return "ok"; }, priority).catch(() => "rejected");
     return { run, release: () => d.resolve(), state };
   };
   const advisoryEntries = () => sessions.gateSemaphore.snapshot().entries.filter((e) => e.distImporterCheckOnly);
@@ -259,13 +260,14 @@ const restartDeps = (extra = {}) => ({
 });
 {
   process.env.LOOM_SUPERVISED = "1";
-  const e = mkEnv();
+  // Card 64ec5bef: a merge that QUEUES behind a running advisory now preempts it by itself (see dist-importer-preempt.mjs), so
+  // this restart scenario gives the merge its OWN slot (cap 2) and keeps the advisory running beside it — the restart's pre-empt
+  // must cancel the advisory and still leave that real merge op un-aborted.
+  const e = mkEnv({ cap: 2 });
   const p1 = e.kick("1".repeat(40), [D("foo")]);
   await e.buildGate.entered.promise;
-  // The default cap is 1, so this merge op QUEUES behind the running advisory; it is admitted only once the
-  // restart's pre-empt frees the slot — which is exactly the point (it is real work the restart must not abort).
   const merge = e.hold("merge");
-  await waitUntil(() => e.sessions.gateSemaphore.snapshot().entries.some((x) => x.gateType === "merge"), { label: "(6) the merge op is registered (queued behind the advisory)" });
+  await waitUntil(() => e.sessions.gateSemaphore.snapshot().entries.some((x) => x.gateType === "merge" && x.phase === "running"), { label: "(6) the merge op is running beside the advisory" });
   // The concurrent merge op is REAL work: since card 2bbc0412 a restart waits for it and then refuses, so this case
   // restarts with the explicit override — it still proves the pre-empt never aborts that op (the point of (6)).
   const res = await e.sessions.requestDaemonRestart(e.P.mgrId, "deploy c9a21e8f fixture", restartDeps({ proceedDespiteLiveOps: "(6) fixture: prove the pre-empt leaves a real merge op un-aborted" }));
@@ -370,8 +372,10 @@ const restartDeps = (extra = {}) => ({
   await e.buildGate.entered.promise;
   const q1 = e.sessions.gateQueueForManager(e.P.projId);
   check("(9) an advisory-only queue => restartSafe true (the advisory is still listed)", q1.restartSafe === true && q1.running.some((x) => x.distImporterCheckOnly === true));
-  const w = e.hold("worker"); // QUEUED behind the running advisory (default cap 1) — a queued real op counts too
+  // Card 64ec5bef: LOW tier (a real worker self-check is low-tier), so it is NOT real work for the preempt/hold rules and genuinely stays QUEUED behind the running advisory.
+  const w = e.hold("worker", {}, "low");
   await waitUntil(() => e.sessions.gateSemaphore.snapshot().entries.some((x) => !x.distImporterCheckOnly), { label: "(9) the worker self-check is registered" });
+  check("(9) the worker self-check is genuinely QUEUED (not admitted, advisory not preempted)", e.sessions.gateSemaphore.snapshot().entries.some((x) => !x.distImporterCheckOnly && x.phase === "queued") && e.advisoryEntries()[0]?.phase === "running");
   check("(9) advisory running + a QUEUED worker self-check => restartSafe false", e.sessions.gateQueueForManager(e.P.projId).restartSafe === false);
   e.sessions.gateSemaphore.snapshot().entries.filter((x) => x.distImporterCheckOnly).forEach((x) => e.sessions.gateSemaphore.cancelRunning(x.id, "free the slot"));
   await p1;

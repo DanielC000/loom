@@ -653,6 +653,17 @@ export interface OrchestrationConfig {
    */
   commitLogBody: "on" | "off";
   /**
+   * Card d0d9326f: per-project switch for the AUTOMATIC dist-importer advisory check that fires after an interval-ungated
+   * landing touching `packages/daemon/src`. "auto" (default) = today's behaviour, byte-identical. "off" = the daemon never starts
+   * one for this project (a manager no longer cancels it by hand after every landing). It is advisory only — never a gate, never
+   * the interval counter, never `gateOwed` — so turning it off weakens no safety net a merge relies on; it only drops an
+   * after-the-fact test signal. Trust tier: agent validator REJECTS it (omitted from `agentOrchestrationOverride`) but, UNLIKE
+   * `mergeGate`/`commitTrailers`, the elevated Platform Lead's `project_configure` may SET it (not on
+   * `HUMAN_ONLY_NESTED_PROJECT_CONFIG_KEYS`, mcp/platform.ts): the spend/safety stakes are those of `ungatedLandingCheckTimeoutMs`.
+   * No env/platform layer; Settings → (per project) → Merge gate.
+   */
+  distImporterAdvisory: "auto" | "off";
+  /**
    * Card 78a9ae1c: per-project, HUMAN-only card policies (epic 8b6c750a) — rules selecting cards by Conventional
    * type/scope or explicit card id, each naming requirements from a closed vocabulary. Default `[]`. This card
    * ships schema + selector only; nothing enforces it yet. Same trust tier as `mergeGate`: on
@@ -2028,7 +2039,7 @@ export const PLATFORM_DEFAULTS: ResolvedConfig = {
   },
   // no automated gate by default (the two-step review is the gate); cap concurrent workers at 3;
   // the cron Scheduler is OFF by default (opt-in via config or LOOM_SCHEDULER_ENABLED=1)
-  orchestration: { gateCommand: "", mergeGate: "on", gateCommandTimeoutMs: 600000, ungatedLandingCheckCommand: "", kickoffPlanFile: "", triggerChecklists: [], ungatedLandingCheckTimeoutMs: 600000, deployCommand: "", deployCommandTimeoutMs: 120000, alertWebhookTimeoutMs: 5000, maxConcurrentWorkers: 3, maxConcurrentManagers: 3, maxConcurrentAuditors: 2, maxConcurrentGates: 1, gateRetry: { enabled: true, settleMs: 5000 }, schedulerEnabled: false, recycleAtContextRatio: 0.80, emergencyRecycleAtContextRatio: 0.90, workerContextWarnRatio: 0.60, workerContextInterruptRatio: 0.85, recycleNudgeIntervalMinutes: 20, maxUnansweredRecycleNudges: 3, managerBlindTurnMinutes: 30, recycleAtTurnsNoTelemetry: 150, idleNudgeMinutes: 45, maxUnansweredNudges: 2, idleDefaultSnoozeMinutes: 30, idleWorkerMinutes: 45, staleRequestMinutes: 1440, maxNoticesPerHour: 6, attachmentMaxBytes: 25 * 1024 * 1024, attachmentMaxCount: 10, stuckWorkerMinutes: 60, crashRecoveryMaxAttempts: 3, resumeDocFilename: "Orchestrator Log.md", rotationMarkers: [], rotationLiveCommitmentsHeading: "", rotationLiveCommitmentsFloor: 0, rotationLiveCommitmentsMarker: "", commitTrailers: "on", commitLogBody: "on", cardPolicies: [], tasklessGuardedPaths: [] },
+  orchestration: { gateCommand: "", mergeGate: "on", gateCommandTimeoutMs: 600000, ungatedLandingCheckCommand: "", kickoffPlanFile: "", triggerChecklists: [], ungatedLandingCheckTimeoutMs: 600000, deployCommand: "", deployCommandTimeoutMs: 120000, alertWebhookTimeoutMs: 5000, maxConcurrentWorkers: 3, maxConcurrentManagers: 3, maxConcurrentAuditors: 2, maxConcurrentGates: 1, gateRetry: { enabled: true, settleMs: 5000 }, schedulerEnabled: false, recycleAtContextRatio: 0.80, emergencyRecycleAtContextRatio: 0.90, workerContextWarnRatio: 0.60, workerContextInterruptRatio: 0.85, recycleNudgeIntervalMinutes: 20, maxUnansweredRecycleNudges: 3, managerBlindTurnMinutes: 30, recycleAtTurnsNoTelemetry: 150, idleNudgeMinutes: 45, maxUnansweredNudges: 2, idleDefaultSnoozeMinutes: 30, idleWorkerMinutes: 45, staleRequestMinutes: 1440, maxNoticesPerHour: 6, attachmentMaxBytes: 25 * 1024 * 1024, attachmentMaxCount: 10, stuckWorkerMinutes: 60, crashRecoveryMaxAttempts: 3, resumeDocFilename: "Orchestrator Log.md", rotationMarkers: [], rotationLiveCommitmentsHeading: "", rotationLiveCommitmentsFloor: 0, rotationLiveCommitmentsMarker: "", commitTrailers: "on", commitLogBody: "on", distImporterAdvisory: "auto", cardPolicies: [], tasklessGuardedPaths: [] },
   // auto-backup on by default: snapshot loom.db on boot + hourly + before a self-host restart, keep 48
   backup: { intervalMinutes: 60, keep: 48, enabled: true },
   // daemon-global platform tuning defaults (rate-limit numbers, watcher cadences, op timeouts). These
@@ -2664,6 +2675,7 @@ export function resolveConfig(
       // ?? default, no env/platform layer. Both default "on" (byte-identical to today's behavior).
       commitTrailers: override.orchestration?.commitTrailers ?? d.orchestration.commitTrailers,
       commitLogBody: override.orchestration?.commitLogBody ?? d.orchestration.commitLogBody,
+      distImporterAdvisory: override.orchestration?.distImporterAdvisory ?? d.orchestration.distImporterAdvisory,
       // Card 78a9ae1c: human-only card policies; a corrupt stored value degrades to the default empty list.
       cardPolicies: (() => { const p = parseCardPolicies(override.orchestration?.cardPolicies); return p.ok ? p.policies : structuredClone(d.orchestration.cardPolicies); })(),
       tasklessGuardedPaths: (() => { const p = parseTasklessGuardedPaths(override.orchestration?.tasklessGuardedPaths); return p.ok ? p.paths : []; })(),

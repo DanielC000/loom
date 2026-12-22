@@ -273,6 +273,9 @@ const orchestrationOverride = z.object({
   // agent path below (see agentOrchestrationOverride) so `.strict()` rejects both.
   commitTrailers: z.enum(["on", "off"]).optional(),
   commitLogBody: z.enum(["on", "off"]).optional(),
+  // Card d0d9326f: per-project switch for the automatic dist-importer advisory. Omitted from the agent path (see
+  // agentOrchestrationOverride) so `.strict()` rejects it; NOT on HUMAN_ONLY_NESTED_PROJECT_CONFIG_KEYS (the elevated Lead may set it).
+  distImporterAdvisory: z.enum(["auto", "off"]).optional(),
   // Card 78a9ae1c: HUMAN-only card policies — same trust tier as mergeGate (omitted from the agent path in
   // agentOrchestrationOverride AND on HUMAN_ONLY_NESTED_PROJECT_CONFIG_KEYS). Structure/caps/duplicate ids come
   // from the shared parser; this adds the one daemon-owned check, `match.types` ∈ CONVENTIONAL_TYPES.
@@ -665,6 +668,7 @@ const agentOrchestrationOverride = orchestrationOverride
     maxNoticesPerHour: true,
     // Card d9332365/3e92e23b — same trust tier as mergeGate/mergeGateInterval just above.
     commitTrailers: true, commitLogBody: true, cardPolicies: true, tasklessGuardedPaths: true,
+    distImporterAdvisory: true, // card d0d9326f
     // Card 432765ab — see maxNoticesPerHour's own comment just above for the reasoning.
     attachmentMaxBytes: true, attachmentMaxCount: true,
   })

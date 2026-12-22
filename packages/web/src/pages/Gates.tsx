@@ -740,7 +740,9 @@ function KindTag({ gate }: { gate: GateRun }) {
   // Card bd9a483b / cee17efe: same no-confusion-with-a-real-gate labeling as HistoryRow below — see its
   // comment. Two independent non-gate mechanisms share "worker" underneath; neither must ever render as
   // an ordinary worker self-check.
-  const label = gate.landingCheckOnly ? "landing check" : gate.distImporterCheckOnly ? "dist importer check" : KIND_LABEL[gate.gateType];
+  const base = gate.landingCheckOnly ? "landing check" : gate.distImporterCheckOnly ? "dist importer check" : KIND_LABEL[gate.gateType];
+  // Card 64ec5bef: a held advisory waits BY DESIGN while a merge/landing check is queued — say so, never leave it reading as stuck.
+  const label = gate.advisoryDeferred ? `${base} · waiting for merge work` : base;
   const c = gate.landingCheckOnly ? color.text2 : gate.distImporterCheckOnly ? color.text2 : KIND_COLOR[gate.gateType];
   return (
     <span style={{ fontSize: fs.xs, padding: "2px 8px", borderRadius: radius.sm, border: `1px solid ${c}`, color: c, flex: "none" }}>
