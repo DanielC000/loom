@@ -37,6 +37,7 @@ import { filterRetainedWorktreesByProject, CodexForkUnsupportedError, SETUP_SESS
 import { deleteAgentCore } from "../sessions/delete-agent-core.js";
 import { findInboundBacklinksBulk } from "../sessions/project-memory-backlinks.js";
 import { neutraliseLoomFrames } from "../sessions/current-plan.js";
+import { questionNudgeTarget } from "../sessions/lineage.js";
 import type { TaskMcpRouter } from "../mcp/server.js";
 import { toBoardTasks, resolveMergedInfo, computeDeferralReleasePatch, taskPolicyView, invalidTaskPositionError } from "../mcp/tasks.js";
 import { boardRollup, buildRelationView, planTaskStructure, applyTaskPlan, resolveDeferralInput, hasStructureInput, type TaskStructureInput, type StructurePlan } from "../tasks/relations.js";
@@ -7976,22 +7977,18 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // dying between the alive-check and submit()'s write) or trip an M1/M2 fail-loud guard — every OTHER
     // enqueueStdin caller in the daemon wraps it best-effort; this was the one that didn't.
     try {
-      // Route by AGENT LINEAGE, not the exact asking session id (card f88e91f0 — the third of three
-      // decision-delivery paths this fixes, alongside question_pull and the answered-stuck watchdog): on
-      // the recycle path reparentQuestions already moved updated.sessionId onto the successor, so this
-      // resolves to the SAME live session either way; on a FRESH non-recycle respawn updated.sessionId
-      // still points at the dead predecessor, so this instead finds the live successor on the same
-      // agent — without it the fresh successor would get no immediate nudge and only learn via the
-      // answered-stuck watchdog up to ANSWERED_QUESTION_STUCK_MINUTES later. Falls back to
-      // updated.sessionId if the asking session row or a live agent session can't be resolved
-      // (defensive — the FK on questions.session_id makes a missing asker row unreachable in practice).
+      // Route via questionNudgeTarget (card f88e91f0, refined by c1b61f2c): the live tip of the ASKING
+      // row's own recycle lineage; only when that lineage has no live session (a FRESH non-recycle
+      // respawn) the agent's newest live session — never a sibling live lineage on the same agent. Falls
+      // back to updated.sessionId if neither resolves (the FK on questions.session_id makes a missing
+      // asker row unreachable in practice).
       const asker = deps.db.getSession(updated.sessionId);
       // An ssh_exec hold is filed by a WORKER, which has no question_pull: it gets its own nudge, only to a
       // session that is live for the filing agent (a gone filer is dropped — the Request stays in history).
       const sshNudge = sshApprovalAnswerNudge(updated, deps.db.getConnection(sshApprovalConnectionId(updated) ?? "")?.name ?? null);
       const sshTarget = sshNudge !== null ? sshApprovalNudgeTarget(deps.db, updated) : null;
       if (sshNudge !== null && sshTarget === null) return reply.send(updated); // filer + recycle chain gone: nothing to nudge
-      const target = sshTarget ?? (asker && deps.db.getLiveSessionForAgent(asker.agentId)?.id) ?? updated.sessionId;
+      const target = sshTarget ?? (asker && questionNudgeTarget(deps.db, updated.sessionId)) ?? updated.sessionId;
       // Card f75a2202: append the request-answered deferred-trigger appendix (see that function's own
       // doc) — a card bound to THIS request via deferredUntilEvent gets a pointer the moment it's
       // answered, mirroring deferredTriggerNotice's gate-fail-naming sibling.
@@ -8048,7 +8045,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // asking-manager pty must never turn this into a 500.
     try {
       const asker = deps.db.getSession(updated.sessionId);
-      const target = (asker && deps.db.getLiveSessionForAgent(asker.agentId)?.id) ?? updated.sessionId;
+      const target = (asker && questionNudgeTarget(deps.db, updated.sessionId)) ?? updated.sessionId;
       const nudge = `Your request "${updated.title}" was dismissed — it will never be answered.${reason ? ` Reason: ${reason}` : ""}`;
       deps.pty.enqueueStdin(target, nudge, "human", undefined, undefined, "agent", updated.id);
     } catch { /* best-effort — the dismissal already persisted */ }

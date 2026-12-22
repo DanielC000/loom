@@ -6,6 +6,7 @@ import type { OrchestrationControl } from "./control.js";
 import type { QueueSource, TurnRoute, QueuedMessageKind } from "../pty/host.js";
 import type { IdleWorkerNotifyOutcome } from "../sessions/service.js";
 import { neutraliseLoomFrames } from "../sessions/current-plan.js";
+import { questionNudgeTarget } from "../sessions/lineage.js";
 import { computeBoardDelta, formatBoardDeltaDigest } from "./board-read.js";
 import { findPlatformCardsWithMergedFixes, formatLinkedFixesLine } from "./linked-fixes.js";
 import { requestAnsweredTriggerNotice } from "./deferred-trigger-notice.js";
@@ -983,8 +984,9 @@ export class IdleWatcher {
    * @decision 8701bdbb — never route this re-nudge to the exact asking session id: mirrors the
    * recycle-reparenting precedent, so a recycle successor (already reparented via `reparentQuestions`)
    * is still reached.
-   * @decision f88e91f0 — resolve it instead by AGENT LINEAGE (`db.getLiveSessionForAgent`, whoever is
-   * CURRENTLY live for the asker's agent), so a fresh non-recycle respawn is also reached.
+   * @decision f88e91f0 — resolve it instead via `questionNudgeTarget` (the asking row's own live recycle
+   * lineage, agent-wide fallback only when that has no live session), so a fresh non-recycle respawn is
+   * also reached and a sibling live lineage on the same agent never is.
    *
    * Skips silently when there's no live session for that agent, it isn't a manager, is human-paused, is
    * rate-limited/parked (it'll auto-resume on its own), or has itself flagged non-'watching' via
@@ -1012,8 +1014,9 @@ export class IdleWatcher {
 
       const asker = db.getSession(q.sessionId);
       if (!asker) continue; // defensive — the FK on questions.session_id makes this unreachable in practice
-      const m = db.getLiveSessionForAgent(asker.agentId);
-      if (!m || m.role !== "manager") continue; // no live manager for this agent right now
+      const mId = questionNudgeTarget(db, q.sessionId);
+      const m = mId ? db.getSession(mId) : undefined;
+      if (!m || m.role !== "manager") continue; // no live manager for this question's lineage right now
       if (!pty.isAlive(m.id)) continue;
       if (control.isPaused(m.id)) continue; // human-paused (own scope or global)
       if (m.rateLimitedUntil && Date.parse(m.rateLimitedUntil) > nowMs) continue; // rate-limited/parked

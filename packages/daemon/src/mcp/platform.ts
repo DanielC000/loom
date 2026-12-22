@@ -3807,7 +3807,9 @@ export class PlatformMcpRouter {
       {
         description:
           "Pull (return AND consume) every ANSWERED request you've asked via question_ask, your " +
-          "requests-inbox pickup. A \"notice\" entry is NEVER returned (it completes at ask time). Each entry " +
+          "requests-inbox pickup. Scoped to YOUR recycle lineage (you and the sessions you were recycled from " +
+          "or into): another live Lead on the same agent never sees or consumes your answers, but answers left " +
+          "by a predecessor that is no longer live are yours to pull. A \"notice\" entry is NEVER returned (it completes at ask time). Each entry " +
           "carries {questionId, title, type, ...}: a \"decision\"/\"input\" entry has {chosenOption, note} " +
           "(chosenOption is one of the options you offered, or null); a \"permission\" entry has {approved, note, " +
           "scope, expiresAt, lapsed, fulfillment}: `scope`/`expiresAt` are the human's ACTUAL decided grant " +
@@ -3832,11 +3834,11 @@ export class PlatformMcpRouter {
       },
       async () => {
         if (!callerSessionId) return ok({ error: "no caller session" });
-        // Scoped by AGENT LINEAGE, not this exact session id (card f88e91f0) — so a fresh (non-recycle)
-        // successor Lead on the SAME agent still sees decisions its predecessor filed. Deliberately NOT
-        // project-scoped: the reserved Platform project can host several concurrently-LIVE Lead LINEAGES
-        // (recyclePlatformLead's "PER-LINEAGE REPLACEMENT" — create-only, not a global singleton), and
-        // project-scoping would let one Lead's pull consume a sibling Lead's still-pending decision.
+        // Scoped by this session's recycle LINEAGE (db.selectPullableAnswered), with an agent-wide fallback
+        // for rows whose lineage has no live session — so a fresh successor Lead still sees a dead
+        // predecessor's decisions. The reserved Platform project can host several concurrently-LIVE Lead
+        // lineages on ONE agent (recyclePlatformLead's "PER-LINEAGE REPLACEMENT"), so neither project- nor
+        // agent-scope alone is enough: a sibling live Lead's answers are never consumed here.
         const asker = db.getSession(callerSessionId);
         if (!asker) return ok({ error: "session not found" });
         // card 91fef05a: BOUNDED, NO-LOSS pull — see pullQuestionsForAgent's own doc. `remaining` rows

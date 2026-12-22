@@ -12512,30 +12512,54 @@ export class Db {
     })();
   }
   /**
-   * The manager/Lead pull/consume, scoped to an AGENT LINEAGE rather than one exact session id:
+   * The pullable answered rows for `agentId`, narrowed (with `callerSessionId`) to what the caller's
+   * recycle LINEAGE may consume: a row whose own `recycled_from` chain contains the caller, or whose chain
+   * has NO live session (a dead predecessor's row, for a fresh successor). A row owned by a sibling LIVE
+   * lineage on the same agent is left alone. Without `callerSessionId` the scope is the whole agent
+   * (legacy callers/tests only).
    *
-   * @decision f88e91f0
-   * a FRESH (non-recycle) successor on the SAME agent must still see decisions its
-   * predecessor filed.
-   *
-   * Joins through `sessions.agent_id` (a session row persists after exit — only
-   * `deleteSession`, which cascades its questions away first, removes it) rather than `project_id`:
-   * agent-scope is a strict SUBSET of project-scope, and the only one still correct when a project runs
-   * more than one manager/Lead agent concurrently — e.g. the Platform Lead's reserved project, where
-   * multiple Lead LINEAGES can be live at once (see recyclePlatformLead's "PER-LINEAGE REPLACEMENT" doc);
-   * project-scoping there would let one Lead's pull consume a sibling Lead's still-pending decision.
-   * Atomically flips every matched row to 'consumed' in the SAME transaction as the read, exactly like
-   * `pullAnsweredQuestions`. See the decision record for the known GC-ordering limitation this leaves.
+   * @decision f88e91f0 — never widen this to the agent alone for a live caller (siblings share one agent), nor to `project_id`.
    */
-  pullAnsweredQuestionsForAgent(agentId: string, consumedAt: string): Question[] {
+  private selectPullableAnswered(agentId: string, callerSessionId?: string): Question[] {
+    // Card 59fa6403 round 2 (b13df292): a `type:"notice"` row is never `state = 'answered'` at all (it
+    // lands self-terminal in its OWN state, `'notice'`, at ask time) — this query excludes it BY
+    // CONSTRUCTION, with no separate `type` filter needed. Do not re-add one.
+    const rows = (this.db.prepare(
+      `SELECT q.* FROM questions q JOIN sessions s ON s.id = q.session_id
+       WHERE s.agent_id = ? AND ${pullableAnsweredWhere("q")} ORDER BY q.answered_at`,
+    ).all(agentId) as Row[]).map(toQuestion);
+    if (callerSessionId === undefined || rows.length === 0) return rows;
+    const mine = this.recycleLineageIds(callerSessionId);
+    const verdict = new Map<string, boolean>();
+    return rows.filter((q) => {
+      let ok = verdict.get(q.sessionId);
+      if (ok === undefined) {
+        const lineage = this.recycleLineageIds(q.sessionId);
+        ok = [...lineage].some((id) => mine.has(id)) || ![...lineage].some((id) => this.getSession(id)?.processState === "live");
+        verdict.set(q.sessionId, ok);
+      }
+      return ok;
+    });
+  }
+  /** Every session id on `sessionId`'s recycle chain: back to the root via `recycled_from`, then forward
+   *  via {@link getSuccessor}. Cycle-guarded. A halted recycle's link is nulled, so its halves are separate. */
+  private recycleLineageIds(sessionId: string): Set<string> {
+    const ids = new Set<string>([sessionId]);
+    let cur = this.getSession(sessionId);
+    while (cur?.recycledFrom && !ids.has(cur.recycledFrom)) { ids.add(cur.recycledFrom); cur = this.getSession(cur.recycledFrom); }
+    let next = this.getSuccessor(sessionId);
+    while (next && !ids.has(next.id)) { ids.add(next.id); next = this.getSuccessor(next.id); }
+    return ids;
+  }
+  /**
+   * The manager/Lead pull/consume, scoped to an agent (and, with `callerSessionId`, to the caller's recycle
+   * lineage — see {@link selectPullableAnswered}). Atomically flips every matched row to 'consumed' in the
+   * SAME transaction as the read, exactly like `pullAnsweredQuestions`. See the f88e91f0 decision record for
+   * the known GC-ordering limitation this leaves.
+   */
+  pullAnsweredQuestionsForAgent(agentId: string, consumedAt: string, callerSessionId?: string): Question[] {
     return this.db.transaction((): Question[] => {
-      // Card 59fa6403 round 2 (b13df292): a `type:"notice"` row is never `state = 'answered'` at all (it
-      // lands self-terminal in its OWN state, `'notice'`, at ask time) — this query excludes it BY
-      // CONSTRUCTION, with no separate `type` filter needed. Do not re-add one.
-      const rows = (this.db.prepare(
-        `SELECT q.* FROM questions q JOIN sessions s ON s.id = q.session_id
-         WHERE s.agent_id = ? AND ${pullableAnsweredWhere("q")} ORDER BY q.answered_at`,
-      ).all(agentId) as Row[]).map(toQuestion);
+      const rows = this.selectPullableAnswered(agentId, callerSessionId);
       if (rows.length === 0) return rows;
       const flip = this.db.prepare("UPDATE questions SET state = 'consumed', consumed_at = ? WHERE id = ?");
       for (const r of rows) flip.run(consumedAt, r.id);
@@ -12562,14 +12586,10 @@ export class Db {
    */
   pullAnsweredQuestionsForAgentBounded(
     agentId: string, consumedAt: string, budgetChars: number, sizeOf: (q: Question) => number | null,
+    callerSessionId?: string,
   ): { consumed: Question[]; remaining: number } {
     return this.db.transaction((): { consumed: Question[]; remaining: number } => {
-      // A `type:"notice"` row excludes itself (state = 'notice', never 'answered') — same as
-      // pullAnsweredQuestionsForAgent's sibling query above; keep both in sync if this ever changes.
-      const rows = (this.db.prepare(
-        `SELECT q.* FROM questions q JOIN sessions s ON s.id = q.session_id
-         WHERE s.agent_id = ? AND ${pullableAnsweredWhere("q")} ORDER BY q.answered_at`,
-      ).all(agentId) as Row[]).map(toQuestion);
+      const rows = this.selectPullableAnswered(agentId, callerSessionId);
       if (rows.length === 0) return { consumed: rows, remaining: 0 };
       const consumed: Question[] = [];
       let used = 0;
@@ -12592,10 +12612,8 @@ export class Db {
    * `agentId` right now? Same JOIN scope and the SAME {@link pullableAnsweredWhere} fragment, so the restart
    * notice (`wake-impact.hasUnconsumedAnswer`) can never claim an answer `question_pull` cannot deliver.
    */
-  hasPullableAnsweredQuestionForAgent(agentId: string): boolean {
-    return this.db.prepare(
-      `SELECT 1 FROM questions q JOIN sessions s ON s.id = q.session_id WHERE s.agent_id = ? AND ${pullableAnsweredWhere("q")} LIMIT 1`,
-    ).get(agentId) !== undefined;
+  hasPullableAnsweredQuestionForAgent(agentId: string, callerSessionId?: string): boolean {
+    return this.selectPullableAnswered(agentId, callerSessionId).length > 0;
   }
   /**
    * Count of `type:"notice"` rows filed by agent lineage `agentId` with `created_at >= sinceIso` —

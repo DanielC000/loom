@@ -76,7 +76,7 @@ export function hasUnconsumedAnswer(db: Db, id: string): boolean {
   try {
     const agentId = db.getSession(id)?.agentId;
     if (!agentId) return false;
-    return db.hasPullableAnsweredQuestionForAgent(agentId);
+    return db.hasPullableAnsweredQuestionForAgent(agentId, id);
   } catch {
     return true; // defensive: a read fault must never silently drop a real pending answer
   }

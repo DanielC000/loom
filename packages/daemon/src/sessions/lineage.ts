@@ -72,6 +72,40 @@ export function liveLineageSuccessor(db: Db, sessionId: string): Session | null 
 }
 
 /**
+ * The NEWEST live session forward of `sessionId` along its recycle chain (A → B → C returns C when B and
+ * C are both live; `sessionId` itself when nothing forward of it is live). Unlike
+ * {@link liveLineageSuccessor} (first live hit) this keeps walking: a retiring predecessor still live in
+ * its settle window must not win over the successor that now owns the lineage. A HALTED recycle has its
+ * `recycledFrom` link nulled (card `54434e27`), so its two live halves are separate chains and each stays
+ * its own tip. Null when nothing in the forward chain is live.
+ */
+export function liveLineageTip(db: Db, sessionId: string): Session | null {
+  let current: Session | undefined = db.getSession(sessionId);
+  let tip: Session | null = null;
+  const seen = new Set<string>();
+  while (current && !seen.has(current.id)) {
+    seen.add(current.id);
+    if (current.processState === "live") tip = current;
+    current = db.getSuccessor(current.id);
+  }
+  return tip;
+}
+
+/**
+ * Where a Request's answer/dismiss nudge goes (card `c1b61f2c`, refining `f88e91f0`): the live tip of the
+ * ASKING row's own recycle lineage; ONLY when that lineage has no live session at all (a fresh,
+ * non-recycle respawn on the same agent) does it fall back to the agent's newest live session. It never
+ * prefers a sibling live lineage on the same agent over the asker's own — several Leads can be live on
+ * one agent on a dev install. Undefined when neither resolves.
+ */
+export function questionNudgeTarget(db: Db, questionSessionId: string): string | undefined {
+  const tip = liveLineageTip(db, questionSessionId);
+  if (tip) return tip.id;
+  const asker = db.getSession(questionSessionId);
+  return asker ? db.getLiveSessionForAgent(asker.agentId)?.id : undefined;
+}
+
+/**
  * Walk a session's `recycledFrom` chain BACKWARD, from `sessionId` itself out to its lineage root,
  * looking for a per-session-keyed pending op (`${kindPrefix}:${id}`) minted under one of the ancestor
  * ids — the read-side complement to {@link liveLineageSuccessor}'s forward walk, out of `eeb26621`'s

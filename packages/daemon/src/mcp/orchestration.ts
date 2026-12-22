@@ -4710,7 +4710,9 @@ export class OrchestrationMcpRouter {
       {
         description:
           "Pull (return AND consume) every ANSWERED request you've asked via question_ask — your " +
-          "requests-inbox pickup. A \"notice\" entry is NEVER returned here — it completes immediately at " +
+          "requests-inbox pickup. Scoped to YOUR recycle lineage (you and the sessions you were recycled from or " +
+          "into): a sibling live manager on the same agent never sees or consumes your answers, but answers " +
+          "left by a predecessor that is no longer live are yours to pull. A \"notice\" entry is NEVER returned here — it completes immediately at " +
           "ask time, with nothing to pull back. Each entry carries {questionId, title, type, ...}: a \"decision\"/" +
           "\"input\" entry has {chosenOption, note} (chosenOption is one of the options you offered, or " +
           "null); a \"permission\" entry has {approved, note, scope, expiresAt, lapsed, fulfillment} — " +
@@ -4739,9 +4741,9 @@ export class OrchestrationMcpRouter {
         inputSchema: strictShape({}),
       },
       async () => {
-        // Scoped by AGENT LINEAGE, not this exact session id (card f88e91f0) — so a fresh (non-recycle)
-        // successor manager on the SAME agent still sees decisions its predecessor filed, not just a
-        // recycle successor (which reparentQuestions already handles as a fast path).
+        // Scoped by this session's recycle LINEAGE (db.selectPullableAnswered), with an agent-wide fallback
+        // for rows whose lineage has no live session — so a fresh (non-recycle) successor still sees a dead
+        // predecessor's decisions, while a sibling live manager on the same agent never does.
         const asker = db.getSession(managerSessionId);
         if (!asker) return ok({ error: "session not found" });
         // card 91fef05a: BOUNDED, NO-LOSS pull — see pullQuestionsForAgent's own doc. `remaining` rows

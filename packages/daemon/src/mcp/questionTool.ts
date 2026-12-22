@@ -602,6 +602,7 @@ export function pullQuestionsForAgent(
       }
       return JSON.stringify(questionPullItem(q, db, files.get(q.id))).length;
     },
+    callerSessionId,
   );
   return {
     items: consumed.map((q) => questionPullItem(q, db, files.get(q.id))),
