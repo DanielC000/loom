@@ -10,6 +10,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //   (FWD)  forward-only: a rewind and a divergence are refused naming the human path; the HUMAN path still accepts the same state.
 //   (NOPRIOR) no previously trusted sha ⇒ refused.  (ARGS) empty / over-long reason, short expectedTip ⇒ refused.
 //   (NOTICE) a repeat re-adopt refreshes the still-open notice; after a dismiss a fresh one is filed.
+//   (RELBUMP) a release `npm version` porcelain commit outside Loom freezes trust at the next landing; readopt recovers it; (RELBUMP-RAW) the same via a raw update-ref is refused.
 //   (SURF) the tool is on the manager and platform routers and absent from the worker's.  (PLAT) platform success + unknown project.
 // Run: 1) build daemon (pnpm build), 2) node test/mainline-readopt.mjs
 import fs from "node:fs";
@@ -565,6 +566,47 @@ try {
     const r = await call(fx, { expectedTip: tip, reason: "r" });
     check("(CLEARED) the mainline_readopted event names the delivered alert and its evidence", r.ok === true && readoptEvents(fx)[0].detail.discardedAlert?.evidence?.includes("watermark-missing") && readoptEvents(fx)[0].detail.discardedAlert?.to === tip);
     check("(CLEARED) the companion agent-readopt row names it too", fx.mwEvents().some((e) => e.detail.source === "agent-readopt" && e.detail.discardedAlert?.evidence?.includes("watermark-missing")));
+  }
+
+  // ===== (RELBUMP) a release `npm version` commit lands on main outside Loom (docs/releasing.md step 3) =====
+  // Trust is established by a Loom landing; the bump is an outside PORCELAIN commit (`commit:` reflog, no Loom trailer); the NEXT Loom landing
+  // freezes trust (evidence exactly `untrusted-tip-mismatch`); `mainline_readopt` then recovers it; the landing after that stamps trust normally.
+  // Control: the same sequence with the bump written by a raw `update-ref` (empty reflog message) must REFUSE.
+  const freezeEvents = (fx) => fx.mwEvents().filter((e) => e.detail?.source === "landing-trust-freeze");
+  const bumpPackageJson = (repo, version) => {
+    fs.writeFileSync(path.join(repo, "package.json"), JSON.stringify({ name: "x", version }, null, 2) + "\n");
+    commitAll(repo, `${version}`, GIT_ID);
+    return git(repo, "rev-parse", "HEAD");
+  };
+  const land = async (fx, checkedTip, tag) => { const landed = commit(fx.repo, tag); await fx.sessions.advanceMainlineWatermark(fx.projId, "primary", fx.repo, checkedTip, landed, "verified", fx.mgrId, null, null); return landed; };
+  {
+    const { fx, tip0 } = setup("relbump", 0);
+    const L0 = await land(fx, tip0, "rb-l0"); // a Loom landing: trust follows in lockstep
+    check("(RELBUMP) setup: a Loom landing stamped trust at its own tip", fx.trust(fx.main) === L0 && fx.watermark()?.sha === L0);
+    const B = bumpPackageJson(fx.repo, "0.35.0");
+    const L1 = await land(fx, B, "rb-l1");
+    check("(RELBUMP) the landing after the outside bump FREEZES trust at the pre-bump tip while W advances", fx.trust(fx.main) === L0 && fx.watermark()?.sha === L1);
+    check("(RELBUMP) exactly one freeze event, evidence EXACTLY [untrusted-tip-mismatch] (no raw-write tag)", freezeEvents(fx).length === 1 && JSON.stringify(freezeEvents(fx)[0].detail.evidence) === JSON.stringify(["untrusted-tip-mismatch"]));
+    const r = await call(fx, { expectedTip: L1, reason: "only non-Loom commit is the v0.35.0 version bump" });
+    check("(RELBUMP) mainline_readopt recovers it: ok, trust == tip, the blessed range is the bump + the landing", r.ok === true && fx.trust(fx.main) === L1 && r.readopt.previousTrustedSha === L0 && r.readopt.commits.some((c) => c.sha === B && c.subject === "0.35.0"));
+    const L2 = await land(fx, L1, "rb-l2");
+    check("(RELBUMP) the next landing stamps trust normally and files no new freeze", fx.trust(fx.main) === L2 && freezeEvents(fx).length === 1);
+  }
+  {
+    const { fx, tip0 } = setup("relbump-raw", 0);
+    const L0 = await land(fx, tip0, "rbr-l0");
+    // the bump written WITHOUT git porcelain: commit-tree + a bare update-ref (empty reflog message)
+    fs.writeFileSync(path.join(fx.repo, "package.json"), JSON.stringify({ name: "x", version: "0.35.0" }, null, 2) + "\n");
+    git(fx.repo, "add", "package.json");
+    const Braw = git(fx.repo, "commit-tree", git(fx.repo, "write-tree"), "-p", L0, "-m", "0.35.0");
+    git(fx.repo, "update-ref", `refs/heads/${fx.main}`, Braw);
+    git(fx.repo, "reset", "-q", "--hard");
+    const L1 = await land(fx, Braw, "rbr-l1");
+    check("(RELBUMP-RAW) setup: trust froze exactly like the porcelain case", fx.trust(fx.main) === L0 && freezeEvents(fx).length === 1);
+    const before = snapshot(fx);
+    const r = await call(fx, { expectedTip: L1, reason: "claims it is just a version bump" });
+    check("(RELBUMP-RAW) a raw update-ref bump is REFUSED (reflog raw write), never blessed", r.ok === false && r.refused === true && /ref written outside Loom/.test(r.error) && /raw-write/.test(r.error));
+    check("(RELBUMP-RAW) nothing written: trust still frozen, no readopt event", snapshot(fx) === before && fx.trust(fx.main) === L0 && readoptEvents(fx).length === 0);
   }
 
   // ===== (SURF) + (PLAT) =====
