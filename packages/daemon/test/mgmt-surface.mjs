@@ -147,7 +147,7 @@ const updated = await call(M, "agent_update", { agentId: "tM", name: "lead-2", s
 check("agent_update: updates name + startupPrompt", updated.name === "lead-2" && updated.startupPrompt === "new brief" && !updated.error);
 const agentRest = (await get("/api/projects/projM/agents")).find((a) => a.id === "tM");
 check("agent_update: REST reflects the edit", agentRest.name === "lead-2" && agentRest.startupPrompt === "new brief");
-check("agent_update: a missing agent is rejected", (await call(M, "agent_update", { agentId: "nope", name: "x" })).error === "agent not found");
+check("agent_update: a missing agent is rejected", (await call(M, "agent_update", { agentId: "nope", name: "x" })).error?.includes("does not resolve to an existing agent"));
 
 // 3) project_update — structural (name/vaultPath) + a VALID config override.
 const newVaultPath = path.join(os.tmpdir(), "m2");

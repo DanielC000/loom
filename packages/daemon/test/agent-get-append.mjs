@@ -135,10 +135,10 @@ try {
   check("(2) agent_get on an ambiguous prefix errors, naming BOTH candidate ids",
     typeof gAmb.error === "string" && gAmb.error.includes("ambiguous") && gAmb.error.includes(ID_DUP_A) && gAmb.error.includes(ID_DUP_B));
   const gMiss = await call("agent_get", { agentId: "99999999" });
-  check("(2) agent_get on an unknown id/prefix → 'agent not found'", gMiss.error === "agent not found");
+  check("(2) agent_get on an unknown id/prefix → 'does not resolve to an existing agent'", String(gMiss.error).includes("does not resolve to an existing agent"));
   const gForeign = await call("agent_get", { agentId: ID_OTHER });
-  check("(2) agent_get on an agent in ANOTHER project (even the exact full id) → 'agent not found' (no leak)",
-    gForeign.error === "agent not found");
+  check("(2) agent_get on an agent in ANOTHER project (even the exact full id) → 'does not resolve' (no leak: never names the foreign agent or its id)",
+    String(gForeign.error).includes("does not resolve to an existing agent") && !String(gForeign.error).includes("Foreign") && !String(gForeign.error).replace(ID_OTHER, "").includes("deadbeef"));
 
   // ===================== (3) agent_update appendToStartupPrompt CONCATENATES =====================
   const appended = await call("agent_update", { agentId: ID_SOLO, appendToStartupPrompt: "MORE CONTEXT" });
@@ -227,8 +227,8 @@ try {
   check("(7) agent_update on a FOREIGN agent's full id: 'outside your project' (not a leak, not silent)",
     typeof uForeignExact.error === "string" && uForeignExact.error.includes("outside your project"));
   const uForeignPrefix = await call("agent_update", { agentId: "deadbeef", name: "x" });
-  check("(7) agent_update on a FOREIGN agent's id-PREFIX: 'agent not found' (never resolves cross-project)",
-    uForeignPrefix.error === "agent not found");
+  check("(7) agent_update on a FOREIGN agent's id-PREFIX: 'does not resolve' (never resolves cross-project)",
+    String(uForeignPrefix.error).includes("does not resolve to an existing agent"));
 
   const apPrefix = await call("agent_assign_profile", { agentId: "12ab34cd", profileId: "profBrowser" });
   check("(7) agent_assign_profile resolves prefix '12ab34cd' → ID_SOLO", apPrefix.id === ID_SOLO && apPrefix.profileId === "profBrowser" && !apPrefix.error);

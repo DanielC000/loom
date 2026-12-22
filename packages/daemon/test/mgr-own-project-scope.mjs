@@ -123,7 +123,7 @@ try {
   rejects("agent_assign_profile on an agent in ANOTHER project → rejected",
     () => svc.assignAgentProfile("M", "aOther", "profX"), /outside your project/);
   check("agent_assign_profile made NO write to the foreign agent", db.getAgent("aOther").profileId === null);
-  rejects("agent_assign_profile on a MISSING agent → rejected", () => svc.assignAgentProfile("M", "ghost", "profX"), /agent not found/);
+  rejects("agent_assign_profile on a MISSING agent → rejected", () => svc.assignAgentProfile("M", "ghost", "profX"), /does not resolve to an existing agent/);
   const assigned = svc.assignAgentProfile("M", "aMine", "profX");
   check("agent_assign_profile on the manager's OWN agent SUCCEEDS", assigned.profileId === "profX" && db.getAgent("aMine").profileId === "profX");
 
@@ -132,7 +132,7 @@ try {
     () => svc.updateAgentPreset("M", "aOther", { name: "PWNED", startupPrompt: "INJECTED" }), /outside your project/);
   check("agent_update made NO write to the foreign agent",
     db.getAgent("aOther").name === "Platform Lead" && db.getAgent("aOther").startupPrompt === "OTHER");
-  rejects("agent_update on a MISSING agent → rejected", () => svc.updateAgentPreset("M", "ghost", { name: "x" }), /agent not found/);
+  rejects("agent_update on a MISSING agent → rejected", () => svc.updateAgentPreset("M", "ghost", { name: "x" }), /does not resolve to an existing agent/);
   const agUpd = svc.updateAgentPreset("M", "aMine", { name: "Dev 2" });
   check("agent_update on the manager's OWN agent SUCCEEDS", agUpd.name === "Dev 2" && db.getAgent("aMine").name === "Dev 2");
 

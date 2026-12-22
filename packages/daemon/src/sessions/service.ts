@@ -2247,6 +2247,21 @@ function resolveWorkerAgentRef(db: Db, projectId: string, ref: string): WorkerAg
   return { kind: "none" };
 }
 
+/**
+ * The ONE manager-surface agent-ref resolver (worker_spawn, agent_get, agent_update, agent_assign_profile):
+ * {@link resolveWorkerAgentRef}'s order (id → name → slug → id-prefix, all scoped to `projectId`), throwing the
+ * same ambiguity / did-you-mean errors whichever tool called it. `tool` only labels the error text.
+ */
+export function resolveManagerAgentRefInProject(db: Db, projectId: string, ref: string, tool: string): Agent {
+  const r = resolveWorkerAgentRef(db, projectId, ref);
+  if (r.kind === "found") return r.agent;
+  if (r.kind === "ambiguous") {
+    throw new Error(`${tool} agentId '${ref}' is an ambiguous id-prefix — it matches ${r.ids.join(", ")}; pass more characters or the full id`);
+  }
+  const suggestion = suggestAgentRef(db.listAgents(projectId), ref);
+  throw new Error(`${tool} agentId '${ref}' does not resolve to an existing agent${suggestion ? ` — did you mean '${suggestion}'?` : ""}`);
+}
+
 /** Case-insensitive Levenshtein edit distance — dependency-free, deterministic, for the "did you mean" hint. */
 function editDistance(a: string, b: string): number {
   const s = a.toLowerCase();
@@ -11677,15 +11692,7 @@ export class SessionService {
     // it resolves by prefix/name, and failing that the error carries a SHAPE-routed "did you mean" hint (an
     // id-shaped miss never names an unrelated agent). An AMBIGUOUS prefix names the candidate ids, never a pick.
     // Name/slug collisions resolve to the lowest-position agent (see resolveWorkerAgentRef).
-    const resolvedAgent = resolveWorkerAgentRef(this.db, manager.projectId, agentRef);
-    if (resolvedAgent.kind === "ambiguous") {
-      throw new Error(`worker_spawn agentId '${agentRef}' is an ambiguous id-prefix — it matches ${resolvedAgent.ids.join(", ")}; pass more characters or the full id`);
-    }
-    if (resolvedAgent.kind === "none") {
-      const suggestion = suggestAgentRef(this.db.listAgents(manager.projectId), agentRef);
-      throw new Error(`worker_spawn agentId '${agentRef}' does not resolve to an existing agent${suggestion ? ` — did you mean '${suggestion}'?` : ""}`);
-    }
-    const workerAgent = resolvedAgent.agent;
+    const workerAgent = resolveManagerAgentRefInProject(this.db, manager.projectId, agentRef, "worker_spawn");
     // Reject a manager/platform-role rig: a worker must run under a worker (or plain) agent, never a
     // coordination agent. The role is the agent's resolved PROFILE role (resolveProfile — the canonical
     // mechanism); a profile-less agent (Dev/Bugfix/Docs/QA today) resolves to null and is allowed.
@@ -21781,17 +21788,14 @@ export class SessionService {
    * — mirrors agent_get's own-project scoping, so a prefix can never discover a cross-project agent's
    * existence). Ambiguous/none surface the SAME error shape agent_get gives.
    */
-  private resolveManagerAgentRef(managerSessionId: string, ref: string): Agent {
+  private resolveManagerAgentRef(managerSessionId: string, ref: string, tool: string): Agent {
+    // A real full id from ANOTHER project is returned as-is so the caller's requireOwnProject gives its
+    // informative "outside your project" rejection (a write-side-only behaviour; reads never do this).
     const exact = this.db.getAgent(ref);
     if (exact) return exact;
     const ownProjectId = this.db.getSession(managerSessionId)?.projectId;
     if (!ownProjectId) throw new Error("no project for this session");
-    const r = resolveIdPrefix(this.db.listAgents(ownProjectId), ref);
-    if (r.kind === "found") return r.record;
-    if (r.kind === "ambiguous") {
-      throw new Error(`ambiguous agent id-prefix '${ref}' — it matches ${r.ids.join(", ")}; pass more characters or the full id`);
-    }
-    throw new Error("agent not found");
+    return resolveManagerAgentRefInProject(this.db, ownProjectId, ref, tool);
   }
 
   /**
@@ -21869,7 +21873,7 @@ export class SessionService {
    */
   assignAgentProfile(managerSessionId: string, agentId: string, profileId: string | null): Agent & { rebindReach?: AgentRebindReach } {
     this.requireManager(managerSessionId, "agent_assign_profile");
-    const agent = this.resolveManagerAgentRef(managerSessionId, agentId);
+    const agent = this.resolveManagerAgentRef(managerSessionId, agentId, "agent_assign_profile");
     this.requireOwnProject(managerSessionId, agent.projectId, "agent_assign_profile");
     let newProfile: Profile | null = null;
     if (profileId != null) {
@@ -21926,7 +21930,7 @@ export class SessionService {
     patch: { name?: string; startupPrompt?: string; appendToStartupPrompt?: string; replaceInStartupPrompt?: { old: string; new: string } },
   ): Agent & { promptWarning?: string } {
     this.requireManager(managerSessionId, "agent_update");
-    const agent = this.resolveManagerAgentRef(managerSessionId, agentId);
+    const agent = this.resolveManagerAgentRef(managerSessionId, agentId, "agent_update");
     this.requireOwnProject(managerSessionId, agent.projectId, "agent_update");
     // Mode resolution (mutual exclusion + append/occurs-exactly-once-replace) is the SHARED pure
     // algorithm — see resolveStartupPromptEdit's own doc comment for why it's pure and shared across

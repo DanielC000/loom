@@ -5,7 +5,7 @@ import path from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
-import { resolveContextWindow, contextPercentFor, resolveConfig, resolveProfile, QUESTION_STATES, QUESTION_TYPES, type SessionRole, type KanbanColumn, type Session, type OrchestrationEvent, type GateType } from "@loom/shared";
+import { resolveContextWindow, contextPercentFor, resolveConfig, resolveProfile, QUESTION_STATES, QUESTION_TYPES, type SessionRole, type KanbanColumn, type Session, type Agent, type OrchestrationEvent, type GateType } from "@loom/shared";
 import { QUESTION_ASK_INPUT_SHAPE, buildQuestionAsk, finalizeQuestionAsk, appendQuestionAskedEvent, pullQuestionsForAgent, pullResultNote, auditRequestItem, pageRequests, cancelQuestionForAgent, amendQuestionForAgent, resolveQuestionForAgent, resolveOwnerTextForQuestionResolve, applySupersede, noticeOwnerActionAdvisory } from "./questionTool.js";
 import { DEFAULT_REQUESTS_LIST_CAP } from "./audit.js";
 // Card 40f4cae9 — the `fields:[...]` projection carried forward from `tasks_list` (card 23fde5f8): reuse
@@ -23,7 +23,7 @@ import type { PtyHost } from "../pty/host.js";
 import { possibleDuplicateRootLabel, withinKickoffConfirmWindow, kickoffConfirmWindowMs } from "../pty/host.js";
 import type { ToolAttributionResult } from "../pty/tool-attribution.js";
 import type { SessionService, MergeBatchResult } from "../sessions/service.js";
-import { describeBranchRetainedCauseUnverifiableSuffix } from "../sessions/service.js";
+import { describeBranchRetainedCauseUnverifiableSuffix, resolveManagerAgentRefInProject } from "../sessions/service.js";
 import { readTranscript, pageTranscript, lastNTurns, applyAggregateWalkCap, spillableTurnsResponse } from "../sessions/transcript.js";
 import { spillTextIfLarge, spillRowsIfLarge, spillableAgentGet, SPILL_INLINE_BUDGET_CHARS } from "../spill.js";
 import { UsageLimitError } from "../orchestration/usage-awareness.js";
@@ -6532,10 +6532,9 @@ export class OrchestrationMcpRouter {
     // are large, e.g. ~6.6KB for a Code Reviewer rig — inlining every prompt into the fleet view would
     // bloat it), so a manager needing to SEE one agent's full prompt before a safe read-modify-write
     // (agent_update) previously had to fall back to curl'ing the human REST surface. agentId resolution
-    // mirrors worker_spawn/agent_list: exact id, else an unambiguous 8-char id-PREFIX (resolveIdPrefix) —
-    // both scoped to THIS manager's OWN project (agents.find/resolveIdPrefix search only db.listAgents
-    // (projectId) results), so an id from another project simply doesn't match (falls through to
-    // "agent not found", never leaking cross-project existence).
+    // is the shared resolveManagerAgentRefInProject (id → name → slug → id-PREFIX, as worker_spawn), scoped to
+    // THIS manager's OWN project, so an id from another project simply doesn't match (never leaking
+    // cross-project existence).
     server.registerTool(
       "agent_get",
       {
@@ -6552,17 +6551,18 @@ export class OrchestrationMcpRouter {
           "(its appendToStartupPrompt mode lets you add to what you read here without retyping the whole " +
           "prompt, and its replaceInStartupPrompt mode lets you edit one clause mid-document the same way), " +
           "and to check an agent's real provisioning before assuming it from its prompt. agentId " +
-          "accepts the full id OR an unambiguous 8-char id-prefix (same resolution as worker_spawn/" +
-          "agent_list). Your project is derived SERVER-SIDE (you pass no projectId) — an agent outside YOUR " +
-          "project resolves as not-found, same scoping as worker_list/agent_list. Error if unknown or an " +
-          "ambiguous prefix (the error names the candidate ids).",
+          "accepts the full id, an agent NAME (case-insensitive), its SLUG, or an unambiguous 8-char " +
+          "id-prefix, tried in that order — the same resolution as worker_spawn, agent_update and " +
+          "agent_assign_profile. Your project is derived SERVER-SIDE (you pass no projectId) — an agent " +
+          "outside YOUR project resolves as not-found, same scoping as worker_list/agent_list. Error if " +
+          "unknown (with a did-you-mean hint when one is close) or an ambiguous prefix (the error names " +
+          "the candidate ids).",
         inputSchema: strictShape({ agentId: z.string() }),
       },
       async ({ agentId }) => {
         const projectId = db.getSession(managerSessionId)?.projectId;
         if (!projectId) return ok({ error: "no project for this session" });
-        const agents = db.listAgents(projectId);
-        const withResolvedFlags = (a: (typeof agents)[number]) => {
+        const withResolvedFlags = (a: Agent) => {
           const resolved = resolveProfile(a, a.profileId ? db.getProfile(a.profileId) : undefined);
           return {
             ...a,
@@ -6576,14 +6576,13 @@ export class OrchestrationMcpRouter {
         // body — never the host engine's own opaque overflow-spill. Below the cap this is a no-op
         // (byte-identical to before); key is the resolved agent's own id so repeated reads overwrite.
         const spillable = (a: ReturnType<typeof withResolvedFlags>) => spillableAgentGet(managerSessionId, "agent-get-spills", a.id, a);
-        const exact = agents.find((a) => a.id === agentId);
-        if (exact) return ok(spillable(withResolvedFlags(exact)));
-        const r = resolveIdPrefix(agents, agentId);
-        if (r.kind === "found") return ok(spillable(withResolvedFlags(r.record)));
-        if (r.kind === "ambiguous") {
-          return ok({ error: `ambiguous agent id-prefix '${agentId}' — it matches ${r.ids.join(", ")}; pass more characters or the full id` });
+        try {
+          // The ONE shared manager agent-ref resolver (same function worker_spawn/agent_update/
+          // agent_assign_profile use) — project-scoped, so a foreign agent resolves as not-found.
+          return ok(spillable(withResolvedFlags(resolveManagerAgentRefInProject(db, projectId, agentId, "agent_get"))));
+        } catch (e) {
+          return ok({ error: (e as Error).message });
         }
-        return ok({ error: "agent not found" });
       },
     );
 
@@ -6596,9 +6595,9 @@ export class OrchestrationMcpRouter {
           "only ASSIGN a profile a human already created — you cannot create or edit one (profile authoring " +
           "is human-only). A non-existent profileId is rejected. Use this to provision a rig (e.g. assign the " +
           "human-authored 'QA Tester' browser profile) without waiting on a human. The target agent must be in " +
-          "YOUR project (an agent outside it is REJECTED). agentId accepts the full id OR an unambiguous " +
-          "8-char id-prefix (same resolution as agent_get) — an ambiguous prefix errors naming the candidate " +
-          "ids, never resolving to an arbitrary match. REJECTED if the rebind would remove this agent's " +
+          "YOUR project (an agent outside it is REJECTED). agentId accepts the full id, an agent NAME, its " +
+          "SLUG, or an unambiguous 8-char id-prefix (same resolution as agent_get/worker_spawn) — an " +
+          "ambiguous prefix errors naming the candidate ids, never resolving to an arbitrary match. REJECTED if the rebind would remove this agent's " +
           "restrictedTools restriction — that axis can never be silently widened this way. When the rebind " +
           "widens anything else (e.g. a role change), the response carries a `rebindReach` field " +
           "({addedKeys, roleChange?}) — RELAY this to the human; it's the only signal they get.",
@@ -6631,9 +6630,9 @@ export class OrchestrationMcpRouter {
           "has no natural detector; a single-occurrence replace can't silently lose anything else in the " +
           "prompt. Read the current prompt first with agent_get. Passing more than one of the three modes in " +
           "the same call is REJECTED. The target agent must be in YOUR project (an agent outside it is " +
-          "REJECTED). agentId accepts the full id OR an unambiguous 8-char id-prefix (same resolution as " +
-          "agent_get) — an ambiguous prefix errors naming the candidate ids, never resolving to an arbitrary " +
-          "match. Omitted fields are left as-is.",
+          "REJECTED). agentId accepts the full id, an agent NAME, its SLUG, or an unambiguous 8-char " +
+          "id-prefix (same resolution as agent_get/worker_spawn) — an ambiguous prefix errors naming the " +
+          "candidate ids, never resolving to an arbitrary match. Omitted fields are left as-is.",
         inputSchema: strictShape({
           agentId: z.string(),
           name: z.string().optional(),
@@ -6660,8 +6659,8 @@ export class OrchestrationMcpRouter {
           "/api/agents/:id and the Platform Lead's agent_delete: db.deleteAgent cascades the agent's " +
           "sessions/schedules/runs and best-effort drops their transcript snapshots). Refuses while any of " +
           "the agent's sessions is still LIVE (\"stop the fleet first\" — same guard as the human path); stop " +
-          "it first. 404 (\"agent not found\") if the id is unknown. FULL id required (no 8-char prefix — " +
-          "deliberately stricter than agent_update/agent_assign_profile, which accept a prefix, since this " +
+          "it first. 404 (\"agent not found\") if the id is unknown. FULL id required (no name, slug or 8-char prefix — " +
+          "deliberately stricter than agent_update/agent_assign_profile, which accept those, since this " +
           "is a destructive action). Returns { deleted:true, agentId, sessions:<n> }.",
         inputSchema: strictShape({ agentId: z.string() }),
       },
