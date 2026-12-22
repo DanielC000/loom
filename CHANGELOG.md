@@ -4,11 +4,40 @@ All notable changes to Loom (the umbrella `loom` package) are recorded here. The
 
 ## [Unreleased]
 
-### Fixed
-- **The daemon no longer crashes with an access violation (exit 0xC0000005) when a session is stopped on Windows.** node-pty 1.1.0 kept an unlocked global list of its pseudo-terminals that one session's exit-watcher thread edited while another session's stop read it, a use-after-free inside the daemon itself. Loom now ships node-pty 1.2.0-beta.18, which locks that list.
+## [0.34.0] — 2026-12-22
+
+**An agent-capabilities and hardening release.** Agents can now send mail from an account you choose and read Thunderbird folders you allow, managers get project playbooks that surface when a matching report arrives, workers can be parked between rounds, and SSH compute hosts can run your gate and named jobs. Underneath, it closes a long run of path, spoofing and secret-key edge cases, makes rate-limit and recycle recovery far more reliable, and fixes a Windows daemon crash. No breaking changes; every database change is an additive migration that runs on first boot.
+
+### Added
+- **Agents can send mail from an account you choose.** A human grants a session a mail account (SMTP, with an append-only Sent/Drafts copy over IMAP) in either draft-only or send mode through the Profiles REST API; the Profiles page keeps an existing send grant when you edit folders, but a page editor for it is still to come. Sending is held to a recipient allowlist, per-session, per-profile and per-account hourly caps, a duplicate window and a fixed From address; a mail that may have been delivered is counted and never re-sent, and the body is never stored or logged. The owner can read the send ledger. Off by default; humans only.
+- **Agents can read Thunderbird mail folders you pick.** A Profile can grant a session read-only access to chosen folders of your local Thunderbird store (mbox or Maildir), with or without Thunderbird running. Mail text is shown to the agent as untrusted data and never logged. Off by default; humans only.
+- **Project playbooks (trigger checklists).** When a worker report matches a trigger you defined for a project, the manager's next turn shows the matching playbook and asks for a structured answer, with a soft or hard gate. A project's triggers are set through its config, via REST or the Platform Lead; there is no Settings editor yet. Pending hard firings survive a worker recycle.
+- **Park a worker between rounds.** A manager can park a worker and resume it later with its context intact, and a worker can park itself with `park_me`; messages sent to a parked worker are queued for its resume.
+- **SSH compute hosts.** Register hosts in Settings → Hosts and enable them per project: a project's gate can run on a host as an extra Linux leg or as an offloaded `run_gate` self-check (a remote result never counts as the local merge gate), and workers can run human-defined named jobs on a host, with scrubbed logs, one lane per host, and automatic cancellation when the worker ends. A Settings editor manages each host's named jobs.
+- **Inbound webhook endpoints are managed from Settings.**
+- **A project's current-plan file is injected at kickoff**, ranked above project-memory notes, and each project-memory note records the session that wrote it.
+- **Held terminal input is visible and recoverable.** The session page shows why queued messages are not draining and offers the actions that exist: Resume deliveries, discard a stranded terminal draft (after a confirm that shows it), and Recycle for a context-exhausted session even with an empty queue. A manager or the Platform Lead can release a session's modal hold.
+- **Gates and Git pages.** A Gates panel lists and clears merge quarantines, the Git page shows a frozen mainline trust record with a Re-adopt button, and a clear of the usage limit shows when the gate stays held until a restart. Gate refusals name the dirty paths that caused them.
+- **Secret-key safety.** The shell shows a banner while `secret.key` is missing, and Settings tells you when it is present but unreadable. Loom no longer mints a new key while sealed credentials already exist, and never creates one on the decrypt path.
+- **Settings: session-file retention days** for per-session logs and scratch directories, which are now size-bounded.
+- **Worktree reclamation.** Retired and already-landed worktrees are reclaimed instead of leaking, and the GC summaries say which were reclaimed by record.
 
 ### Changed
+- **Security: every path an agent can write that Loom later reads is now bounded and verified.** Skill injection, worktree pointer files, and other worker-writable reads are size-capped and read only when regular files; a worktree's identity is pinned before daemon git writes; a worktree admin entry must point back at its own worktree; and read-only git calls no longer leave `index.lock` behind. Spawns whose denied paths contain glob metacharacters are refused, a relocated Claude config dir's transcripts are denied by real path, and an environment with NUL or `=` smuggling is refused.
+- **Security: relayed and untrusted text can no longer forge Loom frames.** Agent, companion and current-plan text has Loom frames, paste placeholders, invisible characters and lookalikes neutralised before it reaches another session, a SessionStart that reports another session's engine id is refused, and worker-chosen filenames are neutralised in crash-recovery notices.
+- **Security: starting or stopping the daemon against your real home is refused from an agent session, and a second daemon cannot boot on a home another daemon owns.** This includes UNC loopback aliases and symlinked homes, a home swapped mid-boot, and `loom stop`, `restart` and `update`. The loopback secret is written atomically and opened so a swapped-in FIFO cannot hang boot.
 - **node-pty 1.2.0-beta.18 has no winpty fallback**, so spawning fails outright on a Windows host below build 17763, and builds 17763-18308 have ConPTY but are untested and unsupported. The 18309 floor itself is unchanged, and the installer and README now say so.
+- **`served_status` and `GET /api/deploy-status` are bounded** so they answer under load, and Request answer notes are bounded with an oversized one never consumed inline.
+- **Taskless landings take their commit subject from the worker's last non-merge commit**, and a solo landing on a host with no git identity uses the Loom fallback instead of being refused.
+
+### Fixed
+- **The daemon no longer crashes with an access violation (exit 0xC0000005) when a session is stopped on Windows.** node-pty 1.1.0 kept an unlocked global list of its pseudo-terminals that one session's exit-watcher thread edited while another session's stop read it, a use-after-free inside the daemon itself. Loom now ships node-pty 1.2.0-beta.18, which locks that list.
+- **Rate-limit parks recover reliably.** A rate-limited session resumes after a restart or downtime, replays only the turn the cap killed, keeps its queued messages, never shortens a usage reset, and carries its park into recycled managers, workers and companions; a capped manager delivers its recycle handoff first.
+- **Manager and worker recycles keep their place.** A recycled worker is parented to its live manager, a spawn that settles across a manager recycle is owned correctly, a halted manager's recycle stays within the fleet worker cap, and a dead manager's crash episode is closed on a stop.
+- **Terminal input is safer.** The composer stays held after a lone Esc or an uncertain Enter, quoted dialog-footer text no longer raises a false modal hold, and a confirmed raw-terminal owner reply is attributed correctly.
+- **Windows session start-up.** A session whose name contains `cmd.exe` metacharacters now starts on a `.cmd` claude, and a stale engine pid is no longer signalled after a hard stop.
+- **Smaller fixes.** Session id-prefix lookups escape LIKE wildcards, run caps are reserved before a run starts, `POST /api/tasks/:id` passes only allowlisted fields, and a Windows UNC loopback home resolves to one home lock.
+- **Many smaller internal test and reliability fixes** are not listed individually.
 
 ## [0.33.0] — 2026-11-17
 
