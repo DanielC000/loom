@@ -432,9 +432,13 @@ test.describe("Atlas Workspace Terminals node", () => {
     await node(page).locator(".xterm-helper-textarea").first().focus();
     await page.keyboard.type(`echo ${nonce}`);
     await page.keyboard.press("Enter");
+    // Rows are JOINED before counting: the grid cell is narrow and the shell prompt is long, so the
+    // echoed input line soft-wraps mid-nonce into two accessibility rows, and a per-row `includes`
+    // sees the output line only (count 1) even though the command ran. Joining restores the wrapped
+    // echo to one occurrence without merging it into the output line (a prompt/newline row separates them).
     await expect
       .poll(async () => (await node(page).locator(".xterm-accessibility-tree > div").allTextContents())
-        .filter((l) => l.includes(nonce)).length,
+        .join("").split(nonce).length - 1,
         { message: "the typed command never produced output in the shell's pane", timeout: 30_000 })
       .toBeGreaterThanOrEqual(2);
 
