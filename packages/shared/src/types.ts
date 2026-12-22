@@ -2709,6 +2709,14 @@ export const ALL_ORCHESTRATION_EVENT_KINDS = Object.keys(ORCHESTRATION_EVENT_KIN
  *  episode (the session did NOT come back). Shared so the daemon writer and the web label can't drift. */
 export const SESSION_RECOVERED_REASON_INTENDED_STOP = "intended-stop";
 
+/**
+ * `detail.origin` value stamped on an orchestration event the DAEMON wrote on its own (auto-retire, async
+ * landing settle, boot-reconcile, a recycle the manager did not initiate) rather than inside a manager's
+ * own tool call. The idle watcher ignores such an event when deciding whether a manager is "back at the
+ * wheel" (it must not clear an `idle_report('waiting')` snooze). An UNMARKED event keeps counting.
+ */
+export const DAEMON_EVENT_ORIGIN = "daemon";
+
 export interface OrchestrationEvent {
   id: string;
   ts: string;

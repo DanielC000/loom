@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { resolveConfig, resolveContextWindow, columnKeyForRole } from "@loom/shared";
+import { resolveConfig, resolveContextWindow, columnKeyForRole, DAEMON_EVENT_ORIGIN } from "@loom/shared";
 import type { OrchestrationEventKind, Task } from "@loom/shared";
 import type { Db } from "../db.js";
 import type { OrchestrationControl } from "./control.js";
@@ -268,6 +268,8 @@ export class IdleWatcher {
    * a genuinely idle manager produces ~1 line per idle episode, not one per 60s tick.
    */
   private lastSkipReason = new Map<string, string>();
+  /** The manager-initiated event that last re-armed a manager's idle state; named in its next nudge. */
+  private lastResetBy = new Map<string, { kind: string; id: string }>();
   /**
    * Manager/platform nudges accepted-but-QUEUED and not yet delivered, keyed by session id (value = epoch
    * ms the nudge was queued). While an entry exists the manager loop sends no further nudge and counts no
@@ -447,7 +449,10 @@ export class IdleWatcher {
       // fully aware of that earlier activity. Comparing against the later of the two anchors means only
       // activity that happens after the manager's own most recent disposition call can still re-arm it.
       const resetAnchor = this.laterIso(state.lastIdleNudgeAt, state.idleDispositionAt);
-      if (resetAnchor && this.producedActivitySince(m.id, resetAnchor)) {
+      const resettingEvent = resetAnchor ? this.producedActivitySince(m.id, resetAnchor) : undefined;
+      if (resettingEvent) {
+        // In-memory only (losing the label on a restart is acceptable); the nudge below names it.
+        this.lastResetBy.set(m.id, resettingEvent);
         db.resetIdleNudgeState(m.id);
         state = db.getIdleNudgeState(m.id);
         if (!state) { this.logSkipIfChanged(m.id, "no-idle-state"); continue; }
@@ -771,12 +776,14 @@ export class IdleWatcher {
       // covering only one shape. A "not computed" delta is never phrased so it could be mistaken for a
       // measured empty one (DoD-3) — see formatBoardDeltaDigest's own three-way contract.
       const boardDeltaSuffix = ` ${formatBoardDeltaDigest(computeBoardDelta(db, m.id, m.projectId, nonTerminal))}`;
+      const resetBy = this.lastResetBy.get(m.id);
+      const resetBySuffix = resetBy ? ` (Your idle state was last re-armed by your own ${resetBy.kind} event ${resetBy.id.slice(0, 8)}.)` : "";
       // Card a193398f: append the bounded-recheck hint to the MANAGER branches only (they cite the
       // openTodos/stranded/live-worker counts this hint refers to) — the platform (Lead) branch above
       // doesn't surface those counts, so the hint wouldn't make sense appended there.
       const finalMsg = isPlatform
-        ? msg + undocumentedDeferralSuffix + boardDeltaSuffix + (this.linkedFixesLine.get(m.id) ? ` ${this.linkedFixesLine.get(m.id)}` : "")
-        : msg + undocumentedDeferralSuffix + boardDeltaSuffix + IDLE_NUDGE_BOUNDED_HINT;
+        ? msg + undocumentedDeferralSuffix + boardDeltaSuffix + resetBySuffix + (this.linkedFixesLine.get(m.id) ? ` ${this.linkedFixesLine.get(m.id)}` : "")
+        : msg + undocumentedDeferralSuffix + boardDeltaSuffix + resetBySuffix + IDLE_NUDGE_BOUNDED_HINT;
       // Card f6d72db8: use the return value instead of discarding it — mirrors ContextWatcher's own fix
       // (card 49fdcbbc, same enqueueStdin contract). `delivered:true` and `delivered:false, queued:true`
       // both mean the nudge was ACCEPTED (a queued one is held in `pendingNudge` and recorded on delivery,
@@ -811,6 +818,7 @@ export class IdleWatcher {
         this.lastSkipReason.set(m.id, "nudge-not-accepted");
         continue;
       }
+      this.lastResetBy.delete(m.id); // named once, in the nudge it explained
       if (result.delivered) settle(true);
       inEnqueueCall = false;
       if (!result.delivered && !settled) this.pendingNudge.set(m.id, nowMs); // queued: strike + stamp wait for onDeliver
@@ -1290,12 +1298,19 @@ export class IdleWatcher {
     console.log(`[idle-watcher] mcp-silence ${sessionId} shape=${result.shape} stale=${sortedStale.join(",")} fresh=${result.freshRouters.join(",")} staleForMin=${staleForMin}`);
   }
 
-  /** True if the manager appended a genuine orchestration-work event strictly after `sinceIso`. */
-  private producedActivitySince(managerId: string, sinceIso: string): boolean {
+  /**
+   * The first genuine, manager-initiated orchestration-work event strictly after `sinceIso`, else
+   * undefined. An event the daemon wrote itself (`detail.origin === DAEMON_EVENT_ORIGIN` — auto-retire,
+   * async landing settle, boot-reconcile, non-manager recycle) is bookkeeping, never "the manager is back
+   * at the wheel", so it never counts: an UNMARKED event keeps counting (fail-safe default for a new writer).
+   */
+  private producedActivitySince(managerId: string, sinceIso: string): { kind: string; id: string } | undefined {
     for (const e of this.deps.db.listEvents(managerId)) {
-      if (e.ts > sinceIso && ORCH_ACTIVITY_KINDS.has(e.kind)) return true;
+      if (e.ts > sinceIso && ORCH_ACTIVITY_KINDS.has(e.kind) && e.detail?.origin !== DAEMON_EVENT_ORIGIN) {
+        return { kind: e.kind, id: e.id };
+      }
     }
-    return false;
+    return undefined;
   }
 
   /** The later of two nullable ISO timestamps (string comparison is safe for ISO-8601 UTC); null iff both are. */

@@ -136,6 +136,8 @@ try {
   await build(R, { noCommit: true, commit: false });
   const rR = await sessions.workerReport(R.workerId, { status: "done", summary: "review complete — no findings" });
   check("(R) noCommit role done (no noChanges passed): still auto-retired (unchanged behavior)", rR.autoRetired === true && rR.warning === undefined);
+  check("(R) auto-retire stop_worker is stamped origin:daemon (never clears a manager's idle snooze)",
+    db.listEvents(R.mgrId).some((e) => e.kind === "stop_worker" && e.detail?.reason === "no-commit-auto-retire" && e.detail.origin === "daemon"));
   check("(R) noCommit role done: stop_worker event carries trigger:no-commit-role",
     db.listEvents(R.mgrId).some((e) => e.kind === "stop_worker" && e.detail && e.detail.trigger === "no-commit-role"));
 

@@ -15,7 +15,7 @@ import {
 } from "@loom/shared";
 // Card 66b1b40d: its own statement (not folded into the import above). orchestration-mcp-role-guard.mjs now matches the
 // `usesOrchestrationMcp` import as a whole statement, so the split is no longer load-bearing for that guard.
-import { resolveHarnessConfig, harnessDefaultForRole, TASKLESS_WORKTREE_IDLE_RECLAIM_MS } from "@loom/shared";
+import { resolveHarnessConfig, harnessDefaultForRole, TASKLESS_WORKTREE_IDLE_RECLAIM_MS, DAEMON_EVENT_ORIGIN } from "@loom/shared";
 import type { SessionModalHold, SessionDrainBlock, MailAccess } from "@loom/shared";
 import { CODEX_RESTRICTED_TOOLS_REASON, codexIncompatibilities, TRANSCRIPT_ROOT_DENY_ROLES, codexTranscriptRoleForcedClaudeReason, isForcedRoleFreshStart, type CodexCompatInput, type CodexIncompatibility } from "../profiles/codex-compat.js";
 import { agentAssignableProfileError, agentRebindRestrictedToolsWideningError, agentCredentialGrantRoleChangeOnRebindError, boundAgentCredentialGrantRoleChangeError, explicitRoleGrantCarryoverError, sessionSkillsForRole, lockedRoleSkillsDroppedReason } from "../profiles/validate.js";
@@ -18544,7 +18544,7 @@ export class SessionService {
         this.db.appendEvent({
           id: randomUUID(), ts: new Date().toISOString(),
           managerSessionId: managerSessionId ?? "", workerSessionId, taskId, kind: "stop_worker",
-          detail: { reason: "no-commit-auto-retire", trigger: autoRetireTrigger },
+          detail: { reason: "no-commit-auto-retire", trigger: autoRetireTrigger, origin: DAEMON_EVENT_ORIGIN },
         });
         this.retireWorkerSession(workerSessionId, `auto_retire:${autoRetireTrigger}`);
         // @decision ce7d99bb — a BOUNDED wait for the worker's turn to end NATURALLY, never a flat
@@ -23191,7 +23191,10 @@ export class SessionService {
     // merge" discipline (gate-semaphore.ts).
     const evt = (kind: OrchestrationEvent["kind"], detail?: Record<string, unknown>) => this.db.appendEvent({
       id: randomUUID(), ts: new Date().toISOString(), managerSessionId, workerSessionId, taskId, kind,
-      detail: { ...detail, opId: thisOpId, fallbackOfBatchOpId },
+      // `origin` — every kind this closure writes (merge_rejected, build_gate*, merge_cancelled,
+      // merge_landing_started) is the SETTLE of the confirm op, which keeps running after the manager's
+      // call returns `pending`; none of it is the manager acting, so none may clear an idle snooze.
+      detail: { ...detail, opId: thisOpId, fallbackOfBatchOpId, origin: DAEMON_EVENT_ORIGIN },
     });
     // kind:"agent" — a merge-rejection result names a specific worker/task and requires distinct manager
     // action (recover a commit, re-task, rebase); it must never be mashed with an unrelated turn.
@@ -27111,7 +27114,9 @@ export class SessionService {
         for (const b of branchIdentities) if (b.taskId) this.markMergeInFlightForTask(b.taskId, opId);
         const evtBatch = (kind: OrchestrationEvent["kind"], detail?: Record<string, unknown>) => this.db.appendEvent({
           id: randomUUID(), ts: new Date().toISOString(), managerSessionId, kind,
-          detail: { ...detail, opId, branches: branchIdentities },
+          // `origin`: the batch op's settle outcome (build_gate here), written after `merge_batch` returned
+          // `pending` — never the manager acting, so it must not clear an idle snooze.
+          detail: { ...detail, opId, branches: branchIdentities, origin: DAEMON_EVENT_ORIGIN },
         });
 
         // DURABLE TOMBSTONE (card be260976; MOVED to the top of the closure by card 92eeb319): minted once, before ANY work (worktree cut,
@@ -27621,7 +27626,7 @@ export class SessionService {
                 try {
                   this.db.appendEvent({
                     id: randomUUID(), ts: new Date().toISOString(), managerSessionId, workerSessionId: c.workerSessionId,
-                    taskId: c.taskId, kind: "merge_landing_started", detail: { opId, batch: true },
+                    taskId: c.taskId, kind: "merge_landing_started", detail: { opId, batch: true, origin: DAEMON_EVENT_ORIGIN },
                   });
                 } catch (err) { console.warn(`[merge-batch] appendEvent(merge_landing_started) failed for worker ${c.workerSessionId.slice(0, 8)} (non-fatal): ${err instanceof Error ? err.message : String(err)}`); }
               }
@@ -27722,7 +27727,7 @@ export class SessionService {
               try {
                 this.db.appendEvent({
                   id: randomUUID(), ts: new Date().toISOString(), managerSessionId, workerSessionId: lb.workerSessionId,
-                  taskId: lb.taskId, kind: "merge_landing_aborted", detail: { opId, batch: true, reason: "batch_ff_refused", batchReason: result.reason },
+                  taskId: lb.taskId, kind: "merge_landing_aborted", detail: { opId, batch: true, reason: "batch_ff_refused", batchReason: result.reason, origin: DAEMON_EVENT_ORIGIN },
                 });
               } catch (err) { console.warn(`[merge-batch] appendEvent(merge_landing_aborted) failed for worker ${lb.workerSessionId.slice(0, 8)} (non-fatal): ${err instanceof Error ? err.message : String(err)}`); }
             }
@@ -32638,7 +32643,7 @@ export class SessionService {
           const mergeDoneSeq = this.db.appendEvent({
             id: randomUUID(), ts: new Date().toISOString(),
             managerSessionId: args.managerSessionId, workerSessionId: args.workerSessionId,
-            taskId: args.taskId, kind: "merge_done", detail: { branch: args.branch, repoKey: args.repoKey, ...(args.mergedSha ? { mergedSha: args.mergedSha } : {}), ...(args.gateSkipReason ? { skipReason: args.gateSkipReason } : {}), ...(args.overrideReason !== undefined ? { overrideReason: args.overrideReason } : {}), ...(args.redSelfCheckOpId ? { redSelfCheckOpId: args.redSelfCheckOpId } : {}), ...(args.gateProvenance ? { gateProvenance: args.gateProvenance } : {}),...(args.gateSkipped ? { gateSkipped: args.gateSkipped, landedSha: args.attributedSha ?? args.mergedSha ?? null } : {}), ...(args.cutBaseUnknown ? { cutBaseUnknown: true } : {}), ...(args.ungatedAtLanding !== undefined ? { ungatedAtLanding: args.ungatedAtLanding } : {}) },
+            taskId: args.taskId, kind: "merge_done", detail: { branch: args.branch, repoKey: args.repoKey, ...(args.mergedSha ? { mergedSha: args.mergedSha } : {}), ...(args.gateSkipReason ? { skipReason: args.gateSkipReason } : {}), ...(args.overrideReason !== undefined ? { overrideReason: args.overrideReason } : {}), ...(args.redSelfCheckOpId ? { redSelfCheckOpId: args.redSelfCheckOpId } : {}), ...(args.gateProvenance ? { gateProvenance: args.gateProvenance } : {}),...(args.gateSkipped ? { gateSkipped: args.gateSkipped, landedSha: args.attributedSha ?? args.mergedSha ?? null } : {}), ...(args.cutBaseUnknown ? { cutBaseUnknown: true } : {}), ...(args.ungatedAtLanding !== undefined ? { ungatedAtLanding: args.ungatedAtLanding } : {}), origin: DAEMON_EVENT_ORIGIN },
           });
           args.onMergeDoneAppended?.(args.branch, args.repoKey, mergeDoneSeq);
         }
@@ -32754,7 +32759,7 @@ export class SessionService {
         id: randomUUID(), ts: new Date().toISOString(),
         managerSessionId: s.parentSessionId ?? "", workerSessionId: s.id,
         taskId, kind: "merge_done",
-        detail: { branch: null, repoKey: s.repoKey ?? null, reconciled: true, staleGenerationAttributed: true, attributedLandedSha: attribution.sha },
+        detail: { branch: null, repoKey: s.repoKey ?? null, reconciled: true, staleGenerationAttributed: true, attributedLandedSha: attribution.sha, origin: DAEMON_EVENT_ORIGIN },
       });
       // eslint-disable-next-line no-console
       console.info(`[reconcile] worker ${s.id} stale-generation own-landing — ATTRIBUTED to ${attribution.sha.slice(0, 8)} via ${attribution.via} (never touching the shared branch/worktree)`);
@@ -34080,7 +34085,7 @@ export class SessionService {
         // @decision 9ac3a739 — stamp THIS row's own resolved repoKey (round 3, item 2): an omitted
         // repoKey writes a legacy-shaped row that `latestEventSeqForBranch`'s own repo scope would
         // wrongly match from ANY repo, defeating the scoping this fix just added above.
-        taskId: s.taskId, kind: "merge_done", detail: { branch: s.branch ?? null, reconciled: true, repoKey: repoScope },
+        taskId: s.taskId, kind: "merge_done", detail: { branch: s.branch ?? null, reconciled: true, repoKey: repoScope, origin: DAEMON_EVENT_ORIGIN },
       });
       // @decision dd494a9b — keep A2's OWN fresh map live too: a LATER session in THIS SAME A2 pass may
       // share this branch (two A2-eligible rows, same branch+repoKey, neither with a merge_done yet).

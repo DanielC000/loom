@@ -927,6 +927,59 @@ const DROPPED_BOARD = {
   cleanup(e);
 }
 
+// Card 51f7cb4c — a DAEMON-written event (detail.origin:"daemon") after the idle_report('waiting') must NOT
+// clear the snooze; a manager-initiated one still does, and the resulting nudge names the resetting event.
+function seedSnoozedAfterDisposition(e, id) {
+  seedManager(e, id, { idleMin: 45 });
+  e.db.recordIdleNudge(id, minutesAgo(60));
+  e.db.resetIdleNudgeState(id);
+  e.db.setIdleNudgePolicy(id, "snoozed", minutesAgo(-1395));
+  e.db.stampIdleDispositionAt(id, minutesAgo(45)); // idle_report call at -45m
+}
+for (const [label, kind, detail] of [
+  ["auto-retire stop_worker", "stop_worker", { reason: "no-commit-auto-retire", trigger: "done", origin: "daemon" }],
+  ["async landing merge_done", "merge_done", { branch: "b", origin: "daemon" }],
+  ["async landing merge_rejected", "merge_rejected", { reason: "x", origin: "daemon" }],
+  ["async landing build_gate", "build_gate", { passed: true, origin: "daemon" }],
+  ["batch merge_landing_started", "merge_landing_started", { batch: true, origin: "daemon" }],
+]) {
+  const e = makeEnv();
+  const id = `mgr-daemon-${kind}`;
+  seedSnoozedAfterDisposition(e, id);
+  e.db.appendEvent({ id: randomUUID(), ts: minutesAgo(40), managerSessionId: id, kind, detail });
+  e.watcher.tick(NOW);
+  const s = e.db.getIdleNudgeState(id);
+  check(`(12e) daemon-stamped ${label} inside a snooze does NOT clear it (stays 'snoozed')`, s?.policy === "snoozed");
+  check(`(12e) daemon-stamped ${label} inside a snooze → no nudge`, e.enqueued.length === 0);
+  cleanup(e);
+}
+// Negative control for (12e): the SAME auto-retire event WITHOUT the daemon stamp (the pre-fix shape) clears it.
+{
+  const e = makeEnv();
+  seedSnoozedAfterDisposition(e, "mgr-unstamped");
+  e.db.appendEvent({ id: randomUUID(), ts: minutesAgo(40), managerSessionId: "mgr-unstamped", kind: "stop_worker", detail: { reason: "no-commit-auto-retire", trigger: "done" } });
+  e.watcher.tick(NOW);
+  check("(12f) control: the same stop_worker WITHOUT the daemon stamp still clears the snooze", e.db.getIdleNudgeState("mgr-unstamped")?.policy === "watching");
+  cleanup(e);
+}
+// A manager-initiated event (unmarked) inside a snooze still clears it, and the nudge names it.
+{
+  const e = makeEnv();
+  seedSnoozedAfterDisposition(e, "mgr-own-activity");
+  const evId = "abcdef12-0000-4000-8000-000000000000";
+  e.db.appendEvent({ id: randomUUID(), ts: minutesAgo(41), managerSessionId: "mgr-own-activity", kind: "stop_worker", detail: { reason: "no-commit-auto-retire", origin: "daemon" } });
+  e.db.appendEvent({ id: evId, ts: minutesAgo(40), managerSessionId: "mgr-own-activity", kind: "message_worker", detail: {} });
+  e.watcher.tick(NOW);
+  check("(12g) a manager-initiated message_worker inside a snooze still clears it", e.db.getIdleNudgeState("mgr-own-activity")?.policy === "watching");
+  const text = e.enqueued[0]?.text ?? "";
+  check("(12h) the nudge names the resetting event's kind", /message_worker event/.test(text));
+  check("(12h) the nudge names the resetting event's id (not the earlier daemon-stamped one)", text.includes("abcdef12"));
+  e.enqueued.length = 0;
+  e.watcher.tick(new Date(NOW.getTime() + 61 * 60_000));
+  check("(12h) the label is not repeated once the nudge it explained was sent", !(e.enqueued[0]?.text ?? "").includes("abcdef12"));
+  cleanup(e);
+}
+
 // ============================ (13) only managers; not live ============================
 {
   const e = makeEnv();

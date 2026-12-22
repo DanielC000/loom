@@ -120,6 +120,7 @@ try {
   check("(1) crash-scenario merge_request now resolved (a terminal event exists)", workerHasTerminal(C.workerId));
   const reconciledEvt = db.listEventsForWorker(C.workerId).find((e) => e.kind === "merge_done");
   check("(1) crash-scenario merge_done is flagged reconciled", reconciledEvt?.detail?.reconciled === true);
+  check("(1) crash-scenario merge_done is stamped origin:daemon (never clears a manager's idle snooze)", reconciledEvt?.detail?.origin === "daemon");
 
   // The genuinely-pending review is LEFT ALONE.
   check("(1) pending-scenario got NO merge_done (not spuriously resolved)", workerMergeDoneCount(P.workerId) === 0);
