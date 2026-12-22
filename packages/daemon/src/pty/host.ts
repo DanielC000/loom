@@ -13255,6 +13255,16 @@ export class PtyHost {
   }
 
   /**
+   * {@link pendingAgentCount} minus the entries whose `logicalId` is in `excludeLogicalIds` — park_me's
+   * queued-direction check passes the logical ids of the manager's explicitly-FYI messages so an
+   * informational note never blocks a park. Same peek-only semantics; 0 for a dead/unknown session.
+   */
+  pendingAgentCountExcluding(sessionId: string, excludeLogicalIds: ReadonlySet<string>): number {
+    return (this.findAnyLive(sessionId)?.pending ?? [])
+      .filter((m) => m.kind === "agent" && !(m.logicalId !== undefined && excludeLogicalIds.has(m.logicalId))).length;
+  }
+
+  /**
    * CONSUME a session's queued (not-yet-delivered) inbound messages: return them in FIFO order AND
    * CLEAR the queue, so they will NOT also drain later as injected turns. This is the manager's
    * pull-its-own-inbox path (the inbox_pull tool) — strictly better than waiting for drainPending,

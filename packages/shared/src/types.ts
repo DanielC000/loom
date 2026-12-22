@@ -1517,6 +1517,10 @@ export type OrchestrationEventKind =
   // fresh one). Either way the task is kept in_progress (not moved to review). Composes with the
   // divergent-branch merge_rejected.
   | "worker_report_rejected"
+  // Card 92cb981d: closes a HELD pending-direction refusal — `detail.outcome` is "filed" (the daemon re-filed
+  // the held done), "refused" (the replay was itself refused), or "superseded" (the worker amended it first).
+  // Audit-only marker, same posture as worker_report_rejected's own membership below.
+  | "worker_report_held_resolved"
   | "wake_scheduled" | "wake_fired" | "wake_dropped" | "idle_report" | "idle_escalated"
   // Context-recycle ESCALATION (ContextWatcher): a context-heavy manager (over `recycleAtContextRatio`)
   // slept through `maxUnansweredRecycleNudges` consecutive recycle nudges without handing off → the
@@ -2634,7 +2638,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   kill_switch: true, schedule_fired: true, build_gate_retry_attempt: true, build_gate_retry: true,
   build_gate_single_file_retry: true, build_gate_single_file_retry_attempt: true, schedule_fire_failed: true, schedule_fire_deferred: true,
   schedule_fire_missed: true,
-  worker_report_rejected: true, wake_scheduled: true, wake_fired: true, wake_dropped: true,
+  worker_report_rejected: true, worker_report_held_resolved: true, wake_scheduled: true, wake_fired: true, wake_dropped: true,
   idle_report: true, idle_escalated: true, context_escalated: true, context_blind_turn: true, context_emergency_interrupt: true,
   worker_context_high: true, worker_context_interrupt: true,
   give_up_recovery_escalated: true, worker_stuck: true, mcp_silence_detected: true,

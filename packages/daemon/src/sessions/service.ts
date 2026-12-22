@@ -10802,7 +10802,7 @@ export class SessionService {
         // DURABLE `resolveQueuedMessage` call above keeps `sender` raw for attribution, unaffected.
         }, route, kind, undefined, undefined, undefined, sender, {
           giveUpHeldUntil,
-          onGiveUpExhausted: () => this.handleGiveUpExhausted(recipientId, text, msgId, rootMsgId, chainDepth, sender, e.taskId ?? null, kind, reportEventId, joinedOntoParkedRoot),
+          onGiveUpExhausted: () => this.handleGiveUpExhausted(recipientId, text, msgId, rootMsgId, chainDepth, sender, e.taskId ?? null, kind, reportEventId, joinedOntoParkedRoot, e.detail?.fyi === true),
           logicalId: rootMsgId, // card 4a0af485 CR follow-up #6 — `rootMsgId` was already read back three lines above but never threaded through; without it a redrive self-minted a FRESH logicalId, breaking chain identity (and this card's own content-match correlation) across a restart
           reportEventId, // card d09d58e7 — restore the tag onto the re-enqueued entry itself so `purgeQueuedByReportEventIds` can match a redriven copy exactly like a fresh one
         },
@@ -13437,10 +13437,21 @@ export class SessionService {
     if (!this.pty.isAlive(worker.id)) return { reason: "not-live", message: "this worker has no live process to park" };
     if (!opts.ignoreBusy && this.pty.isBusy(worker.id)) return { reason: "busy", message: "the worker is mid-turn; wait for it to go idle (or worker_redirect it first), or have it call park_me" };
     const managerId = worker.parentSessionId;
+    // Card 92cb981d: a message the manager explicitly marked FYI (`worker_message` `intent:"fyi"`) is not
+    // direction, so it never counts here — neither its durable row nor its live-queue entry.
+    const unresolved = this.db.listUnresolvedQueuedMessagesForWorker(worker.id);
     const queued = managerId
-      ? this.db.listUnresolvedQueuedMessagesForWorker(worker.id).filter((e) => e.detail?.sender === managerId).length
+      ? unresolved.filter((e) => e.detail?.sender === managerId && e.detail?.fyi !== true).length
       : 0;
-    if (queued > 0 || this.pty.pendingAgentCount(worker.id) > 0) return { reason: "queued-direction", message: "the worker has queued, unconsumed direction; let it drain and act on it first" };
+    const fyiIds = new Set<string>();
+    for (const e of unresolved) {
+      if (e.detail?.fyi !== true) continue;
+      for (const k of ["rootMsgId", "msgId"] as const) { const v = e.detail?.[k]; if (typeof v === "string") fyiIds.add(v); }
+    }
+    const liveAgentPending = fyiIds.size > 0 && typeof this.pty.pendingAgentCountExcluding === "function"
+      ? this.pty.pendingAgentCountExcluding(worker.id, fyiIds)
+      : this.pty.pendingAgentCount(worker.id);
+    if (queued > 0 || liveAgentPending > 0) return { reason: "queued-direction", message: "the worker has queued, unconsumed direction; let it drain and act on it first" };
     if (this.hasLiveGateForSession(worker.id)) return { reason: "gate-in-flight", message: "a gate run (self-check or merge) is live for this worker; park after it settles" };
     if (worker.taskId && this.mergeInFlightOpIdForTask(worker.taskId)) return { reason: "merge-in-flight", message: "a merge for this worker's task is in flight; park after it settles" };
     // A park stops the pty, and a session end cancels its jobs; refuse rather than silently kill the job.
@@ -13736,11 +13747,19 @@ export class SessionService {
    * `hasAmbiguousMatch`, so the safety does not depend on a manager remembering to pass this.
    */
   messageWorker(
-    managerSessionId: string, workerSessionId: string, text: string, resendOf?: string,
+    managerSessionId: string, workerSessionId: string, text: string, resendOf?: string, opts: { fyi?: boolean } = {},
   ): EnqueueResult & { msgId: string; advisory?: string; contextWarning?: string } {
     const worker = this.db.getSession(workerSessionId);
     if (!worker || worker.parentSessionId !== managerSessionId) throw new Error("not your worker");
-    const framed = frameFromManager(text);
+    const fyi = opts.fyi === true;
+    // @decision 92cb981d — an FYI may only re-send an FYI root: resending onto a directive's root would share its
+    // logicalId and so exempt that directive from the guards. Unknown roots fail closed.
+    if (fyi && resendOf) {
+      const root = this.db.listEventsForWorkerKinds(workerSessionId, ["session_message_queued", "message_worker"])
+        .find((e) => e.detail?.msgId === resendOf || e.detail?.rootMsgId === resendOf);
+      if (!root || root.detail?.fyi !== true) throw new Error("intent:\"fyi\" cannot re-send an earlier directive (or an unknown message): send it without intent, or as a fresh FYI");
+    }
+    const framed = frameFromManager(text, fyi ? "fyi" : undefined);
     // Card 21a281b6: mint captured HERE, before enqueue — never baked into `framed` itself (see
     // enqueueDurableMessage's own `mintedAtWallClock` doc for why: `hasAmbiguousMatch`'s resend auto-join
     // compares this exact `framed` text, and a non-deterministic timestamp inside it would break that).
@@ -13748,7 +13767,7 @@ export class SessionService {
     // Durable-tracked: if the worker is busy the message is HELD in its FIFO and persisted as
     // `session_message_queued` so a sender death / daemon restart can't drop it (card 2ca18433).
     let effectiveRoot: string | undefined;
-    const r = this.enqueueDurableMessage(workerSessionId, framed, { sender: managerSessionId, taskId: worker.taskId ?? null, resendOf, mintedAtWallClock, onRootResolved: (root) => { effectiveRoot = root; } });
+    const r = this.enqueueDurableMessage(workerSessionId, framed, { sender: managerSessionId, taskId: worker.taskId ?? null, resendOf, mintedAtWallClock, fyi, onRootResolved: (root) => { effectiveRoot = root; } });
     // Card 343441bd: `msgId` (always minted — see enqueueDurableMessage's doc) lets the staleDirective
     // projection find THIS directive later. `turnSeqAtDelivery` is stamped HERE only on the immediate-
     // delivery path (r.delivered — `worker.turnSeq` was already read above and submit() itself never
@@ -13768,7 +13787,7 @@ export class SessionService {
       managerSessionId, workerSessionId, taskId: worker.taskId ?? null, kind: "message_worker",
       // `rootMsgId` stamped ONLY on the delivered path: the held path's `session_message_queued` row already
       // carries it, and a delivered dispatch writes no such row (see suppressMootParkNotice's effectiveRootOf).
-      detail: r.delivered ? { msgId: r.msgId, turnSeqAtDelivery: worker.turnSeq ?? 0, ...(effectiveRoot ? { rootMsgId: effectiveRoot } : {}) } : { msgId: r.msgId },
+      detail: { ...(r.delivered ? { msgId: r.msgId, turnSeqAtDelivery: worker.turnSeq ?? 0, ...(effectiveRoot ? { rootMsgId: effectiveRoot } : {}) } : { msgId: r.msgId }), ...(fyi ? { fyi: true } : {}) },
     });
     // Card 17576ca3: dispatch-time advisory, computed once off the row fetched above (synchronous call,
     // so its ctxInputTokens can't change out from under us) and attached to whichever return path below
@@ -14227,6 +14246,10 @@ export class SessionService {
        *  (pty/host.ts) — see that field's doc. Only `deliverRedirect`'s `redirectWorkerForContextInterrupt`
        *  caller passes `true`; every other caller omits it, byte-identical to before this field existed. */
       headInsert?: boolean;
+      /** @decision 92cb981d — the manager explicitly marked this message FYI (`worker_message` `intent:"fyi"`):
+       *  persisted on the durable row so the done-guard and `parkRefusal` skip it. NOT the drain `kind`
+       *  ("warning"/"agent") above — a different axis; an FYI is still `kind:"agent"`. */
+      fyi?: boolean;
       /** Receives the EFFECTIVE `rootMsgId` this dispatch resolved to (own id, `resendOf`, or an auto-join),
        *  so a caller whose own event is the ONLY durable trace of an immediately-DELIVERED dispatch (no
        *  `session_message_queued` row is written then) can stamp it — `suppressMootParkNotice`'s
@@ -14302,7 +14325,7 @@ export class SessionService {
       // mapping now happens inside `enqueueStdin`, not here.
       ctx.route, kind, undefined, undefined, undefined, ctx.sender, {
         giveUpHeldUntil: ctx.giveUpHeldUntil,
-        onGiveUpExhausted: () => this.handleGiveUpExhausted(recipientId, framedText, msgId, rootMsgId, chainDepth, ctx.sender, ctx.taskId ?? null, kind, ctx.reportEventId, joinedOntoParkedRoot),
+        onGiveUpExhausted: () => this.handleGiveUpExhausted(recipientId, framedText, msgId, rootMsgId, chainDepth, ctx.sender, ctx.taskId ?? null, kind, ctx.reportEventId, joinedOntoParkedRoot, ctx.fyi === true),
         logicalId: rootMsgId, // card 4a0af485 — unifies PtyHost's own per-enqueue id with this chain's cross-remint identity
         mintedAtWallClock: ctx.mintedAtWallClock,
         reportEventId: ctx.reportEventId,
@@ -14340,7 +14363,7 @@ export class SessionService {
           // `neverWritten` — the host reported "session-dead" (no live pty: parked / stopped / exited), so this
           // text has provably never been written to any engine. The redrive keys its possible-duplicate framing
           // on it (see redriveQueuedMessage); absent on a held-on-a-live-pty row, which stays ambiguous.
-          detail: { msgId, text: framedText, sender: ctx.sender, kind, rootMsgId, chainDepth, giveUpHeldUntil: ctx.giveUpHeldUntil, route: ctx.route, reportEventId: ctx.reportEventId, joinedOntoParkedRoot, ...(r.reason === "session-dead" ? { neverWritten: true } : {}) },
+          detail: { msgId, text: framedText, sender: ctx.sender, kind, rootMsgId, chainDepth, giveUpHeldUntil: ctx.giveUpHeldUntil, route: ctx.route, reportEventId: ctx.reportEventId, joinedOntoParkedRoot, ...(ctx.fyi ? { fyi: true } : {}), ...(r.reason === "session-dead" ? { neverWritten: true } : {}) },
         });
       } catch (e) {
         // Append the cause's own message — every existing catch site that logs `(e as Error).message`
@@ -14464,6 +14487,7 @@ export class SessionService {
     // @decision a5987cf3 — true for the dispatch that itself joined onto an ALREADY-parked root, OR a
     // re-mint descending from it. ONLY overrides "duplicate-parked" below; never the write bypass.
     joinedOntoParkedRoot = false,
+    fyi = false, // @decision 92cb981d — carried verbatim across a re-mint so an FYI never turns into direction
   ): void {
     if (chainDepth < GIVE_UP_REMINT_LIMIT) {
       // Re-mint FIRST so `remintedAs` below is the REAL new msgId (enqueueDurableMessage mints its own,
@@ -14484,6 +14508,7 @@ export class SessionService {
       const reminted = this.enqueueDurableMessage(recipientId, framePossibleDuplicate(text, rootMsgId), {
         sender, taskId, kind, rootMsgId, chainDepth: chainDepth + 1, giveUpHeldUntil: Date.now() + GIVE_UP_HOLD_MS + giveUpHoldExtraMs(text.length), reportEventId,
         joinedOntoParkedRoot, // card a5987cf3 — carry forward across this re-mint; see ctx field's own doc
+        fyi,
       });
       // eslint-disable-next-line no-console
       console.warn(`[give-up] ${recipientId} message ${msgId} (root ${rootMsgId}, chainDepth ${chainDepth}) exhausted its in-session budget — re-minted as ${reminted.msgId} (attempt ${chainDepth + 1}/${GIVE_UP_REMINT_LIMIT})`);
@@ -14875,6 +14900,134 @@ export class SessionService {
     }, this.workerReportNudgeDelayMs);
     timer.unref?.();
     this.workerReportNudgeTimers.set(workerSessionId, timer);
+  }
+
+  /** Worker ids with a held-report replay in flight (claim-first, so an idle edge can never double-file). */
+  private readonly heldReplayInFlight = new Set<string>();
+
+  /**
+   * Re-file a worker's HELD done report at its idle edge; null when nothing is held or the conditions
+   * (a turn since the hold, no unconsumed non-FYI direction, no later report) are unmet.
+   * @decision 92cb981d — bound to this worker SESSION id, derived from durable events; never filed into a recycled successor.
+   */
+  async tryFileHeldReport(workerSessionId: string): Promise<"filed" | "refused" | null> {
+    if (this.heldReplayInFlight.has(workerSessionId)) return null;
+    const w = this.db.getSession(workerSessionId);
+    if (!w || w.role !== "worker" || w.archivedAt || !w.parentSessionId || !w.taskId) return null;
+    const events = this.db.listEventsForWorkerKinds(workerSessionId, ["worker_report_rejected", "worker_report", "worker_report_held_resolved", "redirect_worker"]);
+    let heldIdx = -1;
+    for (let i = events.length - 1; i >= 0; i--) {
+      const e = events[i]!;
+      if (e.kind === "worker_report_held_resolved" || e.kind === "worker_report") break; // a later report/resolution closes the episode
+      if (e.kind === "worker_report_rejected" && e.taskId === w.taskId) {
+        if (e.detail?.held === true) heldIdx = i;
+        break; // only the LATEST refusal can be held; an older one was superseded by it
+      }
+    }
+    if (heldIdx < 0) return null;
+    const held = events[heldIdx]!;
+    const heldAtMs = Date.parse(held.ts);
+    const turnStartedAt = this.workerTurnStartedAtMs.get(workerSessionId);
+    if (turnStartedAt === undefined || turnStartedAt <= heldAtMs) return null; // no turn since the hold yet
+    const managerId = w.parentSessionId;
+    const unresolved = this.db.listUnresolvedQueuedMessagesForWorker(workerSessionId);
+    if (unresolved.some((e) => e.detail?.sender === managerId && e.detail?.fyi !== true)) return null;
+    const fyiIds = new Set<string>();
+    for (const e of unresolved) {
+      if (e.detail?.fyi !== true) continue;
+      for (const k of ["rootMsgId", "msgId"] as const) { const v = e.detail?.[k]; if (typeof v === "string") fyiIds.add(v); }
+    }
+    const livePending = typeof this.pty.pendingAgentCountExcluding === "function"
+      ? this.pty.pendingAgentCountExcluding(workerSessionId, fyiIds)
+      : this.pty.pendingAgentCount(workerSessionId);
+    if (livePending > 0) return null;
+    this.heldReplayInFlight.add(workerSessionId);
+    try {
+      const d = held.detail as { status?: string; summary?: string; prUrl?: string; needs?: string; noChanges?: boolean; awaiting?: string; heldTip?: string | null; heldTipOk?: boolean; heldClean?: boolean; msgIds?: unknown };
+      // @decision 92cb981d — M1: auto-file ONLY when nothing moved since the hold. Each skip reason resolves
+      // the hold as `skipped` (never filed) and tells BOTH the worker and the manager in one line.
+      const skip = async (reason: string): Promise<null> => {
+        this.db.appendEvent({
+          id: randomUUID(), ts: new Date().toISOString(), managerSessionId: managerId, workerSessionId, taskId: w.taskId,
+          kind: "worker_report_held_resolved", detail: { heldEventId: held.id, outcome: "skipped", reason },
+        });
+        this.notifyHeldReportOutcome(w, managerId, `your held done was NOT auto-filed because ${reason}; re-report when done`, `held done from worker ${workerSessionId.slice(0, 8)} was NOT auto-filed (${reason}); it must re-report when done`);
+        return null;
+      };
+      // A worker_redirect is a hold/stop tool by contract: a pure-chat ack after one must not file the stale done.
+      if (events.slice(heldIdx + 1).some((e) => e.kind === "redirect_worker" && Date.parse(e.ts) > heldAtMs)) return await skip("a redirect arrived after the hold");
+      // A directive Loom retired UNDELIVERED (e.g. a restart retires a stopped worker's queue) was never read: do not replay over it.
+      // Covers the directives named on the hold AND any non-FYI manager message queued after it (a restart can retire those too).
+      const checkIds = new Set<string>(Array.isArray(d.msgIds) ? d.msgIds.filter((x): x is string => typeof x === "string") : []);
+      const queuedAfter = this.db.listEventsForWorkerKinds(workerSessionId, ["session_message_queued", "session_message_delivered"]);
+      for (const q of queuedAfter) {
+        if (q.kind === "session_message_queued" && q.detail?.sender === managerId && q.detail?.fyi !== true && Date.parse(q.ts) > heldAtMs && typeof q.detail?.msgId === "string") checkIds.add(q.detail.msgId);
+      }
+      if (checkIds.size > 0 && queuedAfter.some((m) => m.kind === "session_message_delivered" && typeof m.detail?.msgId === "string" && checkIds.has(m.detail.msgId) && typeof m.detail?.reason === "string")) {
+        return await skip("a queued directive was retired without being delivered");
+      }
+      const now = await this.probeHeldState(w);
+      // Fail-closed: file only when BOTH tip reads succeeded and agree; an unknown/failed read never compares equal.
+      if (d.heldTipOk !== true || !now.tipOk) return await skip("the branch tip could not be verified");
+      if (now.tip !== (d.heldTip ?? null)) return await skip("the branch tip moved");
+      if (d.heldClean !== true) return await skip("the working tree was not clean when the report was held");
+      if (!now.clean) return await skip("the working tree is dirty");
+      // Claim FIRST (a durable resolution marker), then replay — a crash between the two loses the held
+      // report to `worker_report_get` rather than ever double-filing it.
+      this.db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(), managerSessionId: managerId, workerSessionId, taskId: w.taskId,
+        kind: "worker_report_held_resolved", detail: { heldEventId: held.id, outcome: "filing" },
+      });
+      const r = await this.workerReport(workerSessionId, {
+        status: "done", summary: `[held report, auto-filed after your direction drained] ${d.summary ?? ""}`,
+        ...(d.prUrl ? { prUrl: d.prUrl } : {}), ...(d.needs ? { needs: d.needs } : {}),
+        ...(d.noChanges ? { noChanges: true } : {}), ...(d.awaiting === "background" ? { awaiting: "background" as const } : {}),
+        heldReplay: true,
+      });
+      const outcome = r.reported ? "filed" : "refused";
+      this.db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(), managerSessionId: managerId, workerSessionId, taskId: w.taskId,
+        kind: "worker_report_held_resolved", detail: { heldEventId: held.id, outcome, ...(r.error ? { error: r.error.slice(0, 300) } : {}) },
+      });
+      if (r.reported) {
+        // The in-flight refusal promises an outcome notice, so a filed replay sends the worker one too.
+        try { this.enqueueDurableMessage(w.id, "[loom:report-held] your held done was auto-filed; nothing more to report", { sender: "system", kind: "warning", taskId: w.taskId ?? null }); } catch { /* best-effort */ }
+        // The replay deliberately skipped workerReport's reminder-clear (see `heldReplay`); a filed report clears it now.
+        this.clearWorkerReportNudgeTimer(workerSessionId);
+        try { this.pty.purgeQueuedByQuestionIds?.(workerSessionId, [workerReportNudgeTag(workerSessionId)]); } catch { /* worker not live */ }
+      } else {
+        // M2: a refused replay is never silent — the worker gets the refusal text, the manager a one-liner,
+        // and the report reminder is (re-)armed so a worker that never re-reports is still nudged.
+        this.notifyHeldReportOutcome(w, managerId, `your held done was auto-filed but REFUSED: ${r.error ?? "unknown reason"}`, `held done from worker ${workerSessionId.slice(0, 8)} was auto-filed but REFUSED (${(r.error ?? "unknown").slice(0, 160)}); the worker was told`);
+        try { this.armWorkerReportNudge(workerSessionId); } catch { /* best-effort */ }
+      }
+      return outcome;
+    } finally {
+      this.heldReplayInFlight.delete(workerSessionId);
+    }
+  }
+
+  /** One-line `[loom:report-held]` notices to the worker and its manager; best-effort, never throws. */
+  private notifyHeldReportOutcome(worker: Session, managerId: string, workerLine: string, managerLine: string): void {
+    for (const [to, line] of [[worker.id, workerLine], [managerId, managerLine]] as const) {
+      try { this.enqueueDurableMessage(to, `[loom:report-held] ${line}`, { sender: "system", kind: "warning", taskId: worker.taskId ?? null }); } catch { /* best-effort */ }
+    }
+  }
+
+  /** Branch tip + clean-tree state at this instant (a held report's "nothing moved" witness). A tip that cannot be read is null; an unreadable tree is NOT clean. Test seam. */
+  private async probeHeldState(worker: Session): Promise<{ tip: string | null; tipOk: boolean; clean: boolean }> {
+    try {
+      const project = this.db.getProject(worker.projectId);
+      const worktreePath = worker.worktreePath ?? worker.cwd;
+      if (!project || !worktreePath || !worker.branch) return { tip: null, tipOk: false, clean: false };
+      const repoPath = resolveRepoByKey(project, worker.repoKey).path;
+      // Fail-closed: `tipOk` is true ONLY for a successful read of an existing ref (a git failure and a missing ref both leave it false).
+      const tipRead = await resolveBranchTipChecked(repoPath, worker.branch, { timeoutMs: this.gitOpMs });
+      const tree = await readWorktreeUncommittedState(repoPath, worktreePath, { timeoutMs: this.gitOpMs });
+      return { tip: tipRead.ok ? tipRead.sha : null, tipOk: tipRead.ok, clean: tree.state === "clean" };
+    } catch {
+      return { tip: null, tipOk: false, clean: false };
+    }
   }
 
   private fireWorkerReportNudge(workerSessionId: string): void {
@@ -16286,9 +16439,10 @@ export class SessionService {
       // @decision a5987cf3 — carry this VERBATIM, same read-back discipline as kind/rootMsgId/chainDepth
       // above; never re-derive it live. A legacy (pre-card) record defaults to `false`, unchanged.
       const joinedOntoParkedRoot = rec.detail?.joinedOntoParkedRoot === true;
+      const fyi = rec.detail?.fyi === true; // @decision 92cb981d — an FYI stays an FYI across a recycle carry
       let reminted: (EnqueueResult & { msgId: string }) | undefined;
       try {
-        reminted = this.enqueueDurableMessage(successorId, carriedText, { sender, taskId: rec.taskId ?? null, reportEventId, kind, rootMsgId, chainDepth, joinedOntoParkedRoot });
+        reminted = this.enqueueDurableMessage(successorId, carriedText, { sender, taskId: rec.taskId ?? null, reportEventId, kind, rootMsgId, chainDepth, joinedOntoParkedRoot, fyi });
       } catch (e) {
         console.error(`[recycle] re-minting a carried durable message (msgId=${oldMsgId ?? "unknown"}) onto successor ${successorId.slice(0, 8)} failed — leaving the OLD record on ${oldId.slice(0, 8)} unresolved and re-arming it there instead:`, (e as Error).message);
         if (!oldMsgId) { failedRefs.push(`unknown-durable-record:${rec.id}`); continue; }
@@ -16309,7 +16463,7 @@ export class SessionService {
             (reason?: string) => this.resolveQueuedMessage(oldMsgId, { recipientId: oldId, reason, sender }),
             route, kindForRearm, undefined, undefined, undefined, sender,
             {
-              onGiveUpExhausted: () => this.handleGiveUpExhausted(oldId, text, oldMsgId, rootMsgIdForRearm, chainDepthForRearm, sender, rec.taskId ?? null, kindForRearm, reportEventId, joinedOntoParkedRoot),
+              onGiveUpExhausted: () => this.handleGiveUpExhausted(oldId, text, oldMsgId, rootMsgIdForRearm, chainDepthForRearm, sender, rec.taskId ?? null, kindForRearm, reportEventId, joinedOntoParkedRoot, fyi),
               logicalId: rootMsgIdForRearm,
               reportEventId,
             },
@@ -17682,6 +17836,9 @@ export class SessionService {
        *  @decision d15c9f36 — a MISSING `ATTRIBUTION:` label below is never evidence of a main-turn call:
        *  it reads identically for confirmed-main, unknown, and ambiguous. See `WATCHED_TOOLS`'s own doc. */
       subagentAttribution?: { state: ToolAttributionState; agentId?: string; agentType?: string };
+      /** @decision 92cb981d — set ONLY by `tryFileHeldReport`: this call is the daemon re-filing a held done
+       *  on the worker's behalf. Never reachable from an MCP tool; a replay is never itself held again. */
+      heldReplay?: boolean;
     },
   ): Promise<{ reported: boolean; deliveryStatus: DeliveryStatus; refused?: boolean; error?: string; uncommittedFiles?: string[]; warning?: string; autoRetired?: boolean }> {
     const worker = this.db.getSession(workerSessionId);
@@ -17691,8 +17848,16 @@ export class SessionService {
 
     // The worker is reporting: cancel any pending "finish with worker_report" nudge and drop a queued one
     // so it cannot drain late into a worker that already did what it asks.
-    this.clearWorkerReportNudgeTimer(workerSessionId);
-    try { this.pty.purgeQueuedByQuestionIds?.(workerSessionId, [workerReportNudgeTag(workerSessionId)]); } catch { /* worker not live */ }
+    // @decision 92cb981d — a held-report REPLAY is not the worker reporting: it must not clear the reminder
+    // (a refused replay would otherwise leave the worker with no nudge), and the worker's own explicit report
+    // is refused while a replay is in flight so the two can never double-file.
+    if (!report.heldReplay) {
+      if (this.heldReplayInFlight.has(workerSessionId)) {
+        return { reported: false, refused: true, deliveryStatus: "dropped", error: "worker_report REFUSED — Loom is auto-filing your held done report right now; wait for its [loom:report-held] outcome notice, then re-report only if it says NOT filed or REFUSED." };
+      }
+      this.clearWorkerReportNudgeTimer(workerSessionId);
+      try { this.pty.purgeQueuedByQuestionIds?.(workerSessionId, [workerReportNudgeTag(workerSessionId)]); } catch { /* worker not live */ }
+    }
 
     // AUTO-RECOVERY RE-CONFIRMATION DEDUPE (card 289586c7, bounded p2 0b795bf4): the crash-recovery resume
     // nudge invites a recovered worker to "call worker_report (done/blocked) if you had already finished" —
@@ -17786,7 +17951,8 @@ export class SessionService {
       if (managerSessionId) {
         const managerPending = this.db
           .listUnresolvedQueuedMessagesForWorker(workerSessionId)
-          .filter((e) => e.detail?.sender === managerSessionId);
+          // @decision 92cb981d — a message the manager explicitly marked FYI is not direction: never refuse on it.
+          .filter((e) => e.detail?.sender === managerSessionId && e.detail?.fyi !== true);
         // @decision a84e5d67 — key on DELIVERABILITY, never sender liveness: in the live queue ⇒ refuse (it
         // drains); stranded ⇒ re-drive + refuse; undeliverable by re-drive ⇒ accept with a warning.
         const redrivenIds = new Set<string>();
@@ -17879,7 +18045,8 @@ export class SessionService {
               `Nothing NEW has arrived, so this doesn't look like a fresh supersede — RECONCILE against it (act on it, or if your work already satisfies it, say so) THEN re-report done. Your task stays in_progress.${queueNote}`
             : `worker_report(done) REFUSED — you have ${pending.length} UNRESOLVED instruction(s) queued from your manager that you have NOT consumed yet:\n${pendingList}\n` +
               `These may SUPERSEDE the work you're about to report (the incident this guards: a worker committed a superseded design before reading the manager's redirect). ` +
-              `End this turn so the queued manager direction drains into your next turn, act on it, THEN re-report done. Your task stays in_progress.${queueNote}`;
+              `End this turn so the queued manager direction drains into your next turn, act on it, THEN re-report done. Your task stays in_progress.${queueNote}` +
+              (report.heldReplay ? "" : ` This done is HELD: Loom will auto-file it at the end of your next turn ONLY if your working tree was clean (everything committed) when it was held, you change nothing (no new commit, clean working tree) and no redirect arrives; if you change the branch or tree, or call worker_report again, that supersedes it — re-report when you are actually done.`);
           // Card 36e43a98: persist the REFUSED report's own content on this same event, not just the
           // refusal metadata — pre-fix, a `done` refused here vanished entirely (never recorded as a
           // `worker_report` event, since that append happens later, past this early return), so a worker
@@ -17888,6 +18055,12 @@ export class SessionService {
           // included only when non-default) so a rejected event's detail is shaped consistently with an
           // accepted one — see `worker_report_get` (mcp/orchestration.ts), widened by this same card to
           // read `worker_report_rejected` events too, which is what makes this recoverable.
+          // @decision 92cb981d — a refused done is HELD on this same event (`held:true`), never a second
+          // store: `tryFileHeldReport` re-files it at the worker's first idle edge after the direction has
+          // drained, unless the worker amended it. A replay (`heldReplay`) is never re-held (no loop).
+          const held = !report.heldReplay;
+          // M1: stamp the branch tip + clean-tree state at the hold; the replay files only if both are unchanged.
+          const heldState = held ? await this.probeHeldState(worker) : undefined;
           this.db.appendEvent({
             id: randomUUID(), ts: new Date().toISOString(),
             managerSessionId, workerSessionId, taskId, kind: "worker_report_rejected",
@@ -17896,8 +18069,16 @@ export class SessionService {
               status: report.status, summary: report.summary, prUrl: report.prUrl, needs: report.needs,
               ...(report.noChanges ? { noChanges: true } : {}),
               ...(report.awaiting === "background" ? { awaiting: "background" } : {}),
+              ...(held ? { held: true, heldTip: heldState?.tip ?? null, heldTipOk: heldState?.tipOk === true, heldClean: heldState?.clean === true } : {}),
             },
           });
+          // One-line manager notice, only on the FIRST hold of an episode (a repeat refusal of the same
+          // unconsumed set already told it). Best-effort: never lets a notice failure change the refusal.
+          if (held && !isRepeat) {
+            try {
+              this.enqueueDurableMessage(managerSessionId, `[loom:report-held] report held: ${pending.length} queued directive(s) — worker ${workerSessionId.slice(0, 8)}'s done is held and auto-files once they are consumed, unless the worker amends it`, { sender: "system", kind: "warning", taskId });
+            } catch { /* best-effort */ }
+          }
           // `dropped`: nothing routed, the task was NOT moved (stays in_progress to drain + re-report).
           return { reported: false, refused: true, error, deliveryStatus: "dropped" };
         }
@@ -18886,6 +19067,8 @@ export class SessionService {
       try { this.nudgeOpenChecklistsAtManagerTurnEnd(sessionId); } catch { /* best-effort */ }
       this.notifyManagerOfIdleWorker(sessionId);
       try { this.armWorkerReportNudge(sessionId); } catch { /* best-effort */ }
+      // @decision 92cb981d — re-file a held done report now that this worker's turn ended (async, best-effort).
+      void this.tryFileHeldReport(sessionId).catch((e) => console.error(`[held-report] re-file failed for ${sessionId}:`, (e as Error)?.message ?? e));
     } else {
       this.workerTurnStartedAtMs.set(sessionId, Date.now());
       this.purgeStaleIdleNudgeForReengagedWorker(sessionId);
