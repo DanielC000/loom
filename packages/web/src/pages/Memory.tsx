@@ -228,6 +228,8 @@ function NoteDetail({ entry, max, onClose, onOpenKey }: { entry: ProjectMemoryEn
               ? `${entry.lastWriter.agentName ?? entry.lastWriter.role ?? "session"} · ${entry.lastWriter.sessionId.slice(0, 8)}`
               : "unknown"} />
           <Chip label="state" value={entry.pinned ? "always-injected" : "relevance-injected"} tone={entry.pinned ? "muted" : undefined} />
+          {entry.roles && <Chip label="roles" value={entry.roles.join(", ")} />}
+          {entry.repoKeys && <Chip label="repos" value={entry.repoKeys.join(", ")} />}
         </div>
       </div>
       <div style={{ padding: "15px 16px 18px", overflowY: "auto" }}>

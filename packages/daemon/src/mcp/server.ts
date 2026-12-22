@@ -631,6 +631,13 @@ export class TaskMcpRouter {
           "is rejected. The response may carry an `expiryStatus` ({message, alreadyExpired?}) when `expiresAt` " +
           "is set — advisory; `alreadyExpired:true` means the date has ALREADY passed, so the note won't ride " +
           "any kickoff tier until cleared or moved forward. " +
+          "Optional `roles` (session roles, e.g. [\"worker\"]) and `repoKeys` (\"primary\" or a registered repo " +
+          "key) scope kickoff delivery: a scoped note is offered only to sessions whose role / repo is listed, " +
+          "in every tier, and (unlike triggerGlob) this applies to pinned and never-drop notes too — it is " +
+          "checked first. Omit both for today's behaviour (every session). PATCH semantics as `triggerGlob`: " +
+          "omit to keep, `[]` to clear, a list to set; an unknown role or unregistered repo key is rejected. " +
+          "The note stays readable via memory_read/memory_list for everyone. The response carries a " +
+          "`scopeStatus` (estimated pinned-pool tokens per listed scope vs the whole pool) when either is set. " +
           "REFUSED with {error} if this call is CONFIRMED to have originated from a sub-agent (a Task/Agent " +
           "sub-call) rather than your own top-level turn — call this directly. An UNCERTAIN attribution never " +
           "refuses (fail-open).",
@@ -648,6 +655,8 @@ export class TaskMcpRouter {
           requestIds: z.array(z.string()).optional(),
           triggerGlob: z.string().optional(),
           expiresAt: z.string().optional(),
+          roles: z.array(z.string()).optional(),
+          repoKeys: z.array(z.string()).optional(),
           baseVersion: z.number().int().optional(),
         }),
       },

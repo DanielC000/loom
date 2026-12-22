@@ -725,6 +725,15 @@ export function composeProjectMemoryDigest(
   };
 }
 
+/** Card 603fa438 — the resume diff's one-line notice for pinned keys that left this session's pool since it
+ *  last saw them (forgotten, unpinned, expired, or scoped away). Keys are slugs (`KEY_RE`); bounded list. */
+export function framedProjectMemoryRemoved(keys: string[]): string {
+  const shown = keys.slice(0, 20).join(", ");
+  return `${PROJECT_MEMORY_TAG} Pinned project-memory note(s) no longer in your pinned set since you last saw them ` +
+    `(forgotten, unpinned, expired, or no longer scoped to you): ${shown}${keys.length > 20 ? `, … (+${keys.length - 20} more)` : ""}. ` +
+    "Treat what you previously read from them as stale; `memory_read` a key to check whether it still exists.";
+}
+
 /** Frame a digest as SILENT, untrusted-adjacent DATA/CONTEXT — never a new instruction, never able to
  *  override the session's own kickoff/task. Mirrors companion/memory-recall.ts's framedMemoryRecall. */
 export function framedProjectMemory(digest: string): string {
@@ -900,26 +909,74 @@ export function buildRecallQuery(kickoffText: string, taskTitle?: string | null)
   return { query: [...seen].join(" "), source };
 }
 
+/** Card 603fa438 — the spawned session's identity a note's `roles`/`repoKeys` scope is matched against.
+ *  An ABSENT scope (no filtering at all) is the legacy call shape; a present scope with a null/absent
+ *  `role` is a role-less session (matches no role-scoped note) and a null/absent `repoKey` is `"primary"`. */
+export interface MemoryScope { role?: string | null; repoKey?: string | null }
+
+/** @decision 603fa438 — a note with neither `roles` nor `repoKeys` ALWAYS applies (byte-identical to
+ *  before); a scoped note applies only when EVERY set dimension matches. Evaluated before the
+ *  pinned/never-drop/trigger rules, so those never override a scope. */
+export function noteAppliesToScope(m: ProjectMemoryEntry, scope: MemoryScope | undefined): boolean {
+  if (!scope) return true;
+  if (m.roles && m.roles.length > 0 && !(scope.role && m.roles.includes(scope.role))) return false;
+  if (m.repoKeys && m.repoKeys.length > 0 && !m.repoKeys.includes(scope.repoKey || "primary")) return false;
+  return true;
+}
+
+/** The pinned pool a session's kickoff/resume digest is computed over: scope-filtered, expiry already
+ *  excluded SQL-side by `listPinnedProjectMemory`. */
+export function scopedPinnedPool(db: Db, projectId: string, scope: MemoryScope | undefined): ProjectMemoryEntry[] {
+  return db.listPinnedProjectMemory(projectId).filter((m) => noteAppliesToScope(m, scope));
+}
+
+/** Per-key version map of a pinned pool — the resume re-inject's "what did this session last see" record. */
+export function pinnedPoolVersions(pool: ProjectMemoryEntry[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const m of pool) out[m.key] = m.version;
+  return out;
+}
+
+/** Card 603fa438 — resume diff: the keys of `pool` that are new or at a different version than `seen`,
+ *  and the keys `seen` carried that the pool no longer holds (deleted, unpinned, expired or scoped away). */
+export function diffPinnedAgainstSeen(
+  pool: ProjectMemoryEntry[], seen: Record<string, number>,
+): { changedKeys: string[]; removedKeys: string[] } {
+  const changedKeys = pool.filter((m) => seen[m.key] !== m.version).map((m) => m.key);
+  const live = new Set(pool.map((m) => m.key));
+  const removedKeys = Object.keys(seen).filter((k) => !live.has(k)).sort();
+  return { changedKeys, removedKeys };
+}
+
 export function retrieveProjectMemoryForKickoff(
   db: Db,
   projectId: string,
   kickoffText: string,
   /** The bound card's title for a tasked spawn; `null`/absent (taskless, review, resume, recycle) ⇒ the
-   *  query is built from the kickoff alone. */
-  opts: { taskTitle?: string | null } = {},
+   *  query is built from the kickoff alone. `scope` (card 603fa438) filters role/repo-scoped notes out of
+   *  every tier. `onlyKeys` (resume diff) restricts the PINNED tier to those keys and skips the related
+   *  tier entirely — a resume re-sends only what was added or changed. */
+  opts: { taskTitle?: string | null; scope?: MemoryScope; onlyKeys?: ReadonlySet<string> } = {},
 ): string | null {
   const project = db.getProject(projectId);
   if (!project) return null;
   const memoryConfig = resolveConfig(project.config).memory;
-  const allPinned = db.listPinnedProjectMemory(projectId);
+  const allPinned = scopedPinnedPool(db, projectId, opts.scope)
+    .filter((m) => !opts.onlyKeys || opts.onlyKeys.has(m.key));
   // Card aeec1880 — a trigger-gated pinned note only rides THIS kickoff's pinned tier when its predicate
   // fires against `kickoffText`; a gated-out note falls through to the ordinary FTS related query below
   // (db.searchProjectMemory already stays reachable for exactly this case — see its own doc comment). An
   // existing note with no triggerGlob is untouched by this partition (always lands in `pinned`), so this
   // is additive over the pre-this-card behavior.
   const { forDigest: pinned } = partitionPinnedForKickoff(allPinned, kickoffText);
-  const recallQuery = kickoffText.trim() ? buildRecallQuery(kickoffText, opts.taskTitle) : null;
-  const relatedRaw = recallQuery ? db.searchProjectMemory(projectId, recallQuery.query, memoryConfig.topK) : [];
+  const recallQuery = kickoffText.trim() && !opts.onlyKeys ? buildRecallQuery(kickoffText, opts.taskTitle) : null;
+  // Scoped-out notes are filtered AFTER the FTS ranking, so over-fetch (3x) when a scope is in force and
+  // cut back to topK, rather than silently shrinking the tier by however many top hits were scoped away.
+  const relatedRaw = recallQuery
+    ? db.searchProjectMemory(projectId, recallQuery.query, opts.scope ? memoryConfig.topK * 3 : memoryConfig.topK)
+        .filter((m) => noteAppliesToScope(m, opts.scope))
+        .slice(0, memoryConfig.topK)
+    : [];
   // Which source built the query — a label only, never any text from the kickoff or the notes.
   if (recallQuery) console.log(`[project-memory] project ${projectId}: related-tier query source=${recallQuery.source} matched=${relatedRaw.length}`);
   // A trigger-gated note whose predicate just fired is already included via `pinned` above — exclude it

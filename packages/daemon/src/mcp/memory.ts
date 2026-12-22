@@ -1,12 +1,12 @@
 import { randomUUID } from "node:crypto";
 import type { ProjectMemoryEntry, ProjectMemoryHistoryEntry, ProjectMemoryWriter } from "@loom/shared";
-import { resolveConfig, isProjectMemoryExpired } from "@loom/shared";
+import { resolveConfig, isProjectMemoryExpired, SESSION_ROLES } from "@loom/shared";
 import type { Db } from "../db.js";
 import { annotateRequestLinks } from "../sessions/project-memory-request-links.js";
 import { annotateBacklinks, annotateBacklinksBulk } from "../sessions/project-memory-backlinks.js";
 import { findConnectedMentions, type NoteMention } from "../sessions/project-memory-references.js";
 import { annotateNote } from "../sessions/project-memory-annotations.js";
-import { computeFloorTierStatus, computeRestTierStatus, NEVER_DROP_TAG } from "../sessions/project-memory-recall.js";
+import { computeFloorTierStatus, computeRestTierStatus, NEVER_DROP_TAG, noteAppliesToScope, estimateTokens } from "../sessions/project-memory-recall.js";
 import { computeNearDuplicateSignal, type NearDuplicateSignal } from "../sessions/project-memory-dedup.js";
 import {
   findUnresolvedOutboundLinks, findUnresolvedOutboundLinksBulk,
@@ -102,6 +102,13 @@ export interface MemoryWriteInput {
    * valid date (`Date.parse`), e.g. `"2026-12-01"`.
    */
   expiresAt?: string;
+  /**
+   * @decision 603fa438 — optional kickoff scope: deliver this note only to sessions whose role is listed
+   * (`SESSION_ROLES`) / whose repo key is listed (`"primary"` or a registered repo key). Same PATCH
+   * semantics as `triggerGlob`: omit preserves, `[]` clears (all roles/repos), a list sets.
+   */
+  roles?: string[];
+  repoKeys?: string[];
   /** The `version` the caller last read for this key (memory_read/memory_list/a prior memory_write
    *  response) — required to UPDATE an existing key; irrelevant for a brand-new one. Deliberately an
    *  integer version counter, NOT a timestamp — see {@link writeProjectMemory}. */
@@ -219,6 +226,49 @@ function computeUnresolvedLinkStatus(db: Db, projectId: string, entry: ProjectMe
   const unresolvedKeys = findUnresolvedOutboundLinks(entry, existingKeys);
   if (unresolvedKeys.length === 0) return undefined;
   return { unresolvedKeys, message: unresolvedOutboundLinksMessage(unresolvedKeys) };
+}
+
+/**
+ * @decision 603fa438 — post-write, advisory: present only for a note carrying `roles`/`repoKeys`. Reports the
+ * SCOPED size — the estimated tokens of the PINNED pool a session of each listed role (in each listed repo)
+ * would actually be offered (only notes that apply to that scope), against the whole unscoped pinned pool.
+ */
+export interface ScopeStatusSignal {
+  roles: string[] | null;
+  repoKeys: string[] | null;
+  unscopedPinnedTokens: number;
+  scopes: { role: string | null; repoKey: string; pinnedNotes: number; pinnedTokens: number; includesThisNote: boolean }[];
+  message: string;
+}
+
+function pinnedPoolTokens(pool: ProjectMemoryEntry[]): number {
+  return pool.reduce((sum, m) => sum + estimateTokens(`${m.title}\n${m.text}`), 0);
+}
+
+function computeScopeStatus(db: Db, projectId: string, entry: ProjectMemoryEntry): ScopeStatusSignal | undefined {
+  if (!entry.roles && !entry.repoKeys) return undefined;
+  const pool = db.listPinnedProjectMemory(projectId);
+  const roleList: (string | null)[] = entry.roles ?? [null];
+  const repoList = entry.repoKeys ?? ["primary"];
+  const scopes: ScopeStatusSignal["scopes"] = [];
+  for (const role of roleList) {
+    for (const repoKey of repoList) {
+      const scoped = pool.filter((m) => noteAppliesToScope(m, { role, repoKey }));
+      scopes.push({
+        role, repoKey, pinnedNotes: scoped.length, pinnedTokens: pinnedPoolTokens(scoped),
+        includesThisNote: entry.pinned && scoped.some((m) => m.key === entry.key),
+      });
+    }
+  }
+  const unscopedPinnedTokens = pinnedPoolTokens(pool);
+  return {
+    roles: entry.roles, repoKeys: entry.repoKeys, unscopedPinnedTokens, scopes,
+    message: `scoped note: delivered only to ${entry.roles ? `role(s) ${entry.roles.join("/")}` : "every role"}` +
+      `${entry.repoKeys ? ` in repo(s) ${entry.repoKeys.join("/")}` : ""}; the pinned pool a session in each listed ` +
+      `scope is offered is ≈${Math.min(...scopes.map((s) => s.pinnedTokens))}-${Math.max(...scopes.map((s) => s.pinnedTokens))} tok ` +
+      `(estimate, before budget packing) vs ≈${unscopedPinnedTokens} tok for the whole pinned pool. A scoped note is hidden ` +
+      "from every other session's kickoff but stays readable via memory_read/memory_list.",
+  };
 }
 
 function computeExpiryStatus(entry: ProjectMemoryEntry): ExpiryStatusSignal | undefined {
@@ -345,7 +395,7 @@ export function writeProjectMemory(
   input: MemoryWriteInput,
   writer?: ProjectMemoryWriter | null,
 ):
-  | (ProjectMemoryEntry & { neverDropStatus?: NeverDropSignal; restTierStatus?: RestTierSignal; triggerGateStatus?: TriggerGateSignal; evictionStatus?: EvictionCandidateSignal; nearDuplicateStatus?: NearDuplicateSignal; expiryStatus?: ExpiryStatusSignal; unresolvedLinkStatus?: UnresolvedLinkSignal })
+  | (ProjectMemoryEntry & { neverDropStatus?: NeverDropSignal; restTierStatus?: RestTierSignal; triggerGateStatus?: TriggerGateSignal; evictionStatus?: EvictionCandidateSignal; nearDuplicateStatus?: NearDuplicateSignal; expiryStatus?: ExpiryStatusSignal; unresolvedLinkStatus?: UnresolvedLinkSignal; scopeStatus?: ScopeStatusSignal })
   | { error: string }
   | MemoryWriteConflict
   | MemoryWriteTooLong {
@@ -434,6 +484,26 @@ export function writeProjectMemory(
       };
     }
   }
+  // @decision 603fa438 — scope validation at WRITE time: an unknown role / unregistered repo key is
+  // refused (a typo would otherwise silently hide the note from every session, forever).
+  const scopeProject = db.getProject(projectId);
+  let roles: string[] | undefined;
+  if (input.roles !== undefined) {
+    roles = [...new Set(input.roles.map((r) => r.trim()).filter((r) => r.length > 0))];
+    const bad = roles.filter((r) => !(SESSION_ROLES as readonly string[]).includes(r));
+    if (bad.length > 0) {
+      return { error: `unknown role(s) in roles: ${bad.map((b) => JSON.stringify(b)).join(", ")} — valid roles: ${SESSION_ROLES.join(", ")}` };
+    }
+  }
+  let repoKeys: string[] | undefined;
+  if (input.repoKeys !== undefined) {
+    repoKeys = [...new Set(input.repoKeys.map((k) => k.trim()).filter((k) => k.length > 0))];
+    const registered = new Set(["primary", ...(scopeProject?.repos ?? []).map((r) => r.key)]);
+    const bad = repoKeys.filter((k) => !registered.has(k));
+    if (bad.length > 0) {
+      return { error: `unknown repo key(s) in repoKeys: ${bad.map((b) => JSON.stringify(b)).join(", ")} — registered on this project: ${[...registered].join(", ")}` };
+    }
+  }
   // Trim/drop blanks only — no format validation (no regex-sniffing a "real" request id; an id that
   // resolves to nothing just annotates fail-visibly at read time, see project-memory-request-links.ts).
   const requestIds = input.requestIds === undefined
@@ -449,7 +519,7 @@ export function writeProjectMemory(
     : db.findNearDuplicateProjectMemory(projectId, title ?? "", text);
   const result = db.upsertProjectMemoryChecked(
     projectId,
-    { key, title, text, pinned: input.pinned, tags: input.tags, requestIds, triggerGlob, expiresAt },
+    { key, title, text, pinned: input.pinned, tags: input.tags, requestIds, triggerGlob, expiresAt, roles, repoKeys },
     memoryConfig.maxNotes,
     input.baseVersion,
     writer ?? null,
@@ -484,8 +554,10 @@ export function writeProjectMemory(
   const nearDuplicateStatus = computeNearDuplicateSignal(nearDuplicateCandidate);
   const expiryStatus = computeExpiryStatus(result.entry);
   const unresolvedLinkStatus = computeUnresolvedLinkStatus(db, projectId, result.entry);
+  const scopeStatus = computeScopeStatus(db, projectId, result.entry);
   return {
     ...result.entry,
+    ...(scopeStatus ? { scopeStatus } : {}),
     ...(neverDropStatus ? { neverDropStatus } : {}),
     ...(restTierStatus ? { restTierStatus } : {}),
     ...(triggerGateStatus ? { triggerGateStatus } : {}),

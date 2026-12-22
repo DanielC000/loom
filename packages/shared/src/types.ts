@@ -3521,6 +3521,11 @@ export interface ProjectMemoryEntry {
    * reachable than an ordinary unpinned note.
    */
   triggerGlob: string | null;
+  /** Optional kickoff scope: session roles this note is delivered to; `null` = all.
+   *  @decision 603fa438 — scope filters BEFORE pinned/never-drop/trigger rules; never hides the note from memory_read. */
+  roles: string[] | null;
+  /** Same contract as {@link roles}, keyed on the spawned session's repo (`"primary"` = the project's own repo). */
+  repoKeys: string[] | null;
   /**
    * @decision 57a91801 — gates KICKOFF DELIVERY only (every tier); never read as deletion, an eviction
    * exemption, or a near-duplicate exclusion. See the decision record for the full field contract.

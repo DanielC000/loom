@@ -74,7 +74,10 @@ import { resolveUsableSshConnections } from "../connections/store.js";
 import { listCompanionMemories, readCompanionMemory } from "../skills/companion-memory-store.js";
 import { listSkills as listSkillStore, isSkillSourceRepo } from "../skills/store.js";
 import { buildFramedMemoryRecall } from "../companion/memory-recall.js";
-import { retrieveProjectMemoryForKickoff, pinnedPoolIdentityInput } from "./project-memory-recall.js";
+import {
+  retrieveProjectMemoryForKickoff, framedProjectMemoryRemoved, pinnedPoolIdentityInput, scopedPinnedPool, pinnedPoolVersions, diffPinnedAgainstSeen,
+  type MemoryScope,
+} from "./project-memory-recall.js";
 import { resolveCurrentPlanBlock, neutraliseLoomFrames, neutraliseOneLineText } from "./current-plan.js";
 import { answerChecklist, buildChecklistBlock, checklistGate, checklistNudgeTag, dedupeStub, matchTriggerChecklists, openFiringsForWorker, recentFiring, recordFiring } from "./trigger-checklist.js";
 import type { AnswerResult } from "./trigger-checklist.js";
@@ -3461,8 +3464,12 @@ export class SessionService {
   // Card e1864a31 — hash the PINNED POOL's id+version identity (pinnedPoolIdentityInput), never the
   // rendered text — see that function's own doc for why a rendered-text key self-perpetuates a resend
   // loop once card 6def8bf4's fairness rotation kicks in.
-  private stampProjectMemoryDigest(sessionId: string, allPinned: ProjectMemoryEntry[]): void {
-    this.db.setLastProjectMemoryDigest(sessionId, createHash("sha256").update(pinnedPoolIdentityInput(allPinned)).digest("hex"));
+  // Card 603fa438 — the pool is the session's SCOPED pinned pool (notes whose roles/repoKeys exclude this
+  // session never count), and its per-key versions are stamped alongside so a resume can send only the diff.
+  private stampProjectMemoryDigest(sessionId: string, projectId: string, scope: MemoryScope): void {
+    const pool = scopedPinnedPool(this.db, projectId, scope);
+    this.db.setLastProjectMemoryDigest(sessionId, createHash("sha256").update(pinnedPoolIdentityInput(pool)).digest("hex"));
+    this.db.setLastProjectMemoryVersions(sessionId, pinnedPoolVersions(pool));
   }
   /** Companion-memory sibling of {@link stampProjectMemoryDigest} — see the gate's doc comment above. */
   private stampCompanionMemoryDigest(sessionId: string, framed: string | null): void {
@@ -4701,7 +4708,7 @@ export class SessionService {
       // reuses. Search text is the kickoff prompt when present (a poll-triggered spawn), else the agent's
       // own prompt — both empty ⇒ pinned-only. null (no project memory notes) ⇒ composedStartupPrompt is
       // passed through UNCHANGED (incl. `undefined`, a plain agent with no prompt) — fully byte-identical.
-      const projectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, opts.kickoffPrompt ?? startupPrompt ?? "");
+      const projectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, opts.kickoffPrompt ?? startupPrompt ?? "", { scope: { role, repoKey: null } });
       // Opt-in current-plan block (prefetched async by the caller), by RESOLVED role — manager or worker only —
       // placed before the memory digest. Absent ⇒ byte-identical.
       const withCurrentPlan = opts.currentPlanBlock && rendersPrefetchedKickoff(role)
@@ -4713,7 +4720,7 @@ export class SessionService {
       // Card ea648f89: stamp the dedup map so this session's FIRST resume compares against what this fresh
       // spawn just showed it, instead of treating "no prior digest" as license to redundantly re-inject.
       // Card e1864a31: stamped from the pinned POOL, not projectMemoryFramed — see stampProjectMemoryDigest.
-      this.stampProjectMemoryDigest(session.id, this.db.listPinnedProjectMemory(project.id));
+      this.stampProjectMemoryDigest(session.id, project.id, { role, repoKey: null });
       // Card f9b47cd1: a profile can confer role "worker" here too (PROFILE_SPAWNABLE_ROLES) — this path
       // never runs in a worktree/has a task, so it names as a TASKLESS worker ("adhoc" segment); every
       // other role (incl. undefined ⇒ "Plain/run") uses the fixed per-role tag.
@@ -4846,11 +4853,11 @@ export class SessionService {
             ),
             prompt,
           );
-          const projectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, prompt ?? startupPrompt ?? "");
+          const projectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, prompt ?? startupPrompt ?? "", { scope: { role, repoKey: null } });
           // Card ea648f89: stamp the dedup map so this manager's FIRST resume compares against what this
           // fresh spawn just showed it (see stampProjectMemoryDigest's own doc). Card e1864a31: stamped
           // from the pinned POOL, not projectMemoryFramed.
-          this.stampProjectMemoryDigest(session.id, this.db.listPinnedProjectMemory(project.id));
+          this.stampProjectMemoryDigest(session.id, project.id, { role, repoKey: null });
           // Opt-in current-plan block (prefetched async by the caller; absent ⇒ byte-identical), BEFORE the memory digest.
           const withPlan = opts?.currentPlanBlock ? appendMemoryRecallToStartupPrompt(scheduled ?? "", opts.currentPlanBlock) : scheduled;
           return projectMemoryFramed ? appendMemoryRecallToStartupPrompt(withPlan ?? "", projectMemoryFramed) : withPlan;
@@ -5550,11 +5557,32 @@ export class SessionService {
     // lastRetrievedAt, and logs) — a skip therefore touches nothing, closing the self-perpetuating resend
     // loop a rendered-text/included-set key produced once card 6def8bf4's rotation fired on every check.
     {
-      const poolIdentity = createHash("sha256").update(pinnedPoolIdentityInput(this.db.listPinnedProjectMemory(session.projectId))).digest("hex");
+      // @decision 603fa438 — scoped pool in, and a DIFF out: only keys added/changed since what this session
+      // last saw are re-sent; a key that left its pool is named in one short line; `null` seen-versions
+      // (a session stamped before this card) falls back to the full digest exactly once.
+      const memScope: MemoryScope = { role: session.role ?? null, repoKey: session.repoKey ?? null };
+      const scopedPool = scopedPinnedPool(this.db, session.projectId, memScope);
+      const poolVersions = pinnedPoolVersions(scopedPool);
+      const poolIdentity = createHash("sha256").update(pinnedPoolIdentityInput(scopedPool)).digest("hex");
       if (poolIdentity !== this.db.getLastProjectMemoryDigest(session.id)) {
         const boundTask = session.taskId ? this.db.getTask(session.taskId) : undefined;
         const kickoffText = boundTask ? `${boundTask.title}\n${boundTask.body}` : (agent?.startupPrompt ?? "");
-        const projectRecall = retrieveProjectMemoryForKickoff(this.db, session.projectId, kickoffText);
+        const seenVersions = this.db.getLastProjectMemoryVersions(session.id);
+        let projectRecall: string | null;
+        if (seenVersions) {
+          const { changedKeys, removedKeys } = diffPinnedAgainstSeen(scopedPool, seenVersions);
+          const changed = changedKeys.length > 0
+            ? retrieveProjectMemoryForKickoff(this.db, session.projectId, kickoffText, { scope: memScope, onlyKeys: new Set(changedKeys) })
+            : null;
+          const removed = removedKeys.length > 0 ? framedProjectMemoryRemoved(removedKeys) : null;
+          projectRecall = changed && removed ? `${changed}\n\n${removed}` : (changed ?? removed);
+        } else {
+          projectRecall = retrieveProjectMemoryForKickoff(this.db, session.projectId, kickoffText, { scope: memScope });
+        }
+        const stampSeen = () => {
+          this.db.setLastProjectMemoryDigest(session.id, poolIdentity);
+          this.db.setLastProjectMemoryVersions(session.id, poolVersions);
+        };
         // @decision b9a7b5eb — held as FYI, never its own turn; the pool digest is stamped ONLY when it is
         // actually bundled into a submitted turn (a dropped/expired FYI stays unstamped and re-fires on the
         // next resume). Nothing to send → stamp now, as before.
@@ -5562,12 +5590,12 @@ export class SessionService {
         // role (plain/owner sessions, companion `assistant`, workers) keeps its own-turn behaviour, so a
         // raw-terminal session is never left waiting for a turn that may never come.
         if (projectRecall && (session.role === "manager" || session.role === "platform")) {
-          this.pty.enqueueStdin(session.id, projectRecall, "system", () => this.db.setLastProjectMemoryDigest(session.id, poolIdentity), undefined, "warning", "fyi:project-memory", undefined, undefined, undefined, { fyi: true });
+          this.pty.enqueueStdin(session.id, projectRecall, "system", stampSeen, undefined, "warning", "fyi:project-memory", undefined, undefined, undefined, { fyi: true });
         } else if (projectRecall) {
           this.pty.enqueueStdin(session.id, projectRecall, "system");
-          this.db.setLastProjectMemoryDigest(session.id, poolIdentity);
+          stampSeen();
         } else {
-          this.db.setLastProjectMemoryDigest(session.id, poolIdentity);
+          stampSeen();
         }
       }
     }
@@ -5994,8 +6022,8 @@ export class SessionService {
     const recallFramed = buildFramedMemoryRecall(listCompanionMemories(sessionId), (name) => readCompanionMemory(sessionId, name));
     this.stampCompanionMemoryDigest(sessionId, recallFramed);
     const base = spawn.startupPrompt ? appendMemoryRecallToStartupPrompt(spawn.startupPrompt, recallFramed) : (recallFramed ?? "");
-    const projectRecall = retrieveProjectMemoryForKickoff(this.db, project.id, spawn.startupPrompt ?? "");
-    this.stampProjectMemoryDigest(sessionId, this.db.listPinnedProjectMemory(project.id));
+    const projectRecall = retrieveProjectMemoryForKickoff(this.db, project.id, spawn.startupPrompt ?? "", { scope: { role: "assistant", repoKey: null } });
+    this.stampProjectMemoryDigest(sessionId, project.id, { role: "assistant", repoKey: null });
     const withProject = projectRecall ? appendMemoryRecallToStartupPrompt(base, projectRecall) : base;
     const startupPrompt = `${COMPANION_RECYCLE_PREAMBLE}\n\n${withProject}`.trim();
     // B1: `session` is a PRE-STOP snapshot — the old pty's onExit runs `archiveOnExit` (assistant role ⇒
@@ -11031,10 +11059,10 @@ export class SessionService {
     // do for their fresh spawns. null (no notes match) ⇒ no enqueue, byte-identical to today.
     const forkBoundTask = src.taskId ? this.db.getTask(src.taskId) : undefined;
     const forkKickoffText = forkBoundTask ? `${forkBoundTask.title}\n${forkBoundTask.body}` : (forkAgent?.startupPrompt ?? "");
-    const forkProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, forkKickoffText);
+    const forkProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, forkKickoffText, { scope: { role: src.role ?? null, repoKey: src.repoKey ?? null } });
     if (forkProjectMemoryFramed) this.pty.enqueueStdin(session.id, forkProjectMemoryFramed, "system");
     // Card e1864a31: stamped from the pinned POOL, not forkProjectMemoryFramed.
-    this.stampProjectMemoryDigest(session.id, this.db.listPinnedProjectMemory(project.id));
+    this.stampProjectMemoryDigest(session.id, project.id, { role: src.role ?? null, repoKey: src.repoKey ?? null });
     return { ...session, processState: "live" };
   }
 
@@ -11945,9 +11973,9 @@ export class SessionService {
         // own kickoff text (which typically carries the task description — the richest match source of any
         // spawn path); null (no notes) ⇒ byte-identical to today. Card ea648f89: stamp the dedup map so this
         // worker's FIRST resume compares against what this fresh spawn just showed it.
-        workerProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, opts.kickoffPrompt, { taskTitle });
+        workerProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, opts.kickoffPrompt, { taskTitle, scope: { role: "worker", repoKey: targetRepo.key } });
         // Card e1864a31: stamped from the pinned POOL, not workerProjectMemoryFramed.
-        this.stampProjectMemoryDigest(worker.id, this.db.listPinnedProjectMemory(project.id));
+        this.stampProjectMemoryDigest(worker.id, project.id, { role: "worker", repoKey: targetRepo.key });
         // Card badba5a8: computed ONCE, before the spawn call, so both the composition inside it and the
         // observability event after it (only fired on a SUCCESSFUL spawn — see the catch below) read the
         // SAME result. Card bed49000: `taskTitle` (captured above, tasked spawns only — null for a taskless
@@ -19120,9 +19148,9 @@ export class SessionService {
           if (!(e instanceof UnknownRepoKeyError)) throw e;
           console.warn(`[sessions] recycled worker ${old.id} has a stale repoKey (${e.repoKey}) not in project ${project.id}'s registry — omitting the repo block from its successor's prompt`);
         }
-        const recycleProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, framed);
+        const recycleProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, framed, { scope: { role: "worker", repoKey: old.repoKey ?? null } });
         // Card e1864a31: stamped from the pinned POOL, not recycleProjectMemoryFramed.
-        this.stampProjectMemoryDigest(fresh.id, this.db.listPinnedProjectMemory(project.id));
+        this.stampProjectMemoryDigest(fresh.id, project.id, { role: "worker", repoKey: old.repoKey ?? null });
         // CR blocking fix (card 088afc94): same reasoning as resume() — a recycle reuses the OLD worker's
         // worktree, so its codescape registration is exactly as stale/lost across a serve restart as a plain
         // resume's would be. Fire-and-forget + idempotent; see resume()'s identical call for the full doc.
@@ -20624,9 +20652,9 @@ export class SessionService {
       // continuation handoff (the richest match text available here); null (no notes) ⇒ byte-identical to
       // today. Stamp the dedup map (card ea648f89) so this recycled manager's FIRST resume compares against
       // what this fresh spawn just showed it.
-      const recycleManagerProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, continuationPrompt);
+      const recycleManagerProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, continuationPrompt, { scope: { role: fresh.role ?? "manager", repoKey: null } });
       // Card e1864a31: stamped from the pinned POOL, not recycleManagerProjectMemoryFramed.
-      this.stampProjectMemoryDigest(fresh.id, this.db.listPinnedProjectMemory(project.id));
+      this.stampProjectMemoryDigest(fresh.id, project.id, { role: fresh.role ?? "manager", repoKey: null });
       this.pty.spawn({
         sessionId: fresh.id,
         cwd: fresh.cwd,

@@ -682,6 +682,7 @@ CREATE TABLE IF NOT EXISTS sessions (
   -- with an unchanged digest can skip re-enqueueing it EVEN ACROSS a daemon restart. Added to existing DBs
   -- via the idempotent migration below.
   last_project_memory_digest TEXT,
+  last_project_memory_versions TEXT,      -- card 603fa438: JSON {key: version} of the scoped pinned pool last shown; NULL = unknown (full re-send)
   last_companion_memory_digest TEXT,
   -- Card 343441bd: count of COMPLETED worker turns (the Stop/StopFailure setBusy(false) edge ONLY — see
   -- PtyHostEvents.onTurnCompleted's doc for why the other setBusy(false) sites are deliberately excluded).
@@ -1788,6 +1789,8 @@ CREATE TABLE IF NOT EXISTS project_memory (
   -- decision record for the full contract (eviction/dedup/deletion are all unaffected by this field).
   expires_at TEXT NOT NULL DEFAULT '',    -- optional ISO expiry; '' (same empty-means-unset convention as
                                            -- trigger_glob above) = never expires.
+  scope_roles TEXT NOT NULL DEFAULT '',   -- card 603fa438: optional JSON string[] of session roles this note is
+  scope_repo_keys TEXT NOT NULL DEFAULT '', -- delivered to at kickoff / repo keys it applies to; '' = unscoped.
   last_writer_session_id TEXT,            -- card 06fe6061: the session that made the latest write, stamped
   last_writer_role TEXT,                  -- SERVER-SIDE from the calling session. NULL = writer unknown
   last_writer_agent TEXT,                 -- (every pre-migration row) — never a guess.
@@ -2506,6 +2509,7 @@ const SESSION_ADDED_COLUMNS: Record<string, string> = {
   // (not an in-memory cache) so the dedup survives a daemon restart. Nullable; legacy rows backfill to
   // NULL = "nothing delivered yet", which correctly triggers a real (not redundant) inject on first use.
   last_project_memory_digest: "TEXT",
+  last_project_memory_versions: "TEXT",
   last_companion_memory_digest: "TEXT",
   // Card 343441bd: completed-worker-turn counter — see the CREATE TABLE comment above. NOT NULL + constant
   // DEFAULT is legal on ALTER TABLE ADD COLUMN, so legacy rows backfill to 0.
@@ -2767,6 +2771,9 @@ const PROJECT_MEMORY_ADDED_COLUMNS: Record<string, string> = {
   // expires") in place — the same starting point a brand-new note gets, so every existing note is
   // byte-identical in behavior after this migration runs.
   expires_at: "TEXT NOT NULL DEFAULT ''",
+  // Kickoff scope (card 603fa438). Same NOT NULL + DEFAULT '' backfill as trigger_glob: '' = unscoped.
+  scope_roles: "TEXT NOT NULL DEFAULT ''",
+  scope_repo_keys: "TEXT NOT NULL DEFAULT ''",
   // Writer provenance (card 06fe6061). Nullable, no DEFAULT: every legacy row backfills to NULL = "writer unknown".
   last_writer_session_id: "TEXT",
   last_writer_role: "TEXT",
@@ -8773,6 +8780,20 @@ export class Db {
   setLastProjectMemoryDigest(id: string, digest: string | null): void {
     this.db.prepare("UPDATE sessions SET last_project_memory_digest = ? WHERE id = ?").run(digest, id);
   }
+  /** Card 603fa438 — per-key version map of the scoped pinned pool this session was last shown (resume diff base). `null` = unknown ⇒ full re-send. */
+  getLastProjectMemoryVersions(id: string): Record<string, number> | null {
+    const row = this.db.prepare("SELECT last_project_memory_versions AS v FROM sessions WHERE id = ?").get(id) as { v: string | null } | undefined;
+    if (!row?.v) return null;
+    try {
+      const parsed = JSON.parse(row.v) as unknown;
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed as Record<string, number>) : null;
+    } catch {
+      return null;
+    }
+  }
+  setLastProjectMemoryVersions(id: string, versions: Record<string, number> | null): void {
+    this.db.prepare("UPDATE sessions SET last_project_memory_versions = ? WHERE id = ?").run(versions ? JSON.stringify(versions) : null, id);
+  }
   /** Companion-memory sibling of {@link getLastProjectMemoryDigest}/{@link setLastProjectMemoryDigest}. */
   getLastCompanionMemoryDigest(id: string): string | null {
     const row = this.db.prepare("SELECT last_companion_memory_digest AS d FROM sessions WHERE id = ?").get(id) as { d: string | null } | undefined;
@@ -11038,7 +11059,7 @@ export class Db {
    */
   upsertProjectMemory(
     projectId: string,
-    input: { key: string; title?: string; text: string; pinned?: boolean; tags?: string[]; requestIds?: string[]; triggerGlob?: string; expiresAt?: string },
+    input: { key: string; title?: string; text: string; pinned?: boolean; tags?: string[]; requestIds?: string[]; triggerGlob?: string; expiresAt?: string; roles?: string[]; repoKeys?: string[] },
     maxNotes: number,
     writer?: ProjectMemoryWriter | null,
   ): ProjectMemoryEntry | ProjectMemoryControlCharRejection {
@@ -11059,14 +11080,15 @@ export class Db {
     // (`?? null`, not a ternary/JSON.stringify) since all three are plain nullable-in-JS/empty-string-in-
     // SQL text fields with the identical "" ⇒ unset convention.
     this.db.prepare(
-      `INSERT INTO project_memory (id, project_id, key, title, text, pinned, tags, request_ids, trigger_glob, expires_at, created_at, updated_at, last_retrieved_at, retrieval_count, version, last_writer_session_id, last_writer_role, last_writer_agent)
-       VALUES (@id, @projectId, @key, COALESCE(@title, ''), @text, COALESCE(@pinned, 0), COALESCE(@tags, '[]'), @requestIds, COALESCE(@triggerGlob, ''), COALESCE(@expiresAt, ''), @now, @now, NULL, 0, 1, @writerSessionId, @writerRole, @writerAgent)
+      `INSERT INTO project_memory (id, project_id, key, title, text, pinned, tags, request_ids, trigger_glob, expires_at, scope_roles, scope_repo_keys, created_at, updated_at, last_retrieved_at, retrieval_count, version, last_writer_session_id, last_writer_role, last_writer_agent)
+       VALUES (@id, @projectId, @key, COALESCE(@title, ''), @text, COALESCE(@pinned, 0), COALESCE(@tags, '[]'), @requestIds, COALESCE(@triggerGlob, ''), COALESCE(@expiresAt, ''), COALESCE(@scopeRoles, ''), COALESCE(@scopeRepoKeys, ''), @now, @now, NULL, 0, 1, @writerSessionId, @writerRole, @writerAgent)
        ON CONFLICT(project_id, key) DO UPDATE SET
          title = COALESCE(@title, title), text = @text,
          pinned = COALESCE(@pinned, pinned), tags = COALESCE(@tags, tags),
          request_ids = COALESCE(@requestIds, request_ids),
          trigger_glob = COALESCE(@triggerGlob, trigger_glob),
          expires_at = COALESCE(@expiresAt, expires_at),
+         scope_roles = COALESCE(@scopeRoles, scope_roles), scope_repo_keys = COALESCE(@scopeRepoKeys, scope_repo_keys),
          updated_at = @now, version = version + 1,
          last_writer_session_id = @writerSessionId, last_writer_role = @writerRole, last_writer_agent = @writerAgent`,
     ).run({
@@ -11083,6 +11105,8 @@ export class Db {
       requestIds: input.requestIds === undefined ? null : JSON.stringify(input.requestIds),
       triggerGlob: input.triggerGlob ?? null,
       expiresAt: input.expiresAt ?? null,
+      scopeRoles: scopeBind(input.roles),
+      scopeRepoKeys: scopeBind(input.repoKeys),
       now,
     });
     // Card 2bc735d3: exclude the row just written from eviction candidates — otherwise a brand-new row
@@ -11131,7 +11155,7 @@ export class Db {
    */
   upsertProjectMemoryChecked(
     projectId: string,
-    input: { key: string; title?: string; text: string; pinned?: boolean; tags?: string[]; requestIds?: string[]; triggerGlob?: string; expiresAt?: string },
+    input: { key: string; title?: string; text: string; pinned?: boolean; tags?: string[]; requestIds?: string[]; triggerGlob?: string; expiresAt?: string; roles?: string[]; repoKeys?: string[] },
     maxNotes: number,
     baseVersion: number | undefined,
     writer?: ProjectMemoryWriter | null,
@@ -14193,6 +14217,21 @@ function findProjectMemoryControlCharRejection(input: {
   return null;
 }
 
+/** Card 603fa438 — '' / unparseable / empty array ⇒ null ("unscoped"), failing toward DELIVERY, never hiding. */
+function parseScopeColumn(raw: unknown): string[] | null {
+  if (typeof raw !== "string" || !raw) return null;
+  try {
+    const v = JSON.parse(raw) as unknown;
+    return Array.isArray(v) && v.length > 0 ? v.filter((x): x is string => typeof x === "string") : null;
+  } catch {
+    return null;
+  }
+}
+/** Bind shape for a scope column: omitted ⇒ SQL NULL (COALESCE keeps the stored value); [] ⇒ '' (explicit clear). */
+function scopeBind(v: string[] | undefined): string | null {
+  return v === undefined ? null : v.length === 0 ? "" : JSON.stringify(v);
+}
+
 function toProjectMemoryEntry(r0: unknown): ProjectMemoryEntry {
   const r = r0 as Row;
   return {
@@ -14218,6 +14257,8 @@ function toProjectMemoryEntry(r0: unknown): ProjectMemoryEntry {
     triggerGlob: (r.trigger_glob as string | null) || null,
     // Card 57a91801 — same "" ⇒ null ("never expires") convention as triggerGlob immediately above.
     expiresAt: (r.expires_at as string | null) || null,
+    roles: parseScopeColumn(r.scope_roles),
+    repoKeys: parseScopeColumn(r.scope_repo_keys),
     lastWriter: toMemoryWriter(r.last_writer_session_id, r.last_writer_role, r.last_writer_agent),
   };
 }
