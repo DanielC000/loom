@@ -6489,6 +6489,28 @@ export const ASSET_READING_TEST_REPO_PATHS = [
   // needsWindowsCmdShim/parseNpmCmdShim/winCmdShimSpawnTarget source text and behavior byte-identical
   // to pty/resolve-bin.ts's own copy. Editing the asset's duplicated logic changes what this asserts.
   "packages/daemon/test/win-cmd-shim-parity.mjs",
+  // The four direct readers below (route (1)) read real NON-skill assets and were missing from this list, so an
+  // asset-only reduced gate never ran them. Solo times 0.3-17s each (harness-reported), so cost is no ground to
+  // leave them out.
+  // comment-anchor-lint: imports the real assets/comment-anchor-lint.mjs and copies the real decision-records.mjs
+  // and git-resolve.mjs beside a pinned older copy of the linter.
+  "packages/daemon/test/comment-anchor-lint.mjs",
+  // comment-anchor-lint-hook: imports the real assets/comment-anchor-lint.mjs and spawns its `--hook` mode.
+  "packages/daemon/test/comment-anchor-lint-hook.mjs",
+  // anchor-re-parity: reads the real assets/decision-records.mjs and assets/comment-anchor-lint.mjs and pins their
+  // anchor grammar identical to each other and to src/mcp/decisions.ts.
+  "packages/daemon/test/anchor-re-parity.mjs",
+  // engine-hook-events: spawns the real assets/hook-relay.mjs (dead-port and malformed-JSON legs).
+  "packages/daemon/test/engine-hook-events.mjs",
+  // decision-record-injection-stats: spawns the real assets/decision-records.mjs (DECISION_RECORDS_SCRIPT) with
+  // synthetic PostToolUse Read payloads and asserts its injection output.
+  "packages/daemon/test/decision-record-injection-stats.mjs",
+  // unanchored-comment-blocks-asset-contract: imports the real assets/comment-anchor-lint.mjs
+  // (COMMENT_ANCHOR_LINT_SCRIPT) and asserts the exports the unanchored-block detector depends on.
+  "packages/daemon/test/unanchored-comment-blocks-asset-contract.mjs",
+  // shadcn-no-dotenv-preload: spawns `node --import` with the real assets/shadcn-no-dotenv-preload.mjs
+  // (SHADCN_NO_DOTENV_PRELOAD_SCRIPT) against import/subpath/require probe fixtures.
+  "packages/daemon/test/shadcn-no-dotenv-preload.mjs",
 ];
 
 /** The test files that raw-scan real, uncompiled `packages/daemon/src/**` TEXT and/or compiled `dist/**`
