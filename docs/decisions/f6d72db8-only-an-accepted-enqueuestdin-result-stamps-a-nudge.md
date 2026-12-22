@@ -39,3 +39,28 @@ Inline comments in `packages/daemon/src/orchestration/idle-watcher.ts` (the `Idl
 interface doc, the manager-loop nudge site, and the `tickAnsweredStuckQuestions` re-nudge site). As of
 commit `87134ec8c` ("fix(orchestration): record both idle-watcher nudges only when accepted"). Relocated
 by card `b072e5d4` (tranche 1 on `idle-watcher.ts`).
+
+## Amendment (card 907f4aea) — the strike moves to delivery
+
+Accepting a nudge was not enough: a QUEUED nudge (`queued:true`) still counted a strike at enqueue, and
+nothing checked whether an earlier nudge was undelivered. A manager busy in a long turn got a nudge queued
+every window, hit `maxUnansweredNudges`, and escalated to the owner as "asleep" before it had been told
+anything (observed: escalation ~21:23Z, both nudges delivered ~22:06Z). Now, in `IdleWatcher`'s manager/platform loop:
+
+- An immediate hand-off (`delivered:true`) records the strike + `last_idle_nudge_at` at once (`onDeliver`
+  does not fire on that path). A queued nudge records them in its `onDeliver` (no reason = delivered).
+  The two are idempotent via one `settled` flag (push-then-drain fires `onDeliver` inside the same call).
+- While a nudge is queued (`pendingNudge`), no second nudge is sent (so queued nudges never pile up: at most
+  one) and no unanswered-cap escalation can fire.
+- `onDeliver(reason)` with a reason (deleted/superseded) or session death releases the hold WITHOUT a strike,
+  so the watcher is never left silent; a queue stuck for 2×`idleNudgeMinutes` with none of those files ONE
+  `idle_escalated` (`reason:"nudge_delivery_held"`, policy → suppressed), shown to the owner as "idle nudge
+  delivery held" rather than "unanswered idle nudges". A daemon restart drops the in-memory hold with the queue.
+- Escalation still fires for nudges that are delivered and go unanswered (`unanswered >= maxUnansweredNudges`).
+- The idle-WORKER loop is unchanged (notifies the parent; never counted `unanswered`).
+
+## Do not (additions)
+
+- Do not count a strike or stamp the cooldown at enqueue for a queued nudge — only on delivery.
+- Do not send a further idle nudge to a session while an earlier one is still queued.
+- Do not let a queued nudge that is retired undelivered (flush/supersede/death) leave the hold in place or count a strike.

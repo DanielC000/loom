@@ -511,7 +511,9 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
       break;
     }
     case "idle_escalated":
-      line = `${projectName}: manager asleep, unanswered idle nudges — ${m8}`;
+      line = detail.reason === "nudge_delivery_held"
+        ? `${projectName}: manager idle nudge delivery held (queued, not delivered) — ${m8}`
+        : `${projectName}: manager asleep, unanswered idle nudges — ${m8}`;
       break;
     case "idle_report":
       line = `${projectName}: manager queue drained — ${m8}`;

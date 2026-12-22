@@ -43,13 +43,14 @@ function makeEnv(enqueueResult, { isWorkerStranded = () => true } = {}) {
   db.insertAgent({ id: agentId, projectId: projId, name: "t", startupPrompt: "orchestrate", position: 0 });
   const alive = new Set();
   const enqueued = [];
+  const cbs = []; // onDeliver closures, in enqueue order
   const pty = {
     isAlive: (id) => alive.has(id),
-    enqueueStdin: (id, text, ...rest) => { enqueued.push({ id, text, rest }); return enqueueResult(id, text); },
+    enqueueStdin: (id, text, ...rest) => { enqueued.push({ id, text, rest }); cbs.push(rest[1]); return enqueueResult(id, text); },
   };
   const control = new OrchestrationControl();
   const watcher = new IdleWatcher({ db, pty, control, recycleRatio: 0, notifyIdleWorker: () => {}, isWorkerStranded });
-  return { dbFile, db, projId, agentId, alive, enqueued, control, watcher };
+  return { dbFile, db, projId, agentId, alive, enqueued, cbs, control, watcher };
 }
 // Seed a manager idle long enough (60m > the 45m default) to be nudge-eligible.
 function seedManager(e, id, { idleMin = 60 } = {}) {
@@ -93,14 +94,98 @@ function cleanup(e) {
   cleanup(e);
 }
 
-// ==================== (A2) manager path: QUEUED (delivered:false, queued:true) DOES count ====================
+// ==================== (A2) manager path: QUEUED nudge counts only when DELIVERED (card 907f4aea) ====================
+// A queued nudge is ACCEPTED (so it is held, never re-sent) but records no strike/stamp until its onDeliver fires.
+const at = (min) => new Date(NOW.getTime() + min * 60_000); // ticks ≥5m apart clear the board-rescan throttle
+const escalations = (e, id) => e.db.listEvents(id).filter((ev) => ev.kind === "idle_escalated");
+const queuedStub = () => (id, text) => ({ delivered: false, queued: true, position: 1 });
 {
-  const e = makeEnv(() => ({ delivered: false, queued: true, position: 1 }));
+  const e = makeEnv(queuedStub());
   seedManager(e, "mgr-queued");
   e.watcher.tick(NOW);
-  const s = e.db.getIdleNudgeState("mgr-queued");
-  check("(A2) a QUEUED (delivered:false, queued:true) nudge DOES stamp last_idle_nudge_at", s?.lastIdleNudgeAt === NOW.toISOString());
-  check("(A2) a QUEUED nudge DOES increment idle_nudge_unanswered 0→1", s?.unanswered === 1);
+  let s = e.db.getIdleNudgeState("mgr-queued");
+  check("(A2) a QUEUED nudge does NOT stamp last_idle_nudge_at at enqueue", s?.lastIdleNudgeAt === null);
+  check("(A2) a QUEUED nudge does NOT increment idle_nudge_unanswered at enqueue", s?.unanswered === 0);
+  e.cbs[0]();
+  s = e.db.getIdleNudgeState("mgr-queued");
+  check("(A2) onDeliver() stamps last_idle_nudge_at", typeof s?.lastIdleNudgeAt === "string");
+  check("(A2) onDeliver() increments idle_nudge_unanswered 0→1", s?.unanswered === 1);
+  e.cbs[0]();
+  check("(A2) a repeat onDeliver() does not double-count", e.db.getIdleNudgeState("mgr-queued")?.unanswered === 1);
+  cleanup(e);
+}
+
+// ==================== (A6) NEGATIVE control: undelivered queued nudges must NOT escalate ====================
+// Pre-fix every queued nudge counted a strike at enqueue, so a manager whose queue never drained was
+// escalated as "asleep" after maxUnansweredNudges(3) windows. Now: ONE nudge queued, none re-sent, no event.
+{
+  const e = makeEnv(queuedStub());
+  seedManager(e, "mgr-held");
+  for (const m of [0, 6, 12, 18, 24]) e.watcher.tick(at(m));
+  check("(A6) while the first nudge is queued, no second nudge is enqueued (coalesced to one)", e.enqueued.length === 1);
+  check("(A6) undelivered queued nudges record no strike", e.db.getIdleNudgeState("mgr-held")?.unanswered === 0);
+  check("(A6) no idle_escalated while delivery is held", escalations(e, "mgr-held").length === 0);
+  cleanup(e);
+}
+
+// ==================== (A7) POSITIVE control: nudges that ARE delivered and unanswered still escalate ====================
+{
+  const e = makeEnv(() => ({ delivered: true }));
+  seedManager(e, "mgr-ignores");
+  for (const m of [0, 50]) e.watcher.tick(at(m)); // maxUnansweredNudges resolves to 2 here
+  check("(A7) two delivered nudges → unanswered 2", e.db.getIdleNudgeState("mgr-ignores")?.unanswered === 2);
+  check("(A7) not yet escalated before the cap-check tick", escalations(e, "mgr-ignores").length === 0);
+  e.watcher.tick(at(100));
+  const esc = escalations(e, "mgr-ignores");
+  check("(A7) the next window escalates ONCE, reason unanswered_cap", esc.length === 1 && esc[0].detail?.reason === "unanswered_cap");
+  check("(A7) no nudge is sent on the escalating tick", e.enqueued.length === 2);
+  cleanup(e);
+}
+// (A7b) same through the QUEUED path: each queued nudge later drains (onDeliver) and goes unanswered.
+{
+  const e = makeEnv(() => ({ delivered: false, queued: true }));
+  seedManager(e, "mgr-queued-ignores");
+  for (const m of [0, 50]) { e.watcher.tick(at(m)); e.cbs[e.cbs.length - 1](); }
+  check("(A7b) two queued-then-delivered nudges → unanswered 2", e.db.getIdleNudgeState("mgr-queued-ignores")?.unanswered === 2);
+  e.watcher.tick(at(100));
+  const esc = escalations(e, "mgr-queued-ignores");
+  check("(A7b) queued-then-delivered unanswered nudges escalate with unanswered_cap", esc.length === 1 && esc[0].detail?.reason === "unanswered_cap");
+  cleanup(e);
+}
+
+// ==================== (A8) a queued nudge that is NEVER delivered must not leave the watcher silent ====================
+{ // (a) retired undelivered (flush/supersede): onDeliver(reason) releases the hold, no strike, next tick re-nudges
+  const e = makeEnv(() => ({ delivered: false, queued: true }));
+  seedManager(e, "mgr-flushed");
+  e.watcher.tick(NOW);
+  e.cbs[0]("superseded");
+  check("(A8a) a superseded queued nudge counts NO strike", e.db.getIdleNudgeState("mgr-flushed")?.unanswered === 0);
+  e.watcher.tick(at(6));
+  check("(A8a) the hold is released: the next tick nudges again", e.enqueued.length === 2);
+  cleanup(e);
+}
+{ // (b) session dies while held: hold is dropped, a revived session is nudged again
+  const e = makeEnv(() => ({ delivered: false, queued: true }));
+  seedManager(e, "mgr-died");
+  e.watcher.tick(NOW);
+  e.alive.delete("mgr-died");
+  e.watcher.tick(at(6));
+  e.alive.add("mgr-died");
+  e.watcher.tick(at(12));
+  check("(A8b) death clears the hold; the revived session is nudged again with no strike", e.enqueued.length === 2 && e.db.getIdleNudgeState("mgr-died")?.unanswered === 0);
+  cleanup(e);
+}
+{ // (c) stuck queue past 2×idleNudgeMinutes: ONE delivery-held escalation, not counted as unanswered
+  const e = makeEnv(() => ({ delivered: false, queued: true }));
+  seedManager(e, "mgr-stuck");
+  e.watcher.tick(NOW);
+  e.watcher.tick(at(80));
+  check("(A8c) before 2×window the hold stays silent", escalations(e, "mgr-stuck").length === 0);
+  e.watcher.tick(at(100));
+  e.watcher.tick(at(160));
+  const esc = escalations(e, "mgr-stuck");
+  check("(A8c) a stuck queue files ONE idle_escalated with reason nudge_delivery_held", esc.length === 1 && esc[0].detail?.reason === "nudge_delivery_held");
+  check("(A8c) the held escalation counts no unanswered strike and sends no second nudge", e.db.getIdleNudgeState("mgr-stuck")?.unanswered === 0 && e.enqueued.length === 1);
   cleanup(e);
 }
 

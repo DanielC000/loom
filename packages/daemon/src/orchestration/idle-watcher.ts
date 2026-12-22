@@ -27,9 +27,9 @@ export interface IdlePty {
    * outcomes, collapsed here to the two this watcher needs to distinguish: `delivered:true` or
    * `delivered:false, queued:true` both mean the nudge was ACCEPTED; `delivered:false` with `queued`
    * falsy means it was NOT accepted at all.
-   * @decision f6d72db8 — only an ACCEPTED result (`delivered || queued`) may stamp a nudge cooldown or
-   * count an escalation strike; an unaccepted attempt must never buy silence or count as a strike toward
-   * "slept through every nudge".
+   * @decision f6d72db8 — only an ACCEPTED result (`delivered || queued`) may start a nudge hold, and a
+   * strike/cooldown stamp lands only on DELIVERY (immediate hand-off or `onDeliver`), never at enqueue;
+   * an unaccepted attempt buys no silence and a still-queued one counts no strike.
    */
   enqueueStdin(sessionId: string, text: string, source?: QueueSource, onDeliver?: () => void, route?: TurnRoute, kind?: QueuedMessageKind, questionId?: string): { delivered: boolean; position?: number; queued?: boolean };
   /**
@@ -268,6 +268,16 @@ export class IdleWatcher {
    */
   private lastSkipReason = new Map<string, string>();
   /**
+   * Manager/platform nudges accepted-but-QUEUED and not yet delivered, keyed by session id (value = epoch
+   * ms the nudge was queued). While an entry exists the manager loop sends no further nudge and counts no
+   * escalation strike: the strike is recorded only on delivery (`onDeliver`). In-memory by design — a daemon
+   * restart drops the queue's onDeliver closure with it. Pruned to live sessions each tick.
+   * @decision f6d72db8 — a strike is counted only when a nudge is DELIVERED (onDeliver), never at enqueue.
+   */
+  private pendingNudge = new Map<string, number>();
+  /** Clock of the most recent tick() — stamps a nudge that drains between ticks (≤ one tick interval early; the injected test clock stays authoritative). */
+  private lastTickMs = 0;
+  /**
    * Card d1521fca (MCP-silence watchdog): one entry per session CURRENTLY in a notified MCP-silence
    * episode — `shape`/`staleRouters` identify the episode so a CHANGED shape (e.g. a second router also
    * going stale) re-notifies as a new episode rather than being silently absorbed into the old one. Same
@@ -363,6 +373,7 @@ export class IdleWatcher {
     const { db, pty, control, recycleRatio } = this.deps;
     const nowMs = now.getTime();
     const nowIso = now.toISOString();
+    this.lastTickMs = nowMs;
 
     // Card d1521fca (MCP-silence watchdog, Code Review round — see this file's module-level decision
     // note): detect THIS daemon's own tick lag BEFORE any other tick() work — a stall severe enough to
@@ -401,6 +412,7 @@ export class IdleWatcher {
     const liveManagerIds = new Set(managers.map((mm) => mm.id));
     for (const id of this.lastIdleScanAt.keys()) if (!liveManagerIds.has(id)) this.lastIdleScanAt.delete(id);
     for (const id of this.lastSkipReason.keys()) if (!liveManagerIds.has(id)) this.lastSkipReason.delete(id);
+    for (const id of this.pendingNudge.keys()) if (!liveManagerIds.has(id)) this.pendingNudge.delete(id);
     for (const map of [this.linkedFixesLine, this.linkedFixesInFlight, this.linkedFixesLastStartMs, this.linkedFixesFailures]) {
       for (const id of map.keys()) if (!liveManagerIds.has(id)) map.delete(id);
     }
@@ -515,7 +527,27 @@ export class IdleWatcher {
       const idleForMin = (nowMs - idleSinceMs) / 60_000;
       if (idleForMin < idleMinutes) { this.logSkipIfChanged(m.id, "under-window"); continue; }
 
-      if (!pty.isAlive(m.id)) { this.logSkipIfChanged(m.id, "not-alive"); continue; }
+      if (!pty.isAlive(m.id)) { this.pendingNudge.delete(m.id); this.logSkipIfChanged(m.id, "not-alive"); continue; }
+
+      // An earlier nudge is still QUEUED (accepted, not yet delivered): send no second nudge and count no
+      // strike — the manager has not been told anything yet, so it cannot have "slept through" it. Only after
+      // the queue has been stuck for 2×idleMinutes is it surfaced, ONCE, as a delivery-held alert (not an
+      // unanswered-cap one); a queue flush/supersede clears the hold via onDeliver(reason) instead.
+      // @decision f6d72db8 — never send a second nudge or count a strike while an earlier one is still queued.
+      const queuedAtMs = this.pendingNudge.get(m.id);
+      if (queuedAtMs !== undefined) {
+        if ((nowMs - queuedAtMs) / 60_000 < idleMinutes * 2) { this.logSkipIfChanged(m.id, "nudge-delivery-held"); continue; }
+        this.pendingNudge.delete(m.id);
+        this.deps.db.appendEvent({
+          id: randomUUID(), ts: nowIso, managerSessionId: m.id, kind: "idle_escalated",
+          detail: { reason: "nudge_delivery_held", unanswered: state.unanswered, heldMinutes: Math.round((nowMs - queuedAtMs) / 60_000) },
+        });
+        db.setIdleNudgePolicy(m.id, "suppressed");
+        // eslint-disable-next-line no-console
+        console.log(`[idle-watcher] idle nudge to manager ${m.id} still undelivered after ~${Math.round((nowMs - queuedAtMs) / 60_000)}m — delivery held, escalated (not counted as an unanswered nudge)`);
+        this.lastSkipReason.set(m.id, "escalated");
+        continue;
+      }
 
       // ESCALATE-INSTEAD-OF-NUDGE (Task 4): we're at the nudge-decision point, so the manager has
       // already cleared the FULL nudge predicate (unpaused, no live worker, not recycle-pending,
@@ -746,15 +778,29 @@ export class IdleWatcher {
         : msg + undocumentedDeferralSuffix + boardDeltaSuffix + IDLE_NUDGE_BOUNDED_HINT;
       // Card f6d72db8: use the return value instead of discarding it — mirrors ContextWatcher's own fix
       // (card 49fdcbbc, same enqueueStdin contract). `delivered:true` and `delivered:false, queued:true`
-      // both mean the nudge was ACCEPTED, so both are recorded the same way; anything else (not accepted
+      // both mean the nudge was ACCEPTED (a queued one is held in `pendingNudge` and recorded on delivery,
+      // see `settle` below); anything else (not accepted
       // — e.g. the manager went not-live between our own isAlive check above and this call — or the call
       // throws) must NOT stamp the cooldown or increment the escalation counter: an undelivered nudge must
       // not buy silence, and it must not count a strike toward a human-facing escalation that reads "this
       // manager has slept through every nudge" when it may never have been told at all.
       let result: { delivered: boolean; queued?: boolean };
       let threw = false;
-      try { result = pty.enqueueStdin(m.id, finalMsg); } catch { threw = true; result = { delivered: false, queued: false }; }
+      // The strike + cooldown stamp land exactly once, at DELIVERY: here for an immediate hand-off
+      // (`onDeliver` does not fire on that path), or in `onDeliver` for a queued entry that later drains.
+      // `settled` makes the two idempotent (a push-then-drain fires onDeliver inside this same call).
+      // `onDeliver(reason)` with a reason means retired undelivered (deleted/superseded): release the hold only.
+      let settled = false;
+      let inEnqueueCall = true; // same-call settle stamps this tick's clock; a later drain stamps the real one
+      const settle = (counted: boolean): void => {
+        if (settled) return;
+        settled = true;
+        this.pendingNudge.delete(m.id);
+        if (counted) db.recordIdleNudge(m.id, inEnqueueCall ? nowIso : new Date(this.lastTickMs).toISOString()); // stamp last_idle_nudge_at + increment idle_nudge_unanswered
+      };
+      try { result = pty.enqueueStdin(m.id, finalMsg, undefined, (reason?: string) => settle(reason === undefined)); } catch { threw = true; result = { delivered: false, queued: false }; }
       if (!result.delivered && !result.queued) {
+        inEnqueueCall = false;
         // State what was OBSERVED, not an inferred cause (mirrors context-watcher.ts's own wording).
         // eslint-disable-next-line no-console
         console.log(`[idle-watcher] nudge to manager ${m.id} was NOT accepted (${threw ? "enqueueStdin threw" : "enqueueStdin reported neither delivered nor queued"}) — not recording a sent nudge, not counting a strike`);
@@ -764,9 +810,11 @@ export class IdleWatcher {
         this.lastSkipReason.set(m.id, "nudge-not-accepted");
         continue;
       }
-      db.recordIdleNudge(m.id, nowIso); // stamp last_idle_nudge_at + increment idle_nudge_unanswered
+      if (result.delivered) settle(true);
+      inEnqueueCall = false;
+      if (!result.delivered && !settled) this.pendingNudge.set(m.id, nowMs); // queued: strike + stamp wait for onDeliver
       // eslint-disable-next-line no-console
-      console.log(`[idle-watcher] nudged idle manager ${m.id} (~${n}m idle, ${openTodos} actionable, unanswered→${state.unanswered + 1})`);
+      console.log(`[idle-watcher] ${result.delivered ? "nudged" : "queued nudge for"} idle manager ${m.id} (~${n}m idle, ${openTodos} actionable, ${result.delivered ? `unanswered→${state.unanswered + 1}` : "strike counted on delivery"})`);
       this.lastSkipReason.set(m.id, "nudged"); // same sentinel rationale as above
     }
 

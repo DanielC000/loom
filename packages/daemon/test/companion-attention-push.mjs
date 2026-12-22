@@ -1595,10 +1595,15 @@ function fire(e, kind, managerSessionId, detail = {}, extra = {}) {
   fire(e, "idle_escalated", e.mgrA, {}); // breaks run #1 — and is itself a genuine (never-suppressed) push
   e.watcher.tick(new Date());
   check("idle-escalated-break: idle_escalated is never suppressed by the idle_report episode check — it pushes on its own", e.enqueued.length === 2);
+  check("idle-escalated-break: the unanswered-cap wording is the default", e.enqueued[1].text.includes("unanswered idle nudges") && !e.enqueued[1].text.includes("delivery held"));
+  e.clearPending();
+  fire(e, "idle_escalated", e.mgrA, { reason: "nudge_delivery_held" }); // card 907f4aea: a stuck queue, not an unanswered cap
+  e.watcher.tick(new Date());
+  check("idle-escalated-held: a nudge_delivery_held escalation reads 'delivery held', not 'unanswered idle nudges'", e.enqueued.length === 3 && e.enqueued[2].text.includes("delivery held") && !e.enqueued[2].text.includes("unanswered idle nudges"));
   e.clearPending();
   fire(e, "idle_report", e.mgrA, { state: "done" }); // starter of a genuinely NEW run #2, after the escalation
   e.watcher.tick(new Date());
-  check("idle-escalated-break: a done AFTER idle_escalated starts a new episode and pushes again", e.enqueued.length === 3);
+  check("idle-escalated-break: a done AFTER idle_escalated starts a new episode and pushes again", e.enqueued.length === 4);
   cleanupEnv(e);
 }
 
