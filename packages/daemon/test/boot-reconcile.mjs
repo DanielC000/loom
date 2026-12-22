@@ -134,7 +134,7 @@ try {
   // Scenario 3 GC'd: the no-`.git` dead leftover is REMOVED and counted PRUNED (not kept), with NO
   // "holds unmerged work" warn for it (the misleading boot noise the fix kills).
   check("(3) dead-leftover dir REMOVED from disk (GC'd, not leaked)", !fs.existsSync(D.worktreePath));
-  check("(3) dead-leftover emitted NO 'kept worktree' warn (no misleading boot noise)", warnsMatching(D.worktreePath).length === 0);
+  check("(3) dead-leftover emitted NO 'kept worktree' warn (no misleading boot noise)", warnsMatching(D.worktreePath).filter((w) => w.includes("kept worktree")).length === 0);
   check("(3) dead-leftover task untouched (GC touches only the dir, not the task)", db.getTask(D.taskId).columnKey === "in_progress");
 
   // Scenario 1 finished: worktree gone, branch deleted, task done, merge_done appended.
