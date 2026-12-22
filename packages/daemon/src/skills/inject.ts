@@ -880,14 +880,16 @@ function matchesRecordedFingerprint(currentFp: string | null, recorded: Iterable
  * against the RAW store dir, which false-mismatched a legacy claim of an agent-written (strip-needing) or
  * fragment-target skill even when the delivered copy was exactly what real placement would produce.
  */
-function wouldPlaceFingerprint(name: string, obsidianEnabled: boolean): string | null {
+export function wouldPlaceFingerprint(name: string, obsidianEnabled: boolean): string | null { // exported only for test/skills-wouldplace-exclusive-copy.mjs
   const src = path.join(SKILLS_DIR, name);
   if (!fs.existsSync(src)) return null;
   let tmp: string;
   try { tmp = fs.mkdtempSync(path.join(os.tmpdir(), "loom-skill-wouldplace-")); } catch { return null; }
   try {
     const dest = path.join(tmp, name);
-    fs.cpSync(src, dest, { recursive: true });
+    // @decision 2da42e7f — NOT `fs.cpSync`: the probe dir sits under the shared os.tmpdir(), so copy exactly as real
+    // placement does (every entry created exclusively; a planted entry throws -> null, never blocks or writes through).
+    copyTreeExclusiveSync(src, dest);
     // card 3b2a8707 (item 3 nit): `applyPlacementTransforms` is the one place that decides whether `name`
     // is actually a fragment-target skill (OBSIDIAN_FRAGMENT_SKILLS) — this caller only decides whether
     // the fragment is enabled AT ALL for this session, never re-checking the per-name eligibility the

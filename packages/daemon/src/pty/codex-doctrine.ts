@@ -9,7 +9,7 @@ import { SKILLS_DIR, isPassOpenAiEnvEnabled } from "../paths.js";
 import { roleDoctrineSkillName } from "../skills/inject.js";
 import { resolveGitDirsSync } from "../git/repo-lock.js";
 import { GIT_EXCLUDE_MAX_BYTES, appendMissingExcludeLinesSync } from "../git/exclude-file.js";
-import { readBoundedRegularFile, readBoundedRegularFileSync } from "../fs-bounded-read.js";
+import { readBoundedRegularFile, readBoundedRegularFileSync, openRegularNoBlockSync, readFdBoundedSync, writeNewFileExclusiveSync } from "../fs-bounded-read.js";
 import { resolveGitBinaryForSpawn } from "../git/bounded.js";
 import { CLAUDE_DOCTRINE_DIR } from "./claude-dirname.js";
 import { QUARANTINED_SKILLS_DIRNAME } from "./claude-doctrine.js";
@@ -641,6 +641,10 @@ function isKnownLoomExcludeEntry(line: string): boolean {
  *  giving up both the async-off-the-JS-thread property and the timeout this constant provides elsewhere. */
 const PRUNE_EXCLUDE_IO_TIMEOUT_MS = 5_000;
 
+/** Cap for reading `<cwd>/AGENTS.md` (a Loom block is a few KB; a bigger file cannot be one and is treated as
+ *  repo-owned / refused). */
+const CODEX_AGENTS_MD_MAX_BYTES = 256 * 1024;
+
 /** Race `promise` against a `ms`-bound timeout; rejects with a plain `Error` naming `label` on expiry.
  *  Never leaves the loser unhandled: whichever side settles second is a no-op, and a late rejection from
  *  `promise` after the timeout already fired is swallowed here rather than becoming an unhandled rejection
@@ -858,8 +862,9 @@ export async function pruneStaleCodexDoctrineExclude(
   const next = Buffer.from(out.map((r) => r.text + r.eol).join(""), "latin1");
   const tmp = `${excludePath}.loom-tmp`;
   try {
-    await withTimeout(fs.promises.writeFile(tmp, next), PRUNE_EXCLUDE_IO_TIMEOUT_MS, `writing ${tmp}`);
-    if (mode !== null) { try { await fs.promises.chmod(tmp, mode); } catch { /* best effort — e.g. unsupported on this fs */ } }
+    // @decision 2da42e7f — never a plain writeFile at this fixed, worker-plantable name: a FIFO pins a threadpool
+    // thread, a link is written through. Exclusive create + fchmod on the created fd (small local write, sync).
+    writeNewFileExclusiveSync(tmp, next, 0o666, mode === null ? undefined : mode & 0o7777);
     // Round 4, item 1: the final check and the commit MUST be one synchronous block — see this function's
     // own doc for why round 3's async re-read-then-await-chain still lost a concurrent in-process write.
     const currentRead = readBoundedRegularFileSync(excludePath, GIT_EXCLUDE_MAX_BYTES);
@@ -938,7 +943,20 @@ export function injectCodexDoctrine(
   const target = codexDoctrineFile(cwd);
   const block = codexDoctrineBlock();
   let existing: string | null = null;
-  try { existing = fs.readFileSync(target, "utf8"); } catch { /* no file yet — normal first spawn */ }
+  // @decision 2da42e7f — `<cwd>/AGENTS.md` is worker-writable and this runs on the spawn path: a bare readFileSync
+  // on a FIFO freezes the event loop. A refusal is NOT "no file": it is treated as repo-owned (never overwritten).
+  let refusal: string | null = null;
+  const opened = openRegularNoBlockSync(target, { maxBytes: CODEX_AGENTS_MD_MAX_BYTES, followLinks: true });
+  if (opened.ok) {
+    try {
+      const bytes = readFdBoundedSync(opened.fd, CODEX_AGENTS_MD_MAX_BYTES);
+      if (bytes === null) refusal = "oversize"; else existing = bytes.toString("utf8");
+    } catch { refusal = "unreadable"; } finally { try { fs.closeSync(opened.fd); } catch { /* nothing to do */ } }
+  } else if (opened.reason !== "absent") refusal = opened.reason; // absent: no file yet — normal first spawn
+  if (refusal !== null) {
+    console.log(`[codex-doctrine] skipped: session=${context?.sessionId ?? "unknown"} project=${context?.projectId ?? "unknown"} — ${target} could not be read safely (${refusal}); worker doctrine was NOT injected and relies on the kickoff only`);
+    return;
+  }
   if (existing !== null && !existing.startsWith(CODEX_DOCTRINE_BEGIN)) {
     // Card 9bf0db97: this used to return SILENTLY — the codex worker then loses the condensed worker
     // doctrine (targeted-test default / no-speculative-gate / escalate-up rules) with nothing anywhere
@@ -951,7 +969,7 @@ export function injectCodexDoctrine(
   if (existing === block) { hideCodexDoctrineFromGit(cwd); return; } // already current; still ensure it's excluded
   const tmp = `${target}.loom-tmp`;
   try {
-    fs.writeFileSync(tmp, block);
+    writeNewFileExclusiveSync(tmp, block); // @decision 2da42e7f — a FIFO/link planted at the fixed tmp name must not block or be written through
     fs.renameSync(tmp, target);
   } catch (e) {
     try { fs.rmSync(tmp, { force: true }); } catch { /* best effort */ }
@@ -1009,14 +1027,15 @@ export async function removeStaleCodexDoctrineArtifact(
 ): Promise<CodexDoctrineRemovalOutcome> {
   const target = codexDoctrineFile(cwd);
   const tag = `session=${context?.sessionId ?? "unknown"} project=${context?.projectId ?? "unknown"}`;
-  let content: string;
-  try {
-    content = await fs.promises.readFile(target, "utf8");
-  } catch (e) {
-    if ((e as NodeJS.ErrnoException)?.code === "ENOENT") return "skip-foreign"; // nothing there — the common case
-    console.log(`[codex-doctrine] stale-artifact check failed to read ${target}: ${(e as Error)?.message ?? String(e)} (${tag})`);
+  // @decision 2da42e7f — bounded, regular-only async read (a FIFO would pin a threadpool thread). Absent keeps
+  // its "nothing there" mapping; any other refusal fails closed ("skip-error": never delete), as a read error did.
+  const read = await readBoundedRegularFile(target, CODEX_AGENTS_MD_MAX_BYTES);
+  if (!read.ok) {
+    if (read.reason === "absent") return "skip-foreign"; // nothing there — the common case
+    console.log(`[codex-doctrine] stale-artifact check could not read ${target} safely (${read.reason}) (${tag})`);
     return "skip-error";
   }
+  const content = read.text;
   if (!content.startsWith(CODEX_DOCTRINE_BEGIN)) return "skip-foreign"; // the project's own real AGENTS.md — never touched
 
   let tracked: boolean;

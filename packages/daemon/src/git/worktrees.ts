@@ -9,6 +9,7 @@ import { WORKTREES_DIR } from "../paths.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
 import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, describeGitFailure, canonicalFailureMessage, isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, type CheckCommondirTrustOpts } from "./bounded.js";
+import { readBoundedRegularFile, readBoundedRegularFileSync } from "../fs-bounded-read.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync, readGitPointerFile } from "./repo-lock.js";
 import { enterMergeDangerWindow, exitMergeDangerWindow } from "./merge-danger-window.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
@@ -6842,6 +6843,9 @@ function findSpawnTargetEdges(
   return targets;
 }
 
+/** Cap for one test file read by the importer scans (the real corpus' largest is far below this). */
+const TEST_FILE_SCAN_MAX_BYTES = 2 * 1024 * 1024;
+
 /** Recursively lists every `packages/daemon/test/**\/*.mjs` file under `testDirAbs`, as POSIX-style paths
  *  RELATIVE TO THAT DIRECTORY (e.g. `"fixed-wait-witness-guard.mjs"`, `"census/lib.mjs"`) — built with `/`
  *  directly (never via `path.join` for the RETURNED string), since every repo-relative path elsewhere in
@@ -6919,12 +6923,12 @@ export async function scanTestImporterClosure(
   const wildcardImporters: string[] = [];
   for (const rel of relFiles) {
     const repoRelPath = `${EMIT_COMPARE_TEST_PREFIX}${rel}`;
-    let content: string;
-    try {
-      content = fs.readFileSync(path.join(testDirAbs, rel), "utf8");
-    } catch {
+    // @decision 2da42e7f — bounded, regular-only read (a swapped-in FIFO/link/huge file fails the scan closed, never hangs it).
+    const read = readBoundedRegularFileSync(path.join(testDirAbs, rel), TEST_FILE_SCAN_MAX_BYTES);
+    if (!read.ok) {
       return { ok: false, kind: "harness-config-unavailable", reason: `could not read ${repoRelPath} while scanning test-file importers` };
     }
+    const content = read.text;
     const { specifiers, hasUnresolvedDynamicImport, spawnEdgeLiterals } = extractModuleSpecifiers(tsModule, repoRelPath, content);
     if (hasUnresolvedDynamicImport) wildcardImporters.push(repoRelPath);
     const targets = new Set<string>();
@@ -7174,12 +7178,11 @@ export async function scanDirectDistImporters(
   const wildcardImporters: string[] = [];
   for (const rel of relFiles) {
     const repoRelPath = `${EMIT_COMPARE_TEST_PREFIX}${rel}`;
-    let content: string;
-    try {
-      content = fs.readFileSync(path.join(testDirAbs, rel), "utf8");
-    } catch {
+    const read = readBoundedRegularFileSync(path.join(testDirAbs, rel), TEST_FILE_SCAN_MAX_BYTES); // @decision 2da42e7f
+    if (!read.ok) {
       return { ok: false, kind: "harness-config-unavailable", reason: `could not read ${repoRelPath} while scanning for direct dist importers` };
     }
+    const content = read.text;
     const { specifiers, hasUnresolvedDynamicImport } = extractModuleSpecifiers(tsModule, repoRelPath, content);
     if (hasUnresolvedDynamicImport) { wildcardImporters.push(repoRelPath); continue; }
     // Card cee17efe (LEAD ruling): count DISTINCT touched matches, not a boolean — rankAndCapRunSet ranks
@@ -9167,21 +9170,27 @@ interface DiffCacheEntry {
 
 const diffCache = new Map<string, DiffCacheEntry>();
 
-/** Loose-or-packed ref resolution via fs only (no `git rev-parse`). `refName` like `refs/heads/<branch>`. */
+// @decision 2da42e7f — refs/HEAD/packed-refs are worker-writable: read bounded + regular-only, never a bare readFile.
+const REF_FILE_MAX_BYTES = 4096; // a loose ref / HEAD is a sha or `ref: <name>`
+const PACKED_REFS_MAX_BYTES = 32 * 1024 * 1024; // grows with the ref count; finite so a /dev/zero link stops
+
+/** Loose-or-packed ref resolution via fs only (no `git rev-parse`). `refName` like `refs/heads/<branch>`.
+ *  Any refusal (absent, link, FIFO, oversize) of the loose ref falls through to packed-refs; a refused
+ *  packed-refs is unresolved (null) — the same policy the old catch-all gave. A symlinked ref is refused. */
 async function readRefSha(gitDir: string, refName: string): Promise<string | null> {
-  try {
-    const content = (await fs.promises.readFile(path.join(gitDir, refName), "utf8")).trim();
+  const loose = await readBoundedRegularFile(path.join(gitDir, refName), REF_FILE_MAX_BYTES);
+  if (loose.ok) {
+    const content = loose.text.trim();
     if (content) return content;
-  } catch { /* not a loose ref; fall through to packed-refs */ }
-  try {
-    const packed = await fs.promises.readFile(path.join(gitDir, "packed-refs"), "utf8");
-    for (const line of packed.split("\n")) {
-      if (!line || line[0] === "#" || line[0] === "^") continue;
-      const sp = line.indexOf(" ");
-      if (sp === -1) continue;
-      if (line.slice(sp + 1).trim() === refName) return line.slice(0, sp).trim();
-    }
-  } catch { /* no packed-refs either */ }
+  }
+  const packedRead = await readBoundedRegularFile(path.join(gitDir, "packed-refs"), PACKED_REFS_MAX_BYTES);
+  if (!packedRead.ok) return null;
+  for (const line of packedRead.text.split("\n")) {
+    if (!line || line[0] === "#" || line[0] === "^") continue;
+    const sp = line.indexOf(" ");
+    if (sp === -1) continue;
+    if (line.slice(sp + 1).trim() === refName) return line.slice(0, sp).trim();
+  }
   return null;
 }
 
@@ -9229,7 +9238,9 @@ async function readHeadSha(repoPath: string): Promise<string | null> {
   try {
     const dirs = await resolveGitDirs(repoPath);
     if (!dirs) return null;
-    const head = (await fs.promises.readFile(path.join(dirs.privateDir, "HEAD"), "utf8")).trim();
+    const headRead = await readBoundedRegularFile(path.join(dirs.privateDir, "HEAD"), REF_FILE_MAX_BYTES);
+    if (!headRead.ok) return null; // @decision 2da42e7f — any refusal reads as unresolved, as the old catch did
+    const head = headRead.text.trim();
     if (head.startsWith("ref:")) return await readRefSha(dirs.commonDir, head.slice(4).trim());
     return head || null; // detached HEAD: a raw sha
   } catch {

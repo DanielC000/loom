@@ -217,8 +217,12 @@ export async function readBoundedRegularFile(p: string, maxBytes: number): Promi
  * file is created with `O_CREAT | O_EXCL` (flag `"wx"`), which never opens an existing entry at all, so a FIFO
  * (or a link) planted in the gap between the unlink and the create fails with `EEXIST` instead of blocking
  * a plain `writeFileSync`. Throws on any failure; the caller's own retry/cleanup applies.
+ *
+ * `exactMode` (optional, card 2da42e7f): apply this exact permission set (not subject to the umask) with
+ * `fchmod` on the CREATED fd — never a by-path `chmod`, which would follow a link swapped in after the create.
+ * Best-effort (a filesystem that cannot chmod keeps the create mode). Omitted: byte-identical to before.
  */
-export function writeNewFileExclusiveSync(p: string, data: string | Buffer, mode = 0o666): void {
+export function writeNewFileExclusiveSync(p: string, data: string | Buffer, mode = 0o666, exactMode?: number): void {
   try {
     const st = fs.lstatSync(p);
     if (!st.isDirectory()) fs.unlinkSync(p);
@@ -226,7 +230,14 @@ export function writeNewFileExclusiveSync(p: string, data: string | Buffer, mode
     if ((err as NodeJS.ErrnoException).code !== "ENOENT") throw err;
   }
   // flag "wx" = O_WRONLY | O_CREAT | O_EXCL: it never opens an existing entry (a FIFO or link included).
-  fs.writeFileSync(p, data, { flag: "wx", mode });
+  if (exactMode === undefined) { fs.writeFileSync(p, data, { flag: "wx", mode }); return; }
+  const fd = fs.openSync(p, "wx", mode);
+  try {
+    try { fs.fchmodSync(fd, exactMode); } catch { /* best effort — e.g. unsupported on this fs */ }
+    fs.writeFileSync(fd, data);
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 /**

@@ -7,6 +7,7 @@ import { WORKTREES_DIR, LOOM_HOME, projectWorkDir, questionAttachmentDir } from 
 import { canonicalizeForContainment, isProperlyUnder } from "../projects/vault-path.js";
 import { comparisonKey } from "../projects/repos.js";
 import type { StoredQuestionAttachment } from "../db.js";
+import { openRegularNoBlockSync } from "../fs-bounded-read.js";
 
 /**
  * `question_ask`'s `attachments` resolution/copy pipeline (card 432765ab, epic 7d1d66ab phase 1). Shared
@@ -278,17 +279,18 @@ function readJpegDimensions(buf: Buffer): { width: number; height: number } | nu
 export function cheapImageDimensions(absPath: string, kind: QuestionAttachmentKind): { width: number; height: number } | null {
   if (kind !== "image") return null;
   let buf: Buffer;
+  // @decision 2da42e7f — one non-blocking, non-following, regular-only open (never a bare open of a raced path); only
+  // the 64 KiB probe is read, so the size bound is non-binding. Any refusal -> null (dimensions unknown).
+  const opened = openRegularNoBlockSync(absPath, { maxBytes: Number.MAX_SAFE_INTEGER });
+  if (!opened.ok) return null;
   try {
-    const fd = fs.openSync(absPath, "r");
-    try {
-      const full = Buffer.alloc(DIMENSION_PROBE_BYTES);
-      const bytesRead = fs.readSync(fd, full, 0, DIMENSION_PROBE_BYTES, 0);
-      buf = full.subarray(0, bytesRead);
-    } finally {
-      fs.closeSync(fd);
-    }
+    const full = Buffer.alloc(DIMENSION_PROBE_BYTES);
+    const bytesRead = fs.readSync(opened.fd, full, 0, DIMENSION_PROBE_BYTES, 0);
+    buf = full.subarray(0, bytesRead);
   } catch {
     return null;
+  } finally {
+    try { fs.closeSync(opened.fd); } catch { /* nothing to do */ }
   }
   return readPngDimensions(buf) ?? readJpegDimensions(buf);
 }

@@ -4,6 +4,7 @@ import vm from "node:vm";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { loomRepoRoot } from "../paths.js";
+import { readBoundedRegularFile } from "../fs-bounded-read.js";
 import { strictShape } from "./arg-alias.js";
 
 // Same envelope as the task / orchestration / platform / audit MCP servers.
@@ -207,6 +208,11 @@ function relPosix(root: string, full: string): string {
   return path.relative(root, full).split(path.sep).join("/");
 }
 
+/** Size to quote in a "too large" message (a stat never blocks, even on a FIFO swapped in meanwhile). */
+function oversizeBytes(p: string): number | string {
+  try { return fs.statSync(p).size; } catch { return "?"; }
+}
+
 /**
  * Core of `repo_read_file` — confined + bounded; throws on an escape (caller wraps in try/catch).
  * ASYNC so a large (up to MAX_SCAN_FILE_BYTES) file's content read goes through `fs.promises.readFile`
@@ -216,13 +222,19 @@ function relPosix(root: string, full: string): string {
  */
 async function doReadFile(root: string, rel: string, offset?: number, limit?: number) {
   const abs = resolveWithin(root, rel);
-  let stat: fs.Stats;
-  try { stat = fs.statSync(abs); } catch { return { error: "file not found" }; }
-  if (!stat.isFile()) return { error: "not a file" };
-  if (stat.size > MAX_SCAN_FILE_BYTES) {
-    return { error: `file too large (${stat.size} bytes > ${MAX_SCAN_FILE_BYTES} cap)` };
+  // @decision 2da42e7f — bounded, non-following, regular-only read: a check-then-open (statSync, then readFile) is
+  // a swap race, and an async open of a FIFO pins a libuv threadpool thread. An in-root symlink (confined by
+  // resolveWithin's realpath check) is still served: the already-vetted real path is what gets opened.
+  let real: string;
+  try { real = await fs.promises.realpath(abs); } catch { return { error: "file not found" }; }
+  const read = await readBoundedRegularFile(real, MAX_SCAN_FILE_BYTES);
+  if (!read.ok) {
+    if (read.reason === "absent") return { error: "file not found" };
+    if (read.reason === "oversize") return { error: `file too large (${oversizeBytes(real)} bytes > ${MAX_SCAN_FILE_BYTES} cap)` };
+    if (read.reason === "link" || read.reason === "not-regular") return { error: "not a file" };
+    return { error: "file could not be read" };
   }
-  const content = await fs.promises.readFile(abs, "utf8");
+  const content = read.text;
   if (containsNul(content)) return { error: "binary file (not text)" };
   const all = content.split(/\r?\n/);
   const start = Math.min(Math.max(0, offset ?? 0), all.length);
@@ -266,14 +278,15 @@ async function doGrep(root: string, pattern: string, glob?: string, ignoreCase?:
     if (Date.now() - grepStart > GREP_TOTAL_BUDGET_MS) { timedOut = true; break; }
     const rel = relPosix(root, full);
     if (fileFilter && !fileFilter.test(rel)) continue;
-    let stat: fs.Stats;
-    try { stat = fs.statSync(full); } catch { pushSkip(rel, "stat-failed"); continue; }
-    if (stat.size > MAX_SCAN_FILE_BYTES) {
-      pushSkip(rel, `too large (${stat.size} bytes > ${MAX_SCAN_FILE_BYTES} cap)`);
+    // @decision 2da42e7f — same bounded, regular-only read as doReadFile (one open, no stat-then-read window).
+    const read = await readBoundedRegularFile(full, MAX_SCAN_FILE_BYTES);
+    if (!read.ok) {
+      if (read.reason === "absent") pushSkip(rel, "stat-failed");
+      else if (read.reason === "oversize") pushSkip(rel, `too large (${oversizeBytes(full)} bytes > ${MAX_SCAN_FILE_BYTES} cap)`);
+      else pushSkip(rel, "read-failed");
       continue;
     }
-    let content: string;
-    try { content = await fs.promises.readFile(full, "utf8"); } catch { pushSkip(rel, "read-failed"); continue; }
+    const content = read.text;
     if (containsNul(content)) { pushSkip(rel, "binary"); continue; } // binary
     const lines = content.split(/\r?\n/);
     // The MATCH INPUT is clamped to MAX_LINE_LEN per line — a raw slice, NOT clampLine's suffixed form, so
