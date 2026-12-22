@@ -2549,6 +2549,14 @@ export type OrchestrationEventKind =
   // every role, deliberately excluded from EVENT_TRIGGER_EVENT_KINDS/GATE_HISTORY_KINDS/
   // ORCH_ACTIVITY_KINDS/REPORT_RESOLVED_EVENT_KINDS. See record for the full payload/scope/filing rationale.
   | "instructions_loaded"
+  // Card b3412074 — engine hook records (PermissionDenied/Notification/PreCompact/PostCompact/Interrupt).
+  // Audit-only, same exclusions as `instructions_loaded`. `permission_denied` also pushes a warning
+  // nudge to the session's manager (see SessionService.handlePermissionDenied).
+  | "permission_denied"
+  | "engine_notification"
+  | "compaction_started"
+  | "compaction_completed"
+  | "turn_interrupted"
   // Card af165ec7: a wake-mode delivery (event-trigger/webhook/poll) whose stored `targetSessionId`
   // wasn't alive was redirected to a DIFFERENT live/starting manager now covering the same agent —
   // instead of resuming (and now being refused for, by 0368c784's `refuseSecondLiveManager`) the stale,
@@ -2659,6 +2667,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   vault_autocommit_refused_code_repo: true,
   credential_undeliverable: true,
   instructions_loaded: true,
+  permission_denied: true, engine_notification: true, compaction_started: true, compaction_completed: true, turn_interrupted: true,
   worker_retired: true,
   worker_retirement_lifted: true,
   worker_parked: true,

@@ -4811,6 +4811,30 @@ export interface SpawnOpts {
   sessionName?: string;
 }
 
+/** Card b3412074 — what `deliverHook` hands `onEngineHookEvent`. Every string is untrusted engine text,
+ *  bounded and control-char-stripped (`boundHookText`); `trigger`/`source`/`via`/`notificationType` are
+ *  additionally restricted to a short identifier charset. */
+export type EngineHookEventInfo =
+  | { kind: "permission_denied"; toolName?: string; reason?: string; permissionMode?: string; agentId?: string; agentType?: string }
+  | { kind: "notification"; notificationType?: string; message?: string; title?: string }
+  | { kind: "pre_compact"; trigger?: string; hasCustomInstructions: boolean }
+  | { kind: "post_compact"; trigger?: string; summaryChars?: number }
+  | { kind: "interrupt"; source?: string; reason?: string; via?: string };
+
+/** Max chars of any untrusted hook free-text field carried onto an event/nudge. */
+export const HOOK_TEXT_MAX_CHARS = 500;
+/** Strip C0/C1 control chars (incl. ANSI escapes' ESC) and bound the length of untrusted hook text. */
+export function boundHookText(v: unknown, max = HOOK_TEXT_MAX_CHARS): string | undefined {
+  if (typeof v !== "string" || v.length === 0) return undefined;
+  // eslint-disable-next-line no-control-regex
+  const cleaned = v.replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, " ");
+  return cleaned.length > max ? `${cleaned.slice(0, max)}…[+${cleaned.length - max} chars]` : cleaned;
+}
+/** A short identifier-shaped hook field (matcher-style enum values); anything else is dropped. */
+export function hookIdent(v: unknown): string | undefined {
+  return typeof v === "string" && /^[A-Za-z0-9_.:-]{1,40}$/.test(v) ? v : undefined;
+}
+
 export interface PtyHostEvents {
   /**
    * `previousEngineId` (card 932f13d4) is the id `live.engineSessionId` held BEFORE this capture — `null`
@@ -4985,6 +5009,11 @@ export interface PtyHostEvents {
    *  ("what instruction content did this session load") doesn't need them. Optional so every existing
    *  PtyHostEvents implementer (test doubles included) stays byte-identical without providing it. */
   onInstructionsLoaded?(sessionId: string, info: { filePath: string; memoryType: string; loadReason: string; globs?: string[]; triggerFilePath?: string; parentFilePath?: string; agentId?: string; agentType?: string }): void;
+  /** Card b3412074 — an engine PermissionDenied / Notification / PreCompact / PostCompact / Interrupt hook.
+   *  Observability-only: it never touches the busy/readiness machine. Every string is UNTRUSTED engine
+   *  text, already bounded + control-char-stripped by `deliverHook` (see `boundHookText`). Must stay cheap
+   *  and never throw back into deliverHook. Optional so every existing implementer stays byte-identical. */
+  onEngineHookEvent?(sessionId: string, info: EngineHookEventInfo): void;
   /** `incompleteEntries` (card 22813c50, M2) is which entr(y/ies) made `incomplete` true, for the
    *  handler's own dedupe.
    *
@@ -10706,7 +10735,9 @@ export class PtyHost {
     // event for a subagent's own file access, plus several common base fields (session_id, transcript_path,
     // cwd, scratchpad_dir, prompt_id, permission_mode, effort) this daemon deliberately does NOT read or
     // store for this event (see the InstructionsLoaded case below for why).
-    hook: { hook_event_name?: string; session_id?: string; error?: string; error_details?: unknown; resetsAt?: number; prompt?: string; tool_name?: string; agent_id?: string; agent_type?: string; tool_use_id?: string; file_path?: string; memory_type?: string; load_reason?: string; globs?: string[]; trigger_file_path?: string; parent_file_path?: string; context_window?: { context_window_size?: unknown } | null },
+    hook: { hook_event_name?: string; session_id?: string; error?: string; error_details?: unknown; resetsAt?: number; prompt?: string; tool_name?: string; agent_id?: string; agent_type?: string; tool_use_id?: string; file_path?: string; memory_type?: string; load_reason?: string; globs?: string[]; trigger_file_path?: string; parent_file_path?: string; context_window?: { context_window_size?: unknown } | null;
+      // Card b3412074 (PermissionDenied/Notification/PreCompact/PostCompact/Interrupt) — all untrusted.
+      reason?: unknown; message?: unknown; title?: unknown; notification_type?: unknown; trigger?: unknown; custom_instructions?: unknown; compact_summary?: unknown; source?: unknown; via?: unknown; permission_mode?: unknown },
   ): void {
     const live = this.live.get(sessionId);
     if (!live) return;
@@ -10791,6 +10822,42 @@ export class PtyHost {
         const counts = this.subagentDrift.recordStop(sessionId);
         // eslint-disable-next-line no-console
         console.log(`[subagent-drift] ${sessionId} stops=${counts.stops} confirmedSubagent=${counts.confirmedSubagent} live=${counts.live} blindWhileLive=${counts.blindWhileLive}`);
+        break;
+      }
+      case "PermissionDenied":
+      case "Notification":
+      case "PreCompact":
+      case "PostCompact":
+      case "Interrupt": {
+        // Card b3412074: record-only. These cases NEVER touch busy/ready/the drain — in particular a
+        // Notification (incl. `idle_prompt`, which the engine fires ~60s AFTER a turn ended) and an
+        // Interrupt are not turn boundaries here; only Stop/StopFailure/UserPromptSubmit drive the FSM.
+        // The only log line carries the hook class + an identifier-charset-checked type, never content.
+        let info: EngineHookEventInfo;
+        switch (hook.hook_event_name) {
+          case "PermissionDenied":
+            info = { kind: "permission_denied", toolName: boundHookText(hook.tool_name, 120), reason: boundHookText(hook.reason), permissionMode: hookIdent(hook.permission_mode), agentId: boundHookText(hook.agent_id, 80), agentType: boundHookText(hook.agent_type, 80) };
+            break;
+          case "Notification":
+            info = { kind: "notification", notificationType: hookIdent(hook.notification_type), message: boundHookText(hook.message), title: boundHookText(hook.title, 120) };
+            break;
+          case "PreCompact":
+            info = { kind: "pre_compact", trigger: hookIdent(hook.trigger), hasCustomInstructions: typeof hook.custom_instructions === "string" && hook.custom_instructions.length > 0 };
+            break;
+          case "PostCompact":
+            info = { kind: "post_compact", trigger: hookIdent(hook.trigger), summaryChars: typeof hook.compact_summary === "string" ? hook.compact_summary.length : undefined };
+            break;
+          default:
+            info = { kind: "interrupt", source: hookIdent(hook.source), reason: hookIdent(hook.reason), via: hookIdent(hook.via) };
+        }
+        // eslint-disable-next-line no-console
+        console.log(`[hook-event] ${sessionId} ${info.kind}${info.kind === "notification" ? ` type=${info.notificationType ?? "-"}` : ""}`);
+        try {
+          this.events.onEngineHookEvent?.(sessionId, info);
+        } catch (err) {
+          // eslint-disable-next-line no-console
+          console.error(`[hook-event] ${sessionId} onEngineHookEvent threw — swallowed: ${(err as Error)?.message ?? String(err)}`);
+        }
         break;
       }
       case "InstructionsLoaded": {

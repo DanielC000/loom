@@ -301,6 +301,17 @@ export function writeSessionSettings(
     // posture as SessionStart/SubagentStart above — every role gets this, observability-only (the CLI's own
     // doc: "does not support blocking").
     InstructionsLoaded: [hookCmd],
+    // Card b3412074: observability-only, NO matcher, same generic relay (a relay failure is swallowed — it
+    // always exits 0 — so none of these can block or slow the engine; none of the five supports blocking
+    // as wired: the relay prints nothing, so PreCompact adds no summary instructions and exits 0).
+    // PermissionDenied = an auto-mode denial (`reason`); Notification = engine notifications (its
+    // `idle_prompt` is NEVER a turn boundary — deliverHook only logs it); PreCompact/PostCompact =
+    // compaction (`trigger` manual|auto); Interrupt = a turn ended by an interrupt (`source`/`reason`).
+    PermissionDenied: [hookCmd],
+    Notification: [hookCmd],
+    PreCompact: [hookCmd],
+    PostCompact: [hookCmd],
+    Interrupt: [hookCmd],
   };
   if (guardLoomHomeFromBash) {
     // Blocking (exit 2), unlike the observational PreToolUse group above — a separate group so the

@@ -22,7 +22,7 @@ import { agentAssignableProfileError, agentRebindRestrictedToolsWideningError, a
 import { grantFieldsOf, PROFILE_DELETE_BACKSTOP_FIELDS, computeProfileDeleteGrantReach, fileProfileDeleteGrantReachEvent, recordAgentProfileRebindReach, rebindWideningFields, type AgentRebindReach } from "../profiles/grantReach.js";
 import type { Db, IdleNudgePolicy, PendingGateOpVerdictKind, PendingGateOpVerdict, PendingGateOp, MergeReconcileWedgeEntry, WorkerEventPresence, WedgedWorktreeEntry } from "../db.js";
 import { latestEventSeqMapKey, workerEventPresenceKey, CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX } from "../db.js";
-import type { PtyHost, QueuedMessage, LandedMode, EnqueueDeliveryReason, EnqueueResult, QueuedMessageKind } from "../pty/host.js";
+import type { PtyHost, EngineHookEventInfo, QueuedMessage, LandedMode, EnqueueDeliveryReason, EnqueueResult, QueuedMessageKind } from "../pty/host.js";
 import type { PasteLengthLossCandidate } from "../orchestration/paste-tripwire.js";
 import { modeAfterCyclesFromAcceptEdits, cyclesToReachFromAcceptEdits, reapProcessesRootedInWorktree, CONTROL_CHAR_RE, disallowedToolsForRole, GIVE_UP_HOLD_MS, giveUpHoldExtraMs, withinKickoffConfirmWindow, kickoffConfirmWindowMs, SUBMIT_MAX_ATTEMPTS, GIVE_UP_REQUEUE_LIMIT, framePossibleDuplicate, stripPossibleDuplicateFrame, workerIdleNudgePrefixes, redactedExcerpt, PROMPT_MISMATCH_NOTICE_TAG, PROMPT_MISMATCH_UNRESOLVED_NOTICE_TAG, PROMPT_MISMATCH_UNMATCHED_NOTICE_TAG, READY_FALLBACK_ABSOLUTE_CEILING_MS, CODEX_BOOT_READY_TIMEOUT_MS } from "../pty/host.js";
 import { removeClaudeConfigEntryForWorktree } from "../pty/claude-config.js";
@@ -437,6 +437,8 @@ export type CheckoutProjectBranchResult =
 
 /** Longest `reason` a `mainline_readopt` call may carry (card 59af786c); a longer one is refused, never truncated. */
 export const MAINLINE_READOPT_REASON_MAX = 500;
+/** Card b3412074 — at most one `[loom:permission-denied]` manager nudge per worker session per this window. */
+export const PERMISSION_DENIED_NUDGE_WINDOW_MS = 10 * 60_000;
 /** Most Loom-ledger tips `readoptMainline` will ancestor-check one by one; more than this ⇒ refused (fail closed). */
 export const MAINLINE_READOPT_LEDGER_CHECK_CAP = 50;
 /** {@link SessionService.readoptMainline}'s result (card 59af786c): the human route maps `status`/`error` straight to its HTTP reply. */
@@ -15000,8 +15002,20 @@ export class SessionService {
     this.db.appendEvent({
       id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s?.parentSessionId ?? sessionId,
       workerSessionId: sessionId, taskId: s?.taskId ?? null,
-      kind: "engine_session_rotated", detail: { previousEngineSessionId: previousEngineId, newEngineSessionId: newEngineId },
+      kind: "engine_session_rotated", detail: { previousEngineSessionId: previousEngineId, newEngineSessionId: newEngineId, ...this.compactionHookEvidence(sessionId) },
     });
+  }
+
+  /** Card b3412074 — a rotation preceded by a real PreCompact/PostCompact hook (within 5 min) is labelled
+   *  `viaCompaction:true` from that evidence; with none (an engine that sends no compaction hooks) the
+   *  detail is left byte-identical to before — the old "most likely an auto-compact" guess is NOT promoted
+   *  to a fact. Never throws. */
+  private compactionHookEvidence(sessionId: string): { viaCompaction?: true } {
+    try {
+      const cutoff = Date.now() - 5 * 60_000;
+      const hit = this.db.listEventsForWorkerKinds(sessionId, ["compaction_started", "compaction_completed"]).some((e) => Date.parse(e.ts) >= cutoff);
+      return hit ? { viaCompaction: true } : {};
+    } catch { return {}; }
   }
 
   /** @decision 081a51d2 — durable-only audit of a refused engine id: reason class + source + len/hash, never the id or the holder. */
@@ -15614,6 +15628,74 @@ export class SessionService {
     } catch (err) {
       // eslint-disable-next-line no-console
       console.warn(`[instructions-loaded] ${sessionId} handleInstructionsLoaded threw — swallowed: ${(err as Error)?.message ?? String(err)}`);
+    }
+  }
+
+  /**
+   * Card b3412074 — the DB-holding implementer for `PtyHostEvents.onEngineHookEvent`: files a durable
+   * event per engine hook (`permission_denied`, `engine_notification`, `compaction_started`,
+   * `compaction_completed`, `turn_interrupted`) under the single-session convention, and pushes ONE
+   * warning nudge to the session's manager for an auto-mode denial (the same `enqueueSystemNudge` channel
+   * the paste-loss handlers use — no new channel). Every free-text field is untrusted engine text,
+   * already bounded by `boundHookText`; the nudge frames it as quoted DATA. A Notification of type
+   * `idle_prompt` is NOT recorded (it fires ~60s after Stop on every idle session — pure noise, and the
+   * busy FSM never reads it). Synchronous and never throws back into deliverHook.
+   */
+  private readonly permissionDeniedNudgeState = new Map<string, { lastNudgeAt: number; suppressed: number }>();
+
+  handleEngineHookEvent(sessionId: string, info: EngineHookEventInfo): void {
+    try {
+      const s = this.db.getSession(sessionId);
+      const base = { id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s?.parentSessionId ?? sessionId, workerSessionId: sessionId, taskId: s?.taskId ?? null };
+      const drop = <T extends object>(o: T): T => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
+      switch (info.kind) {
+        case "permission_denied": {
+          const { kind: _k, ...detail } = info;
+          this.db.appendEvent({ ...base, kind: "permission_denied", detail: drop(detail) });
+          if (s?.parentSessionId) {
+            // Every denial is a durable event above; the manager nudge is throttled to one per session per
+            // window so a worker looping on denials cannot flood its manager. The next nudge after the
+            // window reports how many denials were suppressed in between.
+            const nowMs = Date.now();
+            const st = this.permissionDeniedNudgeState.get(sessionId);
+            if (st && nowMs - st.lastNudgeAt < PERMISSION_DENIED_NUDGE_WINDOW_MS) {
+              st.suppressed++;
+              break;
+            }
+            const suppressed = st?.suppressed ?? 0;
+            this.permissionDeniedNudgeState.set(sessionId, { lastNudgeAt: nowMs, suppressed: 0 });
+            const who = info.agentId ? ` (inside sub-agent ${info.agentType ?? "?"})` : "";
+            const more = suppressed > 0 ? ` (+${suppressed} more denial${suppressed === 1 ? "" : "s"} since the last notice, ${Math.round(PERMISSION_DENIED_NUDGE_WINDOW_MS / 60_000)}+ min ago — each is recorded as a permission_denied event)` : "";
+            const msg = `[loom:permission-denied] your session ${sessionId}${s.taskId ? ` (task ${s.taskId})` : ""} had a tool call denied by auto mode${who}${more}: tool=${JSON.stringify(info.toolName ?? "?")} reason (untrusted engine text, quoted as data): ${JSON.stringify(info.reason ?? "(none given)")}.`;
+            this.enqueueSystemNudge(s.parentSessionId, msg, { kind: "warning", taskId: s.taskId ?? null });
+          }
+          break;
+        }
+        case "notification": {
+          if (info.notificationType === "idle_prompt") return;
+          const { kind: _k, ...detail } = info;
+          this.db.appendEvent({ ...base, kind: "engine_notification", detail: drop(detail) });
+          break;
+        }
+        case "pre_compact": {
+          const { kind: _k, ...detail } = info;
+          this.db.appendEvent({ ...base, kind: "compaction_started", detail: drop(detail) });
+          break;
+        }
+        case "post_compact": {
+          const { kind: _k, ...detail } = info;
+          this.db.appendEvent({ ...base, kind: "compaction_completed", detail: drop(detail) });
+          break;
+        }
+        case "interrupt": {
+          const { kind: _k, ...detail } = info;
+          this.db.appendEvent({ ...base, kind: "turn_interrupted", detail: drop(detail) });
+          break;
+        }
+      }
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.warn(`[hook-event] ${sessionId} handleEngineHookEvent threw — swallowed: ${(err as Error)?.message ?? String(err)}`);
     }
   }
 

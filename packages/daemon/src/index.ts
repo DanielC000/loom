@@ -704,6 +704,8 @@ async function main(): Promise<void> {
     // `instructions_loaded` event. See PtyHostEvents.onInstructionsLoaded's own doc / docs/decisions/
     // 8c70e33c-instructions-loaded-audit-event.md / SessionService.handleInstructionsLoaded's own doc.
     onInstructionsLoaded: (sessionId, info) => sessions.handleInstructionsLoaded(sessionId, info),
+    // Card b3412074: PermissionDenied/Notification/PreCompact/PostCompact/Interrupt hook records.
+    onEngineHookEvent: (sessionId, info) => sessions.handleEngineHookEvent(sessionId, info),
     // Card 015fdb23: a non-Loom-owned cwd skill carries allowed-tools/hooks frontmatter — `sessions`
     // records the durable event and, for role "assistant", pushes the louder owner-visible nudge. See
     // PtyHostEvents.onSkillPermissionFrontmatterWarning's own doc / SessionService.handleSkillPermissionFrontmatterWarning's own doc.

@@ -60,6 +60,10 @@ kind-groupings (`GATE_HISTORY_KINDS`, `EVENT_TRIGGER_EVENT_KINDS`, `ORCH_ACTIVIT
   filed once per `resumeFleetOnBoot` entry whose own processing threw, never batched),
   `rate_limit_bailed`, `usage_latch_cleared`, `session_message_gave_up`, `paste_length_loss`,
   `paste_tripwire_give_up`, `prompt_mismatch_unresolved`, `repeated_tool_call`,
+  `permission_denied` (card `b3412074` — an auto-mode classifier denial; the manager nudge is throttled
+  per session, so this row is the only complete record of every denial; its four sibling hook kinds
+  `engine_notification`/`compaction_started`/`compaction_completed`/`turn_interrupted` are deliberately NOT
+  durable — routine, higher-volume signals with no abnormal outcome to preserve),
   `codex_submit_unconfirmed`, `codex_boot_stuck`,
   `vault_index_lock_stale` (card `227d9f0b` — the only durable record that a vault auto-commit/shutdown-
   flush found a stuck `.git/index.lock`; filed `managerSessionId:""` since no session owns a vault
