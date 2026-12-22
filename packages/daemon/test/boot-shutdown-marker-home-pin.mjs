@@ -87,6 +87,10 @@ const names = (d) => (fs.existsSync(d) ? fs.readdirSync(d).sort().join(",") : "(
 }
 { // (4) reverted-to-new-directory swap, and a throwing check
   const s = await scenario();
+  // Keep the ORIGINAL home directory alive (renamed aside, not deleted): a freed inode number is reused at once by
+  // ext4/tmpfs, so deleting it would let the new same-named directory land on the same dev/ino and the compare could
+  // not tell them apart (it can on win32 and APFS, which is why this only went red on Linux CI).
+  fs.renameSync(s.x, path.join(s.root, "x-original"));
   s.swapToReal();
   fs.rmSync(s.x, { recursive: true, force: true }); // revert: a NEW plain directory of the same name
   fs.mkdirSync(s.x);

@@ -56,7 +56,10 @@ const seed = (id, projectId, agentId, role, extra = {}) => db.insertSession({
 seed("MGR_A", "pA", "agentA", "manager");
 seed("MGR_B", "pB", "agentB", "manager");
 seed("ASST_A", "pA", "agentAsst", "assistant");
-seed("WSA", "pSetup", "agentOp", "workspace-auditor");
+// The auditor has its OWN agent: the home operator is resolved by agent id when LOOM_DEV is off (and by role when it
+// is on), so an auditor sharing the operator's agent would be picked as the nudge target on a non-dev host.
+db.insertAgent({ id: "agentWsa", projectId: "pSetup", name: "Workspace Auditor", startupPrompt: "audit", position: 1, profileId: null });
+seed("WSA", "pSetup", "agentWsa", "workspace-auditor");
 seed("OP", "pSetup", "agentOp", "setup");
 db.insertTask({ id: "tk-1", projectId: "pA", title: "T", body: "", columnKey: "in_progress", position: 0, priority: "p2", createdAt: now, updatedAt: now });
 seed("WKR_A", "pA", "agentA", "worker", { parentSessionId: "MGR_A", taskId: "tk-1" });

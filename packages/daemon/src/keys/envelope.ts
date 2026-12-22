@@ -138,7 +138,10 @@ function readKeyIfPresent(keyPath: string): Buffer | null {
     key = fs.readFileSync(keyPath);
   } catch (err) {
     const code = (err as NodeJS.ErrnoException).code;
-    if (code === "ENOENT") return null;
+    // ENOTDIR: a path component of the key's directory is a plain file, so no key can exist there. POSIX
+    // reports that as ENOTDIR where win32 reports ENOENT; treat both as "absent" so the create attempt
+    // surfaces it as an unwritable key, not an unreadable one.
+    if (code === "ENOENT" || code === "ENOTDIR") return null;
     throw new SecretKeyFileError("could not be read", code);
   }
   if (key.length !== KEY_LEN) throw new SecretKeyFileError("is the wrong length", "WRONG_LENGTH");

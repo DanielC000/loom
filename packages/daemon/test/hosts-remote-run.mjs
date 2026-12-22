@@ -180,7 +180,8 @@ if (!HAS_REAL_SETSID_FLOCK) {
 
   // --- the TIMEOUT kill and the DROPPED-LINK kill also end the run's whole group (same dash `kill` trap as cancel) -----------
   const tmo = await run("echo up; sleep 64", { timeoutMs: 3000 });
-  check("timeout: a run whose command started and then outlived its timeout is a fail (timedOut), never a pass", tmo.outcome === "fail" && tmo.timedOut === true && (tmo.outputTail ?? "").includes("up"));
+  // A remote timeout is its own `timeout` outcome (infra, not a verdict: never cached as a `fail`), and never a pass.
+  check("timeout: a run whose command started and then outlived its timeout is a timeout (timedOut), never a pass and never a plain fail", tmo.outcome === "timeout" && tmo.passed === false && tmo.timedOut === true && (tmo.outputTail ?? "").includes("up"));
   check("timeout: the run's group was killed (its sleep 64 is gone)", await until(() => countSleep(64) === 0));
   // The fixture behaves like sshd: a lost link closes the session pipes and sends NO signal. With new execs refused, the daemon's
   // fresh-session `cancel` cannot reach the host either, so ONLY the runner's own lost-link detection (heartbeat -> SIGPIPE, parent poll) can end the run.
