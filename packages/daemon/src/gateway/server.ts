@@ -122,7 +122,7 @@ import { prewarmMarkitdown, resolvePrewarmInterpreterPath, getMarkitdownProvisio
 import { resolveLivePlatformHome } from "../platform/seed.js";
 import { resolveLiveSetupHome, COMPANION_AGENT_NAME, agentNameScope, newAgentNameScope } from "../setup/seed.js";
 import { resolveSeededHomeAgent, SETUP_HOME_COMPANION_AGENT_ID_KEY, SETUP_HOME_WORKSPACE_AUDITOR_AGENT_ID_KEY } from "../projects/reserved-home-markers.js";
-import { resolveHomeLeadAgent, isSanctionedPlatformLeadAgent } from "../projects/live-lead-home.js";
+import { resolveHomeLeadAgent, isSanctionedPlatformLeadAgent, listLivePlatformLeads } from "../projects/live-lead-home.js";
 import { WORKFLOW_TEMPLATES, findWorkflowTemplate, applyWorkflowTemplate } from "../setup/templates.js";
 import { ASSISTANT_BASE_BRIEF } from "../sessions/assistant-prompt.js";
 import { listCompanionSkills, readCompanionSkill, removeCompanionSkill } from "../skills/companion-store.js";
@@ -7304,9 +7304,18 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     return { tasks };
   });
 
+  // Live Platform Lead count (verified pty liveness) for the Platform page's "N live" badge + additional-Lead confirm.
+  app.get("/api/platform/live-leads", async () => {
+    const live = listLivePlatformLeads(deps.db, (sid) => deps.pty.isAlive(sid));
+    return { count: live.length, sessionIds: live.map((s) => s.id) };
+  });
+
   app.post("/api/agents/:id/sessions", async (req, reply) => {
     const id = (req.params as { id: string }).id;
     const { role } = (req.body as { role?: string }) ?? {};
+    // Spawn provenance for the durable session_spawned event: the web client marks a UI click `origin:"ui"`.
+    const spawnBody = (req.body ?? {}) as { confirmAdditional?: unknown; origin?: unknown };
+    const prov = { origin: spawnBody.origin === "ui" ? "ui" : "rest", caller: { kind: "human" } } as const;
     // Agent Runs R2: a `run` session is EPHEMERAL and internally-started only — no human/agent spawn route
     // mints one (the public keyed POST /api/runs trigger is R3). Refuse it the way platform/auditor are
     // role-locked, so role="run" can never be created via this surface.
@@ -7320,20 +7329,29 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       // The start* wrappers are ASYNC (they prefetch the staleness/current-plan off the event loop first), so
       // every wrapper call below is `return await`ed: a bare `return` hands back a rejected promise the
       // catch below never sees, and the 409/404 mappings would turn into a 500.
-      if (role === "manager") return await deps.sessions.startManagerWithPrefetch(id, undefined, { spawnHumanAuthorized: true });
-      if (role === "platform") return deps.sessions.startPlatformLead(id, { spawnHumanAuthorized: true });
+      if (role === "manager") return await deps.sessions.startManagerWithPrefetch(id, undefined, { spawnHumanAuthorized: true, ...prov });
+      if (role === "platform") {
+        // An ADDITIONAL Lead (one is already live) needs an explicit confirm — the UI asks, but this route is the gate.
+        // Only where concurrent Leads are allowed at all (a dev install, decision 8ddcf787): a non-dev install's
+        // singleton refusal inside startPlatformLead stays the one and only answer there, byte-identical to before.
+        const live = isLoomDev() ? listLivePlatformLeads(deps.db, (sid) => deps.pty.isAlive(sid)) : [];
+        if (live.length > 0 && spawnBody.confirmAdditional !== true) {
+          return reply.code(409).send({ error: `${live.length} Platform Lead session(s) already live — pass confirmAdditional:true to start another`, code: "additional_lead_requires_confirm", liveLeads: live.length });
+        }
+        return await deps.sessions.startPlatformLead(id, { spawnHumanAuthorized: true, ...prov });
+      }
       // P5: spawn the read-and-file-only Platform Auditor. HUMAN-REST only (like startPlatformLead) — the
       // session role is locked to "auditor" via callerRole, regardless of the agent's profile role.
-      if (role === "auditor") return deps.sessions.startAuditor(id, undefined, { spawnHumanAuthorized: true });
+      if (role === "auditor") return deps.sessions.startAuditor(id, undefined, { spawnHumanAuthorized: true, ...prov });
       // End-User Platform tier B5: spawn the de-privileged, user-facing Workspace Auditor on the curated
       // loom-user-audit MCP surface. HUMAN-REST only (like startAuditor/startSetup) — the session role is
       // locked to "workspace-auditor" via callerRole regardless of the agent's profile role. CREATE-ONLY
       // (NOT a singleton — gotcha #9): each "Review my workspace" click spawns a fresh ephemeral run.
-      if (role === "workspace-auditor") return deps.sessions.startWorkspaceAuditor(id, undefined, { spawnHumanAuthorized: true });
+      if (role === "workspace-auditor") return deps.sessions.startWorkspaceAuditor(id, undefined, { spawnHumanAuthorized: true, ...prov });
       // Setup Assistant E1-5: spawn the SINGLETON, ungated Setup Assistant on the curated loom-setup MCP
       // surface. HUMAN-REST only (like startPlatformLead/startAuditor) — the session role is locked to
       // "setup" via callerRole regardless of the agent's profile role; a live setup session is reused.
-      if (role === "setup") return deps.sessions.startSetup(id, { spawnHumanAuthorized: true });
+      if (role === "setup") return deps.sessions.startSetup(id, { spawnHumanAuthorized: true, ...prov });
       // The retired "operator" role (card 7f6c1cbb) is refused explicitly: an unknown role must never fall
       // through to a plain startNew below.
       if (role === "operator") { reply.code(400); return { error: "the 'operator' session role was retired" }; }
@@ -7341,8 +7359,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       // manager/platform profile — bypasses the profile entirely (role null, agent's own prompt, no allow
       // delta). Absent/undefined role = auto (the profile's role applies — P2 default).
       // @decision 4b43a21c — the ONLY human-interactive start of a role-less session; every other spawn path stays locked down.
-      if (role === "plain") return await deps.sessions.startNewWithPrefetch(id, { forcePlain: true, humanInteractive: true });
-      return await deps.sessions.startNewWithPrefetch(id, { humanInteractive: true });
+      if (role === "plain") return await deps.sessions.startNewWithPrefetch(id, { forcePlain: true, humanInteractive: true, ...prov });
+      return await deps.sessions.startNewWithPrefetch(id, { humanInteractive: true, ...prov });
     } catch (e) {
       if (e instanceof SecondLiveManagerError) return reply.code(409).send({ error: e.message, holderSessionId: e.holderSessionId });
       // An unknown agent id is a 404, never a generic 500 (every start* method throws this same message).
@@ -7356,7 +7374,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   app.post("/api/sessions/:id/resume", async (req, reply) => {
     try {
       const resumeId = (req.params as { id: string }).id;
-      return await deps.sessions.resume(resumeId, { allowSuperseded: true, deployStaleness: await deps.sessions.preReadDeployStalenessForSession(resumeId) });
+      return await deps.sessions.resume(resumeId, { allowSuperseded: true, origin: "rest", caller: { kind: "human" }, deployStaleness: await deps.sessions.preReadDeployStalenessForSession(resumeId) });
     } catch (e) {
       // Card 15806f81: mirrors the /fork route's own honest-4xx mapping below — MANAGER_SESSION_BARRED_ERROR
       // was falling through to a generic 500 here (resume() has thrown it since 6ed0f922).
@@ -7376,7 +7394,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   });
   app.post("/api/sessions/:id/fork", async (req, reply) => {
     try {
-      return await deps.sessions.forkSession((req.params as { id: string }).id);
+      return await deps.sessions.forkSession((req.params as { id: string }).id, { origin: "rest", caller: { kind: "human" } });
     } catch (e) {
       // Card 961da6c6: an honest 4xx (not a generic 500) so the UI's global mutation-error alert names the reason.
       if (e instanceof CodexForkUnsupportedError) return reply.code(409).send({ error: e.message });

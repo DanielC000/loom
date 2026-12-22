@@ -127,7 +127,12 @@ import { mergeConfigOverride, validateAgentProjectConfigOverride, isHumanSetPerm
 import { appendTaskBodySection, checkTitleHtmlEntities } from "../mcp/tasks.js";
 import { cancelQuestionForAgent } from "../mcp/questionTool.js";
 import { resolveLivePlatformHome } from "../platform/seed.js";
-import { resolveLiveLeadHome, resolveHomeLeadAgent, isSanctionedPlatformLeadAgent, liveOtherPlatformLead } from "../projects/live-lead-home.js";
+import { resolveLiveLeadHome, resolveHomeLeadAgent, isSanctionedPlatformLeadAgent, liveOtherPlatformLead, listLivePlatformLeads } from "../projects/live-lead-home.js";
+
+/** Where a spawn came from — recorded on the durable `session_spawned` event. */
+export type SessionSpawnOrigin = "ui" | "rest" | "first-run" | "internal" | "boot-resume" | "resume" | "recycle" | "agent-tool";
+/** Who asked for it: the human (REST/UI), the daemon itself (boot/first-run), or another session. */
+export type SessionSpawnCaller = { kind: "human" } | { kind: "daemon" } | { kind: "session"; sessionId: string; role?: string | null };
 import { resolveLiveSetupHome, agentNameScope } from "../setup/seed.js";
 import { checkPeerMessageRateLimit, checkNotifyLeadRateLimit } from "./peer-message-guard.js";
 import { planColumnLayout, planColumnReorder, setProjectConfigSafe, type DesiredColumn } from "../tasks/columns.js";
@@ -4285,6 +4290,27 @@ export class SessionService {
    * codexProvider but the FINAL resolved harness is not codex (role force, default-harness skip, or simply no
    * codex harness). Names the connection id only. Same call convention as `recordHarnessDefaultSkipped`.
    */
+  /**
+   * Durable `session_spawned` provenance row (origin + caller). Never throws — an audit failure must not abort a
+   * spawn. The session row must already exist (appendEvent derives detail.projectId from it for this durable kind).
+   */
+  private recordSessionSpawned(
+    session: { id: string; role?: string | null; agentId: string; projectId: string; taskId?: string | null },
+    origin: SessionSpawnOrigin, caller: SessionSpawnCaller, extra?: Record<string, unknown>,
+  ): void {
+    try {
+      this.db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(),
+        managerSessionId: caller.kind === "session" ? caller.sessionId : "", workerSessionId: session.id,
+        taskId: session.taskId ?? null, kind: "session_spawned",
+        detail: { origin, caller, role: session.role ?? null, agentId: session.agentId, projectId: session.projectId, ...(extra ?? {}) },
+      });
+    } catch (err) {
+      // eslint-disable-next-line no-console
+      console.error(`[session-spawned] ${session.id} failed to record audit event — swallowed: ${(err as Error)?.message ?? String(err)}`);
+    }
+  }
+
   private recordCodexProviderDropped(session: { id: string; taskId?: string | null }, managerSessionId: string, dropped: { agentId: string; profileId: string | null; providerId: string; connectionId: string | null; reason: string } | undefined, trigger?: "recycle" | "resume"): void {
     if (!dropped) return;
     try {
@@ -4631,7 +4657,7 @@ export class SessionService {
    * prompt via `composeWorkerStartupPrompt`'s brief+"---"+dynamicPart shape (reused verbatim, no new
    * compose path) — omitted ⇒ byte-identical to today.
    */
-  startNew(agentId: string, opts: { forcePlain?: boolean; humanInteractive?: boolean; companionName?: string; kickoffPrompt?: string; deployStaleness?: DeployStalenessResult; currentPlanBlock?: string | null } = {}): Session {
+  startNew(agentId: string, opts: { forcePlain?: boolean; humanInteractive?: boolean; companionName?: string; kickoffPrompt?: string; deployStaleness?: DeployStalenessResult; currentPlanBlock?: string | null; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller } = {}): Session {
     const agent = this.db.getAgent(agentId);
     if (!agent) throw new Error("agent not found");
     const project = this.db.getProject(agent.projectId);
@@ -4681,6 +4707,7 @@ export class SessionService {
       humanInteractive: opts.humanInteractive === true,
     };
     this.db.insertSession(session);
+    this.recordSessionSpawned(session, opts.origin ?? "internal", opts.caller ?? { kind: "daemon" });
     // Card 961da6c6: a human "+New" on a worker-role agent also takes the default harness and is guarded, so it files the same
     // event — with NO manager, attributed to the session itself (the handleCodexUnsupportedCapability convention).
     this.recordHarnessDefaultSkipped(session, session.id, harnessDefaultSkipped);
@@ -4795,7 +4822,7 @@ export class SessionService {
   // @decision 53edd8d5 — a scheduled manager's custom prompt + scheduledSpawn flag are both additive;
   // every non-Scheduler caller stays byte-identical to before either existed. Never fold the Scheduler's
   // own manager-cap budget into the standing human/Lead-spawned fleet's cap — they are separate budgets.
-  startManager(agentId: string, prompt?: string | null, opts?: { scheduled?: boolean; spawnHumanAuthorized?: boolean; deployStaleness?: DeployStalenessResult; currentPlanBlock?: string | null }): Session {
+  startManager(agentId: string, prompt?: string | null, opts?: { scheduled?: boolean; spawnHumanAuthorized?: boolean; deployStaleness?: DeployStalenessResult; currentPlanBlock?: string | null; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller }): Session {
     const agent = this.db.getAgent(agentId);
     if (!agent) throw new Error("agent not found");
     const project = this.db.getProject(agent.projectId);
@@ -4841,6 +4868,7 @@ export class SessionService {
       harness, // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI (undefined ⇒ "claude")
     };
     this.db.insertSession(session);
+    this.recordSessionSpawned(session, opts?.origin ?? "internal", opts?.caller ?? { kind: "daemon" });
     this.recordHarnessRoleForced(session, session.id, harnessRoleForced);
     this.recordCodexProviderDropped(session, session.id, codexProviderDropped);
     this.recordSkillsDropped(session, session.id, skillsDropped);
@@ -4919,7 +4947,9 @@ export class SessionService {
   // @decision be9cb999 — a non-dev install restricts "platform" to the one agent
   // `isSanctionedPlatformLeadAgent` resolves (id + CURRENT profile role, not the marker alone), and
   // refuses while a live Lead session already exists (mirrors startSetup's singleton).
-  startPlatformLead(agentId: string, opts?: { spawnHumanAuthorized?: boolean }): Session {
+  startPlatformLead(agentId: string, opts?: { spawnHumanAuthorized?: boolean; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller }): Session {
+    // Count BEFORE the new row exists, so the spawn event names how many OTHER Leads were already live.
+    const liveLeadsBefore = listLivePlatformLeads(this.db, (id) => this.pty.isAlive(id)).length;
     if (!isLoomDev()) {
       if (!isSanctionedPlatformLeadAgent(this.db, agentId)) {
         throw new Error("platform-role sessions are restricted to the seeded end-user Platform Lead on this install");
@@ -4969,6 +4999,7 @@ export class SessionService {
       harness, // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI (undefined ⇒ "claude")
     };
     this.db.insertSession(session);
+    this.recordSessionSpawned(session, opts?.origin ?? "rest", opts?.caller ?? { kind: "human" }, { liveLeadsBefore });
     this.recordHarnessRoleForced(session, session.id, harnessRoleForced);
     this.recordCodexProviderDropped(session, session.id, codexProviderDropped);
     this.recordSkillsDropped(session, session.id, skillsDropped);
@@ -5025,7 +5056,7 @@ export class SessionService {
    * `prompt` is an OPTIONAL per-schedule custom task description (mirrors startManager) — appended via
    * `appendScheduledPrompt` AFTER the agent's own startupPrompt. Undefined/null ⇒ byte-identical to today.
    */
-  startAuditor(agentId: string, prompt?: string | null, opts?: { spawnHumanAuthorized?: boolean }): Session {
+  startAuditor(agentId: string, prompt?: string | null, opts?: { spawnHumanAuthorized?: boolean; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller }): Session {
     const agent = this.db.getAgent(agentId);
     if (!agent) throw new Error("agent not found");
     const project = this.db.getProject(agent.projectId);
@@ -5065,6 +5096,7 @@ export class SessionService {
       harness, // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI (undefined ⇒ "claude")
     };
     this.db.insertSession(session);
+    this.recordSessionSpawned(session, opts?.origin ?? "internal", opts?.caller ?? { kind: "daemon" });
     this.recordHarnessRoleForced(session, session.id, harnessRoleForced);
     this.recordCodexProviderDropped(session, session.id, codexProviderDropped);
     this.recordSkillsDropped(session, session.id, skillsDropped);
@@ -5106,7 +5138,7 @@ export class SessionService {
    * is a fresh ephemeral session. Do NOT copy startSetup's live-reuse guard here — that would attach a
    * repeated click to a stale, already-finished run.
    */
-  startWorkspaceAuditor(agentId: string, prompt?: string | null, opts?: { spawnHumanAuthorized?: boolean }): Session {
+  startWorkspaceAuditor(agentId: string, prompt?: string | null, opts?: { spawnHumanAuthorized?: boolean; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller }): Session {
     const agent = this.db.getAgent(agentId);
     if (!agent) throw new Error("agent not found");
     const project = this.db.getProject(agent.projectId);
@@ -5146,6 +5178,7 @@ export class SessionService {
       harness, // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI (undefined ⇒ "claude")
     };
     this.db.insertSession(session);
+    this.recordSessionSpawned(session, opts?.origin ?? "internal", opts?.caller ?? { kind: "daemon" });
     this.recordHarnessRoleForced(session, session.id, harnessRoleForced);
     this.recordCodexProviderDropped(session, session.id, codexProviderDropped);
     this.recordSkillsDropped(session, session.id, skillsDropped);
@@ -5200,7 +5233,7 @@ export class SessionService {
   // @decision ad131671 — SINGLETON = "never two LIVE", not "one row ever": reuse an already-LIVE setup
   // session as-is (an EXITED row is fine to leave behind, never resumed here). Never find a reuse
   // candidate without filtering to LIVE first — db.liveSessions already does this.
-  startSetup(agentId: string, opts?: { spawnHumanAuthorized?: boolean }): Session {
+  startSetup(agentId: string, opts?: { spawnHumanAuthorized?: boolean; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller }): Session {
     const agent = this.db.getAgent(agentId);
     if (!agent) throw new Error("agent not found");
     const project = this.db.getProject(agent.projectId);
@@ -5247,6 +5280,7 @@ export class SessionService {
       harness, // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI (undefined ⇒ "claude")
     };
     this.db.insertSession(session);
+    this.recordSessionSpawned(session, opts?.origin ?? "internal", opts?.caller ?? { kind: "daemon" });
     this.recordHarnessRoleForced(session, session.id, harnessRoleForced);
     this.recordCodexProviderDropped(session, session.id, codexProviderDropped);
     this.recordSkillsDropped(session, session.id, skillsDropped);
@@ -5288,7 +5322,7 @@ export class SessionService {
    *  (`allowSuperseded` stays false), matching every other AUTOMATIC resume caller: a companion-triggered
    *  resume never force-resurrects a recycled session out from under its live successor. Scope/roleFilter/
    *  Primitive-A enforcement live entirely in the lever (companion/capabilities.ts). */
-  resume(sessionId: string, opts: { allowSuperseded?: boolean; liftWorkerRetirement?: boolean; deployStaleness?: DeployStalenessResult } = {}): Session {
+  resume(sessionId: string, opts: { allowSuperseded?: boolean; liftWorkerRetirement?: boolean; deployStaleness?: DeployStalenessResult; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller } = {}): Session {
     const session = this.db.getSession(sessionId);
     if (!session) throw new Error("session not found");
     // Already-live short-circuit (latent orphan-pty guard): every automatic caller pre-checks liveness
@@ -5438,6 +5472,8 @@ export class SessionService {
     const { skills: resumeSkills, dropped: resumeSkillsDropped } =
       sessionSkillsForRole(session.role, resolvedSpawn?.profileRole ?? null, session.skills);
 
+    // Spawn provenance for the re-spawn of an exited row (caller defaults to the daemon's own automatic resume paths).
+    this.recordSessionSpawned(session, opts.origin ?? "resume", opts.caller ?? { kind: "daemon" });
     // M5: flip to live BEFORE wiring the pty so a fast-failing spawn's onExit ('exited') always wins.
     this.db.setProcessState(session.id, "live");
     // @decision 819407e4 — initializer-free declaration (live-flip-reconcile-guard.mjs requires it: the
@@ -9427,7 +9463,7 @@ export class SessionService {
     // Card ee05750e: the reason a resume attempt failed now survives past the bare boolean this used to
     // return — see normalizeResumeOneResult's own doc for why the shape is a union, not a breaking change.
     const resumeOne = opts.resumeOne ?? ((id: string): ResumeOneResult => {
-      try { this.resume(id, { deployStaleness }); return { ok: true }; } catch (e) { return { ok: false, reason: (e as Error).message }; }
+      try { this.resume(id, { deployStaleness, origin: "boot-resume", caller: { kind: "daemon" } }); return { ok: true }; } catch (e) { return { ok: false, reason: (e as Error).message }; }
     });
     const retiredSkipped: string[] = [];
     // @decision 08c81809 — CRITICAL (round 3): a retired recycle successor must never be re-resumed
@@ -10900,7 +10936,7 @@ export class SessionService {
    * captured on its own SessionStart (same as a brand-new session). Idle-only: forking a busy session
    * could branch a half-written turn.
    */
-  forkSession(sourceId: string): Session {
+  forkSession(sourceId: string, opts: { origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller } = {}): Session {
     const src = this.db.getSession(sourceId);
     if (!src) throw new Error("session not found");
     // @decision 961da6c6 — refuse, never degrade to a fresh spawn: codex has no fork primitive, so a "fork" would silently be an empty conversation.
@@ -11019,6 +11055,7 @@ export class SessionService {
       repoKey: src.repoKey ?? null,
     };
     this.db.insertSession(session);
+    this.recordSessionSpawned(session, opts.origin ?? "internal", opts.caller ?? { kind: "daemon" }, { forkedFrom: src.id });
     // Re-resolve the agent's spawn so the fork keeps its profile's LAYERED allowlist (baseline
     // mcp__loom-tasks + profile allowDelta), not the bare config.permission — exactly as resume() does.
     // Without this a fork in a project whose custom allow omits the baseline HANGS on its first tasks_*
@@ -11982,6 +12019,7 @@ export class SessionService {
         repoKey: targetRepo.key === "primary" ? null : targetRepo.key, // stamped once — see Session.repoKey's doc
       };
       this.db.insertSession(worker);
+      this.recordSessionSpawned(worker, "agent-tool", { kind: "session", sessionId: managerSessionId, role: "manager" });
       // A revive's harness is pinned, never default-derived — a "default skipped" record would be misleading.
       this.recordHarnessDefaultSkipped(worker, managerSessionId, internal?.revive ? undefined : workerSpawn.harnessDefaultSkipped);
       // Card 2ef54430: same revive exemption — a revive's harness is pinned, not re-derived, so no fresh drop.
@@ -12852,7 +12890,7 @@ export class SessionService {
    * HERE once, never re-implemented per caller. `forcePlain` spawns a role-less session, which renders neither
    * value, so they are skipped (no reads).
    */
-  async startNewWithPrefetch(agentId: string, opts: { forcePlain?: boolean; humanInteractive?: boolean; companionName?: string; kickoffPrompt?: string } = {}): Promise<Session> {
+  async startNewWithPrefetch(agentId: string, opts: { forcePlain?: boolean; humanInteractive?: boolean; companionName?: string; kickoffPrompt?: string; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller } = {}): Promise<Session> {
     // Only a start whose role renders a prefetched value ({@link rendersPrefetchedKickoff}) prefetches. Every
     // other role (assistant, plain, role-less, a missing agent) calls the core with NO await and NO I/O, so a
     // caller whose surrounding span is otherwise synchronous (the companion create route) is never opened to
@@ -12871,7 +12909,7 @@ export class SessionService {
    * staleness read passes it as `deployStaleness` — the KEY being present (even `undefined`) means "use this,
    * do not read again" — which is how the Scheduler keeps ONE read per tick across every due manager schedule.
    */
-  async startManagerWithPrefetch(agentId: string, prompt?: string | null, opts: { scheduled?: boolean; spawnHumanAuthorized?: boolean; deployStaleness?: DeployStalenessResult } = {}): Promise<Session> {
+  async startManagerWithPrefetch(agentId: string, prompt?: string | null, opts: { scheduled?: boolean; spawnHumanAuthorized?: boolean; deployStaleness?: DeployStalenessResult; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller } = {}): Promise<Session> {
     const deployStaleness = "deployStaleness" in opts ? opts.deployStaleness : await this.resolveDeployStalenessAsync().catch(() => undefined);
     const currentPlanBlock = await this.preReadCurrentPlanBlockForAgent(agentId, "manager");
     return this.startManager(agentId, prompt, { ...opts, deployStaleness, currentPlanBlock });
@@ -19372,6 +19410,7 @@ export class SessionService {
         recycledFrom: old.id,
       };
       this.db.insertSession(fresh);
+      this.recordSessionSpawned(fresh, "recycle", { kind: "session", sessionId: old.id, role: "worker" });
       // The handoff is the fresh worker's startup prompt (the proven positional-arg path, run on
       // boot) — NOT --resume, which would carry the old context forward and defeat the recycle.
       const framed =
@@ -20894,6 +20933,7 @@ export class SessionService {
     // oldManagerId in the SAME transaction as fresh's own recycled_from link above, rather than a bare
     // insertSession — see that method's own doc for why any later point would leave a gap.
     this.db.insertRecycleSuccessor(fresh, oldManagerId);
+    this.recordSessionSpawned(fresh, "recycle", { kind: "session", sessionId: oldManagerId, role: "manager" });
     this.recordHarnessDefaultSkipped(fresh, oldManagerId, managerHarnessSkipped, "recycle");
     this.recordHarnessRoleForced(fresh, oldManagerId, managerSpawn?.harnessRoleForced ?? managerHarnessAgentMissingForced, "recycle");
     // Only when the recycle's FINAL harness is not codex (recycleHarness may keep old.harness over the re-resolve).
@@ -21388,6 +21428,7 @@ export class SessionService {
     //
     // Still fully synchronous (no await), so it does not disturb the atomic handoff's own no-await guarantee.
     this.db.insertRecycleSuccessor(fresh, oldLeadId);
+    this.recordSessionSpawned(fresh, "recycle", { kind: "session", sessionId: oldLeadId, role: "platform" });
     this.recordHarnessDefaultSkipped(fresh, oldLeadId, leadHarnessSkipped, "recycle");
     this.recordHarnessRoleForced(fresh, oldLeadId, leadSpawn?.harnessRoleForced ?? leadHarnessAgentMissingForced, "recycle");
     this.recordCodexProviderDropped(fresh, oldLeadId, leadHarness === "codex" ? undefined : leadSpawn?.codexProviderDropped, "recycle");

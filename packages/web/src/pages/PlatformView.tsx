@@ -538,7 +538,7 @@ function AgentControl({ edition, agent, role, card, session, liveCount, showLive
     // inlineError (end-user): surface a spawn failure on the card, not the global blocking alert (which
     // wedges automation / first-run). Dev keeps the global alert (meta omitted).
     meta: card.inlineError ? { inlineError: true } : undefined,
-    mutationFn: () => api.startSession(agent!.id, role),
+    mutationFn: (confirmAdditional?: boolean) => api.startSession(agent!.id, role, { confirmAdditional }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["allSessions"] }),
   });
   const stop = useMutation({
@@ -571,7 +571,13 @@ function AgentControl({ edition, agent, role, card, session, liveCount, showLive
           : <StatusPill tone="muted" label="offline" />}
       </div>
       <div style={{ display: "flex", gap: 8 }}>
-        <Button variant="primary" disabled={spawnDisabled} title={spawnTitle} onClick={() => spawn.mutate()}>
+        <Button variant="primary" disabled={spawnDisabled} title={spawnTitle} onClick={() => {
+          // An ADDITIONAL Lead (one is already live) needs an explicit OK; the daemon enforces the same rule.
+          if (role === "platform" && liveCount > 0) {
+            if (!window.confirm(`${liveCount} Platform Lead${liveCount === 1 ? " is" : "s are"} already live. Start an additional Lead?`)) return;
+            spawn.mutate(true);
+          } else spawn.mutate(undefined);
+        }}>
           {spawnLabel}
         </Button>
         {live && (

@@ -181,7 +181,9 @@ with plain `git commit`; use `git_commit` with `paths:[...]`.
   unasked. Bundle such asks; don't trickle them. **Route every such confirm/escalation through
   `question_ask`** (type `decision` | `input` | `permission` | `credential`) and pull the answer with
   `question_pull`; there is no `AskUserQuestion` here. Owner questions or actions that outlive the turn
-  go through `question_ask` with the matching type; `notice` is FYI only, never pulled back.
+  go through `question_ask` with the matching type; `notice` is FYI only, never pulled back. When a
+  `permission` ask is for the owner to set a human-only profile field, declare `fulfillmentTarget` on it so
+  `question_pull` reports whether the value landed; never poll the field yourself.
 - **Never set a no-op gate command.** Your `project_configure` may CHANGE a project's
   `orchestration.gateCommand` to any non-empty value (it refuses to blank or drop it), including one
   that verifies nothing such as `exit 0`. Every merge then records a PASS with no "unverified" warning,

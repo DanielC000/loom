@@ -2225,6 +2225,13 @@ export type OrchestrationEventKind =
   // profileId: string | null, providerId, connectionId: string | null, reason } — the connection ID only,
   // never a secret. Audit-only, same posture as `harness_role_forced_claude`.
   | "codex_provider_dropped"
+  // A session was SPAWNED (a fresh row minted, or an exited one re-spawned): the durable "who started this"
+  // provenance record. workerSessionId = the new/resumed session; managerSessionId = the calling session
+  // for an agent-initiated spawn (worker_spawn, recycle), else "". `detail` carries { origin:
+  // "ui"|"rest"|"first-run"|"boot-resume"|"resume"|"recycle"|"agent-tool", caller: { kind:
+  // "human"|"daemon"|"session", sessionId?, role? }, role, agentId, projectId, liveLeadsBefore? (platform
+  // role only: how many OTHER live Leads existed) }. Audit-only; no consumer reads it back.
+  | "session_spawned"
   // Card b8aabf5b — a session's skills subset was DROPPED at the resolveAgentSpawn chokepoint (or
   // the carry-forward sibling in resume()/forkSession()/recyclePlatformLead) because the RESOLVED session
   // role is LOCKED and the subset came from a profile whose OWN role differs — an explicit-role
@@ -2665,7 +2672,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   manager_crash_resume_failed: true, parked_manager_workers_unresumed: true, crash_recovery_nul_filled: true, fleet_resume_entry_failed: true, setup_resume_superseded: true,
   repeated_tool_call: true, batch_merge_forfeited: true, batch_merge_branch_diverted: true, batch_merge_head_moved: true, batch_merge_ff_unverified: true, batch_merge_dropped: true, batch_merge_branch_retained: true, merge_branch_retained: true, mainline_moved_outside_loom: true, watermark_finalize_withheld: true, commondir_trust_pinned: true, mainline_readopted: true,engine_session_rotated: true, engine_session_id_refused: true, engine_session_id_collision: true,
   discovery_block_injection: true,
-  codex_submit_unconfirmed: true, codex_boot_stuck: true, claude_boot_dialog_stuck: true, claude_boot_dialog_resolved: true, modal_hold_released: true, skill_permission_frontmatter_warning: true, codex_unsupported_capability: true, harness_default_skipped: true, harness_role_forced_claude: true, codex_provider_dropped: true, locked_role_skills_dropped: true, codex_isolation_gap_disclosed: true,
+  codex_submit_unconfirmed: true, codex_boot_stuck: true, claude_boot_dialog_stuck: true, claude_boot_dialog_resolved: true, modal_hold_released: true, skill_permission_frontmatter_warning: true, codex_unsupported_capability: true, harness_default_skipped: true, harness_role_forced_claude: true, codex_provider_dropped: true, session_spawned: true, locked_role_skills_dropped: true, codex_isolation_gap_disclosed: true,
   codex_auto_commit: true, trigger_checklist_fired: true, trigger_checklist_answered: true, trigger_checklist_skipped: true, ssh_command_run: true, code_graph_memory_recycled: true, code_graph_memory_recycle_suspended: true,
   credential_revoked: true,
   vault_autocommit_refused_code_repo: true,

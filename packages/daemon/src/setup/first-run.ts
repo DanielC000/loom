@@ -62,6 +62,6 @@ export function maybeAutoLaunchSetup(db: Db, sessions: SessionService): FirstRun
   // its ACTUAL current profile role rather than hardcoding startSetup. A dev install's Getting-Started
   // agent stays role "setup" (never migrated, §1c), so this still picks startSetup there unchanged.
   const profile = agent.profileId ? db.getProfile(agent.profileId) : undefined;
-  const session = profile?.role === "platform" ? sessions.startPlatformLead(agent.id) : sessions.startSetup(agent.id);
+  const session = profile?.role === "platform" ? sessions.startPlatformLead(agent.id, { origin: "first-run", caller: { kind: "daemon" } }) : sessions.startSetup(agent.id);
   return { launched: true, sessionId: session.id };
 }

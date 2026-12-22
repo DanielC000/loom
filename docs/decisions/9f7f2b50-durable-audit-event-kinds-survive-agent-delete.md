@@ -97,6 +97,7 @@ kind-groupings (`GATE_HISTORY_KINDS`, `EVENT_TRIGGER_EVENT_KINDS`, `ORCH_ACTIVIT
   `manager_kickoff_dropped_resolved` (card `5c2f8108` — the RESOLVE half of the pair above, same
   survival reason as `claude_boot_dialog_resolved`: a cascaded agent/session delete must not silently
   un-pair the two and leave an orphaned drop row that now reads as never-resolved).
+- **Spawn provenance:** `session_spawned` — the origin (ui / rest / boot-resume / resume / recycle / agent-tool) and caller of a session spawn. Read later, after the session or its agent is gone, to answer "who started that second Platform Lead?"; provenance is the whole value of the row.
 - **Modal-hold release provenance** (card `78e64401`): `modal_hold_released` — who explicitly released a held session (human / manager / platform-lead), their session id and why. Provenance is the whole value of the row, so it must outlive the released session or the releaser.
 - **Owner-interaction records** (ruled durable by the manager, `gen 345`: each is a record of an
   *owner* interaction — a decision asked for, an escalation crossing a board boundary, the owner's own

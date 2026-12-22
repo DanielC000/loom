@@ -798,8 +798,10 @@ export const api = {
   // "setup" = the ungated, user-facing Setup Assistant (singleton, reused server-side — startSetup);
   // "workspace-auditor" = the de-privileged end-user Workspace Auditor (B5; locked role server-side,
   // CREATE-ONLY — each Review spawns a fresh run); "plain" = force-plain (role-null session).
-  startSession: (agentId: string, role?: "manager" | "platform" | "auditor" | "setup" | "workspace-auditor" | "plain") =>
-    post<Session>(`/api/agents/${agentId}/sessions`, role ? { role } : undefined),
+  // `confirmAdditional` is the explicit human OK for a Platform Lead start while another Lead is already live
+  // (the daemon refuses it with a 409 otherwise). `origin:"ui"` marks the spawn as a UI click for the audit event.
+  startSession: (agentId: string, role?: "manager" | "platform" | "auditor" | "setup" | "workspace-auditor" | "plain", opts?: { confirmAdditional?: boolean }) =>
+    post<Session>(`/api/agents/${agentId}/sessions`, role ? { role, origin: "ui", ...(opts?.confirmAdditional ? { confirmAdditional: true } : {}) } : undefined),
   resumeSession: (id: string) => post<Session>(`/api/sessions/${id}/resume`),
   forkSession: (id: string) => post<Session>(`/api/sessions/${id}/fork`),
   sendInput: (id: string, text: string) =>

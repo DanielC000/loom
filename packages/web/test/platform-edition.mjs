@@ -148,7 +148,7 @@ check("Platform.tsx (the edition selector) drives NO spawn/stop REST — the spa
 check("the shell's spawn uses the edition's static `role`, not a toggle-derived value", () => {
   // The one spawn call site passes the AgentControl `role` prop (edition.operatorRole/auditorRole),
   // never anything derived from the preview toggle.
-  assert.ok(shellSrc.includes("api.startSession(agent!.id, role)"), "shell spawn must pass the static role prop");
+  assert.ok(shellSrc.includes("api.startSession(agent!.id, role, { confirmAdditional })"), "shell spawn must pass the static role prop");
 });
 
 check("every <PlatformView> mount is KEYED by edition — a toggle REMOUNTS, not reuses the fiber", () => {

@@ -112,6 +112,15 @@ export function liveOtherPlatformLead(
 }
 
 /**
+ * Every Platform Lead session that is verifiably live (pty alive, not a retired recycle predecessor), on ANY
+ * install — unlike `liveOtherPlatformLead`, which is dev-blind by design. The count the Platform page shows and
+ * the additional-Lead confirm guard keys on.
+ */
+export function listLivePlatformLeads(db: Db, isAlive: (sessionId: string) => boolean): SessionListItem[] {
+  return db.listAllSessions().filter((s) => s.role === "platform" && !db.hasSuccessor(s.id) && isAlive(s.id));
+}
+
+/**
  * Card be9cb999 round 2 item 1(a) — THE check for "may `agentId` run role:platform on this install".
  * Always `true` on a dev install (unrestricted — decision 8ddcf787: multiple concurrent dev Leads are
  * allowed). On a non-dev install, BOTH conditions must hold: `agentId` IS `resolveHomeLeadAgent`'s own
