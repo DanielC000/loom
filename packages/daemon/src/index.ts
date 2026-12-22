@@ -549,6 +549,7 @@ async function main(): Promise<void> {
   // PtyHost exist, consuming `recycleSettleEarly`.
   const { early: recycleSettleEarly, haltedEarly: haltedRecycleSettleEarly, recovered, crashOrphanedWorkers, crashOrphanedManagers } = runBootRecoveryPrefix(db);
   if (recovered.length > 0) console.log(`[boot] reconciled ${recovered.length} stale session(s) -> exited`);
+  try { db.sweepStaleBoardReadSnapshots(new Date(Date.now() - 30 * 86_400_000).toISOString()); } catch { /* best-effort — never gate boot */ } // @decision 53d7f982
   const dead = sweepDeadSessions(db);
   if (dead > 0) console.log(`[boot] marked ${dead} session(s) dead (engine transcript gone)`);
   // Keep dead-ID state fresh as Claude's transcripts come and go.

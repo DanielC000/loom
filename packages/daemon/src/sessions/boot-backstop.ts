@@ -24,7 +24,7 @@ export function snapshotAndArchiveRecovered(db: Db, recovered: Session[]): void 
     const parkedWorker = s.role === "worker" && db.isWorkerParked(s.id);
     try { if (s.engineSessionId) snapshotTranscript(s.cwd, s.engineSessionId, s.projectId, s.id, s.harness); } catch { /* best-effort — never gate boot */ }
     if (parkedWorker) continue;
-    try { db.archiveSession(s.id); } catch { /* best-effort — never gate boot */ }
+    try { db.archiveSession(s.id, undefined, { keepBoardRead: true }); } catch { /* best-effort — never gate boot */ }
   }
 }
 

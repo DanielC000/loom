@@ -5480,7 +5480,7 @@ export class SessionService {
       // row was actually archived before this resume attempt; see the full record for why unconditional
       // re-archiving is wrong. Best-effort: a DB error here must never mask the original spawn failure.
       if (wasArchived) {
-        try { this.db.archiveSession(session.id); } catch { /* best-effort — never mask the original spawn failure */ }
+        try { this.db.archiveSession(session.id, undefined, { keepBoardRead: true }); } catch { /* best-effort — never mask the original spawn failure */ }
       }
       throw e;
     }
@@ -6024,7 +6024,7 @@ export class SessionService {
       }
       // Restore the PRE-RECYCLE archive state verbatim (original timestamp, or null for a previously-live row).
       try {
-        if (preArchivedAt != null) this.db.archiveSession(sessionId, preArchivedAt);
+        if (preArchivedAt != null) this.db.archiveSession(sessionId, preArchivedAt, { keepBoardRead: true });
         else if (this.db.getSession(sessionId)?.archivedAt != null) this.db.restoreSession(sessionId);
       } catch { /* best-effort — never mask the spawn failure */ }
     };
@@ -21995,7 +21995,7 @@ export class SessionService {
     // @decision e6277d9c — a PARKED worker stays on its manager's rail (listWorkers hides archived rows,
     // and capacity/mutex/worker_list all read it); worker_park files worker_parked BEFORE pty.stop.
     if (session.role === "worker" && this.db.isWorkerParked(session.id)) return;
-    this.db.archiveSession(session.id);
+    this.db.archiveSession(session.id, undefined, { keepBoardRead: true }); // @decision 53d7f982 — exit-archive stays resumable
   }
 
   /**

@@ -5845,6 +5845,42 @@ export class Db {
   private purgeBoardReadSnapshots(sessionId: string): number {
     return this.deleteMetaPrefix(`${BOARD_READ_META_PREFIX}${sessionId}:`);
   }
+  /** Copy a recycle predecessor's board-read snapshot(s) onto its successor (a NEW session id), so the
+   *  successor's first delta is relative to the predecessor's last read. Same project only: nothing is
+   *  copied unless predecessor and successor share a project, and only that project's snapshot is copied —
+   *  except for a `platform` successor, whose snapshots are per-project reads of its own lineage.
+   *  Never overwrites a snapshot the successor already holds.
+   *
+   *  @decision 53d7f982 */
+  private inheritBoardReadSnapshots(predecessorId: string, successor: Session): number {
+    const pred = this.getSession(predecessorId);
+    if (!pred || pred.projectId !== successor.projectId) return 0;
+    const prefix = `${BOARD_READ_META_PREFIX}${predecessorId}:`;
+    let n = 0;
+    for (const { key, value } of this.listMetaByPrefix(prefix)) {
+      const projectId = key.slice(prefix.length);
+      if (successor.role !== "platform" && projectId !== successor.projectId) continue;
+      const newKey = `${BOARD_READ_META_PREFIX}${successor.id}:${projectId}`;
+      if (this.getMeta(newKey) !== undefined) continue;
+      this.setMeta(newKey, value);
+      n++;
+    }
+    return n;
+  }
+  /** Reclaim board-read snapshots that can no longer be used: the session row is gone, or it has been
+   *  archived since before `cutoffIso` (never resumed in that window). Run at boot. Returns rows removed.
+   *
+   *  @decision 53d7f982 */
+  sweepStaleBoardReadSnapshots(cutoffIso: string): number {
+    let removed = 0;
+    for (const { key } of this.listMetaByPrefix(BOARD_READ_META_PREFIX)) {
+      const sid = key.slice(BOARD_READ_META_PREFIX.length).split(":")[0];
+      const row = this.db.prepare("SELECT archived_at FROM sessions WHERE id = ?").get(sid) as Row | undefined;
+      const stale = !row || (row.archived_at != null && (row.archived_at as string) < cutoffIso);
+      if (stale) { this.deleteMeta(key); removed++; }
+    }
+    return removed;
+  }
 
   // --- preset prompts (GLOBAL "terminal action-buttons" store; human/UI REST only, no MCP path) ---
   /** The whole global list, ordered by position (rowid breaks same-position ties → stable insertion order). */
@@ -8370,9 +8406,10 @@ export class Db {
     ).all(projectId, limit) as Row[]).map(toSession);
   }
   /** Soft-archive a session (stamp archived_at) — hidden from the rail/god-eye lists; row retained. */
-  archiveSession(id: string, at: string = new Date().toISOString()): void {
+  archiveSession(id: string, at: string = new Date().toISOString(), opts: { keepBoardRead?: boolean } = {}): void {
     this.db.prepare("UPDATE sessions SET archived_at = ? WHERE id = ?").run(at, id);
-    this.purgeBoardReadSnapshots(id); // card 15bdb031 — a retired session's board-read snapshot(s) never outlive it
+    // @decision 53d7f982 — a resumable archive passes keepBoardRead; every other caller still purges.
+    if (!opts.keepBoardRead) this.purgeBoardReadSnapshots(id);
     this.notifySessionChanged(id);
   }
   /** Restore an archived session back to the rail (clear archived_at). */
@@ -8604,6 +8641,7 @@ export class Db {
       rateLimitedUntil: s.rateLimitedUntil ?? null,
       rateLimitDeadline: s.rateLimitDeadline ?? null,
     });
+    if (s.recycledFrom) this.inheritBoardReadSnapshots(s.recycledFrom, s); // @decision 53d7f982
     this.notifySessionChanged(s.id);
   }
   setEngineSessionId(id: string, engineId: string): void {
