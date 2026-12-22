@@ -32,6 +32,21 @@ const AUTO_MODE_ENTRY_WARNING_OVERRIDE = { skipAutoPermissionPrompt: true } as c
  *  session here ONLY, never to the user's real settings; whether `--settings` honors it is UNVERIFIED. */
 const AUTO_MODE_SETUP_OFFER_OVERRIDE = { skillOverrides: { "auto-mode-setup": "off" } } as const;
 
+/**
+ * Card 1e4f6dba — the roles whose per-session settings pin the harness's auto-compaction OFF.
+ * Exactly the roles Loom's context machinery recycles instead of letting the harness compact: `manager`
+ * (context-watcher's ratio nudge → recycle) and `worker` (the `[loom:worker-context-high]` warn → the
+ * owning manager's `worker_recycle`). Without the pin, a stock install (no owner-level
+ * `autoCompactEnabled:false`) compacts silently at the harness's own per-model window (≈400K on 1M
+ * models) and Loom's recycle ratio never fires.
+ * @decision 1e4f6dba — platform Lead and assistant (Companion) are DELIBERATELY excluded: the Lead is
+ * human-driven and claude Leads are unwatched by the ratio watcher; a Companion has no recycle path, so
+ * compaction is its only relief valve. Do not "complete" this list without a recycle path for the role.
+ */
+export function pinsAutoCompactOff(role: string | undefined): boolean {
+  return role === "manager" || role === "worker";
+}
+
 /** @decision ea2fbcca — validates settings.hooks shape in-process; do not shell out to `claude doctor`
  *  instead (measured to exit 0 on an invalid file, 3 CLI versions × 2 arms). Models only the ONE
  *  nesting-depth invariant the 2026-08-25 incident violated — do not widen to chase the CLI's full schema. */
@@ -245,6 +260,9 @@ export function writeSessionSettings(
   // Card 4b43a21c: true for EVERY Loom-spawned role (a role-less plain session omits it) — receive side of the
   // cross-session lock-down (send side: HARNESS_CROSS_SESSION_TOOLS in host.ts). OMITTED/false ⇒ byte-identical.
   refuseCrossSessionInbound?: boolean,
+  // Card 1e4f6dba: true for a role in `pinsAutoCompactOff` — writes `autoCompactEnabled:false` (a documented
+  // settings.json key; `--settings` outranks user settings). OMITTED/false ⇒ no such key, byte-identical.
+  disableAutoCompact?: boolean,
 ): string {
   const hookCmd = {
     hooks: [{ type: "command", command: `node "${RELAY_SCRIPT}" ${sessionId} ${PORT} ${hookToken}` }],
@@ -324,6 +342,7 @@ export function writeSessionSettings(
     ...AUTO_MODE_SETUP_OFFER_OVERRIDE,
     ...(disableSkillShellExecution ? { disableSkillShellExecution: true } : {}),
     ...(refuseCrossSessionInbound ? { crossSessionInbound: "refuse" } : {}),
+    ...(disableAutoCompact ? { autoCompactEnabled: false } : {}),
   };
   // Card ea2fbcca DoD item 1: validate BEFORE this reaches disk. See assertValidHooksShape's own doc for
   // the shape asserted and the deliberate fail-loud-and-refuse posture.

@@ -155,7 +155,7 @@ export const WORKER_CONTEXT_WARN_PREFIX = "[loom:worker-context-high]";
  * No reset-on-activity (unlike IdleWatcher): a context nudge is answered by RECYCLING — which makes the
  * manager go not-live and its successor a FRESH row with default 'watching' state, so the cycle re-arms
  * naturally without a counter reset. (Occupancy is NOT guaranteed to only grow within one session —
- * auto-compact can shrink it mid-session; see the accepted residual in
+ * a manual human /compact can shrink it mid-session (harness auto-compact is pinned off for manager/worker); see the accepted residual in
  * `docs/decisions/9f279c7b-contextwatcher-emergency-recycle-interrupt-trigger-a.md`. The re-arm above
  * doesn't rely on monotonic growth — it relies on a recycle minting a fresh row.)
  *
@@ -809,7 +809,8 @@ export class ContextWatcher {
    * informational `[loom:worker-context-high]` notice to the OWNING MANAGER once `workerContextWarnRatio`
    * is crossed; never a nudge/interrupt to the worker itself. Fires AT MOST ONCE EVER per worker session
    * id (`listEventsForWorkerKinds` presence check, no re-arm key) — safe because `ctxInputTokens` only
-   * grows while a session is live (auto-compact is owner-disabled; a manual human `/compact` is an
+   * grows while a session is live (Loom pins auto-compact OFF for manager/worker in their per-session
+   * settings, `pinsAutoCompactOff`, @decision 1e4f6dba — not an owner setting; a manual human `/compact` is an
    * accepted gap here, same posture as the manager's own once-per-session checks) and this notice never
    * touches the worker's own `busy`/`lastActivity`/`turnSeq`, so — unlike Trigger D below — it cannot
    * re-arm itself. Re-arms only via `worker_recycle` (a fresh session id).
