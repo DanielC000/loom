@@ -6,6 +6,7 @@ import { resolveWebDistDir, WORKTREES_DIR } from "./paths.js";
 import { getCachedProjectsWorkRootUsage, kickProjectsWorkRootUsageRefresh } from "./sessions/project-work-dir-usage.js";
 import { loomVersion } from "./version.js";
 import { computeDeployStaleness, computeDeployStalenessAsync, readBuildInfo, type DeployStalenessResult } from "./deploy-staleness.js";
+import { deployStalenessDeadlineExceeded } from "./deploy-staleness.js";
 import { skillStoreStaleness, type SkillStoreStaleness } from "./skills/store.js";
 import {
   skillAssetsGitStatus,
@@ -92,7 +93,25 @@ export function currentDeployStalenessAsync(
   return computeDeployStalenessAsync({ processBuiltSha, processBuiltDirty, asyncGit });
 }
 
+/** Overall budget for the git-backed deploy-staleness measurement inside `buildServedStatusAsync`. Under host
+ *  overload canonical git calls were observed at ~200 s; the call must still answer in a few seconds. */
+export const DEPLOY_STALENESS_DEADLINE_MS = 4000;
+
+/** Top-level fields of {@link ServedStatus} that could not be measured within the deadline. */
+export type UnmeasuredServedField = "deployStaleness";
+
+export interface BuildServedStatusAsyncOptions {
+  /** Test seam: overrides {@link DEPLOY_STALENESS_DEADLINE_MS}. */
+  deployStalenessDeadlineMs?: number;
+  /** Test seam: replaces the async git read of the deploy-staleness computation. */
+  asyncGit?: (repoRoot: string, args: string[]) => Promise<string>;
+}
+
 export interface ServedStatus {
+  /** Fields that could NOT be measured this call (deadline expired). Empty = everything was measured. A
+   *  field named here carries an explicit `available:false` / could-not-measure shape, never a stale or
+   *  fabricated value. */
+  unmeasured: UnmeasuredServedField[];
   version: string;
   webBundle: string | null;
   uptimeSeconds: number;
@@ -239,11 +258,30 @@ export function buildServedStatus(db: Db): ServedStatus {
 /** The request-serving twin: identical payload, but the deploy-staleness git history reads run without
  *  blocking the event loop. The REST route and the MCP `served_status` handler call THIS one; the sync
  *  {@link buildServedStatus} is the TEST/FIXTURE-ONLY sync form (card bba7a8ec). */
-export async function buildServedStatusAsync(db: Db): Promise<ServedStatus> {
-  return composeServedStatus(db, await currentDeployStalenessAsync());
+export async function buildServedStatusAsync(db: Db, opts: BuildServedStatusAsyncOptions = {}): Promise<ServedStatus> {
+  const deadlineMs = opts.deployStalenessDeadlineMs ?? DEPLOY_STALENESS_DEADLINE_MS;
+  let timer: NodeJS.Timeout | undefined;
+  const timedOut = Symbol("deadline");
+  const deadline = new Promise<typeof timedOut>((resolve) => {
+    timer = setTimeout(() => resolve(timedOut), deadlineMs);
+  });
+  try {
+    const r = await Promise.race([currentDeployStalenessAsync(opts.asyncGit), deadline]);
+    if (r === timedOut) {
+      // The in-flight git reads keep running to their own per-read ceiling; swallow their late outcome.
+      return composeServedStatus(
+        db,
+        deployStalenessDeadlineExceeded(deadlineMs, { processBuiltSha, processBuiltDirty }),
+        ["deployStaleness"],
+      );
+    }
+    return composeServedStatus(db, r, []);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
-function composeServedStatus(db: Db, deployStaleness: DeployStalenessResult): ServedStatus {
+function composeServedStatus(db: Db, deployStaleness: DeployStalenessResult, unmeasured: UnmeasuredServedField[] = []): ServedStatus {
   const webBundle = currentWebBundle();
   const liveSessionCount = db.listAllSessions().filter((s) => s.processState === "live").length;
   const storeStaleness = skillStoreStaleness();
@@ -296,6 +334,7 @@ function composeServedStatus(db: Db, deployStaleness: DeployStalenessResult): Se
     kickOrphanedProjectWorkDirsRefresh(db);
   }
   return {
+    unmeasured,
     version: loomVersion(),
     webBundle,
     uptimeSeconds: Math.round(process.uptime()),

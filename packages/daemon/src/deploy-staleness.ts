@@ -348,6 +348,20 @@ function unavailable(reason: string, reasonKind: DeployUnavailableReasonKind, ba
   };
 }
 
+/** The "a deadline expired before the git reads settled" result: `available:false` /
+ *  `reasonKind:"could-not-measure"` (never a verdict — `stale`/`commitsBehind` here are the unmeasured
+ *  defaults, to be read only together with `available:false`), carrying the git-free baked process sha. */
+export function deployStalenessDeadlineExceeded(
+  deadlineMs: number,
+  baked?: { processBuiltSha?: string | null; processBuiltDirty?: boolean | null },
+): DeployStalenessResult {
+  return unavailable(
+    `deploy-staleness git reads did not settle within ${deadlineMs} ms (host under load?) — not measured, NOT a verdict`,
+    "could-not-measure",
+    { processBuiltSha: baked?.processBuiltSha ?? null, processBuiltDirty: baked?.processBuiltDirty ?? null },
+  );
+}
+
 /**
  * Card bba7a8ec — the SYNCHRONOUS "not applicable" decision: with no `.git` at the repo root (a packaged
  * `loomctl` install) staleness is never meaningful, and that is knowable from one `fs.existsSync` — no git is

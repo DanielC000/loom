@@ -6197,7 +6197,12 @@ export class OrchestrationMcpRouter {
           "settings files (`settings.json`/`settings.local.json`) that carry `ANTHROPIC_*`-style routing env " +
           "keys or an `apiKeyHelper` and so can redirect or re-bill every session. Key NAMES only, never " +
           "values. `available:false` = the scan failed or has not landed yet (`reason` says why), UNKNOWN, " +
-          "NOT clean. Covers user-level files only; worktree-level hits are logged at spawn, not served here.",
+          "NOT clean. Covers user-level files only; worktree-level hits are logged at spawn, not served here. " +
+          "`unmeasured` (array): top-level fields NOT measured this call because a bounded deadline expired " +
+          "(the host was under load and git was slow). `[\"deployStaleness\"]` means `deployStaleness` is " +
+          "`{available:false, reasonKind:\"could-not-measure\"}` — UNKNOWN, never read its `stale:false`/" +
+          "`commitsBehind:0` as a verdict; `processBuiltSha`/`processBuiltDirty` stay populated (they need no " +
+          "git). Empty `[]` = everything was measured. The call answers within a few seconds either way.",
         inputSchema: strictShape({}),
       },
       async () => ok(await buildServedStatusAsync(db)),
