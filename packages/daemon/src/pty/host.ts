@@ -51,7 +51,7 @@ import { PORT, LOGS_DIR, ENSURE_OBSIDIAN_SCRIPT, sessionScratchDir, isLoomDev, i
 import { loomVenvBin, ensurePythonPackageAsync } from "../python/venv.js";
 import type { EnsurePythonPackageOpts, EnsurePythonResult, ProvisionOutcome } from "../python/venv.js";
 import { resolveCapabilityServer, RESERVED_CAPABILITY_SLUGS, type CapabilityDefRow } from "../capabilities/registry.js";
-import { inTestMode } from "../db.js";
+import { inTestMode, inTestSeedMode } from "../db.js";
 import { stripEscapeAndControlChars } from "../security/control-chars.js";
 import { resolveGitDirsSync } from "../git/repo-lock.js";
 
@@ -10683,7 +10683,7 @@ export class PtyHost {
    *  genuine spawn's own token. Idempotent per id otherwise (repeat calls remint — fine, since nothing
    *  else observes the old value once overwritten). */
   registerTestMcpSession(sessionId: string): string | null {
-    if (!inTestMode()) return null;
+    if (!inTestSeedMode()) return null;
     if (this.live.has(sessionId) || this.liveCodex.has(sessionId)) return null;
     const mcpToken = randomUUID();
     this.testMcpTokens.set(sessionId, mcpToken);
@@ -10705,7 +10705,7 @@ export class PtyHost {
     if (typeof token !== "string" || token.length === 0) return false;
     const live = this.findAnyLive(sessionId);
     if (live) return timingSafeEqualToken(token, live.mcpToken);
-    if (inTestMode()) {
+    if (inTestSeedMode()) {
       const testToken = this.testMcpTokens.get(sessionId);
       return typeof testToken === "string" && timingSafeEqualToken(token, testToken);
     }
@@ -10717,7 +10717,7 @@ export class PtyHost {
    *  Never true for a real, dead (exited/archived) session — same as `isAlive` alone. */
   isMcpReachable(sessionId: string): boolean {
     if (this.isAlive(sessionId)) return true;
-    return inTestMode() && this.testMcpTokens.has(sessionId);
+    return inTestSeedMode() && this.testMcpTokens.has(sessionId);
   }
 
   /** Called by the hook endpoint when a relayed hook arrives. Routes the busy state machine. */

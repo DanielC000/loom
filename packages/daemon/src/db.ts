@@ -43,6 +43,12 @@ export function inTestMode(): boolean {
   return process.env.LOOM_TEST === "1" || process.env.NODE_ENV === "test";
 }
 
+// @decision 4377cb62 — LOOM_TEST=1 only: mounts/relaxes test seams; never widen to NODE_ENV (ambient).
+
+export function inTestSeedMode(): boolean {
+  return process.env.LOOM_TEST === "1";
+}
+
 /**
  * True when THIS process's own entry script (`process.argv[1]`) resolves inside
  * `packages/daemon/test/` — i.e. it looks like a direct `node test/<file>.mjs` run. Deliberately

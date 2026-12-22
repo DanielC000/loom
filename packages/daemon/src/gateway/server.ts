@@ -28,7 +28,7 @@ import { buildTimeline, diffTimelines } from "../sessions/audit.js";
 import { sweepDeadSessions } from "../sessions/liveness.js";
 import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 import type { Db, StoredQuestionAttachment } from "../db.js";
-import { inTestMode, PENDING_OWNER_MSG_EXCERPT_MAX_CHARS, CommondirPinConflictError } from "../db.js";
+import { inTestSeedMode, PENDING_OWNER_MSG_EXCERPT_MAX_CHARS, CommondirPinConflictError } from "../db.js";
 import type { PtyHost, HumanDraftDiscardRefusal } from "../pty/host.js";
 import { detectDefaultShell, HUMAN_COMPOSER_SENDER_ID } from "../pty/host.js";
 import { wakeTargetRefusal } from "../sessions/wake-target-guard.js";
@@ -4071,7 +4071,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // @decision 32fd6f4c — /internal/test/seed: direct deps.db/file writes for e2e-only data (usage
   // samples, runs, live-no-PTY sessions, companion state) — gated on BOTH inTestMode() AND loopback,
   // structurally unreachable on a real daemon; never route a new kind through startRun/PTY or reconcile().
-  if (inTestMode()) {
+  if (inTestSeedMode()) {
     app.post("/internal/test/seed", async (req, reply) => {
       if (classOf(req).kind !== "loopback") return reply.code(403).send("forbidden");
       const b = (req.body ?? {}) as {
