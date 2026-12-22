@@ -989,7 +989,9 @@ const SHIPPED_END_USER_MCP_SURFACES = [
     render: async (fx) => {
       // The router reads only the session's pinned allowlist (an injected lookup) and a MailService that is never
       // called at render time — no DB row, no Thunderbird profile.
-      const router = new MailMcpRouter(new MailService({ findProfileDir: async () => null }), () => ({ folders: [{ account: "imap:render@example.test", path: "INBOX" }] }));
+      // Card 20eee6b2: ALSO carries a send grant (mode "send") and a send service, so mail_send / mail_save_draft render too.
+      const grant = { connectionId: "render", mode: "send", recipients: { addresses: ["render@example.test"], domains: [] }, maxPerHour: 1, maxPerHourProfile: 1, maxRecipientsPerMail: 1 };
+      const router = new MailMcpRouter(new MailService({ findProfileDir: async () => null }), () => ({ folders: [{ account: "imap:render@example.test", path: "INBOX" }], send: grant }), { send: async () => ({ ok: true }), saveDraft: async () => ({ ok: true }) });
       return renderToolsViaRealClient(router.buildServer("fake-mail-session"));
     },
   },

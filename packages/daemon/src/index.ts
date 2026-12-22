@@ -50,6 +50,7 @@ import { WorkspaceAuditMcpRouter } from "./mcp/user-audit.js";
 import { SetupMcpRouter } from "./mcp/setup.js";
 import { RunMcpRouter } from "./mcp/run.js";
 import { MailMcpRouter } from "./mcp/mail.js";
+import { MailSendService } from "./mail/send.js";
 import { MailService } from "./mail/access.js";
 import { findProfileDir as findThunderbirdProfileDir } from "./mail/thunderbird.js";
 import { OrchestrationControl } from "./orchestration/control.js";
@@ -1248,7 +1249,12 @@ async function main(): Promise<void> {
   const runMcp = new RunMcpRouter(db, sessions);
   // Read-only Thunderbird mail MCP: the allowlist is the session's pinned `mailAccess`, re-read on every call.
   const mailService = new MailService({ findProfileDir: () => findThunderbirdProfileDir() });
-  const mailMcp = new MailMcpRouter(mailService, (sid) => db.getSession(sid)?.mailAccess ?? null);
+  // Card 20eee6b2: a row still `attempting` belongs to a previous process (a crash mid-send): it is possibly-sent,
+  // so it is marked `delivery-unknown` (still counted by every limit) and NEVER re-sent. Nothing is in flight yet.
+  const staleMailSends = db.reconcileStaleMailSends(Date.now());
+  if (staleMailSends > 0) console.warn(`[mail] ${staleMailSends} send(s) from a previous run were left unresolved and are counted as possibly delivered`);
+  const mailSend = new MailSendService({ db, mail: mailService });
+  const mailMcp = new MailMcpRouter(mailService, (sid) => db.getSession(sid)?.mailAccess ?? null, mailSend);
 
   // Account-wide Claude plan-usage poller — one shared cached fetch of the OAuth usage endpoint, served
   // read-only to Mission Control via GET /api/usage/limits. Created here so the gateway can read its

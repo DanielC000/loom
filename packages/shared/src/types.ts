@@ -331,9 +331,42 @@ export interface MailFolderRef {
   path: string;
 }
 
-/** The human-chosen Thunderbird mail allowlist: exactly these folders are readable, nothing else. */
+/** Per-grant send/draft limits and their defaults (card 20eee6b2). The per-connection cap is NOT a grant field. */
+export const MAIL_SEND_DEFAULTS = { maxPerHour: 10, maxPerHourProfile: 30, maxRecipientsPerMail: 5 } as const;
+/** Hard ceilings a human-entered grant may not exceed. */
+export const MAIL_SEND_LIMITS = { maxPerHour: 100, maxPerHourProfile: 500, maxRecipientsPerMail: 20, addresses: 100, domains: 100 } as const;
+/** Rolling-hour ceiling across EVERY profile and session sending through one mail connection (a platform constant, not a grant field). */
+export const MAIL_CONNECTION_MAX_PER_HOUR = 30;
+
+/**
+ * The human-granted right to SEND (or only save drafts) from ONE mail Connection (card 20eee6b2). It is part
+ * of `MailAccess` so it is pinned on the session row exactly like the read grant, and a Profile edit narrows
+ * it live and never widens it. `recipients` is checked on NORMALISED addresses; `anyRecipient` must be an
+ * explicit `true` — an empty `recipients` never means "anyone".
+ */
+export interface MailSendGrant {
+  connectionId: string;
+  /** "draft" saves to the Drafts folder only (the owner sends); "send" submits through SMTP. */
+  mode: "draft" | "send";
+  recipients: { addresses: string[]; domains: string[] };
+  anyRecipient?: boolean;
+  /** Rolling-hour cap of sends, per session. */
+  maxPerHour: number;
+  /** Rolling-hour cap of sends, across every session under the one profile. */
+  maxPerHourProfile: number;
+  maxRecipientsPerMail: number;
+}
+
+/** The human-chosen Thunderbird mail grant: exactly these folders are readable, and optionally one send grant. */
 export interface MailAccess {
   folders: MailFolderRef[];
+  /** Absent = the session may not send or draft. */
+  send?: MailSendGrant;
+}
+
+/** True when the grant gives a session ANY mail surface (a readable folder or a send grant). */
+export function hasMailGrant(m: { folders: readonly unknown[]; send?: unknown } | null | undefined): boolean {
+  return !!m && (m.folders.length > 0 || !!m.send);
 }
 
 /**
@@ -3944,7 +3977,45 @@ export interface CompanionReplyStatus {
 
 /** Auth scheme a stored Connection uses. `oauth2` added in agent-tooling P5a (authorization-code + PKCE).
  *  `ssh` added by design record a3d5c7f4 (SSH connection type) — see `SshCommandRule` below. */
-export type ConnectionAuthScheme = "api-key" | "bearer" | "oauth2" | "ssh";
+export type ConnectionAuthScheme = "api-key" | "bearer" | "oauth2" | "ssh" | "mail";
+
+/** Transport security of a `mail` connection's SMTP leg: implicit TLS (465) or STARTTLS (587). There is
+ *  deliberately NO plaintext member — a mail connection never speaks unencrypted. */
+export type MailConnectionSecurity = "tls" | "starttls";
+
+/**
+ * How a `mail` connection authenticates. v1 implements `password` (a password or app-password held as the
+ * row's encrypted secret). The union is open on purpose: a later card adds `{ kind: "oauth"; connectionId }`
+ * (XOAUTH2 through a bound oauth2 connection) without a schema change — the config is stored as JSON.
+ */
+export type MailCredential = { kind: "password" };
+
+/**
+ * NON-SECRET configuration of a `mail` connection (SMTP submission + the IMAP leg used only to APPEND a
+ * Sent/Drafts copy). Stored as one JSON column; the password lives only in the envelope-encrypted secret.
+ * `host` on the connection row is the SMTP host; the IMAP host defaults to it when unset.
+ */
+export interface MailConnectionConfig {
+  smtpPort: number;
+  smtpSecurity: MailConnectionSecurity;
+  /** Set only when a human chose an IMAP host explicitly; ABSENT means "same as the SMTP host" (resolved at use
+   *  time, so it follows an SMTP host edit). Never stored as a defaulted copy. */
+  imapHost?: string;
+  imapPort: number;
+  /** Login for both legs. */
+  user: string;
+  /** The ONLY From identity a send through this connection may carry (RFC 5322 addr-spec, no display name). */
+  fromAddress: string;
+  /** Optional display name for the From header. */
+  fromName?: string;
+  credential: MailCredential;
+  /** Whether Loom itself appends the sent message to the Sent folder after SMTP (default true). Providers
+   *  that file a sent copy server-side on submission (Gmail, Microsoft 365) must turn this off. */
+  saveSentCopy: boolean;
+  /** Explicit IMAP folder names; when unset the client discovers them via SPECIAL-USE. */
+  sentFolder?: string;
+  draftsFolder?: string;
+}
 
 /** Kind of command-match rule used by an `ssh` connection's command allowlist and risky-command pattern
  *  list (design record a3d5c7f4) — the SAME shape for both, since they're just two differently-purposed
@@ -4156,6 +4227,8 @@ export interface ConnectionMetadata {
   /** `ssh` rows only — the risky-command pattern list (the shipped default at create time unless the owner
    *  overrides it; editable thereafter via the connection's update route). */
   riskyCommandPatterns?: SshCommandRule[];
+  /** `mail` rows only — the non-secret SMTP/IMAP configuration (the password is never surfaced). */
+  mail?: MailConnectionConfig;
 }
 
 /**

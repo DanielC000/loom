@@ -1,4 +1,5 @@
 import type { Profile, ProfileFieldMerge, ProfileMergeResult } from "@loom/shared";
+import { hasMailGrant } from "@loom/shared";
 import type { Db } from "../db.js";
 import { bundledProfileByName } from "./seed.js";
 
@@ -104,7 +105,9 @@ function fieldEqual(field: string, a: unknown, b: unknown): boolean {
   if (field === "mailAccess") { // { folders: {account,path}[] } | null — order-insensitive set compare of folder keys
     if (a == null || b == null) return a === b;
     const keys = (m: unknown) => ((m as { folders: Array<{ account: string; path: string }> }).folders ?? []).map((f) => `${f.account}\u0000${f.path}`).sort();
-    return JSON.stringify(keys(a)) === JSON.stringify(keys(b));
+    // Card 20eee6b2: the send grant is part of the value (its lists are already sorted by checkSendGrant).
+    const send = (m: unknown) => JSON.stringify((m as { send?: unknown }).send ?? null);
+    return JSON.stringify(keys(a)) === JSON.stringify(keys(b)) && send(a) === send(b);
   }
   if (OBJECT_ARRAY_FIELDS.has(field)) {
     if (a == null || b == null) return a === b;
@@ -148,7 +151,7 @@ function normalizeFields(p: Partial<Profile>): Record<MergeableField, unknown> {
     // absence — not a null — is how "claude" (the shipped default) is expressed.
     harness: p.harness ?? "claude",
     codexProvider: p.codexProvider ?? null, // null = none (also the shape updateProfile needs to CLEAR it)
-    mailAccess: p.mailAccess && p.mailAccess.folders.length > 0 ? p.mailAccess : null, // null = none (also the shape updateProfile needs to CLEAR it)
+    mailAccess: hasMailGrant(p.mailAccess) ? p.mailAccess! : null, // null = none (also the shape updateProfile needs to CLEAR it)
   };
 }
 

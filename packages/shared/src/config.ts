@@ -1,6 +1,7 @@
 // Config model: platform default -> per-project override, resolved through ONE merge fn.
 // This is also the machine-writable schema phase-2 AI-driven project creation will target.
 import type { Profile, SessionRole, OrchestrationEventKind, CapabilityGrant, CodexProvider, MailAccess } from "./types.js";
+import { hasMailGrant } from "./types.js";
 
 /**
  * Semantic role a board column plays in the worker lifecycle. Columns are identified by stable ROLE,
@@ -2226,7 +2227,7 @@ export function resolveProfile(
     // Confined vault-write grant for the vault_write tool. Backstop false.
     vaultWrite: profile.vaultWrite ?? false,
     // Read-only Thunderbird mail allowlist (human-set, pinned on the session). Backstop null (no mail surface).
-    mailAccess: profile.mailAccess && profile.mailAccess.folders.length > 0 ? profile.mailAccess : null,
+    mailAccess: hasMailGrant(profile.mailAccess) ? profile.mailAccess! : null,
     // Registry-capability grants — the UNION of the profile's + the agent's own (see above). Backstop [].
     capabilities: agentCapabilities,
     // Multi-harness epic (df1f94b0) Phase 1: which vendor CLI to spawn. Backstop null (engine default,

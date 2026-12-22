@@ -6157,8 +6157,10 @@ export class SessionService {
     // already pins other connections still gains it for the first time — the same resolver, both lists.
     const sshAbsent = resolveUsableSshConnections(this.db, session.connections ?? [], session.projectId).length === 0;
     const sshPresentNow = resolveUsableSshConnections(this.db, patch.connections, session.projectId).length > 0;
-    const pinnedMail = session.mailAccess?.folders.length ?? 0;
-    const firstTimeGrant = (pinnedConns === 0 && patch.connections.length > 0) || (!pinnedVault && patch.vaultWrite) || (sshAbsent && sshPresentNow) || (pinnedMail === 0 && (patch.mailAccess?.folders.length ?? 0) > 0);
+    // Card 20eee6b2: a send grant counts as one more unit of mail reach beside the readable folders.
+    const mailReach = (m: MailAccess | null | undefined) => (m?.folders.length ?? 0) + (m?.send ? 1 : 0);
+    const pinnedMail = mailReach(session.mailAccess);
+    const firstTimeGrant = (pinnedConns === 0 && patch.connections.length > 0) || (!pinnedVault && patch.vaultWrite) || (sshAbsent && sshPresentNow) || (pinnedMail === 0 && mailReach(patch.mailAccess) > 0);
     // Spawn-time fields mount only at spawn (createPty/buildMcpServers); a change to any of them reaches the
     // session only after its next resume, adds and revocations alike.
     const SPAWN_TIME_FIELDS = ["capabilities", "browserTesting", "documentConversion", "restrictedTools", "skills"];
@@ -6169,7 +6171,7 @@ export class SessionService {
       connections: { pinned: pinnedConns, current: patch.connections.length },
       capabilities: { pinned: pinnedCaps, current: patch.capabilities.length },
       vaultWrite: { pinned: pinnedVault, current: patch.vaultWrite },
-      mailAccess: { pinned: pinnedMail, current: patch.mailAccess?.folders.length ?? 0 },
+      mailAccess: { pinned: pinnedMail, current: mailReach(patch.mailAccess) },
       restrictedTools: { pinned: session.restrictedTools ?? false, current: patch.restrictedTools },
       noCommit: { pinned: session.noCommit ?? false, current: patch.noCommit },
       browserTesting: { pinned: session.browserTesting ?? false, current: patch.browserTesting },

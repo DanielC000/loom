@@ -55,12 +55,18 @@ for (const [name, v] of Object.entries({
   "path not a string": { folders: [{ account: "a", path: ["p"] }] }, "empty account": { folders: [{ account: "", path: "p" }] },
   "good entry then a bad one": { folders: [{ account: "a", path: "p" }, { account: "a" }] }, "201 folders": { folders: Array.from({ length: 201 }, (_, i) => ({ account: "a", path: `f${i}` })) },
 })) check(`validMailAccess refuses: ${name}`, validMailAccess(v) === null, v);
-check("validMailAccess drops unknown sibling keys instead of trusting them (a future `send` grant is not honoured by this reader)", JSON.stringify(validMailAccess({ folders: [{ account: "a", path: "b" }], send: { to: ["x"] } })) === JSON.stringify({ folders: [{ account: "a", path: "b" }] }));
+check("validMailAccess drops unknown sibling keys instead of trusting them", JSON.stringify(validMailAccess({ folders: [{ account: "a", path: "b" }], note: { to: ["x"] } })) === JSON.stringify({ folders: [{ account: "a", path: "b" }] }));
+// Card 20eee6b2: a `send` sibling IS now a real grant, but only when it passes the strict send-grant check; a
+// malformed one fails the WHOLE grant closed (never silently downgraded to a read-only grant).
+check("validMailAccess FAILS CLOSED on a malformed `send` (no half grant, no downgrade to read-only)", validMailAccess({ folders: [{ account: "a", path: "b" }], send: { to: ["x"] } }) === null);
+check("validMailAccess honours a well-formed `send` and keeps it normalised", validMailAccess({ folders: [], send: { connectionId: "c", mode: "draft", recipients: { addresses: [], domains: [] }, maxPerHour: 1, maxPerHourProfile: 1, maxRecipientsPerMail: 1 } })?.send?.mode === "draft");
 
 // ---- the stored column: a row written by a LATER daemon (extra sibling key) still reads as its folders; a malformed one reads as none
 const withSend = JSON.stringify({ folders: [{ account: "a", path: "b" }], send: { allow: true } });
-check("a stored row with an extra sibling key (a future `send`) still reads as its folders", JSON.stringify(parseMailAccessColumn(withSend)) === JSON.stringify({ folders: [{ account: "a", path: "b" }] }), parseMailAccessColumn(withSend));
-check("serializing writes ONLY the folders (an in-memory extra key never reaches the column)", JSON.parse(serializeMailAccess({ folders: [{ account: "a", path: "b" }], send: { allow: true } })).send === undefined);
+check("a stored row whose `send` is malformed still reads as its folders (the invalid send is dropped, never trusted)", JSON.stringify(parseMailAccessColumn(withSend)) === JSON.stringify({ folders: [{ account: "a", path: "b" }] }), parseMailAccessColumn(withSend));
+check("serializing drops a malformed in-memory `send` (it never reaches the column)", JSON.parse(serializeMailAccess({ folders: [{ account: "a", path: "b" }], send: { allow: true } })).send === undefined);
+const goodSend = { connectionId: "c", mode: "send", recipients: { addresses: ["a@b.test"], domains: [] }, maxPerHour: 1, maxPerHourProfile: 2, maxRecipientsPerMail: 3 };
+check("a well-formed send grant round-trips through the column", JSON.stringify(parseMailAccessColumn(serializeMailAccess({ folders: [], send: goodSend }))?.send) === JSON.stringify(goodSend));
 for (const raw of ["{", "[]", '{"folders":"x"}', '{"folders":[{"account":1}]}', "null", ""]) check(`a malformed stored row ${JSON.stringify(raw)} reads as NO access`, parseMailAccessColumn(raw) === undefined);
 
 // ---- over HTTP, exactly as the gateway drives it

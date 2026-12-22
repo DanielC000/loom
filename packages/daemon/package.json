@@ -99,6 +99,7 @@
     "grammy": "^1.30.0",
     "node-diff3": "^3.1.2",
     "node-pty": "1.2.0-beta.18",
+    "nodemailer": "10.6.10",
     "postal-mime": "4.2.2",
     "simple-git": "^3.27.0",
     "ssh2": "1.17.0",
@@ -116,6 +117,7 @@
     "@types/node": "^22.10.0",
     "@types/ssh2": "^1.15.6",
     "@types/ws": "^8.5.0",
+    "smtp-server": "3.23.0",
     "tsx": "^4.19.0",
     "typescript": "^5.8.0"
   }

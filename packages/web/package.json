@@ -17,6 +17,7 @@
     "test:sessions": "node --experimental-strip-types test/sessions.mjs",
     "test:column-sort": "node --experimental-strip-types test/column-sort.mjs",
     "test:form-sync": "node --experimental-strip-types test/form-sync.mjs",
+    "test:mail-access-equal": "node --experimental-strip-types test/mail-access-equal.mjs",
     "test:fleet": "node --experimental-strip-types test/fleet.mjs",
     "test:fleet-socket": "node --experimental-strip-types test/fleetSocket.mjs",
     "test:usage-consumption-wording": "node --experimental-strip-types test/usage-consumption-wording.mjs",

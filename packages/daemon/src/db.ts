@@ -128,6 +128,8 @@ import type { CapabilityDefRow } from "./capabilities/registry.js";
 import { edgesAfterPatch, type EdgeBits, type EdgePatch } from "./tasks/edge-state.js";
 import { matchingCardPolicyIds } from "./tasks/title-guard.js";
 import type { MergeGateOutcomeEntry, MailAccess } from "@loom/shared";
+import { parseSendGrant, narrowSendGrant } from "./mail/sendGrant.js";
+import { COUNTED_SEND_OUTCOMES, MAIL_DRAFTS_MAX_PER_HOUR, MAIL_REFUSALS_LOGGED_MAX_PER_HOUR } from "./mail/sendOutcomes.js";
 import { emptyMergeGateState, type MergeGateState } from "./orchestration/merge-gate-interval.js";
 import { clampRateLimitDeadline } from "./orchestration/usage-limit.js";
 import type { ComputeHostRow, HostJobRow, HostRole, JobArgSpec, ProjectHostSettingRow } from "./hosts/types.js";
@@ -311,6 +313,9 @@ export interface ConnectionRow {
   /** api-key rows only (card 0683ac4d) — the owner-chosen request header that carries the secret; NULL =
    *  the default `X-API-Key`. NON-secret; validated by `connections/apiKeyHeader.ts`, never agent-writable. */
   apiKeyHeader: string | null;
+  /** `mail` rows only (card 20eee6b2) — NON-secret JSON-encoded `MailConnectionConfig`; NULL on every other
+   *  row and on every pre-card row. The password is the row's envelope-encrypted `secretBlob`. */
+  mailConfig: string | null;
 }
 
 /**
@@ -1459,8 +1464,33 @@ CREATE TABLE IF NOT EXISTS connections (
   allow_plain_http INTEGER NOT NULL DEFAULT 0,
   -- Owner-chosen header name carrying an api-key secret (card 0683ac4d). NULL = X-API-Key. Added to existing
   -- DBs by migrateConnections() (CONNECTION_ADDED_COLUMNS); no index on it.
-  api_key_header TEXT
+  api_key_header TEXT,
+  -- Non-secret JSON config of a 'mail' connection (card 20eee6b2). NULL on every other scheme and every
+  -- pre-card row. Added to existing DBs by migrateConnections() (CONNECTION_ADDED_COLUMNS); no index on it.
+  mail_config TEXT
 );
+-- Audit + rate-limit ledger of agent mail sends and drafts (card 20eee6b2). Brand-new table, so CREATE TABLE IF
+-- NOT EXISTS is itself the additive migration. NEVER holds a message body: the subject and recipients are the
+-- owner-visible audit, dup_key is a one-way hash used only for the idempotency window. The reservation row is
+-- written (outcome 'attempting') in the SAME transaction that checks the window and the rolling-hour counts.
+CREATE TABLE IF NOT EXISTS mail_send_events (
+  id TEXT PRIMARY KEY,
+  ts INTEGER NOT NULL,                 -- ms epoch of the reservation
+  session_id TEXT NOT NULL,
+  profile_id TEXT,
+  connection_id TEXT NOT NULL,
+  mode TEXT NOT NULL,                  -- 'send' | 'draft'
+  recipients TEXT NOT NULL DEFAULT '[]', -- JSON string[] of normalised addresses
+  subject TEXT NOT NULL DEFAULT '',
+  dup_key TEXT NOT NULL DEFAULT '',
+  outcome TEXT NOT NULL,
+  accepted INTEGER,
+  message_id TEXT,
+  copy TEXT,
+  finished_ts INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_mail_send_events_ts ON mail_send_events (ts);
+CREATE INDEX IF NOT EXISTS idx_mail_send_events_conn ON mail_send_events (connection_id, ts);
 -- Owner-added capability catalog rows (agent-tooling epic P4). The two BUILTIN capabilities
 -- (browser-testing/document-conversion) are NOT rows here — they stay special-cased in buildMcpServers,
 -- reusing their existing bespoke resolution code. Brand-new table ⇒ CREATE TABLE IF NOT EXISTS is itself
@@ -2923,6 +2953,8 @@ const CONNECTION_ADDED_COLUMNS: Record<string, string> = {
   allow_plain_http: "INTEGER NOT NULL DEFAULT 0",
   // Owner-chosen api-key header name (card 0683ac4d): NULL on every legacy row = the default X-API-Key.
   api_key_header: "TEXT",
+  // `mail` connection config JSON (card 20eee6b2): NULL on every legacy row.
+  mail_config: "TEXT",
 };
 
 /** Column added to `delivered_credentials` by card f44cc187; applied to existing DBs by
@@ -5424,6 +5456,9 @@ export class Db {
     this.runInTransaction(() => {
       for (const sid of sessionIds) {
         this.cascadeSessionForeignKeyChildren(sid); // card e152014c
+        // The agent mail-send ledger (no FK) is dropped only with the whole project (a human-confirmed purge), never by a
+        // plain session delete: deleting a session must not shrink the profile/connection rolling-hour counts.
+        this.db.prepare("DELETE FROM mail_send_events WHERE session_id = ?").run(sid);
         // orchestration_events is session-keyed (manager OR worker) with no project_id — drop per session id.
         this.db.prepare("DELETE FROM orchestration_events WHERE manager_session_id = ? OR worker_session_id = ?").run(sid, sid);
       }
@@ -6729,6 +6764,7 @@ export class Db {
     sshReadOnly?: boolean; sshShellSyntax?: boolean; sshCommandAllowlist?: string; sshRiskyPatterns?: string;
     allowPlainHttp?: boolean;
     apiKeyHeader?: string | null;
+    mailConfig?: string | null;
   }): ConnectionRow {
     const row: ConnectionRow = {
       id: randomUUID(), name: input.name, host: input.host, authScheme: input.authScheme,
@@ -6740,10 +6776,11 @@ export class Db {
       sshReadOnly: input.sshReadOnly ?? true, sshShellSyntax: input.sshShellSyntax === true, sshCommandAllowlist: input.sshCommandAllowlist ?? "[]", sshRiskyPatterns: input.sshRiskyPatterns ?? "[]",
       allowPlainHttp: input.allowPlainHttp === true,
       apiKeyHeader: input.apiKeyHeader ?? null,
+      mailConfig: input.mailConfig ?? null,
     };
     this.db.prepare(
-      `INSERT INTO connections (id, name, host, auth_scheme, secret_blob, created_at, provider, client_id, auth_url, token_url, scopes, token_expires_at, oauth_needs_reauth, project_id, ssh_port, ssh_user, ssh_host_key_fingerprint, ssh_read_only, ssh_shell_syntax, ssh_command_allowlist, ssh_risky_patterns, allow_plain_http, api_key_header)
-       VALUES (@id, @name, @host, @authScheme, @secretBlob, @createdAt, @provider, @clientId, @authUrl, @tokenUrl, @scopes, @tokenExpiresAt, @oauthNeedsReauth, @projectId, @sshPort, @sshUser, @sshHostKeyFingerprint, @sshReadOnly, @sshShellSyntax, @sshCommandAllowlist, @sshRiskyPatterns, @allowPlainHttp, @apiKeyHeader)`,
+      `INSERT INTO connections (id, name, host, auth_scheme, secret_blob, created_at, provider, client_id, auth_url, token_url, scopes, token_expires_at, oauth_needs_reauth, project_id, ssh_port, ssh_user, ssh_host_key_fingerprint, ssh_read_only, ssh_shell_syntax, ssh_command_allowlist, ssh_risky_patterns, allow_plain_http, api_key_header, mail_config)
+       VALUES (@id, @name, @host, @authScheme, @secretBlob, @createdAt, @provider, @clientId, @authUrl, @tokenUrl, @scopes, @tokenExpiresAt, @oauthNeedsReauth, @projectId, @sshPort, @sshUser, @sshHostKeyFingerprint, @sshReadOnly, @sshShellSyntax, @sshCommandAllowlist, @sshRiskyPatterns, @allowPlainHttp, @apiKeyHeader, @mailConfig)`,
     ).run({ ...row, oauthNeedsReauth: row.oauthNeedsReauth ? 1 : 0, sshReadOnly: row.sshReadOnly ? 1 : 0, sshShellSyntax: row.sshShellSyntax ? 1 : 0, allowPlainHttp: row.allowPlainHttp ? 1 : 0 });
     return row;
   }
@@ -6802,10 +6839,12 @@ export class Db {
     allowPlainHttp?: boolean;
     /** `null` clears back to the default header; `undefined` leaves it unchanged. */
     apiKeyHeader?: string | null;
+    /** `mail` rows only: the already-validated JSON config (this layer never validates). */
+    mailConfig?: string;
   }): void {
     const cols: Array<[keyof typeof patch, string]> = [
       ["name", "name"], ["host", "host"], ["authScheme", "auth_scheme"], ["secretBlob", "secret_blob"],
-      ["allowPlainHttp", "allow_plain_http"], ["apiKeyHeader", "api_key_header"],
+      ["allowPlainHttp", "allow_plain_http"], ["apiKeyHeader", "api_key_header"], ["mailConfig", "mail_config"],
       ["sshPort", "ssh_port"], ["sshUser", "ssh_user"], ["sshHostKeyFingerprint", "ssh_host_key_fingerprint"],
       ["sshReadOnly", "ssh_read_only"], ["sshShellSyntax", "ssh_shell_syntax"], ["sshCommandAllowlist", "ssh_command_allowlist"], ["sshRiskyPatterns", "ssh_risky_patterns"],
     ];
@@ -7855,7 +7894,8 @@ export class Db {
     let changed = 0;
     for (const r of rows) {
       const pinned = parseMailAccessColumn(r.mail_access);
-      const next = pinned ? { folders: pinned.folders.filter((f) => allowed.has(`${f.account}\u0000${f.path}`)) } : null;
+      const send = narrowSendGrant(pinned?.send, profile?.mailAccess?.send);
+      const next = pinned ? { folders: pinned.folders.filter((f) => allowed.has(`${f.account}\u0000${f.path}`)), ...(send ? { send } : {}) } : null;
       const nextSerialized = serializeMailAccess(next);
       if (nextSerialized === r.mail_access) continue;
       this.db.prepare("UPDATE sessions SET mail_access = ? WHERE id = ?").run(nextSerialized, r.id);
@@ -7863,6 +7903,105 @@ export class Db {
       changed++;
     }
     return changed;
+  }
+  // --- Agent mail send ledger (card 20eee6b2) -------------------------------------------------------------------
+  /** The profile a session's agent is bound to (null for a dangling/absent binding). */
+  getSessionProfileId(sessionId: string): string | null {
+    const r = this.db.prepare("SELECT a.profile_id AS pid FROM sessions s JOIN agents a ON a.id = s.agent_id WHERE s.id = ?").get(sessionId) as { pid: string | null } | undefined;
+    return r?.pid ?? null;
+  }
+  /**
+   * RESERVE a send: in ONE synchronous transaction on the single DB connection, check the duplicate window and
+   * the rolling-hour counts, and insert the `attempting` row. Two concurrent callers therefore can never both
+   * pass a cap or both pass the duplicate check, and no mail is submitted unless this returned ok. Drafts are
+   * recorded but never counted toward a send cap; they only have the generous ledger-bounding ceiling below.
+   */
+  reserveMailSend(input: {
+    id: string; now: number; sessionId: string; profileId: string | null; connectionId: string; mode: "send" | "draft";
+    recipients: string[]; subject: string; dupKey: string;
+    limits: { perSession: number; perProfile: number; perConnection: number; windowMs: number; dupWindowMs: number };
+  }): { ok: true } | { ok: false; reason: "duplicate"; ageSec: number } | { ok: false; reason: "rate-session" | "rate-profile" | "rate-connection" | "rate-draft" } {
+    const counted = COUNTED_SEND_OUTCOMES.map(() => "?").join(",");
+    return this.db.transaction(() => {
+      if (input.mode === "draft") {
+        // A draft never reaches a recipient, so it has no send cap; this generous per-session ceiling only bounds
+        // ledger growth and IMAP APPEND traffic from a looping agent.
+        const n = (this.db.prepare("SELECT COUNT(*) AS n FROM mail_send_events WHERE mode = 'draft' AND session_id = ? AND ts > ? AND outcome NOT LIKE 'refused-%'")
+          .get(input.sessionId, input.now - input.limits.windowMs) as { n: number }).n;
+        if (n >= MAIL_DRAFTS_MAX_PER_HOUR) return { ok: false as const, reason: "rate-draft" as const };
+      }
+      if (input.mode === "send") {
+        const dup = this.db.prepare(
+          `SELECT ts FROM mail_send_events WHERE mode = 'send' AND session_id = ? AND dup_key = ? AND ts > ? AND outcome IN (${counted}) ORDER BY ts DESC LIMIT 1`,
+        ).get(input.sessionId, input.dupKey, input.now - input.limits.dupWindowMs, ...COUNTED_SEND_OUTCOMES) as { ts: number } | undefined;
+        if (dup) return { ok: false as const, reason: "duplicate" as const, ageSec: Math.max(0, Math.round((input.now - dup.ts) / 1000)) };
+        const since = input.now - input.limits.windowMs;
+        const count = (col: string, val: string) => (this.db.prepare(
+          `SELECT COUNT(*) AS n FROM mail_send_events WHERE mode = 'send' AND ${col} = ? AND ts > ? AND outcome IN (${counted})`,
+        ).get(val, since, ...COUNTED_SEND_OUTCOMES) as { n: number }).n;
+        if (count("session_id", input.sessionId) >= input.limits.perSession) return { ok: false as const, reason: "rate-session" as const };
+        if (input.profileId && count("profile_id", input.profileId) >= input.limits.perProfile) return { ok: false as const, reason: "rate-profile" as const };
+        if (count("connection_id", input.connectionId) >= input.limits.perConnection) return { ok: false as const, reason: "rate-connection" as const };
+      }
+      this.db.prepare(
+        `INSERT INTO mail_send_events (id, ts, session_id, profile_id, connection_id, mode, recipients, subject, dup_key, outcome)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'attempting')`,
+      ).run(input.id, input.now, input.sessionId, input.profileId, input.connectionId, input.mode, JSON.stringify(input.recipients), input.subject, input.dupKey);
+      return { ok: true as const };
+    })();
+  }
+  /** Record a refusal (never counted, never reserves anything). */
+  insertMailSendRefusal(input: { id: string; now: number; sessionId: string; profileId: string | null; connectionId: string; mode: "send" | "draft"; recipients: string[]; subject: string; outcome: string }): void {
+    // Bounded: past the per-session hourly ceiling a refusal is still returned to the agent but no longer written.
+    const n = (this.db.prepare("SELECT COUNT(*) AS n FROM mail_send_events WHERE session_id = ? AND ts > ? AND outcome LIKE 'refused-%'")
+      .get(input.sessionId, input.now - 3_600_000) as { n: number }).n;
+    if (n >= MAIL_REFUSALS_LOGGED_MAX_PER_HOUR) {
+      // Not silent: ONE marker row per session-hour says that refusals were suppressed from here on.
+      const marked = this.db.prepare("SELECT 1 FROM mail_send_events WHERE session_id = ? AND ts > ? AND outcome = 'refused-suppressed' LIMIT 1")
+        .get(input.sessionId, input.now - 3_600_000);
+      if (!marked) {
+        this.db.prepare(
+          `INSERT INTO mail_send_events (id, ts, session_id, profile_id, connection_id, mode, recipients, subject, dup_key, outcome, finished_ts)
+           VALUES (?, ?, ?, ?, ?, ?, '[]', '', '', 'refused-suppressed', ?)`,
+        ).run(input.id, input.now, input.sessionId, input.profileId, input.connectionId, input.mode, input.now);
+      }
+      return;
+    }
+    this.db.prepare(
+      `INSERT INTO mail_send_events (id, ts, session_id, profile_id, connection_id, mode, recipients, subject, dup_key, outcome, finished_ts)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?)`,
+    ).run(input.id, input.now, input.sessionId, input.profileId, input.connectionId, input.mode, JSON.stringify(input.recipients), input.subject, input.outcome, input.now);
+  }
+  /** Resolve a reserved row. A row that is no longer `attempting` is left alone (it was already reconciled). */
+  finishMailSend(id: string, r: { now: number; outcome: string; accepted?: number; messageId?: string; copy?: string }): void {
+    this.db.prepare(
+      "UPDATE mail_send_events SET outcome = ?, accepted = ?, message_id = ?, copy = ?, finished_ts = ? WHERE id = ? AND outcome = 'attempting'",
+    ).run(r.outcome, r.accepted ?? null, r.messageId ?? null, r.copy ?? null, r.now, id);
+  }
+  /** Set the copy outcome on an already-resolved row (the Sent/Drafts APPEND runs after the send outcome is final). */
+  setMailSendCopy(id: string, copy: string): void {
+    this.db.prepare("UPDATE mail_send_events SET copy = ? WHERE id = ?").run(copy, id);
+  }
+  /** Boot reconcile: every `attempting` row of a previous process is possibly-sent and is never re-sent. Returns rows changed. */
+  reconcileStaleMailSends(now: number): number {
+    return this.db.prepare("UPDATE mail_send_events SET outcome = 'delivery-unknown', finished_ts = ? WHERE outcome = 'attempting'").run(now).changes;
+  }
+  /** Newest first. The body is not stored, so it cannot be listed. */
+  listMailSendEvents(opts: { limit?: number; connectionId?: string } = {}): Array<{
+    id: string; ts: number; sessionId: string; profileId: string | null; connectionId: string; mode: "send" | "draft"; recipients: string[];
+    subject: string; outcome: string; accepted: number | null; messageId: string | null; copy: string | null; finishedTs: number | null;
+  }> {
+    const limit = Math.max(1, Math.min(500, Math.floor(opts.limit ?? 100)));
+    const rows = (opts.connectionId
+      ? this.db.prepare("SELECT * FROM mail_send_events WHERE connection_id = ? ORDER BY ts DESC, id DESC LIMIT ?").all(opts.connectionId, limit)
+      : this.db.prepare("SELECT * FROM mail_send_events ORDER BY ts DESC, id DESC LIMIT ?").all(limit)) as Array<Record<string, unknown>>;
+    return rows.map((r) => ({
+      id: r.id as string, ts: r.ts as number, sessionId: r.session_id as string, profileId: (r.profile_id as string | null) ?? null,
+      connectionId: r.connection_id as string, mode: r.mode as "send" | "draft",
+      recipients: (() => { try { const v = JSON.parse(String(r.recipients)); return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []; } catch { return []; } })(),
+      subject: r.subject as string, outcome: r.outcome as string, accepted: (r.accepted as number | null) ?? null,
+      messageId: (r.message_id as string | null) ?? null, copy: (r.copy as string | null) ?? null, finishedTs: (r.finished_ts as number | null) ?? null,
+    }));
   }
   /**
    * Card 7f6c1cbb: demote every stored `operator`-role session row to plain (NULL role). The role was
@@ -13180,7 +13319,10 @@ function toProfile(r0: unknown): Profile {
  */
 export function serializeMailAccess(m: MailAccess | null | undefined): string | null {
   const folders = m?.folders?.filter((f) => typeof f?.account === "string" && typeof f?.path === "string") ?? [];
-  return folders.length > 0 ? JSON.stringify({ folders: folders.map((f) => ({ account: f.account, path: f.path })) }) : null;
+  // Card 20eee6b2: an invalid send grant is dropped (never stored half-valid); a grant with only `send` is kept.
+  const send = m?.send ? parseSendGrant(m.send) : undefined;
+  if (folders.length === 0 && !send) return null;
+  return JSON.stringify({ folders: folders.map((f) => ({ account: f.account, path: f.path })), ...(send ? { send } : {}) });
 }
 /**
  * FAIL CLOSED: NULL, empty, or ANY malformed/unexpected stored value reads as `undefined` (no mail access) —
@@ -13189,10 +13331,11 @@ export function serializeMailAccess(m: MailAccess | null | undefined): string | 
 export function parseMailAccessColumn(raw: unknown): MailAccess | undefined {
   if (typeof raw !== "string" || !raw) return undefined;
   try {
-    const v = JSON.parse(raw) as { folders?: unknown };
+    const v = JSON.parse(raw) as { folders?: unknown; send?: unknown };
     if (!v || !Array.isArray(v.folders)) return undefined;
     const folders = v.folders.filter((f): f is { account: string; path: string } => !!f && typeof f.account === "string" && typeof f.path === "string");
-    return folders.length > 0 ? { folders } : undefined;
+    const send = v.send === undefined ? undefined : parseSendGrant(v.send);
+    return folders.length > 0 || send ? { folders, ...(send ? { send } : {}) } : undefined;
   } catch { return undefined; }
 }
 /** Card 2ef54430: NULL / empty reads as undefined (no custom provider); a NON-empty malformed value reads as an always-invalid sentinel so the spawn fails closed. */
@@ -14035,6 +14178,7 @@ function toConnectionRow(r0: unknown): ConnectionRow {
     // Fail CLOSED the other way: NULL/0/anything-but-1 means https only.
     allowPlainHttp: (r.allow_plain_http as number | null) === 1,
     apiKeyHeader: (r.api_key_header as string | null) ?? null,
+    mailConfig: (r.mail_config as string | null) ?? null,
   };
 }
 /** Canonical (lexicographically smaller-id-first) ordering for a symmetric project_links pair. */

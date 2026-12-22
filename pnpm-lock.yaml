@@ -64,6 +64,9 @@ importers:
       node-pty:
         specifier: 1.2.0-beta.18
         version: 1.2.0-beta.18(patch_hash=f02767818907313623599e37901d51640512a3161de9516761a23410db010509)
+      nodemailer:
+        specifier: 10.6.10
+        version: 10.6.10
       postal-mime:
         specifier: 4.2.2
         version: 4.2.2
@@ -92,6 +95,9 @@ importers:
       '@types/ws':
         specifier: ^8.5.0
         version: 8.18.1
+      smtp-server:
+        specifier: 3.23.0
+        version: 3.23.0
       tsx:
         specifier: ^4.19.0
         version: 4.22.3
@@ -1660,6 +1666,10 @@ packages:
     resolution: {integrity: sha512-GYVXHE2KnrzAfsAjl4uP++evGFCrAU1jta4ubEjIG7YWt/64Gqv66a30yKwWczVjA6j3bM4nBwH7Pk1JmDHaxQ==}
     engines: {node: '>=18'}
 
+  nodemailer@10.6.10:
+    resolution: {integrity: sha512-/KBL4vgOhNpd+PHMs/OgZlRE/wcuMi1yQGqL4vewNNqmDxmnHF4QIx7fTdNEOsTpF/HWQPFVvuekno2YQNfA2Q==}
+    engines: {node: '>=20.0.0'}
+
   object-assign@4.1.1:
     resolution: {integrity: sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg==}
     engines: {node: '>=0.10.0'}
@@ -1770,6 +1780,10 @@ packages:
 
   pump@3.0.4:
     resolution: {integrity: sha512-VS7sjc6KR7e1ukRFhQSY5LM2uBWAUPiOPa/A3mkKmiMwSmRFUITt0xuj+/lesgnCv+dPIEYlkzrcyXgquIHMcA==}
+
+  punycode.js@2.3.1:
+    resolution: {integrity: sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA==}
+    engines: {node: '>=6'}
 
   qs@6.15.2:
     resolution: {integrity: sha512-Rzq0KEyX/w/tEybncDgdkZrJgVUsUMk3xjh3t5bv3S1HTAtg+uOYt72+ZfwiQwKdysThkTBdL/rTi6HDmX9Ddw==}
@@ -1956,6 +1970,10 @@ packages:
 
   simple-git@3.36.0:
     resolution: {integrity: sha512-cGQjLjK8bxJw4QuYT7gxHw3/IouVESbhahSsHrX97MzCL1gu2u7oy38W6L2ZIGECEfIBG4BabsWDPjBxJENv9Q==}
+
+  smtp-server@3.23.0:
+    resolution: {integrity: sha512-zaqXC4t206BqLJU2sQ4Jk/fUvukP7yGTOdYlH54/zLTWc9ZvNNS1IqIT37h3XnF7cV+eAfrpWCPOlyxDvta2pA==}
+    engines: {node: '>=20.0.0'}
 
   sonic-boom@4.2.1:
     resolution: {integrity: sha512-w6AxtubXa2wTXAUsZMMWERrsIRAdrK0Sc+FUytWvYAhBJLyuI4llrMIC1DtlNSdI99EI86KZum2MMq3EAZlF9Q==}
@@ -3780,6 +3798,8 @@ snapshots:
 
   node-releases@2.0.46: {}
 
+  nodemailer@10.6.10: {}
+
   object-assign@4.1.1: {}
 
   object-inspect@1.13.4: {}
@@ -3897,6 +3917,8 @@ snapshots:
     dependencies:
       end-of-stream: 1.4.5
       once: 1.4.0
+
+  punycode.js@2.3.1: {}
 
   qs@6.15.2:
     dependencies:
@@ -4156,6 +4178,11 @@ snapshots:
       debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
+
+  smtp-server@3.23.0:
+    dependencies:
+      nodemailer: 10.6.10
+      punycode.js: 2.3.1
 
   sonic-boom@4.2.1:
     dependencies:

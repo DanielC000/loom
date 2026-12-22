@@ -18,6 +18,7 @@
  */
 import { encryptSecret, decryptSecret } from "../keys/envelope.js";
 import { stripSshKeyPassphrase } from "./sshKey.js";
+import { validateMailConfig, validateMailPassword, parseMailConfigColumn, type MailConfigInput } from "./mailConfig.js";
 import { hostRoundTrips } from "./hostForm.js";
 import { validateApiKeyHeaderName, INVALID_STORED_API_KEY_HEADER_REASON } from "./apiKeyHeader.js";
 import { daemonReservedPorts, validatePlainHttpHost } from "./lanHttp.js";
@@ -51,6 +52,7 @@ export interface ConnectionsDbStore {
     sshReadOnly?: boolean; sshShellSyntax?: boolean; sshCommandAllowlist?: string; sshRiskyPatterns?: string;
     allowPlainHttp?: boolean;
     apiKeyHeader?: string | null;
+    mailConfig?: string | null;
   }): ConnectionRow;
   deleteConnection(id: string): void;
   updateConnectionTokens(id: string, patch: { secretBlob: string; tokenExpiresAt: string | null }): void;
@@ -66,6 +68,7 @@ export interface ConnectionsDbStore {
     sshReadOnly?: boolean; sshShellSyntax?: boolean; sshCommandAllowlist?: string; sshRiskyPatterns?: string;
     allowPlainHttp?: boolean;
     apiKeyHeader?: string | null;
+    mailConfig?: string;
   }): void;
   /** The profiles' codexProvider bindings — read by an edit's host-change dependent check. */
   listProfiles(): Array<{ name: string; codexProvider?: CodexProvider | null }>;
@@ -124,6 +127,12 @@ function toMetadata(row: ConnectionRow): ConnectionMetadata {
       riskyCommandPatterns: parseSshRuleListColumn(row.sshRiskyPatterns),
     };
   }
+  if (row.authScheme === "mail") {
+    // A stored config that no longer re-validates is flagged exactly like an invalid host: the row stays
+    // listed (so the owner can fix or delete it) but carries no `mail` block, and a send fails closed on it.
+    const mail = parseMailConfigColumn(row.mailConfig);
+    return mail ? { ...base, mail } : base;
+  }
   if (row.authScheme !== "oauth2") return base;
   return {
     ...base,
@@ -148,7 +157,7 @@ export const CONNECTION_HOST_MAX = 300;
 export const CONNECTION_SECRET_MAX = 8192;
 export const CONNECTION_URL_MAX = 2000;
 /** The full auth-scheme enum (REST scheme-guards, the web scheme dropdown, docs). */
-export const CONNECTION_AUTH_SCHEMES: readonly ConnectionAuthScheme[] = ["api-key", "bearer", "oauth2", "ssh"];
+export const CONNECTION_AUTH_SCHEMES: readonly ConnectionAuthScheme[] = ["api-key", "bearer", "oauth2", "ssh", "mail"];
 /** `createConnection`'s OWN restricted subset — `oauth2`/`ssh` registration each has a structurally
  *  different field set and goes through its own dedicated `create*Connection` function instead. */
 const CREATE_CONNECTION_SCHEMES: readonly ConnectionAuthScheme[] = ["api-key", "bearer"];
@@ -313,7 +322,7 @@ export function validateConnectionHost(host: unknown, kind: "https" | "ssh" | "h
 
 /** The validator kind a stored connection's host is judged under: its own opt-in decides the scheme. */
 function hostKindOf(row: { authScheme: ConnectionAuthScheme; allowPlainHttp: boolean }): "https" | "ssh" | "http" {
-  if (row.authScheme === "ssh") return "ssh";
+  if (row.authScheme === "ssh" || row.authScheme === "mail") return "ssh"; // a bare host, the port is its own field
   return row.allowPlainHttp && (row.authScheme === "api-key" || row.authScheme === "bearer") ? "http" : "https";
 }
 
@@ -565,6 +574,7 @@ export function updateConnection(
   const row = db.getConnection(id);
   if (!row) throw new ConnectionInputError("no connection with that id", 404);
   if (row.authScheme === "ssh") throw new ConnectionInputError("an ssh connection is edited through PUT /api/connections/:id/ssh");
+  if (row.authScheme === "mail") throw new ConnectionInputError("a mail connection is edited through PUT /api/connections/:id/mail");
   const editable = row.authScheme === "oauth2" ? ["name", "host"] : ["name", "host", "authScheme", "secret", "allowPlainHttp", "apiKeyHeader"];
   for (const key of Object.keys(patch)) {
     if (patch[key] === undefined || editable.includes(key)) continue;
@@ -921,7 +931,7 @@ export function resolveUsableConnections(
   for (const id of sessionConnections) {
     const meta = getConnectionMetadata(db, id);
     if (!meta) continue;
-    if (meta.authScheme === "ssh") continue;
+    if (meta.authScheme === "ssh" || meta.authScheme === "mail") continue;
     if (!isConnectionUsableByProject(meta.projectId, callerProjectId ?? null)) continue;
     out.push({ id: meta.id, name: meta.name, host: meta.host });
   }
@@ -1096,4 +1106,116 @@ export function saveOAuthTokens(db: ConnectionsDbStore, id: string, bundle: OAut
 /** Mark an `oauth2` connection as needing re-authentication (a refresh attempt failed — revoked/invalid). */
 export function markConnectionNeedsReauth(db: ConnectionsDbStore, id: string): void {
   db.markConnectionNeedsReauth(id);
+}
+
+// --- mail connections (card 20eee6b2) — HUMAN-only registration, no MCP path --------------------------------
+// The row's `host` is the SMTP host, `mail_config` carries the non-secret rest, `secret_blob` the password.
+
+/** A caller-correctable input problem from the mail create/update paths (fixed text, never echoes input). */
+export class MailConnectionInputError extends Error {
+  constructor(message: string) { super(message); this.name = "MailConnectionInputError"; }
+}
+
+/**
+ * Create a `mail` connection. VALIDATES and THROWS `MailConnectionInputError` on bad input (the structural
+ * backstop, same posture as `createConnection`). The password is envelope-encrypted here, so the db layer
+ * only ever sees ciphertext; the metadata returned never contains it.
+ */
+export function createMailConnection(
+  db: ConnectionsDbStore,
+  input: { name: string; host: string; password: string; projectId?: string | null } & MailConfigInput,
+  keyPath?: string,
+): ConnectionMetadata {
+  if (!isNonBlankStr(input.name, CONNECTION_NAME_MAX)) {
+    throw new MailConnectionInputError(`name must be a non-empty string of at most ${CONNECTION_NAME_MAX} characters`);
+  }
+  const host = validateConnectionHost(input.host, "ssh");
+  if (!host.ok) throw new MailConnectionInputError(host.error.replace(/^host\b/, "host (SMTP)"));
+  const cfg = validateMailConfig(input, (h) => validateConnectionHost(h, "ssh"));
+  if (!cfg.ok) throw new MailConnectionInputError(cfg.error);
+  const pw = validateMailPassword(input.password, CONNECTION_SECRET_MAX);
+  if (!pw.ok) throw new MailConnectionInputError(pw.error);
+  assertNameFree(db, null, input.name.trim());
+  const row = db.createConnection({
+    name: input.name.trim(),
+    host: input.host.trim(),
+    authScheme: "mail",
+    secretBlob: encryptSecret(input.password, db, keyPath),
+    projectId: input.projectId ?? null,
+    mailConfig: JSON.stringify(cfg.config),
+  });
+  return toMetadata(row);
+}
+
+/**
+ * Owner edit of a `mail` connection: `name`, `host` and any config field; `password` is WRITE-ONLY (absent or
+ * blank means UNCHANGED, never echoed). `projectId` is immutable, as for every scheme. Returns the field NAMES
+ * that changed (never values) for the audit event. A change is read at the NEXT use.
+ */
+export function updateMailConnection(
+  db: ConnectionsDbStore,
+  id: string,
+  patch: Record<string, unknown>,
+  keyPath?: string,
+): ConnectionUpdateResult {
+  const row = db.getConnection(id);
+  if (!row || row.authScheme !== "mail") throw new ConnectionInputError("no mail connection with that id", 404);
+  const editable = ["name", "host", "password", "smtpPort", "smtpSecurity", "imapHost", "imapPort", "user", "fromAddress", "fromName", "credential", "saveSentCopy", "sentFolder", "draftsFolder"];
+  for (const key of Object.keys(patch)) {
+    if (patch[key] === undefined || editable.includes(key)) continue;
+    if (key === "projectId" && patch[key] === row.projectId) continue;
+    throw new ConnectionInputError(`${key} cannot be changed on a mail connection (editable: ${editable.join(", ")}) — delete and re-create the connection to change it`);
+  }
+  const next: Parameters<ConnectionsDbStore["updateConnection"]>[1] = {};
+  const changed: string[] = [];
+  if (patch.name !== undefined) {
+    const name = editedName(patch.name);
+    if (name !== row.name) { assertNameFree(db, id, name); next.name = name; changed.push("name"); }
+  }
+  let host = row.host;
+  if (patch.host !== undefined) {
+    const h = validateConnectionHost(patch.host, "ssh");
+    if (!h.ok) throw new ConnectionInputError(h.error);
+    const trimmed = (patch.host as string).trim();
+    if (trimmed !== row.host) { host = trimmed; next.host = trimmed; changed.push("host"); }
+  }
+  // Merge over the stored config (omitted key = keep) and re-validate the WHOLE result, so a partial edit can
+  // never leave a config that would not pass create. A stored config that no longer parses must be re-supplied.
+  const stored = parseMailConfigColumn(row.mailConfig);
+  const merged: MailConfigInput = { ...(stored ?? {}) };
+  for (const key of ["smtpPort", "smtpSecurity", "imapHost", "imapPort", "user", "fromAddress", "fromName", "credential", "saveSentCopy", "sentFolder", "draftsFolder"] as const) {
+    if (patch[key] !== undefined) merged[key] = patch[key];
+  }
+  const cfg = validateMailConfig(merged, (h) => validateConnectionHost(h, "ssh"));
+  if (!cfg.ok) throw new ConnectionInputError(cfg.error);
+  const nextJson = JSON.stringify(cfg.config);
+  if (stored === undefined || JSON.stringify(stored) !== nextJson) {
+    next.mailConfig = nextJson;
+    // Keys of BOTH sides: a key that DISAPPEARS (an optional field cleared) is a change too.
+    const keys = new Set([...Object.keys(cfg.config), ...Object.keys(stored ?? {})]) as Set<keyof typeof cfg.config>;
+    for (const key of keys) {
+      if (!stored || JSON.stringify(stored[key]) !== JSON.stringify(cfg.config[key])) changed.push(key);
+    }
+    if (changed.length === 0) changed.push("mailConfig"); // a stored config that only needed re-serialising still must be written
+  }
+  let secretRotated = false;
+  if (patch.password !== undefined && patch.password !== null && !(typeof patch.password === "string" && patch.password.trim() === "")) {
+    const pw = validateMailPassword(patch.password, CONNECTION_SECRET_MAX);
+    if (!pw.ok) throw new ConnectionInputError(pw.error);
+    next.secretBlob = encryptSecret(patch.password as string, db, keyPath);
+    secretRotated = true;
+  }
+  if (changed.length > 0 || secretRotated) db.updateConnection(id, next);
+  return { metadata: getConnectionMetadata(db, id)!, changedFields: changed, secretRotated };
+}
+
+/**
+ * Decrypt a `mail` connection's password for use by the SMTP/IMAP clients. Server-side only — never call over
+ * REST/MCP. Returns undefined for an unknown id or a non-mail row (so `getSecretForUse`'s api-key/bearer
+ * allowlist and this one can never be confused); throws if the stored blob fails to decrypt.
+ */
+export function getMailPasswordForUse(db: ConnectionsDbStore, id: string, keyPath?: string): string | undefined {
+  const row = db.getConnection(id);
+  if (!row || row.authScheme !== "mail") return undefined;
+  return decryptSecret(row.secretBlob, keyPath);
 }

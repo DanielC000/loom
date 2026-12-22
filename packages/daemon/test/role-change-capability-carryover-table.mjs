@@ -21,6 +21,7 @@ const ROWS = {
   documentConversion: { backstop: false, set: true },
   allowDelta: { backstop: [], set: ["Bash(*)"] },
   codexProvider: { backstop: null, set: { id: "some-provider", baseUrl: "https://api.example.com/v1", connectionId: "connX" } },
+  mailAccess: { backstop: null, set: { folders: [{ account: "a1", path: "INBOX" }] } },
 };
 
 check("(setup) the table above covers every AGENT_FORBIDDEN_PROFILE_KEYS member, no more, no fewer",

@@ -59,7 +59,9 @@ import { reconcileCompanionBindingRoutes, companionRouteBlockReason } from "../c
 import { buildCompanionReplyStatus, checkCompanionReplyHealth } from "../companion/reply-watch.js";
 import { COMPANION_CAPABILITIES, COMPANION_CAPABILITY_SLUGS, DECISION_CLASSES, FRICTION_MODES, GIT_PUSH_TARGETS, computeCoGrantWarnings, isCompanionLeadModeEnabled } from "../companion/capabilities.js";
 import { ATTENTION_ALERT_CLASSES } from "../companion/attention-push.js";
-import { listConnections, createConnection, deleteConnection, getConnectionMetadata, createOAuthConnection, getOAuthTokenBundle, saveOAuthTokens, OAUTH_PROVIDER_TEMPLATES, provisionConnection, createSshConnection, updateSshConnection, repinSshHostKey, SSH_HOST_KEY_FINGERPRINT_RE, updateConnection, ConnectionInputError, validateSshHost, SshConnectionInputError } from "../connections/store.js";
+import { mailSendBindingError } from "../mail/sendGrant.js";
+import { parseMailConfigColumn } from "../connections/mailConfig.js";
+import { listConnections, createConnection, deleteConnection, getConnectionMetadata, createOAuthConnection, getOAuthTokenBundle, saveOAuthTokens, OAUTH_PROVIDER_TEMPLATES, provisionConnection, createSshConnection, updateSshConnection, repinSshHostKey, SSH_HOST_KEY_FINGERPRINT_RE, updateConnection, ConnectionInputError, validateSshHost, SshConnectionInputError, createMailConnection, updateMailConnection, MailConnectionInputError } from "../connections/store.js";
 import { generateCodeVerifier, codeChallengeFromVerifier, generateOAuthState, PendingOAuthConsents, exchangeAuthorizationCode } from "../connections/oauth.js";
 import { validateSonarQubeCredential } from "../connections/sonarqube.js";
 import { fetchHostKeyFingerprint } from "../connections/ssh.js";
@@ -1183,6 +1185,14 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // the Profiles UI's mail-access picker. Loopback REST under the same /api onRequest auth as every human route;
   // NOT an MCP tool and not reachable from an agent session. Names only — never a path, message or credential. ---
   app.get("/api/mail/thunderbird", async () => deps.mailService.describeProfile());
+  // Card 20eee6b2: the owner-visible audit of agent mail sends and drafts (time, session, recipients, subject,
+  // outcome — never a body). Human-only loopback REST under the same /api auth as every human route; NOT on any
+  // MCP router (test/hosts-trust-boundary.mjs-style sweeps and test/mail-send-surface.mjs pin that).
+  app.get("/api/mail/send-events", async (req) => {
+    const q = (req.query ?? {}) as { limit?: string; connectionId?: string };
+    const limit = q.limit !== undefined ? Number(q.limit) : undefined;
+    return { events: deps.db.listMailSendEvents({ limit: Number.isFinite(limit) ? limit : undefined, connectionId: typeof q.connectionId === "string" && q.connectionId ? q.connectionId : undefined }) };
+  });
 
   // --- Orchestration safety rails (§17a): pause/kill switch + status. These gate worker_spawn
   // (server-side, in spawnWorker); kill also hard-stops in-flight workers. scope = "global"
@@ -3250,6 +3260,50 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     }
   });
 
+  // --- Mail connections (card 20eee6b2): SMTP submission + the IMAP leg that appends a Sent/Drafts copy.
+  // A DEDICATED route like ssh/oauth2 (the field set is structurally different from api-key's single secret).
+  // Human-only loopback, no MCP path; the password is write-only and never appears in any response, event or log.
+  const sendMailConnectionError = (reply: FastifyReply, err: unknown, op: "create" | "update") => {
+    if (sendSecretKeyRefusal(reply, err)) return reply;
+    if (err instanceof MailConnectionInputError) return reply.code(400).send({ error: err.message });
+    if (err instanceof ConnectionInputError) return reply.code(err.status).send({ error: err.message });
+    console.error(`[gateway] mail connection ${op} failed (server fault): ${err instanceof Error ? err.name : typeof err}`);
+    return reply.code(500).send({ error: "could not save the connection" });
+  };
+  app.post("/api/connections/mail", async (req, reply) => {
+    const b = (req.body ?? {}) as Record<string, unknown>;
+    if (typeof b.name !== "string" || typeof b.host !== "string" || typeof b.password !== "string") {
+      return reply.code(400).send({ error: "name, host, and password must be strings" });
+    }
+    const scope = resolveScopeProjectId(b, reply);
+    if (!scope.ok) return;
+    try {
+      const created = createMailConnection(deps.db, {
+        name: b.name, host: b.host, password: b.password, projectId: scope.projectId,
+        smtpPort: b.smtpPort, smtpSecurity: b.smtpSecurity, imapHost: b.imapHost, imapPort: b.imapPort, user: b.user,
+        fromAddress: b.fromAddress, fromName: b.fromName, credential: b.credential, saveSentCopy: b.saveSentCopy,
+        sentFolder: b.sentFolder, draftsFolder: b.draftsFolder,
+      });
+      return reply.code(201).send(created);
+    } catch (err) {
+      return sendMailConnectionError(reply, err, "create");
+    }
+  });
+  app.put("/api/connections/:id/mail", async (req, reply) => {
+    const id = (req.params as { id: string }).id;
+    const b = (req.body ?? {}) as Record<string, unknown>;
+    try {
+      const result = deps.db.runInTransaction(() => {
+        const r = updateMailConnection(deps.db, id, b);
+        auditConnectionUpdated(id, r);
+        return r;
+      });
+      return reply.code(200).send(result.metadata);
+    } catch (err) {
+      return sendMailConnectionError(reply, err, "update");
+    }
+  });
+
   // Card 7b812c18: HUMAN-ONLY re-pin of an ssh connection's host key after a host-key mismatch. No MCP tool
   // anywhere; default-deny Tier 0 (loopback), like every route in this section. Body {fingerprint,
   // previousFingerprint}: it re-pins ONLY to the exact fingerprint the mismatch reported, and only if the
@@ -5145,6 +5199,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // Card 2ef54430: the codex endpoint's Connection must exist, be api-key/bearer and match the URL host.
     const providerBindingError = v.value.codexProvider ? codexProviderBindingError(v.value.codexProvider, deps.db) : null;
     if (providerBindingError) return reply.code(400).send({ error: `${providerBindingError} — until the codex model provider is fixed or cleared on this profile, no save of this profile can succeed` });
+    const mailBindingErr = mailSendBindingError(v.value.mailAccess?.send, deps.db, parseMailConfigColumn);
+    if (mailBindingErr) return reply.code(400).send({ error: `invalid profile: ${mailBindingErr}` });
     const profile = { id: randomUUID(), ...v.value };
     deps.db.insertProfile(profile);
     // Pre-warm the shared markitdown venv NOW (off the event loop, best-effort) so the first session under
@@ -5180,6 +5236,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // Card 2ef54430: same Connection-binding guard as POST (a clear/null passes straight through).
     const providerBindingError = v.value.codexProvider ? codexProviderBindingError(v.value.codexProvider, deps.db) : null;
     if (providerBindingError) return reply.code(400).send({ error: `${providerBindingError} — until the codex model provider is fixed or cleared on this profile, no save of this profile can succeed` });
+    const mailBindingErr = mailSendBindingError(v.value.mailAccess?.send, deps.db, parseMailConfigColumn);
+    if (mailBindingErr) return reply.code(400).send({ error: `invalid profile: ${mailBindingErr}` });
     deps.db.updateProfile(id, v.value);
     // Blast radius (card 3c4e0df6): if this save ADDED a human-only grant, record which agents — in which
     // projects — were already bound to this GLOBAL profile, and hand the same list back on the response.

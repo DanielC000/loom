@@ -4,16 +4,16 @@
 // HUMAN-only grant: `mailAccess` is on the daemon's AGENT_FORBIDDEN_PROFILE_KEYS, so this control and the loopback
 // REST behind it are the only way it can be set. The folder list comes from `GET /api/mail/thunderbird` (names only —
 // never a path, message or credential), read by the DAEMON from the owner's own profile at the owner's request.
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { MailAccess } from "@loom/shared";
 import { api } from "../lib/api";
 import { color, font, fs, radius } from "../theme";
 
-const key = (account: string, path: string) => `${account}\u0000${path}`;
+import { mailAccessKeys } from "../lib/mailAccessEqual";
 
-/** The folder keys of a value — order-insensitive identity, used by the editor's field comparer. */
-export const mailAccessKeys = (m: MailAccess | null | undefined): string[] =>
-  (m?.folders ?? []).map((f) => key(f.account, f.path)).sort();
+export { mailAccessKeys };
+const key = (account: string, path: string) => `${account}\u0000${path}`;
 
 export function MailAccessPicker({ value, onChange, disabled }: {
   value: MailAccess | null;
@@ -22,7 +22,10 @@ export function MailAccessPicker({ value, onChange, disabled }: {
   disabled?: boolean;
 }) {
   const selected = new Set((value?.folders ?? []).map((f) => key(f.account, f.path)));
-  const enabled = value !== null;
+  // A REST-set `send` grant has no control here yet (web card 4e8d6e1c); it is carried through every change untouched
+  // so editing the folders never drops it. A value with only a send grant shows the read toggle OFF.
+  const [readOn, setReadOn] = useState(value !== null && (value.folders.length > 0 || value.send === undefined));
+  const enabled = value !== null && (readOn || value.folders.length > 0);
   const profile = useQuery({
     queryKey: ["mail-thunderbird"],
     queryFn: ({ signal }) => api.mailThunderbird(signal),
@@ -32,7 +35,7 @@ export function MailAccessPicker({ value, onChange, disabled }: {
 
   const toggleFolder = (account: string, path: string, on: boolean) => {
     const rest = (value?.folders ?? []).filter((f) => !(f.account === account && f.path === path));
-    onChange({ folders: on ? [...rest, { account, path }] : rest });
+    onChange({ folders: on ? [...rest, { account, path }] : rest, ...(value?.send ? { send: value.send } : {}) });
   };
 
   const sub = { fontWeight: 400, color: color.text3, fontSize: fs.sm, lineHeight: 1.5 } as const;
@@ -40,7 +43,12 @@ export function MailAccessPicker({ value, onChange, disabled }: {
     <div data-testid="profile-mail-access" style={{ display: "flex", flexDirection: "column", gap: 8 }}>
       <label style={{ display: "flex", alignItems: "flex-start", gap: 8, cursor: disabled ? "default" : "pointer" }}>
         <input type="checkbox" data-testid="profile-mail-access-toggle" checked={enabled} disabled={disabled}
-          onChange={(e) => onChange(e.target.checked ? { folders: value?.folders ?? [] } : null)} style={{ marginTop: 2 }} />
+          onChange={(e) => {
+            setReadOn(e.target.checked);
+            const send = value?.send ? { send: value.send } : {};
+            if (e.target.checked) onChange({ folders: value?.folders ?? [], ...send });
+            else onChange(value?.send ? { folders: [], ...send } : null);
+          }} style={{ marginTop: 2 }} />
         <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
           <span style={{ fontFamily: font.ui as string, fontSize: fs.sm, fontWeight: 700, color: color.text2 }}>Thunderbird mail (read-only)</span>
           <span style={sub}>
@@ -50,7 +58,7 @@ export function MailAccessPicker({ value, onChange, disabled }: {
           <span data-testid="profile-mail-access-warning" style={{ ...sub, color: color.text2 }}>
             ⚠ Mail text is sent to the model provider and is kept in the session transcript. Bind this only to a private
             project's profile, and consider also limiting the rig's own shell and file tools — a hostile email could try to
-            talk the agent into using its other tools. {disabled ? "Not available on the codex harness (v1) — switching a rig to codex clears it." : ""}
+            talk the agent into using its other tools. {disabled ? "Not available on the codex harness (v1) — switching a rig to codex clears both the read access and any send grant." : ""}
           </span>
         </span>
       </label>

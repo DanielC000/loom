@@ -9,7 +9,7 @@ import { spawn, type IPty } from "node-pty";
 import type { PermissionPolicy, PtyGeometry, SessionRole, CompanionRoute, CapabilityGrant, CodexProvider, MailAccess } from "@loom/shared";
 import { CODEX_PROVIDER_KEY_ENV_VAR, isBuiltinCodexProviderId, codexProviderBindingError } from "../profiles/codex-provider.js";
 import type { TerminalControl, StopMode, SessionDrainBlockReason } from "@loom/shared";
-import { composerBoxEstablished } from "@loom/shared";
+import { composerBoxEstablished, hasMailGrant } from "@loom/shared";
 import { resolveProfileCapabilities, usesOrchestrationMcp, mountsTaskMcp, LOOM_DRIVEN_ROLES, BOOT_DIALOG_DETECTOR_ROLES, isLoomDrivenRole } from "@loom/shared";
 import { resolveExecutable, winCmdShimSpawnTarget, resolveCodexLaunchTarget, isOpenAiSpawnEnvKey, isCmdExeScriptBin } from "./resolve-bin.js";
 import { wrapStdioMountWithEnvIsolation } from "./env-isolation.js";
@@ -2871,7 +2871,7 @@ export function buildMcpServers(o: {
   if (wantsSetup) {
     mcpServers[LOOM_SETUP_SERVER_ID] = { type: "http", url: `http://127.0.0.1:${o.port}/mcp-setup/${o.sessionId}`, ...authHeaders };
   }
-  if (o.mailAccess && o.mailAccess.folders.length > 0) {
+  if (hasMailGrant(o.mailAccess)) {
     mcpServers[LOOM_MAIL_SERVER_ID] = { type: "http", url: `http://127.0.0.1:${o.port}/mcp-mail/${o.sessionId}`, ...authHeaders };
   }
   // Agent-tooling P4: ONE generalized loop over every resolved registry-capability grant (the bridged

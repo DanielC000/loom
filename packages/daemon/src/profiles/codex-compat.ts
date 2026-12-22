@@ -16,7 +16,7 @@ export interface CodexCompatInput {
   documentConversion?: boolean;
   capabilities?: readonly unknown[];
   /** Card dd0f334b: a non-empty read-only Thunderbird mail allowlist (`loom-mail` is not mounted on codex in v1). */
-  mailAccess?: { folders: readonly unknown[] } | null;
+  mailAccess?: { folders: readonly unknown[]; send?: unknown } | null;
   /**
    * @decision 7955458e — the AUTHORED PROJECT `permission.deny` value (PROJECT-only; no profile/platform
    * layer exists). codex drops any deny rule silently, so this is a codex-incompatibility (skip to
@@ -131,7 +131,7 @@ export function codexIncompatibilities(input: CodexCompatInput): CodexIncompatib
   const items: CodexIncompatibility[] = [];
   if (input.restrictedTools === true) items.push({ id: "restrictedTools", reason: CODEX_RESTRICTED_TOOLS_REASON });
   for (const field of codexStdioOffenders(input)) items.push({ id: field, reason: codexStdioCapabilityReason([field]) });
-  if (input.mailAccess && input.mailAccess.folders.length > 0) items.push({ id: "mailAccess", reason: CODEX_MAIL_ACCESS_REASON });
+  if (input.mailAccess && (input.mailAccess.folders.length > 0 || input.mailAccess.send)) items.push({ id: "mailAccess", reason: CODEX_MAIL_ACCESS_REASON });
   if (input.permissionDeny && input.permissionDeny.length > 0) {
     items.push({ id: "permissionDeny", reason: codexPermissionDenyReason(input.permissionDeny.length) });
   }

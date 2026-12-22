@@ -1,6 +1,7 @@
 import { z } from "zod";
-import type { Profile, ProfileWideningFields, SessionRole } from "@loom/shared";
-import { AGENT_FORBIDDEN_PROFILE_KEYS, RETIRED_PROFILE_CREDENTIAL_KEYS } from "@loom/shared";
+import type { MailSendGrant, Profile, ProfileWideningFields, SessionRole } from "@loom/shared";
+import { AGENT_FORBIDDEN_PROFILE_KEYS, RETIRED_PROFILE_CREDENTIAL_KEYS, hasMailGrant } from "@loom/shared";
+import { checkSendGrant } from "../mail/sendGrant.js";
 import { CODEX_MAIL_ACCESS_REASON, CODEX_RESTRICTED_TOOLS_REASON, codexStdioCapabilityReason, codexStdioOffenders, TRANSCRIPT_ROOT_DENY_ROLES, codexTranscriptRoleUnsupportedReason } from "./codex-compat.js";
 import { codexProviderShapeError } from "./codex-provider.js";
 import { folderPathSegments } from "../mail/thunderbird.js";
@@ -142,8 +143,11 @@ const profileSchema = z
     // Card dd0f334b: the human-chosen read-only Thunderbird folder allowlist. Human-only
     // (AGENT_FORBIDDEN_PROFILE_KEYS): it grants an agent read access to the owner's private mail. Shape
     // rules (folder-path segments, no traversal shapes) live in `mailAccessShapeError`. null = clear.
+    // Card 20eee6b2: the optional `send` grant (strict shape + normalisation in `checkSendGrant`, mail/sendGrant.ts;
+    // here it is only typed as "an object" so a bad value gets that function's own specific error message).
     mailAccess: z.object({
       folders: z.array(z.object({ account: z.string().min(1).max(300), path: z.string().min(1).max(1024) }).strict()).max(200),
+      send: z.unknown().optional(),
     }).strict().nullable().optional(),
   })
   .strict();
@@ -239,7 +243,7 @@ const AGENT_FORBIDDEN_PROFILE_KEY_CARRIED: Record<
   documentConversion: (existing) => !!existing.documentConversion,
   allowDelta: (existing) => existing.allowDelta.length > 0,
   codexProvider: (existing) => !!existing.codexProvider,
-  mailAccess: (existing) => (existing.mailAccess?.folders.length ?? 0) > 0,
+  mailAccess: (existing) => hasMailGrant(existing.mailAccess),
 };
 
 /**
@@ -532,8 +536,8 @@ export function agentAssignableProfileError(
   if (profile.codexProvider) {
     return "cannot assign profile: it carries a codexProvider (a model endpoint billed to a stored connection's key) — human-only, via the Profiles UI / REST";
   }
-  if (profile.mailAccess && profile.mailAccess.folders.length > 0) {
-    return "cannot assign profile: it carries mailAccess (read access to chosen folders of the owner's private Thunderbird mail) — human-only, via the Profiles UI / REST";
+  if (hasMailGrant(profile.mailAccess)) {
+    return "cannot assign profile: it carries mailAccess (read access to chosen folders of the owner's private Thunderbird mail, and/or the right to send or draft mail from a chosen account) — human-only, via the Profiles UI / REST";
   }
   if (profile.allowDelta && profile.allowDelta.length > 0) {
     return "cannot assign profile: it carries a non-empty allowDelta (widens the rig's spawn permission allowlist — the same trust class as gateCommand) — human-only, via the Profiles UI / REST";
@@ -735,7 +739,13 @@ export function validateProfile(
   }
   // Card dd0f334b: the mail allowlist must be well-formed, and a codex-harness profile may not carry one (v1:
   // loom-mail is an in-daemon HTTP MCP the codex harness is not wired to; refuse at save, never mount nothing).
-  if (d.mailAccess && d.mailAccess.folders.length > 0) {
+  let mailSend: MailSendGrant | undefined;
+  if (d.mailAccess && d.mailAccess.send !== undefined && d.mailAccess.send !== null) {
+    const sendCheck = checkSendGrant(d.mailAccess.send);
+    if (!sendCheck.ok) return { ok: false, error: sendCheck.error };
+    mailSend = sendCheck.grant;
+  }
+  if (d.mailAccess && (d.mailAccess.folders.length > 0 || mailSend)) {
     const mailError = mailAccessShapeError(d.mailAccess) ?? mailCodexUnsupportedError(d.harness);
     if (mailError) return { ok: false, error: mailError };
   }
@@ -783,7 +793,7 @@ export function validateProfile(
       // undefined means "leave the column as-is"; toProfile maps a stored NULL back to absent.
       codexProvider: d.codexProvider ?? null,
       // Card dd0f334b: normalized to null (an empty list is "none") so an explicit clear reaches updateProfile.
-      mailAccess: d.mailAccess && d.mailAccess.folders.length > 0 ? d.mailAccess : null,
+      mailAccess: d.mailAccess && (d.mailAccess.folders.length > 0 || mailSend) ? { folders: d.mailAccess.folders, ...(mailSend ? { send: mailSend } : {}) } : null,
     } satisfies Record<keyof Omit<Profile, "id">, unknown>,
   };
 }

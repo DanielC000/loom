@@ -3,7 +3,8 @@ import { useSearchParams } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Profile, ProfileSummary, ProfileMergeResult, ProfileFieldMerge, ProfileGrantReach, SessionRole, CodexProvider, MailAccess } from "@loom/shared";
 import { CodexProviderField } from "../components/CodexProviderField";
-import { MailAccessPicker, mailAccessKeys } from "../components/MailAccessPicker";
+import { MailAccessPicker } from "../components/MailAccessPicker";
+import { mailAccessEqual } from "../lib/mailAccessEqual";
 import type { CapabilitySummary } from "@loom/shared";
 import { api, type ProfileFieldResolution } from "../lib/api";
 import {
@@ -442,8 +443,8 @@ const PROFILE_FIELD_COMPARERS: FieldComparers<ProfileFields> = {
   // Normalizes exactly as `submit` does (empty optional strings ⇒ absent, trimmed URL), so an untouched
   // custom row never reads as a human edit.
   codexProvider: (a, b) => JSON.stringify(normCodexProvider(a)) === JSON.stringify(normCodexProvider(b)),
-  // Order-insensitive folder set; `null` and an empty list are the same stored value (no access).
-  mailAccess: (a, b) => JSON.stringify(mailAccessKeys(a)) === JSON.stringify(mailAccessKeys(b)),
+  // Order-insensitive folder set AND the send grant; `null` and an empty list are the same only without a send grant.
+  mailAccess: mailAccessEqual,
 };
 
 /** The wire spelling of the editor's provider value: empty optional strings dropped, URL trimmed, a blank id ⇒ none. */
@@ -648,7 +649,7 @@ function ProfileEditor({ profile, onSave, saving, saved, saveError, onDelete, de
     if (delta.has("codexProvider") || delta.has("harness")) patch.codexProvider = sent.codexProvider;
     // Card dd0f334b: sent when the selection changed OR the harness did — a rig switched ONTO codex must clear a
     // stored allowlist in the same save (the daemon refuses mailAccess on a codex profile). An empty list = none.
-    if (delta.has("mailAccess") || delta.has("harness")) patch.mailAccess = sent.harness === "codex" || !sent.mailAccess || sent.mailAccess.folders.length === 0 ? null : sent.mailAccess;
+    if (delta.has("mailAccess") || delta.has("harness")) patch.mailAccess = sent.harness === "codex" || !sent.mailAccess || (sent.mailAccess.folders.length === 0 && !sent.mailAccess.send) ? null : sent.mailAccess;
     if (delta.has("skills")) patch.skills = sent.skills.length ? sent.skills : null;
 
     // Card 3c4e0df6 (grants) + be447b3f (role change / restrictedTools relaxing). Profiles are GLOBAL, so
