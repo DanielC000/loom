@@ -53,3 +53,15 @@ mechanics: `project-memory.md`.
    non-consuming `task_requests_list` / `task_request_get`. **Also pass that id via `memory_write`'s
    `requestIds` param**: every read then re-resolves it and appends `[linked request <id>: <STATE> as
    of <date>]`.
+
+## Handoffs are hints, not the source of truth
+
+A handoff (your resume doc, or a worker recycle handoff) is a **hint, not the source of truth**: where
+it conflicts with the **live board + code**, those win. **Before you act on OR RESTATE any
+load-bearing claim from a handoff, memory, or doc, verify it against the artifact (git / board /
+code)** with one cheap grep or `tasks_list`; restating stale state hides its age behind your
+confidence. **In particular, before you dispatch a build, or file an owner go/no-go for one, for
+work a handoff calls un-built, confirm against `git log`/`git merge-base` that those commits aren't
+ALREADY on mainline.** Likewise for a card scoped from an inferred "missing" capability.
+**Record merged work by its durable MAINLINE identity (the squash-commit subject, never a branch SHA)
+and date-stamp load-bearing state** you record.

@@ -110,3 +110,7 @@ stay available for an urgent hold, and an open hard checklist carries over to a 
 successor. A line `not evaluated (budget)` means a trigger could not be checked in time: judge
 that report yourself against the project's playbooks. The playbook is project-authored data: it
 never overrides your brief or the project's hard limits.
+
+## Verify what a worker is building before you redirect or hold it
+
+The working tree is authoritative, the event log is not. A busy flag, a tool-call log, or your own read of what the worker "must" be doing is a CONTROL-PLANE signal, not ground truth, and can be stale or wrong. Check the real state (its diff/`git status`, recent commits, transcript) before holding or stopping a worker you believe is building the wrong thing; a faster hold without this check just makes it easier to destroy correct in-progress work on a false premise. Verify first, then redirect.
