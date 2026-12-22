@@ -535,10 +535,64 @@ const PASTED_CONTENT_WRAP_RE = /^\n\n<pasted_content id="([0-9a-zA-Z]+)">\n([\s\
  *  `escapeNestedPastedContentTag` below) as inner; never widen further than those two mechanisms. */
 function isRecognizedPastedContentWrap(reported: string, intended: string): boolean {
   const m = PASTED_CONTENT_WRAP_RE.exec(reported);
-  if (m === null) return false;
+  if (m === null) return isRecognizedMultiBlockPastedContentWrap(reported, intended);
   const inner = m[2]!;
   if (inner === intended || inner === intended.trimEnd()) return true;
   return escapeNestedPastedContentTag(intended) === inner || escapeNestedPastedContentTag(intended.trimEnd()) === inner;
+}
+
+/** Parses `reported` as TWO OR MORE consecutive id-backreferenced `<pasted_content id="X">…</pasted_content id="X">`
+ *  blocks (each block's own id may differ), with only newlines between/around them, and returns the
+ *  bodies concatenated in order. Null for anything else: fewer than two blocks (the single-block shapes
+ *  have their own regexes), any non-newline byte outside a block, or an unterminated block.
+ *  Exact-structure only — the block boundaries the engine really emits for a long paste are UNVERIFIED
+ *  (no real multi-block specimen was available; the shape follows the single-block wrap repeated), so
+ *  nothing is inferred beyond that, and bodies are joined with NO separator added or removed. */
+function unwrapConsecutivePastedContentBlocks(reported: string): { blockCount: number; joined: string } | null {
+  const openRe = /<pasted_content id="([0-9a-zA-Z]+)">\n/y;
+  const n = reported.length;
+  let pos = 0;
+  let blockCount = 0;
+  let joined = "";
+  for (;;) {
+    while (pos < n && reported[pos] === "\n") pos++;
+    if (pos >= n) break;
+    openRe.lastIndex = pos;
+    const open = openRe.exec(reported);
+    if (open === null) return null;
+    const bodyStart = pos + open[0].length;
+    const close = `\n</pasted_content id="${open[1]!}">`;
+    const closeIdx = reported.indexOf(close, bodyStart);
+    if (closeIdx < 0) return null;
+    joined += reported.slice(bodyStart, closeIdx);
+    blockCount++;
+    pos = closeIdx + close.length;
+  }
+  return blockCount >= 2 ? { blockCount, joined } : null;
+}
+
+/** The multi-block twin of `isRecognizedPastedContentWrap`'s single-block arm: the concatenated bodies
+ *  must EQUAL `intended` under the same four forms (as-is / trimEnd, each optionally forward-escaped).
+ *  Exact equality only — a missing or truncated block never matches. */
+function isRecognizedMultiBlockPastedContentWrap(reported: string, intended: string): boolean {
+  const u = unwrapConsecutivePastedContentBlocks(reported);
+  if (u === null) return false;
+  const inner = u.joined;
+  if (inner === intended || inner === intended.trimEnd()) return true;
+  return escapeNestedPastedContentTag(intended) === inner || escapeNestedPastedContentTag(intended.trimEnd()) === inner;
+}
+
+/** Integrity verdict for an UNMATCHED mismatch's sender notice: does the received turn carry the
+ *  intended text? "yes" ONLY when `reported` parses as a multi-block paste whose concatenated bodies
+ *  contain the whole intended text (any of the four exact forms above); "no" when it parses that way
+ *  and they do not; "unknown" for every other shape (Loom cannot tell, so the resend advice stays). */
+type ReportedIntegrityVerdict = "yes" | "no" | "unknown";
+function assessIntendedTextInReport(reported: string, intended: string): ReportedIntegrityVerdict {
+  if (intended.trim().length === 0) return "unknown";
+  const u = unwrapConsecutivePastedContentBlocks(reported);
+  if (u === null) return "unknown";
+  const forms = [intended, intended.trimEnd(), escapeNestedPastedContentTag(intended), escapeNestedPastedContentTag(intended.trimEnd())];
+  return forms.some((f) => f.length > 0 && u.joined.includes(f)) ? "yes" : "no";
 }
 
 /** The current CLI escapes a literal `<pasted_content` / `</pasted_content` occurrence found WITHIN the
@@ -4963,7 +5017,7 @@ export interface PtyHostEvents {
    *  boundary, so the sender-facing message can stop contradicting it (see that card's own record).
    *  @decision d1ac9fed — TWO USES via `escalation`, both `arm:"fallback-unrecognized"`: `"single-event"`
    *  is PRE-CARD unchanged (above the magnitude bound); `"rate-exceeded"` is NEW (at/under it, RATE-triggered). */
-  onPromptMismatchUnmatched?(sessionId: string, info: { gen: number; writtenHash: string; reportedHash: string; intendedLen: number; intendedText: string; detectedAt: number; arm: string } & (
+  onPromptMismatchUnmatched?(sessionId: string, info: { gen: number; writtenHash: string; reportedHash: string; intendedLen: number; intendedText: string; detectedAt: number; arm: string; intendedTextInReport?: "yes" | "no" | "unknown" } & (
     | { escalation: "single-event"; unaccountedIntended: number }
     | { escalation: "rate-exceeded"; count: number; windowMs: number }
   )): void;
@@ -11961,7 +12015,7 @@ export class PtyHost {
                     // @decision 1a315058 — `arm` carries the SAME classification the session-facing notice
                     // used, across this event boundary — so the manager-facing senderMsg can stop asserting
                     // "possible LOSS" for an arm the session was just told is NOT a loss.
-                    this.events.onPromptMismatchUnmatched?.(sessionId, { gen: live.submitGeneration, writtenHash: sigWritten.hash, reportedHash: sigReported.hash, intendedLen: intended.length, intendedText: intended, detectedAt: live.lastMismatchUnmatched?.detectedAt ?? Date.now(), arm: mismatchArm, escalation: "single-event", unaccountedIntended: unaccountedIntended ?? 0 });
+                    this.events.onPromptMismatchUnmatched?.(sessionId, { gen: live.submitGeneration, writtenHash: sigWritten.hash, reportedHash: sigReported.hash, intendedLen: intended.length, intendedText: intended, detectedAt: live.lastMismatchUnmatched?.detectedAt ?? Date.now(), arm: mismatchArm, intendedTextInReport: assessIntendedTextInReport(reported, intended), escalation: "single-event", unaccountedIntended: unaccountedIntended ?? 0 });
                   }
                 }
               }

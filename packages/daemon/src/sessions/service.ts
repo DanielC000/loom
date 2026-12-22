@@ -15810,7 +15810,7 @@ export class SessionService {
    * @decision d1ac9fed — TWO branches on `info.escalation`, never merged: `"single-event"` is the PRE-CARD
    * wording, byte-for-byte unchanged; `"rate-exceeded"` is NEW, naming the RATE, never a single event.
    */
-  handlePromptMismatchUnmatched(sessionId: string, info: { gen: number; writtenHash: string; reportedHash: string; intendedLen: number; intendedText: string; detectedAt: number; arm: string } & (
+  handlePromptMismatchUnmatched(sessionId: string, info: { gen: number; writtenHash: string; reportedHash: string; intendedLen: number; intendedText: string; detectedAt: number; arm: string; intendedTextInReport?: "yes" | "no" | "unknown" } & (
     | { escalation: "single-event"; unaccountedIntended: number }
     | { escalation: "rate-exceeded"; count: number; windowMs: number }
   )): void {
@@ -15838,9 +15838,20 @@ export class SessionService {
       // Kept intact even though those two arms no longer reach this branch (card d1ac9fed) — see this
       // method's own doc for why "completely unchanged" means literally unchanged, not merely equivalent.
       const isBenignOffsetArm = info.arm === "fallback-benign-offset-insertion" || info.arm === "fallback-benign-offset-omission";
+      // The received turn's own integrity verdict ("yes" only when a multi-block paste's concatenated bodies
+      // contain the whole intended text; "no"/"unknown" keep the resend advice).
+      const integrityVerdict = info.intendedTextInReport ?? "unknown";
+      const integrityClause = integrityVerdict === "yes"
+        ? ` Received turn contains the intended text: yes — the engine delivered it as several consecutive pasted-content blocks whose bodies, joined, contain every byte Loom intended; the mismatch is only that framing, so do NOT resend.`
+        : integrityVerdict === "no"
+          ? ` Received turn contains the intended text: no — the engine delivered several consecutive pasted-content blocks, but their joined bodies do not contain the intended text.`
+          : ` Received turn contains the intended text: unknown — the received turn's shape could not be checked against it.`;
+      const resendClause = integrityVerdict === "yes"
+        ? ""
+        : ` If it does not appear to have been acted on, consider resending it — but check first, since a resend on top of content that actually did arrive creates a duplicate.`;
       senderMsg = isBenignOffsetArm
-        ? `${PROMPT_MISMATCH_UNMATCHED_NOTICE_TAG} your session ${sessionId}${s.taskId ? ` (task ${s.taskId})` : ""} had a ${PROMPT_MISMATCH_NOTICE_TAG} at gen=${info.gen} (writtenHash=${info.writtenHash} reportedHash=${info.reportedHash}) — NOT A LOSS: Loom's own reconciliation matched this to a benign offset (a stale prefix/tag or a tiny trailing omission), the same verdict the session itself was given. No action is needed; recorded here only for visibility.`
-        : `${PROMPT_MISMATCH_UNMATCHED_NOTICE_TAG} your session ${sessionId}${s.taskId ? ` (task ${s.taskId})` : ""} had a ${PROMPT_MISMATCH_NOTICE_TAG} at gen=${info.gen} that could not be matched to anything recognized (not a replay, not a confirmed fusion) — a possible LOSS of ${info.intendedLen} char(s) Loom intended to write there (writtenHash=${info.writtenHash} reportedHash=${info.reportedHash}). Only you — the sender — can tell whether that content actually arrived and was acted on; the recipient only ever sees what arrived, never what was intended.${contentClause} If it does not appear to have been acted on, consider resending it — but check first, since a resend on top of content that actually did arrive creates a duplicate.`;
+        ?`${PROMPT_MISMATCH_UNMATCHED_NOTICE_TAG} your session ${sessionId}${s.taskId ? ` (task ${s.taskId})` : ""} had a ${PROMPT_MISMATCH_NOTICE_TAG} at gen=${info.gen} (writtenHash=${info.writtenHash} reportedHash=${info.reportedHash}) — NOT A LOSS: Loom's own reconciliation matched this to a benign offset (a stale prefix/tag or a tiny trailing omission), the same verdict the session itself was given. No action is needed; recorded here only for visibility.`
+        : `${PROMPT_MISMATCH_UNMATCHED_NOTICE_TAG} your session ${sessionId}${s.taskId ? ` (task ${s.taskId})` : ""} had a ${PROMPT_MISMATCH_NOTICE_TAG} at gen=${info.gen} that could not be matched to anything recognized (not a replay, not a confirmed fusion) — a possible LOSS of ${info.intendedLen} char(s) Loom intended to write there (writtenHash=${info.writtenHash} reportedHash=${info.reportedHash}). Only you — the sender — can tell whether that content actually arrived and was acted on; the recipient only ever sees what arrived, never what was intended.${integrityClause}${contentClause}${resendClause}`;
     }
     this.enqueueSystemNudge(s.parentSessionId, senderMsg, { kind: "warning", taskId: s.taskId ?? null });
   }
