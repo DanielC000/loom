@@ -2028,6 +2028,8 @@ const COMPANION_HOME_KEY_LEGACY = "companion_home";
  * never a single exact-key delete like COMPANION_HOME_KEY_PREFIX's.
  */
 const BOARD_READ_META_PREFIX = "board_read:";
+/** app_meta key prefix for the per-session record of the last current-plan block injected on a resume/wake. */
+const CURRENT_PLAN_SENT_META_PREFIX = "current_plan_sent:";
 
 /** @decision 3a5c5d4a (round 5) — keyed by the LITERAL repoPath (via {@link literalRepoPathKey}), never
  *  a filesystem walk of it: this is the lookup key `git/bounded.ts`'s registered resolver uses, and a
@@ -5858,6 +5860,20 @@ export class Db {
   private purgeBoardReadSnapshots(sessionId: string): number {
     return this.deleteMetaPrefix(`${BOARD_READ_META_PREFIX}${sessionId}:`);
   }
+  /** The (path, content hash) of the current-plan block last injected into a session on a resume/wake, or null.
+   *  Durable (app_meta), so a daemon restart between two resumes still sees an unchanged plan. A recycle/new
+   *  session has a new id and so no record (it gets the full plan). */
+  getCurrentPlanSent(sessionId: string): { path: string; hash: string; at: string } | null {
+    const raw = this.getMeta(`${CURRENT_PLAN_SENT_META_PREFIX}${sessionId}`);
+    if (!raw) return null;
+    try {
+      const v = JSON.parse(raw) as Record<string, unknown>;
+      return typeof v.path === "string" && typeof v.hash === "string" && typeof v.at === "string" ? { path: v.path, hash: v.hash, at: v.at } : null;
+    } catch { return null; }
+  }
+  setCurrentPlanSent(sessionId: string, rec: { path: string; hash: string; at: string }): void {
+    this.setMeta(`${CURRENT_PLAN_SENT_META_PREFIX}${sessionId}`, JSON.stringify(rec));
+  }
   /** Copy a recycle predecessor's board-read snapshot(s) onto its successor (a NEW session id), so the
    *  successor's first delta is relative to the predecessor's last read. Same project only: nothing is
    *  copied unless predecessor and successor share a project, and only that project's snapshot is copied —
@@ -8518,6 +8534,7 @@ export class Db {
     this.db.prepare("UPDATE event_triggers SET target_session_id = NULL WHERE target_session_id = ?").run(sessionId);
     this.db.prepare("UPDATE webhook_endpoints SET target_session_id = NULL WHERE target_session_id = ?").run(sessionId);
     this.purgeBoardReadSnapshots(sessionId); // card 15bdb031
+    this.deleteMeta(`${CURRENT_PLAN_SENT_META_PREFIX}${sessionId}`);
     this.db.prepare("DELETE FROM mcp_call_log WHERE session_id = ?").run(sessionId); // no FK on that table; swept here so a deleted session leaves no call rows
     // Session-keyed companion rows: no FK, but a deleted session's id must never keep a binding / allowed
     // sender / config / voice pref / pairing code (a companion recycle keeps the SAME session id and never

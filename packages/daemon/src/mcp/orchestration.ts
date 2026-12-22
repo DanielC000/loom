@@ -4526,7 +4526,9 @@ export class OrchestrationMcpRouter {
           "use `worker_flush` first, and if it doesn't confirm after repeated tries escalate to " +
           "`worker_recycle` (keeps the worktree/branch/task) rather than this tool. " +
           "PARKED TARGET: a worker you parked has no turn to interrupt, so a redirect to it SUPERSEDES its " +
-          "queued direction (`discarded` counts the messages retired) and is durably queued for its next " +
+          "queued direction (`discarded` counts the messages retired; `discardedMessages` lists each one's " +
+          "`msgId` and `text`, capped per message with `truncated:true`, so you can re-send what still " +
+          "applies) and is durably queued for its next " +
           "resume (its own park wake, `worker_unpark` or `worker_resume`): `{delivered:false, queued:true, " +
           "reason:\"parked\", landsAt:\"on-resume\", wakeAt}`, with no `interrupting` and no Esc. " +
           "Returns {delivered}: true if it went out as a turn immediately (worker was idle, no Esc " +

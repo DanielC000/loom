@@ -295,11 +295,13 @@ try {
     h.noteLog.length = 0;
     await h.wakes.tick(new Date(Date.now() + 11 * 60000));
     const forU4 = h.noteLog.filter((e) => e.id === "u4");
-    const iPlan = forU4.findIndex((e) => e.text.startsWith("[loom:current-plan PLAN.md"));
-    const iNote = forU4.findIndex((e) => e.via === "system");
+    const planTurns = forU4.filter((e) => e.text.includes("[loom:current-plan PLAN.md"));
+    const iPlan = forU4.indexOf(planTurns[0]);
     check("(F) timed wake: the worker is resumed (park cleared) and got the plan block", h.host.isAlive("u4") === true && !h.db.isWorkerParked("u4") && iPlan >= 0);
-    check("(F) timed wake: the block carries the content edited WHILE PARKED, as its own text (no `[loom:from-manager]` in it)", forU4[iPlan].text.includes("PLAN-V3-EDITED-WHILE-PARKED") && !forU4[iPlan].text.includes("[loom:from-manager]"));
-    check("(F) timed wake: the plan turn is queued AHEAD of the wake's own note", iNote >= 0 && iPlan < iNote);
+    check("(F) timed wake: the block carries the content edited WHILE PARKED (no `[loom:from-manager]` in it)", planTurns[0].text.includes("PLAN-V3-EDITED-WHILE-PARKED") && !planTurns[0].text.includes("[loom:from-manager]"));
+    // Card d64cb262: the wake's own note and the plan are ONE turn (note first, plan after), never two.
+    check("(F)(d64cb262) timed wake: note + plan are ONE delivered text (exactly one enqueue for the worker, via the wake's own dispatch)", forU4.length === 1 && planTurns.length === 1 && planTurns[0].via === "system");
+    check("(F)(d64cb262) timed wake: the wake note comes FIRST in that one text, the plan block after it", planTurns[0].text.startsWith("[loom:wake]") && planTurns[0].text.indexOf("Your scheduled wake-up") < planTurns[0].text.indexOf("[loom:current-plan PLAN.md"));
 
     // --- (M1) timed-wake vs a manager unpark landing DURING the plan read: no duplicate plan turn ---
     // resumeForWake captures "parked & not live" synchronously and resumes IMMEDIATELY, then awaits the plan read;
@@ -310,10 +312,11 @@ try {
     const pWake = h.sessions.resumeForWake("u8"); // runs synchronously up to its (post-resume) plan read
     check("(M1) the wake resumed the worker BEFORE its plan read settled (sync capture + immediate resume)", h.host.isAlive("u8") === true && !h.db.isWorkerParked("u8"));
     const rWin = await h.sessions.resumeWorkerForManager(mgrId, "u8", { source: "unpark", nudge: "manager unpark inside the window" });
-    await pWake;
+    const wakeRes8 = await pWake;
     const fu8 = h.noteLog.filter((e) => e.id === "u8");
     check("(M1) the manager unpark inside the window is REFUSED (worker already live)", rWin.resumed === false && rWin.refused === true);
-    check("(M1) exactly ONE plan turn reached the worker (no duplicate) and the refused unpark queued no manager nudge", fu8.filter((e) => e.text.includes("[loom:current-plan")).length === 1 && fu8.every((e) => !e.text.includes("manager unpark inside the window")));
+    // Card d64cb262: resumeForWake no longer enqueues the plan itself — it hands the text to the WakeService on its result.
+    check("(M1) exactly ONE plan text exists (on the wake result, no duplicate) and the refused unpark queued no manager nudge", typeof wakeRes8.wakePlanText === "string" && wakeRes8.wakePlanText.includes("[loom:current-plan PLAN.md") && fu8.length === 0);
     // (M1 control) a wake on a worker that is NOT parked enqueues no plan turn at all
     mk("u8b", "T-u8b");
     h.noteLog.length = 0;
@@ -378,6 +381,91 @@ try {
     h.sessions.messageWorker(mgrId, "u7", "just a follow-up note");
     h.host.enqueueStdin = origEnq;
     check("(N) worker_message delivers the manager's text only — no current-plan block (a message is incremental)", enq.some((e) => e.id === "u7" && e.text.includes("just a follow-up note")) && enq.every((e) => !e.text.includes("[loom:current-plan")));
+  }
+
+  // ======================= (D) card d64cb262: an UNCHANGED plan is not re-injected on resume/wake =======================
+  {
+    const h = makeHarness({ planKey: "PLAN.md" });
+    h.agent("worker", BRIEF); h.agent("mgr", MGR);
+    const mgrId = "dm-mgr";
+    h.db.insertSession({ id: mgrId, projectId: h.P, agentId: `${h.P}-mgr`, engineSessionId: `eng-${mgrId}`, title: null, cwd: h.repoDir, processState: "live", resumability: "resumable", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });
+    const wtOf = (id) => path.join(tmpHome, `wt-${h.tag}-${id}`);
+    const mk = (id, taskId) => livePark(h, id, mgrId, wtOf(id), taskId);
+    const UNCHANGED_RE = /\[loom:current-plan unchanged since \d{4}-\d\d-\d\dT[\d:.]+Z\]/;
+    // stop + worker_resume (the same resume core and plan path as an unpark, but with no queued-direction park refusal between cycles)
+    const unpark = async (id, nudge) => { await h.sessions.stopWorker(mgrId, id, "hard"); h.noteLog.length = 0; const r = await h.sessions.resumeWorkerForManager(mgrId, id, { source: "resume_tool", nudge }); return { r, texts: h.noteLog.filter((e) => e.id === id && e.via === "nudge").map((e) => e.text) }; };
+
+    mk("d1", "T-d1");
+    // 1st resume: no record yet (a session/generation with no record) -> the FULL plan, and a record is stamped.
+    const a = await unpark("d1", "round 2");
+    check("(D) first resume (no record): the FULL plan block is injected", a.r.resumed === true && a.texts.length === 1 && HEADER_RE("PLAN.md").test(a.texts[0]) && a.texts[0].includes("PLAN-V1-COMMITTED") && !UNCHANGED_RE.test(a.texts[0]));
+    const rec = h.db.getCurrentPlanSent("d1");
+    check("(D) a (path, hash, at) record is stamped for the session", !!rec && rec.path === "PLAN.md" && /^[0-9a-f]{64}$/.test(rec.hash) && !Number.isNaN(Date.parse(rec.at)));
+    // the record is DURABLE: a fresh Db handle on the same file (== a daemon restart) sees the same record
+    const { Db: DbCtor } = await import("../dist/db.js");
+    const reopened = new DbCtor(path.join(tmpHome, `${h.tag}.db`)); openDbs.push(reopened);
+    check("(D) the record survives a reopen of the database (durable, not process-local)", JSON.stringify(reopened.getCurrentPlanSent("d1")) === JSON.stringify(rec));
+
+    // 2nd resume, plan untouched -> the one-line marker, NOT the plan; the manager's instruction still goes first.
+    const b = await unpark("d1", "round 3");
+    check("(D) second resume with an UNCHANGED plan: one-line `unchanged since <ts>` marker, no plan body, no header", b.texts.length === 1 && b.texts[0].startsWith("[loom:from-manager] round 3") && UNCHANGED_RE.test(b.texts[0]) && !b.texts[0].includes("PLAN-V1-COMMITTED") && !b.texts[0].includes("[loom:current-plan PLAN.md"));
+    check("(D) the marker names the ORIGINAL injection time (the record is not re-stamped by an unchanged resume)", b.texts[0].includes(`unchanged since ${rec.at}]`) && h.db.getCurrentPlanSent("d1").at === rec.at);
+
+    // mtime/HEAD-only change (touch with same bytes) is still unchanged: the hash is over the BODY.
+    const later = new Date(Date.now() + 5000); fs.utimesSync(path.join(h.repoDir, "PLAN.md"), later, later);
+    const b2 = await unpark("d1", "round 3b");
+    check("(D) a bare mtime touch (same bytes) is still `unchanged`", UNCHANGED_RE.test(b2.texts[0]) && !b2.texts[0].includes("[loom:current-plan PLAN.md"));
+
+    // edited plan -> FULL plan again with the new content, record re-stamped.
+    fs.writeFileSync(path.join(h.repoDir, "PLAN.md"), "PLAN-V2-EDITED\n");
+    const c = await unpark("d1", "round 4");
+    check("(D) a CHANGED plan is injected in full again, with the new content", HEADER_RE("PLAN.md").test(c.texts[0]) && c.texts[0].includes("PLAN-V2-EDITED") && !UNCHANGED_RE.test(c.texts[0]));
+    check("(D) the record now holds the new hash", h.db.getCurrentPlanSent("d1").hash !== rec.hash);
+    // a different configured path with the same bytes is not 'unchanged' either
+    fs.writeFileSync(path.join(h.repoDir, "PLAN2.md"), "PLAN-V2-EDITED\n");
+    h.setPlanKey("PLAN2.md");
+    const c2 = await unpark("d1", "round 4b");
+    check("(D) the SAME bytes under a DIFFERENT configured path are injected in full", HEADER_RE("PLAN2.md").test(c2.texts[0]) && !UNCHANGED_RE.test(c2.texts[0]));
+    h.setPlanKey("PLAN.md");
+    fs.writeFileSync(path.join(h.repoDir, "PLAN.md"), "PLAN-V2-EDITED\n");
+
+    // a DIFFERENT session (no record) with the same unchanged plan still gets the full plan.
+    mk("d2", "T-d2");
+    const d = await unpark("d2", "fresh session");
+    check("(D) a new session with no record gets the FULL plan even though another session already saw it", HEADER_RE("PLAN.md").test(d.texts[0]) && d.texts[0].includes("PLAN-V2-EDITED"));
+
+    // a refusal note is never 'unchanged'
+    h.setPlanKey("gone.md");
+    await unpark("d2", "x");
+    const e1 = await unpark("d2", "y");
+    check("(D) an `unavailable` note is repeated, never collapsed into `unchanged`", e1.texts[0].endsWith("[loom:current-plan gone.md unavailable: missing]") && !UNCHANGED_RE.test(e1.texts[0]));
+    h.setPlanKey("PLAN.md");
+
+    // timed wake: first the plan is changed -> full, one turn with the note; then unchanged -> the marker inside the same one turn.
+    mk("d3", "T-d3");
+    h.sessions.parkWorker(mgrId, "d3", { minutes: 10 }); h.noteLog.length = 0;
+    await h.wakes.tick(new Date(Date.now() + 11 * 60000));
+    const w1 = h.noteLog.filter((e) => e.id === "d3");
+    check("(D)(2) wake #1: ONE turn, wake note then the FULL plan", w1.length === 1 && w1[0].text.startsWith("[loom:wake]") && HEADER_RE("PLAN.md").test(w1[0].text) && !!h.db.getCurrentPlanSent("d3"));
+    // a second parked worker whose durable record equals d3's (same plan already seen): its wake sends the marker.
+    mk("d4", "T-d4");
+    h.db.setCurrentPlanSent("d4", h.db.getCurrentPlanSent("d3"));
+    h.sessions.parkWorker(mgrId, "d4", { minutes: 10 }); h.noteLog.length = 0;
+    await h.wakes.tick(new Date(Date.now() + 40 * 60000));
+    const w2 = h.noteLog.filter((e) => e.id === "d4");
+    check("(D)(2) wake #2 with an unchanged plan: still ONE turn — the wake note then the one-line marker", w2.length === 1 && w2[0].text.startsWith("[loom:wake]") && UNCHANGED_RE.test(w2[0].text) && !w2[0].text.includes("PLAN-V2-EDITED"));
+  }
+
+  // ======================= (D-codex-less) the wake plan stamp is only written once the text was handed to the delivery path =======================
+  {
+    const h = makeHarness({ planKey: "PLAN.md" });
+    h.agent("worker", BRIEF); h.agent("mgr", MGR);
+    const mgrId = "dz-mgr";
+    h.db.insertSession({ id: mgrId, projectId: h.P, agentId: `${h.P}-mgr`, engineSessionId: `eng-${mgrId}`, title: null, cwd: h.repoDir, processState: "live", resumability: "resumable", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager" });
+    livePark(h, "dz1", mgrId, path.join(tmpHome, `wt-${h.tag}-dz1`), "T-dz1");
+    h.sessions.parkWorker(mgrId, "dz1", { minutes: 10 });
+    const res = await h.sessions.resumeForWake("dz1");
+    check("(D) resumeForWake alone stamps NO record (the WakeService stamps it after handing the text over)", typeof res.wakePlanText === "string" && h.db.getCurrentPlanSent("dz1") === null);
   }
 } finally {
   for (const [repo, wt] of worktrees) { try { const { removeWorktree } = await import("../dist/git/worktrees.js"); await removeWorktree(repo, wt); } catch { /* best-effort */ } }

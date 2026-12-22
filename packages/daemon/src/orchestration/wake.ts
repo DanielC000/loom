@@ -204,10 +204,20 @@ export class WakeService {
     for (const w of due) {
       this.deps.db.deleteWake(w.id); // claim the slot first
       try {
+        // A parked worker's wake with an opt-in current plan: the resume result carries the plan text, appended
+        // to THIS note below so the note and the plan are ONE turn (never a separate plan turn ahead of it).
+        let planText: string | null = null;
+        let recordPlan: (() => void) | null = null;
         if (!this.deps.pty.isAlive(w.sessionId)) {
           if (usageLimited) { this.deps.db.insertWake(w); continue; } // defer — don't resume into a cap
-          await this.deps.resume(w.sessionId); // throws if unresumable → caught below → dropped
+          const resumed = await this.deps.resume(w.sessionId); // throws if unresumable → caught below → dropped
+          const carried = resumed as { wakePlanText?: unknown; recordWakePlan?: unknown } | null | undefined;
+          if (carried && typeof carried.wakePlanText === "string" && carried.wakePlanText !== "") {
+            planText = carried.wakePlanText;
+            recordPlan = typeof carried.recordWakePlan === "function" ? (carried.recordWakePlan as () => void) : null;
+          }
         }
+        const noteText = (): string => (planText && !w.route ? `${framedNote(w)}\n\n${planText}` : framedNote(w));
         // Route-aware fire: a companion-origin wake (route captured at schedule time) delivers a
         // [loom:reminder] turn through the SAME per-turn route path the heartbeat uses — carrying the
         // route into enqueueDurable so a later chat_reply resolves back to this exact chat. Every OTHER
@@ -233,13 +243,14 @@ export class WakeService {
           if (w.route) {
             this.deps.enqueueDurableNudge(w.sessionId, role, framedReminder(w), null, { kind: "agent", route: w.route });
           } else {
-            this.deps.enqueueDurableNudge(w.sessionId, role, framedNote(w), null, { kind: "agent" });
+            this.deps.enqueueDurableNudge(w.sessionId, role, noteText(), null, { kind: "agent" });
           }
         } else if (w.route) {
           this.deps.enqueueDurable(w.sessionId, framedReminder(w), { kind: "agent", route: w.route });
         } else {
-          this.deps.enqueueDurable(w.sessionId, framedNote(w), { kind: "agent" });
+          this.deps.enqueueDurable(w.sessionId, noteText(), { kind: "agent" });
         }
+        if (planText && !w.route && recordPlan) { try { recordPlan(); } catch { /* best-effort stamp */ } }
         this.deps.db.appendEvent({
           id: randomUUID(), ts: now.toISOString(),
           managerSessionId: w.sessionId, kind: "wake_fired",

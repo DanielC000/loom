@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { KICKOFF_PLAN_MAX_CHARS, resolveConfig } from "@loom/shared";
@@ -222,6 +223,16 @@ export const CURRENT_PLAN_FRAME =
  * Async on purpose (fs.promises + git): callers must await it BEFORE their synchronous spawn windows.
  */
 export async function resolveCurrentPlanBlock(project: Project): Promise<string | null> {
+  return (await resolveCurrentPlan(project))?.block ?? null;
+}
+
+/** What an injected plan looked like to the agent: the configured path and a hash of the body it was shown
+ *  (after strip, cap and neutralise — the stamp's mtime/HEAD are deliberately NOT part of it). */
+export interface CurrentPlanIdentity { path: string; hash: string }
+
+/** {@link resolveCurrentPlanBlock} plus the identity of a SUCCESSFULLY read plan. `identity` is `null` for a
+ *  refusal note (`unavailable: <class>`), which is never treated as "unchanged". */
+export async function resolveCurrentPlan(project: Project): Promise<{ block: string; identity: CurrentPlanIdentity | null } | null> {
   let rel: string;
   try {
     rel = resolveConfig(project.config).orchestration.kickoffPlanFile;
@@ -232,13 +243,13 @@ export async function resolveCurrentPlanBlock(project: Project): Promise<string 
   try {
     return await readPlanBlock(resolveRepoByKey(project, null).path, rel);
   } catch {
-    return unavailable(rel, "unreadable");
+    return { block: unavailable(rel, "unreadable"), identity: null };
   }
 }
 
-async function readPlanBlock(repoPath: string, rel: string): Promise<string> {
+async function readPlanBlock(repoPath: string, rel: string): Promise<{ block: string; identity: CurrentPlanIdentity | null }> {
   const r = await readConfinedRepoFile(repoPath, rel);
-  if (typeof r === "string") return r;
+  if (typeof r === "string") return { block: r, identity: null };
   const text = r.text;
   let body = text;
   if (text.length > KICKOFF_PLAN_MAX_CHARS || r.oversize) {
@@ -248,7 +259,10 @@ async function readPlanBlock(repoPath: string, rel: string): Promise<string> {
   body = neutraliseLoomFrames(body); // text is already stripped by the reader (strip → cap → neutralise); the re-strip is an idempotent no-op
   const head = await readHeadShaAndBranch(canonicalGit(r.rootReal, GIT_OP_MS), GIT_OP_MS, "git rev-parse HEAD (current-plan stamp)");
   const sha = head ? head.sha.slice(0, 8) : "unknown";
-  return `[loom:current-plan ${rel} · mtime ${r.mtime.toISOString()} · HEAD ${sha}] ${CURRENT_PLAN_FRAME}\n\n${body}\n${CURRENT_PLAN_CLOSE}`;
+  return {
+    block: `[loom:current-plan ${rel} · mtime ${r.mtime.toISOString()} · HEAD ${sha}] ${CURRENT_PLAN_FRAME}\n\n${body}\n${CURRENT_PLAN_CLOSE}`,
+    identity: { path: rel, hash: createHash("sha256").update(body).digest("hex") },
+  };
 }
 
 /** A successfully read, confined repo file: stripped of ESC/control chars and EOL-normalised, NOT yet capped or neutralised. */

@@ -227,6 +227,12 @@ try {
     const res = await call("worker_redirect", { workerSessionId: "p4-w", text: "NEW-REDIRECT" });
     check(`(4) redirect result: parked, on-resume, discarded exactly the 2 retired rows, no interrupt (got ${JSON.stringify(res)})`,
       res.delivered === false && res.reason === "parked" && res.queued === true && res.landsAt === "on-resume" && res.interrupting !== true && res.discarded === 2 && interrupts === 0);
+    // Card d64cb262: the result names WHAT was discarded, not just how many, so the manager can re-send it.
+    const dm = Array.isArray(res.discardedMessages) ? res.discardedMessages : [];
+    check(`(4) the redirect result returns the discarded messages' TEXTS, oldest first, each with its msgId (got ${JSON.stringify(res.discardedMessages)})`,
+      dm.length === 2 && dm[0].text.includes("OLD-DIRECTION-A") && dm[1].text.includes("OLD-DIRECTION-B") && dm.every((m) => typeof m.msgId === "string" && m.msgId !== res.msgId && m.truncated === undefined)
+      && !JSON.stringify(dm).includes("NEW-REDIRECT"));
+    check("(4) the advisory points at discardedMessages instead of asking the manager to remember the texts", /discardedMessages/.test(res.advisory ?? ""));
     check("(4) the superseded rows are resolved now; only the redirect remains unresolved", unresolved(h, "p4-w").length === 1);
     const redirectEvent = h.db.listEventsForWorker("p4-w").filter((e) => e.kind === "redirect_worker").pop();
     check(`(4) the redirect_worker event's superseded count is the same total as discarded (got ${redirectEvent?.detail?.superseded})`, redirectEvent?.detail?.superseded === 2);
@@ -235,6 +241,21 @@ try {
     await wakeAndReady(h, "p4-w");
     check("(4) on resume ONLY the redirect lands, once; the superseded messages never do",
       textWrites("p4-w", "NEW-REDIRECT") === 1 && textWrites("p4-w", "OLD-DIRECTION-A") === 0 && textWrites("p4-w", "OLD-DIRECTION-B") === 0);
+  }
+
+  // ==================== (4b) card d64cb262: discarded texts — empty-queue control + per-message cap ====================
+  {
+    const h = makeHarness();
+    h.insertManager("p4b-mgr"); h.makeWorker("p4b-w", "p4b-mgr"); h.makeWorker("p4b-w2", "p4b-mgr");
+    const call = await toolClient(h, "p4b-mgr");
+    h.sessions.parkWorker("p4b-mgr", "p4b-w", { minutes: 10 });
+    const empty = await call("worker_redirect", { workerSessionId: "p4b-w", text: "REDIRECT-INTO-EMPTY-QUEUE" });
+    check(`(4b) empty queue: discarded 0 and NO discardedMessages key (got ${JSON.stringify(empty)})`, empty.reason === "parked" && empty.discarded === 0 && !("discardedMessages" in empty) && !("advisory" in empty));
+    h.sessions.parkWorker("p4b-mgr", "p4b-w2", { minutes: 10 });
+    await call("worker_message", { workerSessionId: "p4b-w2", text: "BIG-" + "x".repeat(6000) });
+    const big = await call("worker_redirect", { workerSessionId: "p4b-w2", text: "SMALL-REDIRECT" });
+    const m0 = big.discardedMessages?.[0];
+    check(`(4b) an oversized discarded text is capped and flagged truncated (len ${m0?.text?.length}, truncated ${m0?.truncated})`, big.discarded === 1 && m0?.truncated === true && m0.text.length === 4000 && m0.text.includes("BIG-"));
   }
 
   // ==================== (5) a STOPPED (not parked) worker still answers session-dead/dropped ====================

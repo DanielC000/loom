@@ -79,7 +79,7 @@ import {
   retrieveProjectMemoryForKickoff, framedProjectMemoryRemoved, pinnedPoolIdentityInput, scopedPinnedPool, pinnedPoolVersions, diffPinnedAgainstSeen,
   type MemoryScope,
 } from "./project-memory-recall.js";
-import { resolveCurrentPlanBlock, neutraliseLoomFrames, neutraliseOneLineText } from "./current-plan.js";
+import { resolveCurrentPlanBlock, resolveCurrentPlan, sliceByCodePoints, neutraliseLoomFrames, neutraliseOneLineText } from "./current-plan.js";
 import { answerChecklist, buildChecklistBlock, checklistGate, checklistNudgeTag, dedupeStub, matchTriggerChecklists, openFiringsForWorker, recentFiring, recordFiring } from "./trigger-checklist.js";
 import type { AnswerResult } from "./trigger-checklist.js";
 import type { OrchestrationControl } from "../orchestration/control.js";
@@ -2140,6 +2140,14 @@ export type IdleWorkerNotifyOutcome = "broken-spawn" | "never-completed" | "sent
 type WorkerSettableMode = "acceptEdits" | "auto" | "plan";
 const WORKER_SETTABLE_MODES: ReadonlySet<string> = new Set<WorkerSettableMode>(["acceptEdits", "auto", "plan"]);
 
+/** `resumeForWake`'s result: the resumed session, plus (only for a PARKED worker with a plan set) the plan text the
+ *  WakeService appends to its OWN note so both reach the worker as ONE turn. `recordWakePlan` stamps the durable
+ *  (path, hash) record and is called by the WakeService once that text is handed to the delivery path. */
+export type WakeResumedSession = Session & { wakePlanText?: string; recordWakePlan?: () => void };
+
+/** Per-message cap on a retired queued message's text echoed back on a redirect to a parked target. */
+const REDIRECT_DISCARDED_TEXT_MAX_CHARS = 4000;
+
 /**
  * `redirectWorker`/`redirectSessionAsCompanion`'s return shape (card `13e32e1d`) — {@link EnqueueResult}
  * plus the unconditional `msgId`, with `landsAt` widened to also allow `"after-interrupt"` and an
@@ -2153,6 +2161,10 @@ type RedirectResult = Omit<EnqueueResult, "landsAt"> & {
   /** Card aa4e24ff: how many queued messages `deliverRedirect`'s flush (a) just superseded — the count a
    *  caller-specific advisory (e.g. redirectWorker's) can cite verbatim instead of re-deriving it. */
   discarded?: number;
+  /** PARKED target only: the retired queued messages' own texts (each capped), so the manager can re-send
+   *  them without having kept a copy. Absent when nothing was retired or the target was live (live-queue
+   *  entries carry no durable text here — `discarded` is then just the count). */
+  discardedMessages?: Array<{ msgId: string; text: string; truncated?: true }>;
   advisory?: string;
   /** See `workerContextWarningFor`'s own doc — populated only by `redirectWorker`, never by
    *  `redirectSessionAsCompanion` (a companion steer targets any session, not specifically a worker a
@@ -13602,7 +13614,8 @@ export class SessionService {
     // Opt-in current-plan block, read ASYNC here — hoisted above the branch-exists await so every structured
     // refusal check below (merge-in-flight, gate, task claim) stays adjacent to the synchronous cap check + resume().
     // null when unset (the nudge text is then byte-identical).
-    const currentPlanBlock = await resolveCurrentPlanBlock(project);
+    const planForResume = await this.resolvePlanForResume(worker.id, project);
+    const currentPlanBlock = planForResume?.text ?? null;
     if (worker.branch) {
       const repoPath = resolveRepoByKey(project, worker.repoKey).path;
       if (!(await branchExistsInRepo(repoPath, worker.branch, { timeoutMs: this.gitOpMs }))) return refuse("branch-gone", "that worker's branch no longer exists");
@@ -13625,7 +13638,7 @@ export class SessionService {
     // The plan block (when set) is APPENDED to this SAME delivered text: one turn, the manager's instruction FIRST
     // (so the LEAD_TAG classification and the done-refusal preview still show it), the plan after it.
     const nudgeText = `[loom:from-manager] ${text}${currentPlanBlock ? `\n\n${currentPlanBlock}` : ""}`;
-    try { this.enqueueDurableNudge(worker.id, "worker", nudgeText, worker.taskId ?? null, { kind: "agent" }); nudgeQueued = true; } catch { /* the worker is up either way */ }
+    try { this.enqueueDurableNudge(worker.id, "worker", nudgeText, worker.taskId ?? null, { kind: "agent" }); nudgeQueued = true; planForResume?.record(); } catch { /* the worker is up either way */ }
     const after = this.db.getSession(worker.id) ?? worker;
     return {
       resumed: true, workerSessionId: worker.id, engineSessionId: after.engineSessionId ?? null, taskId: after.taskId ?? null,
@@ -13638,24 +13651,39 @@ export class SessionService {
    *  per episode); every other session resumes exactly as before.
    *
    *  @decision e6277d9c — a deferred park wake is re-inserted, never dropped. */
-  async resumeForWake(sessionId: string): Promise<Session> {
+  async resumeForWake(sessionId: string): Promise<WakeResumedSession> {
     // Opt-in current-plan block for a PARKED worker's timed wake (an automatic unpark). "Parked" is captured
     // SYNCHRONOUSLY and the resume runs IMMEDIATELY (no await between), so the cap/pause/resume logic is exactly as
     // it was and a manager unpark landing during the plan read finds the worker already live (refused) — no
-    // duplicate plan turn. The plan is read AFTER the resume and enqueued only if the captured state was parked.
+    // duplicate plan turn. The plan is read AFTER the resume and only if the captured state was parked.
+    // The plan is NOT enqueued here: it is returned on the result (`wakePlanText`/`recordWakePlan`) and the
+    // WakeService appends it to its OWN note, so the note and the plan are ONE turn, not two.
     // ACCEPTED RESIDUAL: a crash between the wake's claim and the wake's own note (a window of at most the two
     // bounded git calls in the plan read) loses that note-to-self — and only when a plan is set.
     const parked = this.db.getSession(sessionId);
     const isParkedWorker = !!(parked && parked.role === "worker" && parked.parentSessionId && this.db.isWorkerParked(parked.id) && !this.pty.isAlive(parked.id));
     const planProject = isParkedWorker && parked ? this.db.getProject(parked.projectId) : undefined;
     const resumed = this.resumeForWakeSync(sessionId);
-    const planBlock = planProject ? await resolveCurrentPlanBlock(planProject) : null;
-    if (planBlock && isParkedWorker && parked) {
-      // No manager nudge text exists on a timed wake (the wake service queues its own note), so the plan block
-      // rides alone, queued ahead of that note.
-      try { this.enqueueDurableNudge(parked.id, "worker", planBlock, parked.taskId ?? null, { kind: "agent" }); } catch { /* the worker is up either way */ }
+    const plan = planProject && parked ? await this.resolvePlanForResume(parked.id, planProject) : null;
+    return plan ? { ...resumed, wakePlanText: plan.text, recordWakePlan: plan.record } : resumed;
+  }
+
+  /**
+   * The current-plan text for a RESUME/WAKE of `sessionId`: the full block when the plan is new to this session
+   * (no durable record, a different path, or a different content hash), else the one-line unchanged marker.
+   * A refusal note (`unavailable: <class>`) is never treated as unchanged. `record()` stamps the (path, hash)
+   * and MUST be called only once the text has actually been handed to the delivery path. null = no plan set.
+   */
+  private async resolvePlanForResume(sessionId: string, project: Project): Promise<{ text: string; record: () => void } | null> {
+    const plan = await resolveCurrentPlan(project);
+    if (!plan) return null;
+    const id = plan.identity;
+    if (!id) return { text: plan.block, record: () => {} };
+    const prev = this.db.getCurrentPlanSent(sessionId);
+    if (prev && prev.path === id.path && prev.hash === id.hash) {
+      return { text: `[loom:current-plan unchanged since ${prev.at}]`, record: () => {} };
     }
-    return resumed;
+    return { text: plan.block, record: () => { try { this.db.setCurrentPlanSent(sessionId, { ...id, at: new Date().toISOString() }); } catch { /* best-effort: worst case the next resume re-injects */ } } };
   }
 
   private resumeForWakeSync(sessionId: string): Session {
@@ -13900,7 +13928,12 @@ export class SessionService {
     const contextWarning = r.deliveryState !== "dropped" ? this.workerContextWarningFor(worker) : undefined;
     const withContext = contextWarning ? { ...r, contextWarning } : r;
     if (withContext.discarded && withContext.discarded > 0) {
-      return { ...withContext, advisory: `this redirect discarded ${withContext.discarded} queued message(s) — re-send them after.` };
+      return {
+        ...withContext,
+        advisory: withContext.discardedMessages
+          ? `this redirect discarded ${withContext.discarded} queued message(s) — their texts are in \`discardedMessages\`; re-send what still applies after.`
+          : `this redirect discarded ${withContext.discarded} queued message(s) — re-send them after.`,
+      };
     }
     return withContext;
   }
@@ -14022,12 +14055,16 @@ export class SessionService {
     // the same outcome as the live flush above, so `discarded` counts exactly the rows retired and none can
     // redrive on resume behind the redirect.
     let parkedDiscarded = 0;
+    const parkedDiscardedMessages: NonNullable<RedirectResult["discardedMessages"]> = [];
     if (opts.supersedeQueue !== false && this.parkedRecipient(target.id)) {
       for (const e of this.db.listUnresolvedQueuedMessagesForWorker(target.id)) {
         const mid = typeof e.detail?.msgId === "string" ? e.detail.msgId : null;
         if (!mid) continue;
         this.resolveQueuedMessage(mid, { recipientId: target.id, reason: "superseded", sender: typeof e.detail?.sender === "string" ? e.detail.sender : e.managerSessionId });
         parkedDiscarded++;
+        const full = typeof e.detail?.text === "string" ? e.detail.text : "";
+        const cut = sliceByCodePoints(full, REDIRECT_DISCARDED_TEXT_MAX_CHARS);
+        parkedDiscardedMessages.push({ msgId: mid, text: cut, ...(cut.length < full.length ? { truncated: true as const } : {}) });
       }
     }
     // (b) ENQUEUE the authoritative redirect (durable-tracked like messageWorker). Distinctly framed so the
@@ -14047,7 +14084,7 @@ export class SessionService {
     const exhausted = target.contextExhaustedAt != null;
     // A parked target has nothing in flight to interrupt: keep the parked shape (landsAt:"on-resume"), no Esc.
     const r: RedirectResult = r0.delivered || exhausted || r0.reason === "parked"
-      ? { ...r0, discarded: flushed.length + parkedDiscarded }
+      ? { ...r0, discarded: flushed.length + parkedDiscarded, ...(parkedDiscardedMessages.length > 0 ? { discardedMessages: parkedDiscardedMessages } : {}) }
       : { ...r0, landsAt: "after-interrupt", interrupting: true, discarded: flushed.length };
     if (!r.delivered && !exhausted && r0.reason !== "parked") this.pty.interruptForRedirect(target.id);
     // @decision 99339bcd — queuedMsgId + turnSeqAtDelivery must be stamped on BOTH the held and immediate
