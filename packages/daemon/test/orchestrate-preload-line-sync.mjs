@@ -88,7 +88,9 @@ for (const [q, b] of qualified) bareToQualified.set(b, [...(bareToQualified.get(
 
 // ALLOWLIST of tools the core names (backticked) but deliberately leaves out of the preload: "<bare>" -> reason.
 // Every entry must still be registered, still named, and still absent from the preload (stale entries fail).
-const ALLOWLIST = {};
+const ALLOWLIST = {
+  daemon_restart: "supervised/dev-only tool (registered only under isSupervised()); mentions of it in shipped skills are capped by platform-end-user-no-dogfood.mjs, so the preload line cannot carry it",
+};
 
 const text = fs.readFileSync(skillPath, "utf8");
 
