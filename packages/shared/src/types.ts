@@ -1250,6 +1250,18 @@ export type OrchestrationEventKind =
   // audit-only marker, not a lifecycle signal any of those four track; the worker's own turn already
   // registers as activity via its surrounding events regardless of whether this one is counted.
   | "codex_auto_commit"
+  // Trigger checklists (`orchestration.triggerChecklists`): a worker report DELIVERED to a manager matched a configured
+  // trigger and carried the project's playbook block in that same turn. `id` IS the firingId. Filed under the report's
+  // worker/task and the delivering manager; `detail` carries {firingId, triggerId, file, gate, reportEventId,
+  // playbook: "section"|"file"|"unavailable"}. OPEN STATE IS DERIVED from these rows (a fired row with no answered row for
+  // its firingId, on a still-live worker) — no table, no migration. Audit-only; deliberately NOT added to
+  // EVENT_TRIGGER_EVENT_KINDS/GATE_HISTORY_KINDS/ORCH_ACTIVITY_KINDS/REPORT_RESOLVED_EVENT_KINDS.
+  | "trigger_checklist_fired"
+  // The manager's `checklist_answer` for a firing. `detail` carries {firingId, triggerId, answers, latencyMs}. Same bucket.
+  | "trigger_checklist_answered"
+  // A configured trigger was NOT evaluated for a report because its pattern exhausted its own step budget or the report's
+  // aggregate budget — recorded so a budget skip is never a silent non-match. `detail`: {triggerId, reason, reportEventId}.
+  | "trigger_checklist_skipped"
   // Audit trail for the `ssh_exec` tool: TWO rows per call sharing `detail.callId` — an `attempt` row
   // written before anything can throw, and an `outcome` row (refused / error / ran). An attempt row with
   // no outcome row means the daemon died mid-call. Audit-only; not a lifecycle signal.
@@ -2619,7 +2631,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   repeated_tool_call: true, batch_merge_forfeited: true, batch_merge_branch_diverted: true, batch_merge_head_moved: true, batch_merge_ff_unverified: true, batch_merge_dropped: true, batch_merge_branch_retained: true, merge_branch_retained: true, mainline_moved_outside_loom: true, watermark_finalize_withheld: true, commondir_trust_pinned: true, engine_session_rotated: true, engine_session_id_refused: true, engine_session_id_collision: true,
   discovery_block_injection: true,
   codex_submit_unconfirmed: true, codex_boot_stuck: true, claude_boot_dialog_stuck: true, claude_boot_dialog_resolved: true, modal_hold_released: true, skill_permission_frontmatter_warning: true, codex_unsupported_capability: true, harness_default_skipped: true, harness_role_forced_claude: true, codex_provider_dropped: true, locked_role_skills_dropped: true, codex_isolation_gap_disclosed: true,
-  codex_auto_commit: true, ssh_command_run: true, code_graph_memory_recycled: true, code_graph_memory_recycle_suspended: true,
+  codex_auto_commit: true, trigger_checklist_fired: true, trigger_checklist_answered: true, trigger_checklist_skipped: true, ssh_command_run: true, code_graph_memory_recycled: true, code_graph_memory_recycle_suspended: true,
   credential_revoked: true,
   vault_autocommit_refused_code_repo: true,
   credential_undeliverable: true,

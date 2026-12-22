@@ -1,6 +1,7 @@
 // Config model: platform default -> per-project override, resolved through ONE merge fn.
 // This is also the machine-writable schema phase-2 AI-driven project creation will target.
 import type { Profile, SessionRole, OrchestrationEventKind, CapabilityGrant, CodexProvider, MailAccess } from "./types.js";
+import { triggerPatternProblem } from "./triggerPattern.js";
 import { hasMailGrant } from "./types.js";
 
 /**
@@ -276,6 +277,50 @@ export function parseTasklessGuardedPaths(raw: unknown): TasklessGuardedPathsPar
     out.push(g);
   }
   return { ok: true, paths: out };
+}
+/** One `orchestration.triggerChecklists` entry (contract: {@link OrchestrationConfig.triggerChecklists}). */
+export interface TriggerChecklist { id: string; pattern: string; file: string; requiredFields: string[]; gate?: "soft" | "hard"; section?: string }
+/** Write-time caps for `orchestration.triggerChecklists`. `blockMaxChars` bounds the injected playbook text (well under the
+ *  agent-message coalesce byte cap); `dedupeMinutes` is the per-(worker, trigger) repeat window. */
+export const TRIGGER_CHECKLIST_LIMITS = { maxTriggers: 16, maxIdLen: 40, maxFields: 8, maxFieldLen: 60, maxSectionLen: 80, maxFileLen: 512, blockMaxChars: 6000, dedupeMinutes: 30, maxAnswerChars: 4000 } as const;
+export type TriggerChecklistsParse = { ok: true; checklists: TriggerChecklist[] } | { ok: false; error: string };
+/** Characters a stamp-echoed label may never contain: control chars, line/paragraph separators, invisible/bidi format chars, `]`. */
+const TRIGGER_LABEL_UNSAFE_RE = /[\x00-\x1f\x7f-\x9f\u2028\u2029\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff\]]/;
+/**
+ * The ONE structural validator for `orchestration.triggerChecklists` (strict: unknown keys, duplicate ids, over-cap lists,
+ * an out-of-dialect pattern are all rejected). Structure only — the `file` path's repo-relative syntax is checked by the
+ * daemon's write-time schema (it owns the shared path validator). `undefined` parses to an empty list; any other non-array
+ * is `ok:false` so an enforcement caller can fail closed, while `resolveConfig` degrades to an empty list.
+ */
+export function parseTriggerChecklists(raw: unknown): TriggerChecklistsParse {
+  if (raw === undefined) return { ok: true, checklists: [] };
+  if (!Array.isArray(raw)) return { ok: false, error: "triggerChecklists must be an array" };
+  const L = TRIGGER_CHECKLIST_LIMITS;
+  if (raw.length > L.maxTriggers) return { ok: false, error: `triggerChecklists has more than ${L.maxTriggers} entries` };
+  const out: TriggerChecklist[] = [];
+  const seen = new Set<string>();
+  for (const [i, t] of raw.entries()) {
+    const at = `triggerChecklists[${i}]`;
+    if (!isPlainObj(t)) return { ok: false, error: `${at} must be an object` };
+    for (const k of Object.keys(t)) if (!["id", "pattern", "file", "requiredFields", "gate", "section"].includes(k)) return { ok: false, error: `${at}: unknown key "${k}"` };
+    if (typeof t.id !== "string" || !/^[A-Za-z0-9._-]+$/.test(t.id) || t.id.length > L.maxIdLen) return { ok: false, error: `${at}.id must match [A-Za-z0-9._-]+ (max ${L.maxIdLen} chars)` };
+    if (seen.has(t.id)) return { ok: false, error: `${at}: duplicate trigger id "${t.id}"` };
+    seen.add(t.id);
+    const bad = triggerPatternProblem(t.pattern);
+    if (bad) return { ok: false, error: `${at}.pattern ${bad}` };
+    if (typeof t.file !== "string" || t.file.trim() === "" || t.file.length > L.maxFileLen) return { ok: false, error: `${at}.file must be a non-blank repo-relative path (max ${L.maxFileLen} chars)` };
+    if (!Array.isArray(t.requiredFields) || t.requiredFields.length < 1 || t.requiredFields.length > L.maxFields) return { ok: false, error: `${at}.requiredFields must be an array of 1..${L.maxFields} field names` };
+    const fields: string[] = [];
+    for (const [j, f] of t.requiredFields.entries()) {
+      if (typeof f !== "string" || f.trim() === "" || f !== f.trim() || f.length > L.maxFieldLen || TRIGGER_LABEL_UNSAFE_RE.test(f)) return { ok: false, error: `${at}.requiredFields[${j}] must be a trimmed, non-blank name (max ${L.maxFieldLen} chars, no control/invisible characters or "]")` };
+      if (fields.includes(f)) return { ok: false, error: `${at}.requiredFields has a duplicate "${f}"` };
+      fields.push(f);
+    }
+    if (t.gate !== undefined && t.gate !== "soft" && t.gate !== "hard") return { ok: false, error: `${at}.gate must be "soft" or "hard"` };
+    if (t.section !== undefined && (typeof t.section !== "string" || t.section.trim() === "" || t.section !== t.section.trim() || t.section.length > L.maxSectionLen || TRIGGER_LABEL_UNSAFE_RE.test(t.section) || t.section.includes("#"))) return { ok: false, error: `${at}.section must be a trimmed heading text without "#" (max ${L.maxSectionLen} chars, no control/invisible characters or "]")` };
+    out.push({ id: t.id, pattern: t.pattern as string, file: t.file, requiredFields: fields, ...(t.gate === undefined ? {} : { gate: t.gate }), ...(t.section === undefined ? {} : { section: t.section }) });
+  }
+  return { ok: true, checklists: out };
 }
 /** Write-time caps so the list stays bounded in every refusal message and prompt. */
 export const CARD_POLICY_LIMITS = { maxPolicies: 50, maxRequirements: 10, maxMatchEntries: 100, maxIdLen: 64, maxNameLen: 200, maxEntryLen: 200 } as const;
@@ -705,6 +750,20 @@ export interface OrchestrationConfig {
    * `sessions/current-plan.ts`; a refusal injects a one-line note and never blocks a spawn.
    */
   kickoffPlanFile: string;
+  /**
+   * Opt-in trigger checklists: when a worker report DELIVERED to a manager matches an entry's `pattern`, that SAME
+   * delivery carries the project's playbook (`file`, repo-relative, read from the PRIMARY checkout's working tree through
+   * the same confined reader as {@link kickoffPlanFile}; the `section` heading's body, default `Entscheidung`, else the
+   * whole file; capped at `TRIGGER_CHECKLIST_LIMITS.blockMaxChars`) fenced as `[loom:trigger-checklist …]`, and asks the
+   * manager for one `checklist_answer` call naming every `requiredFields` entry. `gate` "soft" (default) only warns/nudges;
+   * "hard" refuses `worker_message`/`worker_redirect` to that worker until answered. `pattern` is the restricted,
+   * linear-time dialect of `triggerPattern.ts` (always case-insensitive; never run through `RegExp`) matched against the
+   * report's summary + needs. `[]` (default) = byte-identical to today.
+   * Same trust class as {@link kickoffPlanFile}: HUMAN REST/Settings UI and the elevated Platform Lead's
+   * `project_configure` set it; the agent-facing validator REJECTS it (a path read INTO a prompt, plus a gate that can
+   * refuse a manager's own tool). Structure/caps: {@link parseTriggerChecklists}; a corrupt stored value resolves to `[]`.
+   */
+  triggerChecklists: TriggerChecklist[];
   /**
    * Per-project, HUMAN-only timeout (ms) for a `gateCommand` run — pairs with `gateCommand`. Caps how
    * long the build/DoD gate may run before it's killed. Default 600000 (raised from 120000 by card
@@ -1969,7 +2028,7 @@ export const PLATFORM_DEFAULTS: ResolvedConfig = {
   },
   // no automated gate by default (the two-step review is the gate); cap concurrent workers at 3;
   // the cron Scheduler is OFF by default (opt-in via config or LOOM_SCHEDULER_ENABLED=1)
-  orchestration: { gateCommand: "", mergeGate: "on", gateCommandTimeoutMs: 600000, ungatedLandingCheckCommand: "", kickoffPlanFile: "", ungatedLandingCheckTimeoutMs: 600000, deployCommand: "", deployCommandTimeoutMs: 120000, alertWebhookTimeoutMs: 5000, maxConcurrentWorkers: 3, maxConcurrentManagers: 3, maxConcurrentAuditors: 2, maxConcurrentGates: 1, gateRetry: { enabled: true, settleMs: 5000 }, schedulerEnabled: false, recycleAtContextRatio: 0.80, emergencyRecycleAtContextRatio: 0.90, workerContextWarnRatio: 0.60, workerContextInterruptRatio: 0.85, recycleNudgeIntervalMinutes: 20, maxUnansweredRecycleNudges: 3, managerBlindTurnMinutes: 30, recycleAtTurnsNoTelemetry: 150, idleNudgeMinutes: 45, maxUnansweredNudges: 2, idleDefaultSnoozeMinutes: 30, idleWorkerMinutes: 45, staleRequestMinutes: 1440, maxNoticesPerHour: 6, attachmentMaxBytes: 25 * 1024 * 1024, attachmentMaxCount: 10, stuckWorkerMinutes: 60, crashRecoveryMaxAttempts: 3, resumeDocFilename: "Orchestrator Log.md", rotationMarkers: [], rotationLiveCommitmentsHeading: "", rotationLiveCommitmentsFloor: 0, rotationLiveCommitmentsMarker: "", commitTrailers: "on", commitLogBody: "on", cardPolicies: [], tasklessGuardedPaths: [] },
+  orchestration: { gateCommand: "", mergeGate: "on", gateCommandTimeoutMs: 600000, ungatedLandingCheckCommand: "", kickoffPlanFile: "", triggerChecklists: [], ungatedLandingCheckTimeoutMs: 600000, deployCommand: "", deployCommandTimeoutMs: 120000, alertWebhookTimeoutMs: 5000, maxConcurrentWorkers: 3, maxConcurrentManagers: 3, maxConcurrentAuditors: 2, maxConcurrentGates: 1, gateRetry: { enabled: true, settleMs: 5000 }, schedulerEnabled: false, recycleAtContextRatio: 0.80, emergencyRecycleAtContextRatio: 0.90, workerContextWarnRatio: 0.60, workerContextInterruptRatio: 0.85, recycleNudgeIntervalMinutes: 20, maxUnansweredRecycleNudges: 3, managerBlindTurnMinutes: 30, recycleAtTurnsNoTelemetry: 150, idleNudgeMinutes: 45, maxUnansweredNudges: 2, idleDefaultSnoozeMinutes: 30, idleWorkerMinutes: 45, staleRequestMinutes: 1440, maxNoticesPerHour: 6, attachmentMaxBytes: 25 * 1024 * 1024, attachmentMaxCount: 10, stuckWorkerMinutes: 60, crashRecoveryMaxAttempts: 3, resumeDocFilename: "Orchestrator Log.md", rotationMarkers: [], rotationLiveCommitmentsHeading: "", rotationLiveCommitmentsFloor: 0, rotationLiveCommitmentsMarker: "", commitTrailers: "on", commitLogBody: "on", cardPolicies: [], tasklessGuardedPaths: [] },
   // auto-backup on by default: snapshot loom.db on boot + hourly + before a self-host restart, keep 48
   backup: { intervalMinutes: 60, keep: 48, enabled: true },
   // daemon-global platform tuning defaults (rate-limit numbers, watcher cadences, op timeouts). These
@@ -2615,6 +2674,7 @@ export function resolveConfig(
       ungatedLandingCheckCommand: override.orchestration?.ungatedLandingCheckCommand ?? d.orchestration.ungatedLandingCheckCommand,
       ungatedLandingCheckTimeoutMs: override.orchestration?.ungatedLandingCheckTimeoutMs ?? d.orchestration.ungatedLandingCheckTimeoutMs,
       kickoffPlanFile: override.orchestration?.kickoffPlanFile ?? d.orchestration.kickoffPlanFile,
+      triggerChecklists: (() => { const p = parseTriggerChecklists(override.orchestration?.triggerChecklists); return p.ok ? p.checklists : []; })(),
       // Scoped per-project deploy (mirrors gateCommand's resolution exactly).
       deployCommand: override.orchestration?.deployCommand ?? d.orchestration.deployCommand,
       // Per-project timeout pairing deployCommand (no env layer). `??` so an explicit value survives.

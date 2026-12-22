@@ -237,6 +237,35 @@ export async function resolveCurrentPlanBlock(project: Project): Promise<string 
 }
 
 async function readPlanBlock(repoPath: string, rel: string): Promise<string> {
+  const r = await readConfinedRepoFile(repoPath, rel);
+  if (typeof r === "string") return r;
+  const text = r.text;
+  let body = text;
+  if (text.length > KICKOFF_PLAN_MAX_CHARS || r.oversize) {
+    const kept = sliceByCodePoints(text, KICKOFF_PLAN_MAX_CHARS);
+    body = `${kept}\n[truncated: showing ${kept.length} of ${text.length}${r.oversize ? "+" : ""} chars]`;
+  }
+  body = neutraliseLoomFrames(body); // text is already stripped by the reader (strip → cap → neutralise); the re-strip is an idempotent no-op
+  const head = await readHeadShaAndBranch(canonicalGit(r.rootReal, GIT_OP_MS), GIT_OP_MS, "git rev-parse HEAD (current-plan stamp)");
+  const sha = head ? head.sha.slice(0, 8) : "unknown";
+  return `[loom:current-plan ${rel} · mtime ${r.mtime.toISOString()} · HEAD ${sha}] ${CURRENT_PLAN_FRAME}\n\n${body}\n${CURRENT_PLAN_CLOSE}`;
+}
+
+/** A successfully read, confined repo file: stripped of ESC/control chars and EOL-normalised, NOT yet capped or neutralised. */
+export interface ConfinedRepoFile { text: string; oversize: boolean; mtime: Date; rootReal: string }
+
+/** The `unavailable: <class>` of a refusal note produced by {@link readConfinedRepoFile}. */
+export function unavailableClassOf(note: string): string {
+  return /unavailable: ([a-z-]+)\]$/.exec(note)?.[1] ?? "unreadable";
+}
+
+/**
+ * THE one confined reader for a repo file that is read INTO an agent prompt (the current-plan block and the trigger-checklist
+ * playbook): realpath confinement to the repo root, no `.git`, regular file, not hardlinked, not git-ignored, identity re-check
+ * through the open handle, byte-bounded read, strip, EOL normalise. Returns the one-line `unavailable: <class>` refusal note
+ * (a string) on any refusal; never throws. The caller owns the char cap and `neutraliseLoomFrames` (strip → cap → neutralise).
+ */
+export async function readConfinedRepoFile(repoPath: string, rel: string): Promise<string | ConfinedRepoFile> {
   if (kickoffPlanFilePathProblem(rel)) return unavailable(rel, "outside-repo");
   let rootReal: string;
   try {
@@ -295,13 +324,5 @@ async function readPlanBlock(repoPath: string, rel: string): Promise<string> {
   // reports a multi-line kickoff without its `\r`s, so a CRLF plan file made every kickoff/nudge carrying the block
   // fail the wrap recogniser (lenDelta = 58 - CR count) and raise a false prompt-mismatch.
   text = stripEscapeAndControlChars(text).text.replace(/\r\n?/g, "\n");
-  let body = text;
-  if (text.length > KICKOFF_PLAN_MAX_CHARS || oversize) {
-    const kept = sliceByCodePoints(text, KICKOFF_PLAN_MAX_CHARS);
-    body = `${kept}\n[truncated: showing ${kept.length} of ${text.length}${oversize ? "+" : ""} chars]`;
-  }
-  body = neutraliseLoomFrames(body); // text is already stripped above (strip → cap → neutralise); the re-strip is an idempotent no-op
-  const head = await readHeadShaAndBranch(canonicalGit(rootReal, GIT_OP_MS), GIT_OP_MS, "git rev-parse HEAD (current-plan stamp)");
-  const sha = head ? head.sha.slice(0, 8) : "unknown";
-  return `[loom:current-plan ${rel} · mtime ${st.mtime.toISOString()} · HEAD ${sha}] ${CURRENT_PLAN_FRAME}\n\n${body}\n${CURRENT_PLAN_CLOSE}`;
+  return { text, oversize, mtime: st.mtime, rootReal };
 }

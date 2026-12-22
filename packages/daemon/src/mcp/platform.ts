@@ -7,7 +7,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { z } from "zod";
 import { TASK_STRUCTURE_SHAPE, TASK_STRUCTURE_DOC, TASK_CREATE_STRUCTURE_SHAPE, TASK_CREATE_STRUCTURE_DOC } from "../tasks/relations.js";
 import type { Project, ProjectConfigOverride, PlatformConfigOverride, PlatformConfigPatch, Profile, Schedule, RepoRegistryEntry, MsBounds, RotationMarker } from "@loom/shared";
-import { BROWSER_NOTIFICATION_KINDS, MEMORY_CONFIG_MAX, MERGE_GATE_INTERVAL_MAX, ORCHESTRATION_TIMEOUT_MS_BOUNDS, PLATFORM_MS_BOUNDS, harnessFleetScopeAvailable, parseCardPolicies, parseTasklessGuardedPaths, redactAlertWebhookInConfig, resolveConfig } from "@loom/shared";
+import { BROWSER_NOTIFICATION_KINDS, MEMORY_CONFIG_MAX, MERGE_GATE_INTERVAL_MAX, ORCHESTRATION_TIMEOUT_MS_BOUNDS, PLATFORM_MS_BOUNDS, harnessFleetScopeAvailable, parseCardPolicies, parseTasklessGuardedPaths, parseTriggerChecklists, redactAlertWebhookInConfig, resolveConfig } from "@loom/shared";
 import { CONVENTIONAL_TYPES } from "../tasks/title-guard.js";
 import type { Db } from "../db.js";
 import { listHosts, createHost, updateHost, removeHost, setProjectHost } from "../hosts/store.js";
@@ -313,6 +313,19 @@ const orchestrationOverride = z.object({
     if (v === undefined || v === "") return; // "" = unset (also how a clear lands)
     const bad = kickoffPlanFilePathProblem(v);
     if (bad) ctx.addIssue({ code: "custom", message: `kickoffPlanFile ${bad}` });
+  }),
+  // Trigger checklists: playbook files read INTO a manager's turn + an optional hard gate on its own tools. Structure/caps and the
+  // restricted pattern dialect come from the shared parser; the per-entry `file` also gets the same syntactic path check as
+  // kickoffPlanFile (realpath/regular-file/not-ignored confinement is read-time). Omitted from the agent path (see
+  // agentOrchestrationOverride) so `.strict()` rejects it; NOT on the human-only nested list (the elevated Lead may set it).
+  triggerChecklists: z.unknown().optional().superRefine((v, ctx) => {
+    if (v === undefined) return;
+    const r = parseTriggerChecklists(v);
+    if (!r.ok) { ctx.addIssue({ code: "custom", message: r.error }); return; }
+    for (const t of r.checklists) {
+      const bad = kickoffPlanFilePathProblem(t.file);
+      if (bad) ctx.addIssue({ code: "custom", message: `triggerChecklists "${t.id}": file ${bad}` });
+    }
   }),
   // Scoped per-project DEPLOY command (design [[Scoped Per-Project Deploy — Design]] 13235b62) — a
   // manager's own-project outward-exec primitive, mirroring gateCommand exactly (host-RCE by design;
@@ -645,6 +658,8 @@ const agentOrchestrationOverride = orchestrationOverride
     ungatedLandingCheckCommand: true, ungatedLandingCheckTimeoutMs: true,
     // The current-plan path is read into agent prompts — an agent-settable path could pull secrets into transcripts.
     kickoffPlanFile: true,
+    // Same reasoning, plus a gate that can refuse the manager's own tools: an agent must not write its own playbook list.
+    triggerChecklists: true,
     deployCommand: true, deployCommandTimeoutMs: true,
     alertWebhook: true, alertWebhookTimeoutMs: true,
     maxNoticesPerHour: true,

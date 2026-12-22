@@ -75,7 +75,9 @@ import { listCompanionMemories, readCompanionMemory } from "../skills/companion-
 import { listSkills as listSkillStore, isSkillSourceRepo } from "../skills/store.js";
 import { buildFramedMemoryRecall } from "../companion/memory-recall.js";
 import { retrieveProjectMemoryForKickoff, pinnedPoolIdentityInput } from "./project-memory-recall.js";
-import { resolveCurrentPlanBlock, neutraliseLoomFrames } from "./current-plan.js";
+import { resolveCurrentPlanBlock, neutraliseLoomFrames, neutraliseOneLineText } from "./current-plan.js";
+import { answerChecklist, buildChecklistBlock, checklistGate, checklistNudgeTag, dedupeStub, matchTriggerChecklists, openFiringsForWorker, recentFiring, recordFiring } from "./trigger-checklist.js";
+import type { AnswerResult } from "./trigger-checklist.js";
 import type { OrchestrationControl } from "../orchestration/control.js";
 import type { CodescapeSupervisor } from "../codescape/supervisor.js";
 import { resolveCodescapeLastIngested } from "../codescape/manifest.js";
@@ -3686,6 +3688,9 @@ export class SessionService {
   /** One-shot "finish with worker_report" nudge timers, armed at a worker's turn end. In-memory only: a
    *  daemon restart drops them, and the manager-facing idle notice remains the fallback. See `armWorkerReportNudge`. */
   private readonly workerReportNudgeTimers = new Map<string, ReturnType<typeof setTimeout>>();
+  /** Trigger-checklist firings awaiting the soft turn-end nudge, by manager. In-memory and best-effort on purpose: a daemon
+   *  restart drops the pending nudge (the durable `checklistWarning` on worker_message/redirect and the open-state gate stand). */
+  private readonly checklistNudgeWatch = new Map<string, Map<string, { workerSessionId: string; nudged: boolean }>>();
   /** Epoch ms each worker's current turn began (its busy false→true edge). In-memory. */
   private readonly workerTurnStartedAtMs = new Map<string, number>();
   /** Epoch ms a worker was last sent the report nudge; the episode ends at its next report or manager direction. */
@@ -17708,6 +17713,9 @@ export class SessionService {
     // manager-bound nudge below (`reportEventId`) — `worker_report_get` returns this exact id as `eventId`,
     // and `purgeQueuedByReportEventIds` matches on it to drop a still-queued copy once that report is read.
     const reportEventId = randomUUID();
+    // Trigger-checklist blocks are built BEFORE the worker_report event is appended: their fs/git awaits must not open a window in
+    // which the report is already readable (worker_report_get) but not yet enqueued (a stale duplicate nudge). Best-effort; "" if none.
+    const checklistBlocks = managerSessionId ? await this.triggerChecklistBlocksFor(worker, managerSessionId, report, reportEventId) : "";
     this.db.appendEvent({
       id: reportEventId, ts: new Date().toISOString(),
       managerSessionId: managerSessionId ?? "", workerSessionId, taskId, kind: "worker_report",
@@ -17777,6 +17785,10 @@ export class SessionService {
         const why = autoRetireTrigger === "declared-no-op" ? "declared no-op done (noChanges)" : "declared no-commit role";
         framed += ` | auto-retired (${why}, 0 commits ahead — its concurrency slot is freed, no worker_stop needed)`;
       }
+      // Trigger checklists: a configured trigger that matches THIS report rides the same `framed` text (so it lands in this
+      // delivery's turn, survives a restart redrive, and coalesces with its own report). No match / none configured / a
+      // non-manager parent => nothing appended: the text is byte-identical to before. Best-effort, never disturbs the report.
+      framed += checklistBlocks;
       // kind:"agent" — a worker→manager report is a distinct directive the manager must individually
       // process, never mashed with a sibling worker's report into one wall of text. DURABLE (card 829f4f8f,
       // the seventh site of ccb407eb's class the original enumeration missed): a bare `pty.enqueueStdin`
@@ -17853,6 +17865,109 @@ export class SessionService {
     if (warning) return { reported: true, deliveryStatus, warning };
     if (autoRetireNoCommit) return { reported: true, deliveryStatus, autoRetired: true };
     return { reported: true, deliveryStatus };
+  }
+
+  /**
+   * The `\n\n`-joined trigger-checklist blocks for a report being delivered to `managerSessionId`, or `""` (the common case).
+   * Only a `manager`-role parent gets one (v1: not a Platform Lead). A repeat of the same (worker, trigger) inside the dedupe
+   * window gets a one-line stub naming the earlier firing instead of a second playbook and no new firing row.
+   */
+  private async triggerChecklistBlocksFor(
+    worker: Session, managerSessionId: string, report: { summary: string; needs?: string }, reportEventId: string,
+  ): Promise<string> {
+    try {
+      const mgr = this.db.getSession(managerSessionId);
+      if (!mgr || mgr.role !== "manager") return "";
+      const project = this.db.getProject(worker.projectId);
+      if (!project) return "";
+      const { matches, skipped } = matchTriggerChecklists(project, report);
+      // A trigger skipped for exhausting its step budget (its own or the report's aggregate) is never a silent non-match: it is
+      // recorded AND named in-turn (one neutralised line per skipped trigger on the delivered report).
+      let out = skipped.map((s) => `\n\n[loom:trigger-checklist ${neutraliseOneLineText(s.triggerId)} · not evaluated (budget)]`).join("");
+      for (const s of skipped) {
+        try {
+          this.db.appendEvent({
+            id: randomUUID(), ts: new Date().toISOString(), managerSessionId, workerSessionId: worker.id, taskId: worker.taskId ?? null,
+            kind: "trigger_checklist_skipped", detail: { triggerId: s.triggerId, reason: s.reason, reportEventId },
+          });
+        } catch { /* audit only */ }
+      }
+      for (const { trigger } of matches) {
+        const prior = recentFiring(this.db, worker.id, trigger.id, Date.now());
+        if (prior) { out += `\n\n${dedupeStub(trigger.id, prior)}`; continue; }
+        const firingId = randomUUID();
+        const built = await buildChecklistBlock(project, trigger, firingId);
+        recordFiring(this.db, trigger, built, { managerSessionId, workerSessionId: worker.id, taskId: worker.taskId ?? null, reportEventId }, firingId);
+        const watch = this.checklistNudgeWatch.get(managerSessionId) ?? new Map();
+        watch.set(firingId, { workerSessionId: worker.id, nudged: false });
+        this.checklistNudgeWatch.set(managerSessionId, watch);
+        out += `\n\n${built.text}`;
+      }
+      return out;
+    } catch {
+      return "";
+    }
+  }
+
+  /**
+   * Soft gate, turn-end half: when a manager's turn ENDS with a delivered checklist firing still unanswered, queue ONE warning
+   * nudge per firing (purged again by `checklist_answer`). A firing whose report is still queued for the manager (not yet in a
+   * turn) is skipped — the turn that ends then is not the one that carried it. Called from `handleBusyEdge(…, false)`.
+   */
+  private nudgeOpenChecklistsAtManagerTurnEnd(managerSessionId: string): void {
+    const watch = this.checklistNudgeWatch.get(managerSessionId);
+    if (!watch || watch.size === 0) return;
+    if (![...watch.values()].some((w) => !w.nudged)) return;
+    // DEFERRED one macrotask: this runs inside the manager's own Stop-finalize window, where a real PtyHost's enqueueStdin takes
+    // the idle-submit path and throws its M2 invariant (a synchronous enqueue here was silently swallowed and never delivered).
+    // Same pattern as handlePasteLengthLoss's recipient half. Open state is re-checked when the timer fires.
+    const t = setTimeout(() => { try { this.fireChecklistNudges(managerSessionId); } catch { /* best-effort */ } }, 0);
+    t.unref?.();
+  }
+
+  private fireChecklistNudges(managerSessionId: string): void {
+    const watch = this.checklistNudgeWatch.get(managerSessionId);
+    if (!watch || watch.size === 0) return;
+    const queued = this.pty.getPendingEntries?.(managerSessionId) ?? [];
+    for (const [firingId, w] of watch) {
+      const open = openFiringsForWorker(this.db, w.workerSessionId).find((f) => f.firingId === firingId);
+      if (!open) { watch.delete(firingId); continue; }
+      if (w.nudged || queued.some((e) => e.text.includes(firingId))) continue;
+      const text = `[loom:checklist-pending] Your turn ended with the trigger checklist "${neutraliseOneLineText(open.triggerId)}" (firing ${firingId}) for worker ${w.workerSessionId} still unanswered. Open the playbook block in the report that carried it, then answer with ONE checklist_answer call (fields: ${neutraliseOneLineText(open.fields.join(", "))}).`;
+      // `nudged` is set ONLY after the enqueue was accepted: a refused/thrown enqueue leaves it false so the next turn end retries.
+      try {
+        const r = this.pty.enqueueStdin(managerSessionId, text, "system", undefined, undefined, "warning", checklistNudgeTag(firingId));
+        if (r.delivered || r.position !== undefined) w.nudged = true;
+      } catch { /* retried at the manager's next turn end */ }
+    }
+    if (watch.size === 0) this.checklistNudgeWatch.delete(managerSessionId);
+  }
+
+  /** The hard/soft checklist gate for a manager messaging or redirecting one of its workers (see `checklistGate`). */
+  checklistGateFor(workerSessionId: string): { refusal?: string; warning?: string } {
+    try { return checklistGate(this.db, workerSessionId); } catch { return {}; }
+  }
+
+  /** `checklist_answer`: validate + record the manager's answers, annotate the worker's card (one line), return the result. */
+  answerTriggerChecklist(managerSessionId: string, firingId: string, answers: unknown): AnswerResult {
+    const mgr = this.db.getSession(managerSessionId);
+    if (!mgr) return { ok: false, error: "unknown manager session" };
+    const r = answerChecklist(this.db, { id: mgr.id, projectId: mgr.projectId }, firingId, answers);
+    if (r.ok) {
+      try { this.pty.purgeQueuedByQuestionIds?.(managerSessionId, [checklistNudgeTag(firingId)]); } catch { /* no live queue to purge */ }
+      this.checklistNudgeWatch.get(managerSessionId)?.delete(firingId);
+    }
+    if (r.ok && !r.alreadyAnswered) {
+      try {
+        const fired = this.db.getOrchestrationEvent(firingId);
+        const task = fired?.taskId ? this.db.getTask(fired.taskId) : undefined;
+        if (task) {
+          const body = appendTaskBodySection(task.body, "Playbook answered", [`- trigger \`${r.triggerId}\` · firing \`${firingId}\` · answered after ${Math.round(r.latencyMs / 1000)}s`], new Date().toISOString());
+          this.db.updateTask(task.id, { body });
+        }
+      } catch { /* the audit event stands; the card note is a convenience */ }
+    }
+    return r;
   }
 
   /**
@@ -18334,6 +18449,8 @@ export class SessionService {
     if (!busy) {
       // @decision e6277d9c — a worker that called park_me parks at this idle edge; skip the idle notice.
       try { if (this.runPendingSelfPark(sessionId)) return; } catch (e) { console.error(`[park] self-park failed for ${sessionId}:`, (e as Error)?.message ?? e); }
+      // Trigger checklists' soft gate: THIS edge (a session's turn ended) is the one seam for "the manager ended its turn".
+      try { this.nudgeOpenChecklistsAtManagerTurnEnd(sessionId); } catch { /* best-effort */ }
       this.notifyManagerOfIdleWorker(sessionId);
       try { this.armWorkerReportNudge(sessionId); } catch { /* best-effort */ }
     } else {

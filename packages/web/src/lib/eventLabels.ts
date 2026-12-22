@@ -66,6 +66,9 @@ const LABELS: Record<string, string> = {
   session_rate_limited: "Rate limited",
   rate_limit_resumed: "Resumed after limit",
   codex_auto_commit: "Auto-committed",
+  trigger_checklist_fired: "Playbook surfaced",
+  trigger_checklist_answered: "Playbook answered",
+  trigger_checklist_skipped: "Playbook trigger skipped",
   end_me_complete: "Session ended itself",
 };
 

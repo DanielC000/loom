@@ -9996,6 +9996,22 @@ export class Db {
       `SELECT * FROM orchestration_events WHERE worker_session_id = ? AND kind IN (${placeholders}) ORDER BY ts, rowid`,
     ).all(workerSessionId, ...kinds) as Row[]).map(toOrchestrationEvent);
   }
+  /**
+   * Trigger-checklist firings for ONE worker, chronological — the open-state source for the hard/soft gate that runs on EVERY
+   * `worker_message`/`worker_redirect`. Bounded by construction: an INDEXED search on the existing
+   * `idx_orch_events_kind(kind, worker_session_id)` (both predicates are index columns; asserted via EXPLAIN QUERY PLAN in
+   * `trigger-checklist-config.mjs`), never a table scan, and never a column added by a migration.
+   */
+  listTriggerChecklistEventsForWorker(workerSessionId: string): OrchestrationEvent[] {
+    return (this.db.prepare(
+      "SELECT * FROM orchestration_events WHERE kind IN ('trigger_checklist_fired','trigger_checklist_answered') AND worker_session_id = ? ORDER BY ts, rowid",
+    ).all(workerSessionId) as Row[]).map(toOrchestrationEvent);
+  }
+  /** One orchestration event by its primary key (`checklist_answer` resolves a firing by its id). */
+  getOrchestrationEvent(id: string): OrchestrationEvent | undefined {
+    const r = this.db.prepare("SELECT * FROM orchestration_events WHERE id = ?").get(id) as Row | undefined;
+    return r ? toOrchestrationEvent(r) : undefined;
+  }
   /** Every event of one kind filed against `taskId`, chronological (`ts, rowid`) — the card read's `mergeGate` source. */
   listEventsForTaskKind(taskId: string, kind: OrchestrationEventKind): OrchestrationEvent[] {
     return (this.db.prepare("SELECT * FROM orchestration_events WHERE task_id = ? AND kind = ? ORDER BY ts, rowid")

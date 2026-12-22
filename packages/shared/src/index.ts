@@ -5,3 +5,4 @@ export * from "./presets.js";
 export * from "./profileGrants.js";
 export * from "./agentName.js";
 export * from "./protocol.js";
+export * from "./triggerPattern.js";

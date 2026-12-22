@@ -70,6 +70,9 @@ const OVERRIDE_REASON_SCHEMA = z.string().trim().min(1).max(500);
 
 // Same envelope as the task MCP server (mcp/server.ts).
 const ok = (data: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(data) }] });
+/** The soft trigger-checklist warning rides the worker_message/worker_redirect result as `checklistWarning`; no warning => the result is returned untouched. */
+const withChecklistWarning = (result: unknown, warning: string | undefined): unknown =>
+  warning && typeof result === "object" && result !== null ? { ...(result as Record<string, unknown>), checklistWarning: warning } : result;
 
 /** Project a row down to exactly the fields named in `keys` — same shape as entityRowFields.ts's own
  *  local `pickFields` helper (not exported there, so this is a small standalone copy, not a shared
@@ -4459,7 +4462,10 @@ export class OrchestrationMcpRouter {
           if (resolvedText === undefined) return ok({ error: "text (or message) is required" });
           const w = selfHealWorkerLink(workerSessionId, "worker_message");
           if (!w || !workerReadableByManager(w)) return ok(workerLookupError(workerSessionId, w));
-          return ok(sessions.messageWorker(managerSessionId, workerSessionId, resolvedText, resendOf));
+          // `?.` — hermetic test doubles of `sessions` (many) do not implement the gate; production always does.
+          const checklist = sessions.checklistGateFor?.(workerSessionId) ?? {};
+          if (checklist.refusal) return ok({ error: checklist.refusal });
+          return ok(withChecklistWarning(sessions.messageWorker(managerSessionId, workerSessionId, resolvedText, resendOf), checklist.warning));
         } catch (e) {
           return ok({ error: (e as Error).message });
         }
@@ -4531,7 +4537,35 @@ export class OrchestrationMcpRouter {
           if (resolvedText === undefined) return ok({ error: "text (or message) is required" });
           const w = selfHealWorkerLink(workerSessionId, "worker_redirect");
           if (!w || !workerReadableByManager(w)) return ok(workerLookupError(workerSessionId, w));
-          return ok(sessions.redirectWorker(managerSessionId, workerSessionId, resolvedText));
+          const checklist = sessions.checklistGateFor?.(workerSessionId) ?? {};
+          if (checklist.refusal) return ok({ error: checklist.refusal });
+          return ok(withChecklistWarning(sessions.redirectWorker(managerSessionId, workerSessionId, resolvedText), checklist.warning));
+        } catch (e) {
+          return ok({ error: (e as Error).message });
+        }
+      },
+    );
+
+    server.registerTool(
+      "checklist_answer",
+      {
+        description:
+          "Answer a trigger checklist. When a worker's report is delivered to you and matches one of this project's configured " +
+          "triggers, the SAME turn carries a `[loom:trigger-checklist …]` block holding the project's playbook for that situation, a " +
+          "`firing` id and a list of required fields. Read the playbook BEFORE you decide anything about that worker, then call this " +
+          "ONCE with that firingId and `answers`: an object with one non-blank string entry for EVERY required field (no other keys). " +
+          "The answer is recorded for the owner. Returns {ok, firingId, triggerId, latencyMs}; answering again returns the same result " +
+          "with alreadyAnswered:true. Gate: a `soft` checklist only warns you if you worker_message/worker_redirect that worker first; a " +
+          "`hard` one REFUSES those two tools until you answer. This tool, worker_stop, worker_park, worker_flush, worker_recycle, " +
+          "worker_merge/worker_merge_confirm and question_ask are never gated.",
+        inputSchema: strictShape({ firingId: z.string(), answers: z.record(z.string(), z.string()) }),
+      },
+      async ({ firingId, answers }) => {
+        try {
+          const superseded = callerSupersededError();
+          if (superseded) return ok(superseded);
+          const r = sessions.answerTriggerChecklist(managerSessionId, firingId, answers);
+          return ok(r.ok ? { ok: true, firingId: r.firingId, triggerId: r.triggerId, latencyMs: r.latencyMs, ...(r.alreadyAnswered ? { alreadyAnswered: true } : {}) } : { error: r.error });
         } catch (e) {
           return ok({ error: (e as Error).message });
         }
