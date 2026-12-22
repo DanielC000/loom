@@ -1497,6 +1497,8 @@ async function main(): Promise<void> {
   }).finally(() => {
     // @decision 69b631b8 — the periodic + retire-time worktree reclaim only arms AFTER boot reconcile settled, so it never races boot Pass A/B.
     sessions.startWorktreeGcSweeper();
+    // Reap leaked `locked initializing` worktree records once reconcile settled; async, never throws, never gates boot.
+    void sessions.sweepLockedInitializingWorktreesOnce();
   });
 
   // Boot-time canonical-index residue scan: READ-ONLY early-warning courtesy (shrinks "someone notices"

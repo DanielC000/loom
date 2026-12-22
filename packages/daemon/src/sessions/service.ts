@@ -35,7 +35,7 @@ import { resolveStartupPromptEdit, resolveAgentRename, slugifyAgentName } from "
 import { managerSessionBarredFrom, reservedProjectManagerProfileError, MANAGER_SESSION_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR } from "../agents/clone-core.js";
 import { composeRoleSessionName, composeWorkerSessionName, PLATFORM_LEAD_SESSION_NAME } from "../pty/session-name.js";
 import { nulFilledNoticeLine, nulPathLabel, type NulFilledScan } from "../git/worktrees.js";
-import { createWorktree, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, type CanonicalStagedDirt, type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo } from "../git/worktrees.js";
+import { createWorktree, sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, type CanonicalStagedDirt, type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo } from "../git/worktrees.js";
 import { computeBatchSize, runBatchedMerge, fastForwardCanonicalMain, type BatchCandidate, type BatchGateResult, type BatchGitDeps } from "../git/batch-merge.js";
 import { resolveEscalationDestMerged } from "../orchestration/linked-fixes.js";
 import { detectUnanchoredAddedCommentBlocks, formatUnanchoredCommentBlocksAdvisory } from "../git/unanchored-comment-blocks.js";
@@ -3279,6 +3279,8 @@ export class SessionService {
    *  other call through to the real `canonicalGit` and intercepting only the one it targets. `undefined`
    *  in every existing test constructor ⇒ `mergeBranch`'s own default, byte-identical to before this seam. */
   private readonly soloMergeGitFactory?: BoundedGitDeps["gitFactory"];
+  /** TEST SEAM: see the constructor option of the same name. */
+  private readonly spawnCreateWorktreeTestDeps?: Omit<BoundedGitDeps, "ownsWorktreePath">;
   /** TEST SEAM (card cc788ae4), SAME shape as {@link soloMergeGitFactory}: git factory for
    *  {@link restampWorkerCutBase}'s own target-tip read and `checkCutBaseRestampEligibility` call, so a
    *  hermetic test can fault-inject a probe failure without a real corrupted git repo. `undefined` in
@@ -3948,6 +3950,8 @@ export class SessionService {
       batchFfGitFactory?: BatchGitDeps["gitFactory"];
       /** TEST SEAM (card d69d4858): git factory for the SOLO `mergeBranch` call's whole git surface — see the field's own doc. */
       soloMergeGitFactory?: BoundedGitDeps["gitFactory"];
+      /** TEST SEAM: git/timer deps for `spawnWorker`'s own `createWorktree` call (never `ownsWorktreePath`, which stays production-wired). */
+      spawnCreateWorktreeTestDeps?: Omit<BoundedGitDeps, "ownsWorktreePath">;
       /** TEST SEAM (card cc788ae4): git factory for `restampWorkerCutBase` — see the field's own doc. */
       cutBaseRestampGitFactory?: BoundedGitDeps["gitFactory"];
       /** TEST SEAM (card 8c3d6c04): git factory for the solo pre-squash union-merge — see the field's own doc. */
@@ -4001,6 +4005,7 @@ export class SessionService {
     this.spawnOpRetainMs = opts?.spawnOpRetainMs ?? SPAWN_OP_RETAIN_MS;
     this.batchFfGitFactory = opts?.batchFfGitFactory;
     this.soloMergeGitFactory = opts?.soloMergeGitFactory;
+    this.spawnCreateWorktreeTestDeps = opts?.spawnCreateWorktreeTestDeps;
     this.cutBaseRestampGitFactory = opts?.cutBaseRestampGitFactory;
     this.unionMergeGitFactory = opts?.unionMergeGitFactory;
     this.alreadyLandedGitFactory = opts?.alreadyLandedGitFactory;
@@ -11665,7 +11670,7 @@ export class SessionService {
      *  cap-queue EXACTLY by that key instead of `clearTasklessForAgent`'s agent+review heuristic, which
      *  can't tell apart two sibling PLAIN taskless entries for the same agent. */
     internal?: { skipCapQueueRecord?: boolean; revive?: ReviveSpawnSpec; clearCapQueueOpId?: string },
-  ): Promise<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }> {
+  ): Promise<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }> {
     const manager = this.db.getSession(managerSessionId);
     if (!manager || manager.role !== "manager") throw new Error("not a manager session");
     // @decision 92c20eb9 — refuse BEFORE any side effect, same chokepoint `reviveWorker` reuses (it calls
@@ -11969,11 +11974,15 @@ export class SessionService {
         // @decision 46addc1a — pass the already-resolved headSha, never reviewForkFrom.branch: the cut
         // and the reviewBaseSha stamped below (also from headSha) must read the identical sha, never a
         // branch name re-resolved independently at cut time.
-        cutResult = await createWorktree(targetRepo.path, project.id, taskId ?? claimKey, { timeoutMs: this.provisionMs, runBuild }, targetRepo.key, reviewForkFrom?.headSha);
+        cutResult = await createWorktree(targetRepo.path, project.id, taskId ?? claimKey, { timeoutMs: this.provisionMs, runBuild }, targetRepo.key, reviewForkFrom?.headSha, {
+          ...this.spawnCreateWorktreeTestDeps,
+          // @decision 009976a4 — the deferred add-cleanup retry never deletes a dir any session row (any state) or in-flight claim references.
+          ownsWorktreePath: (p) => this.isWorktreePathOwnedForInitializingSweep(p),
+        });
       } finally {
         this.unmarkCuttingWorktree(targetRepo.path);
       }
-      const { worktreePath, branch, reusedDirtyWorktree, discardedOnRecut, staleBase, forkedFromReviewed, mainSha: cutBaseMainSha, cutBaseAdvanced } = cutResult;
+      const { worktreePath, branch, reusedDirtyWorktree, discardedOnRecut, setAsideWorktree, setAsideLinkNotNeutralised, staleBase, forkedFromReviewed, mainSha: cutBaseMainSha, cutBaseAdvanced } = cutResult;
       // Opt-in current-plan block (orchestration.kickoffPlanFile), read ASYNC here — before the synchronous
       // insert → live → pty.spawn window below — from the PRIMARY canonical checkout at send time. null when
       // unset (the prompt is then byte-identical). Never throws; a refusal is a one-line note.
@@ -12227,7 +12236,7 @@ export class SessionService {
       // @decision 2fd55955 — best-effort, result-fallback NULL (never an all-zero snapshot — that would
       // be FALSE DATA claiming the fleet is full when it's really just unreadable right now).
       const capacity = this.bestEffortPostSpawnResultSync("computing worker capacity", worker.id, () => this.getWorkerCapacity(ownerSessionId), null);
-      return { ...worker, processState: "live", shippedMatch, reusedDirtyWorktree, discardedOnRecut, staleBase, reviewOf, harnessDefaultSkipped: workerSpawn.harnessDefaultSkipped, capacity };
+      return { ...worker, processState: "live", shippedMatch, reusedDirtyWorktree, setAsideWorktree, setAsideLinkNotNeutralised, discardedOnRecut, staleBase, reviewOf, harnessDefaultSkipped: workerSpawn.harnessDefaultSkipped, capacity };
     } finally {
       // Release the per-taskId (or taskless per-call) claim. By here the row is either live (liveHolder now
       // rejects re-spawns for a real task) or the spawn threw before any persistent state — either way the
@@ -12528,7 +12537,7 @@ export class SessionService {
   async spawnWorkerTracked(
     managerSessionId: string,
     opts: { taskId?: string; agentId?: string; kickoffPrompt: string; reviewOfWorkerSessionId?: string; reviewOfTaskId?: string },
-  ): Promise<AttachResult<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>> {
+  ): Promise<AttachResult<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>> {
     const taskRef = (opts.taskId ?? "").trim();
     // A TASKLESS REVIEW spawn (exactly one reviewOf* param) has a stable identity: (manager lineage root,
     // agentId, which reviewOf param + its raw value, hash of the trimmed kickoff). The kickoff is part of
@@ -12554,14 +12563,14 @@ export class SessionService {
     // 656e326f, Round 2) so BOTH the ownership guard below and attach() itself apply the identical rule.
     // A review spawn has no task to re-derive from, so it re-checks that the cached session itself is
     // still live instead.
-    const isRetainedResultUsable = (value: Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }) =>
+    const isRetainedResultUsable = (value: Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }) =>
       reviewIdentity ? this.db.getSession(value.id)?.processState === "live" : this.spawnResultStillUsable(value);
     // OWNERSHIP CHECK (card 656e326f, unified into attach() itself by 94725dcb): a plain taskless key is
     // unique per call, so this never finds anything for it (always passes through). A review key embeds
     // the manager lineage root, so another lineage can never match it either. A real taskRef's key is
     // shared daemon-wide — attach() refuses an attach to another manager's lineage's in-flight/
     // still-usable-retained op by feeding this predicate exactly what it's about to serve.
-    return this.pendingOps.attach<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>(
+    return this.pendingOps.attach<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>(
       key, "spawn", managerSessionId, this.syncAttachBudgetMs,
       () => this.spawnWorker(managerSessionId, opts),
       // Card 69246a6e — a worker_spawn that degraded to {status:"pending"} and then FAILS before start
@@ -12582,7 +12591,7 @@ export class SessionService {
         try {
           this.enqueueDurableMessage(
             target,
-            `[loom:spawn-failed] task ${taskRef || "(taskless)"} [op ${opId}]: ${lastError}; re-call worker_spawn with {retryOpId:"${opId}"} to replay the same kickoff (kept ~${Math.round(FAILED_SPAWN_RETRY_TTL_MS / 60_000)} min), no need to re-paste it` + this.settleNudgeAttribution(target, managerSessionId),
+            `[loom:spawn-failed] task ${taskRef || "(taskless)"}${reviewTask ? ` (review of task ${reviewTask})` : ""} [op ${opId}]: ${lastError}; re-call worker_spawn with {retryOpId:"${opId}"} to replay the same kickoff (kept ~${Math.round(FAILED_SPAWN_RETRY_TTL_MS / 60_000)} min), no need to re-paste it` + this.settleNudgeAttribution(target, managerSessionId),
             { sender: "system", taskId: taskRef || null, kind: "warning" },
           );
         } catch (e) { logManagerNudgeFailure(target, e); /* best-effort, mirrors every other completion nudge */ }
@@ -32227,6 +32236,57 @@ export class SessionService {
     const timer = setInterval(() => { void this.sweepWedgedWorktreesOnce(); }, this.wedgeSweepIntervalMs);
     timer.unref?.();
     this.wedgeSweepTimer = timer;
+  }
+
+  /**
+   * Reap `locked initializing` worktree records (left by a killed/timed-out `worktree add`) in every
+   * registered repo: only under the managed worktree root, only git's own `initializing` lock reason, and
+   * only for a path no session row (any state) references. Never throws; per-repo failures are logged.
+   * Async git throughout, so a caller can fire it without blocking boot or a spawn.
+   */
+  async sweepLockedInitializingWorktreesOnce(worktreesRoot: string = WORKTREES_DIR): Promise<number> {
+    let reaped = 0;
+    try {
+      const repoPaths = new Set<string>();
+      for (const project of this.db.listProjects()) {
+        for (const p of [project.repoPath, ...project.repos.map((r) => r.path)]) if (p) repoPaths.add(p);
+      }
+      for (const repoPath of repoPaths) {
+        try {
+          // Ownership is evaluated per candidate, live, inside the sweep's canonical lock (never a snapshot).
+          const r = await sweepLockedInitializingWorktrees(repoPath, { ownsPath: (p) => this.isWorktreePathOwnedForInitializingSweep(p), worktreesRoot, timeoutMs: this.gitOpMs });
+          reaped += r.reaped.length;
+          if (r.reaped.length > 0) {
+            // eslint-disable-next-line no-console
+            console.warn(`[reconcile] reaped ${r.reaped.length} leaked locked-initializing worktree record(s) in ${repoPath}`);
+          }
+        } catch (e) {
+          // eslint-disable-next-line no-console
+          console.warn(`[reconcile] locked-initializing sweep skipped ${repoPath}: ${((e as Error).message ?? "").split("\n")[0]?.slice(0, 200)}`);
+        }
+      }
+    } catch (e) {
+      // listProjects etc. throwing must never become an unhandled rejection at the `void` call site.
+      // eslint-disable-next-line no-console
+      console.warn(`[reconcile] locked-initializing sweep aborted: ${((e as Error).message ?? "").split("\n")[0]?.slice(0, 200)}`);
+    }
+    return reaped;
+  }
+
+  /**
+   * @decision 009976a4 — ownership is read live per candidate inside the lock, incl. claimedWorktreePaths; never a snapshot.
+   *
+   * Is `worktreePath` owned by anything — an in-flight spawn's claim (`claimedWorktreePaths`, which covers
+   * the window before the session row exists, decision a5d9c458) or ANY session row at an overlapping path,
+   * whatever its state? Deliberately conservative: residue at a path a worker row ever referenced is healed
+   * by `createWorktree`'s reuse branch on that task's next spawn, not by this sweep, so the sweep only
+   * reclaims never-run tasks and taskless/review keys. Reads live; called inside the sweep's lock.
+   */
+  private isWorktreePathOwnedForInitializingSweep(worktreePath: string): boolean {
+    const forms = containmentForms(worktreePath);
+    for (const claimed of this.claimedWorktreePaths) if (pathOverlapKindAgainstForms(forms, claimed)) return true;
+    for (const r of this.db.listSessionWorktreePaths()) if (pathOverlapKindAgainstForms(forms, r.worktreePath)) return true;
+    return false;
   }
 
   /**

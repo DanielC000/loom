@@ -45,6 +45,19 @@ export interface WorktreeInfo {
    */
   reusedDirtyWorktree?: ReusedDirtyWorktreeInfo;
   /**
+   * Set ONLY when this call found the target dir to be the residue of a killed `worktree add` (record
+   * `locked initializing`) and SET IT ASIDE to this
+   * `<path>.stale-<ts>` path before cutting a fresh worktree. Never deleted — it may hold uncommitted work.
+   * Absent on every other path, so an ordinary spawn's result is byte-identical.
+   */
+  setAsideWorktree?: string;
+  /**
+   * Set ONLY alongside {@link setAsideWorktree}, when renaming the aside's `.git` link to `.git.stale` FAILED:
+   * the aside's link still names the LIVE worktree's admin dir, so git run inside the aside acts on the live
+   * worktree's index/HEAD. The failure message (first line). Absent when the link was neutralised.
+   */
+  setAsideLinkNotNeutralised?: string;
+  /**
    * Set ONLY for a REUSED/reattached branch (either reuse path of {@link createWorktree}) whose history
    * is missing commits current main HEAD carries — a RECOVERY branch (>0 commits ahead of ITS OWN base,
    * so {@link recutStaleReusedBranch}'s 0-ahead fail-safe correctly leaves it untouched) whose base has
@@ -212,6 +225,17 @@ export interface BoundedGitDeps {
    * are bounded independently without paying either real-world duration.
    */
   addWorktreeTimeoutMs?: number;
+  /**
+   * Delay before {@link createWorktree}'s off-spawn-path retry of a failed add-failure cleanup (see
+   * {@link LOCKED_INITIALIZING_REASON}). Default {@link ADD_CLEANUP_RETRY_DELAY_MS}; a test shrinks it.
+   */
+  addCleanupRetryDelayMs?: number;
+  /**
+   * @decision 009976a4 — the deferred add-cleanup retry never deletes a dir any session row (any state) references.
+   * Live claims+rows predicate, re-read inside the canonical lock before each reap; covers a row minted BEFORE the
+   * failing call and resumed in place, which the entry epoch cannot see. Injected by the caller. Unset = no rows.
+   */
+  ownsWorktreePath?: (worktreePath: string) => boolean;
   /**
    * @decision c684d00d — a start-only phase diagnostic can misread "step finished, something later
    * threw" as "this step is hung"; the terminal mark on every exit below is what closes that gap.
@@ -1397,6 +1421,13 @@ export async function createWorktree(
   // @decision c684d00d — every throw path below must emit ONE terminal phase (never hand-add a firePhase
   // before each throw site instead of this wrap) — see the decision record for why a start-only marker
   // misreads a completed-then-threw step as a hang.
+  // A re-spawn claiming this deterministic path may reuse what a failed add left: cancel that failure's
+  // pending deferred cleanup.
+  const activeKey = normForCompare(resolveWorktreePath(projectId, taskId, repoKey));
+  cancelAddCleanupRetry(activeKey);
+  // @decision 009976a4 — every entry bumps the path's epoch; this call's own entry epoch is what its failure's
+  // deferred retry captures, so any later (or overlapping) entry makes that retry abandon.
+  const entryEpoch = bumpCreateWorktreeEpoch(activeKey);
   try {
     return await doCut();
   } catch (err) {
@@ -1485,7 +1516,60 @@ export async function createWorktree(
   // forever — this call has no local catch, so the throw propagates to createWorktree's own caller
   // exactly as an unbounded failure already did, just with a ceiling on how long that takes.
   firePhase("rev-parse-HEAD");
-  const mainSha = (await withTimeout(headGit.raw(["rev-parse", "HEAD"]), headTimeoutMs, "git rev-parse HEAD")).trim();
+  const timeoutMs0 = gitDeps.timeoutMs ?? GIT_OP_TIMEOUT_MS;
+  const mainSha =(await withTimeout(headGit.raw(["rev-parse", "HEAD"]), headTimeoutMs, "git rev-parse HEAD")).trim();
+  let setAsideWorktree: string | undefined;
+  let setAsideLinkNotNeutralised: string | undefined;
+  if (fs.existsSync(worktreePath) && worktreeHasGitLink(worktreePath)) {
+    // @decision 009976a4 — never reuse a dir whose record is `locked initializing`: heal it here (unlock + set aside).
+    //
+    // A `.git` link does not prove the worktree is sound: a killed `worktree add` leaves its dir (partially
+    // checked out) AND a `locked initializing` record. Never reuse that — inside the canonical lock (so no
+    // add of ours is in flight): set the dir aside FIRST (never deleted), neutralise its `.git` link, and only
+    // then release the lock and prune, so a failed rename leaves the lock intact and the next spawn is refused
+    // again instead of silently reusing the residue. FAIL CLOSED: if the lock state cannot be read, refuse.
+    // ALWAYS set aside, whatever session history the path has: git refuses `worktree add` into a non-empty dir, so
+    // a `locked initializing` record proves this dir's content was written by that killed add (a row only proves an
+    // earlier incarnation existed). Reusing it either throws on a leftover admin index.lock (a permanent outage) or
+    // presents missing files as deletions; setting aside loses nothing.
+    // The reuse path takes the canonical lock (waiting behind another task's add): accepted, correctness over latency.
+    let healFailure: Error | null = null;
+    let setAsideTo: string | undefined;
+    let renamedTo: string | undefined;
+    let linkNotNeutralised: string | undefined;
+    try {
+      await withCanonicalIndexLock(repoPath, async () => {
+        // One in-lock retry: a single slow `worktree list` must not refuse a healthy reuse.
+        let locked: string[];
+        try { locked = await listLockedInitializing(repoPath, timeoutMs0, gitDeps.gitFactory); }
+        catch (e1) {
+          try { locked = await listLockedInitializing(repoPath, timeoutMs0, gitDeps.gitFactory); }
+          catch (e2) {
+            healFailure = new Error(`could not read the worktree lock state for ${worktreePath} (${(e2 as Error).message?.split("\n")[0]?.slice(0, 200) ?? (e1 as Error).message?.split("\n")[0]?.slice(0, 200)}) — refusing to reuse a worktree whose lock state is unknown. This is transient: retry the spawn.`);
+            return;
+          }
+        }
+        if (!locked.some((p) => normForCompare(p) === activeKey)) return;
+        const rename = renameWorktreeDirAside(worktreePath);
+        if (!rename.ok) { healFailure = new Error(`${worktreePath} is the residue of a killed worktree add (locked initializing) and could not be renamed aside to ${rename.staleAside} (${rename.error!.message}) — refusing to reuse it; its lock is left in place`); return; }
+        renamedTo = rename.staleAside;
+        linkNotNeutralised = neutraliseAsideGitLink(rename.staleAside);
+        await killableCanonicalRaw(repoPath, ["worktree", "unlock", worktreePath], timeoutMs0, "git worktree unlock (initializing residue)", gitDeps.gitFactory);
+        await killableCanonicalRaw(repoPath, ["worktree", "prune"], timeoutMs0, "git worktree prune (initializing residue)", gitDeps.gitFactory);
+        setAsideTo = rename.staleAside;
+        // eslint-disable-next-line no-console
+        console.warn(`[worktree] ${worktreePath} was the residue of a killed worktree add (locked initializing) — renamed aside to ${rename.staleAside} (never deleted); cutting a fresh worktree at the original path.`);
+      });
+    } catch (e) {
+      // The canonical lock's own refusals (quarantine, index.lock present) pass through as themselves.
+      if (!renamedTo && (e instanceof RepoQuarantinedError || e instanceof CanonicalIndexLockPresentError)) throw e;
+      healFailure = new Error(renamedTo
+        ? `${worktreePath} was the residue of a killed worktree add and was set aside to ${renamedTo}, but releasing its stale lock failed (${(e as Error).message?.split("\n")[0]?.slice(0, 200)}) — refusing this spawn; the next one re-cuts the path`
+        : `could not clear the worktree lock state for ${worktreePath} (${(e as Error).message?.split("\n")[0]?.slice(0, 200)}) — refusing to reuse it`);
+    }
+    if (healFailure) throw healFailure;
+    if (setAsideTo) { setAsideWorktree = setAsideTo; setAsideLinkNotNeutralised = linkNotNeutralised; }
+  }
   if (fs.existsSync(worktreePath) && !worktreeHasGitLink(worktreePath)) {
     // @decision a5d9c458 — never reuse/recut a dir with no `.git` link as if it were a retained
     // worktree; rename it aside (never delete) and fresh-cut instead.
@@ -1553,12 +1637,16 @@ export async function createWorktree(
   //
   // Release the lock only once the child is confirmed dead — never on a
   // bare withTimeout race.
-  const boundedLockedRaw = (args: string[], label: string, ms: number = timeoutMs): Promise<string> =>
-    killableCanonicalRaw(repoPath, args, ms, label, gitDeps.gitFactory);
+  const boundedLockedRaw = (args: string[], label: string, ms: number = timeoutMs, env?: Record<string, string | undefined>): Promise<string> =>
+    killableCanonicalRaw(repoPath, args, ms, label, gitDeps.gitFactory, env);
   // @decision 62c4953a — deliberately NO `checkIndexLock`: a held lock must never block a worker/review
   // spawn (`worktree prune`/`branch --list`/`worktree add` all work fine with one present, real git 2.47).
   const branchExists = await withCanonicalIndexLock(repoPath, async () => {
     firePhase("prune");
+    // No dir exists at worktreePath here (the reuse branch returned above), so any record for it is a stale
+    // `locked initializing` residue of a killed add: prune skips locked records, so unlock our OWN target first.
+    // Only git's own `initializing` lock is ever released here — never a human's lock on that path.
+    try { await unlockIfInitializing(repoPath, worktreePath, timeoutMs, gitDeps.gitFactory); } catch { /* not registered/locked */ }
     await boundedLockedRaw(["worktree", "prune"], "git worktree prune"); // drop any stale admin record for a since-deleted dir
     firePhase("branch-list");
     // @decision 7eac6366 — `--end-of-options` must sit immediately before the bare `branch` token, never
@@ -1588,7 +1676,10 @@ export async function createWorktree(
         : forkFrom
           ? ["-c", "worktree.useRelativePaths=false", "worktree", "add", worktreePath, "-b", branch, forkFrom] // review spawn → fresh branch off the reviewed tip
           : ["-c", "worktree.useRelativePaths=false", "worktree", "add", worktreePath, "-b", branch],          // fresh task → new branch off current HEAD
-        "git worktree add", addTimeoutMs);
+        "git worktree add", addTimeoutMs,
+        // The `initializing` lock reason is written at ADD time under the ambient locale; every later read
+        // (list) matches the C-locale string, so the add itself must be pinned too.
+        { ...process.env, LC_ALL: "C", LANGUAGE: "C" });
     } catch (addErr) {
       // @decision af436c99 — recognize git worktree add's own benign progress text (mistaken for failure by a
       // simple-git exitCode race) as success, only once independently confirmed landed via worktreeAddLanded;
@@ -1614,9 +1705,22 @@ export async function createWorktree(
       const isPath2GiveUp = /giving up \(hung git child\?\)/.test((addErr as Error).message ?? "");
       if (!isPath2GiveUp) {
         firePhase("add-failure-cleanup");
-        await boundedLockedRaw(["worktree", "remove", worktreePath, "-f", "-f"], "git worktree remove -f -f (add-failure cleanup)")
+        // Sized like the add itself (the removal is the same per-file filesystem work, and a 15s bound
+        // timed out under load), and retried off the spawn path if it still fails.
+        // A record carrying someone else's lock (a human's, any reason but git's own `initializing`) is never
+        // force-removed here: `-f -f` overrides any lock. An unreadable lock state throws into the retry below.
+        await (async () => {
+          const reason = (await listWorktreeLockReasons(repoPath, Math.max(timeoutMs, addTimeoutMs), gitDeps.gitFactory)).get(activeKey);
+          if (reason !== undefined && reason !== null && reason !== LOCKED_INITIALIZING_REASON) {
+            // eslint-disable-next-line no-console
+            console.warn(`[worktree] add-failure cleanup skipped for ${worktreePath}: its record is locked for another reason ("${reason.slice(0, 80)}") — not force-removing it.`);
+            return;
+          }
+          await boundedLockedRaw(["worktree", "remove", worktreePath, "-f", "-f"], "git worktree remove -f -f (add-failure cleanup)", Math.max(timeoutMs, addTimeoutMs));
+        })()
           .catch((cleanupErr: unknown) => {
             const cleanupMsg = (cleanupErr as Error).message;
+            if (!/is not a working tree/i.test(cleanupMsg)) scheduleAddCleanupRetry(repoPath, worktreePath, gitDeps, addTimeoutMs, 1, entryEpoch);
             // "is not a working tree" is the COMMON, EXPECTED shape (addErr's add failed without ever
             // creating worktreePath — e.g. "already used by worktree at <other path>" — so there is
             // nothing here to remove); logging it as a warning on every such ordinary failure would be
@@ -1665,10 +1769,194 @@ export async function createWorktree(
   // advances it only when recutStaleReusedBranch actually ran its reset (reattachRecut).
   const cutBaseAdvanced = !branchExists || reattachRecut;
   firePhase("done");
-  return staleBase
-    ? { worktreePath, branch, mainSha, staleBase, forkedFromReviewed, cutBaseAdvanced }
-    : { worktreePath, branch, mainSha, forkedFromReviewed, cutBaseAdvanced };
+  return {
+    worktreePath, branch, mainSha, forkedFromReviewed, cutBaseAdvanced,
+    ...(staleBase ? { staleBase } : {}),
+    ...(setAsideWorktree ? { setAsideWorktree } : {}),
+    ...(setAsideLinkNotNeutralised ? { setAsideLinkNotNeutralised } : {}),
+  };
   } // end doCut
+}
+
+/** The lock reason git itself stamps on a `worktree add` in flight (`locked initializing` in porcelain). */
+export const LOCKED_INITIALIZING_REASON = "initializing";
+/** Delay before the off-spawn-path retry of a failed add-failure cleanup. */
+export const ADD_CLEANUP_RETRY_DELAY_MS = 30_000;
+const ADD_CLEANUP_RETRY_MAX_ATTEMPTS = 3;
+
+/**
+ * Pure: the `locked initializing` entries of `git worktree list --porcelain` output. The reason string is
+ * git's own; a git that localizes it simply never matches, which fails SAFE (nothing is reaped or healed).
+ * The list call itself is pinned LC_ALL=C (see {@link listLockedInitializing}).
+ */
+export function parseLockedInitializingWorktrees(porcelain: string): string[] {
+  const out: string[] = [];
+  for (const [wt, reason] of parseWorktreeEntries(porcelain)) if (reason === LOCKED_INITIALIZING_REASON) out.push(wt);
+  return out;
+}
+
+/** Pure: every `[path, lockReason|null]` of `git worktree list --porcelain` (null = not locked; "" = locked, no reason). */
+function parseWorktreeEntries(porcelain: string): Array<[string, string | null]> {
+  const out: Array<[string, string | null]> = [];
+  for (const block of porcelain.split(/\r?\n\r?\n/)) {
+    let wt: string | null = null;
+    let locked: string | null = null;
+    for (const line of block.split(/\r?\n/)) {
+      if (line.startsWith("worktree ")) wt = line.slice("worktree ".length);
+      else if (line === "locked") locked = "";
+      else if (line.startsWith("locked ")) locked = line.slice("locked ".length);
+    }
+    if (wt !== null) out.push([wt, locked]);
+  }
+  return out;
+}
+
+/** `git worktree list --porcelain` (LC_ALL=C-pinned, read-only) as `normForCompare(path) → lock reason|null`. Throws if unreadable. */
+async function listWorktreeLockReasons(repoPath: string, ms: number, gitFactory?: BoundedGitDeps["gitFactory"]): Promise<Map<string, string | null>> {
+  const out = await killableCanonicalRaw(repoPath, ["worktree", "list", "--porcelain"], ms, "git worktree list", gitFactory,
+    localReadGitEnv(process.env, { LC_ALL: "C", LANGUAGE: "C" }));
+  return new Map(parseWorktreeEntries(out).map(([p, r]) => [normForCompare(p), r]));
+}
+
+/**
+ * Neutralise a set-aside residue dir's `.git` link (rename it `.git.stale`). The link names the SAME admin dir
+ * the fresh cut at the original path reuses, so left in place git run inside the aside would read and write the
+ * LIVE worktree's index/HEAD. Best-effort: a failure is logged and RETURNED (first-line message; undefined on
+ * success), never thrown (the dir is already aside) — the caller surfaces it to the manager.
+ */
+function neutraliseAsideGitLink(asideDir: string): string | undefined {
+  try { fs.renameSync(path.join(asideDir, ".git"), path.join(asideDir, ".git.stale")); return undefined; }
+  catch (e) {
+    const msg = ((e as Error).message ?? "").split("\n")[0]?.slice(0, 160) || "rename failed";
+    // eslint-disable-next-line no-console
+    console.warn(`[worktree] could not neutralise the .git link of ${asideDir}: ${msg} — git run inside it would act on the live worktree's index.`);
+    return msg;
+  }
+}
+
+function isUnderRoot(root: string, p: string): boolean {
+  const rel = path.relative(normForCompare(root), normForCompare(p));
+  return rel !== "" && !rel.startsWith("..") && !path.isAbsolute(rel);
+}
+
+/** `git worktree list --porcelain`, LC_ALL=C-pinned (read-only), reduced to its `locked initializing` paths. */
+async function listLockedInitializing(repoPath: string, ms: number, gitFactory?: BoundedGitDeps["gitFactory"]): Promise<string[]> {
+  const out = await killableCanonicalRaw(repoPath, ["worktree", "list", "--porcelain"], ms, "git worktree list", gitFactory,
+    localReadGitEnv(process.env, { LC_ALL: "C", LANGUAGE: "C" }));
+  return parseLockedInitializingWorktrees(out);
+}
+
+/**
+ * Inside the canonical lock: if `worktreePath` carries a `locked initializing` record (a killed `worktree add`'s
+ * residue — adds are serialized under this same lock, so none is in flight), unlock it. Never unlocks any other
+ * lock reason (a human's lock). Returns whether it unlocked. Failures are swallowed by the caller.
+ */
+async function unlockIfInitializing(repoPath: string, worktreePath: string, ms: number, gitFactory?: BoundedGitDeps["gitFactory"]): Promise<boolean> {
+  const key = normForCompare(worktreePath);
+  if (!(await listLockedInitializing(repoPath, ms, gitFactory)).some((p) => normForCompare(p) === key)) return false;
+  await killableCanonicalRaw(repoPath, ["worktree", "unlock", worktreePath], ms, "git worktree unlock (initializing residue)", gitFactory);
+  return true;
+}
+
+export interface LockedInitializingSweepResult { reaped: string[]; skippedOwned: string[]; failed: string[] }
+
+/**
+ * Reap the `locked initializing` admin records a killed/timed-out `git worktree add` leaves behind. Only
+ * entries that are (1) under Loom's managed worktree root, (2) locked with git's own `initializing`
+ * reason, and (3) not referenced by any session row (`ownsPath`) are touched. Runs inside the canonical
+ * lock (adds are serialized there, so none is legitimately in flight). Per-entry failures are collected,
+ * never thrown; a list failure or quarantine throws to the caller.
+ */
+export async function sweepLockedInitializingWorktrees(
+  repoPath: string,
+  opts: { ownsPath: (worktreePath: string) => boolean; worktreesRoot?: string; onlyPath?: string; timeoutMs?: number; gitFactory?: BoundedGitDeps["gitFactory"] },
+): Promise<LockedInitializingSweepResult> {
+  const root = opts.worktreesRoot ?? WORKTREES_DIR;
+  const ms = opts.timeoutMs ?? GIT_OP_TIMEOUT_MS;
+  const onlyKey = opts.onlyPath ? normForCompare(opts.onlyPath) : null;
+  const result: LockedInitializingSweepResult = { reaped: [], skippedOwned: [], failed: [] };
+  const git = (args: string[], label: string) => killableCanonicalRaw(repoPath, args, ms, label, opts.gitFactory);
+  await withCanonicalIndexLock(repoPath, async () => {
+    const candidates = (await listLockedInitializing(repoPath, ms, opts.gitFactory))
+      .filter((p) => isUnderRoot(root, p) && (onlyKey === null || normForCompare(p) === onlyKey));
+    if (candidates.length === 0) return;
+    for (const p of candidates) {
+      // Ownership is re-derived PER CANDIDATE here, inside the lock (never a snapshot taken before it).
+      if (opts.ownsPath(p)) {
+        result.skippedOwned.push(p);
+        // eslint-disable-next-line no-console
+        console.warn(`[worktree] locked-initializing sweep left ${p} in place: a live session owns it; its locked initializing record stays until the next spawn sets it aside`);
+        continue;
+      }
+      try {
+        try { await git(["worktree", "unlock", p], "git worktree unlock (initializing sweep)"); } catch { /* raced unlocked */ }
+        try { await git(["worktree", "remove", p, "-f", "-f"], "git worktree remove -f -f (initializing sweep)"); }
+        catch (e) { if (!/is not a working tree/i.test((e as Error).message ?? "")) throw e; }
+        result.reaped.push(p);
+      } catch (e) {
+        result.failed.push(p);
+        // eslint-disable-next-line no-console
+        console.warn(`[worktree] locked-initializing sweep could not reap ${p}: ${((e as Error).message ?? "").split("\n")[0]?.slice(0, 200)}`);
+      }
+    }
+    if (result.reaped.length > 0) await git(["worktree", "prune"], "git worktree prune (initializing sweep)");
+  });
+  return result;
+}
+
+/**
+ * @decision 009976a4 — the retry is cancelled on re-entry AND re-checks ownership in the lock; never reap on lock state alone.
+ *
+ * Off-spawn-path retry of a failed add-failure cleanup: unref'd timer + async git, so it never blocks
+ *  the event loop or the spawn response. Reaps ONLY `worktreePath` (still `locked initializing` under the
+ *  managed root); a path a later spawn legitimately owns is no longer locked, so it is never touched. */
+const pendingAddCleanupRetries = new Map<string, NodeJS.Timeout>();
+/** Test-visible: is a deferred add-failure cleanup retry still pending for this path? */
+export function hasPendingAddCleanupRetry(worktreePath: string): boolean {
+  return pendingAddCleanupRetries.has(normForCompare(worktreePath));
+}
+function cancelAddCleanupRetry(worktreePath: string): void {
+  const k = normForCompare(worktreePath);
+  const t = pendingAddCleanupRetries.get(k);
+  if (t) { clearTimeout(t); pendingAddCleanupRetries.delete(k); }
+}
+/**
+ * Per-path entry epoch: bumped by EVERY createWorktree entry. A retry captures the epoch current when it was
+ * first scheduled (the failing call's own entry) and abandons — never reaps, never reschedules — once it differs,
+ * so a re-spawn that entered after the failure owns the path for good, even if the retry's timer had already
+ * fired (cancelling a timer cannot stop a retry already past it) and even across reschedules.
+ */
+const createWorktreeEpochs = new Map<string, number>();
+function bumpCreateWorktreeEpoch(key: string): number { const n = (createWorktreeEpochs.get(key) ?? 0) + 1; createWorktreeEpochs.set(key, n); return n; }
+/** Test-visible: the current entry epoch of a path (0 = never entered). */
+export function createWorktreeEpochOf(worktreePath: string): number { return createWorktreeEpochs.get(normForCompare(worktreePath)) ?? 0; }
+
+function scheduleAddCleanupRetry(repoPath: string, worktreePath: string, deps: BoundedGitDeps, addTimeoutMs: number, attempt: number, capturedEpoch: number): void {
+  const delay = deps.addCleanupRetryDelayMs ?? ADD_CLEANUP_RETRY_DELAY_MS;
+  cancelAddCleanupRetry(worktreePath);
+  const key = normForCompare(worktreePath);
+  const stale = (): boolean => (createWorktreeEpochs.get(key) ?? 0) !== capturedEpoch;
+  const t = setTimeout(() => {
+    pendingAddCleanupRetries.delete(key);
+    void (async () => {
+      if (stale()) return;
+      try {
+        const r = await sweepLockedInitializingWorktrees(repoPath, {
+          // re-checked per candidate inside the canonical lock: any createWorktree entry after the failing call's
+          // own (a later OR an overlapping one) bumped the epoch, so it owns the path; and a row of ANY state at
+          // the path (a pre-existing row resumed/recycled in place, no entry) owns it too — left in place, never deleted
+          ownsPath: (p) => stale() || (deps.ownsWorktreePath?.(p) ?? false),
+          onlyPath: worktreePath, gitFactory: deps.gitFactory,
+          timeoutMs: Math.max(deps.timeoutMs ?? GIT_OP_TIMEOUT_MS, addTimeoutMs),
+        });
+        if (r.failed.length > 0) throw new Error("reap failed");
+      } catch {
+        if (!stale() && attempt < ADD_CLEANUP_RETRY_MAX_ATTEMPTS) scheduleAddCleanupRetry(repoPath, worktreePath, deps, addTimeoutMs, attempt + 1, capturedEpoch);
+      }
+    })();
+  }, delay);
+  t.unref?.();
+  pendingAddCleanupRetries.set(key, t);
 }
 
 /**
@@ -2733,8 +3021,10 @@ export interface StaleAsideReclaimOutcome {
  * every one of its checks must pass through first.
  *
  * No quarantine check, unlike `gcWorktreeDir`: a renamed-aside dir carries NO live git-worktree admin
- * registration pointing at it by construction (`createWorktree` only renames aside a dir with no `.git`
- * link; `reclaimWedgedWorktreePathForSpawn` only renames aside a dir already on the wedged-retry list,
+ * registration pointing at it by construction (`createWorktree` renames aside a dir with no `.git`
+ * link, or a killed add's `locked initializing` residue whose `.git` link it renames to `.git.stale` right
+ * after the move — card 009976a4, the link otherwise names the admin dir the fresh cut reuses;
+ * `reclaimWedgedWorktreePathForSpawn` only renames aside a dir already on the wedged-retry list,
  * whose own prior removal attempt already ran `git worktree prune` against the now-vacated original
  * path) — this is a pure filesystem removal, same shape as {@link reclaimNodeModulesDir}'s own delete
  * (which also runs no git ops). Routes through {@link killableRemoveDir} via {@link raceRemoval} (card

@@ -229,6 +229,23 @@ try {
     check("(5) still carries the opId + error text", nudges[0]?.text.includes(`[op ${opId5}]`) && nudges[0]?.text.includes("EPERM: taskless specimen"));
     worktrees.push(...leftoverWorktreePaths(P).map((wt) => [repo, wt]));
   }
+
+  // ============================ (6) a REVIEW spawn's notice names the reviewed task ============================
+  {
+    const P = "scn-review", repo = makeRepo();
+    seedProject(P, repo);
+    const mgrId = `${P}-mgr1`, reviewedId = randomUUID();
+    db.insertTask({ id: reviewedId, projectId: P, title: "t6", body: "", columnKey: "in_progress", position: 1, priority: "p2", createdAt: now, updatedAt: now });
+
+    // The reviewed task has no branch, so the review spawn fails before any worker starts.
+    const r = await svcTiny.spawnWorkerTracked(mgrId, { agentId: `${P}-dev`, kickoffPrompt: "REVIEW", reviewOfTaskId: reviewedId })
+      .catch((e) => ({ rejected: e }));
+    await waitUntil(() => spawnFailedNudges(mgrId).length > 0, { timeoutMs: 20_000, label: "(6) [loom:spawn-failed] nudge" });
+    const nudges = spawnFailedNudges(mgrId);
+    check("(6) the review spawn went through the pending-then-failed notice path", nudges.length === 1 && !r.rejected);
+    check("(6) the notice names the reviewed task (review of task <id>)", nudges[0]?.text.includes(`(review of task ${reviewedId})`));
+    worktrees.push(...leftoverWorktreePaths(P).map((wt) => [repo, wt]));
+  }
 } finally {
   for (const [repo, wt] of worktrees) { if (wt) { try { await removeWorktree(repo, wt); } catch { /* best-effort */ } } }
   db.close();

@@ -4120,6 +4120,15 @@ export class OrchestrationMcpRouter {
                 reusedDirtyWorktreeStatus: worker.reusedDirtyWorktree,
               }
             : {};
+          // Additive-only — present only when the target dir was the residue of a killed `worktree add` and was
+          // SET ASIDE (never deleted) before a fresh cut; absent on every ordinary spawn.
+          const setAside = worker.setAsideWorktree
+            ? {
+                setAsideWorktree: worker.setAsideWorktree,
+                setAsideWorktreeNote: `heads up: the task's worktree dir was the leftover of an interrupted git worktree add (locked initializing); it was moved aside to ${worker.setAsideWorktree} (not deleted — it may hold files) and a fresh worktree was cut at the original path.${worker.setAsideLinkNotNeutralised ? ` WARNING: the moved-aside dir's .git link could NOT be neutralised (${worker.setAsideLinkNotNeutralised}) and still names the live worktree's admin dir — do not run git inside the aside dir.` : ""}`,
+                ...(worker.setAsideLinkNotNeutralised ? { setAsideLinkNotNeutralised: worker.setAsideLinkNotNeutralised } : {}),
+              }
+            : {};
           // Board card 13cc2300: additive-only — omitted entirely when nothing was destroyed (fresh spawn,
           // reattached-branch-only worktree, reused-but-already-clean worktree, or a >0-ahead recovery
           // branch that was never recut). DISTINCT from `dirty` above and never merged into it: `dirty`
@@ -4159,7 +4168,7 @@ export class OrchestrationMcpRouter {
           // A cache hit's `worker.capacity` is the snapshot taken at the ORIGINAL settle (possibly for a
           // predecessor manager id), so re-read it live for this caller.
           const capacity = r.cacheHit ? (sessions.getWorkerCapacity?.(managerSessionId) ?? worker.capacity) : worker.capacity;
-          return ok({ workerSessionId: worker.id, branch: worker.branch, worktreePath: worker.worktreePath, ...shipped, ...dirty, ...discarded, ...stale, ...review, ...harnessSkipped, ...reused, capacity });
+          return ok({ workerSessionId: worker.id, branch: worker.branch, worktreePath: worker.worktreePath, ...shipped, ...dirty, ...setAside, ...discarded, ...stale, ...review, ...harnessSkipped, ...reused, capacity });
         } catch (e) {
           // Other refusals (paused / over-cap / bad task) stay a bare { error } string — same envelope as
           // the sibling lifecycle tools.
