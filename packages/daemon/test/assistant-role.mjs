@@ -39,7 +39,7 @@ process.env.HOME = sandboxHome;        // POSIX: os.homedir() reads HOME
 delete process.env.CLAUDE_CONFIG_DIR;
 
 const { Db } = await import("../dist/db.js");
-const { PtyHost, buildSpawnArgs, buildMcpServers, disallowedToolsForRole, HUMAN_PROMPT_TOOLS, HARNESS_SCHEDULING_TOOLS, HARNESS_CROSS_SESSION_TOOLS } = await import("../dist/pty/host.js");
+const { PtyHost, buildSpawnArgs, buildMcpServers, disallowedToolsForRole, HUMAN_PROMPT_TOOLS, HARNESS_SCHEDULING_TOOLS, HARNESS_CROSS_SESSION_TOOLS, HARNESS_HUMAN_REACH_TOOLS } = await import("../dist/pty/host.js");
 const { createSeamHost } = await import("./_seam-host-fixture.mjs");
 const { SessionService } = await import("../dist/sessions/service.js");
 const { OrchestrationControl } = await import("../dist/orchestration/control.js");
@@ -169,7 +169,7 @@ try {
   // HARNESS_SCHEDULING_TOOLS, see pty/host.ts's own doc), unioned in AFTER the human-prompt tools — so
   // its full list is human-prompt + harness-scheduling, not human-prompt alone. See
   // disallow-harness-scheduling-tools.mjs for that dimension's own dedicated coverage.
-  check("(d) disallowedToolsForRole('assistant') === human-prompt + harness-scheduling tool list", JSON.stringify(disallowedToolsForRole("assistant")) === JSON.stringify([...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
+  check("(d) disallowedToolsForRole('assistant') === human-prompt + harness-scheduling tool list", JSON.stringify(disallowedToolsForRole("assistant")) === JSON.stringify([...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS, ...HARNESS_HUMAN_REACH_TOOLS]));
   check("(d) disallowedToolsForRole(null) === [] (out of scope, unchanged)", disallowedToolsForRole(null).length === 0);
   const mcpServers = buildMcpServers({ sessionId: "s1", port: 4317, role: "assistant" });
   const asstTools = disallowedToolsForRole("assistant");

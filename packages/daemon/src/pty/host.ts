@@ -5088,6 +5088,29 @@ export function crossSessionLockdown(role?: SessionRole | null, humanInteractive
  */
 export const WORKER_UNUSED_HARNESS_TOOLS: readonly string[] = ["Artifact", "Workflow"];
 
+/**
+ * Harness tools that let a Loom-driven role reach the HUMAN directly, bypassing its manager — a hazard
+ * class distinct from the scheduling/cross-session lists above. Loom's own sanctioned upward channel is
+ * `worker_report` (an MCP tool, unaffected by this native-tool disallow).
+ *  - `PushNotification` — pushes a notification to the owner's device.
+ *  - `SendUserFile` — puts a file in front of the user.
+ * Role scope: every role in {@link LOOM_DRIVEN_ROLES} (see {@link disallowedToolsForRole}); manager/
+ * platform are human-facing by design and stay untouched. Codex: nothing to deny and no lever to deny it
+ * with — `createCodexPty` has no `--disallowedTools` equivalent and never reads this list.
+ *
+ * @decision 18d41d88 — Loom-driven roles only; never manager/platform/plain, every other argv byte-identical.
+ */
+export const HARNESS_HUMAN_REACH_TOOLS: readonly string[] = ["PushNotification", "SendUserFile"];
+
+/**
+ * Harness worktree-switching tools — a worker that enters/exits a worktree leaves the one Loom assigned,
+ * so its edits and commits escape what the merge sees. Worker only (a manager/platform legitimately works
+ * across checkouts); codex has no per-tool lever.
+ *
+ * @decision 18d41d88 — worker role only.
+ */
+export const WORKER_WORKTREE_SWITCH_TOOLS: readonly string[] = ["EnterWorktree", "ExitWorktree"];
+
 // Card b1da256d: LOOM_DRIVEN_ROLES/BOOT_DIALOG_DETECTOR_ROLES now live in @loom/shared (so
 // packages/web can read them too) — re-exported here for every existing importer of this module.
 export { LOOM_DRIVEN_ROLES, BOOT_DIALOG_DETECTOR_ROLES };
@@ -5123,6 +5146,8 @@ export function disallowedToolsForRole(role?: SessionRole | null): string[] {
   }
   if (role === "worker") out.push(...WORKER_UNUSED_HARNESS_TOOLS);
   if (role) out.push(...HARNESS_CROSS_SESSION_TOOLS); // every role; a role-less spawn is handled in disallowedToolsForSpawn (needs the origin) — see crossSessionLockdown
+  if (isLoomDrivenRole(role)) out.push(...HARNESS_HUMAN_REACH_TOOLS); // @decision 18d41d88
+  if (role === "worker") out.push(...WORKER_WORKTREE_SWITCH_TOOLS); // @decision 18d41d88
   return out;
 }
 

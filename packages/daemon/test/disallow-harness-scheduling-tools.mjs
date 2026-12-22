@@ -10,7 +10,7 @@
 // disallow-harness-scheduling-tools-real-spawn.mjs for the real-spawn proof that a real claude actually
 // honors this (this file only proves the pure argv-construction layer).
 // Run: node test/disallow-harness-scheduling-tools.mjs
-import { buildSpawnArgs, disallowedToolsForRole, HARNESS_SCHEDULING_TOOLS, HARNESS_CROSS_SESSION_TOOLS, HUMAN_PROMPT_TOOLS, TASK_TRACKING_TOOLS, WORKER_UNUSED_HARNESS_TOOLS } from "../dist/pty/host.js";
+import { buildSpawnArgs, disallowedToolsForRole, HARNESS_SCHEDULING_TOOLS, HARNESS_CROSS_SESSION_TOOLS, HUMAN_PROMPT_TOOLS, TASK_TRACKING_TOOLS, WORKER_UNUSED_HARNESS_TOOLS, HARNESS_HUMAN_REACH_TOOLS, WORKER_WORKTREE_SWITCH_TOOLS } from "../dist/pty/host.js";
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -42,14 +42,35 @@ for (const role of ["platform", "run", null, undefined]) {
 // task-tracking, then harness-scheduling — see disallowedToolsForRole's own switch order) -------------
 // Card 4b43a21c: HARNESS_CROSS_SESSION_TOOLS rides LAST for every role (a different scope than scheduling).
 check("role 'worker': EXACTLY human-prompt + harness-scheduling + worker-unused + cross-session (card 61b3a150; no task-tracking)",
-  JSON.stringify(disallowedToolsForRole("worker")) === JSON.stringify([...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...WORKER_UNUSED_HARNESS_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
+  JSON.stringify(disallowedToolsForRole("worker")) === JSON.stringify([...HUMAN_PROMPT_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...WORKER_UNUSED_HARNESS_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS, ...HARNESS_HUMAN_REACH_TOOLS, ...WORKER_WORKTREE_SWITCH_TOOLS]));
 check("role 'manager': EXACTLY task-tracking + harness-scheduling + cross-session (no human-prompt)",
   JSON.stringify(disallowedToolsForRole("manager")) === JSON.stringify([...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
 check("role 'auditor': EXACTLY human-prompt + task-tracking + harness-scheduling + cross-session",
   JSON.stringify(disallowedToolsForRole("auditor")) ===
-    JSON.stringify([...HUMAN_PROMPT_TOOLS, ...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
-check("role 'run': EXACTLY human-prompt + cross-session (harness-scheduling deliberately excluded)",
-  JSON.stringify(disallowedToolsForRole("run")) === JSON.stringify([...HUMAN_PROMPT_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
+    JSON.stringify([...HUMAN_PROMPT_TOOLS, ...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS, ...HARNESS_HUMAN_REACH_TOOLS]));
+check("role 'run': EXACTLY human-prompt + cross-session + human-reach (harness-scheduling deliberately excluded)",
+  JSON.stringify(disallowedToolsForRole("run")) === JSON.stringify([...HUMAN_PROMPT_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS, ...HARNESS_HUMAN_REACH_TOOLS]));
+// Card 18d41d88: human-reach tools are Loom-driven roles only; worktree-switch tools are worker only.
+check("HARNESS_HUMAN_REACH_TOOLS = PushNotification + SendUserFile exactly",
+  JSON.stringify([...HARNESS_HUMAN_REACH_TOOLS]) === JSON.stringify(["PushNotification", "SendUserFile"]));
+check("WORKER_WORKTREE_SWITCH_TOOLS = EnterWorktree + ExitWorktree exactly",
+  JSON.stringify([...WORKER_WORKTREE_SWITCH_TOOLS]) === JSON.stringify(["EnterWorktree", "ExitWorktree"]));
+for (const role of ["worker", "setup", "auditor", "workspace-auditor", "run", "assistant"]) {
+  check(`role '${role}': PushNotification + SendUserFile disallowed`, HARNESS_HUMAN_REACH_TOOLS.every((t) => disallowedToolsForRole(role).includes(t)));
+}
+for (const role of ["manager", "platform", "operator", null, undefined]) {
+  check(`role '${String(role)}': NO human-reach tool disallowed (argv unchanged)`, HARNESS_HUMAN_REACH_TOOLS.every((t) => !disallowedToolsForRole(role).includes(t)));
+}
+check("worker: EnterWorktree + ExitWorktree disallowed", WORKER_WORKTREE_SWITCH_TOOLS.every((t) => disallowedToolsForRole("worker").includes(t)));
+for (const role of ["setup", "auditor", "workspace-auditor", "run", "assistant", "manager", "platform", "operator", null, undefined]) {
+  check(`role '${String(role)}': NO worktree-switch tool disallowed`, WORKER_WORKTREE_SWITCH_TOOLS.every((t) => !disallowedToolsForRole(role).includes(t)));
+}
+{
+  const args = buildSpawnArgs({ settingsPath: "S", mode: "acceptEdits", mcpServers: {}, startupPrompt: "x", disallowedTools: disallowedToolsForRole("worker") });
+  const d = args.indexOf("--disallowedTools"), s = args.indexOf("--strict-mcp-config");
+  check("worker argv: all four new tools sit inside --disallowedTools before --strict-mcp-config",
+    d >= 0 && [...HARNESS_HUMAN_REACH_TOOLS, ...WORKER_WORKTREE_SWITCH_TOOLS].every((t) => { const i = args.indexOf(t); return i > d && i < s; }));
+}
 check("role 'platform': EXACTLY task-tracking + cross-session (harness-scheduling deliberately excluded)",
   JSON.stringify(disallowedToolsForRole("platform")) === JSON.stringify([...TASK_TRACKING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
 
@@ -58,7 +79,7 @@ check("role 'platform': EXACTLY task-tracking + cross-session (harness-schedulin
   const a = disallowedToolsForRole("worker");
   a.push("Mutated");
   check("disallowedToolsForRole returns a fresh array (no shared-state mutation)",
-    disallowedToolsForRole("worker").length === HUMAN_PROMPT_TOOLS.length + HARNESS_SCHEDULING_TOOLS.length + WORKER_UNUSED_HARNESS_TOOLS.length + HARNESS_CROSS_SESSION_TOOLS.length);
+    disallowedToolsForRole("worker").length === HUMAN_PROMPT_TOOLS.length + HARNESS_SCHEDULING_TOOLS.length + WORKER_UNUSED_HARNESS_TOOLS.length + HARNESS_CROSS_SESSION_TOOLS.length + HARNESS_HUMAN_REACH_TOOLS.length + WORKER_WORKTREE_SWITCH_TOOLS.length);
 }
 
 // --- buildSpawnArgs: the flag is emitted + ordered correctly, on a role with ONLY this dimension -------

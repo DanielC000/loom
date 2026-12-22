@@ -23,8 +23,9 @@ check("SESSION_ROLES covers the 8 live roles (no `operator` role exists)", SESSI
 // SEND side: every role in SESSION_ROLES — including run + platform, which HARNESS_SCHEDULING_TOOLS excludes.
 for (const role of SESSION_ROLES) {
   check(`role '${role}': ListAgents + SendMessage disallowed`, HARNESS_CROSS_SESSION_TOOLS.every((t) => disallowedToolsForRole(role).includes(t)));
-  check(`role '${role}': disallowedToolsForRole's own list ends with ListAgents, SendMessage (order within that list only; says nothing about the final argv, where the disallowedToolsForSpawn unions append after it)`,
-    JSON.stringify(disallowedToolsForRole(role).slice(-2)) === JSON.stringify(["ListAgents", "SendMessage"]));
+  // Card 18d41d88: the human-reach / worktree-switch lists ride after the cross-session pair, so assert the pair is contiguous and in order rather than last.
+  check(`role '${role}': disallowedToolsForRole carries ListAgents immediately followed by SendMessage (order within that list only; says nothing about the final argv, where the disallowedToolsForSpawn unions append after it)`,
+    (() => { const l = disallowedToolsForRole(role), i = l.indexOf("ListAgents"); return i >= 0 && l[i + 1] === "SendMessage"; })());
   check(`role '${role}': also survives the disallowedToolsForSpawn union (restrictedTools on)`,
     HARNESS_CROSS_SESSION_TOOLS.every((t) => disallowedToolsForSpawn(role, true).includes(t)));
 }

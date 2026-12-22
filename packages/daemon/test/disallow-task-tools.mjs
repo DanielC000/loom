@@ -9,7 +9,7 @@
 // for the third, separate harness-self-scheduling disallow (manager/auditor carry that one too, platform
 // does not — this file's own exact-equality checks below account for that union rather than re-deriving it).
 // Run: node test/disallow-task-tools.mjs
-import { buildSpawnArgs, disallowedToolsForRole, TASK_TRACKING_TOOLS, HUMAN_PROMPT_TOOLS, HARNESS_SCHEDULING_TOOLS, HARNESS_CROSS_SESSION_TOOLS } from "../dist/pty/host.js";
+import { buildSpawnArgs, disallowedToolsForRole, TASK_TRACKING_TOOLS, HUMAN_PROMPT_TOOLS, HARNESS_SCHEDULING_TOOLS, HARNESS_CROSS_SESSION_TOOLS, HARNESS_HUMAN_REACH_TOOLS } from "../dist/pty/host.js";
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -33,7 +33,7 @@ for (const role of ["manager", "platform", "auditor"]) {
 // (board-driven), AND harness-scheduling (Loom-driven — see HARNESS_SCHEDULING_TOOLS) — unioned in that order.
 check("role 'auditor': carries human-prompt AND task-tracking AND harness-scheduling disallow",
   JSON.stringify(disallowedToolsForRole("auditor")) ===
-    JSON.stringify([...HUMAN_PROMPT_TOOLS, ...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS]));
+    JSON.stringify([...HUMAN_PROMPT_TOOLS, ...TASK_TRACKING_TOOLS, ...HARNESS_SCHEDULING_TOOLS, ...HARNESS_CROSS_SESSION_TOOLS, ...HARNESS_HUMAN_REACH_TOOLS]));
 // platform carries the task-tracking disallow + the cross-session pair (card 4b43a21c; never human-prompt,
 // never harness-scheduling — it's the human-driven Platform Lead). manager carries task-tracking AND
 // harness-scheduling (+ cross-session), but never human-prompt (a manager legitimately surfaces decisions
