@@ -1,7 +1,7 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import type { Db } from "../db.js";
-import { readTranscript, readArchivedTranscript, pageTranscript, spillableTurnsResponse, type TranscriptTurn } from "../sessions/transcript.js";
+import { readTranscript, readArchivedTranscript, archivedTranscriptExists, archivedTranscriptPath, pageTranscript, spillableTurnsResponse, type TranscriptTurn } from "../sessions/transcript.js";
 import { projectSessionList, filterSessionsByState, DEFAULT_SESSION_SUMMARY_CAP } from "./sessionView.js";
 import { strictShape } from "./arg-alias.js";
 
@@ -18,6 +18,8 @@ const MIN_ID_PREFIX_LEN = 8;
  * resolution + error text instead of drifting from this surface's.
  */
 export const AMBIGUOUS_ID_ERROR = "ambiguous or too-short session id-prefix — pass the full session UUID";
+
+const NO_SUCH_SESSION_OR_SNAPSHOT_ERROR = "no such session or snapshot";
 
 // Same envelope as the task / orchestration / platform / audit MCP servers.
 const ok = (data: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(data) }] });
@@ -112,7 +114,8 @@ export function registerTranscriptReadTools(
         "stop early and miss turns). offset = first turn index; limit = max turns this page; turnRange = " +
         "[startInclusive, endExclusive] window. Each page is also size-bounded, so a page may return fewer " +
         "than `limit` turns (nextOffset still points at the next one). Returns [] if no transcript exists " +
-        "yet / no snapshot was captured. OVERSIZED TURN: a SINGLE turn too large to inline has its `text` " +
+        "yet / no snapshot was captured for an existing session; {error} when archived:true names a session with " +
+        "neither a session row nor a snapshot. OVERSIZED TURN: a SINGLE turn too large to inline has its `text` " +
         "TRUNCATED IN PLACE (head, an explicit `[TRUNCATED: showing N of M chars of this turn]` marker, " +
         "and a short tail when there's room); all other fields and turns are untouched. Transcript " +
         "content is NEVER spilled to any file — a page too large to fit inline is trimmed, never " +
@@ -150,7 +153,15 @@ export function registerTranscriptReadTools(
         // The session row may itself be gone (a permanently-deleted project, or an id that never
         // resolves) even though its archive snapshot survives — best-effort harness lookup, falling back
         // to the claude default (transcriptOpsFor's own fallback) rather than failing the read outright.
-        try { return paged(readArchivedTranscript(projectId, sessionId, db.getSession(sessionId)?.harness)); }
+        // But with NEITHER a row NOR a snapshot the id is unknown (nonexistent / mistyped): say so, never an
+        // empty transcript an auditor would record as "nothing there". An existing row with no snapshot
+        // still reads [], and a snapshot whose row is gone still reads.
+        try {
+          archivedTranscriptPath(projectId, sessionId); // throws on a confinement escape, BEFORE the existence probe (which swallows it)
+          const row = db.getSession(sessionId);
+          if (!row && !archivedTranscriptExists(projectId, sessionId)) return ok({ error: NO_SUCH_SESSION_OR_SNAPSHOT_ERROR });
+          return paged(readArchivedTranscript(projectId, sessionId, row?.harness));
+        }
         catch (e) { return ok({ error: (e as Error).message }); }
       }
       // Resolve a full id OR a unique id-PREFIX (the 8-char short ids Loom shows are convenient to paste);
