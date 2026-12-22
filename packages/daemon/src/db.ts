@@ -3127,6 +3127,10 @@ export interface PendingGateOpVerdict {
    *  `GATE_SPILL_RETAIN_COUNT`) — an old op's file may already be pruned by the time this field is read
    *  back; a caller should treat a missing file at this path as "aged out of retention", not as a bug. */
   outputFile?: string;
+  /** Set ONLY on a merge row rejected by the ungated landing check (`ungated_landing_check_failed`): that
+   *  check's OWN opId — read `gate_status` on it for the check's verdict; `outputFile` on this same row is
+   *  then the CHECK's spill file, not a merge-gate one (no merge gate ran). */
+  ungatedLandingCheckOpId?: string;
   gateDetail?: {
     phase?: string;
     failedStep?: string;

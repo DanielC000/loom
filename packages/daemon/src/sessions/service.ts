@@ -1115,6 +1115,10 @@ type ConfirmMergeResult = {
    *  fix) must re-attempt for real rather than replay. Never counted toward the merge-gate interval
    *  counter or `gateOwed` either way. */
   ungatedLandingCheckFailed?: boolean;
+  /** The safety-net check's OWN opId — set only alongside `ungatedLandingCheckFailed` (its `gate_status` row
+   *  and spill file are named by this id, not by this merge op's id). `outputFile` above then points at the
+   *  check's spill file. */
+  ungatedLandingCheckOpId?: string;
   /** @decision c30952c1 — worktree gone, a retried already-landed lookup still found no landing;
    *  classified `"worktree-gone-landing-unconfirmed"` (`NEVER_CACHED_OUTCOMES`) — a re-call re-attempts
    *  for real, never a replay. */
@@ -1459,6 +1463,8 @@ function deriveMergeGateVerdict(
       ...(v.outputTail !== undefined ? { outputTail: v.outputTail } : {}),
       // Card a16c580b: sibling of `outputTail` immediately above — same population scope.
       ...(v.outputFile !== undefined ? { outputFile: v.outputFile } : {}),
+      // The ungated landing check's own opId (set only on its rejection) — `outputFile` above is then ITS spill.
+      ...(v.ungatedLandingCheckOpId !== undefined ? { ungatedLandingCheckOpId: v.ungatedLandingCheckOpId } : {}),
       // Card 720bb7ad DoD-1/2: the TOP-LEVEL `steps` field — the SAME one a "gate" (worker self-check) row
       // already populates on both outcomes — widened to "merge" rows too, mirroring `outputTail`'s own
       // a1a8c5c4 precedent exactly. BEFORE this card a PASSING merge carried NO step breakdown anywhere
@@ -7252,6 +7258,8 @@ export class SessionService {
         steps: "sensitive",
         outputTail: "sensitive",
         outputFile: "sensitive",
+        // An opaque id (UUID), no foreign content; the redacted `outputFile` it pairs with stays sensitive.
+        ungatedLandingCheckOpId: "structural",
         gateDetail: "sensitive",
         retriedFile: "sensitive",
         // Classified as a WHOLE for everything it can ever interpolate — the retried file name, the
@@ -7346,6 +7354,7 @@ export class SessionService {
           ...(payload?.steps !== undefined ? { steps: payload.steps } : {}),
           ...(payload?.outputTail !== undefined ? { outputTail: payload.outputTail } : {}),
           ...(payload?.outputFile !== undefined ? { outputFile: payload.outputFile } : {}),
+          ...(payload?.ungatedLandingCheckOpId !== undefined ? { ungatedLandingCheckOpId: payload.ungatedLandingCheckOpId } : {}),
           ...(payload?.gateDetail !== undefined ? { gateDetail: payload.gateDetail } : {}),
           ...(payload?.proximity !== undefined ? { proximity: payload.proximity } : {}),
           // @decision 6dcb9cd3 — retriedFile spread `!== undefined` (not truthy): a `null` here IS a
@@ -24000,10 +24009,13 @@ export class SessionService {
             landingCheckOpId = landingCheck.opId;
             if (!landingCheck.passed) {
               const why = `ungated landing check failed: ${landingCheck.failedStep ?? "an unidentified step"} — this is this repo's own \`ungatedLandingCheckCommand\` safety net, not its real gateCommand; nothing was squashed, and this landing's turn in the merge-gate interval is NOT consumed (fix it, then re-run worker_merge_confirm)`;
-              const detailText = `${why}. The repo guard was never taken; nothing is held. This refusal is never cached.${landingCheck.outputTail ? ` Output: ${landingCheck.outputTail}` : ""}`;
+              // The notice names the CHECK's own opId (its gate_status row + spill file are keyed by it, not by
+              // this merge op's id) and, when one was spilled, its full-output file under Loom's gate-output dir.
+              const checkRef = ` [landing-check op ${landingCheck.opId}${landingCheck.outputFile ? `, full output: ${landingCheck.outputFile}` : ""}]`;
+              const detailText = `${why}.${checkRef} The repo guard was never taken; nothing is held. This refusal is never cached.${landingCheck.outputTail ? ` Output: ${landingCheck.outputTail}` : ""}`;
               const { suppressed, sha } = await rejectNotify("ungated_landing_check_failed", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
               evt("merge_rejected", { reason: "ungated_landing_check_failed", sha, landingCheckOnly: true, ungatedLandingCheckOpId: landingCheck.opId, ...(suppressed ? { suppressed: true } : {}) });
-              return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateRan: false, ungatedLandingCheckFailed: true };
+              return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateRan: false, ungatedLandingCheckFailed: true, ungatedLandingCheckOpId: landingCheck.opId, ...(landingCheck.outputFile ? { outputFile: landingCheck.outputFile } : {}) };
             }
           }
           try {
@@ -28807,7 +28819,7 @@ export class SessionService {
   }): Promise<
     | { outcome: "cancelled"; cancelKind: GateCancelKind; cancelDetail: string; opId: string }
     | { outcome: "worktree-missing"; opId: string }
-    | { outcome: "settled"; passed: boolean; failedStep?: string; outputTail?: string; durationMs: number; opId: string }
+    | { outcome: "settled"; passed: boolean; failedStep?: string; outputTail?: string; outputFile?: string; durationMs: number; opId: string }
   > {
     const opId = randomUUID();
     this.db.insertPendingGateOp({
@@ -28888,6 +28900,7 @@ export class SessionService {
         kind: worktreeMissing ? "error" : result.passed ? "pass" : "fail",
         payload: {
           durationMs, outputTail: result.outputTail, steps: result.steps,
+          ...(result.outputFile ? { outputFile: result.outputFile } : {}),
           ...(worktreeMissing
             ? { reason: "the worker's worktree no longer existed when this check settled", worktreeMissing: true }
             : result.passed ? {} : { gateDetail: { failedStep: result.failedStep, exitCode: result.failedStatus ?? null, signal: result.failedSignal ?? null, timedOut: result.failedTimedOut ?? false, stderrTail: result.outputTail } }),
@@ -28907,7 +28920,7 @@ export class SessionService {
         },
       });
       if (worktreeMissing) return { outcome: "worktree-missing", opId };
-      return { outcome: "settled", passed: result.passed, failedStep: result.failedStep, outputTail: result.outputTail, durationMs, opId };
+      return { outcome: "settled", passed: result.passed, failedStep: result.failedStep, outputTail: result.outputTail, ...(result.outputFile ? { outputFile: result.outputFile } : {}), durationMs, opId };
     } catch (err) {
       unexpectedErrorFirstLine = err instanceof Error ? err.message.split("\n", 1)[0]?.slice(0, 200) : undefined;
       throw err;

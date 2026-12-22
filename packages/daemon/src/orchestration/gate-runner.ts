@@ -154,11 +154,22 @@ const OUTPUT_TAIL_BYTES = 4096;
 /** The `FAIL`/`not ok` tier of {@link FAILING_TEST_PATTERNS}, named separately so `scanLine` (below) can
  *  identify a match against THIS specific tier by reference (`===`), independent of its array position. */
 const FAIL_NOT_OK_TIER_RE = /^\s*(FAIL|✗|✖|not ok)\b.*/i;
+/** cargo/libtest failure markers, appended AFTER the node/TS tiers so they only ever win a `result()` where
+ *  none of the older tiers matched (a node/TS output is therefore unchanged). Highest-priority first:
+ *  the `---- <name> stdout ----` header (names the test), the `test <name> ... FAILED` line, a
+ *  `panicked at <path>:<line>` line (POSIX or Windows `C:\..\x.rs:1:2` path; old and new panic formats),
+ *  and the `test result: FAILED.` summary. */
+const CARGO_TEST_NAME_RE = /^\s*----\s+\S.*?\s+stdout\s+----\s*$/;
+const CARGO_TEST_FAILED_RE = /^\s*test\s+\S.*\s\.\.\.\s+FAILED\b.*/;
+const CARGO_PANIC_RE = /\bpanicked at\s+\S.*/;
+const CARGO_RESULT_FAILED_RE = /^\s*test result: FAILED\b.*/;
+const CARGO_FAILURE_PATTERNS: RegExp[] = [CARGO_TEST_NAME_RE, CARGO_TEST_FAILED_RE, CARGO_PANIC_RE, CARGO_RESULT_FAILED_RE];
 const FAILING_TEST_PATTERNS: RegExp[] = [
   /\bUNCAUGHT\b.*/,
   FAIL_NOT_OK_TIER_RE,
   /AssertionError.*/,
   /error TS\d+:.*/,
+  ...CARGO_FAILURE_PATTERNS,
 ];
 
 /** Strips ANSI/VT100 CSI escape sequences (SGR colour codes — `\x1b[31m`, `\x1b[0m`, `\x1b[1;31m`, etc.)
@@ -458,6 +469,59 @@ export function createFailureBlockTracker(): { feed(chunk: Buffer): void; result
   };
 }
 
+/** Bounds of the first-failure window: up to this many lines BEFORE the first cargo failure line, and the
+ *  whole window (before + the line + after) never exceeding the char cap — under {@link OUTPUT_TAIL_BYTES}
+ *  so it stays inside the same notice/outputTail budget as the plain tail. */
+const FIRST_FAILURE_WINDOW_BEFORE_LINES = 3;
+const FIRST_FAILURE_WINDOW_MAX_CHARS = 3072;
+
+/**
+ * Captures a bounded window around the FIRST cargo/libtest failure line (`---- name stdout ----`,
+ * `test x ... FAILED`, `panicked at p:l`) of a step's streamed output: the last
+ * {@link FIRST_FAILURE_WINDOW_BEFORE_LINES} lines before it, the line, then lines forward until
+ * {@link FIRST_FAILURE_WINDOW_MAX_CHARS} is reached. Front-anchored on the FIRST failure, the opposite of the
+ * trailing ring, which on a long cargo run holds only the summary. `result()` is `undefined` when no such
+ * line was seen — so node/TS output never produces a window and keeps its prior `outputTail`.
+ */
+export function createFirstFailureWindowTracker(): { feed(chunk: Buffer): void; result(): string | undefined } {
+  const decoder = new TextDecoder("utf-8");
+  let carry = "";
+  const before: string[] = [];
+  let triggered = false;
+  let buf = "";
+  let capped = false;
+  const scan = (raw: string): void => {
+    if (capped) return;
+    const line = stripAnsi(raw);
+    if (!triggered) {
+      if (PASS_LINE_RE.test(line) || !(CARGO_TEST_NAME_RE.test(line) || CARGO_TEST_FAILED_RE.test(line) || CARGO_PANIC_RE.test(line))) {
+        before.push(line);
+        if (before.length > FIRST_FAILURE_WINDOW_BEFORE_LINES) before.shift();
+        return;
+      }
+      triggered = true;
+      buf = [...before, line].join("\n");
+    } else {
+      buf += "\n" + line;
+    }
+    if (buf.length >= FIRST_FAILURE_WINDOW_MAX_CHARS) { buf = buf.slice(0, FIRST_FAILURE_WINDOW_MAX_CHARS); capped = true; }
+  };
+  return {
+    feed(chunk: Buffer): void {
+      if (capped) return;
+      const text = carry + decoder.decode(chunk, { stream: true });
+      const lines = text.split(/\r\n|\r|\n/);
+      carry = lines.pop() ?? "";
+      if (carry.length > FAILING_TEST_CARRY_CAP_BYTES) carry = carry.slice(-FAILING_TEST_CARRY_CAP_BYTES);
+      for (const line of lines) scan(line);
+    },
+    result(): string | undefined {
+      if (carry) { scan(carry); carry = ""; }
+      return triggered && buf.length ? buf : undefined;
+    },
+  };
+}
+
 /** Idle-liveness threshold for the ONE-TIME auto-extend (card 24642c3d, see {@link runGateStep}): if the
  *  child has produced any stdout/stderr byte within this many ms of the timeout firing, it's still
  *  actively working, not stalled — worth one more full `timeoutMs` window instead of an immediate kill.
@@ -649,6 +713,7 @@ export const runGateStep: GateStepRunner = (command, cwd, timeoutMs, envOverride
   // Card 6ffee3e2: independent front-anchored capture of test-daemon.mjs's own FAILURES: block — see
   // createFailureBlockTracker's own doc for why this recovers content the trailing ring above cannot.
   const failureBlockTracker = createFailureBlockTracker();
+  const firstFailureWindowTracker = createFirstFailureWindowTracker();
   const capture = (b: Buffer): void => {
     chunks.push(b);
     bytes += b.length;
@@ -658,6 +723,7 @@ export const runGateStep: GateStepRunner = (command, cwd, timeoutMs, envOverride
     while (bytes > OUTPUT_TAIL_BYTES && chunks.length > 1) bytes -= chunks.shift()!.length;
     failingTestTracker.feed(b);
     failureBlockTracker.feed(b);
+    firstFailureWindowTracker.feed(b);
     spill(b);
   };
   const tail = (): string => {
@@ -685,7 +751,7 @@ export const runGateStep: GateStepRunner = (command, cwd, timeoutMs, envOverride
   const resolveOutputTail = (): string =>
     totalBytesSeen <= OUTPUT_TAIL_BYTES
       ? tail()
-      : (failureBlockTracker.result() ?? failingTestTracker.result() ?? "no failure line matched");
+      : (failureBlockTracker.result() ?? firstFailureWindowTracker.result() ?? failingTestTracker.result() ?? "no failure line matched");
   // GIT_TERMINAL_PROMPT=0 — a gateCommand/deployCommand step may run `git push` (or any git op); without
   // this, an uncached-credential push blocks on an interactive prompt until the timeout SIGKILL instead
   // of failing fast (mirrors git/writer.ts and pty/host.ts's same guard). `envOverride` (card 7f96aa09)

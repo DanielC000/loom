@@ -387,7 +387,9 @@ function registerGateStatus(server: McpServer, sessions: SessionService, db: Db,
       "failure) tail that can cut a diagnostic mid-line; the file is never truncated on that account (only " +
       "a much larger, disk-usage-only ceiling can still cap it on a pathological run). Retained on a " +
       "rolling, count-bounded window across the whole daemon — an old op's file may already be gone by the " +
-      "time you read this back; treat a missing file at this path as \"aged out\", not a bug. `note` " +
+      "time you read this back; treat a missing file at this path as \"aged out\", not a bug. On a merge op " +
+      "refused by the ungated landing check (no merge gate ran), `ungatedLandingCheckOpId` names the " +
+      "CHECK's own op (read `gate_status` on it) and `outputFile` is then that check's full-output file. `note` " +
       "is present ONLY while `state` is `queued`/`running` and carries the SAME \"Do NOT poll\" " +
       "guidance `run_gate`'s own not-settled reply already gives: stop calling this tool on a timer, " +
       "`worker_report progress` with `awaiting:\"background\"`, and END your turn — the `[loom:gate-done]`/" +

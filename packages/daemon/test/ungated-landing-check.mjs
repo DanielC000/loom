@@ -566,6 +566,37 @@ try {
     const countsAfter = db.countGateEvents({ projectId: P.projId });
     check("(14) countGateEvents tallies this row under \"error\", never under the generic reject/fail bucket", (countsAfter.byOutcome.error ?? 0) >= 1 && !countsAfter.byOutcome.reject);
   }
+  // ── (15) the rejection names the CHECK's own opId + its spill file — on the notice text, on the returned
+  // result, and on gate_status(mergeOpId) (the check mints its OWN opId, so the merge op's id alone could never
+  // lead to the check's output file) ─────────────────────────────────────────────────────────────────
+  {
+    const P = mk("u15"); makeRepo(P.repo);
+    const db = new Db(); dbs.push(db);
+    const ctx = mkService(db);
+    await seedProject(db, P, { mergeGate: "off", mergeGateInterval: 3, ungatedLandingCheckCommand: "pnpm guards" });
+    const w = await addWorker(db, P, "u15a", { "src/u15a.ts": "export const u15a = 1;\n" });
+    let spillArg;
+    ctx.sessions.runGate = async (command, _cwd, _timeoutMs, _runStep, _env, _spawned, _cancelSignal, _hooks, spillFile) => {
+      ctx.gate.calls++; spillArg = spillFile;
+      return { passed: false, failedStep: "cargo test", failedStatus: 101, steps: [], outputTail: "---- t::x stdout ----\npanicked at src/lib.rs:1:1", outputFile: spillFile };
+    };
+    const v = await confirm(ctx.sessions, P.mgrId, w.workerId);
+    const checkOpId = landingCheckRows(db, P.mgrId)[0]?.detail.opId;
+    check("(15) the check's runGate was handed a spill path named by the CHECK's own opId", typeof spillArg === "string" && typeof checkOpId === "string" && spillArg.includes(checkOpId));
+    check("(15) result carries ungatedLandingCheckOpId === the check's opId (not the merge opId) and its outputFile", v.ungatedLandingCheckFailed === true && v.ungatedLandingCheckOpId === checkOpId && v.opId !== checkOpId && v.outputFile === spillArg);
+    check("(15) the notice text (detailText, which the [loom:merge-rejected] nudge embeds) names the check's opId and its output file", (v.detailText ?? "").includes(`landing-check op ${checkOpId}`) && (v.detailText ?? "").includes(spillArg));
+    const mergeStatus = ctx.sessions.gateStatus(v.opId);
+    check("(15) gate_status(mergeOpId) carries ungatedLandingCheckOpId + outputFile", mergeStatus?.state === "settled" && mergeStatus.ungatedLandingCheckOpId === checkOpId && mergeStatus.outputFile === spillArg, () => JSON.stringify(mergeStatus));
+    const checkStatus = ctx.sessions.gateStatus(checkOpId);
+    check("(15) gate_status(checkOpId) carries the same outputFile", checkStatus?.state === "settled" && checkStatus.outputFile === spillArg, () => JSON.stringify(checkStatus));
+    // negative control: a PASSING landing carries neither field
+    const P2 = mk("u15b"); makeRepo(P2.repo);
+    const ctx2 = mkService(db);
+    await seedProject(db, P2, { mergeGate: "off", mergeGateInterval: 3, ungatedLandingCheckCommand: "pnpm guards" });
+    const w2 = await addWorker(db, P2, "u15b", { "src/u15b.ts": "export const u15b = 1;\n" });
+    const v2 = await confirm(ctx2.sessions, P2.mgrId, w2.workerId);
+    check("(15) NEGATIVE CONTROL: a passing landing has no ungatedLandingCheckOpId", v2.merged === true && v2.ungatedLandingCheckOpId === undefined);
+  }
 } finally {
   for (const d of dbs) { try { d.close(); } catch { /* ignore */ } }
 }
