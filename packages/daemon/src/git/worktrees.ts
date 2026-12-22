@@ -6148,6 +6148,7 @@ export const ASSET_READING_TEST_REPO_PATHS = [
   // own lock's content (lockfileVersion, the root dependency pin, every entry's sha512 integrity, every
   // resolved URL). Editing (or forgetting to regenerate) a committed lock changes what this asserts.
   "packages/daemon/test/npm-pinned-seed-lock-parity.mjs",
+  "packages/daemon/test/orchestrate-preload-line-sync.mjs",
   "packages/daemon/test/platform-dev-flag.mjs",
   "packages/daemon/test/platform-home.mjs",
   "packages/daemon/test/redirect-discoverability.mjs",
