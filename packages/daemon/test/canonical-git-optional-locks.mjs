@@ -10,7 +10,9 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //   (D0/D1/D2) porcelain `git diff` rewrites the index even with GIT_OPTIONAL_LOCKS=0 (positive control); canonicalGit's
 //       diff.autoRefreshIndex=false config stops it for raw diff / diff([base]) / diffSummary([base]), output unchanged.
 //   (S1) skills/assets-git-status.ts's execFileSync status (not routed through canonicalGit) leaves it untouched too.
-//   (K1) positive control: a raw `git status` killed the instant its lock appears leaves the lock behind.
+//   (K1) positive control: a raw `git status` killed the instant its lock appears leaves the lock behind. The lock
+//       window is held open by a stalling clean filter (no timing race; LOOM_TEST_K_FILTER_DELAY_MS=0 shrinks it to
+//       prove K1 really fails when the kill cannot land inside the window).
 //   (K2) the same status through canonicalGit's env never shows the lock at any point before it exits.
 // RED/GREEN: revert git/bounded.ts's `GIT_OPTIONAL_LOCKS` pin in prepareCanonicalEnv, rebuild, re-run —
 // (E1)/(E2)/(B2)/(K2) go RED. Likewise dropping `diff.autoRefreshIndex=false` from CANONICAL_GIT_CONFIG turns
@@ -147,19 +149,46 @@ const ambientWithout = (() => { const e = { ...process.env }; for (const k of Ob
 // ---- (K) kill inside the lock window ---------------------------------------------------------------------
 /** Runs `git status` with `env`, polling for index.lock on every turn of the event loop until the child exits.
  *  `killOnSight` kills it the instant the lock appears. Resolves { seen, lockAfterExit }. */
+// The lock window of a plain status on the big fixture is a few ms wide, so a poll-and-kill LOSES the race on a
+// loaded runner (the release job's K1 failed twice that way). A dedicated small repo makes the window deterministic:
+// a tracked file carries a `clean` filter that stalls, and git runs that filter while refreshing a stat-stale entry
+// — i.e. WHILE it holds index.lock — so the lock is observable for K_FILTER_DELAY_MS no matter how slow the poller is.
+const K_FILTER_DELAY_MS = Number(process.env.LOOM_TEST_K_FILTER_DELAY_MS ?? 600);
+const krepo = mkdtempManaged("loom-optlocks-krepo-");
+const kRun = (...a) => execFileSync("git", ["-C", krepo, ...a], { stdio: "pipe", env: { ...process.env, GIT_OPTIONAL_LOCKS: "0" } }).toString();
+const slowScript = path.join(krepo, ".git", "slow-clean.mjs").replace(/\\/g, "/");
+kRun("init", "-q");
+fs.writeFileSync(slowScript, `setTimeout(() => process.stdin.pipe(process.stdout), ${K_FILTER_DELAY_MS});\n`);
+kRun("config", "user.email", "ol@loom");
+kRun("config", "user.name", "ol");
+kRun("config", "core.autocrlf", "false");
+kRun("config", "filter.slow.clean", `"${process.execPath.replace(/\\/g, "/")}" "${slowScript}"`);
+fs.writeFileSync(path.join(krepo, ".gitattributes"), "slow.txt filter=slow\n");
+fs.writeFileSync(path.join(krepo, "slow.txt"), "a\n");
+kRun("add", "-A");
+kRun("commit", "-q", "-m", "init");
+const kLockPath = path.join(krepo, ".git", "index.lock");
+let kBump = 0;
+function makeKStatStale() {
+  kBump++;
+  const t = new Date(Date.now() + kBump * 5000);
+  fs.utimesSync(path.join(krepo, "slow.txt"), t, t);
+}
+// SIGKILL, not the default SIGTERM: on POSIX git's own SIGTERM handler removes its lock files, so a SIGTERM kill never
+// leaves a stale lock; SIGKILL (like Windows' TerminateProcess, which child.kill() is there) cannot be handled.
 function statusWatchingLock(env, killOnSight) {
   return new Promise((resolve) => {
-    makeStatStale();
-    try { fs.rmSync(lockPath, { force: true }); } catch { /* fixture lock from a previous attempt */ }
-    const child = spawn("git", ["-C", repo, "status", "--porcelain"], { env, stdio: "ignore" });
+    makeKStatStale();
+    try { fs.rmSync(kLockPath, { force: true }); } catch { /* fixture lock from a previous attempt */ }
+    const child = spawn("git", ["-C", krepo, "status", "--porcelain"], { env, stdio: "ignore" });
     let seen = false, exited = false;
     child.on("exit", () => {
       exited = true;
-      resolve({ seen, lockAfterExit: fs.existsSync(lockPath) });
+      resolve({ seen, lockAfterExit: fs.existsSync(kLockPath) });
     });
     const tick = () => {
       if (exited) return;
-      if (!seen && fs.existsSync(lockPath)) { seen = true; if (killOnSight) child.kill(); }
+      if (!seen && fs.existsSync(kLockPath)) { seen = true; if (killOnSight) child.kill("SIGKILL"); }
       setImmediate(tick);
     };
     tick();
@@ -173,9 +202,9 @@ function statusWatchingLock(env, killOnSight) {
     if (r.seen && r.lockAfterExit) control = r; // a kill that raced the exit (lock already renamed away) is not a catch
   }
   check(`K1 (positive control): a raw git status killed the instant its lock appears leaves index.lock behind (caught within ${ATTEMPTS} attempts)`, control !== null);
-  try { fs.rmSync(lockPath, { force: true }); } catch { /* fixture cleanup */ }
+  try { fs.rmSync(kLockPath, { force: true }); } catch { /* fixture cleanup */ }
 
-  const lockedEnv = prepareCanonicalEnv(undefined, repo);
+  const lockedEnv = prepareCanonicalEnv(undefined, krepo);
   let everSeen = false;
   const RUNS = 8;
   for (let i = 0; i < RUNS; i++) {
