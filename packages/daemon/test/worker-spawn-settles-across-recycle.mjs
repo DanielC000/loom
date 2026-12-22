@@ -228,6 +228,12 @@ try {
   mkManager("mgrU"); mkWorker("wU1", "mgrU");
   const callU = await connect("mgrU");
   const spawnUP = callU("worker_spawn", { taskId: mkTask("task U"), agentId: "agentDev", kickoffPrompt: "GO U" });
+  // The spawn must be IN FLIGHT (its claim registered, so past the retired-caller refusal) before the recycle
+  // starts: recycleManager itself awaits two async reads before its synchronous block, so on a host whose
+  // spawn path is slower to reach its claim (Linux) the recycle used to land first and the spawn was
+  // (correctly) refused as retired, which is not the race this section exercises. Event-anchored, not a sleep.
+  for (let i = 0; i < 2000 && inFlightOf("mgrU") === 0; i++) await new Promise((r) => setImmediate(r));
+  check("(G) setup: the spawn is in flight (claim registered) before the recycle starts", inFlightOf("mgrU") === 1);
   const freshU = await svc.recycleManager("mgrU", "continuation for the real-recycle race");
   const spawnU = await spawnUP;
   worktrees.push(spawnU.worktreePath);
