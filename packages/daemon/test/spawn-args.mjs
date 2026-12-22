@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildSpawnArgs, LOOM_PASTED_CONTENT_SYSTEM_PROMPT } from "../dist/pty/host.js";
+import { buildSpawnArgs, noChromeForRole, disallowedToolsForRole, LOOM_PASTED_CONTENT_SYSTEM_PROMPT } from "../dist/pty/host.js";
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -136,6 +136,39 @@ const mcpServers = { "loom-tasks": { type: "http", url: `http://127.0.0.1:${proc
   const args = buildSpawnArgs({ resumeId: "engine-123", settingsPath: "S", mode: "acceptEdits", mcpServers, sessionName: "loom-loom-mgr" });
   check("resume + sessionName (hypothetical): -n still emitted correctly", args[args.indexOf("-n") + 1] === "loom-loom-mgr");
   check("resume + sessionName (hypothetical): still no `--` separator (no prompt)", !args.includes("--"));
+}
+
+// --- `--no-chrome` (Claude in Chrome off) for every Loom-driven role except manager/platform -------
+{
+  const ROLES = ["manager", "worker", "platform", "auditor", "setup", "workspace-auditor", "run", "assistant"];
+  const expectOff = new Set(["manager", "platform"]);
+  for (const role of ROLES) {
+    const noChrome = noChromeForRole(role);
+    check(`noChromeForRole(${role}) is ${!expectOff.has(role)}`, noChrome === !expectOff.has(role));
+    const args = buildSpawnArgs({ settingsPath: "S", mode: "acceptEdits", mcpServers, disallowedTools: disallowedToolsForRole(role), sessionName: "n", noChrome });
+    check(`${role}: --no-chrome ${noChrome ? "present" : "absent"} in argv`, args.includes("--no-chrome") === noChrome);
+    if (noChrome) {
+      const i = args.indexOf("--no-chrome");
+      check(`${role}: --no-chrome sits after the variadic --disallowedTools list and before --strict-mcp-config`,
+        i > args.indexOf("--disallowedTools") && i < args.indexOf("--strict-mcp-config"));
+      check(`${role}: --mcp-config stays the last flag, followed only by its own value`, args.indexOf("--mcp-config") === args.length - 2);
+      // the disallow list must not have swallowed the flag
+      const dis = args.slice(args.indexOf("--disallowedTools") + 1, args.indexOf("-n"));
+      check(`${role}: --disallowedTools values are only tool names (flag not swallowed)`, dis.length > 0 && dis.every((t) => !t.startsWith("-")));
+      check(`${role}: --no-chrome directly follows -n <name>`, args[args.indexOf("-n") + 2] === "--no-chrome");
+    }
+  }
+  check("plain (role-less) session: noChromeForRole is false", noChromeForRole(null) === false && noChromeForRole(undefined) === false);
+  const base = buildSpawnArgs({ settingsPath: "S", mode: "acceptEdits", mcpServers });
+  // The per-role cases above pass `noChrome` into buildSpawnArgs themselves, so they cannot see whether
+  // createPty (the single spawn chokepoint) threads it. Pin that call site (source-text check, with a
+  // control proving the matcher can see the real call).
+  const hostSrc = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "pty", "host.ts"), "utf8");
+  const callLine = hostSrc.split("\n").find((l) => l.includes("const args = buildSpawnArgs({ resumeId: opts.resumeId"));
+  check("(control) createPty's buildSpawnArgs call line is found", !!callLine && callLine.includes("sessionName"));
+  check("createPty threads noChrome: noChromeForRole(opts.role) into buildSpawnArgs", !!callLine && callLine.includes("noChrome: noChromeForRole(opts.role)"));
+  check("noChrome omitted/false: argv byte-identical (no --no-chrome)",
+    JSON.stringify(buildSpawnArgs({ settingsPath: "S", mode: "acceptEdits", mcpServers, noChrome: false })) === JSON.stringify(base) && !base.includes("--no-chrome"));
 }
 
 // --- card 282107e8: --append-system-prompt <LOOM_PASTED_CONTENT_SYSTEM_PROMPT> -------------------

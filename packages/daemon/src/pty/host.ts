@@ -5162,6 +5162,15 @@ export const RESTRICTED_NATIVE_TOOLS: readonly string[] = Object.freeze([
 ]);
 
 /**
+ * True when a spawn of `role` must carry `--no-chrome`: every Loom-driven role except `manager` and
+ * `platform` (which keep Claude in Chrome for the light-page eyeball). A role-less (plain) session is
+ * untouched — an owner-interactive terminal may legitimately use Chrome.
+ */
+export function noChromeForRole(role?: SessionRole | null): boolean {
+  return !!role && role !== "manager" && role !== "platform";
+}
+
+/**
  * The FULL `--disallowedTools` list for a spawn: the role's disallow list ({@link disallowedToolsForRole}
  * — the human-prompt tools, the task-tracking tools, or both) UNIONed (de-duped, role tools first) with
  * {@link RESTRICTED_NATIVE_TOOLS} iff `restrictedTools` is on, with {@link CODESCAPE_WRITE_TOOLS} iff
@@ -5353,6 +5362,12 @@ export function buildSpawnArgs(o: {
    * byte-identical to before this option existed.
    */
   sessionName?: string;
+  /**
+   * `--no-chrome`: turns off Claude in Chrome, which the harness treats as built-in (so
+   * `--strict-mcp-config` does not remove it). Set by the caller via {@link noChromeForRole}. Boolean
+   * flag (no value), so it cannot eat into any variadic list. Absent/false ⇒ byte-identical argv.
+   */
+  noChrome?: boolean;
 }): string[] {
   const args: string[] = [];
   if (o.resumeId) {
@@ -5387,6 +5402,9 @@ export function buildSpawnArgs(o: {
   // Card f9b47cd1 session naming: also BEFORE --strict-mcp-config, so `-n`'s single value can never eat
   // into the variadic `--mcp-config` that follows. Emitted ONLY when present (see this param's doc).
   if (o.sessionName) args.push("-n", o.sessionName);
+  // Boolean flag, emitted after the variadic --disallowedTools (it terminates that list) and before
+  // --strict-mcp-config/--mcp-config, which stays the last real flag.
+  if (o.noChrome) args.push("--no-chrome");
   // Agent-tooling P4: a secret-bearing spawn passes the FILE PATH (never the JSON, never the secret);
   // every other spawn stays the byte-identical inline JSON form (o.mcpConfigPath undefined).
   args.push("--strict-mcp-config", "--mcp-config", o.mcpConfigPath ?? JSON.stringify({ mcpServers: o.mcpServers }));
@@ -10424,7 +10442,7 @@ export class PtyHost {
     // disagree with that block, and never touches `nextCycleAction`/`cycleToMode`/`logLandedMode`'s
     // auto-heal, which stay the untouched backstop for a target that isn't directly expressible and for
     // any later runtime `worker_set_mode` override.
-    const args = buildSpawnArgs({ resumeId: opts.resumeId, fork: opts.fork, forkSessionId: opts.forkSessionId, settingsPath, mode: bootMode, mcpServers, mcpConfigPath, startupPrompt: opts.startupPrompt, model: opts.model, disallowedTools, sessionName });
+    const args = buildSpawnArgs({ resumeId: opts.resumeId, fork: opts.fork, forkSessionId: opts.forkSessionId, settingsPath, mode: bootMode, mcpServers, mcpConfigPath, startupPrompt: opts.startupPrompt, model: opts.model, disallowedTools, sessionName, noChrome: noChromeForRole(opts.role) });
 
     // Card abcf0eba part (a) / 0050a17e: preflight the EXACT command line this spawn is about to hand
     // node-pty — Windows-only (see preflightWindowsCommandLine's doc: POSIX's ARG_MAX is orders of

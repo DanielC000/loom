@@ -6434,6 +6434,10 @@ export const CHANGED_TS_TEXT_SCANNER_REPO_PATHS = [
   "packages/daemon/test/merge-quarantine-1de37538-canonical-repo-paths-parity.mjs",
   "packages/daemon/test/setup-project-init-rest.mjs",
   "packages/daemon/test/setup-templates-rest.mjs",
+  // Raw-reads real src/pty/host.ts TEXT: the createPty buildSpawnArgs call line (first line containing the
+  // call text, so a comment quoting it flips the verdict) and the codex-spawn / buildSpawnArgs region
+  // token-presence controls.
+  "packages/daemon/test/spawn-args.mjs",
   "packages/daemon/test/shell-terminal.mjs",
   "packages/daemon/test/skill-edit.mjs",
   // Card bafc68e7 (Code Review correction, same day — an earlier version of this guard wrongly claimed
