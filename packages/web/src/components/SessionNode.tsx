@@ -1,6 +1,6 @@
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import type { SessionListItem } from "@loom/shared";
-import { contextWindowForModel, CONTEXT_WARN_RATIO } from "@loom/shared";
+import { resolveContextWindow, CONTEXT_WARN_RATIO } from "@loom/shared";
 import { api, workerDiffQuery } from "../lib/api";
 import { useAtlasNodeHeadSlot } from "../lib/atlasNodeHead";
 import { plural } from "../lib/atlasHome";
@@ -38,7 +38,7 @@ import { color, font, fs } from "../theme";
  */
 export type SessionNodeRow = Pick<SessionListItem, "id"> &
   Partial<Pick<SessionListItem,
-    "role" | "busy" | "harness" | "projectId" | "projectName" | "agentName" | "taskId" | "model" | "ctxInputTokens" | "ctxTurns" | "gen" | "processState" | "modalHold" | "contextExhaustedAt">>;
+    "role" | "busy" | "harness" | "projectId" | "projectName" | "agentName" | "taskId" | "model" | "ctxInputTokens" | "ctxWindowTokens" | "ctxTurns" | "gen" | "processState" | "modalHold" | "contextExhaustedAt">>;
 
 /**
  * Live-or-starting: the states in which this session still has a pty to reach. Everything the node
@@ -55,7 +55,7 @@ function isLiveish(s: SessionNodeRow): boolean {
 function ctxReadout(s: SessionNodeRow) {
   const ctx = s.ctxInputTokens ?? 0;
   if (ctx <= 0) return null;
-  const window = contextWindowForModel(s.model);
+  const window = resolveContextWindow(s.model, s.ctxWindowTokens);
   const pct = window > 0 ? Math.round((ctx / window) * 100) : 0;
   return (
     // One unbreakable unit (card 4f62b5cb): split across two lines at phone width, its second line ran

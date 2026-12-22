@@ -5,7 +5,7 @@ import path from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
-import { contextWindowForModel, contextPercentFor, resolveConfig, resolveProfile, QUESTION_STATES, QUESTION_TYPES, type SessionRole, type KanbanColumn, type Session, type OrchestrationEvent, type GateType } from "@loom/shared";
+import { resolveContextWindow, contextPercentFor, resolveConfig, resolveProfile, QUESTION_STATES, QUESTION_TYPES, type SessionRole, type KanbanColumn, type Session, type OrchestrationEvent, type GateType } from "@loom/shared";
 import { QUESTION_ASK_INPUT_SHAPE, buildQuestionAsk, finalizeQuestionAsk, appendQuestionAskedEvent, pullQuestionsForAgent, pullResultNote, auditRequestItem, pageRequests, cancelQuestionForAgent, amendQuestionForAgent, resolveQuestionForAgent, resolveOwnerTextForQuestionResolve, applySupersede, noticeOwnerActionAdvisory } from "./questionTool.js";
 import { DEFAULT_REQUESTS_LIST_CAP } from "./audit.js";
 // Card 40f4cae9 — the `fields:[...]` projection carried forward from `tasks_list` (card 23fde5f8): reuse
@@ -1709,7 +1709,7 @@ export class OrchestrationMcpRouter {
       const agent = s?.agentId ? this.db.getAgent(s.agentId) : undefined;
       const profile = agent?.profileId ? this.db.getProfile(agent.profileId) : undefined;
       const model = profile?.model ?? null;
-      const contextWindow = contextWindowForModel(model);
+      const contextWindow = resolveContextWindow(model, s?.ctxWindowTokens);
       return {
         loomSessionId, engineSessionId,
         ctxInputTokens: null, contextWindow, pct: null, model, measuredAt, gateCommand, ...(mergeGate ? { mergeGate } : {}), columns, measured: false,
@@ -1725,7 +1725,7 @@ export class OrchestrationMcpRouter {
       };
     }
     const model = s?.model ?? null;
-    const contextWindow = contextWindowForModel(model);
+    const contextWindow = resolveContextWindow(model, s?.ctxWindowTokens);
     return {
       loomSessionId,
       engineSessionId,
@@ -3155,7 +3155,8 @@ export class OrchestrationMcpRouter {
     // modalHold (card 91d182c6) is excluded too: a REST/WS projection for the human session page, never a DB
     // row column; agents already read the same hold as `midSessionModalSince` below. drainBlock (card c0990900)
     // likewise: a human-page projection of in-memory drain state, never a row column.
-    const SESSION_ROW_FIELDS: Record<Exclude<keyof Session, "pendingMerge" | "reachedReadyAt" | "forcedPlain" | "humanInteractive" | "cutBaseSha" | "reviewOfTaskId" | "codexProvider" | "modalHold" | "drainBlock" | "mailAccess">, 1> = {
+    // ctxWindowTokens is excluded too: an INPUT to the derived `ctxPct`/`contextWindow` agents already read.
+    const SESSION_ROW_FIELDS: Record<Exclude<keyof Session, "pendingMerge" | "reachedReadyAt" | "forcedPlain" | "humanInteractive" | "cutBaseSha" | "reviewOfTaskId" | "codexProvider" | "modalHold" | "drainBlock" | "mailAccess" | "ctxWindowTokens">, 1> = {
       id: 1, projectId: 1, agentId: 1, engineSessionId: 1, title: 1, cwd: 1, processState: 1,
       resumability: 1, busy: 1, createdAt: 1, lastActivity: 1, lastError: 1, role: 1,
       parentSessionId: 1, taskId: 1, worktreePath: 1, branch: 1, reviewBaseSha: 1, repoKey: 1,
@@ -3202,7 +3203,7 @@ export class OrchestrationMcpRouter {
           // so a manager reads the recycle-relevant number directly instead of computing the ratio by
           // hand from ctxInputTokens+model. Null structurally for a codex-harness worker too (no
           // hook-based capture on that harness — see codex-adapter.ts's own doc).
-          ctxPct: contextPercentFor(w.ctxInputTokens, w.model),
+          ctxPct: contextPercentFor(w.ctxInputTokens, w.model, w.ctxWindowTokens),
           // Card c5b234aa — see ctxMidTurnFields's own doc: tells a reader whether this ctxInputTokens
           // reading was taken DURING the turn that's still running (fresh) or carried over from before it
           // started (potentially stale — the exact gap card 8c7dfc65 exists to close).
@@ -3374,7 +3375,7 @@ export class OrchestrationMcpRouter {
           busy: false,
           branch: w.branch ?? null,
           ctxInputTokens: w.ctxInputTokens ?? null,
-          ctxPct: contextPercentFor(w.ctxInputTokens, w.model),
+          ctxPct: contextPercentFor(w.ctxInputTokens, w.model, w.ctxWindowTokens),
           // busy:false forced above (this worker already exited) — mirror that here rather than reading
           // w.busy, so ctxMidTurn is deterministically false for this row regardless of stale DB state.
           ...ctxMidTurnFields({ busy: false, ctxUpdatedAt: w.ctxUpdatedAt, lastActivity: w.lastActivity }),
@@ -3686,7 +3687,7 @@ export class OrchestrationMcpRouter {
         return ok({
           ...projectSessionRowFields(w),
           // Card 808ee811 — see fleetView's identical field for the full doc.
-          ctxPct: contextPercentFor(w.ctxInputTokens, w.model),
+          ctxPct: contextPercentFor(w.ctxInputTokens, w.model, w.ctxWindowTokens),
           // Card c5b234aa — see ctxMidTurnFields's own doc (fleetView); `ctxUpdatedAt` is already present
           // above via projectSessionRowFields, so only the derived boolean is added here (no ctxMeasuredAt
           // duplicate of a field this response already carries).

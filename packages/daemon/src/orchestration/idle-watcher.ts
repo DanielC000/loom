@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { resolveConfig, contextWindowForModel, columnKeyForRole } from "@loom/shared";
+import { resolveConfig, resolveContextWindow, columnKeyForRole } from "@loom/shared";
 import type { OrchestrationEventKind, Task } from "@loom/shared";
 import type { Db } from "../db.js";
 import type { OrchestrationControl } from "./control.js";
@@ -501,7 +501,7 @@ export class IdleWatcher {
       // already computed above as cfg) so idle precedence never disagrees with the recycle trigger.
       const effectiveRecycleRatio = recycleRatio > 0 ? recycleRatio : cfg.recycleAtContextRatio;
       if (effectiveRecycleRatio > 0 && m.ctxInputTokens != null) {
-        if (m.ctxInputTokens / contextWindowForModel(m.model) >= effectiveRecycleRatio) {
+        if (m.ctxInputTokens / resolveContextWindow(m.model, m.ctxWindowTokens) >= effectiveRecycleRatio) {
           this.logSkipIfChanged(m.id, "recycle-pending");
           continue;
         }

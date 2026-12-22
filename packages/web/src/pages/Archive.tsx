@@ -264,7 +264,7 @@ function ArchiveRow({ s, selected, onSelect, onRestore, restoring, onDelete, del
             A session that never completed a turn has NO reading at all: that renders as an explicit "—",
             never as an empty meter or 0%, so "never measured" stays distinguishable from a measured 0%. */}
         <Chip label="context" value={
-          <ContextUsage ctxInputTokens={s.ctxInputTokens} model={s.model}
+          <ContextUsage ctxInputTokens={s.ctxInputTokens} model={s.model} ctxWindowTokens={s.ctxWindowTokens}
             unmeasured={<span title="Never measured — this session completed no turn, so no context reading was ever recorded. Not the same as 0%." style={{ color: color.text3 }}>—</span>} />
         } />
         <Chip label="created" value={ts(s.createdAt)} />

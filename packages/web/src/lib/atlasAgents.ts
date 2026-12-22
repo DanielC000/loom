@@ -128,7 +128,7 @@ export function splitRoster(
  * would be a second rule that drifts from it silently.
  */
 export function sessionVitals(s: SessionListItem): string {
-  const pct = contextPercentFor(s.ctxInputTokens, s.model);
+  const pct = contextPercentFor(s.ctxInputTokens, s.model, s.ctxWindowTokens);
   return [
     s.gen ? `gen ${s.gen}` : null,
     s.ctxTurns ? `${s.ctxTurns} turns` : null,

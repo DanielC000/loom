@@ -96,7 +96,9 @@ export const DEFAULT_SESSION_SUMMARY_CAP = 50;
 // @decision 2ef54430 — codexProvider excluded too, same posture: internal spawn plumbing (a connection reference).
 // modalHold (card 91d182c6) excluded too: a REST/WS projection for the human session page, never a DB row column.
 // drainBlock (card c0990900) excluded for the same reason.
-const SESSION_LIST_FIELDS: Record<Exclude<keyof SessionListItem, "reachedReadyAt" | "forcedPlain" | "humanInteractive" | "cutBaseSha" | "reviewOfTaskId" | "codexProvider" | "modalHold" | "drainBlock" | "mailAccess">, 1> = {
+// ctxWindowTokens excluded too: the engine-reported window is an input to the derived ctxPct/contextWindow
+// agents already read, not a field of its own on this view.
+const SESSION_LIST_FIELDS: Record<Exclude<keyof SessionListItem, "reachedReadyAt" | "forcedPlain" | "humanInteractive" | "cutBaseSha" | "reviewOfTaskId" | "codexProvider" | "modalHold" | "drainBlock" | "mailAccess" | "ctxWindowTokens">, 1> = {
   id: 1, projectId: 1, agentId: 1, engineSessionId: 1, title: 1, cwd: 1, processState: 1,
   resumability: 1, busy: 1, createdAt: 1, lastActivity: 1, lastError: 1, role: 1,
   parentSessionId: 1, taskId: 1, worktreePath: 1, branch: 1, reviewBaseSha: 1, repoKey: 1,

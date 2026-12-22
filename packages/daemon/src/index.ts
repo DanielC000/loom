@@ -591,6 +591,7 @@ async function main(): Promise<void> {
     // Card 9249904c: reconcile()'s heal re-asserts the column through this write-only path.
     onBusyRepersist: (sessionId, busy) => sessions.repersistBusyColumn(sessionId, busy),
     onContextStats: (sessionId, s) => db.setContextCounters(sessionId, { ctxInputTokens: s.inputTokens, ctxTurns: s.turns, model: s.model }),
+    onContextWindowReported: (sessionId, raw) => { db.setContextWindowTokens(sessionId, raw); },
     // Card 343441bd: persist the completed-turn counter — see PtyHostEvents.onTurnCompleted's doc for scope.
     // Card 48e8d289: the zero-reply detector's check, scoped to companion sessions (a no-op for every
     // other session — see checkCompanionReplyHealth's own doc). Runs AFTER incrementTurnSeq so it reads

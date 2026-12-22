@@ -4793,6 +4793,10 @@ export interface PtyHostEvents {
   onBusyRepersist?(sessionId: string, busy: boolean): void;
   /** Persist measured engine-context occupancy, refreshed at each turn boundary (Stop). */
   onContextStats(sessionId: string, stats: ContextStats): void;
+  /** Persist the engine-reported context window (`context_window.context_window_size` on a hook payload).
+   *  Called with the RAW, untrusted value; the implementer validates (sanitizeHookContextWindow). Optional so
+   *  an implementer without it is simply a no-op (the model table stays the only source). */
+  onContextWindowReported?(sessionId: string, rawWindow: unknown): void;
   /** @decision 343441bd — onTurnCompleted fires once per turn, excluded from the file's other 5
    *  setBusy(false) sites (never-confirmed-started, redirect settle, 2 usage-cap parks) to avoid a false
    *  staleDirective fire.
@@ -10648,11 +10652,24 @@ export class PtyHost {
     // event for a subagent's own file access, plus several common base fields (session_id, transcript_path,
     // cwd, scratchpad_dir, prompt_id, permission_mode, effort) this daemon deliberately does NOT read or
     // store for this event (see the InstructionsLoaded case below for why).
-    hook: { hook_event_name?: string; session_id?: string; error?: string; error_details?: unknown; resetsAt?: number; prompt?: string; tool_name?: string; agent_id?: string; agent_type?: string; tool_use_id?: string; file_path?: string; memory_type?: string; load_reason?: string; globs?: string[]; trigger_file_path?: string; parent_file_path?: string },
+    hook: { hook_event_name?: string; session_id?: string; error?: string; error_details?: unknown; resetsAt?: number; prompt?: string; tool_name?: string; agent_id?: string; agent_type?: string; tool_use_id?: string; file_path?: string; memory_type?: string; load_reason?: string; globs?: string[]; trigger_file_path?: string; parent_file_path?: string; context_window?: { context_window_size?: unknown } | null },
   ): void {
     const live = this.live.get(sessionId);
     if (!live) return;
     if (live.kind !== "claude") return; // shells/canned entries have no hook relay; the busy/readiness machine is Claude-only
+    // Engine-reported context window (claude >= 2.1.345 carries `context_window.context_window_size` on
+    // Stop/tool hooks). Synchronous, isolated from the M2 window (a single sync UPDATE, no await), and
+    // never allowed to throw into the hook path. A sub-agent's own hook (agent_id set) is skipped: it may
+    // run a different model, so its window is not this session's.
+    const rawWindow = hook.context_window && typeof hook.context_window === "object" ? hook.context_window.context_window_size : undefined;
+    if (rawWindow !== undefined && hook.agent_id == null) {
+      try {
+        this.events.onContextWindowReported?.(sessionId, rawWindow);
+      } catch (err) {
+        // eslint-disable-next-line no-console
+        console.error(`[context-window] ${sessionId} onContextWindowReported threw — swallowed: ${(err as Error)?.message ?? String(err)}`);
+      }
+    }
     // Card 01160ae3: ANY hook delivery proves the engine is past the pre-SessionStart boot window, even
     // when SessionStart itself was missed — see anyHookObserved's own doc comment on Live.
     // @decision b1da256d — never move this fire site into `case "SessionStart":` — capture the

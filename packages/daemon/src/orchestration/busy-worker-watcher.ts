@@ -190,7 +190,7 @@ export class BusyWorkerWatcher {
       const n = Math.round(busyForMin);
       // Card c5b234aa: the mid-turn sampler keeps `w.ctxInputTokens` fresh WHILE this worker is still
       // busy (not just at its last Stop), so this reads the LIVE occupancy, not a stale pre-turn one.
-      const ctxPct = contextPercentFor(w.ctxInputTokens, w.model);
+      const ctxPct = contextPercentFor(w.ctxInputTokens, w.model, w.ctxWindowTokens);
       db.appendEvent({
         id: randomUUID(), ts: nowIso, managerSessionId: managerId, workerSessionId: w.id,
         taskId: w.taskId ?? null, kind: "worker_stuck",

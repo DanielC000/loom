@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link, Navigate, useLocation } from "react-router-dom";
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { contextWindowForModel, resolveConfig, type OrchestrationEvent, type SessionListItem } from "@loom/shared";
+import { resolveContextWindow, resolveConfig, type OrchestrationEvent, type SessionListItem } from "@loom/shared";
 import { api } from "../lib/api";
 import { useActiveProject } from "../lib/activeProject";
 import { useAttention, usePendingDecisionsBySession } from "../lib/attention";
@@ -391,7 +391,7 @@ export default function ProjectHome() {
   const hiddenTermRows = termRows.length - visibleTermRows.length;
   const cellFor: (row: { session: SessionListItem }) => RosterCell = ({ session: s }) => {
     const ctx = s.ctxInputTokens ?? 0;
-    const ratio = ctx > 0 ? ctx / contextWindowForModel(s.model) : 0;
+    const ratio = ctx > 0 ? ctx / resolveContextWindow(s.model, s.ctxWindowTokens) : 0;
     const e = lastEvents.get(s.id);
     return {
       state: sessionStatus(s, decisions.has(s.id)),
@@ -703,7 +703,7 @@ function FleetList({ managers, workers }: { managers: SessionListItem[]; workers
 function ContextList({ sessions, recycleAt }: { sessions: SessionListItem[]; recycleAt: number }) {
   const rows = sessions
     .filter((s) => (s.ctxInputTokens ?? 0) > 0)
-    .map((s) => ({ s, ratio: (s.ctxInputTokens ?? 0) / contextWindowForModel(s.model) }))
+    .map((s) => ({ s, ratio: (s.ctxInputTokens ?? 0) / resolveContextWindow(s.model, s.ctxWindowTokens) }))
     .sort((a, b) => b.ratio - a.ratio);
   if (rows.length === 0) return <BandEmpty>No live session is reporting context yet.</BandEmpty>;
   return (

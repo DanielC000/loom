@@ -6,7 +6,7 @@ import { Ajv } from "ajv";
 import { mapWithConcurrency } from "../concurrency.js";
 import {
   resolveConfig, resolveMergeGateCadence, parseTasklessGuardedPaths, resolveProfile, columnKeyForRole, DEFAULT_TASK_PRIORITY, resolveCodescapeConfig, resolveCodescapeIntegrationPath,
-  usesOrchestrationMcp, contextPercentFor, contextWindowForModel, PROFILE_SPAWNABLE_ROLES,
+  usesOrchestrationMcp, contextPercentFor, resolveContextWindow, PROFILE_SPAWNABLE_ROLES,
   type Session, type StopMode, type OrchestrationEvent, type OrchestrationEventKind, type Task, type Project, type Profile,
   type Agent, type SessionRole, type ResolvedConfig, type PermissionPolicy, type Schedule,
   type AgentRun, type ColumnRole, type KanbanColumn, type DeliveryStatus, type CapabilityGrant,
@@ -12154,10 +12154,10 @@ export class SessionService {
       }
       return { sourceCtxPct: null };
     }
-    const pct = contextPercentFor(src.ctxInputTokens, src.model);
+    const pct = contextPercentFor(src.ctxInputTokens, src.model, src.ctxWindowTokens);
     const project = this.db.getProject(src.projectId);
     const ratio = project ? resolveConfig(project.config).orchestration.workerContextWarnRatio : 0;
-    if (ratio > 0 && src.ctxInputTokens / contextWindowForModel(src.model) >= ratio) {
+    if (ratio > 0 && src.ctxInputTokens / resolveContextWindow(src.model, src.ctxWindowTokens) >= ratio) {
       return {
         sourceCtxPct: pct,
         contextWarning: `source worker's context is at ${pct}% and the fork inherits all of it: every revived turn re-reads that history — prefer a fresh worker_spawn (project memory carries the knowledge) unless this follow-up genuinely needs that conversation`,
@@ -13608,10 +13608,10 @@ export class SessionService {
     if (!project) return undefined;
     const ratio = resolveConfig(project.config).orchestration.workerContextWarnRatio;
     if (ratio <= 0) return undefined;
-    const window = contextWindowForModel(worker.model);
+    const window = resolveContextWindow(worker.model, worker.ctxWindowTokens);
     const r = worker.ctxInputTokens / window;
     if (r < ratio) return undefined;
-    const pct = contextPercentFor(worker.ctxInputTokens, worker.model);
+    const pct = contextPercentFor(worker.ctxInputTokens, worker.model, worker.ctxWindowTokens);
     return `worker at ${pct}%: recycle it before sending a large round`;
   }
 
@@ -17971,7 +17971,7 @@ export class SessionService {
         // null when unmeasured (a codex-harness worker structurally never sets ctxInputTokens — see
         // codex-adapter.ts's own doc) — never a silent 0, which would misread as a fresh seat.
         ctxInputTokens: worker.ctxInputTokens ?? null,
-        ctxPct: contextPercentFor(worker.ctxInputTokens, worker.model),
+        ctxPct: contextPercentFor(worker.ctxInputTokens, worker.model, worker.ctxWindowTokens),
         // Card 8d158088: recorded ONLY on a positive confirmation — see this method's own doc on
         // `subagentAttribution` above for why "unknown"/"ambiguous"/"confirmed-main" are never surfaced.
         ...(isConfirmedSubagent(report.subagentAttribution?.state)
@@ -18005,7 +18005,7 @@ export class SessionService {
       // Card 808ee811: surfaced in the SAME nudge the manager reads at the clean-seam moment it decides
       // continue-vs-recycle — never a bare 0 for an unmeasured (e.g. codex-harness) worker, which would
       // misread as a fresh seat and invert that decision.
-      const ctxPctAtReport = contextPercentFor(worker.ctxInputTokens, worker.model);
+      const ctxPctAtReport = contextPercentFor(worker.ctxInputTokens, worker.model, worker.ctxWindowTokens);
       framed += ctxPctAtReport != null
         ? ` | ctx: ${ctxPctAtReport}% (${worker.ctxInputTokens} tokens)`
         : " | ctx: unknown";

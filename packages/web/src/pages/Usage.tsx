@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import type { SessionListItem, UsageHistory, UsageHistoryTotals, UsageHistoryAgent, UsageHistoryProject, SessionUsageHistory, SessionUsageAgent, SessionUsageProject, SessionUsageDay, SessionUsageSession } from "@loom/shared";
-import { contextWindowForModel, CONTEXT_WARN_RATIO } from "@loom/shared";
+import { resolveContextWindow, CONTEXT_WARN_RATIO } from "@loom/shared";
 import { api } from "../lib/api";
 import { useActiveProject } from "../lib/activeProject";
 import { bySessionActivity, mostRecentActivity, shortModel } from "../lib/sessions";
@@ -68,7 +68,7 @@ function estContextCost(ctx: number, model?: string | null): number | null {
 
 function occupancy(s: SessionListItem): number {
   const ctx = s.ctxInputTokens ?? 0;
-  const win = contextWindowForModel(s.model);
+  const win = resolveContextWindow(s.model, s.ctxWindowTokens);
   return win > 0 ? ctx / win : 0;
 }
 function occupancyTone(s: SessionListItem): Tone {
@@ -229,7 +229,7 @@ export default function Usage() {
 // ── Live-occupancy row (unchanged behaviour) ─────────────────────────────────────
 function UsageRow({ s, showProject }: { s: SessionListItem; showProject?: boolean }) {
   const ctx = s.ctxInputTokens ?? 0;
-  const win = contextWindowForModel(s.model);
+  const win = resolveContextWindow(s.model, s.ctxWindowTokens);
   // Unknown models fall back to the 200k default window, so a session on a larger real window can
   // measure >100% (seen up to 456%). Clamp the readout to 100% to match the already-clamped Meter bar,
   // and flag the overflow with a trailing "+" rather than printing a bug-looking 456%.

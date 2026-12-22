@@ -1014,6 +1014,13 @@ export interface Session {
   ctxInputTokens?: number | null;   // measured engine context occupancy (last-assistant usage)
   ctxTurns?: number | null;
   /**
+   * The context-window size (tokens) the ENGINE itself last reported on a hook payload
+   * (`context_window.context_window_size`), validated by `sanitizeHookContextWindow`. Preferred over the
+   * model-name table (`contextWindowForModel`) wherever a context percentage is computed; `null` until a
+   * hook carrying it arrives (older engines, codex) — the table is the fallback then.
+   */
+  ctxWindowTokens?: number | null;
+  /**
    * Count of COMPLETED worker turns — bumped ONCE per real Stop/StopFailure (the daemon's `onTurnCompleted`
    * callback), never on the other setBusy(false) sites (a stuck/wedged/never-started submit). Distinct
    * from `ctxTurns`, which is a context-WINDOW-occupancy meter, not a turn-sequence counter. Powers the
@@ -5150,9 +5157,33 @@ export function contextWindowForModel(model?: string | null): number {
  * `ctxPct` and worker_report's manager-facing notification/event, so the same rounding rule can't drift
  * between the two surfaces.
  */
-export function contextPercentFor(tokens?: number | null, model?: string | null): number | null {
+export function contextPercentFor(tokens?: number | null, model?: string | null, hookWindow?: number | null): number | null {
   if (tokens == null) return null;
-  return Math.round((tokens / contextWindowForModel(model)) * 100);
+  return Math.round((tokens / resolveContextWindow(model, hookWindow)) * 100);
+}
+
+/** Sane bounds for an engine-reported context window (tokens). */
+export const HOOK_CONTEXT_WINDOW_MIN = 1_000;
+export const HOOK_CONTEXT_WINDOW_MAX = 10_000_000;
+
+/**
+ * Validate an engine-written hook value (`context_window.context_window_size`) — still untrusted input.
+ * Returns the value only for a finite positive safe INTEGER within [MIN, MAX]; anything else → `null`
+ * (so the caller ignores it and the model table stays in force).
+ */
+export function sanitizeHookContextWindow(v: unknown): number | null {
+  if (typeof v !== "number" || !Number.isSafeInteger(v)) return null;
+  if (v < HOOK_CONTEXT_WINDOW_MIN || v > HOOK_CONTEXT_WINDOW_MAX) return null;
+  return v;
+}
+
+/**
+ * The window to size a session's context % against: the engine's own hook-reported window when it
+ * validates, else the model-name table. EVERY percentage/ratio site should resolve through this (or
+ * `contextPercentFor`) — never `contextWindowForModel` directly for a session that may carry a hook value.
+ */
+export function resolveContextWindow(model?: string | null, hookWindow?: number | null): number {
+  return sanitizeHookContextWindow(hookWindow) ?? contextWindowForModel(model);
 }
 
 // ── Merge-gate interval (card 6f13746c) ──────────────────────────────────────────────────────────────

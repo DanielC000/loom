@@ -2,7 +2,7 @@ import { useState, type CSSProperties, type MouseEvent, type ReactNode } from "r
 import { Link, useNavigate } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { SessionListItem, OrchestrationEvent } from "@loom/shared";
-import { contextWindowForModel, CONTEXT_WARN_RATIO } from "@loom/shared";
+import { resolveContextWindow, CONTEXT_WARN_RATIO } from "@loom/shared";
 import { api } from "../lib/api";
 import { attentionKindLabel, isRateLimited, isAnswerableRequest, usePendingDecisionsBySession, type AttentionItem, type PendingDecision } from "../lib/attention";
 import { fleetRollup, workerBuckets, capArchived, ARCHIVED_ONLY_CAP, WAITING_ON_YOU, type ArchivedOnlyProject } from "../lib/fleet";
@@ -274,14 +274,15 @@ function SnoozeButton({ questionId }: { questionId: string }) {
 // is final, so "never measured" is real information there. A MEASURED zero still renders as a real 0%
 // meter under both policies, so the two states stay distinguishable on screen — and measured zeros do
 // occur in practice, they are not a hypothetical.
-export function ContextUsage({ ctxInputTokens, model, unmeasured = null }: {
+export function ContextUsage({ ctxInputTokens, model, ctxWindowTokens, unmeasured = null }: {
   ctxInputTokens?: number | null;
   model?: string | null;
+  ctxWindowTokens?: number | null;
   unmeasured?: ReactNode;
 }) {
   if (ctxInputTokens == null) return <>{unmeasured}</>;
   const ctx = ctxInputTokens;
-  const win = contextWindowForModel(model);
+  const win = resolveContextWindow(model, ctxWindowTokens);
   const hot = ctx > win * CONTEXT_WARN_RATIO;
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }} title={`${ctx.toLocaleString()} input tokens · ${Math.round((ctx / win) * 100)}% of the ${(win / 1000).toFixed(0)}k window`}>
@@ -328,7 +329,7 @@ export function FleetRow({ s, star }: { s: SessionListItem; star?: boolean }) {
       {s.branch && <Chip label="branch" value={s.branch} tone="muted" />}
       {/* A LIVE row hides both "no reading yet" AND a measured zero — neither is worth the width on a
           dense, fast-moving row (the Archive, where a session is final, treats them differently). */}
-      {ctx > 0 && <ContextUsage ctxInputTokens={s.ctxInputTokens} model={s.model} />}
+      {ctx > 0 && <ContextUsage ctxInputTokens={s.ctxInputTokens} model={s.model} ctxWindowTokens={s.ctxWindowTokens} />}
     </div>
   );
 }
@@ -346,7 +347,7 @@ export function worstContext(sessions: SessionListItem[]): { ctx: number; window
   for (const s of sessions) {
     const c = s.ctxInputTokens ?? 0;
     if (c <= 0) continue;
-    const w = contextWindowForModel(s.model);
+    const w = resolveContextWindow(s.model, s.ctxWindowTokens);
     const r = c / w;
     if (r > ratio) { ratio = r; ctx = c; window = w; }
   }

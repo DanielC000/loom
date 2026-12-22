@@ -133,7 +133,7 @@ import { COUNTED_SEND_OUTCOMES, MAIL_DRAFTS_MAX_PER_HOUR, MAIL_REFUSALS_LOGGED_M
 import { emptyMergeGateState, type MergeGateState } from "./orchestration/merge-gate-interval.js";
 import { clampRateLimitDeadline } from "./orchestration/usage-limit.js";
 import type { ComputeHostRow, HostJobRow, HostRole, JobArgSpec, ProjectHostSettingRow } from "./hosts/types.js";
-import { unionConnections, unionCapabilities, SSH_APPROVAL_ACTION_PREFIX, parseCardPolicies, stripRetiredPlatformConfigKeys } from "@loom/shared";
+import { unionConnections, unionCapabilities, SSH_APPROVAL_ACTION_PREFIX, parseCardPolicies, stripRetiredPlatformConfigKeys, sanitizeHookContextWindow } from "@loom/shared";
 import { isOwnerHeldTaskTitle, describeCron, cacheHitRatio, maskSessionEnvRecord, redactAlertWebhookInConfig, isProjectMemoryExpired, projectedAttachmentKind } from "@loom/shared";
 import { mintApiKey, parseApiKey, verifySecret, mintPairingCode as mintPairingToken, mintGatewayToken, parseGatewayToken } from "./keys/hash.js";
 import { computeFailureUpdate, isLockedOut, type LockoutState } from "./security/lockout.js";
@@ -2527,6 +2527,11 @@ const SESSION_ADDED_COLUMNS: Record<string, string> = {
   // Nullable, no DEFAULT: every legacy row backfills to NULL = "not exhausted". No index references
   // this column.
   context_exhausted_at: "TEXT",
+  // Engine-reported context window (tokens) from the hook payload's `context_window.context_window_size`,
+  // validated by sanitizeHookContextWindow before it is written. Nullable, no DEFAULT: legacy rows and
+  // sessions whose engine never reports it (codex, older claude) stay NULL = fall back to the model table.
+  // No index references this column.
+  ctx_window_tokens: "INTEGER",
 };
 
 /** Columns added to `projects` after phase-1; applied to existing DBs by migrateProjects(). */
@@ -9002,6 +9007,19 @@ export class Db {
   static readonly CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX = CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX;
 
   /**
+   * Persist the engine-reported context window. Re-validates (defence in depth: a bogus value is ignored,
+   * never written) and writes only on change, so the high-frequency hook path does no redundant UPDATE.
+   * Returns true when a row was written.
+   */
+  setContextWindowTokens(id: string, window: unknown): boolean {
+    const w = sanitizeHookContextWindow(window);
+    if (w == null) return false;
+    const r = this.db.prepare("UPDATE sessions SET ctx_window_tokens = ? WHERE id = ? AND ctx_window_tokens IS NOT ?").run(w, id, w);
+    if (r.changes > 0) this.notifySessionChanged(id);
+    return r.changes > 0;
+  }
+
+  /**
    * Card 66ff7321 — stamp (or clear, passing `exhaustedAt: null`) a session's terminal
    * context-exhaustion mark + human-readable lastError. Mirrors {@link setRateLimitedUntil}'s shape.
    * Bumps last_activity so the UI reflects the change.
@@ -13535,6 +13553,7 @@ function toSession(r0: unknown): Session {
     rateLimitDeadline: (r.rate_limit_deadline as string) ?? null,
     rateLimitBailedAt: (r.rate_limit_bailed_at as string) ?? null,
     contextExhaustedAt: (r.context_exhausted_at as string) ?? null,
+    ctxWindowTokens: (r.ctx_window_tokens as number) ?? null,
     archivedAt: (r.archived_at as string) ?? null,
     // @decision 963462f5 — genuine TRI-STATE: NULL must stay null (legacy/unknown), never collapse to
     // false like the NOT-NULL boolean columns above.

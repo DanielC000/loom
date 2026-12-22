@@ -5,7 +5,7 @@
 // @decision dd5c8724 — the track is inferred web-side and cannot see pre-recycle reports or in-turn
 // activity; never present it as authoritative. Mapping and limits: `workerLaneStep` below.
 import type { GateRun, OrchestrationEvent, SessionListItem } from "@loom/shared";
-import { contextWindowForModel, CONTEXT_WARN_RATIO } from "@loom/shared";
+import { resolveContextWindow, CONTEXT_WARN_RATIO } from "@loom/shared";
 import { hasPendingMergeRequest } from "./cardWorker";
 import type { Tone } from "../theme";
 
@@ -25,7 +25,7 @@ export const LANE_STEP_LABEL: Record<LaneStep, string> = {
 /** The fields of a session row the lane reads. Narrowed so a test can build one by hand. */
 export type LaneWorker = Pick<SessionListItem, "id" | "processState" | "busy" | "createdAt"> &
   Partial<Pick<SessionListItem,
-    "taskId" | "turnSeq" | "ctxTurns" | "rateLimitedUntil" | "pendingMerge" | "ctxInputTokens" | "model" |
+    "taskId" | "turnSeq" | "ctxTurns" | "rateLimitedUntil" | "pendingMerge" | "ctxInputTokens" | "model" | "ctxWindowTokens" |
     "role" | "parentSessionId" | "archivedAt" | "agentName" | "branch">>;
 
 export interface LaneReport {
@@ -142,10 +142,10 @@ export function workerLaneGate(w: LaneWorker, gates: readonly GateRun[] | undefi
 }
 
 /** Context occupancy as a whole percent, plus whether it is past the warn ratio; null when unmeasured. */
-export function workerLaneCtx(w: Pick<LaneWorker, "ctxInputTokens" | "model">): { pct: number; warn: boolean } | null {
+export function workerLaneCtx(w: Pick<LaneWorker, "ctxInputTokens" | "model" | "ctxWindowTokens">): { pct: number; warn: boolean } | null {
   const ctx = w.ctxInputTokens ?? 0;
   if (ctx <= 0) return null;
-  const window = contextWindowForModel(w.model ?? undefined);
+  const window = resolveContextWindow(w.model ?? undefined, w.ctxWindowTokens);
   if (window <= 0) return null;
   return { pct: Math.min(100, Math.round((ctx / window) * 100)), warn: ctx > window * CONTEXT_WARN_RATIO };
 }

@@ -40,7 +40,7 @@ import {
 import { createPortal } from "react-dom";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useQueries, useQuery } from "@tanstack/react-query";
-import { CONTEXT_WARN_RATIO, contextWindowForModel, type Project, type QuestionInboxItem, type SessionListItem } from "@loom/shared";
+import { CONTEXT_WARN_RATIO, resolveContextWindow, type Project, type QuestionInboxItem, type SessionListItem } from "@loom/shared";
 import {
   ATLAS_HOMES, PROJECT_NODE_PATH, PROJECT_NODE_TABS, isRehomedProjectTab, projectNodeTabAt,
   WORKSPACE_NODE_TABS, projectTabPath, useVisibleNavPages, workspaceNodeTabOf, workspaceTabHref,
@@ -367,7 +367,7 @@ function SessionDot({ s }: { s: SessionListItem }) {
  */
 function sessionMetric(s: SessionListItem): ReactNode {
   const ctx = s.ctxInputTokens ?? 0;
-  const window = contextWindowForModel(s.model);
+  const window = resolveContextWindow(s.model, s.ctxWindowTokens);
   if (ctx <= 0 || window <= 0) return undefined;
   const pct = Math.round((ctx / window) * 100);
   return (

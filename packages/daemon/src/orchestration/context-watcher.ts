@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { resolveConfig, contextWindowForModel } from "@loom/shared";
+import { resolveConfig, resolveContextWindow } from "@loom/shared";
 import type { OrchestrationConfig, Session } from "@loom/shared";
 import type { Db } from "../db.js";
 import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
@@ -215,7 +215,7 @@ export class ContextWatcher {
         continue;
       }
 
-      const window = contextWindowForModel(m.model);
+      const window = resolveContextWindow(m.model, m.ctxWindowTokens);
       const r = m.ctxInputTokens / window;
 
       // EMERGENCY INTERRUPT (card 9f279c7b, Trigger A — see the class doc above). Checked BEFORE, and
@@ -346,7 +346,7 @@ export class ContextWatcher {
       const project = db.getProject(w.projectId);
       if (!project) continue;
       const cfg = resolveConfig(project.config).orchestration;
-      const window = contextWindowForModel(w.model);
+      const window = resolveContextWindow(w.model, w.ctxWindowTokens);
       const r = w.ctxInputTokens / window;
       this.checkWorkerContextWarn(db, pty, w, cfg, r, window, nowIso);
       this.checkWorkerContextInterrupt(db, w, cfg, r, window, nowIso);
