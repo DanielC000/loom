@@ -6125,6 +6125,26 @@ export const ASSET_READING_TEST_REPO_PATHS = [
   // canonical-git-helper-guard.mjs's check (3), which scans src/**/*.ts only and structurally cannot see
   // this tree). Direct reader (route (1)): editing ANY file in that directory can flip what it finds.
   "packages/daemon/test/assets-git-literal-guard.mjs",
+  // The six direct readers below each read real `assets/skills/**` content (route (1)) and were missing from
+  // this list: an assets-only reduced gate never ran them, so a skill edit could reach release CI red (the
+  // orchestrate SKILL.md size budget did).
+  // orchestrate-skill-size-guard: byte/line budget over the real orchestrate SKILL.md + references.
+  "packages/daemon/test/orchestrate-skill-size-guard.mjs",
+  // platform-end-user-no-dogfood: copies the real skills dir (curated) into LOOM_ASSET_SKILLS, seeds from it and
+  // asserts what an end-user Lead receives, so real skill text flows into its assertions.
+  "packages/daemon/test/platform-end-user-no-dogfood.mjs",
+  // skill-issue-tracker-url-sync: reads the real platform-lead and setup-assistant SKILL.md.
+  "packages/daemon/test/skill-issue-tracker-url-sync.mjs",
+  // skill-permission-widening-detector: enumerates every real bundled SKILL.md for a frontmatter-fence vector.
+  "packages/daemon/test/skill-permission-widening-detector.mjs",
+  // skill-permission-frontmatter-scan: reads the real orchestrate SKILL.md as the oversized-body control.
+  "packages/daemon/test/skill-permission-frontmatter-scan.mjs",
+  // skills-capability-bound: copies the real loom-shadcn skill dir into its store and asserts delivery.
+  "packages/daemon/test/skills-capability-bound.mjs",
+  // bundled-helper-pid-reuse / dev-server-stop-tree: spawn the real orchestrate/web-design helper scripts under
+  // assets/skills/**/scripts (dev-server.mjs, already a member, is the same shape).
+  "packages/daemon/test/bundled-helper-pid-reuse.mjs",
+  "packages/daemon/test/dev-server-stop-tree.mjs",
   "packages/daemon/test/codescape-prompt-block.mjs",
   "packages/daemon/test/decision-records.mjs",
   "packages/daemon/test/dev-server.mjs",
