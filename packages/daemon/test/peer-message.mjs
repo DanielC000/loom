@@ -225,7 +225,7 @@ try {
 
   // ===================== (4) nonexistent target project rejected =====================
   const ghost = await mCall("peer_message", { targetProjectId: "ghost-project", text: "hello?" });
-  check("(4) a nonexistent target project is rejected", !!ghost.error && /not found/.test(ghost.error));
+  check("(4) a nonexistent target project is rejected", !!ghost.error && /not linked/.test(ghost.error) && ghost.error === unlinked.error);
 
   // ============== (4b) a LINKED but ARCHIVED target is rejected, not dead-lettered as a board card ======
   const tasksEBefore = db.listTasks("pE").length;

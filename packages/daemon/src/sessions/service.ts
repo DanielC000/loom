@@ -16725,12 +16725,13 @@ export class SessionService {
     const originProjectId = caller.projectId;
     if (!originProjectId) throw new Error("no project for this session");
     if (targetProjectId === originProjectId) throw new Error("peer_message: cannot target your own project — use your own board instead");
+    // The tool is registered for every manager, so this is the ONLY gate. An unlinked and a nonexistent
+    // target get the SAME refusal (checked first), so the caller can't probe which project ids exist.
     const targetProject = this.db.getProject(targetProjectId);
-    if (!targetProject) throw new Error("peer_message: target project not found");
-    if (targetProject.archivedAt) throw new Error("peer_message: target project is archived");
-    if (!this.db.areProjectsLinked(originProjectId, targetProjectId)) {
-      throw new Error("peer_message: target project is not linked to yours — ask the owner to link the projects first");
+    if (!targetProject || !this.db.areProjectsLinked(originProjectId, targetProjectId)) {
+      throw new Error("peer_message: target project is not linked to yours — use peer_list for your linked peers, or ask the owner to link the projects first");
     }
+    if (targetProject.archivedAt) throw new Error("peer_message: target project is archived");
     if (!checkPeerMessageRateLimit(managerSessionId)) {
       throw new Error("peer_message: rate limit exceeded — slow down and try again shortly");
     }

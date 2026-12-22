@@ -2652,26 +2652,24 @@ export class OrchestrationMcpRouter {
     // role === "manager": the full coordination surface.
     const managerSessionId = sessionId;
 
-    // Conditional-registration gates (card 60d0fca2 — trim the always-on manager floor): read the SAME
-    // underlying data the gated tool's own execution relies on (`project_links` for peer_*, the resolved
-    // config for deploy), via `db` directly rather than through `sessions` — buildServer must stay
+    // Conditional-registration gate (card 60d0fca2 — trim the always-on manager floor) for deploy: reads
+    // the resolved config via `db` directly rather than through `sessions` — buildServer must stay
     // callable with a bare service/db stub (several hermetic tests — my-context-gate.mjs's SURFACE test,
     // companion-loop.mjs's Part C — build a router with `{}` for db and/or sessions just to introspect
-    // tool registration/schemas; buildServer must never throw just to decide what to register). So the
-    // tool list is never stale relative to what actually runs. buildServer is already rebuilt fresh per
-    // HTTP request (see handle() below, "no cached transport"), so a link/deployCommand added later is
-    // picked up on the manager's very next tool call — no respawn needed.
-    let hasPeerLinks = false;
+    // tool registration/schemas; buildServer must never throw just to decide what to register).
+    // NOTE: a tool registered conditionally here is NOT picked up mid-session. The client caches
+    // tools/list from its own session start and nothing emits `tools/list_changed`, so a gate that flips
+    // later is invisible until the manager recycles. That is why peer_* is NOT gated (below): an owner
+    // can add a project link at any time, and the tool must already be there when they do.
     let deployCommandConfigured = false;
     try {
       const managerProjectId = db.getSession(managerSessionId)?.projectId;
       if (managerProjectId) {
-        hasPeerLinks = db.listProjectLinks().some((l) => l.projectAId === managerProjectId || l.projectBId === managerProjectId);
         const project = db.getProject(managerProjectId);
         if (project) deployCommandConfigured = !!resolveConfig(project.config, db.getPlatformConfig()).orchestration.deployCommand;
       }
     } catch {
-      // A stub db (see above) — degrade to "no peer links / no deployCommand configured" rather than
+      // A stub db (see above) — degrade to "no deployCommand configured" rather than
       // throw. A real Db never throws here.
     }
 
@@ -6913,7 +6911,9 @@ export class OrchestrationMcpRouter {
     // --- Manager↔manager cross-project channel ------------------------------------------------------
     // @decision 2349d90c — never give an agent an MCP path to create/modify a `project_links` row; links
     // are owner-declared, human-only — a manager can only USE a link the owner already made.
-    if (hasPeerLinks) {
+    // Registered for EVERY manager (never gated on an existing link — see the NOTE above): `peer_list`
+    // returns empty and `peer_message` refuses when nothing is linked.
+    {
       server.registerTool(
         "peer_message",
         {

@@ -42,11 +42,9 @@ const skillPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 
 const now = new Date().toISOString();
 const db = new Db();
-// `deploy` registers only when the project has a deployCommand, `peer_message` only when it has a project link:
-// configure both so the surface under test is the SUPERSET a manager can ever see.
+// `deploy` registers only when the project has a deployCommand: configure it so the surface under test is
+// the SUPERSET a manager can ever see (the peer tools register for every manager, no link needed).
 db.insertProject({ id: "p1", name: "P", repoPath: repo, vaultPath: repo, config: { orchestration: { deployCommand: "true" } }, createdAt: now, archivedAt: null, reserved: false });
-db.insertProject({ id: "p2", name: "Q", repoPath: repo, vaultPath: repo, config: {}, createdAt: now, archivedAt: null, reserved: false });
-db.createProjectLink("p1", "p2");
 db.insertAgent({ id: "a1", projectId: "p1", name: "A", startupPrompt: "x", position: 0, profileId: null });
 db.insertSession({
   id: "s-manager", projectId: "p1", agentId: "a1", engineSessionId: null, title: null, cwd: repo,

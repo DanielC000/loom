@@ -4,7 +4,7 @@
 
 Board card 2349d90c: the manager's OTHER structured cross-project write, alongside `platform_escalate`. Unlike that hardcoded-target escalation, `targetProjectId` here is caller-chosen but gated server-side on `project_links` — an owner-declared, HUMAN-only table with NO MCP path (an agent can never create a link itself, only use one the owner already made). Delivers ONLY to the target project's LIVE manager session (never a worker/platform/auditor); when none is live, the message is durably boarded on the target project's own board instead of dropped. Reuses the same framed, `kind:"agent"`, one-per-turn delivery channel as `worker_message`/`session_message` — a data message only, no privilege travels with it. Rate-limited per calling manager session.
 
-Both `peer_message` and `peer_list` are registered ONLY when this project has ≥1 `project_links` row (`hasPeerLinks`, `db.listProjectLinks()` read directly — a deliberate SUPERSET of what `sessions.listPeerProjects`/`peer_list` actually returns, which ALSO drops an archived/missing peer via `.filter(p => !p.archivedAt)`). Safe either way: `hasPeerLinks:false` means NO link touches this project at all, so `peer_list` is guaranteed empty and `peer_message` would always reject "not linked" — a working peer tool is never hidden. It's only slightly over-inclusive when this project's SOLE link points to an archived/missing peer: both tools stay registered but `peer_list` still reports zero peers and `peer_message` still rejects "not linked" — the exact pre-trim always-registered behavior, just no longer the common case. So most projects (linking is an owner-only, opt-in action) never need either tool in their floor. A link added later appears on the manager's very next tool call (`buildServer` is rebuilt fresh per request).
+`peer_message`, `peer_list` and `peer_message_status` are registered for EVERY manager (card 874ebbd7 removed the earlier `hasPeerLinks` registration gate). The gate could not work: an MCP client caches `tools/list` from its own session start and nothing emits `tools/list_changed`, so a link the owner added mid-session was invisible until the manager recycled, even though `buildServer` is rebuilt per request. With no links `peer_list` returns an empty set and `peer_message` refuses. The refusal is the same for an unlinked project and a nonexistent one, so a manager cannot probe which project ids exist.
 
 ## Trust invariants enforced at send (`messagePeerManager`)
 
@@ -21,7 +21,8 @@ When the target project has NO live manager, mirrors `deliverSessionMessage`'s o
 ## Do not
 
 - Do not give an agent an MCP path to create or modify a `project_links` row — links are owner-declared, human-only, by design; a manager can only USE a link the owner already made.
-- Do not narrow the `hasPeerLinks` registration check to exactly match `peer_list`'s own archived-peer filtering — the deliberate superset means a working peer tool is never hidden, at the small cost of staying registered (and correctly rejecting) for a project whose sole link is archived/missing.
+- Do not make the peer tools' registration conditional on an existing link — a link added mid-session would be unusable until a recycle (no `tools/list_changed`).
+- Do not give `peer_message` distinct refusals for "nonexistent" and "unlinked" targets — that is a cross-project existence oracle.
 
 ## Source
 

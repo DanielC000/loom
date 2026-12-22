@@ -1,17 +1,12 @@
 import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; see _guard.mjs)
 // Conditional-registration gates for the manager's always-on `loom-orchestration` surface (card 60d0fca2,
-// "trim the manager tool descriptions + tighten conditional registration"). Two tools are USELESS without
-// live backing state and are now registered ONLY when that state exists — so most projects never carry
-// them in their per-turn tool-list floor:
-//   - `deploy` registers ONLY when the project's RESOLVED orchestration.deployCommand is non-empty.
-//   - `peer_message`/`peer_list`/`peer_message_status` register ONLY when the project has ≥1
-//     `project_links` row.
-// Both gates read the SAME underlying data (`db` directly — resolveConfig for deployCommand,
-// db.listProjectLinks for peer links) that the gated tool's OWN execution (sessions.deployOwnProject /
-// sessions.listPeerProjects / sessions.messagePeerManager) relies on, so a registered tool can never be a
-// false positive. buildServer is rebuilt fresh on EVERY request (mcp/orchestration.ts's `handle()` keeps
-// no cached transport), so a link/deployCommand added mid-session appears on the manager's very next tool
-// call — no daemon restart or session respawn needed; this test proves that directly (B, D below).
+// "trim the manager tool descriptions + tighten conditional registration"). `deploy` is USELESS without
+// live backing state and registers ONLY when the project's RESOLVED orchestration.deployCommand is
+// non-empty (reads `db` directly via resolveConfig).
+// `peer_message`/`peer_list`/`peer_message_status` are NOT gated (card 874ebbd7): a client caches
+// tools/list from session start and nothing emits tools/list_changed, so a link the owner adds
+// mid-session was unusable until a recycle. They register for every manager; peer_list is empty and
+// peer_message refuses with no links, and a mid-session link is visible to the SAME server (C, D below).
 //
 // HERMETIC — a REAL Db + SessionService + OrchestrationMcpRouter, tool handlers invoked directly (no pty,
 // no real claude/network/daemon). Mirrors peer-list.mjs / deploy-own-project.mjs's setup.
@@ -21,9 +16,8 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //   (B) deploy is REGISTERED (and actually runs the project's own resolved deployCommand) once one is
 //       configured — proves the gate reads the SAME resolveConfig source deployOwnProject uses, and that
 //       a config change appears on the NEXT buildServer call with no respawn.
-//   (C) peer_message + peer_list are OMITTED when the project has zero project_links rows.
-//   (D) both are REGISTERED (and peer_list returns the real linked set) once a link is created — same
-//       re-evaluate-per-request proof as (B).
+//   (C) peer_* are REGISTERED with zero project_links rows; peer_list empty, peer_message refused.
+//   (D) a link created mid-session shows in peer_list on the already-built server (no recycle).
 //   (E) neither gate touches any OTHER manager tool — the rest of the always-on surface is unaffected.
 //
 // Run: 1) build (turbo builds shared first), 2) node test/orchestration-tool-gating.mjs
@@ -109,32 +103,49 @@ try {
   insertMgr("pLinked", "aLinked", "mgrLinked");
   db.insertProject({ id: "pPeer", name: "Peer", repoPath: "pPeer", vaultPath: "pPeer", config: {}, createdAt: now, archivedAt: null });
 
+  const peerTools = ["peer_message", "peer_list", "peer_message_status"];
+  const callTool = async (server, name, args) => JSON.parse((await server._registeredTools[name].handler(args)).content[0].text);
+  // The server a manager's client captured at session start (its tools/list is cached from this one).
+  let linkedServerBefore;
   {
     const unlinkedServer = router.buildServer("mgrUnlinked", "manager");
-    check("(C) peer_message is OMITTED when the project has zero project_links rows", !("peer_message" in unlinkedServer._registeredTools));
-    check("(C) peer_list is OMITTED when the project has zero project_links rows", !("peer_list" in unlinkedServer._registeredTools));
-    check("(C) peer_message_status is OMITTED when the project has zero project_links rows", !("peer_message_status" in unlinkedServer._registeredTools));
+    check("(C) peer_message/peer_list/peer_message_status are registered even with zero project_links rows",
+      peerTools.every((n) => n in unlinkedServer._registeredTools));
+    const empty = await callTool(unlinkedServer, "peer_list", {});
+    check("(C) peer_list returns an empty set (no error) with no links", Array.isArray(empty.peers) && empty.peers.length === 0 && !empty.error);
+    const refused = await callTool(unlinkedServer, "peer_message", { targetProjectId: "pPeer", text: "hi" });
+    check("(C) peer_message to an unlinked target is refused", !!refused.error && /not linked/.test(refused.error));
 
-    const linkedServerBefore = router.buildServer("mgrLinked", "manager");
-    check("(D pre-check) pLinked starts with no links either — all three tools omitted before createProjectLink", !("peer_message" in linkedServerBefore._registeredTools) && !("peer_list" in linkedServerBefore._registeredTools) && !("peer_message_status" in linkedServerBefore._registeredTools));
+    linkedServerBefore = router.buildServer("mgrLinked", "manager");
+    check("(D pre-check) pLinked starts with no links but already has all three tools", peerTools.every((n) => n in linkedServerBefore._registeredTools));
+    check("(D pre-check) peer_list is empty before the link", (await callTool(linkedServerBefore, "peer_list", {})).peers.length === 0);
   }
 
+  // Link created MID-SESSION (human REST path in production; no MCP path creates a link).
   db.createProjectLink("pLinked", "pPeer");
 
   {
+    // The OLD server object — what a live client already holds, no recycle / re-list — sees the link.
+    const result = await callTool(linkedServerBefore, "peer_list", {});
+    check("(D) peer_list on the session-start server shows a link created mid-session", result.peers.some((p) => p.projectId === "pPeer"));
     const linkedServer = router.buildServer("mgrLinked", "manager");
-    check("(D) peer_message IS registered once the project has ≥1 project_links row", "peer_message" in linkedServer._registeredTools);
-    check("(D) peer_list IS registered once the project has ≥1 project_links row", "peer_list" in linkedServer._registeredTools);
-    check("(D) peer_message_status IS registered once the project has ≥1 project_links row", "peer_message_status" in linkedServer._registeredTools);
+    check("(D) all three peer tools still registered after the link", peerTools.every((n) => n in linkedServer._registeredTools));
 
-    // Prove the gate reads the SAME source peer_list's own handler reads (db.listProjectLinks), by
-    // calling the real registered handler and checking it surfaces the just-created peer.
-    const result = JSON.parse((await linkedServer._registeredTools["peer_list"].handler({})).content[0].text);
-    check("(D) the registered peer_list handler actually returns the linked peer", result.peers.some((p) => p.projectId === "pPeer"));
+    // NEGATIVE CONTROL for the unlinked refusal: the same call that was refused for pUnlinked is accepted
+    // for a linked pair (pLinked -> pPeer), so the refusal is the link gate, not something else.
+    const accepted = await callTool(linkedServerBefore, "peer_message", { targetProjectId: "pPeer", text: "hi" });
+    check("(D) peer_message to the now-linked target is NOT refused as unlinked", !(accepted.error && /not linked/.test(accepted.error)));
 
     // (C) still holds for the UNLINKED project even after pLinked/pPeer got a link — no cross-project leak.
     const stillUnlinked = router.buildServer("mgrUnlinked", "manager");
-    check("(C cont'd) an unrelated unlinked project is unaffected by another project's new link", !("peer_message" in stillUnlinked._registeredTools) && !("peer_list" in stillUnlinked._registeredTools) && !("peer_message_status" in stillUnlinked._registeredTools));
+    check("(C cont'd) an unrelated unlinked project still sees no peers and is refused",
+      (await callTool(stillUnlinked, "peer_list", {})).peers.length === 0 &&
+      /not linked/.test((await callTool(stillUnlinked, "peer_message", { targetProjectId: "pPeer", text: "hi" })).error ?? ""));
+
+    // No existence oracle: an unlinked EXISTING project and a NONEXISTENT one are refused identically.
+    const ghost = await callTool(stillUnlinked, "peer_message", { targetProjectId: "no-such-project", text: "hi" });
+    const real = await callTool(stillUnlinked, "peer_message", { targetProjectId: "pPeer", text: "hi" });
+    check("(C) unlinked-existing and nonexistent targets get the identical refusal", !!ghost.error && ghost.error === real.error);
   }
 
   // ============ (E) the rest of the manager surface is unaffected ============
@@ -150,6 +161,6 @@ try {
 }
 
 console.log(failures === 0
-  ? "\n✅ ALL PASS — `deploy` registers only with a resolved deployCommand and `peer_message`/`peer_list` register only with ≥1 project_links row, both re-evaluated fresh on every buildServer call (no respawn needed), both read the SAME underlying source their own execution uses, and the rest of the manager's always-on surface is unaffected."
+  ? "\n✅ ALL PASS — `deploy` registers only with a resolved deployCommand (re-evaluated per buildServer call), `peer_*` register for every manager and see a mid-session link without a rebuild, and the rest of the manager's always-on surface is unaffected."
   : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);
