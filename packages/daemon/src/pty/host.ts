@@ -5725,6 +5725,16 @@ export function buildSpawnEnv(
   env.LOOM_WORKTREE = spawnCwd;
   env.PYTHONIOENCODING = "utf-8";
   env.PYTHONUTF8 = "1";
+  // Claude-only (codex passes openAi "scrub"/"pass" and has no such knobs, so its env stays byte-identical):
+  // interactive harness surfaces nobody is present to answer in an unattended boot/resume. Set AFTER the
+  // CLAUDE_CODE_* scrub above (that only filters the inherited env) and BEFORE the sessionEnv merge, so a
+  // project's deliberate override still wins. Every claude role gets them: Loom spawns all of them through this
+  // one chokepoint, and a survey/suggestion/recap prompt is noise even in an owner-attached terminal.
+  if (openAi === "off") {
+    env.CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY = "1";
+    env.CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION = "false";
+    env.CLAUDE_CODE_ENABLE_AWAY_SUMMARY = "0";
+  }
   // Loud, once-per-spawn, KEY NAMES ONLY (never a value): the session will bill per token / use another endpoint.
   const sessionAnthropicKeys = Object.keys(safeSessionEnv).filter((k) => isAnthropicSpawnEnvKey(k));
   if (sessionAnthropicKeys.length > 0) {

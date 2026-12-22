@@ -90,6 +90,16 @@ const pyOverridden = buildSpawnEnv(processEnv, { ...sessionEnv, PYTHONIOENCODING
 check("a sessionEnv PYTHONIOENCODING override STILL wins", pyOverridden.PYTHONIOENCODING === "cp1252");
 check("a sessionEnv PYTHONUTF8 override STILL wins", pyOverridden.PYTHONUTF8 === "0");
 
+// --- unattended-boot dialog suppressors (claude only) ---
+check("CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY === '1'", env.CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY === "1");
+check("CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION === 'false'", env.CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION === "false");
+check("CLAUDE_CODE_ENABLE_AWAY_SUMMARY === '0'", env.CLAUDE_CODE_ENABLE_AWAY_SUMMARY === "0");
+check("they are set although the inherited CLAUDE_CODE_* scrub ran (survive it)", buildSpawnEnv({ CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY: "0" }, {}, spawnCwd).CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY === "1");
+check("a sessionEnv override STILL wins", buildSpawnEnv(processEnv, { CLAUDE_CODE_ENABLE_AWAY_SUMMARY: "1" }, spawnCwd).CLAUDE_CODE_ENABLE_AWAY_SUMMARY === "1");
+const codexEnv = buildSpawnEnv(processEnv, sessionEnv, spawnCwd, false, "scrub");
+check("codex env (openAi 'scrub') carries none of them", !("CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY" in codexEnv) && !("CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION" in codexEnv) && !("CLAUDE_CODE_ENABLE_AWAY_SUMMARY" in codexEnv));
+check("DISABLE_ACCOUNT_DIALOG deliberately NOT set (unconfirmed value semantics)", !("CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG" in env));
+
 console.log(failures === 0
   ? "\n✅ ALL PASS — buildSpawnEnv carries GIT_PAGER/PAGER=cat + GIT_TERMINAL_PROMPT=0 (closes the git-wedges-the-worker-pty class) + LOOM_WORKTREE=spawnCwd (card 600bca4c's cwd-anchor mitigation) + PYTHONIOENCODING=utf-8/PYTHONUTF8=1 (card 5d8888b6), preserves the CLAUDE_*/CLAUDECODE scrub + undefined-skip, and a project sessionEnv override still wins for all of them (no capability regression)."
   : `\n❌ ${failures} FAILURE(S).`);
