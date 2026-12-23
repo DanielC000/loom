@@ -292,8 +292,8 @@ async function askWith(manager, answers, { budget = 60_000, isolationArg, take =
 }
 {
   const pnpm = await askWith("pnpm", {}, { isolationArg: "--ignore-workspace", take: 30 });
-  check("pnpm is asked for all three folders, the isolating argument before the command", pnpm.reason === null
-    && pnpm.commands.join() === ["modules-dir", "virtual-store-dir", "lockfile-dir"]
+  check("pnpm is asked for all four folders, the isolating argument before the command", pnpm.reason === null
+    && pnpm.commands.join() === ["modules-dir", "virtual-store-dir", "lockfile-dir", "workspace-dir"]
       .map((key) => `pnpm --ignore-workspace config get ${key}`).join());
   // a dropped question must fail here and go on, not crash the checks after it
   check("the questions share one budget", pnpm.asked[1]?.left < pnpm.asked[0]?.left && pnpm.asked[0]?.left <= 60_000);
@@ -318,10 +318,12 @@ async function askWith(manager, answers, { budget = 60_000, isolationArg, take =
   for (const [manager, key, command] of [["pnpm", "modules-dir", "config get modules-dir"],
     ["pnpm", "virtual-store-dir", "config get virtual-store-dir"],
     ["pnpm", "lockfile-dir", "config get lockfile-dir"],
+    ["pnpm", "workspace-dir", "config get workspace-dir"],
     ["yarn", "yarn-offline-mirror", "config get yarn-offline-mirror"]]) {
     const out = await askWith(manager, { [command]: { ok: true, stdout: "../made-up-outside\n" } });
-    check(`${manager}: a ${key} that leads outside refuses, naming the key and what to do, not the value`,
-      out.reason?.includes(`\`${key}\``) && out.reason.includes("remove or change") && !out.reason.includes("made-up-outside"));
+    check(`${manager}: a ${key} that leads outside refuses, naming the key, the question and what to do, not the value`,
+      out.reason?.includes(`\`${key}\``) && out.reason.includes(`leads outside the worktree (see \`${manager} ${command}\`)`)
+      && out.reason.includes("remove or change") && !out.reason.includes("made-up-outside"));
     const odd = await askWith(manager, { [command]: { ok: true, stdout: `notice ${SECRET}\n` } });
     check(`${manager}: odd output for ${key} refuses without showing it`,
       odd.reason?.includes("one plain path") && !odd.reason.includes(SECRET));
@@ -454,12 +456,13 @@ for (const manager of ["pnpm", "yarn"]) {
   const install = run.at(-1);
   check(`${manager}: asked before the install (${commandsOf(worktree).join(" | ")})`,
     install.argv.includes("install") && run.slice(0, -1).every((call) => !call.argv.includes("install"))
-    && run.length === (manager === "pnpm" ? 4 : 3));
+    && run.length === (manager === "pnpm" ? 5 : 3));
   // the exact runs, in order: the other stand-ins answer these without logging them, so only this sees one
   // dropped, added or moved behind the install
   const iso = manager === "pnpm" ? "--ignore-workspace " : "";
   const expected = (manager === "pnpm"
-    ? ["config get modules-dir", "config get virtual-store-dir", "config get lockfile-dir", "install --frozen-lockfile --prefer-offline"]
+    ? ["config get modules-dir", "config get virtual-store-dir", "config get lockfile-dir", "config get workspace-dir",
+      "install --frozen-lockfile --prefer-offline"]
     : ["--version", "config get yarn-offline-mirror", "install --immutable"])
     .map((command) => `${manager} ${iso}${command}`);
   check(`${manager}: the questions run before the install, in this order`, commandsOf(worktree).join("|") === expected.join("|"));
@@ -473,6 +476,7 @@ for (const manager of ["pnpm", "yarn"]) {
 }
 for (const [manager, command, key] of [["pnpm", "config get virtual-store-dir", "virtual-store-dir"],
   ["pnpm", "config get lockfile-dir", "lockfile-dir"],
+  ["pnpm", "config get workspace-dir", "workspace-dir"],
   ["yarn", "config get yarn-offline-mirror", "yarn-offline-mirror"]]) {
   const { mid, worktree } = fixture(manager);
   answering(worktree, { [command]: { out: `${path.join(mid, "made-up-outside")}\n` } });
@@ -554,7 +558,6 @@ for (const name of ["FORCE_COLOR", "npm_config_color", "npm_config_json", "pnpm_
 }
 
 // --- the workspace file: what pnpm may obey from it without reporting it (record 4b4d0194) ---
-// `workspace-dir` is judged in the file only: the exact question lists above show that it is never asked
 const KEYS = { "modules-dir": "modulesDir", "virtual-store-dir": "virtualStoreDir", "lockfile-dir": "lockfileDir",
   "workspace-dir": "workspaceDir" };
 for (const [key, camel] of Object.entries(KEYS)) {
@@ -588,6 +591,8 @@ for (const [key, camel] of Object.entries(KEYS)) {
   for (const [text, expected] of rows) check(`workspace ${key}: ${JSON.stringify(text)} reads as ${JSON.stringify(expected)}`, read(text) === expected);
 }
 
+/** A refusal that comes from the file, not from an answer. */
+const IN_FILE = "leads outside the worktree (see pnpm-workspace.yaml)";
 /** `askedSettingsReason` over a worktree holding `yaml`, every question answered by `given` or as unset. */
 async function askYaml(yaml, { given = {}, isolationArg, put: write = (file) => fs.writeFileSync(file, yaml) } = {}) {
   const { worktree, root } = fixture("pnpm");
@@ -603,10 +608,19 @@ for (const [key, camel] of Object.entries(KEYS)) {
   }
   const outside = await askYaml(`${camel}: ../../made-up-outside\n`);
   check(`workspace ${camel} outside refuses, naming the key and the file, not the value`, outside?.includes(`\`${key}\``) === true
-    && outside.includes("leads outside") && outside.includes("pnpm-workspace.yaml") && !outside.includes("made-up-outside"));
+    && outside.includes(IN_FILE) && !outside.includes("made-up-outside"));
   // an affected pnpm answers the user file's value while it installs by the workspace file
   const beside = await askYaml(`${camel}: ../../made-up-outside\n`, { given: { [key]: "made-up-inside\n" } });
-  check(`workspace ${camel} outside refuses beside an answer inside`, beside?.includes("leads outside") === true);
+  check(`workspace ${camel} outside refuses beside an answer inside`, beside?.includes(IN_FILE) === true);
+  // a key pnpm rewrites before reading it is no mention in the text, so only its answer shows it
+  for (const written of [`${camel.slice(0, -3)}\${MADE_UP-Dir}`, `"${camel.slice(0, -3)}\\x44ir"`]) {
+    const yaml = `${written}: ../../made-up-outside\n`;
+    check(`workspace ${written}: the text reads as absent`, workspaceSetting(yaml, key).state === "absent");
+    const answered = await askYaml(yaml, { given: { [key]: "../../made-up-outside\n" } });
+    check(`workspace ${written}: an answer outside refuses, naming the question`,
+      answered?.includes(`leads outside the worktree (see \`pnpm config get ${key}\`)`) === true
+      && !answered.includes("made-up-outside"));
+  }
   check(`workspace: a commented-out ${camel} installs`, await askYaml(`# ${camel}: ../../made-up-outside\n`) === null);
   const comment = await askYaml(`x: 1 # ${camel} is not set\n`);
   check(`workspace: a trailing comment naming ${camel} refuses (accepted), naming key and file`,
@@ -616,6 +630,9 @@ for (const [key, camel] of Object.entries(KEYS)) {
     unclear?.includes("could not be read") === true && !unclear.includes("made-up-outside"));
   check(`workspace ${camel}: the advice says every other mention has to go`,
     unclear?.includes("remove every other mention of the word") === true);
+  // the kebab-case name, written as the sentence says, sets nothing in pnpm 10.6.4 and 11.7.0
+  check(`workspace ${camel}: the advice names the spelling to write`,
+    unclear?.includes(`write it there once, as one plain \`${camel}: value\` line`) === true);
   check(`workspace ${camel} is not read under --ignore-workspace`,
     await askYaml(`${camel}: ../../made-up-outside\n`, { isolationArg: "--ignore-workspace" }) === null);
 }
@@ -638,7 +655,7 @@ check("a directory of that name installs", await askYaml("", { put: (file) => fs
     const target = put(root, "elsewhere/ws", "lockfileDir: ../../made-up-outside\n");
     try { fs.symlinkSync(target, file, "file"); } catch { linked = false; }
   } });
-  if (linked) check("a linked workspace file is followed", through?.includes("leads outside") === true);
+  if (linked) check("a linked workspace file is followed", through?.includes(IN_FILE) === true);
   else console.log("SKIP  a linked workspace file (this host cannot make a file link)");
 }
 
@@ -859,7 +876,26 @@ for (const [label, answer] of [
 }
 {
   const reason = await askYaml(`#${"x".repeat(200 * 1024)}\nlockfileDir: ../../made-up-outside\n`);
-  check(`a workspace file of 200 KiB is still read (${reason})`, reason?.includes("leads outside") === true);
+  check(`a workspace file of 200 KiB is still read (${reason})`, reason?.includes(IN_FILE) === true);
+}
+{
+  // the bound, to the byte
+  const line = "lockfileDir: ../../made-up-outside\n";
+  const sized = (bytes) => `${line}#${"x".repeat(bytes - line.length - 2)}\n`;
+  const [at, over] = [sized(1024 * 1024), sized(1024 * 1024 + 1)];
+  check("the made files are one MiB, and one byte more", at.length === 1024 * 1024 && over.length === at.length + 1);
+  const read = await askYaml(at);
+  check(`a workspace file of 1 MiB is read (${read})`, read?.includes(IN_FILE) === true);
+  const refused = await askYaml(over);
+  check(`one byte more is not (${refused})`, refused?.includes("pnpm-workspace.yaml cannot be read") === true);
+}
+// one byte that is not UTF-8 must not make the file read as setting nothing
+for (const [label, before, says] of [["in a comment", "# ", IN_FILE], ["on the key's line", "", "could not be read from"]]) {
+  const bytes = Buffer.concat([Buffer.from(before), Buffer.from([0xff]),
+    Buffer.from(`${before ? "\n" : ""}lockfileDir: ../../made-up-outside\n`)]);
+  const reason = await askYaml(bytes);
+  check(`an invalid UTF-8 byte ${label} beside an outside value refuses (${reason})`,
+    reason?.includes(says) === true && !reason.includes("made-up-outside"));
 }
 
 // --- however a question ends, nothing a manager printed reaches a reason or a log ---
@@ -873,7 +909,7 @@ const clean = (text) => !text.includes(SECRET) && !text.includes("made-up-folder
     ["the budget", { out, err: out, sleep: 60_000 }, "did not answer within"],
     ["a cut answer", { out: out.repeat(200), err: out }, "too long to be kept"],
     ["an odd answer", { out: `${PRINTED} words\n`, err: out }, "did not print one plain path"],
-    ["a folder outside", { out, err: out }, "leads outside"],
+    ["a folder outside", { out, err: out }, "leads outside the worktree (see `pnpm config get modules-dir`)"],
     ...(process.platform === "win32" ? [] : [["a signal", { out, err: out, signal: "SIGKILL" }, "failed (exit"]]),
   ];
   for (const [label, answer, says] of ways) {
@@ -916,14 +952,17 @@ for (const [label, manager, set] of [
   ["a worktree below a foreign workspace", "pnpm", ({ root }) => put(root, "pnpm-workspace.yaml", "lockfileDir: ../made-up\n")],
   ["a packageManager field", "pnpm", ({ worktree }) => put(worktree, "package.json", '{"packageManager":"pnpm@10.6.4"}')],
   ["json=true: pnpm prints nothing", "pnpm", ({ worktree }) => answering(worktree, {
-    "config get modules-dir": { out: "" }, "config get virtual-store-dir": { out: "" }, "config get lockfile-dir": { out: "" } })],
+    "config get modules-dir": { out: "" }, "config get virtual-store-dir": { out: "" }, "config get lockfile-dir": { out: "" },
+    "config get workspace-dir": { out: "" } })],
   ["coloured output", "yarn", ({ worktree }) => answering(worktree, {
     "config get yarn-offline-mirror": { out: "\u001b[2K\u001b[1Gundefined\n" } })],
   ["store-dir and cache-dir outside", "pnpm", ({ root }) => put(root, ".npmrc", `store-dir=${base}/st\ncache-dir=${base}/ca\n`)],
   ["an .npmrc in a home folder above", "yarn", ({ root }) => put(root, ".npmrc", "script_shell=made-up-shell\n")],
   ["a yarn project", "yarn", () => {}],
   ["yarn beside a pnpm-workspace.yaml that names an outside workspaceDir", "yarn",
-    ({ worktree }) => put(worktree, "pnpm-workspace.yaml", "workspaceDir: ../../made-up-outside\n")],
+    // the second line names what yarn is asked, so a yarn judged by this file would be refused
+    ({ worktree }) => put(worktree, "pnpm-workspace.yaml",
+      "workspaceDir: ../../made-up-outside\nyarnOfflineMirror: ../../made-up-outside\n")],
   ["an npm project", "npm", () => {}],
 ]) {
   const at = fixture(manager);

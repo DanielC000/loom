@@ -36,11 +36,9 @@ export type Ask = (command: string, timeoutMs: number) => Promise<AskResult>;
 /** The settings each manager is asked for: each names a folder it writes to, and yarn's mirror one it also
  *  deletes from. */
 const ASKED: Record<"pnpm" | "yarn", readonly string[]> = {
-  pnpm: ["modules-dir", "virtual-store-dir", "lockfile-dir"],
+  pnpm: ["modules-dir", "virtual-store-dir", "lockfile-dir", "workspace-dir"],
   yarn: ["yarn-offline-mirror"],
 };
-/** Judged in pnpm's workspace file only, and not asked: it does there what `lockfile-dir` does. */
-const FILE_ONLY = ["workspace-dir"] as const;
 /** All the read gate may say of a read made to judge an answer: its folder can be the answer. */
 const ANSWERED_LABEL = "a folder read for a package manager's setting";
 
@@ -226,8 +224,10 @@ export async function askedSettingsReason(
     }
     const setting = workspaceSetting(workspace, key);
     if (setting.state === "unclear") {
+      // not the kebab-case name: pnpm 10.6.4 and 11.7.0 take only camelCase from the file
+      const written = key.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
       return `${manager} may not report \`${key}\`, and it could not be read from ${WORKSPACE_FILE}; `
-        + "write it there once, as one plain `key: value` line, and remove every other mention of the word, "
+        + `write it there once, as one plain \`${written}: value\` line, and remove every other mention of the word, `
         + "or remove every mention of it";
     }
     return setting.state === "value" ? judged(key, setting.value, WORKSPACE_FILE) : null;
@@ -258,12 +258,6 @@ export async function askedSettingsReason(
     const why = (answer.value === "" ? null : await judged(key, answer.value, `\`${command}\``))
       ?? (readsWorkspaceFile ? await workspaceReason(key) : null);
     if (why) return why;
-  }
-  if (readsWorkspaceFile) {
-    for (const key of FILE_ONLY) {
-      const why = await workspaceReason(key);
-      if (why) return why;
-    }
   }
   return null;
 }
