@@ -294,7 +294,7 @@ export function FleetSocketProvider() {
           // Full snapshot — applied directly, no reducer and no replay buffer. If the seed is still in
           // flight, keep this frame so the older seed response gets overwritten by it again once it lands
           // (react-query commits that response itself — see seedStatus).
-          const frame = { pausedScopes: msg.pausedScopes, schedulerEnabled: msg.schedulerEnabled };
+          const frame = { pausedScopes: msg.pausedScopes, schedulerEnabled: msg.schedulerEnabled, pauses: msg.pauses, unsaved: msg.unsaved };
           if (statusSeeding) statusDeltaDuringSeed = frame;
           writeStatus(frame);
           return;

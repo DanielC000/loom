@@ -27,6 +27,21 @@ export function useOrchestrationPaused(): boolean {
   return (status.data?.pausedScopes ?? []).includes("global");
 }
 
+/** The words the pill and the chip's tooltip add to that answer, off the same entry: how old the daemon-wide
+ *  pause is (it outlives restarts) or that its stored state was unreadable, how many managers are paused on
+ *  their own, and that the daemon could not save the pause state. */
+function useOrchestrationPauseWords(): { since: string; unreadable: string; managers: string; unsaved: string } {
+  const { data } = useQuery({ ...orchStatusQuery() });
+  const global = data?.pauses?.find((p) => p.scope === "global");
+  const managers = data?.pauses?.filter((p) => p.scope !== "global").length ?? 0;
+  return {
+    since: global?.since ? ` since ${new Date(global.since).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}` : "",
+    unreadable: global?.unreadable ? " · saved state was unreadable" : "",
+    managers: managers > 0 ? ` · ${managers} ${managers === 1 ? "manager" : "managers"} paused` : "",
+    unsaved: data?.unsaved ? " · not saved" : "",
+  };
+}
+
 /**
  * How many sessions `Kill all` would actually stop.
  *
@@ -125,6 +140,7 @@ export function ClearUsageHoldButton({ onCleared, hold }: {
 export function FleetControls({ variant }: { variant: "bar" | "pop" }) {
   const qc = useQueryClient();
   const paused = useOrchestrationPaused();
+  const words = useOrchestrationPauseWords();
   const liveWorkers = useLiveWorkerCount();
   const usageHold = useUsageHold();
   const [arming, setArming] = useState(false);
@@ -147,7 +163,7 @@ export function FleetControls({ variant }: { variant: "bar" | "pop" }) {
   return (
     <div className={`loom-fleetctl${variant === "pop" ? " is-pop" : ""}`} data-testid={`fleet-controls-${variant}`}>
       <Badge tone={paused ? "danger" : "live"} data-testid="fleet-orch-pill">
-        {paused ? "orchestration: paused" : "orchestration: running"}
+        {paused ? `orchestration: paused${words.since}${words.unreadable}` : `orchestration: running${words.managers}`}{words.unsaved}
       </Badge>
 
       <ClearUsageHoldButton onCleared={refreshHold} hold={usageHold} />
@@ -214,6 +230,7 @@ export function OrchestrationChip() {
   const [open, setOpen] = useState(false);
   const ref = useDismissable<HTMLDivElement>(open, () => setOpen(false));
   const paused = useOrchestrationPaused();
+  const words = useOrchestrationPauseWords();
   // Gated on `open`: the chip itself costs nothing (the two entries it reads, `["orchStatus"]` and
   // `["allSessions"]`, are already read shell-wide), but a shell-wide usage subscription would be a poll
   // the shell does not make today. Same `["usageLimits"]` entry the Workspace node fills, so an open
@@ -228,8 +245,8 @@ export function OrchestrationChip() {
       <button type="button" className={`loom-orchchip${paused ? " is-paused" : ""}`}
         data-testid="atlas-orch-chip" aria-expanded={open} aria-controls={open ? ORCH_POP_ID : undefined}
         title={paused
-          ? "Orchestration is PAUSED daemon-wide — no new worker is dispatched. Open the fleet controls."
-          : "Orchestration is running. Open the fleet controls (usage hold, pause, kill all)."}
+          ? `Orchestration is PAUSED daemon-wide${words.since}${words.unreadable}${words.unsaved} — no new worker is dispatched. Open the fleet controls.`
+          : `Orchestration is running${words.managers}${words.unsaved}. Open the fleet controls (usage hold, pause, kill all).`}
         onClick={() => setOpen((o) => !o)}>
         <Dot tone={paused ? "danger" : "live"} />
         {paused ? "paused" : "running"}

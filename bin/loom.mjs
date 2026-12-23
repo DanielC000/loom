@@ -300,20 +300,41 @@ function waitForDown(port, timeoutMs) {
   });
 }
 
-// One-shot GET /api/version → the version string, or null if the daemon isn't answering.
-function fetchVersion(port) {
+// One-shot loopback GET → the body text of a 200, or null if the daemon isn't answering.
+function fetchLocal(port, route) {
   return new Promise((resolve) => {
-    const req = http.get({ host: "127.0.0.1", port, path: "/api/version", timeout: 1500 }, (res) => {
+    const req = http.get({ host: "127.0.0.1", port, path: route, timeout: 1500 }, (res) => {
       let data = "";
       res.on("data", (c) => (data += c));
-      res.on("end", () => {
-        if (res.statusCode !== 200) return resolve(null);
-        try { resolve(JSON.parse(data).version ?? "unknown"); } catch { resolve("unknown"); }
-      });
+      res.on("end", () => resolve(res.statusCode === 200 ? data : null));
     });
     req.on("error", () => resolve(null));
     req.on("timeout", () => { req.destroy(); resolve(null); });
   });
+}
+
+// One-shot GET /api/version → the version string, or null if the daemon isn't answering.
+async function fetchVersion(port) {
+  const data = await fetchLocal(port, "/api/version");
+  if (data === null) return null;
+  try { return JSON.parse(data).version ?? "unknown"; } catch { return "unknown"; }
+}
+
+// What `loom status` says about a standing pause. A pause outlives restarts, so "running" alone would mislead.
+async function pauseLines(port) {
+  let body;
+  try { body = JSON.parse(await fetchLocal(port, "/api/orchestration/status")); } catch { return []; }
+  const lines = (body?.pauses ?? []).map((p) => {
+    const whose = p.scope === "global" ? "every project" : `manager ${p.scope}`;
+    const since = p.since ? `since ${p.since}` : "since an unknown time";
+    const why = p.unreadable ? " (the stored pause could not be read)" : "";
+    const how = p.scope === "global"
+      ? "with Resume in the web app"
+      : `the way it was set: POST /api/orchestration/resume {"scope":"${p.scope}"}, which needs the daemon's own secret`;
+    return `loom: orchestration PAUSED for ${whose}, ${since}${why}. No worker starts until you lift it ${how}.`;
+  });
+  if (body?.unsaved) lines.push("loom: the pause state is NOT SAVED: a restart would load something else.");
+  return lines;
 }
 
 // One-shot probe of the loopback port that tells apart "nothing is listening here at all" from
@@ -742,6 +763,7 @@ async function status({ port }) {
   if (version) {
     const pidNote = rec && isAlive(rec.pid) ? `  (detached, PID ${rec.pid})` : "";
     console.log(`loom: running — v${version} at ${url}${pidNote}`);
+    for (const line of await pauseLines(probePort)) console.log(line);
     return 0;
   }
   // Not answering. Clean a stale PID file if its process is also gone.

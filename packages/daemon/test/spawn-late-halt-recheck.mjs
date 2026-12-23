@@ -611,7 +611,9 @@ for (const [tag, method, names] of [
   try { stopped = await svc.killAllWorkers(incomplete); } catch (e) { error = e.message; }
   delete db[method];
   check(`(${tag}) the kill still succeeds`, stopped === 1, error ?? stopped);
-  check(`(${tag}) and names the source`, incomplete.length === 1 && names.test(incomplete[0]), incomplete);
+  // The held-worker source reads events through the same method as the crash-trigger one, so F1 fails both.
+  const own = incomplete.filter((l) => !/workers held by a pause/.test(l));
+  check(`(${tag}) and names the source`, own.length === 1 && names.test(own[0]), incomplete);
   check(`(${tag}) the stopped worker is down and barred`, notLive(liveW.id) && retired(liveW.id));
   check(`(${tag}) another source's worker is still barred`, retired(parkedW.id));
   // The source that did work covers the wake; with the wake source itself gone, only the others do.

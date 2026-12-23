@@ -140,7 +140,7 @@ import { emptyMergeGateState, type MergeGateState } from "./orchestration/merge-
 import { clampRateLimitDeadline } from "./orchestration/usage-limit.js";
 import type { ComputeHostRow, HostJobRow, HostRole, JobArgSpec, ProjectHostSettingRow } from "./hosts/types.js";
 import { unionConnections, unionCapabilities, SSH_APPROVAL_ACTION_PREFIX, parseCardPolicies, stripRetiredPlatformConfigKeys, sanitizeHookContextWindow } from "@loom/shared";
-import { isOwnerHeldTaskTitle, describeCron, cacheHitRatio, maskSessionEnvRecord, redactAlertWebhookInConfig, isProjectMemoryExpired, projectedAttachmentKind, resolveConfig, resolveRemoteControl } from "@loom/shared";
+import { isOwnerHeldTaskTitle, describeCron, cacheHitRatio, maskSessionEnvRecord, redactAlertWebhookInConfig, isProjectMemoryExpired, projectedAttachmentKind, resolveConfig, resolveRemoteControl, columnKeyForRole } from "@loom/shared";
 import { mintApiKey, parseApiKey, verifySecret, mintPairingCode as mintPairingToken, mintGatewayToken, parseGatewayToken } from "./keys/hash.js";
 import { computeFailureUpdate, isLockedOut, type LockoutState } from "./security/lockout.js";
 import { findControlCharViolation, stripEscapeAndControlChars, type ControlByteClass } from "./security/control-chars.js";
@@ -2278,6 +2278,8 @@ function collapseWedgedByIdentity(entries: WedgedWorktreeEntry[]): WedgedWorktre
  * clearMergeReconcileWedge.
  */
 const MERGE_RECONCILE_WEDGED_KEY = "merge_reconcile_wedged";
+/** app_meta key holding the standing orchestration pauses as versioned JSON (`OrchestrationControl`). */
+const PAUSE_META_KEY = "orchestration-pause-v1";
 
 /**
  * app_meta key (card 21b53e6a) — same single-JSON-array pattern as {@link MERGE_RECONCILE_WEDGED_KEY},
@@ -3408,7 +3410,31 @@ export class Db {
   sessionChangeListener?: (id: string) => void;
 
   /** Told of every recycle link, so a manager's pause is extended without a lineage walk on any read. */
-  recycleObserver?: { recycleLinked(predecessorId: string, successorId: string): void; dropFromListing(sessionId: string): void };
+  recycleObserver?: {
+    recycleLinked(predecessorId: string, successorId: string): boolean;
+    save(): void;
+    dropFromListing(sessionId: string): void;
+    planRowsDeleted(deletedIds: string[], rowExists: (id: string) => boolean): () => void;
+  };
+
+  /** The app_meta rows the standing pauses live in (`OrchestrationControl.load`). */
+  pauseStore(): { read(): string | undefined; write(value: string | undefined): void; keepUnreadable(value: string): void; inTransaction(): boolean } {
+    return {
+      inTransaction: () => this.db.inTransaction,
+      read: () => this.getMeta(PAUSE_META_KEY),
+      write: (value) => { if (value === undefined) this.deleteMeta(PAUSE_META_KEY); else this.setMeta(PAUSE_META_KEY, value); },
+      keepUnreadable: (value) => this.setMeta(`${PAUSE_META_KEY}.unreadable`, value),
+    };
+  }
+
+  private sessionRowExists(id: string): boolean {
+    return this.db.prepare("SELECT 1 FROM sessions WHERE id = ?").get(id) != null;
+  }
+
+  /** Inside a delete transaction: tell the pause registry which rows are gone. The returned step runs after the commit. */
+  private planPauseAfterDelete(sessionIds: string[]): () => void {
+    return this.recycleObserver?.planRowsDeleted(sessionIds, (id) => this.sessionRowExists(id)) ?? (() => {});
+  }
   /**
    * Post-commit "the Request inbox changed" signal (card 55de3b68) — wired by the gateway to a contentless
    * `{t:"questions"}` /ws/fleet frame; the web re-reads `GET /api/questions` on it (REST stays the source
@@ -5595,6 +5621,7 @@ export class Db {
   deleteProject(id: string): { sessionIds: string[] } {
     const sessionIds = (this.db.prepare("SELECT id FROM sessions WHERE project_id = ?").all(id) as Row[]).map((r) => r.id as string);
     const agentIds = (this.db.prepare("SELECT id FROM agents WHERE project_id = ?").all(id) as Row[]).map((r) => r.id as string);
+    let applyPause = (): void => {};
     this.runInTransaction(() => {
       for (const sid of sessionIds) {
         this.cascadeSessionForeignKeyChildren(sid); // card e152014c
@@ -5674,7 +5701,9 @@ export class Db {
       this.db.prepare("DELETE FROM sessions WHERE project_id = ?").run(id);
       this.db.prepare("DELETE FROM agents WHERE project_id = ?").run(id);
       this.db.prepare("DELETE FROM projects WHERE id = ?").run(id);
+      applyPause = this.planPauseAfterDelete(sessionIds);
     });
+    applyPause();
     for (const sid of sessionIds) this.notifySessionChanged(sid);
     return { sessionIds };
   }
@@ -7253,6 +7282,7 @@ export class Db {
     const runIds = (this.db.prepare("SELECT id FROM runs WHERE agent_id = ?").all(id) as Row[]).map((r) => r.id as string);
     const durableKinds = [...DURABLE_AUDIT_EVENT_KINDS];
     const durablePlaceholders = durableKinds.map(() => "?").join(",");
+    let applyPause = (): void => {};
     this.db.transaction(() => {
       for (const sid of sessionIds) {
         this.cascadeSessionForeignKeyChildren(sid); // card e152014c
@@ -7269,7 +7299,9 @@ export class Db {
       this.db.prepare("DELETE FROM runs WHERE agent_id = ?").run(id);
       this.db.prepare("DELETE FROM sessions WHERE agent_id = ?").run(id);
       this.db.prepare("DELETE FROM agents WHERE id = ?").run(id);
+      applyPause = this.planPauseAfterDelete(sessionIds);
     })();
+    applyPause();
     for (const sid of sessionIds) this.notifySessionChanged(sid);
     return { sessionIds };
   }
@@ -8693,11 +8725,13 @@ export class Db {
    * session row and every one of its FK children live or die together.
    */
   deleteSession(id: string): void {
+    let applyPause = (): void => {};
     this.db.transaction(() => {
       this.cascadeSessionForeignKeyChildren(id);
       this.db.prepare("DELETE FROM sessions WHERE id = ?").run(id);
+      applyPause = this.planPauseAfterDelete([id]);
     })();
-    this.recycleObserver?.dropFromListing(id);
+    applyPause();
     this.notifySessionChanged(id);
   }
   /**
@@ -8729,12 +8763,20 @@ export class Db {
   /** Inserts the row. A `mailAccess` pin is clamped to the agent's current profile and written back onto `s`. */
   insertSession(s: Session): void {
     // @decision 4bd01bb0 — the one place a successor joins its predecessor's pause: before the row exists.
-    if (s.recycledFrom) this.recycleObserver?.recycleLinked(s.recycledFrom, s.id);
-    try {
-      this.writeSessionRow(s);
-    } catch (e) {
-      if (s.recycledFrom) this.recycleObserver?.dropFromListing(s.id);
-      throw e;
+    const pause = s.recycledFrom ? this.recycleObserver : undefined;
+    if (!pause) this.writeSessionRow(s);
+    else {
+      try {
+        // @decision b4256302 — a successor's row and its place in a standing pause are written together or not at all.
+        this.runInTransaction(() => {
+          const changed = pause.recycleLinked(s.recycledFrom!, s.id);
+          this.writeSessionRow(s);
+          if (changed) pause.save();
+        });
+      } catch (e) {
+        pause.dropFromListing(s.id);
+        throw e;
+      }
     }
     if (s.recycledFrom) this.inheritBoardReadSnapshots(s.recycledFrom, s); // @decision 53d7f982
     this.notifySessionChanged(s.id);
@@ -9695,7 +9737,8 @@ export class Db {
     const rows = this.db.prepare(
       "SELECT id, process_state FROM sessions WHERE parent_session_id = ? AND (process_state = 'live' OR (role = 'worker' AND archived_at IS NULL))",
     ).all(oldManagerId) as Row[];
-    const ids = rows.filter((r) => r.process_state === "live" || this.isWorkerParked(r.id as string)).map((r) => r.id as string);
+    // A worker held by a pause rides the recycle like a parked one: the successor is who can resume it.
+    const ids = rows.filter((r) => r.process_state === "live" || this.isWorkerParked(r.id as string) || this.isWorkerPauseHeld(r.id as string)).map((r) => r.id as string);
     const upd = this.db.prepare("UPDATE sessions SET parent_session_id = ? WHERE id = ?");
     let changes = 0;
     for (const id of ids) changes += upd.run(newManagerId, id).changes;
@@ -10526,6 +10569,79 @@ export class Db {
     if (!row?.detail_json) return null;
     try { const r = (JSON.parse(row.detail_json) as { reason?: unknown }).reason; return typeof r === "string" ? r : null; } catch { return null; }
   }
+  /**
+   * True while this worker is LISTED and protected as held by a pause: its start is still blocked, its card is
+   * not done and no later spawn took the card over. For lists, status, cleanup protection and adoption; never to
+   * decide whether it may be started.
+   */
+  isWorkerPauseHeld(workerSessionId: string): boolean {
+    if (!this.isWorkerPauseStartBlocked(workerSessionId) || this.isPauseHoldReplaced(workerSessionId)) return false;
+    const s = this.getSession(workerSessionId);
+    return !!s && !this.isSessionCardDone(s);
+  }
+
+  /** True when a respawn on the same card has replaced this worker since it was last held. */
+  isPauseHoldReplaced(workerSessionId: string): boolean {
+    const replaced = this.latestEventSeq(workerSessionId, "worker_pause_hold_replaced");
+    return replaced !== undefined && replaced > (this.latestEventSeq(workerSessionId, "worker_held_by_pause") ?? 0);
+  }
+
+  /** Every worker session nothing automatic may start since a pause, listed as held or not. */
+  listPauseBlockedWorkers(): Session[] {
+    return this.listWorkerSessionIdsWithEventKind(["worker_held_by_pause"])
+      .filter((id) => this.isWorkerPauseStartBlocked(id))
+      .flatMap((id) => this.getSession(id) ?? []);
+  }
+
+  /**
+   * True while nothing AUTOMATIC may start this worker: a boot did not restart it under a pause, and since then
+   * nothing has resumed, retired or recycled it.
+   * @decision b4256302 — a done card must not end this; only an explicit resume, a stop or a recycle does.
+   */
+  isWorkerPauseStartBlocked(workerSessionId: string): boolean {
+    return this.hasOpenPauseHold(workerSessionId) && !this.isWorkerRetirementActive(workerSessionId)
+      && !this.hasSuccessor(workerSessionId);
+  }
+
+  /**
+   * True while a hold was recorded and never ended, whatever masks it now. A resume ends it on this alone: a
+   * retirement or a successor can be lifted afterwards, and the hold would count again.
+   */
+  hasOpenPauseHold(workerSessionId: string): boolean {
+    const held = this.latestEventSeq(workerSessionId, "worker_held_by_pause");
+    if (held === undefined) return false;
+    const ended = this.latestEventSeq(workerSessionId, "worker_pause_hold_ended");
+    return ended === undefined || ended < held;
+  }
+
+  /** True when the session's card sits in its project's terminal column. */
+  isSessionCardDone(s: Pick<Session, "taskId" | "projectId">): boolean {
+    const project = s.taskId ? this.getProject(s.projectId) : undefined;
+    if (!s.taskId || !project) return false;
+    const terminalKey = columnKeyForRole(resolveConfig(project.config).kanbanColumns, "terminal");
+    return terminalKey !== undefined && this.getTask(s.taskId)?.columnKey === terminalKey;
+  }
+
+  /** True when the lift of this worker's current hold has not been told to its manager yet. */
+  needsPauseLiftNotice(workerSessionId: string): boolean {
+    if (!this.isWorkerPauseHeld(workerSessionId)) return false;
+    const told = this.latestEventSeq(workerSessionId, "worker_pause_lift_notified");
+    return told === undefined || told < this.latestEventSeq(workerSessionId, "worker_held_by_pause")!;
+  }
+
+  /** Every worker session currently held by a pause. */
+  listPauseHeldWorkers(): Session[] {
+    return this.listWorkerSessionIdsWithEventKind(["worker_held_by_pause"])
+      .filter((id) => this.isWorkerPauseHeld(id))
+      .flatMap((id) => this.getSession(id) ?? []);
+  }
+
+  private latestEventSeq(workerSessionId: string, kind: OrchestrationEventKind): number | undefined {
+    return (this.db.prepare(
+      "SELECT seq FROM orchestration_events WHERE kind = ? AND worker_session_id = ? ORDER BY seq DESC LIMIT 1",
+    ).get(kind, workerSessionId) as { seq: number } | undefined)?.seq;
+  }
+
   /** @decision 4ee527d1 — EPOCH-aware `worker_retired` check (unlike the permanent `hasWorkerEventKind`
    *  check resume() still uses for `recycle_successor_retired`), compared by the never-reused
    *  `orchestration_events.seq`, not `ts`/rowid — see that record for the mechanism. */

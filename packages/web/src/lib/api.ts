@@ -1154,7 +1154,7 @@ export const api = {
   // created schedules will NOT fire because the scheduler is off (the default).
   // The cache key and freshness policy for this one live in `orchStatusQuery` below — every consumer
   // (and the /ws/fleet feed that seeds it) spreads that rather than hand-writing the key.
-  orchestrationStatus: (signal?: AbortSignal) => get<{ pausedScopes: string[]; schedulerEnabled: boolean }>("/api/orchestration/status", signal),
+  orchestrationStatus: (signal?: AbortSignal) => get<{ pausedScopes: string[]; schedulerEnabled: boolean; pauses?: { scope: string; since: string | null; unreadable?: true }[]; unsaved?: boolean }>("/api/orchestration/status", signal),
 
   // --- Manager→human DECISION INBOX (card 8701bdbb, child B). READ side: `openQuestions` is the GLOBAL
   // "waiting on me" queue (pending+answered across ALL projects, enriched with the asking agent/project

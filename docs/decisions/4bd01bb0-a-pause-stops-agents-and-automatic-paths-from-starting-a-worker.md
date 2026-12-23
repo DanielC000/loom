@@ -14,7 +14,7 @@ While a pause stands (global, or on that manager), no agent and no automatic pat
 
 **Recycle.** Whether the predecessor was running (live and not retired) is read once, on entry. A running one is being replaced, which adds no worker, so a plain pause never refuses it, even if someone stops it during the call. A stopped or retired one is refused on entry, before any teardown, and again after the teardown if the pause arrived meanwhile.
 
-**Wakes.** A wake that would start a worker is deferred, not dropped. It fires once after the pause is lifted and says it is late. Both the held set and the pause are in memory.
+**Wakes.** A wake that would start a worker is deferred, not dropped. It fires once after the pause is lifted and says it is late. The pause is stored (b4256302); the set of late wakes is in memory, so a wake deferred before a restart does not say it is late. A worker that a boot HELD is the exception: lifting the pause does not release its wake, which fires once after the worker was resumed explicitly (b4256302).
 
 **Cap queue.** A kill-all drops every waiting entry, with one notice per manager; a manager that is gone gets a log line. The drop runs after the live workers are stopped and barred, is guarded, and reports a failure through `incomplete`. `worker_stop` on a dropped entry answers `killed`. Lifting a pause drains the queue from a listener that runs on a later microtask, so it cannot throw into the resume route; a still-paused manager's drain returns at its own check. The 30-minute expiry still runs under a pause, and its notice says so.
 
@@ -35,14 +35,12 @@ A kill-all since the pop also owns a popped entry whose spawn failed for any oth
 ## Agent-callable paths that reach plain `resume()`
 
 - Companion `session_resume`: checked (workers only).
-- Webhook, event-trigger and poll wake targets (`resolveWakeDeliveryTarget`): **not checked**, see below.
-- `daemon_restart` (manager, Platform Lead) then the boot resume: the pause is in memory, so a restart lifts it first.
+- Webhook, event-trigger and poll wake targets (`resolveWakeDeliveryTarget`): checked (workers only).
+- `daemon_restart` (manager, Platform Lead) then the boot resume: the pause is stored and held workers are not restarted (b4256302).
 - No Platform Lead tool and no MCP fork or restore tool reaches it; fork and restore are human REST only.
 
 ## Named gaps
 
-- A webhook, event trigger or poll job whose wake target is a stopped, unretired worker can still resume it (the global pause is read once per tick by triggers and polls, and not at all by webhooks).
-- A daemon restart lifts the pause.
 - The web app lifts only the global pause; a per-manager pause is lifted over REST.
 - A usage-limit replay and queued direction still give a running worker its turn.
 - A predecessor deleted before the manager is paused cuts the chain there: older generations are not covered.

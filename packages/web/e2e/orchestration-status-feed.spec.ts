@@ -104,7 +104,8 @@ test.describe("orchestration status feed over /ws/fleet (C6)", () => {
     await page.goto(`${loomDaemon.baseURL}/`);
 
     const headerChip = page.getByTestId("atlas-orch-chip");
-    const mcBadge = page.locator("main").getByText(/^orchestration: (running|paused)$/);
+    const mcBadge = page.locator("main").getByText(/^orchestration: (running|paused( since .+)?)$/);
+    const PAUSED = /^orchestration: paused since .+/; // the pill carries the pause's age
 
     // COLD LOAD. Unlike the classic rail pill, neither consumer is gated on status data — both read a
     // missing status as "running" — so their text alone cannot witness that the HTTP seed path survived
@@ -128,7 +129,7 @@ test.describe("orchestration status feed over /ws/fleet (C6)", () => {
 
     // THE OBSERVABLE STATE CHANGE (DoD-4) — in BOTH consumers, from a mutation this page never issued.
     await expect(headerChip).toHaveText("paused");
-    await expect(mcBadge).toHaveText("orchestration: paused");
+    await expect(mcBadge).toHaveText(PAUSED);
     const afterPause = statusRequests;
 
     // And back — a second mutation, proving the feed keeps working rather than delivering once.
@@ -161,7 +162,7 @@ test.describe("orchestration status feed over /ws/fleet (C6)", () => {
 
     // Converged on the LAST frame — unreachable by keeping any earlier one.
     await expect(headerChip).toHaveText("paused");
-    await expect(mcBadge).toHaveText("orchestration: paused");
+    await expect(mcBadge).toHaveText(PAUSED);
     const afterBurst = statusRequests;
 
     // Leave the shared daemon as we found it (afterEach is the backstop, not the plan).

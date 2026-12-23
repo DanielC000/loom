@@ -4054,9 +4054,13 @@ export class SessionService {
     },
   ) {
     if (control) {
-      control.resumeListener = () => this.drainCapQueuesAfterResume();
+      control.resumeListener = () => { this.drainCapQueuesAfterResume(); this.notifyPauseLifted(); };
       control.resolveLineage = (id) => recycleLineageIds(this.db, id);
-      if (control instanceof OrchestrationControl) this.db.recycleObserver = control; // tests pass bare stubs
+      if (control instanceof OrchestrationControl) { // tests pass bare stubs
+        this.db.recycleObserver = control;
+        // @decision b4256302 — loaded here, so no resume path on this service can run before the stored pause is read.
+        control.load(this.db.pauseStore());
+      }
     }
     this.gitOpMs = opts?.gitOpMs == null ? undefined : Math.max(GIT_TIMEOUT_FLOOR_MS, opts.gitOpMs);
     this.provisionMs = opts?.provisionMs;
@@ -4722,6 +4726,14 @@ export class SessionService {
         this.retargetWakeRows(targetSessionId, holder.id);
         return { sessionId: holder.id, redirectedFrom: targetSessionId };
       }
+    }
+    // A webhook, event trigger or poll job reaches a stopped worker only here: a pause refuses it like any automatic start.
+    if (target?.role === "worker" && this.pauseRefusal(target.parentSessionId ?? target.id)) {
+      throw new Error("orchestration is paused: the stopped worker this wake targets was not resumed");
+    }
+    // @decision b4256302 — lifting the pause does not end a hold: only an explicit resume does.
+    if (target?.role === "worker" && this.db.isWorkerPauseStartBlocked(target.id)) {
+      throw new Error("the stopped worker this wake targets is held since a pause and is not resumed automatically");
     }
     this.resume(targetSessionId);
     return { sessionId: targetSessionId };
@@ -5675,6 +5687,15 @@ export class SessionService {
         try { this.db.archiveSession(session.id, undefined, { keepBoardRead: true }); } catch { /* best-effort — never mask the original spawn failure */ }
       }
       throw e;
+    }
+    // A resumed worker is no longer held by a pause, whoever resumed it. First after the start, so that no later
+    // step can leave a running worker recorded as held.
+    // @decision b4256302 — never ask the masked check here: a retirement is only lifted further down.
+    if (session.role === "worker" && this.db.hasOpenPauseHold(session.id)) {
+      this.db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(), managerSessionId: session.parentSessionId ?? session.id, workerSessionId: session.id,
+        taskId: session.taskId ?? null, kind: "worker_pause_hold_ended", detail: {},
+      });
     }
     // @decision 730b9710 — replay what a failed companion upgrade set aside (best-effort: never turn a live spawn into a failure).
     try { this.replayStrandedCompanionCarry(session.id); } catch (err) {
@@ -6893,8 +6914,10 @@ export class SessionService {
         }
       })();
     }, 300);
+    const paused = this.describeStandingPauses();
     return {
       restarting: true,
+      ...(paused ? { standingPause: `The owner's pause stands (${paused}) and survives this restart: "restarted" is not a go. Running workers of a paused fleet will be HELD until someone resumes each one; lifting the pause does not restart them.` } : {}),
       ...supervisorResponseFields,
       mergeDangerWait,
       ...(liveOpsWait ? { liveOpsWait } : {}),
@@ -9592,7 +9615,7 @@ export class SessionService {
     // signature; a hermetic test injects a fixed result so it can assert the withheld-vs-emitted "code is
     // live" wording deterministically, without a real git checkout + rebuilt dist.
     opts: { resumeOne?: (id: string) => ResumeOneResult; now?: Date; deployStaleness?: DeployStalenessResult } = {},
-  ): { resumed: string[]; skippedParked: string[]; failed: string[]; retiredSkipped: string[]; setupResumeSuperseded: string[]; taskClaimSkipped: { sessionId: string; reason: string }[] } {
+  ): { resumed: string[]; skippedParked: string[]; failed: string[]; retiredSkipped: string[]; setupResumeSuperseded: string[]; taskClaimSkipped: { sessionId: string; reason: string }[]; heldByPause: string[] } {
     const now = opts.now ?? new Date();
     // Card bba7a8ec: this method is synchronous and reads NO git. Its one production caller (index.ts, inside
     // an async boot) pre-reads `currentDeployStalenessAsync()` and passes it as `opts.deployStaleness`; a call
@@ -9609,8 +9632,15 @@ export class SessionService {
     // alongside its already-recovered predecessor. Consults `this.retiredRecycleSuccessorIds`
     // UNCONDITIONALLY (round 4; card 59bfc939 removed the `excludeRetiredIds` override — no production caller).
     const isRetired = (id: string): boolean => this.retiredRecycleSuccessorIds.has(id);
+    // @decision b4256302 — a paused fleet's workers leave the resume set HERE, before any count or nudge is built from it.
+    const heldByPause: string[] = [];
     const entries = resumeSetFromIntent(intent).filter((e) => {
       if (isRetired(e.sessionId)) { retiredSkipped.push(e.sessionId); return false; }
+      if (e.role === "worker" && this.pauseHoldsWorker(e.sessionId, e.parentSessionId)) {
+        const queued = (intent.pending?.[e.sessionId] ?? []).filter((m): m is string => typeof m === "string");
+        if (this.holdWorkerForPause(e.sessionId, queued)) heldByPause.push(e.sessionId);
+        return false;
+      }
       return true;
     });
     const reqId = intent.managerSessionId;
@@ -9873,7 +9903,8 @@ export class SessionService {
         }
       });
       if (parts.length === 0) return "";
-      return ` ⚠️ ${parts.length} cap-queued worker_spawn intent(s) you had pending were DROPPED by this restart (the cap-queue is in-memory only and never survives a restart, by design) — re-call worker_spawn yourself for any still needed: ${parts.join("; ")}`;
+      const when = this.control.isPaused?.(id) ? "after the pause is lifted" : "yourself";
+      return ` ⚠️ ${parts.length} cap-queued worker_spawn intent(s) you had pending were DROPPED by this restart (the cap-queue is in-memory only and never survives a restart, by design) — re-call worker_spawn ${when} for any still needed: ${parts.join("; ")}`;
     };
 
     const reqWorkers = entries.filter((e) => e.role === "worker" && e.parentSessionId === reqId).map((e) => e.sessionId);
@@ -10312,7 +10343,8 @@ export class SessionService {
     // call already ran (idempotent via `aggregateFiled`) or nothing in the fleet failed.
     fileFleetResumeFailedAggregate();
 
-    return { resumed, skippedParked, failed, retiredSkipped, setupResumeSuperseded, taskClaimSkipped };
+    this.noteStandingPause(resumed);
+    return { resumed, skippedParked, failed, retiredSkipped, setupResumeSuperseded, taskClaimSkipped, heldByPause };
   }
 
   /**
@@ -10365,7 +10397,7 @@ export class SessionService {
       // clause is added (byte-identical text). Never auto-restores anything — notice text only.
       nulScanByWorkerId?: Map<string, NulFilledScan | undefined>;
     } = {},
-  ): { resumed: string[]; skippedParked: string[]; failed: string[]; managersFailed: string[]; retiredSkipped: string[]; consolidatedSkipped: string[] } {
+  ): { resumed: string[]; skippedParked: string[]; failed: string[]; managersFailed: string[]; retiredSkipped: string[]; consolidatedSkipped: string[]; heldByPause: string[] } {
     this.pendingBootResumeIds.clear(); // consumed: this method is synchronous, so no kill can land mid-way
     const now = opts.now ?? new Date();
     const cleanStop = !!opts.shutdownMarker; // fresh marker present ⇒ the preceding stop was NOT a crash
@@ -10431,7 +10463,15 @@ export class SessionService {
       }
     }
     const byManager = new Map<string, CrashOrphanedWorker[]>();
+    const managersResumed: string[] = [];
+    const heldByPause: string[] = [];
     for (const c of candidates) {
+      // @decision b4256302 — held before its manager is even tried, so it stays listed if that resume fails.
+      if (this.pauseHoldsWorker(c.workerSessionId, c.managerSessionId)) {
+        if (this.holdWorkerForPause(c.workerSessionId)) heldByPause.push(c.workerSessionId);
+        if (!isRetired(c.managerSessionId) && !isConsolidated(c.managerSessionId) && !byManager.has(c.managerSessionId)) byManager.set(c.managerSessionId, []);
+        continue;
+      }
       // @decision 08c81809 — a retired recycle successor must never be re-resumed as a manager here
       // either. Defensive rather than primary (its workers were already reparented off it before this
       // candidate derivation ran) — the `soloManagerIds` filter just below is the primary guard.
@@ -10490,6 +10530,7 @@ export class SessionService {
         }
         continue;
       }
+      managersResumed.push(managerId);
       // Code Review (card 7970db77, B1): snapshot the MANAGER's own hasQueuedPending HERE, before the
       // per-worker loop below runs — that loop's own escalateParkedKickoffAtBoot call can enqueue a
       // durable session_message_queued row ADDRESSED TO THIS MANAGER (its notice recipient), which would
@@ -10722,7 +10763,120 @@ export class SessionService {
         this.enqueueDurableNudge(managerId, managerRole, note);
       } catch { /* not ready yet — the resume stands */ }
     }
-    return { resumed, skippedParked, failed, managersFailed, retiredSkipped, consolidatedSkipped };
+    this.noteStandingPause([...managersResumed, ...resumed]); // `resumed` holds workers only
+    return { resumed, skippedParked, failed, managersFailed, retiredSkipped, consolidatedSkipped, heldByPause };
+  }
+
+  /** A pause on the worker's parent fleet (or on itself) holds it down at boot. */
+  private pauseHoldsWorker(workerId: string, parentId: string | null | undefined): boolean {
+    return !!(this.control.isPaused?.(parentId ?? workerId) || this.control.isPaused?.(workerId));
+  }
+
+  /**
+   * Keep a worker the boot did not restart listed and resumable, with what was queued for it made durable.
+   * @decision b4256302 — unarchive it here: an archived row is hidden from worker_list and loses its queued direction.
+   */
+  private holdWorkerForPause(workerId: string, queued: string[] = []): boolean {
+    try {
+      const s = this.db.getSession(workerId);
+      if (!s) return false;
+      this.db.restoreSession(workerId);
+      this.db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s.parentSessionId ?? workerId, workerSessionId: workerId,
+        taskId: s.taskId ?? null, kind: "worker_held_by_pause", detail: {},
+      });
+      for (const text of queued) this.enqueueSystemNudge(workerId, text, { kind: "warning" });
+    } catch (e) {
+      // Still held: the worker is not resumed either way.
+      console.warn(`[pause] could not record the hold on worker ${workerId}: ${(e as Error)?.message ?? String(e)}`);
+    }
+    return true;
+  }
+
+  /**
+   * A new worker was started on `taskId`: the workers a pause held on it leave every held list and lose their wakes.
+   * @decision b4256302 — only the listing ends; a replaced worker stays blocked from every automatic start.
+   */
+  private replacePauseHeld(taskId: string, successorId: string): void {
+    for (const w of this.db.listPauseBlockedWorkers()) {
+      if (w.taskId !== taskId || w.id === successorId || this.db.isPauseHoldReplaced(w.id)) continue;
+      const cancelledWakes = this.db.cancelWakesForSession(w.id);
+      this.db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(), managerSessionId: w.parentSessionId ?? w.id, workerSessionId: w.id,
+        taskId, kind: "worker_pause_hold_replaced", detail: { successorId, cancelledWakes },
+      });
+    }
+  }
+
+  /** Why `worker_list` shows this worker as held, or undefined when it is not. */
+  pauseHoldReason(workerId: string): string | undefined {
+    if (!this.db.isWorkerPauseHeld(workerId) || this.pty.isAlive(workerId)) return undefined; // the durable check first: an unheld row asks nothing of the pty
+    const parent = this.db.getSession(workerId)?.parentSessionId;
+    return this.control.isPaused?.(parent ?? workerId)
+      ? "held by the owner's pause since the last restart; do not resume it until the pause is lifted"
+      : "held at the last restart by a pause that is now lifted; worker_resume it";
+  }
+
+  /** How long each pause on `sessionId` (or, without one, every pause) has stood, for a note to an agent or the owner. */
+  private describeStandingPauses(sessionId?: string): string {
+    // Asked of the registry, not of the recycle links: a pause can be listed under an id that is no longer linked.
+    return (this.control.standingPauses?.(sessionId) ?? [])
+      .map((p) => {
+        const whose = p.scope === "global" ? "every project" : sessionId ? "your fleet" : `manager ${p.scope}`;
+        if (p.since === null) return `${whose}, made at an unknown time${p.unreadable ? " (the stored pause could not be read)" : ""}`;
+        const min = Math.max(0, Math.round((Date.now() - Date.parse(p.since)) / 60_000));
+        return `${whose}, made ${p.since} (${min >= 60 ? `${Math.floor(min / 60)}h ${min % 60}m` : `${min}m`} ago)`;
+      })
+      .join("; ");
+  }
+
+  /** After a boot: tell each resumed manager or lead whose fleet is paused that the restart is not a go. */
+  private noteStandingPause(sessionIds: string[]): void {
+    for (const id of sessionIds) {
+      try {
+        const s = this.db.getSession(id);
+        if (!s || (s.role !== "manager" && s.role !== "platform") || !this.control.isPaused?.(id)) continue;
+        const held = this.db.listWorkers(id).filter((w) => this.db.isWorkerPauseHeld(w.id)).map((w) => w.id);
+        this.enqueueDurableNudge(id, s.role,
+          `[loom:pause-standing] The owner's pause still stands after this restart: ${this.describeStandingPauses(id)}. A restart is not a go. ` +
+          `Running workers of a paused fleet are HELD until someone resumes each one; lifting the pause does not restart them` +
+          (held.length > 0 ? `; held now: ${held.join(", ")}. Do not call worker_resume yet; Loom will tell you when to.` : "."));
+      } catch (e) {
+        console.warn(`[pause] could not tell ${id} that the pause stands: ${(e as Error)?.message ?? String(e)}`);
+      }
+    }
+  }
+
+  /**
+   * One durable notice per held worker once its fleet is no longer paused. Runs on a lift and at boot.
+   * @decision b4256302 — the notice and its marker are written together, and it never resumes anything.
+   */
+  notifyPauseLifted(): void {
+    const byManager = new Map<string, Session[]>();
+    for (const w of this.db.listPauseHeldWorkers()) {
+      const managerId = w.parentSessionId;
+      if (!managerId || this.pauseHoldsWorker(w.id, managerId) || !this.db.needsPauseLiftNotice(w.id)) continue;
+      byManager.set(managerId, [...(byManager.get(managerId) ?? []), w]);
+    }
+    for (const [managerId, workers] of byManager) {
+      // A first prompt is held in memory only, so a restart loses one that had not landed yet.
+      const noTurn = workers.filter((w) => !w.turnSeq).map((w) => w.id);
+      try {
+        this.db.runInTransaction(() => {
+          this.enqueueSystemNudge(managerId,
+            `[loom:pause-lifted] The owner lifted the pause. These workers of yours were held at a restart and were NOT restarted: ` +
+            `${workers.map((w) => w.id).join(", ")}. worker_resume these if their work should continue; worktree, branch and queued messages are kept.` +
+            (noTurn.length > 0 ? ` Never completed a turn, so the first prompt may be lost: ${noTurn.join(", ")}. If worker_resume refuses one, or it shows no task, spawn it again with its full direction.` : ""),
+            { kind: "warning" });
+          for (const w of workers) this.db.appendEvent({
+            id: randomUUID(), ts: new Date().toISOString(), managerSessionId: managerId, workerSessionId: w.id,
+            taskId: w.taskId ?? null, kind: "worker_pause_lift_notified", detail: {},
+          });
+        });
+      } catch (e) {
+        console.warn(`[pause] could not tell ${managerId} about its held workers: ${(e as Error)?.message ?? String(e)}`);
+      }
+    }
   }
 
   /** @decision 2ca18433 — the single re-enqueue owner for a pre-boot undelivered durable message; the
@@ -12408,6 +12562,7 @@ export class SessionService {
       // Card badba5a8: observability only — record whether the codescape block was injected. Card 40738f24:
       // folded onto the shared best-effort recordDiscoveryBlockInjection helper (see its own doc).
       this.recordDiscoveryBlockInjection({ managerSessionId, workerSessionId: worker.id, taskId }, codescapeStatus);
+      if (taskId) this.bestEffortPostSpawn("replacing the workers a pause held on this card", worker.id, () => this.replacePauseHeld(taskId, worker.id));
       // Wasted-dispatch advisory (card 7b5944fc): runs AFTER pty.spawn so it never delays the worker's
       // actual start — only the point at which this call's result resolves. Tasked spawns only; taskless
       // has no card title to check against.
@@ -13813,6 +13968,8 @@ export class SessionService {
   private readonly parkWakeDeferredNotified = new Set<string>();
   /** The same, for a persistent unreadable-worktree-lock deferral. Separate: the cap check clears the set above every tick. */
   private readonly parkWakeUnreadableNotified = new Set<string>();
+  /** Wake checks in a row that found a held session unresumable. */
+  private readonly unresumableWakeChecks = new Map<string, number>();
 
   /** Validate + insert a park wake (same window/limits as wake_me). Throws on a bad window — before any park state. */
   private insertParkWake(sessionId: string, input: { minutes?: number; wakeAt?: string }, note: string): { wakeId: string; wakeAt: string } {
@@ -14003,9 +14160,12 @@ export class SessionService {
     // (a park's own timed wake was already deleted by resume() itself — it would double-nudge this worker.)
     this.parkWakeDeferredNotified.delete(worker.id);
     this.parkWakeUnreadableNotified.delete(worker.id);
-    const text = (opts.nudge ?? "").trim() || (wasParked
-      ? "your manager resumed you from a park; your context is intact. Continue where you left off."
-      : "your manager resumed you after a stop; your context is intact. Continue where you left off.");
+    // A first prompt is held in memory only, so a worker with no completed turn may never have received it.
+    const text = (opts.nudge ?? "").trim() || (!worker.turnSeq
+      ? "your manager resumed you. No turn of yours ever completed, so your first instructions may be missing. If you do not have your task, ask your manager for it with worker_report (status blocked) before doing anything else."
+      : wasParked
+        ? "your manager resumed you from a park; your context is intact. Continue where you left off."
+        : "your manager resumed you after a stop; your context is intact. Continue where you left off.");
     let nudgeQueued = false;
     // The plan block (when set) is APPENDED to this SAME delivered text: one turn, the manager's instruction FIRST
     // (so the LEAD_TAG classification and the done-refusal preview still show it), the plan after it.
@@ -14065,6 +14225,17 @@ export class SessionService {
     // @decision 4bd01bb0 — the same for ANY wake that would start a worker: deferred, never dropped.
     if (s?.role === "worker" && !this.pty.isAlive(s.id) && this.pauseRefusal(s.parentSessionId ?? s.id)) {
       throw new WakeDeferredError("wake deferred: orchestration paused", true);
+    }
+    // @decision b4256302 — a held worker's wake stays stored after the lift and fires once it was resumed explicitly.
+    if (s?.role === "worker" && !this.pty.isAlive(s.id) && this.db.isWorkerPauseStartBlocked(s.id)) {
+      // @decision b4256302 — drop only after 5 checks in a row: a worktree can be away for a moment.
+      const failedChecks = isDurablyResumable(s) ? 0 : (this.unresumableWakeChecks.get(s.id) ?? 0) + 1;
+      this.unresumableWakeChecks.set(s.id, failedChecks);
+      if (failedChecks >= 5) {
+        this.unresumableWakeChecks.delete(s.id);
+        throw new Error("session is no longer resumable (engine transcript or worktree missing)");
+      }
+      throw new WakeDeferredError("wake deferred: the worker is held since a pause", true);
     }
     if (s && s.role === "worker" && s.parentSessionId && this.db.isWorkerParked(s.id)) {
       const cap = this.getWorkerCapacity(s.parentSessionId);
@@ -14133,6 +14304,8 @@ export class SessionService {
     source("parked workers", () => {
       for (const s of all) if (s.role === "worker") addIf(s.id, "park check", () => this.db.isWorkerParked(s.id));
     });
+    // A worker held by a pause was running when the daemon went down, so a kill-all bars it like a live one.
+    source("workers held by a pause", () => { for (const w of this.db.listPauseHeldWorkers()) ids.add(w.id); });
     source("pending wakes", () => { for (const id of this.db.listWakeSessionIds()) ids.add(id); });
     source("crash-recovery triggers", () => {
       for (const id of this.db.listWorkerSessionIdsWithEventKind([...RECOVERY_TRIGGER_KINDS])) {
@@ -14167,7 +14340,7 @@ export class SessionService {
    * @decision 289f2607 — pause latched BEFORE any await (never after), closing a cap-queue-drain race.
    */
   async killAllWorkers(incomplete: string[] = []): Promise<number> {
-    this.control.pause("global");
+    this.control.pause("global", { deferSave: true }); // @decision b4256302 — written only after the workers are stopped and barred
     this.control.recordKillAll(); // @decision 35564f3c — before the worker list is read, no await between
     const failed = (what: string, e: unknown): void => {
       const line = `${what} failed: ${(e as Error)?.message ?? String(e)}`;
@@ -14203,6 +14376,9 @@ export class SessionService {
         if (worker) cancellations.push(cancelGates(worker));
       } catch (e) { failed(`gate lookup of ${id}`, e); }
     }
+    // Everyone is stopped and barred; only now write the pause. A locked database can hold this call for seconds.
+    const unsaved = this.control.flush?.();
+    if (unsaved) failed("saving the pause (it stands now, but a restart would lift it)", new Error(unsaved));
     await Promise.all(cancellations);
     return live.length;
   }
@@ -14306,6 +14482,14 @@ export class SessionService {
     // actually fires — see `workerContextWarningFor`'s own doc. Never attached on a DROPPED delivery
     // (the worker is gone) — advice to recycle a session that no longer exists is noise, not an advisory.
     const contextWarning = r.deliveryState !== "dropped" ? this.workerContextWarningFor(worker) : undefined;
+    // A held worker whose card is done is in no held list, so a plain "session-dead" would read as gone for good.
+    if (!r.delivered && this.db.isWorkerPauseStartBlocked(workerSessionId) && !this.db.isWorkerPauseHeld(workerSessionId)
+      && !this.db.isPauseHoldReplaced(workerSessionId)) {
+      return {
+        ...r,
+        advisory: "this worker is held since a pause and has no process: worker_resume it first. Your message is recorded and is delivered when it is resumed, if no restart comes first.",
+      };
+    }
     // ADVISORY (card d9c203e4): a codex session wedged before it ever finished booting (`getCodexBootStuck`
     // non-null — card bba13405's own durable latch) can sit live/resumable/busy:false, indistinguishable
     // from a healthy idle worker, while a held enqueue's plain `queued:true`/`deliveryState:"queued"`
@@ -14912,7 +15096,8 @@ export class SessionService {
   /** @decision 84ede618 — a worker in a park epoch (no pty, resumable). `wakeAt` is the park's OWN timed wake, null if untimed. */
   private parkedRecipient(sessionId: string): { wakeAt: string | null } | undefined {
     const s = this.db.getSession(sessionId);
-    if (!s || s.role !== "worker" || s.processState === "live" || !this.db.isWorkerParked(sessionId)) return undefined;
+    // A worker held by a pause is the same case: no process, resumable, its queue redriven by resume().
+    if (!s || s.role !== "worker" || s.processState === "live" || !(this.db.isWorkerParked(sessionId) || this.db.isWorkerPauseHeld(sessionId))) return undefined;
     return { wakeAt: this.db.getParkWakeForSession(sessionId)?.wakeAt ?? null };
   }
 
@@ -21327,10 +21512,12 @@ export class SessionService {
     if (newM!.processState !== "live" || newM!.archivedAt || isSupersededByRecycle(this.db, newManagerId)) {
       refuse(`manager ${newManagerId.slice(0, 8)} is not a live, current manager of this project`);
     }
-    // @decision e6277d9c — live OR parked, the same set reparentLiveWorkers moves (a dead manager whose only
-    // workers are parked would otherwise have no adoption path and strand them forever).
-    const workerIds = this.db.listWorkers(oldManagerId).filter((w) => w.processState === "live" || this.db.isWorkerParked(w.id)).map((w) => w.id);
-    if (workerIds.length === 0) refuse(`manager ${oldManagerId.slice(0, 8)} has no live workers (and no parked ones) to adopt`);
+    // @decision e6277d9c — live, parked OR held, the same set reparentLiveWorkers moves (a dead manager whose only
+    // workers are parked or held would otherwise have no adoption path and strand them forever).
+    const heldWorkerIds = this.db.listWorkers(oldManagerId).filter((w) => w.processState !== "live" && this.db.isWorkerPauseHeld(w.id)).map((w) => w.id);
+    const workerIds = this.db.listWorkers(oldManagerId)
+      .filter((w) => w.processState === "live" || this.db.isWorkerParked(w.id) || heldWorkerIds.includes(w.id)).map((w) => w.id);
+    if (workerIds.length === 0) refuse(`manager ${oldManagerId.slice(0, 8)} has no live workers (and no parked or held ones) to adopt`);
     const steps: Array<{ name: string; run: () => void }> = [
       { name: "wakes", run: () => { this.db.reparentWakes(oldManagerId, newManagerId); } },
       { name: "questions", run: () => { this.db.reparentQuestions(oldManagerId, newManagerId); } },
@@ -21351,7 +21538,7 @@ export class SessionService {
       this.db.appendEvent({
         id: randomUUID(), ts: new Date().toISOString(),
         managerSessionId: newManagerId, workerSessionId: oldManagerId,
-        kind: "orphaned_workers_adopted", detail: { workerIds, reparentedWorkers, trigger },
+        kind: "orphaned_workers_adopted", detail: { workerIds, reparentedWorkers, trigger, ...(heldWorkerIds.length > 0 ? { heldWorkerIds } : {}) },
       });
     } catch (e) {
       console.error(`[adopt] audit event failed for ${oldManagerId.slice(0, 8)} -> ${newManagerId.slice(0, 8)}:`, (e as Error).message);
@@ -21367,8 +21554,9 @@ export class SessionService {
         return `- worker ${wid} — task ${w?.taskId ?? "none"}${t ? ` "${neutraliseLoomFrames(t.title)}"` : ""}`;
       });
       this.enqueueDurableNudge(newManagerId, "manager",
-        `[loom:adopted-workers] You now own ${workerIds.length} live worker(s) from stopped manager ${oldManagerId} (handed over by ${trigger === "platform-lead" ? "the Platform Lead" : "the owner"}); ` +
-        `their reports will arrive from it, review/merge/message/stop work as for your own:\n${lines.join("\n")}`);
+        `[loom:adopted-workers] You now own ${workerIds.length} ${heldWorkerIds.length > 0 ? "" : "live "}worker(s) from stopped manager ${oldManagerId} (handed over by ${trigger === "platform-lead" ? "the Platform Lead" : "the owner"}); ` +
+        `their reports will arrive from it, review/merge/message/stop work as for your own:\n${lines.join("\n")}` +
+        (heldWorkerIds.length > 0 ? `\nHeld since a pause, with no process: ${heldWorkerIds.join(", ")}. worker_resume these once no pause stands, if their work should continue.` : ""));
     } catch (e) {
       console.error(`[adopt] adopted-workers notice failed for ${newManagerId.slice(0, 8)}:`, (e as Error).message);
     }
@@ -33946,7 +34134,7 @@ export class SessionService {
       // @decision 69b631b8 — a pty still alive is LIVE whatever the row says (auto-retire stamps "exited" eagerly, then stops the pty up to ~25 s later).
       const ptyAlive = this.gcPtyAlive(s.id);
       const isLive = ptyAlive || (s.processState !== "exited" && s.resumability !== "dead");
-      const isParked = s.role === "worker" && s.resumability !== "dead" && this.db.isWorkerParked(s.id) && !this.sessionTaskIsTerminal(s);
+      const isParked = s.role === "worker" && s.resumability !== "dead" && (this.db.isWorkerParked(s.id) || this.db.isWorkerPauseHeld(s.id)) && !this.sessionTaskIsTerminal(s);
       const reason = protectedSessionIds.has(s.id) ? "restart-or-crash-recovery" : isLive ? "live" : isParked ? "parked-open-card" : null;
       if (!reason) continue;
       const key = worktreeIdentityKey(s.worktreePath);
@@ -33958,12 +34146,7 @@ export class SessionService {
 
   /** True only when the session's task exists and sits in its project's terminal column; every unknown reads false (fail closed: keep protecting). */
   private sessionTaskIsTerminal(s: Session): boolean {
-    if (!s.taskId) return false;
-    const project = this.db.getProject(s.projectId);
-    if (!project) return false;
-    const terminalKey = this.columnKeyForProjectRole(project, "terminal");
-    if (terminalKey === undefined) return false;
-    return this.db.getTask(s.taskId)?.columnKey === terminalKey;
+    return this.db.isSessionCardDone(s);
   }
 
   /** A pty still alive holds its worktree as its cwd, whatever the DB row says (card 69b631b8). */
@@ -34234,7 +34417,7 @@ export class SessionService {
         return null;
       }
       for (const s of this.db.listAllSessionsIncludingArchived()) {
-        if (s.role === "worker" && s.resumability !== "dead" && this.db.isWorkerParked(s.id) && !this.sessionTaskIsTerminal(s)) protectedIds.add(s.id);
+        if (s.role === "worker" && s.resumability !== "dead" && (this.db.isWorkerParked(s.id) || this.db.isWorkerPauseHeld(s.id)) && !this.sessionTaskIsTerminal(s)) protectedIds.add(s.id);
       }
       const nowMs = Date.now();
       const includeTranscriptArm = nowMs - this.lastTranscriptArmAtMs >= TRANSCRIPT_ARM_MIN_INTERVAL_MS;

@@ -1454,6 +1454,13 @@ export type OrchestrationEventKind =
   | "worker_parked"
   | "worker_unparked"
   | "worker_park_wake_deferred"
+  // A pause hold on a worker a boot did not restart, its end, and the notice to the manager after the lift.
+  // An epoch by seq like the park markers above: audit-only, in no trigger/activity/report-resolved list.
+  | "worker_held_by_pause"
+  | "worker_pause_hold_ended"
+  // A respawn on the same card took the held worker's place: off the held lists, still never started automatically.
+  | "worker_pause_hold_replaced"
+  | "worker_pause_lift_notified"
   // Card dc13bcf1 — a MERGED worker's conversation was forked onto a fresh worktree/branch bound to a
   // follow-up card (`worker_revive`). `workerSessionId` = the NEW (revived) session; detail =
   // {fromSessionId, toSessionId, taskId, commitSha}. Deliberately NOT a recycle_* kind: resume()'s
@@ -2713,6 +2720,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   worker_parked: true,
   worker_unparked: true,
   worker_park_wake_deferred: true,
+  worker_held_by_pause: true, worker_pause_hold_ended: true, worker_pause_hold_replaced: true, worker_pause_lift_notified: true,
   manager_session_barred: true,
   vault_index_lock_stale: true,
   vault_index_lock_cleared: true,

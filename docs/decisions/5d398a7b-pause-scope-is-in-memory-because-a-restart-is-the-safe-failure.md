@@ -1,5 +1,7 @@
 # sha:5d398a7b — the pause-scope registry is in-memory because a daemon restart is already the safe failure
 
+**Superseded by `b4256302-the-owners-pause-survives-a-daemon-restart.md`:** the pause is now stored. What follows is history.
+
 Source: commit `5d398a7b` (originally cited as `0db42b7f`, a pre-rewrite sha of the same commit that no longer resolves), no board card ("daemon: orchestration safety rails — pause/kill + concurrency cap (PR #17a)"). Condensed, not verbatim.
 
 ## Narrative

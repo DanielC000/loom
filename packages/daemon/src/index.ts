@@ -941,7 +941,7 @@ async function main(): Promise<void> {
     },
   });
 
-  const control = new OrchestrationControl(); // §17a safety rails (pause/kill); in-memory by design
+  const control = new OrchestrationControl(); // §17a safety rails (pause/kill); SessionService loads the stored pauses
   // Codescape fleet-daemon wiring (epic `369dde3c`), card C1 — FOUNDATION. Constructed unconditionally
   // (byte-identical-when-disabled: the constructor spawns nothing) so SessionService always has a handle
   // to inject for C2/C3; `.start()` below is the only call that actually does anything, and it no-ops
@@ -972,6 +972,9 @@ async function main(): Promise<void> {
   // BOOT-BOUND: thread the resolved git-op / provision timeouts into the bounded-git + provision seams
   // at SessionService's call-sites (worktree create/remove/branch-delete/merge-detect during boot-reconcile).
   const sessions = new SessionService(db, pty, control, { gitOpMs: timeouts.gitOpMs, provisionMs: timeouts.provisionMs, runTimeoutMs: timeouts.runMs, codescape: codescapeSupervisor });
+  for (const p of control.standingPauses()) {
+    console.log(`[boot] ORCHESTRATION PAUSED (${p.scope === "global" ? "every project" : `manager ${p.scope}`}, since ${p.since ?? "an unknown time"}${p.unreadable ? ", the stored pause was unreadable" : ""}): no worker is started. Lift it ${p.scope === "global" ? "with Resume in the web app" : `the way it was set: POST /api/orchestration/resume {"scope":"${p.scope}"}, which needs the daemon's own secret`}.`);
+  }
   // Self-host restart recovery: a manager's `daemon_restart` left an intent naming the sessions to
   // bring back. Read it BEFORE the reconcile so the WHOLE fleet's worktrees are PROTECTED from pass-B GC
   // (recoverStaleSessions just marked every prior-run session 'exited', which would otherwise prune a
@@ -1008,8 +1011,9 @@ async function main(): Promise<void> {
   // the watchdog (armed below, `crashRecoveryWatcher.start()`) will still try to resume it on its own next
   // tick — see docs/decisions/5439b7d2-*.md. Read-only; never resumes/mutates anything itself. Best-effort:
   // a throw here must never abort boot reconcile — fall back to the protected set as derived above.
+  // A standing pause only delays the watchdog, so it does not drop a worktree from the protected set.
   try {
-    for (const id of listCrashRecoveryEligibleSessionIds(db, control)) protectedSessionIds.add(id);
+    for (const id of listCrashRecoveryEligibleSessionIds(db, control, { ignorePause: true })) protectedSessionIds.add(id);
   } catch (err) {
     console.warn(`[boot] crash-recovery-eligible worktree protection scan failed (continuing with today's protected set): ${(err as Error).message}`);
   }
@@ -2110,6 +2114,8 @@ async function main(): Promise<void> {
   // from that same dispatch, so re-driving it here would land the SAME nudge twice in one turn. See
   // `recoverUndeliveredMessagesOnBoot`'s own doc for the full reasoning and the reproduced defect this
   // closes. Best-effort: never gate boot.
+  // A pause lifted just before the daemon died may not have told its managers yet.
+  try { sessions.notifyPauseLifted(); } catch (err) { console.warn(`[boot] pause-lift notice failed (continuing boot): ${(err as Error).message}`); }
   try {
     const m = sessions.recoverUndeliveredMessagesOnBoot(bootStartedAt);
     if (m.reEnqueued || m.retired || m.senderNudges) {

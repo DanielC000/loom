@@ -2852,6 +2852,11 @@ export class OrchestrationMcpRouter {
       const parked = db.isWorkerParked(workerSessionId);
       return { parked, parkedWakeAt: parked ? (db.getParkWakeForSession(workerSessionId)?.wakeAt ?? null) : null };
     };
+    // Present only on a worker a pause holds down, so every other row keeps the same keys.
+    const pauseHoldProjection = (workerSessionId: string): { heldByPause?: true; heldReason?: string } => {
+      const heldReason = sessions.pauseHoldReason?.(workerSessionId);
+      return heldReason ? { heldByPause: true, heldReason } : {};
+    };
 
     // Card 93609ef3: a recycled SUCCESSOR manager (fresh sessionId via recycleManager) must still be able
     // to READ a worker its PREDECESSOR spawned — `recycleManager` only re-parents LIVE workers
@@ -3264,6 +3269,7 @@ export class OrchestrationMcpRouter {
           ...directiveProjection,
           ...archivedWithoutReport(w.id),
           ...parkedProjection(w.id),
+          ...pauseHoldProjection(w.id),
           // Card f797affb — see deriveUnresolvedCascade's own doc above.
           unresolvedCascade: deriveUnresolvedCascade(directiveProjection.parkedDirective, mismatch),
         };
@@ -3728,6 +3734,7 @@ export class OrchestrationMcpRouter {
           ...directiveProjection,
           ...archivedWithoutReport(w.id),
           ...parkedProjection(w.id),
+          ...pauseHoldProjection(w.id),
           // Card f797affb — see deriveUnresolvedCascade's own doc above.
           unresolvedCascade: deriveUnresolvedCascade(directiveProjection.parkedDirective, mismatch),
           ...(msgId ? { queriedDirective: directiveByMsgId(db, w.id, msgId) } : {}),

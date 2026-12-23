@@ -321,6 +321,8 @@ export function isCrashRecoveryEligible(
   if (!session.role || !RECOVERABLE_ROLES.includes(session.role)) return false;
   if (!session.engineSessionId || session.resumability === "dead") return false;
   if (isSupersededByRecycle(db, session.id)) return false;
+  // The tick skips a held worker, so it is not eligible here either, paused or not.
+  if (session.role === "worker" && db.isWorkerPauseStartBlocked(session.id)) return false;
   const project = db.getProject(session.projectId);
   if (!project) return false;
   const maxAttempts = resolveConfig(project.config).orchestration.crashRecoveryMaxAttempts;
@@ -346,12 +348,12 @@ export function isCrashRecoveryEligible(
  * `isCrashRecoveryEligible` directly) in place of its stricter position-based tie comparison — that would
  * reintroduce the same-ms-tie under-skip card bcdea586 fixed.
  */
-export function listCrashRecoveryEligibleSessionIds(db: Db, control: OrchestrationControl): string[] {
+export function listCrashRecoveryEligibleSessionIds(db: Db, control: OrchestrationControl, opts?: { ignorePause?: boolean }): string[] {
   const out: string[] = [];
   for (const id of db.listWorkerSessionIdsWithEventKind([...RECOVERY_TRIGGER_KINDS])) {
     const s = db.getSession(id);
     if (!s) continue; // session since hard-deleted
-    if (isCrashRecoveryEligible(db, control, s)) out.push(id);
+    if (isCrashRecoveryEligible(db, control, s, opts)) out.push(id);
   }
   return out;
 }
@@ -454,6 +456,8 @@ export class CrashRecoveryWatcher {
 
       // Human-paused (the session's own scope, its manager's, or global) → never auto-resume (watcher parity).
       if (control.isPaused(s.id) || (s.parentSessionId && control.isPaused(s.parentSessionId))) continue;
+      // @decision b4256302 — a held worker stays down after the lift, until it is resumed explicitly.
+      if (s.role === "worker" && db.isWorkerPauseStartBlocked(s.id)) continue;
 
       const events = db.listEventsForWorker(s.id);                       // chronological (ts, rowid)
       const lastTrigger = lastTriggerOf(events);                         // session_died OR worker_report_undelivered

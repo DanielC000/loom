@@ -1017,8 +1017,13 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   deps.db.questionsChangeListener = () => {
     if (fleetHub.size > 0) fleetHub.broadcast({ t: "questions" });
   };
+  // The one shape of the pause state, for the ws frame and GET /api/orchestration/status.
+  const pauseStatus = () => ({
+    pausedScopes: deps.control.pausedScopes(), schedulerEnabled: deps.schedulerEnabled ?? false,
+    pauses: deps.control.standingPauses?.() ?? [], unsaved: deps.control.isUnsaved?.() ?? false,
+  });
   deps.control.statusChangeListener = () => {
-    fleetHub.broadcast({ t: "status", pausedScopes: deps.control.pausedScopes(), schedulerEnabled: deps.schedulerEnabled ?? false });
+    fleetHub.broadcast({ t: "status", ...pauseStatus() });
   };
 
   // --- Inbound webhook ingress (agent-tooling epic P5b, card 8fbedcac) — the Tier-2 public route
@@ -1237,20 +1242,24 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // (default) or a manager session id. ---
   app.post("/api/orchestration/pause", async (req) => {
     const { scope } = (req.body as { scope?: string }) ?? {};
-    deps.control.pause(scope ?? "global");
-    return { ok: true, pausedScopes: deps.control.pausedScopes() };
+    const warnings = deps.control.pause(scope ?? "global") ?? [];
+    return { ok: true, pausedScopes: deps.control.pausedScopes(), ...(warnings.length > 0 ? { warning: warnings.join(" ") } : {}) };
   });
   app.post("/api/orchestration/resume", async (req) => {
     const { scope } = (req.body as { scope?: string }) ?? {};
-    deps.control.resume(scope ?? "global");
-    return { ok: true, pausedScopes: deps.control.pausedScopes() };
+    const warnings = deps.control.resume(scope ?? "global") ?? [];
+    return { ok: true, pausedScopes: deps.control.pausedScopes(), ...(warnings.length > 0 ? { warning: warnings.join(" ") } : {}) };
   });
   app.post("/api/orchestration/kill", async () => {
     const incomplete: string[] = [];
     const stopped = await deps.sessions.killAllWorkers(incomplete);
     return incomplete.length > 0 ? { stopped, incomplete } : { stopped }; // incomplete: a bar that could not be placed
   });
-  app.get("/api/orchestration/status", async () => ({ pausedScopes: deps.control.pausedScopes(), schedulerEnabled: deps.schedulerEnabled ?? false }));
+  app.get("/api/orchestration/status", async () => ({
+    ...pauseStatus(),
+    // Workers a pause holds down, so they are findable even when their manager could not be resumed.
+    heldWorkers: deps.db.listPauseHeldWorkers?.().map((w) => w.id) ?? [],
+  }));
   // --- Daemon version (Releases v1, Part 3) — the user-facing `loom` package version, read at RUNTIME
   // from the umbrella package.json (loomVersion() walks up to the `name:"loom"` package.json; NO hardcoded
   // second copy that can drift). READ-ONLY on this existing REST surface — no trust-boundary change; the

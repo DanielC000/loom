@@ -474,7 +474,7 @@ export type ServerFleetMessage =
   | { t: "hello"; v: 1 }
   | { t: "session:upsert"; session: SessionListItem & { pendingMerge: PendingMerge | null } }
   | { t: "session:remove"; id: string }
-  | { t: "status"; pausedScopes: string[]; schedulerEnabled: boolean }
+  | { t: "status"; pausedScopes: string[]; schedulerEnabled: boolean; pauses?: { scope: string; since: string | null; unreadable?: true }[]; unsaved?: boolean }
   // `event` is EXACTLY the row `GET /api/orchestration/events` returns (card 670b2081: same projection
   // function, no `seq`, nothing added) and goes to every fleet socket; `managerId` just repeats
   // `event.managerSessionId` for a consumer that wants the key without reaching into the row.

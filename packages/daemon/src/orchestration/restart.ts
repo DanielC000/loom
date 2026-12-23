@@ -44,6 +44,8 @@ function turboBin(): string {
 export interface RequestDaemonRestartResult {
   restarting: boolean;
   error?: string;
+  /** Set when a pause stands: it survives the restart, so the fleet it covers does not come back running. */
+  standingPause?: string;
   supervisorChanged?: boolean;
   supervisorCheckFailed?: boolean;
   supervisorWarning?: string;
