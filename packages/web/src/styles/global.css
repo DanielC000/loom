@@ -5376,3 +5376,109 @@ button.loom-ovbrief-cell.is-open {
     margin-left: auto;
   }
 }
+
+/* Remote Control's decision chain (components/remoteControl.tsx, card 3345bc27): one row per level, all
+   three sharing the list's columns through subgrid, so the marks line up whatever each row holds. */
+.loom-rc {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  font-size: var(--loom-fs-sm);
+  line-height: 1.5;
+  color: var(--loom-text-3);
+}
+.loom-rc p {
+  margin: 0;
+  max-width: 76ch;
+  overflow-wrap: anywhere;
+}
+.loom-rc strong {
+  font-weight: 600;
+  color: var(--loom-text);
+}
+.loom-rc-warn {
+  color: var(--loom-attn-text);
+}
+.loom-rc-error {
+  color: var(--loom-danger);
+}
+.loom-rc-chain {
+  display: grid;
+  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr) auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--loom-line);
+  border-radius: var(--loom-radius);
+  overflow: hidden;
+}
+.loom-rc-chain li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 46px;
+  padding: 8px 12px;
+  box-sizing: border-box;
+}
+.loom-rc-chain li + li {
+  border-top: 1px solid var(--loom-line);
+}
+.loom-rc-who {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  color: var(--loom-text-2);
+}
+.loom-rc-ctl {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.loom-rc-val {
+  font-size: var(--loom-fs-body);
+  color: var(--loom-text);
+}
+.loom-rc-val + .loom-rc-link {
+  margin-left: 12px;
+}
+.loom-rc-mark {
+  justify-self: end;
+  padding: 2px 8px;
+  font-weight: 500;
+}
+.loom-rc-chain li[data-state="win"] {
+  background: var(--loom-surface-2);
+}
+.loom-rc-chain li[data-state="win"] .loom-rc-who {
+  color: var(--loom-text);
+}
+.loom-rc-chain li[data-state="win"] .loom-rc-mark {
+  font-weight: 600;
+  color: var(--loom-text);
+}
+/* The segmented track is surface-2 itself, so on the tinted row it needs the inset tone to stay visible. */
+.loom-rc-chain li[data-state="win"] .loom-segmented {
+  background: var(--loom-inset);
+}
+.loom-rc-chain li[data-state="lost"] .loom-rc-val {
+  color: var(--loom-text-3);
+}
+.loom-rc-link {
+  color: var(--loom-accent-fg);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 620px) {
+  .loom-rc-chain li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .loom-rc-mark {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .loom-rc-ctl {
+    grid-column: 1 / -1;
+  }
+}

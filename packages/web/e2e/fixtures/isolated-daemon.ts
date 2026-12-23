@@ -30,6 +30,8 @@ export interface IsolatedDaemon {
   baseURL: string;
   /** This daemon's own LOOM_HOME — the ONLY home a spec using this launcher may touch. */
   loomHome: string;
+  /** The sandboxed HOME; the daemon reads its user-level Claude settings from `.claude/settings.json` in it. */
+  userHome: string;
   /** Card 9ccedbee's loopback write secret, read from this daemon's own home. */
   loopbackSecret: string;
   /** A fetch against this daemon that carries the loopback bearer on every call. */
@@ -74,6 +76,8 @@ export async function startIsolatedDaemon(prefix: string): Promise<IsolatedDaemo
     const c = spawn(process.execPath, [DAEMON_INDEX], {
       env: {
         ...process.env,
+        // An inherited value would point the daemon past the sandboxed home, at the host's real Claude settings.
+        CLAUDE_CONFIG_DIR: undefined,
         LOOM_HOME: loomHome, HOME: userHome, USERPROFILE: userHome,
         LOOM_PORT: "0", LOOM_WEB_DIST: WEB_DIST,
         LOOM_DEV: "0", LOOM_SCHEDULER_ENABLED: "0", LOOM_PYTHON_NO_PROVISION: "1", LOOM_SUPPRESS_USAGE_POLLER: "1", LOOM_TEST: "1",
@@ -108,6 +112,7 @@ export async function startIsolatedDaemon(prefix: string): Promise<IsolatedDaemo
   }
 
   self.loomHome = loomHome;
+  self.userHome = userHome;
   self.api = (url, init) => fetch(self.baseURL + url, {
     method: init?.method ?? "GET",
     headers: { ...(init?.body === undefined ? {} : { "content-type": "application/json" }), authorization: `Bearer ${self.loopbackSecret}` },

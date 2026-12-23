@@ -1,4 +1,4 @@
-import type { Project, RepoRegistryEntry, Agent, AgentListItem, AgentId, SessionRole, Session, Task, BoardTask, SessionListItem, ArchivedSessionListItem, ArchivedSessionsPage, ScheduleHistoryPage, VaultEntry, KanbanColumn, OrchestrationEvent, OrchestrationEventKind, Wake, SkillSummary, SkillPermissionVector, Profile, ProfileSummary, ProfileMergeResult, ProfileFieldMerge, Schedule, ShellTerminal, ProjectConfigOverride, PlatformConfig, PlatformConfigOverride, PlatformConfigPatch, RemoteAccessConfig, UsageLimitsStatus, UsageHistory, SessionUsageHistory, AgentRun, RunEvent, ApiKey, ApiKeyCaps, ApiKeyStatus, PresetPrompt, PresetPromptSuggestion, AuditTimeline, AuditDiff, AuditScope, CompanionConfigMasked, CompanionReplyStatus, CompanionBinding, CompanionAllowedSender, CompanionCapabilityGrant, CompanionCoGrantWarning, CompanionConversationSummary, CompanionMessage, CapabilityGrant, ConnectionMetadata, ConnectionAuthScheme, SshCommandRule, OAuthProviderSlug, CapabilitySummary, CapabilityProvisionKind, PollJob, Question, QuestionInboxItem, PendingBinding, PermissionAnswer, PermissionScope, ProjectLink, EventTrigger, EventTriggerEventKind, ProjectMemoryEntry, ProjectMemoryEntryWithBacklinks, GatesActive, GateHistoryPage, StalePromptWarning, ProfileGrantReach, PolicyRequirementKind, SessionGrantDrift, SecretKeyStatus, WebhookEndpointMetadata, WebhookSourceType } from "@loom/shared";
+import type { Project, RepoRegistryEntry, Agent, AgentListItem, AgentId, SessionRole, Session, Task, BoardTask, SessionListItem, ArchivedSessionListItem, ArchivedSessionsPage, ScheduleHistoryPage, VaultEntry, KanbanColumn, OrchestrationEvent, OrchestrationEventKind, Wake, SkillSummary, SkillPermissionVector, Profile, ProfileSummary, ProfileMergeResult, ProfileFieldMerge, Schedule, ShellTerminal, ProjectConfigOverride, ProjectRemoteControlView, RemoteControlSetting, PlatformConfig, PlatformConfigOverride, PlatformConfigPatch, RemoteAccessConfig, UsageLimitsStatus, UsageHistory, SessionUsageHistory, AgentRun, RunEvent, ApiKey, ApiKeyCaps, ApiKeyStatus, PresetPrompt, PresetPromptSuggestion, AuditTimeline, AuditDiff, AuditScope, CompanionConfigMasked, CompanionReplyStatus, CompanionBinding, CompanionAllowedSender, CompanionCapabilityGrant, CompanionCoGrantWarning, CompanionConversationSummary, CompanionMessage, CapabilityGrant, ConnectionMetadata, ConnectionAuthScheme, SshCommandRule, OAuthProviderSlug, CapabilitySummary, CapabilityProvisionKind, PollJob, Question, QuestionInboxItem, PendingBinding, PermissionAnswer, PermissionScope, ProjectLink, EventTrigger, EventTriggerEventKind, ProjectMemoryEntry, ProjectMemoryEntryWithBacklinks, GatesActive, GateHistoryPage, StalePromptWarning, ProfileGrantReach, PolicyRequirementKind, SessionGrantDrift, SecretKeyStatus, WebhookEndpointMetadata, WebhookSourceType } from "@loom/shared";
 import type { UsageLimitsResponse, SessionDrainBlock } from "@loom/shared";
 import type { CardPolicyVerdict, CardPolicyCardStatus } from "./cardPolicies";
 // Type-only — the durable in-app chat history row shape, owned by the chat panel's transport module. Erased
@@ -761,6 +761,10 @@ export const api = {
   // id); omitted = the whole fleet.
   harnessDrain: (projectId?: string, signal?: AbortSignal) =>
     get<HarnessDrainStatus>(projectId ? `/api/harness/drain?projectId=${encodeURIComponent(projectId)}` : "/api/harness/drain", signal),
+  // Remote Control (card 3345bc27): the project's own value, the agents that override it, and the user-level
+  // value for display. Written through updateProjectConfig / updateAgent, never here.
+  remoteControl: (projectId: string, signal?: AbortSignal) =>
+    getErr<ProjectRemoteControlView>(`/api/projects/${projectId}/remote-control`, signal),
   agents: (projectId: string, signal?: AbortSignal) => get<Agent[]>(`/api/projects/${projectId}/agents`, signal),
   // Every agent across every project, enriched with its project name — ONE round-trip in place of the
   // client N+1 (api.projects() + Promise.all(projects.map(p => api.agents(p.id)))) that Schedules/
@@ -773,7 +777,7 @@ export const api = {
   // grant — ids only, never a secret. Both are the SAME HUMAN-only trust-boundary surface (no agent MCP
   // path); all reuse this one route. A refusal (cross-project grant, oauth2/ssh binding, reserved slug)
   // surfaces its server-side `{error}` text verbatim via `post`'s own throw.
-  updateAgent: (id: string, patch: { name?: string; startupPrompt?: string; profileId?: string | null; endpoint?: boolean; connections?: string[]; capabilities?: CapabilityGrant[] }) =>
+  updateAgent: (id: string, patch: { name?: string; startupPrompt?: string; profileId?: string | null; endpoint?: boolean; connections?: string[]; capabilities?: CapabilityGrant[]; remoteControl?: RemoteControlSetting }) =>
     post<Agent>(`/api/agents/${id}`, patch),
   // Atomic server-side ADD-ONE of a connection grant (human REST; same refusals as updateAgent). Never
   // replaces the list, so a grant landed concurrently elsewhere is not lost.

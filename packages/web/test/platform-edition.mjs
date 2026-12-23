@@ -817,7 +817,10 @@ check("the exact read/write split is unchanged by card 66b9e590's fail-closed fi
   // Card 4e8d6e1c added the agent-mail three (human-only loopback REST, no MCP path): ONE READ (`mailSendEvents`,
   // GET /api/mail/send-events, the send/draft audit, never a body) and TWO WRITES (`createMailConnection`,
   // `updateMailConnection`): 270→273 total, 111→112 reads, 159→161 writes.
-  assert.equal(API_MEMBERS.total, 273, `api.ts now has ${API_MEMBERS.total} members, not 273`);
+  // Card 3345bc27 added ONE READ member, `remoteControl` (getErr, GET /api/projects/:id/remote-control, human-only
+  // loopback REST, no MCP path): 273→274 total, 112→113 reads, writes unchanged.
+  assert.equal(API_MEMBERS.total, 274, `api.ts now has ${API_MEMBERS.total} members, not 274`);
+  assert.ok(API_MEMBERS.reads.has("remoteControl"), "api.remoteControl must classify as a READ (card 3345bc27)");
   assert.ok(API_MEMBERS.reads.has("mailSendEvents"), "api.mailSendEvents must classify as a READ (card 4e8d6e1c)");
   for (const m of ["createMailConnection", "updateMailConnection"]) assert.ok(API_MEMBERS.writes.has(m), `api.${m} must classify as a WRITE (card 4e8d6e1c)`);
   assert.ok(API_MEMBERS.reads.has("webhookEndpoints"), "api.webhookEndpoints must classify as a READ (card ce4b3b31)");
@@ -845,7 +848,7 @@ check("the exact read/write split is unchanged by card 66b9e590's fail-closed fi
   assert.ok(API_MEMBERS.writes.has("repinSessionGrants"), "api.repinSessionGrants must classify as a WRITE (card 158cb01a)");
   assert.ok(API_MEMBERS.writes.has("dismissNotices"), "api.dismissNotices must classify as a WRITE (card f549a0ae)");
   assert.ok(API_MEMBERS.writes.has("updateConnection"), "api.updateConnection must classify as a WRITE (card 923dfc9d)");
-  assert.equal(API_MEMBERS.reads.size, 112, `api.ts now has ${API_MEMBERS.reads.size} reads, not 112`);
+  assert.equal(API_MEMBERS.reads.size, 113, `api.ts now has ${API_MEMBERS.reads.size} reads, not 113`);
   assert.equal(API_MEMBERS.writes.size, 161, `api.ts now has ${API_MEMBERS.writes.size} writes, not 161`);
   assert.ok(API_MEMBERS.writes.has("addAgentConnection"), "api.addAgentConnection must classify as a WRITE (card b1df40f2)");
   // Card 61d32daf, pinned by name: the two reads are Tier-1 routes (gateway/trust-tier.ts) and the waiver pair is

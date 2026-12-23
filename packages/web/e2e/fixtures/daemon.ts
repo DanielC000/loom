@@ -694,6 +694,8 @@ export const test = base.extend<{ loomPage: Page; autoIsolation: void }, { loomD
     const child = spawn(process.execPath, [DAEMON_INDEX], {
       env: {
         ...process.env,
+        // The Settings page reads the user-level Claude settings: never the host's real ones.
+        CLAUDE_CONFIG_DIR: undefined,
         LOOM_HOME: loomHome,
         // Card dcc09144: sandbox the home dir too, so even a lost LOOM_HOME could never resolve to the real ~/.loom.
         HOME: userHome,

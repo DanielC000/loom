@@ -12,9 +12,10 @@
 // @decision 318b5a21 — one editor. A second copy of this form drifts from the first within one card.
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { profileRoleBindsAsPlainSession, slugifyAgentName, type Agent, type SessionRole, type CapabilityGrant } from "@loom/shared";
+import { profileRoleBindsAsPlainSession, slugifyAgentName, type Agent, type SessionRole, type CapabilityGrant, type RemoteControlSetting } from "@loom/shared";
 import { api } from "../lib/api";
 import { Button, Input, Select, Badge } from "./ui";
+import { AgentRemoteControl } from "./remoteControl";
 import { isDevLayerRole } from "../lib/roleDisplay";
 import { modEnterSubmit } from "../lib/modEnter";
 import { useFormSync } from "../lib/useFormSync";
@@ -109,6 +110,13 @@ export function useAgentWrites(
       api.updateAgent(v.id, v.patch),
     onSuccess: invalidateAgents,
   });
+  // Its own inline-error mutation (card 3345bc27), like `saveGrants`: a refusal shows beside its own Save.
+  const saveRemoteControl = useMutation({
+    meta: { inlineError: true },
+    mutationFn: (v: { id: string; remoteControl: RemoteControlSetting }) => api.updateAgent(v.id, { remoteControl: v.remoteControl }),
+    // The project page names every overriding agent off its own read.
+    onSuccess: () => { invalidateAgents(); qc.invalidateQueries({ queryKey: ["allAgents"] }); qc.invalidateQueries({ queryKey: ["remoteControl", projectId] }); },
+  });
   // A SEPARATE mutation for the credential-grant save (card caca806c), never folded into `update` above:
   // `meta: { inlineError: true }` suppresses the global mutation-error modal for THIS write only, so the
   // editor can render the server's write-time refusal (cross-project grant, oauth2/ssh binding, reserved
@@ -138,7 +146,7 @@ export function useAgentWrites(
       hooks.onDeleted?.(id);
     },
   });
-  return { create, update, saveGrants, rename, remove };
+  return { create, update, saveGrants, saveRemoteControl, rename, remove };
 }
 
 /**
@@ -205,13 +213,17 @@ export function AgentForm({ onCreate, pending, onCancel, onDirtyChange }: {
 export function AgentEditor(
   { agent, profiles, isDev, liveCount, onAssignProfile, onSavePrompt, onSaveGrants, onDelete, saving, savingGrants, grantsError, grantsErrorAgentId, deleting,
     onRename, renaming, renameError, renameErrorAgentId,
-    onDirtyChange, closeArmed = false, onDiscardClose, onKeepEditing }:
+    onSaveRemoteControl, savingRemoteControl, remoteControlError, remoteControlErrorAgentId,
+    onDirtyChange, closeArmed = false, onDiscardClose, onKeepEditing, onArmClose }:
   { agent: Agent; profiles: EditorProfile[]; isDev: boolean;
     liveCount: number; onAssignProfile: (profileId: string | null) => void; onSavePrompt: (startupPrompt: string) => void;
     onSaveGrants: (patch: { connections: string[]; capabilities: CapabilityGrant[] }) => void;
     // The rename (card b0495d0b), scoped to this agent the same way the grants error is.
     onRename: (name: string) => void; renaming: boolean;
     renameError: Error | null; renameErrorAgentId: string | undefined;
+    // Remote Control (card 3345bc27), its error scoped to this agent the same way.
+    onSaveRemoteControl: (v: RemoteControlSetting) => void; savingRemoteControl: boolean;
+    remoteControlError: Error | null; remoteControlErrorAgentId: string | undefined;
     onDelete: () => void; saving: boolean; savingGrants: boolean;
     // @decision caca806c (round 3, item 5) — `grantsError` is the SHARED `saveGrants` mutation's error,
     // not one scoped to this agent; `grantsErrorAgentId` (its `variables?.id`) scopes it IN HERE, by
@@ -222,7 +234,9 @@ export function AgentEditor(
     // draft a Save would write. Projects' third pane has no close, but arms the same bar when a pick
     // elsewhere on the page would replace this editor (card f58b1250).
     onDirtyChange?: (dirty: boolean) => void; closeArmed?: boolean;
-    onDiscardClose?: () => void; onKeepEditing?: () => void },
+    onDiscardClose?: () => void; onKeepEditing?: () => void;
+    /** Arms the same bar when a link INSIDE the editor would leave over a dirty draft. */
+    onArmClose?: () => void },
 ) {
   const scopedGrantsError = grantsErrorAgentId === agent.id ? grantsError : null;
   const [prompt, setPrompt] = useState(agent.startupPrompt);
@@ -266,6 +280,19 @@ export function AgentEditor(
   const grantsDirty = grantSync.dirty;
   const grantsConflict = grantSync.conflicts.length > 0;
 
+  // --- Remote Control (card 3345bc27): its own Save rather than save-on-change, because arrow keys on the
+  // switch pass through On on the way to Off, and On mirrors sessions off this machine.
+  const [remoteControl, setRemoteControl] = useState<RemoteControlSetting>(agent.remoteControl ?? "inherit");
+  const rcSync = useFormSync(
+    agent, (a: Agent) => ({ remoteControl: a.remoteControl ?? "inherit" }), { remoteControl },
+    (v) => setRemoteControl(v.remoteControl),
+  );
+  const rcDirty = rcSync.dirty;
+  const [savedRc, setSavedRc] = useState<RemoteControlSetting | null>(null);
+  const rcShowsSaved = !rcDirty && !savingRemoteControl && savedRc !== null && savedRc === rcSync.seed.remoteControl;
+  const saveRemoteControlNow = () => { setSavedRc(remoteControl); onSaveRemoteControl(remoteControl); };
+  const scopedRcError = remoteControlErrorAgentId === agent.id && rcDirty ? remoteControlError : null;
+
   // --- Name (card b0495d0b): read-only until Rename is pressed, so the identity line is never an
   // accidental edit target. An agent's NAME is how worker_spawn and a manager's brief find it, which is
   // what the hint under the field says.
@@ -308,7 +335,8 @@ export function AgentEditor(
   }, [nameEditing, nameOwnWrite, renaming, nameTrimmed, submittedName]);
   const nameShowsSaved = !nameEditing && !renaming && submittedName !== null && submittedName === agent.name;
 
-  useEffect(() => { onDirtyChange?.(dirty || grantsDirty || nameDirty); }, [dirty, grantsDirty, nameDirty, onDirtyChange]);
+  const anyDirty = dirty || grantsDirty || nameDirty || rcDirty;
+  useEffect(() => { onDirtyChange?.(anyDirty); }, [anyDirty, onDirtyChange]);
 
   // "saved" is a claim about a save THIS session made (card dd83149f, audit A-12) — not "nothing is
   // dirty", which is also true of a field nobody has touched. Each Save records the value it wrote; the
@@ -322,7 +350,7 @@ export function AgentEditor(
   const grantsShowSaved = !grantsDirty && !savingGrants && savedGrants !== null && savedGrants === grantsKey(grantSync.seed);
   const savePrompt = () => { setSavedPrompt(prompt); onSavePrompt(prompt); };
   const saveGrantsNow = () => { setSavedGrants(grantsKey({ connections, capabilities })); onSaveGrants({ connections, capabilities }); };
-  const unsavedParts = [nameDirty && "name", dirty && "prompt", grantsDirty && "grants"].filter(Boolean) as string[];
+  const unsavedParts = [nameDirty && "name", dirty && "prompt", rcDirty && "Remote Control setting", grantsDirty && "grants"].filter(Boolean) as string[];
   const unsavedWhat = unsavedParts.length > 1
     ? `${unsavedParts.slice(0, -1).join(", ")} and ${unsavedParts[unsavedParts.length - 1]}` : unsavedParts[0] ?? "changes";
   // The P1 credential store's connections — the menu of what this agent's egress allowlist can grant.
@@ -380,9 +408,9 @@ export function AgentEditor(
       {/* The frame asked to close over unsaved work: keep the draft, say so, let the reader choose. Save
           writes and dismisses the bar (the dialog stays, now clean, showing "saved"), so a refused write
           is never followed by a close that throws the draft away. */}
-      {closeArmed && (dirty || grantsDirty || nameDirty) && onDiscardClose && onKeepEditing && (
-        <UnsavedCloseBar what={unsavedWhat} saveDisabled={saving || savingGrants || renaming || (nameDirty && (!!nameProblem || nameConflict))}
-          onSave={() => { if (dirty) savePrompt(); if (grantsDirty) saveGrantsNow(); if (nameDirty) saveName(); onKeepEditing(); }}
+      {closeArmed && anyDirty && onDiscardClose && onKeepEditing && (
+        <UnsavedCloseBar what={unsavedWhat} saveDisabled={saving || savingGrants || savingRemoteControl || renaming || (nameDirty && (!!nameProblem || nameConflict))}
+          onSave={() => { if (dirty) savePrompt(); if (rcDirty) saveRemoteControlNow(); if (grantsDirty) saveGrantsNow(); if (nameDirty) saveName(); onKeepEditing(); }}
           onDiscard={onDiscardClose} onKeepEditing={onKeepEditing} />
       )}
       {/* Editor header: identity (rename) + profile assignment + delete */}
@@ -493,6 +521,29 @@ export function AgentEditor(
           </span>
         )}
       </div>
+
+      <span style={{ fontFamily: font.ui, fontSize: fs.sm, color: color.text2, marginTop: 4 }}>Remote Control</span>
+      <div style={{ maxWidth: 788 }}>
+        <AgentRemoteControl agent={agent} value={remoteControl} onChange={setRemoteControl} dirty={rcDirty}
+          onLeave={() => { if (!anyDirty || !onArmClose) return true; onArmClose(); return false; }} />
+      </div>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <Button variant="primary" disabled={!rcDirty || savingRemoteControl} data-testid={`agent-remote-control-save-${agent.id}`}
+          onClick={saveRemoteControlNow}>{savingRemoteControl ? "Saving…" : "Save Remote Control"}</Button>
+        {rcDirty
+          ? <Button onClick={() => setRemoteControl(rcSync.seed.remoteControl)}>Reset</Button>
+          : rcShowsSaved && <span role="status" data-testid={`agent-remote-control-saved-${agent.id}`} style={{ color: color.liveFg, fontSize: fs.sm }}>saved</span>}
+        {rcSync.conflicts.length > 0 && (
+          <span style={{ color: color.attnText, fontSize: fs.sm, lineHeight: 1.5 }}>
+            Changed elsewhere since you opened this. Save replaces it with your version, Reset takes theirs.
+          </span>
+        )}
+      </div>
+      {scopedRcError && (
+        <span role="alert" data-testid={`agent-remote-control-error-${agent.id}`} style={{ color: color.danger, fontSize: fs.sm, lineHeight: 1.5 }}>
+          {errorText(scopedRcError)}
+        </span>
+      )}
 
       {/* Credential grants (card caca806c): which P1 connections this AGENT may call authenticated_request
           with, plus any credential-bound capability grant — ids only, never a secret. HUMAN-set HERE ONLY,

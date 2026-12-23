@@ -9,6 +9,7 @@ import {
   type OrchestrationConfig,
   type OrchestrationEventKind,
   type MemoryConfig,
+  type RemoteControlSetting,
   type RotationMarker,
   type PlatformConfig,
   type PlatformConfigOverride,
@@ -49,6 +50,7 @@ import {
   CodexDefaultConfirm, HarnessDrainBanner, fleetScopeAvailable, FLEET_SCOPE_DISABLED_REASON,
   rolesAffected, switchesToCodex, type DefaultValue, type ScopeValue,
 } from "../components/DefaultHarness";
+import { ProjectRemoteControl } from "../components/remoteControl";
 import { HARNESS_TITLE, type Harness } from "../lib/harnessFields";
 import {
   UNIT_MS, msFromUnit, msInUnit, msRangeError, msRangeErrors, msRangeHint, msStr, type Unit,
@@ -616,6 +618,7 @@ interface ProjectConfigFields {
   rotationFloor: string;
   harnessDefault: DefaultValue;
   harnessScope: ScopeValue;
+  remoteControl: RemoteControlSetting;
 }
 
 /** Client-side mirror of the daemon's `kickoffPlanFilePathProblem` (sessions/current-plan.ts) so the error shows
@@ -671,6 +674,7 @@ function projectConfigFieldsOf(ov: ProjectConfigOverride): ProjectConfigFields {
     rotationFloor: numStr(orch?.rotationLiveCommitmentsFloor),
     harnessDefault: ov.harness?.default ?? "",
     harnessScope: ov.harness?.scope ?? "",
+    remoteControl: ov.remoteControl ?? "inherit",
   };
 }
 
@@ -765,6 +769,7 @@ const PROJECT_CONFIG_FIELD_LABELS: Record<keyof ProjectConfigFields, string> = {
   rotationFloor: "Numbered-item floor",
   harnessDefault: "Default harness",
   harnessScope: "Default harness scope",
+  remoteControl: "Remote Control",
 };
 
 function ConfigEditor({ project }: { project: Project }) {
@@ -865,6 +870,7 @@ function ConfigEditor({ project }: { project: Project }) {
   // on this page whose honest answer needs both layers, so it resolves them directly.
   const [harnessDefault, setHarnessDefault] = useState<DefaultValue>(mounted.harnessDefault);
   const [harnessScope, setHarnessScope] = useState<ScopeValue>(mounted.harnessScope);
+  const [remoteControl, setRemoteControl] = useState<RemoteControlSetting>(mounted.remoteControl);
   const platformConfig = useQuery({ queryKey: ["platformConfig"], queryFn: ({ signal }) => api.getPlatformConfig(signal) });
   const platformOverride = platformConfig.data?.override;
   const harnessEffective = resolveHarnessConfig(ov, platformOverride);
@@ -878,7 +884,7 @@ function ConfigEditor({ project }: { project: Project }) {
     webhookTimeout, deployCommand, deployTimeout, alertWebhookUrl, alertWebhookEventsText,
     memoryBudgetTokens, memoryTopK, memoryMaxNotes, memoryDuplicateReportIntervalHours,
     rotationMarkers, rotationHeading, rotationFloor,
-    harnessDefault, harnessScope,
+    harnessDefault, harnessScope, remoteControl,
   };
   const applyFields = (v: ProjectConfigFields) => {
     setAllowText(v.allowText); setGateCommand(v.gateCommand);
@@ -899,6 +905,7 @@ function ConfigEditor({ project }: { project: Project }) {
     setMemoryDuplicateReportIntervalHours(v.memoryDuplicateReportIntervalHours);
     setRotationMarkers(v.rotationMarkers); setRotationHeading(v.rotationHeading); setRotationFloor(v.rotationFloor);
     setHarnessDefault(v.harnessDefault); setHarnessScope(v.harnessScope);
+    setRemoteControl(v.remoteControl);
   };
 
   // Seed / delta / re-sync / conflict bookkeeping, shared with ProfileEditor and AgentEditor (card
@@ -1037,6 +1044,11 @@ function ConfigEditor({ project }: { project: Project }) {
       else unset.push("harness.scope");
     }
     if (Object.keys(harness).length) o.harness = harness;
+
+    if (include("remoteControl")) {
+      if (remoteControl !== "inherit") o.remoteControl = remoteControl;
+      else unset.push("remoteControl");
+    }
 
     if (include("docLint")) {
       if (docLint !== "inherit") o.docLint = docLint === "true";
@@ -1287,6 +1299,7 @@ function ConfigEditor({ project }: { project: Project }) {
       qc.invalidateQueries({ queryKey: ["board", project.id] });
       // The drain readout is derived from this very setting, so it is stale the instant the save lands.
       qc.invalidateQueries({ queryKey: ["harnessDrain"] });
+      qc.invalidateQueries({ queryKey: ["remoteControl", project.id] });
     },
   });
   // The ONE place this form's save is fired, so the payload and the snapshot it was built from can never
@@ -1480,6 +1493,11 @@ function ConfigEditor({ project }: { project: Project }) {
         <div style={{ marginTop: 12 }}>
           <HarnessDrainBanner projectId={project.id} />
         </div>
+      </Panel>
+
+      <Panel>
+        <ProjectRemoteControl projectId={project.id} config={ov} value={remoteControl}
+          onChange={setRemoteControl} dirty={changedSet.has("remoteControl")} />
       </Panel>
 
       <Panel>
