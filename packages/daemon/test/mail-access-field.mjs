@@ -132,6 +132,10 @@ const legacyProfileId = "legacy-maf-profile";
   check("(3) an unrelated patch leaves the allowlist untouched (undefined = leave)", JSON.stringify(db.getProfile("fresh-maf")?.mailAccess) === JSON.stringify({ folders: [A] }));
   db.updateProfile("fresh-maf", { mailAccess: null });
   check("(3) updateProfile(null) CLEARS it", !db.getProfile("fresh-maf")?.mailAccess);
+  // Card 86102d1e: insertSession now clamps a row's pin to its agent's profile, so the agent is bound to a profile
+  // carrying the grant before the round-trip below (the legacy agent has none, which would now clear the pin).
+  db.insertProfile({ id: "maf-grant", name: "maf-grant", role: "worker", description: "", allowDelta: [], skills: null, model: null, icon: null, mailAccess: MAIL });
+  db.updateAgent("maf", { profileId: "maf-grant" });
   db.insertSession({ id: "fresh-maf-s", projectId: "maf", agentId: "maf", engineSessionId: null, title: null, cwd: "/host/maf2", processState: "starting", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", mailAccess: MAIL });
   check("(3) a fresh session's pinned mailAccess round-trips", JSON.stringify(db.getSession("fresh-maf-s")?.mailAccess) === JSON.stringify(MAIL));
   db.setSessionCapabilitySurface("fresh-maf-s", { mailAccess: { folders: [B] } });

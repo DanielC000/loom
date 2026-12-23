@@ -91,27 +91,47 @@ db.deleteProfile("profOther");
 check("(3) DELETING the profile revokes the mail pinned under it", pinned(otherSess.id) === null, pinned(otherSess.id));
 db.updateProfile("profMail", { mailAccess: { folders: [F("INBOX")] } }); // the state the drift/repin section below expects
 
-// ---- (3b) FORK and RECYCLE carry the source's PINNED allowlist (never re-resolved from the profile, never dropped)
+// ---- (3b) FORK and RECYCLE carry the source's PINNED allowlist (never re-resolved from the profile, never dropped),
+// clamped to the profile at insert (card 86102d1e)
 {
   const { engineTranscriptPath } = await import("../dist/sessions/transcript.js");
   const engId = "fork0src-0000-4000-8000-000000000000";
-  // profile currently grants {INBOX}; the source holds the older, WIDER pin — a re-resolve would give {INBOX}, a carry gives MAIL2.
-  db.insertSession({ id: "s-fork-src", projectId: "pM", agentId: "agentMail", engineSessionId: engId, title: null, cwd: repo, processState: "exited", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager", parentSessionId: null, mailAccess: MAIL2 });
-  const tpath = engineTranscriptPath(repo, engId);
-  fs.mkdirSync(path.dirname(tpath), { recursive: true });
-  fs.writeFileSync(tpath, JSON.stringify({ type: "user", message: { content: "hi" } }) + "\n");
+  const ONE = { folders: [F("INBOX")] };
+  const src = (id, extra) => db.insertSession({ id, projectId: "pM", agentId: "agentMail", engineSessionId: null, title: null, cwd: repo, processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager", parentSessionId: null, ...extra });
+  const forkSrc = (id, eng, mailAccess) => {
+    src(id, { engineSessionId: eng, processState: "exited", mailAccess });
+    const tpath = engineTranscriptPath(repo, eng);
+    fs.mkdirSync(path.dirname(tpath), { recursive: true });
+    fs.writeFileSync(tpath, JSON.stringify({ type: "user", message: { content: "hi" } }) + "\n");
+  };
+  // Carry vs re-resolve: the profile grants MAIL2 (wider than the source's pin) — a re-resolve would give MAIL2.
+  db.updateProfile("profMail", { mailAccess: MAIL2 });
+  forkSrc("s-fork-src", engId, ONE);
   const forked = svc.forkSession("s-fork-src");
-  check("(3b) a FORK inherits the source's pinned allowlist", eq(forked.mailAccess, MAIL2) && eq(pinned(forked.id), MAIL2), pinned(forked.id));
-  db.insertSession({ id: "s-rec-mgr", projectId: "pM", agentId: "agentMail", engineSessionId: null, title: null, cwd: repo, processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager", parentSessionId: null, mailAccess: MAIL2 });
+  check("(3b) a FORK inherits the source's pinned allowlist", eq(forked.mailAccess, ONE) && eq(pinned(forked.id), ONE), pinned(forked.id));
+  src("s-rec-mgr", { mailAccess: ONE });
   const succ = await svc.recycleManager("s-rec-mgr", "CONTINUE");
-  check("(3b) a recycled MANAGER's successor carries the predecessor's pinned allowlist", succ.id !== "s-rec-mgr" && eq(pinned(succ.id), MAIL2), pinned(succ.id));
+  check("(3b) a recycled MANAGER's successor carries the predecessor's pinned allowlist", succ.id !== "s-rec-mgr" && eq(pinned(succ.id), ONE), pinned(succ.id));
+  // Changed by card 86102d1e: these asserted that a source row WIDER than the profile ({INBOX}) was carried as-is.
+  // The profile is now enforced as the ceiling at insert, so the carried pin is the intersection. The over-wide
+  // source rows are forced with the re-pin write, which does not clamp (no product path produces one).
+  forkSrc("s-fork-wide", "fork0wid-0000-4000-8000-000000000000", MAIL2);
+  src("s-rec-wide", { mailAccess: MAIL2 });
+  db.updateProfile("profMail", { mailAccess: ONE });
+  for (const id of ["s-fork-wide", "s-rec-wide"]) db.setSessionCapabilitySurface(id, { mailAccess: MAIL2 });
+  const forkedWide = svc.forkSession("s-fork-wide");
+  check("(3b) a FORK of an over-wide row is clamped to the profile", eq(forkedWide.mailAccess, ONE) && eq(pinned(forkedWide.id), ONE), pinned(forkedWide.id));
+  const succWide = await svc.recycleManager("s-rec-wide", "CONTINUE");
+  check("(3b) a recycled MANAGER's successor of an over-wide row is clamped to the profile", eq(pinned(succWide.id), ONE), pinned(succWide.id));
   db.insertSession({ id: "s-nomail-mgr", projectId: "pM", agentId: "agentMail", engineSessionId: null, title: null, cwd: repo, processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager", parentSessionId: null });
   const succ2 = await svc.recycleManager("s-nomail-mgr", "CONTINUE");
   check("(3b) negative control: a recycle of a session pinned NOTHING does not mint a grant from the profile", pinned(succ2.id) === null, pinned(succ2.id));
 }
 
 // ---- (4)/(5) drift + repin (manager row, live) through the real routes
-db.insertSession({ id: "s-mgr", projectId: "pM", agentId: "agentMail", engineSessionId: null, title: null, cwd: repo, processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager", parentSessionId: null, mailAccess: MAIL2 });
+db.insertSession({ id: "s-mgr", projectId: "pM", agentId: "agentMail", engineSessionId: null, title: null, cwd: repo, processState: "live", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "manager", parentSessionId: null });
+// Card 86102d1e: the insert now clamps to the profile ({INBOX}), so the over-wide drift shape is forced with the re-pin write.
+db.setSessionCapabilitySurface("s-mgr", { mailAccess: MAIL2 });
 const stub = {};
 const app = await buildServer({
   db, pty: stub, sessions: svc, mcp: stub, orchMcp: stub, platformMcp: stub, auditMcp: stub, userAuditMcp: stub,

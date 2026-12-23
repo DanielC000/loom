@@ -8096,13 +8096,9 @@ export class Db {
   }
   /** Shared by both narrowing entry points: each row becomes pinned ∩ profile (no profile ⇒ no grant). Returns changed ids; never notifies. */
   private narrowPinnedMailRows(rows: Array<{ id: string; mail_access: string }>, profile: Profile | undefined): string[] {
-    const allowed = new Set((profile?.mailAccess?.folders ?? []).map((f) => `${f.account}\u0000${f.path}`));
     const changed: string[] = [];
     for (const r of rows) {
-      const pinned = parseMailAccessColumn(r.mail_access);
-      const send = narrowSendGrant(pinned?.send, profile?.mailAccess?.send);
-      const next = pinned ? { folders: pinned.folders.filter((f) => allowed.has(`${f.account}\u0000${f.path}`)), ...(send ? { send } : {}) } : null;
-      const nextSerialized = serializeMailAccess(next);
+      const nextSerialized = serializeMailAccess(intersectMailAccess(parseMailAccessColumn(r.mail_access), profile));
       if (nextSerialized === r.mail_access) continue;
       this.db.prepare("UPDATE sessions SET mail_access = ? WHERE id = ?").run(nextSerialized, r.id);
       changed.push(r.id);
@@ -8640,7 +8636,25 @@ export class Db {
     })();
     this.notifySessionChanged(id);
   }
+  /**
+   * The grant a NEW row may hold: its own pin ∩ its agent's CURRENT profile. A missing agent, a null or dangling
+   * profile, or a lookup that throws gives null. Synchronous on purpose (no await may separate it from the INSERT).
+   *
+   * @decision 86102d1e — the profile is the ceiling for a new row: never skip this, and never turn a failed lookup
+   * into the caller's pin. The caller's value can be minutes old (worktree cut, predecessor teardown).
+   */
+  private mailPinForInsert(agentId: string, pinned: MailAccess): MailAccess | null {
+    try {
+      const profileId = this.getAgent(agentId)?.profileId;
+      const next = intersectMailAccess(parseMailAccessColumn(serializeMailAccess(pinned)), profileId ? this.getProfile(profileId) : undefined);
+      return parseMailAccessColumn(serializeMailAccess(next)) ?? null;
+    } catch {
+      return null;
+    }
+  }
+  /** Inserts the row. A `mailAccess` pin is clamped to the agent's current profile and written back onto `s`. */
   insertSession(s: Session): void {
+    if (s.mailAccess) s.mailAccess = this.mailPinForInsert(s.agentId, s.mailAccess);
     this.db.prepare(
       `INSERT INTO sessions (
          id,project_id,agent_id,engine_session_id,title,cwd,process_state,resumability,busy,
@@ -13600,6 +13614,13 @@ function toProfile(r0: unknown): Profile {
     codexProvider: parseCodexProviderColumn(r.codex_provider),
     mailAccess: parseMailAccessColumn(r.mail_access),
   };
+}
+/** A pinned grant ∩ a profile's: NEVER wider than the pin, and no profile (or no grant on it) leaves nothing. Pure. */
+export function intersectMailAccess(pinned: MailAccess | undefined, profile: Profile | undefined): MailAccess | null {
+  if (!pinned) return null;
+  const allowed = new Set((profile?.mailAccess?.folders ?? []).map((f) => `${f.account}\u0000${f.path}`));
+  const send = narrowSendGrant(pinned.send, profile?.mailAccess?.send);
+  return { folders: pinned.folders.filter((f) => allowed.has(`${f.account}\u0000${f.path}`)), ...(send ? { send } : {}) };
 }
 /**
  * Card dd0f334b: the mail allowlist as stored JSON. An absent/empty list is stored as NULL (never `{"folders":[]}`)

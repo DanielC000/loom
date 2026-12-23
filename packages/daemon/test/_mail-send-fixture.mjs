@@ -3,7 +3,7 @@
 // real host), and a MailSendService wired with the fixtures' trust anchor. The caller must have set LOOM_HOME first
 // (useOwnLoomHome) and import this module AFTER that.
 import path from "node:path";
-import { Db } from "../dist/db.js";
+import { Db, serializeMailAccess } from "../dist/db.js";
 import { MailSendService } from "../dist/mail/send.js";
 import { MailService } from "../dist/mail/access.js";
 import { TEST_CERT } from "./_mail-test-tls.mjs";
@@ -32,7 +32,11 @@ export function makeWorld(opts = {}) {
   const addSession = (sid, profileId, grant) => {
     if (!db.getProfile(profileId)) db.insertProfile({ id: profileId, name: profileId, role: null, description: "", allowDelta: [], skills: null, model: null, icon: null });
     if (!db.getAgent?.(`ag-${profileId}`)) db.insertAgent({ id: `ag-${profileId}`, projectId: "pm", name: profileId, startupPrompt: "", position: n++, profileId });
-    db.insertSession({ id: sid, projectId: "pm", agentId: `ag-${profileId}`, engineSessionId: null, title: null, cwd: "/r", processState: "starting", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", mailAccess: grant ? (grant.folders ? grant : { folders: [], send: grant }) : null });
+    const mailAccess = grant ? (grant.folders ? grant : { folders: [], send: grant }) : null;
+    // Card 86102d1e: insertSession now clamps a row's pin to its agent's profile, so the profile has to carry this
+    // session's grant. A raw write on purpose: updateProfile would also narrow the sibling sessions already inserted.
+    if (mailAccess) db.db.prepare("UPDATE profiles SET mail_access = ? WHERE id = ?").run(serializeMailAccess(mailAccess), profileId);
+    db.insertSession({ id: sid, projectId: "pm", agentId: `ag-${profileId}`, engineSessionId: null, title: null, cwd: "/r", processState: "starting", resumability: "unknown", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", mailAccess });
     return sid;
   };
   const mail = opts.mail ?? new MailService({ findProfileDir: async () => null });

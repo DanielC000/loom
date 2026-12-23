@@ -19680,6 +19680,9 @@ export class SessionService {
       // between this line and insertSession/the live flip), as spawnWorker does.
       const ownerSessionId = this.resolveSpawnOwner(managerSessionId);
       recycleOwnerSessionId = ownerSessionId;
+      // @decision 86102d1e — carry the predecessor's pin as it is NOW, never `old.mailAccess`: `old` was read before
+      // the awaits above, and a narrow-then-re-widen since then would hand the successor the wider pin back.
+      const predecessorMailAccess = this.db.getSession(old.id)?.mailAccess ?? null;
       const fresh: Session = {
         id: randomUUID(),
         projectId: old.projectId,
@@ -19702,7 +19705,7 @@ export class SessionService {
         skills: old.skills ?? null, // a recycled worker keeps its pinned skill subset (null ⇒ all)
         connections: old.connections ?? [], // a recycled worker keeps its authenticated-egress allowlist
         vaultWrite: old.vaultWrite ?? false, // a recycled worker keeps its confined vault-write grant
-        mailAccess: old.mailAccess ?? null, // a recycled worker keeps its pinned read-only mail allowlist
+        mailAccess: predecessorMailAccess, // a recycled worker keeps its predecessor's CURRENT mail pin
         harness: old.harness ?? undefined, // a recycled worker keeps its pinned vendor CLI (undefined ⇒ "claude")
         codexProvider: old.codexProvider, // card 2ef54430: and its pinned codex model-provider endpoint
         parentSessionId: ownerSessionId,
