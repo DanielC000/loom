@@ -17,6 +17,9 @@ import { PlanStopped, type Read } from "./provision-reads.js";
 const REFUSED_KEY = "script-shell";
 const MAX_BYTES = 1024 * 1024;
 
+/** A manager takes `script_shell` and `scriptshell` for the same key. */
+const squeezed = (key: string): string => key.replace(/[-_]/g, "");
+
 type Problem = { key: true } | { section: true } | { unreadable: true };
 
 /** The first line of `text` that refuses yarn, read as `ini` reads it. */
@@ -32,7 +35,7 @@ function firstRefused(text: string): Problem | null {
     // `ini` unquotes, unescapes and cuts comments out of a key: not repeated here
     if (/["'\\;#]/.test(key)) return { unreadable: true };
     if (key.length > 2 && key.endsWith("[]")) key = key.slice(0, -2);
-    if (key === REFUSED_KEY) return { key: true };
+    if (squeezed(key) === squeezed(REFUSED_KEY)) return { key: true };
   }
   return null;
 }

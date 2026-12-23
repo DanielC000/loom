@@ -148,12 +148,12 @@ export function planProvision(
 ): Promise<ProvisionPlan> {
   const refuse = (reason: string): ProvisionPlan => ({ action: "refuse", reason });
   let abandoned = false;
-  let reading = worktreePath;
-  const read = gatedReader(timeoutMs, () => abandoned, (folder) => { reading = folder; });
+  let reading = scrub(worktreePath);
+  const read = gatedReader(timeoutMs, () => abandoned, (said) => { reading = said; });
   return new Promise((resolve) => {
     const timer = setTimeout(() => {
       abandoned = true;
-      resolve(refuse(`the folders above the worktree could not be checked within ${timeoutMs}ms, at ${scrub(reading)}`));
+      resolve(refuse(`the folders above the worktree could not be checked within ${timeoutMs}ms, at ${reading}`));
     }, timeoutMs);
     walk(worktreePath, manager, env, read).then(
       (plan) => { clearTimeout(timer); resolve(plan); },

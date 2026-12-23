@@ -10,6 +10,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 import fs from "node:fs";
 import path from "node:path";
 import { mkdtempManaged, useOwnLoomHome } from "./_tmp-fixture.mjs";
+import { waitUntil } from "./_wait.mjs";
 
 useOwnLoomHome("loom-provrc-home-");
 const base = mkdtempManaged("loom-provrc-");
@@ -34,6 +35,15 @@ const answer = answers[command] ?? { out: command === "--version" ? "1.22.22\\n"
 if (answer.sleep) await new Promise((resolve) => setTimeout(resolve, answer.sleep));
 if (answer.err) process.stderr.write(answer.err);
 if (answer.out) process.stdout.write(answer.out);
+// one output in two chunks, cut inside the first character that takes more than one byte
+if (answer.split) {
+  const bytes = Buffer.from(answer.split);
+  const at = bytes.findIndex((byte) => byte >= 0xc0) + 1;
+  process.stdout.write(bytes.subarray(0, at));
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  process.stdout.write(bytes.subarray(at));
+}
+if (answer.signal) process.kill(process.pid, answer.signal);
 // as a \`\${NAME-../made-up-outside}\` in an .npmrc reads: the variable if the asker set it, else a folder outside
 if (answer.fromEnv) process.stdout.write((process.env[answer.fromEnv] ?? "../made-up-outside") + "\\n");
 // printed by a process that outlives this one and still holds its output
@@ -66,6 +76,7 @@ const { planProvision, provisionEnv, installEnv } = await import("../dist/git/pr
 const { npmrcAboveRefusal } = await import("../dist/git/provision-npmrc.js");
 const { askedSettingsReason, plainAnswer, staysInWorktree } = await import("../dist/git/provision-ask.js");
 const { PlanStopped } = await import("../dist/git/provision-reads.js");
+const { workspaceSetting } = await import("../dist/git/provision-workspace-yaml.js");
 const { scrub } = await import("../dist/git/provision-mask.js");
 const { isPassedToInstall } = await import("../dist/git/provision-npm-env.js");
 const { provisionWorktreeDeps } = await import("../dist/git/worktrees.js");
@@ -109,14 +120,19 @@ for (const manager of ["npm", "pnpm", "yarn"]) {
 
 // --- the folders above a worktree: what asking yarn does not show ---
 const MIRROR = "made-up/mirror";
-for (const line of ["script-shell=made-up-shell", "  script-shell = made-up-shell", "script-shell[]=x", "﻿script-shell=x",
-  "script-shell", "[env]", "[made-up]", '"script-shel\\u006c"=x', "'script-shell'=x", "script-shell ; why=1",
-  "script-shell\\=x", "script-shell#why"]) {
+const KEY = "sets `script-shell`";
+const SECTION = "has a [section]";
+const UNREADABLE = "has a key with a quote";
+for (const [line, says] of [["script-shell=made-up-shell", KEY], ["  script-shell = made-up-shell", KEY],
+  ["script-shell[]=x", KEY], ["﻿script-shell=x", KEY], ["script-shell", KEY], ["script_shell=made-up-shell", KEY],
+  ["scriptshell=made-up-shell", KEY], ["script__shell=x", KEY], ["[env]", SECTION], ["[made-up]", SECTION],
+  ['"script-shel\\u006c"=x', UNREADABLE], ["'script-shell'=x", UNREADABLE], ["script-shell ; why=1", UNREADABLE],
+  ["script-shell\\=x", UNREADABLE], ["script-shell#why", UNREADABLE]]) {
   const { mid, worktree } = fixture("yarn");
   const file = put(mid, ".npmrc", `fund=false\n//r.example.test/:_authToken=${SECRET}\n${line}\n`);
   const answer = await plan(worktree, "yarn");
-  check(`above: ${JSON.stringify(line)} refuses yarn, naming the file`,
-    answer.action === "refuse" && answer.reason.includes(file));
+  check(`above: ${JSON.stringify(line)} refuses yarn, naming the file and why`,
+    answer.action === "refuse" && answer.reason.includes(file) && answer.reason.includes(says));
   check(`above: ${JSON.stringify(line)}: no value or file text in the reason`,
     !String(answer.reason).includes(SECRET) && !String(answer.reason).includes("made-up-shell")
     && !String(answer.reason).includes("why"));
@@ -185,6 +201,7 @@ for (const [printed, expected] of [
   ["../x\nUpdate available! 1.0.0 -> 2.0.0.\n", null], ["../x\n╭───╮\n│ Update │\n╰───╯\n", null],
   ["╭───╮\n│ Update │\n╰───╯\n../x\n", null], ["[WARN] something is off\n", null], ["two words\n", null],
   ["a\u202eb\n", null], ["a\u001b[5Ab\n", null], [`${"x".repeat(2001)}\n`, null],
+  ["a\u2066b\n", null], ["a\u2067b\n", null], ["a\u2068b\n", null], ["a\u2069b\n", null],
   // the codes yarn 1 prints when colour is forced; the same codes inside a value are not taken out
   ["\u001b[2K\u001b[1Gundefined\n", ""], ["\u001b[2K\u001b[1G/a/x\r\n", "/a/x"],
   ["\u001b[2K\u001b[1G\u001b[32m/a/x\u001b[39m\n", "/a/x"], ["/a/\u001b[2Kx\n", null],
@@ -211,7 +228,7 @@ for (const [printed, expected] of [
   for (const value of ["x", "./a/b", ".", path.join(worktree, "vs"), "a/../b"]) {
     check(`inside: ${JSON.stringify(value)}`, await stays(value));
   }
-  for (const value of ["..", "../x", "a/../../x", path.join(root, "vs"), path.parse(worktree).root, "~", "~/vs"]) {
+  for (const value of ["..", "../x", "a/../../x", path.join(root, "vs"), path.parse(worktree).root, "~", "~/vs", "~\\vs"]) {
     check(`outside: ${JSON.stringify(value)}`, !(await stays(value)));
   }
   check("yarn takes `~` literally, as a folder of that name", await stays("~/vs", "yarn"));
@@ -221,7 +238,11 @@ for (const [printed, expected] of [
   {
     // a folder on a stalled drive: the look never returns, and the budget still ends the wait
     const real = fs.promises.lstat;
-    fs.promises.lstat = (file, ...rest) => (String(file).endsWith("stalled-folder") ? new Promise(() => {}) : real(file, ...rest));
+    // released at the end: a read left pending would keep one of the gate's two places for the rest of this file
+    let release = () => {};
+    fs.promises.lstat = (file, ...rest) => (String(file).endsWith("stalled-folder")
+      ? new Promise((resolve) => { release = () => resolve(real(file, ...rest).catch(() => null)); })
+      : real(file, ...rest));
     const alive = setInterval(() => {}, 1000);
     try {
       const reason = await askedSettingsReason("pnpm", undefined, worktree, env,
@@ -231,6 +252,7 @@ for (const [printed, expected] of [
     } finally {
       clearInterval(alive);
       fs.promises.lstat = real;
+      release();
     }
   }
   const type = process.platform === "win32" ? "junction" : "dir";
@@ -270,14 +292,18 @@ async function askWith(manager, answers, { budget = 60_000, isolationArg, take =
 }
 {
   const pnpm = await askWith("pnpm", {}, { isolationArg: "--ignore-workspace", take: 30 });
-  check("pnpm is asked for both folders, the isolating argument before the command", pnpm.reason === null
-    && pnpm.commands.join() === "pnpm --ignore-workspace config get modules-dir,pnpm --ignore-workspace config get virtual-store-dir");
+  check("pnpm is asked for all three folders, the isolating argument before the command", pnpm.reason === null
+    && pnpm.commands.join() === ["modules-dir", "virtual-store-dir", "lockfile-dir"]
+      .map((key) => `pnpm --ignore-workspace config get ${key}`).join());
   // a dropped question must fail here and go on, not crash the checks after it
   check("the questions share one budget", pnpm.asked[1]?.left < pnpm.asked[0]?.left && pnpm.asked[0]?.left <= 60_000);
   check("waiting on them is said in the log", pnpm.logged.some((line) => line.includes("provision:ASK")));
   const spent = await askWith("pnpm", {}, { budget: 20, take: 60 });
-  check("a spent budget refuses without asking on", spent.commands.length === 1
-    && spent.reason?.includes("did not answer within the 20ms") === true);
+  check("a spent budget refuses without asking on, and claims no look at the workspace file", spent.commands.length === 1
+    && spent.reason === "the worktree's pnpm-workspace.yaml was not checked: the 20ms all these questions share were used up");
+  const unasked = await askWith("yarn", {}, { budget: 20, take: 60 });
+  check("a spent budget claims no question it did not ask", unasked.commands.length === 1
+    && unasked.reason === "`yarn config get yarn-offline-mirror` was not asked: the 20ms all these questions share were used up");
   const yarn = await askWith("yarn", {});
   check("yarn is asked its version, then for its mirror",
     yarn.reason === null && yarn.commands.join() === "yarn --version,yarn config get yarn-offline-mirror");
@@ -291,6 +317,7 @@ async function askWith(manager, answers, { budget = 60_000, isolationArg, take =
   }
   for (const [manager, key, command] of [["pnpm", "modules-dir", "config get modules-dir"],
     ["pnpm", "virtual-store-dir", "config get virtual-store-dir"],
+    ["pnpm", "lockfile-dir", "config get lockfile-dir"],
     ["yarn", "yarn-offline-mirror", "config get yarn-offline-mirror"]]) {
     const out = await askWith(manager, { [command]: { ok: true, stdout: "../made-up-outside\n" } });
     check(`${manager}: a ${key} that leads outside refuses, naming the key and what to do, not the value`,
@@ -427,12 +454,12 @@ for (const manager of ["pnpm", "yarn"]) {
   const install = run.at(-1);
   check(`${manager}: asked before the install (${commandsOf(worktree).join(" | ")})`,
     install.argv.includes("install") && run.slice(0, -1).every((call) => !call.argv.includes("install"))
-    && run.length === 3);
+    && run.length === (manager === "pnpm" ? 4 : 3));
   // the exact runs, in order: the other stand-ins answer these without logging them, so only this sees one
   // dropped, added or moved behind the install
   const iso = manager === "pnpm" ? "--ignore-workspace " : "";
   const expected = (manager === "pnpm"
-    ? ["config get modules-dir", "config get virtual-store-dir", "install --frozen-lockfile --prefer-offline"]
+    ? ["config get modules-dir", "config get virtual-store-dir", "config get lockfile-dir", "install --frozen-lockfile --prefer-offline"]
     : ["--version", "config get yarn-offline-mirror", "install --immutable"])
     .map((command) => `${manager} ${iso}${command}`);
   check(`${manager}: the questions run before the install, in this order`, commandsOf(worktree).join("|") === expected.join("|"));
@@ -445,6 +472,7 @@ for (const manager of ["pnpm", "yarn"]) {
     run.every((call) => (manager === "pnpm") === (call.argv[0] === "--ignore-workspace")));
 }
 for (const [manager, command, key] of [["pnpm", "config get virtual-store-dir", "virtual-store-dir"],
+  ["pnpm", "config get lockfile-dir", "lockfile-dir"],
   ["yarn", "config get yarn-offline-mirror", "yarn-offline-mirror"]]) {
   const { mid, worktree } = fixture(manager);
   answering(worktree, { [command]: { out: `${path.join(mid, "made-up-outside")}\n` } });
@@ -502,10 +530,13 @@ for (const name of ["FORCE_COLOR", "npm_config_color", "npm_config_json", "pnpm_
   const started = Date.now();
   const lines = await captured(() => provisionWorktreeDeps(worktree, { timeoutMs: 3000 }));
   const [first] = calls(worktree);
-  let alive = false;
-  try { process.kill(first.pid, 0); alive = true; } catch { /* gone */ }
+  const took = Date.now() - started;
+  // an exited process answers signal 0 until it is reaped, so wait for that; the stand-in itself sleeps 60s
+  const answers = () => { try { process.kill(first.pid, 0); return true; } catch { return false; } };
+  const gone = await waitUntil(() => !answers(), { timeoutMs: 5000, label: "the asked process to be reaped" })
+    .then(() => true, () => false);
   check("a question that hangs is killed with its tree at the budget, and no install runs",
-    !alive && Date.now() - started < 30_000 && calls(worktree).length === 1
+    gone && took < 30_000 && calls(worktree).length === 1
     && lines.some((l) => l.includes("did not answer within the 3000ms")));
 }
 {
@@ -520,6 +551,391 @@ for (const name of ["FORCE_COLOR", "npm_config_color", "npm_config_json", "pnpm_
   const installed = [];
   await captured(() => provisionWorktreeDeps(worktree, { provision: async () => { installed.push(1); return { ok: true }; } }));
   check("an injected installer is asked nothing", installed.length === 1 && calls(worktree).length === 0);
+}
+
+// --- the workspace file: what pnpm may obey from it without reporting it (record 4b4d0194) ---
+// `workspace-dir` is judged in the file only: the exact question lists above show that it is never asked
+const KEYS = { "modules-dir": "modulesDir", "virtual-store-dir": "virtualStoreDir", "lockfile-dir": "lockfileDir",
+  "workspace-dir": "workspaceDir" };
+for (const [key, camel] of Object.entries(KEYS)) {
+  const read = (text) => {
+    const setting = workspaceSetting(text, key);
+    return setting.state === "value" ? setting.value : setting.state === "absent" ? null : false;
+  };
+  const rows = [
+    ["", null], ["packages:\n  - pkg/*\n", null], [`${camel.slice(0, -3)}Other: ../x\n`, null],
+    [`${camel}: ../../made-up\n`, "../../made-up"], [`${key}: inside\n`, "inside"], [`${camel.toUpperCase()}: inside\n`, "inside"],
+    [`${camel}: .\n`, "."], [`${camel} : inside\n`, "inside"], [`${camel}:\tinside\n`, "inside"], [`${camel}: "a folder/x"\n`, "a folder/x"],
+    [`${camel}: 'a\\b'\n`, "a\\b"], [`${camel}: C:\\made\\up\n`, "C:\\made\\up"], [`${camel}: ~/x\n`, "~/x"],
+    [`\ufeff${camel}: inside\r\n`, "inside"], [`packages:\r\n  - a\r\n${camel}: inside # why\r\n\r\n# end\r\nx: 1\r\n`, "inside"],
+    // a full comment line is no mention
+    [`# ${camel}: ../x\n`, null], [`  \t# ${key}: ../x\r\n`, null], [`# ${camel}\n${camel}: inside\n`, "inside"],
+    // only the whole key is one: nothing that a letter, a digit, `-` or `_` joins on either side
+    ...["x", "1", "-", "_", "é"].flatMap((joined) => [[`${joined}${camel}: ../x\n`, null], [`${camel}${joined}: ../x\n`, null]]),
+    // not the one plain form
+    [`x: 1 # see ${key}\n`, false], [`${camel}: a\n${camel}: b\n`, false],
+    [`${camel}: inside # not ${camel}\n`, false], [`  ${camel}: inside\n`, false], [`"${camel}": inside\n`, false],
+    [`{ ${camel}: inside }\n`, false], [`x: { ${camel}: inside }\n`, false], [`? ${camel}\n: inside\n`, false],
+    [`${camel}:inside\n`, false], [`${camel}:\n  inside\n`, false], [`${camel}: |\n  inside\n`, false],
+    [`${camel}: >-\n  inside\n`, false], [`${camel}: &a inside\n`, false], [`${camel}: *a\n`, false],
+    [`${camel}: !!str inside\n`, false], [`${camel}: "a\\x2e"\n`, false], [`${camel}: 'a''b'\n`, false],
+    [`${camel}: \${HOME}/x\n`, false], [`${camel}: "\${HOME}"\n`, false], [`${camel}: two words\n`, false],
+    [`${camel}: [a]\n`, false], [`${camel}: inside,\n`, false], [`${camel}: "a\u2066"\n`, false],
+    // an indented line after it continues the value
+    [`${camel}: a\n  /../../made-up\n`, false], [`${camel}: a\n\n\t/../made-up\n`, false],
+    [`${camel}: a\n# c\n  more\n`, false], [`k: &k ${camel}\n*k : ../x\n`, false],
+  ];
+  for (const [text, expected] of rows) check(`workspace ${key}: ${JSON.stringify(text)} reads as ${JSON.stringify(expected)}`, read(text) === expected);
+}
+
+/** `askedSettingsReason` over a worktree holding `yaml`, every question answered by `given` or as unset. */
+async function askYaml(yaml, { given = {}, isolationArg, put: write = (file) => fs.writeFileSync(file, yaml) } = {}) {
+  const { worktree, root } = fixture("pnpm");
+  write(path.join(worktree, "pnpm-workspace.yaml"), root, worktree);
+  const ask = async (command) => ({ ok: true, stdout: given[command.split(" ").at(-1)] ?? "undefined\n" });
+  const { log } = console;
+  console.log = () => {};
+  try { return await askedSettingsReason("pnpm", isolationArg, worktree, envFor(emptyHome), ask, 60_000); } finally { console.log = log; }
+}
+for (const [key, camel] of Object.entries(KEYS)) {
+  for (const value of [".", "made-up-inside"]) {
+    check(`workspace ${camel}: ${value} installs`, await askYaml(`${camel}: ${value}\n`) === null);
+  }
+  const outside = await askYaml(`${camel}: ../../made-up-outside\n`);
+  check(`workspace ${camel} outside refuses, naming the key and the file, not the value`, outside?.includes(`\`${key}\``) === true
+    && outside.includes("leads outside") && outside.includes("pnpm-workspace.yaml") && !outside.includes("made-up-outside"));
+  // an affected pnpm answers the user file's value while it installs by the workspace file
+  const beside = await askYaml(`${camel}: ../../made-up-outside\n`, { given: { [key]: "made-up-inside\n" } });
+  check(`workspace ${camel} outside refuses beside an answer inside`, beside?.includes("leads outside") === true);
+  check(`workspace: a commented-out ${camel} installs`, await askYaml(`# ${camel}: ../../made-up-outside\n`) === null);
+  const comment = await askYaml(`x: 1 # ${camel} is not set\n`);
+  check(`workspace: a trailing comment naming ${camel} refuses (accepted), naming key and file`,
+    comment?.includes(`\`${key}\``) === true && comment.includes("could not be read from pnpm-workspace.yaml"));
+  const unclear = await askYaml(`${camel}: &made ../../made-up-outside\n`);
+  check(`workspace ${camel} in another form refuses without the value`,
+    unclear?.includes("could not be read") === true && !unclear.includes("made-up-outside"));
+  check(`workspace ${camel}: the advice says every other mention has to go`,
+    unclear?.includes("remove every other mention of the word") === true);
+  check(`workspace ${camel} is not read under --ignore-workspace`,
+    await askYaml(`${camel}: ../../made-up-outside\n`, { isolationArg: "--ignore-workspace" }) === null);
+}
+{
+  // every other name pnpm has that holds one of the three keys, in one file
+  const longer = ["enableModulesDir", "enable-modules-dir", "virtualStoreDirMaxLength", "virtual-store-dir-max-length",
+    "globalVirtualStoreDir", "global-virtual-store-dir", "lockfileDirectory", "lockfile-directory", "rootModulesDir",
+    "hoistedModulesDir", "publicHoistedModulesDir", "privateHoistedModulesDir", "keepModulesDir", "makeModulesDir",
+    "currentLockfileDir", "wantedLockfileDir", "importerModulesDir", "parentNodeModulesDir"];
+  const reason = await askYaml(longer.map((name) => `${name}: 60\n`).join(""));
+  check(`workspace: longer setting names that hold a key install (${reason})`, reason === null);
+}
+check("no workspace file installs", await askYaml("", { put: () => {} }) === null);
+check("a directory of that name installs", await askYaml("", { put: (file) => fs.mkdirSync(file) }) === null);
+{
+  const big = await askYaml(`#${"x".repeat(1024 * 1024)}\n`);
+  check("an oversize workspace file refuses", big?.includes("pnpm-workspace.yaml cannot be read") === true);
+  let linked = true;
+  const through = await askYaml("", { put: (file, root) => {
+    const target = put(root, "elsewhere/ws", "lockfileDir: ../../made-up-outside\n");
+    try { fs.symlinkSync(target, file, "file"); } catch { linked = false; }
+  } });
+  if (linked) check("a linked workspace file is followed", through?.includes("leads outside") === true);
+  else console.log("SKIP  a linked workspace file (this host cannot make a file link)");
+}
+
+// --- an answer that was cut, through the real runner ---
+for (const [manager, command] of [["pnpm", "config get modules-dir"], ["yarn", "config get yarn-offline-mirror"]]) {
+  // 4000 characters in all, and one more
+  for (const [extra, cut] of [["", false], ["n", true]]) {
+    const { worktree } = fixture(manager);
+    const printed = `${"a\n".repeat(1998)}${extra}\nvs\n`;
+    check(`the made answer is ${cut ? 4001 : 4000} long`, printed.length === (cut ? 4001 : 4000));
+    answering(worktree, { [command]: { out: printed } });
+    const lines = await captured(() => provisionWorktreeDeps(worktree));
+    check(`${manager}: an answer of ${printed.length} characters ${cut ? "refuses as too long" : "is read"}`, cut
+      ? !installs(worktree) && lines.some((l) => l.includes("too long to be kept")
+        && l.includes(".pnpmfile.cjs") === (manager === "pnpm"))
+      : installs(worktree));
+  }
+}
+{
+  // the kept end of it reads as a plain folder inside
+  const { mid, worktree } = fixture("pnpm");
+  answering(worktree, { "config get modules-dir": { out: `${path.join(mid, "made-up-outside")}\n${"zzz\n".repeat(2100)}` } });
+  const lines = await captured(() => provisionWorktreeDeps(worktree));
+  check("a cut answer with its first line outside starts no install",
+    !installs(worktree) && lines.some((l) => l.includes("too long to be kept")) && !lines.join("\n").includes("made-up-outside"));
+}
+
+// --- a character split over two chunks of output ---
+{
+  const root = path.join(base, "split-\u00e9");
+  const worktree = path.join(root, "wt");
+  put(worktree, LOCKFILE.pnpm, "");
+  put(worktree, "package.json", "{}");
+  answering(worktree, { "config get modules-dir": { split: `${path.join(worktree, "vs")}\n` } });
+  const lines = await captured(() => provisionWorktreeDeps(worktree));
+  check("an answer with a character split over two chunks is read whole",
+    installs(worktree) && !lines.some((l) => l.includes("provision:FAILED")));
+}
+
+// --- the answered folder is read through the planner's gate ---
+/** Replaces `lstat` for paths holding `marker`: `slow` waits and goes on, else it waits for `release`. */
+function holding(marker, slow) {
+  const real = fs.promises.lstat;
+  const seen = { started: 0, live: 0, most: 0 };
+  const waiting = [];
+  fs.promises.lstat = async (file, ...rest) => {
+    if (!String(file).includes(marker)) return real(file, ...rest);
+    seen.started++;
+    seen.most = Math.max(seen.most, ++seen.live);
+    await new Promise((resolve) => { if (slow) setTimeout(resolve, slow); else waiting.push(resolve); });
+    seen.live--;
+    return real(file, ...rest);
+  };
+  const alive = setInterval(() => {}, 1000);
+  return { seen, release: async () => {
+    fs.promises.lstat = real;
+    clearInterval(alive);
+    for (const resolve of waiting.splice(0)) resolve();
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  } };
+}
+const answeringDir = (value) => async (command) =>
+  ({ ok: true, stdout: command.endsWith(" modules-dir") ? `${value}\n` : "undefined\n" });
+/** Once around a whole batch: calls side by side must not each save and restore `console.log`. */
+const quiet = async (run) => {
+  const { log } = console;
+  console.log = () => {};
+  try { return await run(); } finally { console.log = log; }
+};
+const askFolder = (answer, budget) => {
+  const { worktree } = fixture("pnpm");
+  return askedSettingsReason("pnpm", undefined, worktree, envFor(emptyHome), answeringDir(path.join(worktree, answer)), budget);
+};
+{
+  // more healthy installs side by side than the gate has places: each waits for one, none is refused
+  const held = holding("made-up-slow", 150);
+  const reasons = await quiet(() => Promise.all(Array.from({ length: 7 }, (_, i) => askFolder(`made-up-slow-${i}`, 60_000))));
+  await held.release();
+  check(`healthy installs side by side all pass (${reasons.filter(Boolean).join(" | ")})`, reasons.every((r) => r === null));
+  check(`no more than two folders are read at once (${held.seen.most} of ${held.seen.started})`,
+    held.seen.most === 2 && held.seen.started === 7);
+}
+{
+  // the same stalled folder, asked again and again, holds one read
+  const held = holding("made-up-stalled-one");
+  const { worktree } = fixture("pnpm");
+  const again = (budget) => quiet(() => askedSettingsReason("pnpm", undefined, worktree, envFor(emptyHome),
+    answeringDir("made-up-stalled-one"), budget));
+  const reasons = [];
+  for (let i = 0; i < 4; i++) reasons.push(await again(100));
+  check(`four installs on one stalled folder start one read (${held.seen.started})`, held.seen.started === 1);
+  check("each is refused, naming the key and not the folder",
+    reasons.every((r) => r?.includes("`modules-dir`") && !r.includes("made-up-stalled-one")));
+  // past the gate's own bound the folder counts as stalled, and is refused at once
+  const long = await again(60_000);
+  check(`a stalled read is refused at the gate's bound, naming the key and not the folder (${long})`,
+    long === "the folder pnpm's `modules-dir` names was not checked: a read of it, or of another folder, has stalled");
+  await held.release();
+}
+{
+  // no time left for the folder: nothing is read, and no wait is claimed
+  const { worktree } = fixture("pnpm");
+  const held = holding("made-up-unread");
+  // the clock jumps past the budget while the answer comes, so no wait is involved
+  const { now } = Date;
+  const reason = await quiet(() => askedSettingsReason("pnpm", undefined, worktree, envFor(emptyHome), async () => {
+    Date.now = () => now() + 60_000;
+    return { ok: true, stdout: "made-up-unread\n" };
+  }, 20)).finally(() => { Date.now = now; });
+  check(`no time left for the folder check says so and reads nothing (${reason})`, held.seen.started === 0
+    && reason === "the folder pnpm's `modules-dir` names was not checked: the 20ms all these questions share were used up");
+  await held.release();
+}
+
+// --- the gate is shared by every worktree: an answered folder is never named in another one's reason ---
+const LABEL = "a folder read for a package manager's setting";
+{
+  const held = holding("made-up-answered-");
+  const third = fixture("npm");
+  const { log } = console;
+  console.log = () => {};
+  const hanging = Promise.all([askFolder("made-up-answered-a", 60_000), askFolder("made-up-answered-b", 60_000)]);
+  await waitUntil(() => held.seen.started === 2, { label: "both answered folders to be read" }).catch(() => {});
+  // both places are taken and neither read counts as stalled yet: the planner waits, and runs out of time
+  const waited = await planProvision(third.worktree, "npm", envFor(emptyHome), 300);
+  const own = await hanging;
+  // past the gate's bound both count as stalled
+  const refused = await planProvision(third.worktree, "npm", envFor(emptyHome));
+  console.log = log;
+  check("two answered folders hang, naming neither in their own refusals",
+    own.every((r) => r?.includes("has stalled") === true && !r.includes("made-up-answered")));
+  check(`the planner's timeout text holds no answered folder (${waited.reason})`,
+    waited.action === "refuse" && waited.reason.includes(`at ${LABEL}`) && !waited.reason.includes("made-up-answered"));
+  check(`a third worktree refused by stalled answer reads names neither (${refused.reason})`,
+    refused.action === "refuse" && refused.reason.includes(LABEL) && !refused.reason.includes("made-up-answered"));
+  await held.release();
+}
+{
+  // the answered folder is one the planner itself reads: its read meets the answer's, and says no more of it
+  const shared = fixture("npm");
+  const held = holding(shared.worktree);
+  const asker = fixture("pnpm");
+  const { log } = console;
+  console.log = () => {};
+  const hanging = askedSettingsReason("pnpm", undefined, asker.worktree, envFor(emptyHome), answeringDir(shared.worktree), 60_000);
+  await waitUntil(() => held.seen.started === 1, { label: "the answered folder to be read" }).catch(() => {});
+  const waited = await planProvision(shared.worktree, "npm", envFor(emptyHome), 300);
+  await hanging;
+  const refused = await planProvision(shared.worktree, "npm", envFor(emptyHome));
+  console.log = log;
+  for (const [label, got] of [["waiting on", waited], ["refused by", refused]]) {
+    check(`a planner read ${label} an answer read of its own folder names only the label (${got.reason})`,
+      got.action === "refuse" && got.reason.includes(LABEL) && !got.reason.includes(shared.root));
+  }
+  await held.release();
+}
+
+// --- both disk reads of a judgement are bounded, and go through the gate ---
+{
+  const { worktree } = fixture("pnpm");
+  const held = holding(worktree);
+  const ask = () => quiet(() => askedSettingsReason("pnpm", undefined, worktree, envFor(emptyHome),
+    answeringDir(path.join(base, "made-up-elsewhere")), 100));
+  let first;
+  const pending = ask().then((reason) => { first = reason; });
+  await waitUntil(() => first !== undefined, { label: "the budget to end the look" }).catch(() => {});
+  check(`the budget ends a look that never returns (${first})`, first?.includes("could not be checked within the 100ms") === true);
+  const second = first === undefined ? undefined : await ask();
+  check(`the worktree's own folder is read through the gate: ${held.seen.started} read for two installs`,
+    held.seen.started === 1 && second?.includes("`modules-dir`") === true);
+  await held.release();
+  await pending;
+}
+{
+  const { worktree } = fixture("pnpm");
+  const file = path.join(worktree, "pnpm-workspace.yaml");
+  const real = fs.promises.stat;
+  let started = 0;
+  const waiting = [];
+  fs.promises.stat = async (at, ...rest) => {
+    if (at !== file) return real(at, ...rest);
+    started++;
+    await new Promise((resolve) => waiting.push(resolve));
+    return real(at, ...rest);
+  };
+  const alive = setInterval(() => {}, 1000);
+  const ask = () => quiet(() => askedSettingsReason("pnpm", undefined, worktree, envFor(emptyHome),
+    async () => ({ ok: true, stdout: "undefined\n" }), 100));
+  const reasons = [await ask(), await ask()];
+  check(`the workspace file is read through the gate: ${started} read for two installs (${reasons[1]})`,
+    started === 1 && reasons.every((r) => r?.includes("the worktree's pnpm-workspace.yaml") === true));
+  fs.promises.stat = real;
+  clearInterval(alive);
+  for (const resolve of waiting) resolve();
+  await new Promise((resolve) => setImmediate(resolve));
+}
+{
+  // the worktree itself cannot be resolved, though the answered folder can
+  const { worktree } = fixture("pnpm");
+  const real = fs.promises.lstat;
+  let failed = false;
+  fs.promises.lstat = async (at, ...rest) => {
+    if (at !== worktree || failed) return real(at, ...rest);
+    failed = true;
+    throw Object.assign(new Error("made-up"), { code: "EACCES" });
+  };
+  const stays = await staysInWorktree("x", "pnpm", worktree, envFor(emptyHome)).finally(() => { fs.promises.lstat = real; });
+  check("a worktree that cannot be resolved counts nothing as inside it", failed && stays === false);
+}
+for (const [label, answer] of [
+  ["is neither a file nor a folder", async () => ({ isFile: () => false, isDirectory: () => false })],
+  ["cannot be statted", async () => { throw Object.assign(new Error("made-up"), { code: "EACCES" }); }],
+]) {
+  const real = fs.promises.stat;
+  fs.promises.stat = (at, ...rest) => (String(at).endsWith("pnpm-workspace.yaml") ? answer() : real(at, ...rest));
+  const reason = await askYaml("", { put: () => {} }).finally(() => { fs.promises.stat = real; });
+  check(`a workspace file that ${label} refuses (${reason})`, reason?.includes("pnpm-workspace.yaml cannot be read") === true);
+}
+{
+  const reason = await askYaml(`#${"x".repeat(200 * 1024)}\nlockfileDir: ../../made-up-outside\n`);
+  check(`a workspace file of 200 KiB is still read (${reason})`, reason?.includes("leads outside") === true);
+}
+
+// --- however a question ends, nothing a manager printed reaches a reason or a log ---
+// (provisioning writes no events: these two are everything it says)
+const PRINTED = `made-up-folder/${SECRET}`;
+const clean = (text) => !text.includes(SECRET) && !text.includes("made-up-folder");
+{
+  const out = `/${PRINTED}\n`;
+  const ways = [
+    ["an exit code", { out, err: out, code: 7 }, "failed (exit 7)"],
+    ["the budget", { out, err: out, sleep: 60_000 }, "did not answer within"],
+    ["a cut answer", { out: out.repeat(200), err: out }, "too long to be kept"],
+    ["an odd answer", { out: `${PRINTED} words\n`, err: out }, "did not print one plain path"],
+    ["a folder outside", { out, err: out }, "leads outside"],
+    ...(process.platform === "win32" ? [] : [["a signal", { out, err: out, signal: "SIGKILL" }, "failed (exit"]]),
+  ];
+  for (const [label, answer, says] of ways) {
+    const { worktree } = fixture("pnpm");
+    // the stand-in prints before it waits
+    answering(worktree, { "config get modules-dir": answer });
+    const lines = await captured(() => provisionWorktreeDeps(worktree, label === "the budget" ? { timeoutMs: 3000 } : {}));
+    const text = lines.join("\n");
+    check(`${label}: said in the log`, text.includes("provision:FAILED") && text.includes(says));
+    check(`${label}: nothing printed reaches the log`, clean(text));
+  }
+  for (const [label, result, says] of [
+    ["a tree not confirmed dead", { ok: false, timedOut: true, unconfirmed: true }, "could not be confirmed dead"],
+    ["a command that could not start", { ok: false }, "failed (exit unknown)"],
+    ["a cut answer", { ok: true, cut: true }, "too long to be kept"],
+  ]) {
+    const got = await askWith("pnpm", { "config get modules-dir": { ...result, stdout: PRINTED, reason: PRINTED } });
+    check(`${label}: the reason says so and holds nothing printed`,
+      got.reason?.includes(says) === true && clean(got.reason) && clean(got.logged.join("\n")));
+  }
+  for (const stdout of [`"/${PRINTED}"`, `/${PRINTED}\nz`, `│ ${PRINTED} │\nx`, `${PRINTED}\u001b[5A`, `${PRINTED} words`,
+    `/${PRINTED}${"x".repeat(2001)}`, `/${PRINTED}`]) {
+    const got = await askWith("pnpm", { "config get modules-dir": { ok: true, stdout: `${stdout}\n` } });
+    check(`an answer ${JSON.stringify(stdout.slice(0, 12))}…: refused without it`,
+      typeof got.reason === "string" && clean(got.reason) && clean(got.logged.join("\n")));
+  }
+  for (const yaml of [`lockfileDir: ../../${PRINTED}\n`, `lockfileDir: [ ../../${PRINTED} ]\n`]) {
+    const reason = await askYaml(yaml);
+    check(`a workspace file ${JSON.stringify(yaml.slice(0, 16))}…: refused without its value`, typeof reason === "string" && clean(reason));
+  }
+}
+
+// --- the owner's ordinary setups still install ---
+for (const [label, manager, set] of [
+  ["a pnpm workspace", "pnpm", ({ worktree }) => put(worktree, "pnpm-workspace.yaml", "packages:\n  - 'pkg/*'\n")],
+  ["a workspace file as people have it", "pnpm", ({ worktree }) => put(worktree, "pnpm-workspace.yaml",
+    "packages:\n  - 'pkg/*'\n# virtualStoreDir: ../x\ncatalog:\n  react: ^18.0.0\nonlyBuiltDependencies:\n  - esbuild\n"
+    + "overrides:\n  lodash: 4.17.21\npatchedDependencies:\n  left-pad@1.3.0: patches/left-pad.patch\n"
+    + "virtualStoreDirMaxLength: 60\n")],
+  ["a worktree below a foreign workspace", "pnpm", ({ root }) => put(root, "pnpm-workspace.yaml", "lockfileDir: ../made-up\n")],
+  ["a packageManager field", "pnpm", ({ worktree }) => put(worktree, "package.json", '{"packageManager":"pnpm@10.6.4"}')],
+  ["json=true: pnpm prints nothing", "pnpm", ({ worktree }) => answering(worktree, {
+    "config get modules-dir": { out: "" }, "config get virtual-store-dir": { out: "" }, "config get lockfile-dir": { out: "" } })],
+  ["coloured output", "yarn", ({ worktree }) => answering(worktree, {
+    "config get yarn-offline-mirror": { out: "\u001b[2K\u001b[1Gundefined\n" } })],
+  ["store-dir and cache-dir outside", "pnpm", ({ root }) => put(root, ".npmrc", `store-dir=${base}/st\ncache-dir=${base}/ca\n`)],
+  ["an .npmrc in a home folder above", "yarn", ({ root }) => put(root, ".npmrc", "script_shell=made-up-shell\n")],
+  ["a yarn project", "yarn", () => {}],
+  ["yarn beside a pnpm-workspace.yaml that names an outside workspaceDir", "yarn",
+    ({ worktree }) => put(worktree, "pnpm-workspace.yaml", "workspaceDir: ../../made-up-outside\n")],
+  ["an npm project", "npm", () => {}],
+]) {
+  const at = fixture(manager);
+  set(at);
+  const before = process.env.HOME;
+  const beforeProfile = process.env.USERPROFILE;
+  if (label === "an .npmrc in a home folder above") process.env.HOME = process.env.USERPROFILE = at.root;
+  const lines = await captured(() => provisionWorktreeDeps(at.worktree, { runBuild: false }));
+  process.env.HOME = before;
+  process.env.USERPROFILE = beforeProfile;
+  const installed = commandsOf(at.worktree).some((c) => c.includes(manager === "npm" ? "npm ci" : "install"));
+  check(`ordinary: ${label} installs`, installed && lines.some((l) => l.includes("provision:OK")));
 }
 
 console.log(failures === 0 ? "\nALL PASS" : `\n${failures} FAILED`);

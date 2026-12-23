@@ -839,7 +839,15 @@ async function runBoundedInstall(
     });
     let tail = "";
     let stdout = "";
-    child.stdout?.on("data", (d) => { tail = appendTail(tail, d); stdout = appendTail(stdout, d); });
+    let cut = false;
+    // decode each stream as a whole: a character split over two chunks stays one character
+    child.stdout?.setEncoding("utf8");
+    child.stderr?.setEncoding("utf8");
+    child.stdout?.on("data", (d: string) => {
+      tail = appendTail(tail, d);
+      cut ||= stdout.length + d.length > OUTPUT_TAIL_MAX_CHARS;
+      stdout = appendTail(stdout, d);
+    });
     child.stderr?.on("data", (d) => { tail = appendTail(tail, d); });
     const closed = new Promise<void>((done) => child.once("close", () => done()));
     let settled = false;
@@ -862,7 +870,7 @@ async function runBoundedInstall(
     }, timeoutMs);
     child.on("error", (e) => done({ ok: false, reason: e.message }));
     child.on(untilClose ? "close" : "exit", (code) => done(code === 0
-      ? { ok: true, stdout }
+      ? { ok: true, stdout, cut }
       : { ok: false, code, reason: `${label} exited ${code ?? "null"}${formatTail(tail)}` }));
   });
 }

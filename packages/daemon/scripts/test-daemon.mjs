@@ -1005,6 +1005,7 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
+  "provision-npmrc": 150_000, // card 2f677d51: fake-manager runs plus rows that wait out the read gate's 10s bound; measured solo 59s (n=1, one win32 host) — ~2.5x that
   "worktree-in-progress-op": 500_000, // card fba7a773: many real-git worktrees plus 15 confirms; measured solo 119-230s (n=7, one host, one lane)
   "worktree-in-progress-op-side-paths": 250_000, // card fba7a773: wedge, ref-keep and removal-caller cases; measured solo 101s (n=1)
   "git-worktree-submodule-recurse": 400_000, // card 4f7dbb6f: ~30 real-git repos with submodules; measured solo 165s (n=1, one win32 host, one lane)
