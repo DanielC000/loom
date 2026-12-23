@@ -163,13 +163,13 @@ try {
   // a hand-typed literal, so it tracks the validator if a future key is ever added/removed from either side.
   const agentRejectedKeys = CONFIG_TOP_LEVEL_KEYS.filter((k) => !AGENT_CONFIG_TOP_LEVEL_KEYS.includes(k));
   // Card 66b1b40d added `harness` (the human-only default-vendor-CLI key) to the omitted set.
-  check("sanity: the agent schema omits exactly sessionEnv + harness relative to the full schema (today)", agentRejectedKeys.length === 2 && agentRejectedKeys.includes("sessionEnv") && agentRejectedKeys.includes("harness"));
+  check("sanity: the agent schema omits exactly sessionEnv + harness + remoteControl relative to the full schema (today)", agentRejectedKeys.join() === "sessionEnv,harness,remoteControl");
 
   // --- platform.ts's project_configure (P3-elevated, FULL validator: nothing is omitted from the SCHEMA, but
   // the route itself rejects HUMAN_ONLY_PROJECT_CONFIG_KEYS (card 66b1b40d) — schema-derived split, not a literal). ---
   const platformRejectedKeys = CONFIG_TOP_LEVEL_KEYS.filter((k) => HUMAN_ONLY_PROJECT_CONFIG_KEYS.includes(k));
   const platformAcceptedKeys = CONFIG_TOP_LEVEL_KEYS.filter((k) => !HUMAN_ONLY_PROJECT_CONFIG_KEYS.includes(k));
-  check("sanity: the platform route's human-only split is exactly [harness] and every entry is a real schema key", platformRejectedKeys.length === 1 && platformRejectedKeys[0] === "harness" && platformRejectedKeys.length === HUMAN_ONLY_PROJECT_CONFIG_KEYS.length);
+  check("sanity: the platform route's human-only split is exactly [harness, remoteControl] and every entry is a real schema key", platformRejectedKeys.join() === "harness,remoteControl" && platformRejectedKeys.length === HUMAN_ONLY_PROJECT_CONFIG_KEYS.length);
   const platformClient = await connect(platformRouter.buildServer());
   const platformDesc = await describeTool(platformClient, "project_configure");
   check("platform: project_configure is registered on the platform surface", !!platformDesc.tool);

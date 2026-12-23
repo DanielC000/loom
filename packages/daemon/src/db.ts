@@ -124,7 +124,7 @@ import type {
   ApiKey, ApiKeyStatus, ApiKeyCaps, GatewayToken, GatewayTokenStatus, AgentRun, RunStatus, RunEvent, RunEventKind, KanbanColumn,
   UsageHistoryTotals, UsageHistoryProject, UsageHistoryAgent,
   UsageSample, SessionUsageTotals, SessionUsageProject, SessionUsageAgent, SessionUsageDay, SessionUsageSession, SessionUsageTask,
-  ConnectionAuthScheme, CapabilityGrant, CapabilityProvisionKind, CodexProvider,
+  ConnectionAuthScheme, CapabilityGrant, CapabilityProvisionKind, CodexProvider, RemoteControlSetting, RemoteControlPin,
   ProjectLink, ProjectMemoryEntry, ProjectMemoryHistoryEntry, ProjectMemoryWriter,
   DeferredItem, DeferredItemStatus, TaskRelationType,
   GateHistoryPage, GateHistoryRow, GateOutcome, GateType,
@@ -140,7 +140,7 @@ import { emptyMergeGateState, type MergeGateState } from "./orchestration/merge-
 import { clampRateLimitDeadline } from "./orchestration/usage-limit.js";
 import type { ComputeHostRow, HostJobRow, HostRole, JobArgSpec, ProjectHostSettingRow } from "./hosts/types.js";
 import { unionConnections, unionCapabilities, SSH_APPROVAL_ACTION_PREFIX, parseCardPolicies, stripRetiredPlatformConfigKeys, sanitizeHookContextWindow } from "@loom/shared";
-import { isOwnerHeldTaskTitle, describeCron, cacheHitRatio, maskSessionEnvRecord, redactAlertWebhookInConfig, isProjectMemoryExpired, projectedAttachmentKind } from "@loom/shared";
+import { isOwnerHeldTaskTitle, describeCron, cacheHitRatio, maskSessionEnvRecord, redactAlertWebhookInConfig, isProjectMemoryExpired, projectedAttachmentKind, resolveConfig, resolveRemoteControl } from "@loom/shared";
 import { mintApiKey, parseApiKey, verifySecret, mintPairingCode as mintPairingToken, mintGatewayToken, parseGatewayToken } from "./keys/hash.js";
 import { computeFailureUpdate, isLockedOut, type LockoutState } from "./security/lockout.js";
 import { findControlCharViolation, stripEscapeAndControlChars, type ControlByteClass } from "./security/control-chars.js";
@@ -448,7 +448,9 @@ CREATE TABLE IF NOT EXISTS agents (
   -- capability grants (moved off profiles -- a profile is a shared cross-project rig, a Connection is
   -- already project-scoped). [] = no access (NOT "all"), mirrors the profile columns' own default/shape.
   connections TEXT NOT NULL DEFAULT '[]',
-  capabilities TEXT NOT NULL DEFAULT '[]'
+  capabilities TEXT NOT NULL DEFAULT '[]',
+  -- Card 64cba82c: the agent's Remote Control tri-state ('on'/'off'); NULL = inherit.
+  remote_control TEXT
 );
 -- Agent Runs R1: project-scoped API keys (durable, hashed at rest — NEVER plaintext). The secret is a
 -- salted SHA-256 (salt+hash columns); the plaintext is shown to the human ONCE at create/rotate. A key
@@ -607,6 +609,8 @@ CREATE TABLE IF NOT EXISTS sessions (
   -- Card dd0f334b: the pinned read-only Thunderbird folder allowlist (JSON), read LIVE by the loom-mail
   -- router on every call. NULL on every legacy row. No index on this column.
   mail_access TEXT,
+  -- Card 64cba82c: the Remote Control value pinned at insert ('on'/'off'); NULL = write nothing.
+  remote_control TEXT,
   parent_session_id TEXT,
   task_id TEXT,
   worktree_path TEXT,
@@ -2452,6 +2456,8 @@ const SESSION_ADDED_COLUMNS: Record<string, string> = {
   codex_provider: "TEXT",
   // Card dd0f334b: pinned read-only Thunderbird folder allowlist (JSON). Nullable; NULL on every legacy row.
   mail_access: "TEXT",
+  // Card 64cba82c: pinned Remote Control value. Nullable; NULL on every legacy row = write nothing.
+  remote_control: "TEXT",
   parent_session_id: "TEXT",
   task_id: "TEXT",
   worktree_path: "TEXT",
@@ -2582,6 +2588,8 @@ const AGENT_ADDED_COLUMNS: Record<string, string> = {
   // Card caca806c: see the CREATE TABLE comment above — same columns, added here for an existing DB.
   connections: "TEXT NOT NULL DEFAULT '[]'",
   capabilities: "TEXT NOT NULL DEFAULT '[]'",
+  // Card 64cba82c: see the CREATE TABLE comment above. Nullable; legacy rows = NULL = inherit.
+  remote_control: "TEXT",
 };
 
 /** Columns added to `profiles` after the initial rig schema; applied to existing DBs by migrateProfiles(). */
@@ -7150,8 +7158,8 @@ export class Db {
   }
   insertAgent(a: Agent): void {
     this.db.prepare(
-      `INSERT INTO agents (id,project_id,name,startup_prompt,position,profile_id,endpoint,io_schema,connections,capabilities)
-       VALUES (@id,@projectId,@name,@startupPrompt,@position,@profileId,@endpoint,@ioSchema,@connections,@capabilities)`,
+      `INSERT INTO agents (id,project_id,name,startup_prompt,position,profile_id,endpoint,io_schema,connections,capabilities,remote_control)
+       VALUES (@id,@projectId,@name,@startupPrompt,@position,@profileId,@endpoint,@ioSchema,@connections,@capabilities,@remoteControl)`,
     ).run({
       ...a, profileId: a.profileId ?? null,
       // @decision e7dabf95 — STRIP (never reject) startupPrompt here: boot-time seeding/cloning callers
@@ -7164,6 +7172,7 @@ export class Db {
       // function's own doc on why clone never copies them) ⇒ '[]' (additive, no access).
       connections: JSON.stringify(a.connections ?? []),
       capabilities: JSON.stringify(a.capabilities ?? []),
+      remoteControl: a.remoteControl === "on" || a.remoteControl === "off" ? a.remoteControl : null,
     });
   }
   /**
@@ -7172,8 +7181,10 @@ export class Db {
    * backstop). `?? null` coerces a provided-but-undefined value so an explicit clear reaches the
    * column (a truly absent key is filtered out and left as-is).
    */
-  updateAgent(id: string, patch: { name?: string; startupPrompt?: string; profileId?: string | null; endpoint?: boolean; ioSchema?: unknown | null; connections?: string[]; capabilities?: CapabilityGrant[] }): void {
+  updateAgent(id: string, patch: { name?: string; startupPrompt?: string; profileId?: string | null; endpoint?: boolean; ioSchema?: unknown | null; connections?: string[]; capabilities?: CapabilityGrant[]; remoteControl?: RemoteControlSetting }): void {
     const cols: Record<string, unknown> = {
+      // @decision 64cba82c — HUMAN-only, same posture as endpoint/connections below. `inherit` stores NULL.
+      remote_control: patch.remoteControl === undefined ? undefined : patch.remoteControl === "inherit" ? null : patch.remoteControl,
       name: patch.name,
       // @decision e7dabf95 — STRIP (never reject), same posture as insertAgent above.
       startup_prompt: patch.startupPrompt === undefined ? undefined : stripEscapeAndControlChars(patch.startupPrompt).text,
@@ -8701,6 +8712,15 @@ export class Db {
       return null;
     }
   }
+  /** What a NEW session of this agent in this project pins: the CURRENT agent setting, else the project's. */
+  private currentRemoteControlPin(agentId: string, projectId: string): RemoteControlPin {
+    return resolveRemoteControl(this.getAgent(agentId)?.remoteControl, resolveConfig(this.getProject(projectId)?.config).remoteControl);
+  }
+  /** Re-resolve one row's pin in place — for a recycle that reuses its row (`recycleCompanion`). */
+  repinSessionRemoteControl(sessionId: string): void {
+    const s = this.getSession(sessionId);
+    if (s) this.db.prepare("UPDATE sessions SET remote_control = ? WHERE id = ?").run(this.currentRemoteControlPin(s.agentId, s.projectId), sessionId);
+  }
   /** Inserts the row. A `mailAccess` pin is clamped to the agent's current profile and written back onto `s`. */
   insertSession(s: Session): void {
     if (s.mailAccess) s.mailAccess = this.mailPinForInsert(s.agentId, s.mailAccess);
@@ -8709,14 +8729,17 @@ export class Db {
          id,project_id,agent_id,engine_session_id,title,cwd,process_state,resumability,busy,
          created_at,last_activity,last_error,
          role,browser_testing,document_conversion,vault_write,restricted_tools,no_commit,skills,connections,capabilities,harness,codex_provider,mail_access,parent_session_id,task_id,worktree_path,branch,review_base_sha,cut_base_sha,review_of_task_id,repo_key,gen,recycled_from,
-         ctx_input_tokens,ctx_turns,ctx_updated_at,model,rate_limited_until,rate_limit_deadline,scheduled_spawn,forced_plain,human_interactive)
+         ctx_input_tokens,ctx_turns,ctx_updated_at,model,rate_limited_until,rate_limit_deadline,scheduled_spawn,forced_plain,human_interactive,remote_control)
        VALUES (
          @id,@projectId,@agentId,@engineSessionId,@title,@cwd,@processState,@resumability,@busy,
          @createdAt,@lastActivity,@lastError,
          @role,@browserTesting,@documentConversion,@vaultWrite,@restrictedTools,@noCommit,@skills,@connections,@capabilities,@harness,@codexProvider,@mailAccess,@parentSessionId,@taskId,@worktreePath,@branch,@reviewBaseSha,@cutBaseSha,@reviewOfTaskId,@repoKey,@gen,@recycledFrom,
-         @ctxInputTokens,@ctxTurns,@ctxUpdatedAt,@model,@rateLimitedUntil,@rateLimitDeadline,@scheduledSpawn,@forcedPlain,@humanInteractive)`,
+         @ctxInputTokens,@ctxTurns,@ctxUpdatedAt,@model,@rateLimitedUntil,@rateLimitDeadline,@scheduledSpawn,@forcedPlain,@humanInteractive,@remoteControl)`,
     ).run({
       ...s,
+      // @decision 64cba82c — resolved HERE for every new session (recycle successors included). Only a fork passes
+      // its source's pin (`null` included), which must win over the CURRENT settings.
+      remoteControl: s.remoteControl !== undefined ? s.remoteControl : this.currentRemoteControlPin(s.agentId, s.projectId),
       busy: s.busy ? 1 : 0,
       // Orchestration fields are optional on Session; coerce absent ones (undefined) to NULL/0
       // so plain phase-1 session literals insert unchanged.
@@ -13566,6 +13589,7 @@ function toAgent(r0: unknown): Agent {
     // malformed/absent degrades to [] = no access, same guard shape as toProfile's own connections/capabilities.
     connections: (() => { try { return JSON.parse((r.connections as string) || "[]") as string[]; } catch { return []; } })(),
     capabilities: (() => { try { return JSON.parse((r.capabilities as string) || "[]") as CapabilityGrant[]; } catch { return []; } })(),
+    remoteControl: r.remote_control === "on" || r.remote_control === "off" ? r.remote_control : "inherit",
   };
 }
 /** Parse a nullable JSON text column back to its value; null on absent/empty/corrupt (never throws). */
@@ -13744,6 +13768,7 @@ function toSession(r0: unknown): Session {
     codexProvider: parseCodexProviderColumn(r.codex_provider),
     // Card dd0f334b: pinned read-only Thunderbird allowlist; NULL/malformed ⇒ undefined (no mail access).
     mailAccess: parseMailAccessColumn(r.mail_access),
+    remoteControl: (r.remote_control as RemoteControlPin) ?? null,
     parentSessionId: (r.parent_session_id as string) ?? null,
     taskId: (r.task_id as string) ?? null,
     worktreePath: (r.worktree_path as string) ?? null,

@@ -58,6 +58,7 @@ const AGENT_LIST_FIELDS: Record<keyof AgentListItem, 1> = {
   endpoint: 1, ioSchema: 1, projectName: 1,
   // Card caca806c: ids only (never a secret) — mirrors entityRowFields.ts's AGENT_FIELDS.
   connections: 1, capabilities: 1,
+  remoteControl: 1, // read-only; mirrors entityRowFields.ts's AGENT_FIELDS
 };
 const AGENT_LIST_KEYS = Object.keys(AGENT_LIST_FIELDS) as (keyof AgentListItem)[];
 

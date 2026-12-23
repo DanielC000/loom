@@ -98,7 +98,8 @@ export const DEFAULT_SESSION_SUMMARY_CAP = 50;
 // drainBlock (card c0990900) excluded for the same reason.
 // ctxWindowTokens excluded too: the engine-reported window is an input to the derived ctxPct/contextWindow
 // agents already read, not a field of its own on this view.
-const SESSION_LIST_FIELDS: Record<Exclude<keyof SessionListItem, "reachedReadyAt" | "forcedPlain" | "humanInteractive" | "cutBaseSha" | "reviewOfTaskId" | "codexProvider" | "modalHold" | "drainBlock" | "mailAccess" | "ctxWindowTokens">, 1> = {
+// @decision 64cba82c — remoteControl excluded too: a human-only setting's pin, internal spawn plumbing.
+const SESSION_LIST_FIELDS: Record<Exclude<keyof SessionListItem, "remoteControl" | "reachedReadyAt" | "forcedPlain" | "humanInteractive" | "cutBaseSha" | "reviewOfTaskId" | "codexProvider" | "modalHold" | "drainBlock" | "mailAccess" | "ctxWindowTokens">, 1> = {
   id: 1, projectId: 1, agentId: 1, engineSessionId: 1, title: 1, cwd: 1, processState: 1,
   resumability: 1, busy: 1, createdAt: 1, lastActivity: 1, lastError: 1, role: 1,
   parentSessionId: 1, taskId: 1, worktreePath: 1, branch: 1, reviewBaseSha: 1, repoKey: 1,

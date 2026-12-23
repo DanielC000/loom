@@ -6,7 +6,7 @@ import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { spawn as spawnProcess, execFileSync } from "node:child_process";
 import { CODEX_RESTRICTED_TOOLS_REASON, TRANSCRIPT_ROOT_DENY_ROLES, codexPermissionDenyReason, CodexRoleSpawnRefusedError } from "../profiles/codex-compat.js";
 import { spawn, type IPty } from "node-pty";
-import type { PermissionPolicy, PtyGeometry, SessionRole, CompanionRoute, CapabilityGrant, CodexProvider, MailAccess } from "@loom/shared";
+import type { PermissionPolicy, PtyGeometry, SessionRole, CompanionRoute, CapabilityGrant, CodexProvider, MailAccess, RemoteControlPin } from "@loom/shared";
 import { CODEX_PROVIDER_KEY_ENV_VAR, isBuiltinCodexProviderId, codexProviderBindingError } from "../profiles/codex-provider.js";
 import type { TerminalControl, StopMode, SessionDrainBlockReason } from "@loom/shared";
 import { composerBoxEstablished, hasMailGrant } from "@loom/shared";
@@ -7702,6 +7702,11 @@ export class PtyHost {
    */
   private readonly getSessionMailAccess: (sessionId: string) => MailAccess | null;
   /**
+   * The Remote Control value pinned on the session ROW, read at the `createPty` chokepoint so every spawn path
+   * (fresh/resume/fork/recycle/boot) writes the same one. A codex spawn never reads it.
+   */
+  private readonly getSessionRemoteControl: (sessionId: string) => RemoteControlPin;
+  /**
    * Card 8dc5ebb9: read access to the DB-persisted host-tool integration paths
    * (`PlatformConfigOverride.integrations`), wired in by index.ts at boot (it holds `db`; PtyHost
    * deliberately does not — mirrors `getCapabilityCatalog` above). Called PER-SPAWN inside createPty
@@ -7797,6 +7802,7 @@ export class PtyHost {
       getCapabilityCatalog?: () => CapabilityDefRow[];
       resolveConnectionSecret?: (connectionId: string, projectId?: string) => string | undefined;
       getSessionMailAccess?: (sessionId: string) => MailAccess | null;
+      getSessionRemoteControl?: (sessionId: string) => RemoteControlPin;
       getIntegrationPaths?: () => { codescape?: string };
       getCodescapeSupervisorState?: () => { port: number | null; resolveProjectId: (repoPath: string) => string | null };
       getOtherProjects?: (projectId: string) => Array<{ id: string; repoPath: string }>;
@@ -7815,6 +7821,7 @@ export class PtyHost {
     this.getCapabilityCatalog = opts?.getCapabilityCatalog ?? (() => []);
     this.resolveConnectionSecret = opts?.resolveConnectionSecret ?? (() => undefined);
     this.getSessionMailAccess = opts?.getSessionMailAccess ?? (() => null);
+    this.getSessionRemoteControl = opts?.getSessionRemoteControl ?? (() => null);
     this.getIntegrationPaths = opts?.getIntegrationPaths ?? (() => ({}));
     this.getCodescapeSupervisorState = opts?.getCodescapeSupervisorState ?? (() => ({ port: null, resolveProjectId: () => null }));
     this.getOtherProjects = opts?.getOtherProjects ?? (() => []);
@@ -10492,7 +10499,8 @@ export class PtyHost {
     // from the session's own cwd). See writeSessionSettings's own doc for the staleness window this implies.
     // Card 015fdb23: every LOOM_DRIVEN_ROLES role, never manager/platform/a plain session — see
     // isLoomDrivenRole's own doc + the decision record for why `assistant` needs no special-casing here.
-    const settingsPath = writeSessionSettings(opts.sessionId, { ...permission, mode: bootMode }, hookToken ?? "", opts.vaultPath, opts.cwd, opts.docLint, isLoomDrivenRole(opts.role), isLoomDrivenRole(opts.role), crossSessionLockdown(opts.role, opts.humanInteractive), pinsAutoCompactOff(opts.role), pinsAutoMemoryOff(opts.role));
+    const remoteControl = this.getSessionRemoteControl(opts.sessionId);
+    const settingsPath = writeSessionSettings(opts.sessionId, { ...permission, mode: bootMode }, hookToken ?? "", opts.vaultPath, opts.cwd, opts.docLint, isLoomDrivenRole(opts.role), isLoomDrivenRole(opts.role), crossSessionLockdown(opts.role, opts.humanInteractive), pinsAutoCompactOff(opts.role), pinsAutoMemoryOff(opts.role), remoteControl === null ? undefined : remoteControl === "on");
     // Card ed0757d6 Code Review fix, WIDENED by card a50b8afd's own Code Review: everything from HERE
     // (not just from the eventual node-pty spawn call) can throw — in particular `writeSessionMcpConfig`
     // below (a Windows renameSync EPERM, a real documented footgun) — and a throw anywhere in this whole

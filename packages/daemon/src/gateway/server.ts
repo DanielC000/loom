@@ -6,7 +6,8 @@ import websocket from "@fastify/websocket";
 import fastifyStatic from "@fastify/static";
 import { decideStaticDotfile, tryRealDistRoot } from "./static-dotfile-guard.js";
 import type { WebSocket } from "ws";
-import type { TerminalInput, TerminalControl, ShellTerminal, Project, Agent, Task, ProjectConfigOverride, ProjectConfigHistoryEntry, Schedule, ApiKey, ApiKeyCaps, ApiKeyStatus, GatewayTokenStatus, UsageHistory, SessionUsageHistory, ScheduleHistoryPage, CompanionRoute, UsageSample, AgentRun, RunStatus, Session, SessionRole, ProcessState, Wake, PollJob, EventTrigger, EventTriggerEventKind, WebhookSourceType, OrchestrationEventKind, QuestionType, QuestionAttachmentKind, PermissionScope, PermissionAnswer, ProvisionTarget, FulfillmentTarget, ServerFleetMessage, ClientFleetMessage, RepoRegistryEntry } from "@loom/shared";
+import type { TerminalInput, TerminalControl, ShellTerminal, Project, Agent, Task, ProjectConfigOverride, ProjectConfigHistoryEntry, Schedule, ApiKey, ApiKeyCaps, ApiKeyStatus, GatewayTokenStatus, UsageHistory, SessionUsageHistory, ScheduleHistoryPage, CompanionRoute, UsageSample, AgentRun, RunStatus, Session, SessionRole, ProcessState, Wake, PollJob, EventTrigger, EventTriggerEventKind, WebhookSourceType, OrchestrationEventKind, QuestionType, QuestionAttachmentKind, PermissionScope, PermissionAnswer, ProvisionTarget, FulfillmentTarget, ServerFleetMessage, ClientFleetMessage, RepoRegistryEntry, ProjectRemoteControlView } from "@loom/shared";
+import { readUserRemoteControlSetting } from "../pty/claude-config.js";
 import { NO_COMPOSER_TEXT, POLICY_REQUIREMENT_KINDS, resolveConfig, resolveMergeGateCadence, resolveCodescapeConfig, columnKeyForRole, byRecentlyDone, describeCron, redactSessionEnvInConfig, redactAlertWebhookInConfig, PERMISSION_ANSWERS, PERMISSION_SCOPES, EVENT_TRIGGER_EVENT_KINDS, WEBHOOK_SOURCE_TYPES, SESSION_ROLES, ALL_ORCHESTRATION_EVENT_KINDS, WS_CLOSE_POLICY_VIOLATION, gatewayTokenCloseReason, SHELL_LOOPBACK_ONLY_CLOSE_REASON } from "@loom/shared";
 import { FleetHub } from "./fleet-hub.js";
 import { WS_CLOSE_TRY_AGAIN_LATER, closeSlowSocket } from "./slow-socket.js";
@@ -6620,7 +6621,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // HUMAN-only endpoint/ioSchema (Agent Runs R1) writable here — the MCP path passes false.
     // Card caca806c: allowCredentialGrants:true, same posture — connections/capabilities are HUMAN-only,
     // and no MCP agent_update/agent_create inputSchema ever declares either key.
-    const v = validateAgentPatch(req.body, (pid) => !!deps.db.getProfile(pid), { allowEndpointFlags: true, allowCredentialGrants: true, nameScope: agentNameScope(deps.db, existing) });
+    const v = validateAgentPatch(req.body, (pid) => !!deps.db.getProfile(pid), { allowEndpointFlags: true, allowCredentialGrants: true, allowRemoteControl: true, nameScope: agentNameScope(deps.db, existing) });
     if (!v.ok) return reply.code(v.kind === "notFound" ? 404 : 400).send({ error: v.error });
     // Card caca806c: write-time refusal for a credential grant this agent's own project can't reach
     // (mirrors connections/store.ts's isConnectionUsableByProject), plus the oauth2-can't-statically-
@@ -7892,6 +7893,20 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     if (projectId === undefined) return deps.sessions.harnessDrainStatus("fleet");
     if (!deps.db.getProject(projectId)) return reply.code(404).send({ error: "project not found" });
     return deps.sessions.harnessDrainStatus({ projectId });
+  });
+  // Remote Control for one project: its own setting, the agents that override it, and the user-level value.
+  // @decision 64cba82c — HUMAN-only loopback GET (Tier 0 by omission from TIER_1_ROUTES), never an MCP tool.
+  app.get("/api/projects/:id/remote-control", async (req, reply) => {
+    const { id } = req.params as { id: string };
+    const project = deps.db.getProject(id);
+    if (!project) return reply.code(404).send({ error: "project not found" });
+    const view: ProjectRemoteControlView = {
+      project: resolveConfig(project.config).remoteControl,
+      agentOverrides: deps.db.listAgents(id).flatMap((a) =>
+        a.remoteControl === "on" || a.remoteControl === "off" ? [{ agentId: a.id, agentName: a.name, setting: a.remoteControl }] : []),
+      userSetting: readUserRemoteControlSetting(),
+    };
+    return view;
   });
   // Harness "switch now" (card fe4fdf5e): HUMAN-only write — nudges each IDLE off-target manager/platform-lead
   // in the drain's `pending` set to recycle itself (the ordinary ContextWatcher nudge; never an interrupt).

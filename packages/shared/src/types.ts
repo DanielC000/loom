@@ -171,6 +171,27 @@ export interface Agent {
    * trust posture, and clone-exclusion as `connections` above.
    */
   capabilities?: CapabilityGrant[];
+  /**
+   * Remote Control for this agent's sessions; wins over the project's setting unless `inherit`. Absent means
+   * `inherit`.
+   *
+   * @decision 64cba82c — HUMAN-only: the agent-edit REST is the only write path. A clone carries only `off`.
+   */
+  remoteControl?: RemoteControlSetting;
+}
+
+/** The tri-state Remote Control setting at the project and agent levels. */
+export type RemoteControlSetting = "inherit" | "on" | "off";
+/** What a session pins at spawn: an explicit value, or `null` = write nothing. */
+export type RemoteControlPin = "on" | "off" | null;
+
+/** The read behind the settings UI: what a project sets, which of its agents override it, and the user setting. */
+export interface ProjectRemoteControlView {
+  project: RemoteControlSetting;
+  /** Only the agents whose own setting is not `inherit`. */
+  agentOverrides: Array<{ agentId: string; agentName: string; setting: "on" | "off" }>;
+  /** `remoteControlAtStartup` in the user-level Claude settings file; `unknown` = that file does not say. */
+  userSetting: "on" | "off" | "unknown";
 }
 
 /** An agent enriched with its project name — for a global "Project / Agent" label map (god-eye pickers). */
@@ -1177,6 +1198,11 @@ export interface Session {
    * `harness === "codex"`. Holds the connection REFERENCE, never a secret — the secret is resolved at spawn.
    */
   codexProvider?: CodexProvider;
+  /**
+   * The Remote Control value pinned when this row was inserted (agent setting, else project's); `null` = write
+   * nothing. Resume and fork keep it; a recycle re-resolves. Claude only: a codex spawn writes nothing for it.
+   */
+  remoteControl?: RemoteControlPin;
   /**
    * Per-project session Archive: the ISO instant a session was archived (moving a stopped session out
    * of the Workspace rail). null = not archived (every live/normal session). Archived sessions are

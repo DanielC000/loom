@@ -276,6 +276,9 @@ export function writeSessionSettings(
   // Card 75a5c5ef: true for any Loom-spawned role (see `pinsAutoMemoryOff`) — writes `autoMemoryEnabled:false`
   // (a documented settings.json key; `--settings` outranks project/local settings). OMITTED/false ⇒ no such key.
   disableAutoMemory?: boolean,
+  // The session's pinned Remote Control value. OMITTED ⇒ no such key, so an inherit spawn is byte-identical.
+  // @decision 64cba82c — never write a default here, and `true` is a request the CLI may still refuse.
+  remoteControlAtStartup?: boolean,
 ): string {
   const hookCmd = {
     hooks: [{ type: "command", command: `node "${RELAY_SCRIPT}" ${sessionId} ${PORT} ${hookToken}` }],
@@ -374,6 +377,7 @@ export function writeSessionSettings(
     ...(refuseCrossSessionInbound ? { crossSessionInbound: "refuse" } : {}),
     ...(disableAutoCompact ? { autoCompactEnabled: false } : {}),
     ...(disableAutoMemory ? { autoMemoryEnabled: false } : {}),
+    ...(remoteControlAtStartup === undefined ? {} : { remoteControlAtStartup }),
   };
   // Card ea2fbcca DoD item 1: validate BEFORE this reaches disk. See assertValidHooksShape's own doc for
   // the shape asserted and the deliberate fail-loud-and-refuse posture.

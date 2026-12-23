@@ -6969,6 +6969,8 @@ export const CHANGED_TS_TEXT_SCANNER_REPO_PATHS = [
   // Card b4aec6af: case (17) scans RAW src/**/*.ts text for the underscore-fs test-seam field name (its confinement to bounded.ts) — a
   // whole-file, comment-sensitive ABSENCE scan (not shape (2) AST-region, (3) comment-stripped, or (4) presence-only), so a comment-only diff naming it flips it.
   "packages/daemon/test/canonical-git-worktree-backpointer.mjs",
+  // Card 64cba82c: presence regex over compiled dist/index.js for the PtyHost Remote Control wiring line.
+  "packages/daemon/test/remote-control-wiring-pin.mjs",
 ];
 
 /** @decision f862f9c5 — never fold this list into {@link CHANGED_TS_TEXT_SCANNER_REPO_PATHS} or its

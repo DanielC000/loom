@@ -77,6 +77,8 @@ const AGENT_FIELDS: Record<keyof Agent, 1> = {
   // Card caca806c: ids only (never a secret) — same disclosure posture authenticated_request's own
   // tool description already gives an agent about its OWN usable connections.
   connections: 1, capabilities: 1,
+  // Read-only here: the tri-state is not a secret; only the human REST PATCH writes it.
+  remoteControl: 1,
 };
 const AGENT_KEYS = Object.keys(AGENT_FIELDS) as (keyof Agent)[];
 

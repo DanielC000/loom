@@ -150,10 +150,10 @@ function okResult(bytes: Buffer): BoundedReadResult {
 /**
  * Read a whole regular file of at most `maxBytes`, synchronously and without ever blocking or following a
  * link. `reason:"absent"` is the ordinary "no such file"; every other `reason` is a refusal the caller maps
- * to its own policy. Never throws.
+ * to its own policy. Never throws. `followLinks` is for a file only a HUMAN writes — never an agent-writable path.
  */
-export function readBoundedRegularFileSync(p: string, maxBytes: number): BoundedReadResult {
-  const opened = openRegularNoBlockSync(p, { maxBytes });
+export function readBoundedRegularFileSync(p: string, maxBytes: number, opts?: { followLinks?: boolean }): BoundedReadResult {
+  const opened = openRegularNoBlockSync(p, { maxBytes, followLinks: opts?.followLinks });
   if (!opened.ok) return opened;
   try {
     const bytes = readFdBoundedSync(opened.fd, maxBytes);

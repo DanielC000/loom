@@ -6136,6 +6136,8 @@ export class SessionService {
     // Repin AFTER the confirmed stop (a stop-timeout refusal must not have persisted anything).
     const { skillsDropped } = this.repinCapabilitySurface(session, agent, config);
     this.recordSkillsDropped(session, sessionId, skillsDropped);
+    // @decision 64cba82c — same row, but a recycle is a new session: re-resolve before the spawn reads the pin.
+    this.db.repinSessionRemoteControl(sessionId);
     // Fresh startup prompt: persona + name + memory recall (the SAME composition a brand-new Companion gets),
     // led by a short fixed preamble. Everything is re-read from the agent's CURRENT row.
     const companionName = this.db.getCompanionConfig(sessionId)?.name || undefined;
@@ -11102,6 +11104,7 @@ export class SessionService {
       connections: src.connections ?? [], // a fork inherits the source's authenticated-egress allowlist
       vaultWrite: src.vaultWrite ?? false, // a fork inherits the source's confined vault-write grant
       mailAccess: src.mailAccess ?? null, // a fork inherits the source's pinned read-only mail allowlist
+      remoteControl: src.remoteControl ?? null, // @decision 64cba82c — the source's pin, never re-resolved
       harness: src.harness ?? undefined, // a fork inherits the source's pinned vendor CLI (undefined ⇒ "claude")
       // @decision 963462f5 — the resolved value computed above, pinned onto the fork's own row.
       forcedPlain: forkForcedPlain,
@@ -19723,6 +19726,7 @@ export class SessionService {
         connections: old.connections ?? [], // a recycled worker keeps its authenticated-egress allowlist
         vaultWrite: old.vaultWrite ?? false, // a recycled worker keeps its confined vault-write grant
         mailAccess: predecessorMailAccess, // a recycled worker keeps its predecessor's CURRENT mail pin
+        remoteControl: undefined, // @decision 64cba82c — a successor RE-RESOLVES the current setting; never carry old's
         harness: old.harness ?? undefined, // a recycled worker keeps its pinned vendor CLI (undefined ⇒ "claude")
         codexProvider: old.codexProvider, // card 2ef54430: and its pinned codex model-provider endpoint
         parentSessionId: ownerSessionId,
@@ -21250,6 +21254,7 @@ export class SessionService {
       connections: old.connections ?? [], // carry the authenticated-egress allowlist forward
       vaultWrite: old.vaultWrite ?? false, // carry the confined vault-write grant forward
       mailAccess: old.mailAccess ?? null, // carry the pinned read-only mail allowlist forward
+      remoteControl: undefined, // @decision 64cba82c — a successor RE-RESOLVES the current setting; never carry old's
       harness: managerHarness, // re-resolved on recycle (undefined ⇒ "claude"), not carried from old
       scheduledSpawn: old.scheduledSpawn ?? false, // card 53edd8d5: a scheduler-spawned manager can't
       // dodge its own manager-cap budget by self-recycling — the successor still counts against it.
@@ -21738,6 +21743,7 @@ export class SessionService {
       connections: old.connections ?? [], // carry the authenticated-egress allowlist forward
       vaultWrite: old.vaultWrite ?? false, // carry the confined vault-write grant forward
       mailAccess: old.mailAccess ?? null, // carry the pinned read-only mail allowlist forward
+      remoteControl: undefined, // @decision 64cba82c — a successor RE-RESOLVES the current setting; never carry old's
       harness: leadHarness, // re-resolved on recycle (undefined ⇒ "claude"), not carried from old
       gen: newGen,
       recycledFrom: old.id,

@@ -91,8 +91,9 @@ export function reservedProjectAgentBoundToProfile(db: Db, profileId: string): {
  */
 export function createAgentCore(
   db: Db,
-  { projectId, name, startupPrompt, profileId }:
-    { projectId: string; name: string; startupPrompt?: string; profileId?: string | null },
+  { projectId, name, startupPrompt, profileId, remoteControl }:
+    // @decision 64cba82c — typed "off" only: never widen it, or an agent-reachable create could turn mirroring on.
+    { projectId: string; name: string; startupPrompt?: string; profileId?: string | null; remoteControl?: "off" },
   opts?: { allowElevatedRoles?: boolean; skipRoleCheck?: boolean; humanAuthorized?: boolean; autoSuffixFrom?: number },
 ): { ok: true; agent: Agent; promptWarning: string | null } | { ok: false; error: string } {
   const project = db.getProject(projectId);
@@ -132,6 +133,7 @@ export function createAgentCore(
     // endpoint is a HUMAN-only trust-boundary action (the agent-edit REST surface), so this
     // capability-gated create path always mints a non-endpoint agent.
     endpoint: false, ioSchema: null,
+    ...(remoteControl ? { remoteControl } : {}), // only ever "off" (see cloneAgentCore)
   };
   db.insertAgent(agent);
   // Advisory only (card 5338a86a) — never blocks the create; see agents/promptLint.ts.
@@ -188,6 +190,8 @@ export function cloneAgentCore(
     name: patch.nameOverride ?? source.name,
     startupPrompt: patch.promptPatch ?? source.startupPrompt,
     profileId: source.profileId,
+    // @decision 64cba82c — a clone keeps "off" (losing it would turn mirroring back on) and drops "on".
+    remoteControl: source.remoteControl === "off" ? "off" : undefined,
   }, { skipRoleCheck: true, humanAuthorized: opts?.humanAuthorized, autoSuffixFrom: opts?.autoSuffixFrom });
 }
 

@@ -50,6 +50,25 @@ export function claudeUserSettingsDir(): string {
 }
 
 /**
+ * The owner's user-level `remoteControlAtStartup`, for display only; `unknown` when the settings file does not
+ * say (absent, unreadable, not a boolean). Never throws.
+ *
+ * @decision 64cba82c — read ONLY `settings.json` and return only this boolean: its `env` block can hold keys, and
+ * the legacy `.claude.json` flag sits beside credentials, so that file is never read and absent stays `unknown`.
+ */
+export function readUserRemoteControlSetting(): "on" | "off" | "unknown" {
+  // followLinks: the owner's own file, often a dotfiles symlink; still bounded and regular-file-only.
+  const read = readBoundedRegularFileSync(path.join(claudeUserSettingsDir(), "settings.json"), MCP_JSON_MAX_BYTES, { followLinks: true });
+  if (!read.ok) return "unknown";
+  try {
+    const v = (JSON.parse(read.text) as { remoteControlAtStartup?: unknown } | null)?.remoteControlAtStartup;
+    return v === true ? "on" : v === false ? "off" : "unknown";
+  } catch {
+    return "unknown"; // never log the parse error: it can quote the file's content
+  }
+}
+
+/**
  * Does `key` name `CLAUDE_CONFIG_DIR` under the given OS's env-var-name case rules? win32 env var names
  * are case-insensitive, so any case-variant spelling matches; POSIX is case-sensitive, so only the exact
  * case matches. `platform` defaults to the CURRENT process's `process.platform` — the daemon and the

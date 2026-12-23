@@ -31,6 +31,7 @@ export type AgentPatch = {
   name?: string;
   startupPrompt?: string;
   profileId?: string | null;
+  remoteControl?: "inherit" | "on" | "off";
   endpoint?: boolean;
   ioSchema?: unknown | null;
   connections?: string[];
@@ -184,7 +185,7 @@ export function uniqueAgentName(base: string, scope: NewAgentNameScope, start: n
 export function validateAgentPatch(
   raw: unknown,
   hasProfile: (id: string) => boolean,
-  opts: { allowEndpointFlags: boolean; allowCredentialGrants?: boolean; nameScope?: AgentNameScope } = { allowEndpointFlags: false },
+  opts: { allowEndpointFlags: boolean; allowCredentialGrants?: boolean; allowRemoteControl?: boolean; nameScope?: AgentNameScope } = { allowEndpointFlags: false },
 ): { ok: true; patch: AgentPatch } | { ok: false; kind: "invalid" | "notFound"; error: string } {
   const b = (raw ?? {}) as Record<string, unknown>;
   const patch: AgentPatch = {};
@@ -218,6 +219,12 @@ export function validateAgentPatch(
     if ("ioSchema" in b) {
       patch.ioSchema = b.ioSchema ?? null;
     }
+  }
+  // @decision 64cba82c — HUMAN-only: only the REST path passes allowRemoteControl; no MCP tool declares the key.
+  if (opts.allowRemoteControl && "remoteControl" in b) {
+    const rc = b.remoteControl;
+    if (rc !== "inherit" && rc !== "on" && rc !== "off") return { ok: false, kind: "invalid", error: 'remoteControl must be "inherit", "on" or "off"' };
+    patch.remoteControl = rc;
   }
   // connections/capabilities (card caca806c) — HUMAN-only, same gating shape as endpoint/ioSchema above:
   // only honored when the REST path opts in; the MCP agent_update/agent_create inputSchemas never

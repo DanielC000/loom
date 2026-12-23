@@ -1,6 +1,6 @@
 // Config model: platform default -> per-project override, resolved through ONE merge fn.
 // This is also the machine-writable schema phase-2 AI-driven project creation will target.
-import type { Profile, SessionRole, OrchestrationEventKind, CapabilityGrant, CodexProvider, MailAccess } from "./types.js";
+import type { Profile, SessionRole, OrchestrationEventKind, CapabilityGrant, CodexProvider, MailAccess, RemoteControlSetting, RemoteControlPin } from "./types.js";
 import { triggerPatternProblem } from "./triggerPattern.js";
 import { hasMailGrant } from "./types.js";
 
@@ -1612,6 +1612,13 @@ export interface ResolvedConfig {
    */
   harness: HarnessConfig;
   /**
+   * Remote Control for this project's sessions: `inherit` (write nothing; the owner's Claude settings decide),
+   * `on` or `off`. An agent's own non-`inherit` value wins — see {@link resolveRemoteControl}.
+   *
+   * @decision 64cba82c — HUMAN-only, and never write a settings key for `inherit`.
+   */
+  remoteControl: RemoteControlSetting;
+  /**
    * Pillar D: wire the mechanical vault-lint PostToolUse hook into this project's sessions
    * (flags doc-hygiene anti-patterns on .md vault writes). Default true; set false to disable.
    */
@@ -1681,6 +1688,8 @@ export interface ProjectConfigOverride {
   memory?: Partial<MemoryConfig>;
   /** See ResolvedConfig.harness. HUMAN-only: rejected by the agent-facing validators (mcp/platform.ts). */
   harness?: Partial<HarnessConfig>;
+  /** See ResolvedConfig.remoteControl. HUMAN-only: rejected by the agent-facing validators (mcp/platform.ts). */
+  remoteControl?: RemoteControlSetting;
 }
 
 /**
@@ -2075,6 +2084,7 @@ export const PLATFORM_DEFAULTS: ResolvedConfig = {
   },
   // Default vendor CLI (card 66b1b40d): claude, workers-only — today's behavior. See HarnessConfig.
   harness: { default: "claude", scope: "workers" },
+  remoteControl: "inherit", // no override: the owner's own Claude settings decide
   docLint: true, // Pillar D vault-lint hook on by default
   // NOTE: no `codescape` key here (card 3bd8ef17) — deliberately kept off `PLATFORM_DEFAULTS`/
   // `ResolvedConfig`, which `packages/web` pulls into the browser bundle via `resolveConfig()`. The
@@ -2507,6 +2517,18 @@ function resolveRemoteAccess(po: PlatformConfigOverride | undefined): RemoteAcce
  * + LOOM_* env = today's behavior, so every existing single-arg caller is byte-identical.
  */
 /**
+ * The Remote Control value one session pins at spawn: the agent's setting unless `inherit`, else the
+ * project's unless `inherit`, else `null` (write nothing).
+ */
+export function resolveRemoteControl(
+  agentSetting: RemoteControlSetting | undefined,
+  projectSetting: RemoteControlSetting | undefined,
+): RemoteControlPin {
+  for (const s of [agentSetting, projectSetting]) if (s === "on" || s === "off") return s;
+  return null;
+}
+
+/**
  * Resolve the default-harness config: project override ?? platform override ?? built-in default, per
  * field (card 66b1b40d). Pure and exported so the daemon's `resolveAgentSpawn` — whose `config` argument
  * was resolved WITHOUT a platform layer by every caller — can read BOTH layers directly instead of
@@ -2779,6 +2801,7 @@ export function resolveConfig(
     remoteAccess: resolveRemoteAccess(platformOverride),
     // Project override ?? platform override (2nd arg) ?? default — see resolveHarnessConfig.
     harness: resolveHarnessConfig(override, platformOverride),
+    remoteControl: override.remoteControl ?? d.remoteControl,
     docLint: override.docLint ?? d.docLint,
     // NOTE: no `codescape` key here (card 3bd8ef17) — this return value IS `ResolvedConfig`, which
     // `packages/web` gets back from `resolveConfig()` too. See `resolveCodescapeConfig`.
