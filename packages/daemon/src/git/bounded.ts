@@ -10,7 +10,7 @@ import { killGateProcessTree } from "../orchestration/gate-runner.js";
 import { assertRepoNotQuarantined } from "./merge-quarantine.js";
 import { RepoQuarantinedError, findExistingAncestorRealpath, resolveGitDirsSync, readGitPointerFileSync, GIT_POINTER_FILE_MAX_BYTES } from "./repo-lock.js";
 import { openRegularNoBlockSync } from "../fs-bounded-read.js";
-import { WIN_JOB_LAUNCHER_PATH, LOOM_HOME } from "../paths.js";
+import { WIN_JOB_LAUNCHER_PATH, LOOM_HOME, WORKTREES_DIR } from "../paths.js";
 import { envKeysNamed as sharedEnvKeysNamed, deleteEnvKeys as sharedDeleteEnvKeys } from "../env-key-match.js";
 
 /**
@@ -1708,8 +1708,139 @@ export class CanonicalGitUnpinnedRefusal extends CanonicalGitRefusal {
   constructor(message: string) { super(message); this.name = "CanonicalGitUnpinnedRefusal"; }
 }
 
-/** One shared way to describe a git failure in a result `reason`: the first line of the message (capped), whether it was a {@link CanonicalGitRefusal} (nothing changed), and three narrower flags nested inside that — whether it was specifically a {@link CanonicalGitCommondirRefusal} (a commondir redirect, not a merge-driver refusal), a {@link CanonicalGitBoundWorktreeRefusal} (the bound repo is itself a linked worktree), or a {@link CanonicalGitUnpinnedRefusal} (a subdir-bound repo with no durable pin yet) — so a caller can render each case distinctly rather than the generic "refused, nothing changed". */
-export function describeGitFailure(e: unknown): { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; identityMismatch: boolean; pinnedToplevel?: string; liveToplevel?: string } {
+/** git resolved a work tree that is not the folder Loom made the call for (card 2bc8a1e5): nothing was run.
+ *  A SUBCLASS of {@link CanonicalGitCommondirRefusal} so every `commondirRedirect` consumer keeps matching. */
+export class CanonicalGitWorkTreeRefusal extends CanonicalGitCommondirRefusal {
+  constructor(public readonly expectedFolder: string, public readonly resolvedFolder: string) {
+    super(`canonicalGit: refusing — git resolves the work tree of ${quoteUntrustedPath(expectedFolder)} to ${quoteUntrustedPath(resolvedFolder)} (docs/decisions/2bc8a1e5).`);
+    this.name = "CanonicalGitWorkTreeRefusal";
+  }
+}
+
+/** The work-tree question could not be ANSWERED (timeout, git error, no output): refused like any other, but
+ *  never worded as a redirect (card 2bc8a1e5). */
+export class CanonicalGitWorkTreeUncheckedRefusal extends CanonicalGitRefusal {
+  constructor(public readonly expectedFolder: string, why: string) {
+    super(`canonicalGit: refusing — could not check which folder git resolves for ${quoteUntrustedPath(expectedFolder)}: ${quoteUntrustedText(why, 200)} (docs/decisions/2bc8a1e5).`);
+    this.name = "CanonicalGitWorkTreeUncheckedRefusal";
+  }
+}
+
+/** Worker-chosen text as one inert, bounded, quoted token: printable ASCII only, and no `[`/`]`, so it can
+ *  neither break a line nor forge a `[loom:…]` frame in a manager's turn. */
+function quoteUntrustedText(text: string, max: number): string {
+  const cut = text.length > max ? `${text.slice(0, max)}…` : text;
+  return JSON.stringify(cut).replace(/[^\x20-\x7e]|[[\]]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+}
+function quoteUntrustedPath(p: string): string {
+  return quoteUntrustedText(process.platform === "win32" ? p.replace(/\\/g, "/") : p, 200);
+}
+
+/** Do `expected` and `resolved` name the same folder? Both through the native realpath (links, junctions, 8.3
+ *  names), case-folded on win32. `realpath` is injectable only so a test can prove the fold on its own. */
+export function sameWorkTree(expected: string, resolved: string, realpath: (p: string) => string = (p) => fs.realpathSync.native(p)): boolean {
+  const caseFold = (p: string): string => (process.platform === "win32" ? p.toLowerCase() : p);
+  return caseFold(realpath(expected)) === caseFold(realpath(resolved));
+}
+
+/** Is `p` inside Loom's own worktrees folder, by EITHER its literal or its real path (case-folded on win32)?
+ *  Either, so a worktree root swapped for a link that leads outside still counts as inside. */
+function isUnderWorktreesDir(p: string): boolean {
+  const caseFold = (s: string): string => (process.platform === "win32" ? s.toLowerCase() : s);
+  const forms = (s: string): string[] => [caseFold(path.resolve(s)), caseFold(findExistingAncestorRealpath(s))];
+  return forms(WORKTREES_DIR).some((root) => forms(p).some((f) => f.startsWith(root + path.sep)));
+}
+
+/**
+ * The folder git must resolve for a call: `repoPath`'s pinned toplevel, else `repoPath` itself, then moved by
+ * the call's own `-C` / `--work-tree`. ONE exception reads the disk: a folder with no `.git` of its own AND no
+ * pin AND outside Loom's worktrees (a subfolder-bound repo) takes {@link resolveTrustedToplevel}'s answer.
+ * `unverifiable` is set when that walk refuses; there is no fallback.
+ *
+ * @decision 2bc8a1e5 — all three conditions are required: without the worktrees one, removing a worktree's
+ * `.git` would move the expectation to whatever repo lies above it.
+ */
+export function expectedWorkTree(globals: readonly string[], repoPath: string): { folder: string; unverifiable?: string } {
+  const pin = commondirTrustPinLookup?.(repoPath);
+  let folder = pin?.toplevel ?? repoPath;
+  let unverifiable: string | undefined;
+  let hasOwnGit = true;
+  try { fs.lstatSync(path.join(repoPath, ".git")); } catch { hasOwnGit = false; }
+  if (!hasOwnGit && !pin && !isUnderWorktreesDir(repoPath)) {
+    const walk = resolveTrustedToplevel(repoPath);
+    if (walk.ok) folder = walk.toplevel;
+    else unverifiable = walk.reason;
+  }
+  let workTree: string | undefined;
+  for (let i = 0; i < globals.length; i++) {
+    const a = globals[i]!;
+    if (a === "-C") folder = path.resolve(folder, globals[++i] ?? "");
+    else if (a === "--work-tree") workTree = globals[++i];
+    else if (a.startsWith("--work-tree=")) workTree = a.slice("--work-tree=".length);
+  }
+  return { folder: workTree === undefined ? folder : path.resolve(folder, workTree), ...(unverifiable ? { unverifiable } : {}) };
+}
+
+/** Commands that answer from refs and objects alone, so a redirected work tree cannot change them. Closed:
+ *  `log` is NOT here (it reads the work tree's `.mailmap` and `.gitattributes`). */
+const REF_ONLY_SUBCOMMANDS = new Set(["for-each-ref", "rev-list", "merge-base", "update-ref", "symbolic-ref"]);
+/** An argument that makes even those read the work tree or index: the index, a worktree path or a mailmapped
+ *  name. (`rev-list` paths after `--` are matched at the use; `for-each-ref`'s `--` precedes ref patterns.) */
+const WORK_TREE_READING_ARG = /^--indexed-objects$|mailmap|worktreepath|%[+ -]?[ac][NEL]/;
+
+/**
+ * Does this `raw` call need the work-tree check? Yes, unless its PARSED subcommand is ref-only, its global
+ * options are only `-c` pairs that leave the work tree alone, no argument reads the work tree, and `repoPath`
+ * has its own `.git` (without one, git would answer from a repo above it).
+ *
+ * @decision 2bc8a1e5 — probe on anything unlisted or unrecognised; add a subcommand only with a real-git test.
+ */
+export function needsWorkTreeCheck(args: readonly string[], repoPath: string): boolean {
+  const { subcommandIndex } = walkGitGlobalPrefix(args);
+  const sub = args[subcommandIndex];
+  if (sub === undefined || !REF_ONLY_SUBCOMMANDS.has(sub)) return true;
+  for (let i = 0; i < subcommandIndex; i += 2) {
+    const kv = args[i + 1];
+    if (args[i] !== "-c" || kv === undefined || /^core\.(worktree|bare)(=|$)/i.test(kv)) return true;
+  }
+  if (args.slice(subcommandIndex + 1).some((a) => WORK_TREE_READING_ARG.test(a) || (a === "--" && sub === "rev-list"))) return true;
+  try { fs.lstatSync(path.join(repoPath, ".git")); } catch { return true; }
+  return false;
+}
+
+/**
+ * Ask git which folder it would act on, with the call's OWN instance, env and global options, and refuse
+ * unless it is the folder Loom made the call for: `repoPath`, or its recorded pin's toplevel.
+ *
+ * @decision 2bc8a1e5 — `core.worktree`/`core.bare` in worker-writable config redirect git. Verify by asking
+ * git, never by parsing config; never derive `expected` from a walk of the disk; a failed probe refuses.
+ */
+async function assertExpectedWorkTree(git: Pick<SimpleGit, "raw">, globals: readonly string[], repoPath: string): Promise<void> {
+  const { folder: expected, unverifiable } = expectedWorkTree(globals, repoPath);
+  let out: string;
+  try {
+    out = await git.raw([...globals, "rev-parse", "--show-toplevel"]);
+  } catch (e) {
+    // A killed tree and spawn exhaustion keep their own identity: callers classify them (quarantine, retry).
+    if (treeDeathConfirmed(e) || treeDeathUnconfirmed(e) || classifySpawnResourceExhaustionCode(e)) throw e;
+    throw new CanonicalGitWorkTreeUncheckedRefusal(expected, String((e as Error)?.message ?? e).trim().replace(/\s+/g, " "));
+  }
+  const resolved = out.replace(/\r?\n$/, "");
+  if (!resolved) throw new CanonicalGitWorkTreeUncheckedRefusal(expected, "git printed no work tree");
+  // Refused even though git answered: with no verified folder to compare against, its answer proves nothing.
+  if (unverifiable) throw new CanonicalGitWorkTreeUncheckedRefusal(expected, unverifiable);
+  let same: boolean;
+  try { same = sameWorkTree(expected, resolved); }
+  catch {
+    // Either side does not resolve on disk. A missing `resolved` is a redirect to a folder that is not there.
+    if (!fs.existsSync(expected)) throw new CanonicalGitWorkTreeUncheckedRefusal(expected, "that folder does not resolve on disk");
+    same = false;
+  }
+  if (!same) throw new CanonicalGitWorkTreeRefusal(expected, resolved);
+}
+
+/** One shared way to describe a git failure in a result `reason`:the first line of the message (capped), whether it was a {@link CanonicalGitRefusal} (nothing changed), and three narrower flags nested inside that — whether it was specifically a {@link CanonicalGitCommondirRefusal} (a commondir redirect, not a merge-driver refusal), a {@link CanonicalGitBoundWorktreeRefusal} (the bound repo is itself a linked worktree), or a {@link CanonicalGitUnpinnedRefusal} (a subdir-bound repo with no durable pin yet) — so a caller can render each case distinctly rather than the generic "refused, nothing changed". */
+export function describeGitFailure(e: unknown): { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; identityMismatch: boolean; pinnedToplevel?: string; liveToplevel?: string; workTree?: { expected: string; resolved?: string } } {
   const text = String((e as Error)?.message ?? e).split(/\r?\n/, 1)[0]!.slice(0, 400);
   // @decision a8bc0404 — a CanonicalGitPinMismatchRefusal IS-A CanonicalGitCommondirRefusal (manager
   // amendment A3), so `commondirRedirect` below is also true for it; `pinMismatch` exists for
@@ -1728,6 +1859,8 @@ export function describeGitFailure(e: unknown): { text: string; refusal: boolean
     // Code Review M1 — structured, never-truncated fields; canonicalFailureMessage leads with these
     // rather than relying on `.text` (capped at 400 chars) to still contain the live toplevel intact.
     ...(asPinMismatch ? { pinnedToplevel: asPinMismatch.pinnedToplevel, liveToplevel: asPinMismatch.liveToplevel } : {}),
+    ...(e instanceof CanonicalGitWorkTreeRefusal ? { workTree: { expected: e.expectedFolder, resolved: e.resolvedFolder } } : {}),
+    ...(e instanceof CanonicalGitWorkTreeUncheckedRefusal ? { workTree: { expected: e.expectedFolder } } : {}),
   };
 }
 
@@ -1752,7 +1885,18 @@ export function describeGitFailure(e: unknown): { text: string; refusal: boolean
  * sentence off mid-word there.
  * @decision 3a5c5d4a (round 3, S4) — the escalation sentence lives in the fixed template, never the raw reason.
  */
-export function canonicalFailureMessage(d: { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; identityMismatch?: boolean; pinnedToplevel?: string; liveToplevel?: string }, fallbackText: string): string {
+export function canonicalFailureMessage(d: { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; identityMismatch?: boolean; pinnedToplevel?: string; liveToplevel?: string; workTree?: { expected: string; resolved?: string } }, fallbackText: string): string {
+  // @decision 2bc8a1e5 — checked BEFORE d.commondirRedirect (subclass, also true): there is no commondir pointer
+  // to remove. Every path here is quoted inert; the remedy's `<file>` is read off the first command's output.
+  if (d.workTree) {
+    const folder = quoteUntrustedPath(d.workTree.expected);
+    const inspect = `\`git -C ${folder} config --show-origin --show-scope --get-regexp "^core\\.(worktree|bare)$"\``;
+    const remedy = `Each output line reads \`<scope> file:<file> <key> <value>\`. For a core.worktree line run \`git -C ${folder} config --file <file> --unset core.worktree\`; for a core.bare line that says true run \`git -C ${folder} config --file <file> core.bare false\`.`;
+    if (d.workTree.resolved === undefined) {
+      return `refused, nothing was run: could not check which folder git would act on for ${folder}. Retry once; if it refuses again, do not run git there and escalate to the Platform Lead or the owner, who can list the settings that move it with ${inspect}. ${remedy} Detail: ${d.text}`;
+    }
+    return `refused, nothing was run: git would have acted on ${quoteUntrustedPath(d.workTree.resolved)} instead of ${folder}, because a core.worktree or core.bare setting redirects it. Do not retry and do not run git there. Escalate to the Platform Lead or the owner, who lists the setting with ${inspect}. ${remedy}`;
+  }
   // @decision 65d35189 — checked BEFORE d.commondirRedirect (subclass, also true): there is no planted commondir pointer
   // to remove here, so never the redirect wording. The remedy is a human's inspect-and-rename-aside.
   if (d.identityMismatch) {
@@ -2455,6 +2599,19 @@ const defaultPrefixBuilder: MergeDriverPrefixBuilder = (names, args) => {
   return names.flatMap((n) => ["-c", `merge.${n}.driver=`]);
 };
 
+/** The typed refusal for a failed {@link checkCommondirTrust} result. */
+function commondirRefusalFor(check: Extract<ReturnType<typeof checkCommondirTrust>, { ok: false }>): CanonicalGitRefusal {
+  return check.kind === "boundRepoIsWorktree"
+    ? new CanonicalGitBoundWorktreeRefusal(check.reason)
+    : check.kind === "unpinned"
+    ? new CanonicalGitUnpinnedRefusal(check.reason)
+    : check.kind === "pinMismatch"
+    ? new CanonicalGitPinMismatchRefusal(check.reason, check.pinnedToplevel, check.liveToplevel)
+    : check.kind === "identityMismatch"
+    ? new CanonicalGitWorktreeIdentityRefusal(check.reason)
+    : new CanonicalGitCommondirRefusal(check.reason);
+}
+
 /**
  * The whole `raw` pipeline shared by {@link canonicalGit} AND {@link killableCanonicalRaw} (via
  * {@link spawnCanonicalGitTree}): {@link checkCommondirTrust} FIRST (card 3a5c5d4a — before ANY git
@@ -2473,17 +2630,8 @@ export async function canonicalRaw(
 ): Promise<string> {
   assertNoWorkingTreeNameListingDiff(args);
   const commondirCheck = checkCommondirTrust(repoPath, trustedMainRoot, commondirOpts);
-  if (!commondirCheck.ok) {
-    throw commondirCheck.kind === "boundRepoIsWorktree"
-      ? new CanonicalGitBoundWorktreeRefusal(commondirCheck.reason)
-      : commondirCheck.kind === "unpinned"
-      ? new CanonicalGitUnpinnedRefusal(commondirCheck.reason)
-      : commondirCheck.kind === "pinMismatch"
-      ? new CanonicalGitPinMismatchRefusal(commondirCheck.reason, commondirCheck.pinnedToplevel, commondirCheck.liveToplevel)
-      : commondirCheck.kind === "identityMismatch"
-      ? new CanonicalGitWorktreeIdentityRefusal(commondirCheck.reason)
-      : new CanonicalGitCommondirRefusal(commondirCheck.reason);
-  }
+  if (!commondirCheck.ok) throw commondirRefusalFor(commondirCheck);
+  if (needsWorkTreeCheck(args, repoPath)) await assertExpectedWorkTree(git, gitGlobalArgs(args), repoPath);
   let prefix: string[] = [];
   if (canRunMergeDriver(args)) {
     const names = await configuredMergeDriverNames(git, gitGlobalArgs(args));
@@ -2706,11 +2854,15 @@ export function canonicalGit(
       // simple-git's own `diff`/`diffSummary` build their argv internally and never go through `raw`; check the same rule on them.
       if (prop === "diff" || prop === "diffSummary") {
         const m = Reflect.get(target, prop, target) as (...a: unknown[]) => unknown;
-        return (...a: unknown[]): unknown => {
+        // `async`: every refusal is a rejection (callers `await`), never a synchronous throw.
+        return async (...a: unknown[]): Promise<unknown> => {
           const why = workingTreeNameListingDiffRefusal(simpleGitOptionsToArgs(prop, a));
-          // A rejected promise (like every other refusal on this path), never a synchronous throw out of a method callers `await`.
-          if (why !== undefined) return Promise.reject(new CanonicalGitWorkingTreeListingRefusal(why));
-          return m.apply(target, a);
+          if (why !== undefined) throw new CanonicalGitWorkingTreeListingRefusal(why);
+          // @decision 2bc8a1e5 — these two never pass through `canonicalRaw`, so they run its trust checks here.
+          const trust = checkCommondirTrust(repoPath, trustedMainRoot, commondirOpts);
+          if (!trust.ok) throw commondirRefusalFor(trust);
+          await assertExpectedWorkTree(target, [], repoPath);
+          return await m.apply(target, a);
         };
       }
       const v = Reflect.get(target, prop, target);

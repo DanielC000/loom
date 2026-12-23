@@ -89,6 +89,7 @@ import { GitWriter, gitError } from "../git/writer.js";
 import { readMainlineHead, parseMainlineWatermark, mainlineWatermarkKey, parseMainlineBootAlert, mainlineBootAlertKey, readMainlineTrustGap, MAINLINE_BRANCH_TRUST_PREFIX } from "../git/mainline-watch.js";
 import { bootstrapProjectDir, resolveProjectInitTarget, isExistingDir } from "../setup/bootstrap.js";
 import { getWorkerDiffCached, resolveWorkerBranchInfo, WorktreeReuseRefusal } from "../git/worktrees.js";
+import { describeGitFailure, canonicalFailureMessage } from "../git/bounded.js";
 import { checkRepoRebind, checkLiveWorktreeSessions, checkTaskRepoKeyRebind } from "../projects/rebind.js";
 import { lintStalePromptsOnProjectChange } from "../projects/prompt-lint.js";
 import { resolveRepo, resolveRepoByKey, UnknownRepoKeyError } from "../projects/resolve-repo.js";
@@ -5622,7 +5623,15 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // Cached (see getWorkerDiffCached in worktrees.ts): Overview polls this every ~4s per rendered
     // worker card regardless of whether the worktree changed, and the underlying git subprocess costs
     // 350-415ms/poll — an unchanged poll skips it entirely via a git-free freshness proof.
-    const d = await getWorkerDiffCached(diffRepoPath, { branch: s.branch, worktreePath: s.worktreePath ?? null });
+    let d;
+    try {
+      d = await getWorkerDiffCached(diffRepoPath, { branch: s.branch, worktreePath: s.worktreePath ?? null });
+    } catch (e) {
+      // @decision 2bc8a1e5 — a work-tree refusal is answered with its reason, never an empty diff or a bare 500.
+      const failure = describeGitFailure(e);
+      if (!failure.workTree) throw e;
+      return reply.code(409).send({ error: canonicalFailureMessage(failure, failure.text) });
+    }
     if (!d) return reply.code(404).send({ error: "no diff available (no worktree, and branch gone/unmergeable)" });
     return d;
   });

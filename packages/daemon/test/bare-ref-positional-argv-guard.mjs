@@ -373,7 +373,9 @@ function classifyCall(items, impliedSubcommand) {
 /** Every real OCCURRENCE (by [file, subcommand, exact count, reason]) of a FLAGGED (risky, unprotected)
  *  call — a stale count (in EITHER direction) fails exactly like a genuinely new, unlisted site.
  *
- *  EMPTY, DELIBERATELY (card 868e0135): the investigation that built this guard found every merge-base/
+ *  An entry's optional 5th element pins the array's exact source text, so it covers that call and no other.
+ *
+ *  NEARLY EMPTY, DELIBERATELY (card 868e0135): the investigation that built this guard found every merge-base/
  *  ls-tree/log/rev-parse call in `packages/daemon/src/git/**` carrying a risky (non-literal, non-exempt)
  *  positional — not just the originally-named sites — and closed the WHOLE set with `--end-of-options`
  *  (`--verify` too, for rev-parse) rather than leaving some for a later card, mirroring `56c10535`'s own
@@ -382,7 +384,13 @@ function classifyCall(items, impliedSubcommand) {
  *  silently joining a list nobody re-reads; add an entry here ONLY for a genuinely new site this guard's
  *  own text-shape exemption (a qualified literal-prefix template, e.g. `` `refs/heads/${…}` ``) cannot
  *  express, with a reason, same discipline as `trailer-derived-value-git-argv-guard.mjs`. */
-const ALLOWLIST = [];
+const ALLOWLIST = [
+  ["git/bounded.ts", "rev-parse", 1,
+    "no ref positional: `globals` is the real call's own leading global options (gitGlobalArgs, everything before its subcommand)",
+    '[...globals, "rev-parse", "--show-toplevel"]'],
+];
+/** The entry covering this hit, or undefined (an offender). */
+const allowlisted = (rel, h) => ALLOWLIST.find(([file, name, , , snippet]) => file === rel && name === h.subcommand && (snippet === undefined || h.snippet === snippet));
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -690,8 +698,7 @@ export function scanText(text, fileName = "scan.ts") {
     const hits = scanText(text, f);
     total += hits.length;
     for (const h of hits) {
-      const entry = ALLOWLIST.find(([file, name]) => file === rel && name === h.subcommand);
-      if (!entry) { offenders.push(`${rel} [${h.subcommand}] ${h.snippet}`); continue; }
+      if (!allowlisted(rel, h)) { offenders.push(`${rel} [${h.subcommand}] ${h.snippet}`); continue; }
       const key = `${rel}\u0000${h.subcommand}`;
       seen.set(key, (seen.get(key) ?? 0) + 1);
     }
@@ -704,7 +711,14 @@ export function scanText(text, fileName = "scan.ts") {
   check(`(S) EOF CANARY: every scanned file's own parse+scan still reaches its own end (a risky call ` +
     `appended there is detected)${canaryMisses.length ? `\n      MISSED IN: ${canaryMisses.join(", ")}` : ""}`,
     canaryMisses.length === 0);
-  check(`(S) the real corpus is FULLY protected (${total} risky hit(s) — 0 expected; card 868e0135 closed every real occurrence, see the ALLOWLIST's own doc comment)`, total === 0);
+  const expected = ALLOWLIST.reduce((n, [, , count]) => n + count, 0);
+  check(`(S) the real corpus is FULLY protected (${total} risky hit(s) — ${expected} expected, all allowlisted; see the ALLOWLIST's own doc comment)`, total === expected);
+  // Narrowness: beside the allowlisted probe, a second unprotected rev-parse in the SAME file still offends.
+  const boundedText = fs.readFileSync(path.join(GIT_SRC, "bounded.ts"), "utf8");
+  for (const added of [`git.raw(["rev-parse", someRef]);`, `git.raw([...globals, "rev-parse", someRef]);`, `git.raw([...globals, "rev-parse", "--show-toplevel", someRef]);`]) {
+    const left = scanText(`${boundedText}\n${added}`).filter((h) => !allowlisted("git/bounded.ts", h));
+    check(`(S) NARROW: git/bounded.ts plus \`${added}\` still has an offender`, left.length === 1 && left[0].snippet.includes("someRef"));
+  }
   check(`(S) NO unlisted bare-ref-positional site reaches a monitored subcommand unprotected${offenders.length ? `\n      ${offenders.join("\n      ")}` : ""}`, offenders.length === 0);
   for (const [file, name, count, reason] of ALLOWLIST) {
     const key = `${file}\u0000${name}`;

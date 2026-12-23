@@ -20,6 +20,8 @@ import {
   killableCanonicalRaw,
   treeDeathUnconfirmed,
   isNotAGitRepositoryError,
+  describeGitFailure,
+  canonicalFailureMessage,
 } from "./bounded.js";
 import { enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 
@@ -217,6 +219,12 @@ export function stripClaudeSessionTrailer(message: string): { message: string; s
 export function gitError(e: unknown): string {
   const msg = (e as Error)?.message ?? String(e);
   return msg.split("\n").map((l) => l.trim()).filter(Boolean)[0] ?? "git operation failed";
+}
+
+/** A write's failure text: a work-tree refusal carries its remedy (card 2bc8a1e5), anything else is {@link gitError}. */
+function writeError(e: unknown): string {
+  const failure = describeGitFailure(e);
+  return failure.workTree ? canonicalFailureMessage(failure, failure.text) : gitError(e);
 }
 
 /**
@@ -572,7 +580,7 @@ export class GitWriter {
         { checkIndexLock: true },
       );
     } catch (e) {
-      return { ok: false, error: gitError(e) };
+      return { ok: false, error: writeError(e) };
     }
   }
 
@@ -641,7 +649,7 @@ export class GitWriter {
         { checkIndexLock: true },
       );
     } catch (e) {
-      return { ok: false, error: gitError(e) };
+      return { ok: false, error: writeError(e) };
     }
   }
 
@@ -802,7 +810,7 @@ export class GitWriter {
         { checkIndexLock: true },
       );
     } catch (e) {
-      return { ok: false, error: gitError(e) };
+      return { ok: false, error: writeError(e) };
     } finally {
       cleanupCommitMessageFile(messageFile.dir);
     }

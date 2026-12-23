@@ -8,7 +8,7 @@ import type { SimpleGit } from "simple-git";
 import { WORKTREES_DIR } from "../paths.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
-import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, describeGitFailure, canonicalFailureMessage, isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, type CheckCommondirTrustOpts } from "./bounded.js";
+import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, CanonicalGitWorkTreeRefusal, CanonicalGitWorkTreeUncheckedRefusal, describeGitFailure, canonicalFailureMessage,isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, type CheckCommondirTrustOpts } from "./bounded.js";
 import { readBoundedRegularFile, readBoundedRegularFileSync } from "../fs-bounded-read.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync, readGitPointerFile } from "./repo-lock.js";
 import { enterMergeDangerWindow, exitMergeDangerWindow } from "./merge-danger-window.js";
@@ -1267,6 +1267,16 @@ const REUSED_DIRTY_SUMMARY_MAX_CHARS = 2000;
  *  {@link detectReusedDirtyWorktree} and {@link captureDiscardedOnRecut} apply {@link
  *  REUSED_DIRTY_SUMMARY_MAX_LINES}/{@link REUSED_DIRTY_SUMMARY_MAX_CHARS}, so the two can never apply that
  *  bound differently. `undefined` on an empty list — "nothing to report" is never a zero-length summary. */
+/** Did the work-tree check refuse (redirected, or could not check)? Then nothing ran in that folder. */
+function isWorkTreeRefusal(e: unknown): boolean {
+  return e instanceof CanonicalGitWorkTreeRefusal || e instanceof CanonicalGitWorkTreeUncheckedRefusal;
+}
+
+/** For the fail-safe catches that must NOT read a work-tree refusal as an empty answer. */
+function rethrowWorkTreeRefusal(e: unknown): void {
+  if (isWorkTreeRefusal(e)) throw e;
+}
+
 function summarizeDirtyFiles(files: string[]): ReusedDirtyWorktreeInfo | undefined {
   if (files.length === 0) return undefined;
   let truncated = files.length > REUSED_DIRTY_SUMMARY_MAX_LINES;
@@ -1298,7 +1308,8 @@ async function detectReusedDirtyWorktree(worktreePath: string, deps: BoundedGitD
       git.raw(["-c", "core.quotePath=false", "status", "--porcelain", "-z"]), timeoutMs, "git status --porcelain -z",
     );
     return summarizeDirtyFiles(uncommittedWorkFiles(porcelainZ));
-  } catch {
+  } catch (e) {
+    rethrowWorkTreeRefusal(e); // @decision 2bc8a1e5 — a refusal is never "no leftovers"
     return undefined; // FAIL SAFE — a status-check hiccup must never block or alter the spawn
   }
 }
@@ -1340,7 +1351,8 @@ async function captureDiscardedOnRecut(worktreePath: string, deps: BoundedGitDep
       git.raw(["-c", "core.quotePath=false", "status", "--porcelain", "-z"]), timeoutMs, "git status --porcelain -z",
     );
     return summarizeDirtyFiles(discardedByResetFiles(porcelainZ));
-  } catch {
+  } catch (e) {
+    rethrowWorkTreeRefusal(e); // @decision 2bc8a1e5 — stop here: the reset must not run on an unchecked folder
     return undefined; // FAIL SAFE — a capture hiccup must never block or alter the reset
   }
 }
@@ -4312,6 +4324,8 @@ export function classifiedRefusalKindText(e: unknown): string {
   const d = describeGitFailure(e);
   // @decision 65d35189 — an identity mismatch IS-A commondir redirect (subclass), so it is checked FIRST.
   if (d.identityMismatch) return "a worktree identity mismatch";
+  // @decision 2bc8a1e5 — same subclass order: a work-tree redirect is not a commondir one.
+  if (d.workTree) return d.workTree.resolved === undefined ? "an unverifiable work tree" : "a redirected work tree";
   return d.commondirRedirect ? "a redirected commondir" : "a classified git refusal";
 }
 
@@ -5329,7 +5343,8 @@ async function branchExists(repoPath: string, branch: string, deps: BoundedGitDe
     // @decision 7eac6366 — `--end-of-options` right before `branch` (see git/worktrees.ts:1300 for the
     // full placement rule).
     return (await withTimeout(git.raw(["branch", "--list", "--end-of-options", branch]), timeoutMs, "git branch --list (workerDiff branchExists)")).trim() !== "";
-  } catch {
+  } catch (e) {
+    rethrowWorkTreeRefusal(e); // @decision 2bc8a1e5 — a refusal is never "no such branch"
     return false;
   }
 }
@@ -9773,12 +9788,15 @@ export async function workerDiff(
         filesChanged: summary.files.length, insertions: summary.insertions,
         deletions: summary.deletions, patch, uncommitted: true,
       };
-    } catch { /* worktree gone/wedged mid-read → fall through to the committed-branch paths */ }
+    } catch (e) {
+      rethrowWorkTreeRefusal(e); // @decision 2bc8a1e5 — a refused worktree must never show as an empty diff
+      /* worktree gone/wedged mid-read → fall through to the committed-branch paths */
+    }
   }
 
   // 2. Branch still on the canonical repo (committed, not yet merged) → committed 3-dot diff.
   if (branch && await branchExists(repoPath, branch, deps)) {
-    try { return await diffBranch(repoPath, branch, "HEAD", {}, deps); } catch { /* fall through */ }
+    try { return await diffBranch(repoPath, branch, "HEAD", {}, deps); } catch (e) { rethrowWorkTreeRefusal(e); /* else fall through */ }
   }
 
   // 3. Branch merged + deleted → reconstruct the landed diff from the SQUASH commit, found by the
@@ -9796,7 +9814,7 @@ export async function workerDiff(
           deletions: summary.deletions, patch, merged: true,
         };
       }
-    } catch { /* squash commit unfindable → null below */ }
+    } catch (e) { rethrowWorkTreeRefusal(e); /* else: squash commit unfindable → null below */ }
   }
 
   return null;
@@ -11941,7 +11959,12 @@ async function mergeBranchLocked(
   // @decision 56c10535 — resolved via {@link resolveBranchTip} (exact `for-each-ref`, never a bare
   // revision). A FAILED resolve now REFUSES (zero side effects) rather than falling back to squashing
   // the bare branch NAME (7efc2bff's old rule) — that fallback is the identical hazard this closes.
-  const resolvedBranchHead = (await resolveBranchTip(repoPath, branch, deps)) ?? undefined;
+  const tipRead = await resolveBranchTipChecked(repoPath, branch, deps);
+  // @decision 2bc8a1e5 — a refused read says why (and how to fix it), never "the branch could not be resolved".
+  if (!tipRead.ok && tipRead.kind === "git-failed" && tipRead.refusal) {
+    return { ok: false, canonicalTrustRefusal: true, reason: tipRead.detail };
+  }
+  const resolvedBranchHead = tipRead.ok ? tipRead.sha : undefined;
   // @decision 56c10535 (Round 3, item 2) — DISTINCT from the generic merge_failed fallthrough: nothing
   // was attempted here, and it is never a content/conflict problem fixable by rebasing. The flag lets
   // service.ts give this its own honest wording instead of a misleading "re-task a rebase."
@@ -12749,7 +12772,11 @@ export async function scanCanonicalReposForMergeResidue(
       if (status === "") continue;
       const stagedStatus = (await withTimeout(git.raw(["diff", "--cached", "--name-only"]), timeoutMs, "git diff --cached (canonical, boot residue scan)")).trim();
       dirty.push({ repoPath, status, staged: stagedStatus !== "" });
-    } catch { /* not a repo / unreadable / no HEAD yet / timed out ⇒ nothing to report */ }
+    } catch (e) {
+      // Not a repo / unreadable / no HEAD yet / timed out ⇒ nothing to report.
+      // @decision 2bc8a1e5 — but a work-tree refusal means this repo was NOT scanned, so it is said.
+      if (isWorkTreeRefusal(e)) console.warn(`[git] boot residue scan skipped ${repoPath}: ${canonicalFailureMessage(describeGitFailure(e), (e as Error).message)}`);
+    }
   }
   return dirty;
 }
