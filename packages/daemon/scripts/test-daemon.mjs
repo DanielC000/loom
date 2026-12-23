@@ -1007,7 +1007,8 @@ const TEST_TIMEOUT_MS = 120_000;
 const TEST_TIMEOUT_OVERRIDES = {
   "worktree-in-progress-op": 500_000, // card fba7a773: many real-git worktrees plus 15 confirms; measured solo 119-230s (n=7, one host, one lane)
   "worktree-in-progress-op-side-paths": 250_000, // card fba7a773: wedge, ref-keep and removal-caller cases; measured solo 101s (n=1)
-  "worktree-in-progress-op-seams": 180_000, // card fba7a773: the edge cases of the above; measured solo 46-73s (n=2, one host, one lane)
+  "git-worktree-submodule-recurse": 400_000, // card 4f7dbb6f: ~30 real-git repos with submodules; measured solo 165s (n=1, one win32 host, one lane)
+  "worktree-in-progress-op-seams": 180_000,// card fba7a773: the edge cases of the above; measured solo 46-73s (n=2, one host, one lane)
   "spawn-late-halt-recheck": 160_000, // card 35564f3c: ~40 real-git worktree cuts across one file. Solo, foreground, direct (no harness), one win32 host: 49s and 65s (n=2, 2026-12-23; the second with the round-2 scenarios) — ~2.45x the max.
   "worktree-reuse-merge-confirm-controls": 300_000, // card 75336269: 2 real solo merge-confirms on real-git worktrees. Solo, foreground: 35s once, 102s once (same file, host load not recorded) — sized ~3x the larger.
   "worktree-reuse-refuses-initializing-residue-merge-confirm": 480_000, // card 75336269: 4 real solo merge-confirms (a trivial gate each) on real-git worktrees. Solo, foreground, single lane: 49s (n=1, 2026-12-23, one host); the same fixture measured 194s once with 7 confirms (before the controls were split out; host load not recorded) — sized off that, ~2.5x.

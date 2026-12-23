@@ -1492,8 +1492,11 @@ function withConsoleWarnSuppressed<T>(fn: () => T): T {
  * `--raw` against the WORKING TREE would list stat-stale unchanged files — only ever use those on a commit range or `--cached`.
  * ENFORCED: {@link assertNoWorkingTreeNameListingDiff} makes `canonicalRaw` (so `canonicalGit().raw` and `killableCanonicalRaw`) and
  * `canonicalGit()`'s `diff`/`diffSummary` throw a {@link CanonicalGitRefusal} for such a call before any git process runs.
+ *
+ * @decision 4f7dbb6f — never drop `submodule.recurse=false`: recursing, a `reset --hard` follows a submodule's own `core.worktree` and
+ * overwrites that folder. It stops writes only; `status`/`diff` still start a git in each submodule.
  */
-export const CANONICAL_GIT_CONFIG = ["core.useReplaceRefs=false", "core.commitGraph=false", "diff.autoRefreshIndex=false"] as const;
+export const CANONICAL_GIT_CONFIG = ["core.useReplaceRefs=false", "core.commitGraph=false", "diff.autoRefreshIndex=false", "submodule.recurse=false"] as const;
 /** The `-c` argv equivalent of {@link CANONICAL_GIT_CONFIG}, for a raw `spawn("git", …)` site that cannot use {@link canonicalGit}. */
 export const CANONICAL_GIT_CONFIG_ARGS: readonly string[] = CANONICAL_GIT_CONFIG.flatMap((c) => ["-c", c]);
 
@@ -1726,9 +1729,18 @@ export class CanonicalGitWorkTreeUncheckedRefusal extends CanonicalGitRefusal {
   }
 }
 
+/** git's answer holds U+FFFD: the folder's name is not valid UTF-8, or cannot be told apart from such a name
+ *  (card 4f7dbb6f). Its own class so the message never offers the `core.worktree` remedy. */
+export class CanonicalGitWorkTreeNameRefusal extends CanonicalGitWorkTreeUncheckedRefusal {
+  constructor(expectedFolder: string) {
+    super(expectedFolder, "the folder's name is not valid UTF-8, or cannot be told apart from such a name");
+    this.name = "CanonicalGitWorkTreeNameRefusal";
+  }
+}
+
 /** Worker-chosen text as one inert, bounded, quoted token: printable ASCII only, and no `[`/`]`, so it can
  *  neither break a line nor forge a `[loom:…]` frame in a manager's turn. */
-function quoteUntrustedText(text: string, max: number): string {
+export function quoteUntrustedText(text: string, max: number): string {
   const cut = text.length > max ? `${text.slice(0, max)}…` : text;
   return JSON.stringify(cut).replace(/[^\x20-\x7e]|[[\]]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
 }
@@ -1825,8 +1837,11 @@ async function assertExpectedWorkTree(git: Pick<SimpleGit, "raw">, globals: read
     if (treeDeathConfirmed(e) || treeDeathUnconfirmed(e) || classifySpawnResourceExhaustionCode(e)) throw e;
     throw new CanonicalGitWorkTreeUncheckedRefusal(expected, String((e as Error)?.message ?? e).trim().replace(/\s+/g, " "));
   }
-  const resolved = out.replace(/\r?\n$/, "");
+  // @decision 4f7dbb6f — strip exactly one "\n": on POSIX a folder name may END in "\r", which is part of it.
+  const resolved = out.replace(/\n$/, "");
   if (!resolved) throw new CanonicalGitWorkTreeUncheckedRefusal(expected, "git printed no work tree");
+  // @decision 4f7dbb6f — the output is decoded lossily, so a non-UTF-8 name reads the same as one holding U+FFFD.
+  if (resolved.includes("\uFFFD")) throw new CanonicalGitWorkTreeNameRefusal(expected);
   // Refused even though git answered: with no verified folder to compare against, its answer proves nothing.
   if (unverifiable) throw new CanonicalGitWorkTreeUncheckedRefusal(expected, unverifiable);
   let same: boolean;
@@ -1840,7 +1855,7 @@ async function assertExpectedWorkTree(git: Pick<SimpleGit, "raw">, globals: read
 }
 
 /** One shared way to describe a git failure in a result `reason`:the first line of the message (capped), whether it was a {@link CanonicalGitRefusal} (nothing changed), and three narrower flags nested inside that — whether it was specifically a {@link CanonicalGitCommondirRefusal} (a commondir redirect, not a merge-driver refusal), a {@link CanonicalGitBoundWorktreeRefusal} (the bound repo is itself a linked worktree), or a {@link CanonicalGitUnpinnedRefusal} (a subdir-bound repo with no durable pin yet) — so a caller can render each case distinctly rather than the generic "refused, nothing changed". */
-export function describeGitFailure(e: unknown): { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; identityMismatch: boolean; pinnedToplevel?: string; liveToplevel?: string; workTree?: { expected: string; resolved?: string } } {
+export function describeGitFailure(e: unknown): { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; identityMismatch: boolean; pinnedToplevel?: string; liveToplevel?: string; workTree?: { expected: string; resolved?: string; unreadableName?: boolean } } {
   const text = String((e as Error)?.message ?? e).split(/\r?\n/, 1)[0]!.slice(0, 400);
   // @decision a8bc0404 — a CanonicalGitPinMismatchRefusal IS-A CanonicalGitCommondirRefusal (manager
   // amendment A3), so `commondirRedirect` below is also true for it; `pinMismatch` exists for
@@ -1860,7 +1875,7 @@ export function describeGitFailure(e: unknown): { text: string; refusal: boolean
     // rather than relying on `.text` (capped at 400 chars) to still contain the live toplevel intact.
     ...(asPinMismatch ? { pinnedToplevel: asPinMismatch.pinnedToplevel, liveToplevel: asPinMismatch.liveToplevel } : {}),
     ...(e instanceof CanonicalGitWorkTreeRefusal ? { workTree: { expected: e.expectedFolder, resolved: e.resolvedFolder } } : {}),
-    ...(e instanceof CanonicalGitWorkTreeUncheckedRefusal ? { workTree: { expected: e.expectedFolder } } : {}),
+    ...(e instanceof CanonicalGitWorkTreeUncheckedRefusal ? { workTree: { expected: e.expectedFolder, ...(e instanceof CanonicalGitWorkTreeNameRefusal ? { unreadableName: true } : {}) } } : {}),
   };
 }
 
@@ -1885,13 +1900,16 @@ export function describeGitFailure(e: unknown): { text: string; refusal: boolean
  * sentence off mid-word there.
  * @decision 3a5c5d4a (round 3, S4) — the escalation sentence lives in the fixed template, never the raw reason.
  */
-export function canonicalFailureMessage(d: { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; identityMismatch?: boolean; pinnedToplevel?: string; liveToplevel?: string; workTree?: { expected: string; resolved?: string } }, fallbackText: string): string {
+export function canonicalFailureMessage(d: { text: string; refusal: boolean; commondirRedirect: boolean; boundRepoIsWorktree: boolean; unpinned: boolean; pinMismatch: boolean; identityMismatch?: boolean; pinnedToplevel?: string; liveToplevel?: string; workTree?: { expected: string; resolved?: string; unreadableName?: boolean } }, fallbackText: string): string {
   // @decision 2bc8a1e5 — checked BEFORE d.commondirRedirect (subclass, also true): there is no commondir pointer
   // to remove. Every path here is quoted inert; the remedy's `<file>` is read off the first command's output.
   if (d.workTree) {
     const folder = quoteUntrustedPath(d.workTree.expected);
     const inspect = `\`git -C ${folder} config --show-origin --show-scope --get-regexp "^core\\.(worktree|bare)$"\``;
     const remedy = `Each output line reads \`<scope> file:<file> <key> <value>\`. For a core.worktree line run \`git -C ${folder} config --file <file> --unset core.worktree\`; for a core.bare line that says true run \`git -C ${folder} config --file <file> core.bare false\`.`;
+    if (d.workTree.unreadableName) {
+      return `refused, nothing was run: the name of the folder git resolves for ${folder} is not valid UTF-8, or cannot be told apart from such a name, so Loom cannot compare it. Do not retry and do not run git there. Escalate to the Platform Lead or the owner.`;
+    }
     if (d.workTree.resolved === undefined) {
       return `refused, nothing was run: could not check which folder git would act on for ${folder}. Retry once; if it refuses again, do not run git there and escalate to the Platform Lead or the owner, who can list the settings that move it with ${inspect}. ${remedy} Detail: ${d.text}`;
     }

@@ -1,5 +1,5 @@
 import type { SimpleGit } from "simple-git";
-import { withTimeout, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, describeGitFailure, canonicalFailureMessage, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot } from "./bounded.js";
+import { withTimeout, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, describeGitFailure, canonicalFailureMessage, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, quoteUntrustedText } from "./bounded.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError } from "./repo-lock.js";
 import { findLandedSquashCommit, changedPathSetDigest, parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, type GateDirtyEntries,verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
@@ -110,6 +110,15 @@ function boundedMergeGit(repoPath: string, deps: BatchGitDeps): { git: Pick<Simp
   const timeoutMs = deps.timeoutMs ?? GIT_OP_TIMEOUT_MS;
   const git = deps.gitFactory ? deps.gitFactory(repoPath, timeoutMs) : canonicalGit(repoPath, timeoutMs, localNonInteractiveEnv(), undefined, undefined, deps.trustedMainRoot);
   return { git, timeoutMs };
+}
+
+const DIRTY_STATUS_MAX_ENTRIES = 10;
+
+/** `git status --porcelain` lines for a result `reason`: bounded, and each quoted inert (file names are worker-chosen). */
+export function describeDirtyStatus(porcelain: string): string {
+  const lines = porcelain.split("\n").filter((l) => l !== "");
+  const listed = lines.slice(0, DIRTY_STATUS_MAX_ENTRIES).map((l) => quoteUntrustedText(l, 120)).join(", ");
+  return lines.length > DIRTY_STATUS_MAX_ENTRIES ? `${listed}, … and ${lines.length - DIRTY_STATUS_MAX_ENTRIES} more` : listed;
 }
 
 /** One ready branch offered to a batch — the caller (SessionService) resolves this from a worker session. */
@@ -661,7 +670,8 @@ async function landBranchCommitsIndividually(
       const inProgress = (await withTimeout(git.raw(["rev-parse", "-q", "--verify", "CHERRY_PICK_HEAD"]), timeoutMs, "git rev-parse CHERRY_PICK_HEAD (batch rollback probe)")).trim();
       if (head === batchHeadBefore && dirty === "" && inProgress === "") return;
       rollbackVerificationFailed = true;
-      rollbackIssue = resetErrorMessage ?? `batch worktree is not clean after rollback (HEAD=${head || "?"}, expected ${batchHeadBefore})`;
+      const why = `${inProgress === "" ? "" : "; a cherry-pick is still open"}${dirty === "" ? "" : `; dirty: ${describeDirtyStatus(dirty)}`}`;
+      rollbackIssue = resetErrorMessage ?? `batch worktree is not clean after rollback (HEAD=${head || "?"}, expected ${batchHeadBefore}${why})`;
     } catch (e) {
       // cannot prove it clean — fail closed, whether or not reset --hard itself threw. Routes through
       // canonicalFailureMessage (not a bare `.message` render) so a CanonicalGitRefusal surfacing on one
@@ -1457,7 +1467,7 @@ export async function fastForwardCanonicalMain(
             // refusal wording (`requireCanonicalHead`'s branch check, git/worktrees.ts): restore the checkout,
             // or — if the observed branch is actually a deliberate mainline rename — reset the project's
             // mainline baseline via the human-only route (2a6a292a).
-            reason: `canonical repo is checked out on "${entry.branch ?? "(detached)"}", not the expected mainline branch "${deps.expectedBaseBranch}" — something diverted the checkout since this batch was cut. If this switch was deliberate, a manager declares it with \`project_checkout_branch\` (switch to an existing branch, or \`create:true\` for a new one; pass \`repoKey\` on a multi-repo project) — a raw \`git checkout\`/\`git branch -m\` is never adopted. Otherwise, check out "${deps.expectedBaseBranch}" again in the canonical repo and re-confirm; if "${entry.branch ?? "(detached)"}" is actually a deliberate mainline rename, ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline first (POST /api/projects/:id/mainline-watermark/reset, loopback, human-only — needs the daemon's loopback bearer credential, see \`loom open\` to obtain it, and, on a multi-repo project, a {"repoKey": "<key>"} body; it defaults to the primary repo).`,
+            reason: `canonical repo is checked out on "${entry.branch ?? "(detached)"}", not the expected mainline branch "${deps.expectedBaseBranch}" — something diverted the checkout since this batch was cut. If this switch was deliberate, a manager declares it with \`project_checkout_branch\` (switch to an existing branch, or \`create:true\` for a new one; pass \`repoKey\` on a multi-repo project) — a raw \`git checkout\`/\`git branch -m\` is never adopted. Otherwise, check out "${deps.expectedBaseBranch}" again (with \`git -c submodule.recurse=false\`) in the canonical repo and re-confirm; if "${entry.branch ?? "(detached)"}" is actually a deliberate mainline rename, ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline first (POST /api/projects/:id/mainline-watermark/reset, loopback, human-only — needs the daemon's loopback bearer credential, see \`loom open\` to obtain it, and, on a multi-repo project, a {"repoKey": "<key>"} body; it defaults to the primary repo).`,
           };
         }
         if (targetSha === expectedBaseSha) return { ok: true }; // nothing landed on top — no-op fast-forward
@@ -1487,7 +1497,7 @@ export async function fastForwardCanonicalMain(
           }
           if (post.branch !== deps.expectedBaseBranch) {
             // Card ba663984 — same two-remedy wording as the pre-ff refusal above.
-            return { ok: false, branchDiverted: true, observedBranch: post.branch, reason: `fast-forward landed on "${post.branch ?? "(detached)"}", not the expected mainline branch "${deps.expectedBaseBranch}" — refusing to report success. If this switch was deliberate, a manager declares it with \`project_checkout_branch\` (switch to an existing branch, or \`create:true\` for a new one; pass \`repoKey\` on a multi-repo project) — a raw \`git checkout\`/\`git branch -m\` is never adopted. Otherwise, restore the canonical checkout to "${deps.expectedBaseBranch}" before any worker_merge_confirm; if "${post.branch ?? "(detached)"}" is actually a deliberate mainline rename, ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline via POST /api/projects/:id/mainline-watermark/reset (loopback, human-only — needs the daemon's loopback bearer credential, see \`loom open\` to obtain it, and, on a multi-repo project, a {"repoKey": "<key>"} body; it defaults to the primary repo) first.` };
+            return { ok: false, branchDiverted: true, observedBranch: post.branch, reason: `fast-forward landed on "${post.branch ?? "(detached)"}", not the expected mainline branch "${deps.expectedBaseBranch}" — refusing to report success. If this switch was deliberate, a manager declares it with \`project_checkout_branch\` (switch to an existing branch, or \`create:true\` for a new one; pass \`repoKey\` on a multi-repo project) — a raw \`git checkout\`/\`git branch -m\` is never adopted. Otherwise, restore the canonical checkout to "${deps.expectedBaseBranch}" (with \`git -c submodule.recurse=false\`) before any worker_merge_confirm; if "${post.branch ?? "(detached)"}" is actually a deliberate mainline rename, ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline via POST /api/projects/:id/mainline-watermark/reset (loopback, human-only — needs the daemon's loopback bearer credential, see \`loom open\` to obtain it, and, on a multi-repo project, a {"repoKey": "<key>"} body; it defaults to the primary repo) first.` };
           }
           return { ok: true };
         };

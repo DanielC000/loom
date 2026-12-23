@@ -45,7 +45,7 @@ for (const op of OPS) {
       check(`${label} the result names the open operation and the stale base`, r.inProgress?.state === "in-progress" && r.staleBase?.behindBy > 0);
       check(`${label} nothing reported as discarded`, r.discardedOnRecut === undefined);
       const prompt = promptFor(s, r);
-      check(`${label} kickoff says Loom left it alone, and never says to revert`, /Loom did not\s+touch it/.test(prompt) && !prompt.includes("git checkout ."));
+      check(`${label} kickoff says Loom left it alone, and never says to revert`, /Loom did not\s+touch it/.test(prompt) && !prompt.includes("checkout ."));
     } else {
       const r = await mergeMainIntoWorktree(s.repo, s.wt, {}, undefined, s.branch);
       check(`${label} bytes, markers, HEAD and index untouched`, snapshot(s.wt) === before);
@@ -76,6 +76,9 @@ for (const op of OPS) {
   resolveA(s.wt);
   const r = await createWorktree(s.repo, "pIPO", s.task, noProvision);
   check("(0-ahead control) ordinary edits are still discarded and reported", r.cutBaseAdvanced === true && /a\.txt/.test(r.discardedOnRecut?.statusSummary ?? "") && fs.readFileSync(path.join(s.wt, "a.txt"), "utf8") === "main-a\n");
+  // With no operation open the reused-dirty kickoff does offer a revert; it must not recurse into submodules.
+  check("(0-ahead control) the offered revert does not recurse into submodules",
+    promptFor(s, { reusedDirtyWorktree: { statusSummary: " M a.txt", fileCount: 1, truncated: false } }).includes("Finish that work if it's good, or revert it (`git -c submodule.recurse=false checkout .` / `git clean -fd`) before any new edits."));
 }
 
 // ── controls: the merge Loom starts itself is still aborted on conflict, and still lands when clean ─

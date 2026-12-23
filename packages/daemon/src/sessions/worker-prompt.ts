@@ -209,7 +209,7 @@ export function composeWorkerStartupPrompt(
       (inProgress
         // @decision fba7a773 — never suggest reverting/cleaning while an operation is open or unreadable: these may be its resolutions.
         ? "\nThese changes may belong to the git operation described below. Do not revert or clean them; finish it first."
-        : "\nFinish that work if it's good, or revert it (`git checkout .` / `git clean -fd`) before any new " +
+        : "\nFinish that work if it's good, or revert it (`git -c submodule.recurse=false checkout .` / `git clean -fd`) before any new " +
           "edits.")
     : "";
   // Board card 13cc2300 — the OPPOSITE fact from dirtyBlock above: dirtyBlock says "this survived, go

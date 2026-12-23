@@ -66,7 +66,7 @@ The vault: `commitVault` was not redirected. A planted value can still move wher
 ## Limits
 
 - Check-to-use: a worker rewriting config between the probe and the command still wins (same accepted residual as merge drivers in `356538ef`). No pin was added: see "Why verify, not pin".
-- **Submodules:** a planted `core.worktree` in a submodule's own git dir makes the superproject's `status` report a dirty submodule as clean. The check sees only the superproject. Card `a1e49c64`. (`--recurse-submodules` itself rewrites that setting, so it is not redirected.)
+- **Submodules:** a planted `core.worktree` in a submodule's own git dir makes the superproject's `status` report a dirty submodule as clean. The check sees only the superproject. Card `a1e49c64`. A recursing `reset --hard` also followed it (from `config.worktree`, which git does not rewrite) and overwrote that folder; canonical calls now pass `submodule.recurse=false`, see `4f7dbb6f-canonical-git-never-recurses-into-submodules.md`.
 - `status.showUntrackedFiles=no` hides untracked files from dirty checks: same effect, no folder involved. Card `a1e49c64`.
 - `GitWriter`'s `status`/`branchLocal`/`revparse`/`push` and the other `boundedSimpleGit` reads do not pass through this check. Its mutations do.
 - A repo deliberately using `core.worktree` to keep its work tree elsewhere is now refused.

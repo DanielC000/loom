@@ -126,7 +126,7 @@ try {
     check("(1) is NOT the structural canonicalTrustRefusal (a different cause)", result.canonicalTrustRefusal !== true);
     check("(1) reason says no squash was attempted", /no squash was attempted/.test(result.reason ?? ""));
     check("(1) reason says residue is present", /residue is present/.test(result.reason ?? ""));
-    check("(1) reason names the human remedy (git merge --abort / git status)", /git merge --abort/.test(result.reason ?? "") && /git status/.test(result.reason ?? ""));
+    check("(1) reason names the human remedy (git merge --abort / git status)", (result.reason ?? "").includes("`git -c submodule.recurse=false merge --abort`") && /git status/.test(result.reason ?? ""));
     check("(1) reason says a rebase will not help", /a rebase will not help/.test(result.reason ?? ""));
     check("(1) never says 'squash was attempted' in the OLD misleading sense (no 'but never committed')", !/squash was attempted but never committed/.test(result.reason ?? ""));
     // The real conflict residue is genuinely unchanged — the fake factory's throw means the real `git

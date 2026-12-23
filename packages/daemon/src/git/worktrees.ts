@@ -11286,7 +11286,7 @@ export async function mergeMainIntoWorktree(
       // that left STAGED merge content with no MERGE_HEAD (so `merge --abort` above had nothing to act
       // on) — name that possibility rather than a bare "failed".
       const residueNote = isConfirmedKillTimeout
-        ? " (a confirmed-kill timeout here can leave staged, uncommitted merge content in the worktree with no MERGE_HEAD to abort — merge --abort had nothing to act on; inspect/reset the worktree before retrying)"
+        ? " (a confirmed-kill timeout here can leave staged, uncommitted merge content in the worktree with no MERGE_HEAD to abort — merge --abort had nothing to act on; inspect/reset the worktree (\`git -c submodule.recurse=false reset --hard\`) before retrying)"
         : "";
       // @decision 8c3d6c04 — a confirmed-kill timeout (even one that already exhausted the one internal
       // retry above) or a transient spawn-error code describes momentary host/process conditions, not the
@@ -12026,7 +12026,7 @@ async function mergeBranchLocked(
     if (pre.branch !== expectedMainlineBranch) {
       return {
         ok: false, branchDiverted: true, observedBranch: pre.branch,
-        reason: `canonical repo is checked out on "${pre.branch ?? "(detached)"}", not the expected mainline branch "${expectedMainlineBranch}" — something diverted the checkout (a human REST GitWriter checkout/branch create, the Platform Lead's own git_checkout/git_create_branch, or a stray manual checkout) since this project's mainline baseline was established. If this switch was deliberate, a manager declares it with \`project_checkout_branch\` (switch to an existing branch, or \`create:true\` for a new one; pass \`repoKey\` on a multi-repo project) — a raw \`git checkout\`/\`git branch -m\` is never adopted. Otherwise, check out "${expectedMainlineBranch}" again in the canonical repo and re-confirm; if "${pre.branch ?? "(detached)"}" is actually a deliberate mainline rename, ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline first (POST /api/projects/:id/mainline-watermark/reset, loopback, human-only — needs the daemon's loopback bearer credential, see \`loom open\` to obtain it, and, on a multi-repo project, a {"repoKey": "<key>"} body; it defaults to the primary repo). Canonical repo and worktree are untouched; nothing was squashed. This refusal is never cached.`,
+        reason: `canonical repo is checked out on "${pre.branch ?? "(detached)"}", not the expected mainline branch "${expectedMainlineBranch}" — something diverted the checkout (a human REST GitWriter checkout/branch create, the Platform Lead's own git_checkout/git_create_branch, or a stray manual checkout) since this project's mainline baseline was established. If this switch was deliberate, a manager declares it with \`project_checkout_branch\` (switch to an existing branch, or \`create:true\` for a new one; pass \`repoKey\` on a multi-repo project) — a raw \`git checkout\`/\`git branch -m\` is never adopted. Otherwise, check out "${expectedMainlineBranch}" again (with \`git -c submodule.recurse=false\`) in the canonical repo and re-confirm; if "${pre.branch ?? "(detached)"}" is actually a deliberate mainline rename, ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline first (POST /api/projects/:id/mainline-watermark/reset, loopback, human-only — needs the daemon's loopback bearer credential, see \`loom open\` to obtain it, and, on a multi-repo project, a {"repoKey": "<key>"} body; it defaults to the primary repo). Canonical repo and worktree are untouched; nothing was squashed. This refusal is never cached.`,
       };
     }
   }
@@ -12130,7 +12130,7 @@ async function mergeBranchLocked(
           ok: false,
           preSquashResidueUnclearable: true,
           residuePossible: true,
-          reason: `no squash was attempted; pre-existing in-progress-merge residue in the canonical checkout could not be cleared, so residue is present; a human must clear it (\`git merge --abort\` / inspect \`git status\`) before any merge on this repo; a rebase will not help: ${(e as Error).message}`,
+          reason: `no squash was attempted; pre-existing in-progress-merge residue in the canonical checkout could not be cleared, so residue is present; a human must clear it (\`git -c submodule.recurse=false merge --abort\` / inspect \`git status\`) before any merge on this repo; a rebase will not help: ${(e as Error).message}`,
         };
       }
     }
@@ -12276,7 +12276,7 @@ async function mergeBranchLocked(
     if (post.branch !== expectedMainlineBranch) {
       return {
         ok: false, branchDiverted: true, observedBranch: post.branch, divertedSha: sha,
-        reason: `squash commit ${sha} landed on "${post.branch ?? "(detached)"}", not the expected mainline branch "${expectedMainlineBranch}" — the canonical checkout was diverted during this merge. The commit exists but is NOT reachable from mainline; recover it with \`git branch rescue/<id>-${sha.slice(0, 8)} ${sha}\` from the canonical repo, check out "${expectedMainlineBranch}" again, then cherry-pick it onto the real mainline branch (or ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline via POST /api/projects/:id/mainline-watermark/reset if "${post.branch ?? "(detached)"}" is actually a deliberate rename). This refusal is never cached.`,
+        reason: `squash commit ${sha} landed on "${post.branch ?? "(detached)"}", not the expected mainline branch "${expectedMainlineBranch}" — the canonical checkout was diverted during this merge. The commit exists but is NOT reachable from mainline; recover it with \`git branch rescue/<id>-${sha.slice(0, 8)} ${sha}\` from the canonical repo, check out "${expectedMainlineBranch}" again (with \`git -c submodule.recurse=false\`), then cherry-pick it onto the real mainline branch (or ask the owner to re-adopt the current head on the Git page, which resets this project's mainline baseline via POST /api/projects/:id/mainline-watermark/reset if "${post.branch ?? "(detached)"}" is actually a deliberate rename). This refusal is never cached.`,
       };
     }
     return { ok: true };
@@ -12633,7 +12633,7 @@ async function mergeBranchLocked(
             ok: false,
             reason: `squash commit refused — canonical repo is quarantined: ${e.message} — canonical now ` +
               `holds ${branch}'s STAGED squash residue (the squash itself already landed in the index before ` +
-              `this refusal); once the quarantine clears, run \`git reset --hard\` in the canonical repo FIRST, ` +
+              `this refusal); once the quarantine clears, run \`git -c submodule.recurse=false reset --hard\` in the canonical repo FIRST, ` +
               `or every later solo merge attempt will itself refuse at the staged-dirty-tree entry check`,
             quarantined: true,
           };
