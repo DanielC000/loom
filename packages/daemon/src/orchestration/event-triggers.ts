@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { resolveConfig } from "@loom/shared";
 import type { Db } from "../db.js";
 import type { EventTrigger, OrchestrationEvent, SessionRole } from "@loom/shared";
-import type { OrchestrationControl } from "./control.js";
+import { SpawnHaltedError, type OrchestrationControl } from "./control.js";
 import { isLikelyNearClaudeUsageLimit } from "./usage-awareness.js";
 import { formatEventTriggerBlock } from "./event-trigger-format.js";
 import { SecondLiveManagerError } from "../sessions/service.js";
@@ -53,7 +53,8 @@ export interface EventTriggerServiceDeps {
   /** Spawn a fresh spawn-mode session with the matched event(s) as its kickoff (composed with the
    *  target agent's own startup prompt, same as PollService.spawn). Prod-wired to
    *  `(agentId, kickoffPrompt) => sessions.startNewWithPrefetch(agentId, { kickoffPrompt })`. */
-  spawn: (agentId: string, kickoffPrompt: string) => unknown;
+  // An async spawn MUST call `beforeStart` after its last await, right before the start (it throws under a pause).
+  spawn: (agentId: string, kickoffPrompt: string, opts?: { beforeStart?: () => void }) => unknown;
   /** Tick cadence; defaults to 60s. Injectable so a test can drive tick() directly. */
   intervalMs?: number;
   /** Same whole-tick usage-limit gate PollService/Scheduler use (a trigger fire can wake/spawn a claude
@@ -103,7 +104,12 @@ export class EventTriggerService {
     const recencyWindowMs = resolveConfig(undefined, this.deps.db.getPlatformConfig()).platform.rateLimit.recencyWindowMs;
     if ((this.deps.isUsageLimited ?? isLikelyNearClaudeUsageLimit)(now, recencyWindowMs)) return;
 
-    for (const trigger of due) {
+    let heldBack = 0;
+    for (const [index, trigger] of due.entries()) {
+      // @decision 2fb82187 — re-read before EACH trigger: a pause that arrives mid-pass leaves the rest unscanned.
+      if (this.deps.control.isGloballyPaused()) { heldBack += due.length - index; break; }
+      let claim: { lastSeq: number; lastFiredAt: string } | undefined;
+      let prior = trigger; // replaced by the row re-read at the claim; only used to undo that claim
       try {
         // Structural guards: a trigger whose wake/spawn target is GONE can never fire again — disable it
         // instead of retrying forever (mirrors PollService's deleted-connection/session/agent handling).
@@ -166,15 +172,33 @@ export class EventTriggerService {
         // events (several of them self-retriggerable), a missed fire is far safer than a duplicate or
         // looping one — this ordering is what makes the anti-loop guarantee crash-safe, not just
         // tick-to-tick-safe.
+        // @decision 2fb82187 — claim against the row as it stands now: an earlier start may have let an edit in.
+        const row = this.deps.db.getEventTrigger(trigger.id);
+        if (!row?.enabled || row.lastSeq !== trigger.lastSeq) continue; // the matches are stale: next tick
         this.deps.db.advanceEventTriggerSeq(trigger.id, lastScannedSeq, now.toISOString());
+        claim = { lastSeq: lastScannedSeq, lastFiredAt: now.toISOString() };
+        prior = row;
         const { sessionId, refused } = await this.fire(trigger, matches);
         if (refused) continue; // wake_target_refused already filed; no "fired" record for a non-delivery
         this.emit(sessionId, now, "event_trigger_fired", { eventTriggerId: trigger.id, matchedCount: matches.length, mode: trigger.mode });
       } catch (e) {
+        if (e instanceof SpawnHaltedError && e.haltCause === "pause") {
+          // @decision 2fb82187 — refused before any session row or enqueue, so undoing the claim cannot double-fire.
+          heldBack++;
+          try {
+            if (claim) this.deps.db.restoreEventTriggerClaim(trigger.id, claim, prior);
+          } catch (undoError) {
+            // eslint-disable-next-line no-console
+            console.error(`[event-trigger] trigger ${trigger.id} was held back by the pause but its claim could not be undone; it counts as fired:`, (undoError as Error).message);
+          }
+          continue;
+        }
         // eslint-disable-next-line no-console
         console.error(`[event-trigger] trigger ${trigger.id} failed:`, (e as Error).message);
       }
     }
+    // eslint-disable-next-line no-console
+    if (heldBack > 0) console.error(`[event-trigger] paused mid-pass: ${heldBack} trigger(s) held back`);
   }
 
   /** Deliver one already-matched batch: wake the existing session, or spawn a fresh one. Throws (never
@@ -232,7 +256,7 @@ export class EventTriggerService {
     }
 
     try {
-      const session = (await this.deps.spawn(trigger.agentId!, block)) as { id: string };
+      const session = (await this.deps.spawn(trigger.agentId!, block, { beforeStart: () => this.deps.control.assertStartNotPaused() })) as { id: string };
       return { sessionId: session.id };
     } catch (e) {
       // @decision b8196f51 — redirect a refused spawn (a live holder already exists) to that holder as

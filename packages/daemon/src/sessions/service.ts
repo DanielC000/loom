@@ -13306,7 +13306,7 @@ export class SessionService {
    * HERE once, never re-implemented per caller. `forcePlain` spawns a role-less session, which renders neither
    * value, so they are skipped (no reads).
    */
-  async startNewWithPrefetch(agentId: string, opts: { forcePlain?: boolean; humanInteractive?: boolean; companionName?: string; kickoffPrompt?: string; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller } = {}): Promise<Session> {
+  async startNewWithPrefetch(agentId: string, opts: { forcePlain?: boolean; humanInteractive?: boolean; companionName?: string; kickoffPrompt?: string; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller; beforeStart?: () => void } = {}): Promise<Session> {
     // Only a start whose role renders a prefetched value ({@link rendersPrefetchedKickoff}) prefetches. Every
     // other role (assistant, plain, role-less, a missing agent) calls the core with NO await and NO I/O, so a
     // caller whose surrounding span is otherwise synchronous (the companion create route) is never opened to
@@ -13314,9 +13314,14 @@ export class SessionService {
     // DB gets — rather than widen their public signatures; the staleness helper stays manager-only inside.)
     const agent = this.db.getAgent(agentId);
     const profileRole = agent?.profileId ? this.db.getProfile(agent.profileId)?.role : undefined;
-    if (opts.forcePlain || !rendersPrefetchedKickoff(profileRole)) return this.startNew(agentId, opts);
+    if (opts.forcePlain || !rendersPrefetchedKickoff(profileRole)) {
+      opts.beforeStart?.();
+      return this.startNew(agentId, opts);
+    }
     const deployStaleness = await this.preReadDeployStalenessForAgent(agentId).catch(() => undefined);
     const currentPlanBlock = await this.preReadCurrentPlanBlockForAgent(agentId);
+    // @decision 2fb82187 — no await between beforeStart() and the synchronous start.
+    opts.beforeStart?.();
     return this.startNew(agentId, { ...opts, deployStaleness, currentPlanBlock });
   }
 
@@ -13325,9 +13330,11 @@ export class SessionService {
    * staleness read passes it as `deployStaleness` — the KEY being present (even `undefined`) means "use this,
    * do not read again" — which is how the Scheduler keeps ONE read per tick across every due manager schedule.
    */
-  async startManagerWithPrefetch(agentId: string, prompt?: string | null, opts: { scheduled?: boolean; spawnHumanAuthorized?: boolean; deployStaleness?: DeployStalenessResult; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller } = {}): Promise<Session> {
+  async startManagerWithPrefetch(agentId: string, prompt?: string | null, opts: { scheduled?: boolean; spawnHumanAuthorized?: boolean; deployStaleness?: DeployStalenessResult; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller; beforeStart?: () => void } = {}): Promise<Session> {
     const deployStaleness = "deployStaleness" in opts ? opts.deployStaleness : await this.resolveDeployStalenessAsync().catch(() => undefined);
     const currentPlanBlock = await this.preReadCurrentPlanBlockForAgent(agentId, "manager");
+    // @decision 2fb82187 — no await between beforeStart() and the synchronous start.
+    opts.beforeStart?.();
     return this.startManager(agentId, prompt, { ...opts, deployStaleness, currentPlanBlock });
   }
 

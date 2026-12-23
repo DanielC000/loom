@@ -3,7 +3,7 @@ import { resolveConfig } from "@loom/shared";
 import type { Db } from "../db.js";
 import type { PollJob, SessionRole } from "@loom/shared";
 import type { AuthenticatedRequestResult } from "../connections/request.js";
-import type { OrchestrationControl } from "./control.js";
+import { SpawnHaltedError, type OrchestrationControl } from "./control.js";
 import { isLikelyNearClaudeUsageLimit } from "./usage-awareness.js";
 import { formatPollItemsBlock } from "./poll-format.js";
 import { SecondLiveManagerError } from "../sessions/service.js";
@@ -82,7 +82,8 @@ export interface PollServiceDeps {
    * the target agent's own startup prompt via the existing `composeWorkerStartupPrompt` shape (brief +
    * "---" + dynamic part) — reused verbatim, no new compose path.
    */
-  spawn: (agentId: string, kickoffPrompt: string) => unknown;
+  // An async spawn MUST call `beforeStart` after its last await, right before the start (it throws under a pause).
+  spawn: (agentId: string, kickoffPrompt: string, opts?: { beforeStart?: () => void }) => unknown;
   /** Tick cadence; defaults to 60s. Injectable so a test can drive tick() directly. */
   intervalMs?: number;
   /** Same whole-tick usage-limit gate the Scheduler uses (a poll fire can wake/spawn a claude session,
@@ -161,7 +162,10 @@ export class PollService {
     const recencyWindowMs = resolveConfig(undefined, this.deps.db.getPlatformConfig()).platform.rateLimit.recencyWindowMs;
     if ((this.deps.isUsageLimited ?? isLikelyNearClaudeUsageLimit)(now, recencyWindowMs)) return;
 
-    for (const job of due) {
+    let heldBack = 0;
+    for (const [index, job] of due.entries()) {
+      // @decision 2fb82187 — re-read before EACH job: a pause that arrives mid-pass leaves the rest due.
+      if (this.deps.control.isGloballyPaused()) { heldBack += due.length - index; break; }
       // Structural guards BEFORE the claim/fetch: a job whose connection or wake/spawn target is GONE
       // can never fire again — disable it instead of retrying forever (mirrors Scheduler's deleted-agent
       // handling, which disables rather than endlessly re-trying an un-fireable schedule).
@@ -194,7 +198,16 @@ export class PollService {
       this.deps.db.claimPollJob(job.id, claimedNextPollAt);
 
       try {
-        const result = await this.deps.request(job);
+        const result = await this.deps.request(job).catch((e: unknown) => {
+          if (this.deps.control.isGloballyPaused()) return undefined;
+          throw e;
+        });
+        // @decision 2fb82187 — read again after the fetch: a paused pass records nothing, so discard even a good result.
+        if (!result || this.deps.control.isGloballyPaused()) {
+          heldBack++;
+          this.undoClaim(job, claimedNextPollAt);
+          continue;
+        }
         if (!result.ok) throw new Error(result.error);
         const extracted = extractItems(result.body, job.itemsPath, job.idPath);
         if (!extracted.ok) throw new Error(extracted.error);
@@ -249,6 +262,11 @@ export class PollService {
         this.deps.db.markPolled(job.id, { lastPolledAt: now.toISOString(), nextPollAt: claimedNextPollAt, cursorJson: deliveredCursorJson });
         this.emit(sessionId, now, "poll_fired", { pollJobId: job.id, itemCount: capped.length, mode: job.mode });
       } catch (e) {
+        if (e instanceof SpawnHaltedError && e.haltCause === "pause") {
+          heldBack++;
+          this.undoClaim(job, claimedNextPollAt);
+          continue;
+        }
         // Capped exponential backoff (never disable — a transient network/auth/rate-limit failure must
         // not permanently kill a cadence, mirrors the Scheduler's own reasoning for a thrown spawn).
         const failures = job.consecutiveFailures + 1;
@@ -259,6 +277,18 @@ export class PollService {
         // eslint-disable-next-line no-console
         console.error(`[poll] job ${job.id} failed:`, (e as Error).message);
       }
+    }
+    // eslint-disable-next-line no-console
+    if (heldBack > 0) console.error(`[poll] paused mid-pass: ${heldBack} due job(s) held back`);
+  }
+
+  /** Leave a held-back job due again. A failed undo is only logged: the job then waits for its next slot. */
+  private undoClaim(job: PollJob, claimedNextPollAt: string): void {
+    try {
+      this.deps.db.restorePollClaim(job.id, claimedNextPollAt, job.nextPollAt);
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error(`[poll] job ${job.id} was held back by the pause but its claim could not be undone; it waits for its next slot:`, (e as Error).message);
     }
   }
 
@@ -319,7 +349,9 @@ export class PollService {
     }
 
     try {
-      const session = (await this.deps.spawn(job.agentId!, `New item(s) detected by a poll job.\n\n${block}`)) as { id: string };
+      const session = (await this.deps.spawn(job.agentId!, `New item(s) detected by a poll job.\n\n${block}`, {
+        beforeStart: () => this.deps.control.assertStartNotPaused(),
+      })) as { id: string };
       return { sessionId: session.id };
     } catch (e) {
       // @decision b8196f51 — redirect a refused spawn (a live holder already exists) to that holder as

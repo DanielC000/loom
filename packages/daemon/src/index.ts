@@ -1082,7 +1082,7 @@ async function main(): Promise<void> {
     // PollServiceDeps.resolveWakeTarget's own doc.
     resolveWakeTarget: (id) => sessions.resolveWakeDeliveryTarget(id),
     // Card bba7a8ec: the awaiting caller lets us pre-read deploy staleness (manager-profile agents only) off the loop.
-    spawn: (agentId, kickoffPrompt) => sessions.startNewWithPrefetch(agentId, { kickoffPrompt }),
+    spawn: (agentId, kickoffPrompt, opts) => sessions.startNewWithPrefetch(agentId, { kickoffPrompt, beforeStart: opts?.beforeStart }),
     intervalMs: pollIntervalMs,
     // Card 61a012ce: durable fire dispatch — see PollServiceDeps.enqueueDurable's own doc.
     enqueueDurable: (id, text, ctx) => sessions.enqueueSystemNudge(id, text, ctx),
@@ -1101,7 +1101,7 @@ async function main(): Promise<void> {
     // EventTriggerServiceDeps.resolveWakeTarget's own doc.
     resolveWakeTarget: (id) => sessions.resolveWakeDeliveryTarget(id),
     // Card bba7a8ec: the awaiting caller lets us pre-read deploy staleness (manager-profile agents only) off the loop.
-    spawn: (agentId, kickoffPrompt) => sessions.startNewWithPrefetch(agentId, { kickoffPrompt }),
+    spawn: (agentId, kickoffPrompt, opts) => sessions.startNewWithPrefetch(agentId, { kickoffPrompt, beforeStart: opts?.beforeStart }),
     // Card 90b9e904: MCP-seen-gated + durable dispatch — see EventTriggerServiceDeps.enqueueDurableNudge's own doc.
     enqueueDurableNudge: (id, role, text, taskId, opts) => sessions.enqueueDurableNudge(id, role, text, taskId, opts),
   });
@@ -1662,7 +1662,7 @@ async function main(): Promise<void> {
   // — every other startManager caller (REST, generic dispatch) omits it and stays unaffected.
   // @decision acd3c688 — forward the Scheduler's spawnHumanAuthorized opt (derived from the schedule's own
   // createdBy) alongside the scheduled:true flag; startAuditor/startWorkspaceAuditor forward it as-is.
-  const scheduler = new Scheduler({ db, control, startManager: (agentId, prompt, opts) => sessions.startManagerWithPrefetch(agentId, prompt, { scheduled: true, spawnHumanAuthorized: opts?.spawnHumanAuthorized, deployStaleness: opts?.deployStaleness }), preReadDeployStaleness: () => sessions.resolveDeployStalenessAsync(), startAuditor: (agentId, prompt, opts) => sessions.startAuditor(agentId, prompt, opts), startWorkspaceAuditor: (agentId, prompt, opts) => sessions.startWorkspaceAuditor(agentId, prompt, opts), intervalMs, maxConcurrentManagers, maxConcurrentAuditors });
+  const scheduler = new Scheduler({ db, control, startManager: (agentId, prompt, opts) => sessions.startManagerWithPrefetch(agentId, prompt, { scheduled: true, spawnHumanAuthorized: opts?.spawnHumanAuthorized, deployStaleness: opts?.deployStaleness, beforeStart: opts?.beforeStart }), preReadDeployStaleness: () => sessions.resolveDeployStalenessAsync(), startAuditor: (agentId, prompt, opts) => sessions.startAuditor(agentId, prompt, opts), startWorkspaceAuditor: (agentId, prompt, opts) => sessions.startWorkspaceAuditor(agentId, prompt, opts), intervalMs, maxConcurrentManagers, maxConcurrentAuditors });
   if (schedulerEnabled) {
     scheduler.start();
     console.log(`[boot] scheduler enabled (tick ${intervalMs}ms)`);

@@ -442,6 +442,14 @@ export class OrchestrationControl {
     return this.scopes.has("global");
   }
 
+  /**
+   * The check a ticker hands to a start that awaits first: throws while the global pause stands.
+   * @decision 2fb82187 — call it after the start's last await, right before the synchronous spawn.
+   */
+  assertStartNotPaused(): void {
+    if (this.isGloballyPaused()) throw new SpawnHaltedError("pause", "orchestration is paused: this start was not made");
+  }
+
   private kills = 0;
 
   /**

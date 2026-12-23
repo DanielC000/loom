@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { resolveConfig } from "@loom/shared";
 import type { Schedule } from "@loom/shared";
 import type { Db } from "../db.js";
-import type { OrchestrationControl } from "./control.js";
+import { SpawnHaltedError, type OrchestrationControl } from "./control.js";
 import { nextFireAt } from "./cron.js";
 import { isLikelyNearClaudeUsageLimit } from "./usage-awareness.js";
 import { isProjectGatedOnPendingOwnerRequest } from "./pending-request-gate.js";
@@ -40,7 +40,8 @@ export interface SchedulerDeps {
    */
   // @decision acd3c688 — the optional 3rd arg carries spawnHumanAuthorized (scheduleCreatedByIsHuman(s)),
   // bypassing the explicit-role-grant-carryover check ONLY for a schedule stamped createdBy:"human".
-  startManager: (agentId: string, prompt?: string | null, opts?: { spawnHumanAuthorized?: boolean; deployStaleness?: DeployStalenessResult }) => { id: string } | Promise<{ id: string }>;
+  // An async start MUST call `beforeStart` after its last await, right before the spawn (it throws under a pause).
+  startManager: (agentId: string, prompt?: string | null, opts?: { spawnHumanAuthorized?: boolean; deployStaleness?: DeployStalenessResult; beforeStart?: () => void }) => { id: string } | Promise<{ id: string }>;
   /**
    * Card bba7a8ec: reads deploy staleness off the event loop. `tick()` calls it ONCE at tick start (only when a
    * manager-kind schedule is due) and passes the value to every manager spawn, so the per-schedule
@@ -173,7 +174,10 @@ export class Scheduler {
     let liveManagers = this.deps.db.countLiveScheduledManagers();
     let liveAuditors = this.deps.db.countLiveAuditors(); // auditors (both kinds) — their OWN budget
 
-    for (const s of due) {
+    let heldBack = 0;
+    for (const [index, s] of due.entries()) {
+      // @decision 2fb82187 — re-read before EACH item: a pause that arrives mid-pass leaves the rest due.
+      if (this.deps.control.isGloballyPaused()) { heldBack += due.length - index; break; }
       const isAuditor = s.kind === "auditor" || s.kind === "workspace-auditor";
       // Budget gate (finding 3 + the auditor split): managers and auditors each defer against their OWN
       // count. `continue` (not `break`) so hitting one budget never blocks the other kind later in the list;
@@ -233,10 +237,15 @@ export class Scheduler {
         }
         continue;
       }
+      // What a refused start puts back: the row as it stands now, not as the pass first listed it.
+      const prior = this.deps.db.getSchedule(s.id) ?? s;
+      let claim: { cron: string; lastFiredAt: string; nextFireAt: string } | undefined;
       try {
         // Finding 2 — claim the slot FIRST: advance next_fire_at before any side effect, so a
         // failed spawn/event can't leave the slot un-advanced and re-fire (double-spawn) next tick.
-        this.deps.db.markFired(s.id, now.toISOString(), nextFireAt(s.cron, now));
+        const next = nextFireAt(s.cron, now);
+        this.deps.db.markFired(s.id, now.toISOString(), next);
+        claim = { cron: prior.cron, lastFiredAt: now.toISOString(), nextFireAt: next };
         // P5/B6: route by the schedule's kind. An "auditor" schedule spawns the dev read-and-file-only
         // Platform Auditor (startAuditor — role locked to "auditor"); a "workspace-auditor" schedule spawns
         // the end-user suggest-only Workspace Auditor (startWorkspaceAuditor — role locked to
@@ -252,6 +261,7 @@ export class Scheduler {
         const spawned = await startFn(s.agentId, s.prompt, {
           spawnHumanAuthorized: scheduleCreatedByIsHuman(s),
           ...(!isAuditor && managerStaleness ? { deployStaleness: managerStaleness } : {}),
+          beforeStart: () => this.deps.control.assertStartNotPaused(),
         });
         this.deps.db.appendEvent({
           id: randomUUID(), ts: now.toISOString(),
@@ -261,6 +271,17 @@ export class Scheduler {
         // Count the spawn against the budget for ITS kind (auditors have their own; see above).
         if (isAuditor) liveAuditors++; else liveManagers++;
       } catch (e) {
+        if (e instanceof SpawnHaltedError && e.haltCause === "pause") {
+          // @decision 2fb82187 — a refused start is no failure: undo the claim so the item stays due.
+          heldBack++;
+          try {
+            if (claim) this.deps.db.restoreScheduleClaim(s.id, claim, prior);
+          } catch (undoError) {
+            // eslint-disable-next-line no-console
+            console.error(`[scheduler] schedule ${s.id} was held back by the pause but its claim could not be undone; it counts as fired:`, (undoError as Error).message);
+          }
+          continue;
+        }
         // Durable failure record (mirror of the schedule_fired success event): a spawn that throws used to
         // ONLY stderr-log, so a cadence could silently never run with no surfaced reason. Emit a queryable
         // `schedule_fire_failed` event so the failure is visible (listEvents) like a successful fire. No
@@ -281,6 +302,8 @@ export class Scheduler {
         console.error(`[scheduler] schedule ${s.id} (${s.cron}) failed to fire:`, (e as Error).message);
       }
     }
+    // eslint-disable-next-line no-console
+    if (heldBack > 0) console.error(`[scheduler] paused mid-pass: ${heldBack} due schedule(s) held back`);
   }
 
   /**

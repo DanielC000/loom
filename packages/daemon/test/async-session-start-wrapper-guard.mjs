@@ -153,8 +153,8 @@ check(`service.ts's allowlisted self-calls exist (positive control, ${serviceAll
 
 // ---- the production wiring of the seams that merely share a name must go through the wrapper ----
 const idx = stripComments(fs.readFileSync(path.join(SRC_DIR, "index.ts"), "utf8"));
-check("index.ts: the Scheduler's startManager seam is wired to startManagerWithPrefetch", /startManager:\s*\([^)]*\)\s*=>\s*sessions\.startManagerWithPrefetch\(/.test(idx));
-check("index.ts: both the poll and event-trigger spawn seams are wired to startNewWithPrefetch", (idx.match(/spawn:\s*\(agentId,\s*kickoffPrompt\)\s*=>\s*sessions\.startNewWithPrefetch\(/g) ?? []).length === 2);
+check("index.ts: the Scheduler's startManager seam is wired to startManagerWithPrefetch and forwards beforeStart", /startManager:\s*\([^)]*\)\s*=>\s*sessions\.startManagerWithPrefetch\([^}]*beforeStart:\s*opts\?\.beforeStart\s*\}/.test(idx));
+check("index.ts: both the poll and event-trigger spawn seams are wired to startNewWithPrefetch and forward beforeStart", (idx.match(/spawn:\s*\(agentId,\s*kickoffPrompt,\s*opts\)\s*=>\s*sessions\.startNewWithPrefetch\(agentId,\s*\{\s*kickoffPrompt,\s*beforeStart:\s*opts\?\.beforeStart\s*\}\)/g) ?? []).length === 2);
 
 console.log(failures === 0 ? "\n✅ ALL PASS — every async session start goes through a *WithPrefetch wrapper." : `\n❌ ${failures} FAILURE(S).`);
 process.exit(failures === 0 ? 0 : 1);

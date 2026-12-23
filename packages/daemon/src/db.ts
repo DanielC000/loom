@@ -11768,6 +11768,21 @@ export class Db {
       .run(lastIso, nextIso, id);
   }
   /**
+   * Undo a {@link markFired} claim whose start was refused. Writes only while the row still holds that claim.
+   * @decision 2fb82187 — one compare-and-set statement: an edit, disable or delete made since the claim wins.
+   */
+  restoreScheduleClaim(
+    id: string,
+    claim: { cron: string; lastFiredAt: string; nextFireAt: string },
+    prior: Pick<Schedule, "lastFiredAt" | "nextFireAt" | "lastDeferredAt" | "lastDeferredReason">,
+  ): void {
+    this.db.prepare(
+      "UPDATE schedules SET last_fired_at = ?, next_fire_at = ?, last_deferred_at = ?, last_deferred_reason = ? " +
+      "WHERE id = ? AND enabled = 1 AND cron = ? AND last_fired_at = ? AND next_fire_at = ?",
+    ).run(prior.lastFiredAt ?? null, prior.nextFireAt, prior.lastDeferredAt ?? null, prior.lastDeferredReason ?? null,
+      id, claim.cron, claim.lastFiredAt, claim.nextFireAt);
+  }
+  /**
    * Record a deferral TRANSITION (card 53edd8d5): the caller (Scheduler.tick()) calls this only when the
    * schedule is newly blocked or the block's reason changed since last tick — never once per tick for a
    * still-deferred-same-reason schedule, so `last_deferred_at` reads as "deferred since the start of the
@@ -12023,6 +12038,14 @@ export class Db {
   claimPollJob(id: string, nextPollAt: string): void {
     this.db.prepare("UPDATE poll_jobs SET next_poll_at = ? WHERE id = ?").run(nextPollAt, id);
   }
+  /**
+   * Undo a {@link claimPollJob} whose start was held back. Writes only while the row still holds that claim.
+   * @decision 2fb82187 — one compare-and-set statement: a disable or delete made since the claim wins.
+   */
+  restorePollClaim(id: string, claimedNextPollAt: string, priorNextPollAt: string): void {
+    this.db.prepare("UPDATE poll_jobs SET next_poll_at = ? WHERE id = ? AND enabled = 1 AND next_poll_at = ?")
+      .run(priorNextPollAt, id, claimedNextPollAt);
+  }
   /** Record a SUCCESSFUL poll: advance next_poll_at, persist the new cursor snapshot, reset the backoff
    *  counter and any prior error. */
   markPolled(id: string, patch: { lastPolledAt: string; nextPollAt: string; cursorJson: string | null }): void {
@@ -12095,6 +12118,20 @@ export class Db {
     } else {
       this.db.prepare("UPDATE event_triggers SET last_seq = ? WHERE id = ?").run(lastSeq, id);
     }
+  }
+  /**
+   * Undo an {@link advanceEventTriggerSeq} claim whose start was refused. Writes only while the row still
+   * holds that claim.
+   * @decision 2fb82187 — one compare-and-set statement: a disable or delete made since the claim wins.
+   */
+  restoreEventTriggerClaim(
+    id: string,
+    claim: { lastSeq: number; lastFiredAt: string },
+    prior: { lastSeq: number; lastFiredAt?: string | null },
+  ): void {
+    this.db.prepare(
+      "UPDATE event_triggers SET last_seq = ?, last_fired_at = ? WHERE id = ? AND enabled = 1 AND last_seq = ? AND last_fired_at = ?",
+    ).run(prior.lastSeq, prior.lastFiredAt ?? null, id, claim.lastSeq, claim.lastFiredAt);
   }
 
   // --- webhook endpoints (inbound webhook receiver, agent-tooling epic P5b, card 8fbedcac) ---
