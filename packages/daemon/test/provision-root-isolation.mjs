@@ -35,6 +35,13 @@ const FAKE = `
 import fs from "node:fs";
 import path from "node:path";
 const [name, ...argv] = process.argv.slice(2);
+// the exact questions asked before an install (provision-npmrc.mjs covers them); any other run is logged below
+const question = name + " " + argv.filter((arg, i) => i > 0 || arg !== "--ignore-workspace").join(" ");
+if (question === "yarn --version") { console.log("1.22.22"); process.exit(0); }
+if (["pnpm config get modules-dir", "pnpm config get virtual-store-dir", "yarn config get yarn-offline-mirror"].includes(question)) {
+  console.log("undefined");
+  process.exit(0);
+}
 const cwd = process.cwd();
 const isolated = argv[0] === "--ignore-workspace";
 const command = argv[isolated ? 1 : 0];

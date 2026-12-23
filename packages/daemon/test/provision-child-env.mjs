@@ -32,6 +32,13 @@ const FAKE = `
 import fs from "node:fs";
 import path from "node:path";
 const [name, ...argv] = process.argv.slice(2);
+// the exact questions asked before an install (provision-npmrc.mjs covers them); any other run is logged below
+const question = name + " " + argv.filter((arg, i) => i > 0 || arg !== "--ignore-workspace").join(" ");
+if (question === "yarn --version") { console.log("1.22.22"); process.exit(0); }
+if (["pnpm config get modules-dir", "pnpm config get virtual-store-dir", "yarn config get yarn-offline-mirror"].includes(question)) {
+  console.log("undefined");
+  process.exit(0);
+}
 fs.appendFileSync("calls.log", [name, ...argv].join(" ") + "\\n");
 const phase = argv.includes("build") ? "build" : "install";
 const names = ${JSON.stringify(NAMES)};
@@ -123,6 +130,10 @@ for (const manager of ["pnpm", "npm", "yarn"]) {
     check(`${manager} ${phase}: registry tokens, proxy, PATH and ordinary names arrive (lost: ${lost.join(",") || "none"})`,
       lost.length === 0);
   }
+  // the stand-in logs whatever it does not answer, so a question nobody expects shows here
+  const ran = read(path.join(dir, "calls.log")).trim().split("\n");
+  check(`${manager}: only installs and builds were logged (${ran.join(" | ")})`,
+    ran.every((line) => /^(?:npm (?:ci|install|run build --if-present)|pnpm (?:install --frozen-lockfile --prefer-offline|build)|yarn (?:install --immutable|build))$/.test(line)));
 }
 
 // --- the filter's case rule follows the platform's ---

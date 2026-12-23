@@ -15,7 +15,8 @@ export type Read = <T>(folder: string, op: () => Promise<T>) => Promise<T>;
 /** Text from outside the worktree headed for a log: no control characters, no URL or token credentials. */
 export function scrub(text: string): string {
   return text
-    .replace(/[\u0000-\u001f\u007f-\u009f]/g, "")
+    // line separators and bidirectional overrides too: either can disguise what a line says
+    .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, "")
     .replace(/\/\/[^/\s"']*@/g, "//***@")
     .replace(/(_authToken|_auth|_password)(\s*=\s*)\S+/gi, "$1$2***");
 }

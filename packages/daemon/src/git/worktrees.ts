@@ -19,8 +19,11 @@ import { checkTitleHtmlEntities, CONVENTIONAL_TYPES } from "../tasks/title-guard
 import { mergeCommitBlocksLinearization, MAX_MERGE_COMMITS_CHECKED } from "./merge-linearization.js";
 import { readHeadShaAndBranch } from "./mainline-watch.js";
 import { compileGlob } from "../glob-match.js";
+import { askedSettingsReason, managerCommand, type Ask, type AskResult } from "./provision-ask.js";
 import { linkedInstallReason, linkedNodeModulesReason } from "./provision-links.js";
 import { installEnv, planProvision, provisionEnv, type PackageManager } from "./provision-root.js";
+import { isPassedToInstall } from "./provision-npm-env.js";
+import { scrub } from "./provision-reads.js";
 import { killGateProcessTree } from "../orchestration/gate-runner.js";
 import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-plan.js";
 import { inProgressOpName, inProgressOpRemedy, type GitOperation, type InProgressGitOp } from "./in-progress-op.js";
@@ -732,6 +735,9 @@ const PROVISION_BUILD_TIMEOUT_MS = 180_000;
 export interface ProvisionDeps {
   provision?: (worktreePath: string, timeoutMs: number, manager: PackageManager, isolationArg?: string) => Promise<{ ok: boolean; reason?: string }>;
   timeoutMs?: number;
+  /** Runs the questions about a manager's settings. With `provision` injected and no `ask`, none is asked:
+   *  the questions are runs of the manager too. */
+  ask?: Ask;
   /**
    * Injectable seam for the MONOREPO BUILD step — only invoked after a successful install, and only
    * when {@link isWorkspaceMonorepo} detects a workspace root. Defaults to the real bounded runner for
@@ -811,7 +817,9 @@ export async function stopInstallTree(
  */
 async function runBoundedInstall(
   command: string, worktreePath: string, timeoutMs: number, label: string = command,
-): Promise<{ ok: boolean; reason?: string; timedOut?: boolean }> {
+  /** For a command whose output is read: settle once its output is complete, not just on its exit. */
+  { untilClose = false }: { untilClose?: boolean } = {},
+): Promise<AskResult & { reason?: string }> {
   const resolvedEnv = await installEnv(process.env, worktreePath);
   // never spawn with an empty PATH: a POSIX shell reads it as the current directory
   if (resolvedEnv.refusal) return { ok: false, reason: resolvedEnv.refusal };
@@ -825,11 +833,12 @@ async function runBoundedInstall(
       detached: process.platform !== "win32",
     });
     let tail = "";
-    child.stdout?.on("data", (d) => { tail = appendTail(tail, d); });
+    let stdout = "";
+    child.stdout?.on("data", (d) => { tail = appendTail(tail, d); stdout = appendTail(stdout, d); });
     child.stderr?.on("data", (d) => { tail = appendTail(tail, d); });
     const closed = new Promise<void>((done) => child.once("close", () => done()));
     let settled = false;
-    const done = (r: { ok: boolean; reason?: string; timedOut?: boolean }) => {
+    const done = (r: AskResult & { reason?: string }) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
@@ -840,13 +849,16 @@ async function runBoundedInstall(
       void stopInstallTree(child, closed).then((gone) => resolve({
         ok: false,
         timedOut: true,
+        unconfirmed: !gone,
         reason: `${label} exceeded ${timeoutMs}ms (${gone
           ? "process tree killed"
           : "killed, but its process tree could not be confirmed dead: something may still be running in the worktree"})${formatTail(tail)}`,
       }));
     }, timeoutMs);
     child.on("error", (e) => done({ ok: false, reason: e.message }));
-    child.on("exit", (code) => done(code === 0 ? { ok: true } : { ok: false, reason: `${label} exited ${code ?? "null"}${formatTail(tail)}` }));
+    child.on(untilClose ? "close" : "exit", (code) => done(code === 0
+      ? { ok: true, stdout }
+      : { ok: false, code, reason: `${label} exited ${code ?? "null"}${formatTail(tail)}` }));
   });
 }
 
@@ -855,7 +867,7 @@ async function runBoundedInstall(
 function pnpmInstall(
   worktreePath: string, timeoutMs: number, _manager?: PackageManager, isolationArg?: string,
 ): Promise<{ ok: boolean; reason?: string }> {
-  const command = `pnpm ${isolationArg ? `${isolationArg} ` : ""}install --frozen-lockfile --prefer-offline`;
+  const command = managerCommand("pnpm", isolationArg, "install --frozen-lockfile --prefer-offline");
   return runBoundedInstall(command, worktreePath, timeoutMs, "pnpm install");
 }
 
@@ -884,7 +896,7 @@ async function npmInstall(worktreePath: string, timeoutMs: number): Promise<{ ok
  * yarn version on the spawn hot path. Mirrors {@link pnpmInstall}'s best-effort + bounded posture.
  */
 function yarnInstall(worktreePath: string, timeoutMs: number): Promise<{ ok: boolean; reason?: string }> {
-  return runBoundedInstall("yarn install --immutable", worktreePath, timeoutMs);
+  return runBoundedInstall(managerCommand("yarn", undefined, "install --immutable"), worktreePath, timeoutMs);
 }
 
 /** Real bounded installer per detected package manager. The {@link ProvisionDeps.provision} seam overrides this. */
@@ -985,13 +997,24 @@ export async function provisionWorktreeDeps(worktreePath: string, deps: Provisio
   }
   // @decision ba498d47 — never run a manager over a linked `node_modules` anywhere, or a link that leads out
   // of the worktree, and never remove the link: a manager writes or deletes through it into its target.
-  const refusal = (await installEnv(process.env, worktreePath)).refusal ?? await linkedInstallReason(worktreePath);
+  const resolved = await installEnv(process.env, worktreePath);
+  const timeoutMs = deps.timeoutMs ?? PROVISION_TIMEOUT_MS;
+  const ask: Ask | null = deps.ask ?? (deps.provision ? null
+    : (command, ms) => runBoundedInstall(command, worktreePath, ms, command, { untilClose: true }));
+  // @decision 4b4d0194 — ask the manager only after the link checks pass: asking runs it in the worktree.
+  const refusal = resolved.refusal ?? await linkedInstallReason(worktreePath)
+    ?? await askedSettingsReason(manager, plan.isolationArg, worktreePath, resolved.env, ask, timeoutMs);
   if (refusal) {
     logProvisionFailure("install", manager, worktreePath, refusal, logProvisionStart("install", manager, worktreePath));
     return;
   }
+  // names only: a value may be a token
+  const withheld = Object.keys(process.env).filter((key) => !isPassedToInstall(key)).sort();
+  if (withheld.length > 0) {
+    // eslint-disable-next-line no-console
+    console.log(`[worktree:provision:WITHHELD] ${manager} for ${worktreePath} runs without ${scrub(withheld.join(", "))}`);
+  }
   const { isolationArg } = plan;
-  const timeoutMs = deps.timeoutMs ?? PROVISION_TIMEOUT_MS;
   const run = deps.provision ?? INSTALLERS[manager];
   let installOk = false;
   const installStartedAt = logProvisionStart("install", manager, worktreePath);

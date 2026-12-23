@@ -4,6 +4,8 @@ import { readBoundedRegularFile } from "../fs-bounded-read.js";
 import { isAnthropicSpawnEnvKey } from "../pty/anthropic-env-key.js";
 import { isOpenAiSpawnEnvKey } from "../pty/resolve-bin.js";
 import { isAlwaysScrubbedEnvKey, isClaudeConfigDirEnvKey } from "../pty/spawn-env-scrub.js";
+import { isPassedToInstall, isYarnProtection, RESTATED_DEFAULTS } from "./provision-npm-env.js";
+import { npmrcAboveRefusal } from "./provision-npmrc.js";
 import { gatedReader, PlanStopped, scrub, type Read } from "./provision-reads.js";
 import { isHarmlessYarnVariable, yarnRcRefusal, yarnUserRcFiles, yarnUserRcRefusal } from "./provision-yarnrc.js";
 
@@ -96,6 +98,12 @@ async function walk(
   // past a directory of that name and takes the nearest one above as the project.
   if ((await kind(path.join(worktreePath, "package.json"), read)) !== "file") {
     return { action: "skip", reason: "no package.json beside the lockfile, so there is nothing to provision" };
+  }
+  // @decision 4b4d0194 — yarn reads `.npmrc` in every folder above; its answer does not show what one there
+  // makes it run.
+  if (manager === "yarn") {
+    const reason = await npmrcAboveRefusal(await above(worktreePath, read), env, read);
+    if (reason) return { action: "refuse", reason };
   }
   if (manager === "pnpm") {
     // pnpm takes only a FILE as its workspace manifest, here as above.
@@ -233,7 +241,7 @@ export async function installEnv(
   base: NodeJS.ProcessEnv, worktreePath: string, platform: string = process.platform,
   timeoutMs: number = PATH_RESOLVE_TIMEOUT_MS,
 ): Promise<{ env: NodeJS.ProcessEnv; refusal: string | null }> {
-  const env = provisionEnv(base, platform);
+  const env: NodeJS.ProcessEnv = { ...provisionEnv(base, platform), ...RESTATED_DEFAULTS };
   const [key] = searchPathKeys(env, platform);
   let late = 0;
   if (key !== undefined && env[key]) {
@@ -259,20 +267,21 @@ export async function installEnv(
 
 /**
  * The environment of an install or a build: `base` without the Loom, model-billing and engine-credential
- * names, and without the variables that move a manager's root or settings out of the worktree. pnpm takes its
- * workspace from `NPM_CONFIG_WORKSPACE_DIR` over anything it finds, and yarn takes any setting from
- * `YARN_<NAME>`, so those pass on the same rule as an rc line above the worktree. Registry tokens and proxies
- * pass. `PATH` keeps only its absolute entries, under one spelling: the one Node's spawn would pick (the
- * first in sorted order).
+ * names, and without the variables that move a manager's root or writes out of the worktree. yarn takes any
+ * setting from `YARN_<NAME>`, so those pass on the same rule as an rc line above the worktree, or when they
+ * switch a protection on; `npm_config_*` and `pnpm_config_*` pass but for a closed list
+ * (`provision-npm-env.ts`). Registry tokens and proxies pass. `PATH` keeps only its absolute entries, under one
+ * spelling: the one Node's spawn would pick (the first in sorted order).
  *
  * @decision ba498d47 — a repository's scripts run here: never pass them a Loom or billing name, never let the
  * `LOOM_PASS_*` hatches apply, and never let a program be looked up in the worktree.
  */
 export function provisionEnv(base: NodeJS.ProcessEnv, platform: string = process.platform): NodeJS.ProcessEnv {
-  const env = Object.fromEntries(Object.entries(base).filter(([key]) => {
-    if (isWithheldFromInstall(key, platform)) return false;
-    if (/^npm_config_workspace_dir$/i.test(key)) return false;
-    return !/^yarn_/i.test(key) || isHarmlessYarnVariable(key.slice("yarn_".length));
+  const env = Object.fromEntries(Object.entries(base).filter(([key, value]) => {
+    if (isWithheldFromInstall(key, platform) || !isPassedToInstall(key)) return false;
+    if (!/^yarn_/i.test(key)) return true;
+    const setting = key.slice("yarn_".length);
+    return isHarmlessYarnVariable(setting) || isYarnProtection(setting, value ?? "");
   }));
   const [path, ...others] = searchPathKeys(env, platform);
   if (path !== undefined) env[path] = absoluteSearchPath(env[path] ?? "", platform);

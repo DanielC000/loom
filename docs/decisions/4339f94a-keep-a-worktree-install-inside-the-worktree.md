@@ -55,8 +55,7 @@ Until its own card lands, the Rust port has three of the flaws fixed here: a `pn
 
 ## Open gaps, shared with Rust
 
-- **yarn 1 reads `.npmrc` from the directories above, and neither side looks at them.** Measured: `yarn-offline-mirror` plus `yarn-offline-mirror-pruning` in a parent `.npmrc` deleted another project's tarball. A fix needs its own allow list for `.npmrc` under yarn.
-- **yarn 1 reads `npm_config_*` variables too.** Measured: `npm_config_yarn_offline_mirror` plus `..._pruning` passes the filter and deletes. These come from the daemon's own environment, not from a folder above.
+- `.npmrc` files and `npm_config_*` variables are handled by `4b4d0194`.
 - The node that runs yarn may not be the daemon's, so its `etc/yarnrc` can be missed when `PREFIX` is unset.
 - Rust's named gaps apply as well: Berry not run, a workspace named by another file, a workspace file that appears during an install, a repository script that installs again, a `packageManager` field above.
 
