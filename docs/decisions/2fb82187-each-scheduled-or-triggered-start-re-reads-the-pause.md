@@ -25,7 +25,7 @@ The global pause (`isGloballyPaused()`; a kill-all latches it) is read before ea
 
 - **Per-manager pauses.** None of the three reads them, except for a stopped worker target (`4bd01bb0`). So a trigger or poll can still wake, or give a turn to, a paused manager (also through the second-live-manager redirect), and a schedule can start a new manager for an agent whose manager is paused and stopped.
 - **The usage-limit gate** is still read once per pass.
-- **Webhooks** for targets that are not workers have no pause check; a separate card.
+- **Webhooks** are refused at the ingress before anything is accepted, with `beforeStart` for a hold that arrives during a spawn's reads (`6e1cfac5`).
 
 ## Named limits
 

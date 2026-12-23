@@ -4579,6 +4579,9 @@ export interface WebhookEndpointMetadata {
   enabled: boolean;
   createdAt: string;
   lastFiredAt: string | null;
+  /** Requests refused with a 503 while paused or held; retries count. */
+  pauseRefusedCount: number;
+  pauseRefusedAt: string | null;
 }
 
 // "cancelled" (card feat(orchestration): question_cancel + dismiss) is a FOURTH terminal state reachable

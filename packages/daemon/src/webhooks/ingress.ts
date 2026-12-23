@@ -32,7 +32,21 @@ export const WEBHOOK_BODY_LIMIT = 1024 * 1024;
  *  not spawn unbounded sessions. A per-endpoint override is a reasonable future seam, not v1. */
 const DEFAULT_SPAWN_RATE_PER_MIN = 10;
 
+/** `Retry-After` of the paused 503. Kept well under the signature timestamp tolerance, so a sender that repeats the
+ *  same signed request is still in time after a short pause.
+ *  @decision 6e1cfac5 — never raise it to the tolerance window or above. */
+export const PAUSED_RETRY_AFTER_SEC = 60;
+
+type DeliveryHold = { since: string | null };
+
+/** Thrown by a spawn delivery's `beforeStart`: the hold arrived after the sender was answered. */
+class HeldStart extends Error {
+  constructor(readonly hold: DeliveryHold) { super("webhook start held"); }
+}
+
 export interface WebhookIngressDb {
+  releaseWebhookDelivery: Db["releaseWebhookDelivery"];
+  recordWebhookPauseRefusal: Db["recordWebhookPauseRefusal"];
   getWebhookEndpointByPath: Db["getWebhookEndpointByPath"];
   hasWebhookDelivery: Db["hasWebhookDelivery"];
   recordWebhookDelivery: Db["recordWebhookDelivery"];
@@ -57,6 +71,8 @@ export interface WebhookIngressDeps {
    *  Kept OUTSIDE the `sessions` Pick above (not widened onto it) so no existing test double that builds
    *  its own `sessions` stub is forced to implement a method it never needed. */
   resolveWakeTarget?: (sessionId: string) => { sessionId: string; redirectedFrom?: string };
+  /** Prod-wired to `SessionService.webhookDeliveryHold`. Read only after the signature was verified. */
+  deliveryHold?: (endpoint: WebhookEndpointRow) => DeliveryHold | undefined;
   /** Envelope key file override — test seam only (mirrors connections/store.ts's `keyPath`). */
   keyPath?: string;
   /** Injectable per-endpoint spawn-rate limiter — test seam (mirrors createRemoteRateLimiter's own shape
@@ -149,7 +165,13 @@ async function fireWebhookTarget(deps: WebhookIngressDeps, endpoint: WebhookEndp
     // The one async spawn entry: it prefetches the manager deploy-staleness notice and the opt-in current-plan
     // block (role-gated, best-effort) before the synchronous spawn.
     try {
-      await deps.sessions.startNewWithPrefetch(endpoint.agentId!, { kickoffPrompt: kickoff });
+      await deps.sessions.startNewWithPrefetch(endpoint.agentId!, {
+        kickoffPrompt: kickoff,
+        beforeStart: () => {
+          const hold = deps.deliveryHold?.(endpoint);
+          if (hold) throw new HeldStart(hold);
+        },
+      });
     } catch (e) {
       // @decision b8196f51 — redirect a refused spawn (a live holder already exists) to that holder as
       // a message instead of letting the throw drop the payload. Any other throw is rethrown unchanged.
@@ -198,6 +220,19 @@ export function registerWebhookIngress(app: FastifyInstance, deps: WebhookIngres
   // the daemon notices without the log line repeating on every single delivery.
   const legacyFormatWarned = new Set<string>();
 
+  // Best-effort: a counter that cannot be written never changes the answer. One log line per endpoint per pause.
+  const countRefusal = (endpoint: WebhookEndpointRow, nowIso: string, hold: DeliveryHold): void => {
+    try {
+      if (deps.db.recordWebhookPauseRefusal(endpoint.id, nowIso, hold.since) === 1) {
+        // eslint-disable-next-line no-console
+        console.warn(`[webhook] endpoint ${endpoint.id} is refusing deliveries while paused or held`);
+      }
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error(`[webhook] endpoint ${endpoint.id} failed to count a refused delivery:`, (e as Error).message);
+    }
+  };
+
   app.register(async (instance) => {
     // RAW-body capture (must-fix): overrides the JSON parser ONLY within this encapsulated plugin — HMAC
     // is computed over these EXACT bytes, never a re-serialized req.body (the #1 webhook-verify bug: a
@@ -239,6 +274,14 @@ export function registerWebhookIngress(app: FastifyInstance, deps: WebhookIngres
       // dropped, never a second spawn.
       if (deps.db.hasWebhookDelivery(endpoint.id, deliveryId)) {
         return reply.code(200).send({ ok: true, duplicate: true });
+      }
+
+      // @decision 6e1cfac5 — refuse BEFORE the rate cap, the cooldown and the dedupe row: a refused delivery
+      // spends nothing, so the same one sent again later starts once.
+      const hold = deps.deliveryHold?.(endpoint);
+      if (hold) {
+        countRefusal(endpoint, nowIso, hold);
+        return reply.code(503).header("Retry-After", String(PAUSED_RETRY_AFTER_SEC)).send({ error: "delivery is paused, retry later" });
       }
 
       // Per-endpoint spawn-rate cap (must-fix), checked BEFORE the dedupe row is written (card 07af871d):
@@ -289,6 +332,18 @@ export function registerWebhookIngress(app: FastifyInstance, deps: WebhookIngres
       deps.db.recordWebhookDelivery(endpoint.id, deliveryId, nowIso, cutoffIso);
 
       fireWebhookTarget(deps, endpoint, kickoff, nowIso).catch((err) => {
+        // @decision 6e1cfac5 — a hold that arrived after the answer is no failure: give up only this claim.
+        if (err instanceof HeldStart) {
+          try {
+            deps.db.releaseWebhookDelivery(endpoint.id, deliveryId, nowIso);
+          } catch (releaseErr) {
+            // eslint-disable-next-line no-console
+            console.error(`[webhook] endpoint ${endpoint.id} failed to release a held delivery's claim:`, (releaseErr as Error).message);
+          }
+          // Counted at the time of the refusal: the request arrived before the pause, which would restart the count.
+          countRefusal(endpoint, new Date(now()).toISOString(), err.hold);
+          return;
+        }
         // A failed fire (resume/startNew throwing, or enqueueStdin/enqueueDurableNudge reporting a drop —
         // see fireWebhookTarget's own doc) must not leave this delivery permanently deduped for the rest of
         // the retention window (card 72c58b1c) — undo the row recorded above so a genuine redelivery of the

@@ -1042,6 +1042,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     db: deps.db, sessions: deps.sessions, pty: deps.pty,
     resolveWakeTarget: typeof deps.sessions.resolveWakeDeliveryTarget === "function"
       ? (id) => deps.sessions.resolveWakeDeliveryTarget(id) : undefined,
+    deliveryHold: typeof deps.sessions.webhookDeliveryHold === "function"
+      ? (endpoint) => deps.sessions.webhookDeliveryHold(endpoint) : undefined,
   });
 
   // --- Single-process mode (Releases v1, Part 1): serve the PREBUILT web viewport from the daemon's own

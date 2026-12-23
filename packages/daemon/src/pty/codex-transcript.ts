@@ -48,7 +48,7 @@ export type { TranscriptTurn };
  *  same knob {@link realCodexHome} documents (a real per-worker override is empirically broken; see its
  *  own doc) governs this lookup root too, rather than a second, independently-hardcoded `os.homedir()`
  *  call that could silently drift from it. */
-function codexSessionsRoot(): string {
+export function codexSessionsRoot(): string {
   return path.join(realCodexHome(), "sessions");
 }
 

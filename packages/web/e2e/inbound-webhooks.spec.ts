@@ -121,6 +121,20 @@ test.describe("inbound webhooks settings", () => {
     await expect(row.getByTestId("webhook-last-fired")).not.toHaveText("never");
     await expect(row.getByText("enabled", { exact: true })).toBeVisible();
 
+    // Under the owner's global pause a signed delivery is told to retry, and the row says so.
+    await expect(row.getByTestId("webhook-pause-refused")).toHaveCount(0);
+    await fetch(`${loomDaemon.baseURL}/api/orchestration/pause`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+    try {
+      const held = await postGeneric(url, secret, { event: "while_paused" });
+      expect(held.status).toBe(503);
+      expect(held.headers.get("retry-after")).toBe("60");
+    } finally {
+      // The daemon is shared with every other spec: never leave it paused.
+      await fetch(`${loomDaemon.baseURL}/api/orchestration/resume`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+    }
+    await page.reload();
+    await expect(row.getByTestId("webhook-pause-refused")).toContainText("1 request refused while paused or held");
+
     // Disable: the row and REST flip, and a correctly signed delivery is now refused with a 404.
     await row.getByRole("button", { name: "Disable" }).click();
     await expect(row.getByText("disabled", { exact: true })).toBeVisible();

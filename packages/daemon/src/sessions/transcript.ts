@@ -13,13 +13,16 @@ import {
   readTranscript as claudeReadTranscript,
   parseTranscriptFile as claudeParseTranscriptFile,
   TOOL_RESULT_BODY_CAP,
+  claudeProjectsRoot,
 } from "../pty/claude-transcript.js";
+import { codexRolloutArchiveRoot } from "../pty/codex-rollout-archive.js";
 import {
   resolveTranscriptFile as codexResolveTranscriptFile,
   transcriptExists as codexTranscriptExists,
   readTranscript as codexReadTranscript,
   parseTranscriptFile as codexParseTranscriptFile,
   snapshotTranscript as codexSnapshotTranscript,
+  codexSessionsRoot,
 } from "../pty/codex-transcript.js";
 import type { TranscriptParseOpts } from "../pty/adapter.js";
 
@@ -59,9 +62,12 @@ interface TranscriptOps {
   read(cwd: string, engineSessionId: string, opts?: TranscriptParseOpts): TranscriptTurn[];
   parse(file: string, opts?: TranscriptParseOpts): TranscriptTurn[];
   snapshot(cwd: string, engineSessionId: string, projectId: string, sessionId: string): boolean;
+  /** The directories {@link exists} searches: `main` is there whenever the harness has run; `archive` may not be. */
+  roots(): { main: string; archive?: string };
 }
 
 const claudeOps: TranscriptOps = {
+  roots: () => ({ main: claudeProjectsRoot() }),
   resolve: claudeResolveTranscriptFile,
   exists: claudeEngineTranscriptExists,
   read: claudeReadTranscript,
@@ -69,6 +75,7 @@ const claudeOps: TranscriptOps = {
   snapshot: claudeSnapshotTranscript,
 };
 const codexOps: TranscriptOps = {
+  roots: () => ({ main: codexSessionsRoot(), archive: codexRolloutArchiveRoot() }),
   resolve: codexResolveTranscriptFile,
   exists: codexTranscriptExists,
   read: codexReadTranscript,
@@ -86,6 +93,21 @@ export function resolveTranscriptFile(cwd: string, engineSessionId: string, harn
 }
 export function engineTranscriptExists(cwd: string, engineSessionId: string, harness?: TranscriptHarness): boolean {
   return transcriptOpsFor(harness).exists(cwd, engineSessionId);
+}
+/** False only when the look worked and found nothing. A main root that cannot be read, a missing one too (a drive
+ *  that is away reads so), proves no absence; only the archive may be missing. Takes `cwd` as a name only. */
+export function engineTranscriptMayExist(cwd: string, engineSessionId: string, harness?: TranscriptHarness): boolean {
+  try {
+    if (engineTranscriptExists(cwd, engineSessionId, harness)) return true;
+    const { main, archive } = transcriptOpsFor(harness).roots();
+    fs.readdirSync(main); // throws into the catch below
+    if (archive) {
+      try { fs.readdirSync(archive); } catch (e) { return (e as NodeJS.ErrnoException).code !== "ENOENT"; }
+    }
+    return false;
+  } catch {
+    return true;
+  }
 }
 /**
  * THE shared "does this stored engine id name a resumable conversation" predicate: the id must pass

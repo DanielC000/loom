@@ -52,7 +52,7 @@ import { foreignRepoContext } from "../projects/foreign-repos.js";
 import { isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
 import { sessionScratchDir, isCodescapeEnabled, CODESCAPE_PROMPT_BLOCK_ASSET, readCodescapePromptBlockAsset, isLogMessageContentEnabled, isLoomDev, WORKTREES_DIR, projectWorkDirEnv, projectWorkDir, daemonHomeEnv } from "../paths.js";
 import { isValidEngineSessionId, untrustedFieldSignature, RESUME_INVALID_ENGINE_ID_ERROR } from "../pty/engine-session-id.js";
-import { engineTranscriptExists, readTranscript, snapshotTranscript, deleteArchivedTranscript, archivedTranscriptExists, archivedTranscriptPath } from "./transcript.js";
+import { engineTranscriptExists, engineTranscriptMayExist, readTranscript, snapshotTranscript, deleteArchivedTranscript, archivedTranscriptExists, archivedTranscriptPath } from "./transcript.js";
 import { isDurablyResumable, type RecycleSettleEarlyResult } from "./recycle-settle-reconcile.js";
 import type { HaltedRecycleEarlyResult } from "./halted-recycle-reconcile.js";
 import { deleteAgentCore } from "./delete-agent-core.js";
@@ -4729,15 +4729,60 @@ export class SessionService {
       }
     }
     // A webhook, event trigger or poll job reaches a stopped worker only here: a pause refuses it like any automatic start.
-    if (target?.role === "worker" && this.pauseRefusal(target.parentSessionId ?? target.id)) {
-      throw new Error("orchestration is paused: the stopped worker this wake targets was not resumed");
-    }
-    // @decision b4256302 — lifting the pause does not end a hold: only an explicit resume does.
-    if (target?.role === "worker" && this.db.isWorkerPauseStartBlocked(target.id)) {
-      throw new Error("the stopped worker this wake targets is held since a pause and is not resumed automatically");
-    }
+    const hold = target?.role === "worker" ? this.stoppedWorkerStartHold(target) : undefined;
+    if (hold === "paused") throw new Error("orchestration is paused: the stopped worker this wake targets was not resumed");
+    if (hold === "held") throw new Error("the stopped worker this wake targets is held since a pause and is not resumed automatically");
     this.resume(targetSessionId);
     return { sessionId: targetSessionId };
+  }
+
+  /** Why nothing automatic may start this stopped worker: a standing pause, or a hold left by one. */
+  private stoppedWorkerStartHold(worker: Session): "paused" | "held" | undefined {
+    if (this.pauseRefusal(worker.parentSessionId ?? worker.id)) return "paused";
+    // @decision b4256302 — lifting the pause does not end a hold: only an explicit resume does.
+    return this.db.isWorkerPauseStartBlocked(worker.id) ? "held" : undefined;
+  }
+
+  /**
+   * Set while an inbound webhook delivery must be refused for now, with the start of the pause in force (null for
+   * a hold that outlived it). Undefined when its sender is not asked to retry.
+   * @decision 6e1cfac5 — the ONE pause question for webhooks; never re-derive it in the ingress.
+   */
+  webhookDeliveryHold(endpoint: { mode: "wake" | "spawn"; targetSessionId: string | null; agentId: string | null }): { since: string | null } | undefined {
+    const target = endpoint.mode === "wake" && endpoint.targetSessionId ? this.db.getSession(endpoint.targetSessionId) : undefined;
+    const stoppedWorker = target?.role === "worker" && !this.pty.isAlive(target.id) ? target : undefined;
+    if (endpoint.mode === "wake") {
+      if (!target) return undefined;
+    } else if (!endpoint.agentId || !this.db.getAgent(endpoint.agentId)) return undefined;
+    let hold: { since: string | null } | undefined;
+    if (this.control.isGloballyPaused()) {
+      // By scope, not by position: an older manager pause is listed before a later global one.
+      hold = { since: this.control.standingPauses().find((p) => p.scope === "global")?.since ?? null };
+    } else if (stoppedWorker) {
+      const kind = this.stoppedWorkerStartHold(stoppedWorker);
+      if (kind) hold = { since: kind === "paused" ? this.control.standingPauses(stoppedWorker.parentSessionId ?? stoppedWorker.id)[0]?.since ?? null : null };
+    }
+    // Asked only when a hold applies: the transcript look scans the disk and must not run on an ordinary delivery.
+    // A live target is never exempt: whatever its marks say, a delivery would give it a turn.
+    if (hold && stoppedWorker && !this.stoppedWorkerCanComeBack(stoppedWorker)) return undefined;
+    return hold;
+  }
+
+  /**
+   * Whether this stopped worker can still be started, now or later: the durable marks and one look for its
+   * transcript, never the worktree (a drive can be away for a moment). The stored resumability "dead" is not
+   * read: it is sticky, and may date from such a moment.
+   * @decision 6e1cfac5 — narrower than the wake's own refusal ({@link stoppedWorkerStartHold}) on purpose:
+   * that one says "do not start it", this one "is it worth a sender trying again".
+   */
+  private stoppedWorkerCanComeBack(worker: Session): boolean {
+    if (this.db.isWorkerRetirementActive(worker.id) || isSupersededByRecycle(this.db, worker.id)
+      || this.db.hasWorkerEventKind(worker.id, "recycle_successor_retired")) return false;
+    // A held worker that no list names any more (replaced by a respawn, or its card is done): nothing automatic
+    // starts it again. `worker_resume` still can for a done card, but its sender is not asked to wait for that.
+    if (this.db.isWorkerPauseStartBlocked(worker.id) && !this.db.isWorkerPauseHeld(worker.id)) return false;
+    if (!isValidEngineSessionId(worker.engineSessionId)) return false;
+    return engineTranscriptMayExist(worker.cwd, worker.engineSessionId, worker.harness);
   }
 
   /**

@@ -191,7 +191,7 @@ function rememberResolvedPath(engineSessionId: string, filePath: string): void {
  * @decision a92a0913 — NOT simply `path.join(claudeConfigHome(), "projects")`: unlike `claudeJsonPath`,
  * the UNSET fallback nests one level deeper, under `.claude/` — never drop that nesting to "simplify".
  */
-function claudeProjectsRoot(): string {
+export function claudeProjectsRoot(): string {
   return path.join(claudeUserSettingsDir(), "projects");
 }
 

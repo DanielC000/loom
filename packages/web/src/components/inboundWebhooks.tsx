@@ -203,6 +203,11 @@ function EndpointRow({ endpoint: e, target, toggling, deleting, onToggle, onDele
       <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", fontSize: fs.sm, color: color.text3 }}>
         <span>{e.mode === "wake" ? "wakes" : "spawns"} <span style={{ color: color.text2 }}>{target}</span></span>
         <span>last fired <span data-testid="webhook-last-fired" style={{ color: color.text2 }}>{fmtWhen(e.lastFiredAt)}</span></span>
+        {e.pauseRefusedCount > 0 && (
+          <span data-testid="webhook-pause-refused">
+            {e.pauseRefusedCount} {e.pauseRefusedCount === 1 ? "request" : "requests"} refused while paused or held, last <span style={{ color: color.text2 }}>{fmtWhen(e.pauseRefusedAt)}</span>
+          </span>
+        )}
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
         <Button onClick={onToggle} disabled={toggling}

@@ -343,6 +343,8 @@ export interface WebhookEndpointRow {
   enabled: boolean;
   createdAt: string;
   lastFiredAt: string | null;
+  pauseRefusedCount: number;
+  pauseRefusedAt: string | null;
 }
 
 /** One stored secret's envelope ciphertext + display identity (card 6ad95cfe, `Db.listSealedSecretRows`).
@@ -982,7 +984,9 @@ CREATE TABLE IF NOT EXISTS webhook_endpoints (
   agent_id TEXT REFERENCES agents(id),
   enabled INTEGER NOT NULL DEFAULT 1,
   created_at TEXT NOT NULL,
-  last_fired_at TEXT
+  last_fired_at TEXT,
+  pause_refused_count INTEGER NOT NULL DEFAULT 0,  -- requests refused while paused or held (retries count)
+  pause_refused_at TEXT
 );
 -- Webhook delivery idempotency (per endpoint): every VERIFIED delivery's (endpoint_id, delivery_id) is
 -- recorded so a provider's at-least-once retry of the SAME delivery never double-fires a spawn/wake.
@@ -2622,6 +2626,12 @@ const PROFILE_ADDED_COLUMNS: Record<string, string> = {
   mail_access: "TEXT",
 };
 
+/** Columns added to `webhook_endpoints` after its first release; applied by migrateWebhookEndpoints(). */
+const WEBHOOK_ENDPOINT_ADDED_COLUMNS: Record<string, string> = {
+  pause_refused_count: "INTEGER NOT NULL DEFAULT 0",
+  pause_refused_at: "TEXT",
+};
+
 /** Columns added to `schedules` after phase-2; applied to existing DBs by migrateSchedules(). */
 const SCHEDULE_ADDED_COLUMNS: Record<string, string> = {
   // Platform Manager P5: what a fired schedule spawns. NOT NULL + constant DEFAULT 'manager' is legal
@@ -3521,6 +3531,7 @@ export class Db {
       "SELECT tip FROM mainline_landed_commits WHERE project_id = ? AND repo_key = ? AND worker_branch = ? AND worker_landed_tip = ?",
     );
     this.migrateSchedules();
+    this.migrateWebhookEndpoints();
     this.migrateRuns();
     this.migrateCompanionConfig();
     this.migrateCompanionHomeToPerSession();
@@ -3962,6 +3973,15 @@ export class Db {
     );
     for (const [name, type] of Object.entries(SCHEDULE_ADDED_COLUMNS)) {
       if (!have.has(name)) this.db.exec(`ALTER TABLE schedules ADD COLUMN ${name} ${type}`);
+    }
+  }
+
+  private migrateWebhookEndpoints(): void {
+    const have = new Set(
+      (this.db.prepare("PRAGMA table_info(webhook_endpoints)").all() as { name: string }[]).map((c) => c.name),
+    );
+    for (const [name, type] of Object.entries(WEBHOOK_ENDPOINT_ADDED_COLUMNS)) {
+      if (!have.has(name)) this.db.exec(`ALTER TABLE webhook_endpoints ADD COLUMN ${name} ${type}`);
     }
   }
 
@@ -12163,6 +12183,7 @@ export class Db {
       id: randomUUID(), path: input.path, name: input.name, sourceType: input.sourceType,
       secretBlob: input.secretBlob, mode: input.mode, targetSessionId: input.targetSessionId,
       agentId: input.agentId, enabled: true, createdAt: new Date().toISOString(), lastFiredAt: null,
+      pauseRefusedCount: 0, pauseRefusedAt: null,
     };
     this.db.prepare(
       `INSERT INTO webhook_endpoints (id, path, name, source_type, secret_blob, mode, target_session_id, agent_id, enabled, created_at, last_fired_at)
@@ -12194,6 +12215,15 @@ export class Db {
     this.db.prepare("UPDATE webhook_endpoints SET last_fired_at = ? WHERE id = ?").run(firedAtIso, id);
   }
 
+  /** Count one request refused while paused or held; restarts at 1 when the last one predates `pauseSinceIso`. Returns the new count. */
+  recordWebhookPauseRefusal(id: string, atIso: string, pauseSinceIso: string | null): number {
+    const r = this.db.prepare(
+      `UPDATE webhook_endpoints SET pause_refused_count = CASE WHEN pause_refused_at < ? THEN 1 ELSE pause_refused_count + 1 END,
+         pause_refused_at = ? WHERE id = ? RETURNING pause_refused_count AS n`,
+    ).get(pauseSinceIso, atIso, id) as { n: number } | undefined;
+    return r?.n ?? 0;
+  }
+
   // --- webhook delivery idempotency (dedupe on the provider's own delivery/event id) ---
   hasWebhookDelivery(endpointId: string, deliveryId: string): boolean {
     return this.db.prepare("SELECT 1 FROM webhook_deliveries WHERE endpoint_id = ? AND delivery_id = ?").get(endpointId, deliveryId) !== undefined;
@@ -12212,6 +12242,12 @@ export class Db {
    *  swallow that delivery for the whole retention window. Idempotent (a missing row matches nothing). */
   deleteWebhookDelivery(endpointId: string, deliveryId: string): void {
     this.db.prepare("DELETE FROM webhook_deliveries WHERE endpoint_id = ? AND delivery_id = ?").run(endpointId, deliveryId);
+  }
+
+  /** Undo one claim only while the row still is that claim (same `received_at`), so a later claim of the same id stays.
+   *  @decision 6e1cfac5 — never undo a held start with the unconditional delete above. */
+  releaseWebhookDelivery(endpointId: string, deliveryId: string, receivedAtIso: string): void {
+    this.db.prepare("DELETE FROM webhook_deliveries WHERE endpoint_id = ? AND delivery_id = ? AND received_at = ?").run(endpointId, deliveryId, receivedAtIso);
   }
 
   // --- questions (manager→human Requests object, card 8701bdbb generalized by card 695ebab0) ---
@@ -14865,6 +14901,8 @@ function toWebhookEndpointRow(r0: unknown): WebhookEndpointRow {
     targetSessionId: (r.target_session_id as string) ?? null, agentId: (r.agent_id as string) ?? null,
     enabled: (r.enabled as number) === 1, createdAt: r.created_at as string,
     lastFiredAt: (r.last_fired_at as string) ?? null,
+    pauseRefusedCount: (r.pause_refused_count as number) ?? 0,
+    pauseRefusedAt: (r.pause_refused_at as string) ?? null,
   };
 }
 /**

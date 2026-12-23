@@ -52,6 +52,7 @@ function toMetadata(row: WebhookEndpointRow): WebhookEndpointMetadata {
     id: row.id, path: row.path, name: row.name, sourceType: row.sourceType, mode: row.mode,
     targetSessionId: row.targetSessionId, agentId: row.agentId, enabled: row.enabled,
     createdAt: row.createdAt, lastFiredAt: row.lastFiredAt,
+    pauseRefusedCount: row.pauseRefusedCount, pauseRefusedAt: row.pauseRefusedAt,
   };
 }
 
