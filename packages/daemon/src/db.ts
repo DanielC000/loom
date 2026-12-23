@@ -7190,7 +7190,13 @@ export class Db {
     const names = Object.keys(cols).filter((k) => cols[k] !== undefined);
     if (names.length === 0) return;
     const set = names.map((c) => `${c} = ?`).join(", ");
-    this.db.prepare(`UPDATE agents SET ${set} WHERE id = ?`).run(...names.map((c) => cols[c]), id);
+    // @decision e961fa6c — a profile rebind narrows the agent's pinned mail grants in the SAME transaction, so a crash
+    // between the two writes can never leave a rebound agent holding the old profile's wider pin.
+    const narrowed = this.db.transaction((): string[] => {
+      this.db.prepare(`UPDATE agents SET ${set} WHERE id = ?`).run(...names.map((c) => cols[c]), id);
+      return "profileId" in patch ? this.narrowSessionMailAccessForAgent(id) : [];
+    })();
+    for (const sid of narrowed) this.notifySessionChanged(sid);
     if (patch.name !== undefined) this.notifyQuestionsChanged(); // the inbox row JOINs the filing agent's name (rare, human-driven)
   }
   /**
@@ -8065,12 +8071,33 @@ export class Db {
    * every profile edit into a live widening of an already-granted session.
    */
   narrowSessionMailAccessForProfile(profileId: string): number {
-    const profile = this.getProfile(profileId);
-    const allowed = new Set((profile?.mailAccess?.folders ?? []).map((f) => `${f.account}\u0000${f.path}`));
     const rows = this.db.prepare(
       "SELECT s.id AS id, s.mail_access AS mail_access FROM sessions s JOIN agents a ON a.id = s.agent_id WHERE a.profile_id = ? AND s.mail_access IS NOT NULL",
     ).all(profileId) as Array<{ id: string; mail_access: string }>;
-    let changed = 0;
+    const changedIds = this.narrowPinnedMailRows(rows, this.getProfile(profileId));
+    for (const sid of changedIds) this.notifySessionChanged(sid);
+    return changedIds.length;
+  }
+  /**
+   * REBIND revocation (card e961fa6c): once an agent's profile_id has changed, every session of that agent (live or
+   * not: a resume reads the pinned row) is narrowed to pinned ∩ the agent's NEW profile. A cleared binding or a
+   * dangling profile id resolves to no profile, so the grant is cleared. Never widens. Called by `updateAgent` inside
+   * the same transaction as the profile_id write, so it returns the changed session ids and the CALLER notifies after
+   * the commit.
+   *
+   * @decision e961fa6c — keyed on the session's agent, because the by-profile query above no longer matches a rebound
+   * agent's sessions (they would otherwise keep the OLD profile's grant, immune to every later edit of it).
+   */
+  private narrowSessionMailAccessForAgent(agentId: string): string[] {
+    const agent = this.getAgent(agentId);
+    if (!agent) return [];
+    const rows = this.db.prepare("SELECT id, mail_access FROM sessions WHERE agent_id = ? AND mail_access IS NOT NULL").all(agentId) as Array<{ id: string; mail_access: string }>;
+    return this.narrowPinnedMailRows(rows, agent.profileId ? this.getProfile(agent.profileId) : undefined);
+  }
+  /** Shared by both narrowing entry points: each row becomes pinned ∩ profile (no profile ⇒ no grant). Returns changed ids; never notifies. */
+  private narrowPinnedMailRows(rows: Array<{ id: string; mail_access: string }>, profile: Profile | undefined): string[] {
+    const allowed = new Set((profile?.mailAccess?.folders ?? []).map((f) => `${f.account}\u0000${f.path}`));
+    const changed: string[] = [];
     for (const r of rows) {
       const pinned = parseMailAccessColumn(r.mail_access);
       const send = narrowSendGrant(pinned?.send, profile?.mailAccess?.send);
@@ -8078,8 +8105,7 @@ export class Db {
       const nextSerialized = serializeMailAccess(next);
       if (nextSerialized === r.mail_access) continue;
       this.db.prepare("UPDATE sessions SET mail_access = ? WHERE id = ?").run(nextSerialized, r.id);
-      this.notifySessionChanged(r.id);
-      changed++;
+      changed.push(r.id);
     }
     return changed;
   }

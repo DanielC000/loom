@@ -59,3 +59,5 @@ Owner decision (Request `c5d10c4f`, option C): a HUMAN may allow an agent to sen
 - Do not store or log a message body or a server reply text; do not let a failed copy change the outcome.
 - Do not give an MCP router a tool that reads `mail_send_events` or writes a `mailAccess.send` grant.
 - Do not let a profile edit widen a live session's pinned grant.
+
+**Rebind (card `e961fa6c`):** an agent rebound to another profile has its sessions' pinned grants narrowed to the new profile in `Db.updateAgent`; see `docs/decisions/e961fa6c-*.md`, which also states the per-session-id cap counting.

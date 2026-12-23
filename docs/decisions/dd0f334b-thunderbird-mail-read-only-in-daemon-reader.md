@@ -64,3 +64,5 @@ Each item was reproduced RED against the code under review, then fixed (tests: `
 ## Send (owner chose read + send; deferred)
 
 Request `c5d10c4f` asked the owner whether v1 is read-only, read + drafts, or read + send. The owner chose read + send. Send is a different architecture, not an increment of this reader, and is NOT in this card: it is card `20eee6b2`. Appending to Thunderbird's Drafts mbox while Thunderbird runs risks corrupting it or desyncing the `.msf` index; the safe routes are an extension bridge, or IMAP APPEND / SMTP with a stored Connection credential, and send additionally needs an explicit human confirm gate. Until that card lands this surface stays read-only and the "no write verb" pin in `mail-surface.mjs` stands; the `mailAccess` object is shaped to take a sibling `send` key then (see above).
+
+**Rebind (card `e961fa6c`):** the live rewrite also runs when an agent is rebound to another profile (`Db.narrowSessionMailAccessForAgent`, in `updateAgent`'s transaction), never as a copy of the new value; see `docs/decisions/e961fa6c-*.md`.
