@@ -8,6 +8,7 @@ import { checkCommondirTrust } from "../git/bounded.js";
 import { normForCompare, containmentForms } from "../git/worktrees.js";
 import { WORKTREES_DIR } from "../paths.js";
 import { CLAUDE_DOCTRINE_DIR } from "./claude-dirname.js";
+import { isClaudeConfigDirEnvKey } from "./spawn-env-scrub.js";
 // Card 4c2a0bfd: writeJsonAtomic/__setRenameSyncForTest/transientFsRetryLimit/isTransientFsError/
 // sleepSync moved to ../write-json-atomic.ts (dependency-free — node builtins only). Re-exported below so
 // every existing caller/test of this file keeps working byte-for-byte; also imported for plain internal
@@ -68,19 +69,9 @@ export function readUserRemoteControlSetting(): "on" | "off" | "unknown" {
   }
 }
 
-/**
- * Does `key` name `CLAUDE_CONFIG_DIR` under the given OS's env-var-name case rules? win32 env var names
- * are case-insensitive, so any case-variant spelling matches; POSIX is case-sensitive, so only the exact
- * case matches. `platform` defaults to the CURRENT process's `process.platform` — the daemon and the
- * engine it spawns always share one host, so there is no cross-platform case to reconcile.
- *
- * @decision fbb6e8ec — the ONE shared predicate behind both the config-write validator
- * (`claudeConfigDirSessionEnvKeyError`, `mcp/platform.ts`) and the spawn-time scrub (`buildSpawnEnv`,
- * `pty/host.ts`) — never duplicate this match inline in either caller.
- */
-export function isClaudeConfigDirEnvKey(key: string, platform: string = process.platform): boolean {
-  return platform === "win32" ? key.toUpperCase() === "CLAUDE_CONFIG_DIR" : key === "CLAUDE_CONFIG_DIR";
-}
+// The predicate lives in the leaf `spawn-env-scrub.ts` (shared with a worktree's install environment, which
+// this module cannot be imported into without a cycle); re-exported so existing importers are unchanged.
+export { isClaudeConfigDirEnvKey };
 
 /**
  * Resolve Claude's main JSON config file — `<claudeConfigHome()>/.claude.json`. See

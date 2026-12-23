@@ -1,6 +1,7 @@
 import type { CodexProvider } from "@loom/shared";
 import { assertEngineSessionIdForArgv } from "./engine-session-id.js";
 import { CODEX_PROVIDER_KEY_ENV_VAR, codexProviderShapeError, isBuiltinCodexProviderId } from "../profiles/codex-provider.js";
+import { MCP_TOKEN_ENV_VAR } from "./spawn-env-scrub.js";
 import { TRUST_DIALOG_MARKER, TRUST_DIALOG_ANSWER, BUSY_STATUS_MARKER, BUSY_TITLE_SPINNER_RE, CODEX_BUSY_MARKER_MAX_CHARS, CODEX_READY_PLACEHOLDER, CODEX_MODEL_LOADED_RE, stripAnsiCsi, normalizeCodexScreenText } from "./codex-doctrine.js";
 
 /**
@@ -159,7 +160,7 @@ export function isCodexModelLoaded(screen: string): boolean {
  * platform; see `mcpTokenRidesEnv`'s own doc (claude-settings.ts) for which platform+harness combination
  * actually uses it. See record.
  */
-export const MCP_TOKEN_ENV_VAR = "LOOM_MCP_TOKEN";
+export { MCP_TOKEN_ENV_VAR };
 
 /**
  * Translate an already-built `mcpServers` map (the SAME shape `pty/host.ts#buildMcpServers` returns for

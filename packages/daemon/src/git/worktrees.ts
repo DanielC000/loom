@@ -19,7 +19,9 @@ import { checkTitleHtmlEntities, CONVENTIONAL_TYPES } from "../tasks/title-guard
 import { mergeCommitBlocksLinearization, MAX_MERGE_COMMITS_CHECKED } from "./merge-linearization.js";
 import { readHeadShaAndBranch } from "./mainline-watch.js";
 import { compileGlob } from "../glob-match.js";
-import { planProvision, provisionEnv, type PackageManager } from "./provision-root.js";
+import { linkedInstallReason, linkedNodeModulesReason } from "./provision-links.js";
+import { installEnv, planProvision, provisionEnv, type PackageManager } from "./provision-root.js";
+import { killGateProcessTree } from "../orchestration/gate-runner.js";
 import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-plan.js";
 import {
   emitCompareSoundnessOk,
@@ -760,69 +762,92 @@ export function formatTail(tail: string): string {
   return tail.trim() ? `\n--- output tail ---\n${tail.trim()}` : "";
 }
 
-/** Bounded, non-interactive `pnpm install --frozen-lockfile --prefer-offline`, killing the child past
- *  `timeoutMs`. ASYNC (spawn, NEVER spawnSync) — createWorktree awaits this on the worker-spawn hot path,
- *  and spawnSync would freeze the single-threaded daemon event loop for the whole install. Command is
- *  HARDCODED (never agent input, no gateCommand-style trust concern); never rejects; output tail captured. */
-function pnpmInstall(
-  worktreePath: string, timeoutMs: number, _manager?: PackageManager, isolationArg?: string,
-): Promise<{ ok: boolean; reason?: string }> {
-  return new Promise((resolve) => {
-    // `isolationArg` goes BEFORE pnpm's own command: after it, pnpm hands it to a script.
-    const child = spawn(`pnpm ${isolationArg ? `${isolationArg} ` : ""}install --frozen-lockfile --prefer-offline`, {
-      cwd: worktreePath,
-      shell: true,
-      stdio: ["ignore", "pipe", "pipe"],
-      env: { ...provisionEnv(process.env), CI: "1" },
-    });
-    let tail = "";
-    child.stdout?.on("data", (d) => { tail = appendTail(tail, d); });
-    child.stderr?.on("data", (d) => { tail = appendTail(tail, d); });
-    let settled = false;
-    const done = (r: { ok: boolean; reason?: string }) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      resolve(r);
-    };
-    const timer = setTimeout(() => {
-      try { child.kill("SIGKILL"); } catch { /* already gone */ }
-      done({ ok: false, reason: `pnpm install exceeded ${timeoutMs}ms (killed)${formatTail(tail)}` });
-    }, timeoutMs);
-    child.on("error", (e) => done({ ok: false, reason: e.message }));
-    child.on("exit", (code) => done(code === 0 ? { ok: true } : { ok: false, reason: `pnpm install exited ${code ?? "null"}${formatTail(tail)}` }));
-  });
+/** How long a timed-out install's process tree is given to be gone before the spawn goes on without proof. */
+const PROVISION_KILL_CONFIRM_MS = 5_000;
+
+/**
+ * Kill `child`'s whole tree and wait, bounded, for proof: its `close`, which comes only once every process
+ * holding its output has exited. False when that did not come in time. `kill` and `boundMs` are test seams.
+ *
+ * @decision ba498d47 — never kill the shell while the tree kill is still running: `taskkill /T` finds the
+ * descendants through it, and they would be orphaned.
+ */
+export async function stopInstallTree(
+  child: ChildProcess, closed: Promise<void>,
+  kill: (child: ChildProcess) => Promise<void> = killGateProcessTree, boundMs: number = PROVISION_KILL_CONFIRM_MS,
+): Promise<boolean> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const bound = new Promise<boolean>((resolve) => { timer = setTimeout(() => resolve(false), boundMs); });
+  const killing = kill(child);
+  const gone = await Promise.race([killing.then(() => closed).then(() => true), bound]);
+  clearTimeout(timer);
+  if (!gone) {
+    // the shell is a last resort, and only once the tree kill is over
+    void killing.then(() => { try { child.kill("SIGKILL"); } catch { /* already gone */ } });
+    // let go of it, so a survivor cannot hold the daemon's pipes open
+    child.stdout?.destroy();
+    child.stderr?.destroy();
+    child.unref();
+  }
+  return gone;
 }
 
-/** Shared bounded, non-interactive install/build runner for {@link npmInstall}/{@link yarnInstall} and
- *  the monorepo build step ({@link WORKSPACE_BUILD_COMMANDS}) — structurally identical to
- *  {@link pnpmInstall}, which keeps its own copy so that path stays byte-identical. `command` is ALWAYS
- *  hardcoded (never agent input); ASYNC spawn only; never rejects; output tail captured. */
-function runBoundedInstall(command: string, worktreePath: string, timeoutMs: number): Promise<{ ok: boolean; reason?: string }> {
+/**
+ * The bounded, non-interactive runner of every install and build. `command` is ALWAYS hardcoded (never agent
+ * input); ASYNC spawn only, never spawnSync (createWorktree awaits this on the worker-spawn hot path); never
+ * rejects; output tail captured. A normal exit kills nothing.
+ *
+ * @decision ba498d47 — past `timeoutMs` stop the whole TREE (not just the shell) and settle only after it, so
+ * nothing later runs beside a timed-out install; on POSIX the child must lead its own process group.
+ */
+async function runBoundedInstall(
+  command: string, worktreePath: string, timeoutMs: number, label: string = command,
+): Promise<{ ok: boolean; reason?: string; timedOut?: boolean }> {
+  const resolvedEnv = await installEnv(process.env, worktreePath);
+  // never spawn with an empty PATH: a POSIX shell reads it as the current directory
+  if (resolvedEnv.refusal) return { ok: false, reason: resolvedEnv.refusal };
+  const env = { ...resolvedEnv.env, CI: "1" };
   return new Promise((resolve) => {
     const child = spawn(command, {
       cwd: worktreePath,
       shell: true,
       stdio: ["ignore", "pipe", "pipe"],
-      env: { ...provisionEnv(process.env), CI: "1" },
+      env,
+      detached: process.platform !== "win32",
     });
     let tail = "";
     child.stdout?.on("data", (d) => { tail = appendTail(tail, d); });
     child.stderr?.on("data", (d) => { tail = appendTail(tail, d); });
+    const closed = new Promise<void>((done) => child.once("close", () => done()));
     let settled = false;
-    const done = (r: { ok: boolean; reason?: string }) => {
+    const done = (r: { ok: boolean; reason?: string; timedOut?: boolean }) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
       resolve(r);
     };
     const timer = setTimeout(() => {
-      try { child.kill("SIGKILL"); } catch { /* already gone */ }
-      done({ ok: false, reason: `${command} exceeded ${timeoutMs}ms (killed)${formatTail(tail)}` });
+      settled = true; // the exit this kill causes is not the result
+      void stopInstallTree(child, closed).then((gone) => resolve({
+        ok: false,
+        timedOut: true,
+        reason: `${label} exceeded ${timeoutMs}ms (${gone
+          ? "process tree killed"
+          : "killed, but its process tree could not be confirmed dead: something may still be running in the worktree"})${formatTail(tail)}`,
+      }));
     }, timeoutMs);
     child.on("error", (e) => done({ ok: false, reason: e.message }));
-    child.on("exit", (code) => done(code === 0 ? { ok: true } : { ok: false, reason: `${command} exited ${code ?? "null"}${formatTail(tail)}` }));
+    child.on("exit", (code) => done(code === 0 ? { ok: true } : { ok: false, reason: `${label} exited ${code ?? "null"}${formatTail(tail)}` }));
   });
+}
+
+/** `pnpm install --frozen-lockfile --prefer-offline`. `isolationArg` goes BEFORE pnpm's own command: after it,
+ *  pnpm hands it to a script. */
+function pnpmInstall(
+  worktreePath: string, timeoutMs: number, _manager?: PackageManager, isolationArg?: string,
+): Promise<{ ok: boolean; reason?: string }> {
+  const command = `pnpm ${isolationArg ? `${isolationArg} ` : ""}install --frozen-lockfile --prefer-offline`;
+  return runBoundedInstall(command, worktreePath, timeoutMs, "pnpm install");
 }
 
 /**
@@ -830,15 +855,15 @@ function runBoundedInstall(command: string, worktreePath: string, timeoutMs: num
  * installs strictly from package-lock.json), FALLING BACK to `npm install` when `npm ci` fails. `npm ci`
  * hard-fails on ANY drift between package.json and the lockfile (or a missing lock), so a worktree without
  * an exact lock match must still DEGRADE to a best-effort `npm install`, not hard-fail. The two runs SHARE
- * the `timeoutMs` budget: if `npm ci` exhausts it (a timeout-kill), the fallback is SKIPPED rather than
- * doubling the bound. Mirrors {@link pnpmInstall}'s best-effort + bounded posture; never rejects.
+ * the `timeoutMs` budget: if `npm ci` times out, the fallback is SKIPPED rather than doubling the bound or
+ * running beside a tree that may still be alive. Best-effort + bounded; never rejects.
  */
 async function npmInstall(worktreePath: string, timeoutMs: number): Promise<{ ok: boolean; reason?: string }> {
   const startedAt = Date.now();
   const ci = await runBoundedInstall("npm ci", worktreePath, timeoutMs);
-  if (ci.ok) return ci;
+  if (ci.ok || ci.timedOut) return ci; // never a second install after a timeout
   const remaining = timeoutMs - (Date.now() - startedAt);
-  if (remaining <= 0) return ci; // budget spent (likely a timeout-kill) → don't pile a 2nd install onto the bound
+  if (remaining <= 0) return ci; // budget spent → don't pile a 2nd install onto the bound
   const fallback = await runBoundedInstall("npm install", worktreePath, remaining);
   return fallback.ok ? fallback : { ok: false, reason: `npm ci failed (${ci.reason}); npm install fallback failed (${fallback.reason})` };
 }
@@ -947,6 +972,13 @@ export async function provisionWorktreeDeps(worktreePath: string, deps: Provisio
   }
   if (plan.action === "refuse") {
     logProvisionFailure("install", manager, worktreePath, plan.reason, logProvisionStart("install", manager, worktreePath));
+    return;
+  }
+  // @decision ba498d47 — never run a manager over a linked `node_modules` anywhere, or a link that leads out
+  // of the worktree, and never remove the link: a manager writes or deletes through it into its target.
+  const refusal = (await installEnv(process.env, worktreePath)).refusal ?? await linkedInstallReason(worktreePath);
+  if (refusal) {
+    logProvisionFailure("install", manager, worktreePath, refusal, logProvisionStart("install", manager, worktreePath));
     return;
   }
   const { isolationArg } = plan;
@@ -2676,7 +2708,8 @@ const NODE_MODULES_INTEGRITY_MARKER: Record<PackageManager, string> = {
 async function hasIntactNodeModules(worktreePath: string): Promise<boolean> {
   const there = (file: string): Promise<boolean> => fs.promises.access(file).then(() => true, () => false);
   const nodeModulesPath = path.join(worktreePath, "node_modules");
-  if (!(await there(nodeModulesPath))) return false;
+  // A link is never intact, so the reuse path reaches provisioning, which refuses it visibly.
+  if ((await linkedNodeModulesReason(worktreePath)) || !(await there(nodeModulesPath))) return false;
   const manager = await detectPackageManager(worktreePath);
   if (!manager) return true;
   return there(path.join(nodeModulesPath, NODE_MODULES_INTEGRITY_MARKER[manager]));
@@ -2729,6 +2762,14 @@ export async function reclaimNodeModulesDir(
   const nodeModulesPath = path.join(worktreePath, "node_modules");
   if (!fs.existsSync(nodeModulesPath)) {
     return { worktreePath, nodeModulesPath, outcome: "missing", bytesReclaimed: null, sizeTruncated: false };
+  }
+  // @decision ba498d47 — leave a linked node_modules alone: measuring follows it, so removing the link would
+  // report its target's bytes as reclaimed.
+  const linked = await linkedNodeModulesReason(worktreePath);
+  if (linked) {
+    // eslint-disable-next-line no-console
+    console.warn(`[worktree] REFUSED to reclaim ${nodeModulesPath} — ${linked}. Nothing was touched.`);
+    return { worktreePath, nodeModulesPath, outcome: "left-on-disk", bytesReclaimed: null, sizeTruncated: false };
   }
   // e21cfd5f: `node_modules` may itself BE a junction/symlink (a worker can plant one) — the predicate resolves it, so a link into a repo (or anywhere
   // outside the worktrees root) is refused rather than removed. Reported as "left-on-disk" (nothing reclaimed) to keep the outcome contract unchanged.

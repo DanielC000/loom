@@ -375,7 +375,7 @@ try {
     const kept = Object.keys(provisionEnv({
       yarn_yarn_offline_mirror: "x", Yarn_Path: "x", npm_config_workspace_dir: "x", Npm_Config_Workspace_Dir: "x",
       yarn_cache_folder: "x",
-    }));
+    }, "linux")); // no win32-only addition among the keys
     check("YARN_ and workspace_dir are filtered in any case", kept.join() === "yarn_cache_folder");
   }
 

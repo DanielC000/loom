@@ -37,9 +37,7 @@ Not gated or time-bounded: the reads inside the worktree (the lockfile and `pnpm
 
 ## Where TS and Rust still differ
 
-- TS runs the command through a shell. On Windows `cmd.exe` looks in the worktree first, so a `pnpm.cmd` or `yarn.cmd` committed there is what runs. Rust resolves an absolute path from `PATH`.
-- TS keeps relative `PATH` entries, and passes `LOOM_*` and model-billing variables to install scripts. Rust withholds both.
-- TS follows a linked `node_modules` (symlink or junction) on a reused worktree. Rust refuses to run over one.
+- TS runs the command through a shell, and keeps `cmd.exe` out of the worktree with `NoDefaultCurrentDirectoryInExePath`. Rust resolves an absolute path from `PATH`. What each withholds from an install, and which linked `node_modules` each refuses: `ba498d47`.
 - TS keeps its own timeouts, output tail (unmasked) and `npm ci` fallback.
 - The yarn rc key shown in a refusal is masked by a simpler pattern than Rust's.
 - The TS table has rows Rust's lacks, one for a JavaScript difference (a U+FEFF counted as whitespace) and the rest for parsing rules Rust's table does not pin.

@@ -1,6 +1,9 @@
 import fsp from "node:fs/promises";
 import path from "node:path";
 import { readBoundedRegularFile } from "../fs-bounded-read.js";
+import { isAnthropicSpawnEnvKey } from "../pty/anthropic-env-key.js";
+import { isOpenAiSpawnEnvKey } from "../pty/resolve-bin.js";
+import { isAlwaysScrubbedEnvKey, isClaudeConfigDirEnvKey } from "../pty/spawn-env-scrub.js";
 import { gatedReader, PlanStopped, scrub, type Read } from "./provision-reads.js";
 import { isHarmlessYarnVariable, yarnRcRefusal, yarnUserRcFiles, yarnUserRcRefusal } from "./provision-yarnrc.js";
 
@@ -154,14 +157,129 @@ export function planProvision(
   });
 }
 
+/** A Loom, model-billing or engine-credential name, by the session spawn's own predicates (and every
+ *  `LOOM_*`). `CODEX_HOME` has no predicate: it holds a codex session's login, which an install never needs. */
+function isWithheldFromInstall(key: string, platform: string): boolean {
+  const name = platform === "win32" ? key.toUpperCase() : key;
+  return name.startsWith("LOOM_") || name === "CODEX_HOME" || isAlwaysScrubbedEnvKey(key, platform)
+    || isClaudeConfigDirEnvKey(key, platform) || isAnthropicSpawnEnvKey(key) || isOpenAiSpawnEnvKey(key);
+}
+
+/** Set on win32 so `cmd.exe` does not look for a program in its working directory, which is the worktree. */
+const NO_CWD_SEARCH = "NoDefaultCurrentDirectoryInExePath";
+
 /**
- * The environment of an install or a build: `base` without the variables that move a manager's root or settings
- * out of the worktree. pnpm takes its workspace from `NPM_CONFIG_WORKSPACE_DIR` over anything it finds, and
- * yarn takes any setting from `YARN_<NAME>`, so those pass on the same rule as an rc line above the worktree.
+ * Is a `PATH` entry independent of the directory a program runs in? win32: a drive with a separator (`C:\x`)
+ * or a UNC or device path (`\\server\share`, `\\?\C:\x`). Drive-relative (`C:x`, `C:`), root-relative (`\x`,
+ * `/x`: it takes the drive of the working directory) and plain relative entries are not. POSIX: a leading `/`.
  */
-export function provisionEnv(base: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
-  return Object.fromEntries(Object.entries(base).filter(([key]) => {
+function isAbsoluteEntry(entry: string, platform: string): boolean {
+  return platform === "win32" ? /^(?:[a-z]:[\\/]|[\\/]{2}[^\\/])/i.test(entry) : entry.startsWith("/");
+}
+
+/** `value` without its relative and empty entries. On win32 a quoted stretch may hold `;`; the entry is kept
+ *  as written, and one with an unmatched quote is dropped. */
+function absoluteSearchPath(value: string, platform: string): string {
+  const entries = platform === "win32" ? (value.match(/(?:"[^"]*"?|[^;"])+/g) ?? []) : value.split(":");
+  return entries.filter((entry) => {
+    if (platform !== "win32") return isAbsoluteEntry(entry, platform);
+    return entry.split('"').length % 2 === 1 && isAbsoluteEntry(entry.replaceAll('"', ""), platform);
+  }).join(platform === "win32" ? ";" : ":");
+}
+
+const searchPathKeys = (env: NodeJS.ProcessEnv, platform: string): string[] =>
+  Object.keys(env).filter((key) => (platform === "win32" ? key.toUpperCase() === "PATH" : key === "PATH")).sort();
+
+/** How long ALL of a `PATH`'s entries together may take to resolve: one bound, so an entry waiting for a free
+ *  thread is not dropped for the wait. */
+export const PATH_RESOLVE_TIMEOUT_MS = 10_000;
+const LATE = Symbol("late");
+
+/** `file` with links resolved; as given when there is nothing there; null when that cannot be found out;
+ *  {@link LATE} when `deadline` came first. */
+function resolved(file: string, deadline: Promise<typeof LATE>): Promise<string | null | typeof LATE> {
+  const answer = fsp.realpath(file)
+    .catch((err: NodeJS.ErrnoException) => (err.code === "ENOENT" || err.code === "ENOTDIR" ? file : null));
+  return Promise.race([answer, deadline]);
+}
+
+/** Is `entry` the worktree or inside it, as written or once links are resolved? */
+async function placeInWorktree(
+  entry: string, roots: string[], platform: string, deadline: Promise<typeof LATE>,
+): Promise<"inside" | "outside" | "unknown" | "late"> {
+  const plain = path.resolve(entry.replace(/^\\\\\?\\(?=[a-z]:)/i, ""));
+  const real = await resolved(plain, deadline);
+  if (real === LATE) return "late";
+  if (real === null) return "unknown";
+  const fold = (file: string): string => (platform === "win32" ? file.toLowerCase() : file);
+  const inside = [plain, real].some((candidate) => roots.some((root) => {
+    const from = path.relative(fold(root), fold(candidate));
+    return from !== ".." && !from.startsWith(`..${path.sep}`) && !path.isAbsolute(from);
+  }));
+  return inside ? "inside" : "outside";
+}
+
+/** Did {@link provisionEnv} leave anything to find a program on? */
+function hasSearchPath(env: NodeJS.ProcessEnv, platform: string): boolean {
+  return searchPathKeys(env, platform).some((key) => !!env[key]);
+}
+
+/**
+ * {@link provisionEnv} for one worktree, and the only environment an install or build is started with: `PATH`
+ * also loses every entry that is the worktree or lies inside it, whose programs the repository chose, and every
+ * entry that could not be told apart from one. `refusal` says why nothing may be started: none is left.
+ */
+export async function installEnv(
+  base: NodeJS.ProcessEnv, worktreePath: string, platform: string = process.platform,
+  timeoutMs: number = PATH_RESOLVE_TIMEOUT_MS,
+): Promise<{ env: NodeJS.ProcessEnv; refusal: string | null }> {
+  const env = provisionEnv(base, platform);
+  const [key] = searchPathKeys(env, platform);
+  let late = 0;
+  if (key !== undefined && env[key]) {
+    let timer: NodeJS.Timeout | undefined;
+    const deadline = new Promise<typeof LATE>((resolve) => { timer = setTimeout(() => resolve(LATE), timeoutMs); });
+    const root = path.resolve(worktreePath);
+    const realRoot = await resolved(root, deadline);
+    const roots = typeof realRoot === "string" ? [root, realRoot] : [root];
+    // splits what `absoluteSearchPath` already filtered, so a quoted `;` stays inside its entry
+    const entries = platform === "win32" ? (env[key].match(/(?:"[^"]*"|[^;"])+/g) ?? []) : env[key].split(":");
+    const places = await Promise.all(entries.map((entry) =>
+      placeInWorktree(platform === "win32" ? entry.replaceAll("\"", "") : entry, roots, platform, deadline)));
+    clearTimeout(timer);
+    late = places.filter((place) => place === "late").length;
+    env[key] = entries.filter((_, at) => places[at] === "outside").join(platform === "win32" ? ";" : ":");
+  }
+  if (hasSearchPath(env, platform)) return { env, refusal: null };
+  const why = late > 0
+    ? `${late} PATH entries could not be resolved within ${timeoutMs}ms and none other is left`
+    : "PATH holds no absolute entry";
+  return { env, refusal: `${why}, so no program can be found safely` };
+}
+
+/**
+ * The environment of an install or a build: `base` without the Loom, model-billing and engine-credential
+ * names, and without the variables that move a manager's root or settings out of the worktree. pnpm takes its
+ * workspace from `NPM_CONFIG_WORKSPACE_DIR` over anything it finds, and yarn takes any setting from
+ * `YARN_<NAME>`, so those pass on the same rule as an rc line above the worktree. Registry tokens and proxies
+ * pass. `PATH` keeps only its absolute entries, under one spelling: the one Node's spawn would pick (the
+ * first in sorted order).
+ *
+ * @decision ba498d47 — a repository's scripts run here: never pass them a Loom or billing name, never let the
+ * `LOOM_PASS_*` hatches apply, and never let a program be looked up in the worktree.
+ */
+export function provisionEnv(base: NodeJS.ProcessEnv, platform: string = process.platform): NodeJS.ProcessEnv {
+  const env = Object.fromEntries(Object.entries(base).filter(([key]) => {
+    if (isWithheldFromInstall(key, platform)) return false;
     if (/^npm_config_workspace_dir$/i.test(key)) return false;
     return !/^yarn_/i.test(key) || isHarmlessYarnVariable(key.slice("yarn_".length));
   }));
+  const [path, ...others] = searchPathKeys(env, platform);
+  if (path !== undefined) env[path] = absoluteSearchPath(env[path] ?? "", platform);
+  for (const key of others) delete env[key];
+  if (platform === "win32") {
+    for (const key of Object.keys(env)) if (key.toUpperCase() === NO_CWD_SEARCH.toUpperCase()) delete env[key];
+    env[NO_CWD_SEARCH] = "1";
+  }
+  return env;
 }

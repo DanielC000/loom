@@ -47,6 +47,7 @@ import { detectUsageLimit, isWeeklyUsageLimitSentinel, rateLimitedUntil } from "
 import { detectBarePastePlaceholderTripwire, isPasteRecoveryAttempt, buildPasteRecoveryText, PASTE_RECOVERY_TAG, detectPastePlaceholderLengthLoss, PASTE_LOSS_CALIBRATED_BYTES_PER_LINE, PASTE_LOSS_EXPLAIN_WINDOW, computeWrittenLineCounts, matchEmbeddedPlaceholderToken, PASTE_TRIPWIRE_TOKEN_WINDOW, type PasteLengthLossCandidate, type WrittenLineCountEntry, type SeenPlaceholderTokenEntry } from "../orchestration/paste-tripwire.js";
 import { kickWorktreeSettingsRoutingScan } from "./claude-settings-routing-scan.js";
 import { isAnthropicSpawnEnvKey } from "./anthropic-env-key.js";
+import { SPAWN_ENV_SCRUB_BOOT_ONLY, isAlwaysScrubbedEnvKey } from "./spawn-env-scrub.js";
 import { PORT, LOGS_DIR, ENSURE_OBSIDIAN_SCRIPT, sessionScratchDir, isLoomDev, isCodescapeSupervisorEnabled, isPtyUseConptyDllEnabled, isLogMessageContentEnabled, isPassAnthropicEnvEnabled, isPassOpenAiEnvEnabled, ensureProjectWorkDir, projectWorkDirEnv, daemonHomeEnv } from "../paths.js";
 import { loomVenvBin, ensurePythonPackageAsync } from "../python/venv.js";
 import type { EnsurePythonPackageOpts, EnsurePythonResult, ProvisionOutcome } from "../python/venv.js";
@@ -5711,21 +5712,9 @@ let openAiScrubLogged = false;
  * @decision sha:da51631b — LOOM_WORKTREE is a known-good cwd anchor, not a cwd reset.
  * @decision 5d8888b6 — PYTHONIOENCODING/PYTHONUTF8 force UTF-8 for every child Python interpreter, told
  * to every session (not gated behind browserTesting/mcpServers). */
-/**
- * @decision dcc09144 — daemon-launch controls that must NEVER reach an agent session: the human-only
- * real-home opt-in (an owner who starts the daemon with it would otherwise disarm the boot refusal in every
- * session it spawns) and the daemon-home stamp (re-set explicitly per spawn AFTER buildSpawnEnv, so a value
- * inherited from a daemon that was itself launched in a session can never leak through).
- */
-export const SPAWN_ENV_SCRUB_BOOT_ONLY: ReadonlySet<string> = new Set(["LOOM_ALLOW_REAL_HOME_IN_SESSION", "LOOM_DAEMON_HOME", ALLOW_UNSAFE_DENY_ROOTS_ENV]);
-
-/** True for a name the child must never inherit from the DAEMON's env. Windows env names are
- * case-insensitive, so on win32 every case variant is matched (`platform` is injectable for tests). */
-export function isAlwaysScrubbedEnvKey(k: string, platform: string = process.platform): boolean {
-  const n = platform === "win32" ? k.toUpperCase() : k;
-  return n === "CLAUDECODE" || n.startsWith("CLAUDE_CODE_") || n === MCP_TOKEN_ENV_VAR.toUpperCase() ||
-    n === "LOOM_PROJECT_WORK_DIR" || n === CODEX_PROVIDER_KEY_ENV_VAR.toUpperCase() || SPAWN_ENV_SCRUB_BOOT_ONLY.has(n);
-}
+// The boot-only set and its predicate live in the leaf `spawn-env-scrub.ts` (shared with a worktree's install
+// environment); re-exported so existing importers of host.ts's names are unchanged.
+export { SPAWN_ENV_SCRUB_BOOT_ONLY, isAlwaysScrubbedEnvKey };
 
 /** Assign `entries` into `env`; on win32 first remove every case variant of each key so the assigned value is
  * the only spelling left (node-pty's `_parseEnv` emits every own key as its own `K=V` pair, no de-dupe).
