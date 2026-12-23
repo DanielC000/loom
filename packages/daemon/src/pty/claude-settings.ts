@@ -360,6 +360,12 @@ export function writeSessionSettings(
       allow: permission.allow,
       deny: permission.deny,
     },
+    // Harness attribution OFF: no Co-Authored-By / session-URL trailer on a session's commits or PRs.
+    // `attribution` is the current CLI shape; the legacy `includeCoAuthoredBy` is KEPT because claude
+    // 2.1.356 still honours it (probed: with it false and with attribution.commit "" the commit carries no
+    // Co-Authored-By; with neither it does) — an older CLI that predates `attribution` still needs it.
+    // The merge-time Claude-Session strip (git/worktrees.ts) stays as the backstop.
+    attribution: { commit: "", pr: "", sessionUrl: false },
     includeCoAuthoredBy: false,
     env: RESUME_GATE_ENV_OVERRIDE,
     ...AUTO_MODE_ENTRY_WARNING_OVERRIDE,
