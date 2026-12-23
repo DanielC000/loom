@@ -762,13 +762,25 @@ try {
     const RECHECK_NEW = `\n    /* MUTANT S15: post-await escape recheck removed — pre-await checks and await ordering untouched */\n    `;
 
     async function buildGoodMutant(label) { return buildMutant(label, GATE_OLD, GATE_NEW); }
-    async function buildNoRecheckMutant(label) {
+    // Card efa2984d: readopt has TWO layers against a swap during its await — (1) the legacy post-await recheck
+    // above, (2) the realpath/identity PROOF built right after it (`proveSkillsTarget`). `PROOF_OLD`'s mutant
+    // swaps the proof for one built from the CURRENT (already swapped) realpaths with no containment check, which
+    // is exactly what a proof that trusted whatever it resolved would record.
+    const PROOF_OLD = `const proof = proveSkillsTarget(cwd, resolved);`;
+    const PROOF_NEW = `const proof = (() => { const idOf = (p) => { const st = fs.lstatSync(p, { bigint: true }); return { dev: st.dev, ino: st.ino }; }; const claudeReal = fs.realpathSync(resolved.claudeDir), targetReal = fs.realpathSync(resolved.targetDir); return { cwd, claudeDir: resolved.claudeDir, targetDir: resolved.targetDir, claudeReal, targetReal, claudeId: idOf(claudeReal), targetId: idOf(targetReal) }; })();`;
+    async function buildNoRecheckMutant(label, alsoNoProof = false) {
       await buildMutant(label, GATE_OLD, GATE_NEW); // seeds mutantFiles with the gate-stubbed file
       const mutantPath = mutantFiles[mutantFiles.length - 1];
-      const mutantSrc = fs.readFileSync(mutantPath, "utf8");
+      let mutantSrc = fs.readFileSync(mutantPath, "utf8");
       const occ = mutantSrc.split(RECHECK_OLD).length - 1;
       if (occ !== 1) throw new Error(`${label}: expected exactly 1 occurrence of RECHECK_OLD, found ${occ}`);
-      fs.writeFileSync(mutantPath, mutantSrc.replace(RECHECK_OLD, RECHECK_NEW));
+      mutantSrc = mutantSrc.replace(RECHECK_OLD, RECHECK_NEW);
+      if (alsoNoProof) {
+        const occP = mutantSrc.split(PROOF_OLD).length - 1;
+        if (occP !== 1) throw new Error(`${label}: expected exactly 1 occurrence of PROOF_OLD (readopt's own call; injectSkills passes \`resolvedTarget\`), found ${occP}`);
+        mutantSrc = mutantSrc.replace(PROOF_OLD, PROOF_NEW);
+      }
+      fs.writeFileSync(mutantPath, mutantSrc);
       return import(`file://${mutantPath.replace(/\\/g, "/")}?v=${Date.now()}-${randomUUID()}`); // cache-bust: same path, now-mutated-twice content
     }
 
@@ -814,7 +826,7 @@ try {
         resolveGate();
         const res = await p;
 
-        check(`(15${caseLabel}) GOOD: readopt refuses via the post-await escape recheck`, res.ok === false && res.code === "copy-failed");
+        check(`(15${caseLabel}) GOOD: readopt refuses via the post-await escape recheck (LAYER 1, its own message)`, res.ok === false && res.code === "copy-failed" && /escapes its working directory/.test(res.message));
         check(`(15${caseLabel}) GOOD: the far-end seeded content is untouched`, fs.readFileSync(path.join(outsideSkillsDir, "loom-x", "SKILL.md"), "utf8") === editedBody);
         check(`(15${caseLabel}) GOOD: the far-end seeded sidecar is untouched`, JSON.parse(fs.readFileSync(path.join(outsideSkillsDir, ".loom-skills-fingerprints.json"), "utf8")).__released["loom-x"].reason === "modified");
       }
@@ -833,8 +845,29 @@ try {
         resolveGate();
         const res = await p;
 
-        check(`(15${caseLabel}) *** MUTANT PROOF ***: with the post-await recheck removed, readopt WRONGLY succeeds through the escape`, res.ok === true);
-        check(`(15${caseLabel}) *** MUTANT PROOF ***: the far-end content was WRONGLY overwritten with the store copy`, fs.readFileSync(path.join(outsideSkillsDir, "loom-x", "SKILL.md"), "utf8").includes("V1 BODY"));
+        // Card efa2984d: readopt now also builds its OWN realpath/identity proof (`proveSkillsTarget`) AFTER the
+        // await, which re-runs the same escape check — so removing this recheck alone no longer opens the hole;
+        // the second layer still refuses and the far end stays untouched.
+        check(`(15${caseLabel}) LAYER 2: with the legacy post-await recheck removed, the proof built after the await still refuses (its OWN message, not the recheck's)`, res.ok === false && res.code === "copy-failed" && /could not be safely resolved — refusing$/.test(res.message) && !/escapes/.test(res.message));
+        check(`(15${caseLabel}) LAYER 2: the far-end content is untouched`, fs.readFileSync(path.join(outsideSkillsDir, "loom-x", "SKILL.md"), "utf8") === editedBody);
+      }
+
+      // --- MUTANT: BOTH layers disabled (recheck removed AND the proof built from whatever it resolves, no containment check) ---
+      {
+        const editedBody = `SECTION15 ${caseLabel} PRE-EDIT (BOTH-OFF)`;
+        const mBoth = await buildNoRecheckMutant(`s15-both-${swapKind}`, true);
+        const { cwd, dest, expectedFp } = prepareRepo(mBoth, `sess-s15-both-${swapKind}`, editedBody);
+        const { outsideSkillsDir, junctionTarget } = seedOutside(swapKind, editedBody);
+
+        let resolveGate;
+        mBoth.__setS13Gate(dest, new Promise((r) => { resolveGate = r; }));
+        const p = mBoth.reAdoptReleasedSkill(cwd, "loom-x", expectedFp, false);
+        swapIn(cwd, swapKind, junctionTarget);
+        resolveGate();
+        const res = await p;
+
+        check(`(15${caseLabel}) *** MUTANT PROOF ***: with BOTH layers disabled readopt WRONGLY succeeds through the escape`, res.ok === true);
+        check(`(15${caseLabel}) *** MUTANT PROOF ***: with BOTH layers disabled the far-end content was WRONGLY overwritten with the store copy`, fs.readFileSync(path.join(outsideSkillsDir, "loom-x", "SKILL.md"), "utf8").includes("V1 BODY"));
       }
     }
 

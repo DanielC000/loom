@@ -529,6 +529,157 @@ function perSkillDirEscapes(cwd: string, dest: string): boolean {
   return escapedAncestor(cwd, [dest]) !== null;
 }
 
+/** A directory's identity as `{dev, ino}` read as BigInt (card efa2984d): an NTFS file index is 64-bit and a
+ *  Number loses precision past 2^53, which would turn the compare into a false match or a false refusal. */
+interface DirIdentity { dev: bigint; ino: bigint }
+
+/** `lstat` identity of `p` iff it is a plain directory (not a link); null when absent, a link, a file, or unreadable. */
+function readDirIdentity(p: string): DirIdentity | null {
+  try {
+    const st = fs.lstatSync(p, { bigint: true, throwIfNoEntry: false });
+    if (!st || st.isSymbolicLink() || !st.isDirectory()) return null;
+    return { dev: st.dev, ino: st.ino };
+  } catch { return null; }
+}
+
+const sameIdentity = (a: DirIdentity | null, b: DirIdentity | null): boolean => a !== null && b !== null && a.dev === b.dev && a.ino === b.ino;
+
+/** What {@link proveSkillsTarget} established about a session's `.claude` / `.claude/skills`: their realpaths
+ *  and dev/ino identity at proof time. Every destructive step re-checks it via {@link verifySkillsProof}
+ *  immediately before acting and then acts on the PROVED path, never the live `<cwd>/.claude/skills`.
+ *
+ *  @decision efa2984d — guards a STATIC plant (a link left in place); a racing same-user process is out of scope.
+ *  Never `rmSync` a `.claude` path except through `removeProvedEntry`; the dev/ino compare, not the realpath join, is the check. */
+export interface SkillsProof {
+  readonly cwd: string;
+  readonly claudeDir: string;
+  readonly targetDir: string;
+  readonly claudeReal: string;
+  readonly targetReal: string;
+  readonly claudeId: DirIdentity;
+  readonly targetId: DirIdentity;
+}
+
+/** Test-only seams (card efa2984d), never set in production. `beforeVerify(site)` runs at the start of every
+ *  {@link verifySkillsProof}, so a test can swap `.claude` / `.claude/skills` for a junction AFTER the proof and
+ *  BEFORE the delete/write. `beforeProve()` / `afterContain()` run inside {@link proveSkillsTarget} before its
+ *  realpaths and between the containment check and the identity read of the exact values it stores. */
+export const skillsProofTestHooks: { beforeVerify?: (site: string) => void; beforeProve?: () => void; afterContain?: () => void } = {};
+
+/** Build the proof for an already-resolved (and existing) skills target. null (logged) when anything cannot be
+ *  resolved or escapes `cwd`. Call it AFTER the target dir has been created.
+ *
+ *  Each path is resolved ONCE; containment is checked on those exact stored values and their dev/ino is read by
+ *  `lstat` of those same real paths (a link swapped in afterwards reads as a link and fails the proof). There is no
+ *  second resolution between the check and what is stored. */
+function proveSkillsTarget(cwd: string, resolved: { targetDir: string; claudeDir: string }): SkillsProof | null {
+  const { targetDir, claudeDir } = resolved;
+  try {
+    skillsProofTestHooks.beforeProve?.();
+    const cwdReal = fs.realpathSync(cwd);
+    const claudeReal = fs.realpathSync(claudeDir);
+    const targetReal = fs.realpathSync(targetDir);
+    const inside = (real: string): boolean => { const rel = path.relative(cwdReal, real); return rel !== "" && rel !== ".." && !rel.startsWith(".." + path.sep) && !path.isAbsolute(rel); };
+    if (!inside(claudeReal) || !inside(targetReal)) {
+      console.log("[skills] refusing to prove the skills directory: it resolves outside this working directory (escaped) — skipped");
+      return null;
+    }
+    skillsProofTestHooks.afterContain?.();
+    const claudeId = readDirIdentity(claudeReal);
+    const targetId = readDirIdentity(targetReal);
+    if (!claudeId || !targetId) { console.log("[skills] refusing to prove the skills directory: it is not a plain directory (link-or-missing) — skipped"); return null; }
+    return { cwd, claudeDir, targetDir, claudeReal, targetReal, claudeId, targetId };
+  } catch (e) {
+    console.log(`[skills] refusing to prove the skills directory: ${(e as Error).message} — skipped`);
+    return null;
+  }
+}
+
+/** Re-verify `proof` right now. null = still the directories that were proved; otherwise a short reason code. Synchronous,
+ *  a few realpath/lstat calls, never a fingerprint. */
+function verifySkillsProof(proof: SkillsProof, site: string): string | null {
+  skillsProofTestHooks.beforeVerify?.(site);
+  try {
+    if (fs.realpathSync(proof.claudeDir) !== proof.claudeReal) return "claude-moved";
+    if (fs.realpathSync(proof.targetDir) !== proof.targetReal) return "skills-moved";
+    if (!sameIdentity(readDirIdentity(proof.claudeReal), proof.claudeId)) return "claude-replaced";
+    if (!sameIdentity(readDirIdentity(proof.targetReal), proof.targetId)) return "skills-replaced";
+    return null;
+  } catch { return "unverifiable"; }
+}
+
+const safeProofPart = (part: string): boolean => part !== "" && part !== "." && part !== ".." && !/[\\/]/.test(part);
+
+/** Verify `proof`, then return the PROVED path of `rel` under the proved `skills` or `claude` dir. Every
+ *  intermediate component (all but the last) must be a plain directory. null (logged: site + reason code only,
+ *  never content) on any refusal; `"absent"` when an intermediate does not exist. */
+function resolveProvedPath(proof: SkillsProof, site: string, area: "skills" | "parent", rel: string[]): string | null | "absent" {
+  const code = verifySkillsProof(proof, site);
+  if (code) { console.log(`[skills] refusing ${site}: the skills directory no longer matches what was verified (${code}) — left in place`); return null; }
+  let p = area === "skills" ? proof.targetReal : proof.claudeReal;
+  for (let i = 0; i < rel.length; i++) {
+    const part = rel[i] ?? "";
+    if (!safeProofPart(part)) { console.log(`[skills] refusing ${site}: invalid path component (bad-name) — left in place`); return null; }
+    p = path.join(p, part);
+    if (i < rel.length - 1) {
+      const st = fs.lstatSync(p, { throwIfNoEntry: false });
+      if (!st) return "absent";
+      if (st.isSymbolicLink() || !st.isDirectory()) { console.log(`[skills] refusing ${site}: an intermediate directory is a link or not a directory (intermediate-link) — left in place`); return null; }
+    }
+  }
+  return p;
+}
+
+/** An entry's identity of ANY kind (dir/link/file), `lstat`-read as BigInt; null when absent or unreadable. */
+interface EntryIdentity extends DirIdentity { kind: "dir" | "link" | "file" }
+function readEntryIdentity(p: string): EntryIdentity | null {
+  try {
+    const st = fs.lstatSync(p, { bigint: true, throwIfNoEntry: false });
+    if (!st) return null;
+    return { dev: st.dev, ino: st.ino, kind: st.isSymbolicLink() ? "link" : st.isDirectory() ? "dir" : "file" };
+  } catch { return null; }
+}
+
+/** The ONE recursive delete under a worker's `.claude` (card efa2984d): re-verify the proof, then `rmSync` the entry
+ *  at `<proved realpath>/<name>`. `expect` (prune / dead-claim) additionally pins the entry to the dev/ino it had when
+ *  its content was fingerprinted. Node's recursive `rmSync` unlinks a nested link or junction rather than following it
+ *  (proved in `skills-prune-swap-race.mjs`), so a link planted INSIDE a skill dir removes only the link.
+ *  Returns "removed" | "absent" | "refused" (the proof or the pinned identity said no) | "failed" (the rm itself threw,
+ *  e.g. EBUSY/EPERM — a recursive delete may already have removed part of the entry). Never throws; whether a claim
+ *  survives is the caller's decision, so the caller logs that. */
+function removeProvedEntry(proof: SkillsProof, site: string, area: "skills" | "parent", rel: string[], expect?: DirIdentity | null): "removed" | "absent" | "refused" | "failed" {
+  const p = resolveProvedPath(proof, site, area, rel);
+  if (p === null) return "refused";
+  if (p === "absent") return "absent";
+  const pre = readEntryIdentity(p);
+  if (!pre) return "absent";
+  if (expect !== undefined && !(expect !== null && pre.kind === "dir" && pre.dev === expect.dev && pre.ino === expect.ino)) {
+    console.log(`[skills] refusing ${site}: the entry is not the directory that was fingerprinted (entry-replaced) — left in place`);
+    return "refused";
+  }
+  try { fs.rmSync(p, { recursive: true, force: true }); }
+  catch (e) { console.log(`[skills] ${site}: delete failed (${(e as NodeJS.ErrnoException).code ?? "error"}) — the entry may be partly deleted`); return "failed"; }
+  return "removed";
+}
+
+/** Write a JSON file under the PROVED skills dir (card efa2984d): verify right before, write to `<targetReal>/<name>`
+ *  (never the lexical path). On refusal the write is skipped and logged (site + code). Returns whether it wrote. */
+function writeProvedJson(proof: SkillsProof, site: string, name: string, data: unknown): boolean {
+  const p = resolveProvedPath(proof, site, "skills", [name]);
+  if (p === null || p === "absent") return false;
+  writeJsonAtomic(p, data);
+  return true;
+}
+
+/** A skill dir's content fingerprint plus its dev/ino, read before AND after the fingerprint: the identity is only
+ *  trusted when both reads agree (otherwise null, which the delete sites treat as "cannot pin it — keep"). */
+function fingerprintSkillDirWithId(dir: string): { fp: string | null; id: DirIdentity | null } {
+  const before = readDirIdentity(dir);
+  const fp = fingerprintSkillDir(dir);
+  const after = readDirIdentity(dir);
+  return { fp, id: sameIdentity(before, after) ? after : null };
+}
+
 /** Filter a raw manifest entry list (one session's record) down to safe names. A non-array value (e.g. a
  *  dict `{"x":5}` where an array was expected) is COERCED to `[]` rather than thrown on — readManifest's
  *  caller must never have injection disabled for the whole session just because one record is malformed.
@@ -746,25 +897,45 @@ function serializeFingerprintsFile(lastPlaced: LastPlacedMap, pending: PendingRe
  *    which would let a session run WITHOUT its pinned doctrine skill.
  * Returns true iff the skill is now in place.
  */
-function copySkillAtomic(src: string, dest: string): boolean {
-  const tmp = `${dest}.loom-tmp`;
+function copySkillAtomic(src: string, dest: string, proof: SkillsProof): boolean {
+  const name = path.basename(dest);
+  const tmpName = `${name}.loom-tmp`;
   let lastErr: unknown;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
       // Clear a stale tmp DIR from a prior crash so we never MERGE old store content into the fresh copy.
       // A stale tmp FILE is anomalous (we only ever create tmp dirs) — leave it so the exclusive mkdir below
       // refuses it rather than us blindly deleting an unexpected file at our temp path.
-      try { if (fs.statSync(tmp).isDirectory()) fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* no stale tmp */ }
+      // Every path below is the PROVED one (card efa2984d), re-verified right before each delete/rename; a
+      // refusal is final (no retry) and leaves any existing `dest` untouched.
+      const tmpProbe = resolveProvedPath(proof, "place-stale-tmp", "skills", [tmpName]);
+      if (tmpProbe === null) return false;
+      let staleIsDir = false;
+      try { staleIsDir = fs.statSync(tmpProbe).isDirectory(); } catch { /* no stale tmp */ }
+      if (staleIsDir) {
+        const cleared = removeProvedEntry(proof, "place-stale-tmp", "skills", [tmpName]);
+        if (cleared === "refused") return false;
+        if (cleared === "failed") throw new Error("could not clear a stale tmp copy");
+      }
+      const copyTo = resolveProvedPath(proof, "place-copy", "skills", [tmpName]); // verify again right before the (long) copy walk
+      if (copyTo === null || copyTo === "absent") return false;
       // @decision 9a6776fb — NOT `fs.cpSync`: `tmp` sits in a worker-writable dir and cpSync's file copy
       // opens an existing FIFO/link at a destination path. Every entry is created exclusively (EEXIST throws).
-      copyTreeExclusiveSync(src, tmp);                    // build the new copy off to the side
-      fs.rmSync(dest, { recursive: true, force: true });  // retire the old copy ONLY now the new one is ready
-      fs.renameSync(tmp, dest);                            // atomic swap into place
+      copyTreeExclusiveSync(src, copyTo);                 // build the new copy off to the side
+      const retired = removeProvedEntry(proof, "place-retire-dest", "skills", [name]); // retire the old copy ONLY now the new one is ready
+      if (retired === "refused") {
+        try { removeProvedEntry(proof, "place-discard-tmp", "skills", [tmpName]); } catch { /* best effort */ }
+        return false;
+      }
+      if (retired === "failed") throw new Error("could not retire the previous copy");
+      const renameTo = resolveProvedPath(proof, "place-rename", "skills", [name]);
+      if (renameTo === null || renameTo === "absent") return false;
+      fs.renameSync(copyTo, renameTo);                     // atomic swap into place
       return true;
     } catch (e) { lastErr = e; }
   }
-  try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* best effort */ }
-  console.log(`[skills] failed to inject '${path.basename(dest)}' after 3 attempts: ${(lastErr as Error)?.message}`);
+  try { removeProvedEntry(proof, "place-discard-tmp", "skills", [tmpName]); } catch { /* best effort */ }
+  console.log(`[skills] failed to inject '${name}' after 3 attempts: ${(lastErr as Error)?.message}`);
   return false;
 }
 
@@ -915,7 +1086,7 @@ export function wouldPlaceFingerprint(name: string, obsidianEnabled: boolean): s
  * Best-effort: the fragment is a pure enhancement (the base skill is fully functional without it), so a
  * failure is logged and the session runs with the short base skill rather than blocking the spawn.
  */
-function appendObsidianFragment(skillDir: string, fragment: string): void {
+function appendObsidianFragment(skillDir: string, fragment: string, proof?: SkillsProof): void {
   const skillMd = path.join(skillDir, "SKILL.md");
   const read = readBoundedRegularFileSync(skillMd, SKILL_TEXT_MAX_BYTES);
   if (!read.ok) {
@@ -932,12 +1103,14 @@ function appendObsidianFragment(skillDir: string, fragment: string): void {
   let lastErr: unknown;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
+      if (proof && verifySkillsProof(proof, "fragment-write") !== null) { console.log(`[skills] refusing to append the obsidian preflight to '${path.basename(skillDir)}': the skills directory no longer matches what was verified`); return; }
       writeNewFileExclusiveSync(tmp, combined); // never open a planted FIFO/link at the fixed tmp name
+      if (proof && verifySkillsProof(proof, "fragment-rename") !== null) throw new Error("skills directory changed (refused)");
       fs.renameSync(tmp, skillMd); // atomic swap over the fresh base copy (rename replaces on win32 + posix)
       return;
     } catch (e) { lastErr = e; }
   }
-  try { fs.rmSync(tmp, { force: true }); } catch { /* best effort */ }
+  try { if (!proof || verifySkillsProof(proof, "fragment-cleanup") === null) fs.rmSync(tmp, { force: true }); } catch { /* best effort */ }
   console.log(`[skills] failed to append obsidian preflight to ${skillMd} after 3 attempts: ${(lastErr as Error)?.message}`);
 }
 
@@ -983,7 +1156,7 @@ function needsPermissionStrip(name: string, skillDir: string): boolean {
  * true — logging that temp path as "refusing to deliver" read as a real, actionable delivery failure when
  * it was only ever a scratch comparison; the probe wording below names the skill instead of that path.
  */
-function stripPermissionWideningFile(skillDir: string, isProbe = false): boolean {
+function stripPermissionWideningFile(skillDir: string, isProbe = false, proof?: SkillsProof): boolean {
   const skillMd = path.join(skillDir, "SKILL.md");
   const read = readBoundedRegularFileSync(skillMd, SKILL_TEXT_MAX_BYTES);
   if (!read.ok) {
@@ -1004,12 +1177,14 @@ function stripPermissionWideningFile(skillDir: string, isProbe = false): boolean
   let lastErr: unknown;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
+      if (proof && verifySkillsProof(proof, "strip-write") !== null) { console.log(`[skills] refusing to strip '${path.basename(skillDir)}': the skills directory no longer matches what was verified`); return false; }
       writeNewFileExclusiveSync(tmp, stripped); // never open a planted FIFO/link at the fixed tmp name
+      if (proof && verifySkillsProof(proof, "strip-rename") !== null) throw new Error("skills directory changed (refused)");
       fs.renameSync(tmp, skillMd); // atomic swap over the fresh base copy (rename replaces on win32 + posix)
       return true;
     } catch (e) { lastErr = e; }
   }
-  try { fs.rmSync(tmp, { force: true }); } catch { /* best effort */ }
+  try { if (!proof || verifySkillsProof(proof, "strip-cleanup") === null) fs.rmSync(tmp, { force: true }); } catch { /* best effort */ }
   console.log(isProbe
     ? `[skills] probe placement for '${path.basename(skillDir)}' failed to strip permission-widening content after 3 attempts: ${(lastErr as Error)?.message}`
     : `[skills] failed to strip permission-widening content from ${skillMd} after 3 attempts: ${(lastErr as Error)?.message}`);
@@ -1026,9 +1201,9 @@ function stripPermissionWideningFile(skillDir: string, isProbe = false): boolean
  * it, same as both callers already did before this extraction). `isProbe` forwards unchanged to
  * `stripPermissionWideningFile` — see that function's own doc.
  */
-function applyPlacementTransforms(name: string, dir: string, fragment: string | null, isProbe = false): boolean {
-  if (needsPermissionStrip(name, dir) && !stripPermissionWideningFile(dir, isProbe)) return false;
-  if (fragment && OBSIDIAN_FRAGMENT_SKILLS.has(name)) appendObsidianFragment(dir, fragment);
+function applyPlacementTransforms(name: string, dir: string, fragment: string | null, isProbe = false, proof?: SkillsProof): boolean {
+  if (needsPermissionStrip(name, dir) && !stripPermissionWideningFile(dir, isProbe, proof)) return false;
+  if (fragment && OBSIDIAN_FRAGMENT_SKILLS.has(name)) appendObsidianFragment(dir, fragment, proof);
   return true;
 }
 
@@ -1054,16 +1229,22 @@ function applyPlacementTransforms(name: string, dir: string, fragment: string | 
  *
  * Returns true once `dest` is confirmed gone or neutralized; false only in that last, logged case.
  */
-function quarantineUndeliverableDest(dest: string, name: string, claudeDir: string): boolean {
-  try { fs.rmSync(dest, { recursive: true, force: true }); } catch { /* fall through */ }
+function quarantineUndeliverableDest(proof: SkillsProof, name: string): boolean {
+  // Every path is the PROVED one, re-verified right before each step (card efa2984d); `dest` below is for logs and the existence check only.
+  const dest = path.join(proof.targetReal, name);
+  try { removeProvedEntry(proof, "quarantine-remove", "skills", [name]); } catch { /* fall through */ }
   if (!fs.existsSync(dest)) return true;
 
   try {
-    const quarantineDir = path.join(claudeDir, QUARANTINED_SKILLS_DIRNAME);
+    const quarantineDir = resolveProvedPath(proof, "quarantine-mkdir", "parent", [QUARANTINED_SKILLS_DIRNAME]);
+    if (quarantineDir === null || quarantineDir === "absent") throw new Error("quarantine dir refused");
     fs.mkdirSync(quarantineDir, { recursive: true });
     const aside = path.join(quarantineDir, name); // fixed name — replace any prior copy, never accumulate
-    try { fs.rmSync(aside, { recursive: true, force: true }); } catch { /* best effort — renameSync below fails closed anyway if this didn't actually clear it */ }
-    fs.renameSync(dest, aside);
+    try { removeProvedEntry(proof, "quarantine-clear-aside", "parent", [QUARANTINED_SKILLS_DIRNAME, name]); } catch { /* best effort — renameSync below fails closed anyway if this didn't actually clear it */ }
+    const asideP = resolveProvedPath(proof, "quarantine-rename", "parent", [QUARANTINED_SKILLS_DIRNAME, name]);
+    const destP = resolveProvedPath(proof, "quarantine-rename", "skills", [name]);
+    if (asideP === null || asideP === "absent" || destP === null || destP === "absent") throw new Error("quarantine rename refused");
+    fs.renameSync(destP, asideP);
     console.log(`[skills] quarantine: could not remove ${dest}; relocated it to ${aside} (outside the skill-discovery tree)`);
     return true;
   } catch { /* fall through */ }
@@ -1074,9 +1255,13 @@ function quarantineUndeliverableDest(dest: string, name: string, claudeDir: stri
     // Exclusive tmp + rename (a plain writeFileSync onto `dest/SKILL.md` opens whatever a worker planted there,
     // a FIFO included). Matches the strip/fragment tmp discipline above.
     const stubTmp = path.join(dest, "SKILL.md.loom-quarantine-tmp");
+    if (verifySkillsProof(proof, "quarantine-stub") !== null) throw new Error("quarantine stub refused");
     writeNewFileExclusiveSync(stubTmp, stub);
-    try { fs.renameSync(stubTmp, path.join(dest, "SKILL.md")); }
-    catch (e) { try { fs.rmSync(stubTmp, { force: true }); } catch { /* best effort */ } throw e; }
+    try {
+      if (verifySkillsProof(proof, "quarantine-stub-rename") !== null) throw new Error("quarantine stub refused");
+      fs.renameSync(stubTmp, path.join(dest, "SKILL.md"));
+    }
+    catch (e) { try { if (verifySkillsProof(proof, "quarantine-stub-clean") === null) fs.rmSync(stubTmp, { force: true }); } catch { /* best effort */ } throw e; }
     console.log(`[skills] quarantine: could not remove or relocate ${dest}; overwrote its SKILL.md with a neutral stub instead`);
     return true;
   } catch (e) {
@@ -1219,6 +1404,9 @@ export function injectSkills(
   if (!resolvedTarget) return { claimedNames: [], claimedFingerprints: EMPTY_FINGERPRINTS };
   const { targetDir, claudeDir } = resolvedTarget;
   fs.mkdirSync(targetDir, { recursive: true });
+  // card efa2984d: the realpath/identity proof every delete below re-verifies right before acting (and then acts on the PROVED path).
+  const proof = proveSkillsTarget(cwd, resolvedTarget);
+  if (!proof) return { claimedNames: [], claimedFingerprints: EMPTY_FINGERPRINTS };
 
   // What THIS session should have present: a non-empty subset ∩ the store, else ALL store skills — EXCEPT
   // for a locked role, where "all" excludes an agent-written (or unstamped — fail closed) user skill
@@ -1336,9 +1524,11 @@ export function injectSkills(
       const recordedFps = lastPlaced.get(stale);
       if (!recordedFps || recordedFps.length === 0) { console.log(`[skills] keeping dead-session claim '${stale}': no recorded content fingerprint (a legacy claim) — cannot verify it's still Loom's own, so not deleting`); continue; }
       const target = path.join(targetDir, stale);
-      if (!matchesRecordedFingerprint(fingerprintSkillDir(target), recordedFps)) { console.log(`[skills] keeping dead-session claim '${stale}': on-disk content doesn't match any recorded Loom placement (edited, or files added) — not deleting`); continue; }
+      const { fp: deadFp, id: deadId } = fingerprintSkillDirWithId(target);
+      if (!matchesRecordedFingerprint(deadFp, recordedFps)) { console.log(`[skills] keeping dead-session claim '${stale}': on-disk content doesn't match any recorded Loom placement (edited, or files added) — not deleting`); continue; }
       if (path.dirname(target) !== targetDir) { console.log(`[skills] refusing to remove out-of-scope dead-session manifest entry: ${stale}`); continue; }
-      try { fs.rmSync(target, { recursive: true, force: true }); } catch { /* ignore */ }
+      if (!deadId) { console.log(`[skills] keeping dead-session claim '${stale}': could not pin its directory identity — not deleting`); continue; }
+      removeProvedEntry(proof, "dead-claim-remove", "skills", [stale], deadId);
     }
   } else {
     // Seed this call's working set from whatever the sidecar already had pending, then merge in anything
@@ -1450,6 +1640,7 @@ export function injectSkills(
 
   const placed: string[] = [];
   const failed: string[] = [];
+  const keptClaims = new Set<string>(); // claims kept after a failed/refused prune or re-copy (card efa2984d)
   for (const name of want) {
     const dest = path.join(targetDir, name);
     const src = path.join(SKILLS_DIR, name);
@@ -1491,7 +1682,7 @@ export function injectSkills(
     if (exists && (myPrev.includes(name) || otherClaimed.has(name) || readopted.has(name))) {
       const recorded = lastPlaced.get(name);
       if (!matchesRecordedFingerprint(fingerprintSkillDir(dest), recorded, () => wouldPlaceFingerprint(name, obsidianEnabled))) {
-        console.log(`[skills] keeping hand-modified copy of '${name}' at ${dest}: on-disk content doesn't match any current claimant's last placement (edited, or files added) — not overwriting`);
+        console.log(`[skills] keeping changed copy of '${name}' at ${dest}: on-disk content differs from what Loom placed (a hand edit, or an earlier interrupted delete) — not overwriting`);
         recordReleased(released, name, "modified"); // card 8b38b920 — durable; this is the actual "frozen doctrine" bug
         // card 8b38b920 CR fix round, item 1: a re-adopted name that's since been hand-edited again is now
         // genuinely "repo's own, nobody's" again (no live claimant) — drop the stale readopted bridge so the
@@ -1505,7 +1696,7 @@ export function injectSkills(
     // it into the store and delete the store's SKILL.md (see header). An independent copy is self-contained.
     // A copy that ultimately fails is recorded (`failed`) and surfaced below — NOT silently skipped, which
     // would let the session run WITHOUT its pinned doctrine skill.
-    if (copySkillAtomic(src, dest)) {
+    if (copySkillAtomic(src, dest, proof)) {
       // @decision 51a2462a round 2 — a strip failure is now treated exactly like a copy failure (remove
       // dest, record failed, never fingerprint), never the old fail-open shape. Round 3: the removal
       // itself is fail-safe (see `quarantineUndeliverableDest`'s own doc), not a bare best-effort rm.
@@ -1514,8 +1705,8 @@ export function injectSkills(
       // `wouldPlaceFingerprint`'s probe — ONLY the fragment-target skills, and ONLY when enabled + the
       // fragment loaded, still get the append; it runs after the fresh base copy (copySkillAtomic
       // re-copies the fragment-free store base first), so the append lands once.
-      if (!applyPlacementTransforms(name, dest, obsidianFragment)) {
-        quarantineUndeliverableDest(dest, name, claudeDir);
+      if (!applyPlacementTransforms(name, path.join(proof.targetReal, name), obsidianFragment, false, proof)) {
+        quarantineUndeliverableDest(proof, name);
         failed.push(name);
         continue;
       }
@@ -1536,7 +1727,14 @@ export function injectSkills(
       // records unconditionally; each is a no-op if absent.
       clearReleased(released, name, cwd, "re-placed by a live session");
       if (readopted.delete(name)) console.log(`[skills] '${name}' at ${cwd} was claimed by a live session — its re-adopted marker is no longer needed`);
-    } else failed.push(name);
+    } else {
+      failed.push(name);
+      // card efa2984d: a failed/refused re-copy of a skill THIS session already claimed (a lock on the old copy, a refused
+      // proof) must keep the claim — dropping it would let the next pass read the still-present dir as "the repo's own" and
+      // skip it for ever, a silently frozen skill. While no file of the old copy was deleted, the failure is re-surfaced below
+      // on every pass until a copy succeeds; after a partial delete the fingerprint gate releases the copy instead.
+      if (myPrev.includes(name)) { keptClaims.add(name); console.log(`[skills] '${name}' was not re-copied — the claim is kept for a later pass`); }
+    }
   }
 
   // Prune ONLY skills I previously injected that I no longer want — and only when no OTHER session still
@@ -1558,19 +1756,26 @@ export function injectSkills(
     //
     // @decision 31f997e7 — see the re-copy skip's own pointer above; this is the loop's prune sibling.
     const recorded = lastPlaced.get(stale);
-    if (!matchesRecordedFingerprint(fingerprintSkillDir(target), recorded, () => wouldPlaceFingerprint(stale, obsidianEnabled))) {
-      console.log(`[skills] keeping hand-modified copy of '${stale}' at ${target}: on-disk content doesn't match any current claimant's last placement (edited, or files added) — not pruning`);
+    const { fp: pruneFp, id: pruneId } = fingerprintSkillDirWithId(target);
+    if (!matchesRecordedFingerprint(pruneFp, recorded, () => wouldPlaceFingerprint(stale, obsidianEnabled))) {
+      console.log(`[skills] keeping changed copy of '${stale}' at ${target}: on-disk content differs from what Loom placed (a hand edit, or an earlier interrupted delete) — not pruning`);
       recordReleased(released, stale, "modified"); // card 8b38b920 — durable; this is the actual "frozen doctrine" bug's prune-sibling trigger
       continue;
     }
-    try { fs.rmSync(target, { recursive: true, force: true }); } catch { /* ignore */ }
+    // card efa2984d: delete only the directory that was fingerprinted — the proof is re-verified and the entry's dev/ino compared right before the rm.
+    // Content matched but the entry is not a plain dir we can pin (e.g. a link to identical content): the claim drops, so record the release.
+    if (!pruneId) { console.log(`[skills] keeping '${stale}': could not pin its directory identity — not pruning`); recordReleased(released, stale, "modified"); continue; }
+    // refused/failed: the claim is kept in the manifest (below), so the next pass retries the prune — unless the failed delete already
+    // removed some of its files, in which case the fingerprint gate above releases it (decision record, Residuals).
+    { const res = removeProvedEntry(proof, "prune-remove", "skills", [stale], pruneId); if (res === "refused" || res === "failed") { keptClaims.add(stale); console.log(`[skills] '${stale}' was not pruned — the claim is kept for a later pass`); continue; } }
     // card 8b38b920: the dir is now gone, so any stale released record for it is resolved too — a name
     // that was released while still wanted, then later dropped from `want` and found to match again, is
     // pruned here rather than re-placed; either way, the release no longer applies.
     clearReleased(released, stale, cwd, "pruned after its content matched Loom's last placement again");
   }
 
-  manifest.set(sessionId, placed); // record ONLY what I actually injected (never the repo's own / collisions)
+  // record what I actually injected (never the repo's own / collisions) PLUS a claim whose delete/re-copy failed this pass (card efa2984d), so it is retried
+  manifest.set(sessionId, [...placed, ...[...keptClaims].filter((n) => !placed.includes(n))]);
   // Atomic manifest write via the shared `writeJsonAtomic` (card 4c2a0bfd — in ../write-json-atomic.js,
   // a tiny dependency-free module; also re-exported from pty/claude-config.ts, its original home, for
   // that file's own existing callers — see that card's "moved" note): a torn write here corrupts the
@@ -1583,7 +1788,8 @@ export function injectSkills(
   // own doc for why. A write/rename failure is NON-FATAL, same policy as before this card —
   // writeJsonAtomic already cleans up its own tmp on a terminal rename failure; this catch only keeps the
   // pre-existing "log and continue" behavior, not a cleanup duty.
-  try { writeJsonAtomic(manifestPath, Object.fromEntries(manifest)); }
+  // card efa2984d: verified right before, written under the PROVED dir; a refusal skips the write (logged) so a swap left in place never redirects it.
+  try { writeProvedJson(proof, "manifest-write", MANIFEST, Object.fromEntries(manifest)); }
   catch (e) { console.log(`[skills] failed to write manifest ${manifestPath}: ${(e as Error).message}`); }
 
   // The fingerprints sidecar (separate file, separate atomic write — see FINGERPRINTS_FILE's own doc for
@@ -1601,9 +1807,9 @@ export function injectSkills(
   boundReleased(released);
   boundReadopted(readopted);
   const fingerprintsOut = serializeFingerprintsFile(lastPlaced, pendingOut, released, readopted);
-  try { writeJsonAtomic(fingerprintsPath, fingerprintsOut); }
+  try { writeProvedJson(proof, "sidecar-write", FINGERPRINTS_FILE, fingerprintsOut); }
   catch (e) { console.log(`[skills] failed to write fingerprints file ${fingerprintsPath}: ${(e as Error).message}`); }
-  hideFromGit(cwd, [...placed, MANIFEST, FINGERPRINTS_FILE, MANIFEST_TMP_GLOB, FINGERPRINTS_TMP_GLOB]);
+  hideFromGit(cwd, [...placed, ...keptClaims, MANIFEST, FINGERPRINTS_FILE, MANIFEST_TMP_GLOB, FINGERPRINTS_TMP_GLOB]);
 
   // Surface any copy that never landed (after persisting the manifest + git-hide for what DID land, so the
   // partial success is recorded and recoverable). The caller treats this as non-fatal but it's now VISIBLE
@@ -1940,11 +2146,13 @@ export async function reAdoptReleasedSkill(cwd: string, name: string, expectedFi
   if (!fs.existsSync(src)) return { ok: false, code: "copy-failed", message: `'${name}' no longer exists in the skill store` };
   let fragment: string | null = null;
   if (obsidianEnabled) { try { fragment = fs.readFileSync(OBSIDIAN_PREFLIGHT_FRAGMENT, "utf8"); } catch { /* best effort, same degrade real placement gives a missing fragment */ } }
-  if (!copySkillAtomic(src, dest)) {
+  const proof = proveSkillsTarget(cwd, resolved); // card efa2984d — same re-verified, proved-path delete as injectSkills
+  if (!proof) return { ok: false, code: "copy-failed", message: "this project's skills directory could not be safely resolved — refusing" };
+  if (!copySkillAtomic(src, dest, proof)) {
     return { ok: false, code: "copy-failed", message: `failed to re-adopt '${name}' — the previous on-disk copy may be left in place` };
   }
-  if (!applyPlacementTransforms(name, dest, fragment)) {
-    quarantineUndeliverableDest(dest, name, path.dirname(targetDir));
+  if (!applyPlacementTransforms(name, path.join(proof.targetReal, name), fragment, false, proof)) {
+    quarantineUndeliverableDest(proof, name);
     return { ok: false, code: "copy-failed", message: `'${name}' could not be safely delivered (its permission-widening content could not be stripped) and was withheld` };
   }
   const fp = fingerprintSkillDir(dest);
@@ -1962,7 +2170,10 @@ export async function reAdoptReleasedSkill(cwd: string, name: string, expectedFi
   fingerprintsFile.readopted.set(name, { firstSeenAt: Date.now() });
   boundReadopted(fingerprintsFile.readopted);
   try {
-    writeJsonAtomic(fingerprintsPath, serializeFingerprintsFile(fingerprintsFile.lastPlaced, fingerprintsFile.pending, fingerprintsFile.released, fingerprintsFile.readopted));
+    if (!writeProvedJson(proof, "readopt-sidecar-write", FINGERPRINTS_FILE, serializeFingerprintsFile(fingerprintsFile.lastPlaced, fingerprintsFile.pending, fingerprintsFile.released, fingerprintsFile.readopted))) {
+      console.log(`[skills] '${name}' at ${cwd}: re-adopt copy landed but the fingerprints file write was refused (the skills directory changed) — not recorded`);
+      return { ok: false, code: "copy-failed", message: `'${name}' was copied but the skills directory changed before it could be recorded — left released so you can retry` };
+    }
   } catch (e) {
     console.log(`[skills] failed to write fingerprints file ${fingerprintsPath} after re-adopting '${name}': ${(e as Error).message}`);
   }
