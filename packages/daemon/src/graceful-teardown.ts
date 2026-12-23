@@ -4,7 +4,7 @@ import { Worker } from "node:worker_threads";
 import { performance } from "node:perf_hooks";
 import { LOOM_HOME } from "./paths.js";
 import { waitForMergeDangerWindowsToClear } from "./git/merge-danger-window.js";
-import { VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS, VAULT_GIT_OP_TIMEOUT_MS } from "./vault/versioner.js";
+import { VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS, VAULT_GIT_OP_TIMEOUT_MS, VAULT_FLUSH_JUDGE_BUDGET_MS } from "./vault/versioner.js";
 
 /**
  * This function is the structural fix: it runs `teardown()` best-effort — ANY synchronous throw inside it
@@ -125,7 +125,7 @@ export const FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS = 30_000;
  * always call this, so a future change to either versioner.ts constant is automatically reflected here.
  */
 export function computeFlushVaultsStepBudgetMs(versionerCount: number): number {
-  return versionerCount * (VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS * 2 + VAULT_GIT_OP_TIMEOUT_MS * 3) + FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS;
+  return versionerCount * (VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS * 2 + VAULT_GIT_OP_TIMEOUT_MS * 3 + VAULT_FLUSH_JUDGE_BUDGET_MS) + FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS;
 }
 
 const MAX_STEP_NAME_BYTES = 64;

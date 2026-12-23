@@ -683,6 +683,14 @@ check("activeVaultAncestorRefusals: legacy code-repo-collision rows (no reason) 
   const noPath = arEv("unrecognized-ancestor-root", { commitPath: "/h" });
   assert.equal(activeVaultAncestorRefusals([legacy, noPath]).alerts.length, 0);
 });
+check("activeVaultAncestorRefusals: an untrusted-git-answer surfaces, clears on -cleared, and never clears an ancestor refusal", () => {
+  const u = arEv("untrusted-git-answer", { vaultPath: "/h/notes", message: "m" }, "2026-01-01T00:00:00.000Z");
+  const c = arEv("untrusted-git-answer-cleared", { vaultPath: "/h/notes" }, "2026-01-01T00:00:01.000Z");
+  const r = arEv("unrecognized-ancestor-root", { vaultPath: "/h/notes", commitPath: "/h" }, "2026-01-01T00:00:00.500Z");
+  assert.equal(activeVaultAncestorRefusals([u]).alerts.length, 1);
+  assert.equal(activeVaultAncestorRefusals([u, c]).alerts.length, 0);
+  assert.deepEqual(activeVaultAncestorRefusals([u, r, c]).alerts.map((e) => e.detail.reason), ["unrecognized-ancestor-root"]);
+});
 check("useAttention builds the VAULT NOT COMMITTING item from activeVaultAncestorRefusals (source wiring + no-restart wording)", () => {
   const att = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "..", "src", "lib", "attention.ts"), "utf8");
   assert.ok(att.includes("activeVaultAncestorRefusals(vaultAncestorEventsQuery.data"), "query result feeds the helper");

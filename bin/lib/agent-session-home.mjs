@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { canonicalLoomHome, fileIdentity, isUncSpelling } from "./canonical-home.mjs";
+import { canonicalLoomHome, fileIdentity, isUncSpelling, sameIdentity } from "./canonical-home.mjs";
 
 export const ALLOW_REAL_HOME_IN_SESSION_ENV = "LOOM_ALLOW_REAL_HOME_IN_SESSION";
 export const AGENT_SESSION_ENV_MARKERS = ["LOOM_WORKTREE", "LOOM_SCRATCH_DIR", "LOOM_PROJECT_WORK_DIR"];
@@ -117,13 +117,6 @@ function ambiguousHomeReason(home) {
 // `fileIdentity` (c8986e40) and `isUncSpelling` live in canonical-home.mjs now — ONE stat walk shared with the
 // loopback-UNC remap verify (4d5e600a); re-exported so existing importers of this module keep working.
 export { fileIdentity };
-
-/** Same directory? `ino` + tail always; POSIX also `dev`; Windows `dev` only when both are comparable (equal, or one is 0n, or a UNC spelling is involved). */
-function sameIdentity(a, b) {
-  if (a.ino !== b.ino || a.tail.length !== b.tail.length || a.tail.some((s, i) => s !== b.tail[i])) return false;
-  if (process.platform !== "win32") return a.dev === b.dev;
-  return a.dev === b.dev || a.dev === 0n || b.dev === 0n || a.unc || b.unc;
-}
 
 // `canonicalize` and `identityOf` are injectable only for tests (`identityOf: null` turns identity off, so a test can show the
 // string compare alone misses an alias). Production never passes either.

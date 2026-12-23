@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import type { SimpleGit } from "simple-git";
 import { originHost, commitIdentityHostWarning, localNonInteractiveEnv } from "./writer.js";
-import { withTimeout, boundedSimpleGit } from "./bounded.js";
+import { withTimeout, boundedSimpleGit, localReadGitEnv, stripRepoLocationEnv } from "./bounded.js";
+import { findDotGitRoot, samePathOnDisk, isAbsent, quoteInertPath, GIT_SAYS_NO, type ToplevelAnswer } from "./toplevel.js";
 
 /**
  * Per-git-op ceiling for this file's read-only project-repo-view ops (checkIsRepo/getConfig/revparse/
@@ -63,6 +64,37 @@ export async function gitToplevel(repoPath: string, deps: ReaderGitDeps = {}): P
   } catch {
     return null;
   }
+}
+
+/**
+ * {@link gitToplevel} for a caller that DECIDES on the answer: git's toplevel counts only when it is the
+ * folder holding the nearest `.git`, and a failed git is never reported as "no repository". Never throws.
+ *
+ * @decision e96aebf2 — never fold "git failed" into "none", and never accept git's toplevel unmatched.
+ */
+export async function verifiedToplevel(dir: string, deps: ReaderGitDeps = {}): Promise<ToplevelAnswer> {
+  try {
+    if (!dir || !fs.statSync(dir).isDirectory()) return { kind: "none" };
+  } catch (e) {
+    return isAbsent(e) ? { kind: "none" } : { kind: "unchecked", found: null, why: `${quoteInertPath(dir)} cannot be read` };
+  }
+  const walk = findDotGitRoot(dir);
+  if (walk.kind === "unchecked") return { kind: "unchecked", found: null, why: walk.why };
+  const found = walk.kind === "found" ? walk.root : null;
+  const timeoutMs = deps.timeoutMs ?? GIT_READER_TIMEOUT_MS;
+  let toplevel: string;
+  try {
+    const env = localReadGitEnv(process.env, { LC_ALL: "C", LANGUAGE: "C" });
+    stripRepoLocationEnv(env);
+    const git = deps.gitFactory ? deps.gitFactory(dir, timeoutMs) : boundedSimpleGit(dir, timeoutMs, env);
+    toplevel = (await withTimeout(git.revparse(["--show-toplevel"]), timeoutMs, "git rev-parse --show-toplevel")).replace(/\r?\n$/, "");
+  } catch (e) {
+    const why = String((e as Error)?.message ?? e).split(/\r?\n/, 1)[0]!.slice(0, 200);
+    return found === null && GIT_SAYS_NO.test(why) ? { kind: "none" } : { kind: "unchecked", found, why };
+  }
+  if (!toplevel) return { kind: "unchecked", found, why: "git printed no work tree" };
+  if (found !== null && samePathOnDisk(found, toplevel)) return { kind: "repo", toplevel };
+  return { kind: "redirected", toplevel, found };
 }
 
 /** The result of asserting a commit identity at project bind (see {@link checkCommitIdentity}). */

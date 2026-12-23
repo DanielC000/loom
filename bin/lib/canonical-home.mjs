@@ -145,6 +145,17 @@ export function isUncSpelling(p) {
   return process.platform === "win32" && /^\\\\(?:\?\\UNC\\|\.\\UNC\\|\?\\GLOBALROOT\\Device\\Mup\\|(?![?.]\\))/i.test(path.resolve(p));
 }
 
+/** Same directory or file, for two {@link fileIdentity} answers: `ino` + tail always; POSIX also `dev`; Windows `dev` only
+ *  when both are comparable (equal, or one is 0n, or a UNC spelling is involved). For refusing, never a lock key.
+ *  The ONE predicate: the agent-session refusal and the daemon's git-dir ownership check (git/toplevel.ts) use it.
+ * @decision c8986e40
+ */
+export function sameIdentity(a, b) {
+  if (a.ino !== b.ino || a.tail.length !== b.tail.length || a.tail.some((s, i) => s !== b.tail[i])) return false;
+  if (process.platform !== "win32") return a.dev === b.dev;
+  return a.dev === b.dev || a.dev === 0n || b.dev === 0n || a.unc || b.unc;
+}
+
 /**
  * FILE identity of `p`: the deepest EXISTING ancestor's `{dev, ino}` plus the not-yet-existing tail segments (so a home
  * that does not exist yet still has an identity). Stat'ing follows links and loopback-UNC aliases, so every spelling of one

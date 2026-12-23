@@ -23,6 +23,7 @@ export function foreignRepoContext(
     paths: db.listForeignRepoPaths(excludeProjectId),
     vaultPaths: db.listForeignVaultPaths(excludeProjectId),
     storedRepoPaths: own ? [own.repoPath, ...own.repos.map((r) => r.path)].filter(Boolean) : undefined,
+    storedPrimaryRepoPath: own?.repoPath || undefined,
     sharedVaultRoots: resolveConfig(undefined, db.getPlatformConfig()).platform.sharedVaultRoots ?? [],
     storedVaultPath: own?.vaultPath || undefined,
   };

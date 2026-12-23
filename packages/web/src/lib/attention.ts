@@ -692,7 +692,19 @@ export function useAttention(): { items: AttentionItem[]; count: number; resolve
     });
   }
   for (const e of vaultAncestor.alerts) {
-    const detail = (e.detail ?? {}) as { vaultPath?: string; commitPath?: string; projectId?: string };
+    const detail = (e.detail ?? {}) as { vaultPath?: string; commitPath?: string; projectId?: string; reason?: string; message?: string };
+    if (detail.reason === "untrusted-git-answer") {
+      items.push({
+        key: `var-${e.id}`, tone: "danger", notify: "vault-lock-stuck", kind: "VAULT NOT COMMITTING",
+        dismissKey: `var:${e.id}`,
+        dismissHint: "Hide this alert — it returns if the daemon refuses this vault again. Nothing is committed until this is repaired.",
+        projectId: detail.projectId ?? null,
+        text: `${detail.vaultPath ?? "a vault"} is not being auto-committed. Your files stay on disk; committing resumes by itself ` +
+          `with the next change after the repair. ${detail.message ?? ""}`,
+        hoverText: null,
+      });
+      continue;
+    }
     items.push({
       key: `var-${e.id}`, tone: "danger", notify: "vault-lock-stuck", kind: "VAULT NOT COMMITTING",
       dismissKey: `var:${e.id}`,

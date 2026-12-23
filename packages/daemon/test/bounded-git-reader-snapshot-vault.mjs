@@ -152,10 +152,9 @@ const scratch = mkdtempManaged("loom-bounded-git-rsv-scratch-");
   check("(5c) control — a fast git under the same tiny bound still produces the snapshot dir", fs.existsSync(snapshotDir));
 }
 
-// --- (6) resolveVaultGitTarget (vault/versioner.ts:724, folded into this card) — fails safe to
-//     {ok:false, reason:"no-repo"}, never hangs. Chains resolveVaultRepoContext's own bounded checkIsRepo
-//     (which fails safe to `false` on the SAME hang, returning fast) and then this function's OWN bounded
-//     checkIsRepo — so this hangs TWICE in series under the injected fake, hence the wider ceiling. ---
+// --- (6) resolveVaultGitTarget (vault/versioner.ts:724, folded into this card) — fails safe, never hangs.
+//     A hung git is "could not be checked" ({ok:false, reason:"untrusted-git"}), never "no repository"
+//     (card e96aebf2), so resolveVaultRepoContext's refusal returns after its ONE bounded checkIsRepo. ---
 {
   const neverGit = { checkIsRepo: () => new Promise(() => {}) };
   const t0 = performance.now();
@@ -163,9 +162,11 @@ const scratch = mkdtempManaged("loom-bounded-git-rsv-scratch-");
   const elapsed = performance.now() - t0;
   check("(6) resolveVaultGitTarget RETURNS despite a never-resolving git op (not an infinite hang)", elapsed < DOUBLE_OP_CEILING_MS);
   check(`(6) bounded by the timeout (${Math.round(elapsed)}ms, floor ${TINY_MS}ms)`, elapsed >= TINY_MS - TIMER_SLACK_MS);
-  check("(6) a hung checkIsRepo fails safe to {ok:false, reason:'no-repo'}", result.ok === false && result.reason === "no-repo");
+  check("(6) a hung checkIsRepo fails safe to {ok:false, reason:'untrusted-git'}", result.ok === false && result.reason === "untrusted-git");
 
-  // Control: fast checkIsRepo (both calls) + a real toplevel resolve to ok:true.
+  // Control: fast checkIsRepo (both calls) + a real toplevel resolve to ok:true. The toplevel counts only
+  // with a `.git` on disk there (card e96aebf2).
+  fs.mkdirSync(path.join(scratch, ".git"), { recursive: true });
   const fastGit = { checkIsRepo: async () => true, revparse: async () => scratch };
   const controlResult = await resolveVaultGitTarget(scratch, { gitFactory: () => fastGit, timeoutMs: TINY_MS });
   check("(6c) control — a fast git under the same tiny bound resolves ok:true", controlResult.ok === true && controlResult.repoPath === path.resolve(scratch));

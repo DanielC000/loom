@@ -981,7 +981,8 @@ export class TaskMcpRouter {
               "is configured on top of a registered code repo — fix the project's vaultPath/repoPath " +
               "pairing rather than retrying; 'paused' means an advisory auto-commit pause lease is " +
               "currently held — a later tick commits it once the lease lifts, with no further edit " +
-              "needed. Either way the write succeeded but was NOT committed. There is no delete — this " +
+              "needed; 'untrusted-git' means git's answer for the vault folder does not match what is " +
+              "on disk, or could not be checked — report it rather than retrying. Either way the write succeeded but was NOT committed. There is no delete — this " +
               "tool only ever creates or overwrites.",
             inputSchema: strictShape({ path: z.string(), content: z.string() }),
           },

@@ -91,7 +91,7 @@ const {
   computeFlushVaultsStepBudgetMs,
   FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS,
 } = await import("../dist/graceful-teardown.js");
-const { VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS, VAULT_GIT_OP_TIMEOUT_MS } = await import("../dist/vault/versioner.js");
+const { VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS, VAULT_GIT_OP_TIMEOUT_MS, VAULT_FLUSH_JUDGE_BUDGET_MS } = await import("../dist/vault/versioner.js");
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FIXTURES_DIR = path.join(__dirname, "fixtures");
@@ -389,10 +389,10 @@ function fakeArm(events) {
   // either constant, or a regression back to the round-2 formula (2×working-tree + 1×git-op, missing the
   // two hasConfiguredGitIdentitySync git-config reads), is caught here.
   const versionerCount = 4;
-  const expected = versionerCount * (VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS * 2 + VAULT_GIT_OP_TIMEOUT_MS * 3) + FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS;
+  const expected = versionerCount * (VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS * 2 + VAULT_GIT_OP_TIMEOUT_MS * 3 + VAULT_FLUSH_JUDGE_BUDGET_MS) + FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS;
   check(
     "[formula] computeFlushVaultsStepBudgetMs counts 2×working-tree (add, commit) + 3×git-op (status, " +
-    "2×git-config identity reads) per vault, plus margin",
+    "2×git-config identity reads) + the repository judgement per vault, plus margin",
     computeFlushVaultsStepBudgetMs(versionerCount) === expected,
   );
   const oldRound2Formula = versionerCount * (VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS * 2 + VAULT_GIT_OP_TIMEOUT_MS) + FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS;

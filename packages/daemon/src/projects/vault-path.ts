@@ -2,7 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import type { RepoRegistryEntry } from "@loom/shared";
 import { expandTilde } from "../paths.js";
-import { isGitRepo, gitToplevel } from "../git/reader.js";
+import { isGitRepo, verifiedToplevel } from "../git/reader.js";
+import { findDotGitRoot, untrustedToplevelText, redirectRemedy, quoteInertPath, inertText, GIT_SAYS_NO } from "../git/toplevel.js";
 import { isSharedVaultRoot } from "../vault/shared-roots.js";
 import { comparisonKey } from "./repos.js";
 
@@ -247,6 +248,8 @@ export interface ForeignRepoContext {
   vaultPaths?: readonly string[];
   /** The project being written's STORED repoPath + repos[] paths (absent on create). A written repo path canonically equal to one of these is unchanged and not re-judged. */
   storedRepoPaths?: readonly string[];
+  /** The project being written's STORED primary repoPath (absent on create). */
+  storedPrimaryRepoPath?: string;
 }
 
 /**
@@ -275,15 +278,17 @@ export async function checkRepoForeignVaultContainment(repoPaths: readonly strin
       const vaultKey = comparisonKey(vaultResult.value);
       const equal = repoKey === vaultKey;
       if (!equal && !isProperlyUnder(vaultKey, repoKey)) continue;
-      const top = await gitToplevel(repoPath);
-      if (top && isSharedVaultRoot(top, foreign.sharedVaultRoots)) {
-        const topResult = canonicalizeForContainment(top);
+      // @decision e96aebf2 — exempt only on a toplevel that matches the `.git` on disk, never on git alone.
+      const answer = await verifiedToplevel(repoPath);
+      if (answer.kind === "repo" && isSharedVaultRoot(answer.toplevel, foreign.sharedVaultRoots)) {
+        const topResult = canonicalizeForContainment(answer.toplevel);
         if (topResult.ok) {
           const topKey = comparisonKey(topResult.value);
           if (repoKey === topKey || isProperlyUnder(repoKey, topKey)) break; // exempt this repo path entirely
         }
       }
-      const hint = "(if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)";
+      const untrusted = untrustedToplevelText(repoPath, answer);
+      const hint = untrusted ? `— ${untrusted}` : "(if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)";
       return {
         ok: false,
         error: equal
@@ -320,16 +325,17 @@ export async function checkVaultForeignRepoContainment(candidate: string, foreig
     const repoKey = comparisonKey(repoResult.value);
     const equal = candidateKey === repoKey;
     if (!equal && !isProperlyUnder(candidateKey, repoKey)) continue;
-    const top = await gitToplevel(repoPath);
-    if (top && isSharedVaultRoot(top, foreign.sharedVaultRoots)) {
-      const topResult = canonicalizeForContainment(top);
+    const answer = await verifiedToplevel(repoPath);
+    if (answer.kind === "repo" && isSharedVaultRoot(answer.toplevel, foreign.sharedVaultRoots)) {
+      const topResult = canonicalizeForContainment(answer.toplevel);
       if (topResult.ok) {
         const topKey = comparisonKey(topResult.value);
         if (repoKey === topKey || isProperlyUnder(repoKey, topKey)) continue;
       }
     }
-    const named = top ?? repoPath;
-    const hint = "(if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)";
+    const named = answer.kind === "repo" ? answer.toplevel : repoPath;
+    const untrusted = untrustedToplevelText(repoPath, answer);
+    const hint = untrusted ? `— ${untrusted}` : "(if it is a shared notes vault, add its git root under Settings → Platform → Shared vault roots)";
     return {
       ok: false,
       error: equal
@@ -338,6 +344,12 @@ export async function checkVaultForeignRepoContainment(candidate: string, foreig
     };
   }
   return { ok: true };
+}
+
+/** Does this write leave both the stored vaultPath and the stored primary repoPath as they were? */
+function isStoredPair(triple: { repoPath: string; vaultPath: string }, foreign: ForeignRepoContext | undefined): boolean {
+  if (!foreign?.storedVaultPath || !foreign.storedPrimaryRepoPath) return false;
+  return canonicallyPaired(triple.vaultPath, foreign.storedVaultPath) && canonicallyPaired(triple.repoPath, foreign.storedPrimaryRepoPath);
 }
 
 /**
@@ -390,12 +402,29 @@ export async function checkVaultRepoTripleContainment(
   if (!pairedCheck.ok) return pairedCheck;
   const exemptRepoPath = !!opts.pairingIsIntentional && pairedCheck.value;
   const repoPaths: string[] = [];
-  if (!exemptRepoPath && await isGitRepo(triple.repoPath)) repoPaths.push(triple.repoPath);
+  let gitDeniesRepo = "";
+  if (!exemptRepoPath) {
+    if (await isGitRepo(triple.repoPath)) repoPaths.push(triple.repoPath);
+    // @decision e96aebf2 — git saying "no repository" drops the repo only when no `.git` is on the way up.
+    // Never add this refusal to a write that resends both stored values: that project must still save.
+    else if (!isStoredPair(triple, opts.foreign)) {
+      const walk = findDotGitRoot(triple.repoPath);
+      if (walk.kind !== "none") {
+        repoPaths.push(triple.repoPath);
+        const answer = await verifiedToplevel(triple.repoPath);
+        const gitSaid = answer.kind === "unchecked" && !GIT_SAYS_NO.test(answer.why) ? `git says: ${inertText(answer.why)}` : "";
+        gitDeniesRepo = walk.kind === "unchecked"
+          ? `. git does not report ${quoteInertPath(triple.repoPath)} as a repository, and ${walk.why}.`
+          : `. git does not report ${quoteInertPath(triple.repoPath)} as a repository, although there is a .git in ${quoteInertPath(walk.root)}. ${gitSaid || redirectRemedy(walk.root)}`;
+      }
+    }
+  }
   for (const entry of triple.repos) repoPaths.push(entry.path);
   // The project's OWN repos are judged first (their more specific message wins), then other projects'.
   if (repoPaths.length > 0) {
     const own = checkVaultPathRepoContainment(triple.vaultPath, repoPaths);
-    if (!own.ok) return own;
+    // The note is about the primary repo only; a `repos` entry's overlap is reported without it.
+    if (!own.ok) return { ok: false, error: own.error.includes(` at ${triple.repoPath} `) ? `${own.error}${gitDeniesRepo}` : own.error };
   }
   if (!opts.foreign) return { ok: true };
   const foreignVault = await checkVaultForeignRepoContainment(triple.vaultPath, opts.foreign);

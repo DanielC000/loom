@@ -1005,6 +1005,8 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
+  "git-toplevel-redirect": 180_000, // card e96aebf2: runs every remedy command with real git; measured solo 42-86s (one win32 host, one lane)
+  "git-toplevel-gone": 250_000, // card e96aebf2: many real-git vault shapes per stale pointer; measured solo 103-117s (one win32 host, one lane)
   "provision-npmrc": 150_000, // card 2f677d51: fake-manager runs plus rows that wait out the read gate's 10s bound; measured solo 59s (n=1, one win32 host) — ~2.5x that
   "worktree-in-progress-op": 500_000, // card fba7a773: many real-git worktrees plus 15 confirms; measured solo 119-230s (n=7, one host, one lane)
   "worktree-in-progress-op-side-paths": 250_000, // card fba7a773: wedge, ref-keep and removal-caller cases; measured solo 101s (n=1)

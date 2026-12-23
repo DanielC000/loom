@@ -8,10 +8,12 @@ import {
   resumeVaultAutoCommit,
   DEFAULT_MAX_VAULT_FILE_BYTES,
   humanBytes,
-  isLoomHomeOrAncestor,
+  loomHomeRelation,
+  loomHomeCommonDir,
   OPERATIONAL_HOME_GIT_WRITE_ERROR,
 } from "../vault/versioner.js";
 import { withCanonicalIndexLock, RepoQuarantinedError } from "./repo-lock.js";
+import { findDotGitRoot, readDotGit, compareOnDisk } from "./toplevel.js";
 import {
   withTimeout,
   boundedSimpleGit,
@@ -281,9 +283,9 @@ export async function resolveOperationalHomeToplevelRefusal(
       timeoutMs,
       "git rev-parse --show-toplevel (operational-home guard)",
     )).trim();
-    if (!toplevel || isLoomHomeOrAncestor(toplevel)) {
-      return { ok: false, error: OPERATIONAL_HOME_GIT_WRITE_ERROR };
-    }
+    if (!toplevel) return { ok: false, error: OPERATIONAL_HOME_GIT_WRITE_ERROR };
+    const refused = homeRefusal([toplevel]);
+    if (refused) return refused;
   } catch (e) {
     if (!isNotAGitRepositoryError(e)) {
       return { ok: false, error: `could not verify this repo's location; refusing to write (${gitError(e)})` };
@@ -291,7 +293,51 @@ export async function resolveOperationalHomeToplevelRefusal(
     // An affirmative "not a git repository" — there is genuinely no toplevel to check. Fall through;
     // the real op below fails on its own, clean terms.
   }
-  return null;
+  // @decision e96aebf2 — a core.worktree in LOOM_HOME's own repo moves git's toplevel elsewhere while
+  // push still sends that repo: also judge the folder that holds the nearest `.git` on disk, and the git
+  // dir and common dir that `.git` leads to (a pointer file can name LOOM_HOME's from anywhere).
+  const walk = findDotGitRoot(repoPath);
+  const dot = walk.kind === "found" ? await readDotGit(walk.root) : null;
+  if (walk.kind === "unchecked" || dot?.kind === "unchecked") {
+    const why = walk.kind === "unchecked" ? walk.why : dot?.kind === "unchecked" ? dot.why : "";
+    return { ok: false, error: `could not verify this repo's location; refusing to write (${why})` };
+  }
+  const holders = walk.kind === "found" ? [walk.root] : [];
+  if (dot && dot.kind !== "absent") {
+    const reaches = dot.kind === "foreign" ? dot.reaches ?? [] : [];
+    for (const d of [dot.gitDir, dot.commonDir, ...reaches]) holders.push(repoHolding(d));
+  }
+  // The home's own repo can keep its git data anywhere: a pointer into it reaches no folder under the home.
+  if (dot && dot.kind !== "absent") {
+    const homeCommon = loomHomeCommonDir();
+    const home = homeCommon.kind === "found" ? compareOnDisk(dot.commonDir, homeCommon.commonDir) : homeCommon.kind === "unknown" ? "unknown" : "different";
+    // @decision e96aebf2 — what cannot be read, and a stale pointer's answer, block only git data that lies
+    // elsewhere than a plain `.git` folder of its own: only that can be somebody else's repo.
+    const elsewhere = !(dot.kind === "ok" && !dot.indirect);
+    if (home === "same" && (elsewhere || !(homeCommon.kind === "found" && homeCommon.stale))) return { ok: false, error: OPERATIONAL_HOME_GIT_WRITE_ERROR };
+    if (home === "unknown" && elsewhere) {
+      const why = homeCommon.kind === "unknown" ? homeCommon.why : "it cannot be compared with Loom's home";
+      return { ok: false, error: `could not verify this repo's location; refusing to write (${why}, and this repo's git data lies elsewhere than a .git folder of its own)` };
+    }
+  }
+  return homeRefusal(holders);
+}
+
+/** Refuse when one of `dirs` is Loom's home (or holds it), and when that cannot be told. */
+function homeRefusal(dirs: string[]): { ok: false; error: string } | null {
+  const answers = dirs.map(loomHomeRelation);
+  if (answers.includes("same")) return { ok: false, error: OPERATIONAL_HOME_GIT_WRITE_ERROR };
+  return answers.includes("unknown")
+    ? { ok: false, error: "could not verify this repo's location; refusing to write (its identity cannot be compared with Loom's home)" }
+    : null;
+}
+
+/** The folder whose `.git` contains `p` (a git dir or something in one); `p` itself when none does. */
+function repoHolding(p: string): string {
+  for (let current = p; path.dirname(current) !== current; current = path.dirname(current)) {
+    if (path.basename(current).toLowerCase() === ".git") return path.dirname(current);
+  }
+  return p;
 }
 
 /** A GitHub noreply commit identity — correct for github.com repos, unroutable anywhere else. */
@@ -454,10 +500,7 @@ export class GitWriter {
    * fail-closed) — see that decision record.
    */
   private async refuseIfOperationalHome(): Promise<{ ok: false; error: string } | null> {
-    if (isLoomHomeOrAncestor(this.repoPath)) {
-      return { ok: false, error: OPERATIONAL_HOME_GIT_WRITE_ERROR };
-    }
-    return resolveOperationalHomeToplevelRefusal(this.repoPath, this.localMs, this.gitFactory);
+    return homeRefusal([this.repoPath]) ?? resolveOperationalHomeToplevelRefusal(this.repoPath, this.localMs, this.gitFactory);
   }
 
   /**

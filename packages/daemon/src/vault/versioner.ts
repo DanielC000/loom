@@ -12,7 +12,8 @@ import { comparisonKey } from "../projects/repos.js";
 import { withTimeout, boundedSimpleGit, localReadGitEnv, readOnlyGitEnv, isNotAGitRepositoryError, stripRepoLocationEnv, killableCanonicalRaw, treeDeathUnconfirmed, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, resolveGitIdentityFallbackArgs, buildGitIdentityFallbackEnv, isGitIdentityUnresolvedError } from "../git/bounded.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "../git/merge-quarantine.js";
 import { isSharedVaultRoot, canonicalSharedRootKey } from "./shared-roots.js";
-import { canonicalRepoLockKey, withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitToplevelSync, resolveGitMainCheckoutRootSync, readGitPointerFileSync } from "../git/repo-lock.js";
+import { findDotGitRoot, locateDotGit, dotGitSteps, deniedOnlyByBareSteps, judge, judgeNow, ASK_NOW_TIMEOUT_MS, quoteInertPath, inertText, redirectRemedy, samePathOnDisk, compareOnDisk, atOrUnderOnDisk, DiskView, plainCommonDir, commonDirOf, otherCommonDir, type CommonDirAnswer, lostWorktreeHead,untrustedToplevelText,type GitAsk, type Judging, type Sameness } from "../git/toplevel.js";
+import { canonicalRepoLockKey, withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitToplevelSync, readGitPointerFileSync } from "../git/repo-lock.js";
 
 /**
  * Default oversized-file threshold for auto-commit (card 614dfbef, origin finding 4ae8a3c9): a vault was
@@ -52,6 +53,12 @@ export const VAULT_GIT_OP_TIMEOUT_MS = 15_000;
  *
  *  Exported (card 347b3584 round 2) — see VAULT_GIT_OP_TIMEOUT_MS's own doc just above for why. */
 export const VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS = 5 * 60_000;
+/** The most `flushSync` can spend asking git which repository it may write (each call has the short
+ *  `ASK_NOW_TIMEOUT_MS` limit): for a vault refused earlier, is-inside, toplevel, the submodule setting, two
+ *  more settings or the common dir, and `init`; then the submodule setting, the common dir and, before the
+ *  commit, the submodule setting again. Each of those three judgements also asks `refStorage` of a config
+ *  that mentions it. */
+export const VAULT_FLUSH_JUDGE_BUDGET_MS = 12 * ASK_NOW_TIMEOUT_MS;
 
 /** @decision 227d9f0b — never copy this as a raw ms literal; always derive from the imported
  *  VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS, and never lower the margin — see the decision record. */
@@ -698,10 +705,45 @@ export function setCodeRepoGuardProvider(provider: CodeRepoGuard | undefined): v
   codeRepoGuard = provider;
 }
 
-/** The result of a collision hit — which OTHER registered project/path this `commitPath` collides with. */
+/** The result of a collision hit — which OTHER registered project/path this `commitPath` collides with.
+ *  `unchecked`: the two could not be compared, so nothing is committed, but no collision is claimed. */
 export interface CodeRepoCollision {
   collidesWithProjectId: string;
   collidesWithRepoPath: string;
+  unchecked?: boolean;
+  /** With `unchecked`: what could not be read, when a path can be named. */
+  why?: string;
+}
+
+const LOOM_HOME_COLLISION_ID = "loom-home";
+
+/** The common git dir of the Loom home's OWN repo (`LOOM_HOME/.git`, never one above it). */
+export function loomHomeCommonDir(): CommonDirAnswer {
+  const dot = locateDotGit(LOOM_HOME);
+  if (dot.kind === "unchecked") return otherCommonDir(dot);
+  return dot.kind === "found" ? { kind: "found", commonDir: dot.commonDir } : { kind: "none" };
+}
+
+/**
+ * A registered repo's common dir. The everyday shape costs no real-path call; anything else takes the walk that
+ * tells "no repo" from "could not be read". `toplevel` is its lock key.
+ */
+function candidateCommonDir(candidate: string, toplevel: string): CommonDirAnswer {
+  const text = path.resolve(candidate);
+  if ((process.platform === "win32" ? text.toLowerCase() : text) === toplevel) {
+    const plain = plainCommonDir(toplevel);
+    if (plain !== null) return { kind: "found", commonDir: plain };
+  }
+  return commonDirOf(candidate);
+}
+
+/**
+ * Does this work tree's git data lie anywhere but its own plain `.git` folder (a pointer, a link, a `commondir`,
+ * a linked worktree, a separate git dir)? Only then can it be somebody else's repo.
+ */
+function gitDataElsewhere(commitPath: string): boolean {
+  const root = resolveGitToplevelSync(commitPath);
+  return plainCommonDir(root) === null && locateDotGit(root).kind !== "absent";
 }
 
 /**
@@ -727,35 +769,71 @@ function isCanonicallyAtOrUnder(candidateKey: string, rootKey: string): boolean 
  * @decision cc684616 — this key is strictly ADDITIVE: never replace `canonicalRepoLockKey`'s keying with
  * it, and never drop the existing toplevel check in {@link collidesByToplevelOrCommonDir} below.
  *
- * Reuses the existing, unmodified {@link resolveGitMainCheckoutRootSync}; `null` means "not inside a git
- * repo", never a wildcard match.
+ * The common dir is the one {@link locateDotGit} reads, the same as the committer's judgement, so a bare
+ * or separate git dir compares by the folder that is really written. `null` means "no judged git data",
+ * never a wildcard match.
+ *
+ * @decision e96aebf2 — never fall back to a toplevel here: a bare or separate common dir would compare unequal.
  */
 function canonicalCommonDirKey(repoPath: string): string | null {
-  const root = resolveGitMainCheckoutRootSync(repoPath);
-  if (root === null) return null;
-  return process.platform === "win32" ? root.toLowerCase() : root;
+  return commonDirKeyAt(resolveGitToplevelSync(repoPath));
+}
+
+/** {@link canonicalCommonDirKey} for a caller that already holds the toplevel. */
+function commonDirKeyAt(toplevel: string): string | null {
+  // Disk only: the common dir needs no git child, and this runs on the shutdown flush too.
+  let commonDir = plainCommonDir(toplevel);
+  if (commonDir === null) {
+    const dot = locateDotGit(toplevel);
+    if (dot.kind !== "found") return null;
+    commonDir = dot.commonDir;
+  }
+  return process.platform === "win32" ? commonDir.toLowerCase() : commonDir;
 }
 
 /**
- * Whether `candidateRawPath` collides with the commitPath under EITHER the existing toplevel at-or-under
- * rule ({@link isCanonicallyAtOrUnder}, unchanged) OR the two share the SAME git common-dir identity
- * ({@link canonicalCommonDirKey} — any worktree of the SAME physical repo).
+ * Whether a registered repo collides with the commitPath under EITHER the toplevel at-or-under rule (by
+ * path, {@link isCanonicallyAtOrUnder}, or by file identity) OR the two share the SAME git common-dir
+ * identity ({@link canonicalCommonDirKey} — any worktree of the SAME physical repo).
  *
  * `candidateKey`/`keyToplevel` are the ALREADY-canonicalized `canonicalRepoLockKey` results the caller has
  * on hand (avoids recomputing them). `keyCommon` is the commitPath's OWN common-dir key, ALSO precomputed
  * once by the caller (never per-candidate — see the hoist note on `checkCodeRepoCollision`) — only the
  * CANDIDATE's own common-dir key is computed fresh here, and only after the toplevel check misses.
+ * `reach` other than `ok`: nothing more about the candidate is asked, only its path text is compared.
+ *
+ * @decision e96aebf2 — a candidate that is absent or not reachable at all (a missing drive) counts as different.
+ * One that is there but cannot be read is `unknown`, which blocks only a vault whose git data lies `elsewhere`
+ * than its own plain `.git` folder: one damaged project never stops an ordinary vault.
  */
 function collidesByToplevelOrCommonDir(
-  candidateRawPath: string,
+  candidate: string,
   candidateKey: string,
+  reach: "ok" | "gone" | "unreadable",
   keyToplevel: string,
   keyCommon: string | null,
-): boolean {
-  if (isCanonicallyAtOrUnder(candidateKey, keyToplevel)) return true;
-  if (keyCommon === null) return false; // commitPath isn't inside a git repo at all — no common-dir identity to share
-  const candidateCommon = canonicalCommonDirKey(candidateRawPath);
-  return candidateCommon !== null && candidateCommon === keyCommon;
+  elsewhere: () => boolean,
+  look: DiskView,
+): { is: Sameness; why?: string } {
+  if (isCanonicallyAtOrUnder(candidateKey, keyToplevel)) return { is: "same" };
+  if (!look.known(keyToplevel) || (keyCommon !== null && !look.known(keyCommon))) return { is: "unknown" };
+  const unread = (why: string): { is: Sameness; why?: string } => (elsewhere() ? { is: "unknown", why } : { is: "different" });
+  if (reach === "gone") return { is: "different" };
+  if (reach === "unreadable") return unread(`${quoteInertPath(candidate)} cannot be read`);
+  if (look.atOrUnder(candidateKey, keyToplevel)) return { is: "same" };
+  if (keyCommon === null) return { is: "different" }; // commitPath has no common dir to share
+  const theirs = candidateCommonDir(candidate, candidateKey);
+  if (theirs.kind === "unknown") return unread(theirs.why);
+  if (theirs.kind === "none" || (theirs.stale && !elsewhere())) return { is: "different" };
+  const common = process.platform === "win32" ? theirs.commonDir.toLowerCase() : theirs.commonDir;
+  return { is: common === keyCommon || look.sameFile(common, keyCommon) === "same" ? "same" : "different" };
+}
+
+/** A registered path's lock key; only its text when the path did not answer. */
+function candidateLockKey(candidate: string, dead: boolean): string {
+  if (!dead) return canonicalRepoLockKey(candidate);
+  const text = path.resolve(candidate);
+  return process.platform === "win32" ? text.toLowerCase() : text;
 }
 
 /**
@@ -793,28 +871,51 @@ export function isRecognizedVaultRoot(commitPath: string): boolean {
  *
  * FAIL-OPEN (returns `null`) when no provider is registered — see {@link setCodeRepoGuardProvider}.
  */
-function checkCodeRepoCollision(commitPath: string): CodeRepoCollision | null {
+function checkCodeRepoCollision(commitPath: string, dead: Set<string> = new Set()): CodeRepoCollision | null {
+  const look = new DiskView(dead);
+  // @decision e96aebf2 — the Loom home's own repo counts like a registered one, though no project lists it:
+  // before every exemption, and with or without a wired guard.
+  const mine = canonicalCommonDirKey(commitPath);
+  let elsewhereAnswer: boolean | undefined;
+  const elsewhere = (): boolean => (elsewhereAnswer ??= gitDataElsewhere(commitPath));
+  const homeHit = { collidesWithProjectId: LOOM_HOME_COLLISION_ID, collidesWithRepoPath: LOOM_HOME };
+  // The vault's own git data lies elsewhere and cannot be read: there is nothing to compare anybody with.
+  if (mine === null && elsewhere()) return { ...homeHit, unchecked: true, why: `the git data of ${quoteInertPath(commitPath)} cannot be read` };
+  const homeCommon = loomHomeCommonDir();
+  if (mine !== null && homeCommon.kind === "found") {
+    const home = look.compare(mine, homeCommon.commonDir);
+    // A stale pointer's answer stops only git data lying elsewhere ({@link otherCommonDir}).
+    if (home === "same" && (!homeCommon.stale || elsewhere())) return homeHit;
+    if (home === "unknown" && (elsewhere() || !look.known(mine))) return { ...homeHit, unchecked: true, why: `${quoteInertPath(homeCommon.commonDir)} cannot be compared with it` };
+  } else if (homeCommon.kind === "unknown" && elsewhere()) {
+    return { ...homeHit, unchecked: true, why: homeCommon.why };
+  }
   if (!codeRepoGuard) return null;
   const key = canonicalRepoLockKey(commitPath);
   // @decision cc684616 — HOISTED: commitPath's own common-dir key is INVARIANT across this call; compute
   // it ONCE, never per-candidate — see the decision record for the UNC/SMB-share cost this avoids.
-  const keyCommon = canonicalCommonDirKey(commitPath);
+  const keyCommon = mine;
   const entries = codeRepoGuard.snapshot();
   if (isRecognizedVaultRoot(commitPath)) return null;
+  let unchecked: CodeRepoCollision | null = null;
   for (const entry of entries) {
     const candidates = [entry.repoPath, ...entry.repos.map((r) => r.path)];
     for (const candidate of candidates) {
       if (!candidate) continue;
-      const candidateKey = canonicalRepoLockKey(candidate);
+      const reach = look.reach(candidate);
+      const candidateKey = candidateLockKey(candidate, reach !== "ok");
       // @decision cc684616 — ALSO collides when `candidate` is a different WORKTREE of the SAME
       // physical repo `commitPath` resolves to, not just toplevel-at-or-under.
-      if (!collidesByToplevelOrCommonDir(candidate, candidateKey, key, keyCommon)) continue;
+      const { is: collides, why } = collidesByToplevelOrCommonDir(candidate, candidateKey, reach, key, keyCommon, elsewhere, look);
+      if (collides === "different") continue;
       const isOwnRepoPath = candidate === entry.repoPath;
       if (isOwnRepoPath && entry.vaultOnly && canonicalRepoLockKey(entry.repoPath) === canonicalRepoLockKey(entry.vaultPath)) continue;
-      return { collidesWithProjectId: entry.id, collidesWithRepoPath: candidate };
+      const hit = { collidesWithProjectId: entry.id, collidesWithRepoPath: candidate };
+      if (collides === "same") return hit;
+      unchecked ??= { ...hit, unchecked: true, ...(why ? { why } : {}) };
     }
   }
-  return null;
+  return unchecked;
 }
 
 /**
@@ -840,13 +941,14 @@ function checkCodeRepoCollision(commitPath: string): CodeRepoCollision | null {
  * FAIL-OPEN (returns `false`, no lock) when no provider is registered, mirroring
  * {@link checkCodeRepoCollision}'s own fail-open.
  */
-function isCommitPathMergeEligible(commitPath: string): boolean {
+function isCommitPathMergeEligible(commitPath: string, dead: Set<string> = new Set()): boolean {
   if (!codeRepoGuard) return false;
   const key = canonicalRepoLockKey(commitPath);
+  const look = new DiskView(dead);
   for (const entry of codeRepoGuard.snapshot()) {
     const candidates = [entry.repoPath, ...entry.repos.map((r) => r.path)];
     for (const candidate of candidates) {
-      if (candidate && canonicalRepoLockKey(candidate) === key) return true;
+      if (candidate && candidateLockKey(candidate, look.isDead(candidate)) === key) return true;
     }
   }
   return false;
@@ -866,12 +968,20 @@ function refuseCodeRepoCollision(
   source: "boot" | "commit_vault" | "flush_sync",
   projectId?: string,
 ): void {
+  if (collision.unchecked) {
+    // Reported like any other "could not be checked": once it lasts, and cleared by a good answer.
+    const elsewhere = collision.why ? `: ${collision.why}, and this vault's git data lies elsewhere than a .git folder of its own` : "";
+    noteVaultGitRefusal(subjectPath, uncheckedVaultGit(commitPath, `it cannot be told apart from the repo ${collision.collidesWithRepoPath}${elsewhere}`),source === "boot" ? "boot" : source, projectId);
+    return;
+  }
   const dedupeKey = `${subjectPath.replace(/\\/g, "/")}::${canonicalRepoLockKey(commitPath)}`;
   if (warnedCodeRepoCollisions.has(dedupeKey)) return;
   warnedCodeRepoCollisions.add(dedupeKey);
+  const whose = collision.collidesWithProjectId === LOOM_HOME_COLLISION_ID
+    ? "Loom's own home repository"
+    : `registered project ${collision.collidesWithProjectId}'s own code repo`;
   console.warn(
-    `[vault-versioner] ${subjectPath} resolves to ${commitPath}, which IS registered project ` +
-    `${collision.collidesWithProjectId}'s own code repo (${collision.collidesWithRepoPath}) — refusing to ` +
+    `[vault-versioner] ${subjectPath} resolves to ${commitPath}, which IS ${whose} (${collision.collidesWithRepoPath}) — refusing to ` +
     `auto-commit arbitrary code files into it (card a09b81a0).`,
   );
   try {
@@ -933,15 +1043,212 @@ function refuseUnrecognizedAncestorRoot(
   } catch { /* best-effort — an audit-event fault must never block the refusal itself */ }
 }
 
+/** Why the vault committer will not act on git's answer for a folder. `unchecked` is git or the disk failing
+ *  to answer: it becomes a durable event only when it lasts. The other two are one at once. */
+export interface VaultGitRefusal {
+  kind: "redirected" | "foreign-git-dir" | "unchecked";
+  message: string;
+  /** What is wrong, independent of which folder under the `.git` was asked about: one episode per cause. */
+  cause: string;
+}
+
+function uncheckedVaultGit(dir: string, why: unknown): VaultGitRefusal {
+  const text = inertText(String((why as Error)?.message ?? why).split(/\r?\n/, 1)[0]!);
+  // Without the call label: the same failure seen by a tick and by a write is one cause.
+  const cause = `unchecked ${text.replace(/ ?\(vault [^)]*\)/g, "")}`;
+  return { kind: "unchecked", cause, message: `the repository of ${quoteInertPath(dir)} could not be checked (${text})` };
+}
+
+function foreignVaultGit(why: string): VaultGitRefusal {
+  return { kind: "foreign-git-dir", cause: `foreign ${why}`, message: `${why}. Loom does not commit there.` };
+}
+
+/** Is `<root>/.git` a repo folder whose HEAD git cannot use? An empty `.git` folder is not: nothing to lose. */
+function damagedHead(root: string): boolean {
+  const gitDir = path.join(root, ".git");
+  const read = readGitPointerFileSync(path.join(gitDir, "HEAD"));
+  if (read.ok) return !/^(ref:\s*refs\/|[0-9a-f]{40})/.test(read.text);
+  return read.reason === "absent" && fs.existsSync(path.join(gitDir, "objects"));
+}
+
+/** git's answers about one vault folder, asked without blocking or, at shutdown, synchronously. */
+interface VaultProbe {
+  isRepo: GitAsk<boolean>;
+  root: GitAsk<string>;
+  common: GitAsk<string>;
+}
+
+/** The asynchronous answers come from `gitDeps`' bounded instance; the synchronous ones are the same
+ *  three questions through `execFileSync`, each with a short limit. */
+function vaultProbe(dir: string, deps: VaultGitDeps): VaultProbe {
+  const bounded = boundedVaultGit(dir, deps, messageClassifiedProbeEnv());
+  const now = (...args: string[]): string => {
+    return (deps.flushExecFileSyncImpl ?? execFileSync)(
+      resolveGitBinaryForSpawn(), [...VAULT_GIT_SAFETY_ARGS, "rev-parse", ...args], { cwd: dir, env: messageClassifiedProbeEnv(), stdio: "pipe", timeout: ASK_NOW_TIMEOUT_MS },
+    ).toString().replace(/[\r\n]+$/, "");
+  };
+  const { git, timeoutMs } = bounded;
+  return {
+    isRepo: {
+      now: () => now("--is-inside-work-tree") === "true",
+      later: () => withTimeout(git.checkIsRepo(), timeoutMs, "git check-is-repo (vault probe)"),
+    },
+    root: {
+      now: () => now("--show-toplevel"),
+      later: () => withTimeout(git.revparse(["--show-toplevel"]), timeoutMs, "git rev-parse --show-toplevel (vault probe)"),
+    },
+    common: {
+      now: () => now("--path-format=absolute", "--git-common-dir"),
+      later: () => withTimeout(git.revparse(["--path-format=absolute", "--git-common-dir"]), timeoutMs, "git rev-parse --git-common-dir (vault probe)"),
+    },
+  };
+}
+
+/**
+ * Judge git's discovery answers for `dir` against the disk. `null`: go on as before. `gitRoot` is `null`
+ * when git said "inside a work tree" but then named none.
+ *
+ * @decision e96aebf2 — "git says no" passes only with no `.git` on the way up, or one at `dir` itself
+ * (the commit then lands in `dir`, whatever core.bare/core.worktree claim). Behind a pointer, git's own
+ * common dir must be the one read off the disk.
+ */
+function* discoverySteps(dir: string, isRepo: boolean, gitRoot: string | null, commonAsk: GitAsk<string>): Judging<VaultGitRefusal | null> {
+  const walk = findDotGitRoot(dir);
+  if (walk.kind === "unchecked") return uncheckedVaultGit(dir, walk.why);
+  const found = walk.kind === "found" ? walk.root : null;
+  // git skips such a folder: it would answer from the repo above, or `git init` would write over it. Asked
+  // before the judgement below, which can only say "could not be checked" about a HEAD: this one has a remedy.
+  if (found !== null && damagedHead(found)) {
+    return { kind: "redirected", cause: `damaged ${found}`, message: `git cannot use the .git in ${quoteInertPath(found)}. ${redirectRemedy(found)}` };
+  }
+  const lostHead = found === null ? null : lostWorktreeHead(found);
+  if (lostHead !== null) {
+    return { kind: "redirected", cause: `damaged ${found}`, message: `git cannot use the .git in ${quoteInertPath(found!)}. ${lostHead}` };
+  }
+  const dot = found === null ? null : yield* dotGitSteps(found);
+  if (dot?.kind === "unchecked") return uncheckedVaultGit(dir, dot.why);
+  if (dot?.kind === "foreign") return foreignVaultGit(dot.why);
+  if (isRepo) {
+    if (!gitRoot) return uncheckedVaultGit(dir, "git named no work tree");
+    const top = found === null ? "different" : compareOnDisk(found, gitRoot);
+    if (top === "unknown") return uncheckedVaultGit(dir, `whether git's work tree ${gitRoot} is this folder's cannot be read`);
+    if (top === "different") {
+      return { kind: "redirected", cause: `redirected ${found} ${gitRoot}`, message: untrustedToplevelText(dir, { kind: "redirected", toplevel: gitRoot, found }) };
+    }
+    if (dot?.kind !== "ok" || !dot.indirect) return null;
+    let common: string;
+    try {
+      const out: string = yield commonAsk;
+      common = out.replace(/[\r\n]+$/, "").split(/\r?\n/).pop()!;
+    } catch (e) {
+      return uncheckedVaultGit(dir, e);
+    }
+    if (samePathOnDisk(common, dot.commonDir)) return null;
+    return uncheckedVaultGit(dir, `git takes its data from ${common}, the disk says ${dot.commonDir}`);
+  }
+  if (found === null) return null;
+  if (samePathOnDisk(found, dir)) {
+    // "git says no" about the folder's own .git passes for a plain folder; behind a pointer or a link only
+    // when core.bare alone says it (ownership is asked by every caller, like for any other commit root).
+    if (dot?.kind !== "ok" || !dot.indirect) return null;
+    try {
+      if (yield* deniedOnlyByBareSteps(dot.gitDir)) return null;
+    } catch (e) {
+      return uncheckedVaultGit(dir, e);
+    }
+    return { kind: "redirected", cause: `denied-pointer ${found} ${dot.gitDir}`, message: `${quoteInertPath(path.join(found, ".git"))} leads to ${quoteInertPath(dot.gitDir)}, which git does not accept as this folder's own repository. Loom does not commit there.` };
+  }
+  return {
+    kind: "redirected",
+    cause: `denied ${found}`,
+    message: `git says ${quoteInertPath(dir)} is in no repository, but the nearest .git is in ${quoteInertPath(found)}. ${redirectRemedy(found)}`,
+  };
+}
+
+/** git's discovery threw: what the disk says about the `.git` is the better reason, when it says anything. */
+function* diskRefusalSteps(dir: string): Judging<VaultGitRefusal | null> {
+  const walk = findDotGitRoot(dir);
+  if (walk.kind === "unchecked") return uncheckedVaultGit(dir, walk.why);
+  const dot = walk.kind === "found" ? yield* dotGitSteps(walk.root) : null;
+  if (dot?.kind === "unchecked") return uncheckedVaultGit(dir, dot.why);
+  return dot?.kind === "foreign" ? foreignVaultGit(dot.why) : null;
+}
+
+/** An open `untrusted-git-answer` episode: the vaultPath spelling it was filed under (the clear must repeat
+ *  it, the attention list keys on it), the key of the folder whose `.git` governed it, and the shown text. */
+interface GitEpisode { filedAs: string; rootKey: string; cause?: string }
+/** Keyed per vault (`canonicalSharedRootKey`), so every spelling of it shares one episode. Seeded from the
+ *  durable events at boot, so a restart does not start a second episode. */
+const openGitRefusals = new Map<string, GitEpisode>();
+/** `unchecked` answers in a row per vault, and when the first one arrived. */
+const uncheckedStreaks = new Map<string, { count: number; since: number }>();
+/** An `unchecked` answer is reported once it has repeated this often, or lasted this long. */
+const UNCHECKED_REPORT_COUNT = 5;
+const UNCHECKED_REPORT_MS = 10 * 60_000;
+/** A versioner that could not check retries after this many debounce periods (2 min at the default 5 s), so
+ *  it is reported and resumes with no file change. */
+const UNCHECKED_RETRY_DEBOUNCES = 24;
+
+/** The key of the folder whose `.git` governs `dir` (`dir` itself when none does). */
+function governingKey(dir: string): string {
+  const walk = findDotGitRoot(dir);
+  return canonicalSharedRootKey(walk.kind === "found" ? walk.root : walk.kind === "unchecked" ? walk.at : dir);
+}
+
+/** File (or, on `null`, clear) the owner-visible refusal for `vaultPath`. Never throws.
+ *
+ * @decision e96aebf2 — one episode per vault; a good answer clears its spellings AND every episode under the
+ * same governing root. A lasting `unchecked` must become visible, a single one must not. */
+function noteVaultGitRefusal(
+  vaultPath: string,
+  refusal: VaultGitRefusal | null,
+  source: "boot" | "auto_commit" | "commit_vault" | "flush_sync",
+  projectId?: string,
+): void {
+  const key = canonicalSharedRootKey(vaultPath);
+  const detail = { ...(projectId ? { projectId } : {}), vaultPath, source };
+  try {
+    if (refusal === null) {
+      if (openGitRefusals.size === 0 && uncheckedStreaks.size === 0) return;
+      const root = governingKey(vaultPath);
+      uncheckedStreaks.delete(key);
+      uncheckedStreaks.delete(root);
+      for (const [k, episode] of openGitRefusals) {
+        if (k !== key && k !== root && episode.rootKey !== root && episode.rootKey !== key) continue;
+        openGitRefusals.delete(k);
+        uncheckedStreaks.delete(k);
+        codeRepoGuard?.recordEvent({ ...detail, vaultPath: episode.filedAs, reason: "untrusted-git-answer-cleared" });
+      }
+      return;
+    }
+    if (refusal.kind === "unchecked") {
+      const streak = uncheckedStreaks.get(key) ?? { count: 0, since: Date.now() };
+      streak.count++;
+      uncheckedStreaks.set(key, streak);
+      if (streak.count === 1) console.warn(`[vault-versioner] ${vaultPath} not committing: ${refusal.message}`);
+      if (streak.count < UNCHECKED_REPORT_COUNT && Date.now() - streak.since < UNCHECKED_REPORT_MS) return;
+    } else {
+      uncheckedStreaks.delete(key);
+    }
+    const open = openGitRefusals.get(key);
+    if (open && (open.cause === undefined || open.cause === refusal.cause)) { open.cause = refusal.cause; return; }
+    // A changed reason is a new event under the SAME spelling: the attention list shows the newest one.
+    const episode = { filedAs: open?.filedAs ?? vaultPath, rootKey: governingKey(vaultPath), cause: refusal.cause };
+    openGitRefusals.set(key, episode);
+    console.warn(`[vault-versioner] ${vaultPath} not committing: ${refusal.message}`);
+    codeRepoGuard?.recordEvent({ ...detail, vaultPath: episode.filedAs, reason: "untrusted-git-answer", message: refusal.message, rootKey: episode.rootKey, cause: episode.cause });
+  } catch { /* best-effort — an audit-event fault must never block the refusal itself */ }
+}
+
 /** `commitVault`'s own result (replaces a bare `boolean` — card a09b81a0): `blockedReason` is present
- *  (and `committed:false`) ONLY for the code-repo-collision refusal above, distinct from every OTHER
- *  silent backoff this function already had (quarantined / externally-managed / nothing-staged /
- *  operational-dir / oversized-only) — those stay `committed:false` with no reason, unchanged. Exists so
- *  `vault/writer.ts`'s UI-write callers can surface THIS specific refusal to their own caller instead of
+ *  (and `committed:false`) ONLY for the code-repo-collision, pause-lease and untrusted-git refusals,
+ *  distinct from every OTHER silent backoff this function already had (quarantined / externally-managed /
+ *  nothing-staged / operational-dir / oversized-only) — those stay `committed:false` with no reason. Exists
+ *  so `vault/writer.ts`'s UI-write callers can surface THIS specific refusal to their own caller instead of
  *  swallowing it indistinguishably from an ordinary no-op backoff. */
 export interface CommitVaultResult {
   committed: boolean;
-  blockedReason?: "code-repo-collision" | "paused";
+  blockedReason?: "code-repo-collision" | "paused" | "untrusted-git";
 }
 
 /**
@@ -993,8 +1300,11 @@ export interface CommitVaultResult {
 export async function commitVault(
   vaultPath: string,
   message: string,
-  opts?: { maxFileBytes?: number; deps?: VaultGitDeps; lockAlert?: { db?: Pick<Db, "appendEvent">; projectId?: string } },
+  opts?: { maxFileBytes?: number; deps?: VaultGitDeps; lockAlert?: { db?: Pick<Db, "appendEvent">; projectId?: string }; noteAs?: string },
 ): Promise<CommitVaultResult> {
+  // The vault a git refusal is filed for: a versioner commits at the governing root, not at its vaultPath.
+  const noteAs = opts?.noteAs ?? vaultPath;
+  const note = (r: VaultGitRefusal | null): void => noteVaultGitRefusal(noteAs, r, "commit_vault", opts?.lockAlert?.projectId);
   // @decision 68cc29db — refuse unconditionally rather than init/stage/commit an operational dir.
   if (isOperationalVaultDir(vaultPath)) {
     console.warn(`[vault-versioner] refusing to git-init/commit operational vault dir: ${vaultPath}`);
@@ -1018,6 +1328,7 @@ export async function commitVault(
   const confirmedRoot = vaultCanon.value;
   const maxFileBytes = opts?.maxFileBytes ?? DEFAULT_MAX_VAULT_FILE_BYTES;
   const deps = opts?.deps ?? {};
+  const dead = new Set<string>(); // registered paths that did not answer: not asked again in this commit
   // Two tiers, two bounded instances (same seam, different ceiling) — see this function's own doc for
   // why one shared ceiling is wrong here. A test-injected `deps.timeoutMs` collapses both tiers onto the
   // SAME small value (both `??` fallbacks below are skipped), which is exactly what a hang test wants —
@@ -1045,14 +1356,34 @@ export async function commitVault(
     if (!isNotAGitRepositoryError(e)) {
       console.warn(
         `[vault-versioner] ${vaultPath} commitVault: discovery check-is-repo failed (not a clean "not a ` +
-        `git repository" result) — skipping this commit rather than risk initialising a nested repo: ${(e as Error)?.message ?? e}`,
+        `git repository" result), so the repository could not be checked — skipping this commit rather than risk initialising a nested repo: ${(e as Error)?.message ?? e}`,
       );
-      return { committed: false };
+      const disk = await judge(diskRefusalSteps(confirmedRoot));
+      note(disk ?? uncheckedVaultGit(confirmedRoot, e));
+      return disk ? { committed: false, blockedReason: "untrusted-git" } : { committed: false };
     }
     isRepo = false;
   }
+  const root = isRepo
+    ? (await withTimeout(git.revparse(["--show-toplevel"]), cheapTimeoutMs, "git rev-parse --show-toplevel (vault commit)").catch(() => "")).trim()
+    : "";
+  // @decision e96aebf2 — judged on every call, before any init/add/commit; never cache the verdict.
+  const refusal = await judge(discoverySteps(confirmedRoot, isRepo, root || null, {
+    now: () => { throw new Error("commitVault never asks synchronously"); },
+    later: () => withTimeout(git.revparse(["--path-format=absolute", "--git-common-dir"]), cheapTimeoutMs, "git rev-parse --git-common-dir (vault commit)"),
+  }));
+  const refuse = (r: VaultGitRefusal): CommitVaultResult => {
+    note(r);
+    return { committed: false, blockedReason: "untrusted-git" };
+  };
+  // "git says no, but a .git is above" is refused AFTER the outside-vault probe below has had its say: it is
+  // still the pre-init check for an enclosing repo, and both of its answers end in this refusal. A probe that
+  // FAILS (core.bare=true above: "must be run in a work tree") skips the commit as "could not be checked".
+  const afterProbe = !isRepo && refusal?.kind === "redirected" ? refusal : null;
+  if (refusal && !afterProbe) return refuse(refusal);
+  // A good answer is noted only once the collision check below has passed too (it can say "could not be
+  // checked"), and without a repo only once the outside probe has answered.
   if (isRepo) {
-    const root = (await withTimeout(git.revparse(["--show-toplevel"]), cheapTimeoutMs, "git rev-parse --show-toplevel (vault commit)").catch(() => "")).trim();
     if (root) {
       // @decision 70ce37f5 — compare CANONICALIZED forms here, never raw strings — reuses the ONE
       // canonicalization of vaultPath computed above (confirmedRoot/vaultCanon), never a fresh one.
@@ -1068,29 +1399,46 @@ export async function commitVault(
       if (externallyManaged) {
         // @decision a09b81a0 — an UNRESOLVED subfolder vaultPath (vault/writer.ts's own call shape) lands
         // here; check the REAL root for a collision before treating this as a harmless backoff.
-        const rootCollision = checkCodeRepoCollision(root);
+        const rootCollision = checkCodeRepoCollision(root, dead);
         if (rootCollision) {
-          refuseCodeRepoCollision(vaultPath, root, rootCollision, "commit_vault");
+          refuseCodeRepoCollision(rootCollision.unchecked ? noteAs : vaultPath, root, rootCollision, "commit_vault");
           return { committed: false, blockedReason: "code-repo-collision" };
         }
+        note(null);
         return { committed: false };
       }
       // else: canonically root === vaultPath — vaultPath IS the confirmed repo root.
     }
-    // else: root resolution itself returned empty — treat as before (not externally managed; proceed
-    // using vaultPath as the confirmed root below).
+    // An empty root never reaches here: judgeVaultDiscovery refused it as unchecked above.
   }
   // else: no repo discoverable anywhere up the chain — vaultPath itself will BECOME the repo root below.
+
+  // @decision e96aebf2 — judge again right before `add` and right before `commit`, ownership included: the
+  // `.git` can change while the lock is waited for or a long add runs.
+  const rejudge = async (): Promise<CommitVaultResult | null> => {
+    const ctx = await resolveVaultRepoContext(confirmedRoot, deps);
+    if (ctx.refusal) return refuse(ctx.refusal);
+    // The `.git` went away or another one appeared above: not the root this call was confirmed for.
+    const now = canonicalizeForContainment(ctx.commitPath);
+    // @decision e96aebf2 — git data lying elsewhere is judged afresh: a drive that came back is asked again.
+    if (gitDataElsewhere(confirmedRoot)) dead.clear();
+    return now.ok && comparisonKey(now.value) === comparisonKey(confirmedRoot) ? refuseCollision() : { committed: false };
+  };
 
   // @decision a09b81a0 — never cache this check; consult the live provider on every call so a runtime
   // repoPath rebind or a freshly created project is seen without a daemon restart.
   // @decision 70ce37f5 (round 2) — key on `confirmedRoot`, never raw vaultPath, to close a junction-
   // repoint TOCTOU between this check and the pinned add/commit below — see the decision record.
-  const collision = checkCodeRepoCollision(confirmedRoot);
-  if (collision) {
-    refuseCodeRepoCollision(vaultPath, confirmedRoot, collision, "commit_vault");
+  const refuseCollision = (): CommitVaultResult | null => {
+    const collision = checkCodeRepoCollision(confirmedRoot, dead);
+    // A refusal already pending says more (and carries the remedy) than "could not be compared".
+    if (!collision || (collision.unchecked && afterProbe)) return null;
+    refuseCodeRepoCollision(collision.unchecked ? noteAs : vaultPath, confirmedRoot, collision, "commit_vault");
     return { committed: false, blockedReason: "code-repo-collision" };
-  }
+  };
+  const collided = refuseCollision();
+  if (collided) return collided;
+  if (!refusal && isRepo) note(null);
 
   // @decision 8d49c36c — key this check on the CONFIRMED governing root, never a raw/possibly-
   // nested caller argument; re-check again before the commit call below. The add/commit calls below may
@@ -1128,9 +1476,10 @@ export async function commitVault(
       if (!isNotAGitRepositoryError(e)) {
         console.warn(
           `[vault-versioner] ${vaultPath} commitVault: outside-vault enclosing-repo probe failed (not a ` +
-          `clean "not a git repository" result) — skipping this commit rather than risk initialising a ` +
+          `clean "not a git repository" result), so the enclosing folder could not be checked — skipping this commit rather than risk initialising a ` +
           `nested repo: ${(e as Error)?.message ?? e}`,
         );
+        note(uncheckedVaultGit(parentDir, e));
         return { committed: false };
       }
       // genuine "not a git repository" from OUTSIDE the vault dir too — safe to git init below.
@@ -1141,8 +1490,12 @@ export async function commitVault(
         `${parentDir} is itself inside a git repository (${enclosingRoot}); skipping this commit rather ` +
         `than nest a repo inside it.`,
       );
+      if (afterProbe) return refuse(afterProbe);
+      note(null);
       return { committed: false };
     }
+    if (afterProbe) return refuse(afterProbe);
+    note(null);
     await withTimeout(pinnedGit.init(), cheapTimeoutMs, "git init (vault commit)");
   }
 
@@ -1154,7 +1507,7 @@ export async function commitVault(
   // @decision 70ce37f5 (round 2) — `confirmedRoot`, not raw vaultPath — same TOCTOU reasoning as the
   // collision/quarantine checks above; also keeps this lineage's own enterMergeQuarantine/
   // clearMergeQuarantineByToken calls below keyed on the SAME frozen identity, never a fresh re-walk.
-  const mergeEligible = isCommitPathMergeEligible(confirmedRoot);
+  const mergeEligible = isCommitPathMergeEligible(confirmedRoot, dead);
   // @decision bf11ac3f — kill-confirm + quarantine-on-unconfirmed-kill state, used only when
   // mergeEligible — see the decision record for why the prior bare withTimeout here was unsafe.
   let raisedToken: string | undefined;
@@ -1194,6 +1547,8 @@ export async function commitVault(
         console.warn(`[vault-versioner] ${vaultPath} skipping commitVault — an advisory pause lease is held (card 614dfbef).`);
         return { committed: false, blockedReason: "paused" };
       }
+      const beforeAdd = await rejudge();
+      if (beforeAdd) return beforeAdd;
       currentOp = { label: "git add .", timeoutMs: workTreeTimeoutMs };
       // @decision bf11ac3f — merge-eligible (this vault IS a registered project's own repoPath too) goes
       // through the kill-confirmed path, never the plain withTimeout below — see the decision record.
@@ -1227,6 +1582,8 @@ export async function commitVault(
       const identityEnv = await resolveGitIdentityFallbackArgs(
         confirmedRoot, cheapTimeoutMs, deps.identityProbeGitFactory ?? deps.gitFactory ?? identityProbeVaultGit, pinnedVaultGitEnv(confirmedRoot),
       );
+      const beforeCommit = await rejudge();
+      if (beforeCommit) return beforeCommit;
       // @decision 8d49c36c — re-check right before the real commit call, AFTER resolveGitIdentityFallbackArgs
       // (its own `git var` subprocesses can take ~15s and would otherwise widen the window this check closes).
       const recheck = assertRepoNotQuarantined(confirmedRoot);
@@ -1320,24 +1677,64 @@ export async function commitVault(
  *  every subfolder of any plain repo, not just an Obsidian-Git-managed one. The `.obsidian/plugins/
  *  obsidian-git` marker is deterministic and cheap (one fs.existsSync); use that instead.
  */
-async function resolveVaultRepoContext(
-  vaultPath: string,
-  deps: VaultGitDeps = {},
-): Promise<{ commitPath: string; externallyManaged: boolean }> {
-  const { git, timeoutMs } = boundedVaultGit(vaultPath, deps);
-  const isRepo = await withTimeout(git.checkIsRepo(), timeoutMs, "git check-is-repo (vault resolve)").catch(() => false);
-  if (!isRepo) return { commitPath: vaultPath, externallyManaged: false }; // no repo → we git-init it
-  const root = (await withTimeout(git.revparse(["--show-toplevel"]), timeoutMs, "git rev-parse --show-toplevel (vault resolve)").catch(() => "")).trim();
-  if (!root) return { commitPath: vaultPath, externallyManaged: false };
+function resolveVaultRepoContext(vaultPath: string, deps: VaultGitDeps = {}): Promise<VaultRepoContext> {
+  return judge(contextSteps(vaultPath, deps));
+}
+
+function* contextSteps(vaultPath: string, deps: VaultGitDeps): Judging<VaultRepoContext> {
+  const blocked = (refusal: VaultGitRefusal) => ({ commitPath: vaultPath, externallyManaged: false, refusal });
+  // A folder that is not there (moved, unplugged) cannot be asked: git's own instance would throw on it.
+  if (!fs.existsSync(vaultPath)) return blocked(uncheckedVaultGit(vaultPath, "the folder is not there"));
+  const probe = vaultProbe(vaultPath, deps);
+  let isRepo: boolean;
+  try {
+    isRepo = yield probe.isRepo;
+  } catch (e) {
+    // @decision e96aebf2 — a failed or timed-out git is never "no repository": no init follows from it.
+    if (!isNotAGitRepositoryError(e)) return blocked((yield* diskRefusalSteps(vaultPath)) ?? uncheckedVaultGit(vaultPath, e));
+    isRepo = false;
+  }
+  let root = "";
+  if (isRepo) {
+    try {
+      root = ((yield probe.root) as string).trim();
+    } catch { /* judged below as "git named no work tree" */ }
+  }
+  const refusal = yield* discoverySteps(vaultPath, isRepo, root || null, probe.common);
+  if (refusal) return blocked(refusal);
+  if (!root) return { commitPath: vaultPath, externallyManaged: false }; // no repo → we git-init it
   const commitPath = path.resolve(root);
   // Obsidian-Git-managed → a real external auto-committer owns history; back off (no double-commit).
   const obsidianGitMarker = path.join(commitPath, ".obsidian", "plugins", "obsidian-git");
   return { commitPath, externallyManaged: fs.existsSync(obsidianGitMarker) };
 }
 
+interface VaultRepoContext { commitPath: string; externallyManaged: boolean; refusal?: VaultGitRefusal }
+
+type WatchBar =
+  | { why: "operational" | "externally-managed" | "ancestor" }
+  | { why: "code-repo"; collision: CodeRepoCollision };
+
+/**
+ * May this resolved vault be watched, and committed at `ctx.commitPath`? `null`: yes. A refused context is
+ * watched on the vault folder only and commits nothing, so nothing about its commit root is judged yet.
+ *
+ * @decision e96aebf2 — the ONE answer for boot and for a recovery: a vault with no watcher after a healthy
+ * boot must not get one after a repair.
+ */
+function vaultWatchBar(vaultPath: string, ctx: VaultRepoContext, dead?: Set<string>): WatchBar | null {
+  if (isOperationalVaultDir(vaultPath) || isOperationalVaultDir(ctx.commitPath)) return { why: "operational" };
+  if (ctx.refusal) return null;
+  const collision = checkCodeRepoCollision(ctx.commitPath, dead);
+  // An unchecked one is no bar to watching: every commit and flush checks again.
+  if (collision && !collision.unchecked) return { why: "code-repo", collision };
+  if (ctx.externallyManaged) return { why: "externally-managed" };
+  return isUnrecognizedAncestorRoot(vaultPath, ctx.commitPath) ? { why: "ancestor" } : null;
+}
+
 export type VaultGitTargetResult =
   | { ok: true; repoPath: string }
-  | { ok: false; reason: "no-vault" | "no-repo" | "externally-managed" | "operational-dir" };
+  | { ok: false; reason: "no-vault" | "no-repo" | "externally-managed" | "operational-dir" | "untrusted-git" | "code-repo" };
 
 /**
  * Resolve a project's vault to the git repo a WRITE lever (the companion `git-push` capability) may
@@ -1370,6 +1767,14 @@ export async function resolveVaultGitTarget(vaultPath: string, deps: VaultGitDep
   if (!fs.existsSync(trimmed)) return { ok: false, reason: "no-repo" };
   const ctx = await resolveVaultRepoContext(trimmed, deps);
   if (isOperationalVaultDir(ctx.commitPath)) return { ok: false, reason: "operational-dir" };
+  // @decision e96aebf2 — a push target is an outward write: never return one on an untrusted answer.
+  if (ctx.refusal) return { ok: false, reason: "untrusted-git" };
+  // The committer's own ownership answer: a push of another project's repo is as much a write to it.
+  const collision = checkCodeRepoCollision(ctx.commitPath);
+  if (collision) {
+    refuseCodeRepoCollision(trimmed, ctx.commitPath, collision, "commit_vault");
+    return { ok: false, reason: "code-repo" };
+  }
   if (ctx.externallyManaged) return { ok: false, reason: "externally-managed" };
   const { git, timeoutMs } = boundedVaultGit(ctx.commitPath, deps);
   const isRepo = await withTimeout(git.checkIsRepo(), timeoutMs, "git check-is-repo (vault git target)").catch(() => false);
@@ -1622,6 +2027,11 @@ export class VaultVersioner {
   private watcher?: FSWatcher;
   private timer?: NodeJS.Timeout;
   private externallyManaged = false;
+  /** Set when `start()` could not trust git's answer: the vault folder is watched and re-resolved per tick. */
+  private refusal?: VaultGitRefusal;
+  private stopped = false;
+  /** Set once another versioner watches the same governing root: this one then does nothing. */
+  private retired = false;
   /** The folder we actually watch + commit — the governing repo ROOT, resolved in `start()`. */
   private commitPath: string;
   /** Resolves once chokidar's initial scan completes ("ready") — see {@link whenReady}. Never rejects
@@ -1674,27 +2084,50 @@ export class VaultVersioner {
     return this.lockAlert?.projectId;
   }
 
-  async start(): Promise<void> {
-    const ctx = await resolveVaultRepoContext(this.vaultPath, this.gitDeps);
-    this.commitPath = ctx.commitPath;
-    this.externallyManaged = ctx.externallyManaged;
-    const { git, timeoutMs } = boundedVaultGit(this.commitPath, this.gitDeps);
-    this.git = git;
-    if (!this.externallyManaged) {
+  /** `resolved`: the caller's own answer (the boot's), so what it judged is what gets watched. */
+  async start(resolved?: VaultRepoContext): Promise<void> {
+    this.stopped = false;
+    await this.arm(resolved ?? await resolveVaultRepoContext(this.vaultPath, this.gitDeps));
+    // @decision e96aebf2 — every refusal retries: a repair may touch no watched file.
+    if (this.refusal) this.armRetry();
+  }
+
+  /**
+   * (Re)build the watcher on a resolved context. Everything that can fail runs first: a throw leaves the
+   * previous watcher and state as they were.
+   *
+   * @decision e96aebf2 — never close the old watcher before the new start has succeeded.
+   */
+  private async arm(ctx: VaultRepoContext): Promise<void> {
+    const { commitPath, externallyManaged, refusal } = ctx;
+    const { git, timeoutMs } = boundedVaultGit(commitPath, this.gitDeps);
+    if (!externallyManaged && !refusal) {
       // git-init a bare vault folder that has no repo (resolveVaultRepoContext leaves commitPath as the
       // vault folder in that case). A real repo (own root / plain-repo root) already exists — no-op.
       // Bounded (card 509716cc): this is the boot-awaited path (startVaultVersioners → index.ts, ahead
-      // of sessions.resumeFleetOnBoot) — a hung checkIsRepo degrades to "not a repo" (same as the
-      // pre-existing .catch(() => false)) rather than wedging the whole daemon's post-restart fleet
-      // resume.
-      const isRepo = await withTimeout(this.git.checkIsRepo(), timeoutMs, "git check-is-repo (vault start)").catch(() => false);
-      if (!isRepo) await withTimeout(this.git.init(), timeoutMs, "git init (vault start)");
+      // of sessions.resumeFleetOnBoot) — a hung checkIsRepo is abandoned rather than wedging the whole
+      // daemon's post-restart fleet resume. Only an affirmative "no repository" leads to `git init`.
+      const probe = boundedVaultGit(commitPath, this.gitDeps, messageClassifiedProbeEnv()).git;
+      let isRepo: boolean | undefined;
+      try { isRepo = await withTimeout(probe.checkIsRepo(), timeoutMs, "git check-is-repo (vault start)"); }
+      catch (e) { isRepo = isNotAGitRepositoryError(e) ? false : undefined; }
+      if (isRepo === false) await withTimeout(git.init(), timeoutMs, "git init (vault start)");
     }
-    const safeNames = await safeToExcludeNames(this.commitPath, this.git, timeoutMs);
-    this.matcher = buildIgnoredMatcher(this.commitPath, safeNames);
-    this.watcher = chokidar.watch(this.commitPath, {
+    const safeNames = await safeToExcludeNames(commitPath, git, timeoutMs);
+    const matcher = buildIgnoredMatcher(commitPath, safeNames);
+    if (this.stopped) return; // stop() ran while git was answering
+    const previous = this.watcher;
+    this.commitPath = commitPath;
+    this.externallyManaged = externallyManaged;
+    this.refusal = refusal;
+    this.git = git;
+    this.matcher = matcher;
+    this.ready = false;
+    this.preReadyError = undefined;
+    if (!externallyManaged && !refusal) claimRoot(commitPath, this);
+    this.watcher = chokidar.watch(commitPath, {
       ignoreInitial: true,
-      ignored: this.matcher,
+      ignored: matcher,
       // sessions/liveness.ts:36-43 records a chokidar EPERM taking the whole daemon down on 2026-06-16 —
       // its fix was "never rethrow, swallow and continue"; ignorePermissionErrors:true goes one step
       // earlier and stops chokidar from even EMITTING "error" for the common EPERM/EACCES transient-race
@@ -1720,6 +2153,7 @@ export class VaultVersioner {
       if (!this.ready) this.preReadyError = e;
       console.warn(`[vault-versioner] ${this.commitPath} watcher error (ignored, watcher continues): ${e?.message ?? err}`);
     });
+    await previous?.close();
   }
 
   /**
@@ -1841,8 +2275,69 @@ export class VaultVersioner {
 
   private schedule(): void {
     if (this.externallyManaged) return;
+    this.setTimer(this.debounceMs);
+  }
+
+  private setTimer(ms: number): void {
     if (this.timer) clearTimeout(this.timer);
-    this.timer = setTimeout(() => void this.commit(), this.debounceMs);
+    // @decision e96aebf2 — nothing may reject out of a timer: an unhandled rejection exits the daemon.
+    this.timer = setTimeout(() => {
+      this.timer = undefined;
+      this.commit().catch((e) => console.warn(`[vault-versioner] ${this.vaultPath} auto-commit tick failed: ${(e as Error)?.message ?? e}`));
+    }, ms);
+  }
+
+  /** Try again later after a refusal, with no file change needed. */
+  private armRetry(): void {
+    // A pending debounce (a file event) is sooner than any retry: leave it.
+    if (this.watcher && !this.stopped && !this.timer) this.setTimer(Math.min(this.debounceMs * UNCHECKED_RETRY_DEBOUNCES, 2_000_000_000));
+  }
+
+  /**
+   * A versioner refused at start(): resolve again, and once repaired restart on the real root (no daemon
+   * restart). `true`: restarted here, go on and commit.
+   */
+  private async recover(): Promise<boolean> {
+    const note = (r: VaultGitRefusal | null): void => noteVaultGitRefusal(this.vaultPath, r, "auto_commit", this.lockAlert?.projectId);
+    const ctx = await resolveVaultRepoContext(this.vaultPath, this.gitDeps);
+    if (this.stopped || !this.watcher) return false;
+    if (ctx.refusal) {
+      this.refusal = ctx.refusal;
+      note(ctx.refusal);
+      this.armRetry();
+      return false;
+    }
+    // Sibling vaults refused under one damaged root must not each come back as a watcher of it.
+    if (!ctx.externallyManaged && !claimRoot(ctx.commitPath, this)) {
+      note(null);
+      await this.retire();
+      this.commitPath = ctx.commitPath;
+      return false;
+    }
+    const bar = vaultWatchBar(this.vaultPath, ctx);
+    if (bar) {
+      note(null);
+      if (bar.why === "code-repo") refuseCodeRepoCollision(this.vaultPath, ctx.commitPath, bar.collision, "commit_vault", this.lockAlert?.projectId);
+      if (bar.why === "ancestor") refuseUnrecognizedAncestorRoot(this.vaultPath, ctx.commitPath, "auto_commit", this.lockAlert?.projectId);
+      await this.retire();
+      return false;
+    }
+    try {
+      await this.arm(ctx);
+    } catch (e) {
+      releaseRoot(this);
+      note(uncheckedVaultGit(this.vaultPath, `the watcher could not be restarted: ${(e as Error)?.message ?? e}`));
+      this.armRetry();
+      return false;
+    }
+    note(null);
+    return !this.stopped && !this.externallyManaged;
+  }
+
+  /** Stop for good: this vault gets no watcher of its own. */
+  private async retire(): Promise<void> {
+    await this.stop();
+    this.retired = true;
   }
 
   private async commit(): Promise<void> {
@@ -1857,6 +2352,7 @@ export class VaultVersioner {
       if (this.watcher) this.schedule();
       return;
     }
+    if (this.refusal && !(await this.recover())) return;
     // @decision f098fbd9 — live per tick (never cached): a list edit applies to the next commit.
     if (isUnrecognizedAncestorRoot(this.vaultPath, this.commitPath)) {
       refuseUnrecognizedAncestorRoot(this.vaultPath, this.commitPath, "auto_commit", this.lockAlert?.projectId);
@@ -1866,15 +2362,21 @@ export class VaultVersioner {
     // stay consistent. commitVault re-confirms root === commitPath, so it commits (not backs off) here.
     // `lockAlert` is threaded through so a merge-eligible vault's canonical-index-lock refusal can file
     // its owner-visible alert immediately, from inside commitVault itself (see that catch's own comment).
-    try { await commitVault(this.commitPath, `loom: auto-commit ${new Date().toISOString()}`, { lockAlert: this.lockAlert }); }
-    catch (err) {
+    let refused = false;
+    try {
+      const result = await commitVault(this.commitPath, `loom: auto-commit ${new Date().toISOString()}`, { lockAlert: this.lockAlert, noteAs: this.vaultPath });
+      refused = result.blockedReason === "untrusted-git";
+    } catch (err) {
       // Card 227d9f0b — a stale .git/index.lock surfaces as an ordinary commitVault throw here; detect
       // + (at most once per lock instance) file the owner-visible alert before swallowing it as before.
       maybeAlertStaleVaultLock(this.commitPath, this.lockAlert ?? {}, err);
     }
+    if (refused || uncheckedStreaks.has(canonicalSharedRootKey(this.vaultPath))) this.armRetry();
   }
 
   async stop(): Promise<void> {
+    this.stopped = true;
+    releaseRoot(this);
     await this.watcher?.close();
     // Clear the reference (not just close()) so watchedEntryCount/watchedSnapshot's documented
     // "undefined after stop()" is actually true — chokidar's close() doesn't null out getWatched()'s
@@ -1899,16 +2401,58 @@ export class VaultVersioner {
    *  race; this only bounds how long flushSync waits, never what git does afterward. Never interpolate
    *  FALLBACK_GIT_IDENTITY into a shell-string execSync call — use execFileSync with real args instead.
    */
-  flushSync(): boolean {
-    if (this.externallyManaged) return false;
-    if (isVaultAutoCommitPaused(this.commitPath)) return false;
+  /**
+   * A vault refused earlier, judged again now: it may have been repaired with no edit since. `false`: still
+   * refused, or not this versioner's to commit.
+   */
+  private rejudgeForFlush(stored: VaultGitRefusal, dead: Set<string>): boolean {
+    const note = (r: VaultGitRefusal | null): void => noteVaultGitRefusal(this.vaultPath, r, "flush_sync", this.lockAlert?.projectId);
+    const ctx = judgeNow(contextSteps(this.vaultPath, this.gitDeps));
+    if (ctx.refusal) {
+      note(ctx.refusal);
+      // @decision e96aebf2 — a vault that only could not be checked, then and now, still gets its shutdown
+      // commit: GIT_DIR is pinned below and the `.git` pointer is judged there.
+      return stored.kind === "unchecked" && ctx.refusal.kind === "unchecked";
+    }
+    note(null);
+    if (vaultWatchBar(this.vaultPath, ctx, dead) || (!ctx.externallyManaged && !claimRoot(ctx.commitPath, this))) return false;
+    this.commitPath = ctx.commitPath;
+    this.refusal = undefined;
+    // A repair that left no repository at all: the same init start() would have run.
+    if (!fs.existsSync(path.join(ctx.commitPath, ".git"))) {
+      (this.gitDeps.flushExecFileSyncImpl ?? execFileSync)(
+        resolveGitBinaryForSpawn(), [...VAULT_GIT_SAFETY_ARGS, "init"], { cwd: ctx.commitPath, stdio: "pipe", timeout: ASK_NOW_TIMEOUT_MS, env: messageClassifiedProbeEnv() },
+      );
+    }
+    return true;
+  }
+
+  /** Whose `.git` this is, and whether a registered repo owns it. `null`: refused or not checkable, noted. */
+  private judgeForFlush(dead: Set<string>) {
+    const dot = judgeNow(dotGitSteps(this.commitPath));
+    if (dot.kind === "unchecked" || dot.kind === "foreign") {
+      noteVaultGitRefusal(this.vaultPath, dot.kind === "foreign" ? foreignVaultGit(dot.why) : uncheckedVaultGit(this.vaultPath, dot.why), "flush_sync", this.lockAlert?.projectId);
+      return null;
+    }
     // @decision a09b81a0 — re-check live on every flush (never cache): a project rebound onto this
     // commitPath AFTER start() must still be caught at shutdown, not just at boot.
-    const collision = checkCodeRepoCollision(this.commitPath);
-    if (collision) {
-      refuseCodeRepoCollision(this.commitPath, this.commitPath, collision, "flush_sync");
+    const collision = checkCodeRepoCollision(this.commitPath, dead);
+    if (!collision) return dot;
+    refuseCodeRepoCollision(collision.unchecked ? this.vaultPath : this.commitPath, this.commitPath, collision, "flush_sync");
+    return null;
+  }
+
+  flushSync(): boolean {
+    if (this.externallyManaged || this.retired) return false;
+    const dead = new Set<string>();
+    try {
+      if (this.refusal && !this.rejudgeForFlush(this.refusal, dead)) return false;
+    } catch (e) {
+      console.warn(`[vault-versioner] ${this.vaultPath} skipping shutdown flush — could not judge the vault again: ${(e as Error)?.message ?? e}`);
       return false;
     }
+    const dot = this.judgeForFlush(dead);
+    if (!dot|| isVaultAutoCommitPaused(this.commitPath)) return false;
     // @decision f098fbd9 — flushSync runs raw `git add -A` at commitPath, so it needs its own ancestor check.
     if (isUnrecognizedAncestorRoot(this.vaultPath, this.commitPath)) {
       refuseUnrecognizedAncestorRoot(this.vaultPath, this.commitPath, "flush_sync", this.lockAlert?.projectId);
@@ -1961,6 +2505,16 @@ export class VaultVersioner {
       // every simple-git-based call already gets through boundedSimpleGit.
       const gitBin = resolveGitBinaryForSpawn();
 
+      if (dot.kind === "ok" && dot.indirect) {
+        currentOp = { label: "git rev-parse --git-common-dir", timeoutMs: cheapTimeoutMs };
+        const common = runGit(gitBin, [...VAULT_GIT_SAFETY_ARGS, "rev-parse", "--path-format=absolute", "--git-common-dir"], { ...cheapOpts, timeout: this.gitDeps.timeoutMs ?? ASK_NOW_TIMEOUT_MS })
+          .toString().replace(/[\r\n]+$/, "").split(/\r?\n/).pop()!;
+        if (!samePathOnDisk(common, dot.commonDir)) {
+          console.warn(`[vault-versioner] ${this.commitPath} skipping shutdown flush — git takes its data from ${inertText(common)}, the disk says ${inertText(dot.commonDir)}`);
+          return false;
+        }
+      }
+
       // @decision ffe98495 — never move `add`/`status` back to shell-string `execSync`: `VAULT_GIT_SAFETY_ARGS`
       //  interpolates a real path into these calls, so they need the same execFileSync argument-safety
       //  `commit`'s own doc below already claims for itself.
@@ -1970,6 +2524,9 @@ export class VaultVersioner {
       const staged = runGit(gitBin, [...VAULT_GIT_SAFETY_ARGS, "status", "--porcelain"], cheapOpts).toString().trim();
       if (!staged) return false; // nothing to commit — no-op
       const message = `loom: auto-commit ${new Date().toISOString()} (shutdown flush)`;
+      // @decision e96aebf2 — judged again after a long `add`: the `.git` or its owner can have changed.
+      if (gitDataElsewhere(this.commitPath)) dead.clear();
+      if (!this.judgeForFlush(dead)) return false;
       currentOp = { label: "git commit", timeoutMs: commitTimeoutMs };
       // execFileSync, not execSync (card 816f0056 review round 3): every arg here (the commit message,
       // VAULT_GIT_SAFETY_ARGS) is passed as a real array element, with no shell parsing at all — genuinely
@@ -2000,6 +2557,22 @@ export class VaultVersioner {
       return false;
     }
   }
+}
+
+/** The running versioner per governing root, so a repair cannot put a second watcher on one. */
+const rootOwners = new Map<string, VaultVersioner>();
+
+/** `false` when another versioner already watches `root`. */
+function claimRoot(root: string, versioner: VaultVersioner): boolean {
+  const key = canonicalSharedRootKey(root);
+  const owner = rootOwners.get(key);
+  if (owner && owner !== versioner) return false;
+  rootOwners.set(key, versioner);
+  return true;
+}
+
+function releaseRoot(versioner: VaultVersioner): void {
+  for (const [key, owner] of rootOwners) if (owner === versioner) rootOwners.delete(key);
 }
 
 const PUSH_OUTCOME_FILENAME = "loom-push-outcome.json";
@@ -2210,15 +2783,25 @@ function normLoomPath(p: string): string {
  *  at either call site.
  */
 export function isLoomHomeOrAncestor(dir: string): boolean {
-  if (normLoomPath(dir) === normLoomPath(LOOM_HOME)) return true;
+  return loomHomeRelation(dir) === "same";
+}
+
+/** {@link isLoomHomeOrAncestor} with the third answer: `unknown` when an identity cannot be read, for a
+ *  caller about to write (GitWriter's guard refuses it). */
+export function loomHomeRelation(dir: string): Sameness {
+  if (normLoomPath(dir) === normLoomPath(LOOM_HOME)) return "same";
   const realDir = normLoomPath(realpathNativeOrResolve(dir));
+  let unknown = false;
   for (const home of [LOOM_HOME, WORKTREES_DIR]) {
     const realHome = normLoomPath(realpathNativeOrResolve(home));
     // `dir` is operational if it IS LOOM_HOME/WORKTREES_DIR (realpath form) OR an ANCESTOR of one —
     // i.e. realHome === realDir or realHome sits strictly inside realDir.
-    if (realHome === realDir || realHome.startsWith(`${realDir}/`)) return true;
+    if (realHome === realDir || realHome.startsWith(`${realDir}/`)) return "same";
+    const byIdentity = atOrUnderOnDisk(realpathNativeOrResolve(home), dir);
+    if (byIdentity === "same") return "same";
+    unknown ||= byIdentity === "unknown";
   }
-  return false;
+  return unknown ? "unknown" : "different";
 }
 
 /**
@@ -2317,6 +2900,14 @@ export async function startVaultVersioners(
       else if (d.reason === "unrecognized-ancestor-root-cleared") latest.set(canonicalSharedRootKey(d.vaultPath), false);
     }
     for (const [k, open] of latest) if (open) openAncestorRefusals.add(k);
+    for (const e of [...db.listRecentEventsByKinds(["vault_autocommit_refused_code_repo"], 500)].reverse()) {
+      const d = (e.detail ?? {}) as { reason?: string; vaultPath?: string };
+      if (!d.vaultPath) continue;
+      if (d.reason === "untrusted-git-answer") {
+        const { rootKey, cause } = d as { rootKey?: string; cause?: string };
+        openGitRefusals.set(canonicalSharedRootKey(d.vaultPath), { filedAs: d.vaultPath, rootKey: rootKey ?? canonicalSharedRootKey(d.vaultPath), cause });
+      } else if (d.reason === "untrusted-git-answer-cleared") openGitRefusals.delete(canonicalSharedRootKey(d.vaultPath));
+    }
   } catch { /* best-effort — a missing clear only leaves a stale owner item */ }
   for (const project of db.listAllProjects()) {
     if (project.archivedAt) continue;
@@ -2354,30 +2945,32 @@ export async function startVaultVersioners(
       const ctx = await resolveVaultRepoContext(vaultPath);
       // SKIP operational/daemon-home vaults (a reserved/.loom-rooted home is NOT a docs vault) — checked
       // against both the raw vault dir and the resolved governing repo root. BEFORE constructing/starting.
-      if (isOperationalVaultDir(vaultPath) || isOperationalVaultDir(ctx.commitPath)) {
+      const bar = vaultWatchBar(vaultPath, ctx);
+      if (bar?.why === "operational") {
         console.warn(`[vault-versioner] project ${project.id} vault (${vaultPath}) is an operational/daemon-home dir (loom.db/worktrees/LOOM_HOME) — skipping; not a docs vault.`);
         continue;
       }
       // @decision a09b81a0 — never let the sibling-dedupe `seen` set below short-circuit this check; run
       // it per-project so two projects colliding on the SAME commitPath are each warned independently.
-      const collision = checkCodeRepoCollision(ctx.commitPath);
-      if (collision) {
-        refuseCodeRepoCollision(vaultPath, ctx.commitPath, collision, "boot", project.id);
+      if (bar?.why === "code-repo") {
+        refuseCodeRepoCollision(vaultPath, ctx.commitPath, bar.collision, "boot", project.id);
         continue;
       }
       // @decision f098fbd9 — after the externallyManaged back-off (never refuse what Obsidian-Git owns); per
       // project, before the sibling dedupe. A root that is ANOTHER live project's own vault already has its
       // own watcher committing it, so no event there (it is just not ours to start).
-      if (!ctx.externallyManaged && isUnrecognizedAncestorRoot(vaultPath, ctx.commitPath)) {
+      if (bar?.why === "ancestor") {
         const rootKey = canonicalSharedRootKey(ctx.commitPath);
         const rootIsAnotherVault = db.listAllProjects().some((o) => o.id !== project.id && !o.archivedAt && !!o.vaultPath?.trim() && canonicalSharedRootKey(o.vaultPath.trim()) === rootKey);
         if (!rootIsAnotherVault && !rescan) refuseUnrecognizedAncestorRoot(vaultPath, ctx.commitPath, "boot", project.id);
         continue;
       }
+      // Before the sibling dedupe: a refused vault gets its own event and its own (blocked) versioner.
+      noteVaultGitRefusal(vaultPath, ctx.refusal ?? null, "boot", project.id);
       // The clear is filed only once the vault is really covered (started below, or already watched), so a
       // throwing start() never clears the owner's alert. It also re-arms the refusal dedupe for this vault.
       const fileClear = (): void => {
-        if (ctx.externallyManaged || !openAncestorRefusals.has(canonicalSharedRootKey(vaultPath))) return;
+        if (ctx.refusal || ctx.externallyManaged || !openAncestorRefusals.has(canonicalSharedRootKey(vaultPath))) return;
         openAncestorRefusals.delete(canonicalSharedRootKey(vaultPath));
         forgetAncestorRootRefusals(vaultPath);
         try { codeRepoGuard?.recordEvent({ projectId: project.id, reason: "unrecognized-ancestor-root-cleared", vaultPath, commitPath: ctx.commitPath, source: "boot" }); } catch { /* best-effort audit */ }
@@ -2390,7 +2983,7 @@ export async function startVaultVersioners(
       // files (commit()/flushSync()) carries detail.projectId; appended positionally at the tail, see
       // the constructor's own doc for why the three intermediate args stay explicit `undefined`.
       const versioner = new VaultVersioner(vaultPath, opts?.debounceMs, undefined, undefined, undefined, { db, projectId: project.id });
-      await versioner.start();
+      await versioner.start(ctx);
       started.push(versioner);
       fileClear();
     } catch (err) {

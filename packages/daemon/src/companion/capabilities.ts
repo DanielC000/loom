@@ -2806,6 +2806,8 @@ async function resolveGitPushTarget(project: Pick<Project, "vaultPath" | "repoPa
     "no-repo": "this project's vault has no git repository yet — set one up before using this lever",
     "externally-managed": "this vault's history is managed by the Obsidian Git plugin — Loom will not commit or push it",
     "operational-dir": "this project's vault points at Loom's own operational home directory — refusing to commit or push it",
+    "code-repo": "this project's vault resolves onto a registered code repo — refusing to commit or push it",
+    "untrusted-git": "git's answer for this project's vault folder does not match what is on disk, or could not be checked — refusing to commit or push it (see the attention list)",
   };
   return { ok: false, error: messages[r.reason] };
 }

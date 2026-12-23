@@ -519,9 +519,12 @@ export function activeVaultLockAlerts(events: readonly OrchestrationEvent[]): Or
 // a boot where the vault passes) drops the item. `seedNote` carries the newest boot-seed none/ambiguous
 // event's reason, so the item can say why the shared-roots list is empty — it never surfaces on its own
 // (a seed of "none" is the normal state of an install with a single plain vault).
+// The same list carries "untrusted-git-answer" (git's answer for the vault folder does not match the disk),
+// paired the same way but in its own map, so neither refusal can clear the other.
 export function activeVaultAncestorRefusals(events: readonly OrchestrationEvent[]): { alerts: OrchestrationEvent[]; seedNote: "none" | "ambiguous" | null } {
   const sorted = [...events].sort((a, b) => +new Date(a.ts) - +new Date(b.ts));
   const latest = new Map<string, OrchestrationEvent>();
+  const untrusted = new Map<string, OrchestrationEvent>();
   let seedNote: "none" | "ambiguous" | null = null;
   for (const e of sorted) {
     if (e.kind !== "vault_autocommit_refused_code_repo") continue;
@@ -529,8 +532,9 @@ export function activeVaultAncestorRefusals(events: readonly OrchestrationEvent[
     if (d.reason === "shared-roots-seed-none") seedNote = "none";
     else if (d.reason === "shared-roots-seed-ambiguous") seedNote = "ambiguous";
     else if ((d.reason === "unrecognized-ancestor-root" || d.reason === "unrecognized-ancestor-root-cleared") && d.vaultPath) latest.set(d.vaultPath, e);
+    else if ((d.reason === "untrusted-git-answer" || d.reason === "untrusted-git-answer-cleared") && d.vaultPath) untrusted.set(d.vaultPath, e);
   }
-  const alerts = [...latest.values()].filter((e) => (e.detail as { reason?: string }).reason === "unrecognized-ancestor-root");
+  const alerts = [...latest.values(), ...untrusted.values()].filter((e) => !(e.detail as { reason?: string }).reason?.endsWith("-cleared"));
   return { alerts, seedNote };
 }
 

@@ -19,7 +19,7 @@ export type VaultWriteOutcome =
   // externally-managed), which carry no reason, unchanged. The write to disk already succeeded by the time
   // this is returned — `ok` stays true; only the COMMIT was blocked. A `"paused"` write is NOT lost: it
   // sits uncommitted on disk until a later auto-commit tick (once the lease lifts) commits it.
-  | { ok: true; committed: boolean; committedBlockedReason?: "code-repo-collision" | "paused" }
+  | { ok: true; committed: boolean; committedBlockedReason?: "code-repo-collision" | "paused" | "untrusted-git" }
   | { ok: false; reason: "traversal" | "exists" | "not-found" | "is-dir" | "error" | "operational-dir" | "hard-link" };
 
 /** @decision b2fde796 — `O_NOFOLLOW` is POSIX-only (Node's `fs.constants` omits it on win32, confirmed
