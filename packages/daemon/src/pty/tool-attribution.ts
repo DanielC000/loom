@@ -69,6 +69,39 @@ export const LOOM_RUN_SERVER_ID = "loom-run";
 /** The read-only Thunderbird mail server, mounted only for a session whose Profile carries a mail allowlist. */
 export const LOOM_MAIL_SERVER_ID = "loom-mail";
 
+/**
+ * MCP-connect check (card 80c113f7): the router label `logInboundMcpRequest` logs for each first-party
+ * HTTP server id — the SAME names `Live.mcpRouterSeenAt` is keyed by. Only these ever reach the daemon's
+ * own `/mcp*` routes, so a stdio server (playwright, markitdown) or an http server that is not
+ * first-party (a catalog capability, a code-graph mount) is never judged by the connect check.
+ */
+const FIRST_PARTY_SERVER_ROUTER: Readonly<Record<string, string>> = {
+  [LOOM_TASKS_SERVER_ID]: "task",
+  [LOOM_ORCHESTRATION_SERVER_ID]: "orchestration",
+  [LOOM_PLATFORM_SERVER_ID]: "platform",
+  [LOOM_AUDIT_SERVER_ID]: "audit",
+  [LOOM_USER_AUDIT_SERVER_ID]: "user-audit",
+  [LOOM_SETUP_SERVER_ID]: "setup",
+  [LOOM_RUN_SERVER_ID]: "run",
+  [LOOM_MAIL_SERVER_ID]: "mail",
+};
+
+/** The MCP server id (`loom-tasks`, …) a router label from {@link mountedFirstPartyRouters} belongs to — what the engine itself names in its own connect-failure message. */
+export function serverIdForRouter(router: string): string {
+  const hit = Object.entries(FIRST_PARTY_SERVER_ROUTER).find(([, r]) => r === router);
+  return hit ? hit[0] : `loom-${router}`;
+}
+
+/** The router labels of the first-party Loom HTTP servers `buildMcpServers` actually mounted (see above). */
+export function mountedFirstPartyRouters(mcpServers: Record<string, unknown>): string[] {
+  const out: string[] = [];
+  for (const [id, mount] of Object.entries(mcpServers)) {
+    const router = Object.prototype.hasOwnProperty.call(FIRST_PARTY_SERVER_ROUTER, id) ? FIRST_PARTY_SERVER_ROUTER[id] : undefined;
+    if (router && (mount as { type?: unknown } | null)?.type === "http") out.push(router);
+  }
+  return out;
+}
+
 /** Card a6598c1e: every MCP server id `buildMcpServers` can mint, for `capabilities/registry.ts`'s
  *  `RESERVED_CAPABILITY_SLUGS` to reserve — widen HERE, never in that reserved-slugs array directly. */
 export const LOOM_FIRST_PARTY_SERVER_IDS: readonly string[] = [

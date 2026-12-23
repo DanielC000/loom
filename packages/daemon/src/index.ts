@@ -1789,6 +1789,8 @@ async function main(): Promise<void> {
     // durable nudge machinery); IdleWatcher owns only the classification + message text.
     notifyMcpSilenceParent: (parentSessionId, text, taskId) => sessions.notifyMcpSilenceParent(parentSessionId, text, taskId),
     notifyMcpSilenceLead: (sessionId, text) => sessions.notifyMcpSilenceLead(sessionId, text),
+    // MCP connect check (card 80c113f7): a mounted Loom server whose connect failed at startup — one recycle, or a notice.
+    handleMcpConnectFailed: (a) => sessions.handleMcpConnectFailed(a),
   });
   idleWatcher.start();
   console.log(`[boot] idle-manager watcher on (tick ${idleWatchMs}ms)`);

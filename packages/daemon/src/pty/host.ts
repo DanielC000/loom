@@ -35,7 +35,7 @@ import { ensureTrustedResilient, isClaudeConfigDirEnvKey } from "./claude-config
 import { envKeysNamed } from "../env-key-match.js";
 import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
 import { ALLOW_UNSAFE_DENY_ROOTS_ENV } from "./permission-rules.js";
-import { ToolAttributionTracker, WATCHED_TOOL_NAMES, SubagentDriftTracker, LOOM_TASKS_SERVER_ID, LOOM_ORCHESTRATION_SERVER_ID, LOOM_PLATFORM_SERVER_ID, LOOM_AUDIT_SERVER_ID, LOOM_USER_AUDIT_SERVER_ID, LOOM_SETUP_SERVER_ID, LOOM_RUN_SERVER_ID, LOOM_MAIL_SERVER_ID, type ToolAttributionResult } from "./tool-attribution.js";
+import { ToolAttributionTracker, WATCHED_TOOL_NAMES, SubagentDriftTracker, LOOM_TASKS_SERVER_ID, LOOM_ORCHESTRATION_SERVER_ID, LOOM_PLATFORM_SERVER_ID, LOOM_AUDIT_SERVER_ID, LOOM_USER_AUDIT_SERVER_ID, LOOM_SETUP_SERVER_ID, LOOM_RUN_SERVER_ID, LOOM_MAIL_SERVER_ID, mountedFirstPartyRouters, type ToolAttributionResult } from "./tool-attribution.js";
 import { RepeatedCallTracker, REPEATED_CALL_THRESHOLD } from "./repeated-call-tracker.js";
 import { injectSkills } from "../skills/inject.js";
 import { scanCwdSkillsForPermissionFrontmatter, CWD_SKILLS_SCAN_SCOPE, skillPermissionFindingPath, SKILL_PERMISSION_FIELD_LABEL } from "../skills/permission-scan.js";
@@ -7908,7 +7908,9 @@ export class PtyHost {
     // @decision 280b1e44 — a SIBLING secret to hookToken, never the same value or chokepoint-detached.
     // See Live.mcpToken's own doc + the record for why.
     const mcpToken = randomUUID();
+    this.mcpConnectInfo.delete(opts.sessionId); // card 80c113f7: a respawn judges ITS OWN mounts, never the prior pty's
     const pty = this.createPty(opts, hookToken, mcpToken);
+    const mcpConnectInfoAtSpawn = this.mcpConnectInfo.get(opts.sessionId); // card 80c113f7: identity of THIS spawn's record, so a stale onExit can't delete a respawn's
     // @decision 9223fe84 — fire-and-forget (void return, never awaited): a worktree-level
     // `.claude/settings*.json` carrying ANTHROPIC_*/apiKeyHelper is logged by key NAME only, off the hot path.
     kickWorktreeSettingsRoutingScan(opts.sessionId, opts.cwd);
@@ -8155,6 +8157,7 @@ export class PtyHost {
       // live entry survives in the map with alive=false, and getPending reads live.pending). Covers
       // EVERY exit path — a Stop-initiated stop, a crash, a clean session end — not just stopWorker.
       live.pending.length = 0;
+      if (this.mcpConnectInfo.get(opts.sessionId) === mcpConnectInfoAtSpawn) this.mcpConnectInfo.delete(opts.sessionId); // card 80c113f7: nothing left to judge for a dead pty — but never a same-id respawn's record
       live.parkedRestartPending = undefined; // @decision 4508e750 — a dead Live never replays a stash
       // A session that died while something was awaiting waitForMcpSeen must resolve that wait NOW
       // (false — it will never connect) rather than leaving the waiter to time out on its own: the
@@ -10418,6 +10421,7 @@ export class PtyHost {
       integrationPaths: this.getIntegrationPaths(),
       mailAccess: opts.mailAccess ?? this.getSessionMailAccess(opts.sessionId),
     });
+    this.noteMcpMounts(opts.sessionId, mcpServers); // card 80c113f7: the connect check judges exactly what was mounted here
     // Card C2: the Codescape MCP tools ALSO need allowlisting (acceptEdits doesn't auto-approve MCP tools —
     // the §9 lesson), gated on the mcpServers map actually carrying the entry (not re-derived here).
     const extraAllow = [
@@ -10676,6 +10680,60 @@ export class PtyHost {
   // required fields that would drift against every future Live addition).
   private testMcpTokens = new Map<string, string>();
 
+  /**
+   * MCP-connect check (card 80c113f7): per CLAUDE session, for THIS spawn only — which first-party Loom
+   * HTTP routers `buildMcpServers` mounted, when the engine became ready (the first SessionStart or
+   * first hook — NEVER a fallback `markReady`, which can run before the engine ever attempted MCP; the connect timeout is the engine's, so the clock must not start at
+   * spawn, where a loaded boot alone can take longer than the check's window), and which of those routers
+   * have had a COMPLETED `initialize` answer. `generation` is the spawn's own `Date.now()`, so a durable
+   * once-per-(session, generation) marker survives a daemon restart without ever colliding with the next
+   * spawn. Reset by `spawn()` and dropped at exit. Never written for codex (see {@link getMcpConnectCheck}).
+   */
+  private mcpConnectInfo = new Map<string, { generation: number; mountedRouters: string[]; anchorAt: number | null; initCompleted: Set<string> }>();
+
+  private lastMcpConnectGeneration = 0;
+
+  /** Records which first-party routers this claude spawn mounted. Called by the real `createPty` only. */
+  private noteMcpMounts(sessionId: string, mcpServers: Record<string, unknown>): void {
+    this.lastMcpConnectGeneration = Math.max(Date.now(), this.lastMcpConnectGeneration + 1); // strictly increasing: two spawns in one ms must never share a durable marker key
+    this.mcpConnectInfo.set(sessionId, { generation: this.lastMcpConnectGeneration, mountedRouters: mountedFirstPartyRouters(mcpServers), anchorAt: null, initCompleted: new Set() });
+  }
+
+  /** Stamps the connect-check clock once, from the engine's own first SessionStart / first hook (never markReady). */
+  private stampMcpConnectAnchor(sessionId: string): void {
+    const info = this.mcpConnectInfo.get(sessionId);
+    if (info && info.anchorAt === null) info.anchorAt = Date.now();
+  }
+
+  /**
+   * Card 80c113f7: a `initialize` request on `router` was answered in full (HTTP 200, response fully
+   * written) — called from gateway/server.ts's `/mcp*` preHandler on the response's `finish`. A handshake
+   * the engine already abandoned (its connect timeout) never reaches `finish` with the response written, so
+   * it is not recorded; that is the difference between "the daemon eventually saw the request" (what
+   * `mcpRouterSeenAt` records) and "the engine got its answer". Idempotent; no-op for an unknown session.
+   */
+  recordMcpInitializeCompleted(sessionId: string, router: string): void {
+    this.mcpConnectInfo.get(sessionId)?.initCompleted.add(router);
+  }
+
+  /**
+   * Card 80c113f7: what the idle-watcher's connect check needs for one session, or `null` for a dead/
+   * unknown one. `judgeable:false` (codex) is returned WITHOUT mounts on purpose: nothing in this code verifies
+   * that codex connects its MCP servers eagerly at startup (its servers come from `-c` config and its
+   * connect behaviour is not asserted anywhere), so a codex session is never judged. `mountedRouters` is
+   * empty when no real `createPty` ran (a test double) — nothing to judge then either.
+   */
+  getMcpConnectCheck(sessionId: string): { judgeable: boolean; generation: number | null; anchorAt: number | null; mountedRouters: string[]; seenRouters: string[]; initCompletedRouters: string[] } | null {
+    const live = this.findAnyLive(sessionId);
+    if (!live?.alive) return null;
+    if (live.kind === "codex") return { judgeable: false, generation: null, anchorAt: null, mountedRouters: [], seenRouters: [], initCompletedRouters: [] };
+    const info = this.mcpConnectInfo.get(sessionId);
+    if (!info) return { judgeable: true, generation: null, anchorAt: null, mountedRouters: [], seenRouters: [], initCompletedRouters: [] };
+    // Same predicate the boot-dialog detector uses: a session not yet past boot (a fallback markReady, a blocking dialog) has not attempted MCP, so is never judged.
+    const anchorAt = this.isPastBoot(live) ? info.anchorAt : null;
+    return { judgeable: true, generation: info.generation, anchorAt, mountedRouters: [...info.mountedRouters], seenRouters: [...live.mcpRouterSeenAt.keys()], initCompletedRouters: [...info.initCompleted] };
+  }
+
   /** TEST-ONLY seam (card 280b1e44). Outside inTestMode(), always a no-op (returns null) — structurally
    *  absent from anything a real end-user daemon can reach, same posture as the /internal/test/* routes
    *  this backs. Mints and registers an mcpToken for `sessionId` with NO real pty/Live entry; refuses
@@ -10762,6 +10820,7 @@ export class PtyHost {
     const firstHookThisIncarnation = !live.anyHookObserved;
     live.anyHookObserved = true;
     if (firstHookThisIncarnation) {
+      this.stampMcpConnectAnchor(sessionId); // card 80c113f7: the clock starts at the first real hook, never at a fallback markReady
       try {
         this.events.onClaudeBootDialogResolved?.(sessionId);
       } catch (err) {
@@ -17709,6 +17768,16 @@ export class PtyHost {
 
   isAlive(sessionId: string): boolean {
     return this.findAnyLive(sessionId)?.alive ?? false;
+  }
+
+  /**
+   * Opaque identity of the session's CURRENT live incarnation (the `Live`/`CodexLive` object itself — every
+   * spawn mints a new one), or `null` when none is alive. A caller that stops a session and must tell
+   * "it died" from "someone else already resumed it" latches this BEFORE the stop and compares by `===`.
+   */
+  liveIncarnation(sessionId: string): object | null {
+    const live = this.findAnyLive(sessionId);
+    return live?.alive ? live : null;
   }
 
   /** @decision fcf8a0f8 — `live.stopping` (a `stop()` of either mode is in flight). NOT a reclaim gate —

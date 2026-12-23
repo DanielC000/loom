@@ -11,6 +11,7 @@ import { computeBoardDelta, formatBoardDeltaDigest } from "./board-read.js";
 import { findPlatformCardsWithMergedFixes, formatLinkedFixesLine } from "./linked-fixes.js";
 import { requestAnsweredTriggerNotice } from "./deferred-trigger-notice.js";
 import { isLikelyNearClaudeUsageLimit } from "./usage-awareness.js";
+import { serverIdForRouter } from "../pty/tool-attribution.js";
 
 /** The slice of PtyHost the watcher needs (injectable so the tick logic unit-tests claude-free). */
 export interface IdlePty {
@@ -53,6 +54,25 @@ export interface IdlePty {
    * Optional — see `getMcpRouterLastSeen`'s own doc just above for why.
    */
   getMcpRoutersSeen?(sessionId: string): string[];
+  /**
+   * Card 80c113f7 (MCP connect check): see `PtyHost.getMcpConnectCheck`. Optional for the same reason as the
+   * getters above — a stub without it is never judged. `harness:"codex"` and an `anchorAt` of null (the
+   * engine is not ready yet) both mean "nothing to judge".
+   */
+  getMcpConnectCheck?(sessionId: string): {
+    judgeable: boolean; generation: number | null; anchorAt: number | null;
+    mountedRouters: string[]; seenRouters: string[]; initCompletedRouters: string[];
+  } | null;
+}
+
+/** Card 80c113f7: what `IdleWatcherDeps.handleMcpConnectFailed` reports back, recorded on the durable event. */
+export interface McpConnectFailedOutcome {
+  action: "resumed" | "superseded" | "already-handled-escalated" | "resume-failed" | "escalated" | "noticed" | "none";
+  error?: string;
+  notifiedParent?: boolean;
+  notifiedSelf?: boolean;
+  leadNotified?: boolean;
+  leadBoardTaskId?: string;
 }
 
 export interface IdleWatcherDeps {
@@ -113,6 +133,18 @@ export interface IdleWatcherDeps {
    * `notifyMcpSilenceParent`'s own doc.
    */
   notifyMcpSilenceLead?: (sessionId: string, text: string) => { leadNotified: boolean; leadBoardTaskId?: string };
+  /**
+   * Card 80c113f7 (MCP connect check): act on a session whose mounted Loom MCP server(s) never completed
+   * their `initialize` handshake. The watcher has ALREADY claimed the durable once-per-(session, generation)
+   * marker before calling this, so an implementation never loops by construction; it decides recycle vs
+   * notice by role (worker: recycle once per task, then tell the manager; manager/platform: a durable pty
+   * notice naming the missing server, plus one Lead board filing). Optional — absent means detect-only
+   * is skipped entirely (nothing is claimed or recorded).
+   */
+  handleMcpConnectFailed?: (a: {
+    sessionId: string; role: "worker" | "manager" | "platform"; parentSessionId: string | null; taskId: string | null;
+    missingServers: string[]; unreachedServers: string[]; staleForMs: number;
+  }) => Promise<McpConnectFailedOutcome> | McpConnectFailedOutcome;
   /** Tick cadence; defaults to 60s. Injectable so a test drives tick() directly. */
   intervalMs?: number;
   /**
@@ -161,6 +193,14 @@ const ANSWERED_QUESTION_STUCK_MINUTES = 15;
  */
 export const MCP_SILENCE_STALE_MULTIPLIER = 3;
 export const MCP_SILENCE_STALE_FLOOR_MS = 10 * 60_000;
+
+/**
+ * MCP connect check (card 80c113f7): how long after the engine's own readiness (SessionStart / markReady,
+ * NOT spawn — a loaded boot can itself outlast any spawn-anchored window) a mounted first-party router may
+ * still lack a completed `initialize` answer before the connect is judged failed. The engine's own connect
+ * timeout is 30s and it never retries, so this is that timeout plus a margin for a late first tick.
+ */
+export const MCP_CONNECT_FAILED_AFTER_MS = 90_000;
 
 /**
  * MCP-silence watchdog, ALL-SILENT shape only (card d1521fca): "don't fire on a session that has simply
@@ -831,6 +871,7 @@ export class IdleWatcher {
     this.tickAnsweredStuckQuestions(nowMs);
     this.tickStaleRequests(nowMs, nowIso);
     this.tickMcpSilence(nowMs);
+    this.tickMcpConnectFailed(nowMs);
   }
 
   /**
@@ -1296,6 +1337,78 @@ export class IdleWatcher {
     });
     // eslint-disable-next-line no-console
     console.log(`[idle-watcher] mcp-silence ${sessionId} shape=${result.shape} stale=${sortedStale.join(",")} fresh=${result.freshRouters.join(",")} staleForMin=${staleForMin}`);
+  }
+
+  /**
+   * MCP connect check (card 80c113f7) — DISTINCT from the MCP-silence watchdog above: silence needs a
+   * router that WAS seen and then went quiet, so a server whose connect failed at startup (the engine
+   * never retries it, and it never sends anything) has no baseline there at all. This judges, per live
+   * claude session, every first-party router `buildMcpServers` mounted: past
+   * {@link MCP_CONNECT_FAILED_AFTER_MS} after the engine's own readiness, one with no COMPLETED
+   * `initialize` answer is a failed connect — whether the daemon never saw the request (`unreached`) or
+   * only got to it after the engine had given up. Same post-lag grace window as the silence sweep, so a
+   * starved watcher never judges from a stale clock. A codex session, a session still booting
+   * (`anchorAt` null) and a stub without the getter are never judged.
+   *
+   * @decision 80c113f7 — never drop the durable once-per-(session, generation) claim BEFORE acting, and
+   * never recover a worker twice for one task: a failure that survives its one in-place resume is escalated, not retried.
+   */
+  private tickMcpConnectFailed(nowMs: number): void {
+    if (nowMs < this.mcpSilenceGraceUntilMs) return;
+    const { db } = this.deps;
+    if (!this.deps.handleMcpConnectFailed || !this.deps.pty.getMcpConnectCheck) return;
+    for (const w of db.listLiveWorkers()) this.evaluateMcpConnectFailed(w.id, "worker", w.parentSessionId ?? null, w.taskId ?? null, nowMs);
+    for (const m of db.listLiveManagers()) this.evaluateMcpConnectFailed(m.id, "manager", null, null, nowMs);
+    for (const p of db.listLivePlatformSessions()) this.evaluateMcpConnectFailed(p.id, "platform", null, null, nowMs);
+  }
+
+  private evaluateMcpConnectFailed(sessionId: string, role: "worker" | "manager" | "platform", parentSessionId: string | null, taskId: string | null, nowMs: number): void {
+    const { pty, db } = this.deps;
+    const handle = this.deps.handleMcpConnectFailed;
+    if (!handle || !pty.isAlive(sessionId)) return;
+    const check = pty.getMcpConnectCheck?.(sessionId);
+    if (!check || !check.judgeable || check.anchorAt === null || check.generation === null) return;
+    const staleForMs = nowMs - check.anchorAt;
+    if (staleForMs < MCP_CONNECT_FAILED_AFTER_MS) return;
+    const completed = new Set(check.initCompletedRouters);
+    const missing = check.mountedRouters.filter((r) => !completed.has(r));
+    if (missing.length === 0) return;
+    // CLAIM before acting (at-most-once even if the action below throws or the daemon dies mid-recovery).
+    const markerKey = `mcp-connect-failed:${sessionId}:${check.generation}`;
+    if (db.getMeta(markerKey)) return;
+    db.setMeta(markerKey, new Date(nowMs).toISOString());
+    const seen = new Set(check.seenRouters);
+    const missingServers = missing.map(serverIdForRouter);
+    const unreachedServers = missing.filter((r) => !seen.has(r)).map(serverIdForRouter);
+    // eslint-disable-next-line no-console
+    console.log(`[idle-watcher] mcp-connect-failed ${sessionId} role=${role} missing=${missingServers.join(",")} unreached=${unreachedServers.join(",")} sinceReadyMs=${staleForMs}`);
+    const record = (outcome: McpConnectFailedOutcome): void => {
+      db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(),
+        managerSessionId: parentSessionId ?? sessionId, workerSessionId: parentSessionId ? sessionId : undefined, taskId,
+        kind: "mcp_silence_detected",
+        detail: {
+          shape: "connect-failed", staleRouters: [...missing].sort(), freshRouters: check.mountedRouters.filter((r) => completed.has(r)),
+          staleForMs, missingServers, unreachedServers, action: outcome.action,
+          ...(outcome.error ? { error: outcome.error } : {}),
+          ...(outcome.notifiedParent !== undefined ? { notifiedParent: outcome.notifiedParent } : {}),
+          ...(outcome.notifiedSelf !== undefined ? { notifiedSelf: outcome.notifiedSelf } : {}),
+          ...(outcome.leadNotified !== undefined ? { leadNotified: outcome.leadNotified } : {}),
+          ...(outcome.leadBoardTaskId ? { leadBoardTaskId: outcome.leadBoardTaskId } : {}),
+        },
+      });
+    };
+    const fail = (err: unknown): void => {
+      // eslint-disable-next-line no-console
+      console.error(`[idle-watcher] mcp-connect-failed ${sessionId} recovery threw — marker stays claimed (never retried): ${(err as Error)?.message ?? String(err)}`);
+      try { record({ action: "resume-failed", error: (err as Error)?.message ?? String(err) }); } catch { /* best effort */ }
+    };
+    try {
+      const out = handle({ sessionId, role, parentSessionId, taskId, missingServers, unreachedServers, staleForMs });
+      void Promise.resolve(out).then(record).catch(fail);
+    } catch (err) {
+      fail(err);
+    }
   }
 
   /**

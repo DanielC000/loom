@@ -963,6 +963,30 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     }
   });
 
+  // Card 80c113f7: records, per first-party `/mcp*` router, that a `initialize` request was ANSWERED IN FULL
+  // (HTTP 200, response fully written). `mcpRouterSeenAt` cannot tell this apart from a request the daemon
+  // only got to after the engine's own connect timeout had already abandoned it — the engine never retries
+  // such a connect, so "the daemon saw the request" is not "the engine is connected". The idle-watcher's
+  // connect check reads this. Observation only: runs before any handler, never alters or delays a request.
+  const MCP_ROUTE_ROUTER: Record<string, string> = {
+    "/mcp/:sessionId": "task", "/mcp-orch/:sessionId": "orchestration", "/mcp-platform/:sessionId": "platform",
+    "/mcp-audit/:sessionId": "audit", "/mcp-user-audit/:sessionId": "user-audit", "/mcp-setup/:sessionId": "setup",
+    "/mcp-run/:sessionId": "run", "/mcp-mail/:sessionId": "mail",
+  };
+  app.addHook("preHandler", async (req, reply) => {
+    const router = MCP_ROUTE_ROUTER[req.routeOptions.url ?? ""];
+    if (!router) return;
+    const entries = Array.isArray(req.body) ? req.body : [req.body];
+    if (!entries.some((e) => (e as { method?: unknown } | null | undefined)?.method === "initialize")) return;
+    const { sessionId } = (req.params ?? {}) as { sessionId?: unknown };
+    if (typeof sessionId !== "string" || !sessionId) return;
+    reply.raw.once("finish", () => {
+      try {
+        if (reply.raw.statusCode === 200 && reply.raw.writableFinished) deps.pty.recordMcpInitializeCompleted?.(sessionId, router);
+      } catch { /* observation only — never into the request path */ }
+    });
+  });
+
   // C2 of the WS delta-push umbrella (1efde4ba) — see GatewayDeps.fleetHub's doc above for why this is
   // test-injectable rather than always-fresh.
   const fleetHub = deps.fleetHub ?? new FleetHub();
@@ -1115,7 +1139,16 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // counts as "the client's MCP connection reached us" — the resume-continuation-nudge race guard
     // (sessions/service.ts resumeFleetOnBoot/recoverCrashOrphanedWorkers) only needs to know contact was
     // made, not that this particular call succeeded.
-    if (deps.pty.markMcpSeen(sessionId) === true) deps.sessions.onOrchestrationMcpFirstSeen?.(sessionId); // card 05e7f246: once per pty; a manager's first contact is when a pending boot-time mainline alert is delivered
+    // card 05e7f246: once per pty; a manager's first contact is when a pending boot-time mainline alert is delivered.
+    // Card 80c113f7: deferred until THIS request's response is done (close, or a 2s backstop for a long-lived
+    // GET stream that never ends) — it is sync DB work + a durable enqueue the handshake never needs, so it must not
+    // sit in front of the answer the engine's connect timeout is waiting on.
+    if (deps.pty.markMcpSeen(sessionId) === true) {
+      let ran = false;
+      const run = (): void => { if (ran) return; ran = true; setImmediate(() => deps.sessions.onOrchestrationMcpFirstSeen?.(sessionId)); };
+      reply.raw.once("close", run); // Node always emits close after finish, so close alone covers a completed response
+      setTimeout(run, 2_000).unref();
+    }
     const attributions = computeAttributions(sessionId, LOOM_ORCHESTRATION_SERVER_ID, req.body);
     logInboundMcpRequest("orchestration", sessionId, req.body, (sid, tool) => attributions.get(tool), recordRepeatedCall, recordMcpSeen); // card 98c4a651; cd0c7fee; 2d8d2e42; d1521fca
     reply.hijack();

@@ -15849,7 +15849,7 @@ export class SessionService {
    * rather than filing a second one). `sessionId` is the SILENT session (a manager, or the Lead
    * itself), never the Lead's own id. No-op if no platform-tier home is seeded on this install.
    */
-  notifyMcpSilenceLead(sessionId: string, text: string): { leadNotified: boolean; leadBoardTaskId?: string } {
+  notifyMcpSilenceLead(sessionId: string, text: string, opts?: { title?: string; headline?: string }): { leadNotified: boolean; leadBoardTaskId?: string } {
     const home = resolveLiveLeadHome(this.db);
     if (!home) return { leadNotified: false };
 
@@ -15870,7 +15870,7 @@ export class SessionService {
       const s = this.db.getSession(sessionId);
       const originProject = s?.projectId ? this.db.getProject(s.projectId) : undefined;
       const body = [
-        "**A session's MCP traffic has gone silent — likely a connection wedge, not a session that's merely idle.**",
+        opts?.headline ?? "**A session's MCP traffic has gone silent — likely a connection wedge, not a session that's merely idle.**",
         "",
         `- **Session:** \`${sessionId}\` (${s?.role ?? "unknown role"})`,
         `- **Origin project:** ${originProject?.name ?? s?.projectId ?? "unknown"} (\`${s?.projectId ?? "unknown"}\`)`,
@@ -15878,7 +15878,7 @@ export class SessionService {
         text,
       ].join("\n");
       const task: Task = {
-        id: randomUUID(), projectId: home.id, title: `[MCP silence] ${sessionId.slice(0, 8)}`, body,
+        id: randomUUID(), projectId: home.id, title: opts?.title ?? `[MCP silence] ${sessionId.slice(0, 8)}`, body,
         columnKey: this.columnKeyForProjectRole(home.id, "defaultLanding") ?? "backlog",
         position: Date.now(), priority: DEFAULT_TASK_PRIORITY,
         createdAt: now, updatedAt: now, version: 1,
@@ -15897,6 +15897,216 @@ export class SessionService {
       leadNotified = true;
     }
     return { leadNotified, leadBoardTaskId };
+  }
+
+  /**
+   * Card 80c113f7 — the recovery half of the idle-watcher's MCP connect check. The watcher has ALREADY
+   * claimed the durable once-per-(session, generation) marker, so this runs at most once per spawn.
+   *
+   * WORKER with a task: stopped and RESUMED IN PLACE once per TASK (same session id, conversation, worktree and
+   * branch; `--resume` re-runs the MCP connect), its manager told. A task already carrying the marker is NOT
+   * handled again — its manager is told and must intervene (never a loop). A worker with NO task is only escalated.
+   * Never falls back to recycleWorker, whatever fails.
+   * MANAGER / PLATFORM: no recycle (a manager's recycle is a deliberate act); the session itself gets a
+   * durable pty notice naming the missing server(s), and the Lead gets ONE board filing (the existing
+   * silence-filing path reuses a still-open task per session, so a repeat never files a second).
+   *
+   * @decision 80c113f7 — never recover a worker twice for one task; never call this without the watcher's marker claim.
+   */
+  async handleMcpConnectFailed(a: {
+    sessionId: string; role: "worker" | "manager" | "platform"; parentSessionId: string | null; taskId: string | null;
+    missingServers: string[]; unreachedServers: string[]; staleForMs: number;
+  }): Promise<{ action: "resumed" | "superseded" | "already-handled-escalated" | "resume-failed" | "escalated" | "noticed" | "none"; error?: string; notifiedParent?: boolean; notifiedSelf?: boolean; leadNotified?: boolean; leadBoardTaskId?: string }> {
+    const servers = a.missingServers.join(", ");
+    const toolGlobs = a.missingServers.map((s) => `mcp__${s}__*`).join(", ");
+    const what = `the Loom MCP server(s) ${servers} never completed their connect handshake after startup (the engine's connect timed out and it never retries), so this session has no ${toolGlobs} tools`;
+    if (a.role === "worker") {
+      const parent = a.parentSessionId;
+      if (!parent) return { action: "none" };
+      // @decision 80c113f7 — a taskless worker is NEVER auto-recycled (the marker is per task, the successor gets a
+      // new id): escalate to the manager only, one notice per (session, generation).
+      if (!a.taskId) {
+        const r = this.enqueueSystemNudge(parent, `[loom:mcp-connect-failed] worker ${a.sessionId} (no task): ${what}. Loom does NOT auto-recycle or auto-resume a worker without a task. Inspect it (worker_transcript, the daemon log), then worker_resume or worker_recycle it yourself if it still matters.`, { kind: "warning", taskId: null });
+        return { action: "escalated", notifiedParent: r.delivered === true || r.queued === true };
+      }
+      const marker = `mcp-connect-recycled:${a.taskId}`;
+      if (this.db.getMeta(marker)) {
+        const r = this.enqueueSystemNudge(parent, `[loom:mcp-connect-failed] worker ${a.sessionId}${a.taskId ? ` (task ${a.taskId})` : ""}: ${what}. Loom already recovered this task's worker once for the same fault and is NOT doing it again. Inspect it (worker_transcript, the daemon log) before resuming, recycling or re-dispatching it yourself.`, { kind: "warning", taskId: a.taskId });
+        return { action: "already-handled-escalated", notifiedParent: r.delivered === true || r.queued === true };
+      }
+      this.db.setMeta(marker, new Date().toISOString()); // claim FIRST: nothing below is ever retried, and a restart mid-way cannot run it twice
+      // The manager is told BEFORE the stop: a daemon restart between the stop and the resume leaves the worker
+      // exited with nobody else knowing (boot recovery only resumes rows that were still live).
+      const pre = this.enqueueSystemNudge(parent, `[loom:mcp-connect-failed] worker ${a.sessionId} (task ${a.taskId}): ${what}. Loom is resuming it in place now (a stop, then a resume of the SAME session: same conversation, worktree and branch). Loom will not retry; if it is not back at work within a few minutes, worker_resume it yourself.`, { kind: "warning", taskId: a.taskId });
+      const notifiedParent = pre.delivered === true || pre.queued === true;
+      try {
+        const outcome = await this.resumeWorkerInPlace(a.sessionId, a.taskId, `[loom:mcp-connect-failed] Loom stopped and resumed you in place (not a manager decision) because ${what}. Your conversation, worktree and branch are unchanged: run \`git status\`, check that your mcp__loom-* tools are back, continue the assigned work and report through worker_report when done.`);
+        return { action: outcome, notifiedParent };
+      } catch (err) {
+        const msg = (err as Error)?.message ?? String(err);
+        const r = this.enqueueSystemNudge(parent, `[loom:mcp-connect-failed] worker ${a.sessionId} (task ${a.taskId}): Loom could not resume it in place: ${msg}. It will not be retried and Loom will not recycle it either — inspect it (worker_transcript) and worker_resume or worker_recycle it yourself.`, { kind: "warning", taskId: a.taskId });
+        return { action: "resume-failed", error: msg, notifiedParent: notifiedParent || r.delivered === true || r.queued === true };
+      }
+    }
+    // recycle_me lives on loom-orchestration (managers) / loom-platform (Lead): when THAT is the missing server the
+    // session cannot call it, so the notice must not tell it to — the Lead was filed to do it from outside.
+    const selfRecycleGone = a.missingServers.some((s) => s === "loom-orchestration" || s === "loom-platform");
+    const noticeText = `[loom:mcp-connect-failed] ${what}. The engine does not retry a failed MCP connect, so they will not come back on their own: ${selfRecycleGone ? `recycle_me is on a server that is down too, so a recycle has to come from outside — ${a.role === "platform" ? "ask the owner to recycle this session" : "Loom has told the Platform Lead; if no one acts, ask the owner to recycle this session"}` : "call recycle_me now"} to get a fresh connection.`;
+    const self = this.enqueueSystemNudge(a.sessionId, noticeText, { kind: "warning", taskId: null });
+    const lead = this.notifyMcpSilenceLead(a.sessionId, `[loom:mcp-connect-failed] session ${a.sessionId}: ${what}. It was told to recycle itself.`, { title: `[MCP connect failed] ${a.sessionId.slice(0, 8)}`, headline: "**A session's Loom MCP server never connected at startup — the engine does not retry, so it needs a recycle.**" });
+    return { action: "noticed", notifiedSelf: self.delivered === true || self.queued === true, leadNotified: lead.leadNotified, ...(lead.leadBoardTaskId ? { leadBoardTaskId: lead.leadBoardTaskId } : {}) };
+  }
+
+  /** Poll bounds for {@link resumeWorkerInPlace}'s stop (graceful first, then hard); a test overrides it per instance. */
+  private mcpResumeStopTiming = { pollMs: 100, gracefulPolls: 80, hardPolls: 20, busyWaitMs: 60_000 };
+
+  /**
+   * The cheap, read-only structural refusals `resume()` would apply to this worker, run BEFORE the stop so a
+   * resume that is certain to refuse never costs the worker its live process. Mirrors resume()'s own checks
+   * (it stays authoritative); it never mutates (resume() marks a missing transcript `dead`, this does not).
+   */
+  private resumeInPlaceRefusal(session: Session): string | undefined {
+    if (session.role !== "worker") return "the session is not a worker";
+    if (this.db.isWorkerParked(session.id)) return "the worker is parked (a deliberate stop); Loom will not resume it behind its park";
+    if (session.worktreePath && this.worktreeRemovalInFlight(session.worktreePath)) return "its worktree is being reclaimed right now";
+    if (!isForcedRoleFreshStart(session)) {
+      if (!session.engineSessionId) return "it has no engine session id to resume";
+      if (!isValidEngineSessionId(session.engineSessionId)) return RESUME_INVALID_ENGINE_ID_ERROR;
+      if (!engineTranscriptExists(session.cwd, session.engineSessionId, session.harness)) return "its engine transcript is missing, so it cannot be resumed";
+    }
+    if (sessionCwdMissing(session.cwd)) return "its worktree/cwd is missing";
+    if (isSupersededByRecycle(this.db, session.id)) return "it was recycled; a successor exists";
+    if (this.db.hasWorkerEventKind(session.id, "recycle_successor_retired")) return "it was administratively retired (its recycle successor was superseded)";
+    if (this.db.isWorkerRetirementActive(session.id)) return "it was administratively retired (stopped/merged/auto-retired)";
+    const claim = this.resumeTaskClaimRefusalDetail(session);
+    if (claim) return `its task claim refuses a resume (${claim.message})`;
+    return undefined;
+  }
+
+  /** Bounded excerpts of the non-durable queued entries a failed in-place resume could not put back (a durable one is re-driven from the DB). */
+  private describeUnreplayedCarry(carried: QueuedMessage[]): string {
+    const lost = carried.filter((m) => !m.onDeliver);
+    if (lost.length === 0) return "";
+    const shown = lost.slice(0, 5).map((m, i) => `${i + 1}) ${JSON.stringify(m.text.length > 200 ? `${m.text.slice(0, 200)}…` : m.text)}`).join(" ");
+    return ` Unsent queued message(s) to this worker were NOT put back (${lost.length}${lost.length > 5 ? `, first 5 shown` : ""}): ${shown}.`;
+  }
+
+  /**
+   * Card 80c113f7 — stop a live worker and `--resume` the SAME session (same id, engine session, worktree, branch).
+   * A graceful stop (an intended exit, so crash-recovery records no `session_died`), a bounded wait for exit,
+   * a hard stop if it does not come, then `resume(id)` with NO retirement (never `stopWorker`/`retireWorkerSession`,
+   * so the "stopped bars automatic resume" refusal is never armed). Non-durable queued messages are carried across
+   * like the companion upgrade does. THROWS on any failure (never exits, resume refuses/throws): the caller reports
+   * once and never retries or recycles. Do not call without the connect-failed marker already claimed.
+   *
+   * @decision 80c113f7 — never use the retire path or fall back to recycleWorker here; one attempt, claimed first.
+   */
+  private async resumeWorkerInPlace(sessionId: string, taskId: string | null, nudge: string): Promise<"resumed" | "superseded"> {
+    const t = this.mcpResumeStopTiming;
+    const session = this.db.getSession(sessionId);
+    if (!session) throw new Error("session not found");
+    // @decision 80c113f7 — dry-run resume()'s cheap structural refusals BEFORE the stop: a resume certain to refuse must never cost the worker its process.
+    const refusal = this.resumeInPlaceRefusal(session);
+    if (refusal) throw new Error(`not stopped: ${refusal}`);
+    const managerId = session.parentSessionId;
+    const carried: QueuedMessage[] = [];
+    // @decision 80c113f7 — latched ORIGINAL Live; `flushPending`/`stop` resolve to the CURRENT Live by id, so every drain and every stop
+    // re-checks takenOver() first (no await in between). A drain on a takeover Live would splice the manager's resumed queue.
+    let original: object | null = null;
+    let superseded = false;
+    const takenOver = (): boolean => { const cur = this.pty.liveIncarnation(sessionId); return cur !== null && cur !== original; };
+    const drain = (): void => {
+      if (takenOver()) { superseded = true; return; }
+      carried.push(...this.pty.flushPending(sessionId));
+    };
+    const stopIfOurs = (mode: "graceful" | "hard"): boolean => {
+      if (takenOver()) { superseded = true; return false; }
+      this.pty.stop(sessionId, mode);
+      return true;
+    };
+    // @decision 4899ddc5 — snapshot the usage-limit park before the stop (the exit handler clears it); stamped back before resume().
+    let parkSnapshot = this.db.getRateLimitParkSnapshot(sessionId);
+    // @decision 80c113f7 — mirrors recycleWorker: the stop frees a cap slot that resume() re-claims with NO cap check, so a queued spawn
+    // admitted by the stopped row's exit hook would land the manager at cap+1. Suppress BEFORE the stop; in the finally unsuppress, THEN drain.
+    if (managerId) this.suppressCapQueueDrain(managerId);
+    try {
+      if (this.pty.isAlive(sessionId)) {
+        // @decision 80c113f7 — latch the ORIGINAL Live: an alive pty whose incarnation differs is someone else's resume (a manager
+        // worker_resume in the stop window), which this method must never stop or resume over.
+        original = this.pty.liveIncarnation(sessionId);
+        this.pty.holdDrain(sessionId);
+        try {
+          // Let an in-flight turn finish (bounded) so a git commit is not cut mid-way; still busy at the bound -> stop anyway.
+          const busyDeadline = performance.now() + t.busyWaitMs;
+          while (this.pty.isBusy(sessionId) && performance.now() < busyDeadline && !takenOver()) {
+            await new Promise((r) => setTimeout(r, t.pollMs));
+            if (!this.pty.isAlive(sessionId)) break;
+          }
+          drain(); // a no-op (and latches superseded) when a takeover Live is current
+          if (superseded) { /* quiet abort below */ }
+          else if (this.db.isWorkerParked(sessionId)) {
+            for (const msg of carried) this.pty.requeueQueuedMessage(sessionId, msg, { giveUpHeldUntil: msg.giveUpHeldUntil, onGiveUpExhausted: msg.onGiveUpExhausted, logicalId: msg.logicalId, mintedAtGen: msg.mintedAtGen, mintedAtWallClock: msg.mintedAtWallClock });
+            throw new Error("not stopped: the worker was parked while Loom waited for its turn to finish");
+          } else {
+            parkSnapshot = this.db.getRateLimitParkSnapshot(sessionId) ?? parkSnapshot; // synchronous with the stop below
+            let died = false;
+            if (stopIfOurs("graceful")) {
+              for (let i = 0; i < t.gracefulPolls && !died && !superseded; i++) {
+                if (!this.pty.isAlive(sessionId)) { died = true; break; }
+                if (takenOver()) { superseded = true; break; }
+                drain();
+                await new Promise((r) => setTimeout(r, t.pollMs));
+              }
+              // The hard stop is re-checked right before it: a takeover inside the last tick must not get the manager's fresh Live killed.
+              if (!died && !superseded && stopIfOurs("hard")) {
+                for (let i = 0; i < t.hardPolls && !died && !superseded; i++) {
+                  if (!this.pty.isAlive(sessionId)) { died = true; break; }
+                  if (takenOver()) { superseded = true; break; }
+                  drain();
+                  await new Promise((r) => setTimeout(r, t.pollMs));
+                }
+              }
+            }
+            drain();
+            if (!died && !superseded) {
+              for (const msg of carried) this.pty.requeueQueuedMessage(sessionId, msg, { giveUpHeldUntil: msg.giveUpHeldUntil, onGiveUpExhausted: msg.onGiveUpExhausted, logicalId: msg.logicalId, mintedAtGen: msg.mintedAtGen, mintedAtWallClock: msg.mintedAtWallClock });
+              throw new Error("the worker did not exit after a graceful and a hard stop");
+            }
+          }
+        } finally {
+          this.pty.releaseDrain(sessionId);
+        }
+        if (superseded) {
+          // Someone else resumed it: quiet abort, the entries drained meanwhile go back onto the NEW Live.
+          this.requeueCarriedAcrossResume(sessionId, carried);
+          return "superseded";
+        }
+      }
+      // A worker_park can land while the process was stopping: honour it (abort; the caller reports once).
+      if (this.db.isWorkerParked(sessionId)) {
+        // The worker returns through resume() later (unpark/wake): stash the non-durable entries for that resume AND name them in the
+        // notice (a manager recycle never replays the stash).
+        this.stashCarriedForNextResume(sessionId, carried);
+      }
+      if (this.db.isWorkerParked(sessionId)) throw new Error(`not resumed: the worker was parked while Loom was stopping it.${this.describeUnreplayedCarry(carried)}`);
+      if (parkSnapshot) this.db.applyRateLimitParkSnapshot(sessionId, parkSnapshot); // resume()'s spawn reads the row once
+      try {
+        this.resume(sessionId);
+      } catch (e) {
+        if (parkSnapshot) { this.db.clearRateLimit(sessionId); this.db.clearRateLimitLoopBreakerState(sessionId); }
+        // The pty is gone, so the non-durable entries have nowhere to go. They are named (bounded) in the failure notice rather than
+        // stashed: a stash is lost the moment the manager recycles instead of resuming, the notice reaches the manager either way.
+        throw new Error(`${(e as Error)?.message ?? String(e)}${this.describeUnreplayedCarry(carried)}`);
+      }
+      this.requeueCarriedAcrossResume(sessionId, carried);
+      this.enqueueSystemNudge(sessionId, nudge, { kind: "warning", taskId });
+      return "resumed";
+    } finally {
+      if (managerId) {
+        this.unsuppressCapQueueDrain(managerId); // BEFORE the drain: it must see the claim released
+        void this.maybeDrainCapQueue(managerId);
+      }
+    }
   }
 
   /**

@@ -339,9 +339,11 @@ try {
 
   // ── (S) the chokepoint wiring: the gateway runs the hook only on the FIRST /mcp-orch/ contact (markMcpSeen newly true) ──
   const strip = (s) => s.replace(/^\s*\/\/.*$/gm, ""); // whole-line comments only: a block-comment stripper mis-pairs the `/*` inside the gateway's route glob strings
-  const HOOK = /if \(deps\.pty\.markMcpSeen\(sessionId\) === true\) deps\.sessions\.onOrchestrationMcpFirstSeen\?\.\(sessionId\);/;
+  // Card 80c113f7: the hook now runs AFTER the response (a setImmediate off finish/close), still only on markMcpSeen's newly-seen boolean.
+  const HOOK = /if \(deps\.pty\.markMcpSeen\(sessionId\) === true\) \{[^}]*?setImmediate\(\(\) => deps\.sessions\.onOrchestrationMcpFirstSeen\?\.\(sessionId\)\)/;
   const gw = strip(fs.readFileSync(new URL("../src/gateway/server.ts", import.meta.url), "utf8")), host = strip(fs.readFileSync(new URL("../src/pty/host.ts", import.meta.url), "utf8"));
-  check("(S) control: the pattern matches a real call and NOT a commented-out one", HOOK.test("if (deps.pty.markMcpSeen(sessionId) === true) deps.sessions.onOrchestrationMcpFirstSeen?.(sessionId);") && !HOOK.test(strip("// if (deps.pty.markMcpSeen(sessionId) === true) deps.sessions.onOrchestrationMcpFirstSeen?.(sessionId);")));
+  const HOOK_SAMPLE = "if (deps.pty.markMcpSeen(sessionId) === true) {\n  const run = () => { setImmediate(() => deps.sessions.onOrchestrationMcpFirstSeen?.(sessionId)); };\n}";
+  check("(S) control: the pattern matches a real call, NOT a commented-out one, and NOT a call that is no longer gated on markMcpSeen", HOOK.test(HOOK_SAMPLE) && !HOOK.test(strip(HOOK_SAMPLE.split("\n").map((l) => "// " + l).join("\n"))) && !HOOK.test("setImmediate(() => deps.sessions.onOrchestrationMcpFirstSeen?.(sessionId));"));
   check("(S) the gateway wires the hook off markMcpSeen's newly-seen boolean", HOOK.test(gw));
   check("(S) PtyHost.markMcpSeen returns true ONLY when it newly marks (false for an unknown/dead/already-seen session)", /markMcpSeen\(sessionId: string\): boolean \{\s*const live = this\.findAnyLive\(sessionId\);\s*if \(!live\?\.alive \|\| live\.mcpSeen\) return false;[\s\S]*?return true;/.test(host));
 
