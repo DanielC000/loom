@@ -157,7 +157,7 @@ export class PollService {
     if (due.length === 0) return;
     // Pause gate (§17a global kill/pause switch, mirrors Scheduler.tick()/EventTriggerService.tick()):
     // hold everything while globally paused — every job's next_poll_at stays put, re-checked next tick.
-    if (this.deps.control.pausedScopes().includes("global")) return;
+    if (this.deps.control.isGloballyPaused()) return;
     const recencyWindowMs = resolveConfig(undefined, this.deps.db.getPlatformConfig()).platform.rateLimit.recencyWindowMs;
     if ((this.deps.isUsageLimited ?? isLikelyNearClaudeUsageLimit)(now, recencyWindowMs)) return;
 

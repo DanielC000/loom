@@ -435,17 +435,22 @@ try {
     check("(G) isPaused reads TRUE synchronously, immediately after calling killAllWorkers — before its own promise has settled",
       sessions.control.isPaused(mgrId) === true);
 
+    // The kill drops what was already queued. An entry that arrives while it is still in flight is what shows
+    // the latch: a drain made now must leave it alone.
+    check("(G) killAllWorkers drops the entry queued before it", sessions.capQueue.listByManager(mgrId).length === 0);
+    sessions.capQueue.record(mgrId, "g-agent", null, "G-test late kickoff");
     // Simulate the real race this closes: a hard pty.stop's own async exit handler calling
     // maybeDrainCapQueue WHILE killAllWorkers's own bounded cancel-wait is still genuinely in flight (the
     // never-settling gate above guarantees `p` has not resolved yet at this point).
     await sessions.maybeDrainCapQueue(mgrId);
-    check("(G) the cap-queued entry SURVIVES a concurrent maybeDrainCapQueue call made while killAllWorkers is still in flight — the kill switch's pause was already latched",
+    check("(G) an entry SURVIVES a concurrent maybeDrainCapQueue call made while killAllWorkers is still in flight — the kill switch's pause was already latched",
       sessions.capQueue.listByManager(mgrId).length === 1);
 
     const n = await p;
     check("(G) killAllWorkers reports the correct live-worker count", n === 1);
-    check("(G) the cap-queued entry is STILL queued after killAllWorkers fully settles (paused throughout, never drained)",
+    check("(G) and it is STILL queued after killAllWorkers fully settles (paused throughout, never drained)",
       sessions.capQueue.listByManager(mgrId).length === 1);
+    for (const e of sessions.capQueue.listByManager(mgrId)) sessions.capQueue.clearByOpId(mgrId, e.opId);
 
     void pRun;
     // See (A)'s own comment — killAllWorkers never reconciles the DB row itself (that's a real onExit

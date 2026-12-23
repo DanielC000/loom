@@ -298,6 +298,41 @@ try {
     // — this bare call previously sat with no finally, so an earlier throw would have skipped it (995be21f).
   }
 
+  // ============ card 4bd01bb0: under a pause session_resume holds a stopped WORKER, and only a worker ============
+  {
+    const proj = `proj-paused-${randomUUID()}`;
+    const companionSess = `companion-paused-${randomUUID()}`;
+    const worker = `target-paused-w-${randomUUID()}`;
+    const mgr = `target-paused-m-${randomUUID()}`;
+    const db = tmpDb();
+    seedProject(db, proj, proj);
+    seedSession(db, companionSess, proj, "assistant");
+    const pty = new PtyStub();
+    pty.setLive(companionSess);
+    const control = new OrchestrationControl();
+    const sessions = new SessionService(db, pty, control);
+    const orch = new OrchestrationMcpRouter(db, sessions, {}, pty);
+    for (const [id, role] of [[worker, "worker"], [mgr, "manager"]]) {
+      const cwd = mkdtempManaged("companion-paused-cwd-");
+      plantEngineTranscript(cwd, `eng-${id}`);
+      seedSession(db, id, proj, role, { cwd, processState: "exited" });
+    }
+    db.upsertCompanionCapabilityGrant({ sessionId: companionSess, capability: "session-steer", projectId: proj, mode: "act" });
+    pty.setOwnerText("the owner said: bring both back");
+    const client = await connect(orch.buildServer(companionSess, "assistant"));
+    control.pause("global");
+    const res = await call(client, "session_resume", { target: worker });
+    check("session_resume (paused, worker): refused, naming the pause", /paused/.test(res.error ?? ""), res);
+    check("session_resume (paused, worker): no process started", !pty.spawns.some((s) => s.sessionId === worker));
+    const mres = await call(client, "session_resume", { target: mgr });
+    check("session_resume (paused, manager): still resumes", mres.id === mgr && pty.spawns.some((s) => s.sessionId === mgr), mres);
+    control.resume("global");
+    const after = await call(client, "session_resume", { target: worker });
+    check("session_resume (resumed, worker): the control, it resumes", after.id === worker && pty.spawns.some((s) => s.sessionId === worker), after);
+    await client.close();
+    db.close();
+  }
+
   // ============ card 4ee527d1: session_stop of a WORKER is a retirement; session_resume stays refused ============
   // Companion session_resume deliberately never passes allowSuperseded (it stays non-human) — a WORKER
   // stopped via companion session_stop is therefore administratively retired and its companion-driven

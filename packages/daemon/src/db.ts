@@ -3406,6 +3406,9 @@ export class Db {
    * that triggered it.
    */
   sessionChangeListener?: (id: string) => void;
+
+  /** Told of every recycle link, so a manager's pause is extended without a lineage walk on any read. */
+  recycleObserver?: { recycleLinked(predecessorId: string, successorId: string): void; dropFromListing(sessionId: string): void };
   /**
    * Post-commit "the Request inbox changed" signal (card 55de3b68) — wired by the gateway to a contentless
    * `{t:"questions"}` /ws/fleet frame; the web re-reads `GET /api/questions` on it (REST stays the source
@@ -8694,6 +8697,7 @@ export class Db {
       this.cascadeSessionForeignKeyChildren(id);
       this.db.prepare("DELETE FROM sessions WHERE id = ?").run(id);
     })();
+    this.recycleObserver?.dropFromListing(id);
     this.notifySessionChanged(id);
   }
   /**
@@ -8724,6 +8728,19 @@ export class Db {
   }
   /** Inserts the row. A `mailAccess` pin is clamped to the agent's current profile and written back onto `s`. */
   insertSession(s: Session): void {
+    // @decision 4bd01bb0 — the one place a successor joins its predecessor's pause: before the row exists.
+    if (s.recycledFrom) this.recycleObserver?.recycleLinked(s.recycledFrom, s.id);
+    try {
+      this.writeSessionRow(s);
+    } catch (e) {
+      if (s.recycledFrom) this.recycleObserver?.dropFromListing(s.id);
+      throw e;
+    }
+    if (s.recycledFrom) this.inheritBoardReadSnapshots(s.recycledFrom, s); // @decision 53d7f982
+    this.notifySessionChanged(s.id);
+  }
+
+  private writeSessionRow(s: Session): void {
     if (s.mailAccess) s.mailAccess = this.mailPinForInsert(s.agentId, s.mailAccess);
     this.db.prepare(
       `INSERT INTO sessions (
@@ -8795,8 +8812,6 @@ export class Db {
       rateLimitedUntil: s.rateLimitedUntil ?? null,
       rateLimitDeadline: s.rateLimitDeadline ?? null,
     });
-    if (s.recycledFrom) this.inheritBoardReadSnapshots(s.recycledFrom, s); // @decision 53d7f982
-    this.notifySessionChanged(s.id);
   }
   setEngineSessionId(id: string, engineId: string): void {
     const prior = (this.db.prepare("SELECT resumability FROM sessions WHERE id = ?").get(id) as Row | undefined)?.resumability;
@@ -9040,6 +9055,7 @@ export class Db {
     const set = names.map((c) => `${c} = ?`).join(", ");
     const vals = names.map((c) => cols[c]);
     this.db.prepare(`UPDATE sessions SET ${set} WHERE id = ?`).run(...vals, id);
+    if (patch.recycledFrom === null) this.recycleObserver?.dropFromListing(id);
     this.notifySessionChanged(id);
   }
   /**
@@ -9777,6 +9793,12 @@ export class Db {
       + "AND EXISTS (SELECT 1 FROM orchestration_events e WHERE e.worker_session_id = s.id AND e.kind = 'worker_parked') LIMIT 1",
     ).get(managerId);
   }
+  /** Every recycle link, oldest successor first. One read, for resolving a lineage when its manager is paused. */
+  listRecycleLinks(): { id: string; recycledFrom: string }[] {
+    return this.db.prepare(
+      "SELECT id, recycled_from AS recycledFrom FROM sessions WHERE recycled_from IS NOT NULL ORDER BY created_at, rowid",
+    ).all() as { id: string; recycledFrom: string }[];
+  }
   /** The session (if any) whose `recycled_from` points at `sessionId` — the FORWARD counterpart to
    *  `hasSuccessor`'s boolean check, returning the actual successor row so a caller can walk the chain.
    *  At most one row should ever share a `recycled_from` (the recycleWorker/recycleManager/
@@ -9804,10 +9826,15 @@ export class Db {
    *  insert and the settle loop actually starting would see `recycled_from` linked with no marker at all
    *  — indistinguishable from a lineage that was never mid-settle. */
   insertRecycleSuccessor(fresh: Session, predecessorId: string): void {
-    this.db.transaction(() => {
-      this.insertSession(fresh);
-      this.db.prepare("UPDATE sessions SET recycle_settle_pending_for = ? WHERE id = ?").run(fresh.id, predecessorId);
-    })();
+    try {
+      this.db.transaction(() => {
+        this.insertSession(fresh);
+        this.db.prepare("UPDATE sessions SET recycle_settle_pending_for = ? WHERE id = ?").run(fresh.id, predecessorId);
+      })();
+    } catch (e) {
+      this.recycleObserver?.dropFromListing(fresh.id); // the row was rolled back
+      throw e;
+    }
     this.notifySessionChanged(predecessorId);
   }
   /**

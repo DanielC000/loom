@@ -159,7 +159,7 @@ export class Scheduler {
       if (due.length === 0) return;
     }
     // Pause gate (global kill/pause switch): hold everything; next_fire_at stays, retried next tick.
-    if (this.deps.control.pausedScopes().includes("global")) return;
+    if (this.deps.control.isGloballyPaused()) return;
     // §19c usage-limit gate: don't boot a manager into a known-limited account (whole-queue
     // awareness). Same shape as the pause gate — next_fire_at stays, retried once the limit clears.
     // The recency window is the daemon-global `platform.rateLimit.recencyWindowMs`, resolved LIVE here

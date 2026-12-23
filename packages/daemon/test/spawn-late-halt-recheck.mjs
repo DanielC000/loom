@@ -251,10 +251,19 @@ const drainDuring = async (tag, change) => {
   check("(QP) and sends no drop notice", r.notice === undefined, r.notice);
   await reset();
 }
-for (const [tag, change, reason] of [
-  ["QK", () => svc.killAllWorkers(), /kill-all/],
+// A kill-all owns the popped entry: it gets the kill-all's own drop notice, never the autofire-failed one.
+for (const [tag, change] of [
+  ["QK", () => svc.killAllWorkers()],
   // Both at once: the kill wins over the pause it latches.
-  ["QKR", async () => { const k = svc.killAllWorkers(); control.resume("global"); await k; }, /kill-all/],
+  ["QKR", async () => { const k = svc.killAllWorkers(); control.resume("global"); await k; }],
+]) {
+  const r = await drainDuring(tag, change);
+  const dropped = notices.find((x) => x.text.startsWith("[loom:cap-queue-dropped]") && x.text.includes(r.taskId))?.text;
+  check(`(${tag}) the entry is dropped`, !r.queued.includes(r.taskId), r.queued);
+  check(`(${tag}) the manager is told a kill-all dropped that card`, /a kill-all dropped/.test(dropped ?? "") && /none of them will start/.test(dropped ?? "") && r.notice === undefined, dropped ?? notices);
+  await reset();
+}
+for (const [tag, change, reason] of [
   ["QH", (taskId) => db.updateTask(taskId, { held: true, heldBy: "human" }), /HELD/],
   ["QT", (taskId) => db.updateTask(taskId, { columnKey: "done" }), /terminal column/],
   ["QD", (taskId) => db.deleteTask(taskId), /was deleted/],

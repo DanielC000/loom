@@ -89,7 +89,9 @@ export const MAX_PENDING_PER_SESSION = 10;
 
 /** @decision e6277d9c — thrown by the injected `resume` dep when a due PARK wake finds its manager's worker
  *  cap full: `tick` re-inserts the wake (a strict defer, like the usage-limit branch) instead of dropping it. */
-export class WakeDeferredError extends Error {}
+export class WakeDeferredError extends Error {
+  constructor(message: string, readonly heldByPause = false) { super(message); }
+}
 
 export interface ScheduleWakeInput {
   delaySeconds?: number;
@@ -115,6 +117,8 @@ export interface ScheduleWakeInput {
  */
 export class WakeService {
   private timer: ReturnType<typeof setInterval> | null = null;
+  /** Wakes a pause has held, so the one delivery can say it is late (in-memory, like the pause). */
+  private heldByPause = new Set<string>();
   constructor(private deps: WakeServiceDeps) {}
 
   /**
@@ -217,7 +221,10 @@ export class WakeService {
             recordPlan = typeof carried.recordWakePlan === "function" ? (carried.recordWakePlan as () => void) : null;
           }
         }
-        const noteText = (): string => (planText && !w.route ? `${framedNote(w)}\n\n${planText}` : framedNote(w));
+        const late = this.heldByPause.delete(w.id) ? ` It is late: it was due at ${w.wakeAt} and was held while orchestration was paused.` : "";
+        const note = framedNote(w) + late;
+        const reminder = framedReminder(w) + late;
+        const noteText = (): string => (planText && !w.route ? `${note}\n\n${planText}` : note);
         // Route-aware fire: a companion-origin wake (route captured at schedule time) delivers a
         // [loom:reminder] turn through the SAME per-turn route path the heartbeat uses — carrying the
         // route into enqueueDurable so a later chat_reply resolves back to this exact chat. Every OTHER
@@ -241,12 +248,12 @@ export class WakeService {
         if (this.deps.enqueueDurableNudge) {
           const role = this.deps.db.getSession(w.sessionId)?.role ?? null;
           if (w.route) {
-            this.deps.enqueueDurableNudge(w.sessionId, role, framedReminder(w), null, { kind: "agent", route: w.route });
+            this.deps.enqueueDurableNudge(w.sessionId, role, reminder, null, { kind: "agent", route: w.route });
           } else {
             this.deps.enqueueDurableNudge(w.sessionId, role, noteText(), null, { kind: "agent" });
           }
         } else if (w.route) {
-          this.deps.enqueueDurable(w.sessionId, framedReminder(w), { kind: "agent", route: w.route });
+          this.deps.enqueueDurable(w.sessionId, reminder, { kind: "agent", route: w.route });
         } else {
           this.deps.enqueueDurable(w.sessionId, noteText(), { kind: "agent" });
         }
@@ -257,7 +264,10 @@ export class WakeService {
           detail: { wakeId: w.id, wakeAt: w.wakeAt },
         });
       } catch (e) {
-        if (e instanceof WakeDeferredError) { this.deps.db.insertWake(w); continue; }
+        if (e instanceof WakeDeferredError) {
+          if (e.heldByPause) this.heldByPause.add(w.id);
+          this.deps.db.insertWake(w); continue;
+        }
         // This catch covers ONLY a THROW: `isAlive` (never throws) or `resume()` (throws for an
         // unresumable/dead-transcript session — the "session is gone" case this event is named for).
         // Card 61a012ce: it does NOT, and never did, cover a held-but-undelivered delivery — `enqueueDurable`

@@ -66,7 +66,7 @@ import { runBootAttachmentGcSweep, attachmentRetentionMsFromDays } from "../mcp/
 import { composeRunStartupPrompt } from "../runs/prompt.js";
 import { composeManagerStartupPrompt, appendScheduledPrompt } from "./manager-prompt.js";
 import { composePlatformLeadStartupPrompt, composeResumeDocOperationalNotes, resolvePlatformLeadResumeDocPath } from "./platform-lead-prompt.js";
-import { lineageResolvedPendingOp, lineageRootId, liveLineageSuccessor } from "./lineage.js";
+import { lineageResolvedPendingOp, lineageRootId, liveLineageSuccessor, recycleLineageIds } from "./lineage.js";
 import { getHostLoad, type HostLoad } from "../orchestration/host-load.js";
 import { composeWorkerStartupPrompt, buildWorkerRepoContext, type WorkerRepoContext, type ReviewOfInfo } from "./worker-prompt.js";
 import { composeReviveKickoff, type ReviveSpawnSpec } from "./worker-revive.js";
@@ -83,7 +83,7 @@ import {
 import { resolveCurrentPlanBlock, resolveCurrentPlan, sliceByCodePoints, neutraliseLoomFrames, neutraliseOneLineText } from "./current-plan.js";
 import { answerChecklist, buildChecklistBlock, checklistGate, checklistNudgeTag, dedupeStub, matchTriggerChecklists, openFiringsForWorker, recentFiring, recordFiring } from "./trigger-checklist.js";
 import type { AnswerResult } from "./trigger-checklist.js";
-import { SpawnHaltedError, type OrchestrationControl } from "../orchestration/control.js";
+import { SpawnHaltedError, OrchestrationControl } from "../orchestration/control.js";
 import type { CodescapeSupervisor } from "../codescape/supervisor.js";
 import { resolveCodescapeLastIngested } from "../codescape/manifest.js";
 import { isLikelyNearClaudeUsageLimit, getClaudeUsageLimitRetryAfter, UsageLimitError } from "../orchestration/usage-awareness.js";
@@ -4053,6 +4053,11 @@ export class SessionService {
       distImporterCheckProvisionTimeoutMs?: number;
     },
   ) {
+    if (control) {
+      control.resumeListener = () => this.drainCapQueuesAfterResume();
+      control.resolveLineage = (id) => recycleLineageIds(this.db, id);
+      if (control instanceof OrchestrationControl) this.db.recycleObserver = control; // tests pass bare stubs
+    }
     this.gitOpMs = opts?.gitOpMs == null ? undefined : Math.max(GIT_TIMEOUT_FLOOR_MS, opts.gitOpMs);
     this.provisionMs = opts?.provisionMs;
     this.removeDirOverride = opts?.removeDir;
@@ -11801,7 +11806,7 @@ export class SessionService {
   /**
    * Why a worker being created must not go live, or undefined; a kill-all outranks a card cause, which outranks
    * a pause. `card` is the late re-read (tasked only). Synchronous: the late caller inserts the row right after.
-   * @decision 35564f3c — read pause under the caller AND its recycle successor.
+   * @decision 35564f3c — read the pause for the caller's whole recycle lineage.
    */
   private spawnHalt(
     managerSessionId: string, killsAtEntry: number,
@@ -11814,10 +11819,8 @@ export class SessionService {
       if (task.columnKey === columnKeyForRole(card.columns, "terminal")) return new SpawnHaltedError("card-terminal", `task '${card.taskId}' moved to the terminal column ('${task.columnKey}')`);
       if (task.held === true) return new SpawnHaltedError("hold", `task '${card.taskId}' is HELD (owner brake)`);
     }
-    if (this.control.isPaused(managerSessionId) || this.control.isPaused(this.resolveSpawnOwner(managerSessionId))) {
-      return new SpawnHaltedError("pause", "orchestration paused");
-    }
-    return undefined;
+    const paused = this.pauseRefusal(managerSessionId);
+    return paused ? new SpawnHaltedError("pause", paused) : undefined;
   }
 
   /**
@@ -12463,6 +12466,11 @@ export class SessionService {
       // next spawn must be free to proceed. `releaseCapSlotClaim()` is idempotent — a no-op here on the
       // success path (already released above); the one real release on any failure-before-live path.
       this.inFlightSpawnTaskIds.delete(claimKey);
+      // @decision 4bd01bb0 — a claim released here never went live, and a lift during it found the slot taken:
+      // drain now. A drain's own spawn (skipCapQueueRecord) is followed up by its own loop.
+      if (!capSlotClaimReleased && !internal?.skipCapQueueRecord && this.capQueue.managerIds().length > 0) {
+        queueMicrotask(() => this.drainCapQueuesAfterResume());
+      }
       releaseCapSlotClaim();
       // @decision a5d9c458 — release the worktree-path claim here too, now that the row is live or the
       // spawn has failed outright; a no-op if reclaim never ran (undefined) or already self-released on
@@ -13453,12 +13461,87 @@ export class SessionService {
   private notifyReapedCapQueueEntries(entries: CapQueuedSpawn[]): void {
     for (const reaped of entries) {
       try {
+        const whilePaused = this.control.wasPausedAt?.(reaped.managerSessionId, Date.parse(reaped.queuedAt) + CAP_QUEUE_TTL_MS)
+          ? " It expired while orchestration was paused." : "";
         this.enqueueDurableMessage(
           reaped.managerSessionId,
-          `[loom:cap-queue-ttl-reaped] queued spawn (opId ${reaped.opId}, task ${reaped.taskId ?? "taskless"}, agent ${reaped.agentId}) queued at ${reaped.queuedAt} was dropped from the cap queue — it exceeded the queue's ${CAP_QUEUE_TTL_MS / 60_000}-minute TTL, and no worker was ever spawned for it. Re-call worker_spawn yourself if it's still needed.`,
+          `[loom:cap-queue-ttl-reaped] queued spawn (opId ${reaped.opId}, task ${reaped.taskId ?? "taskless"}, agent ${reaped.agentId}) queued at ${reaped.queuedAt} was dropped from the cap queue — it exceeded the queue's ${CAP_QUEUE_TTL_MS / 60_000}-minute TTL, and no worker was ever spawned for it.${whilePaused} Re-call worker_spawn yourself if it's still needed.`,
           { sender: "system", taskId: reaped.taskId ?? null, kind: "agent" },
         );
       } catch { /* best-effort — never let a notification failure disturb the caller that triggered the reap */ }
+    }
+  }
+
+  /**
+   * The refusal for starting a worker process under `managerSessionId` while a pause stands (on the daemon or on
+   * its recycle lineage), else undefined.
+   * @decision 4bd01bb0 — agent and automatic entry points only; resume() itself stays pause-blind for the owner.
+   */
+  private pauseRefusal(managerSessionId: string): string | undefined {
+    if (!this.control.isPaused(managerSessionId)) return undefined;
+    const scope = this.control.isGloballyPaused() ? "daemon-wide" : "for this manager";
+    return `orchestration paused (${scope}): only the owner can lift it. You can still stop, park, message a running worker, recycle a running worker, review and merge, and update cards. Don't retry until the pause is lifted; report idle meanwhile.`;
+  }
+
+  /** The companion's `session_resume`: an agent may not start a stopped worker under a pause; other roles are unchanged. */
+  resumeSessionAsCompanion(sessionId: string): Session {
+    const s = this.db.getSession(sessionId);
+    if (s?.role === "worker" && !this.pty.isAlive(s.id) && this.pauseRefusal(s.parentSessionId ?? s.id)) {
+      throw new Error("orchestration paused: a stopped worker can't be resumed until the owner lifts the pause");
+    }
+    return this.resume(sessionId);
+  }
+
+  /** Lifting a pause starts what it held back. A still-paused manager's drain returns at its own check. */
+  private drainCapQueuesAfterResume(): void {
+    for (const id of this.capQueue.managerIds()) this.drainCapQueueAfterResume(id);
+  }
+
+  private drainCapQueueAfterResume(id: string): void {
+    const failed = (e: unknown): void => console.error(`[sessions] cap-queue drain after resume failed for ${id}:`, (e as Error)?.message ?? e);
+    try {
+      // Never spawn under a manager with no live half left to own the worker.
+      if (!this.capacityScopeIds(id).some((m) => this.db.getSession(m)?.processState === "live")) return;
+      void this.maybeDrainCapQueue(id).catch(failed);
+    } catch (e) {
+      failed(e);
+    }
+  }
+
+  /**
+   * A kill-all empties the cap queue: nothing queued before it may start after the owner resumes. One notice per
+   * manager; a manager that is gone gets a log line instead. Synchronous.
+   */
+  private dropCapQueueForKillAll(failed: (what: string, e: unknown) => void): void {
+    this.reportKilledCapQueueEntries(this.capQueue.takeAll(), failed);
+  }
+
+  /** The notice for entries a kill-all removed: at the kill, or by a drain that had already popped one. */
+  private reportKilledCapQueueEntries(entries: CapQueuedSpawn[], failed: (what: string, e: unknown) => void): void {
+    const byOwner = new Map<string, string[]>();
+    for (const e of entries) {
+      let owner = e.managerSessionId;
+      let card = e.taskId ?? "taskless";
+      try {
+        owner = this.resolveSpawnOwner(owner);
+        const title = e.taskId ? this.db.getTask(e.taskId)?.title : undefined;
+        if (title) card = `${card} "${neutraliseOneLineText(title)}"`;
+      } catch (err) { failed(`describing dropped spawn ${e.opId}`, err); }
+      const line = `opId ${e.opId}, task ${card}, agent ${e.agentId}`;
+      byOwner.set(owner, [...(byOwner.get(owner) ?? []), line]);
+    }
+    for (const [owner, lines] of byOwner) {
+      try {
+        if (this.db.getSession(owner)?.processState !== "live") {
+          console.warn(`[kill-all] dropped ${lines.length} queued spawn(s) of manager ${owner}, which is gone: ${lines.join("; ")}`);
+          continue;
+        }
+        this.enqueueDurableMessage(
+          owner,
+          `[loom:cap-queue-dropped] a kill-all dropped your queued spawn(s); none of them will start. Call worker_spawn again after the owner resumes orchestration, for those still needed:\n${lines.map((l) => `- ${l}`).join("\n")}`,
+          { sender: "system", taskId: null, kind: "agent" },
+        );
+      } catch (err) { failed(`notice to ${owner} of dropped queued spawns`, err); }
     }
   }
 
@@ -13511,6 +13594,8 @@ export class SessionService {
       // TTL-reap notification (card 5ab3c664 Part 2) now fires from INSIDE takeOldestOrReaped's own
       // prune() via the registry's injected onReap — see notifyReapedCapQueueEntries above — so this loop
       // no longer needs its own separate reap-notification block.
+      // @decision 4bd01bb0 — a popped entry still counts as queued for a kill: read the count before the pop.
+      const killsAtPop = this.control.killCount();
       const { entry } = this.capQueue.takeOldestOrReaped(managerSessionId);
       if (!entry) return "blocked";
       try {
@@ -13537,15 +13622,27 @@ export class SessionService {
         if (oneStep) return "progress";
       } catch (e) {
         // Every re-queue goes under the CURRENT owner: a manager recycled meanwhile never drains its own key again.
-        const requeue = (): void => this.capQueue.requeueFront({ ...entry, managerSessionId: this.resolveSpawnOwner(managerSessionId) });
+        // The ONE way back onto the queue. A kill-all since the pop drops the entry instead: it never saw it.
+        const requeue = (): boolean => {
+          const owner = this.resolveSpawnOwner(managerSessionId);
+          if (this.control.killCount() !== killsAtPop) {
+            this.capQueue.markKilled({ ...entry, managerSessionId: owner });
+            this.reportKilledCapQueueEntries([{ ...entry, managerSessionId: owner }],
+              (what, err) => console.error(`[sessions] ${what} failed:`, (err as Error)?.message ?? err));
+            return false;
+          }
+          this.capQueue.requeueFront({ ...entry, managerSessionId: owner });
+          return true;
+        };
         if (e instanceof CapQueueRejectedError) {
           // Raced back to cap-full (a concurrent fresh worker_spawn won the slot first). skipCapQueueRecord
           // means spawnWorker did NOT record a fresh entry — put the ORIGINAL popped entry back at the
           // front ourselves, preserving its opId and FIFO position (a record()'d replacement would mint a
           // new opId at the BACK, demoting it behind younger entries and invalidating any
           // worker_stop({opId}) a caller already holds for it).
-          requeue();
-          return "blocked";
+          if (requeue()) return "blocked";
+          if (oneStep) return "progress";
+          continue;
         }
         if (e instanceof UsageLimitError) {
           // Transient/recoverable — the manager itself just got parked on a usage cap, not a broken entry.
@@ -13555,8 +13652,20 @@ export class SessionService {
         }
         // @decision 35564f3c — only a plain PAUSE re-queues; re-queueing a killed spawn would restart it on resume.
         if (e instanceof SpawnHaltedError && e.haltCause === "pause") {
-          requeue();
+          if (!requeue()) {
+            if (oneStep) return "progress";
+            continue;
+          }
+          // @decision 4bd01bb0 — a pause lifted while the entry was popped drained without it: drain again.
+          const owner = this.resolveSpawnOwner(managerSessionId);
+          if (!this.pauseRefusal(owner)) queueMicrotask(() => this.drainCapQueueAfterResume(owner));
           return "blocked";
+        }
+        // A kill-all since the pop: whatever the spawn then threw, the entry is the kill's, not a failure to report.
+        if (this.control.killCount() !== killsAtPop) {
+          requeue(); // drops it, with the kill-all's notice
+          if (oneStep) return "progress";
+          continue;
         }
         // A genuine failure (worktree create failed, the task went terminal/held, its agent was deleted,
         // …) — the entry is already popped; don't retry it forever (that's the wedge this method must
@@ -13854,6 +13963,8 @@ export class SessionService {
     const killsAtEntry = this.control.killCount(); // before the first await (35564f3c)
     if (worker.role !== "worker") return refuse("not-a-worker", "only a plain worker session can be resumed this way");
     if (this.pty.isAlive(worker.id)) return refuse("already-live", "that worker is already live");
+    const pausedAtEntry = this.pauseRefusal(managerSessionId);
+    if (pausedAtEntry) return refuse("paused", pausedAtEntry);
     const wasParked = this.db.isWorkerParked(worker.id);
     const wasRetired = this.db.isWorkerRetirementActive(worker.id);
     if (opts.source === "unpark" && !wasParked) return refuse("not-parked", "that worker is not parked (use worker_resume for a worker you stopped)");
@@ -13886,6 +13997,8 @@ export class SessionService {
     if (cap.free <= 0) return refuse("cap-full", `worker concurrency cap reached (${cap.cap}); retry when a slot frees (a resume is not queued)`, cap);
     // @decision 35564f3c — a kill-all during the awaits above: resume() would lift the bar it just set.
     if (this.control.killCount() !== killsAtEntry) return refuse("killed", "a kill-all was issued while that worker was being resumed; it stays stopped. Call again to resume it.");
+    const pausedLate = this.pauseRefusal(managerSessionId);
+    if (pausedLate) return refuse("paused", pausedLate);
     this.resume(worker.id, { liftWorkerRetirement: opts.source === "resume_tool" });
     // (a park's own timed wake was already deleted by resume() itself — it would double-nudge this worker.)
     this.parkWakeDeferredNotified.delete(worker.id);
@@ -13947,10 +14060,13 @@ export class SessionService {
 
   private resumeForWakeSync(sessionId: string): Session {
     const s = this.db.getSession(sessionId);
+    // @decision e6277d9c — a latched pause (global or the parent manager's) holds a park wake: it is re-inserted
+    // and retried each tick, so a pause also covers a park made AFTER the emergency kill, and an unpause releases it.
+    // @decision 4bd01bb0 — the same for ANY wake that would start a worker: deferred, never dropped.
+    if (s?.role === "worker" && !this.pty.isAlive(s.id) && this.pauseRefusal(s.parentSessionId ?? s.id)) {
+      throw new WakeDeferredError("wake deferred: orchestration paused", true);
+    }
     if (s && s.role === "worker" && s.parentSessionId && this.db.isWorkerParked(s.id)) {
-      // @decision e6277d9c — a latched pause (global or the parent manager's) holds a park wake: it is re-inserted
-      // and retried each tick, so a pause also covers a park made AFTER the emergency kill, and an unpause releases it.
-      if (this.control.isPaused(s.parentSessionId)) throw new WakeDeferredError("park wake deferred: orchestration paused");
       const cap = this.getWorkerCapacity(s.parentSessionId);
       if (cap.free <= 0) {
         if (!this.parkWakeDeferredNotified.has(s.id)) {
@@ -14055,7 +14171,7 @@ export class SessionService {
     this.control.recordKillAll(); // @decision 35564f3c — before the worker list is read, no await between
     const failed = (what: string, e: unknown): void => {
       const line = `${what} failed: ${(e as Error)?.message ?? String(e)}`;
-      console.error(`[kill-all] INCOMPLETE — a worker may still be resumable: ${line}`);
+      console.error(`[kill-all] INCOMPLETE — a worker may still be resumable or start: ${line}`);
       incomplete.push(line);
     };
     const all = this.db.listAllSessions();
@@ -14073,6 +14189,9 @@ export class SessionService {
     // Issued here, awaited last: the selection below must run before the first await, or a wake tick or boot
     // resume could bring an exited worker up first.
     const cancellations = live.map(cancelGates);
+    // Guarded and after the live bar: a queue fault must never keep a worker resumable.
+    // @decision 4bd01bb0 — a kill-all drops the cap queue; nothing queued before it starts after the resume.
+    try { this.dropCapQueueForKillAll(failed); } catch (e) { failed("dropping the queued spawns", e); }
     // @decision e6277d9c — a PARKED worker has no process but still holds a wake that would resume it and spend
     // tokens: retire it too (retires the worker, cancels its wakes, ends the park epoch). The same holds for any
     // other exited worker an automatic path would resume (35564f3c).
@@ -19866,6 +19985,11 @@ export class SessionService {
     // old worker stays alive and the manager can re-issue a real handoff (mirrors recycleManager).
     if (!handoffSummary || !handoffSummary.trim()) throw new Error("handoffSummary must not be blank");
     const killsAtEntry = this.control.killCount(); // before the first await (35564f3c)
+    // @decision 4bd01bb0 — captured at entry: a pause refuses only a recycle that would START a worker (predecessor
+    // stopped or retired). One that was running is a replacement and is never refused by a plain pause.
+    const wasRunning = this.pty.isAlive(old.id) && !this.db.isWorkerRetirementActive(old.id);
+    const pausedAtEntry = wasRunning ? undefined : this.pauseRefusal(managerSessionId);
+    if (pausedAtEntry) throw new Error(`worker_recycle refused: that worker isn't running. ${pausedAtEntry}`);
     // Opt-in current-plan block — read ASYNC here, BEFORE every check below, so the whole pre-spawn block (the
     // successor/park/claim checks, flush, mutex, hard-stop and sibling sweep) keeps its no-interleaving shape and
     // no new await sits after the predecessor's teardown has begun. null when unset.
@@ -20046,15 +20170,19 @@ export class SessionService {
       const liveProject = this.db.getProject(old.projectId);
       // @decision 35564f3c — only a KILL-ALL refuses a replacement; a plain pause lets the recycle finish. The
       // predecessor is retired as the kill would, and its queue and handoff go to the manager.
-      if (this.control.killCount() !== killsAtEntry) {
-        const error = "worker_recycle refused: a kill-all was issued while this worker was being recycled — no successor was created; the predecessor is stopped and will not resume on its own, and its worktree is kept";
-        try { this.retireWorkerSession(old.id, "kill_all_workers"); } catch (e) {
+      const killed = this.control.killCount() !== killsAtEntry;
+      const pausedLate = killed || wasRunning ? undefined : this.pauseRefusal(managerSessionId);
+      if (killed || pausedLate) {
+        const error = killed
+          ? "worker_recycle refused: a kill-all was issued while this worker was being recycled — no successor was created; the predecessor is stopped and will not resume on its own, and its worktree is kept"
+          : `worker_recycle refused: that worker isn't running. ${pausedLate} No successor was created; its worktree is kept.`;
+        if (killed) try { this.retireWorkerSession(old.id, "kill_all_workers"); } catch (e) {
           console.warn(`[recycle] retire of killed predecessor ${old.id} failed: ${(e as Error).message}`);
         }
         const carriedCounts = this.notifyManagerOfFailedRecycleQueue(ownerSessionId, workerSessionId, taskId, carried, carriedDurable.length);
         this.db.appendEvent({
           id: randomUUID(), ts: now, managerSessionId: ownerSessionId, workerSessionId, taskId, kind: "recycle_failed",
-          detail: { recycledFrom: old.id, failedSuccessorId: null, ...carriedCounts, error, handoffSummary },
+          detail: { recycledFrom: old.id, failedSuccessorId: null, ...carriedCounts, error, handoffSummary, halted: killed ? "kill" : "pause" },
         });
         const quoted = neutraliseLoomFrames(handoffSummary).split("\n").map((l) => `> ${l}`).join("\n");
         this.enqueueDurableNudge(ownerSessionId, this.db.getSession(ownerSessionId)?.role ?? null,

@@ -52,6 +52,30 @@ export function lineageRootId(db: Db, session: { id: string; recycledFrom?: stri
 }
 
 /**
+ * Every session id of `sessionId`'s recycle lineage, oldest first, `sessionId` included, from one read of the links.
+ * A fork takes the newest successor, as {@link Db.getSuccessor} does. Cycle-guarded.
+ */
+export function recycleLineageIds(db: Db, sessionId: string): string[] {
+  const predecessorOf = new Map<string, string>();
+  const successorOf = new Map<string, string>();
+  for (const { id, recycledFrom } of db.listRecycleLinks()) {
+    predecessorOf.set(id, recycledFrom);
+    successorOf.set(recycledFrom, id);
+  }
+  const ids = [sessionId];
+  const seen = new Set(ids);
+  const follow = (links: Map<string, string>, add: (id: string) => void): void => {
+    for (let id = links.get(sessionId); id !== undefined && !seen.has(id); id = links.get(id)) {
+      seen.add(id);
+      add(id);
+    }
+  };
+  follow(predecessorOf, (id) => ids.unshift(id));
+  follow(successorOf, (id) => ids.push(id));
+  return ids;
+}
+
+/**
  * Walk a session's recycle-successor chain FORWARD, starting from `sessionId`, to find the LIVE end
  * of its lineage — the complement to {@link lineageRootId} (which walks BACKWARD to the root). At each
  * step it follows `db.getSuccessor` (the session, if any, whose `recycledFrom` points at the current

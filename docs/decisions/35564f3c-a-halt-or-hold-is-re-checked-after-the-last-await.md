@@ -6,15 +6,15 @@
 
 ## Decision
 
-**Worker spawn.** The late point of `81321f54` (after the last await, synchronously before the row insert) also re-checks, in this order: a kill-all since entry, the card (deleted, terminal, held), the pause, then the usage limit. A refusal creates no row, leaves the card where it is and releases every claim. A tasked spawn keeps its worktree; a taskless one discards it only if untouched. The pause is read under the calling manager and under its recycle successor.
+**Worker spawn.** The late point of `81321f54` (after the last await, synchronously before the row insert) also re-checks, in this order: a kill-all since entry, the card (deleted, terminal, held), the pause, then the usage limit. A refusal creates no row, leaves the card where it is and releases every claim. A tasked spawn keeps its worktree; a taskless one discards it only if untouched. The pause covers the calling manager's whole recycle lineage (`4bd01bb0`).
 
 **A pause re-read is not enough for a kill.** A resume during the cut lifts the latch. `OrchestrationControl` therefore counts kill-alls; each create or replace path snapshots the count before its first await. The count is global because the only kill (`killAllWorkers`, the `/api/orchestration/kill` route) is global: no kill targets one manager, so no lookup of the caller's lineage is needed. It is bumped before the worker list is read, with no await between.
 
-**Cap-queue drain.** Every re-queue (plain pause, usage limit, lost cap race) goes to the front of the queue under the current owner: a recycled manager never drains its own key again. A spawn refused by a kill-all, a hold, or a deleted or terminal card is dropped and the manager is told which card and why. Re-queueing a killed spawn would start it again on resume.
+**Cap-queue drain.** Every re-queue (plain pause, usage limit, lost cap race) goes to the front of the queue under the current owner: a recycled manager never drains its own key again. None happens if a kill-all ran since the pop (`4bd01bb0`). A spawn refused by a kill-all, a hold, or a deleted or terminal card is dropped and the manager is told which card and why. Re-queueing a killed spawn would start it again on resume.
 
 **Failed-spawn notice.** It offers `retryOpId` replay after a pause or usage limit, never after a kill, hold, deleted or terminal card.
 
-**Worker recycle and in-place resume: only a kill-all refuses.** A plain pause lets the replacement finish (a recycle called while already paused succeeds too). On a kill, the predecessor is retired as the kill would retire it, so no automatic path resumes it. A recycle creates no successor, records `recycle_failed`, and sends the manager the flushed queue and the handoff text. `worker_resume` brings the predecessor back.
+**Worker recycle and in-place resume of a running worker: only a kill-all refuses.** A plain pause lets the replacement finish (a recycle of a running worker called while already paused succeeds too; a recycle of a stopped one is refused, see `4bd01bb0`). On a kill, the predecessor is retired as the kill would retire it, so no automatic path resumes it. A recycle creates no successor, records `recycle_failed`, and sends the manager the flushed queue and the handoff text. `worker_resume` brings the predecessor back.
 
 **Explicit `worker_resume` / `worker_unpark` in flight.** It awaits the plan and the branch check, then lifts the stop's retirement, so a kill-all landing inside it was undone. It now snapshots the count on entry and refuses (`killed`) right before `resume()`, leaving the worker as the kill left it.
 
@@ -40,7 +40,7 @@
 - A gate held by an exited worker that was already barred before the kill is not cancelled by it.
 - After the late check the spawn reaches `pty.spawn` synchronously, so a later kill sees the row. That a hard stop takes effect on a just-spawned Windows pty (deferred connect) is **unverified**: no hermetic test covers it.
 - A killed recycle does not restore the predecessor's usage-limit park; a parked exited row could be resumed by the rate-limit machinery.
-- Recycle, unpark and `worker_resume` called while already paused, including after a kill-all, are still allowed. That is left to its own card, as are the once-per-tick pause reads in the scheduler, event triggers and pollers.
+- The once-per-tick pause reads in the scheduler, event triggers and pollers are left to their own card. Calls made while already paused are covered by `4bd01bb0`.
 
 ## Do not
 
@@ -51,7 +51,7 @@
 - Do not put an unguarded read, or an await, between the kill and a bar.
 - Do not re-queue a drained spawn under the manager id the drain was started with.
 - Do not re-queue, or offer replay of, a spawn refused by a kill-all or a card cause.
-- Do not make a plain pause refuse a recycle or an in-place resume: a refused replacement after the predecessor stopped loses the worker's turn.
+- Do not make a plain pause refuse an in-place resume, or a recycle whose predecessor was running when the call came in: a refused replacement after the predecessor stopped loses the worker's turn.
 - Do not drop a killed recycle's handoff: the manager's notice and the `recycle_failed` event are its only copies.
 
 Test: `packages/daemon/test/spawn-late-halt-recheck.mjs`.

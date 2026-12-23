@@ -29,15 +29,16 @@ export const CAP_QUEUE_MAX = 200;
  * found/ambiguous/none shape (both built on the SAME {@link resolveIdPrefix}), plus a THIRD
  * not-cancelled reason this registry — unlike a merge/worker gate op, which always leaves a durable
  * `pending_gate_ops` tombstone behind — can SOMETIMES tell apart from a bare "never existed": whether the
- * opId popped for an auto-fire attempt (`"already-fired"`) or aged out past the TTL (`"reaped"`),
- * recovered from the bounded {@link CapQueueRegistry.removedReasons} record. Collapses to `"not-found"`
+ * opId popped for an auto-fire attempt (`"already-fired"`), aged out past the TTL (`"reaped"`) or was
+ * dropped by a kill-all (`"killed"`), recovered from the bounded {@link CapQueueRegistry.removedReasons} record. Collapses to `"not-found"`
  * for anything genuinely unknown, or aged out of THAT bounded record too — never inventing a
  * distinction the registry can't actually make.
  */
 export type CapQueueCancelResult =
   | { outcome: "cancelled" }
   | { outcome: "ambiguous"; ids: string[] }
-  | { outcome: "not-cancelled"; reason: "not-found" | "already-fired" | "reaped" };
+  | { outcome: "not-cancelled"; reason: CapQueueGoneReason | "not-found" };
+export type CapQueueGoneReason = "already-fired" | "reaped" | "killed";
 const KICKOFF_LABEL_MAX = 120;
 
 /**
@@ -93,7 +94,7 @@ export class CapQueueRegistry {
    *  another's removed entries. Sized to {@link CAP_QUEUE_MAX} (oldest evicted first) so it can never
    *  grow past the live registry's own bound. {@link requeueFront} deletes an entry's record back out the
    *  moment it goes back onto the queue (a transient drain failure) — it's no longer "gone" at that point. */
-  private readonly removedReasons = new Map<string, { managerSessionId: string; reason: "already-fired" | "reaped" }>();
+  private readonly removedReasons = new Map<string, { managerSessionId: string; reason: CapQueueGoneReason }>();
 
   /** `now` is injectable — real `Date.now` in prod, a fake clock in tests (so TTL reap is testable
    *  without a real 30-minute wait). Defaults to `Date.now`, so every existing/production construction
@@ -108,8 +109,13 @@ export class CapQueueRegistry {
    *  silent exactly as before, so every existing test construction is unaffected. */
   constructor(private readonly now: () => number = Date.now, private readonly onReap?: (entries: CapQueuedSpawn[]) => void) {}
 
-  private markRemoved(e: CapQueueEntry, reason: "already-fired" | "reaped"): void {
-    if (this.removedReasons.size >= CAP_QUEUE_MAX) {
+  /** For a popped entry a drain drops because of a kill-all. */
+  markKilled(e: CapQueueEntry): void {
+    this.markRemoved(e, "killed");
+  }
+
+  private markRemoved(e: CapQueueEntry, reason: CapQueueGoneReason): void {
+    if (!this.removedReasons.has(e.opId) && this.removedReasons.size >= CAP_QUEUE_MAX) {
       const oldestKey = this.removedReasons.keys().next().value;
       if (oldestKey !== undefined) this.removedReasons.delete(oldestKey);
     }
@@ -172,6 +178,19 @@ export class CapQueueRegistry {
     };
     this.entries.set(key, entry);
     return toPublic(entry);
+  }
+
+  /** Remove and return EVERY manager's entries, for a kill-all. No prune and no reap callback: it cannot fail. */
+  takeAll(): CapQueueEntry[] {
+    const all = [...this.entries.values()];
+    this.entries.clear();
+    for (const e of all) this.markRemoved(e, "killed");
+    return all;
+  }
+
+  /** The managers that have something queued. */
+  managerIds(): string[] {
+    return [...new Set([...this.entries.values()].map((e) => e.managerSessionId))];
   }
 
   /** Clear a tasked marker once a spawn actually succeeds for the same taskId — the natural "I re-drove
@@ -309,6 +328,8 @@ export class CapQueueRegistry {
     for (const e of this.entries.values()) {
       if (e.managerSessionId === oldManagerId) { e.managerSessionId = newManagerId; count++; }
     }
+    // The successor asks about the same opIds: move why they are gone too.
+    for (const r of this.removedReasons.values()) if (r.managerSessionId === oldManagerId) r.managerSessionId = newManagerId;
     return count;
   }
 
