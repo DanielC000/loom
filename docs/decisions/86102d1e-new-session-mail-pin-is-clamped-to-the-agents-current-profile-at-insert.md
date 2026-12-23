@@ -15,8 +15,14 @@ The agent's current profile is the CEILING of any session's pinned grant. No hum
 
 Fork and recycle still CARRY the pin and never re-resolve it from the profile; the intersection can only remove. For a row already within its profile it changes nothing.
 
+## Rows pinned before the clamp (card 240e97c7)
+
+The clamp only covers rows inserted after it shipped. `Db.healMailPinsOnce` runs once at boot, before `PtyHost` exists (so before any resume), and applies the same function to every row that holds a pin. Every row, not only resumable ones: resumability is mutable and an exited row is still read by resume and fork. Each narrowed row files `mail_pin_clamped` (counts only). A row whose write fails leaves the `app_meta` marker unstamped, so the next boot retries it; boot continues either way.
+
 ## Do not
 
+- Do not let a failed event write undo or block the narrowing, and do not stamp the heal marker while any row's write failed.
+- Do not move the boot pass below anything that can resume a session.
 - Do not move this clamp out to individual spawn paths: a new async path would forget it.
 - Do not replace the intersection with the profile's value: that widens a carried pin.
 - Do not fall back to the caller's pin when a lookup fails.

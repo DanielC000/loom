@@ -139,6 +139,19 @@ const recycleDuring = async (workerId, change) => {
   check("(S5) WIDENING the profile during the cut does not widen the new row", ran && eq(row(w.id), WIDE), row(w.id));
 }
 
+{
+  // (S6) the lookup THROWS: a direct insert, so nothing later in a spawn re-reads the corrupted profile.
+  const s = scenario("s-throws");
+  db.db.prepare("UPDATE profiles SET allow_delta = '{corrupt' WHERE id = ?").run(s.profileId);
+  let threw = false;
+  try { db.getProfile(s.profileId); } catch { threw = true; }
+  check("(S6) precondition: getProfile throws for this agent's profile", threw);
+  const passed = { id: "s6-row", projectId: "p", agentId: s.agentId, engineSessionId: null, title: null, cwd: repo, processState: "exited", resumability: "resumable", busy: false, createdAt: now, lastActivity: now, lastError: null, role: "worker", gen: 0, mailAccess: WIDE };
+  db.insertSession(passed);
+  check("(S6) a throwing lookup leaves NO grant on the row", row(passed.id) === null, row(passed.id));
+  check("(S6) a throwing lookup leaves NO grant on the passed Session", passed.mailAccess === null, passed.mailAccess);
+}
+
 // ---- (R) worker recycle
 const predecessor = async (tag) => {
   const s = scenario(tag);

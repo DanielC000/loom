@@ -1964,6 +1964,8 @@ const ARCHIVED_AT_BACKFILL_KEY = "archived_at_backfill_done";
  * before the flag existed keep their idle-watchdog discount. Daemon-GLOBAL; set once per LOOM_HOME.
  */
 const HELD_BACKFILL_KEY = "task_held_title_backfill_done";
+/** app_meta marker for the one-time clamp of already-pinned mail grants (healMailPinsOnce, card 240e97c7). */
+const MAIL_PIN_HEAL_MARKER = "mail_pin_profile_ceiling_heal_done";
 /** app_meta marker for the one-shot legacy `deferred_until_task_id` column → `task_relations` backfill (card 3df86c87). */
 const DEFERRAL_EDGES_BACKFILL_MARKER = "task_deferral_edges_backfill_done";
 /** app_meta one-shot marker for the legacy `card_policy_matches` → `card_policy_matches_v2` backfill (card f330faee). */
@@ -2183,7 +2185,7 @@ const DURABLE_AUDIT_EVENT_KINDS: ReadonlySet<OrchestrationEventKind> = new Set<O
   // Security / trust-boundary
   "credential_revoked", "credential_undeliverable", "manager_manage", "deploy", "worker_gate", "host_gate", "host_job_run", "discovery_block_injection",
   "engine_session_rotated", "engine_session_id_refused", "engine_session_id_collision", "codex_auto_commit", "restart_orphaned_ops", "mainline_moved_outside_loom", "mainline_readopted", "vault_autocommit_refused_code_repo",
-  "vault_index_lock_stale", "vault_index_lock_cleared", "agent_profile_rebind", "grants_repinned", "orphaned_workers_adopted", "ssh_command_run", "ssh_host_key_repinned",
+  "vault_index_lock_stale", "vault_index_lock_cleared", "agent_profile_rebind", "grants_repinned", "mail_pin_clamped", "orphaned_workers_adopted", "ssh_command_run", "ssh_host_key_repinned",
   // Cross-board / cross-project escalation trail
   "platform_escalate", "escalation_triaged", "audit_finding", "workspace_audit_suggestion",
   "cross_project_message", "assistant_relay_message", "session_message", "session_steer_dropped",
@@ -8529,6 +8531,53 @@ export class Db {
     run(rows.filter((r) => isOwnerHeldTaskTitle(r.title as string)).map((r) => r.id as string));
     this.setMeta(HELD_BACKFILL_KEY, new Date().toISOString()); // stamp last — the one-shot guarantee
     return changed;
+  }
+  /**
+   * One-time boot pass for rows the pre-86102d1e spawn/recycle race pinned wider than their agent's profile: each
+   * pin becomes {@link mailPinForInsert} of itself (never wider; a throwing lookup clears it). EVERY pinned row, not
+   * only resumable ones: resumability is mutable, and an exited row is still read by resume and fork. A row whose
+   * write fails is skipped and leaves the marker unstamped, so the next boot retries. Call before anything can resume.
+   *
+   * @decision 86102d1e — the narrowing UPDATE comes before the event and never shares its transaction: a failed
+   * audit write must not leave the row wide.
+   */
+  healMailPinsOnce(): { changed: number; failed: number } {
+    const out = { changed: 0, failed: 0 };
+    if (this.getMeta(MAIL_PIN_HEAL_MARKER) !== undefined) return out;
+    const rows = this.db.prepare(
+      "SELECT id, agent_id, parent_session_id, task_id, mail_access FROM sessions WHERE mail_access IS NOT NULL",
+    ).all() as Row[];
+    for (const r of rows) {
+      const id = r.id as string;
+      try {
+        const pinned = parseMailAccessColumn(r.mail_access);
+        const next = pinned ? this.mailPinForInsert(r.agent_id as string, pinned) : null;
+        const nextSerialized = serializeMailAccess(next);
+        // Compared in canonical form, so a row that only differs in stored ordering is not reported as narrowed.
+        if (nextSerialized === serializeMailAccess(pinned)) continue;
+        this.db.prepare("UPDATE sessions SET mail_access = ? WHERE id = ?").run(nextSerialized, id);
+        out.changed++;
+        try {
+          this.appendEvent({
+            id: randomUUID(), ts: new Date().toISOString(),
+            managerSessionId: (r.parent_session_id as string | null) ?? id, workerSessionId: id,
+            taskId: (r.task_id as string | null) ?? null, kind: "mail_pin_clamped",
+            detail: {
+              foldersBefore: pinned?.folders.length ?? 0, foldersAfter: next?.folders.length ?? 0,
+              sendBefore: !!pinned?.send, sendAfter: !!next?.send,
+            },
+          });
+          this.notifySessionChanged(id);
+        } catch (err) {
+          console.warn(`[boot] mail pin clamped for session ${id} but recording it failed: ${(err as Error).name}`);
+        }
+      } catch (err) {
+        out.failed++;
+        console.warn(`[boot] mail pin clamp failed for session ${id}: ${(err as Error).name}`);
+      }
+    }
+    if (out.failed === 0) this.setMeta(MAIL_PIN_HEAL_MARKER, new Date().toISOString()); // stamp last
+    return out;
   }
   /**
    * Cascade EVERY table with an enforced (or, for companion_capability_grants, application-level) FK to

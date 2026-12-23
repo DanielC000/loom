@@ -62,6 +62,11 @@ const base = (over = {}) => ({ connectionId: "c1", mode: "send", recipients: { a
   check("(2) draft pinned + profile now send: stays draft (never widened to send)", toSend.mode === "draft");
   const toDraft = narrowSendGrant(pin, prof({ mode: "draft" }));
   check("(2) send pinned + profile now draft: narrowed to draft", toDraft.mode === "draft");
+  check("(2) send→draft intersects the recipient lists too", JSON.stringify(toDraft.recipients) === JSON.stringify({ addresses: ["a@x.test"], domains: [] }), toDraft);
+  const anyToDraft = narrowSendGrant(checkSendGrant(base({ anyRecipient: true })).grant, prof({ mode: "draft" }));
+  check("(2) pinned anyRecipient + profile now draft with a list: no longer anyone", !anyToDraft.anyRecipient && anyToDraft.mode === "draft" && JSON.stringify(anyToDraft.recipients) === JSON.stringify({ addresses: ["a@x.test"], domains: [] }), anyToDraft);
+  const emptyDraft = narrowSendGrant(pin, prof({ mode: "draft", recipients: { addresses: ["zzz@y.test"], domains: [] } }));
+  check("(2) send→draft with nothing in common keeps a draft grant naming nobody", emptyDraft?.mode === "draft" && !emptyDraft.anyRecipient && emptyDraft.recipients.addresses.length === 0 && emptyDraft.recipients.domains.length === 0, emptyDraft);
   const anyPinned = checkSendGrant(base({ anyRecipient: true })).grant;
   const fromAny = narrowSendGrant(anyPinned, prof({}));
   check("(2) pinned anyRecipient + profile lists only a@x.test: narrowed to that list, no longer anyone", !fromAny.anyRecipient && JSON.stringify(fromAny.recipients) === JSON.stringify({ addresses: ["a@x.test"], domains: [] }), fromAny);

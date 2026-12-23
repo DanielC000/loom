@@ -2504,6 +2504,9 @@ export type OrchestrationEventKind =
   // surface from its live Profile; `detail` carries { diff }. Audit-only, excluded from the same four
   // kind-groupings as `agent_profile_rebind` above for the same reason.
   | "grants_repinned"
+  // @decision 86102d1e — the one-time boot pass narrowed a session row's mail pin to its agent's current profile.
+  // `detail` carries counts and booleans ONLY, never a folder, account or address. Audit-only, same bucket as `grants_repinned`.
+  | "mail_pin_clamped"
   // @decision 11ca11fd — audit-only (same bucket as `grants_repinned`): never add it to an event-trigger, gate or report-resolution kind set.
   | "orphaned_workers_adopted"
   // OBSERVABILITY ONLY — records whether a PRIVATE, presence-gated per-project discovery block was
@@ -2687,7 +2690,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   manager_session_barred: true,
   vault_index_lock_stale: true,
   vault_index_lock_cleared: true,
-  profile_grant_reach: true, agent_profile_rebind: true, grants_repinned: true, orphaned_workers_adopted: true,
+  profile_grant_reach: true, agent_profile_rebind: true, grants_repinned: true, mail_pin_clamped: true, orphaned_workers_adopted: true,
   process_survived_kill: true,
   spawn_failed_no_pid: true,
   trust_lock_degraded: true,

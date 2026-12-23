@@ -108,17 +108,7 @@ export function recipientAllowed(grant: MailSendGrant, normalizedAddress: string
 export function narrowSendGrant(pinned: MailSendGrant | undefined, profile: MailSendGrant | undefined): MailSendGrant | undefined {
   if (!pinned || !profile) return undefined;
   if (pinned.connectionId !== profile.connectionId) return undefined;
-  if (pinned.mode === "send" && profile.mode === "draft") return { ...pinned, ...nextCommon(pinned, profile), mode: "draft" };
-  if (pinned.mode === "draft" && profile.mode === "send") return keep(pinned, profile, "draft");
-  return keep(pinned, profile, pinned.mode);
-}
-
-function nextCommon(pinned: MailSendGrant, profile: MailSendGrant) {
-  return {
-    maxPerHour: Math.min(pinned.maxPerHour, profile.maxPerHour),
-    maxPerHourProfile: Math.min(pinned.maxPerHourProfile, profile.maxPerHourProfile),
-    maxRecipientsPerMail: Math.min(pinned.maxRecipientsPerMail, profile.maxRecipientsPerMail),
-  };
+  return keep(pinned, profile, pinned.mode === "send" && profile.mode === "send" ? "send" : "draft");
 }
 
 function keep(pinned: MailSendGrant, profile: MailSendGrant, mode: "draft" | "send"): MailSendGrant | undefined {
@@ -138,6 +128,8 @@ function keep(pinned: MailSendGrant, profile: MailSendGrant, mode: "draft" | "se
     mode,
     recipients: { addresses: [...new Set(addrOut)].sort(), domains: [...new Set(domOut)].sort() },
     ...(any ? { anyRecipient: true as const } : {}),
-    ...nextCommon(pinned, profile),
+    maxPerHour: Math.min(pinned.maxPerHour, profile.maxPerHour),
+    maxPerHourProfile: Math.min(pinned.maxPerHourProfile, profile.maxPerHourProfile),
+    maxRecipientsPerMail: Math.min(pinned.maxRecipientsPerMail, profile.maxRecipientsPerMail),
   };
 }

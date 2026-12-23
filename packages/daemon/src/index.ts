@@ -538,6 +538,14 @@ async function main(): Promise<void> {
   } catch (err) {
     console.warn(`[boot] held backfill failed (continuing boot): ${(err as Error).message}`);
   }
+  // @decision 86102d1e — one-time clamp of already-pinned mail grants to each agent's current profile. Keep it
+  // ABOVE `new PtyHost`: every resume path (fleet/crash recovery, wakes, companion revive, REST) comes after that.
+  try {
+    const healed = db.healMailPinsOnce();
+    if (healed.changed > 0 || healed.failed > 0) console.log(`[boot] mail pins: clamped ${healed.changed}, failed ${healed.failed}`);
+  } catch (err) {
+    console.warn(`[boot] mail pin clamp failed (continuing boot): ${(err as Error).name}`);
+  }
   // @decision 08c81809 — the EARLY, DB-only half of the recycle-settle boot reconcile, THEN
   // recoverStaleSessions(), THEN the crash-orphaned-worker candidate derivation (card 9fc41af5), THEN the
   // crash-path archive backstop (card b37750a4) — in that exact order, because both later steps depend on
