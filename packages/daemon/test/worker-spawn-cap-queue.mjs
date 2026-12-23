@@ -56,8 +56,8 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //       when an UNRELATED sibling worker frees a slot mid-recycle (suppression is manager-wide) — no overshoot.
 //  (19) it fires from the finally's fire-and-forget catch-up drain once the swap settles, claiming the
 //       leftover headroom the unrelated worker's exit left behind; no overshoot the other way either.
-//  (20)-(22) the suppression is REFCOUNTED, not a boolean: two overlapping recycles both hold it, ONE
-//       unsuppress leaves it still held, and only the SECOND drops it to 0 and lets the drain proceed.
+//  (20)-(22) suppression is one hold PER SWAP, not a boolean: two overlapping recycles each hold it, ONE
+//       release leaves the drain held, and only the SECOND lets it proceed.
 //  (23)/(24) worker_stop's neither-arg and both-arg (workerSessionId + opId) validation branches.
 //
 // Proves (card 5ab3c664 Part 2 — a queued entry that ages past CAP_QUEUE_TTL_MS BEFORE a slot ever frees
@@ -512,7 +512,7 @@ try {
     // ===================== (25) a TTL-lapsed entry silently ages out — the manager must be TOLD =====================
     const rejC12 = await callC("worker_spawn", { taskId: taskC[12], agentId: "agentDevC", kickoffPrompt: "GO C12, will TTL-reap before ever draining" });
     check("(25 setup) taskC12 is cap-queued (cap is full — C9 is live)", !!rejC12.capQueued);
-    // White-box (TS `private` erased at runtime — same pattern as suppressCapQueueDrain/inFlightSpawnTaskIds
+    // White-box (TS `private` erased at runtime — same pattern as holdCapQueueDrain/inFlightSpawnTaskIds
     // elsewhere in this file): rewrite the raw registry entry's queuedAt to simulate CAP_QUEUE_TTL_MS having
     // already elapsed, instead of a real 30-minute wait.
     const rawC12 = svc.capQueue.entries.get(taskC[12]);
@@ -600,7 +600,7 @@ try {
     const verifyEntered = new Promise((r) => { verifyEnteredSignal = r; });
     host.verifyEntered = verifyEnteredSignal;
     const recyclePromise = svc.recycleWorker("mgr3", spawnD1.workerSessionId, "recycle — testing the drain-suppression guard");
-    // recycleWorker has an await BEFORE suppressCapQueueDrain (the current-plan read), so suppression is NOT
+    // recycleWorker has an await BEFORE holdCapQueueDrain (the current-plan read), so suppression is NOT
     // active when the call above returns. A drain in that earlier window is harmless (the predecessor is still
     // live and counted — no slot is being re-claimed yet); the guard under test only covers the window AFTER the
     // predecessor's hard stop. Wait until the recycle is parked inside that window, then free the slot.
@@ -631,33 +631,34 @@ try {
     // live, not that the detached catch-up drain's OWN spawnWorker call has fully unwound — so wait for the
     // daemon-global in-flight claim set to drain to empty before starting the refcount test below, or its
     // own D3 spawn could spuriously cap-race against this call's still-open claim (white-box: same
-    // TS-`private`-erased-at-runtime access as suppressCapQueueDrain).
+    // TS-`private`-erased-at-runtime access as holdCapQueueDrain).
     const settled = await waitUntil(() => svc.inFlightSpawnTaskIds.size === 0);
     check("(19b) the recycle's detached catch-up drain fully unwinds (releases its in-flight claim) before continuing", settled);
 
-    // ===================== (20)/(21)/(22) refcounted suppression: no premature un-suppress =====================
-    // White-box: suppressCapQueueDrain/unsuppressCapQueueDrain are TS `private` (compile-time only — the
+    // ===================== (20)/(21)/(22) one hold per swap: no premature release =====================
+    // White-box: holdCapQueueDrain/releaseCapDrainHold are TS `private` (compile-time only — the
     // emitted dist/ has no runtime enforcement), called directly here to simulate TWO overlapping recycles
     // on the SAME manager without the timing fragility of racing two real recycleWorker calls.
     const rejD3 = await callD("worker_spawn", { taskId: taskD[3], agentId: "agentDevD", kickoffPrompt: "GO D3 — refcount test" });
     check("(20 setup) taskD3 cap-queued (cap is full again: D1-successor + D2)", !!rejD3.capQueued);
     const liveNow = listAfter.find((w) => w.processState === "live");
 
-    svc.suppressCapQueueDrain("mgr3"); // simulated recycle #1 entering
-    svc.suppressCapQueueDrain("mgr3"); // simulated recycle #2 entering — refcount now 2
-    await retireAndDrainD(liveNow.workerSessionId); // frees a slot while refcount=2
-    check("(20) D3 stays queued while refcount=2 (both simulated recycles still in flight)",
+    const hold1 = svc.holdCapQueueDrain("mgr3", "no-such-worker-1"); // simulated recycle #1 entering
+    const hold2 = svc.holdCapQueueDrain("mgr3", "no-such-worker-2"); // simulated recycle #2 entering — two holds
+    await retireAndDrainD(liveNow.workerSessionId); // frees a slot while both are held
+    check("(20) D3 stays queued while both holds are out (both simulated recycles still in flight)",
       (await callD("worker_list")).some((w) => w.processState === "cap-queued" && w.taskId === taskD[3]));
 
-    svc.unsuppressCapQueueDrain("mgr3"); // simulated recycle #1 finishing — refcount now 1, STILL suppressed
-    await svc.maybeDrainCapQueue("mgr3"); // an explicit drain attempt while refcount=1
-    check("(21) D3 is STILL queued after only ONE of two unsuppress calls — a boolean flag would have wrongly let this through",
+    svc.releaseCapDrainHold(hold1); // simulated recycle #1 finishing — recycle #2 still holds
+    svc.releaseCapDrainHold(hold1); // releasing the same hold again must not eat #2's
+    await svc.maybeDrainCapQueue("mgr3"); // an explicit drain attempt with one hold out
+    check("(21) D3 is STILL queued after only ONE of two holds is released — a boolean flag would have wrongly let this through",
       (await callD("worker_list")).some((w) => w.processState === "cap-queued" && w.taskId === taskD[3]));
 
-    svc.unsuppressCapQueueDrain("mgr3"); // simulated recycle #2 finishing — refcount now 0
+    svc.releaseCapDrainHold(hold2); // simulated recycle #2 finishing — no hold left
     await svc.maybeDrainCapQueue("mgr3");
     const liveD3 = (await callD("worker_list")).find((w) => w.taskId === taskD[3] && w.processState === "live");
-    check("(22) D3 fires only once BOTH simulated recycles have unsuppressed (refcount reached 0)", !!liveD3);
+    check("(22) D3 fires only once BOTH simulated recycles have released their hold", !!liveD3);
     if (liveD3) worktreesD.push(db.getSession(liveD3.workerSessionId)?.worktreePath);
 
     // ===================== (23)/(24) worker_stop's neither-arg / both-arg validation =====================

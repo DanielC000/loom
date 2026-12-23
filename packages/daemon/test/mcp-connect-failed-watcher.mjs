@@ -165,7 +165,8 @@ function makeSvc({ exitAfterPolls = 0, hardKillOnly = false, neverDies = false, 
   const takeover = () => { state.incarnation = { n: 2 }; queues.set(state.incarnation, bQueue); }; // a manager worker_resume respawned it: same id, a NEW Live B
   const svc = Object.create(SessionService.prototype);
   svc.strandedCompanionCarry = new Map();
-  svc.recycleDrainSuppressed = new Map();
+  svc.capDrainHolds = new Set();
+  svc.resolveSpawnOwner = (id) => id; // no manager recycle in this stub's world
   svc.mcpResumeStopTiming = { pollMs: 1, gracefulPolls: 12, hardPolls: 6, busyWaitMs: 5_000 };
   svc.db = {
     getMeta: (k) => metas.get(k) ?? null, setMeta: (k, v) => metas.set(k, v),
@@ -196,14 +197,14 @@ function makeSvc({ exitAfterPolls = 0, hardKillOnly = false, neverDies = false, 
     requeueQueuedMessage: (id, msg) => { requeued.push(msg); events.push("requeue"); },
     stop: (id, mode) => {
       events.push(`stop:${mode}`); if (state.stoppedAt < 0) state.stoppedAt = 0;
-      svc.exitHookDrains.push(svc.recycleDrainSuppressed.get(parentOf) ?? 0); // the index.ts exit hook calls maybeDrainCapQueue(parent) here
+      svc.exitHookDrains.push(svc.capDrainHolds.size); // the index.ts exit hook calls maybeDrainCapQueue(parent) here
       if (parkOnStop) state.parked = true;
       if (takeoverOnStop) takeover();
     },
   };
   svc.exitHookDrains = [];
   svc.drainCalls = [];
-  svc.maybeDrainCapQueue = async (m) => { svc.drainCalls.push({ m, suppressedAtCall: svc.recycleDrainSuppressed.get(m) ?? 0, resumesAtCall: resumes.length }); };
+  svc.maybeDrainCapQueue = async (m) => { svc.drainCalls.push({ m, suppressedAtCall: svc.capDrainHolds.size, resumesAtCall: resumes.length }); };
   const resumes = [];
   svc.resume = (id) => { resumes.push({ id, aliveAtResume: state.alive, events: [...events] }); if (resumeThrows) throw new Error(resumeThrows); events.push("resume"); return { id }; };
   svc.recycleWorker = async (mgr, wid, handoff) => { recycles.push({ mgr, wid, handoff }); return { id: `succ-of-${wid}` }; };
@@ -285,13 +286,13 @@ const qm = (text, extra = {}) => ({ id: `m-${text}`, text, source: "system", kin
   await settle();
   check("(C1) the cap-queue drain is SUPPRESSED at the stop's exit-hook moment", r.action === "resumed" && t.svc.exitHookDrains.length >= 1 && t.svc.exitHookDrains.every((n) => n > 0));
   check("(C1) after the resume the suppression is released and exactly one catch-up drain fires, AFTER resume()", t.svc.drainCalls.length === 1 && t.svc.drainCalls[0].m === "mgrX" && t.svc.drainCalls[0].suppressedAtCall === 0 && t.svc.drainCalls[0].resumesAtCall === 1);
-  check("(C1) no suppression is left behind", (t.svc.recycleDrainSuppressed.get("mgrX") ?? 0) === 0);
+  check("(C1) no suppression is left behind", t.svc.capDrainHolds.size === 0);
   const f = makeSvc({ exitAfterPolls: 1, resumeThrows: "boom" });
   await f.call(wf);
-  check("(C2) a resume() that throws still releases the suppression and still drains (the slot is genuinely free then)", (f.svc.recycleDrainSuppressed.get("mgrX") ?? 0) === 0 && f.svc.drainCalls.length === 1);
+  check("(C2) a resume() that throws still releases the suppression and still drains (the slot is genuinely free then)", f.svc.capDrainHolds.size === 0 && f.svc.drainCalls.length === 1);
   const n = makeSvc({ neverDies: true });
   await n.call(wf);
-  check("(C2) a stop that never takes effect releases it too", (n.svc.recycleDrainSuppressed.get("mgrX") ?? 0) === 0 && n.svc.drainCalls.length === 1);
+  check("(C2) a stop that never takes effect releases it too", n.svc.capDrainHolds.size === 0 && n.svc.drainCalls.length === 1);
 }
 {
   // m1: the usage-cap park survives the stop (the exit handler clears it) and is stamped back BEFORE resume().
@@ -314,7 +315,7 @@ const qm = (text, extra = {}) => ({ id: `m-${text}`, text, source: "system", kin
   check("(M2a) a different live incarnation after the stop -> action superseded, NO hard stop, NO resume", r.action === "superseded" && !t.events.includes("stop:hard") && t.resumes.length === 0 && t.events.filter((e) => e.startsWith("stop:")).length === 1);
   check("(M2a) it is quiet: the worker is not nudged and no failure notice is sent", !t.nudges.some((x) => x.to === "wf") && !t.nudges.some((x) => /could not resume/.test(x.text)));
   check("(M2a) the drained non-durable entry goes back onto the new Live", t.requeued.length === 1 && t.requeued[0].text === "keep-me");
-  check("(M2a) suppression released and the hold released", (t.svc.recycleDrainSuppressed.get("mgrX") ?? 0) === 0 && t.events.filter((e) => e === "hold").length === t.events.filter((e) => e === "release").length);
+  check("(M2a) suppression released and the hold released", t.svc.capDrainHolds.size === 0 &&t.events.filter((e) => e === "hold").length === t.events.filter((e) => e === "release").length);
 }
 {
   // Round 4 M1: after a takeover, the in-place path must never flush the NEW Live's queue (the manager's resume already redrove its
@@ -343,7 +344,7 @@ const qm = (text, extra = {}) => ({ id: `m-${text}`, text, source: "system", kin
   const r = await t.call(wf);
   const notices = t.nudges.filter((x) => x.to === "mgrF" && /could not resume it in place/.test(x.text));
   check("(M2b) parked during the window -> NOT resumed, reported ONCE naming the park", r.action === "resume-failed" && t.resumes.length === 0 && notices.length === 1 && /parked/.test(notices[0].text));
-  check("(M2b) no park snapshot stamped and the cap suppression released", t.rl.applied.length === 0 && (t.svc.recycleDrainSuppressed.get("mgrX") ?? 0) === 0);
+  check("(M2b) no park snapshot stamped and the cap suppression released", t.rl.applied.length === 0 && t.svc.capDrainHolds.size === 0);
   // m3: the park case does BOTH: the unpark/wake resume replays the stash, and the notice names the entries for a recycle.
   const p = makeSvc({ exitAfterPolls: 1, parkOnStop: true, flushed: [qm("plain-park"), qm("durable-park", { onDeliver: () => {} })] });
   await p.call(wf);

@@ -6,7 +6,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 // between that flip and pty.spawn — buildWorkerRepoContext (already guarded by its OWN try/catch),
 // stampProjectMemoryDigest, fireCodescapeRegisterWorktree — none of them wrapped by the method's own
 // try/finally in a way that reconciles the row. The method's enclosing try (~10691) has only a `finally`
-// (unsuppressCapQueueDrain + a cap-queue drain kick) — no catch. If any of the unguarded pre-pty
+// (releaseCapDrainHold + a cap-queue drain kick) — no catch. If any of the unguarded pre-pty
 // statements throws, the fresh successor row is stranded "live" with no process behind it: a
 // PHANTOM-LIVE worker that occupies the manager's concurrency cap AND holds liveSessionIdForTask's
 // per-task mutex until a human notices and worker_stops it by hand.

@@ -32,7 +32,7 @@ card set out to fix, but Code Review `4cae0fd4` found the add was positioned too
 **MAJOR — the claim leaked on a throw between the add and the `try`.** The round-1 add sat well ABOVE the
 `try { ... } finally { ... }` block that released it — several statements (the project lookup, `!project`,
 `resolveConfig`/`resolveAgentSpawn`, `appendEvent(recycle_begin)`, `listUnresolvedQueuedMessagesForWorker`
-— card `2fd55955` explicitly designs for that one throwing — `flushPending`, `suppressCapQueueDrain`) ran
+— card `2fd55955` explicitly designs for that one throwing — `flushPending`, the drain suppression) ran
 AFTER the claim was minted but BEFORE the `finally` that would ever release it. A throw from any of them left
 the claim held in memory until a daemon restart: the task became unmergeable (every confirm refused "already
 in flight") and unspawnable (every `worker_spawn` refused the same way) with no path to recover short of a
@@ -67,14 +67,14 @@ string (verified by a repo-wide grep before and after the change).
    resolution, `recycle_begin`'s `appendEvent`, the predecessor's queued-message read, its pending-queue
    flush) — unchanged in position, now entirely BEFORE the claim exists.
 3. The mutex check + refusal throw FIRST (`if (taskId && this.inFlightSpawnTaskIds.has(taskId)) throw ...`),
-   deliberately BEFORE `suppressCapQueueDrain` — a refused duplicate must never engage suppression it has
-   no way to lift (it never reaches the `finally` that would). Then `suppressCapQueueDrain(managerSessionId)`,
+   deliberately BEFORE the drain hold — a refused duplicate must never engage a hold it has
+   no way to release (it never reaches the `finally` that would). Then `holdCapQueueDrain` (`8f9a2a70`),
    then the add (`if (taskId) this.inFlightSpawnTaskIds.add(taskId)`) immediately above `try {`, with
    nothing throw-capable between the add and the try.
 4. The `try`/`finally` itself, unchanged from round 1: every exit through it (the early "predecessor might
    still be alive" throw, `reconcileFailedSpawn`'s catch-and-rethrow, the normal success path) releases the
    claim in the SAME `finally` that already clears `recycleTeardownInFlight` and calls
-   `unsuppressCapQueueDrain`/`maybeDrainCapQueue` — released BEFORE `maybeDrainCapQueue`, not after, so a
+   releases the drain hold and drains — released BEFORE `maybeDrainCapQueue`, not after, so a
    same-task cap-queued auto-fire never races the still-held claim.
 
 No new predicate was needed: `spawnMintConflict`/`claimTaskWorktreeRefusal` both already read

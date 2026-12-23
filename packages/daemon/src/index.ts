@@ -808,8 +808,8 @@ async function main(): Promise<void> {
       // SYNCHRONOUSLY ahead of their own (possibly deferred) pty.stop, so they each call
       // maybeDrainCapQueue directly rather than waiting for this hook; a redundant second call from here
       // once their pty actually exits is harmless (idempotent — the queue is either already drained or
-      // still genuinely has room). Suppressed automatically while a recycleWorker is mid-swap on this
-      // worker's manager (see recycleDrainSuppressed's doc) — recycleWorker calls it itself once settled.
+      // still genuinely has room). Held automatically while a worker's slot swap is in progress under this
+      // worker's manager (see capDrainHolds' doc) — the swap drains it itself once settled.
       // Best-effort + never blocks the exit path: fire-and-forget.
       if (exited && exited.role === "worker" && exited.parentSessionId) void sessions.maybeDrainCapQueue(exited.parentSessionId);
       // Disarm a leaked companion heartbeat/reminder timer on exit (fix 9227335b): an enabled companion's

@@ -16,9 +16,9 @@ worker, a crash), the no-commit auto-retire block, `retireSiblingSessionsForTask
 `finalizeMerge`. Fire-and-forget by every caller (never awaited) — a real spawn (worktree + pty) is as
 slow as a manual one, and none of those retirement paths should block on it.
 
-SUPPRESSED while `recycleDrainSuppressed` holds this manager: `recycleWorker` is the one retirement path
-that re-claims its own just-freed slot directly, bypassing `spawnWorker`'s cap-admit — an auto-drain
-racing into that window could push the manager over cap.
+SUPPRESSED while a drain hold covers this manager (`8f9a2a70`): `recycleWorker` and the in-place resume
+re-claim a just-freed slot directly, bypassing `spawnWorker`'s cap-admit — an auto-drain racing into that
+window could push the manager over cap.
 
 Bounded by construction: each loop iteration either returns (queue empty, cap genuinely full again, or
 the manager is paused) or permanently disposes of exactly one popped entry (a successful spawn, a
@@ -32,7 +32,7 @@ on a broken entry, and a repeatedly-failing entry costs at most one attempt per 
 - Do not await `maybeDrainCapQueue` from a retirement path — it is fire-and-forget by design; a real spawn
   is as slow as a manual one and none of those paths should block on it.
 - Do not let an auto-drain race a manager's own slot-reclaim during `recycleWorker` — it must stay
-  suppressed while `recycleDrainSuppressed` holds that manager.
+  suppressed while a drain hold covers that manager.
 
 ## Source
 

@@ -225,12 +225,13 @@ try {
       const q = await queueRefused(await connect(queueOn === "p" ? p : s), tag);
       check(`(${tag}) setup: the ${queueOn === "p" ? "predecessor" : "successor"}'s spawn is refused and queued`, q.error === "concurrency cap reached (2)" && svc.capQueue.listByManager(queueOn === "p" ? p : s).length === 1);
       const sup = suppressOn === "p" ? p : s;
-      svc.suppressCapQueueDrain(sup);
+      // A worker id with no row: only the hold's manager id can cover the scope, never a worker's parent.
+      const hold = svc.holdCapQueueDrain(sup, "no-such-worker");
       db.setProcessState(tag === "RA2" ? `${p}w1` : `${p}w1`, "exited"); // frees a slot for the pair
       await svc.maybeDrainCapQueue(sup === p ? s : p); // the OTHER half's exit trigger
       check(`(${tag}) a slot freed while the ${suppressOn === "p" ? "predecessor" : "successor"} is suppressed does NOT fire the other half's queued entry (cap stays 1 live)`,
         svc.capQueue.listByManager(queueOn === "p" ? p : s).length === 1 && liveOf(p, s) === 1);
-      svc.unsuppressCapQueueDrain(sup);
+      svc.releaseCapDrainHold(hold);
       await svc.maybeDrainCapQueue(sup); // recycleWorker's finally catch-up covers the whole scope
       check(`(${tag}) after un-suppress the catch-up drain on the suppressed half fires the queued entry`,
         svc.capQueue.listByManager(queueOn === "p" ? p : s).length === 0 && liveOf(p, s) === 2);

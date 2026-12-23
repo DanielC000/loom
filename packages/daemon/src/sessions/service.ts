@@ -2527,6 +2527,9 @@ const UPGRADE_BUSY_WAIT_MS = Math.min(Number(process.env.LOOM_UPGRADE_BUSY_WAIT_
 /** Companion stop loops: 80 graceful + 20 hard polls of 100 ms (recycleCompanion / upgradeCompanionCapabilities). */
 const COMPANION_STOP_BOUND_MS = (80 + 20) * 100;
 
+/** One in-progress worker slot swap holding the cap-queue drain ({@link SessionService}'s `capDrainHolds`). */
+type CapDrainHold = { readonly managerSessionId: string; readonly workerSessionId: string };
+
 /** Upper bound on an in-flight recycle/upgrade marker (card d10ac47e), DERIVED from the bounds it protects: busy wait +
  *  both stop loops + a margin for the resume/spawn. Past this an un-ended token stops blocking self-heal even if its
  *  `finally` never ran. */
@@ -3723,27 +3726,67 @@ export class SessionService {
    */
   private readonly capQueue = new CapQueueRegistry(Date.now, (entries) => this.notifyReapedCapQueueEntries(entries));
   /**
-   * Per-manager REFCOUNTED suppression for {@link maybeDrainCapQueue} — guards the ONE retirement path
-   * that reuses a just-freed slot for a session it inserts DIRECTLY, bypassing spawnWorker's own cap-admit
-   * entirely: {@link recycleWorker} hard-stops the predecessor, then (up to ~5s later, after its own
-   * bounded wait for the pty to actually die) unconditionally `insertSession`s the successor as a 1:1
-   * swap. If the predecessor's exit fired an auto-drain in that window, a queued entry could steal the
-   * "freed" slot and the successor's own insert would then push the manager one OVER cap — the ONE place
-   * in the whole retirement surface where a slot-free is followed by an uncapped re-claim of it (every
-   * other retirement path listed in maybeDrainCapQueue's doc is a genuine, final free with nothing behind
-   * it). Refcounted (not a boolean) so two overlapping recycles on the SAME manager can't have the first's
-   * cleanup prematurely un-suppress the second's still-in-flight window.
+   * Holds against {@link maybeDrainCapQueue}, one per in-progress slot swap: {@link recycleWorker} and
+   * {@link resumeWorkerInPlace} stop a worker and then re-claim its slot with NO cap-admit, so a queued spawn
+   * admitted in between would land the manager one OVER cap. In-memory only: a hold dies with the process.
+   *
+   * @decision 8f9a2a70 — never key a hold by a bare manager-id count or transfer it on reparent; release the
+   *  exact hold object, in a `finally`.
    */
-  private readonly recycleDrainSuppressed = new Map<string, number>();
+  private readonly capDrainHolds = new Set<CapDrainHold>();
 
-  private suppressCapQueueDrain(managerSessionId: string): void {
-    this.recycleDrainSuppressed.set(managerSessionId, (this.recycleDrainSuppressed.get(managerSessionId) ?? 0) + 1);
+  private holdCapQueueDrain(managerSessionId: string, workerSessionId: string): CapDrainHold {
+    const hold = { managerSessionId, workerSessionId };
+    this.capDrainHolds.add(hold);
+    return hold;
   }
 
-  private unsuppressCapQueueDrain(managerSessionId: string): void {
-    const n = (this.recycleDrainSuppressed.get(managerSessionId) ?? 0) - 1;
-    if (n > 0) this.recycleDrainSuppressed.set(managerSessionId, n);
-    else this.recycleDrainSuppressed.delete(managerSessionId);
+  private releaseCapDrainHold(hold: CapDrainHold): void {
+    this.capDrainHolds.delete(hold);
+  }
+
+  /** Whether any hold covers `managerSessionId`'s cap scope: by the hold's start id (or its completed-recycle
+   *  owner, {@link scopeKeyCounts}), or by where the held worker's row is parented NOW. */
+  private isDrainHeld(managerSessionId: string): boolean {
+    if (this.capDrainHolds.size === 0) return false;
+    const scope = this.capacityScopeIds(managerSessionId);
+    for (const hold of this.capDrainHolds) {
+      if (this.scopeKeyCounts(scope, hold.managerSessionId)) return true;
+      const parent = this.db.getSession(hold.workerSessionId)?.parentSessionId;
+      if (parent && scope.includes(parent)) return true;
+    }
+    return false;
+  }
+
+  /** The catch-up drain after {@link releaseCapDrainHold}, under every id the swap may have left a queue on. */
+  private drainAfterCapHold(hold: CapDrainHold): void {
+    // Best-effort: it runs in the swap's `finally`, where a throw would replace the swap's own outcome.
+    try {
+      const ids = new Set([
+        hold.managerSessionId,
+        this.resolveSpawnOwner(hold.managerSessionId),
+        this.db.getSession(hold.workerSessionId)?.parentSessionId,
+      ]);
+      for (const id of ids) if (id) void this.maybeDrainCapQueue(id);
+    } catch (e) {
+      console.error(`[sessions] cap-queue catch-up drain after worker ${hold.workerSessionId}'s swap failed:`, (e as Error).message);
+    }
+  }
+
+  /** @decision 8f9a2a70 — the ownership transfer and failed-successor recovery both skip an exited worker row: move it
+   *  to a live owner before it goes live again, trying the hold's start id when its parent is dead. A halt keeps the parent. */
+  private relinkToRecycleOwner(workerSessionId: string, startManagerId: string | null): void {
+    const parent = this.db.getSession(workerSessionId)?.parentSessionId;
+    if (!parent) return;
+    const isLive = (id: string): boolean => this.db.getSession(id)?.processState === "live";
+    let owner = this.resolveSpawnOwner(parent);
+    if (!isLive(owner) && startManagerId) {
+      const fromStart = this.resolveSpawnOwner(startManagerId);
+      if (isLive(fromStart)) owner = fromStart;
+    }
+    if (owner === parent) return;
+    console.warn(`[sessions] worker ${workerSessionId} relinked to its manager's recycle successor ${owner} (was ${parent})`);
+    this.db.relinkWorkerToManager(workerSessionId, owner);
   }
 
   /**
@@ -12541,7 +12584,8 @@ export class SessionService {
   /** @decision 683d7f60 — a halted pair half matters for the shared cap if it is live OR still holds load (live/parked
    *  worker rows, cap-queue entries): a halted predecessor can have EXITED while its workers stay live under it. */
   private holdsCapScopeLoad(s: Session): boolean {
-    return s.processState === "live" || this.db.holdsWorkerLoad(s.id) || this.capQueue.listByManager(s.id).length > 0;
+    return s.processState === "live" || this.db.holdsWorkerLoad(s.id) || this.capQueue.listByManager(s.id).length > 0
+      || [...this.capDrainHolds].some((h) => h.managerSessionId === s.id); // a mid-swap worker is exited, yet its slot is taken
   }
 
   private liveWorkerCountForScope(scope: string[]): number {
@@ -13281,9 +13325,8 @@ export class SessionService {
     // scope member here, in ONE place no trigger can miss: oldest queued entry first across the members, never a double fire.
     const full = this.capacityScopeIds(managerSessionId);
     if (full.length === 1) { await this.drainCapQueueOf(managerSessionId); return; }
-    // Suppression (recycleWorker's slot swap) is SCOPE-WIDE: the cap is shared, so a drain on the other half would refill the slot.
-    const suppressed = () => full.some((id) => (this.recycleDrainSuppressed.get(id) ?? 0) > 0);
-    if (suppressed()) return;
+    // A hold (a worker's slot swap) is SCOPE-WIDE: the cap is shared, so a drain on the other half would refill the slot.
+    if (this.isDrainHeld(managerSessionId)) return;
     // Never spawn under an EXITED manager: re-key an exited half's queued entries onto a live half (the semantics
     // capQueue.reparent applies at recycle completion), then drain only the live halves. None live: leave everything queued.
     const liveIds = full.filter((id) => this.db.getSession(id)?.processState === "live");
@@ -13292,7 +13335,7 @@ export class SessionService {
     for (const id of full) if (!liveIds.includes(id)) this.capQueue.reparent(id, target);
     const done = new Set<string>();
     for (;;) {
-      if (suppressed()) return;
+      if (this.isDrainHeld(managerSessionId)) return;
       let next: string | undefined; let oldest = "";
       for (const id of liveIds) {
         if (done.has(id)) continue;
@@ -13310,8 +13353,9 @@ export class SessionService {
 
   /** Drains ONE manager's queue. `oneStep` pops at most one entry and reports whether to keep going (the interleaved scope drain). */
   private async drainCapQueueOf(managerSessionId: string, oneStep = false): Promise<"progress" | "blocked" | "usage-limit"> {
-    if ((this.recycleDrainSuppressed.get(managerSessionId) ?? 0) > 0) return "blocked";
     for (;;) {
+      // Re-checked before EACH pop: a swap can start while the previous entry's spawn was being awaited.
+      if (this.isDrainHeld(managerSessionId)) return "blocked";
       // Checked BEFORE popping (not caught after) so a paused manager's queue is left completely
       // untouched — e.g. killAllWorkers pauses THEN hard-stops every worker, and every one of those exits
       // would otherwise reach here; without this check each queued entry would be mistaken for a genuinely
@@ -16082,8 +16126,8 @@ export class SessionService {
     // @decision 4899ddc5 — snapshot the usage-limit park before the stop (the exit handler clears it); stamped back before resume().
     let parkSnapshot = this.db.getRateLimitParkSnapshot(sessionId);
     // @decision 80c113f7 — mirrors recycleWorker: the stop frees a cap slot that resume() re-claims with NO cap check, so a queued spawn
-    // admitted by the stopped row's exit hook would land the manager at cap+1. Suppress BEFORE the stop; in the finally unsuppress, THEN drain.
-    if (managerId) this.suppressCapQueueDrain(managerId);
+    // admitted by the stopped row's exit hook would land the manager at cap+1. Hold BEFORE the stop; in the finally release, THEN drain.
+    const drainHold = managerId ? this.holdCapQueueDrain(managerId, sessionId) : null;
     try {
       if (this.pty.isAlive(sessionId)) {
         // @decision 80c113f7 — latch the ORIGINAL Live: an alive pty whose incarnation differs is someone else's resume (a manager
@@ -16146,6 +16190,7 @@ export class SessionService {
       if (this.db.isWorkerParked(sessionId)) throw new Error(`not resumed: the worker was parked while Loom was stopping it.${this.describeUnreplayedCarry(carried)}`);
       if (parkSnapshot) this.db.applyRateLimitParkSnapshot(sessionId, parkSnapshot); // resume()'s spawn reads the row once
       try {
+        this.relinkToRecycleOwner(sessionId, managerId ?? null); // no await between this and resume()
         this.resume(sessionId);
       } catch (e) {
         if (parkSnapshot) { this.db.clearRateLimit(sessionId); this.db.clearRateLimitLoopBreakerState(sessionId); }
@@ -16157,9 +16202,11 @@ export class SessionService {
       this.enqueueSystemNudge(sessionId, nudge, { kind: "warning", taskId });
       return "resumed";
     } finally {
-      if (managerId) {
-        this.unsuppressCapQueueDrain(managerId); // BEFORE the drain: it must see the claim released
-        void this.maybeDrainCapQueue(managerId);
+      if (drainHold) {
+        this.releaseCapDrainHold(drainHold); // FIRST: the drain must see the hold released
+        try { this.relinkToRecycleOwner(sessionId, managerId ?? null); } // the abort paths never reached the relink above
+        catch (e) { console.error(`[sessions] relinking worker ${sessionId} after its in-place resume failed:`, (e as Error).message); }
+        this.drainAfterCapHold(drainHold);
       }
     }
   }
@@ -19576,21 +19623,16 @@ export class SessionService {
     // @decision be7cda6f — snapshot the predecessor's usage-limit park NOW, synchronously ahead of the hard-stop below: its exit
     // handler clears the park columns, so a read after the stop finds nothing. Applied to the successor before its spawn.
     const predecessorRateLimitPark = this.db.getRateLimitParkSnapshot(workerSessionId);
-    // SUPPRESS auto-drain for this manager from the moment the old worker's slot MIGHT free (its hard-stop,
-    // below) until the fresh successor's row is itself live again — recycleWorker re-claims that freed
-    // slot directly (insertSession + setProcessState below is a 1:1 swap, never routed through spawnWorker's
-    // own cap-admit), so a drain sneaking into this window could hand the "freed" slot to a queued entry
-    // and then this method's own insert would push the manager one OVER cap. See recycleDrainSuppressed's
-    // class doc. Lifted in a finally so a throw anywhere in this window can never leave it stuck suppressed.
+    // HOLD auto-drain from the moment the old worker's slot MIGHT free (its hard-stop, below) until the fresh
+    // successor's row is itself live — recycleWorker re-claims that slot directly, never through spawnWorker's
+    // cap-admit (see capDrainHolds). Released in a finally so a throw in this window can't leave it stuck.
     // @decision c30293ae — never move the add below, between here and `try {` nothing may throw. The
-    // mutex refusal fires before suppressCapQueueDrain, on purpose: a refused duplicate must never engage
-    // (and so never need to lift) suppression it was refused before reaching.
-    // @decision 5d392e49 — set at the insert; read by the finally's owner drain.
-    let recycleOwnerSessionId: string | null = null;
+    // mutex refusal fires before the hold, on purpose: a refused duplicate must never engage
+    // (and so never need to lift) a hold it was refused before reaching.
     if (taskId && this.inFlightSpawnTaskIds.has(taskId)) {
       throw new Error(`worker_recycle: taskId '${taskId}' already has a spawn or recycle in flight; retry once it settles`);
     }
-    this.suppressCapQueueDrain(managerSessionId);
+    const drainHold = this.holdCapQueueDrain(managerSessionId, workerSessionId);
     if (taskId) this.inFlightSpawnTaskIds.add(taskId);
     try {
       // STALE IDLE-NUDGE PURGE (task 69a128b0 — evaluation-vs-delivery gap): the predecessor may have a
@@ -19699,7 +19741,6 @@ export class SessionService {
       // recycle completing in that window retires it. Resolve the owner HERE, synchronously beside the insert (no await
       // between this line and insertSession/the live flip), as spawnWorker does.
       const ownerSessionId = this.resolveSpawnOwner(managerSessionId);
-      recycleOwnerSessionId = ownerSessionId;
       // @decision 86102d1e — carry the predecessor's pin as it is NOW, never `old.mailAccess`: `old` was read before
       // the awaits above, and a narrow-then-re-widen since then would hand the successor the wider pin back.
       const predecessorMailAccess = this.db.getSession(old.id)?.mailAccess ?? null;
@@ -19753,7 +19794,7 @@ export class SessionService {
       // Card 6ca4155f: everything below through pty.spawn is wrapped so a synchronous throw in this
       // window reconciles the fresh successor row to 'exited' instead of leaving it phantom-live — see
       // reconcileFailedSpawn's own doc. Nested INSIDE this method's own outer try/finally (unchanged
-      // above/below) so unsuppressCapQueueDrain + maybeDrainCapQueue still fire on the rethrow.
+      // above/below) so the hold's release + catch-up drain still fire on the rethrow.
       let codescapeStatus: CodescapeInjectionStatus;
       try {
         // @decision be7cda6f — hand the predecessor's park to the successor BEFORE pty.spawn (the start hook reads the row once), so it
@@ -19984,13 +20025,12 @@ export class SessionService {
       // fire-and-forget but still synchronously invoked from this same finally, and an auto-fired re-spawn
       // for this SAME taskId must see the claim already cleared, never find it still held.
       if (taskId) this.inFlightSpawnTaskIds.delete(taskId);
-      this.unsuppressCapQueueDrain(managerSessionId);
-      // A drain suppressed during the window above may have left real headroom on the table (e.g. the
-      // manager's cap was raised mid-recycle, or another slot freed independently while suppressed) — catch
+      this.releaseCapDrainHold(drainHold);
+      // A drain held during the window above may have left real headroom on the table (e.g. the
+      // manager's cap was raised mid-recycle, or another slot freed independently meanwhile) — catch
       // up now that the swap is settled. Fire-and-forget, never blocks the caller.
-      void this.maybeDrainCapQueue(managerSessionId);
-      // @decision 5d392e49 — also drain under the owner the row was parented to: a recycled manager's cap queue lives there.
-      if (recycleOwnerSessionId && recycleOwnerSessionId !== managerSessionId) void this.maybeDrainCapQueue(recycleOwnerSessionId);
+      // @decision 5d392e49 — covers the start id AND the owner: a recycled manager's cap queue lives on its successor.
+      this.drainAfterCapHold(drainHold);
     }
   }
 
@@ -32039,7 +32079,7 @@ export class SessionService {
     // — drain now rather than waiting for the graceful stop above to actually land and reach the generic
     // onExit-driven drain later. A sibling can belong to a DIFFERENT manager than this call's caller (this
     // lookup is board-wide — see the class doc), so drain each one's OWN parentSessionId, deduped; a
-    // manager mid-recycleWorker is protected by maybeDrainCapQueue's own recycleDrainSuppressed check —
+    // manager mid-recycleWorker is protected by maybeDrainCapQueue's own isDrainHeld check —
     // this call doesn't need to know which caller (finalizeMerge vs. recycleWorker) it's running under.
     // Fire-and-forget: never blocks the caller's own worktree-removal/wait below.
     for (const managerId of new Set(siblings.map((s) => s.parentSessionId).filter((id): id is string => !!id))) {
