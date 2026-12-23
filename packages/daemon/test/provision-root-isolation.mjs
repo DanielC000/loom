@@ -426,6 +426,25 @@ try {
   }
 
   // --- the planner's time bound and its two read slots, with a faked stalled or slow stat ---
+  // The clock is mocked, so the planner's bounds pass only when this test ticks them: however slow the host,
+  // no real read is marked hung and no walk runs out of time. A read is held by a latch, never by a delay, and
+  // each part ends by waiting for both slots to be free, so one failure does not spread into the next.
+  const { mock } = await import("node:test");
+  const { gatedReader } = await import("../dist/git/provision-reads.js");
+  const realSetTimeout = setTimeout;
+  const realClearTimeout = clearTimeout;
+  /** Only so that a plan or a slot that never comes fails a check instead of hanging the file. Once one has
+   *  run out the file has failed, and the later waits are short. */
+  let patience = 30_000;
+  const backstop = (promise, otherwise) => {
+    let timer;
+    const never = new Promise((resolve) => {
+      timer = realSetTimeout(() => { patience = 1_000; resolve(otherwise); }, patience);
+    });
+    return Promise.race([promise, never]).finally(() => realClearTimeout(timer));
+  };
+  /** One turn of the event loop: every promise step already due has run after it. */
+  const turn = () => new Promise(setImmediate);
   const fsp = (await import("node:fs/promises")).default;
   const real = { stat: fsp.stat, lstat: fsp.lstat, realpath: fsp.realpath };
   /** Every stat is recorded; one for which `rule` answers a promise waits for it first. */
@@ -444,11 +463,34 @@ try {
     return { promise, release };
   };
   /** A plan that never answers must fail a check, not hang the file. */
-  const answered = (planned) => {
-    let timer;
-    const never = new Promise((resolve) => { timer = setTimeout(() => resolve({ action: "never", reason: "" }), 3000); });
-    return Promise.race([planned, never]).finally(() => clearTimeout(timer));
+  const answered = (planned) => backstop(planned, { action: "never", reason: "" });
+  /** `answer` is undefined until the plan has answered. */
+  const watch = (planned) => {
+    const seen = { planned };
+    planned.then((answer) => { seen.answer = answer; });
+    return seen;
   };
+  /** Both read slots are free: the gate has let two reads of this test's own be in flight at once. */
+  function slotsFree() {
+    const probe = gatedReader(1_000_000_000, () => false, () => {});
+    const both = async () => {
+      for (;;) {
+        const inside = latch();
+        let count = 0;
+        const hold = () => { if (++count === 2) inside.release(); return inside.promise; };
+        try {
+          await Promise.all([probe(path.join(base, "slot-a"), hold), probe(path.join(base, "slot-b"), hold)]);
+          return true;
+        } catch {
+          // both slots hold a hung read: ask again once they have had time to return
+          inside.release();
+          await new Promise((resolve) => realSetTimeout(resolve, 5));
+        }
+      }
+    };
+    return backstop(both(), false);
+  }
+  const drained = async (part) => check(`after ${part}: both read slots are free`, await slotsFree());
   const npmProject = (name) => {
     const made = fixture(name);
     project(made.worktree, "npm");
@@ -456,6 +498,7 @@ try {
   };
 
   check("the default bound is ten seconds", PROVISION_PLAN_TIMEOUT_MS === 10_000);
+  mock.timers.enable({ apis: ["setTimeout"] });
   try {
     {
       const worktree = npmProject("plan-once");
@@ -472,13 +515,15 @@ try {
     let calls = fakeStat((file) => (stuckManifests.has(file) ? stuck.promise : undefined));
     const touched = (worktree) => calls.filter((file) => file === path.join(worktree, "package.json")).length;
     {
-      let ticks = 0;
-      const ticker = setInterval(() => { ticks++; }, 10);
-      const both = await Promise.all([answered(planProvision(hung1, "npm", env, 200)), answered(planProvision(hung1, "npm", env, 200))]);
-      clearInterval(ticker);
+      const first = watch(planProvision(hung1, "npm", env, 200));
+      const second = watch(planProvision(hung1, "npm", env, 200));
+      await turn();
+      check("while a read is held the event loop runs, and neither plan answers before its bound",
+        !first.answer && !second.answer);
+      mock.timers.tick(200);
+      const both = await Promise.all([answered(first.planned), answered(second.planned)]);
       check("a hung read is answered with a refusal naming its folder",
         both.every((p) => p.action === "refuse" && p.reason.includes(hung1)));
-      check("…while the event loop keeps running", ticks > 2);
       check("two plans of one bad worktree start ONE read there", touched(hung1) === 1);
       const retry = await answered(planProvision(hung1, "npm", env, 200));
       check("a retry is refused, naming the folder, with no second read",
@@ -487,13 +532,16 @@ try {
     }
     // two hung reads: the limit
     {
-      const [second, third] = await Promise.all([
-        answered(planProvision(hung2, "npm", env, 200)), answered(planProvision(hung3, "npm", env, 200)),
-      ]);
+      const second = watch(planProvision(hung2, "npm", env, 200));
+      // the third plan's own bound ends after the second read's, so it is that read which answers it
+      mock.timers.tick(1);
+      const third = watch(planProvision(hung3, "npm", env, 200));
+      mock.timers.tick(199);
+      await turn();
       check("only two reads are ever hung: the third worktree is not touched", touched(hung2) === 1 && touched(hung3) === 0);
       check("…and each refusal names a folder that stalled",
-        second.action === "refuse" && second.reason.includes(hung2)
-        && third.action === "refuse" && (third.reason.includes(hung1) || third.reason.includes(hung2)));
+        second.answer?.action === "refuse" && second.answer.reason.includes(hung2)
+        && third.answer?.action === "refuse" && /a read in .*plan-hung-(one|two).* has stalled/.test(third.answer.reason));
       const before = calls.length;
       const refused = await answered(plan(healthy, "npm"));
       check("at the limit a new plan refuses at once, naming a stalled folder, reading nothing",
@@ -501,39 +549,45 @@ try {
     }
     // recovery, without a restart
     stuck.release();
-    await stuck.promise;
-    await new Promise(setImmediate);
+    await drained("the hung reads return");
     check("once a hung read returns, other worktrees are planned again", (await answered(plan(healthy, "npm"))).action === "run");
     check("…and so is its own folder", (await answered(plan(hung1, "npm"))).action === "run");
 
-    // a slow project (150 ms a stat, 300 ms bound) beside a healthy one
+    // a slow project beside a healthy one: each of its reads is held until this test lets it go
     {
       const slowRoot = path.join(base, "plan-slow");
       const slow = path.join(slowRoot, ...Array.from({ length: 12 }, (_, i) => `d${i}`), "wt");
       project(slow, "npm");
-      // `reads` holds each slow stat to its real end, so "no further read" is judged after the last one answered
-      const reads = [];
-      calls = [];
+      const held = [];
+      let started = latch();
+      let holding = true;
       fsp.stat = (file, ...rest) => {
-        if (!String(file).startsWith(slowRoot + path.sep)) return real.stat(file, ...rest);
-        calls.push(String(file));
-        const read = new Promise((resolve) => setTimeout(resolve, 150)).then(() => real.stat(file, ...rest));
-        reads.push(read);
-        return read;
+        if (!holding || !String(file).startsWith(slowRoot + path.sep)) return real.stat(file, ...rest);
+        const hold = latch();
+        const done = hold.promise.then(() => real.stat(file, ...rest));
+        held.push({ release: hold.release, done });
+        started.release();
+        return done;
       };
-      const slowPlan = answered(planProvision(slow, "npm", env, 300));
-      const started = Date.now();
+      const late = watch(planProvision(slow, "npm", env, 300));
       const beside = await answered(planProvision(healthy, "npm", env, 300));
-      const elapsed = Date.now() - started;
-      console.log(`      the healthy worktree waited ${elapsed}ms`);
-      check("a healthy worktree does not wait for a slow one", beside.action === "run" && elapsed < 150);
-      const late = await slowPlan;
-      check("the slow walk is refused at its bound, naming where it was",
-        late.action === "refuse" && late.reason.includes("within 300ms") && late.reason.includes(slowRoot));
-      const started300 = calls.length;
-      await Promise.allSettled(reads);
-      await new Promise(setImmediate);
-      check("an abandoned walk starts no further read", calls.length === started300 && started300 < 6);
+      check("a healthy worktree does not wait for a slow one", beside.action === "run" && !late.answer);
+      // 150 of 300 on the first read and 150 on the second: the walk runs out of time, neither read is hung
+      mock.timers.tick(150);
+      started = latch();
+      held[0]?.release();
+      await backstop(started.promise);
+      mock.timers.tick(150);
+      await turn();
+      check("the slow walk is refused at its bound, naming where it was", late.answer?.action === "refuse"
+        && late.answer.reason.includes("within 300ms") && late.answer.reason.includes(slowRoot));
+      held[1]?.release();
+      await backstop(held[1]?.done.catch(() => {})); // there is no such file
+      await turn();
+      check("an abandoned walk starts no further read", held.length === 2);
+      holding = false; // a walk that wrongly goes on must not stay parked on a slot
+      for (const read of held) read.release();
+      await drained("the slow walk");
     }
 
     // a walk that throws frees everything
@@ -543,6 +597,7 @@ try {
       const thrown = await answered(planProvision(thrower, "yarn", { ...env, HOME: 5, USERPROFILE: 5 }));
       check("a walk that throws is a refusal", thrown.action === "refuse" && thrown.reason.includes("could not be checked"));
       check("…and the next plan is healthy", (await answered(plan(healthy, "npm"))).action === "run");
+      await drained("a walk that throws");
     }
 
     // control characters from a folder name never reach the reason
@@ -550,12 +605,14 @@ try {
       const odd = path.join(base, "plan-\u0007odd", "wt");
       const held = latch();
       fakeStat((file) => (file.startsWith(odd) ? held.promise : undefined));
-      const refused = await answered(planProvision(odd, "npm", env, 100));
+      const first = planProvision(odd, "npm", env, 100);
+      mock.timers.tick(100);
+      const refused = await answered(first);
       const again = await answered(planProvision(odd, "npm", env, 100));
       check("the stalled folder is named without control characters",
         [refused, again].every((p) => p.reason.includes("plan-odd") && !p.reason.includes("\u0007")));
       held.release();
-      await held.promise;
+      await drained("the oddly named folder");
     }
 
     // a stat that fails for another reason than absence, above the worktree
@@ -577,6 +634,7 @@ try {
     }
   } finally {
     Object.assign(fsp, real);
+    mock.timers.reset();
   }
 
   // --- a linked manifest and a linked rc file are read through the link ---

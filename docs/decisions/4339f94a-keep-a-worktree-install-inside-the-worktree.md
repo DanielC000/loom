@@ -33,6 +33,13 @@ A stalled read cannot be cancelled and keeps its libuv thread, so every planner 
 
 An earlier shape ran walks one at a time. It made a healthy project wait for a slow one's whole walk, and one read that never returned refused every project until a restart.
 
+**Accepted: the daemon's own lateness can refuse a healthy install** (card `fd352056`). Both bounds are wall-clock, so two things that are not a stalled folder pass them. Measured on Linux against the built planner, on a healthy npm project that otherwise ran in 2 ms:
+
+- **The event loop is blocked past the bound.** Blocked 10,500 ms from a `setImmediate` callback at the default 10 s: refused. At a 200 ms bound, 400 ms blocked refused and 100 ms ran. The expired timer ran before the finished read's callback; a block at another point of the loop was not tried.
+- **All libuv threads are held.** With 4 of 4 held by opens that never return and the loop still ticking: refused after 10,001 ms. With 3 of 4: ran in 1 ms. A read's bound includes its wait for a thread.
+
+The effect is one `[worktree:provision:FAILED]` line and a worker without dependencies: nothing persists, the spawn goes on, and the same project was planned once the threads were free. How often the live daemon stalls that long is NOT measured. Counting only time the loop was responsive was rejected: it adds timer logic to a safety check and fixes only the first case.
+
 Not gated or time-bounded: the reads inside the worktree (the lockfile and `pnpm-workspace.yaml` stats of `detectPackageManager` and `isWorkspaceMonorepo`, the `package.json` read after the install, and the two `access` checks of `hasIntactNodeModules`). They are asynchronous, but a link there to a stalled drive holds that spawn and one thread until it returns.
 
 ## Where TS and Rust still differ
