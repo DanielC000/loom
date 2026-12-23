@@ -42,6 +42,7 @@ const { checkWorktreeReusable, listLockedInitializing, normForCompare, WorktreeR
 const { registerCommondirTrustPinLookup, resolveTrustedToplevel } = await import("../dist/git/bounded.js");
 const { literalRepoPathKey } = await import("../dist/git/repo-lock.js");
 const { WakeDeferredError } = await import("../dist/orchestration/wake.js");
+const { buildServer } = await import("../dist/gateway/server.js");
 const { normalizeResumeOneResult, worktreeReuseResumeReason } = await import("../dist/orchestration/resume-nudge.js");
 
 let failures = 0;
@@ -361,6 +362,102 @@ try {
     check("(W) a TRANSIENT refusal at the timed wake DEFERS it (WakeDeferredError: re-inserted, never dropped)", t instanceof WakeDeferredError);
     const p = await Promise.resolve().then(() => h.sessions.resumeForWake("w-p")).catch((e) => e);
     check("(W) a PERMANENT residue refusal is not deferred (it drops, naming the typed refusal)", p instanceof WorktreeReuseRefusal && !(p instanceof WakeDeferredError));
+  }
+
+  // ==================== (N) a PERSISTENT unreadable refusal at the timed wake tells the manager once per episode ====================
+  {
+    const h = makeHarness();
+    h.makeWorker("n-w");
+    const notices = [];
+    const realNudge = h.sessions.enqueueDurableNudge.bind(h.sessions);
+    h.sessions.enqueueDurableNudge = (id, role, text, ...rest) => { notices.push({ id, text }); return realNudge(id, role, text, ...rest); };
+    const said = () => notices.filter((x) => x.id === h.mgr && x.text.startsWith("[loom:park-wake-deferred] parked worker n-w"));
+    const events = () => h.db.listEventsForWorker("n-w").filter((e) => e.kind === "worker_park_wake_deferred" && e.detail?.phase === "worktree_unreadable");
+    const wake = () => Promise.resolve().then(() => h.sessions.resumeForWake("n-w")).catch((e) => e);
+    h.sessions.parkWorker(h.mgr, "n-w", { minutes: 10 });
+    const lockDir = path.join(adminOf(h.db.getSession("n-w").worktreePath), "locked");
+    fs.mkdirSync(lockDir);
+    const ticks = [await wake(), await wake(), await wake()];
+    check("(N) every tick still defers", ticks.every((t) => t instanceof WakeDeferredError));
+    check("(N) exactly ONE manager notice and ONE event across three ticks", said().length === 1 && events().length === 1);
+    check("(N) the notice says why", /lock state/.test(said()[0]?.text ?? ""));
+    fs.rmSync(lockDir, { recursive: true });
+    await wake();
+    check("(N) setup: once it clears the wake resumes the worker", h.host.isAlive("n-w"));
+    h.sessions.parkWorker(h.mgr, "n-w", { minutes: 10 });
+    fs.mkdirSync(lockDir);
+    await wake();
+    check("(N) a NEW episode notifies again", said().length === 2 && events().length === 2);
+  }
+
+  // ==================== (P) one unreadable admin entry does not refuse every worktree of the repo ====================
+  {
+    const h = makeHarness();
+    const repo = h.repoDir;
+    h.makeWorker("a-sib"); // sorts BEFORE the targets
+    const wtOk = h.makeWorker("m-ok");
+    const wtBad = h.makeWorker("m-bad", "residue");
+    h.makeWorker("z-sib"); // sorts AFTER them
+    const bare = path.join(tmpHome, "bare-p"); fs.mkdirSync(bare);
+    const realOpen = fs.openSync;
+    let broken = new Set();
+    let hits = 0;
+    fs.openSync = (p, ...a) => {
+      const s = String(p).replaceAll("\\", "/");
+      if ([...broken].some((name) => s.endsWith(`/worktrees/${name}/gitdir`))) { hits++; throw Object.assign(new Error("EBUSY: simulated"), { code: "EBUSY" }); }
+      return realOpen(p, ...a);
+    };
+    try {
+      for (const id of ["a-sib", "z-sib"]) {
+        broken = new Set([path.basename(h.db.getSession(id).worktreePath)]); hits = 0;
+        check(`(P) unreadable sibling ${id}: a healthy dir reads fine`, checkWorktreeReusable(wtOk, repo) === null && hits > 0);
+        check(`(P) unreadable sibling ${id}: the residue dir is still refused as residue`, checkWorktreeReusable(wtBad, repo)?.kind === "worktree-initializing-residue");
+      }
+      check("(P) a dir NO entry matched is still the transient refusal (the unreadable one may be its own)", checkWorktreeReusable(bare, repo)?.kind === "worktree-lock-state-unreadable");
+      broken = new Set([path.basename(wtOk)]);
+      check("(P) the dir's OWN entry being unreadable is the transient refusal", checkWorktreeReusable(wtOk, repo)?.kind === "worktree-lock-state-unreadable");
+      broken = new Set([path.basename(h.db.getSession("a-sib").worktreePath)]);
+      h.host.stop("m-ok", "hard");
+      let err = null; try { h.sessions.resume("m-ok"); } catch (e) { err = e; }
+      check("(P) resume() of the healthy worker succeeds beside the bad entry", err === null && h.host.isAlive("m-ok"));
+    } finally { fs.openSync = realOpen; }
+  }
+
+  // ==================== (Q) a RELATIVE back-pointer (worktree.useRelativePaths) is resolved against its entry dir ====================
+  {
+    const h = makeHarness();
+    const wt = h.makeWorker("q-w", "residue");
+    const admin = adminOf(wt);
+    const relative = path.relative(admin, path.join(wt, ".git")).replaceAll("\\", "/");
+    fs.writeFileSync(path.join(admin, "gitdir"), `${relative}\n`);
+    check("(Q) setup: the pointer is relative", !path.isAbsolute(relative) && relative.startsWith("../"));
+    check("(Q) real residue behind a relative pointer is still refused", checkWorktreeReusable(wt, h.repoDir)?.kind === "worktree-initializing-residue");
+    unlock(wt);
+    check("(Q control) without the lock it is fine", checkWorktreeReusable(wt, h.repoDir) === null);
+  }
+
+  // ==================== (H) REST: the refusal is an honest 409 on resume, fork and restore ====================
+  {
+    const h = makeHarness();
+    const wt = h.makeWorker("h-bad", "residue");
+    h.makeWorker("h-locked");
+    const lockedDir = path.join(adminOf(h.db.getSession("h-locked").worktreePath), "locked");
+    h.host.stop("h-bad", "hard"); h.host.stop("h-locked", "hard");
+    fs.mkdirSync(lockedDir); // unreadable lock state: the transient kind maps the same way
+    const stub = {};
+    const app = await buildServer({ db: h.db, pty: h.host, sessions: h.sessions, mcp: stub, orchMcp: stub, platformMcp: stub, auditMcp: stub, runMcp: stub, control: stub, usageStatus: stub });
+    try {
+      const post = (url) => app.inject({ method: "POST", url });
+      const err = (r) => { try { return JSON.parse(r.body).error; } catch { return ""; } };
+      for (const route of ["resume", "fork", "restore"]) {
+        const r = await post(`/api/sessions/h-bad/${route}`);
+        check(`(H) ${route} on a residue worktree ⇒ 409 with the reason (got ${r.statusCode})`, r.statusCode === 409 && err(r).includes(wt) && /killed git worktree add/.test(err(r)));
+      }
+      for (const route of ["resume", "fork"]) {
+        const r = await post(`/api/sessions/h-locked/${route}`);
+        check(`(H) ${route} on an unreadable lock state ⇒ 409 saying retry (got ${r.statusCode})`, r.statusCode === 409 && /transient: retry/.test(err(r)));
+      }
+    } finally { await app.close(); }
   }
 
   // ==================== (M) boot / crash recovery report the KIND as a static, path-free reason ====================

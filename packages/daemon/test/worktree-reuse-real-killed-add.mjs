@@ -87,7 +87,9 @@ try {
   // negative control: the main checkout is neither
   check("(control) the main checkout is not residue for either reader", !listed.includes(normForCompare(repo)));
 } finally {
-  if (!killed && child.exitCode === null) { try { if (process.platform === "win32") execFileSync("taskkill", ["/F", "/T", "/PID", String(child.pid)], { stdio: "ignore" }); else process.kill(-child.pid, "SIGKILL"); } catch { /* already gone */ } }
+  // Fallback for a test that failed before the filtered kill: ONLY the captured pid, never a tree or group walk (card
+  // 59157be4). The hung filter exits by its own timeout.
+  if (!killed && child.exitCode === null) { try { child.kill("SIGKILL"); } catch { /* already gone */ } }
 }
 
 console.log(failures === 0 ? "\nALL PASS" : `\n${failures} FAILED`);

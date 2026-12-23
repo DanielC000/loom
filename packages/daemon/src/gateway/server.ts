@@ -87,7 +87,7 @@ import { GitReader, checkCommitIdentity, isGitRepo } from "../git/reader.js";
 import { GitWriter, gitError } from "../git/writer.js";
 import { readMainlineHead, parseMainlineWatermark, mainlineWatermarkKey, parseMainlineBootAlert, mainlineBootAlertKey, readMainlineTrustGap, MAINLINE_BRANCH_TRUST_PREFIX } from "../git/mainline-watch.js";
 import { bootstrapProjectDir, resolveProjectInitTarget, isExistingDir } from "../setup/bootstrap.js";
-import { getWorkerDiffCached, resolveWorkerBranchInfo } from "../git/worktrees.js";
+import { getWorkerDiffCached, resolveWorkerBranchInfo, WorktreeReuseRefusal } from "../git/worktrees.js";
 import { checkRepoRebind, checkLiveWorktreeSessions, checkTaskRepoKeyRebind } from "../projects/rebind.js";
 import { lintStalePromptsOnProjectChange } from "../projects/prompt-lint.js";
 import { resolveRepo, resolveRepoByKey, UnknownRepoKeyError } from "../projects/resolve-repo.js";
@@ -542,6 +542,7 @@ export function redactAlertWebhookHistoryEntry(entry: ProjectConfigHistoryEntry)
 
 /** resume()'s own "this session cannot be resumed" refusals — a 409 on every route that resumes (resume, restore). */
 function isResumeRefusal(e: unknown): boolean {
+  if (e instanceof WorktreeReuseRefusal) return true;
   return e instanceof Error && (e.message === "session has no engine id to resume" || e.message.startsWith("session is no longer resumable") || e.message.startsWith(TASK_CLAIM_RESUME_REFUSAL_PREFIX));
 }
 
@@ -7431,6 +7432,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     } catch (e) {
       // Card 961da6c6: an honest 4xx (not a generic 500) so the UI's global mutation-error alert names the reason.
       if (e instanceof CodexForkUnsupportedError) return reply.code(409).send({ error: e.message });
+      // A killed add's residue (or unreadable lock state) in the source's worktree: the same 409 as /resume.
+      if (e instanceof WorktreeReuseRefusal) return reply.code(409).send({ error: e.message });
       // Card af165ec7: forking a live manager (or an exited one whose agent has a different live manager)
       // is refused too — same honest-4xx shape, its own typed error (dynamic message, not message-keyed).
       if (e instanceof ForkLiveManagerError) return reply.code(409).send({ error: e.message, holderSessionId: e.holderSessionId });

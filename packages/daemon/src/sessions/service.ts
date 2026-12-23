@@ -5356,11 +5356,6 @@ export class SessionService {
     return { ...session, processState: "live" };
   }
 
-  /** Resume an existing session — NO prompt injection. Also reused, unmodified, as the RESUME half of
-   *  the companion session-control ACT lever (card 305a54fb, `session_resume`) — called with default opts
-   *  (`allowSuperseded` stays false), matching every other AUTOMATIC resume caller: a companion-triggered
-   *  resume never force-resurrects a recycled session out from under its live successor. Scope/roleFilter/
-   *  Primitive-A enforcement live entirely in the lever (companion/capabilities.ts). */
   /**
    * @decision 75336269 — the ONE resolve-plus-check every in-place reuser (resume, worker_resume/unpark, recycle, fork,
    * the in-place-resume dry run) shares. Permissive ONLY for an unregistered repo key (nothing to check against); any other
@@ -5373,6 +5368,11 @@ export class SessionService {
     return checkWorktreeReusable(worktreePath, repoPath);
   }
 
+  /** Resume an existing session — NO prompt injection. Also reused, unmodified, as the RESUME half of
+   *  the companion session-control ACT lever (card 305a54fb, `session_resume`) — called with default opts
+   *  (`allowSuperseded` stays false), matching every other AUTOMATIC resume caller: a companion-triggered
+   *  resume never force-resurrects a recycled session out from under its live successor. Scope/roleFilter/
+   *  Primitive-A enforcement live entirely in the lever (companion/capabilities.ts). */
   resume(sessionId: string, opts: { allowSuperseded?: boolean; liftWorkerRetirement?: boolean; deployStaleness?: DeployStalenessResult; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller } = {}): Session {
     const session = this.db.getSession(sessionId);
     if (!session) throw new Error("session not found");
@@ -13498,6 +13498,8 @@ export class SessionService {
   private readonly parkAtTurnEnd = new Map<string, { wakeId: string; wakeAt: string }>();
   /** Sessions already told (once per episode) that their timed park wake was deferred by a full cap. */
   private readonly parkWakeDeferredNotified = new Set<string>();
+  /** The same, for a persistent unreadable-worktree-lock deferral. Separate: the cap check clears the set above every tick. */
+  private readonly parkWakeUnreadableNotified = new Set<string>();
 
   /** Validate + insert a park wake (same window/limits as wake_me). Throws on a bad window — before any park state. */
   private insertParkWake(sessionId: string, input: { minutes?: number; wakeAt?: string }, note: string): { wakeId: string; wakeAt: string } {
@@ -13680,6 +13682,7 @@ export class SessionService {
     this.resume(worker.id, { liftWorkerRetirement: opts.source === "resume_tool" });
     // (a park's own timed wake was already deleted by resume() itself — it would double-nudge this worker.)
     this.parkWakeDeferredNotified.delete(worker.id);
+    this.parkWakeUnreadableNotified.delete(worker.id);
     const text = (opts.nudge ?? "").trim() || (wasParked
       ? "your manager resumed you from a park; your context is intact. Continue where you left off."
       : "your manager resumed you after a stop; your context is intact. Continue where you left off.");
@@ -13758,9 +13761,23 @@ export class SessionService {
       }
       this.parkWakeDeferredNotified.delete(s.id);
       try {
-        return this.resume(sessionId);
+        const resumed = this.resume(sessionId);
+        this.parkWakeUnreadableNotified.delete(s.id);
+        return resumed;
       } catch (e) {
         const msg = (e as Error).message;
+        // An unreadable worktree lock can persist across every tick: tell the manager ONCE per episode, like cap_full.
+        if (e instanceof WorktreeReuseRefusal && e.transient && !this.parkWakeUnreadableNotified.has(s.id)) {
+          this.parkWakeUnreadableNotified.add(s.id);
+          this.db.appendEvent({
+            id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s.parentSessionId, workerSessionId: s.id, taskId: s.taskId ?? null,
+            kind: "worker_park_wake_deferred", detail: { phase: "worktree_unreadable", reason: e.kind },
+          });
+          try {
+            this.enqueueDurableNudge(s.parentSessionId, this.db.getSession(s.parentSessionId)?.role ?? null,
+              `[loom:park-wake-deferred] parked worker ${s.id}${s.taskId ? ` (task ${s.taskId})` : ""} is due to resume but ${msg} Its wake is deferred and retried each tick; this notice is sent once. If it does not clear, check the repo's worktree admin entries, or worker_stop it.`);
+          } catch { /* best-effort */ }
+        }
         // A merge/gate/spawn in flight is transient (typed, never message-matched): defer (the wake is re-inserted), never drop.
         if ((e instanceof TaskClaimResumeError || e instanceof WorktreeReuseRefusal) && e.transient) throw new WakeDeferredError(`park wake deferred: ${msg}`);
         // Anything else drops the wake (WakeService files wake_dropped): tell the manager, who is the only

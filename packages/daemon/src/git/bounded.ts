@@ -1952,8 +1952,8 @@ function uncShareKey(p: string): string | null {
 }
 
 /**
- * @decision 9300bb11 — the ONE parse+resolve for a `gitdir:` value, shared by the `.git` pointer and the
- * registry back-pointer so the two grammars cannot drift; never duplicate it at a call site.
+ * @decision 9300bb11 — the ONE parse+resolve for a `gitdir:` value, shared by the `.git` pointer, the
+ * registry back-pointer and the worktree-reuse admin scan so the grammars cannot drift; never duplicate it at a call site.
  *
  * `value` is the text after the prefix (trailing CR/LF already stripped): strict single-line, no `.`/`..`
  * segment outside a leading `..` run, no drive-less rooted path on win32, no UNC unless `uncRoot` (the realpath
@@ -1961,7 +1961,7 @@ function uncShareKey(p: string): string | null {
  * (realpath on an attacker-chosen `\\host\share` can block the event loop). A relative value is
  * concatenated onto `baseDir` raw, never `path.resolve`d (3a5c5d4a round 4, B-2).
  */
-function parseGitdirPointerValue(value: string, baseDir: string, uncRoot: string): { ok: true; resolved: string } | { ok: false; why: string } {
+export function parseGitdirPointerValue(value: string, baseDir: string, uncRoot: string): { ok: true; resolved: string } | { ok: false; why: string } {
   if (value.length === 0 || /^\s/.test(value) || /\s$/.test(value) || /[\r\n]/.test(value)) {
     return { ok: false, why: "is not a strictly-formed single-line path (leading/trailing whitespace, an embedded CR/LF, or an empty value)" };
   }

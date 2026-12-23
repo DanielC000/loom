@@ -31,6 +31,11 @@ check("a row with no creation time is never a descendant (fail closed)", !got.in
 check("an unrelated process is never a descendant", !got.includes(400));
 check("a process older than the real descendant it names as parent is excluded", !got.includes(401));
 check("exactly the four real members, nothing else", JSON.stringify([...got].sort((a, b) => a - b)) === JSON.stringify([100, 101, 102, 103]));
+// an undated or missing ROOT row means nothing can be age-checked against it: the root alone
+const undatedRoot = descendantPids([row(100, 1, null), row(200, 100, 5)], 100);
+check("an UNDATED root returns the root only (a child cannot be proven)", JSON.stringify(undatedRoot) === "[100]");
+const missingRoot = descendantPids([row(200, 100, 5)], 100);
+check("a MISSING root row returns the root only", JSON.stringify(missingRoot) === "[100]");
 // a cyclic table must terminate
 const cyc = descendantPids([row(1, 2, 10), row(2, 1, 10)], 1);
 check("a cyclic table terminates", cyc.length >= 1 && cyc.length <= 2);

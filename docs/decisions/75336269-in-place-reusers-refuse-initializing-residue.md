@@ -39,7 +39,7 @@ cherry-picks onto `batchWorktreePath` and reads each worker branch by ref), neve
   `"worktree-reuse-refused"` in `NEVER_CACHED_OUTCOMES`. Boot and crash recovery report the kind as a STATIC, PATH-FREE
   reason (`worktreeReuseResumeReason`, allowlisted in `RESUME_KNOWN_SAFE_REASONS`), never the path-bearing message. The
   `worker_unpark` timed wake DEFERS on the transient kind (like a transient task claim) and drops on the permanent one.
-- **The check starts from the TRUSTED side (fix round):** the dir's own `.git` link is worker-writable and is never read.
+- **The check starts from the admin records, not the dir (fix round):** the dir's own `.git` link is never read.
   The reader scans `<common>/.git/worktrees/*/gitdir` (bounded: `WORKTREE_ADMIN_SCAN_MAX_ENTRIES`, small per-file cap,
   `readBoundedRegularFileSync`) for the entries whose own `gitdir` names THIS dir's `.git`, then reads each such entry's
   `locked`. So a repointed, oversized, garbage, directory or MISSING link cannot hide a residue (a first version read the
@@ -49,8 +49,20 @@ cherry-picks onto `batchWorktreePath` and reads each worker branch by ref), neve
   repo (a supported layout) has no `.git` of its own and the first version failed OPEN there. That helper resolves the
   toplevel through the durable commondir-trust pin (production pins at bind time); an UNPINNED subdir-bound path still
   resolves to itself and reads as fine, the same fail-soft `defaultTrustedMainRoot` has everywhere.
-- **Unreadable is transient:** an fs error (not "absent") on a `gitdir` or `locked` file is retried ONCE (the whole scan),
-  then refused as `worktree-lock-state-unreadable` (wording mirrors 009976a4's "This is transient: retry"). It never marks
+- **The limit: these records are NOT a trust boundary.** The shared `.git` is worker-writable, so a worker can delete
+  `locked`, or pad an entry's `gitdir` past the 4096-byte cap, and the dir reads fine. That is no new power (it can write
+  the dir and the repo anyway); the check catches a killed add, not a hostile worker.
+- **A relative `gitdir`** (git's `worktree.useRelativePaths`) is resolved against its admin entry dir through
+  `parseGitdirPointerValue` (`git/bounded.ts`, the one grammar for a `gitdir` value), never against the process cwd.
+- **One bad admin entry does not refuse the fleet (card 59157be4):** an entry whose `gitdir` cannot be read is skipped and
+  the scan goes on; it refuses only when NO entry named this dir (the unreadable one may be its own). A matched entry's
+  own unreadable `locked` still refuses. So a dir with a second, unreadable admin entry beside a matching healthy one
+  reads fine.
+- **Who hears about a refusal:** REST resume, fork and restore map `WorktreeReuseRefusal` by type to 409. A timed park
+  wake that defers on an unreadable lock tells the manager once per episode (`worker_park_wake_deferred`,
+  phase `worktree_unreadable`); the episode ends when the worker is resumed.
+- **Unreadable is transient:** an fs error (not "absent") on a matched `locked` file, or on a `gitdir` when nothing matched,
+  is retried ONCE (the whole scan), then refused as `worktree-lock-state-unreadable` (wording mirrors 009976a4's "This is transient: retry"). It never marks
   a session's resumability dead (unlike the cwd-missing branch) and every call re-reads, so a healthy resume is never
   refused forever.
 - **One resolve-plus-check helper** (`SessionService.worktreeReuseRefusalFor`) serves resume, worker_resume/unpark, recycle,
@@ -83,7 +95,7 @@ readers agree.
 
 - A dir that NO admin entry names (a bare dir, which every resume-family fixture uses as a "worktree") is fine and reused
   exactly as before; a first version refused a missing `.git` link and broke `worker-park-and-resume.mjs` (at least 20 FAIL
-  lines). The trusted-side scan keeps that behaviour while refusing a REAL registered residue whose link was removed.
+  lines). The admin-record scan keeps that behaviour while refusing a REAL registered residue whose link was removed.
 - A repo whose `<common>/.git` is not a directory (an unusual layout), or an unpinned subdir-bound path, is not checkable
   git-free and is not refused.
 - The merge-confirm check runs on the not-already-landed path (right before the union-merge); an already-landed
@@ -118,4 +130,7 @@ controls. `worktree-reuse-real-killed-add.mjs` — the real kill above and the s
   orphan look like a descendant. Use `descendantPids` (creation-time filter, `test/_descendant-pids.mjs`).
 - Do not mark a session's resumability dead, or cache a merge verdict, for a transient (`worktree-lock-state-unreadable`) refusal.
 - Do not classify a refusal by message text: use the typed `kind`.
+- Do not return `unreadable` from the scan at the first bad `gitdir`: one unrelated entry would refuse every worktree.
+- Do not call the admin records trusted: the shared `.git` is worker-writable.
+- Do not widen a test's fallback kill past the captured pid.
 - Do not widen "refuse" to a `.git` that is absent without first fixing the fixtures that use bare dirs as worktrees.

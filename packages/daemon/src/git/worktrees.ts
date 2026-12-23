@@ -8,7 +8,7 @@ import type { SimpleGit } from "simple-git";
 import { WORKTREES_DIR } from "../paths.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
-import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, describeGitFailure, canonicalFailureMessage, isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, type CheckCommondirTrustOpts } from "./bounded.js";
+import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, describeGitFailure, canonicalFailureMessage, isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, type CheckCommondirTrustOpts } from "./bounded.js";
 import { readBoundedRegularFile, readBoundedRegularFileSync } from "../fs-bounded-read.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync, readGitPointerFile } from "./repo-lock.js";
 import { enterMergeDangerWindow, exitMergeDangerWindow } from "./merge-danger-window.js";
@@ -3380,7 +3380,7 @@ export const WORKTREE_ADMIN_SCAN_MAX_ENTRIES = 5000;
 type ReuseProbe = { ok: true } | { ok: false; kind: WorktreeReuseRefusalKind; why: string };
 
 /**
- * One pass of the sync, git-free read, started from the TRUSTED side: scan `<common>/.git/worktrees/*` for the admin
+ * One pass of the sync, git-free read, started from the admin records: scan `<common>/.git/worktrees/*` for the admin
  * entries whose own `gitdir` file names THIS dir's `.git`, then read each such entry's `locked`. The dir's own `.git`
  * link (worker-writable) is never read, so a repointed, malformed or missing link cannot hide a residue; a dir no admin
  * entry names (a bare dir, not a registered worktree) is "fine". `<common>` comes from `defaultTrustedMainRoot`, so a
@@ -3398,15 +3398,24 @@ function probeWorktreeReusable(worktreePath: string, repoPath: string): ReusePro
   catch (e) { return (e as NodeJS.ErrnoException).code === "ENOENT" || (e as NodeJS.ErrnoException).code === "ENOTDIR" ? { ok: true } : unreadable(e); }
   if (names.length > WORKTREE_ADMIN_SCAN_MAX_ENTRIES) return { ok: false, kind: "worktree-lock-state-unreadable", why: `more than ${WORKTREE_ADMIN_SCAN_MAX_ENTRIES} worktree admin entries` };
   const wanted = new Set<string>([normForCompare(path.join(worktreePath, ".git"))]);
-  try { wanted.add(normForCompare(path.join(fs.realpathSync(worktreePath), ".git"))); } catch { /* not on disk: only the lexical form */ }
+  let realWorktree = worktreePath;
+  try { realWorktree = fs.realpathSync(worktreePath); wanted.add(normForCompare(path.join(realWorktree, ".git"))); } catch { /* not on disk: only the lexical form */ }
+  // @decision 75336269 — an entry whose `gitdir` cannot be read may be anyone's: keep scanning, and refuse for it only
+  // when NO entry matched this dir, so one bad admin entry never refuses every worktree of the repo.
+  let skipped: ReuseProbe | null = null;
+  let matched = false;
   for (const name of names) {
     const entry = path.join(wtRoot, name);
     const named = readBoundedRegularFileSync(path.join(entry, "gitdir"), WORKTREE_GITDIR_MAX_BYTES);
     if (!named.ok) {
       if (named.reason !== "unreadable" && named.reason !== "swapped") continue; // mid-prune / not a git-written entry (absent, link, hardlink, not-regular, oversize)
-      return unreadable(named.error ?? new Error(`gitdir ${named.reason}`));
+      skipped ??= unreadable(named.error ?? new Error(`gitdir ${named.reason}`));
+      continue;
     }
-    if (!wanted.has(normForCompare(named.text.trim()))) continue;
+    // git writes a RELATIVE pointer under worktree.useRelativePaths: resolve it against the entry dir, never the cwd.
+    const pointer = parseGitdirPointerValue(named.text.replace(/[\r\n]+$/, ""), entry, realWorktree);
+    if (!pointer.ok || !wanted.has(normForCompare(pointer.resolved))) continue;
+    matched = true;
     const lock = readBoundedRegularFileSync(path.join(entry, "locked"), WORKTREE_LOCKFILE_MAX_BYTES);
     if (!lock.ok) {
       if (lock.reason === "absent" || lock.reason === "oversize") continue; // not locked / not git's own tiny `initializing` marker
@@ -3414,7 +3423,7 @@ function probeWorktreeReusable(worktreePath: string, repoPath: string): ReusePro
     }
     if (lock.text.trim() === LOCKED_INITIALIZING_REASON) return { ok: false, kind: "worktree-initializing-residue", why: "" };
   }
-  return { ok: true };
+  return !matched && skipped ? skipped : { ok: true };
 }
 
 /**
