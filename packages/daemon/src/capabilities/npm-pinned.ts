@@ -34,6 +34,7 @@ import crypto from "node:crypto";
 import { spawn, type ChildProcess } from "node:child_process";
 import { LOOM_HOME, NPM_PINNED_LOCKS_DIR } from "../paths.js";
 import { killGateProcessTree } from "../orchestration/gate-runner.js";
+import { dropCutLine, scrubLines } from "../security/mask-credentials.js";
 
 /**
  * `<LOOM_HOME>/node/<package>/<version>-<lockHash>/` — the FINAL (post-install) install dir, keyed on
@@ -294,13 +295,15 @@ function runNpmInstallAsync(command: string, cwd: string, timeoutMs: number): Pr
     let timedOut = false;
     const chunks: Buffer[] = [];
     let bytes = 0;
+    let evicted = false;
     const capture = (b: Buffer): void => {
       chunks.push(b);
       bytes += b.length;
-      while (bytes > OUTPUT_TAIL_BYTES && chunks.length > 1) bytes -= chunks.shift()!.length;
+      while (bytes > OUTPUT_TAIL_BYTES && chunks.length > 1) { bytes -= chunks.shift()!.length; evicted = true; }
     };
+    // @decision e06fa256 — this text is served and stored: masked and stripped BEFORE the slice.
     const tail = (): string => {
-      const s = Buffer.concat(chunks).toString("utf-8").trim();
+      const s = scrubLines(dropCutLine(Buffer.concat(chunks).toString("utf-8"), evicted)).trim();
       return s.length > OUTPUT_TAIL_BYTES ? s.slice(-OUTPUT_TAIL_BYTES) : s;
     };
     const finish = (ok: boolean): void => { if (!settled) { settled = true; resolve({ ok, timedOut, output: tail() }); } };

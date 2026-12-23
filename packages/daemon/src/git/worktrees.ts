@@ -24,6 +24,7 @@ import { linkedInstallReason, linkedNodeModulesReason } from "./provision-links.
 import { installEnv, planProvision, provisionEnv, type PackageManager } from "./provision-root.js";
 import { isPassedToInstall } from "./provision-npm-env.js";
 import { scrub, scrubLines } from "./provision-mask.js";
+import { quoteLines } from "../security/mask-credentials.js";
 import { killGateProcessTree } from "../orchestration/gate-runner.js";
 import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-plan.js";
 import { inProgressOpName, inProgressOpRemedy, type GitOperation, type InProgressGitOp } from "./in-progress-op.js";
@@ -6176,7 +6177,8 @@ export async function repoTreeReferencesInertPrefix(
     let stderrTail = "";
     child.stderr?.on("data", (d) => { stderrTail = appendTail(stderrTail, d); });
     const warnDegraded = (reason: string) => {
-      console.warn(`[git:inert-prefix-scan] ${reason} for ${repoPath}@${treeish} (token "${bareToken}") — failing closed, treating as referenced${formatTail(stderrTail)}`);
+      const tail = formatTail(stderrTail);
+      console.warn(`[git:inert-prefix-scan] ${reason} for ${repoPath}@${treeish} (token "${bareToken}") — failing closed, treating as referenced${tail ? `\n${quoteLines(tail.slice(1))}` : ""}`);
     };
     let settled = false;
     const done = (r: boolean) => {

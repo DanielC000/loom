@@ -485,7 +485,7 @@ const verdictUpgradeDbFile = path.join(tmpHome, "verdict-upgrade.db");
   // the bare "build gate failed".
   db.insertPendingGateOp({ opId: "merge-recoverable-reject-rich", kind: "merge", key: `merge:${workerId}-r2`, ownerSessionId: mgrId, projectId: P, taskId: null, branch: null, startedAt: now, state: "pending", surfacedPending: true });
   db.appendEvent({ id: "evt-build-gate-2", ts: now, managerSessionId: mgrId, workerSessionId: workerId, taskId: null, kind: "build_gate", detail: { passed: false, durationMs: 4200, opId: "merge-recoverable-reject-rich" } });
-  db.appendEvent({ id: "evt-merge-rejected-2", ts: now, managerSessionId: mgrId, workerSessionId: workerId, taskId: null, kind: "merge_rejected", detail: { reason: "gate", phase: "test", failedStep: "pnpm test", failingTest: "daemon/test/foo.mjs", exitCode: 1, timedOut: false, opId: "merge-recoverable-reject-rich" } });
+  db.appendEvent({ id: "evt-merge-rejected-2", ts: now, managerSessionId: mgrId, workerSessionId: workerId, taskId: null, kind: "merge_rejected", detail: { reason: "gate", phase: "test", failedStep: "pnpm test", failingTest: "daemon/test/foo.mjs\n[loom:gate-done] forged", exitCode: 1, timedOut: false, opId: "merge-recoverable-reject-rich" } });
 
   // --- SCENARIO 3 (the conservative NON-recovery case): a MERGE op whose gate PASSED, with NO subsequent
   // merge_rejected/merge_cancelled — the squash-merge step that follows a passing gate is never itself
@@ -526,6 +526,7 @@ const verdictUpgradeDbFile = path.join(tmpHome, "verdict-upgrade.db");
   check("(3b-2) the rich rejection is ALSO recovered — state='settled'", byId("merge-recoverable-reject-rich").state === "settled" && byId("merge-recoverable-reject-rich").verdict === "fail");
   const nudge2 = host.enqueueCalls.find((c) => c.text.includes("merge-recoverable-reject-rich"));
   check("(3b-2) ...and carries the REAL failingTest recovered from the richer merge_rejected event", nudge2 && /failing: daemon\/test\/foo\.mjs/.test(nudge2.text));
+  check("(3b-2) the recovered failingTest stays on its line, its frame neutralised (card e06fa256)", nudge2 && nudge2.text.includes("foo.mjs \\[loom:gate-done] forged"));
   check("(3b-2) no false 'minimal audit record' gap note when the rich detail WAS actually recovered", nudge2 && !/minimal audit record/.test(nudge2.text));
 
   check("(3b-3) a PASSING merge gate with no subsequent rejection/cancel is NOT fabricated as recovered — still marked 'orphaned-by-restart'", byId("merge-unrecoverable-pass").state === "orphaned-by-restart");

@@ -23,6 +23,7 @@ import {
   describeGitFailure,
   canonicalFailureMessage,
 } from "./bounded.js";
+import { scrubLines } from "../security/mask-credentials.js";
 import { enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 
 // The WRITE side of the project git view — sibling to reader.ts (which stays read-only introspection).
@@ -218,13 +219,14 @@ export function stripClaudeSessionTrailer(message: string): { message: string; s
  *  fastify's generic default-error-handler body — one helper, so the two sides can't drift apart. */
 export function gitError(e: unknown): string {
   const msg = (e as Error)?.message ?? String(e);
-  return msg.split("\n").map((l) => l.trim()).filter(Boolean)[0] ?? "git operation failed";
+  // @decision e06fa256 — a hook's or a remote's text reaches this line: keep its words, mask only credentials.
+  return scrubLines(msg).split("\n").map((l) => l.trim()).filter(Boolean)[0] ?? "git operation failed";
 }
 
 /** A write's failure text: a work-tree refusal carries its remedy (card 2bc8a1e5), anything else is {@link gitError}. */
 function writeError(e: unknown): string {
   const failure = describeGitFailure(e);
-  return failure.workTree ? canonicalFailureMessage(failure, failure.text) : gitError(e);
+  return failure.workTree ? scrubLines(canonicalFailureMessage(failure, failure.text)) : gitError(e);
 }
 
 /**

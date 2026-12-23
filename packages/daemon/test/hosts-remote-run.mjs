@@ -82,6 +82,12 @@ const leaks = [fx.home.replace(/\\/g, "/"), fx.home, user, hostname, "127.0.0.1"
 check(`pass: no home path, user, hostname, address or key text in the stored log or tail (corpus contained them) leaks=${JSON.stringify(leaks)}`, leaks.length === 0);
 check("pass: the corpus really did print identity (placeholders present)", /<host-(home|user|work)>/.test(logText));
 
+// --- card e06fa256: a credential the remote command prints is masked in the tail; the stored log keeps it --------------
+const credSpill = path.join(root, "spill-cred.log");
+const cred = await run('echo "GET https://bob:HOSTSECRET@r.invalid/x"', { spillFile: credSpill });
+check("credential: masked in the output tail", (cred.outputTail ?? "").includes("https://***@r.invalid/x") && !(cred.outputTail ?? "").includes("HOSTSECRET"));
+check("credential: the spill file keeps the printed line", fs.readFileSync(credSpill, "utf8").includes("HOSTSECRET"));
+
 // --- the archive must survive a SLOW channel open: git archive exits first, its stdout must not be discarded -------------
 // (a late-attached pipe on an already-exited child delivers 0 bytes — "tar: This does not look like a tar archive")
 fx.state.execDelayMs = 1500;

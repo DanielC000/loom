@@ -54,6 +54,7 @@ import type { EnsurePythonPackageOpts, EnsurePythonResult, ProvisionOutcome } fr
 import { resolveCapabilityServer, RESERVED_CAPABILITY_SLUGS, type CapabilityDefRow } from "../capabilities/registry.js";
 import { inTestMode, inTestSeedMode } from "../db.js";
 import { stripEscapeAndControlChars } from "../security/control-chars.js";
+import { quoteLines } from "../security/mask-credentials.js";
 import { resolveGitDirsSync } from "../git/repo-lock.js";
 
 /**
@@ -2638,7 +2639,7 @@ function kickMarkitdownProvision(pythonInterpreterPath?: string): void {
         console.warn(`[pty] markitdown venv ready (${res.binary}) — documentConversion sessions now spawn with the MCP.`);
       } else if (applyMarkitdownFailure(res.outcome, res.errorTail, attemptAt)) {
         // eslint-disable-next-line no-console
-        console.warn(`[pty] markitdown background provisioning FAILED (${res.outcome}) — documentConversion sessions spawn WITHOUT the markitdown MCP. Retryable: re-save the profile or POST /api/python/provisioning/retry (no daemon restart needed).${res.errorTail ? `\n  captured output tail:\n${res.errorTail}` : ""}`);
+        console.warn(`[pty] markitdown background provisioning FAILED (${res.outcome}) — documentConversion sessions spawn WITHOUT the markitdown MCP. Retryable: re-save the profile or POST /api/python/provisioning/retry (no daemon restart needed).${res.errorTail ? `\n  captured output tail:\n${quoteLines(res.errorTail)}` : ""}`);
       } else {
         // eslint-disable-next-line no-console
         console.warn(`[pty] markitdown background provisioning resolved ${res.outcome}, but the venv binary is already present (a concurrent spawn proved it on disk) — status stays 'ready'; this stale job did NOT downgrade it.`);

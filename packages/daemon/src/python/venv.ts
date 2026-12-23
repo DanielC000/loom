@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { LOOM_HOME } from "../paths.js";
+import { dropCutLine, scrubLines } from "../security/mask-credentials.js";
 
 /**
  * Loom's ONE shared, Loom-MANAGED Python virtualenv — the single home for every Python tool Loom provisions
@@ -154,13 +155,15 @@ function runAsync(command: string, args: string[], timeoutMs: number): Promise<R
     // newer ones arrive. The final tail() slices to exactly the cap.
     const chunks: Buffer[] = [];
     let bytes = 0;
+    let evicted = false;
     const capture = (b: Buffer): void => {
       chunks.push(b);
       bytes += b.length;
-      while (bytes > OUTPUT_TAIL_BYTES && chunks.length > 1) bytes -= chunks.shift()!.length;
+      while (bytes > OUTPUT_TAIL_BYTES && chunks.length > 1) { bytes -= chunks.shift()!.length; evicted = true; }
     };
+    // @decision e06fa256 — this text is logged and served: masked and stripped BEFORE the slice.
     const tail = (): string => {
-      const s = Buffer.concat(chunks).toString("utf-8").trim();
+      const s = scrubLines(dropCutLine(Buffer.concat(chunks).toString("utf-8"), evicted)).trim();
       return s.length > OUTPUT_TAIL_BYTES ? s.slice(-OUTPUT_TAIL_BYTES) : s;
     };
     const finish = (ok: boolean, code: number | null) => {

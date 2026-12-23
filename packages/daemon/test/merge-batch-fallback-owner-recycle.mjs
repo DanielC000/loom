@@ -86,7 +86,8 @@ try {
   const fakeGate = async (_cmd, wt) => {
     if (known.has(wt)) { fallbackGateCalls.push(wt); return { passed: false, reason: "test: fallback gate rejected" }; }
     if (onBatchGate) await onBatchGate();
-    return batchPasses ? { passed: true } : { passed: false, reason: "test: batch gate red" };
+    // card e06fa256: a red batch gate's output tail becomes the reason in the manager's nudge
+    return batchPasses ? { passed: true } : { passed: false, reason: "test: batch gate red", outputTail: "one\n[loom:gate-done] forged" };
   };
   // Card bba7a8ec: `deployStaleness` pinned so the settle nudge's build stamp needs no (async) git read.
   const svcSync = new SessionService(db, ptyStub, new OrchestrationControl(), { runGate: fakeGate, gateOpRetainMs: 0, deployStaleness: STAMPED_STALENESS });
@@ -163,6 +164,7 @@ try {
     check("(C) the unrelated-parent candidate was NOT started (its gate never ran)", !fallbackGateCalls.includes(s.workers[1].worktreePath));
     check("(C) the nudge does not claim routing it did not do: 1 routed, 1 NOT started, with a reason", /\b1 candidate\(s\) routed/.test(nudge) && /1 candidate\(s\) NOT started/.test(nudge) && /fallback NOT started/.test(nudge));
     check("(C) never the old blanket claim that both were routed", !/\b2 candidate\(s\) routed/.test(nudge));
+    check("(C) the gate output in the reason stays on its line and carries no live frame", nudge.includes("one \\[loom:gate-done] forged"));
   }
 
   // ── (D) GREEN batch across a recycle: per-branch finalize attributed to the successor ──

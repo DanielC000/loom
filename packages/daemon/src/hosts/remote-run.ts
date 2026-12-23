@@ -19,6 +19,7 @@ import { CANONICAL_GIT_CONFIG_ARGS, resolveGitBinaryForSpawn, scrubGitEnv } from
 import { HostLostError, HostSshError, openHostSession, type HostSshSession, type HostSshTarget } from "./ssh-run.js";
 import { RUNNER_BYTES, RUNNER_HASH, RUNNER_SCRIPT, RUNNER_SHA256 } from "./runner-script.js";
 import { buildScrubber, createStreamScrubber, type ScrubIdentity } from "./scrub.js";
+import { createMaskedTail } from "../security/mask-credentials.js";
 import type { ComputeHostRow, HostOutcome } from "./types.js";
 
 const SHA_RE = /^[0-9a-f]{40}$/;
@@ -164,14 +165,14 @@ export async function runOnHost(o: RemoteRunOptions): Promise<HostRunResult> {
   const id: ScrubIdentity = { home: probe.home, workDir: probe.workDir, user: probe.kv.user, hostname: probe.kv.hostname, address: target.host };
   const scrub = buildScrubber(id);
   const stream = createStreamScrubber(scrub);
-  let tail = "";
+  const tail = createMaskedTail(TAIL_BYTES); // the tail is masked, the spill file is not
   let spill: ReturnType<typeof createWriteStream> | undefined;
   let spilled = false;
   if (o.spillFile) { mkdirSync(path.dirname(o.spillFile), { recursive: true }); spill = createWriteStream(o.spillFile); }
   const emit = (text: string): void => {
     if (!text) return;
     spilled = true; spill?.write(text);
-    tail = (tail + text).slice(-TAIL_BYTES);
+    tail.push(text);
   };
 
   let busy = false; let timedOut = false; let extractFailed = false;
@@ -250,7 +251,8 @@ export async function runOnHost(o: RemoteRunOptions): Promise<HostRunResult> {
 
   const finish = async (res: HostRunResult): Promise<HostRunResult> => {
     await new Promise<void>((r) => (spill ? spill.end(() => r()) : r()));
-    return { ...res, ...(tail ? { outputTail: tail } : {}), ...(spilled && o.spillFile ? { outputFile: o.spillFile } : {}) };
+    const shown = tail.read();
+    return { ...res, ...(shown ? { outputTail: shown } : {}), ...(spilled && o.spillFile ? { outputFile: o.spillFile } : {}) };
   };
 
   if (o.signal?.aborted) { session.close(); return finish(done("cancelled", { reason: "cancelled", treeSha })); }

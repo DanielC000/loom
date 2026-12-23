@@ -13,6 +13,7 @@ import { boundedSimpleGit } from "../git/bounded.js";
 import { readBuildInfo } from "../deploy-staleness.js";
 import { assertRepoNotQuarantined } from "../git/merge-quarantine.js";
 import { killGateProcessTree } from "./gate-runner.js";
+import { dropCutLine, quoteLines, scrubLines } from "../security/mask-credentials.js";
 
 const require = createRequire(import.meta.url);
 
@@ -784,7 +785,10 @@ export function deployBuildSteps(root: string): BuildStep[] {
 export function runBuildStep(step: BuildStep, cwd: string, cancelSignal?: AbortSignal): Promise<{ code: number; out: string }> {
   return new Promise((resolve) => {
     let out = "";
-    const cap = (b: Buffer) => { out += b.toString(); if (out.length > 8000) out = out.slice(-8000); };
+    let evicted = false;
+    const cap = (b: Buffer) => { out += b.toString(); if (out.length > 8000) { out = out.slice(-8000); evicted = true; } };
+    // @decision e06fa256 — every exit hands out this masked text, never the raw capture.
+    const shown = (): string => scrubLines(dropCutLine(out, evicted));
     // Card 8e84e4a6 Code Review: on POSIX, a `detached:true` child is in its OWN process group, so it does
     // NOT receive a Ctrl-C (SIGINT) at the terminal, nor any signal the daemon itself gets on exit — it
     // only ever dies via the explicit `killGateProcessTree` call below. Matches `runGateStep`'s own
@@ -812,7 +816,7 @@ export function runBuildStep(step: BuildStep, cwd: string, cancelSignal?: AbortS
           settled = true;
           if (cancelSignal) cancelSignal.removeEventListener("abort", onCancel);
           void killGateProcessTree(child).finally(() => {
-            resolve({ code: 1, out: `${out}\n(${step.label} exceeded ${step.timeoutMs}ms — killed)` });
+            resolve({ code: 1, out: `${shown()}\n(${step.label} exceeded ${step.timeoutMs}ms — killed)` });
           });
         }, step.timeoutMs)
       : undefined;
@@ -823,7 +827,7 @@ export function runBuildStep(step: BuildStep, cwd: string, cancelSignal?: AbortS
       settled = true;
       if (timer) clearTimeout(timer);
       void killGateProcessTree(child).finally(() => {
-        resolve({ code: 1, out: `${out}\n(${step.label} cancelled)` });
+        resolve({ code: 1, out: `${shown()}\n(${step.label} cancelled)` });
       });
     };
     if (cancelSignal) {
@@ -832,8 +836,8 @@ export function runBuildStep(step: BuildStep, cwd: string, cancelSignal?: AbortS
     }
     child.stdout?.on("data", cap);
     child.stderr?.on("data", cap);
-    child.on("error", (e) => done({ code: 1, out: `${out}\n${step.label} could not start: ${e.message}` }));
-    child.on("close", (code) => done({ code: code ?? 1, out }));
+    child.on("error", (e) => done({ code: 1, out: `${shown()}\n${step.label} could not start: ${scrubLines(e.message)}` }));
+    child.on("close", (code) => done({ code: code ?? 1, out: shown() }));
   });
 }
 
@@ -1033,8 +1037,9 @@ export function buildDaemon(deps: BuildDeps = {}): Promise<{ code: number; tail:
         // @decision 0ec6fb57 — do not claim a failed compile always overwrites a stale/planted exe: it
         // leaves whatever was already on disk untouched, surviving this deploy.
         const nativeOut = r.out.trim() ? r.out.trim().slice(-1000) : `(no ${step.label} output captured)`;
-        nativeLauncherWarning = `win-job-launcher.exe rebuild failed (code=${r.code}) — the previous launcher stays in use (containment is unchanged; still on it if one was already built, still on the taskkill-based fallback if not). This could be a locked exe (the live daemon may still have had it open for an in-flight git call), a blocked csc.exe, or a real compile error — whichever it is, this failed attempt did NOT overwrite whatever exe (if any, stale or even planted) was already on disk.\n${nativeOut}`;
-        console.log(`[restart] ${nativeLauncherWarning}`);
+        nativeLauncherWarning = `win-job-launcher.exe rebuild failed (code=${r.code}) — the previous launcher stays in use (containment is unchanged; still on it if one was already built, still on the taskkill-based fallback if not). This could be a locked exe (the live daemon may still have had it open for an in-flight git call), a blocked csc.exe, or a real compile error — whichever it is, this failed attempt did NOT overwrite whatever exe (if any, stale or even planted) was already on disk.`;
+        console.log(`[restart] ${nativeLauncherWarning}\n${quoteLines(nativeOut)}`); // quoted: no line of it starts a log line of ours
+        nativeLauncherWarning += `\n${nativeOut}`;
         continue; // never short-circuits, never touches lastOut/code — see this function's own @decision note
       }
       let restoreNote = "";

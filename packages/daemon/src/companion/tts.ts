@@ -23,6 +23,7 @@ import { randomUUID } from "node:crypto";
 import { spawn } from "node:child_process";
 import { ensurePythonPackageAsync, type EnsurePythonResult } from "../python/venv.js";
 import { LOOM_HOME, SYNTHESIZE_SCRIPT } from "../paths.js";
+import { quoteLines } from "../security/mask-credentials.js";
 import type { CompanionSynthesizer } from "./types.js";
 
 /** Kokoro ONNX weight precision — a SINGLE named constant so bumping it is a one-line change here, never a
@@ -164,7 +165,7 @@ function kickTtsProvision(pythonInterpreterPath?: string): Promise<void> {
         console.warn(
           `[companion] kokoro-onnx background provisioning FAILED (${res.outcome}) — voice replies degrade ` +
             `to text until it's retried (a later voice reply re-kicks provisioning).` +
-            `${res.errorTail ? `\n  captured output tail:\n${res.errorTail}` : ""}`,
+            `${res.errorTail ? `\n  captured output tail:\n${quoteLines(res.errorTail)}` : ""}`,
         );
       }
     })

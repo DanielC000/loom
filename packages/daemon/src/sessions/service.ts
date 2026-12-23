@@ -81,6 +81,7 @@ import {
   type MemoryScope,
 } from "./project-memory-recall.js";
 import { resolveCurrentPlanBlock, resolveCurrentPlan, sliceByCodePoints, neutraliseLoomFrames, neutraliseOneLineText } from "./current-plan.js";
+import { quoteLines } from "../security/mask-credentials.js";
 import { answerChecklist, buildChecklistBlock, checklistGate, checklistNudgeTag, dedupeStub, matchTriggerChecklists, openFiringsForWorker, recentFiring, recordFiring } from "./trigger-checklist.js";
 import type { AnswerResult } from "./trigger-checklist.js";
 import { SpawnHaltedError, OrchestrationControl } from "../orchestration/control.js";
@@ -1804,7 +1805,7 @@ function formatRecoveredGateOpNudge(
   const detailBits = gd ? [
     gd.phase ? `phase: ${gd.phase}` : undefined,
     gd.failedStep ? `step: ${gd.failedStep}` : undefined,
-    gd.failingTest ? `failing: ${gd.failingTest}` : (gd.failingTestReason ? `failing test: unknown (${gd.failingTestReason})` : undefined),
+    gd.failingTest ? `failing: ${neutraliseOneLineText(gd.failingTest)}` : (gd.failingTestReason ? `failing test: unknown (${gd.failingTestReason})` : undefined),
   ].filter(Boolean).join("; ") : "";
   const reason = recovered.payload?.reason === "gate" || recovered.payload?.reason === "build gate failed"
     ? "build gate failed"
@@ -25267,7 +25268,7 @@ export class SessionService {
               // The notice names the CHECK's own opId (its gate_status row + spill file are keyed by it, not by
               // this merge op's id) and, when one was spilled, its full-output file under Loom's gate-output dir.
               const checkRef = ` [landing-check op ${landingCheck.opId}${landingCheck.outputFile ? `, full output: ${landingCheck.outputFile}` : ""}]`;
-              const detailText = `${why}.${checkRef} The repo guard was never taken; nothing is held. This refusal is never cached.${landingCheck.outputTail ? ` Output: ${landingCheck.outputTail}` : ""}`;
+              const detailText = `${why}.${checkRef} The repo guard was never taken; nothing is held. This refusal is never cached.${landingCheck.outputTail ? ` Output: ${neutraliseOneLineText(landingCheck.outputTail)}` : ""}`;
               const { suppressed, sha } = await rejectNotify("ungated_landing_check_failed", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
               evt("merge_rejected", { reason: "ungated_landing_check_failed", sha, landingCheckOnly: true, ungatedLandingCheckOpId: landingCheck.opId, ...(suppressed ? { suppressed: true } : {}) });
               return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, gateRan: false, ungatedLandingCheckFailed: true, ungatedLandingCheckOpId: landingCheck.opId, ...(landingCheck.outputFile ? { outputFile: landingCheck.outputFile } : {}) };
@@ -26380,10 +26381,11 @@ export class SessionService {
           // test read as "the only failure". `failingTestCount === 1` (the complete-account case) adds
           // nothing here, matching the pre-card wording exactly.
           failingTest
-            ? `failing: ${failingTest}${failingTestCount != null && failingTestCount > 1 ? ` (1 of ${failingTestCount} matching lines — run the file to enumerate the rest, don't size a fix from this one alone)` : ""}`
+            ? `failing: ${neutraliseOneLineText(failingTest)}${failingTestCount != null && failingTestCount > 1 ? ` (1 of ${failingTestCount} matching lines — run the file to enumerate the rest, don't size a fix from this one alone)` : ""}`
             : `failing test: unknown (${failingTestReason})`,
         ].filter(Boolean).join("; ");
-        const tailBlock = outputTail ? `\n--- gate output tail ---\n${outputTail}` : "";
+        // @decision e06fa256 — a child's output goes into a prompt only with its `[loom:` frames neutralised.
+        const tailBlock = outputTail ? `\n--- gate output tail ---\n${neutraliseLoomFrames(outputTail)}` : "";
         // Card 9f6598dd: the ONE piece of `gateDetail` the tool description promised was "folded into the
         // notification text" but genuinely wasn't — `steps` (a real rejection's `[loom:merge-rejected]`
         // carried step/phase/exitCode/failingTest/stderr, but no steps line at all, even though `gateDetail`
@@ -26433,7 +26435,7 @@ export class SessionService {
         // it instead recovers a real per-file assertion body from a test-daemon.mjs FAILURES: block) —
         // the actual gate stderr, not just the summary bits, so a settled op can be diagnosed from the
         // log alone without needing the pty transcript.
-        console.log(`[gate opId=${thisOpId}] branch=${branch} task=${taskId ?? "none"} passed=false ${detailBits}${tailBlock}`);
+        console.log(`[gate opId=${thisOpId}] branch=${branch} task=${taskId ?? "none"} passed=false ${detailBits}${tailBlock ? `\n${quoteLines(tailBlock.slice(1))}` : ""}`);
         // @decision 01777ceb — a pure round trip (settle head back on the pre-spawn head, readable reflogs) is never cached (94c28d2a). Any OTHER FAIL whose FINAL
         // link left the gated commit, or whose reflog could not be read, is cached under a VOID identity: it can never equal a future tip (so the re-call re-gates,
         // and still announces identity-mismatch), instead of falling back to the pre-forward sha a later reset to T1 would match.
@@ -28524,7 +28526,7 @@ export class SessionService {
             if (r.passed) batchCheckedTip = await this.checkMainlineMove({ projectId: finalProjectId, repoKey: batchRepoKey, repoPath: finalRepoPath, managerSessionId, workerSessionId: null, taskId: null });
             batchGateClosureDone = true;
             return {
-              passed: r.passed, emitCompareReduced: !!batchEmitCompare?.eligible, ...(reducedGateWarning ? { reducedGateWarning } : {}), reason: r.passed ? undefined : (r.outputTail ?? "batch gate failed"), detail: { steps: r.steps },
+              passed: r.passed, emitCompareReduced: !!batchEmitCompare?.eligible, ...(reducedGateWarning ? { reducedGateWarning } : {}), reason: r.passed ? undefined : neutraliseOneLineText(r.outputTail ?? "batch gate failed"), detail: { steps: r.steps },
               // Card 67030bb9: threaded through `BatchGateResult` so `runBatchedMerge`'s caller (this batch's
               // OWN async-settle nudge, below) can render `formatWeakerPassWarning` with the batch's branch
               // count — see that call site for why this matters more here than on the solo path.
@@ -30874,9 +30876,9 @@ export class SessionService {
 
     if (outcome.kind === "mechanism-failure") {
       this.db.settlePendingGateOp(opId, { kind: "error", payload: { reason: outcome.reason.slice(0, 200) } });
-      console.warn(`[dist-importer-check] mechanism failure for ${landedSha.slice(0, 8)}: ${outcome.reason}`);
+      console.warn(`[dist-importer-check] mechanism failure for ${landedSha.slice(0, 8)}:\n${quoteLines(outcome.reason)}`);
       recordEvent({ mechanismLike: true, reason: outcome.reason.slice(0, 200), gateSpawned: false });
-      pushNudge(formatDistImporterMechanismFailureNudge({ landedSha, reason: outcome.reason }));
+      pushNudge(formatDistImporterMechanismFailureNudge({ landedSha, reason: neutraliseOneLineText(outcome.reason) }));
       return;
     }
     if (outcome.kind === "cancelled") {
@@ -30950,7 +30952,8 @@ export class SessionService {
     // see dist-importer-check.ts's own anchor for why.
     pushNudge(formatDistImporterResultNudge({
       landedSha, touchedDistPaths, ranSize, matchedSize, passed: gateResult.passed,
-      failingTest: gateResult.failingTest, failingTestCount: gateResult.failingTest ? gateResult.failingTestCount : undefined,
+      failingTest: gateResult.failingTest ? neutraliseOneLineText(gateResult.failingTest) : undefined,
+      failingTestCount: gateResult.failingTest ? gateResult.failingTestCount : undefined,
       timedOut,
     }));
   }
@@ -31615,7 +31618,7 @@ export class SessionService {
         // rotating stdout log, independent of whether the pty push above landed or was suppressed — an
         // operator can grep `daemon-output.log` for `opId=<id>` to recover this after the fact.
         if (!outcome.ok || (outcome.ok && !outcome.value.merged)) {
-          console.log(`[merge opId=${opId}] worker ${workerSessionId} task ${taskId ?? "none"} settled failed — ${msg}`);
+          console.log(`[merge opId=${opId}] worker ${workerSessionId} task ${taskId ?? "none"} settled failed\n${quoteLines(msg)}`); // quoted: it carries gate output
         }
         // @decision 05c36bf4 — re-resolves to whoever is CURRENTLY live in the recycle lineage at settle
         // time, not the asking manager captured when the op started; attributed to the predecessor when
@@ -32446,7 +32449,7 @@ export class SessionService {
           // `[loom:merge-rejected]` detailBits — a partial rollout to only one of the two sibling nudges
           // would recreate the exact trap this card exists to close.
           gd.failingTest
-            ? `failing: ${gd.failingTest}${gd.failingTestCount != null && gd.failingTestCount > 1 ? ` (1 of ${gd.failingTestCount} matching lines — run the file to enumerate the rest, don't size a fix from this one alone)` : ""}`
+            ? `failing: ${neutraliseOneLineText(gd.failingTest)}${gd.failingTestCount != null && gd.failingTestCount > 1 ? ` (1 of ${gd.failingTestCount} matching lines — run the file to enumerate the rest, don't size a fix from this one alone)` : ""}`
             : (gd.failingTestReason ? `failing test: unknown (${gd.failingTestReason})` : undefined),
         ].filter(Boolean).join("; ") : "";
         // Card 4c5bf820, DoD item 2: a PASSING self-check used to be near-silent — the verbatim before-
@@ -32486,7 +32489,7 @@ export class SessionService {
         const msg = outcome.ok
           ? (outcome.value.passed
             ? `[loom:gate-done] op ${opId} — gate passed${headSuffix}${passDurationNote}.${passStepsLine}${currencyNote}${proximityNote}`
-            : `[loom:gate-failed] op ${opId} — ${outcome.value.reason ?? "gate did not pass"}${detailBits ? ` (${detailBits})` : ""}${headSuffix}${currencyNote}${gd?.stderrTail ? `\n--- gate output tail ---\n${gd.stderrTail}` : ""}${deferredTriggerAppendix}`)
+            : `[loom:gate-failed] op ${opId} — ${outcome.value.reason ?? "gate did not pass"}${detailBits ? ` (${detailBits})` : ""}${headSuffix}${currencyNote}${gd?.stderrTail ? `\n--- gate output tail ---\n${neutraliseLoomFrames(gd.stderrTail)}` : ""}${deferredTriggerAppendix}`)
           : `[loom:gate-failed] op ${opId} — gate errored: ${outcome.error instanceof Error ? outcome.error.message : String(outcome.error)}${deferredTriggerAppendix}`;
         // LINEAGE-RESOLVED (card 05c36bf4): re-resolve to whoever is CURRENTLY live in workerSessionId's
         // recycle lineage at settle time — a worker can worker_recycle mid-gate exactly like a manager can

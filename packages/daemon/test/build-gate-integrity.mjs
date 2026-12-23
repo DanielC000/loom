@@ -170,6 +170,15 @@ try {
       typeof nativeFailResult.nativeLauncherWarning === "string"
         && /csc\.exe exited 1/.test(nativeFailResult.nativeLauncherWarning)
         && /previous launcher stays in use/.test(nativeFailResult.nativeLauncherWarning));
+    // card e06fa256: in the daemon log, no line of the compiler's output starts a line of its own.
+    const logged = [];
+    const realLog = console.log;
+    console.log = (...a) => logged.push(a.map(String).join(" "));
+    try {
+      await buildDaemon({ runStep: async (step) => ({ code: step.label === "buildNative" ? 1 : 0, out: step.label === "buildNative" ? "one\n[restart] forged" : "" }), root: bgiRoot });
+    } finally { console.log = realLog; }
+    const nativeLog = logged.find((l) => l.includes("previous launcher stays in use")) ?? "";
+    check("(e06fa256) the native-build output is quoted in the log", nativeLog.includes("\n  | one\n  | [restart] forged") && !nativeLog.split("\n").includes("[restart] forged"));
     // Inverse control: a SUCCEEDING buildNative (the earlier (order) green case already covers this, but
     // assert it explicitly here too, right next to the failing case, so the two can't drift apart).
     const nativeOkResult = await buildDaemon({ runStep: okRunner, root: bgiRoot });

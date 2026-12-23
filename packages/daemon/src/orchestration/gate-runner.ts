@@ -3,6 +3,7 @@ import { performance } from "node:perf_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { GATE_SPILL_MAX_BYTES } from "./gate-spill.js";
+import { growCutStart, maskCut } from "../security/mask-credentials.js";
 import { ALLOW_REAL_HOME_IN_SESSION_ENV } from "../boot-precheck.js";
 import { deleteEnvKeys } from "../env-key-match.js";
 import { ALLOW_UNSAFE_DENY_ROOTS_ENV } from "../pty/permission-rules.js";
@@ -235,9 +236,36 @@ export const HARNESS_NOT_EXECUTED_RE = /^❌ test-daemon\.mjs: \d+ discovered he
  *  assertion's own LABEL can contain a failure keyword and must still lose to PASS. */
 const PASS_LINE_RE = /^\s*PASS\b/i;
 
-/** Cap (bytes/UTF-16 code units) on `createFailingTestTracker`'s `carry` — the not-yet-newline-terminated
- *  remainder it holds between `feed()` calls. See that function's own doc for why this must be bounded. */
+/** Cap (bytes/UTF-16 code units) on {@link createLineSplitter}'s `carry` — the not-yet-newline-terminated
+ *  remainder it holds between `feed()` calls. See {@link createFailingTestTracker} for why this must be bounded. */
 const FAILING_TEST_CARRY_CAP_BYTES = 8192;
+
+/** Splits a step's stream into lines on `\r\n`, `\r` and `\n`, holding at most
+ *  {@link FAILING_TEST_CARRY_CAP_BYTES} of an unterminated one. `cutStart` is what that cap took off the front of
+ *  a line, for {@link maskCut}: `""` for a whole line. `peek` shows the unterminated line without ending it.
+ *
+ * @decision e06fa256 — reading a tracker never changes it: a gate timeout reads before the kill, and output
+ * that arrives during the kill continues the same line. Never consume the pending line to answer a read. */
+function createLineSplitter(): {
+  feed(chunk: Buffer, onLine: (line: string, cutStart: string | null) => void): void;
+  peek(): { line: string; cutStart: string | null };
+} {
+  const decoder = new TextDecoder("utf-8");
+  let carry = "";
+  let cutStart: string | null = "";
+  return {
+    feed(chunk, onLine) {
+      const lines = (carry + decoder.decode(chunk, { stream: true })).split(/\r\n|\r|\n/);
+      carry = lines.pop() ?? "";
+      for (const line of lines) { onLine(line, cutStart); cutStart = ""; }
+      if (carry.length > FAILING_TEST_CARRY_CAP_BYTES) {
+        cutStart = growCutStart(cutStart, carry.slice(0, -FAILING_TEST_CARRY_CAP_BYTES));
+        carry = carry.slice(-FAILING_TEST_CARRY_CAP_BYTES);
+      }
+    },
+    peek: () => ({ line: carry, cutStart }),
+  };
+}
 
 /**
  * Scans a step's stdout+stderr AS IT STREAMS for the LAST failing-test/assertion marker line, independent
@@ -264,8 +292,7 @@ export function createFailingTestTracker(cwd?: string): {
   failTierAllResults(): string[];
   harnessNotExecutedDetected(): boolean;
 } {
-  const decoder = new TextDecoder("utf-8");
-  let carry = "";
+  const splitter = createLineSplitter();
   // Card [manager review, sibling p0 report on 344ce950]: `lastByPattern` alone (below) can only ever
   // report the LAST line that matched each tier — a run where MULTIPLE lines match the SAME tier silently
   // discards every one but the last. `countByPattern` is the fix's data source: incremented on EVERY match,
@@ -276,30 +303,29 @@ export function createFailingTestTracker(cwd?: string): {
   // {@link identifyRetriableTestFiles}'s own multi-file ambiguity guard reads the SEPARATE
   // `lastHarnessWrapper`/`harnessWrapperCount` tracking below instead, which counts real per-file wrapper
   // lines and so doesn't conflate "many lines" with "many files" the way this pair structurally can.
-  const lastByPattern: (string | undefined)[] = new Array(FAILING_TEST_PATTERNS.length).fill(undefined);
-  const countByPattern: number[] = new Array(FAILING_TEST_PATTERNS.length).fill(0);
-  // Card 6c84b87b: tracked SEPARATELY from lastByPattern/countByPattern above — see HARNESS_FAIL_WRAPPER_RE's
-  // own doc for why the retry needs a narrower, differently-anchored match than the diagnostic tiers do.
-  let lastHarnessWrapper: string | undefined;
-  let harnessWrapperCount = 0;
+
+  // Card 6c84b87b: the harness-wrapper fields are tracked SEPARATELY from lastByPattern/countByPattern — see
+  // HARNESS_FAIL_WRAPPER_RE's own doc for why the retry needs a narrower, differently-anchored match than the
+  // diagnostic tiers do.
   // Card 67030bb9: EVERY line matching HARNESS_FAIL_WRAPPER_RE, in the order seen — `lastHarnessWrapper`
   // above can only ever report the LAST one, which is what made a multi-file failure structurally
   // unidentifiable-by-name (only the count was visible, never which N files). {@link
   // identifyRetriableTestFiles} reads this array (via `failTierAllResults()` below) to name every
   // candidate file for a bounded multi-file retry. Length always equals `harnessWrapperCount` by
   // construction (both incremented at the same call site, below) — never independently drifted.
-  const allHarnessWrapperLines: string[] = [];
-  // Card 2a79a74c #5: tracked independently of the harness-wrapper/tier state above — see
+  // Card 2a79a74c #5: `notExecutedSeen` is tracked independently of the harness-wrapper/tier state — see
   // HARNESS_NOT_EXECUTED_RE's own doc for why this needs its own flag rather than piggybacking on
   // failTierMatchCount (the two conditions are DELIBERATELY independent: a run can trip this, the FAIL
   // tier, both, or neither).
-  let notExecutedSeen = false;
-  // A carry flush (the final partial line, scanned once at `result()`/`matchCount()` time — see below) must
-  // never run twice: `scanLine` mutates `countByPattern`, and `result()`/`matchCount()` can each be called
-  // once per tracker instance in production (one per gate step) — but nothing prevents a caller invoking
-  // both, and re-scanning the same carry line twice would silently inflate its tier's count.
-  let carryFlushed = false;
-  const scanLine = (line: string): void => {
+  const seen = {
+    lastByPattern: new Array<string | undefined>(FAILING_TEST_PATTERNS.length).fill(undefined),
+    countByPattern: new Array<number>(FAILING_TEST_PATTERNS.length).fill(0),
+    lastHarnessWrapper: undefined as string | undefined,
+    harnessWrapperCount: 0,
+    allHarnessWrapperLines: [] as string[],
+    notExecutedSeen: false,
+  };
+  const scanLine = (line: string, cutStart: string | null, into: typeof seen = seen): void => {
     // Card 6ffee3e2 (ANSI closure): strip colour codes ONCE, before every check below — a leading escape
     // sequence otherwise defeats every anchored pattern (PASS_LINE_RE, HARNESS_FAIL_WRAPPER_RE,
     // HARNESS_NOT_EXECUTED_RE, FAIL_NOT_OK_TIER_RE) and can shift an unanchored one's match text. Stored
@@ -312,8 +338,8 @@ export function createFailingTestTracker(cwd?: string): {
     // Card 6c84b87b: checked independently of (not instead of) the FAILING_TEST_PATTERNS loop below — a
     // harness wrapper line already also satisfies FAILING_TEST_PATTERNS' own FAIL tier (used for `result()`/
     // `matchCount()` diagnostics), and both trackings must see it.
-    if (HARNESS_FAIL_WRAPPER_RE.test(clean)) { lastHarnessWrapper = clean.trim(); harnessWrapperCount++; allHarnessWrapperLines.push(lastHarnessWrapper); }
-    if (HARNESS_NOT_EXECUTED_RE.test(clean)) notExecutedSeen = true;
+    if (HARNESS_FAIL_WRAPPER_RE.test(clean)) { into.lastHarnessWrapper = clean.trim(); into.harnessWrapperCount++; into.allHarnessWrapperLines.push(into.lastHarnessWrapper); }
+    if (HARNESS_NOT_EXECUTED_RE.test(clean)) into.notExecutedSeen = true;
     for (let i = 0; i < FAILING_TEST_PATTERNS.length; i++) {
       const pattern = FAILING_TEST_PATTERNS[i]!;
       if (pattern.test(clean)) {
@@ -323,28 +349,27 @@ export function createFailingTestTracker(cwd?: string): {
         // real per-file marker or check() line never has this shape, so this can never suppress a genuine
         // match, and letting this line match NO tier lets a genuine failure elsewhere still win.
         if (pattern === FAIL_NOT_OK_TIER_RE && cwd && isUnverifiableBareFailToken(clean, cwd)) return;
-        lastByPattern[i] = clean.trim(); countByPattern[i] = (countByPattern[i] ?? 0) + 1; return;
+        // Shown and stored, so masked here; the retry reads failTierResult()/failTierAllResults(), which stay raw.
+        into.lastByPattern[i] = maskCut(cutStart === null ? null : stripAnsi(cutStart), clean).trim();
+        into.countByPattern[i] = (into.countByPattern[i] ?? 0) + 1; return;
       }
     }
   };
-  const flushCarryOnce = (): void => {
-    if (carryFlushed) return;
-    carryFlushed = true;
-    // A final partial line (no trailing newline/CR, e.g. the process exited mid-write) can still be the
-    // failing marker itself — scan it too before resolving the winning tier.
-    scanLine(carry);
+  /** What a read answers from: `seen`, plus the pending line (e.g. the process exited mid-write) scanned as if
+   *  it were complete, into a COPY — so reading changes nothing and nothing is counted twice. */
+  const read = (): typeof seen => {
+    const { line, cutStart } = splitter.peek();
+    if (!line) return seen;
+    const copy = { ...seen, lastByPattern: [...seen.lastByPattern], countByPattern: [...seen.countByPattern], allHarnessWrapperLines: [...seen.allHarnessWrapperLines] };
+    scanLine(line, cutStart, copy);
+    return copy;
   };
   return {
     feed(chunk: Buffer): void {
-      const text = carry + decoder.decode(chunk, { stream: true });
-      const lines = text.split(/\r\n|\r|\n/);
-      carry = lines.pop() ?? "";
-      if (carry.length > FAILING_TEST_CARRY_CAP_BYTES) carry = carry.slice(-FAILING_TEST_CARRY_CAP_BYTES);
-      for (const line of lines) scanLine(line);
+      splitter.feed(chunk, (line, cutStart) => scanLine(line, cutStart));
     },
     result(): string | undefined {
-      flushCarryOnce();
-      for (const m of lastByPattern) if (m) return m;
+      for (const m of read().lastByPattern) if (m) return m;
       return undefined;
     },
     /** How many lines matched the SAME tier {@link result} reports (i.e. the winning, highest-priority
@@ -354,7 +379,7 @@ export function createFailingTestTracker(cwd?: string): {
      *  exact line content: a tier that matched N times, even if some of those lines are textually
      *  identical, reports N. */
     matchCount(): number {
-      flushCarryOnce();
+      const { lastByPattern, countByPattern } = read();
       for (let i = 0; i < FAILING_TEST_PATTERNS.length; i++) if (lastByPattern[i]) return countByPattern[i] ?? 0;
       return 0;
     },
@@ -368,8 +393,7 @@ export function createFailingTestTracker(cwd?: string): {
      *  the fix, not a bug. `undefined` when no harness wrapper line was ever seen in this step's output at
      *  all — an honest miss, same discipline as `result()`. */
     failTierResult(): string | undefined {
-      flushCarryOnce();
-      return lastHarnessWrapper;
+      return read().lastHarnessWrapper;
     },
     /** How many lines matched {@link HARNESS_FAIL_WRAPPER_RE} — the count {@link identifyRetriableTestFiles}
      *  actually gates its over-cap check on (eligible only up to `MULTI_FILE_RETRY_MAX` files). `0` when
@@ -380,16 +404,14 @@ export function createFailingTestTracker(cwd?: string): {
      *  files each printed their own wrapper line in this run — not an assertion failure's own `check()`
      *  output getting counted a second time via `test-daemon.mjs`'s later `FAILURES:` echo of it. */
     failTierMatchCount(): number {
-      flushCarryOnce();
-      return harnessWrapperCount;
+      return read().harnessWrapperCount;
     },
     /** Card 67030bb9: every {@link HARNESS_FAIL_WRAPPER_RE} match, in the order seen — the array
      *  `failTierMatchCount()`'s count already describes, finally made nameable. `.length` always equals
      *  `failTierMatchCount()`; this exists only because that count alone can't say WHICH N files failed.
      *  Feeds {@link identifyRetriableTestFiles}'s bounded multi-file retry. */
     failTierAllResults(): string[] {
-      flushCarryOnce();
-      return allHarnessWrapperLines;
+      return [...read().allHarnessWrapperLines];
     },
     /** Card 2a79a74c #5: true iff a line matching {@link HARNESS_NOT_EXECUTED_RE} was seen anywhere in
      *  this step's output — `test-daemon.mjs`'s own structural "some selected file(s) were never
@@ -398,8 +420,7 @@ export function createFailingTestTracker(cwd?: string): {
      *  co-occurring genuine test failure's own wrapper line is not by itself a sufficient signal that
      *  this run is safe to retry piecemeal. */
     harnessNotExecutedDetected(): boolean {
-      flushCarryOnce();
-      return notExecutedSeen;
+      return read().notExecutedSeen;
     },
   };
 }
@@ -434,37 +455,32 @@ const FAILURE_BLOCK_CAP_BYTES = 16_384;
  * or the run never reached its own end-of-suite echo), never a guess.
  */
 export function createFailureBlockTracker(): { feed(chunk: Buffer): void; result(): string | undefined } {
-  const decoder = new TextDecoder("utf-8");
-  let carry = "";
+  const splitter = createLineSplitter();
   let triggered = false;
   let buf = "";
   let capped = false;
-  const appendLine = (line: string): void => {
+  const appendLine = (line: string, cutStart: string | null): void => {
     if (capped) return;
-    buf += (buf ? "\n" : "") + line;
+    // @decision e06fa256 — mask each line BEFORE the cap slices it: a URL cut before its `@` is not recognised.
+    buf += (buf ? "\n" : "") + maskCut(cutStart, line);
     if (buf.length >= FAILURE_BLOCK_CAP_BYTES) { buf = buf.slice(0, FAILURE_BLOCK_CAP_BYTES); capped = true; }
   };
   return {
     feed(chunk: Buffer): void {
       if (capped) return;
-      const text = carry + decoder.decode(chunk, { stream: true });
-      const lines = text.split(/\r\n|\r|\n/);
-      carry = lines.pop() ?? "";
-      if (carry.length > FAILING_TEST_CARRY_CAP_BYTES) carry = carry.slice(-FAILING_TEST_CARRY_CAP_BYTES);
-      for (const line of lines) {
+      splitter.feed(chunk, (line, cutStart) => {
         if (!triggered) {
-          if (!FAILURE_BLOCK_START_RE.test(line)) continue;
+          if (!FAILURE_BLOCK_START_RE.test(line)) return;
           triggered = true;
         }
-        appendLine(line);
-        if (capped) return;
-      }
+        appendLine(line, cutStart);
+      });
     },
     result(): string | undefined {
-      if (!triggered && FAILURE_BLOCK_START_RE.test(carry)) triggered = true;
-      if (!triggered) return undefined;
-      if (!capped) appendLine(carry);
-      return buf.length ? buf : undefined;
+      const { line, cutStart } = splitter.peek();
+      if (!triggered && !FAILURE_BLOCK_START_RE.test(line)) return undefined;
+      const shown = capped ? buf : ((buf ? `${buf}\n` : "") + maskCut(cutStart, line)).slice(0, FAILURE_BLOCK_CAP_BYTES);
+      return shown.length ? shown : undefined;
     },
   };
 }
@@ -484,40 +500,36 @@ const FIRST_FAILURE_WINDOW_MAX_CHARS = 3072;
  * line was seen — so node/TS output never produces a window and keeps its prior `outputTail`.
  */
 export function createFirstFailureWindowTracker(): { feed(chunk: Buffer): void; result(): string | undefined } {
-  const decoder = new TextDecoder("utf-8");
-  let carry = "";
-  const before: string[] = [];
-  let triggered = false;
-  let buf = "";
-  let capped = false;
-  const scan = (raw: string): void => {
-    if (capped) return;
+  const splitter = createLineSplitter();
+  const window = { before: [] as string[], triggered: false, buf: "", capped: false };
+  const scan = (raw: string, cutStart: string | null, into: typeof window = window): void => {
+    if (into.capped) return;
+    // SELECT on the line as printed, STORE it masked (before the window's cap slices it).
     const line = stripAnsi(raw);
-    if (!triggered) {
+    const shown = maskCut(cutStart === null ? null : stripAnsi(cutStart), line);
+    if (!into.triggered) {
       if (PASS_LINE_RE.test(line) || !(CARGO_TEST_NAME_RE.test(line) || CARGO_TEST_FAILED_RE.test(line) || CARGO_PANIC_RE.test(line))) {
-        before.push(line);
-        if (before.length > FIRST_FAILURE_WINDOW_BEFORE_LINES) before.shift();
+        into.before.push(shown);
+        if (into.before.length > FIRST_FAILURE_WINDOW_BEFORE_LINES) into.before.shift();
         return;
       }
-      triggered = true;
-      buf = [...before, line].join("\n");
+      into.triggered = true;
+      into.buf = [...into.before, shown].join("\n");
     } else {
-      buf += "\n" + line;
+      into.buf += "\n" + shown;
     }
-    if (buf.length >= FIRST_FAILURE_WINDOW_MAX_CHARS) { buf = buf.slice(0, FIRST_FAILURE_WINDOW_MAX_CHARS); capped = true; }
+    if (into.buf.length >= FIRST_FAILURE_WINDOW_MAX_CHARS) { into.buf = into.buf.slice(0, FIRST_FAILURE_WINDOW_MAX_CHARS); into.capped = true; }
   };
   return {
     feed(chunk: Buffer): void {
-      if (capped) return;
-      const text = carry + decoder.decode(chunk, { stream: true });
-      const lines = text.split(/\r\n|\r|\n/);
-      carry = lines.pop() ?? "";
-      if (carry.length > FAILING_TEST_CARRY_CAP_BYTES) carry = carry.slice(-FAILING_TEST_CARRY_CAP_BYTES);
-      for (const line of lines) scan(line);
+      if (window.capped) return;
+      splitter.feed(chunk, (line, cutStart) => scan(line, cutStart));
     },
     result(): string | undefined {
-      if (carry) { scan(carry); carry = ""; }
-      return triggered && buf.length ? buf : undefined;
+      const { line, cutStart } = splitter.peek();
+      let now = window;
+      if (line) { now = { ...window, before: [...window.before] }; scan(line, cutStart, now); }
+      return now.triggered && now.buf.length ? now.buf : undefined;
     },
   };
 }
@@ -690,6 +702,7 @@ export const runGateStep: GateStepRunner = (command, cwd, timeoutMs, envOverride
   // runAsync — captured (not ignored) so a rejection can surface the actual gate output.
   const chunks: Buffer[] = [];
   let bytes = 0;
+  let cutStart: string | null = ""; // what the ring evicted of its first line, for tail()'s masking
   // Card 6ffee3e2 (Code Review, merge-gate-retry.mjs case (E)): CUMULATIVE, never decremented — unlike
   // `bytes` above (the ring's CURRENT tracked size, which DOES shrink on eviction), this is the ONLY way
   // to tell "the ring's current small size is because the whole run was small" apart from "...because a
@@ -720,14 +733,19 @@ export const runGateStep: GateStepRunner = (command, cwd, timeoutMs, envOverride
     totalBytesSeen += b.length;
     lastOutputAt = performance.now();
     hooks?.onOutput?.();
-    while (bytes > OUTPUT_TAIL_BYTES && chunks.length > 1) bytes -= chunks.shift()!.length;
+    while (bytes > OUTPUT_TAIL_BYTES && chunks.length > 1) {
+      const evicted = chunks.shift()!;
+      bytes -= evicted.length;
+      cutStart = growCutStart(cutStart, evicted.toString("utf-8"));
+    }
     failingTestTracker.feed(b);
     failureBlockTracker.feed(b);
     firstFailureWindowTracker.feed(b);
     spill(b);
   };
   const tail = (): string => {
-    const s = Buffer.concat(chunks).toString("utf-8").trim();
+    // Masked BEFORE the slice. The spill file stays raw.
+    const s = maskCut(cutStart, Buffer.concat(chunks).toString("utf-8")).trim();
     if (s.length <= OUTPUT_TAIL_BYTES) return s;
     let start = s.length - OUTPUT_TAIL_BYTES;
     // Card 78a16dc5: a plain UTF-16 code-unit slice can split a surrogate pair (a non-BMP character, e.g.

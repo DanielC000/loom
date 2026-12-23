@@ -27,6 +27,7 @@ import path from "node:path";
 import { spawn } from "node:child_process";
 import { ensurePythonPackageAsync, type EnsurePythonResult } from "../python/venv.js";
 import { LOOM_HOME, TRANSCRIBE_SCRIPT } from "../paths.js";
+import { quoteLines } from "../security/mask-credentials.js";
 import type { CompanionTranscriber } from "./types.js";
 
 /**
@@ -96,7 +97,7 @@ function kickSttProvision(pythonInterpreterPath?: string): Promise<void> {
         console.warn(
           `[companion] faster-whisper background provisioning FAILED (${res.outcome}) — voice notes degrade ` +
             `to a friendly ack until it's retried (a later voice note re-kicks provisioning).` +
-            `${res.errorTail ? `\n  captured output tail:\n${res.errorTail}` : ""}`,
+            `${res.errorTail ? `\n  captured output tail:\n${quoteLines(res.errorTail)}` : ""}`,
         );
       }
     })
