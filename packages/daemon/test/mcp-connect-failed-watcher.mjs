@@ -167,6 +167,7 @@ function makeSvc({ exitAfterPolls = 0, hardKillOnly = false, neverDies = false, 
   svc.strandedCompanionCarry = new Map();
   svc.capDrainHolds = new Set();
   svc.resolveSpawnOwner = (id) => id; // no manager recycle in this stub's world
+  svc.control = new OrchestrationControl(); // the in-place resume reads the kill-all count
   svc.mcpResumeStopTiming = { pollMs: 1, gracefulPolls: 12, hardPolls: 6, busyWaitMs: 5_000 };
   svc.db = {
     getMeta: (k) => metas.get(k) ?? null, setMeta: (k, v) => metas.set(k, v),

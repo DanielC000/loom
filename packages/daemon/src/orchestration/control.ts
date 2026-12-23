@@ -1,3 +1,13 @@
+/** Why a worker that was being created must not go live. The cap-queue drain and the failed-spawn notice branch on it. */
+export type SpawnHaltCause = "kill" | "pause" | "hold" | "card-gone" | "card-terminal";
+
+export class SpawnHaltedError extends Error {
+  constructor(readonly haltCause: SpawnHaltCause, message: string) {
+    super(message);
+    this.name = "SpawnHaltedError";
+  }
+}
+
 /**
  * Orchestration safety rails (phase-2 §17a): an in-memory pause-scope registry.
  *
@@ -39,6 +49,22 @@ export class OrchestrationControl {
   /** A manager is paused if the global scope is paused or its own scope is paused. */
   isPaused(managerId: string): boolean {
     return this.paused.has("global") || this.paused.has(managerId);
+  }
+
+  private kills = 0;
+
+  /**
+   * Count one kill-all. Global, like the kill itself (no kill targets one manager). Call it before the kill reads
+   * the worker list, with no await between.
+   * @decision 35564f3c — a resume() lifts the pause but never un-counts a kill.
+   */
+  recordKillAll(): void {
+    this.kills++;
+  }
+
+  /** Snapshot before a create/replace path's first await; a later different value means a kill-all ran meanwhile. */
+  killCount(): number {
+    return this.kills;
   }
 
   /** The currently-paused scopes (for the /api/orchestration/status surface). */

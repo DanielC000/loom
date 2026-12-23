@@ -238,8 +238,11 @@ try {
   };
   svcB = new SessionService(dbB, host, new OrchestrationControl(), { runWebhookPost: poster, runWebhookTimeoutMs: 1234 });
 
+  // startRun re-reads its key after the snapshot, so the key must exist and allowlist the agent (card 35564f3c).
+  const keyB = dbB.createApiKey({ projectId: "pRun", name: "kB", endpointAgentIds: ["agentEndpoint"], caps: { maxConcurrentRuns: null, dailyTokenCap: null, dailySpendCap: null } }).key.id;
+
   // (B1) a COMPLETED run fires the webhook with {runId,status:completed,result,error:null} + the bound.
-  const r1 = await svcB.startRun({ agentId: "agentEndpoint", input: { q: 1 }, schema: null, keyId: "kB", webhook: "http://127.0.0.1:9/hook" });
+  const r1 = await svcB.startRun({ agentId: "agentEndpoint", input: { q: 1 }, schema: null, keyId: keyB, webhook: "http://127.0.0.1:9/hook" });
   check("B1 startRun persisted the webhook url on the run row", dbB.getRun(r1.run.id).webhookUrl === "http://127.0.0.1:9/hook");
   svcB.submitRunResult(r1.session.id, { ok: true, value: 7 });
   host.fireExit(r1.session.id); // deliver the pty exit → onExit → onRunSessionExit → fireRunWebhook
@@ -251,7 +254,7 @@ try {
 
   // (B2) a run with NO webhook fires NOTHING (no-op).
   posted.length = 0;
-  const r2 = await svcB.startRun({ agentId: "agentEndpoint", input: {}, schema: null, keyId: "kB" });
+  const r2 = await svcB.startRun({ agentId: "agentEndpoint", input: {}, schema: null, keyId: keyB });
   svcB.submitRunResult(r2.session.id, { done: true });
   host.fireExit(r2.session.id);
   await sleep(20);
@@ -260,7 +263,7 @@ try {
   // (B3) a REFUSED webhook (poster rejects) does NOT throw/wedge teardown — the run still finalizes.
   posted.length = 0;
   posterMode = "reject";
-  const r3 = await svcB.startRun({ agentId: "agentEndpoint", input: {}, schema: null, keyId: "kB", webhook: "http://127.0.0.1:9/down" });
+  const r3 = await svcB.startRun({ agentId: "agentEndpoint", input: {}, schema: null, keyId: keyB, webhook: "http://127.0.0.1:9/down" });
   let threw = false;
   try { host.fireExit(r3.session.id); } catch { threw = true; } // exit BEFORE submit → run FAILED, webhook refused
   await sleep(20);
@@ -272,7 +275,7 @@ try {
   // (B4) cancelRun on a LIVE run → cancelled + the R2 teardown (graceful stop) is invoked; the exit then
   //      fires the webhook with status=cancelled.
   posted.length = 0;
-  const r4 = await svcB.startRun({ agentId: "agentEndpoint", input: {}, schema: null, keyId: "kB", webhook: "http://127.0.0.1:9/cancel" });
+  const r4 = await svcB.startRun({ agentId: "agentEndpoint", input: {}, schema: null, keyId: keyB, webhook: "http://127.0.0.1:9/cancel" });
   host.stops.length = 0;
   const cancelled = svcB.cancelRun(r4.run.id);
   check("B4 cancelRun on a live run → status cancelled (terminal)", cancelled.status === "cancelled" && dbB.getRun(r4.run.id).status === "cancelled");

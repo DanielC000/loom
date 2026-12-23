@@ -120,7 +120,8 @@ try {
   // keyId+idempotencyKey is seeded (not left null, as a bare startRun call would default it) so the
   // per-key in-flight slot and idempotency-replay assertions below exercise the REAL query paths
   // (countInFlightRunsForKey/getRunByIdempotency), rather than a vacuously-true `?? null` fallback.
-  const RUN_KEY_ID = "cpts-key-1";
+  // A real row: startRun re-reads its key after the snapshot (card 35564f3c).
+  const RUN_KEY_ID = db.createApiKey({ projectId: "pX", name: "k", endpointAgentIds: ["agentRun"], caps: {} }).key.id;
   const RUN_IDEMPOTENCY_KEY = "cpts-idem-1";
   throwOnNextSpawn = true;
   let runErr;

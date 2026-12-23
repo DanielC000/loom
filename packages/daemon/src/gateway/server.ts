@@ -1244,7 +1244,11 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     deps.control.resume(scope ?? "global");
     return { ok: true, pausedScopes: deps.control.pausedScopes() };
   });
-  app.post("/api/orchestration/kill", async () => ({ stopped: await deps.sessions.killAllWorkers() }));
+  app.post("/api/orchestration/kill", async () => {
+    const incomplete: string[] = [];
+    const stopped = await deps.sessions.killAllWorkers(incomplete);
+    return incomplete.length > 0 ? { stopped, incomplete } : { stopped }; // incomplete: a bar that could not be placed
+  });
   app.get("/api/orchestration/status", async () => ({ pausedScopes: deps.control.pausedScopes(), schedulerEnabled: deps.schedulerEnabled ?? false }));
   // --- Daemon version (Releases v1, Part 3) — the user-facing `loom` package version, read at RUNTIME
   // from the umbrella package.json (loomVersion() walks up to the `name:"loom"` package.json; NO hardcoded

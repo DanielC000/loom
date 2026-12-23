@@ -82,7 +82,7 @@ import {
 import { resolveCurrentPlanBlock, resolveCurrentPlan, sliceByCodePoints, neutraliseLoomFrames, neutraliseOneLineText } from "./current-plan.js";
 import { answerChecklist, buildChecklistBlock, checklistGate, checklistNudgeTag, dedupeStub, matchTriggerChecklists, openFiringsForWorker, recentFiring, recordFiring } from "./trigger-checklist.js";
 import type { AnswerResult } from "./trigger-checklist.js";
-import type { OrchestrationControl } from "../orchestration/control.js";
+import { SpawnHaltedError, type OrchestrationControl } from "../orchestration/control.js";
 import type { CodescapeSupervisor } from "../codescape/supervisor.js";
 import { resolveCodescapeLastIngested } from "../codescape/manifest.js";
 import { isLikelyNearClaudeUsageLimit, getClaudeUsageLimitRetryAfter, UsageLimitError } from "../orchestration/usage-awareness.js";
@@ -94,7 +94,7 @@ import { advisoryBuildStamp, notApplicableDeployStaleness, type DeployStalenessR
 import { computeWakeImpact } from "../orchestration/wake-impact.js";
 import { MIN_DELAY_SECONDS, MAX_DELAY_SECONDS, MAX_PENDING_PER_SESSION, WakeDeferredError } from "../orchestration/wake.js";
 import { resolveBackupConfig, takeBackup } from "../orchestration/db-backup.js";
-import { recordIntendedStop, recordUndeliveredReport, isCrashRecoveryEligible, listCrashRecoveryEligibleSessionIds, willRecoverAutomatically } from "../orchestration/crash-recovery-watcher.js";
+import { recordIntendedStop, recordUndeliveredReport, isCrashRecoveryEligible, listCrashRecoveryEligibleSessionIds, willRecoverAutomatically, RECOVERY_TRIGGER_KINDS } from "../orchestration/crash-recovery-watcher.js";
 import { waitForMergeDangerWindowsToClear, listActiveMergeDangerWindows, MERGE_DANGER_SHUTDOWN_GRACE_MS } from "../git/merge-danger-window.js";
 import { assertRepoNotQuarantined, INTERNAL_ROUTE_CREDENTIAL_HINT } from "../git/merge-quarantine.js";
 import { canonicalRepoLockKey, withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, checkCanonicalIndexLockNotPresent, literalRepoPathKey } from "../git/repo-lock.js";
@@ -3107,6 +3107,13 @@ export class SessionService {
    *  above. Consult it ONLY from `recoverCrashOrphanedWorkers` (skip the resume attempt entirely) — never
    *  from `resumeFleetOnBoot`. */
   private readonly consolidatedPredecessorIds = new Set<string>();
+
+  /** @decision 35564f3c — the sessions this boot is about to resume, so a kill-all before it does can bar them
+   *  (nothing in the DB names them). Set before listen; emptied by the boot resume that consumes them. */
+  private readonly pendingBootResumeIds = new Set<string>();
+  expectBootResume(sessionIds: Iterable<string>): void {
+    for (const id of sessionIds) this.pendingBootResumeIds.add(id);
+  }
 
   /** @decision f224632d (round 2) — `${projectId}:${repoKey}` keys already advised by {@link
    *  fileTrailerDisplacedAdvisory}, for this daemon PROCESS only (never DB-persisted) — a restart may
@@ -9582,6 +9589,7 @@ export class SessionService {
     const resumeOne = opts.resumeOne ?? ((id: string): ResumeOneResult => {
       try { this.resume(id, { deployStaleness, origin: "boot-resume", caller: { kind: "daemon" } }); return { ok: true }; } catch (e) { return { ok: false, reason: e instanceof WorktreeReuseRefusal ? worktreeReuseResumeReason(e.kind) : (e as Error).message }; }
     });
+    this.pendingBootResumeIds.clear(); // consumed: this method is synchronous, so no kill can land mid-way
     const retiredSkipped: string[] = [];
     // @decision 08c81809 — CRITICAL (round 3): a retired recycle successor must never be re-resumed
     // alongside its already-recovered predecessor. Consults `this.retiredRecycleSuccessorIds`
@@ -10344,6 +10352,7 @@ export class SessionService {
       nulScanByWorkerId?: Map<string, NulFilledScan | undefined>;
     } = {},
   ): { resumed: string[]; skippedParked: string[]; failed: string[]; managersFailed: string[]; retiredSkipped: string[]; consolidatedSkipped: string[] } {
+    this.pendingBootResumeIds.clear(); // consumed: this method is synchronous, so no kill can land mid-way
     const now = opts.now ?? new Date();
     const cleanStop = !!opts.shutdownMarker; // fresh marker present ⇒ the preceding stop was NOT a crash
     const hadCrashLog = opts.hadCrashLogAtBoot ?? true; // undecided ⇒ keep the original "crashed" phrasing
@@ -11295,6 +11304,7 @@ export class SessionService {
     // then to null ⇒ freeform). submitRunResult validates against this now-defaulted `run.schema`.
     const schema = opts.schema ?? agent.ioSchema ?? null;
 
+    const keyId = opts.keyId ?? null;
     // Disposable read-only HEAD snapshot as cwd (runs/snapshot.ts — no .git, no branch, no worktree
     // registration). A snapshot failure (e.g. an empty repo with no HEAD) fails the run cleanly BEFORE
     // any session/pty exists — recorded as a failed run for auditability, then surfaced to the caller.
@@ -11319,6 +11329,14 @@ export class SessionService {
     if (!liveAgent || !liveProject || liveAgent.endpoint !== true) {
       await removeRunSnapshot(sessionId);
       throw new Error(!liveAgent ? "agent not found" : !liveProject ? "project not found" : "agent is not an endpoint");
+    }
+    // @decision 35564f3c — the key is re-read here: the per-key kill switch cancels run ROWS, and this run has none yet.
+    if (keyId !== null) {
+      const key = this.db.getApiKey(keyId);
+      if (!key || key.status !== "active" || !key.endpointAgentIds.includes(agent.id)) {
+        await removeRunSnapshot(sessionId);
+        throw new Error(!key ? "API key no longer exists" : key.status !== "active" ? `API key ${key.status}` : "agent not allowlisted for this key");
+      }
     }
     const config = resolveConfig(liveProject.config);
     // Resolve the agent's profile capabilities through the SAME helper every other fresh spawn uses, so a
@@ -11771,6 +11789,70 @@ export class SessionService {
   }
 
   /**
+   * Why a worker being created must not go live, or undefined; a kill-all outranks a card cause, which outranks
+   * a pause. `card` is the late re-read (tasked only). Synchronous: the late caller inserts the row right after.
+   * @decision 35564f3c — read pause under the caller AND its recycle successor.
+   */
+  private spawnHalt(
+    managerSessionId: string, killsAtEntry: number,
+    card?: { taskId: string; projectId: string; columns: KanbanColumn[] },
+  ): SpawnHaltedError | undefined {
+    if (this.control.killCount() !== killsAtEntry) return new SpawnHaltedError("kill", "a kill-all was issued while this worker was being created");
+    if (card) {
+      const task = this.db.getTask(card.taskId);
+      if (!task || task.projectId !== card.projectId) return new SpawnHaltedError("card-gone", `task '${card.taskId}' was deleted`);
+      if (task.columnKey === columnKeyForRole(card.columns, "terminal")) return new SpawnHaltedError("card-terminal", `task '${card.taskId}' moved to the terminal column ('${task.columnKey}')`);
+      if (task.held === true) return new SpawnHaltedError("hold", `task '${card.taskId}' is HELD (owner brake)`);
+    }
+    if (this.control.isPaused(managerSessionId) || this.control.isPaused(this.resolveSpawnOwner(managerSessionId))) {
+      return new SpawnHaltedError("pause", "orchestration paused");
+    }
+    return undefined;
+  }
+
+  /**
+   * §19c: don't spawn a worker into a known usage-limited account (whole-queue awareness). Returns the refusal
+   * after parking `managerSessionId` so the existing rate-limit machinery auto-wakes it, or undefined.
+   */
+  private parkForUsageLimit(managerSessionId: string, taskId: string | null, agentId: string | undefined): UsageLimitError | undefined {
+    // The recency window is the daemon-global `platform.rateLimit.recencyWindowMs`, resolved LIVE here (db in scope).
+    const rl = resolveConfig(undefined, this.db.getPlatformConfig()).platform.rateLimit;
+    const recencyWindowMs = rl.recencyWindowMs;
+    const usageNow = new Date();
+    if (!isLikelyNearClaudeUsageLimit(usageNow, recencyWindowMs)) return undefined;
+    // STRUCTURED retry-after + AUTO-WAKE wiring (PL Auditor finding #7). The old bare
+    // `throw new Error("usage limit active")` left a spawn-blocked manager with no deadline (→ guesswork)
+    // and no auto-wake (→ the repro: THREE human "retry" pokes to clear one transient limit).
+    // (1) Derive the retry-after deadline from the SAME awareness boundary the check above used.
+    const retryAfter = getClaudeUsageLimitRetryAfter(usageNow, recencyWindowMs)?.toISOString();
+    // (2) Register THIS manager into the EXISTING rate-limit park machinery so it is AUTO-WOKEN on
+    // hold-clear with no human poke — NOT a parallel mechanism: the clear-usage-hold cascade
+    // (gateway `/api/usage/clear-hold` → db.listRateLimited → pty.resumeAfterRateLimit) wakes it on a
+    // manual clear, and the RateLimitWatcher (db.listRateLimitEpisodes, deadline-armed) auto-resumes it
+    // once the reset passes. setRateLimitedUntil stamps the resume-at (so the watcher waits, not resumes,
+    // until then); armRateLimitDeadline keeps a live StopFailure episode's earlier give-up deadline but
+    // raises it to this park's own until + grace, so the watcher never bails the park before it resumes.
+    // Skip the park if the limit raced to clear (retryAfter undefined) — nothing to wait for.
+    if (retryAfter) {
+      // The give-up deadline hangs off the SAME instant the park resumes at: a reset-only anchor can sit
+      // before the resume-at (a hit's window outlasting the reset), and the watcher checks the deadline first.
+      const giveUp = rateLimitDeadline(Math.floor(Date.parse(retryAfter) / 1000), usageNow, rl);
+      this.db.setRateLimitedUntil(managerSessionId, retryAfter, `usage limit active — worker_spawn deferred; resumes ${retryAfter}`);
+      this.db.armRateLimitDeadline(managerSessionId, giveUp, retryAfter, rl.deadlineAfterResetMs);
+      // @decision 198fcd14 — the durable park above is not enough: hold the LIVE queue too (set-only; lifted by resumeAfterRateLimit).
+      this.pty.holdForRateLimit?.(managerSessionId);
+    }
+    // card 33d5aef1: the audit twin of the refusal — previously only the thrown UsageLimitError (whatever
+    // caught it) ever knew this happened; a manager that never surfaces the caught error to a human left
+    // no durable sign a spawn was ever blocked.
+    this.db.appendEvent({
+      id: randomUUID(), ts: usageNow.toISOString(), managerSessionId, taskId,
+      kind: "worker_spawn_usage_blocked", detail: { retryAfter: retryAfter ?? null, agentId: agentId ?? null, parked: !!retryAfter },
+    });
+    return new UsageLimitError(retryAfter);
+  }
+
+  /**
    * Spawn a WORKER for a manager (phase-2 §A2/§A5): create an isolated git worktree+branch,
    * start a real worker `claude` in it (the existing spawn path — workers get loom-tasks scoped
    * to their own session→project, NOT the orchestration surface), and move the task to
@@ -11809,6 +11891,7 @@ export class SessionService {
     if (isSupersededByRecycle(this.db, managerSessionId)) {
       throw new Error(retiredCallerMessage(this.db, managerSessionId));
     }
+    const killsAtEntry = this.control.killCount(); // before the first await (35564f3c)
     let project = this.db.getProject(manager.projectId); // re-read after the last await (81321f54)
     if (!project) throw new Error("project not found");
     let config = resolveConfig(project.config);
@@ -11972,44 +12055,10 @@ export class SessionService {
     // Safety rails (§17a) — refuse NEW work before any side effect (worktree/pty). In-flight
     // workers are untouched. Pause is global-or-this-manager. (The concurrency cap is admitted
     // atomically with the per-taskId claim below — see that block.)
-    if (this.control.isPaused(managerSessionId)) throw new Error("orchestration paused");
-    // §19c: don't spawn a worker into a known usage-limited account (whole-queue awareness). The recency
-    // window is the daemon-global `platform.rateLimit.recencyWindowMs`, resolved LIVE here (db in scope).
-    const rl = resolveConfig(undefined, this.db.getPlatformConfig()).platform.rateLimit;
-    const recencyWindowMs = rl.recencyWindowMs;
-    const usageNow = new Date();
-    if (isLikelyNearClaudeUsageLimit(usageNow, recencyWindowMs)) {
-      // STRUCTURED retry-after + AUTO-WAKE wiring (PL Auditor finding #7). The old bare
-      // `throw new Error("usage limit active")` left a spawn-blocked manager with no deadline (→ guesswork)
-      // and no auto-wake (→ the repro: THREE human "retry" pokes to clear one transient limit).
-      // (1) Derive the retry-after deadline from the SAME awareness boundary the check above used.
-      const retryAfter = getClaudeUsageLimitRetryAfter(usageNow, recencyWindowMs)?.toISOString();
-      // (2) Register THIS manager into the EXISTING rate-limit park machinery so it is AUTO-WOKEN on
-      // hold-clear with no human poke — NOT a parallel mechanism: the clear-usage-hold cascade
-      // (gateway `/api/usage/clear-hold` → db.listRateLimited → pty.resumeAfterRateLimit) wakes it on a
-      // manual clear, and the RateLimitWatcher (db.listRateLimitEpisodes, deadline-armed) auto-resumes it
-      // once the reset passes. setRateLimitedUntil stamps the resume-at (so the watcher waits, not resumes,
-      // until then); armRateLimitDeadline keeps a live StopFailure episode's earlier give-up deadline but
-      // raises it to this park's own until + grace, so the watcher never bails the park before it resumes.
-      // Skip the park if the limit raced to clear (retryAfter undefined) — nothing to wait for.
-      if (retryAfter) {
-        // The give-up deadline hangs off the SAME instant the park resumes at: a reset-only anchor can sit
-        // before the resume-at (a hit's window outlasting the reset), and the watcher checks the deadline first.
-        const giveUp = rateLimitDeadline(Math.floor(Date.parse(retryAfter) / 1000), usageNow, rl);
-        this.db.setRateLimitedUntil(managerSessionId, retryAfter, `usage limit active — worker_spawn deferred; resumes ${retryAfter}`);
-        this.db.armRateLimitDeadline(managerSessionId, giveUp, retryAfter, rl.deadlineAfterResetMs);
-        // @decision 198fcd14 — the durable park above is not enough: hold the LIVE queue too (set-only; lifted by resumeAfterRateLimit).
-        this.pty.holdForRateLimit?.(managerSessionId);
-      }
-      // card 33d5aef1: the audit twin of the refusal — previously only the thrown UsageLimitError (whatever
-      // caught it) ever knew this happened; a manager that never surfaces the caught error to a human left
-      // no durable sign a spawn was ever blocked.
-      this.db.appendEvent({
-        id: randomUUID(), ts: usageNow.toISOString(), managerSessionId, taskId,
-        kind: "worker_spawn_usage_blocked", detail: { retryAfter: retryAfter ?? null, agentId: opts.agentId ?? null, parked: !!retryAfter },
-      });
-      throw new UsageLimitError(retryAfter);
-    }
+    const haltedEarly = this.spawnHalt(managerSessionId, killsAtEntry);
+    if (haltedEarly) throw haltedEarly;
+    const limitedEarly = this.parkForUsageLimit(this.resolveSpawnOwner(managerSessionId), taskId, opts.agentId);
+    if (limitedEarly) throw limitedEarly;
 
     // @decision sha:b767b99a — the per-taskId spawn claim is a TRUE mutex (test-and-set with no `await`
     // between .has()/.add()), not a narrower TOCTOU window; claimed BEFORE createWorktree so a loser
@@ -12109,6 +12158,7 @@ export class SessionService {
       const currentPlanBlock = await resolveCurrentPlanBlock(project);
       // @decision 81321f54 — the LAST await is above: re-read agent + project and re-resolve HERE. No await may
       // be added between this and insertSession. A refusal creates no row; a tasked one keeps the worktree.
+      // @decision 35564f3c — kill, card, pause and usage are re-checked HERE too; card policy deliberately is not.
       let liveRig: { project: Project; config: ResolvedConfig; agent: Agent; spawn: ReturnType<SessionService["resolveAgentSpawn"]> };
       try {
         const liveProject = this.db.getProject(manager.projectId);
@@ -12117,14 +12167,25 @@ export class SessionService {
         if (!liveAgent) throw new Error(`agent '${workerAgent.name}' no longer exists`);
         this.assertWorkerRig(liveAgent);
         const liveConfig = resolveConfig(liveProject.config);
+        const halted = this.spawnHalt(managerSessionId, killsAtEntry, taskId ? { taskId, projectId: manager.projectId, columns: liveConfig.kanbanColumns } : undefined);
+        if (halted) throw halted;
         liveRig = { project: liveProject, config: liveConfig, agent: liveAgent, spawn: this.resolveAgentSpawn(liveAgent, liveConfig, "worker") };
+        const limited = this.parkForUsageLimit(this.resolveSpawnOwner(managerSessionId), taskId, opts.agentId);
+        if (limited) throw limited;
       } catch (e) {
-        let aftermath = "the worktree is kept and a re-spawn on the same task reuses it";
+        const halt = e instanceof SpawnHaltedError ? e : undefined;
+        // A kill or a card cause must not invite a re-spawn; a pause, usage limit or config change may.
+        let aftermath = halt && halt.haltCause !== "pause" ? "the worktree is kept" : "the worktree is kept and a re-spawn on the same task reuses it";
         if (!taskId) {
           releaseWorktreePathClaim?.(); // the removal path refuses a claimed dir
           aftermath = await this.discardRefusedTasklessCut(targetRepo.path, worktreePath, branch, forkedFromReviewed ? reviewForkFrom!.headSha : cutBaseMainSha);
         }
-        throw new Error(`worker_spawn refused after the worktree was prepared (the agent's configuration changed meanwhile): ${e instanceof Error ? e.message : String(e)} — no worker session was created; ${aftermath}`);
+        const why = e instanceof Error ? e.message : String(e);
+        const cause = halt || e instanceof UsageLimitError ? `: ${why}` : ` (the agent's configuration changed meanwhile): ${why}`;
+        const message = `worker_spawn refused after the worktree was prepared${cause} — no worker session was created; ${aftermath}`;
+        if (halt) throw new SpawnHaltedError(halt.haltCause, message);
+        if (e instanceof UsageLimitError) { e.message = message; throw e; }
+        throw new Error(message);
       }
       const { agent: liveAgent, spawn: workerSpawn } = liveRig;
       project = liveRig.project;
@@ -12736,11 +12797,14 @@ export class SessionService {
         const target = this.resolveSettleNudgeTarget(managerSessionId);
         const rawError = outcome.error instanceof Error ? outcome.error.message : String(outcome.error);
         const lastError = rawError.length > SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS ? `${rawError.slice(0, SPAWN_FAILED_NOTICE_ERROR_MAX_CHARS)}…` : rawError;
-        this.rememberFailedSpawn(opId, managerSessionId, taskRef, opts);
+        // @decision 35564f3c — a killed, held, deleted or closed-card spawn is never offered for replay.
+        const noReplay = outcome.error instanceof SpawnHaltedError && outcome.error.haltCause !== "pause";
+        if (!noReplay) this.rememberFailedSpawn(opId, managerSessionId, taskRef, opts);
+        const replayHint = noReplay ? "" : `; re-call worker_spawn with {retryOpId:"${opId}"} to replay the same kickoff (kept ~${Math.round(FAILED_SPAWN_RETRY_TTL_MS / 60_000)} min), no need to re-paste it`;
         try {
           this.enqueueDurableMessage(
             target,
-            `[loom:spawn-failed] task ${taskRef || "(taskless)"}${reviewTask ? ` (review of task ${reviewTask})` : ""} [op ${opId}]: ${lastError}; re-call worker_spawn with {retryOpId:"${opId}"} to replay the same kickoff (kept ~${Math.round(FAILED_SPAWN_RETRY_TTL_MS / 60_000)} min), no need to re-paste it` + this.settleNudgeAttribution(target, managerSessionId),
+            `[loom:spawn-failed] task ${taskRef || "(taskless)"}${reviewTask ? ` (review of task ${reviewTask})` : ""} [op ${opId}]: ${lastError}${replayHint}` + this.settleNudgeAttribution(target, managerSessionId),
             { sender: "system", taskId: taskRef || null, kind: "warning" },
           );
         } catch (e) { logManagerNudgeFailure(target, e); /* best-effort, mirrors every other completion nudge */ }
@@ -13461,20 +13525,27 @@ export class SessionService {
         // Success: loop again in case more than one slot is free (e.g. two workers retired back-to-back).
         if (oneStep) return "progress";
       } catch (e) {
+        // Every re-queue goes under the CURRENT owner: a manager recycled meanwhile never drains its own key again.
+        const requeue = (): void => this.capQueue.requeueFront({ ...entry, managerSessionId: this.resolveSpawnOwner(managerSessionId) });
         if (e instanceof CapQueueRejectedError) {
           // Raced back to cap-full (a concurrent fresh worker_spawn won the slot first). skipCapQueueRecord
           // means spawnWorker did NOT record a fresh entry — put the ORIGINAL popped entry back at the
           // front ourselves, preserving its opId and FIFO position (a record()'d replacement would mint a
           // new opId at the BACK, demoting it behind younger entries and invalidating any
           // worker_stop({opId}) a caller already holds for it).
-          this.capQueue.requeueFront(entry);
+          requeue();
           return "blocked";
         }
         if (e instanceof UsageLimitError) {
           // Transient/recoverable — the manager itself just got parked on a usage cap, not a broken entry.
           // Put it back at the front so it isn't dropped or reshuffled behind newer arrivals.
-          this.capQueue.requeueFront(entry);
+          requeue();
           return "usage-limit";
+        }
+        // @decision 35564f3c — only a plain PAUSE re-queues; re-queueing a killed spawn would restart it on resume.
+        if (e instanceof SpawnHaltedError && e.haltCause === "pause") {
+          requeue();
+          return "blocked";
         }
         // A genuine failure (worktree create failed, the task went terminal/held, its agent was deleted,
         // …) — the entry is already popped; don't retry it forever (that's the wedge this method must
@@ -13482,10 +13553,13 @@ export class SessionService {
         // Card ccb407eb: this is a ONE-SHOT TERMINAL notification (the entry is already dropped from the
         // cap queue — never re-sent), so it goes through enqueueDurableMessage like the merge/gate settle
         // nudges, instead of a bare enqueueStdin that a give-up could silently discard.
+        const followUp = e instanceof SpawnHaltedError
+          ? "dropped from the queue and will NOT be retried."
+          : "dropped from the queue; re-call worker_spawn yourself if it's still needed.";
         try {
           this.enqueueDurableMessage(
-            managerSessionId,
-            `[loom:cap-queue-autofire-failed] queued spawn (opId ${entry.opId}, task ${entry.taskId ?? "taskless"}, agent ${entry.agentId}) failed to auto-fire: ${(e as Error).message} — dropped from the queue; re-call worker_spawn yourself if it's still needed.`,
+            this.resolveSpawnOwner(managerSessionId),
+            `[loom:cap-queue-autofire-failed] queued spawn (opId ${entry.opId}, task ${entry.taskId ?? "taskless"}, agent ${entry.agentId}) failed to auto-fire: ${(e as Error).message} — ${followUp}`,
             { sender: "system", taskId: entry.taskId ?? null, kind: "agent" },
           );
         } catch { /* best-effort — never let the notification disturb the drain */ }
@@ -13766,6 +13840,7 @@ export class SessionService {
     if (!worker || worker.parentSessionId !== managerSessionId) throw new Error("not your worker");
     const manager = this.db.getSession(managerSessionId);
     if (!manager || manager.projectId !== worker.projectId) return refuse("other-project", "that worker belongs to a different project");
+    const killsAtEntry = this.control.killCount(); // before the first await (35564f3c)
     if (worker.role !== "worker") return refuse("not-a-worker", "only a plain worker session can be resumed this way");
     if (this.pty.isAlive(worker.id)) return refuse("already-live", "that worker is already live");
     const wasParked = this.db.isWorkerParked(worker.id);
@@ -13798,6 +13873,8 @@ export class SessionService {
     if (this.pty.isAlive(worker.id)) return refuse("already-live", "that worker is already live");
     const cap = this.getWorkerCapacity(managerSessionId);
     if (cap.free <= 0) return refuse("cap-full", `worker concurrency cap reached (${cap.cap}); retry when a slot frees (a resume is not queued)`, cap);
+    // @decision 35564f3c — a kill-all during the awaits above: resume() would lift the bar it just set.
+    if (this.control.killCount() !== killsAtEntry) return refuse("killed", "a kill-all was issued while that worker was being resumed; it stays stopped. Call again to resume it.");
     this.resume(worker.id, { liftWorkerRetirement: opts.source === "resume_tool" });
     // (a park's own timed wake was already deleted by resume() itself — it would double-nudge this worker.)
     this.parkWakeDeferredNotified.delete(worker.id);
@@ -13912,37 +13989,91 @@ export class SessionService {
   }
 
   /**
+   * The workers with no process that an automatic path would still resume: parked, a pending wake, an open
+   * crash-recovery episode, or in this boot's resume set. Read from those sources, not from `all`, because an
+   * exited worker is normally ARCHIVED (every automatic resume un-archives it). Each source and each row is
+   * guarded on its own and reported through `failed`; a row that cannot be judged is barred.
+   * @decision 35564f3c — never select from the unarchived session list alone, and never let one failure skip the rest.
+   */
+  private exitedWorkersResumableAutomatically(all: Session[], failed: (what: string, e: unknown) => void): string[] {
+    const ids = new Set<string>();
+    const source = (name: string, read: () => void): void => {
+      try { read(); } catch (e) { failed(`reading ${name}`, e); }
+    };
+    const addIf = (id: string, name: string, wanted: () => boolean): void => {
+      try { if (wanted()) ids.add(id); } catch (e) { failed(`${name} of ${id}`, e); ids.add(id); }
+    };
+    source("parked workers", () => {
+      for (const s of all) if (s.role === "worker") addIf(s.id, "park check", () => this.db.isWorkerParked(s.id));
+    });
+    source("pending wakes", () => { for (const id of this.db.listWakeSessionIds()) ids.add(id); });
+    source("crash-recovery triggers", () => {
+      for (const id of this.db.listWorkerSessionIdsWithEventKind([...RECOVERY_TRIGGER_KINDS])) {
+        addIf(id, "crash-episode check", () => {
+          const s = this.db.getSession(id);
+          return !!s && willRecoverAutomatically(this.db, this.control, s, { ignorePause: true });
+        });
+      }
+    });
+    source("the boot resume set", () => { for (const id of this.pendingBootResumeIds) ids.add(id); });
+    return [...ids].filter((id) => {
+      try {
+        const s = this.db.getSession(id);
+        if (!s || s.role !== "worker" || s.processState === "live") return false;
+        // Already barred, superseded or merged: left exactly as it is.
+        return !this.db.isWorkerRetirementActive(id) && !isSupersededByRecycle(this.db, id)
+          && !this.db.listEventsForWorker(id).some((e) => e.kind === "merge_done");
+      } catch (e) {
+        failed(`eligibility check of ${id}`, e);
+        return true;
+      }
+    });
+  }
+
+  /**
    * Emergency kill switch (§17a): latch the global pause FIRST, then HARD-stop every live worker pty
    * across ALL managers. "Stop everything now" — the distinct sibling of pause ("stop taking on more").
    * onExit reconciles each pty to processState 'exited'. Returns the number of live workers we issued a
-   * hard stop to.
+   * hard stop to. A worker with no process that an automatic path could still resume is retired too.
+   * Whatever could not be done is appended to `incomplete`; the kill itself carries on.
    *
    * @decision 289f2607 — pause latched BEFORE any await (never after), closing a cap-queue-drain race.
    */
-  async killAllWorkers(): Promise<number> {
+  async killAllWorkers(incomplete: string[] = []): Promise<number> {
     this.control.pause("global");
+    this.control.recordKillAll(); // @decision 35564f3c — before the worker list is read, no await between
+    const failed = (what: string, e: unknown): void => {
+      const line = `${what} failed: ${(e as Error)?.message ?? String(e)}`;
+      console.error(`[kill-all] INCOMPLETE — a worker may still be resumable: ${line}`);
+      incomplete.push(line);
+    };
     const all = this.db.listAllSessions();
     const live = all.filter((s) => s.role === "worker" && s.processState === "live");
-    // @decision e6277d9c — a PARKED worker has no process but still holds a wake that would resume it and spend
-    // tokens: retire it too (retires the worker, cancels its wakes, ends the park epoch). Unlike worker_stop it
-    // does NOT run the stray worktree-process sweep: a parked worker has no process and cannot own a
-    // self-check gate, so that sweep is the only difference.
-    const parked = all.filter((s) => s.role === "worker" && s.processState !== "live" && this.db.isWorkerParked(s.id));
-    for (const w of live) this.pty.stop(w.id, "hard");
-    // Live workers retire first, then parked ones; all of it stays synchronous before the first await (keeps a
-    // wake tick out). Each retire is its own try/catch so one throwing row cannot strand the rest.
-    const liveRetired = live.map((w) => {
-      try { this.retireWorkerSession(w.id, "kill_all_workers"); } catch (e) {
-        console.warn(`[kill-all] retire of live worker ${w.id} failed: ${(e as Error).message}`);
-      }
-      return w;
-    });
-    for (const w of parked) {
-      try { this.retireWorkerSession(w.id, "kill_all_workers"); } catch (e) {
-        console.warn(`[kill-all] retire of parked worker ${w.id} failed: ${(e as Error).message}`);
-      }
+    // @decision 35564f3c — stop and bar the live workers first; nothing that can fail unguarded goes before that.
+    for (const w of live) {
+      try { this.pty.stop(w.id, "hard"); } catch (e) { failed(`stop of live worker ${w.id}`, e); }
     }
-    await Promise.all(liveRetired.map((w) => this.cancelWorkerGateThenSweep(w)));
+    const bar = (id: string): void => {
+      try { this.retireWorkerSession(id, "kill_all_workers"); } catch (e) { failed(`retire of worker ${id}`, e); }
+    };
+    for (const w of live) bar(w.id);
+    const cancelGates = (w: Session): Promise<void> =>
+      this.cancelWorkerGateThenSweep(w).catch((e) => failed(`gate cancel of ${w.id}`, e));
+    // Issued here, awaited last: the selection below must run before the first await, or a wake tick or boot
+    // resume could bring an exited worker up first.
+    const cancellations = live.map(cancelGates);
+    // @decision e6277d9c — a PARKED worker has no process but still holds a wake that would resume it and spend
+    // tokens: retire it too (retires the worker, cancels its wakes, ends the park epoch). The same holds for any
+    // other exited worker an automatic path would resume (35564f3c).
+    for (const id of this.exitedWorkersResumableAutomatically(all, failed)) {
+      bar(id);
+      // A crashed worker's run_gate outlives its process. Only one holding a gate entry is cancelled (and swept).
+      try {
+        const worker = this.gateSemaphore.snapshot().entries.some((g) => g.sessionId === id) ? this.db.getSession(id) : undefined;
+        if (worker) cancellations.push(cancelGates(worker));
+      } catch (e) { failed(`gate lookup of ${id}`, e); }
+    }
+    await Promise.all(cancellations);
     return live.length;
   }
 
@@ -16174,6 +16305,7 @@ export class SessionService {
    */
   private async resumeWorkerInPlace(sessionId: string, taskId: string | null, nudge: string): Promise<"resumed" | "superseded"> {
     const t = this.mcpResumeStopTiming;
+    const killsAtEntry = this.control.killCount(); // before the first await (35564f3c)
     const session = this.db.getSession(sessionId);
     if (!session) throw new Error("session not found");
     // @decision 80c113f7 — dry-run resume()'s cheap structural refusals BEFORE the stop: a resume certain to refuse must never cost the worker its process.
@@ -16260,6 +16392,11 @@ export class SessionService {
         this.stashCarriedForNextResume(sessionId, carried);
       }
       if (this.db.isWorkerParked(sessionId)) throw new Error(`not resumed: the worker was parked while Loom was stopping it.${this.describeUnreplayedCarry(carried)}`);
+      // @decision 35564f3c — a kill-all after the old process exited does not see this row: retire it, never resume.
+      if (this.control.killCount() !== killsAtEntry) {
+        this.retireWorkerSession(sessionId, "kill_all_workers");
+        throw new Error(`not resumed: a kill-all was issued while Loom was restarting it; its worktree and branch are kept.${this.describeUnreplayedCarry(carried)}`);
+      }
       if (parkSnapshot) this.db.applyRateLimitParkSnapshot(sessionId, parkSnapshot); // resume()'s spawn reads the row once
       try {
         this.relinkToRecycleOwner(sessionId, managerId ?? null); // no await between this and resume()
@@ -19717,6 +19854,7 @@ export class SessionService {
     // below) and seed an empty successor — destroying the only carrier of intent. Reject up front, so the
     // old worker stays alive and the manager can re-issue a real handoff (mirrors recycleManager).
     if (!handoffSummary || !handoffSummary.trim()) throw new Error("handoffSummary must not be blank");
+    const killsAtEntry = this.control.killCount(); // before the first await (35564f3c)
     // Opt-in current-plan block — read ASYNC here, BEFORE every check below, so the whole pre-spawn block (the
     // successor/park/claim checks, flush, mutex, hard-stop and sibling sweep) keeps its no-interleaving shape and
     // no new await sits after the predecessor's teardown has begun. null when unset.
@@ -19895,6 +20033,23 @@ export class SessionService {
       // @decision 86102d1e — this covers the mail pin too: a narrow-then-re-widen is within the profile.
       const cur = this.db.getSession(old.id);
       const liveProject = this.db.getProject(old.projectId);
+      // @decision 35564f3c — only a KILL-ALL refuses a replacement; a plain pause lets the recycle finish. The
+      // predecessor is retired as the kill would, and its queue and handoff go to the manager.
+      if (this.control.killCount() !== killsAtEntry) {
+        const error = "worker_recycle refused: a kill-all was issued while this worker was being recycled — no successor was created; the predecessor is stopped and will not resume on its own, and its worktree is kept";
+        try { this.retireWorkerSession(old.id, "kill_all_workers"); } catch (e) {
+          console.warn(`[recycle] retire of killed predecessor ${old.id} failed: ${(e as Error).message}`);
+        }
+        const carriedCounts = this.notifyManagerOfFailedRecycleQueue(ownerSessionId, workerSessionId, taskId, carried, carriedDurable.length);
+        this.db.appendEvent({
+          id: randomUUID(), ts: now, managerSessionId: ownerSessionId, workerSessionId, taskId, kind: "recycle_failed",
+          detail: { recycledFrom: old.id, failedSuccessorId: null, ...carriedCounts, error, handoffSummary },
+        });
+        const quoted = neutraliseLoomFrames(handoffSummary).split("\n").map((l) => `> ${l}`).join("\n");
+        this.enqueueDurableNudge(ownerSessionId, this.db.getSession(ownerSessionId)?.role ?? null,
+          `[loom:recycle-failed] worker ${workerSessionId} (task ${taskId ?? "none"}): ${error}. The handoff you wrote for the successor follows, so it is not lost:\n\n${quoted}`, taskId);
+        throw new Error(error);
+      }
       if (!cur || !liveProject) {
         const error = `worker_recycle: the predecessor's ${cur ? "project" : "session row"} no longer exists — refusing to spawn a successor with unknown grants`;
         // The predecessor is confirmed dead and its queue already flushed: tell the manager, a requeue would drop it.

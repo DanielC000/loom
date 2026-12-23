@@ -998,6 +998,8 @@ async function main(): Promise<void> {
   // protectedIdsFromIntent above); the only NEW behavior is on a genuine crash, where restartIntent is
   // null and this is the ONLY protection these workers get.
   for (const c of crashOrphanedWorkers) { protectedSessionIds.add(c.workerSessionId); protectedSessionIds.add(c.managerSessionId); }
+  // @decision 35564f3c — before listen: a kill-all can arrive before the boot resume below runs.
+  sessions.expectBootResume(protectedSessionIds);
   // Card 5439b7d2: ALSO fold in every session fleet-wide that's currently crash-recovery ELIGIBLE per the
   // ONGOING watchdog's own predicate — not just this boot's own crash victims (crashOrphanedWorkers above).
   // A session whose pty died unexpectedly on a PRIOR, otherwise-healthy daemon instance (already `exited`,

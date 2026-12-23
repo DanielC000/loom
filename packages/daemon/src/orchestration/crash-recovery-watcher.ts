@@ -137,7 +137,7 @@ const lastOfKind = (
  *      incident 22a44352): keyed on `delivered:false` rather than process-death. Only ever a manager.
  * The whole bound (attempt cap + escalation + stability reset) is shared — only the trigger differs.
  */
-const RECOVERY_TRIGGER_KINDS: ReadonlySet<OrchestrationEvent["kind"]> =
+export const RECOVERY_TRIGGER_KINDS: ReadonlySet<OrchestrationEvent["kind"]> =
   new Set<OrchestrationEvent["kind"]>(["session_died", "worker_report_undelivered"]);
 
 const lastTriggerOf = (

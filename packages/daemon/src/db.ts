@@ -11661,6 +11661,10 @@ export class Db {
   cancelWakesForSession(sessionId: string): number {
     return this.db.prepare("DELETE FROM wakes WHERE session_id = ?").run(sessionId).changes;
   }
+  /** Every session with a pending wake. Ids only, so one unreadable row cannot hide the others. */
+  listWakeSessionIds(): string[] {
+    return (this.db.prepare("SELECT DISTINCT session_id FROM wakes").all() as Row[]).map((r) => r.session_id as string);
+  }
   /** Wakes whose wake_at is at/earlier than nowIso — the WakeService's due set. */
   listDueWakes(nowIso: string): Wake[] {
     return (this.db.prepare("SELECT * FROM wakes WHERE wake_at <= ? ORDER BY wake_at").all(nowIso) as Row[]).map(toWake);

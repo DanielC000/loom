@@ -1005,6 +1005,7 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
+  "spawn-late-halt-recheck": 160_000, // card 35564f3c: ~40 real-git worktree cuts across one file. Solo, foreground, direct (no harness), one win32 host: 49s and 65s (n=2, 2026-12-23; the second with the round-2 scenarios) — ~2.45x the max.
   "worktree-reuse-merge-confirm-controls": 300_000, // card 75336269: 2 real solo merge-confirms on real-git worktrees. Solo, foreground: 35s once, 102s once (same file, host load not recorded) — sized ~3x the larger.
   "worktree-reuse-refuses-initializing-residue-merge-confirm": 480_000, // card 75336269: 4 real solo merge-confirms (a trivial gate each) on real-git worktrees. Solo, foreground, single lane: 49s (n=1, 2026-12-23, one host); the same fixture measured 194s once with 7 confirms (before the controls were split out; host load not recorded) — sized off that, ~2.5x.
   "worktree-gc-large-clean-tree": 260_000, // card 69b631b8: writes 21k tracked files + a 20k-directory fixture and runs real-git worktree cuts. Measured solo, foreground, single lane: 107s (n=1, 2026-12-15, one Windows host) — ~2.4x that.

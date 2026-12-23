@@ -217,13 +217,13 @@ try {
   {
     const taskId = "taskD";
     db.insertTask({ id: taskId, projectId: "pP", title: "task D", body: "", columnKey: "todo", position: 4, priority: "p2", createdAt: now, updatedAt: now });
-    // Within spawnWorker, this exact taskId value is passed to db.getTask THREE times: (1) resolving
+    // Within spawnWorker, this exact taskId value is passed to db.getTask FOUR times: (1) resolving
     // taskRef -> exactTask at the top (same string value as taskId here), (2) resolving targetRepo BEFORE
-    // the live-flip, (3) inside the wasted-dispatch advisory AFTER the live-flip/pty.spawn succeeded.
-    // Throwing on the 3rd hits exactly the post-spawn advisory step this case targets.
+    // the live-flip, (3) the late card re-check after the last await (35564f3c), (4) inside the
+    // wasted-dispatch advisory AFTER the live-flip/pty.spawn succeeded. The 4th is this case's target.
     getTaskCallCountForId = 0;
     getTaskThrowConsumed = false;
-    throwOnNthGetTaskCallForId = { id: taskId, n: 3 };
+    throwOnNthGetTaskCallForId = { id: taskId, n: 4 };
     let err, result;
     try { result = await svc.spawnWorker("mgr1", { taskId, agentId: "agentDev", kickoffPrompt: "GO" }); } catch (e) { err = e; }
     if (result?.worktreePath) worktrees.push(result.worktreePath);
