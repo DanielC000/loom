@@ -6,20 +6,13 @@
 /** Daemon-wide. Two, so that one hung read leaves the other worktrees a slot. */
 const MAX_READS_IN_FLIGHT = 2;
 
+import { scrub } from "./provision-mask.js";
+
 /** A walk must end here: its own bound passed, or a folder it needs has stalled. `message` is the reason. */
 export class PlanStopped extends Error {}
 
 /** `op` reads `folder` itself or a file directly in it. */
 export type Read = <T>(folder: string, op: () => Promise<T>) => Promise<T>;
-
-/** Text from outside the worktree headed for a log: no control characters, no URL or token credentials. */
-export function scrub(text: string): string {
-  return text
-    // line separators and bidirectional overrides too: either can disguise what a line says
-    .replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, "")
-    .replace(/\/\/[^/\s"']*@/g, "//***@")
-    .replace(/(_authToken|_auth|_password)(\s*=\s*)\S+/gi, "$1$2***");
-}
 
 interface Flight { folder: string; hung: boolean }
 

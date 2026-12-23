@@ -2,7 +2,8 @@ import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { readBoundedRegularFile } from "../fs-bounded-read.js";
-import { PlanStopped, scrub, type Read } from "./provision-reads.js";
+import { scrub } from "./provision-mask.js";
+import { PlanStopped, type Read } from "./provision-reads.js";
 
 /**
  * What a `.npmrc` in a folder ABOVE a worktree does to yarn 1 that asking yarn does not show

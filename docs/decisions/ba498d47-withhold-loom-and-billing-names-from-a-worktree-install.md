@@ -25,7 +25,7 @@ An install and a build run the repository's own scripts. Reproduced offline with
 
 - On win32 `NoDefaultCurrentDirectoryInExePath=1` is set, replacing any spelling of the name.
 - On every platform relative and empty `PATH` entries are dropped. win32 counts as absolute only a drive with a separator (`C:\x`) and a UNC or device path (`\\server\share`, `\\?\C:\x`); drive-relative (`C:x`), root-relative (`\x`, `/x`) and plain entries are relative. POSIX: a leading `/`. A quoted win32 entry may hold `;` and is kept as written; one with an unmatched quote is dropped with what it swallows. Of several spellings of `PATH` one is left, the one Node's spawn picks (the first in sorted order).
-- **An absolute entry that is the worktree or inside it is dropped too** (`installEnv`, the environment every install and build starts with), compared as written and with links resolved: its programs are the repository's. An entry that cannot be resolved is dropped. All entries share one 10 s bound, so none is dropped for waiting on a free thread; when the bound leaves no entry, the refusal says so. Not seen: an alias `realpath` does not map, such as a UNC loopback path.
+- **An absolute entry that is the worktree or inside it is dropped too** (`installEnv`, the environment every install and build starts with), compared as written and with links resolved, a folder that is not there yet by where it would be (`55071a06`): its programs are the repository's. An entry that cannot be resolved is dropped. All entries share one 10 s bound, so none is dropped for waiting on a free thread; when the bound leaves no entry, the refusal says so. Not seen: an alias `realpath` does not map, such as a UNC loopback path.
 - **With nothing absolute left, nothing runs** and the install is logged FAILED. An empty `PATH` must never reach a POSIX shell, which reads it as the current directory.
 - **Two side effects reach the repository's own scripts**, which inherit this environment: on Windows `foo.bat` without `.\` no longer resolves from the current directory, and a tool reachable only through a relative `PATH` entry is not found.
 
@@ -40,9 +40,9 @@ One rule for npm, pnpm and yarn, checked before any command (`linkedInstallReaso
 - a `node_modules` anywhere in the worktree is a symlink or junction (dangling included), or cannot be checked;
 - a linked DIRECTORY has its real target outside the worktree or inside `.git`;
 - a link cannot be resolved for any reason but being dangling, or a directory cannot be listed;
-- a root `package.json`, `package-lock.json`, `npm-shrinkwrap.json`, `pnpm-lock.yaml`, `yarn.lock`, `pnpm-workspace.yaml`, `.yarnrc` or `.yarnrc.yml` is a link that leads outside or into `.git`, there or not: `npm install` writes its lockfile through a link.
+- a file named as one of `ROOT_FILES` (the manifest, lockfiles, workspace file, rc files, and the PnP, state, cache and error files yarn writes: `55071a06`), in the root or in any folder the walk lists, is a link that leads outside or into `.git`, there or not: `npm install` writes its lockfile through a link.
 
-A linked directory that stays inside the worktree is allowed, one into `node_modules` included, so a repository that links into `node_modules` installs again and not only once. What such a link leads to is then walked too: the walk does not otherwise enter a `node_modules`, and pnpm and yarn wrote outside through a member that was a link into one with a linked `node_modules` behind it. A linked file below the root does not refuse. A linked root `node_modules` also does not read as intact.
+A linked directory that stays inside the worktree is allowed, one into `node_modules` included, so a repository that links into `node_modules` installs again and not only once. What such a link leads to is then walked too: the walk does not otherwise enter a `node_modules`, and pnpm and yarn wrote outside through a member that was a link into one with a linked `node_modules` behind it. A linked file of any other name does not refuse. A linked root `node_modules` also does not read as intact.
 
 **The walk always runs**: every directory once, never into `.git` or a `node_modules` (but for the case above), never following a link while walking. It is bounded by 50,000 directories and 15 s, three listings at a time; past a bound it refuses, naming the bound and the number reached. Measured on Windows, warm: about 30 ms for this repository (277 directories), about 210 ms for 4,001 directories holding 16,000 files.
 
@@ -54,7 +54,7 @@ A linked directory that stays inside the worktree is allowed, one into `node_mod
 
 **A custom modules folder** (pnpm `modulesDir`, yarn's `--modules-folder` in the worktree's own `.yarnrc`) is not named `node_modules`. When it is a link leading outside, the directory rule refuses it; both wrote through it unchecked.
 
-**A dangling link** that is not one of the root files is allowed. No install created its target in probes with directory junctions (member, `packages/`, `file:` dependency, `node_modules`, pnpm `modulesDir`, `virtualStoreDir` and `store-dir`, yarn's modules and cache folders, npm's cache). A write does follow a dangling FILE link, which is why the root files are checked.
+**A dangling link** that is not named as one of `ROOT_FILES` is allowed. No install created its target in probes with directory junctions (member, `packages/`, `file:` dependency, `node_modules`, pnpm `modulesDir`, `virtualStoreDir` and `store-dir`, yarn's modules and cache folders, npm's cache). A write does follow a dangling FILE link, which is why those files are checked.
 
 **Accepted refusals**, rare and visible in the log: a build-output link that leads outside (`bazel-out`, a nix `result`), and a linked `node_modules` in a directory that is no member.
 
@@ -69,9 +69,7 @@ A linked directory that stays inside the worktree is allowed, one into `node_mod
 
 ## How Rust differs
 
-- It resolves an absolute program path from `PATH` and runs no shell of its own, so it needs no `NoDefaultCurrentDirectoryInExePath`. Of several spellings of `PATH` it takes the last.
-- It passes `CODEX_HOME`.
-- It checks only the root's `node_modules`.
+The port's differences are listed in its record `6e24e0f4`.
 
 ## Named gaps
 

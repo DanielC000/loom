@@ -187,7 +187,8 @@ for (const name of ROOT_NAMES) {
   fs.rmSync(path.join(fixture.dir, name), { force: true });
   junction(fixture.dir, name, path.join(base, "not-there", name));
   check(`${name} a dangling link leading outside refuses`,
-    (await linkedInstallReason(fixture.dir)) === `${name} is a link that leads outside the worktree or into .git`);
+    (await linkedInstallReason(fixture.dir))
+      === `${name} is a link that leads outside the worktree or into .git; remove it or point it inside the worktree`);
 }
 {
   const kept = worktree("npm");

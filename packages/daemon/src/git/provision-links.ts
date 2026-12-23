@@ -8,6 +8,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { scrub } from "./provision-mask.js";
 
 /** How many directories the walk may list, and how long the whole check may take, before it gives up. */
 export const LINK_WALK_MAX_DIRS = 50_000;
@@ -16,10 +17,17 @@ export const LINK_WALK_TIMEOUT_MS = 15_000;
 const LINK_WALK_PARALLEL = 3;
 /** win32 and macOS file systems do not tell `Node_Modules` from `node_modules`. */
 const FOLDS_CASE = process.platform !== "linux";
-/** What a manager may rewrite beside the manifest: a link among these is written THROUGH. */
+/**
+ * What a manager may rewrite: a link among these is written THROUGH, at the root or in any folder the walk
+ * lists. The second line is what yarn 1.22.22 (`.pnp.js`) and yarn 4.14.1 (the rest) write; the third is what
+ * yarn 1.22.19 writes on a crash and every yarn 1.22 with `enable-meta-folder`, and `.pnpm-debug.log` what
+ * pnpm 5 writes on a failed install (card 55071a06).
+ */
 const ROOT_FILES = [
   "package.json", "package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "yarn.lock",
   "pnpm-workspace.yaml", ".yarnrc", ".yarnrc.yml",
+  ".pnp.js", ".pnp.cjs", ".pnp.loader.mjs", ".pnp.data.json", ".yarn/install-state.gz", ".yarn/cache/.gitignore",
+  "yarn-error.log", ".yarn-meta/.yarn-integrity", ".pnpm-debug.log",
 ];
 /** As many link hops as POSIX systems commonly follow before they answer ELOOP. */
 const MAX_LINK_HOPS = 40;
@@ -48,16 +56,23 @@ function leadsOut(target: string, realRoot: string): boolean {
   return inside.split(path.sep).some((part) => part === ".." || folded(part) === ".git");
 }
 
-/** Where a write through the dangling link `file` would land: every link on the way followed, a component at a
- *  time as the system does, and what is not there appended as written. */
-async function danglingDestination(file: string): Promise<string> {
+/** Where the absolute path `file` leads, there or not: every link on the way followed, a component at a time as
+ *  the system does (`link/..` is the parent of what the link names), and what is not there appended as written.
+ *  `passed` collects every place the path can be turned away from: each link followed, and each folder a `..`
+ *  leaves, both spelled as the file system spells the folders above them. */
+export async function linkDestination(file: string, passed?: string[]): Promise<string> {
   let at = path.parse(file).root;
   const rest = segments(file.slice(at.length));
+  const spelled = (dir: string): Promise<string> => fs.promises.realpath(dir).catch(() => dir);
   let hops = 0;
   while (rest.length > 0) {
     const name = rest.shift()!;
     if (name === ".") continue;
-    if (name === "..") { at = path.dirname(at); continue; }
+    if (name === "..") {
+      passed?.push(await spelled(at));
+      at = path.dirname(at);
+      continue;
+    }
     const next = path.join(at, name);
     let linked = false;
     try {
@@ -66,6 +81,7 @@ async function danglingDestination(file: string): Promise<string> {
       if (!isAbsent(errorCode(err))) throw err;
     }
     if (!linked) { at = next; continue; }
+    passed?.push(path.join(await spelled(at), name));
     if (++hops > MAX_LINK_HOPS) throw Object.assign(new Error("too many links"), { code: "ELOOP" });
     const text = (await fs.promises.readlink(next)).replace(/^\\\\\?\\(?=[a-z]:)/i, "");
     const top = path.parse(text).root;
@@ -78,30 +94,45 @@ async function danglingDestination(file: string): Promise<string> {
     try {
       return path.join(await fs.promises.realpath(at), ...tail);
     } catch (err) {
-      if (!isAbsent(errorCode(err)) || path.dirname(at) === at) throw err;
+      if (!isAbsent(errorCode(err))) throw err;
+      if (path.dirname(at) === at) return path.join(at, ...tail); // a drive that is not there
       tail.unshift(path.basename(at));
       at = path.dirname(at);
     }
   }
 }
 
-/** Why one of {@link ROOT_FILES} forbids an install: it is a link whose target, there or not, leads out. */
+/** Why `file`, one of {@link ROOT_FILES}, forbids an install: it is a link whose target, there or not, leads
+ *  out. Null when it is absent or anything else. */
+async function linkedFileReason(file: string, shown: string, realRoot: string): Promise<string | null> {
+  try {
+    if (!(await fs.promises.lstat(file)).isSymbolicLink()) return null;
+    const target = await fs.promises.realpath(file).catch((err: unknown) => {
+      if (!isAbsent(errorCode(err))) throw err;
+      return linkDestination(file);
+    });
+    return leadsOut(target, realRoot)
+      ? `${shown} is a link that leads outside the worktree or into .git; remove it or point it inside the worktree`
+      : null;
+  } catch (err) {
+    const code = errorCode(err);
+    return isAbsent(code) ? null : `${shown} could not be checked (${code})`;
+  }
+}
+
+/** The root's own {@link ROOT_FILES}, by name: this also sees one below a `.yarn` that is itself a link. */
 async function rootFileReason(root: string, realRoot: string): Promise<string | null> {
   for (const name of ROOT_FILES) {
-    const file = path.join(root, name);
-    try {
-      if (!(await fs.promises.lstat(file)).isSymbolicLink()) continue;
-      const target = await fs.promises.realpath(file).catch((err: unknown) => {
-        if (!isAbsent(errorCode(err))) throw err;
-        return danglingDestination(path.join(realRoot, name));
-      });
-      if (leadsOut(target, realRoot)) return `${name} is a link that leads outside the worktree or into .git`;
-    } catch (err) {
-      const code = errorCode(err);
-      if (!isAbsent(code)) return `${name} could not be checked (${code})`;
-    }
+    const reason = await linkedFileReason(path.join(root, name), name, realRoot);
+    if (reason) return reason;
   }
   return null;
+}
+
+/** Is `file` named as one of {@link ROOT_FILES} is, in whatever folder? */
+function isWrittenFile(file: string): boolean {
+  const full = folded(file.replaceAll("\\", "/"));
+  return ROOT_FILES.some((name) => full.endsWith(`/${folded(name)}`));
 }
 
 /** What a link the walk met means: `reason` forbids an install; `walk` is a directory it leads to that the
@@ -130,8 +161,9 @@ export interface LinkWalkBounds {
 
 /**
  * Why an install must not run in `root`, or null when the whole tree was seen. In order: the root's own
- * `node_modules`, the root's manifest and lockfiles, then every directory under it, never entering `.git` or a
- * `node_modules` (unless a link leads into one) and never following a link while walking.
+ * `node_modules`, the root's {@link ROOT_FILES}, then every directory under it, never entering `.git` or a
+ * `node_modules` (unless a link leads into one) and never following a link while walking; a link named as one
+ * of those files is judged in every folder listed.
  */
 export async function linkedInstallReason(root: string, bounds: LinkWalkBounds = {}): Promise<string | null> {
   const maxDirs = bounds.maxDirs ?? LINK_WALK_MAX_DIRS;
@@ -143,8 +175,9 @@ export async function linkedInstallReason(root: string, bounds: LinkWalkBounds =
   let active = 0;
   let over = false;
 
-  const shown = (file: string): string => path.relative(file.startsWith(realRoot + path.sep) ? realRoot : root, file)
-    .replaceAll("\\", "/") || ".";
+  // a name from the worktree goes into a log line: it may not hold a line break or a control character
+  const shown = (file: string): string => scrub(path.relative(file.startsWith(realRoot + path.sep) ? realRoot : root, file)
+    .replaceAll("\\", "/")) || ".";
 
   async function visit(dir: string): Promise<string | null> {
     let entries: fs.Dirent[];
@@ -164,6 +197,9 @@ export async function linkedInstallReason(root: string, bounds: LinkWalkBounds =
         const { reason, walk } = await judgeLink(full, shown(full), realRoot);
         if (reason) return reason;
         if (walk && !reached.has(walk)) { reached.add(walk); queue.push(walk); }
+        // a workspace member's lockfile or state file is written through as the root's is
+        const written = isWrittenFile(full) ? await linkedFileReason(full, shown(full), realRoot) : null;
+        if (written) return written;
       } else if (name !== ".git" && entry.isDirectory()) {
         queue.push(full);
       }

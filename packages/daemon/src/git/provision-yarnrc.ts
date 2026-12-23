@@ -2,7 +2,8 @@ import fsp from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { readBoundedRegularFile } from "../fs-bounded-read.js";
-import { PlanStopped, scrub, type Read } from "./provision-reads.js";
+import { scrub } from "./provision-mask.js";
+import { PlanStopped, type Read } from "./provision-reads.js";
 
 /**
  * Which yarn settings from outside the worktree are let through. A yarn rc file above it, or a user-level one,

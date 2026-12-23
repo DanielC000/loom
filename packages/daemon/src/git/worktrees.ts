@@ -23,7 +23,7 @@ import { askedSettingsReason, managerCommand, type Ask, type AskResult } from ".
 import { linkedInstallReason, linkedNodeModulesReason } from "./provision-links.js";
 import { installEnv, planProvision, provisionEnv, type PackageManager } from "./provision-root.js";
 import { isPassedToInstall } from "./provision-npm-env.js";
-import { scrub } from "./provision-reads.js";
+import { scrub, scrubLines } from "./provision-mask.js";
 import { killGateProcessTree } from "../orchestration/gate-runner.js";
 import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-plan.js";
 import { inProgressOpName, inProgressOpRemedy, type GitOperation, type InProgressGitOp } from "./in-progress-op.js";
@@ -770,11 +770,15 @@ export function appendTail(tail: string, chunk: Buffer | string): string {
   return next.length > OUTPUT_TAIL_MAX_CHARS ? next.slice(next.length - OUTPUT_TAIL_MAX_CHARS) : next;
 }
 
-/** Format a captured output tail for inclusion in a failure `reason` — empty string when nothing was
- *  captured (e.g. the child errored before producing any output), so a clean failure message doesn't
- *  grow a dangling empty section. Exported for direct unit coverage alongside {@link appendTail}. */
+/** Format a captured output tail for inclusion in a failure `reason`, credentials masked — empty string when
+ *  nothing was captured (e.g. the child errored before producing any output), so a clean failure message
+ *  doesn't grow a dangling empty section. Exported for direct unit coverage alongside {@link appendTail}. */
 export function formatTail(tail: string): string {
-  return tail.trim() ? `\n--- output tail ---\n${tail.trim()}` : "";
+  // a full ring has cut its first line, which may have lost the `scheme://` or the key that marks a secret
+  const cut = tail.length >= OUTPUT_TAIL_MAX_CHARS;
+  const kept = scrubLines(cut ? tail.slice(tail.indexOf("\n") + 1 || tail.length) : tail).trim();
+  const shown = kept || (cut && tail.trim() ? "(a cut line was withheld)" : "");
+  return shown ? `\n--- output tail ---\n${shown}` : "";
 }
 
 /** How long a timed-out install's process tree is given to be gone before the spawn goes on without proof. */
@@ -1084,8 +1088,10 @@ function logProvisionFailure(stage: "install" | "build", manager: PackageManager
   const consequence = stage === "install"
     ? "the worker will install its own dependencies before it can build"
     : "the worker will build sibling workspace packages (e.g. a monorepo's shared package) itself before its gate can pass";
+  // no line of a reason may start a log line of its own: a child's output could pass for one of ours
+  const shown = scrubLines(reason).replaceAll("\n", "\n  | ");
   // eslint-disable-next-line no-console
-  console.error(`[worktree:provision:FAILED] ${manager} ${stage} for ${worktreePath} started ${new Date(startedAt).toISOString()} ended ${new Date(endedAt).toISOString()} (${endedAt - startedAt}ms) — did not complete — ${consequence}.\nReason: ${reason}`);
+  console.error(`[worktree:provision:FAILED] ${manager} ${stage} for ${worktreePath} started ${new Date(startedAt).toISOString()} ended ${new Date(endedAt).toISOString()} (${endedAt - startedAt}ms) — did not complete — ${consequence}.\nReason: ${shown}`);
 }
 
 /**

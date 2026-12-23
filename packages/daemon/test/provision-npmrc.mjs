@@ -65,7 +65,8 @@ process.env.PATH = `${bin}${path.delimiter}${process.env.PATH}`;
 const { planProvision, provisionEnv, installEnv } = await import("../dist/git/provision-root.js");
 const { npmrcAboveRefusal } = await import("../dist/git/provision-npmrc.js");
 const { askedSettingsReason, plainAnswer, staysInWorktree } = await import("../dist/git/provision-ask.js");
-const { PlanStopped, scrub } = await import("../dist/git/provision-reads.js");
+const { PlanStopped } = await import("../dist/git/provision-reads.js");
+const { scrub } = await import("../dist/git/provision-mask.js");
 const { isPassedToInstall } = await import("../dist/git/provision-npm-env.js");
 const { provisionWorktreeDeps } = await import("../dist/git/worktrees.js");
 

@@ -4,9 +4,11 @@ import { readBoundedRegularFile } from "../fs-bounded-read.js";
 import { isAnthropicSpawnEnvKey } from "../pty/anthropic-env-key.js";
 import { isOpenAiSpawnEnvKey } from "../pty/resolve-bin.js";
 import { isAlwaysScrubbedEnvKey, isClaudeConfigDirEnvKey } from "../pty/spawn-env-scrub.js";
+import { linkDestination } from "./provision-links.js";
 import { isPassedToInstall, isYarnProtection, RESTATED_DEFAULTS } from "./provision-npm-env.js";
 import { npmrcAboveRefusal } from "./provision-npmrc.js";
-import { gatedReader, PlanStopped, scrub, type Read } from "./provision-reads.js";
+import { scrub } from "./provision-mask.js";
+import { gatedReader, PlanStopped, type Read } from "./provision-reads.js";
 import { isHarmlessYarnVariable, yarnRcRefusal, yarnUserRcFiles, yarnUserRcRefusal } from "./provision-yarnrc.js";
 
 /**
@@ -203,28 +205,49 @@ const searchPathKeys = (env: NodeJS.ProcessEnv, platform: string): string[] =>
 export const PATH_RESOLVE_TIMEOUT_MS = 10_000;
 const LATE = Symbol("late");
 
-/** `file` with links resolved; as given when there is nothing there; null when that cannot be found out;
- *  {@link LATE} when `deadline` came first. */
-function resolved(file: string, deadline: Promise<typeof LATE>): Promise<string | null | typeof LATE> {
-  const answer = fsp.realpath(file)
-    .catch((err: NodeJS.ErrnoException) => (err.code === "ENOENT" || err.code === "ENOTDIR" ? file : null));
+/** Every place the absolute path `file` passes on its way ({@link linkDestination}), and last where it leads,
+ *  there or not; null when that cannot be found out; {@link LATE} when `deadline` came first. */
+function resolved(file: string, deadline: Promise<typeof LATE>): Promise<string[] | null | typeof LATE> {
+  // @decision 55071a06 — never take a path with nothing at it as written: a folder an install has yet to make, or
+  // a dangling link, may lead into the worktree. And never judge only where it ends: a link or `..` inside the
+  // worktree that leads out again is the repository's to replace.
+  const answer = (async (): Promise<string[]> => {
+    const there = await fsp.realpath(file).catch((err: NodeJS.ErrnoException) => {
+      if (err.code !== "ENOENT" && err.code !== "ENOTDIR") throw err;
+      return null;
+    });
+    const passed: string[] = [];
+    const led = await linkDestination(file, passed);
+    return [...passed, there ?? led];
+  })().catch(() => null);
   return Promise.race([answer, deadline]);
 }
 
-/** Is `entry` the worktree or inside it, as written or once links are resolved? */
+/** `entry` as cmd.exe reads it: Windows drops the dots and spaces that end a name, in any part of a path. */
+const asTheShellReads = (entry: string): string => entry.split(/[\\/]/)
+  .map((name) => (name === "." || name === ".." ? name : name.replace(/[. ]+$/, ""))).join("\\");
+
+/** Is `entry` the worktree or inside it, or does it pass through it, as written or once links are resolved? */
 async function placeInWorktree(
   entry: string, roots: string[], platform: string, deadline: Promise<typeof LATE>,
 ): Promise<"inside" | "outside" | "unknown" | "late"> {
-  const plain = path.resolve(entry.replace(/^\\\\\?\\(?=[a-z]:)/i, ""));
-  const real = await resolved(plain, deadline);
-  if (real === LATE) return "late";
-  if (real === null) return "unknown";
-  const fold = (file: string): string => (platform === "win32" ? file.toLowerCase() : file);
-  const inside = [plain, real].some((candidate) => roots.some((root) => {
+  const written = entry.replace(/^\\\\\?\\(?=[a-z]:)/i, "");
+  const plain = path.resolve(written);
+  // `plain` drops `..` by its spelling, as Windows does; POSIX follows the link before it first
+  const forms = [...new Set([
+    plain, written, ...(platform === "win32" ? [path.resolve(asTheShellReads(written))] : []),
+  ])];
+  const ways = await Promise.all(forms.map((form) => resolved(form, deadline)));
+  if (ways.includes(LATE)) return "late";
+  const places = [...forms, ...ways.flatMap((way) => (Array.isArray(way) ? way : []))];
+  // Windows and macOS do not tell `WT` from `wt`
+  const fold = (file: string): string => (platform === "linux" ? file : file.toLowerCase());
+  const inside = places.some((candidate) => roots.some((root) => {
     const from = path.relative(fold(root), fold(candidate));
     return from !== ".." && !from.startsWith(`..${path.sep}`) && !path.isAbsolute(from);
   }));
-  return inside ? "inside" : "outside";
+  if (inside) return "inside";
+  return ways.includes(null) ? "unknown" : "outside";
 }
 
 /** Did {@link provisionEnv} leave anything to find a program on? */
@@ -249,7 +272,7 @@ export async function installEnv(
     const deadline = new Promise<typeof LATE>((resolve) => { timer = setTimeout(() => resolve(LATE), timeoutMs); });
     const root = path.resolve(worktreePath);
     const realRoot = await resolved(root, deadline);
-    const roots = typeof realRoot === "string" ? [root, realRoot] : [root];
+    const roots = Array.isArray(realRoot) ? [root, realRoot.at(-1)!] : [root];
     // splits what `absoluteSearchPath` already filtered, so a quoted `;` stays inside its entry
     const entries = platform === "win32" ? (env[key].match(/(?:"[^"]*"|[^;"])+/g) ?? []) : env[key].split(":");
     const places = await Promise.all(entries.map((entry) =>

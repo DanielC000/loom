@@ -1,6 +1,6 @@
 # 4b4d0194: keep a setting from outside a worktree from steering its install
 
-Scope: `git/provision-ask.ts`, `git/provision-npm-env.ts`, `git/provision-npmrc.ts`, `provisionEnv`, `installEnv` and `walk` (`git/provision-root.ts`), the questions and the withheld-names log line in `provisionWorktreeDeps`, and `scrub` (`git/provision-reads.ts`). Follows `4339f94a`.
+Scope: `git/provision-ask.ts`, `git/provision-npm-env.ts`, `git/provision-npmrc.ts`, `provisionEnv`, `installEnv` and `walk` (`git/provision-root.ts`), the questions and the withheld-names log line in `provisionWorktreeDeps`, and `scrub` (`git/provision-mask.ts`). Follows `4339f94a`.
 
 ## Why
 
