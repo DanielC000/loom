@@ -372,9 +372,11 @@ for (const rowReferencesPath of [true, false]) {
   fs.writeFileSync(path.join(target, "WORK.txt"), "partial");
   const child = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"], { cwd: target, stdio: "ignore", windowsHide: true });
   const childPid = child.pid;
+  const attempt = () => createWorktree(repo, "projB2", "task-b2", {}, undefined, undefined, {}).then((i) => ({ i }), (e) => ({ e }));
+  const healed = (r) => !!r.i?.setAsideWorktree && fs.existsSync(path.join(r.i.setAsideWorktree, "WORK.txt")) && !fs.existsSync(lockFile(repo, target));
+  const why = (r) => r.e?.message?.split("\n")[0]?.slice(0, 120) ?? "none";
   try {
     check("(B2) setup: a child process holds the residue dir as its cwd", typeof childPid === "number");
-    const attempt = () => createWorktree(repo, "projB2", "task-b2", {}, undefined, undefined, {}).then((i) => ({ i }), (e) => ({ e }));
     const first = await attempt();
     if (process.platform === "win32") {
       check(`(B2) spawn 1 is REFUSED (rename failed; err: ${first.e?.message?.split("\n")[0]?.slice(0, 120) ?? "none"})`, !!first.e && !first.i);
@@ -382,15 +384,19 @@ for (const rowReferencesPath of [true, false]) {
       const second = await attempt();
       check("(B2) spawn 2 is ALSO refused — the residue is never silently reused", !!second.e && !second.i && fs.existsSync(lockFile(repo, target)) && fs.existsSync(path.join(target, "WORK.txt")));
     } else {
-      console.log("SKIP  (B2) a cwd-held dir renames fine off win32 — the refusal legs run on the owner's Windows host only");
+      // A cwd-held dir renames off win32, so spawn 1 already heals.
+      check(`(B2) spawn 1 heals despite the cwd holder and sets the residue aside (err: ${why(first)})`, healed(first));
+      console.log("SKIP  (B2) the refusal legs need a rename a cwd holder can block — win32 only");
     }
   } finally {
     try { process.kill(childPid); } catch { /* already gone */ }
     // Probe able to see a live process: signal 0 throws ESRCH once the captured pid is gone.
     await until(() => { try { process.kill(childPid, 0); return false; } catch { return true; } }, 10_000);
   }
-  const third = await createWorktree(repo, "projB2", "task-b2", {}, undefined, undefined, {}).then((i) => ({ i }), (e) => ({ e }));
-  check(`(B2) once the dir is free the heal succeeds and sets it aside (err: ${third.e?.message?.split("\n")[0]?.slice(0, 120) ?? "none"})`, !!third.i && !!third.i.setAsideWorktree && fs.existsSync(path.join(third.i.setAsideWorktree, "WORK.txt")) && !fs.existsSync(lockFile(repo, target)));
+  if (process.platform === "win32") { // elsewhere spawn 1 already healed; there is nothing left to set aside
+    const third = await attempt();
+    check(`(B2) once the dir is free the heal succeeds and sets it aside (err: ${why(third)})`, healed(third));
+  }
 }
 
 console.log(failures === 0 ? "\n✅ ALL PASS" : `\n❌ ${failures} FAILURE(S).`);

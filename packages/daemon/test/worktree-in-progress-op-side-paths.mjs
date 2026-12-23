@@ -6,6 +6,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 // Run: 1) pnpm build, 2) node packages/daemon/test/worktree-in-progress-op-side-paths.mjs
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { useOwnLoomHome, mkdtempManaged } from "./_tmp-fixture.mjs";
 import { settleTracked } from "./_settle-tracked.mjs";
 
@@ -204,7 +205,9 @@ for (const op of ["merge", "rebase", "cherry-pick", "revert", "sequencer"]) {
   const [s] = await cleanRepo(["w.txt"]);
   const kept = pauseRebaseWithCommit(s.wt);
   git(s.wt, "rebase --quit");
-  check("(remedy, rebase) after --quit no branch holds the new commit", git(s.wt, `branch --contains ${kept.head} --format=%(refname)`).split("\n").every((l) => !l.startsWith("refs/heads/")));
+  // argv, not the string helper: /bin/sh rejects the parentheses in `%(refname)`.
+  const holders = execFileSync("git", ["branch", "--contains", kept.head, "--format=%(refname)"], { cwd: s.wt, encoding: "utf8" });
+  check("(remedy, rebase) after --quit no branch holds the new commit", holders.split("\n").every((l) => !l.startsWith("refs/heads/")));
 }
 
 // ── 7. the other removal callers, with an open operation ──

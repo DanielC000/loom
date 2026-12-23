@@ -61,10 +61,25 @@ for (const role of ["worker", "manager", "platform"]) {
   db.insertAgent({ id: `a-${role}`, projectId: "pR", name: `agent ${role}`, startupPrompt: "P", position: 0, profileId: `prof-${role}` });
 }
 db.insertAgent({ id: "a-mcp", projectId: "pR", name: "mcp target", startupPrompt: "P", position: 1, profileId: null });
+// An end-user install (LOOM_DEV unset) lets only the setup home's Lead hold the platform role.
+db.insertProject({ id: "pS", name: "Platform", repoPath: repo, vaultPath: repo, config: base, createdAt: now, archivedAt: null, reserved: true });
+db.insertAgent({ id: "a-lead", projectId: "pS", name: "Platform", startupPrompt: "P", position: 0, profileId: "prof-platform" });
+db.setMeta("setup.homeProjectId", "pS");
+db.setMeta("setup.platformLeadAgentId", "a-lead");
 
-const setProject = (v) => db.setProjectConfig("pR", v === "inherit" ? base : { ...base, remoteControl: v });
+const setProject = (v) => { for (const p of ["pR", "pS"]) db.setProjectConfig(p, v === "inherit" ? base : { ...base, remoteControl: v }); };
 const setAgent = (v, id = "a-worker") => db.updateAgent(id, { remoteControl: v });
-const setBoth = (agent, project) => { for (const id of ["a-worker", "a-manager", "a-platform", "a-assistant"]) setAgent(agent, id); setProject(project); };
+const setBoth = (agent, project) => { for (const id of ["a-worker", "a-manager", "a-platform", "a-lead", "a-assistant"]) setAgent(agent, id); setProject(project); };
+// isLoomDev() reads the env live; run `fn` as one kind of install, then restore the ambient value.
+const asInstall = async (dev, fn) => {
+  const ambient = process.env.LOOM_DEV;
+  process.env.LOOM_DEV = dev ? "1" : "0";
+  try { return await fn(); } finally {
+    if (ambient === undefined) delete process.env.LOOM_DEV; else process.env.LOOM_DEV = ambient;
+  }
+};
+// [install, agent, project] a platform-lead recycle is legitimate for on each.
+const LEADS = [["dev", "a-platform", "pR"], ["end-user", "a-lead", "pS"]];
 
 let n = 0;
 const seed = (role, agentId, extra = {}) => {
@@ -174,7 +189,7 @@ try {
     const worker = await svc.spawnWorker(boss, { taskId, agentId: "a-worker", kickoffPrompt: "KICK" });
     worktrees.push(worker.worktreePath);
     const mgr = seed("manager", "a-manager");
-    const lead = seed("platform", "a-platform");
+    const leads = LEADS.map(([install, agentId, projectId]) => [install, seed("platform", agentId, { projectId })]);
     const solo = seed("worker", "a-worker");
     check(`(4) ${want}: a spawned worker pins it and the spawn path reads it`, pinOf(worker.id) === want && readOf(worker.id) === want);
 
@@ -188,8 +203,10 @@ try {
     check(`(4) ${label}: worker recycle successor pins ${now2}`, pinOf(w2.id) === now2 && readOf(w2.id) === now2);
     const m2 = await svc.recycleManager(mgr, "handoff");
     check(`(4) ${label}: manager recycle successor pins ${now2}`, pinOf(m2.id) === now2 && readOf(m2.id) === now2);
-    const l2 = await svc.recyclePlatformLead(lead, "handoff");
-    check(`(4) ${label}: platform-lead recycle successor pins ${now2}`, pinOf(l2.id) === now2 && readOf(l2.id) === now2);
+    for (const [install, lead] of leads) {
+      const l2 = await asInstall(install === "dev", () => svc.recyclePlatformLead(lead, "handoff"));
+      check(`(4) ${label}: platform-lead recycle successor pins ${now2} (${install} install)`, pinOf(l2.id) === now2 && readOf(l2.id) === now2);
+    }
     await svc.recycleCompanion(companion);
     check(`(4) ${label}: companion recycle re-pins its row to ${now2}`, pinOf(companion) === now2 && readOf(companion) === now2);
     resumable(solo);
@@ -204,6 +221,10 @@ try {
   for (const wt of worktrees) { try { await removeWorktree(repo, wt); } catch { /* best-effort */ } }
 }
 setBoth("inherit", "inherit");
+// Without this the end-user legs above could be running as a dev install.
+const stray = seed("platform", "a-platform");
+const refused = await asInstall(false, () => svc.recyclePlatformLead(stray, "handoff").then(() => "", (e) => e.message));
+check("(4) CONTROL: an end-user install refuses to recycle a Lead outside the setup home", /restricted to the seeded/.test(refused));
 
 // ============ (5) human-only ============
 for (const v of SETTINGS) check(`(5) the human validator accepts ${v}`, validateProjectConfigOverride({ remoteControl: v }).ok === true);
