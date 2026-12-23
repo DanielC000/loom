@@ -3,7 +3,8 @@ import { randomBytes } from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
-import { resolveGitMainCheckoutRootSync } from "../git/repo-lock.js";
+import { resolveGitMainCheckoutRootSync, resolveGitToplevelSync } from "../git/repo-lock.js";
+import { checkCommondirTrust } from "../git/bounded.js";
 import { normForCompare, containmentForms } from "../git/worktrees.js";
 import { WORKTREES_DIR } from "../paths.js";
 import { CLAUDE_DOCTRINE_DIR } from "./claude-dirname.js";
@@ -149,6 +150,38 @@ export function claudeCliProjectKey(dir: string): string {
   try {
     const root = gitMainCheckoutRootResolverImpl(dir);
     return root ? root.replace(/\\/g, "/") : plainKey;
+  } catch {
+    return plainKey;
+  }
+}
+
+/**
+ * {@link claudeCliProjectKey}, but the result is only ever one of two DAEMON-chosen strings: the daemon's
+ * own `trustedMainRoot`, or the PLAIN spawn-cwd key. Nothing derived from the worker-writable tree
+ * (pointer text, an ancestor `.git`, a junction alias, a case/8.3 spelling) is ever returned.
+ *
+ * @decision 84337c29 — return a non-plain key ONLY as the canonical form of the daemon's own `trustedMainRoot`, and only
+ * when ONE resolved root equals it; never re-resolve after the shape check; unset => plain key. Accepted
+ * degrades are listed in the record.
+ */
+export function claudeCliProjectKeyVerified(dir: string, trustedMainRoot?: string): string {
+  const plainKey = path.resolve(dir).replace(/\\/g, "/");
+  if (trustedMainRoot === undefined) return plainKey;
+  try {
+    const top = resolveGitToplevelSync(dir);
+    let pointerShaped: boolean;
+    try { pointerShaped = !fs.lstatSync(path.join(top, ".git")).isDirectory(); } catch { return plainKey; }
+    if (pointerShaped && !checkCommondirTrust(top, trustedMainRoot).ok) return plainKey;
+    const root = gitMainCheckoutRootResolverImpl(dir);
+    if (!root) return plainKey;
+    const real = (p: string): string => { try { return fs.realpathSync.native(p); } catch { return path.resolve(p); } };
+    const fold = (p: string): string => (process.platform === "win32" ? p.toLowerCase() : p);
+    const trustedReal = real(trustedMainRoot);
+    if (fold(real(root)) !== fold(trustedReal)) return plainKey;
+    // Canonical form of the DAEMON's value only (on-disk-case realpath, forward slashes, no trailing separator): a
+    // stored repoPath spelling like `Repo/`, `c:/...`, a junction or `Repo\.` is not what the CLI reads.
+    const canon = trustedReal.replace(/\\/g, "/");
+    return canon.length > 1 && !/^[A-Za-z]:\/$/.test(canon) ? canon.replace(/\/+$/, "") : canon;
   } catch {
     return plainKey;
   }
@@ -755,13 +788,13 @@ export interface EnsureTrustedResult {
  * Loom. An external `claude` process writing .claude.json honors no Loom lock, so a Loom-vs-external
  * clobber is still possible; we can't lock an uncooperative external writer.
  */
-export function ensureTrusted(dir: string): EnsureTrustedResult {
+export function ensureTrusted(dir: string, trustedMainRoot?: string): EnsureTrustedResult {
   const claudeJson = claudeJsonPath();
   const key = path.resolve(dir).replace(/\\/g, "/");
   // The CLI's OWN read key for the external-import dialog (canonical git root — the main checkout for a
   // linked worktree). Computed unconditionally so a resolver failure degrades to `key` itself (same
   // value as the plain non-git fallback) rather than skipping the decline write below. See claudeCliProjectKey.
-  const canonicalKey = claudeCliProjectKey(dir);
+  const canonicalKey = claudeCliProjectKeyVerified(dir, trustedMainRoot); // @decision 84337c29 — never a worker-steered key
   const mcpToDisable = discoverProjectMcpServerNames(dir); // [] when none → trust-only, pre-fix behavior
 
   // Fast-path, lock-free: already trusted, the import dialog already decided, AND every discovered MCP
@@ -848,16 +881,16 @@ const ENSURE_TRUSTED_RETRY_MAX_MS = 400;
  * @decision f024f21b — never widen transientFsRetryLimit()/the per-rename backoff to "fix" this; that was
  * already decided against on 53e64114. This is strictly a second whole-call attempt on top of it.
  */
-export function ensureTrustedResilient(dir: string): EnsureTrustedResult {
+export function ensureTrustedResilient(dir: string, trustedMainRoot?: string): EnsureTrustedResult {
   try {
-    return ensureTrusted(dir);
+    return ensureTrusted(dir, trustedMainRoot);
   } catch (err) {
     const code = (err as NodeJS.ErrnoException).code ?? "";
     if (!isTransientFsError(code)) throw err;
     const jitterMs = ENSURE_TRUSTED_RETRY_MIN_MS + Math.random() * (ENSURE_TRUSTED_RETRY_MAX_MS - ENSURE_TRUSTED_RETRY_MIN_MS);
     sleepSync(jitterMs);
     try {
-      const result = ensureTrusted(dir);
+      const result = ensureTrusted(dir, trustedMainRoot);
       console.warn(`[claude-config] ensureTrusted: transient ${code} exhausted its retry budget — whole-call retry succeeded`);
       return result;
     } catch (err2) {

@@ -11,6 +11,7 @@ import { writeShutdownMarker, readAndClearShutdownMarker } from "./shutdown-mark
 import { HANDLED_SIGNALS, makeBootShutdownStub, makeGuardedShutdownMarkerWriter } from "./boot-shutdown-stub.js";
 import { Db, declareDaemonProcess } from "./db.js";
 import { registerCommondirTrustPinLookup, registerWorktreeIdentityStore, type WorktreeIdentityStore } from "./git/bounded.js";
+import { trustedMainRootForSession } from "./projects/resolve-repo.js";
 import { backfillWorktreeIdentities } from "./git/worktree-identity-backfill.js";
 import { worktreeIdentityKey } from "./git/worktrees.js";
 import { startGatewayListeners, type RemoteEndpointRef } from "./gateway/remote-listener.js";
@@ -918,6 +919,8 @@ async function main(): Promise<void> {
     // Card 2ef54430: the codex model-provider endpoint pinned on the session ROW (a connection reference,
     // never a secret), read LIVE per-spawn so resume/recycle successors see the row's pin.
     getCodexProvider: (sessionId: string) => db.getSession(sessionId)?.codexProvider,
+    // @decision 84337c29 — the session's OWN repo (per repoKey), resolved to the daemon-known main root; unresolvable => undefined => a worktree cwd fails closed.
+    getTrustedMainRoot: (sessionId: string) => trustedMainRootForSession(db, sessionId),
     // Card 2ef54430: spawn-time re-check of the URL-host == Connection-host rule (see PtyHost.applyCodexProvider).
     getConnectionForBinding: (connectionId: string) => db.getConnection(connectionId),
     // @decision 9d73e537 — keyed on CURRENT processState (live/starting), never resumability: the

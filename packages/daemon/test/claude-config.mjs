@@ -306,7 +306,7 @@ try {
 
   // 6a. A fresh linked worktree: trust/MCP land under the WORKTREE's own key (unchanged); the
   // external-import decline lands under the MAIN CHECKOUT's key instead — NOT the worktree's key.
-  ensureTrusted(giWt);
+  ensureTrusted(giWt, giRepo); // card 84337c29: a worktree cwd now needs the daemon-known main root (unset fails closed)
   check("linked worktree → trust still written under the worktree's OWN key",
     trusted(giJson, keyFor(giWt)));
   check("linked worktree → the worktree's OWN key does NOT carry the import decline (moved off it)",
@@ -329,7 +329,7 @@ try {
     hasClaudeMdExternalIncludesApproved: true, hasClaudeMdExternalIncludesWarningShown: true,
   };
   fs.writeFileSync(giJson, JSON.stringify(cfg6b, null, 2));
-  ensureTrusted(giWt2);
+  ensureTrusted(giWt2, giRepo);
   const giMainEntryAfter = entryFor(giJson, giMainKey);
   check("second linked worktree → an EXISTING human approval on the main checkout's key is untouched",
     giMainEntryAfter?.hasClaudeMdExternalIncludesApproved === true);
@@ -392,9 +392,16 @@ try {
   const bareCommonDir = execSync(`git rev-parse --git-common-dir`, { cwd: bareWt }).toString().trim();
   check("bare-repo fixture: git itself reports a common dir whose basename is NOT \".git\"",
     path.basename(bareCommonDir) !== ".git");
-  ensureTrusted(bareWt);
-  check("bare/--separate-git-dir worktree → the import decline lands under the common dir ITSELF, not its parent",
-    claudeCliProjectKey(bareWt) === keyFor(bareRepo) && declinedExternalImport(giJson, keyFor(bareRepo)));
+  check("bare/--separate-git-dir worktree → the UNVERIFIED resolver (claudeCliProjectKey) still lands on the common dir ITSELF, not its parent",
+    claudeCliProjectKey(bareWt) === keyFor(bareRepo));
+  // card 84337c29: checkCommondirTrust only verifies a `<main>/.git/worktrees/<name>` layout, so a bare repo's
+  // worktree cannot be proven and the spawn path writes the decline under the PLAIN key instead. ACCEPTED
+  // DEGRADE (security over the dialog hang): for this LEGIT layout the CLI still reads the canonical key, so the
+  // external-@import dialog can still hang. Same accepted degrade for a project bound to a linked worktree, a
+  // project rebound after the cut, and a removed repoKey / subdir repo with no pin.
+  ensureTrusted(bareWt, bareRepo);
+  check("bare/--separate-git-dir worktree → the decline is written under the PLAIN key (layout not verifiable), never the bare dir",
+    declinedExternalImport(giJson, keyFor(bareWt)) && !("hasClaudeMdExternalIncludesWarningShown" in (entryFor(giJson, keyFor(bareRepo)) ?? {})));
 
   // 6g. Corrupt `.git` file: exists, but its content doesn't match the `gitdir: <path>` shape at all
   // (garbage, truncated, or just empty). Must fall back to the toplevel itself, never throw or skip.
@@ -460,7 +467,7 @@ try {
   // its call still writes trust under its own key, but must NOT re-touch or duplicate the decline already
   // settled on the shared canonical entry above.
   const convergeMainEntryBefore = JSON.stringify(entryFor(giJson, keyFor(convergeRepo)));
-  ensureTrusted(convergeSubdir);
+  ensureTrusted(convergeSubdir, convergeRepo); // 84337c29: the canonical key is followed only with the daemon's trustedMainRoot
   check("a subdir of the same repo → gets its OWN trust entry (per-cwd keying, unchanged by this card)",
     trusted(giJson, keyFor(convergeSubdir)));
   check("a subdir of the same repo → does NOT also carry the import flags (those stay on the shared canonical entry)",

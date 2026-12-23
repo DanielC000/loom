@@ -1,5 +1,26 @@
 import type { Project, Task } from "@loom/shared";
 import { resolveConfig } from "@loom/shared";
+import { defaultTrustedMainRoot } from "../git/bounded.js";
+
+/**
+ * The daemon-known main root a session's `~/.claude.json` canonical key may resolve to: the project's repo
+ * for the session's OWN `repoKey` (never just the primary), mapped through `defaultTrustedMainRoot` (a
+ * subdir-bound repo goes via its durable pin, never verbatim). `undefined` (unknown session/project,
+ * removed repoKey, any throw) => the caller fails closed to the plain key.
+ *
+ * @decision 84337c29 — this is the ONLY source of `trustedMainRoot` for a spawn; wired at `createPty`.
+ */
+export function trustedMainRootForSession(
+  db: { getSession(id: string): { projectId: string; repoKey?: string | null } | undefined | null; getProject(id: string): Project | undefined | null },
+  sessionId: string,
+): string | undefined {
+  try {
+    const sess = db.getSession(sessionId);
+    const project = sess ? db.getProject(sess.projectId) : undefined;
+    if (!sess || !project) return undefined;
+    return defaultTrustedMainRoot(resolveRepoByKey(project, sess.repoKey ?? null).path);
+  } catch { return undefined; }
+}
 
 /**
  * The `{key, path, gateCommand}` triple every repo-scoped operation should resolve through — the ONE

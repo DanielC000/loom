@@ -7780,6 +7780,9 @@ export class PtyHost {
    * `() => undefined` — no custom provider — so every existing hermetic test is byte-identical.
    */
   private readonly getCodexProvider: (sessionId: string) => CodexProvider | undefined;
+  /** @decision 84337c29 — resolves the daemon-known main root for a session's OWN repo (per repoKey), so every
+   *  spawn path reaches ensureTrusted with one; unset/undefined makes a worktree cwd fail closed. */
+  private readonly getTrustedMainRoot: (sessionId: string) => string | undefined;
   /**
    * Card 2ef54430: the stored Connection's {host, authScheme} for the SPAWN-TIME re-check of the save-time
    * binding rule (URL host == Connection host). Wired by index.ts (PtyHost holds no `db`). Defaults to
@@ -7803,6 +7806,7 @@ export class PtyHost {
       resolveProjectName?: (projectId: string) => string | undefined;
       isSessionLive?: (sessionId: string) => boolean;
       getCodexProvider?: (sessionId: string) => CodexProvider | undefined;
+      getTrustedMainRoot?: (sessionId: string) => string | undefined;
       getConnectionForBinding?: (connectionId: string) => { host: string; authScheme: string } | undefined | null;
     },
   ) {
@@ -7820,6 +7824,7 @@ export class PtyHost {
     this.resolveProjectName = opts?.resolveProjectName ?? (() => undefined);
     this.isSessionLive = opts?.isSessionLive ?? (() => true);
     this.getCodexProvider = opts?.getCodexProvider ?? (() => undefined);
+    this.getTrustedMainRoot = opts?.getTrustedMainRoot ?? (() => undefined);
     this.getConnectionForBinding = opts?.getConnectionForBinding ?? (() => undefined);
   }
 
@@ -10280,8 +10285,8 @@ export class PtyHost {
    * statement — a source-text wiring check in `trust-lock-incarnation-guard.mjs` pins that call site
    * directly, since nothing here proves `createPty` still reaches this method.
    */
-  protected ensureTrustedAndReportDegrade(cwd: string, sessionId: string): void {
-    const trustResult = ensureTrustedResilient(cwd);
+  protected ensureTrustedAndReportDegrade(cwd: string, sessionId: string, trustedMainRoot?: string): void {
+    const trustResult = ensureTrustedResilient(cwd, trustedMainRoot);
     if (!trustResult.locked) {
       // Card 5b97da80: the write already happened (locked or not — ensureTrusted never refuses), so
       // this is purely an observability record, never a reason to delay or fail the spawn.
@@ -10309,7 +10314,9 @@ export class PtyHost {
   // so an unthreaded override gets the OLD header-free map, never a literal "undefined" header.
   protected createPty(opts: SpawnOpts, hookToken?: string, mcpToken?: string): IPty {
     const bin = resolveExecutable(process.env.LOOM_CLAUDE_BIN || "claude");
-    this.ensureTrustedAndReportDegrade(opts.cwd, opts.sessionId);
+    let trustedMainRoot: string | undefined;
+    try { trustedMainRoot = this.getTrustedMainRoot(opts.sessionId); } catch { /* fail closed: unset */ }
+    this.ensureTrustedAndReportDegrade(opts.cwd, opts.sessionId, trustedMainRoot);
     // Mirror Loom's managed skills into <cwd>/.claude/skills (project-local; shadow personal). Never
     // let a skills hiccup block a spawn — a session must boot even if skill delivery fails. The Obsidian
     // signal rides opts.sessionEnv (set by obsidianSessionEnv ONLY when obsidian.autoStart is on) — the
