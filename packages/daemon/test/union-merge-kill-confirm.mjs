@@ -105,7 +105,10 @@ const DEPS = { timeoutMs: KILL_CONFIRM_WINDOW_MS, unionMergeTimeoutFloorMs: KILL
 // for them only pads the suite's wall-clock cost for nothing — a small, fixed, independent timeout
 // resolves the SAME mocked promises just as deterministically.
 const MOCK_TIMEOUT_MS = 500;
+// The in-progress-operation probe has its own seam (card fba7a773): these mocks' paths do not exist, so it is
+// pointed at an empty directory standing in for a git dir with no operation open. Real-repo scenarios use real git.
 const MOCK_DEPS = { timeoutMs: MOCK_TIMEOUT_MS, unionMergeTimeoutFloorMs: MOCK_TIMEOUT_MS };
+const noOpGitDir = () => { const dir = mkdtempManaged("loom-kc-gitdir-"); return () => ({ raw: async () => dir }); };
 const BRANCH = "loom/union-kc-test";
 
 // A clean canonical repo + ONE worker worktree, with canonical main advanced past the worktree's fork
@@ -549,12 +552,13 @@ function makeQuitFailureGitFactory(mainSha) {
 }
 {
   const mainSha = "a".repeat(40);
-  const result = await mergeMainIntoWorktree("Z:\\mock\\repo", "Z:\\mock\\worktree", { ...MOCK_DEPS, gitFactory: makeQuitFailureGitFactory(mainSha) }, undefined, BRANCH);
+  const result = await mergeMainIntoWorktree("Z:\\mock\\repo", "Z:\\mock\\worktree", { ...MOCK_DEPS, inProgressGitFactory: noOpGitDir(), gitFactory: makeQuitFailureGitFactory(mainSha) }, undefined, BRANCH);
   console.log(`[quit-failure] info: result=${JSON.stringify(result)}`);
   check("[quit-failure] a landed merge whose --quit cleanup fails for a non-quarantine reason is NOT silently reported ok:true", result.ok === false);
   check("[quit-failure] it is NOT reported as a quarantine (the --quit failure was ordinary, not kill-unconfirmed)", result.quarantined !== true);
   check("[quit-failure] the reason names the leftover MERGE_HEAD, not a bare \"failed\" (a loud, accurate failure)",
     /MERGE_HEAD/.test(result.reason ?? "") && /could not be cleared/.test(result.reason ?? ""));
+  check("[quit-failure] the reason says how to clear it, not just to re-confirm", /git merge --quit/.test(result.reason ?? ""));
 }
 
 // ── UNREADABLE-MERGE-HEAD CASE — card 7e5b23e7 round 3 (item 1): the post-kill cleanup read of
@@ -589,7 +593,7 @@ function makeUnreadableMergeHeadGitFactory(mainSha) {
 }
 {
   const mainSha = "b".repeat(40);
-  const result = await mergeMainIntoWorktree("Z:\\mock\\repo", "Z:\\mock\\worktree", { ...MOCK_DEPS, gitFactory: makeUnreadableMergeHeadGitFactory(mainSha) }, undefined, BRANCH);
+  const result = await mergeMainIntoWorktree("Z:\\mock\\repo", "Z:\\mock\\worktree", { ...MOCK_DEPS, inProgressGitFactory: noOpGitDir(), gitFactory: makeUnreadableMergeHeadGitFactory(mainSha) }, undefined, BRANCH);
   console.log(`[unreadable-merge-head] info: result=${JSON.stringify(result)}`);
   check("[unreadable-merge-head] a landed merge whose post-kill MERGE_HEAD read itself fails is NOT silently reported ok:true (RED on fa694c5c)", result.ok === false);
   check("[unreadable-merge-head] it is NOT reported as a quarantine (the read failure was an ordinary timeout, not kill-unconfirmed)", result.quarantined !== true);
@@ -630,7 +634,7 @@ function makePreconditionFalseGitFactory(mainSha, { mergeHeadSha, headSecondPare
   const mainSha = "c".repeat(40);
   const foreignSha = "d".repeat(40);
   const factory = makePreconditionFalseGitFactory(mainSha, { mergeHeadSha: foreignSha, headSecondParentSha: foreignSha });
-  const result = await mergeMainIntoWorktree("Z:\\mock\\repo", "Z:\\mock\\worktree", { ...MOCK_DEPS, gitFactory: factory }, undefined, BRANCH);
+  const result = await mergeMainIntoWorktree("Z:\\mock\\repo", "Z:\\mock\\worktree", { ...MOCK_DEPS, inProgressGitFactory: noOpGitDir(), gitFactory: factory }, undefined, BRANCH);
   console.log(`[precondition-false-a] info: result=${JSON.stringify(result)}`);
   check("[precondition-false-a] MERGE_HEAD belonging to an unrelated merge is never --quit'd", !factory.wasQuitCalled());
   check("[precondition-false-a] reports a loud ok:false (the leftover was never cleared)", result.ok === false);
@@ -644,7 +648,7 @@ function makePreconditionFalseGitFactory(mainSha, { mergeHeadSha, headSecondPare
   const mainSha = "e".repeat(40);
   const foreignSha = "f".repeat(40);
   const factory = makePreconditionFalseGitFactory(mainSha, { mergeHeadSha: mainSha, headSecondParentSha: foreignSha });
-  const result = await mergeMainIntoWorktree("Z:\\mock\\repo", "Z:\\mock\\worktree", { ...MOCK_DEPS, gitFactory: factory }, undefined, BRANCH);
+  const result = await mergeMainIntoWorktree("Z:\\mock\\repo", "Z:\\mock\\worktree", { ...MOCK_DEPS, inProgressGitFactory: noOpGitDir(), gitFactory: factory }, undefined, BRANCH);
   console.log(`[precondition-false-b] info: result=${JSON.stringify(result)}`);
   check("[precondition-false-b] a HEAD^2 mismatch is never --quit'd", !factory.wasQuitCalled());
   check("[precondition-false-b] reports a loud ok:false (the leftover was never cleared)", result.ok === false);

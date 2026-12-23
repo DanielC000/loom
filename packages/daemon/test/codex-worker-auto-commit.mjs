@@ -333,7 +333,7 @@ try {
         },
       };
     };
-    const acPlant = await attemptCodexAutoCommit(worktreePath, branch, { summary: "planter test" }, { gitFactory: planterFactory });
+    const acPlant = await attemptCodexAutoCommit(worktreePath, branch, { summary: "planter test" }, { gitFactory: planterFactory, trustedMainRoot: repo }); // the in-progress probe needs it: it never runs through gitFactory
     check("(K7 planter) the plant attempt genuinely ran (not a silently-skipped no-op)", plantAttempted === true);
     check("(K7 planter) auto-commit still succeeded despite the plant attempt", acPlant.committed === true);
     check("(K7 planter) nothing landed at the planted location, checked IMMEDIATELY (not after cleanup)", plantLandedImmediately === false);
@@ -356,7 +356,7 @@ try {
       const real = boundedSimpleGit(repoPath, ms, localNonInteractiveEnv(), undefined, { allowUnsafeHooksPath: true, allowUnsafeFsMonitor: true });
       return { raw: (args) => { calls.push(args); return real.raw(args); } };
     };
-    const ac = await attemptCodexAutoCommit(worktreePath, branch, { summary: "fsmonitor test" }, { gitFactory: spyFactory });
+    const ac = await attemptCodexAutoCommit(worktreePath, branch, { summary: "fsmonitor test" }, { gitFactory: spyFactory, trustedMainRoot: repo });
     check("(K8) auto-commit succeeded", ac.committed === true);
     // Two bare `rev-parse HEAD` calls exist by design (Code Review "B1 residual"): the pre-commit
     // baseline capture, and the post-commit recovery read — NEITHER scans the working tree, so neither
@@ -450,7 +450,7 @@ try {
         },
       };
     };
-    const ac = await attemptCodexAutoCommit(worktreePath, branch, { summary: "race test" }, { gitFactory: raceFactory });
+    const ac = await attemptCodexAutoCommit(worktreePath, branch, { summary: "race test" }, { gitFactory: raceFactory, trustedMainRoot: repo });
     check("(K11) the commit still succeeded for the file our status read actually saw", ac.committed === true && ac.fileCount === 1);
     const committedFiles = execFileSync("git", ["show", "--stat", "--format=", ac.sha], { cwd: worktreePath }).toString();
     check("(K11) the committed tree contains ONLY seen-file.txt", committedFiles.includes("seen-file.txt") && !committedFiles.includes("unseen-file.txt"));
@@ -494,7 +494,7 @@ try {
         },
       };
     };
-    const ac = await attemptCodexAutoCommit(worktreePath, branch, { summary: "k12 test" }, { gitFactory: factory });
+    const ac = await attemptCodexAutoCommit(worktreePath, branch, { summary: "k12 test" }, { gitFactory: factory, trustedMainRoot: repo });
     check("(K12) recovered committed:true despite the post-commit rev-parse rejecting (this FAILS on 79b3e65a: it returned committed:false there)",
       ac.committed === true && typeof ac.sha === "string");
     const realHead = headSha(worktreePath);
@@ -537,7 +537,7 @@ try {
         },
       };
     };
-    const ac = await attemptCodexAutoCommit(worktreePath, branch, { summary: "k13 test" }, { gitFactory: factory });
+    const ac = await attemptCodexAutoCommit(worktreePath, branch, { summary: "k13 test" }, { gitFactory: factory, trustedMainRoot: repo });
     check("(K13) commitStateUnknown:true — fail CLOSED, never a plain committed:false (this FAILS on 79b3e65a: it silently returned committed:false there, and workerReport would have accepted the done)",
       ac.committed === false && ac.commitStateUnknown === true);
     check("(K13) the worktree's HEAD genuinely did not move (this specimen's commit really never landed, unlike K12's)",

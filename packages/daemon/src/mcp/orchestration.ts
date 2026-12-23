@@ -14,6 +14,7 @@ import { DEFAULT_REQUESTS_LIST_CAP } from "./audit.js";
 // function's own doc for its three deliberate properties (no-op when `fields` is omitted, an unknown
 // field name silently ignored, `id` never auto-added).
 import { pickFields } from "./tasks.js";
+import { inProgressOpName } from "../git/in-progress-op.js";
 import { resolveAlias, strictShape } from "./arg-alias.js";
 import { instrumentServer } from "./call-record.js";
 import { currentColumns, type DesiredColumn } from "../tasks/columns.js";
@@ -4025,8 +4026,11 @@ export class OrchestrationMcpRouter {
           "STALE BRANCH BASE: when the spawn reused a task branch with prior-session commits whose base fell " +
           "behind the mainline, Loom first tries a CLEAN auto-forward (merging the mainline in, never a rebase, " +
           "never past a conflict); on success nothing is surfaced. Otherwise the result carries " +
-          "`staleBase:{baseSha,behindBy,changedFiles,truncated}` plus `staleBaseWarning`; the kickoff already " +
-          "carries a forward-merge instruction. " +
+          "`staleBase:{baseSha,behindBy,changedFiles,truncated}` plus `staleBaseWarning`; the kickoff " +
+          "already says what to do. " +
+          "OPEN GIT OPERATION: when the reused worktree has a merge/rebase/cherry-pick/revert/bisect open (or its " +
+          "state is unreadable), Loom neither re-cuts nor merges it, stale or not, and the result carries " +
+          "`inProgress:{state,ops?,error?}` plus `inProgressWarning`; the kickoff already says how to finish it. " +
           "RETRY A FAILED SPAWN: a `[loom:spawn-failed]` notice names the failed op's id; call `worker_spawn({retryOpId})` " +
           "ALONE (no taskId/agentId/kickoffPrompt) to replay that op's exact stored args instead of re-pasting the kickoff. " +
           "The kickoff is kept in daemon memory only for ~30 min after the failure and dropped on a daemon restart; one replay " +
@@ -4151,7 +4155,14 @@ export class OrchestrationMcpRouter {
           const stale = worker.staleBase
             ? {
                 staleBase: worker.staleBase,
-                staleBaseWarning: `heads up: this branch's base is ${worker.staleBase.behindBy} commit(s) behind the current mainline (forked at ${worker.staleBase.baseSha}) and a clean auto-forward wasn't possible — the worker's kickoff already carries a forward-merge instruction, but factor it into your review.`,
+                staleBaseWarning: `heads up: this branch's base is ${worker.staleBase.behindBy} commit(s) behind the current mainline (forked at ${worker.staleBase.baseSha}) and ${worker.inProgress ? "was not auto-forwarded" : "a clean auto-forward wasn't possible"} — the worker's kickoff already says what to do, but factor it into your review.`,
+              }
+            : {};
+          // Additive-only — present only when a git operation is open (or unreadable) in the reused worktree.
+          const openOp = worker.inProgress
+            ? {
+                inProgress: worker.inProgress,
+                inProgressWarning: `heads up: the reused worktree has ${inProgressOpName(worker.inProgress)}, so Loom left it untouched — the worker's kickoff already says how to finish it.`,
               }
             : {};
           // Review-spawn marker (card 47bbdc3f): additive-only — omitted entirely on a non-review spawn,
@@ -4169,7 +4180,7 @@ export class OrchestrationMcpRouter {
           // A cache hit's `worker.capacity` is the snapshot taken at the ORIGINAL settle (possibly for a
           // predecessor manager id), so re-read it live for this caller.
           const capacity = r.cacheHit ? (sessions.getWorkerCapacity?.(managerSessionId) ?? worker.capacity) : worker.capacity;
-          return ok({ workerSessionId: worker.id, branch: worker.branch, worktreePath: worker.worktreePath, ...shipped, ...dirty, ...setAside, ...discarded, ...stale, ...review, ...harnessSkipped, ...reused, capacity });
+          return ok({ workerSessionId: worker.id, branch: worker.branch, worktreePath: worker.worktreePath, ...shipped, ...dirty, ...setAside, ...discarded, ...stale, ...openOp, ...review, ...harnessSkipped, ...reused, capacity });
         } catch (e) {
           // Other refusals (paused / over-cap / bad task) stay a bare { error } string — same envelope as
           // the sibling lifecycle tools.
@@ -5368,9 +5379,12 @@ export class OrchestrationMcpRouter {
           const retainedNote = retainedBranches.length > 0
             ? `BRANCH TIP MOVED AFTER ASSEMBLY: ${retainedBranches.join(", ")} — the extra commit is NOT on main and was never gated (or the tip could not be verified). phase "ref-kept-after-finalize" = finalized, only the ref kept; otherwise NOT finalized — branch and worktree kept, worker kept. Review it with worker_merge, then land it with worker_merge_confirm. Re-firing merge_batch will NOT land it.`
             : undefined;
-          const dirtyRetained = (r.value.landed ?? []).filter((l) => l.worktreeRetainedDirty).map((l) => `${l.branch}${l.worktreeRetainedDirty?.unverified ? " (status unreadable)" : ""}`);
+          const dirtyRetained = (r.value.landed ?? []).filter((l) => l.worktreeRetainedDirty).map((l) => {
+            const d = l.worktreeRetainedDirty!;
+            return `${l.branch}${d.operation ? ` (${inProgressOpName(d.operation)})` : d.unverified ? " (status unreadable)" : ""}`;
+          });
           const dirtyNote = dirtyRetained.length > 0
-            ? `WORKTREE RETAINED (uncommitted work, or its status could not be read): ${dirtyRetained.join(", ")} — the merge landed, but the worktree and branch ref were kept; see each landed entry's worktreeRetainedDirty.`
+            ? `WORKTREE RETAINED (uncommitted work, an open git operation, or its status could not be read): ${dirtyRetained.join(", ")} — the merge landed, but the worktree and branch ref were kept; see each landed entry's worktreeRetainedDirty.`
             : undefined;
           // Card e8e98d43: a sync caller must get this explanation too, not only the async settle nudge —
           // mirrors retainedNote/dirtyNote immediately above.

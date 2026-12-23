@@ -97,17 +97,26 @@ function makeOwedFixture(tag) {
   return { repo, wt, base, branch: `loom/${tag}` };
 }
 
+// The in-progress-operation probe (card fba7a773) has its own seam. It stays REAL git here, only without the
+// 50ms bound these scenarios give their fakes, which a real child process cannot meet.
+const realProbe = (cwd) => ({ raw: async (args) => execFileSync("git", args, { cwd }).toString() });
+
 // A minimal fake `gitFactory`: handles every read `mergeMainIntoWorktree`'s plain-union path issues, and
 // lets the caller control exactly how the merge call itself resolves. ALWAYS rejects `merge-base` (so
 // neither the "already caught up" shortcut nor `verifyUnionLanded` ever reports a landed merge — every
 // scenario here is "the merge genuinely did not land"), and ALWAYS reports a clean, conflict-free worktree
 // unless `conflicted` says otherwise.
 function makeFakeGit({ mergeError, conflicted = false }) {
-  return (_repoPathArg, _ms) => ({
+  return (cwd, _ms) => ({
     async raw(args) {
       const a = Array.isArray(args) ? args : [args];
       if (a[0] === "rev-parse" && a.includes("HEAD") && !a.includes("-q")) return `${HEAD_SHA}\n`;
       if (a[0] === "rev-parse" && a.includes("-q")) throw new Error("fatal: needed a single revision"); // MERGE_HEAD/HEAD^2: always "absent"
+      // A conflicted merge leaves a real MERGE_HEAD behind; without it the abort is rightly withheld (card fba7a773).
+      if (conflicted && a.includes("merge") && a.includes("--no-edit")) {
+        const gitDir = execFileSync("git", ["rev-parse", "--absolute-git-dir"], { cwd }).toString().trim();
+        fs.writeFileSync(path.join(gitDir, "MERGE_HEAD"), `${HEAD_SHA}\n`);
+      }
       if (a[0] === "merge-base") throw new Error("fake: no merge-base (never landed)");
       if (a[0] === "config") throw new Error("fake: no identity configured");
       // `includes`, not `a[0] ===`: computeWorktreeGateStamp's own status read is prefixed with
@@ -123,7 +132,7 @@ function makeFakeGit({ mergeError, conflicted = false }) {
 
 async function run(tag, { mergeError, conflicted }) {
   const { repo, wt } = makeRepoAndWorktree(tag);
-  return mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, gitFactory: makeFakeGit({ mergeError, conflicted }) });
+  return mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, inProgressGitFactory: realProbe,gitFactory: makeFakeGit({ mergeError, conflicted }) });
 }
 
 // ── TRANSIENT shapes ─────────────────────────────────────────────────────────────────────────────────────
@@ -199,7 +208,7 @@ function makeLandedFakeGit(mergeHeadSequence) {
 }
 async function runLanded(tag, mergeHeadSequence) {
   const { repo, wt } = makeRepoAndWorktree(tag);
-  return mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, gitFactory: makeLandedFakeGit(mergeHeadSequence) });
+  return mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, inProgressGitFactory: realProbe,gitFactory: makeLandedFakeGit(mergeHeadSequence) });
 }
 {
   const r = await runLanded("landed-a", [{ state: "unreadable" }]);
@@ -246,7 +255,7 @@ async function runLanded(tag, mergeHeadSequence) {
       throw new Error(`fake git: unhandled args ${JSON.stringify(a)}`);
     },
   });
-  const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, gitFactory: g });
+  const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, inProgressGitFactory: realProbe,gitFactory: g });
   check("(dirty worktree) ok:false", r.ok === false);
   check("(dirty worktree) dirtyWorktree:true", r.ok === false && r.dirtyWorktree === true);
   check("(dirty worktree) transient is NOT set (dirt is its own distinct classification)", r.ok === false && !r.transient);
@@ -271,7 +280,7 @@ async function runLanded(tag, mergeHeadSequence) {
       throw new Error(`fake git: unhandled args ${JSON.stringify(a)}`);
     },
   });
-  const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, gitFactory: g });
+  const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, inProgressGitFactory: realProbe,gitFactory: g });
   check("(negative control) dirtyWorktree is NOT set when the pre-check found the worktree clean", r.ok === false && !r.dirtyWorktree);
 }
 
@@ -312,7 +321,7 @@ async function runLanded(tag, mergeHeadSequence) {
       throw new Error(`fake git: unhandled args ${JSON.stringify(a)}`);
     },
   });
-  const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, gitFactory: g });
+  const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, inProgressGitFactory: realProbe,gitFactory: g });
   check("(dirty + confirmed-kill timeout) ok:false", r.ok === false);
   check("(dirty + confirmed-kill timeout) dirtyWorktree is NOT set (round 3: timeout wins over pre-existing dirt)", r.ok === false && !r.dirtyWorktree);
   check("(dirty + confirmed-kill timeout) transient:true (falls through to the ordinary confirmed-kill handling)", r.ok === false && r.transient === true);
@@ -336,7 +345,7 @@ async function runLanded(tag, mergeHeadSequence) {
       throw new Error(`fake git: unhandled args ${JSON.stringify(a)}`);
     },
   });
-  const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, gitFactory: g }, "c".repeat(40), "loom/owed-test");
+  const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, inProgressGitFactory: realProbe,gitFactory: g }, "c".repeat(40), "loom/owed-test");
   check("(owed-landing, bare read timeout) ok:false, nothing lands", r.ok === false);
   check("(owed-landing, bare read timeout) transient:true", r.ok === false && r.transient === true);
 }
@@ -351,7 +360,7 @@ async function runLanded(tag, mergeHeadSequence) {
       throw new Error(`fake git: unhandled args ${JSON.stringify(a)}`);
     },
   });
-  const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, gitFactory: g }, "c".repeat(40), "loom/owed-test-spawn");
+  const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, inProgressGitFactory: realProbe,gitFactory: g }, "c".repeat(40), "loom/owed-test-spawn");
   check("(owed-landing, bare read spawn-transient) transient:true", r.ok === false && r.transient === true);
 }
 // (ii) worktrees.ts ~6326: the `--ff-only` retry-exhausted site — needs a REAL, coherent owed scenario
@@ -434,7 +443,7 @@ async function runLanded(tag, mergeHeadSequence) {
       throw new Error(`fake git: unhandled args ${JSON.stringify(a)}`);
     },
   });
-  const r = await mergeMainIntoWorktree("fake-repo-path", wt, { timeoutMs: 50, gitFactory: badRepoGit });
+  const r = await mergeMainIntoWorktree("fake-repo-path", wt, { timeoutMs: 50, inProgressGitFactory: realProbe,gitFactory: badRepoGit });
   check("(main-tip resolve timeout) ok:false, nothing lands", r.ok === false);
   check("(main-tip resolve timeout) transient:true (manager ruling: nothing lands on this path, retry always safe)", r.ok === false && r.transient === true);
 }
@@ -442,7 +451,7 @@ async function runLanded(tag, mergeHeadSequence) {
   const wt = mkdtempManaged("loom-unionxc-maintip-wt2-");
   const e = Object.assign(new Error("spawn git ENOENT"), { code: "ENOENT" });
   const badRepoGit = (_p, _ms) => ({ async raw() { throw e; } });
-  const r = await mergeMainIntoWorktree("fake-repo-path", wt, { timeoutMs: 50, gitFactory: badRepoGit });
+  const r = await mergeMainIntoWorktree("fake-repo-path", wt, { timeoutMs: 50, inProgressGitFactory: realProbe,gitFactory: badRepoGit });
   check("(main-tip resolve ENOENT) transient is NOT set (deterministic)", r.ok === false && !r.transient);
 }
 

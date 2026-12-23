@@ -23,6 +23,7 @@ import { linkedInstallReason, linkedNodeModulesReason } from "./provision-links.
 import { installEnv, planProvision, provisionEnv, type PackageManager } from "./provision-root.js";
 import { killGateProcessTree } from "../orchestration/gate-runner.js";
 import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-plan.js";
+import { inProgressOpName, inProgressOpRemedy, type GitOperation, type InProgressGitOp } from "./in-progress-op.js";
 import {
   emitCompareSoundnessOk,
   transpileIgnoringCommentsAndWhitespace,
@@ -71,6 +72,11 @@ export interface WorktreeInfo {
    * staleness is STILL THERE for the manager/worker to see.
    */
   staleBase?: StaleBaseInfo;
+  /**
+   * Set on a reused/reattached worktree with a git operation open in it, or whose state could not be read: Loom did
+   * not re-cut or merge it. Independent of {@link staleBase} — set whether or not the branch is behind main.
+   */
+  inProgress?: InProgressGitOp;
   /**
    * Set ONLY when this call REUSED an existing 0-ahead worktree/branch (the `fs.existsSync(worktreePath)`
    * branch of {@link createWorktree}) AND {@link recutStaleReusedBranch}'s `git reset --hard` actually
@@ -191,6 +197,9 @@ export interface BoundedGitDeps {
    *  shape has no `env` to assert on) — overrides the identity probe's own git construction. Production
    *  never sets this. */
   identityProbeGitFactory?: (cwd: string, timeoutMs: number, env: Record<string, string | undefined>) => Pick<SimpleGit, "raw">;
+  /** TEST SEAM ONLY: the git that answers the in-progress-operation probe. Deliberately NOT `gitFactory`: a
+   *  faked merge must never answer, or switch off, the check guarding it. Production never sets this. */
+  inProgressGitFactory?: (cwd: string, timeoutMs: number) => Pick<SimpleGit, "raw">;
   /**
    * Injectable KILLABLE directory removal for removeWorktree's backstop (defaults to
    * {@link killableRemoveDir}). Lets a test simulate either a CLEAN reject (settles fast, `removed:false,
@@ -1070,12 +1079,125 @@ export function mayRecutOntoMain(aheadRaw: string): boolean {
   return Number.isFinite(ahead) && ahead === 0;
 }
 
+const OP_MARKERS: ReadonlyArray<readonly [string, GitOperation]> = [
+  ["MERGE_HEAD", "merge"], ["rebase-merge", "rebase"], ["rebase-apply", "rebase"], ["CHERRY_PICK_HEAD", "cherry-pick"],
+  ["REVERT_HEAD", "revert"], ["sequencer", "sequencer"], ["BISECT_LOG", "bisect"],
+];
+
+/** This worktree's OWN git dir (never the common dir), resolved by git under the canonical trust checks. Throws. */
+async function readWorktreeGitDir(git: Pick<SimpleGit, "raw">, timeoutMs: number): Promise<string> {
+  const dir = (await withTimeout(git.raw(["rev-parse", "--absolute-git-dir"]), timeoutMs, "git rev-parse --absolute-git-dir")).trim();
+  if (!path.isAbsolute(dir) || !(await fs.promises.lstat(dir)).isDirectory()) throw new Error(`git named no usable git dir for this worktree`);
+  return dir;
+}
+
+/** Git's own C-locale refusals when some OTHER operation or unmerged index was already there. */
+const FOREIGN_MERGE_STATE_RE = /You have not concluded|you have unmerged files/i;
+
+async function readMergeHeadFile(
+  makeGit: () => Pick<SimpleGit, "raw">, timeoutMs: number,
+): Promise<{ state: "absent" } | { state: "present"; sha: string } | { state: "unreadable"; error: string }> {
+  try {
+    const read = await readBoundedRegularFile(path.join(await readWorktreeGitDir(makeGit(), timeoutMs), "MERGE_HEAD"), 4096);
+    if (!read.ok) return read.reason === "absent" ? { state: "absent" } : { state: "unreadable", error: `MERGE_HEAD is ${read.reason}` };
+    const sha = read.text.trim();
+    return /^([0-9a-f]{40}|[0-9a-f]{64})$/.test(sha) ? { state: "present", sha } : { state: "unreadable", error: "MERGE_HEAD does not hold a single commit id" };
+  } catch (e) {
+    return { state: "unreadable", error: (e as Error).message };
+  }
+}
+
+function inProgressProbeGit(repoPath: string | undefined, worktreePath: string, timeoutMs: number, deps: BoundedGitDeps): Pick<SimpleGit, "raw"> {
+  return deps.inProgressGitFactory
+    ? deps.inProgressGitFactory(worktreePath, timeoutMs)
+    : canonicalGit(worktreePath, timeoutMs, undefined, undefined, undefined, deps.trustedMainRoot ?? (repoPath === undefined ? undefined : defaultTrustedMainRoot(repoPath)));
+}
+
+/**
+ * True ONLY when the worktree's `.git` file names `<common>/worktrees/<id>`, `<common>` and `<common>/worktrees` both
+ * list, and that one entry is ENOENT: an operation's state lived there, so there is none to lose.
+ * @decision fba7a773 — every other failure (a missing common dir included, e.g. an unplugged drive) stays unreadable.
+ */
+async function worktreeAdminEntryProvablyGone(worktreePath: string, trustedMainRoot: string): Promise<boolean> {
+  try {
+    const pointer = await readBoundedRegularFile(path.join(worktreePath, ".git"), WORKTREE_GITDIR_MAX_BYTES);
+    const value = pointer.ok ? /^gitdir: (.*?)(?:\r?\n)?$/.exec(pointer.text)?.[1] : undefined;
+    if (value === undefined) return false;
+    const parsed = parseGitdirPointerValue(value, worktreePath, trustedMainRoot);
+    if (!parsed.ok) return false;
+    const common = path.join(trustedMainRoot, ".git");
+    const worktreesDir = path.join(common, "worktrees");
+    await fs.promises.readdir(common);
+    await fs.promises.readdir(worktreesDir);
+    const named = await fs.promises.realpath(path.dirname(parsed.resolved));
+    if (normForCompare(named) !== normForCompare(await fs.promises.realpath(worktreesDir))) return false;
+    try { await fs.promises.lstat(parsed.resolved); }
+    catch (e) { return (e as NodeJS.ErrnoException).code === "ENOENT" && !(await anyAdminEntryPointsAt(worktreesDir, worktreePath)); }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+/** Does any entry under `worktrees/` have a `gitdir` file naming this worktree? Throws when one cannot be read,
+ *  since it could be the one. @decision fba7a773 — a `.git` file naming a missing id is not proof the state is gone. */
+async function anyAdminEntryPointsAt(worktreesDir: string, worktreePath: string): Promise<boolean> {
+  const resolved = async (dir: string): Promise<string> => {
+    try { return normForCompare(await fs.promises.realpath(dir)); }
+    catch (e) {
+      if ((e as NodeJS.ErrnoException).code === "ENOENT") return normForCompare(path.resolve(dir));
+      throw e;
+    }
+  };
+  const self = await resolved(worktreePath);
+  for (const id of await fs.promises.readdir(worktreesDir)) {
+    const entry = path.join(worktreesDir, id);
+    const back = await readBoundedRegularFile(path.join(entry, "gitdir"), WORKTREE_GITDIR_MAX_BYTES);
+    if (!back.ok) throw new Error(`worktree admin entry ${id}: its gitdir file is ${back.reason}`);
+    const target = back.text.replace(/\r?\n$/, "");
+    if ((await resolved(path.dirname(path.resolve(entry, target)))) === self) return true;
+  }
+  return false;
+}
+
+/**
+ * Is a merge, rebase, cherry-pick, revert, sequencer run or bisect open in this worktree? `undefined` = none.
+ * Never throws. @decision fba7a773 — only ENOENT on a marker means absent; do not replace the `lstat` with
+ * `rev-parse --verify`, which answers a corrupt MERGE_HEAD exactly like a missing one.
+ */
+export async function readInProgressGitOp(
+  /** undefined only for a caller that has no main repo path (the codex auto-commit): then `deps.trustedMainRoot` alone. */
+  repoPath: string | undefined, worktreePath: string, deps: BoundedGitDeps = {},
+): Promise<InProgressGitOp | undefined> {
+  try {
+    const timeoutMs = deps.timeoutMs ?? GIT_OP_TIMEOUT_MS;
+    const git = inProgressProbeGit(repoPath, worktreePath, timeoutMs, deps);
+    const gitDir = await readWorktreeGitDir(git, timeoutMs);
+    const ops: GitOperation[] = [];
+    for (const [marker, op] of OP_MARKERS) {
+      try { await fs.promises.lstat(path.join(gitDir, marker)); }
+      catch (e) {
+        if ((e as NodeJS.ErrnoException).code === "ENOENT") continue;
+        throw e;
+      }
+      if (!ops.includes(op)) ops.push(op);
+    }
+    return ops.length > 0 ? { state: "in-progress", ops } : undefined;
+  } catch (e) {
+    const mainRoot = deps.trustedMainRoot ?? (repoPath === undefined ? undefined : defaultTrustedMainRoot(repoPath));
+    if (mainRoot !== undefined && await worktreeAdminEntryProvablyGone(worktreePath, mainRoot)) return undefined;
+    const d = describeGitFailure(e);
+    return { state: "unreadable", error: canonicalFailureMessage(d, d.text), ...(d.refusal ? { trustRefusal: true as const } : {}) };
+  }
+}
+
 // @decision 13cc2300 — re-cutting a stale (0-ahead) reused branch onto main is deliberate and destructive
 // (the fix for the 2026-06-04 stale-base bug); a >0-ahead recovery branch is NEVER reset/re-cut — the
 // recovery flow relies on branch reuse being preserved; this is load-bearing.
+// @decision fba7a773 — never reset over an open (or unreadable) git operation; return it instead.
 async function recutStaleReusedBranch(
   repoPath: string, worktreePath: string, branch: string, deps: BoundedGitDeps = {},
-): Promise<{ recut: boolean; discardedOnRecut?: DiscardedOnRecutInfo }> {
+): Promise<{ recut: boolean; discardedOnRecut?: DiscardedOnRecutInfo; inProgress?: InProgressGitOp }> {
   const { git: repoGit, timeoutMs: repoTimeoutMs } = boundedGit(repoPath, deps);
   const mainSha = (await withTimeout(repoGit.raw(["rev-parse", "HEAD"]), repoTimeoutMs, "git rev-parse HEAD")).trim();
   // @decision 56c10535 — resolve the tip via resolveBranchTip's EXACT lookup, count against that SHA
@@ -1092,6 +1214,10 @@ async function recutStaleReusedBranch(
   // unparseable count (NaN) → leave the branch EXACTLY as-is; never let a bad count fall through to the
   // DESTRUCTIVE reset below (the `|| 0`-treats-NaN-as-0 data-loss footgun). See {@link mayRecutOntoMain}.
   if (!mayRecutOntoMain(aheadRaw)) return { recut: false };
+  const inProgress = await readInProgressGitOp(repoPath, worktreePath, deps);
+  // A canonical-git TRUST refusal still fails the spawn closed, as it did when the reset below met it.
+  if (inProgress?.state === "unreadable" && inProgress.trustRefusal) throw new Error(inProgress.error);
+  if (inProgress) return { recut: false, inProgress };
   // Snapshot what's about to be destroyed BEFORE the reset — see this function's own doc above.
   const discardedOnRecut = await captureDiscardedOnRecut(worktreePath, deps);
   // Empty/stale branch → re-cut its pointer + checkout onto current main (SHA, never a branch name).
@@ -1394,14 +1520,14 @@ async function detectStaleBase(repoPath: string, branch: string, mainSha: string
  */
 async function autoForwardStaleBase(
   repoPath: string, worktreePath: string, info: StaleBaseInfo,
-): Promise<StaleBaseInfo | undefined> {
+): Promise<{ staleBase: StaleBaseInfo | undefined; inProgress?: InProgressGitOp }> {
   const forward = await mergeMainIntoWorktree(repoPath, worktreePath);
   if (forward.ok) {
     // eslint-disable-next-line no-console
     console.log(`[worktree:stale-base] auto-forwarded ${worktreePath} — was ${info.behindBy} commit(s) behind (fork ${info.baseSha}), now caught up to main`);
-    return undefined;
+    return { staleBase: undefined };
   }
-  return info;
+  return { staleBase: info, inProgress: forward.operationInProgress };
 }
 
 /** Combines {@link detectStaleBase} + the optional {@link autoForwardStaleBase} for ONE reuse/reattach
@@ -1415,11 +1541,17 @@ async function autoForwardStaleBase(
  *  happen, possibly bringing in a package.json/lockfile change" cannot derive that from `staleBase` alone. */
 async function resolveStaleBase(
   repoPath: string, worktreePath: string, branch: string, mainSha: string, deps: BoundedGitDeps = {},
-): Promise<{ staleBase: StaleBaseInfo | undefined; forwarded: boolean }> {
+  /** What the recut just saw: if it refused to reset, do not merge either. */
+  known?: InProgressGitOp,
+): Promise<{ staleBase: StaleBaseInfo | undefined; forwarded: boolean; inProgress?: InProgressGitOp }> {
+  // Read whether or not the branch is behind, and BEFORE the forward: a paused rebase whose HEAD already holds main
+  // would otherwise report "caught up" while the branch itself is still behind.
+  const inProgress = known ?? await readInProgressGitOp(repoPath, worktreePath, deps);
   const info = await detectStaleBase(repoPath, branch, mainSha, deps);
-  if (!info) return { staleBase: undefined, forwarded: false };
+  if (!info) return { staleBase: undefined, forwarded: false, inProgress };
+  if (inProgress) return { staleBase: info, forwarded: false, inProgress };
   const after = await autoForwardStaleBase(repoPath, worktreePath, info);
-  return { staleBase: after, forwarded: after === undefined };
+  return { ...after, forwarded: after.staleBase === undefined };
 }
 
 /**
@@ -1646,7 +1778,7 @@ export async function createWorktree(
     // branch this is exactly the DESTRUCTIVE step — recutStaleReusedBranch snapshots what it's about to
     // discard BEFORE the reset (the only moment it's still there), so it can still be reported below even
     // though detectReusedDirtyWorktree's own post-recut read (next) will find it already gone.
-    const { recut: dirReuseRecut, discardedOnRecut } = await recutStaleReusedBranch(repoPath, worktreePath, branch, gitDeps);
+    const { recut: dirReuseRecut, discardedOnRecut, inProgress } = await recutStaleReusedBranch(repoPath, worktreePath, branch, gitDeps);
     // Board card 2250836c: surface (never clean) any real leftover uncommitted work on this reused
     // worktree — read-only, runs after the recut above so it reports the ACTUAL post-recut state.
     const reusedDirtyWorktree = await detectReusedDirtyWorktree(worktreePath, gitDeps);
@@ -1654,7 +1786,7 @@ export async function createWorktree(
     // detected and, when possible, auto-forwarded — see resolveStaleBase. Runs AFTER the dirty-leftover
     // read above so that read reflects the PRE-merge state (the leftover uncommitted work a manager/
     // worker should see is whatever was there before Loom does anything else to the tree).
-    const { staleBase, forwarded } = await resolveStaleBase(repoPath, worktreePath, branch, mainSha, gitDeps);
+    const { staleBase, forwarded, inProgress: openOp } = await resolveStaleBase(repoPath, worktreePath, branch, mainSha, gitDeps, inProgress);
     // Card 047af53b item 4: this reused worktree's node_modules normally predates this call and needs no
     // reinstall ("already provisioned" — true for the ordinary case, unlike the reattach path below, which
     // always starts from an empty checkout). But a `forwarded` auto-forward is a REAL file mutation that
@@ -1679,6 +1811,7 @@ export async function createWorktree(
       ...(discardedOnRecut ? { discardedOnRecut } : {}),
       ...(reusedDirtyWorktree ? { reusedDirtyWorktree } : {}),
       ...(staleBase ? { staleBase } : {}),
+      ...(openOp ? { inProgress: openOp } : {}),
     };
   }
 
@@ -1800,6 +1933,7 @@ export async function createWorktree(
   // (a stale record from an earlier worktree at this path must never block the new one).
   pinWorktreeIdentity(repoPath, worktreePath, "cut");
   let staleBase: StaleBaseInfo | undefined;
+  let openOp: InProgressGitOp | undefined;
   let reattachRecut = false;
   if (branchExists) {
     // Re-attached an existing branch at its old tip → same re-cut: empty/stale → current main; a
@@ -1809,13 +1943,14 @@ export async function createWorktree(
     // its `discardedOnRecut` return is intentionally not surfaced on this path (see {@link
     // WorktreeInfo.reusedDirtyWorktree}'s own doc: "a reattached-branch-only worktree (always a clean
     // fresh checkout)" — the same reasoning applies here).
-    ({ recut: reattachRecut } = await recutStaleReusedBranch(repoPath, worktreePath, branch, gitDeps));
+    let inProgress: InProgressGitOp | undefined;
+    ({ recut: reattachRecut, inProgress } = await recutStaleReusedBranch(repoPath, worktreePath, branch, gitDeps));
     // Card 5150fdc2 parts 1+3 — same detect+auto-forward as the dir-exists reuse path above, BEFORE
     // provisionWorktreeDeps below so a package.json/lockfile change the forward brings in is what
     // actually gets installed. `forwarded` is unused here (unlike the dir-exists path above) — this
     // branch's provisionWorktreeDeps call below is already unconditional, since a reattach always starts
     // from an empty checkout regardless of whether a forward also happened.
-    ({ staleBase } = await resolveStaleBase(repoPath, worktreePath, branch, mainSha, gitDeps));
+    ({ staleBase, inProgress: openOp } = await resolveStaleBase(repoPath, worktreePath, branch, mainSha, gitDeps, inProgress));
   }
 
   // Populate node_modules so the worker is build-ready without paying a full `pnpm install` first.
@@ -1832,6 +1967,7 @@ export async function createWorktree(
   return {
     worktreePath, branch, mainSha, forkedFromReviewed, cutBaseAdvanced,
     ...(staleBase ? { staleBase } : {}),
+    ...(openOp ? { inProgress: openOp } : {}),
     ...(setAsideWorktree ? { setAsideWorktree } : {}),
     ...(setAsideLinkNotNeutralised ? { setAsideLinkNotNeutralised } : {}),
   };
@@ -4012,6 +4148,15 @@ export async function attemptCodexAutoCommit(
     return {
       attempted: true, committed: false,
       skippedReason: `Loom's automatic commit for this codex worker was skipped — ${anomalies.length} path(s) need human review: ${anomalies.join("; ")}`,
+    };
+  }
+
+  // @decision fba7a773 — never commit over an operation Loom did not start (a merge's conflict markers included).
+  const openOp = await readInProgressGitOp(undefined, worktreePath, { timeoutMs, trustedMainRoot: deps.trustedMainRoot, inProgressGitFactory: deps.inProgressGitFactory });
+  if (openOp) {
+    return {
+      attempted: true, committed: false,
+      skippedReason: `Loom's automatic commit for this codex worker was skipped: the worktree has ${inProgressOpName(openOp)}, which Loom will not commit over. Ask your manager to finish or drop it. ${inProgressOpRemedy(openOp)}`,
     };
   }
 
@@ -10661,7 +10806,7 @@ function isTransientSpawnErrorCode(e: unknown): boolean {
 
 export async function mergeMainIntoWorktree(
   repoPath: string, worktreePath: string, deps: BoundedGitDeps = {}, owedBase?: string, branch?: string,
-): Promise<{ ok: true; merged: boolean; mainSha: string } | { ok: false; conflict?: boolean; reason?: string; quarantined?: boolean; transient?: boolean; residuePossible?: boolean; dirtyWorktree?: boolean; worktreeMissing?: boolean; canonicalTrustRefusal?: boolean }> {
+): Promise<{ ok: true; merged: boolean; mainSha: string } | { ok: false; conflict?: boolean; reason?: string; quarantined?: boolean; transient?: boolean; residuePossible?: boolean; dirtyWorktree?: boolean; worktreeMissing?: boolean; canonicalTrustRefusal?: boolean; operationInProgress?: InProgressGitOp }> {
   const timeoutMs = deps.timeoutMs ?? GIT_OP_TIMEOUT_MS;
   // @decision 7e5b23e7 — only the two mutating merge calls below use this floor; every other git call in
   // this function (the cheap reads above/below, and computeOwedLanding's own merge-tree probes) keeps the
@@ -10721,6 +10866,21 @@ export async function mergeMainIntoWorktree(
   // its own taken at some LATER point (e.g. gate admission) — the gap between this call and that later
   // point is exactly the window a fresh read would leave open. See confirmWorkerMerge's own doc for why.
   //
+  // @decision fba7a773 — never merge into (or abort) an operation this call did not start; unreadable is
+  // never "none". BEFORE the caught-up return: a confirm must not gate or land past one either. It must also
+  // be before `git merge`, which deletes REVERT_HEAD even when it refuses. `dirtyWorktree` routes a confirm
+  // to the never-cached worktree-dirty refusal.
+  const refuseInProgress = (op: InProgressGitOp) => {
+    if (!fs.existsSync(worktreePath)) return { ok: false as const, worktreeMissing: true, reason: "the worktree no longer exists" };
+    const reason = `main was not merged into this worktree and nothing was aborted: it has ${inProgressOpName(op)}. ${inProgressOpRemedy(op)}`;
+    const trust = op.state === "unreadable" && op.trustRefusal;
+    return { ok: false as const, reason, operationInProgress: op, ...(trust ? { canonicalTrustRefusal: true } : { dirtyWorktree: true }) };
+  };
+  const probeDeps: BoundedGitDeps = { timeoutMs, inProgressGitFactory: deps.inProgressGitFactory, trustedMainRoot: resolvedTrustedMainRoot };
+  const checkInProgress = () => readInProgressGitOp(repoPath, worktreePath, probeDeps);
+  const openOp = await checkInProgress();
+  if (openOp) return refuseInProgress(openOp);
+
   // Already caught up? (worktree HEAD already has mainSha as an ancestor — the common case for a
   // freshly-cut branch.) A merge-base probe failure isn't fatal — fall through and let the merge attempt
   // below settle it either way.
@@ -10837,6 +10997,8 @@ export async function mergeMainIntoWorktree(
     const preOwedDirty = preOwedStamp.dirty;
 
     for (let attempt = 1; ; attempt++) {
+      const opNow = await checkInProgress();
+      if (opNow) return refuseInProgress(opNow);
       try {
         await killableCanonicalRaw(worktreePath, ["merge", "--ff-only", commit], mergeTimeoutMs, "git merge --ff-only (owed landing)", deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled, repoPath, undefined, resolvedTrustedMainRoot);
         return { ok: true, merged: true, mainSha };
@@ -10919,8 +11081,11 @@ export async function mergeMainIntoWorktree(
     // @decision 8c3d6c04 — the raw error object, kept alongside `mergeErr`'s extracted text so a later
     // spawn-error-code check (`isTransientSpawnErrorCode`) can read its structured `.code`.
     let mergeErrObj: unknown;
+    const opNow = await checkInProgress();
+    if (opNow) return refuseInProgress(opNow);
     try {
-      await killableCanonicalRaw(worktreePath, ["merge", "--no-edit", mainSha], mergeTimeoutMs, "git merge main into worktree", deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv }, onTreeDeathSettled, repoPath, undefined, resolvedTrustedMainRoot);
+      // The C locale is load-bearing: FOREIGN_MERGE_STATE_RE below reads git's own refusal text.
+      await killableCanonicalRaw(worktreePath, ["merge", "--no-edit", mainSha], mergeTimeoutMs, "git merge main into worktree", deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv, LC_ALL: "C", LANGUAGE: "C" }, onTreeDeathSettled, repoPath, undefined, resolvedTrustedMainRoot);
     } catch (e) {
       if (e instanceof RepoQuarantinedError) return { ok: false, quarantined: true, reason: e.message };
       if (treeDeathUnconfirmed(e)) {
@@ -10953,7 +11118,7 @@ export async function mergeMainIntoWorktree(
         // not actually confirm — a failed read is not evidence of absence.
         // @decision 8c3d6c04 round 2 — this block is gated on `isConfirmedKillTimeout && verifyUnionLanded()`:
         // the union ALREADY LANDED (HEAD moved) — never `transient` ("nothing changed" would be false here).
-        return { ok: false, reason: `the merge of main landed, but MERGE_HEAD could not be read to confirm whether cleanup is needed: ${mergeHeadRead.error} — re-confirm to continue (the branch tip has moved)` };
+        return { ok: false, reason: `the merge of main landed, but MERGE_HEAD could not be read to confirm whether cleanup is needed: ${mergeHeadRead.error} — run \`git status\` in the worktree; if it still shows a merge, clear it with \`git merge --quit\` (files and the landed commit stay), then re-confirm (the branch tip has moved)` };
       }
       if (mergeHeadRead.state === "absent") return { ok: true, merged: true, mainSha }; // the common case: nothing left to clean up
       const mergeHeadSha = mergeHeadRead.sha;
@@ -10982,10 +11147,10 @@ export async function mergeMainIntoWorktree(
       // report that now, loudly, instead of a false ok:true.
       const mergeHeadAfterRead = await readMergeHead();
       if (mergeHeadAfterRead.state === "unreadable") {
-        return { ok: false, reason: `the merge of main landed, but could not confirm MERGE_HEAD was cleared afterward: ${mergeHeadAfterRead.error} — re-confirm to continue (the branch tip has moved)` };
+        return { ok: false, reason: `the merge of main landed, but could not confirm MERGE_HEAD was cleared afterward: ${mergeHeadAfterRead.error} — run \`git status\` in the worktree; if it still shows a merge, clear it with \`git merge --quit\` (files and the landed commit stay), then re-confirm (the branch tip has moved)` };
       }
       if (mergeHeadAfterRead.state === "present") {
-        return { ok: false, reason: `the merge of main landed, but its in-progress merge state (MERGE_HEAD) could not be cleared: MERGE_HEAD still present (${mergeHeadAfterRead.sha.slice(0, 8)}) — re-confirm to continue (the branch tip has moved)` };
+        return { ok: false, reason: `the merge of main landed, but its in-progress merge state (MERGE_HEAD) could not be cleared: MERGE_HEAD still present (${mergeHeadAfterRead.sha.slice(0, 8)}) — clear it in the worktree with \`git merge --quit\` (files and the landed commit stay), then re-confirm (the branch tip has moved)` };
       }
       return { ok: true, merged: true, mainSha };
     }
@@ -11001,6 +11166,23 @@ export async function mergeMainIntoWorktree(
       const isSpecificRefusalKind = d.commondirRedirect || d.pinMismatch || d.boundRepoIsWorktree || d.unpinned;
       // @decision 57f9cdd9 — never the cacheable generic fallthrough for a structural refusal here either.
       return { ok: false, reason: isSpecificRefusalKind ? canonicalFailureMessage(d, landingAwareReason) : landingAwareReason, ...(d.refusal ? { canonicalTrustRefusal: true } : {}) };
+    }
+
+    // @decision fba7a773 — abort only the merge THIS call started: MERGE_HEAD is our mainSha AND git did not
+    // refuse because another operation was already there. An unreadable MERGE_HEAD is never aborted.
+    let ours = false;
+    if (conflicted || mergeThrew) {
+      const readHead = () => readMergeHeadFile(() => inProgressProbeGit(repoPath, worktreePath, timeoutMs, probeDeps), timeoutMs);
+      let head = await readHead();
+      // Retried once: giving up here leaves this call's OWN conflicted merge behind, to be read as the worker's.
+      if (head.state === "unreadable") head = await readHead();
+      if (head.state === "unreadable") return refuseInProgress({ state: "unreadable", error: head.error });
+      const foreign = mergeThrew && !mergeRefused && FOREIGN_MERGE_STATE_RE.test(mergeErr);
+      ours = !foreign && head.state === "present" && head.sha === mainSha;
+      if (!ours && (conflicted || foreign || head.state === "present")) {
+        const op = await checkInProgress();
+        return op ? refuseInProgress(op) : { ok: false, dirtyWorktree: true, reason: `git merge main into worktree failed and nothing was aborted: the worktree holds unmerged paths or merge state this call did not create (${mergeErr}). Run \`git status\` in the worktree and resolve or restore them.` };
+      }
     }
 
     if (conflicted) {
@@ -11024,7 +11206,7 @@ export async function mergeMainIntoWorktree(
       // UNLESS it's itself a quarantine-worthy outcome (already-quarantined, or a fresh unconfirmed kill).
       let abortQuarantined = false;
       let abortQuarantineReason = "";
-      try {
+      if (ours) try {
         await killableCanonicalRaw(worktreePath, ["merge", "--abort"], timeoutMs, "git merge --abort (worktree)", deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled, repoPath, undefined, resolvedTrustedMainRoot);
       } catch (e) {
         if (e instanceof RepoQuarantinedError) { abortQuarantined = true; abortQuarantineReason = e.message; }

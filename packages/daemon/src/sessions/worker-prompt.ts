@@ -1,6 +1,7 @@
 import type { Project, RepoRegistryEntry } from "@loom/shared";
 import type { ResolvedRepo } from "../projects/resolve-repo.js";
 import type { ReusedDirtyWorktreeInfo, DiscardedOnRecutInfo, StaleBaseInfo } from "../git/worktrees.js";
+import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../git/in-progress-op.js";
 
 /**
  * What a REVIEW-ONLY spawn (card 47bbdc3f) needs mechanically injected into its kickoff — the
@@ -146,6 +147,8 @@ export function composeWorkerStartupPrompt(
   // existing positional call site stays byte-identical: `undefined` omits the line entirely (a project
   // with no resolvable id, or a test composing this prompt without it, never sets it).
   projectWorkDir?: string,
+  // Appended last for the same reason: a git operation open (or unreadable) in the reused worktree (`WorktreeInfo.inProgress`).
+  inProgress?: InProgressGitOp,
 ): string {
   const base = brief?.trim();
   const body = base ? `${base}\n\n---\n\n${dynamicPart}` : dynamicPart;
@@ -203,8 +206,11 @@ export function composeWorkerStartupPrompt(
     ? "\n\n**⚠ Reused worktree — reconcile before you start:** reused from a prior hard-stopped (or " +
       `rejected-merge) attempt, with uncommitted changes (\`git status\`):\n\n\`\`\`\n${reusedDirtyWorktree.statusSummary}\n\`\`\`\n` +
       (reusedDirtyWorktree.truncated ? `\n(${reusedDirtyWorktree.fileCount} paths total — showing the first ones)\n` : "") +
-      "\nFinish that work if it's good, or revert it (`git checkout .` / `git clean -fd`) before any new " +
-      "edits."
+      (inProgress
+        // @decision fba7a773 — never suggest reverting/cleaning while an operation is open or unreadable: these may be its resolutions.
+        ? "\nThese changes may belong to the git operation described below. Do not revert or clean them; finish it first."
+        : "\nFinish that work if it's good, or revert it (`git checkout .` / `git clean -fd`) before any new " +
+          "edits.")
     : "";
   // Board card 13cc2300 — the OPPOSITE fact from dirtyBlock above: dirtyBlock says "this survived, go
   // reconcile it"; this says "this did NOT survive — Loom's own pre-spawn re-cut already destroyed it,
@@ -221,11 +227,20 @@ export function composeWorkerStartupPrompt(
       "\nThe worktree starts clean. If the task looks like it should already have progress, that lost work " +
       "is why — say so in your report so your manager knows it was lost, not never attempted."
     : "";
+  const opBlock = inProgress
+    ? `\n\n**⚠ Your worktree has ${inProgressOpName(inProgress)}:** Loom did not ` +
+      `touch it (no re-cut, no merge-forward). ${inProgressOpRemedy(inProgress)}`
+    : "";
+  const behind = staleBase
+    ? `your branch is ${staleBase.behindBy} commit(s) behind the mainline tip (forked at \`${staleBase.baseSha}\`)`
+    : "";
   const staleBlock = staleBase
-    ? "\n\n**⚠ Stale branch base — merge the mainline forward before building:** your branch is " +
-      `${staleBase.behindBy} commit(s) behind the mainline tip (forked at \`${staleBase.baseSha}\`). ` +
-      "Merge (or rebase) the mainline forward BEFORE editing — a stale base risks silently reverting or " +
-      "conflicting with work that landed since." +
+    ? (inProgress
+        ? `\n\n**⚠ Stale branch base:** ${behind}. Once the git operation above is settled, merge the mainline ` +
+          "forward before further edits."
+        : `\n\n**⚠ Stale branch base — merge the mainline forward before building:** ${behind}. ` +
+          "Merge (or rebase) the mainline forward BEFORE editing — a stale base risks silently reverting or " +
+          "conflicting with work that landed since.") +
       (staleBase.changedFiles.length > 0
         ? "\n\nFiles changed on the mainline since this branch's fork point:\n\n```\n" +
           `${staleBase.changedFiles.join("\n")}\n\`\`\`\n` +
@@ -239,5 +254,5 @@ export function composeWorkerStartupPrompt(
       "a PINNED SNAPSHOT from spawn time: later pushes to that branch are not reflected — say so in your " +
       "report if timing matters, and ask for a fresh review spawn for the latest tip."
     : "";
-  return `${block}${refBlock}${repoBlock}${dirtyBlock}${discardedBlock}${staleBlock}${reviewBlock}\n\n${body}`;
+  return `${block}${refBlock}${repoBlock}${dirtyBlock}${discardedBlock}${opBlock}${staleBlock}${reviewBlock}\n\n${body}`;
 }
