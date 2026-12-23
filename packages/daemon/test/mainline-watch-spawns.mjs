@@ -4,6 +4,8 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //   (G)  SPAWNS: the authored-tip reflog check is ONE `git log -g` over every candidate ref, not one `git reflog show` per tip. Counted from git's own trace2 log (top-level
 //        processes only), it is the SAME number for 3 candidate tips and for 12 — and it still tells authored tips from moved-onto ones per branch. When the shared read
 //        fills its own cap it falls back to the exact per-branch reads (same answer, more spawns).
+//        Card 826abc49: card 2bc8a1e5's work-tree probe (`rev-parse --show-toplevel`) is one extra process before each command that can touch a work tree. Probes are counted apart from
+//        the real commands: the old limit of 8 applies to the real ones, and each real command pins exactly the probes it needs (docs/decisions/2bc8a1e5-*.md).
 //   (G2) a suffix-sharing ref (refs/heads/loom/0/loom/a vs refs/heads/loom/a) must not steal the other branch's reflog entries: attribution is by the EXACT full ref (%gD).
 // Run: 1) build daemon (pnpm build), 2) node test/mainline-watch-spawns.mjs
 import fs from "node:fs";
@@ -11,6 +13,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { commitAll } from "./_git-commit.mjs";
+import { argsAfterConfig } from "./_git-argv.mjs";
 import { registerForCleanup, useOwnLoomHome, mkdtempManaged } from "./_tmp-fixture.mjs";
 process.env.LOOM_CODEX_BIN = path.join(os.tmpdir(), "loom-no-such-codex-bin");
 useOwnLoomHome("loom-mainline-spawns-home-");
@@ -33,6 +36,23 @@ const NEVER = () => new Promise(() => {});
 /** Top-level git processes recorded so far (a child process's sid contains a "/"). */
 const traceLines = () => (fs.existsSync(TRACE) ? fs.readFileSync(TRACE, "utf8").split("\n").filter(Boolean) : []).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
 const topStarts = () => traceLines().filter((e) => e.event === "start" && !String(e.sid).includes("/"));
+/** The commands of the facts read that need NO work-tree probe (they answer from refs and objects alone). Every other command needs exactly one, run just before it. */
+const NO_PROBE = new Set(["merge-base", "for-each-ref", "rev-list"]);
+/** Splits one read's git processes (in start order; the read runs them one at a time) into probes and real commands, and lists each real command whose probe count is wrong. */
+function splitProbes(starts) {
+  const real = [], wrong = [];
+  let probes = 0, pending = 0, recursing = 0;
+  for (const e of starts) {
+    const args = argsAfterConfig(e.argv.slice(1));
+    if (!e.argv.includes("submodule.recurse=false")) recursing++; // card 4f7dbb6f: probes and commands alike
+    if (args[0] === "rev-parse" && args.length === 2 && args[1] === "--show-toplevel") { probes++; pending++; continue; }
+    const want = NO_PROBE.has(args[0]) ? 0 : 1;
+    if (pending !== want) wrong.push(`${args[0]}: ${pending} probe(s), wants ${want}`);
+    real.push(args[0]); pending = 0;
+  }
+  if (pending) wrong.push(`${pending} probe(s) with no command after them`);
+  return { real, probes, wrong, recursing };
+}
 const withWatchdog = (p, ms, what) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(`WATCHDOG: ${what} did not return in ${ms}ms`)), ms))]);
 
 function initRepo(tag) {
@@ -70,7 +90,8 @@ function scenario(tag, authored, moved) {
 const readFacts = async (s) => {
   const before = topStarts().length;
   const facts = await MW.readMainlineFacts(s.repo, s.w, { branch: s.main, tip: s.tip }, 5000);
-  return { facts, spawns: topStarts().length - before };
+  const starts = topStarts().slice(before);
+  return { facts, spawns: starts.length, ...splitProbes(starts) };
 };
 const setEq = (a, b) => a.length === b.length && [...a].sort().join() === [...b].sort().join();
 
@@ -79,12 +100,16 @@ const setEq = (a, b) => a.length === b.length && [...a].sort().join() === [...b]
   const s3 = scenario("g3", 3, 1), s12 = scenario("g12", 8, 4);
   const r3 = await readFacts(s3), r12 = await readFacts(s12);
   console.log(`      git spawns for one facts read: 3 authored + 1 moved candidate => ${r3.spawns}; 8 authored + 4 moved => ${r12.spawns} (per-tip reflog reads would be 7 + candidates)`);
-  check("(G) setup control: trace2 really records the daemon's git processes (the count is not vacuously 0)", r3.spawns >= 6);
+  console.log(`      real commands: ${r12.real.join(", ")}; work-tree probes: ${r12.probes}`);
+  check("(G) setup control: trace2 really records the daemon's git processes (the count is not vacuously 0)", r3.real.length >= 6);
   check("(G) authored tips are hits and moved-onto tips are NOT — per-branch discrimination survives the single read (3+1)", setEq(r3.facts.loomTipHits, s3.authoredTips));
   check("(G) …and at 8+4 candidates", setEq(r12.facts.loomTipHits, s12.authoredTips));
   check("(G) the signal was not skipped and the reflog was read", !r12.facts.loomTipsSkipped && r12.facts.reflog !== null);
   check("(G) SPAWNS: the count does NOT grow with the candidate count (4 vs 12 candidate tips ⇒ same number of git processes)", r3.spawns === r12.spawns);
-  check("(G) SPAWNS: at most 8 git processes for the whole facts read (rev-parse, merge-base, reflog, log, for-each-ref, rev-list, log --no-walk, ONE log -g)", r12.spawns <= 8);
+  check("(G) SPAWNS: at most 8 real git commands for the whole facts read (rev-parse, merge-base, reflog, log, for-each-ref, rev-list, log --no-walk, ONE log -g)", r12.real.length <= 8);
+  check(`(G) PROBES: one work-tree probe right before each command that needs one, none elsewhere (${[...r3.wrong, ...r12.wrong].join("; ") || "ok"})`, r3.wrong.length === 0 && r12.wrong.length === 0);
+
+  check("(G) every git process of the read, probes included, runs with -c submodule.recurse=false", r3.recursing === 0 && r12.recursing === 0);
 
   // The shared read fills its own cap (a chatty branch could crowd another out) ⇒ exact per-branch fallback: same answer, one more spawn per candidate.
   const f = scenario("gf", 1, 1), gitDir = path.join(f.repo, ".git");
@@ -96,8 +121,10 @@ const setEq = (a, b) => a.length === b.length && [...a].sort().join() === [...b]
   };
   for (const ref of git(f.repo, "for-each-ref", "--format=%(refname)", "refs/heads/loom/").split("\n")) seed(ref.replace(/^refs\/heads\//, ""));
   const rf = await readFacts(f);
-  console.log(`      cap-full fallback: 2 candidates with ${MW.MAINLINE_RANGE_CAP + 21} reflog entries each => ${rf.spawns} git processes`);
-  check("(G) FALLBACK: when the shared read fills its cap, the per-branch reads run (one extra process per candidate: 2 here) and the answer is unchanged", rf.spawns === r12.spawns + 2 && setEq(rf.facts.loomTipHits, f.authoredTips));
+  console.log(`      cap-full fallback: 2 candidates with ${MW.MAINLINE_RANGE_CAP + 21} reflog entries each => ${rf.spawns} git processes (${rf.real.length} real, ${rf.probes} probes)`);
+  check("(G) FALLBACK: when the shared read fills its cap, the per-branch reads run (one extra real command per candidate: 2 here) and the answer is unchanged", rf.real.length === r12.real.length + 2 && setEq(rf.facts.loomTipHits, f.authoredTips));
+  check("(G) FALLBACK: …and each of them runs with -c submodule.recurse=false", rf.recursing === 0);
+  check(`(G) FALLBACK PROBES: each per-branch read has its own probe (${rf.wrong.join("; ") || "ok"})`, rf.wrong.length === 0);
 }
 
 // ============ (G2) a suffix-sharing ref must not steal another branch's reflog entries ============
