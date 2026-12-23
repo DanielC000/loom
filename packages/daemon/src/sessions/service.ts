@@ -5881,7 +5881,7 @@ export class SessionService {
    * REST routes (the `spawnHumanAuthorized` class), never because role can't diverge from the bound
    * profile's own role — it can, at repin time, and correctly drops `skills` (card `509176c8`) when it does.
    */
-  private repinCapabilitySurface(session: Session, agent: Agent, config: ResolvedConfig): {
+  private repinCapabilitySurface(session: Session, agent: Agent, config: ResolvedConfig, override: { mailAccess?: MailAccess | null } = {}): {
     patch: {
       browserTesting: boolean; documentConversion: boolean; capabilities: CapabilityGrant[]; restrictedTools: boolean;
       noCommit: boolean; skills: string[] | null; connections: string[]; vaultWrite: boolean; mailAccess: MailAccess | null;
@@ -5889,7 +5889,7 @@ export class SessionService {
     skillsDropped: { sessionRole: SessionRole; agentId: string; profileId: string | null; profileRole: SessionRole | null } | undefined;
   } {
     const resolved = this.resolveRepinSurface(session, agent, config);
-    this.db.setSessionCapabilitySurface(session.id, resolved.patch);
+    this.db.setSessionCapabilitySurface(session.id, { ...resolved.patch, ...override });
     return resolved;
   }
 
@@ -6125,12 +6125,12 @@ export class SessionService {
     // Exhausted-recovery only (owner decision): a healthy companion is never wiped, and a second click /
     // double-POST after a successful recycle (mark already cleared) cannot kill the fresh engine.
     if (!session.contextExhaustedAt) throw new Error("this companion's context is not exhausted — recycle is only available to recover an exhausted companion (nothing was changed)");
-    const project = this.db.getProject(session.projectId);
+    let project = this.db.getProject(session.projectId); // re-read after the stop (81321f54)
     if (!project) throw new Error("project not found");
-    const agent = this.db.getAgent(session.agentId);
+    let agent = this.db.getAgent(session.agentId); // re-read after the stop, like `project`
     if (!agent) throw new Error("agent not found");
     if (sessionCwdMissing(session.cwd)) throw new Error("session cwd is missing — cannot spawn a fresh session there");
-    const config = resolveConfig(project.config);
+    const preStopMail = resolveProfile(agent, agent.profileId ? this.db.getProfile(agent.profileId) : undefined).mailAccess;
     // @decision 4899ddc5 — read the park BEFORE the stop: the exit handler clears it, so a read after the stop finds nothing.
     const parkSnapshot = this.db.getRateLimitParkSnapshot(sessionId);
     const carried: QueuedMessage[] = [];
@@ -6176,8 +6176,23 @@ export class SessionService {
     // (Trust Window + authored-content grant) NOW, before anything below can throw — fail closed: a failure
     // from here on can never leave a warm window open for a conversation that no longer exists.
     hooks.onPointOfNoReturn?.();
+    // @decision 81321f54 — re-read AFTER the stop awaits: a repin from the pre-stop `agent` writes a rebound or
+    // revoked profile's grants back, and it is an UPDATE, which the insert-time mail clamp never sees.
+    const liveSession = this.db.getSession(sessionId);
+    const liveAgent = liveSession ? this.db.getAgent(liveSession.agentId) : undefined;
+    const liveProject = liveSession ? this.db.getProject(liveSession.projectId) : undefined;
+    if (!liveSession || !liveAgent || !liveProject) {
+      throw new Error("companion recycle aborted after the old engine stopped: its session, agent or project no longer exists — nothing was re-pinned");
+    }
+    project = liveProject;
+    agent = liveAgent;
+    const config = resolveConfig(project.config);
     // Repin AFTER the confirmed stop (a stop-timeout refusal must not have persisted anything).
-    const { skillsDropped } = this.repinCapabilitySurface(session, agent, config);
+    // @decision 81321f54 — mail never widens during the stop: pre-stop value ∩ current profile, in the SAME write
+    // as the repin. A second, narrowing UPDATE could fail and leave the wider value on the row.
+    const { skillsDropped } = this.repinCapabilitySurface(liveSession, agent, config, {
+      mailAccess: preStopMail ? this.db.mailPinForInsert(agent.id, preStopMail) : null,
+    });
     this.recordSkillsDropped(session, sessionId, skillsDropped);
     // @decision 64cba82c — same row, but a recycle is a new session: re-resolve before the spawn reads the pin.
     this.db.repinSessionRemoteControl(sessionId);
@@ -11269,19 +11284,6 @@ export class SessionService {
     if (agent.endpoint !== true) throw new Error("agent is not an endpoint");
     const project = this.db.getProject(agent.projectId);
     if (!project) throw new Error("project not found");
-    const config = resolveConfig(project.config);
-    // Resolve the agent's profile capabilities through the SAME helper every other fresh spawn uses, so a
-    // run honors the agent's profile-pinned model + skills + harness — the asymmetry this method had: it
-    // hand-rolled its SpawnOpts and DROPPED all three (a model-pinned agent ran on the engine default; a
-    // skills-pinned agent got ALL store skills; a harness-pinned agent silently booted as claude regardless
-    // — card 56e6c046). We thread ONLY model + skills + harness; the run's deliberate differences stay: role
-    // is hardcoded "run" below (not the profile role), permission is the VERBATIM boot recipe (config.permission,
-    // no allowDelta), browserTesting/documentConversion stay false, and buildMcpServers mounts ONLY loom-run.
-    // @decision acd3c688 — skip the carryover check: every AGENT_FORBIDDEN_PROFILE_KEYS field is
-    // hardcoded false/absent on the spawned run session regardless of what the profile resolves, so a
-    // role mismatch here can never actually carry a grant (see the decision record's "run" exemption).
-    const { model, skills, harness } = this.resolveAgentSpawn(agent, config, "run", false, undefined, { skipGrantCarryoverCheck: true });
-
     const now = new Date().toISOString();
     const sessionId = randomUUID();
     const runId = randomUUID();
@@ -11309,6 +11311,27 @@ export class SessionService {
       });
       throw new Error(`could not create run snapshot: ${(e as Error).message}`);
     }
+
+    // @decision 81321f54 — resolve AFTER the snapshot await, from a re-read agent + project: a skills or harness
+    // change made meanwhile must reach this run. No await between here and insertSession.
+    const liveAgent = this.db.getAgent(agent.id);
+    const liveProject = this.db.getProject(project.id);
+    if (!liveAgent || !liveProject || liveAgent.endpoint !== true) {
+      await removeRunSnapshot(sessionId);
+      throw new Error(!liveAgent ? "agent not found" : !liveProject ? "project not found" : "agent is not an endpoint");
+    }
+    const config = resolveConfig(liveProject.config);
+    // Resolve the agent's profile capabilities through the SAME helper every other fresh spawn uses, so a
+    // run honors the agent's profile-pinned model + skills + harness — the asymmetry this method had: it
+    // hand-rolled its SpawnOpts and DROPPED all three (a model-pinned agent ran on the engine default; a
+    // skills-pinned agent got ALL store skills; a harness-pinned agent silently booted as claude regardless
+    // — card 56e6c046). We thread ONLY model + skills + harness; the run's deliberate differences stay: role
+    // is hardcoded "run" below (not the profile role), permission is the VERBATIM boot recipe (config.permission,
+    // no allowDelta), browserTesting/documentConversion stay false, and buildMcpServers mounts ONLY loom-run.
+    // @decision acd3c688 — skip the carryover check: every AGENT_FORBIDDEN_PROFILE_KEYS field is
+    // hardcoded false/absent on the spawned run session regardless of what the profile resolves, so a
+    // role mismatch here can never actually carry a grant (see the decision record's "run" exemption).
+    const { model, skills, harness } = this.resolveAgentSpawn(liveAgent, config, "run", false, undefined, { skipGrantCarryoverCheck: true });
 
     const run: AgentRun = {
       id: runId, projectId: project.id, agentId: agent.id, sessionId,
@@ -11342,16 +11365,16 @@ export class SessionService {
     // JSON.stringify/trim) reconciles the row to 'exited' instead of leaving it phantom-live — see
     // reconcileFailedSpawn's own doc.
     try {
-      const startupPrompt = composeRunStartupPrompt(agent.startupPrompt, opts.input, schema);
+      const startupPrompt = composeRunStartupPrompt(liveAgent.startupPrompt, opts.input, schema);
       this.pty.spawn({
         sessionId: session.id,
         cwd: snapshotDir,
         permission: config.permission, // VERBATIM boot recipe (config.permission's own field values, unmodified — computeBootMode resolves the actual --permission-mode flag from these, same as any other role) — only prompt + MCP surface differ
         geometry: config.pty,
         sessionEnv: config.sessionEnv,
-        vaultPath: config.docLint ? project.vaultPath : undefined, // Pillar D: scope the vault-lint hook
+        vaultPath: config.docLint ? liveProject.vaultPath : undefined, // Pillar D: scope the vault-lint hook
         docLint: config.docLint, // card d92ec82b: explicit signal for the comment-anchor-lint hook, independent of vaultPath
-        projectId: project.id, // card 82b22817: was the one createPty call site missing this — needed for credential-sessionEnv resolution, same as every other role
+        projectId: liveProject.id, // card 82b22817: was the one createPty call site missing this — needed for credential-sessionEnv resolution, same as every other role
         startupPrompt,
         role: "run", // buildMcpServers mounts ONLY loom-run; createPty allowlists mcp__loom-run
         browserTesting: false,
@@ -11716,6 +11739,37 @@ export class SessionService {
     return siblings[0]?.cutBaseSha ?? null;
   }
 
+  /** A worker must run under a worker (or plain) rig, never a coordination one. Throws naming the agent and role. */
+  private assertWorkerRig(agent: Agent): void {
+    const role = resolveProfile(agent, agent.profileId ? this.db.getProfile(agent.profileId) : undefined).role;
+    if (role === "manager" || role === "platform" || role === "auditor" || role === "run") {
+      throw new Error(`cannot spawn a worker under the '${agent.name}' agent (a ${role}-role profile); pick a worker agent (Dev/Bugfix/QA/Docs)`);
+    }
+  }
+
+  /**
+   * Discard the worktree + branch a refused TASKLESS spawn just cut (no re-spawn can reuse them), only while the
+   * branch still sits at `cutSha` and the tree is clean. Returns the clause the refusal message ends with; never throws.
+   */
+  private async discardRefusedTasklessCut(repoPath: string, worktreePath: string, branch: string, cutSha: string): Promise<string> {
+    const kept = (why: string): string => `worktree ${worktreePath} and branch ${branch} are kept (${why}); a taskless re-spawn does not reuse them`;
+    try {
+      const tip = await resolveBranchTipChecked(repoPath, branch);
+      if (!tip.ok) return kept("the branch tip could not be read");
+      if (tip.sha !== cutSha) return kept("the branch has commits of its own");
+      const gc = await this.gcWorktreeDir(repoPath, worktreePath, undefined, { retainIfUncommitted: true });
+      if (gc.outcome !== "removed") return kept(`removal did not happen: ${gc.outcome}`);
+      // Compare-and-swap: a commit that landed since the read above keeps the branch.
+      await deleteBranch(repoPath, branch, { expectedTip: cutSha, timeoutMs: this.gitOpMs });
+      if (await branchExistsInRepo(repoPath, branch, { timeoutMs: this.gitOpMs })) {
+        return `the worktree this spawn created was removed, but branch ${branch} could not be deleted and is kept`;
+      }
+      return "the worktree and branch this spawn created were removed";
+    } catch (e) {
+      return kept(`removal failed: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  }
+
   /**
    * Spawn a WORKER for a manager (phase-2 §A2/§A5): create an isolated git worktree+branch,
    * start a real worker `claude` in it (the existing spawn path — workers get loom-tasks scoped
@@ -11755,9 +11809,9 @@ export class SessionService {
     if (isSupersededByRecycle(this.db, managerSessionId)) {
       throw new Error(retiredCallerMessage(this.db, managerSessionId));
     }
-    const project = this.db.getProject(manager.projectId);
+    let project = this.db.getProject(manager.projectId); // re-read after the last await (81321f54)
     if (!project) throw new Error("project not found");
-    const config = resolveConfig(project.config);
+    let config = resolveConfig(project.config);
 
     // The worker runs in the agent the manager NOMINATED — never a silent fallback to the manager's own
     // agent. That fallback (`opts.agentId ?? manager.agentId`) was a footgun: an omitted agentId bound the
@@ -11777,10 +11831,7 @@ export class SessionService {
     // Reject a manager/platform-role rig: a worker must run under a worker (or plain) agent, never a
     // coordination agent. The role is the agent's resolved PROFILE role (resolveProfile — the canonical
     // mechanism); a profile-less agent (Dev/Bugfix/Docs/QA today) resolves to null and is allowed.
-    const profileRole = resolveProfile(workerAgent, workerAgent.profileId ? this.db.getProfile(workerAgent.profileId) : undefined).role;
-    if (profileRole === "manager" || profileRole === "platform" || profileRole === "auditor" || profileRole === "run") {
-      throw new Error(`cannot spawn a worker under the '${workerAgent.name}' agent (a ${profileRole}-role profile); pick a worker agent (Dev/Bugfix/QA/Docs)`);
-    }
+    this.assertWorkerRig(workerAgent);
     // @decision sha:ec9671cc — validate taskId BEFORE any side effect (worktree/session/branch); a
     // truncated id + a placeholder kickoff once bound a live worker to a bogus task (a zombie).
     // @decision 3e9e1d9f — taskId accepts a full id OR an unambiguous 8-char prefix, scanning only
@@ -11908,22 +11959,15 @@ export class SessionService {
     // QA worker by pointing it at a browserTesting profile (e.g. the bundled "QA Tester"). Explicit role is
     // "worker"; we read browserTesting + skills (permission stays config.permission, byte-identical to
     // today). A worker runs in its OWN worktree (separate cwd), so its subset is delivered EXACTLY.
-    const workerSpawn = this.resolveAgentSpawn(workerAgent, config, "worker");
-    const browserTesting = workerSpawn.browserTesting;
-    const documentConversion = workerSpawn.documentConversion;
-    const capabilities = workerSpawn.capabilities; // registry-capability grants (profile-pinned; [] ⇒ none)
-    const restrictedTools = workerSpawn.restrictedTools; // curated dangerous-native-tool disallow (blast-radius control)
-    const noCommit = workerSpawn.noCommit; // declared no-commit role (e.g. a Code Reviewer rig) — lifecycle-only
-    const skills = workerSpawn.skills;
-    const connections = workerSpawn.connections; // authenticated-egress allowlist (profile-pinned; [] ⇒ no access)
-    const vaultWrite = workerSpawn.vaultWrite; // confined vault-write grant (profile-pinned; false ⇒ no access)
-    const mailAccess = workerSpawn.mailAccess; // read-only mail allowlist (profile-pinned; null ⇒ no mail surface)
+    // @decision 81321f54 — PREFLIGHT only (build phase, revive harness, mail pin): no other grant, permission
+    // or prompt may come from it. The row and the pty are built from the re-resolve after the last await below.
+    const preflightSpawn = this.resolveAgentSpawn(workerAgent, config, "worker");
+    let noCommit = preflightSpawn.noCommit; // decides the build phase; reassigned from the late resolve for the row
     // A revive PINS the harness to the SOURCE row's (card dc13bcf1), bypassing the profile/default-harness
     // re-resolution: a re-resolved codex would boot a FRESH memory-less session (codex has no fork primitive)
     // under a kickoff that says the conversation is remembered. Defence in depth: refuse if the pinned
     // harness is anything but claude, BEFORE any worktree/session side effect.
-    const harness = internal?.revive ? internal.revive.sourceHarness : workerSpawn.harness; // multi-harness epic df1f94b0 P1: profile-pinned vendor CLI (undefined ⇒ "claude")
-    if (internal?.revive && (harness ?? "claude") !== "claude") throw new CodexForkUnsupportedError();
+    if (internal?.revive && (internal.revive.sourceHarness ?? "claude") !== "claude") throw new CodexForkUnsupportedError();
 
     // Safety rails (§17a) — refuse NEW work before any side effect (worktree/pty). In-flight
     // workers are untouched. Pause is global-or-this-manager. (The concurrency cap is admitted
@@ -12063,6 +12107,33 @@ export class SessionService {
       // insert → live → pty.spawn window below — from the PRIMARY canonical checkout at send time. null when
       // unset (the prompt is then byte-identical). Never throws; a refusal is a one-line note.
       const currentPlanBlock = await resolveCurrentPlanBlock(project);
+      // @decision 81321f54 — the LAST await is above: re-read agent + project and re-resolve HERE. No await may
+      // be added between this and insertSession. A refusal creates no row; a tasked one keeps the worktree.
+      let liveRig: { project: Project; config: ResolvedConfig; agent: Agent; spawn: ReturnType<SessionService["resolveAgentSpawn"]> };
+      try {
+        const liveProject = this.db.getProject(manager.projectId);
+        if (!liveProject) throw new Error("project not found");
+        const liveAgent = this.db.getAgent(workerAgent.id);
+        if (!liveAgent) throw new Error(`agent '${workerAgent.name}' no longer exists`);
+        this.assertWorkerRig(liveAgent);
+        const liveConfig = resolveConfig(liveProject.config);
+        liveRig = { project: liveProject, config: liveConfig, agent: liveAgent, spawn: this.resolveAgentSpawn(liveAgent, liveConfig, "worker") };
+      } catch (e) {
+        let aftermath = "the worktree is kept and a re-spawn on the same task reuses it";
+        if (!taskId) {
+          releaseWorktreePathClaim?.(); // the removal path refuses a claimed dir
+          aftermath = await this.discardRefusedTasklessCut(targetRepo.path, worktreePath, branch, forkedFromReviewed ? reviewForkFrom!.headSha : cutBaseMainSha);
+        }
+        throw new Error(`worker_spawn refused after the worktree was prepared (the agent's configuration changed meanwhile): ${e instanceof Error ? e.message : String(e)} — no worker session was created; ${aftermath}`);
+      }
+      const { agent: liveAgent, spawn: workerSpawn } = liveRig;
+      project = liveRig.project;
+      config = liveRig.config;
+      const { browserTesting, documentConversion, capabilities, restrictedTools, skills, connections, vaultWrite } = workerSpawn;
+      // @decision 81321f54 — mail is the PRE-AWAIT value (insertSession clamps it to the current profile); never the late one.
+      const mailAccess = preflightSpawn.mailAccess;
+      noCommit = workerSpawn.noCommit;
+      const harness = internal?.revive ? internal.revive.sourceHarness : workerSpawn.harness; // a revive stays pinned to its source (checked claude above)
       // @decision 0eaaa693 — a retained (non-recut) reuse must carry forward the prior cut base, never
       // overwrite it with the reuse-time HEAD. See WorktreeInfo.cutBaseAdvanced's own doc for the rule.
       const workerId = randomUUID();
@@ -12179,7 +12250,7 @@ export class SessionService {
               // `targetRepo` is the repo this worktree was JUST cut from and whose key is stamped on the
               // session row above — the same resolution, so the prompt can never disagree with the worktree.
               // A revive drops the agent base brief: the forked conversation already carries it (card dc13bcf1).
-              composeWorkerStartupPrompt(internal?.revive ? undefined : workerAgent.startupPrompt, opts.kickoffPrompt + policyKickoffNote, worktreePath, project.referenceRepos, reusedDirtyWorktree, staleBase, buildWorkerRepoContext(project, targetRepo), reviewForkFrom ? { branch: reviewForkFrom.branch, headSha: reviewForkFrom.headSha } : undefined, discardedOnRecut, projectWorkDir(project.id)),
+              composeWorkerStartupPrompt(internal?.revive ? undefined : liveAgent.startupPrompt, opts.kickoffPrompt + policyKickoffNote, worktreePath, project.referenceRepos, reusedDirtyWorktree, staleBase, buildWorkerRepoContext(project, targetRepo), reviewForkFrom ? { branch: reviewForkFrom.branch, headSha: reviewForkFrom.headSha } : undefined, discardedOnRecut, projectWorkDir(project.id)),
               codescapeStatus.text,
               ),
               currentPlanBlock, // after the brief + kickoff + codescape, BEFORE the memory digest
@@ -12207,7 +12278,7 @@ export class SessionService {
           //
           // A revive passes NO sessionName, like forkSession(): `-n` alongside --resume/--fork-session is
           // an untested engine combination (card dc13bcf1).
-          sessionName: internal?.revive ? undefined : composeWorkerSessionName(project.name, workerAgent.name, taskTitle, worker.id, this.siblingWorkerSessionNames(ownerSessionId, project.name, new Set([worker.id]))),
+          sessionName: internal?.revive ? undefined : composeWorkerSessionName(project.name, liveAgent.name, taskTitle, worker.id, this.siblingWorkerSessionNames(ownerSessionId, project.name, new Set([worker.id]))),
         });
       } catch (e) {
         // @decision 6ca4155f — anything in this try can throw SYNCHRONOUSLY before any Live entry is
@@ -12272,14 +12343,15 @@ export class SessionService {
       // mcp/tasks.ts resolveMergedInfo.
       // @decision 2fd55955 — best-effort, result-fallback null: a git-read failure here (resolveRepo or
       // findShippedCardMatch) is purely advisory and must never surface as a thrown worker_spawn failure.
+      const advisoryProject = project; // a closure does not keep `let` narrowing
       const shippedMatch = taskId && taskTitle
         ? await this.bestEffortPostSpawnResult("computing the shipped-card advisory", worker.id, async () => {
-            let shippedMatchRepoPath = project.repoPath;
+            let shippedMatchRepoPath = advisoryProject.repoPath;
             try {
-              shippedMatchRepoPath = resolveRepo(project, this.db.getTask(taskId)).path;
+              shippedMatchRepoPath = resolveRepo(advisoryProject, this.db.getTask(taskId)).path;
             } catch (e) {
               if (!(e instanceof UnknownRepoKeyError)) throw e;
-              console.warn(`[sessions/service] task ${taskId} has a stale repoKey (${e.repoKey}) not in project ${project.id}'s registry — falling back to the primary repo for the shipped-card advisory`);
+              console.warn(`[sessions/service] task ${taskId} has a stale repoKey (${e.repoKey}) not in project ${advisoryProject.id}'s registry — falling back to the primary repo for the shipped-card advisory`);
             }
             return findShippedCardMatch(shippedMatchRepoPath, taskTitle);
           }, null)
@@ -19543,6 +19615,93 @@ export class SessionService {
   }
 
   /**
+   * A worker recycle failed AFTER its predecessor was stopped and its queue flushed: tell the manager, and
+   * return the counts for the `recycle_failed` event.
+   *
+   * @decision 7b1fda57 — hand `carried`'s NON-durable, `kind:"agent"` entries to the MANAGER as ONE
+   * framed, blockquoted notice (never re-enqueued verbatim — role confusion) via the SAME durable
+   * `enqueueDurableNudge` mechanism every other `[loom:*]`-to-manager notice already uses.
+   */
+  private notifyManagerOfFailedRecycleQueue(
+    ownerSessionId: string, workerSessionId: string, taskId: string | null, carried: QueuedMessage[], carriedDurableUndelivered: number,
+  ): { carriedForwarded: number; carriedDropped: number; carriedContentCut: number; carriedTruncated: number; carriedDurableUndelivered: number } {
+    const nonDurableCarried = carried.filter((m) => !m.onDeliver);
+    const forwardable = nonDurableCarried.filter((m) => m.kind === "agent");
+    const carriedDropped = nonDurableCarried.length - forwardable.length;
+    // Bound the quoted content (mirrors gate_status's own bounded ~4KB output-tail convention). EVERY
+    // quoted line is blockquote-prefixed ("> ") so worker-authored text can never spoof a `[loom:*]`
+    // tag or this notice's own separator/closing lines (Code Review finding 2) — anything in the
+    // notice NOT prefixed with "> " is Loom's own framing, never quoted content. Three disjoint
+    // outcomes per forwardable entry (Code Review finding 3): FULLY shown (untouched text, counted in
+    // `carriedForwarded`), CONTENT-CUT (shown but truncated mid-text, counted separately in
+    // `carriedContentCut` so a reader can tell "you have the whole thing" from "you have part of it"),
+    // or fully OMITTED (`carriedTruncated`) — no room even for its label, or a cut would leave zero
+    // content characters to show; never shown with an empty body.
+    const NOTICE_BODY_MAX_CHARS = 4000;
+    const BLOCK_SEP = "\n\n";
+    const quoteLines = (text: string): string => text.split("\n").map((l) => `> ${l}`).join("\n");
+    const blocks: string[] = [];
+    let bodyChars = 0;
+    let carriedForwarded = 0;
+    let carriedContentCut = 0;
+    let carriedTruncated = 0;
+    for (const [i, m] of forwardable.entries()) {
+      const label = `--- message ${i + 1}/${forwardable.length} (source: ${m.source}${m.senderId ? `, sender: ${m.senderId}` : ""}) ---`;
+      const sepLen = blocks.length > 0 ? BLOCK_SEP.length : 0; // count join separators (finding 3)
+      const availableForContent = NOTICE_BODY_MAX_CHARS - bodyChars - sepLen - label.length - 1;
+      if (availableForContent <= 0) { carriedTruncated += forwardable.length - i; break; }
+      const quotedFull = quoteLines(m.text);
+      let blockBody: string;
+      if (quotedFull.length <= availableForContent) {
+        blockBody = quotedFull;
+        carriedForwarded++;
+      } else {
+        // Reserve the marker's REAL length (measured, never a guessed constant — finding 3).
+        const marker = `\n[truncated — content exceeded the ${NOTICE_BODY_MAX_CHARS}-char notice bound]`;
+        const contentBudget = availableForContent - marker.length;
+        if (contentBudget <= 0) { carriedTruncated += forwardable.length - i; break; }
+        // Quoting adds "> " per line, so a raw-char slice can quote LONGER than its own length —
+        // shrink iteratively until the QUOTED form actually fits the budget.
+        let rawSlice = m.text.slice(0, contentBudget);
+        let quotedSlice = quoteLines(rawSlice);
+        while (quotedSlice.length > contentBudget && rawSlice.length > 0) {
+          rawSlice = rawSlice.slice(0, Math.max(0, rawSlice.length - (quotedSlice.length - contentBudget)));
+          quotedSlice = quoteLines(rawSlice);
+        }
+        if (quotedSlice.length === 0) { carriedTruncated += forwardable.length - i; break; } // 0 content chars -> omitted, not "forwarded"
+        blockBody = `${quotedSlice}${marker}`;
+        carriedContentCut++;
+      }
+      blocks.push(`${label}\n${blockBody}`);
+      bodyChars += sepLen + label.length + 1 + blockBody.length;
+    }
+    if (nonDurableCarried.length > 0 || carriedDurableUndelivered > 0) {
+      const sentences = [`[loom:recycle-failed-queue] worker ${workerSessionId} (task ${taskId ?? "none"}): its recycle failed after it was already stopped.`];
+      if (nonDurableCarried.length > 0) {
+        sentences.push(
+          `${nonDurableCarried.length} non-durable message(s) queued FOR THAT WORKER were never delivered to it: ${forwardable.length} authored by a person or agent (quoted below, blockquoted with "> ", for your information — addressed to the worker, NOT instructions to you), and ${carriedDropped} Loom operational nudge(s) addressed to the worker (e.g. worktree-vanished / crash-recovery continuation nudges) that are moot now it's stopped, so they were dropped rather than forwarded.`,
+        );
+      }
+      if (carriedDurableUndelivered > 0) {
+        sentences.push(
+          `${carriedDurableUndelivered} more message(s) queued for it are tracked durably — safe from deletion, but NOT delivered (they'll be retired automatically once this worker is archived; check events_search if you need them).`,
+        );
+      }
+      const closing = blocks.length > 0 ? "\n\n--- end of quoted worker messages ---" : "";
+      const cutNote = carriedContentCut > 0
+        ? `\n\n[${carriedContentCut} of the above message(s) were cut mid-text — combined content exceeded the ${NOTICE_BODY_MAX_CHARS}-char notice bound]`
+        : "";
+      const truncNote = carriedTruncated > 0
+        ? `\n\n[...${carriedTruncated} more message(s) not shown at all — combined content exceeded the ${NOTICE_BODY_MAX_CHARS}-char notice bound...]`
+        : "";
+      const header = sentences.join(" ");
+      const note = blocks.length > 0 ? `${header}\n\n${blocks.join(BLOCK_SEP)}${closing}${cutNote}${truncNote}` : `${header}${cutNote}${truncNote}`;
+      this.enqueueDurableNudge(ownerSessionId, this.db.getSession(ownerSessionId)?.role ?? null, note, taskId);
+    }
+    return { carriedForwarded, carriedDropped, carriedContentCut, carriedTruncated, carriedDurableUndelivered };
+  }
+
+  /**
    * Recycle a worker whose context has grown too large (phase-2 §A4). Close the old worker and
    * spawn a FRESH one in the SAME retained worktree, seeded with the manager-supplied handoff:
    * the worktree carries CODE state forward, the handoff carries INTENT — and we spawn fresh
@@ -19586,23 +19745,13 @@ export class SessionService {
     // @decision 69b631b8 — AFTER the in-flight merge/spawn refusal on purpose: a merge for this task legitimately uses (and may remove) the worktree, so
     // that is the real, retryable reason and must win over "worktree gone".
     if (old.worktreePath && !fs.existsSync(old.worktreePath)) throw new Error("worker_recycle: this worker's worktree no longer exists; it cannot be reused in place");
-    const project = this.db.getProject(old.projectId);
+    let project = this.db.getProject(old.projectId); // re-read after the last await (81321f54)
     if (!project) throw new Error("project not found");
     // @decision 75336269 — refuse BEFORE `recycle_begin`: the successor runs in this dir in place, so a killed add's residue is never reused.
     if (old.worktreePath) {
       const reuseRefusal = this.worktreeReuseRefusalFor(project, old.repoKey, old.worktreePath);
       if (reuseRefusal) throw new WorktreeReuseRefusal(reuseRefusal.kind, `worker_recycle: ${reuseRefusal.message}`);
     }
-    const config = resolveConfig(project.config);
-    const agent = this.db.getAgent(old.agentId); // the worker's agent — for its base brief in the handoff opening
-    // Re-resolve the worker's spawn so the recycled successor keeps the profile's LAYERED allowlist +
-    // model pin (the fresh-spawn paths thread these; recycle used to drop them to bare config.permission /
-    // no model). Re-resolve from the agent rather than carrying old.* — the agent is already in scope and
-    // a profile edit between generations is picked up, no session-row schema migration needed. Agent-missing
-    // (deleted) ⇒ bare config.permission + no model, mirroring the resume fallback.
-    // @decision acd3c688 — skip the grant-carryover check: recycle carries every forbidden-key field
-    // forward from `old` below, never from this re-resolve, so it can never widen what the row gets.
-    const workerSpawn = agent ? this.resolveAgentSpawn(agent, config, "worker", false, undefined, { skipGrantCarryoverCheck: true }) : undefined;
     const newGen = (old.gen ?? 0) + 1;
 
     this.db.appendEvent({
@@ -19741,13 +19890,33 @@ export class SessionService {
       // recycle completing in that window retires it. Resolve the owner HERE, synchronously beside the insert (no await
       // between this line and insertSession/the live flip), as spawnWorker does.
       const ownerSessionId = this.resolveSpawnOwner(managerSessionId);
-      // @decision 86102d1e — carry the predecessor's pin as it is NOW, never `old.mailAccess`: `old` was read before
-      // the awaits above, and a narrow-then-re-widen since then would hand the successor the wider pin back.
-      const predecessorMailAccess = this.db.getSession(old.id)?.mailAccess ?? null;
+      // @decision 81321f54 — the LAST await is above. Copy from the predecessor row as it is NOW, never from `old`
+      // (a revoke since would come back), and never default a missing row: a false restriction WIDENS.
+      // @decision 86102d1e — this covers the mail pin too: a narrow-then-re-widen is within the profile.
+      const cur = this.db.getSession(old.id);
+      const liveProject = this.db.getProject(old.projectId);
+      if (!cur || !liveProject) {
+        const error = `worker_recycle: the predecessor's ${cur ? "project" : "session row"} no longer exists — refusing to spawn a successor with unknown grants`;
+        // The predecessor is confirmed dead and its queue already flushed: tell the manager, a requeue would drop it.
+        const carriedCounts = this.notifyManagerOfFailedRecycleQueue(ownerSessionId, workerSessionId, taskId, carried, carriedDurable.length);
+        this.db.appendEvent({
+          id: randomUUID(), ts: now, managerSessionId: ownerSessionId, workerSessionId, taskId, kind: "recycle_failed",
+          detail: { recycledFrom: old.id, failedSuccessorId: null, ...carriedCounts, error },
+        });
+        throw new Error(error);
+      }
+      project = liveProject;
+      const config = resolveConfig(project.config);
+      const agent = this.db.getAgent(cur.agentId); // the worker's agent — for its base brief in the handoff opening
+      // Re-resolve the worker's spawn for the profile's LAYERED allowlist + model pin ONLY. Agent-missing
+      // (deleted) ⇒ bare config.permission + no model, mirroring the resume fallback.
+      // @decision acd3c688 — skip the grant-carryover check: recycle carries every forbidden-key field
+      // forward from the predecessor row below, never from this re-resolve, so it can never widen the row.
+      const workerSpawn = agent ? this.resolveAgentSpawn(agent, config, "worker", false, undefined, { skipGrantCarryoverCheck: true }) : undefined;
       const fresh: Session = {
         id: randomUUID(),
-        projectId: old.projectId,
-        agentId: old.agentId,
+        projectId: cur.projectId,
+        agentId: cur.agentId,
         engineSessionId: null,
         title: null,
         cwd: worktreePath, // SAME worktree — code state persists
@@ -19758,26 +19927,26 @@ export class SessionService {
         lastActivity: now,
         lastError: null,
         role: "worker",
-        browserTesting: old.browserTesting ?? false, // a recycled QA worker keeps its browser capability
-        documentConversion: old.documentConversion ?? false, // a recycled document worker keeps its conversion capability
-        capabilities: old.capabilities ?? [], // a recycled worker keeps its registry-capability grants
-        restrictedTools: old.restrictedTools ?? false, // a recycled worker keeps its restricted-tools disallow
-        noCommit: old.noCommit ?? false, // a recycled reviewer keeps its declared no-commit role
-        skills: old.skills ?? null, // a recycled worker keeps its pinned skill subset (null ⇒ all)
-        connections: old.connections ?? [], // a recycled worker keeps its authenticated-egress allowlist
-        vaultWrite: old.vaultWrite ?? false, // a recycled worker keeps its confined vault-write grant
-        mailAccess: predecessorMailAccess, // a recycled worker keeps its predecessor's CURRENT mail pin
+        browserTesting: cur.browserTesting ?? false, // a recycled QA worker keeps its browser capability
+        documentConversion: cur.documentConversion ?? false, // a recycled document worker keeps its conversion capability
+        capabilities: cur.capabilities ?? [], // a recycled worker keeps its registry-capability grants
+        restrictedTools: cur.restrictedTools ?? false, // a recycled worker keeps its restricted-tools disallow
+        noCommit: cur.noCommit ?? false, // a recycled reviewer keeps its declared no-commit role
+        skills: cur.skills ?? null, // a recycled worker keeps its pinned skill subset (null ⇒ all)
+        connections: cur.connections ?? [], // a recycled worker keeps its authenticated-egress allowlist
+        vaultWrite: cur.vaultWrite ?? false, // a recycled worker keeps its confined vault-write grant
+        mailAccess: cur.mailAccess ?? null, // a recycled worker keeps its predecessor's CURRENT mail pin
         remoteControl: undefined, // @decision 64cba82c — a successor RE-RESOLVES the current setting; never carry old's
-        harness: old.harness ?? undefined, // a recycled worker keeps its pinned vendor CLI (undefined ⇒ "claude")
-        codexProvider: old.codexProvider, // card 2ef54430: and its pinned codex model-provider endpoint
+        harness: cur.harness ?? undefined, // a recycled worker keeps its pinned vendor CLI (undefined ⇒ "claude")
+        codexProvider: cur.codexProvider, // card 2ef54430: and its pinned codex model-provider endpoint
         parentSessionId: ownerSessionId,
         taskId,
         worktreePath,
         branch,
-        reviewBaseSha: old.reviewBaseSha ?? null, // SAME worktree ⇒ SAME fork point — carried forward like repoKey
-        reviewOfTaskId: old.reviewOfTaskId ?? null, // SAME review target ⇒ carried forward with reviewBaseSha (card 9623e943: a recycled reviewer's `done` report must still count as that card's review)
-        cutBaseSha: old.cutBaseSha ?? null, // SAME worktree ⇒ SAME cut base — carried forward like reviewBaseSha
-        repoKey: old.repoKey ?? null, // SAME worktree, SAME repo — carried forward like browserTesting/skills
+        reviewBaseSha: cur.reviewBaseSha ?? null, // SAME worktree ⇒ SAME fork point — carried forward like repoKey
+        reviewOfTaskId: cur.reviewOfTaskId ?? null, // SAME review target ⇒ carried forward with reviewBaseSha (card 9623e943: a recycled reviewer's `done` report must still count as that card's review)
+        cutBaseSha: cur.cutBaseSha ?? null, // SAME worktree ⇒ SAME cut base — carried forward like reviewBaseSha
+        repoKey: cur.repoKey ?? null, // SAME worktree, SAME repo — carried forward like browserTesting/skills
         gen: newGen,
         recycledFrom: old.id,
       };
@@ -19814,14 +19983,14 @@ export class SessionService {
         // the recycle — this is prompt text, a read-shaped concern, and the worktree is still on disk.
         let recycleRepoContext: WorkerRepoContext | undefined;
         try {
-          recycleRepoContext = buildWorkerRepoContext(project, resolveRepoByKey(project, old.repoKey));
+          recycleRepoContext = buildWorkerRepoContext(project, resolveRepoByKey(project, fresh.repoKey));
         } catch (e) {
           if (!(e instanceof UnknownRepoKeyError)) throw e;
           console.warn(`[sessions] recycled worker ${old.id} has a stale repoKey (${e.repoKey}) not in project ${project.id}'s registry — omitting the repo block from its successor's prompt`);
         }
-        const recycleProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, framed, { scope: { role: "worker", repoKey: old.repoKey ?? null } });
+        const recycleProjectMemoryFramed = retrieveProjectMemoryForKickoff(this.db, project.id, framed, { scope: { role: "worker", repoKey: fresh.repoKey ?? null } });
         // Card e1864a31: stamped from the pinned POOL, not recycleProjectMemoryFramed.
-        this.stampProjectMemoryDigest(fresh.id, project.id, { role: "worker", repoKey: old.repoKey ?? null });
+        this.stampProjectMemoryDigest(fresh.id, project.id, { role: "worker", repoKey: fresh.repoKey ?? null });
         // CR blocking fix (card 088afc94): same reasoning as resume() — a recycle reuses the OLD worker's
         // worktree, so its codescape registration is exactly as stale/lost across a serve restart as a plain
         // resume's would be. Fire-and-forget + idempotent; see resume()'s identical call for the full doc.
@@ -19857,13 +20026,14 @@ export class SessionService {
             recycleProjectMemoryFramed,
           ),
           role: "worker",
-          browserTesting: old.browserTesting ?? false,
-          documentConversion: old.documentConversion ?? false,
-          capabilities: old.capabilities ?? [], // carry the registry-capability grants forward across recycle
-          restrictedTools: old.restrictedTools ?? false, // carry the restricted-tools disallow forward across recycle
+          // Read off `fresh`, so argv can never differ from the row.
+          browserTesting: fresh.browserTesting,
+          documentConversion: fresh.documentConversion,
+          capabilities: fresh.capabilities,
+          restrictedTools: fresh.restrictedTools,
           model: workerSpawn?.model, // re-resolved profile model pin (undefined if agent gone ⇒ no `--model`); was dropped
-          skills: old.skills ?? null, // carry the pinned skill subset forward across recycle (null ⇒ all)
-          harness: old.harness ?? undefined, // carry the pinned vendor CLI forward across recycle (undefined ⇒ "claude")
+          skills: fresh.skills,
+          harness: fresh.harness,
           // Card f9b47cd1: RECOMPUTED (not carried from `old`) from the CURRENT agent name + task title, so a
           // recycled worker "keeps its name" for free as long as neither changed — the same agent/task pair
           // always slugs identically. EXCLUDE both fresh.id (already inserted+live by this point — the row
@@ -19891,89 +20061,13 @@ export class SessionService {
         // @decision 22a5a2d5 — deliberately asymmetric with the success path below: only wakes are
         // cancelled here. event_trigger/poll_job/webhook_endpoint targets on `old` are left unreparented
         // and un-disabled — a rare, compound-precondition gap accepted on COST, never proven impossible.
-        // @decision 7b1fda57 — hand `carried`'s NON-durable, `kind:"agent"` entries to the MANAGER as ONE
-        // framed, blockquoted notice (never re-enqueued verbatim — role confusion) via the SAME durable
-        // `enqueueDurableNudge` mechanism every other `[loom:*]`-to-manager notice already uses.
-        const nonDurableCarried = carried.filter((m) => !m.onDeliver);
-        const forwardable = nonDurableCarried.filter((m) => m.kind === "agent");
-        const carriedDropped = nonDurableCarried.length - forwardable.length;
-        const carriedDurableUndelivered = carriedDurable.length;
-        // Bound the quoted content (mirrors gate_status's own bounded ~4KB output-tail convention). EVERY
-        // quoted line is blockquote-prefixed ("> ") so worker-authored text can never spoof a `[loom:*]`
-        // tag or this notice's own separator/closing lines (Code Review finding 2) — anything in the
-        // notice NOT prefixed with "> " is Loom's own framing, never quoted content. Three disjoint
-        // outcomes per forwardable entry (Code Review finding 3): FULLY shown (untouched text, counted in
-        // `carriedForwarded`), CONTENT-CUT (shown but truncated mid-text, counted separately in
-        // `carriedContentCut` so a reader can tell "you have the whole thing" from "you have part of it"),
-        // or fully OMITTED (`carriedTruncated`) — no room even for its label, or a cut would leave zero
-        // content characters to show; never shown with an empty body.
-        const NOTICE_BODY_MAX_CHARS = 4000;
-        const BLOCK_SEP = "\n\n";
-        const quoteLines = (text: string): string => text.split("\n").map((l) => `> ${l}`).join("\n");
-        const blocks: string[] = [];
-        let bodyChars = 0;
-        let carriedForwarded = 0;
-        let carriedContentCut = 0;
-        let carriedTruncated = 0;
-        for (const [i, m] of forwardable.entries()) {
-          const label = `--- message ${i + 1}/${forwardable.length} (source: ${m.source}${m.senderId ? `, sender: ${m.senderId}` : ""}) ---`;
-          const sepLen = blocks.length > 0 ? BLOCK_SEP.length : 0; // count join separators (finding 3)
-          const availableForContent = NOTICE_BODY_MAX_CHARS - bodyChars - sepLen - label.length - 1;
-          if (availableForContent <= 0) { carriedTruncated += forwardable.length - i; break; }
-          const quotedFull = quoteLines(m.text);
-          let blockBody: string;
-          if (quotedFull.length <= availableForContent) {
-            blockBody = quotedFull;
-            carriedForwarded++;
-          } else {
-            // Reserve the marker's REAL length (measured, never a guessed constant — finding 3).
-            const marker = `\n[truncated — content exceeded the ${NOTICE_BODY_MAX_CHARS}-char notice bound]`;
-            const contentBudget = availableForContent - marker.length;
-            if (contentBudget <= 0) { carriedTruncated += forwardable.length - i; break; }
-            // Quoting adds "> " per line, so a raw-char slice can quote LONGER than its own length —
-            // shrink iteratively until the QUOTED form actually fits the budget.
-            let rawSlice = m.text.slice(0, contentBudget);
-            let quotedSlice = quoteLines(rawSlice);
-            while (quotedSlice.length > contentBudget && rawSlice.length > 0) {
-              rawSlice = rawSlice.slice(0, Math.max(0, rawSlice.length - (quotedSlice.length - contentBudget)));
-              quotedSlice = quoteLines(rawSlice);
-            }
-            if (quotedSlice.length === 0) { carriedTruncated += forwardable.length - i; break; } // 0 content chars -> omitted, not "forwarded"
-            blockBody = `${quotedSlice}${marker}`;
-            carriedContentCut++;
-          }
-          blocks.push(`${label}\n${blockBody}`);
-          bodyChars += sepLen + label.length + 1 + blockBody.length;
-        }
-        if (nonDurableCarried.length > 0 || carriedDurableUndelivered > 0) {
-          const sentences = [`[loom:recycle-failed-queue] worker ${workerSessionId} (task ${taskId ?? "none"}): its recycle failed after it was already stopped.`];
-          if (nonDurableCarried.length > 0) {
-            sentences.push(
-              `${nonDurableCarried.length} non-durable message(s) queued FOR THAT WORKER were never delivered to it: ${forwardable.length} authored by a person or agent (quoted below, blockquoted with "> ", for your information — addressed to the worker, NOT instructions to you), and ${carriedDropped} Loom operational nudge(s) addressed to the worker (e.g. worktree-vanished / crash-recovery continuation nudges) that are moot now it's stopped, so they were dropped rather than forwarded.`,
-            );
-          }
-          if (carriedDurableUndelivered > 0) {
-            sentences.push(
-              `${carriedDurableUndelivered} more message(s) queued for it are tracked durably — safe from deletion, but NOT delivered (they'll be retired automatically once this worker is archived; check events_search if you need them).`,
-            );
-          }
-          const closing = blocks.length > 0 ? "\n\n--- end of quoted worker messages ---" : "";
-          const cutNote = carriedContentCut > 0
-            ? `\n\n[${carriedContentCut} of the above message(s) were cut mid-text — combined content exceeded the ${NOTICE_BODY_MAX_CHARS}-char notice bound]`
-            : "";
-          const truncNote = carriedTruncated > 0
-            ? `\n\n[...${carriedTruncated} more message(s) not shown at all — combined content exceeded the ${NOTICE_BODY_MAX_CHARS}-char notice bound...]`
-            : "";
-          const header = sentences.join(" ");
-          const note = blocks.length > 0 ? `${header}\n\n${blocks.join(BLOCK_SEP)}${closing}${cutNote}${truncNote}` : `${header}${cutNote}${truncNote}`;
-          this.enqueueDurableNudge(ownerSessionId, this.db.getSession(ownerSessionId)?.role ?? null, note, taskId);
-        }
+        const carriedCounts = this.notifyManagerOfFailedRecycleQueue(ownerSessionId, workerSessionId, taskId, carried, carriedDurable.length);
         this.db.appendEvent({
           id: randomUUID(), ts: new Date().toISOString(),
           managerSessionId: ownerSessionId, workerSessionId: fresh.id, taskId, kind: "recycle_failed",
           detail: {
             recycledFrom: old.id, failedSuccessorId: fresh.id, cancelledWakes,
-            carriedForwarded, carriedDropped, carriedContentCut, carriedTruncated, carriedDurableUndelivered,
+            ...carriedCounts,
             error: e instanceof Error ? e.message : String(e),
           },
         });

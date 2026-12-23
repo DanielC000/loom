@@ -8702,8 +8702,9 @@ export class Db {
    *
    * @decision 86102d1e — the profile is the ceiling for a new row: never skip this, and never turn a failed lookup
    * into the caller's pin. The caller's value can be minutes old (worktree cut, predecessor teardown).
+   * Also used by the companion recycle, which writes with an UPDATE that `insertSession` never sees.
    */
-  private mailPinForInsert(agentId: string, pinned: MailAccess): MailAccess | null {
+  mailPinForInsert(agentId: string, pinned: MailAccess): MailAccess | null {
     try {
       const profileId = this.getAgent(agentId)?.profileId;
       const next = intersectMailAccess(parseMailAccessColumn(serializeMailAccess(pinned)), profileId ? this.getProfile(profileId) : undefined);
