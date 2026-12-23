@@ -1,6 +1,6 @@
 // Card 8ef582d0 (follow-up round): two SOURCE-TEXT wiring censuses for the per-call MCP recorder.
-//   (A) COVERAGE: every `new McpServer(` in packages/daemon/src/mcp/*.ts is followed, before the next
-//       `new McpServer(` / EOF, by `instrumentServer(` — so a router added later (or an edit dropping the
+//   (A) COVERAGE: every `newRouterServer("` in packages/daemon/src/mcp/*.ts is followed, before the next
+//       `newRouterServer("` / EOF, by `instrumentServer(` — so a router added later (or an edit dropping the
 //       line) cannot silently go unrecorded. mcp-call-record.mjs only exercises TaskMcpRouter end to end.
 //   (B) SHUTDOWN: index.ts's shared `flushVaultsAndStopCodescape` cleanup — registered via
 //       setShutdownCleanup so BOTH exit paths (gracefulShutdown AND daemon_restart's exit-75) run it —
@@ -18,7 +18,7 @@ const strip = (t) => t.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/
 /** Returns the routers (by index) whose `new McpServer(` has no `instrumentServer(` before the next one. */
 function uninstrumented(text) {
   const t = strip(text);
-  const starts = [...t.matchAll(/new McpServer\(/g)].map((m) => m.index);
+  const starts = [...t.matchAll(/newRouterServer\("/g)].map((m) => m.index);
   const bad = [];
   starts.forEach((s, i) => {
     const end = i + 1 < starts.length ? starts[i + 1] : t.length;
@@ -37,8 +37,15 @@ function uninstrumented(text) {
     routers += r.total;
     if (r.bad.length) offenders.push(f);
   }
-  check(`(A) the census sees the 8 routers' \`new McpServer(\` sites (saw ${routers}; the 8th is loom-mail, card dd0f334b)`, routers === 8);
-  check(`(A) every \`new McpServer(\` is followed by instrumentServer( (offenders: ${JSON.stringify(offenders)})`, offenders.length === 0);
+  check(`(A) the census sees the 8 routers' \`newRouterServer("…")\` sites (saw ${routers}; the 8th is loom-mail, card dd0f334b)`, routers === 8);
+  check(`(A) every \`newRouterServer("…")\` is followed by instrumentServer( (offenders: ${JSON.stringify(offenders)})`, offenders.length === 0);
+  // Card dfc50ed2: \`new McpServer(\` now lives ONLY in handshake-fast-path.ts's newRouterServer; a router that
+  // builds its own bypasses both this census and the shared handshake whitelist.
+  const direct = fs.readdirSync(dir).filter((n) => n.endsWith(".ts") && n !== "handshake-fast-path.ts"
+    && /new McpServer\(/.test(strip(fs.readFileSync(path.join(dir, n), "utf8"))));
+  check(`(A) no router constructs \`new McpServer(\` directly (offenders: ${JSON.stringify(direct)})`, direct.length === 0);
+  check("(A) control: the direct-construction scan sees the helper's own `new McpServer(`",
+    /new McpServer\(/.test(strip(fs.readFileSync(path.join(dir, "handshake-fast-path.ts"), "utf8"))));
   // negative control on the detector itself, against a real router's text with the call removed
   const real = fs.readFileSync(path.join(dir, "run.ts"), "utf8");
   check("(A) control: the real run.ts is clean", uninstrumented(real).bad.length === 0);

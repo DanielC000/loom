@@ -2,7 +2,8 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { randomUUID, createHash } from "node:crypto";
 import { isIP as netIsIP } from "node:net";
 import nodePath from "node:path";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { newRouterServer, serverForRequest } from "./handshake-fast-path.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
 import { TASK_STRUCTURE_SHAPE, TASK_STRUCTURE_DOC, TASK_CREATE_STRUCTURE_SHAPE, TASK_CREATE_STRUCTURE_DOC } from "../tasks/relations.js";
@@ -1485,7 +1486,7 @@ export class PlatformMcpRouter {
     const sessions = this.sessions;
     const gitWriteTimeouts = this.gitWriteTimeouts;
     const pty = this.pty;
-    const server = new McpServer({ name: "loom-platform", version: "0.1.0" });
+    const server = newRouterServer("loom-platform");
     instrumentServer(server, { router: "platform", sessionId: callerSessionId }); // card 8ef582d0
     // @decision 90dc3c8c — every tool registered on this server is auto-approved under codex
     // (CODEX_AUTO_APPROVE_MCP_SERVER_IDS, pty/host.ts) the instant it merges — no separate review.
@@ -4360,7 +4361,7 @@ export class PlatformMcpRouter {
     }
     // Stateless per request (see TaskMcpRouter): no cached transport to be wedged by a dropped stream.
     // Thread the caller (Lead) session id so session_message can record it as the durable sender.
-    const server = this.buildServer(sessionId);
+    const server = serverForRequest("loom-platform", body, () => this.buildServer(sessionId));
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     res.on("close", () => { void transport.close(); void server.close(); });
     await server.connect(transport);

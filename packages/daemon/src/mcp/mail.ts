@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { newRouterServer, serverForRequest } from "./handshake-fast-path.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
 import type { MailAccess } from "@loom/shared";
@@ -79,7 +80,7 @@ export class MailMcpRouter {
   }
 
   buildServer(sessionId: string): McpServer {
-    const server = new McpServer({ name: "loom-mail", version: "0.1.0" });
+    const server = newRouterServer("loom-mail");
     instrumentServer(server, { router: "mail", sessionId });
     const access = () => this.accessFor(sessionId);
     const guard = async (fn: () => Promise<unknown>) => {
@@ -225,7 +226,7 @@ export class MailMcpRouter {
     };
     try {
       if (!this.hasSurface(sessionId)) return end(404, "no mail surface for this session");
-      const server = this.buildServer(sessionId);
+      const server = serverForRequest("loom-mail", body, () => this.buildServer(sessionId));
       const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
       res.on("close", () => { void transport.close().catch(() => {}); void server.close().catch(() => {}); });
       await server.connect(transport);

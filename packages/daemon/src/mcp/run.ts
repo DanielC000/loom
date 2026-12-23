@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { newRouterServer, serverForRequest } from "./handshake-fast-path.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
 import type { Db } from "../db.js";
@@ -36,7 +37,7 @@ export class RunMcpRouter {
   /** Build the run's tool server, bound to the run's own session id (→ its run row, server-side). */
   buildServer(runSessionId: string): McpServer {
     const sessions = this.sessions;
-    const server = new McpServer({ name: "loom-run", version: "0.1.0" });
+    const server = newRouterServer("loom-run");
     instrumentServer(server, { router: "run", sessionId: runSessionId }); // card 8ef582d0
     // @decision 90dc3c8c — every tool registered on this server is auto-approved under codex
     // (CODEX_AUTO_APPROVE_MCP_SERVER_IDS, pty/host.ts) the instant it merges — no separate review.
@@ -74,7 +75,7 @@ export class RunMcpRouter {
       return;
     }
     // Stateless per request (see TaskMcpRouter): no cached transport to be wedged by a dropped stream.
-    const server = this.buildServer(sessionId);
+    const server = serverForRequest("loom-run", body, () => this.buildServer(sessionId));
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     res.on("close", () => { void transport.close(); void server.close(); });
     await server.connect(transport);

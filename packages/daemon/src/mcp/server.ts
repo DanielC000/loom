@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { createHash } from "node:crypto";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { newRouterServer, serverForRequest } from "./handshake-fast-path.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
 import { TASK_STRUCTURE_SHAPE, TASK_STRUCTURE_DOC, TASK_CREATE_STRUCTURE_SHAPE, TASK_CREATE_STRUCTURE_DOC } from "../tasks/relations.js";
@@ -167,7 +168,7 @@ export class TaskMcpRouter {
     const db = this.db;
     const wakes = this.wakes;
     const fetchOverride = this.fetchOverride;
-    const server = new McpServer({ name: "loom-tasks", version: "0.1.0" });
+    const server = newRouterServer("loom-tasks");
     instrumentServer(server, { router: "task", sessionId, attributions }); // card 8ef582d0; bcef7e48
     // @decision 90dc3c8c — every tool registered on this server is auto-approved under codex
     // (CODEX_AUTO_APPROVE_MCP_SERVER_IDS, pty/host.ts) the instant it merges — no separate review.
@@ -1015,7 +1016,7 @@ export class TaskMcpRouter {
     // transient stream close can't strand the session. (The old per-session cache deleted the
     // transport on onclose, and claude never re-initialized a server it thought died → the
     // loom-tasks "drop".) The same surface is rebuilt every request from the session→project map.
-    const server = this.buildServer(projectId, sessionId, attributions);
+    const server = serverForRequest("loom-tasks", body, () => this.buildServer(projectId, sessionId, attributions));
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     res.on("close", () => { void transport.close(); void server.close(); });
     await server.connect(transport);

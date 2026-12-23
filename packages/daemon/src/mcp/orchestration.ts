@@ -2,7 +2,8 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { randomUUID, createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { newRouterServer, serverForRequest } from "./handshake-fast-path.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
 import { resolveContextWindow, contextPercentFor, resolveConfig, resolveProfile, QUESTION_STATES, QUESTION_TYPES, type SessionRole, type KanbanColumn, type Session, type Agent, type OrchestrationEvent, type GateType } from "@loom/shared";
@@ -2162,7 +2163,7 @@ export class OrchestrationMcpRouter {
     const db = this.db;
     const sessions = this.sessions;
     const pty = this.pty;
-    const server = new McpServer({ name: "loom-orchestration", version: "0.1.0" });
+    const server = newRouterServer("loom-orchestration");
     instrumentServer(server, { router: "orchestration", sessionId, attributions }); // card 8ef582d0; bcef7e48
     // @decision 90dc3c8c — every tool registered on this server is auto-approved under codex
     // (CODEX_AUTO_APPROVE_MCP_SERVER_IDS, pty/host.ts) the instant it merges — no separate review.
@@ -7222,7 +7223,7 @@ export class OrchestrationMcpRouter {
 
     // Stateless per request (see TaskMcpRouter): no cached transport to be deleted on a transient
     // onclose, so the worker_* surface can't vanish mid-session. Rebuilt each call from the role.
-    const server = this.buildServer(sessionId, resolved.role, attributions);
+    const server = serverForRequest("loom-orchestration", body, () => this.buildServer(sessionId, resolved.role, attributions));
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     res.on("close", () => {
       // `close` also fires on a NORMAL completed response (after res.end()) AND on the transport's

@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { newRouterServer, serverForRequest } from "./handshake-fast-path.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { z } from "zod";
 import type { Db } from "../db.js";
@@ -82,7 +83,7 @@ export class WorkspaceAuditMcpRouter {
   buildServer(auditorSessionId: string): McpServer {
     const db = this.db;
     const sessions = this.sessions;
-    const server = new McpServer({ name: "loom-user-audit", version: "0.1.0" });
+    const server = newRouterServer("loom-user-audit");
     instrumentServer(server, { router: "user-audit", sessionId: auditorSessionId }); // card 8ef582d0
     // @decision 90dc3c8c — every tool registered on this server is auto-approved under codex
     // (CODEX_AUTO_APPROVE_MCP_SERVER_IDS, pty/host.ts) the instant it merges — no separate review.
@@ -304,7 +305,7 @@ export class WorkspaceAuditMcpRouter {
       return;
     }
     // Stateless per request (see AuditMcpRouter): no cached transport to be wedged by a dropped stream.
-    const server = this.buildServer(sessionId);
+    const server = serverForRequest("loom-user-audit", body, () => this.buildServer(sessionId));
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     res.on("close", () => { void transport.close(); void server.close(); });
     await server.connect(transport);
