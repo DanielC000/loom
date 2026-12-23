@@ -77,6 +77,8 @@ fs.mkdirSync(repo, { recursive: true });
 // invokes the injectable `deps.provision` seam below (constraint 1's own test needs a REAL install phase
 // to observe, not the silent no-op a lockfile-less repo gets).
 fs.writeFileSync(path.join(repo, "package-lock.json"), "{}\n");
+// ...beside a package.json: a lockfile without one is nothing to provision.
+fs.writeFileSync(path.join(repo, "package.json"), "{}\n");
 execSync(`git init -q "${repo}"`);
 execSync(`git -C "${repo}" add -A`);
 execSync(`git -C "${repo}" ${GIT_ID} commit -q -m init`);

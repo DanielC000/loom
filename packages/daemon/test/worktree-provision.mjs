@@ -130,6 +130,7 @@ try {
     const d = path.join(repo, name);
     fs.mkdirSync(d, { recursive: true });
     for (const f of files) fs.writeFileSync(path.join(d, f), "");
+    fs.writeFileSync(path.join(d, "package.json"), "{}\n"); // a lockfile without one is nothing to provision
     return d;
   };
   const recordDispatch = async (dir) => {

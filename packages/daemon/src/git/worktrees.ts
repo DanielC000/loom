@@ -19,6 +19,7 @@ import { checkTitleHtmlEntities, CONVENTIONAL_TYPES } from "../tasks/title-guard
 import { mergeCommitBlocksLinearization, MAX_MERGE_COMMITS_CHECKED } from "./merge-linearization.js";
 import { readHeadShaAndBranch } from "./mainline-watch.js";
 import { compileGlob } from "../glob-match.js";
+import { planProvision, provisionEnv, type PackageManager } from "./provision-root.js";
 import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-plan.js";
 import {
   emitCompareSoundnessOk,
@@ -711,12 +712,6 @@ const PROVISION_TIMEOUT_MS = 180_000;
 const PROVISION_BUILD_TIMEOUT_MS = 180_000;
 
 /**
- * The JS package managers we provision for, in DETERMINISTIC precedence order when several lockfiles
- * coexist in one worktree root (see {@link detectPackageManager}): pnpm → npm → yarn.
- */
-type PackageManager = "pnpm" | "npm" | "yarn";
-
-/**
  * Injectable seam for {@link provisionWorktreeDeps}. A test can swap in a fake installer (to assert the
  * gate/bounding AND which package manager was detected, without running a real install) and/or shrink
  * the timeout. Defaults to the real bounded installer for the detected manager. The fake receives the
@@ -724,7 +719,7 @@ type PackageManager = "pnpm" | "npm" | "yarn";
  * lockfile marker alone (the real installer functions ignore the extra arg).
  */
 export interface ProvisionDeps {
-  provision?: (worktreePath: string, timeoutMs: number, manager: PackageManager) => Promise<{ ok: boolean; reason?: string }>;
+  provision?: (worktreePath: string, timeoutMs: number, manager: PackageManager, isolationArg?: string) => Promise<{ ok: boolean; reason?: string }>;
   timeoutMs?: number;
   /**
    * Injectable seam for the MONOREPO BUILD step — only invoked after a successful install, and only
@@ -769,13 +764,16 @@ export function formatTail(tail: string): string {
  *  `timeoutMs`. ASYNC (spawn, NEVER spawnSync) — createWorktree awaits this on the worker-spawn hot path,
  *  and spawnSync would freeze the single-threaded daemon event loop for the whole install. Command is
  *  HARDCODED (never agent input, no gateCommand-style trust concern); never rejects; output tail captured. */
-function pnpmInstall(worktreePath: string, timeoutMs: number): Promise<{ ok: boolean; reason?: string }> {
+function pnpmInstall(
+  worktreePath: string, timeoutMs: number, _manager?: PackageManager, isolationArg?: string,
+): Promise<{ ok: boolean; reason?: string }> {
   return new Promise((resolve) => {
-    const child = spawn("pnpm install --frozen-lockfile --prefer-offline", {
+    // `isolationArg` goes BEFORE pnpm's own command: after it, pnpm hands it to a script.
+    const child = spawn(`pnpm ${isolationArg ? `${isolationArg} ` : ""}install --frozen-lockfile --prefer-offline`, {
       cwd: worktreePath,
       shell: true,
       stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, CI: "1" },
+      env: { ...provisionEnv(process.env), CI: "1" },
     });
     let tail = "";
     child.stdout?.on("data", (d) => { tail = appendTail(tail, d); });
@@ -806,7 +804,7 @@ function runBoundedInstall(command: string, worktreePath: string, timeoutMs: num
       cwd: worktreePath,
       shell: true,
       stdio: ["ignore", "pipe", "pipe"],
-      env: { ...process.env, CI: "1" },
+      env: { ...provisionEnv(process.env), CI: "1" },
     });
     let tail = "";
     child.stdout?.on("data", (d) => { tail = appendTail(tail, d); });
@@ -856,11 +854,21 @@ function yarnInstall(worktreePath: string, timeoutMs: number): Promise<{ ok: boo
 }
 
 /** Real bounded installer per detected package manager. The {@link ProvisionDeps.provision} seam overrides this. */
-const INSTALLERS: Record<PackageManager, (worktreePath: string, timeoutMs: number) => Promise<{ ok: boolean; reason?: string }>> = {
+const INSTALLERS: Record<PackageManager, NonNullable<ProvisionDeps["provision"]>> = {
   pnpm: pnpmInstall,
   npm: npmInstall,
   yarn: yarnInstall,
 };
+
+/** Is there a REGULAR file at `file` (a link to one counts)? A directory of a manifest's name is not one.
+ *  Asynchronous: the link's target may be on a stalled drive. */
+async function isRegularFile(file: string): Promise<boolean> {
+  try {
+    return (await fs.promises.stat(file)).isFile();
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Which JS package manager owns this worktree, by LOCKFILE MARKER at the worktree root — the same
@@ -868,12 +876,14 @@ const INSTALLERS: Record<PackageManager, (worktreePath: string, timeoutMs: numbe
  * several coexist: pnpm (pnpm-lock.yaml) → npm (package-lock.json) → yarn (yarn.lock). Returns null when no
  * recognized lockfile is present (the bare temp repos in tests, a non-JS repo) → provisioning is a no-op.
  */
-function detectPackageManager(worktreePath: string): PackageManager | null {
-  if (fs.existsSync(path.join(worktreePath, "pnpm-lock.yaml"))) return "pnpm";
-  if (fs.existsSync(path.join(worktreePath, "package-lock.json"))) return "npm";
-  if (fs.existsSync(path.join(worktreePath, "yarn.lock"))) return "yarn";
+async function detectPackageManager(worktreePath: string): Promise<PackageManager | null> {
+  if (await isRegularFile(path.join(worktreePath, "pnpm-lock.yaml"))) return "pnpm";
+  if (await isRegularFile(path.join(worktreePath, "package-lock.json"))) return "npm";
+  if (await isRegularFile(path.join(worktreePath, "yarn.lock"))) return "yarn";
   return null;
 }
+
+const WORKSPACE_MANIFEST_MAX_BYTES = 4 * 1024 * 1024;
 
 /**
  * Is `worktreePath` the root of a JS WORKSPACE MONOREPO (as opposed to a single-package repo) for
@@ -888,10 +898,15 @@ function detectPackageManager(worktreePath: string): PackageManager | null {
  * form). Fails CLOSED (returns false) on any read/parse error — a missing/malformed `package.json` is
  * simply not a detectable workspace root, never a reason to throw past provisioning.
  */
-function isWorkspaceMonorepo(worktreePath: string, manager: PackageManager): boolean {
-  if (manager === "pnpm") return fs.existsSync(path.join(worktreePath, "pnpm-workspace.yaml"));
+async function isWorkspaceMonorepo(worktreePath: string, manager: PackageManager): Promise<boolean> {
+  if (manager === "pnpm") return isRegularFile(path.join(worktreePath, "pnpm-workspace.yaml"));
   try {
-    const pkg = JSON.parse(fs.readFileSync(path.join(worktreePath, "package.json"), "utf8")) as { workspaces?: unknown };
+    // Bounded, and refuses a FIFO without blocking: an install script has just run and may have swapped one in.
+    const manifest = await readBoundedRegularFile(
+      await fs.promises.realpath(path.join(worktreePath, "package.json")), WORKSPACE_MANIFEST_MAX_BYTES,
+    );
+    if (!manifest.ok) return false;
+    const pkg = JSON.parse(manifest.text) as { workspaces?: unknown };
     return Array.isArray(pkg.workspaces) || (typeof pkg.workspaces === "object" && pkg.workspaces !== null);
   } catch {
     return false;
@@ -920,14 +935,27 @@ const WORKSPACE_BUILD_COMMANDS: Record<PackageManager, string> = {
  *  share/symlink/junction node_modules across worktrees (native modules + concurrent install-state would
  *  break) — see CLAUDE.md's "Worktree dep-provisioning". MUST NEVER throw past createWorktree. */
 export async function provisionWorktreeDeps(worktreePath: string, deps: ProvisionDeps = {}): Promise<void> {
-  const manager = detectPackageManager(worktreePath);
+  const manager = await detectPackageManager(worktreePath);
   if (!manager) return; // no recognized JS lockfile → nothing to provision
+  // @decision 4339f94a — plan BEFORE any command: all three managers search upward, and a root above the
+  // worktree is where they install and DELETE while exiting 0. A refusal never blocks the spawn.
+  const plan = await planProvision(worktreePath, manager, provisionEnv(process.env));
+  if (plan.action === "skip") {
+    // eslint-disable-next-line no-console
+    console.log(`[worktree:provision:SKIPPED] ${manager} for ${worktreePath}: ${plan.reason}`);
+    return;
+  }
+  if (plan.action === "refuse") {
+    logProvisionFailure("install", manager, worktreePath, plan.reason, logProvisionStart("install", manager, worktreePath));
+    return;
+  }
+  const { isolationArg } = plan;
   const timeoutMs = deps.timeoutMs ?? PROVISION_TIMEOUT_MS;
   const run = deps.provision ?? INSTALLERS[manager];
   let installOk = false;
   const installStartedAt = logProvisionStart("install", manager, worktreePath);
   try {
-    const res = await run(worktreePath, timeoutMs, manager);
+    const res = await run(worktreePath, timeoutMs, manager, isolationArg);
     installOk = res.ok;
     if (res.ok) logProvisionSuccess("install", manager, worktreePath, installStartedAt);
     else logProvisionFailure("install", manager, worktreePath, res.reason ?? "unknown reason", installStartedAt);
@@ -936,7 +964,7 @@ export async function provisionWorktreeDeps(worktreePath: string, deps: Provisio
     logProvisionFailure("install", manager, worktreePath, (e as Error).message, installStartedAt);
   }
 
-  if (!installOk || !isWorkspaceMonorepo(worktreePath, manager)) return;
+  if (!installOk || !(await isWorkspaceMonorepo(worktreePath, manager))) return;
   // @decision 503cd822 — this is the actual gate: skip the BUILD phase only, never the INSTALL above it —
   // a no-commit review rig still needs node_modules to read/run the repo even when reviewDiffNeedsBuild
   // (checked by the caller before setting runBuild:false) says the reviewed diff needs no build.
@@ -1607,7 +1635,7 @@ export async function createWorktree(
     // spawns, which invalidates the "already provisioned" assumption above for exactly this reuse path.
     // Without this, a worktree reused after a reclaim would silently ship with no (or partial) deps and
     // nothing to trigger installing them.
-    if (forwarded || !hasIntactNodeModules(worktreePath)) await provisionWorktreeDeps(worktreePath, deps);
+    if (forwarded || !(await hasIntactNodeModules(worktreePath))) await provisionWorktreeDeps(worktreePath, deps);
     // @decision 65d35189 — a reused worktree records only when it has none (never launders a mismatching record).
     pinWorktreeIdentity(repoPath, worktreePath, "reuse");
     firePhase("done");
@@ -2645,12 +2673,13 @@ const NODE_MODULES_INTEGRITY_MARKER: Record<PackageManager, string> = {
  * back to plain existence when no recognized lockfile is present (nothing to validate against, matching
  * {@link provisionWorktreeDeps}'s own no-op in that case).
  */
-function hasIntactNodeModules(worktreePath: string): boolean {
+async function hasIntactNodeModules(worktreePath: string): Promise<boolean> {
+  const there = (file: string): Promise<boolean> => fs.promises.access(file).then(() => true, () => false);
   const nodeModulesPath = path.join(worktreePath, "node_modules");
-  if (!fs.existsSync(nodeModulesPath)) return false;
-  const manager = detectPackageManager(worktreePath);
+  if (!(await there(nodeModulesPath))) return false;
+  const manager = await detectPackageManager(worktreePath);
   if (!manager) return true;
-  return fs.existsSync(path.join(nodeModulesPath, NODE_MODULES_INTEGRITY_MARKER[manager]));
+  return there(path.join(nodeModulesPath, NODE_MODULES_INTEGRITY_MARKER[manager]));
 }
 
 /** {@link reclaimNodeModulesDir}'s result. */
