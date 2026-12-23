@@ -55,8 +55,8 @@ ref-op bound and timed out under load (6 such warnings on one day), with no retr
   the retry: it is left in place (the retry's reap is skipped as owned, not failed) and the only trace is one
   `console.warn` naming the path — nothing else reads `skippedOwned`, and the `locked initializing` record stays
   until the next spawn at that path sets it aside. The BOOT sweep,
-  which has no epoch, uses claims+rows only. (A resume/recycle/merge-confirm that reuses a dir without checking its
-  lock state is a separate, open asymmetry, out of scope here.)
+  which has no epoch, uses claims+rows only. (A resume/recycle/merge-confirm that reuses a dir in place now REFUSES a
+  `locked initializing` one through a separate sync reader: `docs/decisions/75336269-in-place-reusers-refuse-initializing-residue.md`.)
 - **Which test fails without which layer** (`worktree-locked-initializing-failclosed.mjs` unless noted; each was shown
   RED against the layer removed or reverted): F (unreadable lock state refuses), R (one in-lock list retry), F2
   (transient wording + pass-through) — the fail-closed heal; M1 (always set aside) — a heal that unlocks-and-reuses;

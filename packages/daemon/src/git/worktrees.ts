@@ -1840,7 +1840,7 @@ function isUnderRoot(root: string, p: string): boolean {
 }
 
 /** `git worktree list --porcelain`, LC_ALL=C-pinned (read-only), reduced to its `locked initializing` paths. */
-async function listLockedInitializing(repoPath: string, ms: number, gitFactory?: BoundedGitDeps["gitFactory"]): Promise<string[]> {
+export async function listLockedInitializing(repoPath: string, ms: number, gitFactory?: BoundedGitDeps["gitFactory"]): Promise<string[]> {
   const out = await killableCanonicalRaw(repoPath, ["worktree", "list", "--porcelain"], ms, "git worktree list", gitFactory,
     localReadGitEnv(process.env, { LC_ALL: "C", LANGUAGE: "C" }));
   return parseLockedInitializingWorktrees(out);
@@ -3360,6 +3360,76 @@ export function uncommittedWorkFiles(porcelainZ: string): string[] {
  *  NOT a dead leftover here (git cannot read it, so it may still hold work — callers fail closed). */
 export function worktreeHasGitLink(worktreePath: string): boolean {
   return fs.existsSync(path.join(worktreePath, ".git"));
+}
+
+/** Typed refusal kinds of {@link checkWorktreeReusable}. `worktree-lock-state-unreadable` is TRANSIENT (retry); the other needs a re-dispatch. */
+export type WorktreeReuseRefusalKind = "worktree-initializing-residue" | "worktree-lock-state-unreadable";
+
+/** Thrown (or returned as a value) by the in-place reusers; `kind` is the typed reason — never classify by message text. */
+export class WorktreeReuseRefusal extends Error {
+  constructor(readonly kind: WorktreeReuseRefusalKind, message: string) { super(message); this.name = "WorktreeReuseRefusal"; }
+  /** True only for the unreadable-lock-state kind: a retry can succeed with no human action. */
+  get transient(): boolean { return this.kind === "worktree-lock-state-unreadable"; }
+}
+
+const WORKTREE_GITDIR_MAX_BYTES = 4096;
+const WORKTREE_LOCKFILE_MAX_BYTES = 512;
+/** Cap on admin entries scanned per check (the real host registers a few hundred): over it the read is `unreadable`, never silently "fine". */
+export const WORKTREE_ADMIN_SCAN_MAX_ENTRIES = 5000;
+
+type ReuseProbe = { ok: true } | { ok: false; kind: WorktreeReuseRefusalKind; why: string };
+
+/**
+ * One pass of the sync, git-free read, started from the TRUSTED side: scan `<common>/.git/worktrees/*` for the admin
+ * entries whose own `gitdir` file names THIS dir's `.git`, then read each such entry's `locked`. The dir's own `.git`
+ * link (worker-writable) is never read, so a repointed, malformed or missing link cannot hide a residue; a dir no admin
+ * entry names (a bare dir, not a registered worktree) is "fine". `<common>` comes from `defaultTrustedMainRoot`, so a
+ * project bound to a SUBDIR of its repo resolves the repo's real toplevel instead of failing open.
+ */
+function probeWorktreeReusable(worktreePath: string, repoPath: string): ReuseProbe {
+  const firstLine = (e: unknown) => ((e as Error).message ?? String(e)).split("\n")[0]!.slice(0, 160);
+  const unreadable = (e: unknown): ReuseProbe => ({ ok: false, kind: "worktree-lock-state-unreadable", why: firstLine(e) });
+  const commonGit = path.join(defaultTrustedMainRoot(repoPath), ".git");
+  try { if (!fs.statSync(commonGit).isDirectory()) return { ok: true }; }
+  catch (e) { return (e as NodeJS.ErrnoException).code === "ENOENT" || (e as NodeJS.ErrnoException).code === "ENOTDIR" ? { ok: true } : unreadable(e); }
+  const wtRoot = path.join(commonGit, "worktrees");
+  let names: string[];
+  try { names = fs.readdirSync(wtRoot); }
+  catch (e) { return (e as NodeJS.ErrnoException).code === "ENOENT" || (e as NodeJS.ErrnoException).code === "ENOTDIR" ? { ok: true } : unreadable(e); }
+  if (names.length > WORKTREE_ADMIN_SCAN_MAX_ENTRIES) return { ok: false, kind: "worktree-lock-state-unreadable", why: `more than ${WORKTREE_ADMIN_SCAN_MAX_ENTRIES} worktree admin entries` };
+  const wanted = new Set<string>([normForCompare(path.join(worktreePath, ".git"))]);
+  try { wanted.add(normForCompare(path.join(fs.realpathSync(worktreePath), ".git"))); } catch { /* not on disk: only the lexical form */ }
+  for (const name of names) {
+    const entry = path.join(wtRoot, name);
+    const named = readBoundedRegularFileSync(path.join(entry, "gitdir"), WORKTREE_GITDIR_MAX_BYTES);
+    if (!named.ok) {
+      if (named.reason !== "unreadable" && named.reason !== "swapped") continue; // mid-prune / not a git-written entry (absent, link, hardlink, not-regular, oversize)
+      return unreadable(named.error ?? new Error(`gitdir ${named.reason}`));
+    }
+    if (!wanted.has(normForCompare(named.text.trim()))) continue;
+    const lock = readBoundedRegularFileSync(path.join(entry, "locked"), WORKTREE_LOCKFILE_MAX_BYTES);
+    if (!lock.ok) {
+      if (lock.reason === "absent" || lock.reason === "oversize") continue; // not locked / not git's own tiny `initializing` marker
+      return unreadable(lock.error ?? new Error(`locked ${lock.reason}`));
+    }
+    if (lock.text.trim() === LOCKED_INITIALIZING_REASON) return { ok: false, kind: "worktree-initializing-residue", why: "" };
+  }
+  return { ok: true };
+}
+
+/**
+ * @decision 75336269 — every in-place reuser refuses a `locked initializing` dir through THIS one sync reader; never set aside here, never mark a session dead.
+ *
+ * Returns null when the dir is fine to reuse (or the repo's layout cannot be checked: a `.git` that is not a directory).
+ */
+export function checkWorktreeReusable(worktreePath: string, repoPath: string): WorktreeReuseRefusal | null {
+  let r = probeWorktreeReusable(worktreePath, repoPath);
+  if (!r.ok && r.kind === "worktree-lock-state-unreadable") r = probeWorktreeReusable(worktreePath, repoPath);
+  if (r.ok) return null;
+  if (r.kind === "worktree-initializing-residue") {
+    return new WorktreeReuseRefusal(r.kind, `${worktreePath} is the residue of a killed git worktree add (its admin record is locked \`initializing\`): its checkout is incomplete, so reusing it in place would show missing files as local deletions. Refusing to reuse it. Re-dispatch the task with worker_spawn: that goes through the worktree cut, which sets the dir aside losslessly (never deleted) and cuts a fresh one.`);
+  }
+  return new WorktreeReuseRefusal(r.kind, `could not read the worktree lock state for ${worktreePath} (${r.why}) — refusing to reuse a worktree whose lock state is unknown. This is transient: retry.`);
 }
 
 /**

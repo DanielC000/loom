@@ -140,7 +140,18 @@ export const RESUME_KNOWN_SAFE_REASONS: ReadonlySet<string> = new Set([
   // reasoning as MANAGER_SESSION_BARRED_ERROR above (the properly-intercepted setup-singleton collapse
   // itself never reaches this allowlist — resumeFleetOnBoot's own interception consumes it first).
   SETUP_SESSION_RESUME_BARRED_ERROR,
+  // @decision 75336269 — a typed WorktreeReuseRefusal from resume() is reported by KIND as one of these two static, PATH-FREE reasons
+  // (the thrown message names the worktree path, so it never reaches this surface); boot and crash recovery read the kind, not "unexpected error".
+  "its worktree is the residue of a killed git worktree add (locked initializing); re-dispatch the task with worker_spawn",
+  "its worktree lock state could not be read (transient); retry the resume",
 ]);
+
+/** The static, path-free {@link RESUME_KNOWN_SAFE_REASONS} entry for a typed `WorktreeReuseRefusal` kind. */
+export function worktreeReuseResumeReason(kind: string): string {
+  return kind === "worktree-lock-state-unreadable"
+    ? "its worktree lock state could not be read (transient); retry the resume"
+    : "its worktree is the residue of a killed git worktree add (locked initializing); re-dispatch the task with worker_spawn";
+}
 
 /** The sanitized stand-in for any resume-failure reason NOT on {@link RESUME_KNOWN_SAFE_REASONS}. */
 export const RESUME_UNKNOWN_REASON_FALLBACK = "unexpected error during resume";

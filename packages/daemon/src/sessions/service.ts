@@ -34,7 +34,7 @@ import { agentUpdatePromptWarning } from "../agents/promptLint.js";
 import { resolveStartupPromptEdit, resolveAgentRename, slugifyAgentName } from "../agents/validate.js";
 import { managerSessionBarredFrom, reservedProjectManagerProfileError, MANAGER_SESSION_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR } from "../agents/clone-core.js";
 import { composeRoleSessionName, composeWorkerSessionName, PLATFORM_LEAD_SESSION_NAME } from "../pty/session-name.js";
-import { nulFilledNoticeLine, nulPathLabel, type NulFilledScan } from "../git/worktrees.js";
+import { nulFilledNoticeLine, nulPathLabel, checkWorktreeReusable, WorktreeReuseRefusal, type NulFilledScan } from "../git/worktrees.js";
 import { createWorktree, sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, type CanonicalStagedDirt, type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo } from "../git/worktrees.js";
 import { computeBatchSize, runBatchedMerge, fastForwardCanonicalMain, type BatchCandidate, type BatchGateResult, type BatchGitDeps } from "../git/batch-merge.js";
 import { resolveEscalationDestMerged } from "../orchestration/linked-fixes.js";
@@ -102,7 +102,7 @@ import { isRetirableAssistantExhaustionTitle, CONTEXT_RECYCLE_NUDGE_PREFIX, CONT
 import { isSupersededByRecycle, currentHaltedSuccessor, isSanctionedHaltedPartner, retiredCallerMessage, latestMatchingUnresolvedSettleEvent, openUnresolvedRecycleFleetAlert, type CrashOrphanedWorker } from "../orchestration/crash-orphaned-workers.js";
 import { deriveAwaitingReview } from "../orchestration/report-resolution.js";
 import { classifyWorktreeIntegrity } from "../orchestration/worktree-vanished-watcher.js";
-import { RESUME_NUDGE_TAIL, DRAFT_LOSS_NOTE, buildBlockedResumeNudgeBody, RESTART_ORIGIN_AGENT, RESTART_ORIGIN_UNKNOWN, normalizeResumeOneResult, RESUME_UNKNOWN_REASON_FALLBACK, type ResumeOneResult } from "../orchestration/resume-nudge.js";
+import { RESUME_NUDGE_TAIL, DRAFT_LOSS_NOTE, buildBlockedResumeNudgeBody, RESTART_ORIGIN_AGENT, RESTART_ORIGIN_UNKNOWN, normalizeResumeOneResult, RESUME_UNKNOWN_REASON_FALLBACK, worktreeReuseResumeReason, type ResumeOneResult } from "../orchestration/resume-nudge.js";
 import type { ShutdownMarkerRecord } from "../shutdown-marker.js";
 import { nextFireAt } from "../orchestration/cron.js";
 import { resetScheduleProvenanceOnAgentRebind } from "../orchestration/scheduler.js";
@@ -1138,6 +1138,9 @@ type ConfirmMergeResult = {
   /** @decision c30952c1 — the worktree vanished during the gate-queue wait, at admission-time re-union;
    *  classified `"worktree-missing-at-admission"` (`NEVER_CACHED_OUTCOMES`) — never a replay. */
   worktreeMissingAtAdmission?: boolean;
+  /** @decision 75336269 — the worktree is a killed add's residue, or has no usable `.git` link, or its lock state is
+   *  unreadable (the typed kind): refused before the union-merge and the gate, never cached (`"worktree-reuse-refused"`). */
+  worktreeReuseRefused?: "worktree-initializing-residue" | "worktree-lock-state-unreadable" | "worktree-link-invalid";
   /** Card 92be634e: the reduced gate's `--only-file=` overflow write (`buildReducedGateCommand`) failed —
    *  nothing squashed, classified `"reduced-gate-only-file-failed"` (`NEVER_CACHED_OUTCOMES`). A real,
    *  resolved fact about THIS attempt's own prep step (a transient host condition — EACCES, ENOSPC, a
@@ -5358,6 +5361,18 @@ export class SessionService {
    *  (`allowSuperseded` stays false), matching every other AUTOMATIC resume caller: a companion-triggered
    *  resume never force-resurrects a recycled session out from under its live successor. Scope/roleFilter/
    *  Primitive-A enforcement live entirely in the lever (companion/capabilities.ts). */
+  /**
+   * @decision 75336269 — the ONE resolve-plus-check every in-place reuser (resume, worker_resume/unpark, recycle, fork,
+   * the in-place-resume dry run) shares. Permissive ONLY for an unregistered repo key (nothing to check against); any other
+   * resolve error propagates.
+   */
+  private worktreeReuseRefusalFor(project: Project, repoKey: string | null | undefined, worktreePath: string): WorktreeReuseRefusal | null {
+    let repoPath: string;
+    try { repoPath = resolveRepoByKey(project, repoKey).path; }
+    catch (e) { if (e instanceof UnknownRepoKeyError) return null; throw e; }
+    return checkWorktreeReusable(worktreePath, repoPath);
+  }
+
   resume(sessionId: string, opts: { allowSuperseded?: boolean; liftWorkerRetirement?: boolean; deployStaleness?: DeployStalenessResult; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller } = {}): Session {
     const session = this.db.getSession(sessionId);
     if (!session) throw new Error("session not found");
@@ -5442,6 +5457,12 @@ export class SessionService {
     const wasParked = session.role === "worker" && this.db.isWorkerParked(session.id);
     const project = this.db.getProject(session.projectId);
     if (!project) throw new Error("project not found");
+    // @decision 75336269 — a worker's dir that is a killed `worktree add`'s residue is never resumed into; throws typed, never marks the session dead.
+    // Keyed on `worktreePath ?? cwd`: a fork of a worker keeps role "worker" with NO worktreePath but runs in the source's worktree.
+    if (session.role === "worker") {
+      const reuseRefusal = this.worktreeReuseRefusalFor(project, session.repoKey, session.worktreePath ?? session.cwd);
+      if (reuseRefusal) throw reuseRefusal;
+    }
     // @decision 4b2e0146 — mirrors refuseManagerIntoReservedHome's startNew/startManager chokepoint, but
     // for every resume caller (all funnel through this one method): a manager's project may have been
     // rebound to a barred path since it last started — refuse before any state mutation.
@@ -9499,7 +9520,7 @@ export class SessionService {
     // Card ee05750e: the reason a resume attempt failed now survives past the bare boolean this used to
     // return — see normalizeResumeOneResult's own doc for why the shape is a union, not a breaking change.
     const resumeOne = opts.resumeOne ?? ((id: string): ResumeOneResult => {
-      try { this.resume(id, { deployStaleness, origin: "boot-resume", caller: { kind: "daemon" } }); return { ok: true }; } catch (e) { return { ok: false, reason: (e as Error).message }; }
+      try { this.resume(id, { deployStaleness, origin: "boot-resume", caller: { kind: "daemon" } }); return { ok: true }; } catch (e) { return { ok: false, reason: e instanceof WorktreeReuseRefusal ? worktreeReuseResumeReason(e.kind) : (e as Error).message }; }
     });
     const retiredSkipped: string[] = [];
     // @decision 08c81809 — CRITICAL (round 3): a retired recycle successor must never be re-resumed
@@ -10284,9 +10305,9 @@ export class SessionService {
     const resumeOne = opts.resumeOne ?? ((id: string): ResumeOneResult => {
       try { this.resume(id); return { ok: true }; }
       catch (e) {
-        const reason = (e as Error).message;
-        console.warn(`[crash-recovery] resume(${id.slice(0, 8)}) failed: ${reason}`);
-        return { ok: false, reason };
+        const message = (e as Error).message;
+        console.warn(`[crash-recovery] resume(${id.slice(0, 8)}) failed: ${message}`);
+        return { ok: false, reason: e instanceof WorktreeReuseRefusal ? worktreeReuseResumeReason(e.kind) : message };
       }
     });
     const isParked = (id: string): boolean => {
@@ -10993,6 +11014,11 @@ export class SessionService {
     }
     const project = this.db.getProject(src.projectId);
     if (!project) throw new Error("project not found");
+    // @decision 75336269 — a fork of a worker spawns IN the source's worktree: refuse a killed add's residue BEFORE any row is minted.
+    if (src.role === "worker") {
+      const reuseRefusal = this.worktreeReuseRefusalFor(project, src.repoKey, src.worktreePath ?? src.cwd);
+      if (reuseRefusal) throw reuseRefusal;
+    }
     // @decision ad131671 — a fork carries `role: src.role` through unchanged (below), so a "setup"
     // source would mint a 2nd live row exactly like a fresh spawn; refuse, same as startSetup's own
     // singleton. (The sibling "platform" check lives in the Decision-6 guard right below.)
@@ -13631,6 +13657,9 @@ export class SessionService {
     if (this.worktreeRemovalInFlight(worker.worktreePath)) return refuse("worktree-removal-in-progress", "that worker's worktree is being reclaimed right now; retry shortly");
     const project = this.db.getProject(worker.projectId);
     if (!project) return refuse("other-project", "project not found");
+    // @decision 75336269 — typed refusal BEFORE resume() would throw the same check untyped (the plan/branch awaits below stay unreached).
+    const reuseRefusal = this.worktreeReuseRefusalFor(project, worker.repoKey, worker.worktreePath);
+    if (reuseRefusal) return refuse(reuseRefusal.kind, reuseRefusal.message);
     // Opt-in current-plan block, read ASYNC here — hoisted above the branch-exists await so every structured
     // refusal check below (merge-in-flight, gate, task claim) stays adjacent to the synchronous cap check + resume().
     // null when unset (the nudge text is then byte-identical).
@@ -13733,7 +13762,7 @@ export class SessionService {
       } catch (e) {
         const msg = (e as Error).message;
         // A merge/gate/spawn in flight is transient (typed, never message-matched): defer (the wake is re-inserted), never drop.
-        if (e instanceof TaskClaimResumeError && e.transient) throw new WakeDeferredError(`park wake deferred: ${msg}`);
+        if ((e instanceof TaskClaimResumeError || e instanceof WorktreeReuseRefusal) && e.transient) throw new WakeDeferredError(`park wake deferred: ${msg}`);
         // Anything else drops the wake (WakeService files wake_dropped): tell the manager, who is the only
         // party that can still bring this worker back.
         try {
@@ -15975,6 +16004,12 @@ export class SessionService {
       if (!engineTranscriptExists(session.cwd, session.engineSessionId, session.harness)) return "its engine transcript is missing, so it cannot be resumed";
     }
     if (sessionCwdMissing(session.cwd)) return "its worktree/cwd is missing";
+    // @decision 75336269 — resume() refuses a killed add's residue; dry-run it here too so the refusal never costs a live worker its process.
+    const project = this.db.getProject(session.projectId);
+    if (project) {
+      const reuse = this.worktreeReuseRefusalFor(project, session.repoKey, session.worktreePath ?? session.cwd);
+      if (reuse) return reuse.message;
+    }
     if (isSupersededByRecycle(this.db, session.id)) return "it was recycled; a successor exists";
     if (this.db.hasWorkerEventKind(session.id, "recycle_successor_retired")) return "it was administratively retired (its recycle successor was superseded)";
     if (this.db.isWorkerRetirementActive(session.id)) return "it was administratively retired (stopped/merged/auto-retired)";
@@ -19486,6 +19521,11 @@ export class SessionService {
     if (old.worktreePath && !fs.existsSync(old.worktreePath)) throw new Error("worker_recycle: this worker's worktree no longer exists; it cannot be reused in place");
     const project = this.db.getProject(old.projectId);
     if (!project) throw new Error("project not found");
+    // @decision 75336269 — refuse BEFORE `recycle_begin`: the successor runs in this dir in place, so a killed add's residue is never reused.
+    if (old.worktreePath) {
+      const reuseRefusal = this.worktreeReuseRefusalFor(project, old.repoKey, old.worktreePath);
+      if (reuseRefusal) throw new WorktreeReuseRefusal(reuseRefusal.kind, `worker_recycle: ${reuseRefusal.message}`);
+    }
     const config = resolveConfig(project.config);
     const agent = this.db.getAgent(old.agentId); // the worker's agent — for its base brief in the handoff opening
     // Re-resolve the worker's spawn so the recycled successor keeps the profile's LAYERED allowlist +
@@ -23730,6 +23770,13 @@ export class SessionService {
       evt("merge_rejected", { reason: "worktree_missing_at_admission", sha, ...extraEventFields, ...(suppressed ? { suppressed: true } : {}) });
       return { merged: false, reason: "the worktree no longer exists", detailText, notified: !suppressed, opId: thisOpId, worktreeMissingAtAdmission: true };
     };
+    // @decision 75336269 — ONE never-cached refusal for a worktree this confirm would union-merge into and gate on but that is a killed add's residue (or has no usable link).
+    const refuseWorktreeReuse = async (refusal: WorktreeReuseRefusal): Promise<ConfirmMergeResult> => {
+      const detailText = `${refusal.message} Union-merge and gate never ran, canonical repo untouched, nothing was changed.${refusal.transient ? "" : " This refusal repeats until the task is re-dispatched."}`;
+      const { suppressed, sha } = await rejectNotify("worktree_reuse_refused", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
+      evt("merge_rejected", { reason: "worktree_reuse_refused", kind: refusal.kind, sha, ...(suppressed ? { suppressed: true } : {}) });
+      return { merged: false, reason: `the worktree cannot be reused in place (${refusal.kind})`, detailText, notified: !suppressed, opId: thisOpId, worktreeReuseRefused: refusal.kind };
+    };
     // Card 92be634e — a reduced gate's --only-file= overflow write (buildReducedGateCommand) failing is a
     // genuine prep-time failure, surfaced exactly like a dirty worktree: never a silent fallback to an
     // over-length inline --only= that would fail later as a misleading "command line too long" RED. Shared
@@ -24110,6 +24157,8 @@ export class SessionService {
         if (!preLanded) return refuseWorktreeGoneLandingUnconfirmed("the already-landed lookup, retried once, found no landing");
       }
       if (!preLanded) {
+        const reuseRefusal = checkWorktreeReusable(worktreePath, repoPath);
+        if (reuseRefusal) return refuseWorktreeReuse(reuseRefusal);
         const union = await mergeMainIntoWorktree(repoPath, worktreePath, { timeoutMs: this.gitOpMs, gitFactory: this.unionMergeGitFactory, raisingOpId: thisOpId }, owedBase, branch);
         if (!union.ok) {
           // @decision 89bc3b86 — mirrors the inert-reclassify re-union and the admission-time re-union:
@@ -31015,7 +31064,7 @@ export class SessionService {
         // @decision c395b4fb — `preSquashResidueUnclearable` classifies distinctly too, same reasoning:
         // a human clearing the pre-existing residue by hand must see a fresh re-confirm, never a stale
         // cached refusal from before it was cleared.
-        classifyOutcome: (outcome) => (!outcome.ok ? (outcome.error instanceof NotYourWorkerError ? "not-your-worker" : "unknown") : outcome.value.cancelled ? "cancelled" : outcome.value.policyRefusal ? "policy-refused" : outcome.value.canonicalRepoShallow ? "canonical-repo-shallow" : outcome.value.hostLegTransient ? "host-leg-transient" : outcome.value.strandedVerificationRefused ? "stranded-verification-refused" : outcome.value.branchDiverted ? "branch-diverted" : outcome.value.forkPointDiverged ? "fork-point-diverged" : outcome.value.forkPointUnverified ? "fork-point-unverified" : outcome.value.unverified ? "ff-unverified" : outcome.value.gateOwedRefusal ? "gate-owed" : outcome.value.reviewedTipMoved ? "reviewed-tip-moved" : outcome.value.gateBaseInvalidated ? "stale-base" : outcome.value.landedContentDiverged ? "landed-content-diverged" : outcome.value.branchTipUnresolvable ? "branch-tip-unresolvable" : outcome.value.canonicalTrustRefusal ? "canonical-trust-refusal" : outcome.value.headMovedUnverified ? "head-moved-unverified" : outcome.value.squashLandedUnread ? "squash-landed-unread" : outcome.value.preSquashResidueUnclearable ? "pre-squash-residue-unclearable" : outcome.value.gateWorktreeDirty ? "worktree-dirty" : outcome.value.gateTipMoved || outcome.value.gateRoundTripFail ? "gate-tip-moved" : outcome.value.squashRefused ? "squash-refused" : outcome.value.quarantined ? "quarantined" : outcome.value.indexLockPresent ? "canonical-index-lock-present" : outcome.value.unionMergeTransient ? "union-merge-transient" : outcome.value.ungatedLandingCheckFailed ? "ungated-landing-check-failed" : outcome.value.soloMergeTransient ? "solo-merge-transient" : outcome.value.reducedGateOnlyFileFailed ? "reduced-gate-only-file-failed" : outcome.value.worktreeGoneLandingUnconfirmed ? "worktree-gone-landing-unconfirmed" : outcome.value.worktreeMissingAtAdmission ? "worktree-missing-at-admission" : (outcome.value.landedTipUnverifiable || outcome.value.heldRangeUnverifiable) ? "landed-tip-unverifiable" : outcome.value.merged ? "merged" : "rejected"),
+        classifyOutcome: (outcome) => (!outcome.ok ? (outcome.error instanceof NotYourWorkerError ? "not-your-worker" : "unknown") : outcome.value.cancelled ? "cancelled" : outcome.value.policyRefusal ? "policy-refused" : outcome.value.canonicalRepoShallow ? "canonical-repo-shallow" : outcome.value.hostLegTransient ? "host-leg-transient" : outcome.value.strandedVerificationRefused ? "stranded-verification-refused" : outcome.value.branchDiverted ? "branch-diverted" : outcome.value.forkPointDiverged ? "fork-point-diverged" : outcome.value.forkPointUnverified ? "fork-point-unverified" : outcome.value.unverified ? "ff-unverified" : outcome.value.gateOwedRefusal ? "gate-owed" : outcome.value.reviewedTipMoved ? "reviewed-tip-moved" : outcome.value.gateBaseInvalidated ? "stale-base" : outcome.value.landedContentDiverged ? "landed-content-diverged" : outcome.value.branchTipUnresolvable ? "branch-tip-unresolvable" : outcome.value.canonicalTrustRefusal ? "canonical-trust-refusal" : outcome.value.headMovedUnverified ? "head-moved-unverified" : outcome.value.squashLandedUnread ? "squash-landed-unread" : outcome.value.preSquashResidueUnclearable ? "pre-squash-residue-unclearable" : outcome.value.gateWorktreeDirty ? "worktree-dirty" : outcome.value.gateTipMoved || outcome.value.gateRoundTripFail ? "gate-tip-moved" : outcome.value.squashRefused ? "squash-refused" : outcome.value.quarantined ? "quarantined" : outcome.value.indexLockPresent ? "canonical-index-lock-present" : outcome.value.unionMergeTransient ? "union-merge-transient" : outcome.value.ungatedLandingCheckFailed ? "ungated-landing-check-failed" : outcome.value.soloMergeTransient ? "solo-merge-transient" : outcome.value.reducedGateOnlyFileFailed ? "reduced-gate-only-file-failed" : outcome.value.worktreeGoneLandingUnconfirmed ? "worktree-gone-landing-unconfirmed" : outcome.value.worktreeMissingAtAdmission ? "worktree-missing-at-admission" : outcome.value.worktreeReuseRefused ? "worktree-reuse-refused" : (outcome.value.landedTipUnverifiable || outcome.value.heldRangeUnverifiable) ? "landed-tip-unverifiable" : outcome.value.merged ? "merged" : "rejected"),
         // @decision 33172f01 — bypasses BOTH caches on an explicit `forceRemoveWorktree`, extended by
         // 1555e361 to cover the until-superseded dedupe too: that escalation must never be served from a
         // cache built by an earlier, unforced call.

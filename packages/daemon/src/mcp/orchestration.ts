@@ -4312,7 +4312,7 @@ export class OrchestrationMcpRouter {
           "`text` is an optional nudge delivered once the worker is up (a short default is sent when omitted). It resumes an existing worker only — it never spawns. " +
           "Counts against your worker concurrency cap like a spawn and is NOT queued: a full cap refuses (free a slot, then retry). " +
           "Returns `{resumed:true, workerSessionId, engineSessionId, taskId, branch, worktreePath, wasParked, wasRetired, nudgeQueued, capacity}`, or `{resumed:false, refused:true, reason, message}` (nothing changed): " +
-          "`not-parked` (use `worker_resume` for a worker you stopped), `already-live`, `cap-full`, `merged` (use `worker_revive`), `worktree-gone`, `branch-gone`, `merge-in-flight`, `task-claimed`, `superseded`, `other-project`, `not-a-worker`. " +
+          "`not-parked` (use `worker_resume` for a worker you stopped), `already-live`, `cap-full`, `merged` (use `worker_revive`), `worktree-gone`, `branch-gone`, `merge-in-flight`, `task-claimed`, `superseded`, `other-project`, `not-a-worker`, `worktree-initializing-residue` (its worktree is a killed worktree add's half checkout: re-dispatch the task with `worker_spawn`), `worktree-lock-state-unreadable` (transient: retry). " +
           "An engine-level resume failure is an `{error}`.",
         inputSchema: strictShape({ workerSessionId: z.string(), text: z.string().optional() }),
       },
@@ -4338,7 +4338,7 @@ export class OrchestrationMcpRouter {
           "Use it to undo a mistaken stop, or to get a worker back after freeing its RAM. To replace a LIVE worker with a fresh-context one use `worker_recycle`; to follow up on a MERGED worker use `worker_revive`; for a planned timed wait prefer `worker_park`. " +
           "It resumes an existing worker only — it never spawns — and counts against your worker concurrency cap like a spawn (NOT queued: a full cap refuses). " +
           "Returns `{resumed:true, workerSessionId, engineSessionId, taskId, branch, worktreePath, wasParked, wasRetired, nudgeQueued, capacity}`, or `{resumed:false, refused:true, reason, message}` (nothing changed): " +
-          "`already-live`, `cap-full`, `merged` (use `worker_revive`), `worktree-gone`, `branch-gone`, `merge-in-flight` (a merge or gate for its task is running), `task-claimed` (another live worker holds the task), `superseded` (it was recycled), `other-project`, `not-a-worker` (only a plain worker resumes this way; never a manager/lead/auditor). " +
+          "`already-live`, `cap-full`, `merged` (use `worker_revive`), `worktree-gone`, `branch-gone`, `merge-in-flight` (a merge or gate for its task is running), `task-claimed` (another live worker holds the task), `superseded` (it was recycled), `other-project`, `not-a-worker` (only a plain worker resumes this way; never a manager/lead/auditor), `worktree-initializing-residue` (its worktree is a killed worktree add's half checkout: re-dispatch the task with `worker_spawn`), `worktree-lock-state-unreadable` (transient: retry). " +
           "A worker that is not yours errors as `worker_stop` does (workers adopted via `session_adopt_orphaned_workers` count as yours). An engine-level resume failure (e.g. its transcript is gone) is an `{error}`.",
         inputSchema: strictShape({ workerSessionId: z.string(), nudge: z.string().optional() }),
       },
