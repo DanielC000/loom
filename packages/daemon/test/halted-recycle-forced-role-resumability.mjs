@@ -38,10 +38,19 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import { Db } from "../dist/db.js";
-import { reconcileHaltedRecycleSuccessorsEarly } from "../dist/sessions/halted-recycle-reconcile.js";
-import { isDurablyResumable } from "../dist/sessions/recycle-settle-reconcile.js";
-import { encodeProjectDir } from "../dist/sessions/transcript.js";
+// Before any dist import: the fake transcripts below are written under HOME, never the real one.
+const sandboxHome = fs.mkdtempSync(path.join(os.tmpdir(), "loom-hrfrr-home-"));
+process.env.HOME = sandboxHome;
+process.env.USERPROFILE = sandboxHome;
+process.env.CODEX_HOME = path.join(sandboxHome, ".codex");
+process.env.LOOM_HOME = path.join(sandboxHome, ".loom");
+delete process.env.CLAUDE_CONFIG_DIR;
+if (os.homedir() !== sandboxHome) throw new Error("not hermetic");
+
+const { Db } = await import("../dist/db.js");
+const { reconcileHaltedRecycleSuccessorsEarly } = await import("../dist/sessions/halted-recycle-reconcile.js");
+const { isDurablyResumable } = await import("../dist/sessions/recycle-settle-reconcile.js");
+const { encodeProjectDir } = await import("../dist/sessions/transcript.js");
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -106,7 +115,7 @@ try {
     e.db.appendEvent(haltEvent("p-codex", "s-codex", { gen: 1 }));
 
     check("(1) FIX a4c5f234: isDurablyResumable(P) is TRUE for a codex forced-role row with no engine id (only cwd matters)",
-      isDurablyResumable(e.db.getSession("p-codex")) === true);
+      isDurablyResumable(e.db.getSession("p-codex"), e.db) === true);
 
     const early = reconcileHaltedRecycleSuccessorsEarly(e.db);
     check("(1) FIX a4c5f234: P lands in `recovered`", early.recovered.some((r) => r.predecessorId === "p-codex" && r.freshId === "s-codex"));
@@ -125,7 +134,7 @@ try {
     e.db.appendEvent(haltEvent("p-notrans", "s-notrans", { gen: 1 }));
 
     check("(2) isDurablyResumable(P) is FALSE — real engine id, but no matching transcript file",
-      isDurablyResumable(e.db.getSession("p-notrans")) === false);
+      isDurablyResumable(e.db.getSession("p-notrans"), e.db) === false);
 
     const early = reconcileHaltedRecycleSuccessorsEarly(e.db);
     check("(2) P lands in `consolidated` (both dead)", early.consolidated.some((c) => c.predecessorId === "p-notrans" && c.freshId === "s-notrans"));
@@ -148,7 +157,7 @@ try {
     check("(3) setup: the transcript DOES exist (isolates this case to cwd alone)", fs.existsSync(path.join(os.homedir(), ".claude", "projects", encodeProjectDir(path.resolve(pCwd)))));
     check("(3) setup: the cwd itself does NOT exist on disk", fs.existsSync(pCwd) === false);
     check("(3) isDurablyResumable(P) is FALSE — real engine id + transcript, but cwd is gone",
-      isDurablyResumable(e.db.getSession("p-nocwd")) === false);
+      isDurablyResumable(e.db.getSession("p-nocwd"), e.db) === false);
 
     const early = reconcileHaltedRecycleSuccessorsEarly(e.db);
     check("(3) P lands in `consolidated` (both dead)", early.consolidated.some((c) => c.predecessorId === "p-nocwd" && c.freshId === "s-nocwd"));
@@ -157,6 +166,7 @@ try {
 } finally {
   for (const f of dbFiles) { try { fs.rmSync(f, { force: true }); } catch { /* best-effort */ } }
   for (const d of scratchDirs) { try { fs.rmSync(d, { recursive: true, force: true }); } catch { /* best-effort */ } }
+  try { fs.rmSync(sandboxHome, { recursive: true, force: true }); } catch { /* best-effort */ }
 }
 
 console.log(failures === 0

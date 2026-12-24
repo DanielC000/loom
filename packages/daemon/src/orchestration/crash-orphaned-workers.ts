@@ -1,6 +1,6 @@
 import { resolveConfig, columnKeyForRole, type Session, type OrchestrationEvent } from "@loom/shared";
 import type { Db } from "../db.js";
-import { storedEngineIdResumable } from "../sessions/transcript.js";
+import { TranscriptLook, transcriptInDoubt } from "../sessions/transcript.js";
 import { isValidEngineSessionId } from "../pty/engine-session-id.js";
 import { deriveAwaitingReview } from "./report-resolution.js";
 
@@ -64,9 +64,11 @@ export function deriveCrashOrphanedWorkers(db: Db, recovered: Session[]): CrashO
     //
     // @decision sha:19db49ed
     if (w.resumability === "dead") {
-      if (storedEngineIdResumable(w.cwd, w.engineSessionId, w.harness)) {
+      // @decision 20ddf9da — a look with no answer keeps the worker a candidate; the stamp stays as it is.
+      const verdict = new TranscriptLook((h) => db.listStoredEngineSessionIds(h)).of(w);
+      if (verdict.state === "present") {
         db.setResumability(w.id, "resumable"); // self-heal — the stamp was wrong
-      } else {
+      } else if (!transcriptInDoubt(verdict)) {
         console.log(`[crash-recovery] worker ${w.id.slice(0, 8)} excluded from recovery: engine transcript missing (unresumable)`);
         continue;
       }

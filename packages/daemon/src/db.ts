@@ -9,6 +9,7 @@ import { worktreeIdentityKey } from "./git/worktrees.js";
 import { parseMainlineWatermark, mainlineWatermarkKey, MAINLINE_DIVERT_EPISODE_PREFIX, MAINLINE_DEFER_STREAK_PREFIX, MAINLINE_BRANCH_TRUST_PREFIX, mainlineBranchTrustKey, goneBranchLedgerBoundaryKey, GONE_BRANCH_LEDGER_BOUNDARY_PREFIX, type MainlineWatermark } from "./git/mainline-watch.js";
 import { resolveTrustedToplevel, type CommondirTrustPin, type WorktreeIdentityRecord } from "./git/bounded.js";
 import { literalRepoPathKey } from "./git/repo-lock.js";
+import { DeferredResumes } from "./sessions/deferred-resume.js";
 // `secretEnvelopeByteLength` (card 82b22817) is the ONE deliberate exception to this file never touching
 // crypto: it derives a SIZE from the ciphertext's own structure, never decrypts, never sees plaintext —
 // see toQuestion's own comment at `credentialByteLength` for why this stays consistent with "this layer
@@ -2222,7 +2223,7 @@ const DURABLE_AUDIT_EVENT_KINDS: ReadonlySet<OrchestrationEventKind> = new Set<O
   "merge_request", "merge_done", "merge_rejected", "merge_cancelled", "merge_landing_started", "merge_landing_aborted", "batch_merge_forfeited", "batch_merge_branch_diverted", "batch_merge_head_moved", "batch_merge_ff_unverified", "batch_merge_dropped", "batch_merge_branch_retained", "merge_branch_retained", "kill_switch",
   // Incident / forensic record
   "session_died", "session_recovery_abandoned", "worker_report_undelivered", "worker_exited_without_report",
-  "manager_exited_with_live_workers", "fleet_resume_failed", "manager_crash_resume_failed",
+  "manager_exited_with_live_workers", "fleet_resume_failed", "manager_crash_resume_failed", "resume_deferred_unreadable", "deferred_input_superseded",
   "parked_manager_workers_unresumed", "crash_recovery_nul_filled", "fleet_resume_entry_failed", "setup_resume_superseded", "rate_limit_bailed", "usage_latch_cleared", "session_message_gave_up", "manager_kickoff_dropped", "manager_kickoff_dropped_resolved",
   "paste_length_loss", "paste_tripwire_give_up", "prompt_mismatch_unresolved", "repeated_tool_call",
   "codex_submit_unconfirmed", "codex_boot_stuck", "claude_boot_dialog_stuck", "claude_boot_dialog_resolved", "modal_hold_released", "permission_denied", "codex_unsupported_capability", "harness_default_skipped", "harness_role_forced_claude", "codex_isolation_gap_disclosed", "companion_zero_reply_detected",
@@ -9213,6 +9214,13 @@ export class Db {
     for (const s of stale) { this.notifyQuestionsIfSessionHasOpen(s.id); this.notifySessionChanged(s.id); } // live/starting -> exited is a real transition
     return stale;
   }
+  /** Every engine session id any row names, for one harness: the witnesses a transcript look needs. */
+  listStoredEngineSessionIds(harness: "claude" | "codex"): { id: string; turns: number }[] {
+    return this.db.prepare(
+      `SELECT engine_session_id AS id, COALESCE(turn_seq, 0) AS turns FROM sessions WHERE engine_session_id IS NOT NULL AND harness ${harness === "codex" ? "= 'codex'" : "IS NOT 'codex'"}`,
+    ).all() as { id: string; turns: number }[];
+  }
+
   /** Sessions that have a captured engine id and aren't already marked dead. */
   listResumeCandidates(): Session[] {
     return (this.db.prepare(
@@ -9877,7 +9885,9 @@ export class Db {
       "SELECT id, process_state FROM sessions WHERE parent_session_id = ? AND (process_state = 'live' OR (role = 'worker' AND archived_at IS NULL))",
     ).all(oldManagerId) as Row[];
     // A worker held by a pause rides the recycle like a parked one: the successor is who can resume it.
-    const ids = rows.filter((r) => r.process_state === "live" || this.isWorkerParked(r.id as string) || this.isWorkerPauseHeld(r.id as string)).map((r) => r.id as string);
+    // @decision 20ddf9da — so does one waiting to be resumed: the retry starts it only under a live manager.
+    const ids = rows.filter((r) => r.process_state === "live" || this.isWorkerParked(r.id as string) || this.isWorkerPauseHeld(r.id as string)
+      || this.isWorkerResumeWaiting(r.id as string)).map((r) => r.id as string);
     const upd = this.db.prepare("UPDATE sessions SET parent_session_id = ? WHERE id = ?");
     let changes = 0;
     for (const id of ids) changes += upd.run(newManagerId, id).changes;
@@ -9965,11 +9975,16 @@ export class Db {
   hasSuccessor(sessionId: string): boolean {
     return !!this.db.prepare("SELECT 1 FROM sessions WHERE recycled_from = ? LIMIT 1").get(sessionId);
   }
-  /** @decision 683d7f60 — true when `managerId` still parents a LIVE worker or a PARKED one (exited by design). Two indexed
-   *  sessions lookups (the park check joins the kind-filtered worker_parked marker), never an event-list parse; may over-include
-   *  an already-unparked worker, which only costs the caller one extra halt check. */
+  /** A worker listed to be resumed once its transcript can be read (sessions/deferred-resume.ts). */
+  isWorkerResumeWaiting(workerSessionId: string): boolean {
+    return new DeferredResumes(this).get(workerSessionId)?.role === "worker";
+  }
+  /** @decision 683d7f60 — true when `managerId` still parents a LIVE worker, a PARKED one (exited by design) or one waiting
+   *  to be resumed. Indexed sessions lookups (the park check joins the kind-filtered worker_parked marker), never an
+   *  event-list parse; may over-include an already-unparked worker, which only costs the caller one extra halt check. */
   holdsWorkerLoad(managerId: string): boolean {
     if (this.db.prepare("SELECT 1 FROM sessions WHERE parent_session_id = ? AND role = 'worker' AND process_state = 'live' LIMIT 1").get(managerId)) return true;
+    if (new DeferredResumes(this).list().some((e) => e.role === "worker" && this.getSession(e.sessionId)?.parentSessionId === managerId)) return true;
     return !!this.db.prepare(
       "SELECT 1 FROM sessions s WHERE s.parent_session_id = ? AND s.role = 'worker' AND s.archived_at IS NULL AND s.process_state != 'live' "
       + "AND EXISTS (SELECT 1 FROM orchestration_events e WHERE e.worker_session_id = s.id AND e.kind = 'worker_parked') LIMIT 1",
@@ -10818,9 +10833,10 @@ export class Db {
     return !this.hasSuccessor(workerSessionId);
   }
   /** The PARKED, non-live session ids bound to a task — the per-task one-worker mutex's parked half
-   *  ({@link liveSessionIdForTask} keys on process_state='live' only, which a parked worker is not). */
+   *  ({@link liveSessionIdForTask} keys on process_state='live' only, which a parked worker is not).
+   *  @decision 20ddf9da — the park holds the task whatever `resumability` says; only ending the park releases it. */
   listParkedSessionsForTask(taskId: string): Session[] {
-    return (this.db.prepare("SELECT * FROM sessions WHERE task_id = ? AND process_state != 'live' AND role = 'worker' AND archived_at IS NULL AND resumability != 'dead' ORDER BY created_at")
+    return (this.db.prepare("SELECT * FROM sessions WHERE task_id = ? AND process_state != 'live' AND role = 'worker' AND archived_at IS NULL ORDER BY created_at")
       .all(taskId) as Row[]).map(toSession).filter((s) => this.isWorkerParked(s.id));
   }
   /** The PARK's OWN pending wake for one session: the wake id the latest `worker_parked` event recorded

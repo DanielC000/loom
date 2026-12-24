@@ -154,6 +154,9 @@ try {
     db.upsertCompanionCapabilityGrant({ sessionId: companionSess, capability: "session-steer", projectId: proj, mode: "act" });
     const actTools = await listOf(orch.buildServer(companionSess, "assistant"));
     check("act-mode grant: all four session control tools ARE registered", ["session_message", "session_steer", "session_stop", "session_resume"].every((t) => actTools.includes(t)));
+    const described = await connect(orch.buildServer(companionSess, "assistant"));
+    check("session_message describes the answer for a worker waiting on its transcript", (await described.listTools()).tools.find((t) => t.name === "session_message").description.includes("resume-waiting"));
+    await described.close();
     db.close();
   }
 

@@ -24,7 +24,7 @@ import { nextFireAt, nextFireTimes } from "../orchestration/cron.js";
 import { MIN_POLL_INTERVAL_MS } from "../orchestration/poll.js";
 import { batchedDbPolicyEvidence, evaluateProjectCardPolicyStatus, policyIdIsConfigured, projectStoresCardPolicies, resolveWrittenCardPolicyIds } from "../orchestration/card-policy.js";
 import { flushMcpCalls, mcpCallStats } from "../mcp/call-record.js";
-import { readTranscript, readArchivedTranscript, archivedTranscriptExists, archivedSnapshotIds, engineTranscriptExists, deleteProjectArchives, pageTranscript, type TranscriptTurn } from "../sessions/transcript.js";
+import { readTranscript, readArchivedTranscript, archivedTranscriptExists, archivedSnapshotIds, engineTranscriptExists, deleteProjectArchives, pageTranscript, TranscriptNotReadableError, type TranscriptTurn } from "../sessions/transcript.js";
 import { buildTimeline, diffTimelines } from "../sessions/audit.js";
 import { sweepDeadSessions } from "../sessions/liveness.js";
 import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
@@ -34,7 +34,7 @@ import type { PtyHost, HumanDraftDiscardRefusal } from "../pty/host.js";
 import { detectDefaultShell, HUMAN_COMPOSER_SENDER_ID } from "../pty/host.js";
 import { wakeTargetRefusal } from "../sessions/wake-target-guard.js";
 import type { SessionService } from "../sessions/service.js";
-import { filterRetainedWorktreesByProject, CodexForkUnsupportedError, SETUP_SESSION_FORK_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR, TASK_CLAIM_RESUME_REFUSAL_PREFIX, PLATFORM_SESSION_FORK_BARRED_ERROR, SecondLiveManagerError, ForkLiveManagerError, RepinGrantsRefusalError, AdoptOrphanedWorkersRefusalError } from "../sessions/service.js";
+import { filterRetainedWorktreesByProject, CodexForkUnsupportedError, SETUP_SESSION_FORK_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR, TASK_CLAIM_RESUME_REFUSAL_PREFIX, PLATFORM_SESSION_FORK_BARRED_ERROR, SecondLiveManagerError, ForkLiveManagerError, RepinGrantsRefusalError, AdoptOrphanedWorkersRefusalError, WaitingManagerError, WaitingFolderError } from "../sessions/service.js";
 import { deleteAgentCore } from "../sessions/delete-agent-core.js";
 import { findInboundBacklinksBulk } from "../sessions/project-memory-backlinks.js";
 import { neutraliseLoomFrames } from "../sessions/current-plan.js";
@@ -544,7 +544,7 @@ export function redactAlertWebhookHistoryEntry(entry: ProjectConfigHistoryEntry)
 
 /** resume()'s own "this session cannot be resumed" refusals — a 409 on every route that resumes (resume, restore). */
 function isResumeRefusal(e: unknown): boolean {
-  if (e instanceof WorktreeReuseRefusal) return true;
+  if (e instanceof WorktreeReuseRefusal || e instanceof WaitingManagerError || e instanceof WaitingFolderError) return true;
   return e instanceof Error && (e.message === "session has no engine id to resume" || e.message.startsWith("session is no longer resumable") || e.message.startsWith(TASK_CLAIM_RESUME_REFUSAL_PREFIX));
 }
 
@@ -4857,15 +4857,14 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     // grey-out check had no way to force `sweepDeadSessions` to run on demand — in production it fires
     // ONLY at boot (index.ts) or via the chokidar-debounced `watchClaudeProjects` watcher
     // (sessions/liveness.ts, 1500ms debounce off a `.jsonl` unlink) — so the test had to poll a 12s
-    // wall-clock window waiting for the watcher to notice. `sweepDeadSessions` itself is synchronous and
-    // side-effect-only (DB read + fs.existsSync + DB write, no async internals), so it's safe to invoke
-    // directly and return its result in the same response — no polling, no timing bound. This calls the
+    // wall-clock window waiting for the watcher to notice. The response is sent once `sweepDeadSessions`
+    // has settled, so the test needs no polling and no timing bound. This calls the
     // SAME production sweep the boot path and the watcher call, not a parallel reimplementation. Same
     // trust posture as `/internal/test/seed` immediately above: gated on BOTH `inTestMode()` (so it's
     // absent from a real end-user daemon's route table entirely) AND loopback.
     app.post("/internal/test/sweep-dead-sessions", async (req, reply) => {
       if (classOf(req).kind !== "loopback") return reply.code(403).send("forbidden");
-      return reply.send({ ok: true, marked: sweepDeadSessions(deps.db) });
+      return reply.send({ ok: true, marked: await sweepDeadSessions(deps.db) });
     });
 
     // Card a5ecb6fd: `GET /api/projects` now masks `config.sessionEnv` values, so an e2e spec asserting
@@ -7454,6 +7453,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       // Card af165ec7: resume() now refuses a second live-or-starting manager too — same honest-4xx shape
       // as the /api/agents/:id/sessions route's own SecondLiveManagerError mapping above.
       if (e instanceof SecondLiveManagerError) return reply.code(409).send({ error: e.message, holderSessionId: e.holderSessionId });
+      if (e instanceof TranscriptNotReadableError) return reply.code(409).send({ error: e.message });
       // A missing session is a 404; a session that cannot be resumed (no engine id / transcript gone /
       // worktree gone) is a 409 carrying resume()'s own reason — never a generic 500.
       if (e instanceof Error && e.message === "session not found") return reply.code(404).send({ error: e.message });
@@ -7469,6 +7469,8 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       if (e instanceof CodexForkUnsupportedError) return reply.code(409).send({ error: e.message });
       // A killed add's residue (or unreadable lock state) in the source's worktree: the same 409 as /resume.
       if (e instanceof WorktreeReuseRefusal) return reply.code(409).send({ error: e.message });
+      // The source's transcript folder gave no answer: the same 409 as /resume.
+      if (e instanceof TranscriptNotReadableError) return reply.code(409).send({ error: e.message });
       // Card af165ec7: forking a live manager (or an exited one whose agent has a different live manager)
       // is refused too — same honest-4xx shape, its own typed error (dynamic message, not message-keyed).
       if (e instanceof ForkLiveManagerError) return reply.code(409).send({ error: e.message, holderSessionId: e.holderSessionId });
@@ -8389,7 +8391,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
       // generic 400 every other restoreSession failure gets.
       if (e instanceof SecondLiveManagerError) return reply.code(409).send({ error: e.message, holderSessionId: e.holderSessionId });
       // restoreSession → resume(): the same "cannot be resumed" refusals /resume maps to 409.
-      if (isResumeRefusal(e)) return reply.code(409).send({ error: (e as Error).message });
+      if (e instanceof TranscriptNotReadableError || isResumeRefusal(e)) return reply.code(409).send({ error: (e as Error).message });
       return reply.code(400).send({ error: (e as Error).message });
     }
   });

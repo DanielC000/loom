@@ -2303,6 +2303,12 @@ export type OrchestrationEventKind =
   // re-thrown error, which can carry a host path or uuid — see `normalizeResumeOneResult`'s own doc,
   // resume-nudge.ts) and truncated to `RESUME_FAILURE_REASON_MAX_CHARS`.
   | "fleet_resume_failed"
+  // Filed once per boot when sessions wait to be resumed because their transcript folder gave no answer
+  // (nothing failed yet, nothing was changed). detail: `{count, reason, sessionIds}`.
+  | "resume_deferred_unreadable"
+  // A redirect replaced input carried over for a session waiting to be resumed. That input may be something the owner
+  // typed and has no other copy, so it is here in full. detail: `{texts}`.
+  | "deferred_input_superseded"
   // `recoverCrashOrphanedWorkers`'s crash-path sibling of `fleet_resume_failed` above — a manager that
   // could not be resumed after a genuine crash (no `reqId`-shaped restart-requester exists there).
   // @decision 0c90ebe4 — never batch this like `fleet_resume_failed`: file it PER FAILED MANAGER, under
@@ -2704,7 +2710,7 @@ const ORCHESTRATION_EVENT_KIND_MEMBERSHIP: Record<OrchestrationEventKind, true> 
   worker_spawn_usage_blocked: true, companion_alert_pushed: true, companion_alert_deferred: true,
   companion_home_cleared: true, companion_reminder_rerouted: true, companion_unbound_route_refused: true,
   deploy: true, worker_gate: true, host_gate: true, host_job_run: true, assistant_relay_message: true, paste_length_loss: true,
-  paste_tripwire_give_up: true, prompt_mismatch_unresolved: true, fleet_resume_failed: true,
+  paste_tripwire_give_up: true, prompt_mismatch_unresolved: true, fleet_resume_failed: true, resume_deferred_unreadable: true, deferred_input_superseded: true,
   manager_crash_resume_failed: true, parked_manager_workers_unresumed: true, crash_recovery_nul_filled: true, fleet_resume_entry_failed: true, setup_resume_superseded: true,
   repeated_tool_call: true, batch_merge_forfeited: true, batch_merge_branch_diverted: true, batch_merge_head_moved: true, batch_merge_ff_unverified: true, batch_merge_dropped: true, batch_merge_branch_retained: true, merge_branch_retained: true, mainline_moved_outside_loom: true, watermark_finalize_withheld: true, commondir_trust_pinned: true, mainline_readopted: true,engine_session_rotated: true, engine_session_id_refused: true, engine_session_id_collision: true,
   discovery_block_injection: true,

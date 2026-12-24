@@ -3436,7 +3436,7 @@ export type FirstPromptHostEvent =
   | { type: "written"; logicalIds: string[] }
   | { type: "confirmed"; logicalIds: string[]; entries: FirstPromptEntry[]; typedByPerson: boolean }
   | { type: "completed" };
-export type EnqueueDeliveryReason = "session-dead" | "held" | "shell-terminal" | "modal-held" | "parked";
+export type EnqueueDeliveryReason = "session-dead" | "held" | "shell-terminal" | "modal-held" | "parked" | "resume-waiting";
 /**
  * `enqueueStdin`'s full return shape. `delivered` NEVER changes meaning — callers and tests read it
  * as-is (delivered now vs not-yet).

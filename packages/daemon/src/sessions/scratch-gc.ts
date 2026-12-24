@@ -97,6 +97,9 @@ export interface ScratchGcDeps {
    *  needs this separate per-session check rather than folding into the claude bulk set (card cb8b7eff).
    *  A test injects a fixed function instead of touching a real `~/.codex/sessions` tree. */
   codexTranscriptExists?: (cwd: string, engineSessionId: string) => boolean;
+  /** @decision 20ddf9da — parked, pause-held and resume-waiting sessions: neither arm removes their dir, whatever
+   *  the transcript says. Only ending the park or hold releases it. */
+  holdIds?: ReadonlySet<string>;
   /**
    * @decision 7fa86dc2 — age arm: scoped reversal of 9775559c's "resumable dirs are kept"; never a standing role, protected or live session.
    *
@@ -246,6 +249,7 @@ export async function sweepUnresumableScratchDirs(db: Db, deps: ScratchGcDeps = 
   for (const entry of entries) {
     if (!entry.isDirectory() || !V4_UUID_RE.test(entry.name)) continue; // scope: non-uuid entries + loose root files untouched
     result.scanned++;
+    if (deps.holdIds?.has(entry.name)) continue;
     if (isSessionFilePathWedged(path.join(SCRATCH_ROOT_DIR, entry.name))) { result.skippedWedged++; continue; }
 
     // @decision 7fa86dc2 — age arm first (no transcript lookup): row exists, `exited` (anything else counts as live, as in the worktree sweep),

@@ -1,4 +1,4 @@
-import { holdsNothing } from "./listed-entry.js";
+import { holdsNothing, holdsNothingSync } from "./listed-entry.js";
 import fs from "node:fs";
 import path from "node:path";
 import { lineTimestamp, type TranscriptTurn, type TranscriptParseOpts } from "./adapter.js";
@@ -230,7 +230,16 @@ export function resolveTranscriptFile(cwd: string, engineSessionId: string): str
 /** "absent" is the one answer that may justify a delete; "unknown" = the look itself failed. */
 export type TranscriptLook = "present" | "absent" | "unknown";
 
-export type TranscriptListing = { ids: Set<string> } | { error: string };
+/**
+ * `rootMissing`: the root itself is simply not there (not a link whose target is away).
+ *
+ * @decision 20ddf9da — `partial` is what was still seen beside a failure. It proves presence only: never read a
+ * missing id out of it.
+ */
+export type TranscriptListing =
+  /** `vanished`: a folder went away between being named and being read, so what it held was not seen. */
+  | { ids: Set<string>; vanished?: boolean }
+  | { error: string; rootMissing?: boolean; partial?: Set<string> };
 
 const errorCode = (e: unknown): string => (e as NodeJS.ErrnoException)?.code ?? "UNKNOWN";
 
@@ -248,21 +257,58 @@ const errorCode = (e: unknown): string => (e as NodeJS.ErrnoException)?.code ?? 
 export async function listAllTranscriptIdsAsync(root: string = claudeProjectsRoot()): Promise<TranscriptListing> {
   const ids = new Set<string>();
   let projectDirs: string[];
-  try { projectDirs = await fs.promises.readdir(root); } catch (e) { return { error: errorCode(e) }; }
+  try { projectDirs = await fs.promises.readdir(root); } catch (e) {
+    return { error: errorCode(e), rootMissing: errorCode(e) === "ENOENT" && await holdsNothing(root) };
+  }
+  let failed: string | undefined;
+  let vanished = false;
   for (const dir of projectDirs) {
     let files: string[];
     try {
       files = await fs.promises.readdir(path.join(root, dir));
     } catch (e) {
       const code = errorCode(e);
-      if ((code === "ENOENT" || code === "ENOTDIR") && await holdsNothing(path.join(root, dir))) continue;
-      return { error: code };
+      if ((code === "ENOENT" || code === "ENOTDIR") && await holdsNothing(path.join(root, dir))) {
+        vanished ||= code === "ENOENT";
+        continue;
+      }
+      failed ??= code;
+      continue;
     }
     for (const f of files) {
       if (f.endsWith(".jsonl")) ids.add(f.slice(0, -".jsonl".length));
     }
   }
-  return { ids };
+  return failed ? { error: failed, partial: ids } : { ids, vanished };
+}
+
+/** {@link listAllTranscriptIdsAsync} for a caller that cannot await (`resume()`): same answers. */
+export function listAllTranscriptIdsSync(root: string = claudeProjectsRoot()): TranscriptListing {
+  const ids = new Set<string>();
+  let projectDirs: string[];
+  try { projectDirs = fs.readdirSync(root); } catch (e) {
+    return { error: errorCode(e), rootMissing: errorCode(e) === "ENOENT" && holdsNothingSync(root) };
+  }
+  let failed: string | undefined;
+  let vanished = false;
+  for (const dir of projectDirs) {
+    let files: string[];
+    try {
+      files = fs.readdirSync(path.join(root, dir));
+    } catch (e) {
+      const code = errorCode(e);
+      if ((code === "ENOENT" || code === "ENOTDIR") && holdsNothingSync(path.join(root, dir))) {
+        vanished ||= code === "ENOENT";
+        continue;
+      }
+      failed ??= code;
+      continue;
+    }
+    for (const f of files) {
+      if (f.endsWith(".jsonl")) ids.add(f.slice(0, -".jsonl".length));
+    }
+  }
+  return failed ? { error: failed, partial: ids } : { ids, vanished };
 }
 
 /** Looks for ONE session's transcript directly, in every project dir. */

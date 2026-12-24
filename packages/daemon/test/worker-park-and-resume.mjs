@@ -601,7 +601,9 @@ try {
     h2.sessions.parkWorker("k5b-mgr", "k5b-w", { minutes: 10 });
     check("(K5 control) the parked worker holds its task", /PARKED/.test(h2.sessions.claimTaskWorktreeRefusal("T-k5b") ?? ""));
     h2.db.setResumability("k5b-w", "dead");
-    check("(K5) a dead parked row no longer holds the task", h2.sessions.claimTaskWorktreeRefusal("T-k5b") === undefined);
+    // Reversed on purpose (card 20ddf9da): a park's protection rests on the park, not on the resume stamp, so a
+    // wrongly stamped parked worker keeps its worktree. worker_stop ends it.
+    check("(K5) a dead parked row still holds the task", /PARKED/.test(h2.sessions.claimTaskWorktreeRefusal("T-k5b") ?? ""));
   }
   {
     // (7) parkedWakeAt reads the park's OWN wake, not an earlier wake_me

@@ -50,6 +50,7 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 class PtyStub {
   constructor() { this.q = new Map(); this.live = new Set(); this.busy = new Set(); }
   setLive(id, on = true) { if (on) this.live.add(id); else this.live.delete(id); }
+  isAlive(id) { return this.live.has(id); }
   setBusy(id, on = true) { if (on) this.busy.add(id); else this.busy.delete(id); }
   enqueueStdin(id, text, _source = "system", onDeliver) {
     if (!this.live.has(id)) return { delivered: false };          // not alive → dropped (no position)

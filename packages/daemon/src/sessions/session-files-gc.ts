@@ -237,6 +237,8 @@ export async function runSessionFilesGcPass(
   opts: {
     retentionDays: number;
     protectedIds: ReadonlySet<string>;
+    /** Passed to the scratch sweep: dirs neither arm may remove. */
+    holdIds?: ReadonlySet<string>;
     isPtyAlive: (id: string) => boolean;
     /** False on ticks where the (whole-listing) transcript-gone scratch arm should be skipped. */
     includeTranscriptArm: boolean;
@@ -258,6 +260,7 @@ export async function runSessionFilesGcPass(
   const scratchDeps: ScratchGcDeps = {
     ...deps.scratch,
     isPtyAlive: opts.isPtyAlive,
+    ...(opts.holdIds ? { holdIds: opts.holdIds } : {}),
     skipTranscriptArm: !opts.includeTranscriptArm,
     maxDirs: SESSION_SCRATCH_GC_MAX_DIRS_PER_PASS,
     ...(retentionMs > 0 ? { ageArm: { retentionMs, protectedIds: opts.protectedIds } } : {}),

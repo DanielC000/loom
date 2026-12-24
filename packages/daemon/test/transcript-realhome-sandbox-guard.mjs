@@ -89,6 +89,9 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
 
 const TRANSCRIPT_FN_NAMES = new Set([
   "engineTranscriptPath", "resolveTranscriptFile", "engineTranscriptExists", "listAllTranscriptIdsAsync", "lookForClaudeTranscript",
+  // card 20ddf9da: these reach the claude root without the caller naming one of the above.
+  "listAllTranscriptIdsSync", "engineTranscriptMayExist", "storedEngineIdResumable", "sweepDeadSessions",
+  "isDurablyResumable", "hasConversation", "TranscriptLook",
 ]);
 
 // Judgment-curated, one-line reason each, confirmed by reading the file (never copied from a prior
@@ -120,6 +123,13 @@ const NON_SANDBOXED_ALLOWLIST = {
 function findTranscriptFnHits(sf) {
   const hits = [];
   function visit(node) {
+    // `new TranscriptLook(..)` and `TranscriptLook.preload(..)` are both a reach, through the class name.
+    const looked = ts.isNewExpression(node) ? node.expression
+      : ts.isCallExpression(node) && ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === "preload" ? node.expression.expression
+      : undefined;
+    if (looked && ts.isIdentifier(looked) && (resolveBinding(looked, looked.text)?.realName ?? looked.text) === "TranscriptLook") {
+      hits.push({ name: "TranscriptLook", line: lineOf(sf, node) });
+    }
     if (ts.isCallExpression(node)) {
       const callee = node.expression;
       let matchedName = null;

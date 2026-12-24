@@ -7,6 +7,15 @@ import fs from "node:fs";
  *
  * @decision c62544fa — never read a link whose target is away as an empty folder: a sweep deletes by that.
  */
+export function holdsNothingSync(entry: string): boolean {
+  try {
+    const st = fs.lstatSync(entry);
+    return !st.isSymbolicLink() && !st.isDirectory();
+  } catch (e) {
+    return (e as NodeJS.ErrnoException).code === "ENOENT";
+  }
+}
+
 export async function holdsNothing(entry: string): Promise<boolean> {
   try {
     const st = await fs.promises.lstat(entry);

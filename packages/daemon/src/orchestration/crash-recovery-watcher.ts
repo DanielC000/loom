@@ -4,6 +4,8 @@ import type { Db } from "../db.js";
 import { logManagerNudgeFailure } from "../sessions/manager-nudge-failure.js";
 import type { OrchestrationControl } from "./control.js";
 import { isSupersededByRecycle } from "./crash-orphaned-workers.js";
+import { TranscriptLook, transcriptInDoubt } from "../sessions/transcript.js";
+import { isValidEngineSessionId } from "../pty/engine-session-id.js";
 import { deriveAwaitingReview } from "./report-resolution.js";
 import { RESUME_NUDGE_TAIL, buildBlockedResumeNudgeBody } from "./resume-nudge.js";
 import { isNoOpManagerWake } from "./restart.js";
@@ -81,6 +83,18 @@ export interface CrashRecoveryDeps {
    * attempt for this one refusal reason. Any OTHER resume failure keeps the pre-existing accounting.
    */
   findSupersedingLiveManager?: (sessionId: string) => string | null | undefined;
+  /**
+   * OPTIONAL: the waiting manager that makes `resume()` refuse this older one, or `null`/`undefined`
+   * (`SessionService.findWaitingManagerAhead`, resume()'s own question).
+   * @decision 20ddf9da — checked BEFORE `session_resume_attempt` is filed, like a second live manager.
+   */
+  findWaitingManagerAhead?: (sessionId: string) => string | null | undefined;
+  /**
+   * Is this session listed as waiting to be resumed (`SessionService.isWaitingResume`)?
+   * @decision 20ddf9da — the retry owns it: skip it BEFORE an attempt is filed. Required, so the wiring cannot be
+   * left out unseen (a test double may still omit it at run time).
+   */
+  isWaitingResume: (sessionId: string) => boolean;
   /**
    * OPTIONAL: would `resume(sessionId)` refuse a WORKER right now because its task already has another
    * live worker / an in-flight merge or spawn (`SessionService.findTaskClaimRefusal`)? Returns the reason
@@ -409,12 +423,16 @@ export function listCrashRecoveryEligibleSessionIds(db: Db, control: Orchestrati
 export class CrashRecoveryWatcher {
   private timer: ReturnType<typeof setInterval> | null = null;
   private readonly stabilityMs: number;
+  /** Sessions already reported as waiting for their transcript, so a tick does not repeat it. */
+  private readonly doubtLogged = new Set<string>();
+  /** `held:waiting` pairs already logged: one line per wait, not one per tick. */
+  private readonly heldBackLogged = new Set<string>();
   constructor(private deps: CrashRecoveryDeps) {
     this.stabilityMs = deps.stabilityMs ?? STABILITY_WINDOW_MS;
   }
 
   tick(now: Date = new Date()): void {
-    const { db, resume, control, pty, enqueueDurableNudge, findSupersedingLiveManager, findTaskClaimRefusal } = this.deps;
+    const { db, resume, control, pty, enqueueDurableNudge, findSupersedingLiveManager, findWaitingManagerAhead, findTaskClaimRefusal, isWaitingResume } = this.deps;
     const nowMs = now.getTime();
     const nowIso = now.toISOString();
     const fileEvent = (s: { id: string; parentSessionId?: string | null; taskId?: string | null }, kind: OrchestrationEvent["kind"], detail?: Record<string, unknown>): void => {
@@ -446,6 +464,7 @@ export class CrashRecoveryWatcher {
     // thousands) and only THEN pulling each one's full history is both correct (same end result — a
     // session with no trigger event was always going to be skipped) and cheap by construction, not by an
     // ordering claim that turned out false.
+    const transcripts = new TranscriptLook((h) => db.listStoredEngineSessionIds(h));
     for (const id of db.listWorkerSessionIdsWithEventKind([...RECOVERY_TRIGGER_KINDS])) {
       const s = db.getSession(id);
       if (!s) continue;                                                   // session since hard-deleted
@@ -506,9 +525,23 @@ export class CrashRecoveryWatcher {
       // ever recorded, same "not actually a candidate right now" posture as isSupersededByRecycle above —
       // see docs/decisions/63edeb55-crash-recovery-second-live-manager-is-not-a-crash.md.
       if (s.role === "manager" && findSupersedingLiveManager?.(s.id)) continue;
+      if (isWaitingResume?.(s.id)) continue; // @decision 20ddf9da — the retry owns a waiting session
+      // @decision 20ddf9da — the same for an older manager that a waiting one holds back.
+      const ahead = s.role === "manager" ? findWaitingManagerAhead?.(s.id) : null;
+      if (ahead) {
+        if (!this.heldBackLogged.has(`${s.id}:${ahead}`)) console.warn(`[crash-recovery] ${s.id} not resumed: manager ${ahead} of its agent is waiting to be resumed; it is looked at again`);
+        this.heldBackLogged.add(`${s.id}:${ahead}`);
+        continue;
+      }
       // Card 936dd348 — same posture for a worker whose task is held by another live worker / a merge:
       // skip BEFORE the attempt is recorded (and before the cap check below can page a crash-loop).
       if (s.role === "worker" && findTaskClaimRefusal?.(s.id)) continue;
+      // @decision 20ddf9da — a transcript look with no answer is not an attempt: wait, and spend none of the cap.
+      if (isValidEngineSessionId(s.engineSessionId) && transcriptInDoubt(transcripts.of(s))) {
+        if (!this.doubtLogged.has(s.id)) console.warn(`[crash-recovery] ${s.id.slice(0, 8)} not resumed yet: its transcript folder gave no answer; it is looked at again`);
+        this.doubtLogged.add(s.id);
+        continue;
+      }
 
       // Exited with an UNRECOVERED death.
       if (attempts >= maxAttempts) {

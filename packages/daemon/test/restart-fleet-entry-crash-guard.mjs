@@ -330,11 +330,12 @@ try {
   const ptyE = new PtyStub();
   const sessionsE = new SessionService(db, ptyE, new OrchestrationControl());
   const origGetSessionE = db.getSession.bind(db);
-  let getSessionCallsForMgrE = 0;
+  // Aimed by call site, not by call count: every read of mgrE after the one inside isParked fails.
+  let parkReadDoneE = false;
   db.getSession = (id) => {
     if (id === mgrE) {
-      getSessionCallsForMgrE++;
-      if (getSessionCallsForMgrE >= 3) throw new Error(`injected post-resume failure for ${mgrE} — must never leak raw`);
+      if (parkReadDoneE) throw new Error(`injected post-resume failure for ${mgrE} — must never leak raw`);
+      if (/\bat isParked\b/.test(new Error().stack)) parkReadDoneE = true;
     }
     return origGetSessionE(id);
   };
@@ -388,11 +389,12 @@ try {
   const ptyF = new PtyStub();
   const sessionsF = new SessionService(db, ptyF, new OrchestrationControl());
   const origGetSessionF = db.getSession.bind(db);
-  let getSessionCallsForMgrF = 0;
+  // Aimed by call site: the read inside isParked fails, and every read of mgrF after it.
+  let parkReadFailedF = false;
   db.getSession = (id) => {
-    if (id === mgrF) {
-      getSessionCallsForMgrF++;
-      if (getSessionCallsForMgrF >= 2) throw new Error(`injected isParked failure for ${mgrF} — must never leak raw`);
+    if (id === mgrF && (parkReadFailedF || /\bat isParked\b/.test(new Error().stack))) {
+      parkReadFailedF = true;
+      throw new Error(`injected isParked failure for ${mgrF} — must never leak raw`);
     }
     return origGetSessionF(id);
   };

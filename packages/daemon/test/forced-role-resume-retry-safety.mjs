@@ -29,6 +29,7 @@ const sandboxHome = path.join(tmpHome, "home");
 fs.mkdirSync(sandboxHome, { recursive: true });
 process.env.USERPROFILE = sandboxHome;
 process.env.HOME = sandboxHome;
+delete process.env.CLAUDE_CONFIG_DIR;
 process.env.LOOM_CODEX_BIN = path.join(tmpHome, "no-such-codex-binary");
 // Isolate codex's OWN transcript root too (codex-doctrine.ts's realCodexHome() re-reads CODEX_HOME fresh
 // on every call — never cached — so setting it before any dist import below is enough, same pattern as
@@ -115,7 +116,7 @@ try {
   check("(W1) processState reconciled to exited (reconcileFailedSpawn), not left phantom-live", db.getSession(w1).processState === "exited");
   check("(W1) row is NOT marked dead by the failed attempt itself", db.getSession(w1).resumability !== "dead");
 
-  const marked1 = sweepDeadSessions(db);
+  await sweepDeadSessions(db);
   check("(W1) boot sweepDeadSessions does NOT mark the row dead either (harness still codex, matching its own stale engine id's harness)", db.getSession(w1).resumability !== "dead");
 
   // Retry: this time the spawn succeeds — resume() must re-enter the SAME redirect from scratch.
@@ -147,7 +148,7 @@ try {
     processState: "live", resumability: "resumable", busy: false, createdAt: now, lastActivity: now,
     lastError: null, role: "manager", harness: undefined, gen: 0,
   });
-  const marked2 = sweepDeadSessions(db);
+  await sweepDeadSessions(db);
   check("(W2) boot sweepDeadSessions does NOT mark a null-engine-id row dead (short-circuits on the falsy id)", db.getSession(w2).resumability !== "dead");
   let threw2 = null;
   try { svc.resume(w2); } catch (e) { threw2 = e; }

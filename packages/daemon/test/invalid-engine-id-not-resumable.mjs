@@ -14,6 +14,7 @@ import { mkdtempManaged } from "./_tmp-fixture.mjs";
 const sandboxHome = mkdtempManaged("loom-inv-eng-home-");
 process.env.HOME = sandboxHome;
 process.env.USERPROFILE = sandboxHome;
+delete process.env.CLAUDE_CONFIG_DIR;
 process.env.LOOM_HOME = mkdtempManaged("loom-inv-eng-lh-");
 process.env.CODEX_HOME = mkdtempManaged("loom-inv-eng-codex-");
 
@@ -88,7 +89,7 @@ check("(2) derive: valid-id control with a stale 'dead' stamp IS recovered and h
 // ---- (3) sweepDeadSessions ----
 seed("sw-bad", { engineSessionId: BAD_ID, cwd: badCwd });
 seed("sw-good", { engineSessionId: GOOD_ID, cwd: goodCwd });
-sweepDeadSessions(db);
+await sweepDeadSessions(db);
 check("(3) sweepDeadSessions: invalid id (transcript present) is stamped dead", db.getSession("sw-bad").resumability === "dead");
 check("(3) sweepDeadSessions: valid-id control stays resumable", db.getSession("sw-good").resumability === "resumable");
 

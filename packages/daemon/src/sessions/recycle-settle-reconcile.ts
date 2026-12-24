@@ -1,7 +1,8 @@
 import type { Db } from "../db.js";
 import type { Session } from "@loom/shared";
 import fs from "node:fs";
-import { storedEngineIdResumable } from "./transcript.js";
+import { TranscriptLook, transcriptInDoubt } from "./transcript.js";
+import { isValidEngineSessionId } from "../pty/engine-session-id.js";
 import { isForcedRoleFreshStart } from "../profiles/codex-compat.js";
 
 /**
@@ -75,11 +76,15 @@ export interface RecycleSettleEarlyResult {
  * @decision a4c5f234 — `isForcedRoleFreshStart` is the SAME check `resume()` consults before its own
  * `engineSessionId`/transcript checks; a forced-role row fresh-starts instead of `--resume`ing, so it
  * needs neither. See the full record for the bug a bare duplicate of this check caused.
+ *
+ * @decision 20ddf9da — a transcript look that gave no answer reads TRUE: false here reclaims or consolidates.
  */
-export function isDurablyResumable(session: Pick<Session, "engineSessionId" | "cwd" | "harness" | "role">): boolean {
+export function isDurablyResumable(session: Pick<Session, "engineSessionId" | "cwd" | "harness" | "role"> & { turnSeq?: number | null }, db: Db): boolean {
   if (!isForcedRoleFreshStart(session)) {
     if (!session.engineSessionId) return false;
-    if (!storedEngineIdResumable(session.cwd, session.engineSessionId, session.harness)) return false;
+    if (!isValidEngineSessionId(session.engineSessionId)) return false;
+    const verdict = new TranscriptLook((h) => db.listStoredEngineSessionIds(h)).of(session);
+    if (verdict.state !== "present" && !transcriptInDoubt(verdict)) return false;
   }
   if (!fs.existsSync(session.cwd)) return false;
   return true;
@@ -102,7 +107,7 @@ export function reconcileStrandedRecycleSettlesEarly(db: Db): RecycleSettleEarly
         deferred.push({ predecessorId, freshId });
         continue;
       }
-      if (!isDurablyResumable(predecessor)) {
+      if (!isDurablyResumable(predecessor, db)) {
         // Code Review round 3 finding 4: do NOT clear the marker here — a boot that dies between this
         // early, DB-only pass and the LATER phase (SessionService.finishReconcilingRecycleSettles, ~1100
         // boot lines further on in index.ts) must not lose the only durable trace of this lineage before

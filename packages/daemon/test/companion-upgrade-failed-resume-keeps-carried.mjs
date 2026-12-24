@@ -112,6 +112,8 @@ const queueTurn = (id, inflight, queued) => {
 };
 const failUpgrade = async (id) => {
   fs.rmSync(transcriptOf.get(id), { force: true }); // resume(): "engine transcript missing" -> throws before any spawn
+  // "Missing", not "not found yet", takes a turn measured after the session's own project folder was made (card 20ddf9da).
+  db.db.prepare("UPDATE sessions SET ctx_updated_at = ? WHERE id = ?").run(new Date(Date.now() + 60_000).toISOString(), id);
   const err = await quietAsync(() => svc.upgradeCompanionCapabilities(id).then(() => null, (e) => e));
   return err;
 };

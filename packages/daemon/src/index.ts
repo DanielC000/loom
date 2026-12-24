@@ -561,7 +561,7 @@ async function main(): Promise<void> {
   const { early: recycleSettleEarly, haltedEarly: haltedRecycleSettleEarly, recovered, crashOrphanedWorkers, crashOrphanedManagers } = runBootRecoveryPrefix(db);
   if (recovered.length > 0) console.log(`[boot] reconciled ${recovered.length} stale session(s) -> exited`);
   try { db.sweepStaleBoardReadSnapshots(new Date(Date.now() - 30 * 86_400_000).toISOString()); } catch { /* best-effort — never gate boot */ } // @decision 53d7f982
-  const dead = sweepDeadSessions(db);
+  const dead = await sweepDeadSessions(db);
   if (dead > 0) console.log(`[boot] marked ${dead} session(s) dead (engine transcript gone)`);
   // Keep dead-ID state fresh as Claude's transcripts come and go.
   watchClaudeProjects(db, (n) => console.log(`[watch] marked ${n} session(s) dead`));
@@ -1887,6 +1887,8 @@ async function main(): Promise<void> {
     // Card 63edeb55: a manager refused by resume()'s SecondLiveManagerError check never crashed — see
     // CrashRecoveryDeps.findSupersedingLiveManager's own doc.
     findSupersedingLiveManager: (id) => sessions.findSupersedingLiveManager(id),
+    findWaitingManagerAhead: (id) => sessions.findWaitingManagerAhead(id),
+    isWaitingResume: (id) => sessions.isWaitingResume(id),
     findTaskClaimRefusal: (id) => sessions.findTaskClaimRefusal(id), // card 936dd348
   });
   crashRecoveryWatcher.start();
@@ -2110,6 +2112,8 @@ async function main(): Promise<void> {
       (supervisorIteration !== null ? ` (supervisor iteration ${supervisorIteration})` : ""),
     );
   }
+  // Whatever this boot, or an earlier one, could not resume because a transcript folder gave no answer.
+  sessions.startDeferredResumeRetries();
   // Durable queued-message recovery (card 2ca18433): re-drive any session_message/message_worker that was
   // HELD in a busy recipient's FIFO and never delivered before this process died — a sender death (API 529)
   // or a daemon restart used to drop it silently (it lost a P1 cross-project dispatch twice). Runs on EVERY
@@ -2252,6 +2256,8 @@ async function main(): Promise<void> {
       // exit. The pty onExit hook (the per-session snapshot trigger) never fires on a signal-kill, so
       // without this a long-lived session loses its transcript when Claude later prunes the JSONL.
       // Best-effort + never-throws (snapshotAllLive swallows per-session failures); must not block exit.
+      step("stopDeferredResumeRetries"); // no retry may spawn a session into a daemon that is going down
+      try { sessions.stopDeferredResumeRetries(); } catch { /* never block the exit */ }
       step("snapshotAllLive");
       try { const n = sessions.snapshotAllLive(); if (n > 0) console.log(`[shutdown] snapshotted ${n} live transcript(s)`); } catch { /* never block the exit */ }
       // Vault flush + codescape-supervisor stop: shared with `daemon_restart`'s exit path — see

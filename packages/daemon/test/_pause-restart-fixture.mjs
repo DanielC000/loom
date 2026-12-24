@@ -22,6 +22,7 @@ const home = path.join(process.env.LOOM_HOME, "home");
 fs.mkdirSync(home, { recursive: true });
 process.env.HOME = home;
 process.env.USERPROFILE = home;
+delete process.env.CLAUDE_CONFIG_DIR; // read ahead of the home folder by the transcript lookup
 requireHermeticEnv();
 
 const { Db } = await import("../dist/db.js");

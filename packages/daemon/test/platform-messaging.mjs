@@ -127,6 +127,7 @@ try {
   const pCall = async (name, args) => parse(await platformClient.callTool({ name, arguments: args }));
   const platformTools = (await platformClient.listTools()).tools.map((t) => t.name);
   check("(a) session_message is registered on the platform surface", platformTools.includes("session_message"));
+  check("(a) it describes the answer for a worker waiting on its transcript", (await platformClient.listTools()).tools.find((t) => t.name === "session_message").description.includes("resume-waiting"));
   check("(a) platform_escalate is NOT on the platform surface (boundary: it's the manager surface)", !platformTools.includes("platform_escalate"));
 
   // Delivers to a live session cross-project (TARGET is a live pOrd session; the Lead is in pHome).

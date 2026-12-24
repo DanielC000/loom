@@ -1,5 +1,6 @@
 import type { Db } from "../db.js";
-import { storedEngineIdResumable } from "./transcript.js";
+import { TranscriptLook } from "./transcript.js";
+import { isValidEngineSessionId } from "../pty/engine-session-id.js";
 import { claudeAdapter } from "../pty/claude-adapter.js";
 import { codexAdapter } from "../pty/codex-adapter.js";
 
@@ -8,16 +9,31 @@ import { codexAdapter } from "../pty/codex-adapter.js";
  * JSONL disappears from ~/.claude/projects. Proactively mark such sessions dead so the UI
  * greys them out BEFORE the user clicks resume — file-existence is the primary trigger
  * (resume-failure is only a backstop, in SessionService.resume).
+ *
+ * @decision 20ddf9da — mark only on a positive "absent", from ONE listing per harness, taken off the event loop.
  */
-export function sweepDeadSessions(db: Db): number {
-  let marked = 0;
-  for (const s of db.listResumeCandidates()) {
-    // An invalid stored id (planted before the capture-time validation) is dead too — same stamp `resume()` applies.
-    if (s.engineSessionId && !storedEngineIdResumable(s.cwd, s.engineSessionId, s.harness)) {
+export async function sweepDeadSessions(db: Db): Promise<number> {
+  // The rows are read BEFORE the listing: a session that starts meanwhile is not judged by a listing older than it.
+  const rows = db.listResumeCandidates().filter((s) => !!s.engineSessionId);
+  const look = await TranscriptLook.preload((h) => db.listStoredEngineSessionIds(h), rows.map((s) => s.harness));
+  let marked = 0, doubted = 0;
+  let why = "";
+  db.runInTransaction(() => {
+    for (const s of rows) {
+      // An invalid stored id (planted before the capture-time validation) is dead too — same stamp `resume()` applies.
+      if (isValidEngineSessionId(s.engineSessionId)) {
+        const v = look.of(s);
+        if (v.state !== "absent") {
+          if (v.state !== "present") { doubted++; why = v.state === "unreadable" ? `unreadable: ${v.code}` : "it holds no transcript Loom knows"; }
+          continue;
+        }
+      }
+      if (db.getSession(s.id)?.engineSessionId !== s.engineSessionId) continue; // rotated during the listing
       db.setResumability(s.id, "dead");
       marked++;
     }
-  }
+  });
+  if (doubted > 0) console.warn(`[liveness] ${doubted} session(s) left as they are: the transcript folder gave no answer (${why})`);
   return marked;
 }
 
@@ -33,7 +49,13 @@ export function sweepDeadSessions(db: Db): number {
  * return as a live watcher and thrown at the caller's `.close()` instead of failing the build).
  */
 export function watchClaudeProjects(db: Db, onChange?: (marked: number) => void) {
-  return claudeAdapter.watchLiveness(() => { const n = sweepDeadSessions(db); if (n > 0) onChange?.(n); });
+  return claudeAdapter.watchLiveness(() => resweep(db, onChange));
+}
+
+function resweep(db: Db, onChange?: (marked: number) => void): void {
+  sweepDeadSessions(db)
+    .then((n) => { if (n > 0) onChange?.(n); })
+    .catch((e) => console.warn(`[liveness] re-sweep failed: ${(e as Error)?.message ?? e}`));
 }
 
 /**
@@ -51,5 +73,5 @@ export function watchClaudeProjects(db: Db, onChange?: (marked: number) => void)
  * dead-session detector for codex, not just wiring waiting on a future capture mechanism.
  */
 export function watchCodexSessions(db: Db, onChange?: (marked: number) => void) {
-  return codexAdapter.watchLiveness(() => { const n = sweepDeadSessions(db); if (n > 0) onChange?.(n); });
+  return codexAdapter.watchLiveness(() => resweep(db, onChange));
 }

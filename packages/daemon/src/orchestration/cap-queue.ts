@@ -383,8 +383,8 @@ export class CapQueueRegistry {
  */
 export class CapQueueRejectedError extends Error {
   readonly capQueued: CapQueuedSpawn | undefined;
-  constructor(cap: number, capQueued?: CapQueuedSpawn) {
-    super(`concurrency cap reached (${cap})`);
+  constructor(cap: number, capQueued?: CapQueuedSpawn, note = "") {
+    super(`concurrency cap reached (${cap})${note}`);
     this.name = "CapQueueRejectedError";
     this.capQueued = capQueued;
   }

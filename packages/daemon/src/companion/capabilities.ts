@@ -2299,7 +2299,8 @@ const SESSION_STEER: CompanionCapability = {
           "[loom:from-owner-via-companion] so the receiver knows the source. Returns a deliveryStatus: " +
           "delivered-live (submitted as a turn now), queued (the target is busy — held FIFO, delivered on " +
           "its next turn boundary; also a worker its manager PARKED, which carries reason parked, landsAt " +
-          "on-resume and wakeAt: it lands when the worker resumes, so do not re-send), boarded (the target isn't live and has no live successor — filed as " +
+          "on-resume and wakeAt: it lands when the worker resumes, so do not re-send; reason resume-waiting is " +
+          "the same for a worker that waits until its transcript folder can be read, which is not parked), boarded (the target isn't live and has no live successor — filed as " +
           "a durable board card instead of lost), or dropped (the target is still `live` but has ALREADY " +
           "been replaced by a recycle successor — its predecessor stays live until its successor settles, " +
           "ordinarily seconds, but longer if the successor is slow to settle; nothing is delivered). " +

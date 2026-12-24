@@ -13,16 +13,19 @@ import {
   readTranscript as claudeReadTranscript,
   parseTranscriptFile as claudeParseTranscriptFile,
   TOOL_RESULT_BODY_CAP,
-  claudeProjectsRoot,
+  listAllTranscriptIdsSync,
+  listAllTranscriptIdsAsync,
+  type TranscriptListing,
 } from "../pty/claude-transcript.js";
-import { codexRolloutArchiveRoot } from "../pty/codex-rollout-archive.js";
+import type { Session } from "@loom/shared";
 import {
   resolveTranscriptFile as codexResolveTranscriptFile,
   transcriptExists as codexTranscriptExists,
   readTranscript as codexReadTranscript,
   parseTranscriptFile as codexParseTranscriptFile,
   snapshotTranscript as codexSnapshotTranscript,
-  codexSessionsRoot,
+  listAllRolloutIdsSync,
+  listAllRolloutIdsAsync,
 } from "../pty/codex-transcript.js";
 import type { TranscriptParseOpts } from "../pty/adapter.js";
 
@@ -62,12 +65,14 @@ interface TranscriptOps {
   read(cwd: string, engineSessionId: string, opts?: TranscriptParseOpts): TranscriptTurn[];
   parse(file: string, opts?: TranscriptParseOpts): TranscriptTurn[];
   snapshot(cwd: string, engineSessionId: string, projectId: string, sessionId: string): boolean;
-  /** The directories {@link exists} searches: `main` is there whenever the harness has run; `archive` may not be. */
-  roots(): { main: string; archive?: string };
+  /** Every conversation id the folders {@link exists} searches hold, in one pass. */
+  list(): TranscriptListing;
+  listAsync(): Promise<TranscriptListing>;
 }
 
 const claudeOps: TranscriptOps = {
-  roots: () => ({ main: claudeProjectsRoot() }),
+  list: () => listAllTranscriptIdsSync(),
+  listAsync: () => listAllTranscriptIdsAsync(),
   resolve: claudeResolveTranscriptFile,
   exists: claudeEngineTranscriptExists,
   read: claudeReadTranscript,
@@ -75,7 +80,8 @@ const claudeOps: TranscriptOps = {
   snapshot: claudeSnapshotTranscript,
 };
 const codexOps: TranscriptOps = {
-  roots: () => ({ main: codexSessionsRoot(), archive: codexRolloutArchiveRoot() }),
+  list: listAllRolloutIdsSync,
+  listAsync: listAllRolloutIdsAsync,
   resolve: codexResolveTranscriptFile,
   exists: codexTranscriptExists,
   read: codexReadTranscript,
@@ -99,14 +105,114 @@ export function engineTranscriptExists(cwd: string, engineSessionId: string, har
 export function engineTranscriptMayExist(cwd: string, engineSessionId: string, harness?: TranscriptHarness): boolean {
   try {
     if (engineTranscriptExists(cwd, engineSessionId, harness)) return true;
-    const { main, archive } = transcriptOpsFor(harness).roots();
-    fs.readdirSync(main); // throws into the catch below
-    if (archive) {
-      try { fs.readdirSync(archive); } catch (e) { return (e as NodeJS.ErrnoException).code !== "ENOENT"; }
-    }
-    return false;
+    const listing = transcriptOpsFor(harness).list();
+    // An incomplete listing proves no absence, and neither does a root that holds no transcript at all.
+    return "error" in listing || !!listing.vanished || listing.ids.size === 0 || listing.ids.has(engineSessionId);
   } catch {
     return true;
+  }
+}
+
+/** `absent` is the ONLY answer that may mark a session dead or justify a delete. `empty`: the folder reads and holds
+ *  no transcript Loom knows of. `unreadable`: the look itself failed. */
+export type TranscriptState = "present" | "absent" | "empty" | "unreadable";
+/** `retry` (on `empty`): a transcript was written at some time, so the folder may only be away for a moment. */
+export interface TranscriptVerdict { state: TranscriptState; code?: string; retry?: boolean }
+/** What a look is asked about. A whole session row is passed, so a later rule can read more of it. */
+export type TranscriptSubject = Pick<Session, "cwd" | "engineSessionId" | "harness"> & { turnSeq?: number | null; ctxUpdatedAt?: string | null };
+/** Every engine id any session row names, with its completed turns. */
+export type StoredTranscriptIds = (harness: "claude" | "codex") => Iterable<{ id: string; turns: number }>;
+
+/** A folder itself (never a link to one), created before `when`. False where the file system gives no creation time. */
+function folderOlderThan(dir: string, when: string | null | undefined): boolean {
+  try {
+    const st = fs.lstatSync(dir);
+    return st.isDirectory() && st.birthtimeMs > 0 && st.birthtimeMs < Date.parse(when ?? "");
+  } catch { return false; }
+}
+
+/**
+ * One look at the transcript folders, however many sessions are asked about: each harness is listed at most once.
+ *
+ * @decision 20ddf9da — "absent" needs a listing that answered AND holds at least one transcript a stored session
+ * row names. An empty or foreign folder proves nothing about any one session.
+ */
+export class TranscriptLook {
+  private readonly listings = new Map<"claude" | "codex", TranscriptListing>();
+  private readonly facts = new Map<"claude" | "codex", { witness: boolean; everUsed: boolean }>();
+
+  constructor(private readonly knownIds: StoredTranscriptIds) {}
+
+  /** Takes the listings without holding the event loop; {@link of} then reads only memory. */
+  static async preload(knownIds: StoredTranscriptIds, harnesses: Iterable<TranscriptHarness>): Promise<TranscriptLook> {
+    const look = new TranscriptLook(knownIds);
+    for (const h of new Set([...harnesses].map((x) => (x === "codex" ? "codex" as const : "claude" as const)))) {
+      look.listings.set(h, await transcriptOpsFor(h).listAsync());
+    }
+    return look;
+  }
+
+  of(s: TranscriptSubject): TranscriptVerdict {
+    const id = s.engineSessionId;
+    if (!id) return { state: "absent" };
+    const harness = s.harness === "codex" ? "codex" : "claude";
+    let listing = this.listings.get(harness);
+    if (listing && "ids" in listing && listing.ids.has(id)) return { state: "present" };
+    // @decision 20ddf9da — a transcript that is SEEN always wins: look for the session's own file before any
+    // listing failure can answer for it. The ordinary case costs this one stat and lists nothing.
+    if (harness === "claude" && fs.existsSync(engineTranscriptPath(s.cwd, id))) return { state: "present" };
+    if (!listing) {
+      listing = transcriptOpsFor(harness).list();
+      this.listings.set(harness, listing);
+    }
+    if ("error" in listing) {
+      if (listing.partial?.has(id)) return { state: "present" };
+      // A folder that is simply not there, on an install that never completed a turn, has nothing to wait for.
+      return listing.rootMissing && !s.turnSeq && !this.factsOf(harness, new Set()).everUsed ? { state: "empty" } : { state: "unreadable", code: listing.error };
+    }
+    if (listing.ids.has(id)) return { state: "present" };
+    // Renamed mid-look: what that folder held was not seen.
+    if (listing.vanished) return { state: "unreadable", code: "ENOENT" };
+    const { witness, everUsed } = this.factsOf(harness, listing.ids);
+    // @decision 20ddf9da — without a witness, only a project folder older than the last MEASURED turn proves the file gone.
+    // `ctxUpdatedAt` moves only when a transcript was read; `lastActivity` also moves on an exit, so never use it here.
+    return witness || (harness === "claude" && folderOlderThan(path.dirname(engineTranscriptPath(s.cwd, id)), s.ctxUpdatedAt))
+      ? { state: "absent" }
+      : { state: "empty", retry: everUsed || !!s.turnSeq };
+  }
+
+  private factsOf(harness: "claude" | "codex", listed: ReadonlySet<string>): { witness: boolean; everUsed: boolean } {
+    let facts = this.facts.get(harness);
+    if (!facts) {
+      facts = { witness: false, everUsed: false };
+      for (const known of this.knownIds(harness)) {
+        if (listed.has(known.id)) facts.witness = true;
+        if (known.turns > 0) facts.everUsed = true;
+        if (facts.witness && facts.everUsed) break;
+      }
+      this.facts.set(harness, facts);
+    }
+    return facts;
+  }
+}
+
+/** True when nothing may be concluded yet and a later look may answer differently. */
+export function transcriptInDoubt(v: TranscriptVerdict): boolean {
+  return v.state === "unreadable" || (v.state === "empty" && !!v.retry);
+}
+
+/** `resume()` and its twins refused without marking anything. `retry`: a later look may succeed. */
+export class TranscriptNotReadableError extends Error {
+  readonly retry: boolean;
+  constructor(readonly verdict: TranscriptVerdict) {
+    const retry = transcriptInDoubt(verdict);
+    super(verdict.state === "unreadable"
+      ? `cannot resume yet: the transcript folder could not be read (${verdict.code}). Nothing was changed; try again once it is readable`
+      : retry
+        ? "cannot resume yet: the transcript folder holds no transcript at all that Loom knows. Nothing was changed; check that it is the right folder and mounted, then try again"
+        : "cannot resume: the transcript folder holds no transcript at all, and this session never completed a turn, so there is nothing to resume. Start a new session");
+    this.name = "TranscriptNotReadableError";
+    this.retry = retry;
   }
 }
 /**

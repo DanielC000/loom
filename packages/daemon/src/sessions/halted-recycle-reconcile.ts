@@ -64,7 +64,7 @@ export function reconcileHaltedRecycleSuccessorsEarly(db: Db): HaltedRecycleEarl
       }
       pendingPredecessorIds.add(predecessorId);
       const reparentedWorkers = db.reparentHaltedRecycleLineage(freshId, predecessorId);
-      if (!isDurablyResumable(predecessor)) {
+      if (!isDurablyResumable(predecessor, db)) {
         consolidated.push({ predecessorId, freshId, reparentedWorkers });
       } else {
         recovered.push({ predecessorId, freshId, reparentedWorkers });
@@ -101,7 +101,7 @@ export function reconcileHaltedRecycleSuccessorsEarly(db: Db): HaltedRecycleEarl
       // and ownership simply stays split if that attempt succeeds. A later resume FAILURE here is a known,
       // narrow residual this early-only design accepts (mirrors `reconcileStrandedRecycleSettlesEarly`'s
       // own `deferred`-bucket shape, without that bucket's later-phase fallback — out of scope for this pass).
-      if (isDurablyResumable(fresh)) {
+      if (isDurablyResumable(fresh, db)) {
         // @decision d9512de7 — record the pair ONLY when an unresolved alert is still genuinely open for
         // it; most halted lineages resolve via the live watch long before any restart, and arming an
         // observer for those would be pure waste. See the full record for why this can't be resolved here.
@@ -115,7 +115,7 @@ export function reconcileHaltedRecycleSuccessorsEarly(db: Db): HaltedRecycleEarl
       // whether P turns out resumable (`recovered`) or not (`consolidated`).
       // @decision 08c81809 — NEVER RESURRECT: confirm the predecessor is itself a viable destination
       // (mirrors `reconcileStrandedRecycleSettlesEarly`'s own gate) before deciding which outcome this is.
-      if (!isDurablyResumable(predecessor)) {
+      if (!isDurablyResumable(predecessor, db)) {
         // BOTH dead: consolidate anyway (bookkeeping, not serving) instead of leaving ownership split
         // forever — nothing here is resumed.
         //

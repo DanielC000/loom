@@ -1005,6 +1005,18 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
+  // card 20ddf9da: two-boot fleets with real-git worktree cuts. 70 s solo (timed, one win32 host at ~50-60% CPU,
+  // 2026-12-24); ~4x that.
+  "transcript-unreadable-keeps-sessions": 300_000,
+  // card 20ddf9da: a fresh fleet per case. 61 s solo at ~50-60% CPU and 79 s on a loaded host, but 160 s in a
+  // one-lane run at ~100% (one win32 host, 2026-12-24); sized off that last figure, ~1.9x.
+  "transcript-unreadable-bad-folder-and-card": 300_000,
+  // card 20ddf9da: the waiting-follows cases, a fresh fleet each. 68 s solo (timed, one win32 host at ~50-60% CPU,
+  // 2026-12-24), 81 s in a one-lane run on the loaded host; ~2.6x the solo figure.
+  "transcript-unreadable-waiting-follows": 180_000,
+  // card 20ddf9da: real-git worktree cuts (the file came with main). 86 s solo (timed, one win32 host at ~50-60% CPU,
+  // 2026-12-24) and 118.6 s in a one-lane run on the loaded host, against the 120 s default; ~2.6x the solo figure.
+  "worktree-reuse-follow-losses": 220_000,
   // card 96c8bd32: two-boot scenarios with real-git worktree cuts. Each measured solo, foreground, single lane,
   // n=1, 2026-12-24, one loaded win32 host; limits are ~2.4-2.5x that run.
   "first-prompt-lost-workers": 500_000, // 201s

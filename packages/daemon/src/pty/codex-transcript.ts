@@ -1,4 +1,5 @@
-import { holdsNothing } from "./listed-entry.js";
+import { holdsNothing, holdsNothingSync } from "./listed-entry.js";
+import type { TranscriptListing } from "./claude-transcript.js";
 import fs from "node:fs";
 import path from "node:path";
 import { lineTimestamp, type TranscriptTurn, type TranscriptParseOpts } from "./adapter.js";
@@ -565,6 +566,58 @@ export function snapshotTranscript(cwd: string, conversationId: string, projectI
   } catch {
     return false; // BEST-EFFORT — a snapshot failure must never disturb the exit path
   }
+}
+
+const ROLLOUT_ID_RE = /-([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.jsonl$/i;
+const addRolloutIds = (ids: Set<string>, names: string[]): void => {
+  for (const n of names) { const m = ROLLOUT_ID_RE.exec(n); if (m) ids.add(m[1]!); }
+};
+const fsCode = (e: unknown): string => (e as NodeJS.ErrnoException)?.code ?? "UNKNOWN";
+
+/** Every conversation id with a rollout, live or archived, in one walk. Any directory that cannot be read makes it
+ *  `{ error }`, with what was still seen as `partial` (presence only, never absence); only the archive may be
+ *  missing. */
+export function listAllRolloutIdsSync(): TranscriptListing {
+  const ids = new Set<string>();
+  let failed: string | undefined;
+  // `missing`: the codes that mean "nothing there". The archive root may only be really gone; anything else in its
+  // place could not be read. A plain file further down holds nothing.
+  let vanished = false;
+  const under = (dir: string, depth: number, missing: readonly string[]): void => {
+    let names: string[];
+    try { names = fs.readdirSync(dir); } catch (e) {
+      if (missing.includes(fsCode(e)) && holdsNothingSync(dir)) { vanished ||= depth < 3 && fsCode(e) === "ENOENT"; return; }
+      failed ??= fsCode(e);
+      return;
+    }
+    if (depth === 0) { addRolloutIds(ids, names); return; }
+    for (const name of names) under(path.join(dir, name), depth - 1, ["ENOENT", "ENOTDIR"]);
+  };
+  under(codexSessionsRoot(), 3, []);
+  const rootMissing = failed === "ENOENT" && holdsNothingSync(codexSessionsRoot());
+  under(codexRolloutArchiveRoot(), 3, ["ENOENT"]);
+  return failed ? { error: failed, rootMissing, partial: ids } : { ids, vanished };
+}
+
+/** {@link listAllRolloutIdsSync} without holding the event loop. */
+export async function listAllRolloutIdsAsync(): Promise<TranscriptListing> {
+  const ids = new Set<string>();
+  let failed: string | undefined;
+  let vanished = false;
+  const under = async (dir: string, depth: number, missing: readonly string[]): Promise<void> => {
+    let names: string[];
+    try { names = await fs.promises.readdir(dir); } catch (e) {
+      if (missing.includes(fsCode(e)) && await holdsNothing(dir)) { vanished ||= depth < 3 && fsCode(e) === "ENOENT"; return; }
+      failed ??= fsCode(e);
+      return;
+    }
+    if (depth === 0) { addRolloutIds(ids, names); return; }
+    for (const name of names) await under(path.join(dir, name), depth - 1, ["ENOENT", "ENOTDIR"]);
+  };
+  await under(codexSessionsRoot(), 3, []);
+  const rootMissing = failed === "ENOENT" && await holdsNothing(codexSessionsRoot());
+  await under(codexRolloutArchiveRoot(), 3, ["ENOENT"]);
+  return failed ? { error: failed, rootMissing, partial: ids } : { ids, vanished };
 }
 
 /**

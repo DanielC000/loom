@@ -10,7 +10,7 @@ import type { Db, FirstPromptRow } from "../db.js";
 import { firstUserTurnSince } from "../pty/claude-transcript.js";
 import { isValidEngineSessionId } from "../pty/engine-session-id.js";
 import type { FirstPromptEntry, FirstPromptHostEvent, PtyHostEvents } from "../pty/host.js";
-import { engineTranscriptExists } from "./transcript.js";
+import { engineTranscriptMayExist } from "./transcript.js";
 
 /** `lost`: seen not to have arrived. `unchecked`: nobody can tell. */
 export type FirstPromptVerdict = "lost" | "unchecked";
@@ -20,7 +20,7 @@ type Judged = Pick<Session, "id" | "role" | "harness" | "cwd" | "engineSessionId
 /** A conversation exists that a resume could continue. */
 export function hasConversation(s: Judged): boolean {
   if (!s.engineSessionId || !isValidEngineSessionId(s.engineSessionId)) return false;
-  try { return engineTranscriptExists(s.cwd, s.engineSessionId, s.harness); } catch { return true; }
+  try { return engineTranscriptMayExist(s.cwd, s.engineSessionId, s.harness); } catch { return true; }
 }
 
 export function evidence(s: Judged, since: string, before?: string | null): "turn" | "none" | "unknown" {

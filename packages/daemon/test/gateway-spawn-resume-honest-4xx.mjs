@@ -21,6 +21,8 @@ const sandboxHome = path.join(tmpHome, "home");
 fs.mkdirSync(sandboxHome, { recursive: true });
 process.env.USERPROFILE = sandboxHome;
 process.env.HOME = sandboxHome;
+delete process.env.CLAUDE_CONFIG_DIR;
+process.env.CODEX_HOME = path.join(sandboxHome, ".codex");
 
 const { requireHermeticEnv } = await import("./_guard.mjs");
 const { commitAll } = await import("./_git-commit.mjs");
@@ -32,6 +34,7 @@ const { createSeamHost } = await import("./_seam-host-fixture.mjs");
 const { SessionService } = await import("../dist/sessions/service.js");
 const { OrchestrationControl } = await import("../dist/orchestration/control.js");
 const { buildServer } = await import("../dist/gateway/server.js");
+const { engineTranscriptPath } = await import("../dist/sessions/transcript.js");
 
 const repo = path.join(os.tmpdir(), `loom-h4xx-repo-${Date.now()}-${process.pid}`);
 fs.mkdirSync(repo, { recursive: true });
@@ -74,6 +77,15 @@ try {
 
   const resNoEng = await post("/api/sessions/noEngine/resume");
   check("resume with no engine id ⇒ 409", resNoEng.statusCode === 409 && err(resNoEng) === "session has no engine id to resume");
+
+  // With no project folder for this session, nothing proves the transcript gone: all three answer 409, not 500.
+  for (const route of ["resume", "fork", "restore"]) {
+    const r = await post(`/api/sessions/noTranscript/${route}`);
+    check(`${route} when the transcript folder gives no answer ⇒ 409 with its reason`, r.statusCode === 409 && /holds no transcript/.test(err(r) ?? ""));
+  }
+  // The session's own project folder, there and without its file: that is what "missing" now takes.
+  fs.mkdirSync(path.dirname(engineTranscriptPath(repo, "eng-gone")), { recursive: true });
+  db.db.prepare("UPDATE sessions SET ctx_updated_at = ? WHERE id = 'noTranscript'").run(new Date(Date.now() + 60_000).toISOString()); // a turn measured after the folder was made
 
   const resNoTr = await post("/api/sessions/noTranscript/resume");
   check("resume with no engine transcript ⇒ 409", resNoTr.statusCode === 409);

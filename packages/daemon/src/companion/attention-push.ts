@@ -241,6 +241,9 @@ export function classify(kind: string, detail: Record<string, unknown> | undefin
     // receive a direct nudge, and no platform-role session may exist to receive a Lead-only notice.
     case "manager_crash_resume_failed":
       return "worker-crashed";
+    // Sessions are waiting to be resumed: the whole fleet may be down, and nobody inside it can say so.
+    case "resume_deferred_unreadable":
+      return "worker-crashed";
     // Card c5415a04: the per-entry sibling of `fleet_resume_failed` above — gated on `detail.resumeFailed`
     // (set by `recordEntryCrash`, sessions/service.ts), NEVER on matching `detail.reason`'s free text,
     // which is free to keep changing wording. `resumeFailed:true` means a GENUINE resume failure; `false`
@@ -430,6 +433,14 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
         (idPreview ? ` — ${idPreview}${more}` : "") + reasonSuffix;
       break;
     }
+    case "resume_deferred_unreadable": {
+      const count = typeof detail.count === "number" ? detail.count : 0;
+      const why = typeof detail.reason === "string" ? detail.reason : "the transcript folder gave no answer";
+      line = detail.gaveUp === true
+        ? `${count} session(s) not resumed: Loom has stopped trying for this run. Resume them by hand, or the next start tries again`
+        : `${count} session(s) not resumed yet: ${why}. Nothing was changed; Loom keeps trying`;
+      break;
+    }
     case "manager_crash_resume_failed": {
       // Card 0c90ebe4: `detail.workers` describes only THIS event's own manager's stranded workers —
       // no cross-project identity to redact, unlike `fleet_resume_failed` above (see the kind's own doc).
@@ -571,7 +582,9 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
       const roleStr = typeof detail.role === "string" ? detail.role : "plain";
       const reasonSuffix3 = typeof detail.reason === "string" && detail.reason
         ? ` (${truncateText(safeAlertText(detail.reason), ALERT_RESUME_REASON_MAX_CHARS)})` : "";
-      line = `${projectName}: ${roleStr} entry failed to resume after a restart — ${who}${reasonSuffix3}`;
+      // Where undelivered input lies, never the input itself.
+      const kept = Array.isArray(detail.undeliveredInput) ? "; input it was still owed is kept in this event's record" : "";
+      line = `${projectName}: ${roleStr} entry failed to resume after a restart — ${who}${reasonSuffix3}${kept}`;
       break;
     }
     // Card e07b1b1a: named explicitly as a MANAGER/PLATFORM recycle failure, never as "worker crashed" —

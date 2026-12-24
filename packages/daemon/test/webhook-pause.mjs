@@ -278,7 +278,9 @@ for (const gone of ["transcript root", "worktree"]) {
   const payload = nextBody();
   fs.renameSync(dir, `${dir}.aside`);
   const why = await refusal(async () => w.svc.resume(wk.id));
-  check(`stale stamp, ${gone}: a resume while it was away stamped the worker dead`, w.db.getSession(wk.id).resumability === "dead", why);
+  // A transcript root that is away proves nothing, so nothing is stamped; a worktree that is away still is.
+  check(`stale stamp, ${gone}: a resume while it was away ${gone === "worktree" ? "stamped the worker dead" : "changed nothing"}`,
+    (w.db.getSession(wk.id).resumability === "dead") === (gone === "worktree") && why !== "", why);
   // While the worktree is away this is the accepted limit: it is not read, so the sender is asked to retry.
   check(`stale stamp, ${gone}: 503 while it is still away`, paused503(await send(app, ep.path, payload)));
   fs.renameSync(`${dir}.aside`, dir);
