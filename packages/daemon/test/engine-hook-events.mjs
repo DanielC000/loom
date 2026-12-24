@@ -193,7 +193,12 @@ try {
 
   // throwing DB contained
   {
-    class ThrowingDb { getSession() { return undefined; } appendEvent() { throw new Error("db down"); } }
+    class ThrowingDb {
+      // Read by SessionService's constructor: the answer of a database that holds no stored pause.
+      pauseStore() { return { read: () => undefined, write() {}, keepUnreadable() {}, inTransaction: () => false }; }
+      getSession() { return undefined; }
+      appendEvent() { throw new Error("db down"); }
+    }
     let sT;
     const hostT = new (createSeamHost(PtyHost))({ onEngineSessionId() {}, onBusy() {}, onContextStats() {}, onRateLimited() {}, onExit() {}, onEngineHookEvent(i, x) { sT.handleEngineHookEvent(i, x); } });
     sT = new SessionService(new ThrowingDb(), {}, new OrchestrationControl());

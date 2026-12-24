@@ -573,6 +573,8 @@ try {
 
     // Throwing DB: the handler must swallow, never propagate back into the spawn-time call site.
     const throwingDb = {
+      // Read by SessionService's constructor: the answer of a database that holds no stored pause.
+      pauseStore() { return { read: () => undefined, write() {}, keepUnreadable() {}, inTransaction: () => false }; },
       getSession() { throw new Error("boom"); },
       appendEvent() { throw new Error("boom"); },
     };

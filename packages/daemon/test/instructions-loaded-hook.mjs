@@ -142,6 +142,8 @@ try {
   // ===================================================================================================
   {
     class ThrowingDb {
+      // Read by SessionService's constructor: the answer of a database that holds no stored pause.
+      pauseStore() { return { read: () => undefined, write() {}, keepUnreadable() {}, inTransaction: () => false }; }
       getSession() { return undefined; }
       appendEvent() { throw new Error("simulated DB failure (appendEvent)"); }
     }
