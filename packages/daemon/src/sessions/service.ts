@@ -12636,7 +12636,7 @@ export class SessionService {
      *  cap-queue EXACTLY by that key instead of `clearTasklessForAgent`'s agent+review heuristic, which
      *  can't tell apart two sibling PLAIN taskless entries for the same agent. */
     internal?: { skipCapQueueRecord?: boolean; revive?: ReviveSpawnSpec; clearCapQueueOpId?: string },
-  ): Promise<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }> {
+  ): Promise<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }> {
     const manager = this.db.getSession(managerSessionId);
     if (!manager || manager.role !== "manager") throw new Error("not a manager session");
     // @decision 92c20eb9 — refuse BEFORE any side effect, same chokepoint `reviveWorker` reuses (it calls
@@ -12906,7 +12906,7 @@ export class SessionService {
       } finally {
         this.unmarkCuttingWorktree(targetRepo.path);
       }
-      const { worktreePath, branch, reusedDirtyWorktree, discardedOnRecut, setAsideWorktree, setAsideLinkNotNeutralised, staleBase, recutBlocked, inProgress, forkedFromReviewed, mainSha: cutBaseMainSha, cutBaseAdvanced } = cutResult;
+      const { worktreePath, branch, reusedDirtyWorktree, discardedOnRecut, setAsideWorktree, setAsideLinkNotNeutralised, staleBase, recutBlocked, unprotected, inProgress, forkedFromReviewed, mainSha: cutBaseMainSha, cutBaseAdvanced } = cutResult;
       // Opt-in current-plan block (orchestration.kickoffPlanFile), read ASYNC here — before the synchronous
       // insert → live → pty.spawn window below — from the PRIMARY canonical checkout at send time. null when
       // unset (the prompt is then byte-identical). Never throws; a refusal is a one-line note.
@@ -13066,7 +13066,7 @@ export class SessionService {
               // `targetRepo` is the repo this worktree was JUST cut from and whose key is stamped on the
               // session row above — the same resolution, so the prompt can never disagree with the worktree.
               // A revive drops the agent base brief: the forked conversation already carries it (card dc13bcf1).
-              composeWorkerStartupPrompt(internal?.revive ? undefined : liveAgent.startupPrompt, opts.kickoffPrompt + policyKickoffNote, worktreePath, project.referenceRepos, reusedDirtyWorktree, staleBase, buildWorkerRepoContext(project, targetRepo), reviewForkFrom ? { branch: reviewForkFrom.branch, headSha: reviewForkFrom.headSha } : undefined, discardedOnRecut, projectWorkDir(project.id), inProgress, recutBlocked),
+              composeWorkerStartupPrompt(internal?.revive ? undefined : liveAgent.startupPrompt, opts.kickoffPrompt + policyKickoffNote, worktreePath, project.referenceRepos, reusedDirtyWorktree, staleBase, buildWorkerRepoContext(project, targetRepo), reviewForkFrom ? { branch: reviewForkFrom.branch, headSha: reviewForkFrom.headSha } : undefined, discardedOnRecut, projectWorkDir(project.id), inProgress, recutBlocked, unprotected),
               codescapeStatus.text,
               ),
               currentPlanBlock, // after the brief + kickoff + codescape, BEFORE the memory digest
@@ -13201,7 +13201,7 @@ export class SessionService {
       // @decision 2fd55955 — best-effort, result-fallback NULL (never an all-zero snapshot — that would
       // be FALSE DATA claiming the fleet is full when it's really just unreadable right now).
       const capacity = this.bestEffortPostSpawnResultSync("computing worker capacity", worker.id, () => this.getWorkerCapacity(ownerSessionId), null);
-      return { ...worker, processState: "live", shippedMatch, reusedDirtyWorktree, setAsideWorktree, setAsideLinkNotNeutralised, discardedOnRecut, staleBase, recutBlocked, inProgress, reviewOf, harnessDefaultSkipped: workerSpawn.harnessDefaultSkipped, capacity };
+      return { ...worker, processState: "live", shippedMatch, reusedDirtyWorktree, setAsideWorktree, setAsideLinkNotNeutralised, discardedOnRecut, staleBase, recutBlocked, unprotected, inProgress, reviewOf, harnessDefaultSkipped: workerSpawn.harnessDefaultSkipped, capacity };
     } finally {
       // Release the per-taskId (or taskless per-call) claim. By here the row is either live (liveHolder now
       // rejects re-spawns for a real task) or the spawn threw before any persistent state — either way the
@@ -13508,7 +13508,7 @@ export class SessionService {
   async spawnWorkerTracked(
     managerSessionId: string,
     opts: { taskId?: string; agentId?: string; kickoffPrompt: string; reviewOfWorkerSessionId?: string; reviewOfTaskId?: string },
-  ): Promise<AttachResult<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>> {
+  ): Promise<AttachResult<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>> {
     const taskRef = (opts.taskId ?? "").trim();
     // A TASKLESS REVIEW spawn (exactly one reviewOf* param) has a stable identity: (manager lineage root,
     // agentId, which reviewOf param + its raw value, hash of the trimmed kickoff). The kickoff is part of
@@ -13534,14 +13534,14 @@ export class SessionService {
     // 656e326f, Round 2) so BOTH the ownership guard below and attach() itself apply the identical rule.
     // A review spawn has no task to re-derive from, so it re-checks that the cached session itself is
     // still live instead.
-    const isRetainedResultUsable = (value: Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }) =>
+    const isRetainedResultUsable = (value: Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }) =>
       reviewIdentity ? this.db.getSession(value.id)?.processState === "live" : this.spawnResultStillUsable(value);
     // OWNERSHIP CHECK (card 656e326f, unified into attach() itself by 94725dcb): a plain taskless key is
     // unique per call, so this never finds anything for it (always passes through). A review key embeds
     // the manager lineage root, so another lineage can never match it either. A real taskRef's key is
     // shared daemon-wide — attach() refuses an attach to another manager's lineage's in-flight/
     // still-usable-retained op by feeding this predicate exactly what it's about to serve.
-    return this.pendingOps.attach<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>(
+    return this.pendingOps.attach<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; unprotected?: { forWorker: string; forManager: string; safeOnly: boolean };inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>(
       key, "spawn", managerSessionId, this.syncAttachBudgetMs,
       () => this.spawnWorker(managerSessionId, opts),
       // Card 69246a6e — a worker_spawn that degraded to {status:"pending"} and then FAILS before start
@@ -25514,7 +25514,7 @@ export class SessionService {
             evt("merge_rejected", { reason: "canonical_trust_refusal", sha, ...(suppressed ? { suppressed: true } : {}) });
             return { merged: false, reason: why, detailText, notified: !suppressed, opId: thisOpId, canonicalTrustRefusal: true };
           }
-          const why = union.conflict ? (union.reason ?? "branch conflicts with current main — rebase/resolve before merge") : (union.reason ?? "union merge failed");
+          const why = union.conflict ? (union.reason ?? "branch conflicts with current main — merge main into it and resolve before landing") : (union.reason ?? "union merge failed");
           const failReason = union.conflict ? "union_conflict" : "union_merge_failed";
           // @decision 8c3d6c04 — `union.transient` is never set alongside `union.conflict`, so this note
           // only ever fires for the genuinely non-conflict branch; keeps the nudge HONEST (not a vague
@@ -26479,7 +26479,7 @@ export class SessionService {
               const reunionFailureKind = classifyUnionMergeFailureKind(reunion);
               if (reunionFailureKind === "worktreeMissing") throw new AdmissionReunionFailedError("worktree_missing_at_admission", reunion.reason ?? "the worktree no longer exists");
               const why = reunion.conflict
-                ? (reunion.reason ?? "branch conflicts with current main — rebase/resolve before merge")
+                ? (reunion.reason ?? "branch conflicts with current main — merge main into it and resolve before landing")
                 : (reunion.reason ?? "union merge failed");
               if (reunionFailureKind === "quarantined") throw new AdmissionReunionFailedError("union_merge_quarantined_at_admission", why, true);
               if (reunionFailureKind === "canonicalTrustRefusal") {

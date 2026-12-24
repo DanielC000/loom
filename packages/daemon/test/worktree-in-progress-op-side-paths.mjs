@@ -193,12 +193,12 @@ for (const [name, open] of [["merge", openMerge], ["sequencer", openSequencer]])
   check("(an entry cannot be read) unreadable", (await readInProgressGitOp(a.repo, a.wt))?.state === "unreadable");
 }
 
-// ── 5. the remedy names continue and abort first; `--quit` is only for when nothing is left to continue ──
+// ── 5. the remedy names continue first and never an abort; `--quit` is only for when nothing is left to continue ──
 for (const op of ["merge", "rebase", "cherry-pick", "revert", "sequencer"]) {
   const text = inProgressOpRemedy({ state: "in-progress", ops: [op] });
   const quit = text.indexOf("--quit");
   const before = text.slice(0, quit);
-  check(`(remedy, ${op}) continue/commit and --abort come before --quit`, quit > 0 && /--continue|git commit/.test(before) && /--abort/.test(before));
+  check(`(remedy, ${op}) continue/commit comes before --quit, and no --abort anywhere`, quit > 0 && /--continue|git commit/.test(before) && !/--abort/.test(text) && /copy every changed tracked file/.test(text));
   check(`(remedy, ${op}) --quit is limited to nothing left to continue`, /--quit` only when `git status` shows nothing left to continue/.test(text));
 }
 { // why: `git rebase --quit` leaves the new commits on a detached HEAD only

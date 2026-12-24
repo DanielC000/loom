@@ -170,11 +170,11 @@ await scenario("both canonical runners carry the option", async () => {
 });
 
 await scenario("texts that offer a work-tree rewrite turn recursion off", async () => {
-  for (const [op, commands] of [["merge", ["merge --abort"]], ["cherry-pick", ["cherry-pick --abort"]], ["revert", ["revert --abort"]],
-    ["sequencer", ["cherry-pick --abort", "revert --abort"]], ["bisect", ["bisect reset"]]]) {
-    const text = inProgressOpRemedy({ state: "in-progress", ops: [op] });
-    check(commands.every((c) => text.includes(`\`git -c submodule.recurse=false ${c}\``)) && !/`git (merge|cherry-pick|revert) --abort|`git bisect|matching `--abort/.test(text),
-      `[remedy] ${op}: ${commands.join(" + ")} carries the option`);
+  // No abort is offered at all (card 6e50f704), so the bisect reset is the one rewrite left.
+  const bisect = inProgressOpRemedy({ state: "in-progress", ops: ["bisect"] });
+  check(bisect.includes("`git -c submodule.recurse=false bisect reset`") && !/`git bisect/.test(bisect), "[remedy] bisect: bisect reset carries the option");
+  for (const op of ["merge", "rebase", "cherry-pick", "revert", "sequencer"]) {
+    check(!inProgressOpRemedy({ state: "in-progress", ops: [op] }).includes("--abort"), `[remedy] ${op}: no abort is offered`);
   }
   for (const op of ["merge", "rebase", "cherry-pick", "revert", "sequencer", "bisect"]) {
     check(!/\.Use/.test(inProgressOpRemedy({ state: "in-progress", ops: [op] })), `[remedy] ${op}: sentences are separated`);

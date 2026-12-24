@@ -46,12 +46,12 @@ for (const via of ["forward", "confirm"]) {
       const why = whyOf(await run(via, s));
       const tag = `${shape}, main ${change}, ${via}`;
       check(`(${tag}) blocked before the merge`, head(s.wt) === before && (draft ? read(s.wt, draft) === "DRAFT\n" : fs.statSync(path.join(s.wt, ".claude/skills/s.md")).isDirectory()));
-      check(`(${tag}) says ${draft ? "move it" : "remove the empty folder"}: ${why.slice(0, 120)}`, draft ? /MOVE each one/.test(why) && !/git restore/.test(why) : /Remove the empty folder/.test(why));
+      check(`(${tag}) says ${draft ? "move it" : "remove the empty folder"}: ${why.slice(0, 120)}`, draft ? /MOVE each one/.test(why) && !/git (--literal-pathspecs )?restore/.test(why) : /Remove the empty folder/.test(why));
       let next;
       if (draft) next = whyOf(await settle(via, s, shape));
       else { fs.rmdirSync(path.join(s.wt, ".claude/skills/s.md")); next = whyOf(await run(via, s)); }
       // With the folder gone the file is only deleted, which the next text says to restore.
-      if (!hasMain(s) && /git restore <path>/.test(next)) { git(s.wt, "restore -- .claude/skills/s.md"); await run(via, s); }
+      if (!hasMain(s) && /git --literal-pathspecs restore -- <path>/.test(next)) { git(s.wt, "restore -- .claude/skills/s.md"); await run(via, s); }
       check(`(${tag}, followed) lands clean`, hasMain(s));
     }
   }

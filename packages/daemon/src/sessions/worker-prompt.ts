@@ -1,7 +1,7 @@
 import type { Project, RepoRegistryEntry } from "@loom/shared";
 import type { ResolvedRepo } from "../projects/resolve-repo.js";
 import type { ReusedDirtyWorktreeInfo, DiscardedOnRecutInfo, StaleBaseInfo } from "../git/worktrees.js";
-import { LINK_CHECK_FACT } from "../git/forward-preflight.js";
+import { handMerge, INTENT_TO_ADD_FACT, LINK_CHECK_FACT } from "../git/forward-preflight.js";
 import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../git/in-progress-op.js";
 
 /**
@@ -152,6 +152,8 @@ export function composeWorkerStartupPrompt(
   inProgress?: InProgressGitOp,
   // `WorktreeInfo.recutBlocked`: a 0-ahead branch that is not behind main was left un-reset.
   recutBlocked?: { why: string; remedy: string },
+  // `WorktreeInfo.unprotected`: its steps replace every other remedy and command word in this prompt.
+  unprotected?: { forWorker: string; safeOnly: boolean },
 ): string {
   const base = brief?.trim();
   const body = base ? `${base}\n\n---\n\n${dynamicPart}` : dynamicPart;
@@ -208,10 +210,12 @@ export function composeWorkerStartupPrompt(
   const dirtyBlock = reusedDirtyWorktree
     ? "\n\n**⚠ Reused worktree — reconcile before you start:** reused from a prior hard-stopped (or " +
       `rejected-merge) attempt, with uncommitted changes (\`git status\`):\n\n\`\`\`\n${reusedDirtyWorktree.statusSummary}\n\`\`\`\n` +
-      (reusedDirtyWorktree.truncated ? `\n(${reusedDirtyWorktree.fileCount} paths total — showing the first ones)\n` : "") +
+      (reusedDirtyWorktree.truncated ? `\n(${reusedDirtyWorktree.fileCount} paths total — showing the first ones. MORE are not shown: act only on a name you have read in full.)\n` : "") +
       // @decision 6e50f704 — never offer a whole-tree discard: through a link it writes or deletes outside the
       // worktree. When the reuse was blocked, the block below gives the only advice.
-      (inProgress
+      (unprotected
+        ? "\nLeave these as they are; the only things to do here are said below."
+        : inProgress
         // @decision fba7a773 — never suggest reverting/cleaning while an operation is open or unreadable: these may be its resolutions.
         ? "\nThese changes may belong to the git operation described below. Do not revert or clean them; finish it first."
         : recutBlocked || staleBase?.notForwarded
@@ -219,7 +223,8 @@ export function composeWorkerStartupPrompt(
           : reusedDirtyWorktree.advice
             ? `\nSettle it before any new edits. ${reusedDirtyWorktree.advice}`
             : "\nBefore any new edits, settle it: commit by name what is good, and undo or delete the rest file by file, " +
-              `by name, never all at once. ${LINK_CHECK_FACT}`)
+              "by name, never all at once. Write `git --literal-pathspecs` and put `--` before a name, so it is not read as a " +
+              `pattern or an option. ${INTENT_TO_ADD_FACT} ${LINK_CHECK_FACT}`)
     : "";
   // Board card 13cc2300 — the OPPOSITE fact from dirtyBlock above: dirtyBlock says "this survived, go
   // reconcile it"; this says "this did NOT survive — Loom's own pre-spawn re-cut already destroyed it,
@@ -233,25 +238,29 @@ export function composeWorkerStartupPrompt(
       "mainline, so Loom re-cut it onto the mainline tip BEFORE you were spawned (`git reset --hard`), " +
       `discarding these tracked edits (nothing here to finish or revert):\n\n\`\`\`\n${discardedOnRecut.statusSummary}\n\`\`\`\n` +
       (discardedOnRecut.truncated ? `\n(${discardedOnRecut.fileCount} paths total — showing the first ones)\n` : "") +
-      "\nThe worktree starts clean. If the task looks like it should already have progress, that lost work " +
-      "is why — say so in your report so your manager knows it was lost, not never attempted."
+      "\nThe worktree starts clean. If the task looks like it should already have progress, those edits may be why: " +
+      "an earlier worker may have been told to copy them out, so look for a copy under `$LOOM_PROJECT_WORK_DIR` first, " +
+      "then report what you found, or that you found none."
     : "";
   const opBlock = inProgress
     ? `\n\n**⚠ Your worktree has ${inProgressOpName(inProgress)}:** Loom did not ` +
-      `touch it (no re-cut, no merge-forward). ${inProgressOpRemedy(inProgress)}`
+      `touch it (no re-cut, no merge-forward). ` +
+      (unprotected ? "What to do is said above, and only that." : inProgressOpRemedy(inProgress))
     : "";
   const behind = staleBase
     ? `your branch is ${staleBase.behindBy} commit(s) behind the mainline tip (forked at \`${staleBase.baseSha}\`)`
     : "";
-  const whyNot = staleBase?.notForwarded
-    ? `\n\n**Loom did not merge it for you** because ${staleBase.notForwarded.why}. ${staleBase.notForwarded.remedy} Do that BEFORE merging.`
+  const whyNot = staleBase?.notForwarded && !unprotected
+    ?`\n\n**Loom did not merge it for you** because ${staleBase.notForwarded.why}. ${staleBase.notForwarded.remedy} Do that BEFORE merging.`
     : "";
   const staleBlock = staleBase
-    ? (inProgress
+    ? (unprotected?.safeOnly
+        ?`\n\n**⚠ Stale branch base:** ${behind}. Loom did not merge it, and you must not either (see above).`
+        : inProgress
         ? `\n\n**⚠ Stale branch base:** ${behind}. Once the git operation above is settled, merge the mainline ` +
-          "forward before further edits."
+          `forward before further edits, with exactly ${handMerge(staleBase.mainSha)}.`
         : `\n\n**⚠ Stale branch base — merge the mainline forward before building:** ${behind}. ` +
-          "Merge (or rebase) the mainline forward BEFORE editing — a stale base risks silently reverting or " +
+          `Merge it BEFORE editing, with exactly ${handMerge(staleBase.mainSha)}. A stale base risks silently reverting or ` +
           "conflicting with work that landed since.") +
       whyNot +
       (staleBase.changedFiles.length > 0
@@ -267,8 +276,9 @@ export function composeWorkerStartupPrompt(
       "a PINNED SNAPSHOT from spawn time: later pushes to that branch are not reflected — say so in your " +
       "report if timing matters, and ask for a fresh review spawn for the latest tip."
     : "";
-  const recutBlock = recutBlocked
-    ? `\n\n**⚠ Loom did not reset this worktree** because ${recutBlocked.why}. ${recutBlocked.remedy}`
+  const safeBlock = unprotected ? `\n\n**⚠ Before anything else in this worktree:** ${unprotected.forWorker}` : "";
+  const recutBlock = recutBlocked && !unprotected
+    ?`\n\n**⚠ Loom did not reset this worktree** because ${recutBlocked.why}. ${recutBlocked.remedy}`
     : "";
-  return `${block}${refBlock}${repoBlock}${dirtyBlock}${discardedBlock}${recutBlock}${opBlock}${staleBlock}${reviewBlock}\n\n${body}`;
+  return `${block}${refBlock}${repoBlock}${dirtyBlock}${discardedBlock}${safeBlock}${recutBlock}${opBlock}${staleBlock}${reviewBlock}\n\n${body}`;
 }

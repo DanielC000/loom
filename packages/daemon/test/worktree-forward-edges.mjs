@@ -102,7 +102,7 @@ for (const [label, dirty, kept] of DIRT) {
   const r = await reuse(s);
   const remedy = r.staleBase?.notForwarded?.remedy ?? "";
   check("(skip-worktree edit) blocked, the edit survives", read(s.wt, "b.txt") === "HIDDEN\n" && /\(modified\): `b\.txt`/.test(whyOf(r)));
-  check(`(skip-worktree edit) restore it with git, never move it: ${remedy}`, /git restore/.test(remedy) && !/MOVE/.test(remedy));
+  check(`(skip-worktree edit) restore it with git, never move it: ${remedy}`, /git --literal-pathspecs restore -- /.test(remedy) && !/MOVE/.test(remedy));
 }
 
 // ── findInTheWay ──

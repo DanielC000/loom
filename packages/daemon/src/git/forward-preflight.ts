@@ -13,11 +13,11 @@ import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-pl
 /** A bounded `git` call in ONE directory: resolves stdout, rejects on a git error. */
 export type RawGit = (args: string[]) => Promise<string>;
 
-export type InTheWayKind = "link" | "nested-repo" | "ignored-file" | "ignored-directory" | "untracked" | "modified" | "unreadable" | "empty-folder" | "odd-name";
+export type InTheWayKind = "link" | "nested-repo" | "ignored-file" | "ignored-directory" | "untracked" | "modified" | "unreadable" | "empty-folder" | "odd-name" | "marked";
 export interface InTheWay { path: string; kind: InTheWayKind }
 
 /** What a write does to one path: its mode before (`000000` = not tracked) and after (`000000` = removed). */
-export interface PlannedChange { path: string; oldMode: string; newMode: string }
+export interface PlannedChange { path: string; oldMode: string; newMode: string; newSha?: string }
 
 const ABSENT_MODE = "000000";
 const LINK_MODE = "120000";
@@ -30,6 +30,15 @@ const UNDECODABLE = "\uFFFD";
 export const LINK_CHECK_FACT =
   "Before you restore, discard or delete a file, check that neither it nor a folder above it is a link: a link itself is removed, never what it points at. " +
   "Also check that no folder stands where the file belongs: restoring the file deletes everything in that folder, so move the folder away first.";
+/**
+ * The only merge of main a text names: by the sha that was looked at, never a branch name that can move on.
+ * @decision 6e50f704 — without the flag git guesses directory renames and writes at paths nobody looked at.
+ */
+export const handMerge = (sha: string): string =>
+  `\`git -c merge.directoryRenames=false merge ${sha}\` (merge exactly this commit; if main has moved on, Loom brings the rest later)`;
+/** A file added with `git add -N` cannot be committed once removed, so "commit or remove it" alone repeats for ever. */
+export const INTENT_TO_ADD_FACT =
+  "A file that was only marked to be added (`git add -N`) and is not wanted: move it out, then `git --literal-pathspecs rm --cached -- <name>` (touches only the index).";
 /** Paths looked at between two turns of the event loop. */
 const SCAN_YIELD_EVERY = 200;
 /** Paths named in one refusal or notice, and the characters kept of each. */
@@ -41,8 +50,8 @@ function parseRawDiff(out: string): PlannedChange[] {
   const fields = out.split("\0");
   const changes: PlannedChange[] = [];
   for (let i = 0; i + 1 < fields.length; i += 2) {
-    const [oldMode, newMode] = fields[i]!.replace(/^:/, "").split(" ");
-    changes.push({ path: fields[i + 1]!, oldMode: oldMode!, newMode: newMode! });
+    const [oldMode, newMode, , newSha] = fields[i]!.replace(/^:/, "").split(" ");
+    changes.push({ path: fields[i + 1]!, oldMode: oldMode!, newMode: newMode!, newSha });
   }
   return changes;
 }
@@ -166,39 +175,123 @@ export function fitsUnreadableName(name: string, pattern: string): boolean {
 }
 
 /**
+ * What the index holds, for a look that lists only what no commit holds. A marked entry is not held: an edit to it
+ * shows in no status.
+ */
+export interface HeldEntries {
+  /** The index's mode per tracked path. */
+  modes: ReadonlyMap<string, string>;
+  /** Assume-unchanged or skip-worktree. */
+  marked: ReadonlySet<string>;
+  /** Tracked paths `status` reports as changed. */
+  reported: ReadonlySet<string>;
+}
+
+/** How the index holds what stands at `p` (a file, or a link); `name` is the path as git knows it. */
+type HeldLookup = (p: string, isLink: boolean) => { how: "held" | "marked" | "no"; name: string };
+
+/**
+ * A tracked file is held however it was changed: that is visible work. A link is held only while `status` vouches
+ * for it.
+ *
+ * @decision 6e50f704 — compared as the file system compares names: a tracked file spelled another way on disk or
+ * by main is the same file, and listing it takes it off the branch. Two spellings that are two files on disk (a
+ * case-sensitive folder) stay two.
+ */
+function heldLookup(held: HeldEntries | undefined, fold: (p: string) => string, root: string): HeldLookup {
+  if (!held) return (p) => ({ how: "no", name: p });
+  const spelled = new Map<string, string[]>();
+  for (const p of new Set([...held.modes.keys(), ...held.marked])) {
+    const key = fold(p);
+    spelled.set(key, [...(spelled.get(key) ?? []), p]);
+  }
+  const fileId = (p: string): string | null => {
+    const st = fs.lstatSync(path.join(root, p), { bigint: true, throwIfNoEntry: false });
+    return st ? `${st.dev}:${st.ino}` : null;
+  };
+  const nameInIndex = (p: string): string | undefined => {
+    const names = spelled.get(fold(p));
+    if (!names) return undefined;
+    if (names.includes(p)) return p;
+    const here = fileId(p);
+    return here === null ? undefined : names.find((name) => fileId(name) === here);
+  };
+  return (p, isLink) => {
+    const name = nameInIndex(p);
+    if (name === undefined) return { how: "no", name: p };
+    if (held.marked.has(name)) return { how: "marked", name };
+    const mode = held.modes.get(name);
+    return { how: !isLink || (mode === LINK_MODE && !held.reported.has(name)) ? "held" : "no", name: p };
+  };
+}
+
+/** The folders above `p` inside `rel`, outermost first. */
+const foldersBetween = (rel: string, p: string): string[] => {
+  const parts = p.slice(rel.length + 1).split("/");
+  return parts.slice(0, -1).map((_, i) => `${rel}/${parts.slice(0, i + 1).join("/")}`);
+};
+
+/**
  * What a directory holds besides paths the write removes anyway: the links in it by name, and what else is there.
- * Never follows a link.
+ * Never follows a link. With `held`, content the index holds is left out, and once the folder holds any such entry
+ * the rest is named path by path in `entries` (a folder that holds none of it, as one).
  *
  * @decision 6e50f704 — a folder is judged by its content: every file must be ignored for it to count as ignored.
  * One untracked file makes it "untracked"; one that cannot be looked at, or too many, "unreadable".
+ * @decision 6e50f704 — never name a folder for moving while something in it is held: that takes committed work
+ * off the branch.
  */
 async function directoryContent(
   root: string, rel: string, removed: ReadonlySet<string>, untracked: (p: string) => boolean,
-): Promise<{ links: string[]; rest: FolderKind | null }> {
+  /** Given by the look alone. */
+  heldAt?: HeldLookup,
+): Promise<{ links: string[]; rest: FolderKind | null; entries: InTheWay[]; holds: boolean }> {
   const queue = [rel];
   const links: string[] = [];
+  const loose: { path: string; kind: InTheWayKind }[] = [];
+  /** Folders below `rel` that must not be named as one: they hold a held or marked entry, or a repository. */
+  const keep = new Set<string>();
+  let holds = false;
+  const holding = (p: string): void => { holds = true; for (const folder of foldersBetween(rel, p)) keep.add(folder); };
+  const whole = (rest: FolderKind | null) => ({ links, rest, entries: [] as InTheWay[], holds });
   let seen = 0;
-  let rest: FolderKind | null = null;
   while (queue.length > 0) {
     const dir = queue.pop()!;
     let entries: fs.Dirent[];
     try { entries = await fs.promises.readdir(path.join(root, dir), { withFileTypes: true }); }
-    catch { return { links, rest: "unreadable" }; }
+    catch { return whole("unreadable"); }
+    if (entries.some((e) => e.name === ".git")) {
+      if (!heldAt || dir === rel) return whole("nested-repo");
+      loose.push({ path: dir, kind: "nested-repo" });
+      holding(dir);
+      continue;
+    }
     for (const e of entries) {
-      if (e.name === ".git") return { links, rest: "nested-repo" };
-      if (++seen > DIRECTORY_SCAN_MAX_ENTRIES) return { links, rest: "unreadable" };
+      if (++seen > DIRECTORY_SCAN_MAX_ENTRIES) return whole("unreadable");
       const child = `${dir}/${e.name}`;
-      // A name that is not UTF-8 cannot be matched against what git listed.
-      if (e.name.includes(UNDECODABLE)) rest = "unreadable";
+      // A name that is not UTF-8 cannot be matched against what git listed: its folder is what can be named.
+      if (e.name.includes(UNDECODABLE)) loose.push({ path: dir, kind: "unreadable" });
       else if (e.isDirectory()) queue.push(child);
-      else if (!removed.has(child)) {
-        if (e.isSymbolicLink()) links.push(child);
-        else if (!e.isFile()) rest = "unreadable";
-        else if (rest !== "unreadable") rest = untracked(child) ? "untracked" : rest ?? "ignored-directory";
+      else {
+        const { how, name } = heldAt?.(child, e.isSymbolicLink()) ?? { how: "no", name: child };
+        if (how === "marked") { loose.push({ path: name, kind: "marked" }); holding(child); }
+        else if (how === "held") holding(child);
+        else if (removed.has(child)) continue;
+        else if (e.isSymbolicLink()) links.push(child);
+        else loose.push({ path: child, kind: !e.isFile() ? "unreadable" : untracked(child) ? "untracked" : "ignored-file" });
       }
     }
   }
-  return { links, rest };
+  const worst = (a: FolderKind | null, kind: InTheWayKind): FolderKind =>
+    a === "unreadable" || kind === "unreadable" ? "unreadable" : a === "untracked" || kind === "untracked" ? "untracked" : "ignored-directory";
+  if (!holds) return whole(loose.reduce<FolderKind | null>((a, l) => worst(a, l.kind), null));
+  const named = new Map<string, InTheWayKind>();
+  for (const l of loose) {
+    const folder = l.kind === "marked" || l.kind === "nested-repo" ? undefined : [...foldersBetween(rel, l.path), l.path].find((p) => p !== l.path && !keep.has(p));
+    if (folder) named.set(folder, worst((named.get(folder) as FolderKind | undefined) ?? null, l.kind));
+    else named.set(l.path, l.kind);
+  }
+  return { links, rest: null, entries: [...named].map(([p, kind]) => ({ path: p, kind })).sort((a, b) => (a.path < b.path ? -1 : 1)), holds };
 }
 
 export interface InTheWayInput {
@@ -214,6 +307,8 @@ export interface InTheWayInput {
   refuseModified: boolean;
   /** A path Loom itself writes, whose loss costs nothing (it is re-written at the next spawn). Never asked about a nested repo or a link. */
   loomOwned: (p: string, kind: InTheWayKind) => boolean;
+  /** Given by the look alone: list only what no commit holds. A preflight or a re-cut really removes the rest. */
+  held?: HeldEntries;
 }
 
 /** `dir` = a real folder; the rest stop the walk down a path. */
@@ -225,7 +320,7 @@ type ParentKind = "dir" | "nested-repo" | "missing" | "file" | "link" | "unknown
  * symlink (what lies behind it may be outside the worktree).
  */
 export async function findInTheWay(input: InTheWayInput): Promise<InTheWay[]> {
-  const { worktreePath, changes, status, ignored, hidden, refuseModified, loomOwned } = input;
+  const { worktreePath, changes, status, ignored, hidden, refuseModified, loomOwned, held } = input;
   const { skipWorktree } = hidden;
   const removed = new Set(changes.filter((c) => c.newMode === ABSENT_MODE).map((c) => c.path));
   const reported = new Set(status.filter((e) => !e.untracked).flatMap((e) => (e.oldPath ? [e.oldPath, e.path] : [e.path])));
@@ -242,9 +337,10 @@ export async function findInTheWay(input: InTheWayInput): Promise<InTheWay[]> {
   const untrackedExact = new Set(untracked.map(fold));
   const untrackedDirs = [...untrackedExact].filter((u) => u.endsWith("/"));
   const untrackedKind = (p: string): boolean => untrackedExact.has(fold(p)) || untrackedDirs.some((u) => fold(p).startsWith(u));
+  const heldAt = heldLookup(held, fold, worktreePath);
   const found = new Map<string, InTheWayKind>();
-  const add = (p: string, kind: InTheWayKind): void => {
-    if (kind !== "nested-repo" && kind !== "link" && kind !== "modified" && kind !== "unreadable" && kind !== "odd-name" && loomOwned(p, kind)) return;
+  const add =(p: string, kind: InTheWayKind): void => {
+    if (kind !== "nested-repo" && kind !== "link" && kind !== "modified" && kind !== "unreadable" && kind !== "odd-name" && kind !== "marked" && loomOwned(p, kind)) return;
     found.set(p, kind);
   };
   const ignoredExact = new Set(ignored.map(fold));
@@ -288,11 +384,15 @@ export async function findInTheWay(input: InTheWayInput): Promise<InTheWay[]> {
         add(prefix, "nested-repo");
       } else if (kind === "link") {
         // Deleting through a link deletes whatever it points at, so a removal is checked too.
-        if (!(untouchedLinks.has(prefix) && removed.has(prefix))) add(prefix, "link");
+        const { how, name } = heldAt(prefix, true);
+        if (how === "marked") add(name, "marked");
+        else if (how === "no" && !(untouchedLinks.has(prefix) && removed.has(prefix))) add(prefix, "link");
       } else if (kind !== "missing" && !removed.has(prefix)) {
         // A parent that is a file would be replaced by a directory. An lstat that answers neither way is never
         // "an ignored file": a confirm would overwrite it.
-        add(prefix, kind === "unknown" ? "unreadable" : fileKind(prefix));
+        const { how, name } = kind === "unknown" ? { how: "no", name: prefix } : heldAt(prefix, false);
+        if (how === "marked") add(name, "marked");
+        else if (how === "no") add(prefix, kind === "unknown" ? "unreadable" : fileKind(prefix));
       }
       return true;
     }
@@ -359,10 +459,11 @@ export async function findInTheWay(input: InTheWayInput): Promise<InTheWay[]> {
     if (st !== "unknown" && st.isDirectory()) {
       // git keeps the directory of a gitlink.
       if (change.newMode === GITLINK_MODE || (removal && change.oldMode === GITLINK_MODE)) continue;
-      const { links, rest } = await directoryContent(worktreePath, p, removed, (child) => fileKind(child) !== "ignored-file");
+      const { links, rest, entries, holds } = await directoryContent(worktreePath, p, removed, (child) => fileKind(child) !== "ignored-file", held ? heldAt : undefined);
       for (const link of links) add(link, "link");
+      for (const entry of entries) add(entry.path, entry.kind);
       if (rest) add(p, rest);
-      else if (links.length === 0 && folderThere && changedLink(p)) add(p, "empty-folder");
+      else if (links.length === 0 && entries.length === 0 && !holds && folderThere && changedLink(p)) add(p, "empty-folder");
       continue;
     }
     if (removal || tracked) {
@@ -370,7 +471,11 @@ export async function findInTheWay(input: InTheWayInput): Promise<InTheWay[]> {
       continue;
     }
     if (removedFolded?.has(p.toLowerCase())) continue;
-    add(p, st === "unknown" || !st.isFile() ? "unreadable" : fileKind(p));
+    // A tracked file under another spelling of the name main adds.
+    const spelled = st === "unknown" ? { how: "no" as const, name: p } : heldAt(p, false);
+    if (spelled.how === "marked") add(spelled.name, "marked");
+    if (spelled.how !== "no") continue;
+    add(p,st === "unknown" || !st.isFile() ? "unreadable" : fileKind(p));
   }
   return [...found].map(([p, kind]) => ({ path: p, kind }));
 }
@@ -384,7 +489,7 @@ export async function findInTheWay(input: InTheWayInput): Promise<InTheWay[]> {
  * ask about EVERY reported path, not only those main writes, and never exempt one as Loom's own.
  */
 export async function findAtTracked(
-  input: Pick<InTheWayInput, "worktreePath" | "status" | "ignored" | "hidden"> & { paths: readonly string[]; modes: ReadonlyMap<string, string> },
+  input: Pick<InTheWayInput, "worktreePath" | "status" | "ignored" | "hidden" | "held"> & { paths: readonly string[]; modes: ReadonlyMap<string, string> },
 ): Promise<InTheWay[]> {
   const changes = input.paths.map((p) => {
     const mode = input.modes.get(p) ?? "100644";
@@ -461,8 +566,8 @@ export const LINKED_REPOSITORY_FACT =
 /** What to do about content in the way, by kind: a tracked file is restored, a link removed, the rest moved. */
 function inTheWayRemedy(kinds: readonly InTheWayKind[]): string {
   const parts: string[] = [];
-  if (kinds.includes("modified")) parts.push(`Restore each tracked file with git (\`git restore <path>\`; for a hidden edit first \`git update-index --no-skip-worktree <path>\`), after copying any edit you want to keep. ${LINK_CHECK_FACT}`);
-  if (kinds.includes("link")) parts.push("Remove each link itself, never what it points at (that may be outside the worktree), and a link inside a folder before you move that folder; for a tracked symlink, then `git checkout -- <path>`, after copying any edit you want to keep (if the path is marked skip-worktree or assume-unchanged, clear the mark with `git update-index` first, or the checkout fails).");
+  if (kinds.includes("modified")) parts.push(`Restore each tracked file with git (\`git --literal-pathspecs restore -- <path>\`; for a hidden edit first \`git update-index --no-skip-worktree -- <path>\`), after copying any edit you want to keep. ${LINK_CHECK_FACT}`);
+  if (kinds.includes("link")) parts.push("Remove each link itself, never what it points at (that may be outside the worktree), and a link inside a folder before you move that folder; for a tracked symlink, then `git --literal-pathspecs checkout -- <path>`, after copying any edit you want to keep (if the path is marked skip-worktree or assume-unchanged, clear the mark with `git update-index` first, or the checkout fails).");
   if (kinds.includes("nested-repo")) parts.push("Do not move or remove a nested repository whose `.git` is a file: its commits exist only in this worktree. Leave it and call worker_report with status blocked, naming it.");
   if (kinds.includes("empty-folder")) parts.push("Remove the empty folder that stands where a tracked file belongs (`rmdir <path>`; empty folders inside it have to go first, innermost first, each with `rmdir`), then look again.");
   if (kinds.includes("odd-name")) parts.push("A name that is not valid UTF-8 cannot be shown exactly (\uFFFD stands for what cannot be shown): in the folder listed, look for a file or folder whose name fits the visible part, move it out by hand, or call worker_report with status blocked. If git tracks the file that fits, do not move it: call worker_report with status blocked and name both.");
@@ -474,11 +579,11 @@ function inTheWayRemedy(kinds: readonly InTheWayKind[]): string {
 export function describeForwardBlock(b: ForwardBlock): { why: string; remedy: string } {
   switch (b.cause) {
     case "uncommitted":
-      return { why: `it has uncommitted changes: ${formatPaths(b.paths)}`, remedy: b.advice ?? `Commit them or remove them. ${LINK_CHECK_FACT}` };
+      return { why: `it has uncommitted changes: ${formatPaths(b.paths)}`, remedy: b.advice ?? `Commit them or remove them. ${INTENT_TO_ADD_FACT} ${LINK_CHECK_FACT}` };
     case "assume-unchanged":
       return {
         why: `these files are marked assume-unchanged, so git cannot see whether they were edited: ${formatPaths(b.paths)}`,
-        remedy: b.advice ?? `Copy any edit you want to keep, then run \`git update-index --no-assume-unchanged\` on each and commit or discard it by name. ${LINK_CHECK_FACT}`,
+        remedy: b.advice ?? `Copy any edit you want to keep, then run \`git update-index --no-assume-unchanged -- <path>\` on each and commit or discard it by name (\`git --literal-pathspecs\`, \`--\` before the name). ${LINK_CHECK_FACT}`,
       };
     case "in-the-way":
       return {
@@ -488,7 +593,7 @@ export function describeForwardBlock(b: ForwardBlock): { why: string; remedy: st
     case "skip-worktree":
       return {
         why: `these files are marked skip-worktree and are on disk, so a reset would revert any edit in them: ${formatPaths(b.paths)}`,
-        remedy: `Copy any edit you want to keep, then run \`git update-index --no-skip-worktree <path>\` on each and \`git restore <path>\`. ${LINK_CHECK_FACT}`,
+        remedy: `Copy any edit you want to keep, then run \`git update-index --no-skip-worktree -- <path>\` on each and \`git --literal-pathspecs restore -- <path>\`. ${LINK_CHECK_FACT}`,
       };
     case "submodule-changes":
       return {
@@ -508,10 +613,10 @@ export function describeForwardBlock(b: ForwardBlock): { why: string; remedy: st
     case "not-aborted":
       return {
         why: `whether files are staged that the merge did not bring could not be read (${formatDetail(b.detail)}), and \`git merge --abort\` would delete them`,
-        remedy: "Run `git status`, copy anything of yours aside, then run `git merge --abort`.",
+        remedy: "Do not abort it. Copy every changed tracked file out of the worktree and report it blocked, saying what you copied and where.",
       };
     case "unchecked":
-      return { why: `what it would overwrite could not be read: ${formatDetail(b.detail)}`, remedy: "Merge main by hand, after checking `git status --ignored`." };
+      return { why: `what it would overwrite could not be read: ${formatDetail(b.detail)}`, remedy: "Check `git status --ignored` before merging main by hand, and merge it by full sha with `-c merge.directoryRenames=false`." };
     case "other-branch":
       return { why: "the worktree's HEAD is not the worker's own branch", remedy: "Check the worker's branch out again in the worktree." };
   }

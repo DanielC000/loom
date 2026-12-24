@@ -152,7 +152,7 @@ for (const sparse of [false, true]) {
   check(`(skip-worktree, ${label}) the edit survives, not re-cut`, read(s.wt, "out/x.txt") === "HIDDEN\n" && head(s.wt) === before);
   check(`(skip-worktree, ${label}) named: ${whyOf(r).slice(0, 140)}`, /`out\/x\.txt`/.test(whyOf(r)));
   // Followed as written, the advice ends in a worktree Loom will re-cut.
-  check(`(skip-worktree, ${label}) the advice clears the mark and restores`, /git update-index --no-skip-worktree/.test(remedyOf(r)) && /git restore/.test(remedyOf(r)));
+  check(`(skip-worktree, ${label}) the advice clears the mark and restores`, /git update-index --no-skip-worktree/.test(remedyOf(r)) && /git --literal-pathspecs restore -- /.test(remedyOf(r)));
   git(s.wt, "update-index --no-skip-worktree out/x.txt"); git(s.wt, "restore out/x.txt");
   const after = await reuse(s);
   check(`(skip-worktree, ${label}, followed) re-cut: ${whyOf(after)}`, after.cutBaseAdvanced === true && hasMain(s));

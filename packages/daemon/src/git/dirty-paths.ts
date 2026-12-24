@@ -197,6 +197,31 @@ async function mayOverwriteIgnored(dir: string, raw: RawGit, from: string, to: s
   return false;
 }
 
+/** Is the submodule checked out at `recorded`, with nothing changed, hidden or nested inside? Unreadable = no. */
+export async function submoduleIsAsRecorded(dir: string, submoduleRaw: (dir: string) => RawGit, recorded: string): Promise<boolean> {
+  try {
+    if (lstatOrNull(dir)?.isSymbolicLink()) return false;
+    // An uninitialised submodule is an empty folder.
+    if (!lstatOrNull(path.join(dir, ".git"))) return fs.readdirSync(dir).length === 0;
+    const raw = submoduleRaw(dir);
+    return (await checkedOut(raw)) === recorded && (await readInside(dir, raw)).clean;
+  } catch {
+    return false;
+  }
+}
+
+/** Does the submodule hold what no status shows and a recursing merge could overwrite: a hidden edit or an ignored file? */
+export async function submoduleHoldsUnseenWork(dir: string, submoduleRaw: (dir: string) => RawGit, incoming: string): Promise<boolean> {
+  try {
+    const raw = submoduleRaw(dir);
+    const at = await checkedOut(raw);
+    if ((await raw(["ls-files", "-v", "-z"])).split("\0").some((r) => r.length > 2 && (r[0] === "S" || r[0] !== r[0]!.toUpperCase()))) return true;
+    return at !== incoming && await mayOverwriteIgnored(dir, raw, at, incoming);
+  } catch {
+    return true;
+  }
+}
+
 async function classifySubmodule(input: ClassifyInput, trees: Trees, p: string): Promise<SubmodulePath> {
   const { worktreePath, raw, submoduleRaw } = input;
   const dir = path.join(worktreePath, p);
@@ -323,11 +348,11 @@ export function dirtyRemedy({ plain, submodules, unchecked }: DirtyPaths, noGitW
   const names = (entries: readonly SubmodulePath[]) => formatPaths(entries.map((e) => e.path));
   const parts: string[] = [];
   const own = of("own-step");
-  if (own.length > 0) parts.push(`Submodule moved forward by you, nothing changed inside: ${names(own)}. Commit each by name: \`git add -- <path>\`, then \`git commit -- <path>\`.`);
+  if (own.length > 0) parts.push(`Submodule moved forward by you, nothing changed inside: ${names(own)}. Commit each by name: \`git --literal-pathspecs add -- <path>\`, then \`git --literal-pathspecs commit -- <path>\`.`);
   const behind = of("left-behind");
-  if (behind.length > 0) parts.push(`Submodule left at an older commit, nothing changed inside: ${names(behind)}. Do not commit these. Run \`git restore --staged -- <path>\` if you added it, then \`git submodule update --init --recursive --checkout -- <path>\`. If you moved it back on purpose, leave it and report blocked instead.`);
+  if (behind.length > 0) parts.push(`Submodule left at an older commit, nothing changed inside: ${names(behind)}. Do not commit these. Run \`git --literal-pathspecs restore --staged -- <path>\` if you added it, then \`git --literal-pathspecs submodule update --init --recursive --checkout -- <path>\`. If you moved it back on purpose, leave it and report blocked instead.`);
   const inside = of("inside");
-  if (inside.length > 0) parts.push(`Submodule with changed files inside: ${names(inside)}. Commit them there by name (\`git -C <path> add -- <file>\`, \`git -C <path> commit\`) and then the path by name (\`git add -- <path>\`, \`git commit -- <path>\`), or remove the changes there. ${LINK_CHECK_FACT}`);
+  if (inside.length > 0) parts.push(`Submodule with changed files inside: ${names(inside)}. Commit them there by name (\`git -C <path> --literal-pathspecs add -- <file>\`, \`git -C <path> commit\`) and then the path by name (\`git --literal-pathspecs add -- <path>\`, \`git --literal-pathspecs commit -- <path>\`), or remove the changes there. ${LINK_CHECK_FACT}`);
   const stop = of("stop");
   if (stop.length > 0) {
     const shown = stop.slice(0, BLOCK_MAX_PATHS).map(facts).join("; ");

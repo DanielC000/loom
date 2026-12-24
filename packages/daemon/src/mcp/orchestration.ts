@@ -4030,7 +4030,7 @@ export class OrchestrationMcpRouter {
           "edits. If something was discarded, the result carries `discardedOnRecut:true`, " +
           "`discardedOnRecutStatus:{statusSummary,fileCount,truncated}` (captured before the reset) and " +
           "`discardedOnRecutWarning`. The opposite of REUSED-DIRTY-WORKTREE (the two never overlap): that work " +
-          "SURVIVED and needs reconciling; this work is GONE. The kickoff already carries the fact. Absent for " +
+          "SURVIVED and needs reconciling; this work is gone from the worktree (a copy may be under the project work dir). The kickoff already carries the fact. Absent for " +
           "a fresh, reattached-branch-only, already-clean, or >0-ahead recovery worktree (never recut). " +
           "If the reset would destroy something no commit holds, or Loom cannot read what it would destroy, it is not run: `recutBlocked:{why,remedy}` plus " +
           "`recutBlockedWarning` (a branch behind the mainline says it in `staleBaseWarning` instead). " +
@@ -4039,6 +4039,8 @@ export class OrchestrationMcpRouter {
           "never past a conflict); on success nothing is surfaced. Otherwise the result carries " +
           "`staleBase:{baseSha,behindBy,changedFiles,truncated}` plus `staleBaseWarning`; the kickoff " +
           "already says what to do. " +
+          "UNPROTECTED CONTENT: when the reused worktree holds something git would not protect from a merge or reset by hand, " +
+          "the result carries `unprotectedWarning` saying what YOU do; the worker is told only to move it aside and report blocked. " +
           "OPEN GIT OPERATION: when the reused worktree has a merge/rebase/cherry-pick/revert/bisect open (or its " +
           "state is unreadable), Loom neither re-cuts nor merges it, stale or not, and the result carries " +
           "`inProgress:{state,ops?,error?}` plus `inProgressWarning`; the kickoff already says how to finish it. " +
@@ -4157,28 +4159,37 @@ export class OrchestrationMcpRouter {
             ? {
                 discardedOnRecut: true,
                 discardedOnRecutStatus: worker.discardedOnRecut,
-                discardedOnRecutWarning: `heads up: this worktree was reused from a prior attempt, but its branch was 0 commits ahead of the mainline, so Loom re-cut it onto current main BEFORE this spawn — a \`git reset --hard\` that DISCARDED ${worker.discardedOnRecut.fileCount} prior tracked path(s) (see \`discardedOnRecutStatus\`). That prior work is gone, not merely uncommitted — factor it into your review; the worker's own kickoff already knows.`,
+                discardedOnRecutWarning: `heads up: this worktree was reused from a prior attempt, but its branch was 0 commits ahead of the mainline, so Loom re-cut it onto current main BEFORE this spawn — a \`git reset --hard\` that DISCARDED ${worker.discardedOnRecut.fileCount} prior tracked path(s) (see \`discardedOnRecutStatus\`). It is no longer in the worktree. Before you treat it as lost, look under the project work dir for a copy an earlier worker was told to make; the worker's own kickoff says the same.`,
               }
             : {};
           // Card 5150fdc2: additive-only — omitted entirely when the branch was never behind, or a
           // clean auto-forward already caught it up, so a non-stale spawn's result is byte-identical to
           // before this field existed.
+          // Set = the worker's remedies are replaced by its safe steps, so nobody is shown the older ones either.
+          const SEE = "See unprotectedWarning.";
+          const unprotected = worker.unprotected ? { unprotectedWarning: worker.unprotected.forManager } : {};
+          const notForwarded = worker.staleBase?.notForwarded && worker.unprotected
+            ? { why: worker.staleBase.notForwarded.why, remedy: SEE }
+            : worker.staleBase?.notForwarded;
+          const recutBlocked = worker.recutBlocked && worker.unprotected ? { why: worker.recutBlocked.why, remedy: SEE } : worker.recutBlocked;
           const stale = worker.staleBase
             ? {
-                staleBase: worker.staleBase,
+                staleBase: { ...worker.staleBase, ...(notForwarded ? { notForwarded } : {}) },
                 staleBaseWarning: `heads up: this branch's base is ${worker.staleBase.behindBy} commit(s) behind the current mainline (forked at ${worker.staleBase.baseSha}) and ${worker.inProgress ? "was not auto-forwarded" : "a clean auto-forward wasn't possible"} — the worker's kickoff already says what to do, but factor it into your review.` +
-                  (worker.staleBase.notForwarded ? ` Not merged because ${worker.staleBase.notForwarded.why}. ${worker.staleBase.notForwarded.remedy}` : ""),
+                  (notForwarded ? ` Not merged because ${notForwarded.why}. ${notForwarded.remedy}` : ""),
               }
             : {};
           // Additive-only — a re-cut Loom refused on a branch that is not behind main (behind, `stale` says it).
-          const recut = worker.recutBlocked
-            ? { recutBlocked: worker.recutBlocked, recutBlockedWarning: `heads up: Loom did not reset this reused worktree because ${worker.recutBlocked.why}. ${worker.recutBlocked.remedy} The worker's kickoff says the same.` }
+          const recut = recutBlocked
+            ? { recutBlocked, recutBlockedWarning: `heads up: Loom did not reset this reused worktree because ${recutBlocked.why}. ${recutBlocked.remedy}${worker.unprotected ? "" : " The worker's kickoff says the same."}` }
             : {};
           // Additive-only — present only when a git operation is open (or unreadable) in the reused worktree.
           const openOp = worker.inProgress
             ? {
                 inProgress: worker.inProgress,
-                inProgressWarning: `heads up: the reused worktree has ${inProgressOpName(worker.inProgress)}, so Loom left it untouched — the worker's kickoff already says how to finish it.`,
+                inProgressWarning: `heads up: the reused worktree has ${inProgressOpName(worker.inProgress)}, so Loom left it untouched — ${worker.unprotected ? SEE : "the worker's kickoff already says how to finish it, never to abort it."}` +
+                  ` Before any abort of your own, in ${worker.worktreePath}: copy EVERY changed tracked file out (also those the operation wrote), and give HEAD a branch (\`git branch <name> HEAD\`), or the commits made by the operation or since it stopped are lost` +
+                  (worker.inProgress.state === "in-progress" && worker.inProgress.commits ? `: ${worker.inProgress.commits.join(" ")}${worker.inProgress.commits.length >= 20 ? " (the first 20; `git rev-list --count HEAD --not --branches --tags` there says how many)" : ""}.` : "."),
               }
             : {};
           // Review-spawn marker (card 47bbdc3f): additive-only — omitted entirely on a non-review spawn,
@@ -4196,7 +4207,7 @@ export class OrchestrationMcpRouter {
           // A cache hit's `worker.capacity` is the snapshot taken at the ORIGINAL settle (possibly for a
           // predecessor manager id), so re-read it live for this caller.
           const capacity = r.cacheHit ? (sessions.getWorkerCapacity?.(managerSessionId) ?? worker.capacity) : worker.capacity;
-          return ok({ workerSessionId: worker.id, branch: worker.branch, worktreePath: worker.worktreePath, ...shipped, ...dirty, ...setAside, ...discarded, ...stale, ...recut, ...openOp,...review, ...harnessSkipped, ...reused, capacity });
+          return ok({ workerSessionId: worker.id, branch: worker.branch, worktreePath: worker.worktreePath, ...shipped, ...dirty, ...setAside, ...discarded, ...stale, ...recut, ...unprotected, ...openOp,...review, ...harnessSkipped, ...reused, capacity });
         } catch (e) {
           // Other refusals (paused / over-cap / bad task) stay a bare { error } string — same envelope as
           // the sibling lifecycle tools.

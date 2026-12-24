@@ -31,7 +31,7 @@ for (const [mark, via] of [["skip-worktree", "re-cut"], ["assume-unchanged", "re
   const text = via === "merge" ? r.reason ?? "" : `${textOf(r).why} ${textOf(r).remedy}`;
   const tag = `hidden in Loom's places, ${mark}, ${via}`;
   check(`(${tag}) the draft survives, nothing written`, read(s.wt, `${SKILL}/d.env`) === "DRAFT\n" && head(s.wt) === before);
-  check(`(${tag}) says to move it, never to restore it: ${text.slice(0, 200)}`, /MOVE each one/.test(text) && !/git restore/.test(text));
+  check(`(${tag}) says to move it, never to restore it: ${text.slice(0, 200)}`, /MOVE each one/.test(text) && !/git (--literal-pathspecs )?restore/.test(text));
 }
 
 // ── a tracked name that is not UTF-8, marked skip-worktree: a re-cut looks for it on disk ───────────

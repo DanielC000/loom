@@ -43,7 +43,7 @@ async function run(label, { file, via, mark, seedIgnore }) {
   const tag = `${label}, ${via}`;
   check(`(${tag}) the draft survives, nothing written`, draft(s, file) === "DRAFT\n" && head(s.wt) === before);
   check(`(${tag}) judged by the folder's content: ${text.slice(0, 160)}`, text.includes(`(untracked): \``) || text.includes("(untracked):"));
-  check(`(${tag}) says to move it, never to restore it`, /MOVE each one/.test(text) && !/git restore/.test(text));
+  check(`(${tag}) says to move it, never to restore it`, /MOVE each one/.test(text) && !/git (--literal-pathspecs )?restore/.test(text));
   const moved = moveAway(s, file);
   const again = via === "merge" ? await merge(s) : await reuse(s);
   check(`(${tag}, followed) the moved draft holds its bytes`, moved() === "DRAFT\n");
@@ -75,7 +75,7 @@ for (const mark of ["skip-worktree", "assume-unchanged"]) {
   advanceMain(s);
   const r = await reuse(s);
   const { why, remedy } = textOf(r);
-  check(`(empty folder, ${mark}) remove it first, no restore: ${remedy.slice(0, 160)}`, /empty-folder/.test(why) && /Remove the empty folder/.test(remedy) && !/git restore/.test(remedy));
+  check(`(empty folder, ${mark}) remove it first, no restore: ${remedy.slice(0, 160)}`, /empty-folder/.test(why) && /Remove the empty folder/.test(remedy) && !/git (--literal-pathspecs )?restore/.test(remedy));
   fs.rmdirSync(path.join(s.wt, "out/x.txt"));
   const next = await reuse(s);
   if (mark === "skip-worktree") check(`(empty folder, ${mark}, followed) nothing is left to lose: re-cut`, next.cutBaseAdvanced === true);
@@ -102,7 +102,7 @@ for (const mark of ["skip-worktree", "assume-unchanged"]) {
   fs.symlinkSync(outside, path.join(s.wt, "d"), "junction");
   advanceMain(s);
   const { why, remedy } = textOf(await reuse(s));
-  check(`(link above a hidden file) named as the link: ${why.slice(0, 160)}`, /\(link\): `d`/.test(why) && !/git restore/.test(remedy));
+  check(`(link above a hidden file) named as the link: ${why.slice(0, 160)}`, /\(link\): `d`/.test(why) && !/git (--literal-pathspecs )?restore/.test(remedy));
   check("(link above a hidden file) outside untouched", read(outside, "x.txt") === "OUTSIDE\n");
   check("(link remedy) clear the mark before the checkout", /clear the mark/.test(remedy));
 }
