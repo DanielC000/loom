@@ -3126,6 +3126,8 @@ export class SessionService {
   /** @decision 35564f3c — the sessions this boot is about to resume, so a kill-all before it does can bar them
    *  (nothing in the DB names them). Set before listen; emptied by the boot resume that consumes them. */
   private readonly pendingBootResumeIds = new Set<string>();
+  /** Workers a kill-all could not bar; the next one bars them although they are no longer live. In memory only. */
+  private readonly killUnbarred = new Set<string>();
   expectBootResume(sessionIds: Iterable<string>): void {
     for (const id of sessionIds) this.pendingBootResumeIds.add(id);
   }
@@ -14378,9 +14380,9 @@ export class SessionService {
       try {
         const s = this.db.getSession(id);
         if (!s || s.role !== "worker" || s.processState === "live") return false;
-        // Already barred, superseded or merged: left exactly as it is.
-        return !this.db.isWorkerRetirementActive(id) && !isSupersededByRecycle(this.db, id)
-          && !this.db.listEventsForWorker(id).some((e) => e.kind === "merge_done");
+        // Already barred or superseded: left exactly as it is.
+        // @decision aae153f4 — a merge alone does not exempt: the owner can resume a merged worker.
+        return !this.db.isWorkerRetirementActive(id) && !isSupersededByRecycle(this.db, id);
       } catch (e) {
         failed(`eligibility check of ${id}`, e);
         return true;
@@ -14397,7 +14399,7 @@ export class SessionService {
    *
    * @decision 289f2607 — pause latched BEFORE any await (never after), closing a cap-queue-drain race.
    */
-  async killAllWorkers(incomplete: string[] = []): Promise<number> {
+  async killAllWorkers(incomplete: string[] = [], report: { listUnread?: boolean } = {}): Promise<number> {
     this.control.pause("global", { deferSave: true }); // @decision b4256302 — written only after the workers are stopped and barred
     this.control.recordKillAll(); // @decision 35564f3c — before the worker list is read, no await between
     const failed = (what: string, e: unknown): void => {
@@ -14405,40 +14407,69 @@ export class SessionService {
       console.error(`[kill-all] INCOMPLETE — a worker may still be resumable or start: ${line}`);
       incomplete.push(line);
     };
-    const all = this.db.listAllSessions();
-    const live = all.filter((s) => s.role === "worker" && s.processState === "live");
-    // @decision 35564f3c — stop and bar the live workers first; nothing that can fail unguarded goes before that.
-    for (const w of live) {
-      try { this.pty.stop(w.id, "hard"); } catch (e) { failed(`stop of live worker ${w.id}`, e); }
-    }
-    const bar = (id: string): void => {
-      try { this.retireWorkerSession(id, "kill_all_workers"); } catch (e) { failed(`retire of worker ${id}`, e); }
+    const attempted = new Set<string>();
+    let stopped = 0;
+    // `listed`: the host named it. Otherwise it is only a row, counted when a process turns out to be behind it.
+    const stop = (id: string, listed: boolean): void => {
+      attempted.add(id);
+      let behind = listed;
+      if (!behind) try { behind = this.pty.isAlive(id); } catch (e) { failed(`process check of ${id}`, e); }
+      try { this.pty.stop(id, "hard"); if (behind) stopped++; } catch (e) { failed(`stop of live worker ${id}`, e); }
     };
-    for (const w of live) bar(w.id);
-    const cancelGates = (w: Session): Promise<void> =>
-      this.cancelWorkerGateThenSweep(w).catch((e) => failed(`gate cancel of ${w.id}`, e));
+    const bar = (id: string): void => {
+      try {
+        this.retireWorkerSession(id, "kill_all_workers");
+        this.killUnbarred.delete(id);
+      } catch (e) {
+        this.killUnbarred.add(id);
+        failed(`retire of worker ${id}`, e);
+      }
+    };
+    // @decision aae153f4 — every process the host knows gets its stop before any database call: no read or write first.
+    let hosted: string[] = [];
+    try { hosted = this.pty.liveWorkerIds(); } catch (e) { failed("listing the worker processes", e); }
+    hosted.forEach((id) => stop(id, true));
+    hosted.forEach(bar);
+    let all: Session[] = [];
+    try { all = this.db.listAllSessions(); } catch (e) {
+      report.listUnread = true;
+      failed("reading the session list (parked workers not checked)", e);
+    }
+    // A live row the host does not list is stopped and barred too.
+    const extra = all.filter((s) => s.role === "worker" && s.processState === "live" && !attempted.has(s.id)).map((s) => s.id);
+    extra.forEach((id) => stop(id, false));
+    extra.forEach(bar);
+    const rows = new Map(all.map((s) => [s.id, s]));
+    const cancelGates = (id: string): Promise<void> => {
+      let row = rows.get(id);
+      try { row ??= this.db.getSession(id); } catch (e) { failed(`reading the row of worker ${id}`, e); }
+      if (!row) failed(`sweep of the worktree of ${id}`, new Error("its row could not be read"));
+      return this.cancelWorkerGateThenSweep(row ?? { id, unread: true }).catch((e) => failed(`gate cancel of ${id}`, e));
+    };
     // Issued here, awaited last: the selection below must run before the first await, or a wake tick or boot
     // resume could bring an exited worker up first.
-    const cancellations = live.map(cancelGates);
+    const cancellations = [...attempted].map(cancelGates);
     // Guarded and after the live bar: a queue fault must never keep a worker resumable.
     // @decision 4bd01bb0 — a kill-all drops the cap queue; nothing queued before it starts after the resume.
     try { this.dropCapQueueForKillAll(failed); } catch (e) { failed("dropping the queued spawns", e); }
     // @decision e6277d9c — a PARKED worker has no process but still holds a wake that would resume it and spend
     // tokens: retire it too (retires the worker, cancels its wakes, ends the park epoch). The same holds for any
     // other exited worker an automatic path would resume (35564f3c).
-    for (const id of this.exitedWorkersResumableAutomatically(all, failed)) {
+    // A worker an earlier kill-all stopped but could not bar is no longer live, so nothing else may select it.
+    // @decision aae153f4 — an owed bar is always placed: no merge or successor row says the worker stays down.
+    const unbarred = [...this.killUnbarred].filter((id) => !attempted.has(id));
+    for (const id of new Set([...unbarred, ...this.exitedWorkersResumableAutomatically(all, failed)])) {
       bar(id);
       // A crashed worker's run_gate outlives its process. Only one holding a gate entry is cancelled (and swept).
       try {
-        const worker = this.gateSemaphore.snapshot().entries.some((g) => g.sessionId === id) ? this.db.getSession(id) : undefined;
-        if (worker) cancellations.push(cancelGates(worker));
+        if (this.gateSemaphore.snapshot().entries.some((g) => g.sessionId === id)) cancellations.push(cancelGates(id));
       } catch (e) { failed(`gate lookup of ${id}`, e); }
     }
     // Everyone is stopped and barred; only now write the pause. A locked database can hold this call for seconds.
     const unsaved = this.control.flush?.();
     if (unsaved) failed("saving the pause (it stands now, but a restart would lift it)", new Error(unsaved));
     await Promise.all(cancellations);
-    return live.length;
+    return stopped;
   }
 
   /**
@@ -23831,7 +23862,7 @@ export class SessionService {
    * any WORKER-gateType op live for that worker's own sessionId; a MERGE/DEPLOY entry (see
    * {@link isWorkerSelfCheckGate}) is re-checked both up front AND right before the sweep, and skips it.
    */
-  private async cancelWorkerGateThenSweep(worker: Session): Promise<void> {
+  private async cancelWorkerGateThenSweep(worker: Session | { id: string; unread: true }): Promise<void> {
     const mine = (): GateSnapshotEntry[] => this.gateSemaphore.snapshot().entries.filter((e) => e.sessionId === worker.id);
     // A solo merge confirm's GateDescriptor carries `sessionId: workerSessionId` too (see
     // isWorkerSelfCheckGate's own doc) — so a bare sessionId filter would wrongly treat the worker's own
@@ -23869,6 +23900,7 @@ export class SessionService {
       console.log(`[stop-worker] skipping worktree-stray sweep for ${worker.id} — a ${lateNonSelfCheck.gateType} gate op is live for this session (enqueued during the cancel wait; never cancelled by a stop)`);
       return;
     }
+    if ("unread" in worker) return; // the gate is cancelled; with no row there is no worktree to sweep
     this.sweepWorktreeStrays(worker);
   }
 

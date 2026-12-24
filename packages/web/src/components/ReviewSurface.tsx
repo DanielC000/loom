@@ -89,7 +89,7 @@ export function ReviewSurface({ workerId }: { workerId: string }) {
       </div>
 
       {!workerId && <Panel><span style={{ color: color.text3 }}>No worker.</span></Panel>}
-      {workerId && diff.isError && <Panel><span style={{ color: color.danger, fontSize: fs.sm }}>No diff (worker has no branch, or it was merged/removed).</span></Panel>}
+      {workerId && diff.isError && <Panel><span style={{ color: color.danger, fontSize: fs.sm }}>No diff: {diff.error instanceof Error ? diff.error.message : String(diff.error)}</span></Panel>}
 
       {/* Auto-summary + risk surface — read this BEFORE the raw diff. */}
       {analysis && (

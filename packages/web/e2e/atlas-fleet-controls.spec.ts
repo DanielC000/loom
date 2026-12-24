@@ -237,6 +237,7 @@ test.describe("Atlas fleet controls (card 7b893d54)", () => {
       await loomDaemon.seedLiveSession({
         project, role: "worker", parentSessionId: manager.sessionId,
         agentName: uniq(`FleetCtl Worker ${n}`), id: `e2e-fcw${n}-${Date.now()}`,
+        ptyGeometry: { cols: 80, rows: 24 }, // the daemon counts a stop only when a process stands behind it
       });
     }
 

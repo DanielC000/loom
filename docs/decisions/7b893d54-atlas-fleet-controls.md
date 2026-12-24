@@ -38,7 +38,7 @@ The round-4 mockup explicitly flagged this as a real-daemon question it could no
 ### Do not
 
 - **Do not widen the confirm's wording back to "every session" or "all orchestration sessions".** A destructive confirm that overstates its reach is exactly as misleading as one that understates it, and this one is now checkable against the daemon method named above.
-- **Do not drop the `+ pauses orchestration` half from the note.** It is the half a reader cannot infer from the button's name, and it is why `Kill all` is disabled — rather than silently equivalent to `Pause` — when nothing is live.
+- **Do not drop the `+ pauses orchestration` half from the note.** It is the half a reader cannot infer from the button's name. `Kill all` stays enabled when nothing is shown live (`aae153f4`: a bar can still be owed), and the confirm then says so.
 
 ## 4 · Kill all arms in place; Pause and Resume are one swapping control
 

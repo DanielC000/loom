@@ -13,6 +13,7 @@ import type { CapabilityProvisioning } from "./capabilityProvisioning";
 import type { MergeGateStatus } from "./mergeGate";
 // Type-only — the clear-hold answer (card c42b98b6), owned by the JSX-free module that also owns its copy.
 import type { ClearUsageHoldAnswer } from "./usageHold";
+import type { KillAnswer } from "./killNotice";
 // Type-only — the merge-quarantine wire shapes (card 77986602), owned by its JSX-free lib module.
 import type { MergeQuarantineList, MergeQuarantineClearResponse } from "./mergeQuarantine";
 // The per-call MCP record's wire shape and row limit (card d4d3481e), owned by the strip's record mapper.
@@ -1134,7 +1135,7 @@ export const api = {
     ),
   // The freshness policy for this one lives in `workerDiffQuery` below — every consumer spreads that
   // rather than hand-writing the key/fetcher, so the cache entry is genuinely shared.
-  workerDiff: (sessionId: string, signal?: AbortSignal) => get<BranchDiff>(`/api/sessions/${sessionId}/diff`, signal),
+  workerDiff: (sessionId: string, signal?: AbortSignal) => getErr<BranchDiff>(`/api/sessions/${sessionId}/diff`, signal),
   // Human-initiated merge of a worker's branch — runs the daemon's fail-closed build gate then
   // merges (manager derived from the worker's parentSessionId server-side). `merged:null` (card
   // 361520a0, Half Four) is a THIRD state, distinct from `false` — the bounded wait ceiling was hit
@@ -1324,7 +1325,7 @@ export const api = {
     post<{ ok: boolean; pausedScopes: string[] }>("/api/orchestration/pause", scope ? { scope } : {}),
   resumeOrchestration: (scope?: string) =>
     post<{ ok: boolean; pausedScopes: string[] }>("/api/orchestration/resume", scope ? { scope } : {}),
-  killOrchestration: () => post<{ stopped: number }>("/api/orchestration/kill"),
+  killOrchestration: () => post<KillAnswer>("/api/orchestration/kill"),
 
   // --- Plain shell terminals (HUMAN-only; spawned via REST, never an MCP tool) ---
   terminals: (signal?: AbortSignal) => get<ShellTerminal[]>("/api/terminals", signal),

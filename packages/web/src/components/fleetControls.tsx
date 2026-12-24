@@ -5,7 +5,7 @@
 // @decision 7b893d54 — neither mount may hold paused-state of its own, Mission Control's own
 // pause/resume/kill cluster must not be lifted into this module (a source-text test pins its literals),
 // and the kill confirm counts live WORKERS because that is all the server actually stops.
-import { useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { UsageLimitsStatus } from "@loom/shared";
@@ -16,7 +16,10 @@ import { plural } from "../lib/atlasHome";
 import { isBailed, isRateLimited } from "../lib/fleet";
 import { useDismissable } from "../lib/useDismissable";
 import { clearHoldOutcome, type ClearHoldOutcome } from "../lib/usageHold";
-import { color, font } from "../theme";
+import { isUnanswered, killNotice, type KillResult } from "../lib/killNotice";
+import { color, font, fs, radius } from "../theme";
+
+const KILL_TITLE = "Hard-stop every live worker across every project, drop queued workers, and pause orchestration";
 
 /** Whether orchestration is paused DAEMON-WIDE — the same derivation the classic rail pill and Mission
  *  Control's own badge make, off the same shared `["orchStatus"]` entry. Exported because the Atlas
@@ -50,9 +53,54 @@ function useOrchestrationPauseWords(): { since: string; unreadable: string; mana
  * survive it — and then pauses orchestration globally. So the confirm counts live WORKERS. Naming a
  * larger set would be a confirm that lies about what the next click does.
  */
-function useLiveWorkerCount(): number {
+/** `null` when the session list is not loaded or its last read failed: an unknown count, never zero.
+ *  @decision aae153f4 — Kill all stays enabled on an unknown count; the daemon finds the processes itself. */
+function useLiveWorkerCount(): number | null {
   const sessions = useQuery({ queryKey: ["allSessions"], queryFn: ({ signal }) => api.allSessions(signal) });
-  return (sessions.data ?? []).filter((s) => s.role === "worker" && s.processState === "live").length;
+  if (!sessions.data || sessions.isError) return null;
+  return sessions.data.filter((s) => s.role === "worker" && s.processState === "live").length;
+}
+
+/** The last Kill all's outcome, held outside both mounts so each shows it until it is dismissed, also after
+ *  the pop-over that fired it has closed. */
+let lastKill: KillResult | null = null;
+/** Counts presses, so only the newest press's answer is shown however late an older one arrives. */
+let killPresses = 0;
+/** The shown clean note has been seen beside a standing pause. */
+let killSawPause = false;
+const killListeners = new Set<() => void>();
+function setKillResult(next: KillResult | null) {
+  lastKill = next;
+  killSawPause = false;
+  killListeners.forEach((notify) => notify());
+}
+function subscribeKill(notify: () => void) {
+  killListeners.add(notify);
+  return () => { killListeners.delete(notify); };
+}
+
+/** What the last Kill all did, or could not do. Every number in it is the daemon's answer. */
+function KillOutcome({ result, onDismiss }: { result: KillResult; onDismiss: () => void }) {
+  const notice = killNotice(result);
+  return (
+    <div role={notice.unfinished ? "alert" : "status"} data-testid="fleet-kill-result"
+      style={{
+        flexBasis: "100%", minWidth: 0, padding: "10px 12px", borderRadius: radius.base, fontSize: fs.sm, lineHeight: 1.5,
+        textAlign: "left", whiteSpace: "normal", overflowWrap: "anywhere",
+        ...(notice.unfinished ? { background: color.dangerSoft, color: color.dangerText } : { color: color.text2 }),
+      }}>
+      {notice.text}
+      {notice.details.length > 0 && (
+        <details style={{ marginTop: 6 }}>
+          <summary style={{ cursor: "pointer" }}>Details</summary>
+          {notice.details.map((line, i) => <div key={i}>{line}</div>)}
+        </details>
+      )}
+      <div style={{ marginTop: 6 }}>
+        <Button variant="ghost" data-testid="fleet-kill-dismiss" onClick={onDismiss}>Dismiss</Button>
+      </div>
+    </div>
+  );
 }
 
 /** What holds the usage limit, as far as the web can see. `unknown` = the latch read has not landed (or failed). */
@@ -152,12 +200,29 @@ export function FleetControls({ variant }: { variant: "bar" | "pop" }) {
   };
   const refreshSessions = () => qc.invalidateQueries({ queryKey: ["allSessions"] });
   const pause = useMutation({ mutationFn: () => api.pauseOrchestration(), onSuccess: refreshStatus });
+  const killResult = useSyncExternalStore(subscribeKill, () => lastKill);
+  const clean = !!killResult && !killNotice(killResult).unfinished;
+  // This mount's own latest press. It alone disarms this mount; the global number only picks the note.
+  const ownPress = useRef(0);
+  // A clean note says orchestration is paused: it shows only while it is, and is gone once the pause is
+  // lifted, here or elsewhere. A problem stays until it is dismissed.
+  useEffect(() => {
+    if (!clean) return;
+    if (paused) killSawPause = true;
+    else if (killSawPause) setKillResult(null);
+  }, [clean, paused, killResult]);
   const resume = useMutation({ mutationFn: () => api.resumeOrchestration(), onSuccess: refreshStatus });
   // killAllWorkers pauses globally as well as stopping the workers, so BOTH caches are invalidated —
   // the pill flips to "paused" off the same call that empties the fleet.
   const kill = useMutation({
     mutationFn: () => api.killOrchestration(),
-    onSuccess: () => { setArming(false); refreshStatus(); refreshSessions(); },
+    meta: { inlineError: true },
+    onMutate: () => { setKillResult(null); ownPress.current = ++killPresses; return ownPress.current; },
+    onSuccess: (answer, _v, press) => { if (press === killPresses) setKillResult({ answer }); },
+    onError: (e, _v, press) => {
+      if (press === killPresses) setKillResult({ error: e instanceof Error ? e.message : String(e), unanswered: isUnanswered(e) });
+    },
+    onSettled: (_a, _e, _v, press) => { if (press === ownPress.current) setArming(false); refreshStatus(); refreshSessions(); },
   });
 
   return (
@@ -170,7 +235,7 @@ export function FleetControls({ variant }: { variant: "bar" | "pop" }) {
 
       {paused ? (
         <Button variant="default" disabled={resume.isPending} data-testid="fleet-resume"
-          title="Resume orchestration daemon-wide" onClick={() => resume.mutate()}>
+          title="Resume orchestration daemon-wide. Queued workers start." onClick={() => resume.mutate()}>
           {resume.isPending ? "Resuming…" : "Resume"}
         </Button>
       ) : (
@@ -183,23 +248,29 @@ export function FleetControls({ variant }: { variant: "bar" | "pop" }) {
       {arming ? (
         <>
           <span className="loom-fleetctl-ask" data-testid="fleet-kill-ask">
-            Kill all {plural(liveWorkers, "live worker")}?
+            {liveWorkers === null ? "Kill all live workers?" : liveWorkers === 0 ? "No live worker shown. Run Kill all anyway?" : `Kill all ${plural(liveWorkers, "live worker")}?`}
           </span>
-          <Button variant="danger" className="loom-btn-dangerfill" disabled={kill.isPending} data-testid="fleet-kill-confirm"
-            title="Hard-stop every live worker across every project, and pause orchestration"
+          {/* Never disabled while a kill runs: one that hangs must not stop the owner pressing again. */}
+          <Button variant="danger" className="loom-btn-dangerfill" data-testid="fleet-kill-confirm"
+            title={KILL_TITLE}
             onClick={() => kill.mutate()}>
             {kill.isPending ? "Killing…" : "Confirm"}
           </Button>
-          <Button disabled={kill.isPending} data-testid="fleet-kill-cancel"
-            onClick={() => setArming(false)}>Cancel</Button>
+          <Button data-testid="fleet-kill-cancel" onClick={() => setArming(false)}>Cancel</Button>
         </>
       ) : (
-        <Button variant="danger" disabled={liveWorkers === 0} data-testid="fleet-kill"
-          title={liveWorkers === 0
-            ? "No live worker to stop — Pause is the control for holding the fleet"
-            : "Hard-stop every live worker across every project, and pause orchestration"}
+        // @decision aae153f4 — never disabled on the page's count: a bar can still be owed with no live worker.
+        <Button variant="danger" data-testid="fleet-kill" title={KILL_TITLE}
           onClick={() => setArming(true)}>Kill all</Button>
       )}
+
+      {(arming || paused) && (
+        <span data-testid="fleet-queue-note" style={{ flexBasis: "100%", fontSize: fs.sm, color: color.text3 }}>
+          {arming ? "Kill all also pauses orchestration, drops queued workers and cancels the timed resume of parked workers." : "Resume starts any queued workers."}
+        </span>
+      )}
+
+      {killResult && <KillOutcome result={killResult} onDismiss={() => setKillResult(null)} />}
     </div>
   );
 }
@@ -277,10 +348,10 @@ export function OrchestrationChip() {
                 "global". Stated here because a destructive control that overstates its reach is
                 exactly as misleading as one that understates it. */}
             <BandFoot>
-              Clearing the hold drops the global <code style={{ color: color.text2, fontFamily: font.mono }}>worker_spawn</code> latch
-              without touching a session. <b style={{ color: color.text2 }}>Kill all</b> hard-stops every live
-              WORKER across every project and pauses orchestration — a manager, the Platform Lead and a
-              Companion are left running.
+              Clearing the usage hold drops the global <code style={{ color: color.text2, fontFamily: font.mono }}>worker_spawn</code> latch,
+              resumes the parked sessions and lets their queued workers start. <b style={{ color: color.text2 }}>Kill all</b> hard-stops
+              every live WORKER across every project, drops queued workers and pauses orchestration — a manager,
+              the Platform Lead and a Companion are left running.
             </BandFoot>
           </div>
         </div>

@@ -3745,6 +3745,8 @@ button.loom-kpi.is-open {
 .loom-fleetbar {
   /* NOT a band column: the band's fixed 320px would leave a single control row in a tall box. */
   height: auto;
+  /* Nor its 320px cap, which cut a kill-all's alert and its Dismiss button off at phone width. */
+  max-height: none;
   padding: 9px 12px;
 }
 .loom-fleetbar-row {

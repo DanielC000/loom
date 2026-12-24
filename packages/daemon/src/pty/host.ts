@@ -17775,6 +17775,11 @@ export class PtyHost {
     return this.findAnyLive(sessionId)?.alive ?? false;
   }
 
+  /** Session ids of the live worker processes, claude and codex, from memory alone (the kill-all's list). */
+  liveWorkerIds(): string[] {
+    return [...this.live, ...this.liveCodex].filter(([, l]) => l.alive && l.role === "worker").map(([id]) => id);
+  }
+
   /**
    * Opaque identity of the session's CURRENT live incarnation (the `Live`/`CodexLive` object itself — every
    * spawn mints a new one), or `null` when none is alive. A caller that stops a session and must tell

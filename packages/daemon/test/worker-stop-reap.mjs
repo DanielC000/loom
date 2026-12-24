@@ -97,7 +97,8 @@ try {
 
     const reapCalls = [];
     const sessions = new SessionService(db, {
-      stop() {}, isAlive() { return false; }, enqueueStdin() {}, getPid: () => undefined,
+      // These workers are live: the kill-all counts a stop only when a process stands behind the row.
+      stop() {}, isAlive() { return true; }, liveWorkerIds: () => [], enqueueStdin() {}, getPid: () => undefined,
     }, new OrchestrationControl(), {
       reapWorktreeProcesses: async (worktreePath) => { reapCalls.push(worktreePath); return { killedPids: [] }; },
     });

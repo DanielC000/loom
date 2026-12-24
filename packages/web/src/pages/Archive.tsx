@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ArchivedSessionListItem } from "@loom/shared";
-import { api } from "../lib/api";
+import { api, orchStatusQuery } from "../lib/api";
 import { useActiveProject } from "../lib/activeProject";
 import { TranscriptPane } from "../components/TranscriptPane";
 import { ContextUsage } from "../components/fleet";
@@ -63,6 +63,11 @@ export default function Archive() {
     refetchInterval: (q) => ((q.state.data?.pages.length ?? 1) <= 1 ? 4000 : false),
   });
 
+  // Deleting the last session of a paused manager lifts that manager's pause, so say it while one stands.
+  const orch = useQuery({ ...orchStatusQuery() });
+  const managerPause = (orch.data?.pausedScopes ?? []).some((s) => s !== "global");
+  const deleteQuestion = "Permanently delete this archived session and its transcript snapshot? This cannot be undone."
+    + (managerPause ? " A manager is paused: deleting the last session of that manager also lifts its pause." : "");
   const invalidate = () => {
     ARCHIVE_INVALIDATE_KEYS.forEach((queryKey) => qc.invalidateQueries({ queryKey }));
   };
@@ -120,7 +125,7 @@ export default function Archive() {
             <TreeNodeView key={n.session.id} node={n} forceOpen={searching}
               sessionId={sessionId} onSelect={setSessionId}
               onRestore={(id) => restore.mutate(id)} restoring={restore.isPending}
-              onDelete={(id) => { if (window.confirm("Permanently delete this archived session and its transcript snapshot? This cannot be undone.")) del.mutate(id); }}
+              onDelete={(id) => { if (window.confirm(deleteQuestion)) del.mutate(id); }}
               deleting={del.isPending} />
           ))}
           {hasMore && (

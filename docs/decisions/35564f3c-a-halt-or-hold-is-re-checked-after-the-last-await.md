@@ -18,7 +18,7 @@
 
 **Explicit `worker_resume` / `worker_unpark` in flight.** It awaits the plan and the branch check, then lifts the stop's retirement, so a kill-all landing inside it was undone. It now snapshots the count on entry and refuses (`killed`) right before `resume()`, leaving the worker as the kill left it.
 
-**Kill-all's own reach.** It also retires every exited worker that an automatic path would still resume: parked, a pending wake (the wake ignores a pause for an unparked worker), an open crash-recovery episode (the watcher runs once the pause lifts; a closed episode is not barred), or in the resume set of a boot that has not resumed yet (`expectBootResume`, called before listen; nothing in the DB names that set). The candidates come from those sources, not from the session list: an exited worker is normally archived, and every automatic resume un-archives it. Already-retired, superseded and merged rows, other roles, and workers with none of those four are left alone. Both boot paths honour it because `resume()` reads the bar live. An explicit `worker_resume` or an owner resume still works.
+**Kill-all's own reach.** It also retires every exited worker that an automatic path would still resume: parked, a pending wake (the wake ignores a pause for an unparked worker), an open crash-recovery episode (the watcher runs once the pause lifts; a closed episode is not barred), or in the resume set of a boot that has not resumed yet (`expectBootResume`, called before listen; nothing in the DB names that set). The candidates come from those sources, not from the session list: an exited worker is normally archived, and every automatic resume un-archives it. Already-retired and superseded rows, other roles, and workers with none of those four are left alone (a merge alone does not exempt: `aae153f4`). Both boot paths honour it because `resume()` reads the bar live. An explicit `worker_resume` or an owner resume still works.
 
 **Nothing that can fail stands before the bar.** Order: pause, count, stop and bar the live workers, issue their gate cancels, then select and bar the exited ones. Each source, each row in a source, each stop and each retire is guarded on its own; a row that cannot be judged is barred. What could not be done is logged and returned as `incomplete` by the kill route, which still succeeds. The gate cancels are issued before the selection but awaited after it: an await in between would let a wake tick or a boot resume bring an exited worker up before it is barred.
 
@@ -35,8 +35,6 @@
 - A boot resume refused by the bar is still reported as a failed resume (the boot summary and the fleet-resume failure page).
 - An event trigger or poll job that targets a long-exited worker session with none of the four sources above is not barred.
 - The boot resume set is filled by one line in `index.ts` that no test executes.
-- The web kill button does not show `incomplete`.
-- If the session list itself cannot be read, the kill fails as a whole (the pause and the count are already set).
 - A gate held by an exited worker that was already barred before the kill is not cancelled by it.
 - After the late check the spawn reaches `pty.spawn` synchronously, so a later kill sees the row. That a hard stop takes effect on a just-spawned Windows pty (deferred connect) is **unverified**: no hermetic test covers it.
 - A killed recycle does not restore the predecessor's usage-limit park; a parked exited row could be resumed by the rate-limit machinery.

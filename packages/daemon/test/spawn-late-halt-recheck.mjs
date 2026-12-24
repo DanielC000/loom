@@ -483,17 +483,20 @@ for (const [name, p] of Object.entries(paths)) {
   // Rows no automatic path would pick up, or that are already closed out, are left alone.
   const idle = (await exitedWorker("XU-idle")).w;
   const merged = (await exitedWorker("XU-merged")).w;
-  wake(merged.id);
+  // As a landing leaves it: merged and retired. A merge alone no longer exempts (the owner can resume it).
   db.appendEvent({ id: randomUUID(), ts: now, managerSessionId: "mgr", workerSessionId: merged.id, taskId: merged.taskId, kind: "merge_done", detail: {} });
+  db.appendEvent({ id: randomUUID(), ts: now, managerSessionId: "mgr", workerSessionId: merged.id, taskId: merged.taskId, kind: "worker_retired", detail: { reason: "merge_confirm" } });
+  wake(merged.id);
   const old = (await exitedWorker("XU-superseded")).w;
   wake(old.id);
   db.insertSession({ ...db.getSession(old.id), id: randomUUID(), processState: "exited", recycledFrom: old.id, archivedAt: now });
   manager("mgrIdle", { processState: "exited" });
   wake("mgrIdle");
   await kill();
-  for (const [tag, id] of [["a worker with nothing to resume it", idle.id], ["a merged worker", merged.id], ["a superseded worker", old.id], ["a manager", "mgrIdle"]]) {
+  for (const [tag, id] of [["a worker with nothing to resume it", idle.id], ["a superseded worker", old.id], ["a manager", "mgrIdle"]]) {
     check(`(XU) ${tag} is not retired`, !db.listEventsForWorker(id).some((e) => e.kind === "worker_retired"));
   }
+  check("(XU) a merged worker the landing already retired gets no second bar", db.listEventsForWorker(merged.id).filter((e) => e.kind === "worker_retired").length === 1);
   check("(XU) archived rows stay archived", !!db.getSession(idle.id).archivedAt);
   await reset();
 }

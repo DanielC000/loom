@@ -1242,9 +1242,20 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   // --- Orchestration safety rails (§17a): pause/kill switch + status. These gate worker_spawn
   // (server-side, in spawnWorker); kill also hard-stops in-flight workers. scope = "global"
   // (default) or a manager session id. ---
-  app.post("/api/orchestration/pause", async (req) => {
-    const { scope } = (req.body as { scope?: string }) ?? {};
-    const warnings = deps.control.pause(scope ?? "global") ?? [];
+  // A mistyped id must not look like a real pause. A lookup that fails lets the pause through.
+  const namesNoSession = (scope: string): boolean => {
+    try {
+      if (deps.control.standingPauses(scope).some((p) => p.scope !== "global")) return false;
+      return !deps.db.getSession(scope);
+    } catch { return false; }
+  };
+  app.post("/api/orchestration/pause", async (req, reply) => {
+    // It is a brake: an omitted or null scope means everything, decided before any lookup.
+    const scope = (req.body as { scope?: string | null } | null)?.scope ?? "global";
+    if (scope !== "global" && namesNoSession(scope)) {
+      return reply.code(404).send({ error: `no session ${scope}: nothing was paused` });
+    }
+    const warnings = deps.control.pause(scope) ?? [];
     return { ok: true, pausedScopes: deps.control.pausedScopes(), ...(warnings.length > 0 ? { warning: warnings.join(" ") } : {}) };
   });
   app.post("/api/orchestration/resume", async (req) => {
@@ -1254,8 +1265,10 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   });
   app.post("/api/orchestration/kill", async () => {
     const incomplete: string[] = [];
-    const stopped = await deps.sessions.killAllWorkers(incomplete);
-    return incomplete.length > 0 ? { stopped, incomplete } : { stopped }; // incomplete: a bar that could not be placed
+    const report: { listUnread?: boolean } = {};
+    const stopped = await deps.sessions.killAllWorkers(incomplete, report);
+    // incomplete: a step that could not be done; listUnread: the session list itself could not be read
+    return incomplete.length > 0 ? { stopped, incomplete, ...report } : { stopped };
   });
   app.get("/api/orchestration/status", async () => ({
     ...pauseStatus(),

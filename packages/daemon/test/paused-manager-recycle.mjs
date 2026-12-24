@@ -209,12 +209,18 @@ for (const [tag, pick] of [["D root", (g) => g.m1], ["D middle", (g) => g.m2], [
     control.wasPausedAt(cur, Date.now()); control.pausedScopes();
   });
   check("(N) isPaused, wasPausedAt and pausedScopes read nothing", onRead === 0, onRead);
-  const real = db.listAllSessions;
-  let atSelection;
-  db.listAllSessions = () => { atSelection ??= reads; return real.call(db); };
+  // Whom to stop comes from the pty host's memory, so the stop must be sent before any session row is read.
+  const { P: NP, m1: nMgr } = world();
+  await svc.spawnWorker(nMgr, { agentId: `${NP}-dev`, kickoffPrompt: "go" });
+  let atStop, statements = 0, statementsAtStop;
+  const prepare = db.db.prepare.bind(db.db);
+  db.db.prepare = (sql) => { statements++; return prepare(sql); };
+  host.stop = (...a) => { atStop ??= reads; statementsAtStop ??= statements; return Host.prototype.stop.apply(host, a); };
   await counting(() => svc.killAllWorkers());
-  delete db.listAllSessions;
-  check("(N) a kill-all reads no session row before it selects who to stop", atSelection === 0, atSelection);
+  delete host.stop;
+  delete db.db.prepare;
+  check("(N) a kill-all reads no session row before its first stop", atStop === 0, atStop);
+  check("(N) and prepares no database statement at all before it", statementsAtStop === 0 && statements > 0, { statementsAtStop, statements });
   delete control.statusChangeListener;
   clearPauses();
 }
