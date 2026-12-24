@@ -76,9 +76,10 @@ for (const op of OPS) {
   resolveA(s.wt);
   const r = await createWorktree(s.repo, "pIPO", s.task, noProvision);
   check("(0-ahead control) ordinary edits are still discarded and reported", r.cutBaseAdvanced === true && /a\.txt/.test(r.discardedOnRecut?.statusSummary ?? "") && fs.readFileSync(path.join(s.wt, "a.txt"), "utf8") === "main-a\n");
-  // With no operation open the reused-dirty kickoff does offer a revert; it must not recurse into submodules.
-  check("(0-ahead control) the offered revert does not recurse into submodules",
-    promptFor(s, { reusedDirtyWorktree: { statusSummary: " M a.txt", fileCount: 1, truncated: false } }).includes("Finish that work if it's good, or revert it (`git -c submodule.recurse=false checkout .` / `git clean -fd`) before any new edits."));
+  // With no operation open the reused-dirty kickoff does offer a way to settle: by name, never a whole-tree discard.
+  const settle = promptFor(s, { reusedDirtyWorktree: { statusSummary: " M a.txt", fileCount: 1, truncated: false } });
+  check("(0-ahead control) the leftover files are settled by name, after checking for links",
+    /undo or delete the rest file by file, by name/.test(settle) && /is a link/.test(settle) && !/checkout \.|git clean/.test(settle));
 }
 
 // ── controls: the merge Loom starts itself is still aborted on conflict, and still lands when clean ─

@@ -805,6 +805,18 @@ function invokeTreeDeathSettledSafely(onTreeDeathSettled: ((confirmed: boolean) 
   }
 }
 
+/** A git that ran and exited non-zero, carrying its exit code: for the commands where the code is an ANSWER
+ *  (`merge-tree`'s 1 = conflict). simple-git raises only when stderr has text, and drops the code. */
+function gitExitError(detail: string, code: number | null, stdout: string): Error {
+  return Object.assign(new Error(detail), { gitExitCode: code, gitStdout: stdout });
+}
+
+/** The exit of an error from {@link killableCanonicalRaw}, or `undefined` for any other failure. */
+export function gitExitOf(e: unknown): { code: number; stdout: string } | undefined {
+  const { gitExitCode, gitStdout } = e as { gitExitCode?: unknown; gitStdout?: unknown };
+  return typeof gitExitCode === "number" && typeof gitStdout === "string" ? { code: gitExitCode, stdout: gitStdout } : undefined;
+}
+
 /** The pre-1718416d direct-spawn path (now also the per-call fallback {@link rawViaWinJobLauncher}
  *  reaches for on a launcher-side refusal — see that function's own doc). This is what runs on every
  *  platform when the win32 launcher is unavailable OR its own git resolution came up empty.
@@ -857,7 +869,7 @@ function rawViaDirectSpawn(
         signal.removeEventListener("abort", onAbort);
         if (code === 0) { resolve(stdout); return; }
         const detail = [stderr.trim(), stdout.trim()].filter(Boolean).join("\n") || `git ${rawArgs.join(" ")} exited with code ${code}`;
-        reject(new Error(detail));
+        reject(gitExitError(detail, code, stdout));
         return;
       }
       settled = true;
@@ -1001,7 +1013,7 @@ function rawViaWinJobLauncher(
         // nit — this comment used to cite the retired 214/215 codes); see this function's own doc.
         if (code === 0) { resolve(stdout); return; }
         const detail = [stderr.trim(), stdout.trim()].filter(Boolean).join("\n") || `git ${rawArgs.join(" ")} exited with code ${code}`;
-        reject(new Error(detail));
+        reject(gitExitError(detail, code, stdout));
         return;
       }
       void (async () => {

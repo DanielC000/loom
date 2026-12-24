@@ -4032,6 +4032,8 @@ export class OrchestrationMcpRouter {
           "`discardedOnRecutWarning`. The opposite of REUSED-DIRTY-WORKTREE (the two never overlap): that work " +
           "SURVIVED and needs reconciling; this work is GONE. The kickoff already carries the fact. Absent for " +
           "a fresh, reattached-branch-only, already-clean, or >0-ahead recovery worktree (never recut). " +
+          "If the reset would destroy something no commit holds, or Loom cannot read what it would destroy, it is not run: `recutBlocked:{why,remedy}` plus " +
+          "`recutBlockedWarning` (a branch behind the mainline says it in `staleBaseWarning` instead). " +
           "STALE BRANCH BASE: when the spawn reused a task branch with prior-session commits whose base fell " +
           "behind the mainline, Loom first tries a CLEAN auto-forward (merging the mainline in, never a rebase, " +
           "never past a conflict); on success nothing is surfaced. Otherwise the result carries " +
@@ -4164,8 +4166,13 @@ export class OrchestrationMcpRouter {
           const stale = worker.staleBase
             ? {
                 staleBase: worker.staleBase,
-                staleBaseWarning: `heads up: this branch's base is ${worker.staleBase.behindBy} commit(s) behind the current mainline (forked at ${worker.staleBase.baseSha}) and ${worker.inProgress ? "was not auto-forwarded" : "a clean auto-forward wasn't possible"} — the worker's kickoff already says what to do, but factor it into your review.`,
+                staleBaseWarning: `heads up: this branch's base is ${worker.staleBase.behindBy} commit(s) behind the current mainline (forked at ${worker.staleBase.baseSha}) and ${worker.inProgress ? "was not auto-forwarded" : "a clean auto-forward wasn't possible"} — the worker's kickoff already says what to do, but factor it into your review.` +
+                  (worker.staleBase.notForwarded ? ` Not merged because ${worker.staleBase.notForwarded.why}. ${worker.staleBase.notForwarded.remedy}` : ""),
               }
+            : {};
+          // Additive-only — a re-cut Loom refused on a branch that is not behind main (behind, `stale` says it).
+          const recut = worker.recutBlocked
+            ? { recutBlocked: worker.recutBlocked, recutBlockedWarning: `heads up: Loom did not reset this reused worktree because ${worker.recutBlocked.why}. ${worker.recutBlocked.remedy} The worker's kickoff says the same.` }
             : {};
           // Additive-only — present only when a git operation is open (or unreadable) in the reused worktree.
           const openOp = worker.inProgress
@@ -4189,7 +4196,7 @@ export class OrchestrationMcpRouter {
           // A cache hit's `worker.capacity` is the snapshot taken at the ORIGINAL settle (possibly for a
           // predecessor manager id), so re-read it live for this caller.
           const capacity = r.cacheHit ? (sessions.getWorkerCapacity?.(managerSessionId) ?? worker.capacity) : worker.capacity;
-          return ok({ workerSessionId: worker.id, branch: worker.branch, worktreePath: worker.worktreePath, ...shipped, ...dirty, ...setAside, ...discarded, ...stale, ...openOp, ...review, ...harnessSkipped, ...reused, capacity });
+          return ok({ workerSessionId: worker.id, branch: worker.branch, worktreePath: worker.worktreePath, ...shipped, ...dirty, ...setAside, ...discarded, ...stale, ...recut, ...openOp,...review, ...harnessSkipped, ...reused, capacity });
         } catch (e) {
           // Other refusals (paused / over-cap / bad task) stay a bare { error } string — same envelope as
           // the sibling lifecycle tools.

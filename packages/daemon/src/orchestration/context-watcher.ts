@@ -908,8 +908,8 @@ export class ContextWatcher {
     const msg =
       `Your context is at ~${pct}%, near exhaustion (auto-compact is OFF). This interrupt may have landed ` +
       `mid-edit or mid-tool-call: first finish or safely abandon the current edit (reconcile your working ` +
-      `tree if you were mid-edit; do not start anything new). Then commit your work as a NEW commit (never ` +
-      `amend), worker_report status progress with where you are, then STOP and wait for your manager.`;
+      `tree if you were mid-edit; do not start anything new). Then commit your own files, by name, as a NEW commit ` +
+      `(never amend), worker_report status progress with where you are, then STOP and wait for your manager.`;
 
     const outcome = this.deps.workerContextInterrupt(w.id, msg);
     if (!outcome.fired) {

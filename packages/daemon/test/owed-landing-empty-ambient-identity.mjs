@@ -28,6 +28,8 @@ const SETUP_ID_ARGV = ["-c", "user.email=oleai@loom", "-c", "user.name=oleai"]; 
 // different file. Every setup commit uses the scoped ID above, before any ambient env is touched.
 const repo = mkdtempManaged("loom-oleai-");
 execFileSync("git", ["init", "-q"], { cwd: repo });
+// The test later switches the system config off: a CRLF checkout made under it would then read as edited.
+execFileSync("git", ["config", "core.autocrlf", "false"], { cwd: repo });
 fs.writeFileSync(path.join(repo, "base.txt"), "base\n");
 execFileSync("git", ["add", "-A"], { cwd: repo });
 execFileSync("git", [...SETUP_ID_ARGV, "commit", "-q", "-m", "base"], { cwd: repo });

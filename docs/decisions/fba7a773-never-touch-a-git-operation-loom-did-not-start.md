@@ -15,7 +15,7 @@
 - `--quit` is never offered as a way to finish an operation: the remedy names continue and `--abort` first, because `--quit` can leave new commits only on a detached HEAD or forget the remaining picks and patches.
 - A `.git` naming a git dir that is PROVABLY gone is "no operation", because the state lived there: the file names `<common>/worktrees/<id>`, `<common>` and `<common>/worktrees` both list, that entry is `ENOENT`, and no entry under `worktrees/` has a `gitdir` file pointing back at this worktree (an entry that cannot be read could be that one). So a wedged half-removal can finish. Anything less certain (a missing common dir such as an unplugged drive, a missing `worktrees` folder, another pointer, another error) stays `unreadable`. Git removes `worktrees` with its last entry, so a repo's only worktree stays retained in this state. The separate uncommitted-files check is unaffected and still retains on an unreadable status.
 - Codex auto-commit: skipped, and the reason is reported.
-- After a failed merge, `--abort` runs only when `MERGE_HEAD` holds this call's main sha and git's (C-locale) error is not "You have not concluded ..." / "you have unmerged files". A failed `MERGE_HEAD` read is retried once.
+- After a failed merge, `--abort` runs only when `MERGE_HEAD` holds this call's main sha and git's (C-locale) error is not "You have not concluded ..." / "you have unmerged files". A failed `MERGE_HEAD` read is retried once. It also does not run when files are staged that the previewed merge does not hold, or that cannot be read (card `6e50f704`). A conflict is found by a preview and starts no merge at all.
 
 ## Remaining window
 

@@ -1005,6 +1005,21 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
+  // card 6e50f704: many real-git worktrees each; measured solo once, one host: 162s, 94s, 87s, 76s, 69s
+  "worktree-forward-confirm": 400_000,
+  "worktree-forward-submodule-advice": 520_000, // many submodule worktrees and confirms; solo 231s once, one host
+  "worktree-forward-submodule-nested": 250_000, // nested submodule worktrees; solo 110s once, one host
+  "worktree-forward-edges": 230_000,
+  "worktree-forward-failed-merge": 650_000, // many forwards and confirms; solo 312s once, one host
+  "worktree-restore-over-folder": 170_000, // several re-cuts and forwards per layout; solo 68s once, one host
+  "worktree-preflight-odd-names": 700_000, // some 60 real worktrees; solo 330s once, one host
+  "worktree-recut-unheld": 340_000, // many re-cuts, forwards and submodule worktrees; solo 151s once, one host
+  "worktree-forward-held": 210_000,
+  "worktree-forward-staged-advice": 250_000, // 11 real worktrees, each followed to the landing; solo 94s once, one host
+  "worktree-forward-clean-only": 320_000, // solo 128s once; 161s of the former 180s under three lanes
+  "worktree-forward-review": 240_000, // solo 96s once; killed at the 120s default under three lanes
+  "worktrees": 270_000, // solo 111s once; 119s of the 120s default under three lanes
+  "worktree-forward-links": 170_000,
   "git-toplevel-redirect": 180_000, // card e96aebf2: runs every remedy command with real git; measured solo 42-86s (one win32 host, one lane)
   "git-toplevel-gone": 250_000, // card e96aebf2: many real-git vault shapes per stale pointer; measured solo 103-117s (one win32 host, one lane)
   "provision-npmrc": 150_000, // card 2f677d51: fake-manager runs plus rows that wait out the read gate's 10s bound; measured solo 59s (n=1, one win32 host) — ~2.5x that

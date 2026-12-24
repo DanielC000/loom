@@ -2,7 +2,7 @@ import type { SimpleGit } from "simple-git";
 import { withTimeout, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, describeGitFailure, canonicalFailureMessage, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, quoteUntrustedText } from "./bounded.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
 import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError } from "./repo-lock.js";
-import { findLandedSquashCommit, changedPathSetDigest, parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, type GateDirtyEntries,verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
+import { findLandedSquashCommit, mergeTreeVerdict, changedPathSetDigest,parseLoomTrailerBlock, checkCutBaseAncestry, resolveBranchTipChecked, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, type GateDirtyEntries,verifyCommitParentAndTree, verifyLoomTrailersExactAndReadable, matchReservedLoomTrailerLine, stripReservedLoomTrailerLines, predictGitCleanupWhitespace, type MergeEmptyKind, type WorktreeGateStamp, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts } from "./worktrees.js";
 import { readHeadShaAndBranch } from "./mainline-watch.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit } from "../vault/versioner.js";
@@ -305,23 +305,22 @@ interface LandResult {
  * (introduced `--write-tree`; the owner's host is 2.47, CI is `ubuntu-latest` — both well above the
  * floor); an older git's "unknown option" error is a real git error here, already fails closed below.
  */
-async function landedTreeDivergesFromExpected(
-  git: Pick<SimpleGit, "raw">, batchHeadBefore: string, branchTip: string, landedSha: string, timeoutMs: number,
+export async function landedTreeDivergesFromExpected(
+  git: Pick<SimpleGit, "raw">, cwd: string, batchHeadBefore: string, branchTip: string, landedSha: string, timeoutMs: number,
+  opts: { repoPath?: string; gitFactory?: BatchGitDeps["gitFactory"] } = {},
 ): Promise<{ paths: string[]; conflict?: undefined; error?: undefined } | { paths?: undefined; conflict: true; error?: undefined } | { paths?: undefined; conflict?: undefined; error: ReturnType<typeof describeGitFailure> }> {
-  let mergeTreeOut: string[];
+  let preview: { tree: string; conflict: boolean };
   try {
-    mergeTreeOut = (await withTimeout(
-      git.raw(["merge-tree", "--write-tree", batchHeadBefore, branchTip]),
-      timeoutMs, "git merge-tree --write-tree (batch land, content-check)",
-    )).trim().split(/\r?\n/).filter(Boolean);
+    preview = await mergeTreeVerdict(cwd, ["merge-tree", "--write-tree", batchHeadBefore, branchTip], timeoutMs, "git merge-tree --write-tree (batch land, content-check)",
+      { repoPath: opts.repoPath ?? cwd, gitFactory: opts.gitFactory });
   } catch (e) {
     // @decision 2968815c — `error` carries a classified describeGitFailure(e) result (never a bare
     // `.message`), so the caller can render it through canonicalFailureMessage and a CanonicalGitRefusal's
     // guidance survives this render too.
     return { error: describeGitFailure(e) };
   }
-  if (mergeTreeOut.length !== 1 || !/^[0-9a-f]{40,64}$/.test(mergeTreeOut[0]!)) return { conflict: true };
-  const expectedTree = mergeTreeOut[0]!;
+  if (preview.conflict) return { conflict: true };
+  const expectedTree = preview.tree;
   let landedTree: string;
   try {
     // @decision 868e0135 — `--end-of-options` before landedSha: a resolved sha, but round-2 CR retracted the compound-suffix exemption this relied on.
@@ -1129,7 +1128,7 @@ async function landBranchCommitsIndividually(
   // the 3-way merge absorbs an ordinary rename-following cherry-pick (batch-merge-robustness.mjs (7e))
   // without mistaking it for a divergence. Do not reintroduce the gate without re-proving (7e) RED first.
   {
-    const divergence = await landedTreeDivergesFromExpected(git, batchHeadBefore, branchTip, landedSha, timeoutMs);
+    const divergence = await landedTreeDivergesFromExpected(git, batchWorktreePath, batchHeadBefore, branchTip, landedSha, timeoutMs, { repoPath, gitFactory: deps.gitFactory });
     if (divergence.error !== undefined) {
       await rollback();
       // @decision 2968815c — divergence.error is already a describeGitFailure(e) result; route it

@@ -44,6 +44,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { mkdtempManaged } from "./_tmp-fixture.mjs";
+import { preflightAnswer } from "./_preflight-answers.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distGitDir = path.join(__dirname, "..", "dist", "git");
@@ -110,6 +111,8 @@ function makeFakeGit({ mergeError, conflicted = false }) {
   return (cwd, _ms) => ({
     async raw(args) {
       const a = Array.isArray(args) ? args : [args];
+      const pre = preflightAnswer(a, { main: HEAD_SHA, head: HEAD_SHA });
+      if (pre !== undefined) return pre;
       if (a[0] === "rev-parse" && a.includes("HEAD") && !a.includes("-q")) return `${HEAD_SHA}\n`;
       if (a[0] === "rev-parse" && a.includes("-q")) throw new Error("fatal: needed a single revision"); // MERGE_HEAD/HEAD^2: always "absent"
       // A conflicted merge leaves a real MERGE_HEAD behind; without it the abort is rightly withheld (card fba7a773).
@@ -185,6 +188,8 @@ function makeLandedFakeGit(mergeHeadSequence) {
   return (_p, _ms) => ({
     async raw(args) {
       const a = Array.isArray(args) ? args : [args];
+      const pre = preflightAnswer(a, { main: HEAD_SHA, head: HEAD_SHA });
+      if (pre !== undefined) return pre;
       if (a[0] === "rev-parse" && a.includes("HEAD") && !a.includes("-q")) return `${HEAD_SHA}\n`;
       if (a[0] === "merge-base") {
         mergeBaseCalls++;
@@ -243,6 +248,8 @@ async function runLanded(tag, mergeHeadSequence) {
   const g = (_p, _ms) => ({
     async raw(args) {
       const a = Array.isArray(args) ? args : [args];
+      const pre = preflightAnswer(a, { main: HEAD_SHA, head: HEAD_SHA });
+      if (pre !== undefined) return pre;
       if (a[0] === "rev-parse" && a.includes("HEAD") && !a.includes("-q")) return `${HEAD_SHA}\n`;
       if (a[0] === "rev-parse" && a.includes("-q")) throw new Error("fatal: needed a single revision");
       if (a[0] === "merge-base") throw new Error("fake: no merge-base (never landed)");
@@ -257,6 +264,7 @@ async function runLanded(tag, mergeHeadSequence) {
   });
   const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, inProgressGitFactory: realProbe,gitFactory: g });
   check("(dirty worktree) ok:false", r.ok === false);
+  check("(dirty worktree) refused for the uncommitted file, not for anything else", r.ok === false && r.blocked?.cause === "uncommitted");
   check("(dirty worktree) dirtyWorktree:true", r.ok === false && r.dirtyWorktree === true);
   check("(dirty worktree) transient is NOT set (dirt is its own distinct classification)", r.ok === false && !r.transient);
   check("(dirty worktree) conflict is NOT set (git refused before touching the index, never produced unmerged paths)", r.ok === false && !r.conflict);
@@ -269,6 +277,8 @@ async function runLanded(tag, mergeHeadSequence) {
   const g = (_p, _ms) => ({
     async raw(args) {
       const a = Array.isArray(args) ? args : [args];
+      const pre = preflightAnswer(a, { main: HEAD_SHA, head: HEAD_SHA });
+      if (pre !== undefined) return pre;
       if (a[0] === "rev-parse" && a.includes("HEAD") && !a.includes("-q")) return `${HEAD_SHA}\n`;
       if (a[0] === "rev-parse" && a.includes("-q")) throw new Error("fatal: needed a single revision");
       if (a[0] === "merge-base") throw new Error("fake: no merge-base (never landed)");
@@ -299,37 +309,8 @@ async function runLanded(tag, mergeHeadSequence) {
   check("(dirty worktree, REAL git) transient is NOT set", r.ok === false && !r.transient);
 }
 
-// ── DIRTY + CONFIRMED-KILL TIMEOUT (round 3, item 1): the SAME pre-existing dirt, but the merge call
-// itself fails with a confirmed-kill-timeout-shaped error instead of the ort overwrite refusal. Must NOT
-// classify dirtyWorktree (a plain "commit" is wrong advice when the interrupted merge may have folded
-// partial residue into that same dirt) — falls through to the ordinary residue/transient handling, which
-// must never mention "commit" either.
-{
-  const { repo, wt } = makeRepoAndWorktree("dirty-timeout");
-  const g = (_p, _ms) => ({
-    async raw(args) {
-      const a = Array.isArray(args) ? args : [args];
-      if (a[0] === "rev-parse" && a.includes("HEAD") && !a.includes("-q")) return `${HEAD_SHA}\n`;
-      if (a[0] === "rev-parse" && a.includes("-q")) throw new Error("fatal: needed a single revision");
-      if (a[0] === "merge-base") throw new Error("fake: no merge-base (never landed)");
-      if (a[0] === "config") throw new Error("fake: no identity configured");
-      if (a.includes("status")) return " M f.txt\0"; // dirty BEFORE the attempt, same as the plain dirty scenario
-      if (a[0] === "ls-files") return "";
-      if (a.includes("diff")) return "";
-      if (a.includes("merge") && a.includes("--no-edit")) throw new Error("git merge main into worktree exceeded 50ms (hung git child?)");
-      if (a.includes("merge") && a.includes("--abort")) return "";
-      throw new Error(`fake git: unhandled args ${JSON.stringify(a)}`);
-    },
-  });
-  const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 50, inProgressGitFactory: realProbe,gitFactory: g });
-  check("(dirty + confirmed-kill timeout) ok:false", r.ok === false);
-  check("(dirty + confirmed-kill timeout) dirtyWorktree is NOT set (round 3: timeout wins over pre-existing dirt)", r.ok === false && !r.dirtyWorktree);
-  check("(dirty + confirmed-kill timeout) transient:true (falls through to the ordinary confirmed-kill handling)", r.ok === false && r.transient === true);
-  check("(dirty + confirmed-kill timeout) residuePossible:true (the usual confirmed-kill residue note)", r.ok === false && r.residuePossible === true);
-  // Word-boundary, not a bare substring match: "uncommitted" legitimately contains "commit" and must not
-  // false-positive this check.
-  check("(dirty + confirmed-kill timeout) reason never advises 'commit' — residue may need more than that", r.ok === false && !/\bcommit\b/i.test(r.reason ?? ""));
-}
+// A dirty tree never reaches `git merge` (card 6e50f704), so a timeout on an already-dirty tree can no longer
+// happen: the refusal above is the whole of that case.
 
 // ── OWED-LANDING transient sites (round 2, item 3) — the HELD-branch path's own two failure returns.
 // (i) worktrees.ts ~6280: the bare-reads catch (rev-parse/computeOwedLanding/commit-tree) wrapping the
@@ -396,12 +377,11 @@ async function runLanded(tag, mergeHeadSequence) {
   check("(owed-landing, --ff-only precondition) the SAME fixture lands for real with no injected failure", rOk.ok === true && rOk.merged === true);
 }
 
-// (iii) round 3, item 2: the owed-landing `--ff-only` path's own pre-attempt dirt check (worktrees.ts
-// ~6298-6301) must match the plain-union path — dirtyWorktree:true on a NON-timeout failure against an
-// already-dirty tree, but NEVER on a confirmed-kill timeout (falls through to the ordinary transient path).
+// (iii) the owed-landing path refuses a dirty tree before its fast-forward, as the plain union does (card
+// 6e50f704), so no timeout can ever land on one.
 {
   // A REAL dirty tree: an uncommitted local edit to the SAME file the owed commit's fast-forward would
-  // need to update — a real `git merge --ff-only` refuses this for real ("local changes … overwritten").
+  // need to update.
   const { repo, wt, base, branch } = makeOwedFixture("owedff-dirty");
   fs.writeFileSync(path.join(wt, "base.txt"), "locally modified, never committed\n");
   const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 5000 }, base, branch);
@@ -409,30 +389,6 @@ async function runLanded(tag, mergeHeadSequence) {
   check("(owed-landing, dirty + REAL non-timeout failure) dirtyWorktree:true", r.ok === false && r.dirtyWorktree === true);
   check("(owed-landing, dirty + REAL non-timeout failure) transient is NOT set", r.ok === false && !r.transient);
 }
-{
-  // SAME dirty precondition, but the `--ff-only` call itself is forced to fail with a confirmed-kill
-  // timeout instead — round 3's own point: a confirmed-kill timeout on an already-dirty tree must NOT be
-  // relabeled dirtyWorktree (residue from the interrupted attempt could be folded in by a plain "commit").
-  const { repo, wt, base, branch } = makeOwedFixture("owedff-dirty-timeout");
-  fs.writeFileSync(path.join(wt, "base.txt"), "locally modified, never committed\n");
-  // @decision 3a5c5d4a (round 3, B3-class) — same fix as the (ii) block above: thread the real trusted
-  // main (`repo`) so this bare pass-through isn't refused at construction before the injected call.
-  const proxyAlwaysFailFfOnly = (p, ms) => {
-    const real = canonicalGit(p, ms, undefined, undefined, undefined, repo);
-    return {
-      async raw(args) {
-        const a = Array.isArray(args) ? args : [args];
-        if (a.includes("merge") && a.includes("--ff-only")) throw new Error("git merge --ff-only (owed landing) exceeded 50ms (hung git child?)");
-        return real.raw(args);
-      },
-    };
-  };
-  const r = await mergeMainIntoWorktree(repo, wt, { timeoutMs: 5000, gitFactory: proxyAlwaysFailFfOnly }, base, branch);
-  check("(owed-landing, dirty + confirmed-kill timeout) ok:false", r.ok === false);
-  check("(owed-landing, dirty + confirmed-kill timeout) dirtyWorktree is NOT set (round 3: timeout wins)", r.ok === false && !r.dirtyWorktree);
-  check("(owed-landing, dirty + confirmed-kill timeout) transient:true", r.ok === false && r.transient === true);
-}
-
 // ── "failed to resolve main tip" read-site (manager ruling: mark a TIMEOUT here transient too) ─────────────
 {
   const wt = mkdtempManaged("loom-unionxc-maintip-wt-");

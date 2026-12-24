@@ -1,0 +1,541 @@
+/**
+ * The read-only checks that must pass before Loom changes a worker's worktree by merging main into it, or by
+ * re-cutting it (`reset --hard`). Nothing here writes to the worktree or its index.
+ *
+ * @decision 6e50f704 — `git merge` and `reset --hard` destroy uncommitted, ignored and nested-repo content
+ * without saying so: never call either on a worker's worktree without these checks.
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { DOCTRINE_REWRITTEN_PLACES } from "../pty/claude-doctrine.js";
+import { neutraliseOneLineText, sliceByCodePoints } from "../sessions/current-plan.js";
+
+/** A bounded `git` call in ONE directory: resolves stdout, rejects on a git error. */
+export type RawGit = (args: string[]) => Promise<string>;
+
+export type InTheWayKind = "link" | "nested-repo" | "ignored-file" | "ignored-directory" | "untracked" | "modified" | "unreadable" | "empty-folder" | "odd-name";
+export interface InTheWay { path: string; kind: InTheWayKind }
+
+/** What a write does to one path: its mode before (`000000` = not tracked) and after (`000000` = removed). */
+export interface PlannedChange { path: string; oldMode: string; newMode: string }
+
+const ABSENT_MODE = "000000";
+const LINK_MODE = "120000";
+const GITLINK_MODE = "160000";
+/** Cap on the entries looked at inside one directory that is in the way; over it the directory counts as occupied. */
+const DIRECTORY_SCAN_MAX_ENTRIES = 10_000;
+/** What a byte that is not UTF-8 is decoded to: such a name cannot be looked up again. */
+const UNDECODABLE = "\uFFFD";
+/** Said wherever we ask someone to restore, discard or delete a file in a worktree. */
+export const LINK_CHECK_FACT =
+  "Before you restore, discard or delete a file, check that neither it nor a folder above it is a link: a link itself is removed, never what it points at. " +
+  "Also check that no folder stands where the file belongs: restoring the file deletes everything in that folder, so move the folder away first.";
+/** Paths looked at between two turns of the event loop. */
+const SCAN_YIELD_EVERY = 200;
+/** Paths named in one refusal or notice, and the characters kept of each. */
+export const BLOCK_MAX_PATHS = 20;
+const BLOCK_MAX_PATH_CHARS = 160;
+
+/** `diff --raw -z` output as changes. */
+function parseRawDiff(out: string): PlannedChange[] {
+  const fields = out.split("\0");
+  const changes: PlannedChange[] = [];
+  for (let i = 0; i + 1 < fields.length; i += 2) {
+    const [oldMode, newMode] = fields[i]!.replace(/^:/, "").split(" ");
+    changes.push({ path: fields[i + 1]!, oldMode: oldMode!, newMode: newMode! });
+  }
+  return changes;
+}
+
+// `--ignore-submodules=none` is load-bearing: `diff.ignoreSubmodules` or a `.gitmodules` entry would leave a
+// submodule change, and what it overwrites, out of the list.
+const RAW_DIFF = ["diff", "--raw", "--no-color", "--no-renames", "--no-abbrev", "-z", "--ignore-submodules=none"];
+
+/** What turning tree `from` into tree `to` writes. */
+export async function plannedChanges(raw: RawGit, from: string, to: string): Promise<PlannedChange[]> {
+  return parseRawDiff(await raw([...RAW_DIFF, "--end-of-options", from, to]));
+}
+
+/** One `status --porcelain -z` entry, as far as {@link resetChanges} needs it. */
+export interface StatusEntry { status: string; path: string; oldPath?: string; untracked: boolean }
+
+/**
+ * Every path `reset --hard <to>` writes, removes or restores: where the index differs from `to`, and every
+ * tracked path `status` reports as changed on disk (restored whether or not main moved).
+ */
+export async function resetChanges(raw: RawGit, to: string, status: readonly StatusEntry[]): Promise<PlannedChange[]> {
+  const changes = parseRawDiff(await raw([...RAW_DIFF, "--cached", "-R", "--end-of-options", to]));
+  const listed = new Set(changes.map((c) => c.path));
+  const onDisk = status.filter((e) => !e.untracked && e.status[1] !== " ")
+    .flatMap((e) => (e.oldPath ? [e.oldPath, e.path] : [e.path])).filter((p) => !listed.has(p));
+  if (onDisk.length === 0) return changes;
+  const modes = await indexModes(raw);
+  for (const p of new Set(onDisk)) {
+    const mode = modes.get(p) ?? ABSENT_MODE;
+    changes.push({ path: p, oldMode: mode, newMode: mode });
+  }
+  return changes;
+}
+
+/**
+ * What git says it ignores in {@link DOCTRINE_REWRITTEN_PLACES}; a folder ends in `/` and covers what is below it.
+ *
+ * @decision 6e50f704 — nothing there is Loom's to lose unless git positively calls it ignored: `status` and
+ * `ls-files` are both silent inside an uninitialised submodule's folder. A read that fails means no write.
+ */
+export async function ignoredInLoomPlaces(raw: RawGit): Promise<string[]> {
+  return (await raw(["ls-files", "--others", "--ignored", "--exclude-standard", "--directory", "-z", "--", ...DOCTRINE_REWRITTEN_PLACES])).split("\0").filter(Boolean);
+}
+
+/**
+ * Submodules (index column blank, so nothing staged) whose folder `reset --hard` leaves as it is: edits and
+ * commits inside them survive it.
+ */
+export async function submodulesKeptByReset(raw: RawGit): Promise<Set<string>> {
+  return submodulesWithUnstaged(raw, () => true);
+}
+
+/** Index flags that make `git status` lie about a file: assume-unchanged (lowercase tag) and skip-worktree. */
+export async function hiddenIndexEntries(raw: RawGit): Promise<{ assumeUnchanged: string[]; skipWorktree: Set<string> }> {
+  const assumeUnchanged: string[] = [];
+  const skipWorktree = new Set<string>();
+  for (const rec of (await raw(["ls-files", "-v", "-z"])).split("\0")) {
+    if (rec.length < 3) continue;
+    const tag = rec[0]!;
+    const file = rec.slice(2);
+    if (tag === "S" || tag === "s") skipWorktree.add(file);
+    if (tag !== tag.toUpperCase()) assumeUnchanged.push(file);
+  }
+  return { assumeUnchanged, skipWorktree };
+}
+
+/**
+ * Submodules whose only change is INSIDE them (modified or untracked content): the recorded commit is the same
+ * and nothing is staged. A merge leaves such content alone unless it writes at the submodule's path.
+ */
+export async function submodulesChangedInside(raw: RawGit): Promise<Set<string>> {
+  return submodulesWithUnstaged(raw, (commitMoved) => !commitMoved);
+}
+
+/** The submodules with nothing staged that `status` reports, filtered by whether the checked-out commit moved. */
+async function submodulesWithUnstaged(raw: RawGit, want: (commitMoved: boolean) => boolean): Promise<Set<string>> {
+  const fields = (await raw(["status", "--porcelain=v2", "-z", "--untracked-files=normal", "--ignore-submodules=none"])).split("\0");
+  const out = new Set<string>();
+  for (let i = 0; i < fields.length; i++) {
+    const rec = fields[i]!;
+    if (rec.startsWith("2 ")) { i++; continue; } // a rename is staged, and carries its old path as one more field
+    if (!rec.startsWith("1 ")) continue;
+    // 1 <XY> <sub> <mH> <mI> <mW> <hH> <hI> <path>; <sub> is `S<c><m><u>` for a submodule, c = commit moved.
+    const parts = rec.split(" ");
+    if (parts[1]?.[0] === "." && parts[2]?.[0] === "S" && want(parts[2][1] !== ".")) out.add(parts.slice(8).join(" "));
+  }
+  return out;
+}
+
+const lstat = (p: string): fs.Stats | null | "unknown" => {
+  try { return fs.lstatSync(p); }
+  catch (e) {
+    const code = (e as NodeJS.ErrnoException).code;
+    return code === "ENOENT" || code === "ENOTDIR" ? null : "unknown";
+  }
+};
+
+type FolderKind = "nested-repo" | "ignored-directory" | "untracked" | "unreadable";
+
+/**
+ * Could `name` be the file whose name reads as `pattern`, where each run of U+FFFD stands for any characters,
+ * none included? Everything else is literal.
+ *
+ * @decision 6e50f704 — do not imitate git's conversion of such a byte (it differs per byte and system), and keep
+ * this linear: a backtracking pattern over several runs stalls the daemon for minutes.
+ */
+export function fitsUnreadableName(name: string, pattern: string): boolean {
+  const literal = pattern.split(/\uFFFD+/);
+  if (literal.length === 1) return name === pattern;
+  const first = literal[0]!;
+  const last = literal[literal.length - 1]!;
+  const end = name.length - last.length;
+  let at = first.length;
+  if (at > end || !name.startsWith(first) || !name.endsWith(last)) return false;
+  for (let i = 1; i < literal.length - 1; i++) {
+    const found = name.indexOf(literal[i]!, at);
+    if (found < 0 || found + literal[i]!.length > end) return false;
+    at = found + literal[i]!.length;
+  }
+  return true;
+}
+
+/**
+ * What a directory holds besides paths the write removes anyway: the links in it by name, and what else is there.
+ * Never follows a link.
+ *
+ * @decision 6e50f704 — a folder is judged by its content: every file must be ignored for it to count as ignored.
+ * One untracked file makes it "untracked"; one that cannot be looked at, or too many, "unreadable".
+ */
+async function directoryContent(
+  root: string, rel: string, removed: ReadonlySet<string>, untracked: (p: string) => boolean,
+): Promise<{ links: string[]; rest: FolderKind | null }> {
+  const queue = [rel];
+  const links: string[] = [];
+  let seen = 0;
+  let rest: FolderKind | null = null;
+  while (queue.length > 0) {
+    const dir = queue.pop()!;
+    let entries: fs.Dirent[];
+    try { entries = await fs.promises.readdir(path.join(root, dir), { withFileTypes: true }); }
+    catch { return { links, rest: "unreadable" }; }
+    for (const e of entries) {
+      if (e.name === ".git") return { links, rest: "nested-repo" };
+      if (++seen > DIRECTORY_SCAN_MAX_ENTRIES) return { links, rest: "unreadable" };
+      const child = `${dir}/${e.name}`;
+      // A name that is not UTF-8 cannot be matched against what git listed.
+      if (e.name.includes(UNDECODABLE)) rest = "unreadable";
+      else if (e.isDirectory()) queue.push(child);
+      else if (!removed.has(child)) {
+        if (e.isSymbolicLink()) links.push(child);
+        else if (!e.isFile()) rest = "unreadable";
+        else if (rest !== "unreadable") rest = untracked(child) ? "untracked" : rest ?? "ignored-directory";
+      }
+    }
+  }
+  return { links, rest };
+}
+
+export interface InTheWayInput {
+  worktreePath: string;
+  changes: readonly PlannedChange[];
+  /** What `status` reported. The one source for "changed" and "untracked" (NOT ignored; a directory ends in `/`). */
+  status: readonly StatusEntry[];
+  /** {@link ignoredInLoomPlaces}. */
+  ignored: readonly string[];
+  /** The index flags that stop `status` from reporting a change ({@link hiddenIndexEntries}). */
+  hidden: { assumeUnchanged: readonly string[]; skipWorktree: ReadonlySet<string> };
+  /** Refuse any tracked path `status` reports as changed. A re-cut passes false: it discards and names those. */
+  refuseModified: boolean;
+  /** A path Loom itself writes, whose loss costs nothing (it is re-written at the next spawn). Never asked about a nested repo or a link. */
+  loomOwned: (p: string, kind: InTheWayKind) => boolean;
+}
+
+/** `dir` = a real folder; the rest stop the walk down a path. */
+type ParentKind = "dir" | "nested-repo" | "missing" | "file" | "link" | "unknown";
+
+/**
+ * Everything on disk that writing `changes` would overwrite or delete and that no commit holds: an ignored or
+ * untracked file, a directory with content, a nested repository, a change to a tracked file, or a junction or
+ * symlink (what lies behind it may be outside the worktree).
+ */
+export async function findInTheWay(input: InTheWayInput): Promise<InTheWay[]> {
+  const { worktreePath, changes, status, ignored, hidden, refuseModified, loomOwned } = input;
+  const { skipWorktree } = hidden;
+  const removed = new Set(changes.filter((c) => c.newMode === ABSENT_MODE).map((c) => c.path));
+  const reported = new Set(status.filter((e) => !e.untracked).flatMap((e) => (e.oldPath ? [e.oldPath, e.path] : [e.path])));
+  const untracked = status.filter((e) => e.untracked).map((e) => e.path);
+  // @decision 6e50f704 — a tracked symlink is exempt only while `status` can vouch for it: the index mode says
+  // nothing about what is on disk now, and a junction put there is emptied by the write, outside the worktree.
+  const assumed = new Set(hidden.assumeUnchanged);
+  const changedLink = (p: string): boolean => reported.has(p) || skipWorktree.has(p) || assumed.has(p);
+  const untouchedLinks = new Set(changes.filter((c) => c.oldMode === LINK_MODE && !changedLink(c.path)).map((c) => c.path));
+  // A case-only rename on a case-folding filesystem: the "new" path resolves to the old, tracked file.
+  const folds = process.platform === "win32" || process.platform === "darwin";
+  const removedFolded = folds ? new Set([...removed].map((p) => p.toLowerCase())) : null;
+  const fold = (p: string): string => (folds ? p.toLowerCase() : p);
+  const untrackedExact = new Set(untracked.map(fold));
+  const untrackedDirs = [...untrackedExact].filter((u) => u.endsWith("/"));
+  const untrackedKind = (p: string): boolean => untrackedExact.has(fold(p)) || untrackedDirs.some((u) => fold(p).startsWith(u));
+  const found = new Map<string, InTheWayKind>();
+  const add = (p: string, kind: InTheWayKind): void => {
+    if (kind !== "nested-repo" && kind !== "link" && kind !== "modified" && kind !== "unreadable" && kind !== "odd-name" && loomOwned(p, kind)) return;
+    found.set(p, kind);
+  };
+  const ignoredExact = new Set(ignored.map(fold));
+  const ignoredDirs = [...ignoredExact].filter((i) => i.endsWith("/"));
+  const places = DOCTRINE_REWRITTEN_PLACES.map(fold);
+  const tracked = new Set(changes.filter((c) => c.oldMode !== ABSENT_MODE).map((c) => fold(c.path)));
+  /** A folder where the index holds a file, a link or a submodule: `status` says nothing about what is in it. */
+  const silent = (p: string): boolean => fold(p).split("/").slice(0, -1).some((_, i, parts) => tracked.has(parts.slice(0, i + 1).join("/")));
+  const fileKind = (p: string): InTheWayKind => {
+    const f = fold(p);
+    // In Loom's places git's silence is never "ignored".
+    if (places.some((place) => f === place || f.startsWith(`${place}/`))) {
+      return ignoredExact.has(f) || ignoredDirs.some((i) => f.startsWith(i)) ? "ignored-file" : "untracked";
+    }
+    return untrackedKind(p) || silent(p) ? "untracked" : "ignored-file";
+  };
+  const parents = new Map<string, ParentKind>();
+  const parentKind = (prefix: string): ParentKind => {
+    let kind = parents.get(prefix);
+    if (kind) return kind;
+    const st = lstat(path.join(worktreePath, prefix));
+    if (st === null) kind = "missing";
+    else if (st === "unknown") kind = "unknown";
+    else if (st.isSymbolicLink()) kind = "link";
+    else if (!st.isDirectory()) kind = "file";
+    else kind = lstat(path.join(worktreePath, prefix, ".git")) === null ? "dir" : "nested-repo";
+    parents.set(prefix, kind);
+    return kind;
+  };
+  const linkAbove = (p: string): boolean => p.split("/").slice(0, -1).some((_, i, parts) => parentKind(parts.slice(0, i + 1).join("/")) === "link");
+  /** True when a parent of `p` settles it: what git would do there is already decided or reported. */
+  const stoppedByParent = (p: string, removal: boolean): boolean => {
+    const parts = p.split("/");
+    for (let i = 1; i < parts.length; i++) {
+      const prefix = parts.slice(0, i).join("/");
+      const kind = parentKind(prefix);
+      if (kind === "dir") continue;
+      if (kind === "nested-repo") {
+        if (removal) continue;
+        // Writing inside a nested repository (a vendored submodule) changes a tree that repository holds.
+        add(prefix, "nested-repo");
+      } else if (kind === "link") {
+        // Deleting through a link deletes whatever it points at, so a removal is checked too.
+        if (!(untouchedLinks.has(prefix) && removed.has(prefix))) add(prefix, "link");
+      } else if (kind !== "missing" && !removed.has(prefix)) {
+        // A parent that is a file would be replaced by a directory. An lstat that answers neither way is never
+        // "an ignored file": a confirm would overwrite it.
+        add(prefix, kind === "unknown" ? "unreadable" : fileKind(prefix));
+      }
+      return true;
+    }
+    return false;
+  };
+
+  /**
+   * Whether something already stands where the added `p`, whose name cannot be shown exactly, would be written.
+   * Where the file system converts no names (Linux), git writes the byte itself, and only a name that cannot be
+   * read either can be that file.
+   */
+  const addedOddName = async (p: string, removal: boolean): Promise<void> => {
+    const parts = p.split("/");
+    const at = parts.findIndex((part) => part.includes(UNDECODABLE));
+    const folder = parts.slice(0, at).join("/");
+    if (stoppedByParent(folder ? `${folder}/x` : "x", removal)) return;
+    // Raw AND normalised: a byte git turns into a letter may sit before a combining mark, which NFC then merges.
+    const forms = [fold, (name: string): string => fold(name.normalize("NFC"))];
+    const wanted = forms.map((form) => form(parts[at]!));
+    const fits = (name: string): boolean => name.includes(UNDECODABLE) || (folds && forms.some((form, i) => fitsUnreadableName(form(name), wanted[i]!)));
+    try {
+      const names = await fs.promises.readdir(path.join(worktreePath, folder), { withFileTypes: true });
+      if (names.some((e) => fits(e.name))) add(p, "odd-name");
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (code !== "ENOENT" && code !== "ENOTDIR") add(p, "unreadable");
+    }
+  };
+
+  let scanned = 0;
+  for (const change of changes) {
+    if (++scanned % SCAN_YIELD_EVERY === 0) await new Promise<void>((resolve) => setImmediate(resolve));
+    const p = change.path;
+    const tracked = change.oldMode !== ABSENT_MODE;
+    const removal = change.newMode === ABSENT_MODE;
+    // A name that is not UTF-8 cannot be looked up. A tracked one `status` vouches for passes like any other; a
+    // new one is in the way of anything in its folder that could be what git writes for it.
+    if (p.includes(UNDECODABLE)) {
+      if (tracked) { if (changedLink(p)) add(p, "odd-name"); }
+      else await addedOddName(p, removal);
+      continue;
+    }
+    // @decision 6e50f704 — the disk is looked at before "restore it" is ever said: `git restore` deletes a folder
+    // standing where the index has a file, so that path is judged by the folder's content.
+    const before = tracked && change.oldMode !== GITLINK_MODE ? lstat(path.join(worktreePath, p)) : null;
+    const folderThere = before !== null && before !== "unknown" && before.isDirectory();
+    // A changed symlink is left to the link check below, and so is anything behind a link: "restore it" would
+    // write through a junction.
+    if (refuseModified && tracked && change.oldMode !== LINK_MODE && reported.has(p) && !folderThere && !linkAbove(p)) { add(p, "modified"); continue; }
+    if (stoppedByParent(p, removal)) continue;
+    const st = lstat(path.join(worktreePath, p));
+    if (st === null) continue;
+    // A regular file where the symlink was is an ordinary edit, unless the entry is hidden from `status`.
+    if (change.oldMode === LINK_MODE && st !== "unknown" && st.isFile()) {
+      if (skipWorktree.has(p) || assumed.has(p) || (refuseModified && reported.has(p))) add(p, "modified");
+      continue;
+    }
+    // Anything else that is not a folder (scanned below) at a changed tracked symlink is refused.
+    if (change.oldMode === LINK_MODE && changedLink(p) && (st === "unknown" || !st.isDirectory())) { add(p, "link"); continue; }
+    if (st !== "unknown" && st.isSymbolicLink()) {
+      if (change.oldMode !== LINK_MODE) add(p, "link");
+      continue;
+    }
+    if (st !== "unknown" && st.isDirectory()) {
+      // git keeps the directory of a gitlink.
+      if (change.newMode === GITLINK_MODE || (removal && change.oldMode === GITLINK_MODE)) continue;
+      const { links, rest } = await directoryContent(worktreePath, p, removed, (child) => fileKind(child) !== "ignored-file");
+      for (const link of links) add(link, "link");
+      if (rest) add(p, rest);
+      else if (links.length === 0 && folderThere && changedLink(p)) add(p, "empty-folder");
+      continue;
+    }
+    if (removal || tracked) {
+      if (skipWorktree.has(p)) add(p, "modified");
+      continue;
+    }
+    if (removedFolded?.has(p.toLowerCase())) continue;
+    add(p, st === "unknown" || !st.isFile() ? "unreadable" : fileKind(p));
+  }
+  return [...found].map(([p, kind]) => ({ path: p, kind }));
+}
+
+/**
+ * What stands on disk at or above tracked `paths` in place of the file the index holds: a folder, a file or link
+ * where a parent folder was, a nested repository. Asked about hidden entries (where "restore" would delete it) and,
+ * before a real merge, about every path `status` reports. `modes` is the index's mode per path.
+ *
+ * @decision 6e50f704 — a merge whose checkout step fails resets the worktree and brings back only tracked edits:
+ * ask about EVERY reported path, not only those main writes, and never exempt one as Loom's own.
+ */
+export async function findAtTracked(
+  input: Pick<InTheWayInput, "worktreePath" | "status" | "ignored" | "hidden"> & { paths: readonly string[]; modes: ReadonlyMap<string, string> },
+): Promise<InTheWay[]> {
+  const changes = input.paths.map((p) => {
+    const mode = input.modes.get(p) ?? "100644";
+    return { path: p, oldMode: mode, newMode: mode };
+  });
+  const found = await findInTheWay({ ...input, changes, refuseModified: false, loomOwned: () => false });
+  return found.filter((f) => f.kind !== "modified");
+}
+
+/**
+ * The paths that are on disk under `root`. Anything but a clear "not there" counts as there, and so does a name
+ * that cannot be looked up.
+ */
+export async function presentOnDisk(root: string, paths: Iterable<string>): Promise<string[]> {
+  const present: string[] = [];
+  let looked = 0;
+  for (const p of paths) {
+    if (++looked % SCAN_YIELD_EVERY === 0) await new Promise<void>((resolve) => setImmediate(resolve));
+    if (p.includes(UNDECODABLE)) { present.push(p); continue; }
+    try {
+      await fs.promises.lstat(path.join(root, p));
+      present.push(p);
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (code !== "ENOENT" && code !== "ENOTDIR") present.push(p);
+    }
+  }
+  return present;
+}
+
+/** `ls-files -s -z` as path → mode. */
+export async function indexModes(raw: RawGit): Promise<Map<string, string>> {
+  const modes = new Map<string, string>();
+  for (const rec of (await raw(["ls-files", "-s", "-z"])).split("\0")) {
+    const tab = rec.indexOf("\t");
+    if (tab > 0) modes.set(rec.slice(tab + 1), rec.slice(0, rec.indexOf(" ")));
+  }
+  return modes;
+}
+
+/** Why a worktree was left as it was. `paths` are raw git paths: render them with {@link formatPaths}. */
+export type ForwardBlock =
+  | { cause: "uncommitted"; paths: string[]; advice?: string }
+  | { cause: "assume-unchanged"; paths: string[]; advice?: string }
+  | { cause: "in-the-way"; paths: string[]; kinds: InTheWayKind[] }
+  | { cause: "skip-worktree"; paths: string[] }
+  | { cause: "submodule-changes"; paths: string[]; advice?: string }
+  | { cause: "half-merged"; paths: string[]; fromMain: string[] }
+  | { cause: "left-unknown"; paths: string[]; detail: string }
+  | { cause: "not-aborted"; paths: string[]; detail: string }
+  | { cause: "other-branch"; paths: string[] }
+  | { cause: "unchecked"; paths: string[]; detail: string };
+
+/** Worktree paths as one bounded line of untrusted text. */
+export function formatPaths(paths: readonly string[]): string {
+  const shown = paths.slice(0, BLOCK_MAX_PATHS).map((p) => {
+    const flat = neutraliseOneLineText(p).replace(/`/g, "'");
+    return `\`${flat.length > BLOCK_MAX_PATH_CHARS ? `${sliceByCodePoints(flat, BLOCK_MAX_PATH_CHARS)}…` : flat}\``;
+  });
+  return shown.join(", ") + (paths.length > BLOCK_MAX_PATHS ? ` and ${paths.length - BLOCK_MAX_PATHS} more` : "");
+}
+
+/** A git or fs error message as one bounded line of untrusted text. */
+const formatDetail = (detail: string): string => sliceByCodePoints(neutraliseOneLineText(detail), BLOCK_MAX_PATH_CHARS);
+
+/**
+ * A fact, never a step, about a repository folder whose `.git` is a file.
+ *
+ * @decision 6e50f704 — never advise moving or removing such a folder: a commit that is nowhere else is lost.
+ */
+export const LINKED_REPOSITORY_FACT =
+  "its `.git` is a file: commits in it exist only in this worktree, and moving the folder or removing the worktree loses them";
+
+/** What to do about content in the way, by kind: a tracked file is restored, a link removed, the rest moved. */
+function inTheWayRemedy(kinds: readonly InTheWayKind[]): string {
+  const parts: string[] = [];
+  if (kinds.includes("modified")) parts.push(`Restore each tracked file with git (\`git restore <path>\`; for a hidden edit first \`git update-index --no-skip-worktree <path>\`), after copying any edit you want to keep. ${LINK_CHECK_FACT}`);
+  if (kinds.includes("link")) parts.push("Remove each link itself, never what it points at (that may be outside the worktree), and a link inside a folder before you move that folder; for a tracked symlink, then `git checkout -- <path>`, after copying any edit you want to keep (if the path is marked skip-worktree or assume-unchanged, clear the mark with `git update-index` first, or the checkout fails).");
+  if (kinds.includes("nested-repo")) parts.push("Do not move or remove a nested repository whose `.git` is a file: its commits exist only in this worktree. Leave it and call worker_report with status blocked, naming it.");
+  if (kinds.includes("empty-folder")) parts.push("Remove the empty folder that stands where a tracked file belongs (`rmdir <path>`; empty folders inside it have to go first, innermost first, each with `rmdir`), then look again.");
+  if (kinds.includes("odd-name")) parts.push("A name that is not valid UTF-8 cannot be shown exactly (\uFFFD stands for what cannot be shown): in the folder listed, look for a file or folder whose name fits the visible part, move it out by hand, or call worker_report with status blocked. If git tracks the file that fits, do not move it: call worker_report with status blocked and name both.");
+  if (kinds.some((k) => k !== "modified" && k !== "link" && k !== "empty-folder" && k !== "odd-name")) parts.push("MOVE each one to a folder outside the worktree (a merge by hand overwrites an ignored file or a nested repository too).");
+  return parts.join(" ");
+}
+
+/** One sentence saying why main was not merged, and one saying what to do. */
+export function describeForwardBlock(b: ForwardBlock): { why: string; remedy: string } {
+  switch (b.cause) {
+    case "uncommitted":
+      return { why: `it has uncommitted changes: ${formatPaths(b.paths)}`, remedy: b.advice ?? `Commit them or remove them. ${LINK_CHECK_FACT}` };
+    case "assume-unchanged":
+      return {
+        why: `these files are marked assume-unchanged, so git cannot see whether they were edited: ${formatPaths(b.paths)}`,
+        remedy: b.advice ?? `Copy any edit you want to keep, then run \`git update-index --no-assume-unchanged\` on each and commit or discard it by name. ${LINK_CHECK_FACT}`,
+      };
+    case "in-the-way":
+      return {
+        why: `merging main could overwrite or delete content no commit holds (${[...new Set(b.kinds)].join(", ")}): ${formatPaths(b.paths)}`,
+        remedy: inTheWayRemedy(b.kinds),
+      };
+    case "skip-worktree":
+      return {
+        why: `these files are marked skip-worktree and are on disk, so a reset would revert any edit in them: ${formatPaths(b.paths)}`,
+        remedy: `Copy any edit you want to keep, then run \`git update-index --no-skip-worktree <path>\` on each and \`git restore <path>\`. ${LINK_CHECK_FACT}`,
+      };
+    case "submodule-changes":
+      return {
+        why: `main writes where there are changes inside a submodule, which a plain status may hide: ${formatPaths(b.paths)}`,
+        remedy: b.advice ?? "Leave them as they are and call worker_report with status blocked, naming these paths.",
+      };
+    case "half-merged":
+      return {
+        why: `git stopped part-way and left these: ${formatPaths(b.paths)}` + (b.fromMain.length > 0 ? `; these are main's files, not the worker's work: ${formatPaths(b.fromMain)}` : ""),
+        remedy: `Look at \`git status\`, discard main's files by name, and do not commit them as your own work. ${LINK_CHECK_FACT}`,
+      };
+    case "left-unknown":
+      return {
+        why: `what the failed merge left in it could not be read (${formatDetail(b.detail)}), so it may hold main's files that are not the worker's work`,
+        remedy: "Run `git status` and compare each change with main before committing anything.",
+      };
+    case "not-aborted":
+      return {
+        why: `whether files are staged that the merge did not bring could not be read (${formatDetail(b.detail)}), and \`git merge --abort\` would delete them`,
+        remedy: "Run `git status`, copy anything of yours aside, then run `git merge --abort`.",
+      };
+    case "unchecked":
+      return { why: `what it would overwrite could not be read: ${formatDetail(b.detail)}`, remedy: "Merge main by hand, after checking `git status --ignored`." };
+    case "other-branch":
+      return { why: "the worktree's HEAD is not the worker's own branch", remedy: "Check the worker's branch out again in the worktree." };
+  }
+}
+
+/** What this git can do: `preview` = `merge-tree --write-tree` (2.38). */
+export interface MergeSupport { preview: boolean }
+
+let supportCache: MergeSupport | undefined;
+let warnedNoPreview = false;
+/**
+ * `cache` keeps a FULL answer for the process. An older git is asked again every time, so an upgrade takes effect
+ * without a restart. An unreadable version line counts as current: `merge-tree` itself then decides.
+ */
+export async function mergeSupport(raw: RawGit, cache: boolean): Promise<MergeSupport> {
+  if (cache && supportCache) return supportCache;
+  const version = (await raw(["version"])).trim();
+  const m = /(\d+)\.(\d+)/.exec(version);
+  const atLeast = (minor: number) => !m || Number(m[1]) > 2 || (Number(m[1]) === 2 && Number(m[2]) >= minor);
+  const result = { preview: atLeast(38) };
+  if (cache && result.preview) supportCache = result;
+  if (!result.preview && !warnedNoPreview) {
+    warnedNoPreview = true;
+    console.warn(`[union-merge] ${neutraliseOneLineText(version)} is older than 2.38: Loom cannot preview a merge, so it checks every path main changed and overwrites no ignored file`);
+  }
+  return result;
+}

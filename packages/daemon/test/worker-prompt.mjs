@@ -122,7 +122,8 @@ try {
   const composedDirty = composeWorkerStartupPrompt("BRIEF", "DYNAMIC", "/wt/path", undefined, dirtyInfo);
   check("(1f) pure: reusedDirtyWorktree set ⇒ reconcile block present", composedDirty.includes("Reused worktree"));
   check("(1f) pure: reconcile block names the leftover paths", composedDirty.includes("leftover.txt") && composedDirty.includes("modified.txt"));
-  check("(1f) pure: reconcile block tells the worker to finish or revert before new edits", /finish|revert/i.test(composedDirty));
+  // Settled file by file: a whole-tree discard writes or deletes through a link, outside the worktree.
+  check("(1f) pure: reconcile block tells the worker to settle it by name before new edits", /Before any new edits, settle it: commit by name/.test(composedDirty) && !/checkout \.|clean -fd|reset --hard/.test(composedDirty));
   check("(1f) pure: worktree location block + brief + dynamic still all present alongside the reconcile block", composedDirty.includes("/wt/path") && composedDirty.includes("BRIEF") && composedDirty.includes("DYNAMIC"));
   check("(1f) pure: no cwd ⇒ reusedDirtyWorktree is ignored too, output unchanged from the 2-arg form", composeWorkerStartupPrompt("BRIEF", "DYNAMIC", undefined, undefined, dirtyInfo) === "BRIEF\n\n---\n\nDYNAMIC");
   const truncatedInfo = { statusSummary: "?? a.txt\n?? b.txt", fileCount: 40, truncated: true };

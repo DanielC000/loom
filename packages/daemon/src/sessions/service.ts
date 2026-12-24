@@ -35,8 +35,9 @@ import { resolveStartupPromptEdit, resolveAgentRename, slugifyAgentName } from "
 import { managerSessionBarredFrom, reservedProjectManagerProfileError, MANAGER_SESSION_BARRED_ERROR, SETUP_SESSION_RESUME_BARRED_ERROR } from "../agents/clone-core.js";
 import { composeRoleSessionName, composeWorkerSessionName, PLATFORM_LEAD_SESSION_NAME } from "../pty/session-name.js";
 import { nulFilledNoticeLine, nulPathLabel, checkWorktreeReusable, WorktreeReuseRefusal, type NulFilledScan } from "../git/worktrees.js";
-import { createWorktree, sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, type CanonicalStagedDirt, type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo, readInProgressGitOp } from "../git/worktrees.js";
+import { createWorktree, sweepLockedInitializingWorktrees, snapshotGateReflogs, gateReflogLeftHead, gateReflogUnreadable, gateHeadOnBranch, expectedTipForLanding, resolveBranchTipChecked, type GateHeadOnBranch, type LandingPin, type GateReflogSnapshot, removeWorktree, worktreeRemovalRefusal, deleteBranch, deleteBranches, diffBranch, reviewDiffNeedsBuild, mergeBranch, mergeMainIntoWorktree, verifyReviewedTipChain, branchExistsInRepo, readLandedTipTrailer, TRAILER_TIP_UNVERIFIABLE, findLandedSquashCommit, findIntroducingSquashCommit, findLandedSquashCommitViaMap, findAllLandedTrailerCommits, GitTransientReadFailure, checkCutBaseAncestry, checkCutBaseRestampEligibility, CUT_BASE_RESTAMP_MAX_SCAN, type CutBaseRestampEligibility, recordedTipContentLanded, stampedPathsPlausible, fullTreeEntries, findNestedGitRepos, worktreeHasWork, worktreeHasWorkDetailed, classifiedRefusalKindText, worktreeStatusHasWork, detectStrandedWork, detectCanonicalDirtyOverlap, detectCanonicalUntrackedOverlap, detectCanonicalStagedDirt, stagedCanonicalDirtRefusalMessage, type CanonicalStagedDirt, type CanonicalDirtyOverlap, type CanonicalUntrackedOverlap, countCommitsBehind, firstBranchCommitTime, getWorktreeLatestNonMergeSha, computeWorktreeGateStamp, gateStampsDiffer, formatGateDirtyEntries, dirtyWorktreeAdvice, worktreeHoldsModuleData, precheckWorkerDone, workerBaseRef, normalizeReviewBaseSha, reviewBaseShaConsensusByPath, trustedReviewBaseSha, reviewBaseShaToStamp, toConventionalSubject, attemptCodexAutoCommit, deriveTasklessSubject, deriveOwnNonTipCommitSubjects, diffOwedLanding, describeOwedFailure, codescapeWorktreeId, matchAddedDenyGlobs, machineReadablePathSet, compilePathGlob, matchRetractedPremiseTitle, resolveMainlineBranch, resolveMainlineBranchState, listMergedLoomBranches, listCheckedOutBranches, taskKey, resolveWorktreePath, normForCompare, worktreeIdentityKey, pathsOverlap, containmentForms, pathOverlapKindAgainstForms, resolveGitRef, resolveBranchTip, findLaterBranchSquash, getTaskMergedInfo, isInertMergeDiff, changedSkillNames, computeEmitCompareGate, buildReducedGateCommand, ReducedGateOnlyFileError, computeDirectDistImporterRunSet, changedDaemonSrcTsPathsForCommit, ASSET_READING_TEST_REPO_PATHS, CHANGED_TS_TEXT_SCANNER_REPO_PATHS, CHANGED_SCRIPT_TEXT_SCANNER_REPO_PATHS, reclaimNodeModulesDir, readWorktreeUncommittedState, worktreeHasGitLink, readBaseSha, renameWorktreeDirAside, listStaleAsideWorktrees, staleAsideRepoKeysByProject, reclaimStaleAsideWorktreeDir, measureDirSize, findNestedWorktreeLikeChild, isWorktreeCollisionBackstopEnabled, type StaleAsideWorktreeEntry, type StaleAsideReclaimOutcome, type BoundedGitDeps, type GoneBranchLedgerFacts, type WorkerTipLedgerFacts, type EmitCompareNotApplicableKind, type DiffstatFile, type MergeEmptyKind, type ReusedDirtyWorktreeInfo, type DiscardedOnRecutInfo, type StaleBaseInfo, type WorktreeGateStamp, type MergedCommitInfo, type ChangedSkillInfo, readInProgressGitOp } from "../git/worktrees.js";
 import { inProgressOpName, inProgressOpRemedy, type InProgressGitOp } from "../git/in-progress-op.js";
+import { formatPaths } from "../git/forward-preflight.js";
 import { computeBatchSize, runBatchedMerge, fastForwardCanonicalMain, type BatchCandidate, type BatchGateResult, type BatchGitDeps } from "../git/batch-merge.js";
 import { resolveEscalationDestMerged } from "../orchestration/linked-fixes.js";
 import { detectUnanchoredAddedCommentBlocks, formatUnanchoredCommentBlocksAdvisory } from "../git/unanchored-comment-blocks.js";
@@ -1913,6 +1914,10 @@ type GcOutcomeResult = {
 /** Card 6796c9ea — a merge finalize KEPT the worktree because it holds uncommitted work (or its status could not be read). The merge itself landed. */
 type DirtyWorktreeRetained = { files: string[]; truncated: boolean; unverified: boolean; /** Set when a git operation (open or unreadable) is why it was kept. */ operation?: InProgressGitOp; /** Set when the removal stopped for another reason and the operation then kept the branch ref. */ notRemoved?: string };
 const DIRTY_WORKTREE_FILES_CAP = 20;
+/** Appended to a "move it out, then force-remove" warning when the worktree holds a submodule's git data. */
+const saveCommitsNote = (worktreePath: string): string => worktreeHoldsModuleData(worktreePath)
+  ? " BEFORE that: a folder here whose `.git` is a file holds commits that exist only in this worktree, and moving the folder or removing the worktree (forceRemoveWorktree:true) loses them."
+  : "";
 function dirtyWorktreeRetainedWarning(d: DirtyWorktreeRetained, worktreePath: string): string {
   if (d.operation && d.notRemoved) {
     return `worktree ${worktreePath} was NOT removed (${d.notRemoved}) and has ${inProgressOpName(d.operation)}, so its branch ref was KEPT. The merge itself landed. ${inProgressOpRemedy(d.operation)} Do not delete the directory or the branch while the operation is open.`;
@@ -1921,21 +1926,21 @@ function dirtyWorktreeRetainedWarning(d: DirtyWorktreeRetained, worktreePath: st
     return `worktree ${worktreePath} RETAINED — it has ${inProgressOpName(d.operation)}, which Loom did not start, so it was NOT removed (its state and any commits only it reaches would be lost). The merge itself landed. ${inProgressOpRemedy(d.operation)} Keep anything you need, then re-run worker_merge_confirm with forceRemoveWorktree:true to remove the worktree and branch (removing the directory by hand leaks the loom/* branch ref forever).`;
   }
   return d.unverified
-    ? `worktree ${worktreePath} RETAINED — its uncommitted-work status could not be read (git error/timeout), so it was NOT removed (fail closed). The merge itself landed. Inspect it; to clean up, move any work out and re-run worker_merge_confirm with forceRemoveWorktree:true (removing the directory by hand leaks the loom/* branch ref forever).`
-    : `worktree ${worktreePath} RETAINED — it holds uncommitted work made after the merge was built (${d.files.join(", ")}${d.truncated ? ", …" : ""}); that work is NOT on main. The merge itself landed. Move it out, then re-run worker_merge_confirm with forceRemoveWorktree:true to remove the worktree and branch (removing the directory by hand leaks the loom/* branch ref forever).`;
+    ? `worktree ${worktreePath} RETAINED — its uncommitted-work status could not be read (git error/timeout), so it was NOT removed (fail closed). The merge itself landed. Inspect it; to clean up, move any work out and re-run worker_merge_confirm with forceRemoveWorktree:true (removing the directory by hand leaks the loom/* branch ref forever).${saveCommitsNote(worktreePath)}`
+    : `worktree ${worktreePath} RETAINED — it holds uncommitted work made after the merge was built (${d.files.join(", ")}${d.truncated ? ", …" : ""}); that work is NOT on main. The merge itself landed. Move it out, then re-run worker_merge_confirm with forceRemoveWorktree:true to remove the worktree and branch (removing the directory by hand leaks the loom/* branch ref forever).${saveCommitsNote(worktreePath)}`;
 }
 
 /** The manager-facing `warning` text for a `worker_merge_confirm` whose worktree removal was blocked by
  *  the nested-repo guard (card b6d41db1) — shared by the Green path and the ALREADY_MERGED path
  *  ({@link SessionService.finishAlreadyMerged}) so the two can't drift. A TRUNCATED scan (inconclusive,
  *  not a confirmed finding) gets its own wording — never phrased as if specific paths were found. */
-function nestedRepoBlockWarning(block: { paths: string[]; truncated: boolean }): string {
-  return block.truncated
+function nestedRepoBlockWarning(block: { paths: string[]; truncated: boolean }, worktreePath: string): string {
+  return saveCommitsNote(worktreePath).trimStart() + (saveCommitsNote(worktreePath) ? " " : "") + (block.truncated
     ? "worktree retained — the nested-repo scan was INCONCLUSIVE (truncated, or the scan itself failed) " +
       "and could not confirm the worktree is clean, so it was NOT removed. Verify manually for a nested " +
       "clone, then remove it yourself, or re-run worker_merge_confirm with forceRemoveWorktree:true to force removal."
     : `worktree retained — nested git repo(s) found and NOT removed: ${block.paths.join(", ")}. ` +
-      "Move/push that content out of the worktree yourself, then remove it, or re-run worker_merge_confirm with forceRemoveWorktree:true to force removal.";
+      "Move/push that content out of the worktree yourself, then remove it, or re-run worker_merge_confirm with forceRemoveWorktree:true to force removal.");
 }
 
 /** The manager-facing `warning` text for a `worker_merge_confirm` whose post-merge worktree removal
@@ -12095,7 +12100,7 @@ export class SessionService {
      *  cap-queue EXACTLY by that key instead of `clearTasklessForAgent`'s agent+review heuristic, which
      *  can't tell apart two sibling PLAIN taskless entries for the same agent. */
     internal?: { skipCapQueueRecord?: boolean; revive?: ReviveSpawnSpec; clearCapQueueOpId?: string },
-  ): Promise<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }> {
+  ): Promise<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }> {
     const manager = this.db.getSession(managerSessionId);
     if (!manager || manager.role !== "manager") throw new Error("not a manager session");
     // @decision 92c20eb9 — refuse BEFORE any side effect, same chokepoint `reviveWorker` reuses (it calls
@@ -12365,7 +12370,7 @@ export class SessionService {
       } finally {
         this.unmarkCuttingWorktree(targetRepo.path);
       }
-      const { worktreePath, branch, reusedDirtyWorktree, discardedOnRecut, setAsideWorktree, setAsideLinkNotNeutralised, staleBase, inProgress, forkedFromReviewed, mainSha: cutBaseMainSha, cutBaseAdvanced } = cutResult;
+      const { worktreePath, branch, reusedDirtyWorktree, discardedOnRecut, setAsideWorktree, setAsideLinkNotNeutralised, staleBase, recutBlocked, inProgress, forkedFromReviewed, mainSha: cutBaseMainSha, cutBaseAdvanced } = cutResult;
       // Opt-in current-plan block (orchestration.kickoffPlanFile), read ASYNC here — before the synchronous
       // insert → live → pty.spawn window below — from the PRIMARY canonical checkout at send time. null when
       // unset (the prompt is then byte-identical). Never throws; a refusal is a one-line note.
@@ -12525,7 +12530,7 @@ export class SessionService {
               // `targetRepo` is the repo this worktree was JUST cut from and whose key is stamped on the
               // session row above — the same resolution, so the prompt can never disagree with the worktree.
               // A revive drops the agent base brief: the forked conversation already carries it (card dc13bcf1).
-              composeWorkerStartupPrompt(internal?.revive ? undefined : liveAgent.startupPrompt, opts.kickoffPrompt + policyKickoffNote, worktreePath, project.referenceRepos, reusedDirtyWorktree, staleBase, buildWorkerRepoContext(project, targetRepo), reviewForkFrom ? { branch: reviewForkFrom.branch, headSha: reviewForkFrom.headSha } : undefined, discardedOnRecut, projectWorkDir(project.id), inProgress),
+              composeWorkerStartupPrompt(internal?.revive ? undefined : liveAgent.startupPrompt, opts.kickoffPrompt + policyKickoffNote, worktreePath, project.referenceRepos, reusedDirtyWorktree, staleBase, buildWorkerRepoContext(project, targetRepo), reviewForkFrom ? { branch: reviewForkFrom.branch, headSha: reviewForkFrom.headSha } : undefined, discardedOnRecut, projectWorkDir(project.id), inProgress, recutBlocked),
               codescapeStatus.text,
               ),
               currentPlanBlock, // after the brief + kickoff + codescape, BEFORE the memory digest
@@ -12660,7 +12665,7 @@ export class SessionService {
       // @decision 2fd55955 — best-effort, result-fallback NULL (never an all-zero snapshot — that would
       // be FALSE DATA claiming the fleet is full when it's really just unreadable right now).
       const capacity = this.bestEffortPostSpawnResultSync("computing worker capacity", worker.id, () => this.getWorkerCapacity(ownerSessionId), null);
-      return { ...worker, processState: "live", shippedMatch, reusedDirtyWorktree, setAsideWorktree, setAsideLinkNotNeutralised, discardedOnRecut, staleBase, inProgress, reviewOf, harnessDefaultSkipped: workerSpawn.harnessDefaultSkipped, capacity };
+      return { ...worker, processState: "live", shippedMatch, reusedDirtyWorktree, setAsideWorktree, setAsideLinkNotNeutralised, discardedOnRecut, staleBase, recutBlocked, inProgress, reviewOf, harnessDefaultSkipped: workerSpawn.harnessDefaultSkipped, capacity };
     } finally {
       // Release the per-taskId (or taskless per-call) claim. By here the row is either live (liveHolder now
       // rejects re-spawns for a real task) or the spawn threw before any persistent state — either way the
@@ -12967,7 +12972,7 @@ export class SessionService {
   async spawnWorkerTracked(
     managerSessionId: string,
     opts: { taskId?: string; agentId?: string; kickoffPrompt: string; reviewOfWorkerSessionId?: string; reviewOfTaskId?: string },
-  ): Promise<AttachResult<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>> {
+  ): Promise<AttachResult<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>> {
     const taskRef = (opts.taskId ?? "").trim();
     // A TASKLESS REVIEW spawn (exactly one reviewOf* param) has a stable identity: (manager lineage root,
     // agentId, which reviewOf param + its raw value, hash of the trimmed kickoff). The kickoff is part of
@@ -12993,14 +12998,14 @@ export class SessionService {
     // 656e326f, Round 2) so BOTH the ownership guard below and attach() itself apply the identical rule.
     // A review spawn has no task to re-derive from, so it re-checks that the cached session itself is
     // still live instead.
-    const isRetainedResultUsable = (value: Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }) =>
+    const isRetainedResultUsable = (value: Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }) =>
       reviewIdentity ? this.db.getSession(value.id)?.processState === "live" : this.spawnResultStillUsable(value);
     // OWNERSHIP CHECK (card 656e326f, unified into attach() itself by 94725dcb): a plain taskless key is
     // unique per call, so this never finds anything for it (always passes through). A review key embeds
     // the manager lineage root, so another lineage can never match it either. A real taskRef's key is
     // shared daemon-wide — attach() refuses an attach to another manager's lineage's in-flight/
     // still-usable-retained op by feeding this predicate exactly what it's about to serve.
-    return this.pendingOps.attach<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>(
+    return this.pendingOps.attach<Session & { shippedMatch: ShippedCardMatch | null; reusedDirtyWorktree?: ReusedDirtyWorktreeInfo; setAsideWorktree?: string; setAsideLinkNotNeutralised?: string; discardedOnRecut?: DiscardedOnRecutInfo; staleBase?: StaleBaseInfo; recutBlocked?: { why: string; remedy: string }; inProgress?: InProgressGitOp; reviewOf?: ReviewOfInfo; harnessDefaultSkipped?: CodexIncompatibility[]; capacity: WorkerCapacity | null }>(
       key, "spawn", managerSessionId, this.syncAttachBudgetMs,
       () => this.spawnWorker(managerSessionId, opts),
       // Card 69246a6e — a worker_spawn that degraded to {status:"pending"} and then FAILS before start
@@ -19170,10 +19175,17 @@ export class SessionService {
           // read) — `codexAutoCommit` rides this rejected event too so the commit stays discoverable
           // from wherever a manager actually looks, on top of the unconditional audit event already
           // written above.
+          // A codex worker whose auto-commit did not run cannot commit at all: it is told to report blocked.
+          const codexStuck = worker.harness === "codex" && !!autoCommitNote;
+          const advice = await dirtyWorktreeAdvice(worktreePath, precheckRepoPath, { timeoutMs: this.gitOpMs }, codexStuck);
           const error =
             `worker_report(done) REFUSED — your worktree has UNCOMMITTED changes (${precheck.files.length} path(s): ${precheck.files.join(", ")}). ` +
             `The merge gate only sees COMMITTED work on your assigned branch '${worker.branch}', so reporting done now would lose this work. ` +
-            `Commit to your assigned branch first (do NOT 'git checkout -b' — commit straight to '${worker.branch}'), then re-report done. Your task stays in_progress.` +
+            (codexStuck
+              ? `${advice ? `${advice} ` : ""}You cannot run git commands that write: call worker_report with status blocked, naming these paths. Your task stays in_progress.`
+              : advice
+                ? `${advice} Your task stays in_progress; report done again once nothing is left uncommitted on '${worker.branch}'.`
+                : `Commit to your assigned branch first (do NOT 'git checkout -b' — commit straight to '${worker.branch}'), then re-report done. Your task stays in_progress.`) +
             (autoCommitNote ? ` (${autoCommitNote})` : "");
           this.db.appendEvent({
             id: randomUUID(), ts: new Date().toISOString(),
@@ -24160,7 +24172,19 @@ export class SessionService {
     // call records, and BEFORE that evt() call runs, so the dedupe check only ever sees PRIOR invocations'
     // events — never its own about-to-be-appended one (which would otherwise self-suppress the very first
     // notification).
-    const rejectNotify = async (reason: string, msg: string): Promise<{ suppressed: boolean; sha: string | null }> => {
+    // @decision 6e50f704 — what the union-merge overwrote or refused is never silent: every rejection nudge and
+    // the result name it.
+    const overwrittenByUnion = new Set<string>();
+    let unionBlocked: string | undefined;
+    const overwrittenNote = (): string => overwrittenByUnion.size > 0
+      ? ` Merging main into this worktree OVERWROTE ignored file(s): ${formatPaths([...overwrittenByUnion])}.`
+      : "";
+    const noteUnion = (u: Awaited<ReturnType<typeof mergeMainIntoWorktree>>): void => {
+      for (const p of u.overwritten ?? []) overwrittenByUnion.add(p);
+      if (!u.ok && u.blocked) unionBlocked = u.reason;
+    };
+    const rejectNotify = async (reason: string, message: string): Promise<{ suppressed: boolean; sha: string | null }> => {
+      const msg = message.includes(overwrittenNote()) ? message : message + overwrittenNote();
       const { suppress: suppressed, sha } = await this.shouldSuppressMergeReject(workerSessionId, taskId, branch, repoPath, worktreePath, reason, expectedMainlineRef, goneBranchLedger, workerTipLedger);
       if (!suppressed) {
         // LINEAGE-RESOLVED (card 05c36bf4, CR Major 1): this is confirmWorkerMergeTracked's own
@@ -24435,12 +24459,19 @@ export class SessionService {
     // @decision 975c774b — the distinct, never-cached refusal for a verdict that describes no commit (see `gateWorktreeDirty`);
     // declared here (not beside the gate) so the confirm-time check ahead of the queue can use it too.
     const refuseWorktreeDirty = async (phase: "before-gate" | "during-gate", detail: string): Promise<ConfirmMergeResult> => {
-      const why = phase === "before-gate"
+      // A blocked union-merge carries its own cause and remedy; "commit or discard" would be wrong for it.
+      const blockedWhy = phase === "before-gate" && unionBlocked === detail ? unionBlocked : undefined;
+      const why = blockedWhy ?? (phase === "before-gate"
         ? `worktree has uncommitted changes (or an unreadable state) when the gate was about to spawn (${detail})`
-        : `the worktree changed while the gate ran (${detail}), so its PASS describes files that match no commit`;
+        : `the worktree changed while the gate ran (${detail}), so its PASS describes files that match no commit`);
       // An open operation gets its own remedy: "commit or discard" would destroy its resolutions. A missing dir reads no `.git`.
       const openOp = worktreeHasGitLink(worktreePath) ? await readInProgressGitOp(repoPath, worktreePath, { timeoutMs: this.gitOpMs }) : undefined;
-      const next = openOp ? `${inProgressOpRemedy(openOp)} Then re-run` : "Commit or discard the worktree's uncommitted changes, then re-run";
+      // A moved submodule is often main's bump left behind: "commit" would revert it.
+      const submodules = openOp || blockedWhy || !worktreeHasGitLink(worktreePath) ? undefined : await dirtyWorktreeAdvice(worktreePath, repoPath, { timeoutMs: this.gitOpMs });
+      const next = openOp ? `${inProgressOpRemedy(openOp)} Then re-run`
+        : blockedWhy ? "Have the worker do that, then re-run"
+        : submodules ? `${submodules} Once that is settled, re-run`
+        : "Commit or discard the worktree's uncommitted changes, then re-run";
       const detailText = `${why}; squash phase never reached, canonical repo untouched, worktree retained. ${next} worker_merge_confirm — this refusal is never cached, a re-call re-gates for real.`;
       console.warn(`[merge-confirm] op ${thisOpId} (worker ${workerSessionId}) refused, ${phase}: ${why}`);
       const { suppressed, sha } = await rejectNotify("gate_worktree_dirty", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
@@ -24858,6 +24889,7 @@ export class SessionService {
         const reuseRefusal = checkWorktreeReusable(worktreePath, repoPath);
         if (reuseRefusal) return refuseWorktreeReuse(reuseRefusal);
         const union = await mergeMainIntoWorktree(repoPath, worktreePath, { timeoutMs: this.gitOpMs, gitFactory: this.unionMergeGitFactory, raisingOpId: thisOpId }, owedBase, branch);
+        noteUnion(union);
         if (!union.ok) {
           // @decision 89bc3b86 — mirrors the inert-reclassify re-union and the admission-time re-union:
           //  refuse HERE, immediately, never fall through into quarantine/conflict/generic-failure below.
@@ -25399,6 +25431,7 @@ export class SessionService {
                 // Best-effort, same guard as every other reap call in this method.
               }
               const reunion = await mergeMainIntoWorktree(repoPath, worktreePath, { timeoutMs: this.gitOpMs, raisingOpId: thisOpId }, owedBase, branch);
+              noteUnion(reunion);
               if (reunion.ok) {
                 // Keep `gateBaseMainHead` current regardless of the inert verdict below: if this ends up
                 // NOT provably inert, the real-gate path's own `reunionAtAdmission` reads this value and
@@ -25844,6 +25877,7 @@ export class SessionService {
             // the one-bounded-retry elsewhere in `mergeMainIntoWorktree` would double the worst-case time
             // every other queued merge on the fleet is blocked behind.
             const reunion = await mergeMainIntoWorktree(repoPath, worktreePath, { timeoutMs: this.gitOpMs, allowRetry: false, gitFactory: this.unionMergeGitFactory, raisingOpId: thisOpId }, owedBase, branch);
+            noteUnion(reunion);
             if (!reunion.ok) {
               // @decision c30952c1 — the worktree vanished during the (possibly minutes-long) gate-queue
               //  wait: a distinct cause from a conflict/quarantine/content failure, checked first.
@@ -26460,7 +26494,7 @@ export class SessionService {
         const mainBaseline = gate && mergeGateDecision.cadence !== "every" ? await this.mainBaselineFor(project.id, worker.repoKey ?? "primary", repoPath, thisOpId, branch) : undefined;
         const mainBaselineAppendix = mainBaseline ? mainBaselineLine(mainBaseline) : "";
         const dirtyNote = gateWorktreeChanged ? ` NOTE: the worktree changed while the gate ran (${gateWorktreeChanged}), so this verdict matches no commit and is NOT cached — a re-call re-gates for real.` : "";
-        const detailText = `${headline}${detailBits ? ` (${detailBits})` : ""}; squash phase never reached, canonical repo untouched, worktree retained.${dirtyNote}${stepsLine}${tailBlock}${deferredTriggerAppendix}${mainBaselineAppendix}`;
+        const detailText = `${headline}${detailBits ? ` (${detailBits})` : ""}; squash phase never reached, canonical repo untouched, worktree retained.${dirtyNote}${stepsLine}${tailBlock}${deferredTriggerAppendix}${mainBaselineAppendix}${overwrittenNote()}`;
         const { suppressed, sha } = await rejectNotify("gate", `[loom:merge-rejected] worker ${workerSessionId} (task ${taskId ?? "none"}) [op ${thisOpId}] — ${detailText}`);
         evt("merge_rejected", {
           reason: "gate", sha, phase, failedStep: gateResult.failedStep, failingTest, failingTestCount, failingTestReason,
@@ -27116,7 +27150,7 @@ export class SessionService {
     // NESTED-REPO WARNING (card b6d41db1): the worktree was retained (not force-removed) because it holds
     // an unrecoverable nested clone (or the scan couldn't confirm it was clean) — surface it so the
     // manager knows cleanup is on it.
-    const nestedWarning = finalizeResult.nestedRepoBlock ? nestedRepoBlockWarning(finalizeResult.nestedRepoBlock) : undefined;
+    const nestedWarning = finalizeResult.nestedRepoBlock ? nestedRepoBlockWarning(finalizeResult.nestedRepoBlock, worktreePath) : undefined;
     // WORKTREE-GC WARNING (task 035fb673): the worktree removal itself came back wedged/left-on-disk/
     // needs-human — distinct from the nested-repo BLOCK above (which retains the worktree deliberately).
     // Purely additive: `undefined` on a clean removal, so this never fires on the common path.
@@ -27168,7 +27202,7 @@ export class SessionService {
     // moment the merge actually runs, correct across every one of worker_merge_confirm's response shapes.
     const composerWarning = composerIntegrityWarning(this.pty, workerSessionId);
     redSelfCheckNote = redSelfCheckNoteFor(mergeGateDecision, { gateRan, inertSkip });
-    const warning = [nestedWarning, worktreeWarning, gateWarning, inertSkipWarning, redSelfCheckNote, emitCompareWarning, composerWarning, soloTipGuard.warning()].filter((w): w is string => !!w).join(" ") || undefined;
+    const warning = [nestedWarning, worktreeWarning, gateWarning, inertSkipWarning, redSelfCheckNote, emitCompareWarning, composerWarning, soloTipGuard.warning(), overwrittenNote().trim()].filter((w): w is string => !!w).join(" ") || undefined;
     // Drop this worker's recorded self-check (card e50600d2): its gated tip has landed, so the entry must not outlive it. Also true when finalize RETAINS the branch
     // (card cc9bce38, a late commit): that late tip was never checked, and a re-confirm gates it afresh rather than reading this record.
     this.lastWorkerGateCheck.delete(workerSessionId);
@@ -27602,7 +27636,7 @@ export class SessionService {
     // meaningful once a retain actually fired (the tip guard's closure sets it there, never earlier).
     const tipUnverifiableAtFinish = args.tipUnverifiable?.() === true;
     await announce(retainedText);
-    const nestedWarning = finalizeResult.nestedRepoBlock ? nestedRepoBlockWarning(finalizeResult.nestedRepoBlock) : undefined;
+    const nestedWarning = finalizeResult.nestedRepoBlock ? nestedRepoBlockWarning(finalizeResult.nestedRepoBlock, args.worktreePath) : undefined;
     // Task 035fb673: same additive worktree-GC warning as the Green path (confirmWorkerMerge) — see its
     // own comment for why this is purely additive and never a failure signal.
     const worktreeWarning = [finalizeResult.dirtyWorktreeRetained ? dirtyWorktreeRetainedWarning(finalizeResult.dirtyWorktreeRetained, args.worktreePath) : undefined, finalizeResult.worktreeGcOutcome ? worktreeGcWarning(finalizeResult.worktreeGcOutcome, args.worktreePath) : undefined].filter((w): w is string => !!w).join(" ") || undefined;
@@ -33004,7 +33038,7 @@ export class SessionService {
         console.warn(`[worktree] nested-repo scan of ${worktreePath} was INCONCLUSIVE (truncated, or the ` +
           `scan itself failed) — treating as BLOCKED to fail safe rather than trusting a partial/absent ` +
           `"nothing found." Worktree RETAINED. Verify manually for a nested clone, then remove it, or ` +
-          `re-run with forceRemoveWorktree:true.`);
+          `re-run with forceRemoveWorktree:true.${saveCommitsNote(worktreePath)}`);
         return { outcome: "nested-repo-blocked", scanTruncated: true };
       }
       if (scan.repos.length > 0) {

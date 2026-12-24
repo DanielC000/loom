@@ -8,6 +8,10 @@ That re-cut IS destructive, and this is deliberate, not a bug (board card `13cc2
 
 The one exception (card `fba7a773`): when a merge, rebase, cherry-pick, revert or bisect is open in the worktree, or that cannot be read, the re-cut is skipped and nothing is reset. So a 0-ahead reused branch is NOT always re-cut; ordinary uncommitted edits are still discarded as above.
 
+The second (card `6e50f704`): the reset is also skipped when it would destroy something `discardedOnRecut` cannot name — an assume-unchanged entry, or untracked, ignored or nested-repository content, or a link, at any path the reset writes or restores (whether or not main moved). Only tracked edits are discarded.
+
+The third (card `6e50f704`): the reset is skipped when Loom cannot read what it would destroy, including when only the status that fills `discardedOnRecut` fails (killed or timed out). A capture that could not run is never "nothing to discard".
+
 ## The worker-facing side: why the composed prompt names it at all
 
 `composeWorkerStartupPrompt`'s `discardedOnRecut` param surfaces this same fact TO THE WORKER whose worktree it happened to. It is deliberately the LAST parameter (appended rather than inserted earlier) so every existing positional call site — including every test that composes this prompt without it — stays byte-identical. `undefined` omits the block entirely (a fresh worktree, a reattached-branch-only worktree, a reused worktree that was already clean, or a >0-ahead recovery branch that was never recut never sets it).
@@ -19,6 +23,7 @@ When present, a block DISTINCT from the `reusedDirtyWorktree` block fires: that 
 - Do not reset/re-cut a branch carrying unmerged (>0-ahead) work — the recovery flow relies on branch reuse being preserved; this is load-bearing.
 - Do not let a malformed/unparseable "commits ahead" count fall through to the reset — treat it identically to a positive count (never re-cut), never as 0.
 - Do not read `discardedOnRecut` and `reusedDirtyWorktree` as interchangeable — one means destroyed by the reset, the other means survived it; a caller needs both facts kept distinct.
+- Do not reset when a read that says what the reset would destroy failed; the discarded edits would be named to nobody.
 - Do not make this re-cut non-destructive as a "fix" without first updating the recovery contract it's deliberately traded against.
 - Do not leave a worker guessing why its task looks under-progressed after a recut — the composed prompt must say so explicitly, not just log it server-side.
 

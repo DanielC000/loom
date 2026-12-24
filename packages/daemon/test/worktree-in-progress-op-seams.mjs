@@ -27,12 +27,17 @@ async function withUnreadableMarker(marker, fn) {
   };
   try { return await fn(); } finally { fs.promises.lstat = real; }
 }
-/** A delegating `gitFactory` over real git that runs `before` ahead of the union `git merge`. */
+/** A delegating `gitFactory` over real git that runs `before` ahead of the union `git merge`. Its preview
+ *  (`merge-tree`) reports no conflict: a conflict would stop before `git merge` (card 6e50f704), and these
+ *  scenarios are about what happens to a merge that does run, on a tree that changed after the preview. */
 const hookMerge = (before) => (cwd) => ({
   raw: async (args) => {
-    if (args[0] === "merge" && args[1] === "--no-edit") before(cwd);
+    if (args.includes("merge") && args.includes("--no-edit")) before(cwd);
     try { return execFileSync("git", args, { cwd, env: { ...env, LC_ALL: "C", LANGUAGE: "C" }, stdio: "pipe" }).toString(); }
-    catch (e) { throw new Error(String(e.stderr || e.stdout || e.message)); } // simple-git's rejection carries git's own text
+    catch (e) {
+      if (args[0] === "merge-tree" && e.status === 1) return `${String(e.stdout).split("\n")[0]}\n`;
+      throw new Error(String(e.stderr || e.stdout || e.message)); // simple-git's rejection carries git's own text
+    }
   },
 });
 
@@ -191,7 +196,7 @@ for (const force of [false, true]) { // confirm with no gate command; a forced r
     if (++probes === 3) throw new Error("probe failed once"); // 1 entry check, 2 pre-merge check, 3 the MERGE_HEAD read
     return execFileSync("git", args, { cwd, stdio: "pipe" }).toString();
   } });
-  const r = await mergeMainIntoWorktree(s.repo, s.wt, { inProgressGitFactory: probe }, undefined, s.branch);
+  const r = await mergeMainIntoWorktree(s.repo, s.wt, { inProgressGitFactory: probe, gitFactory: hookMerge(() => {}) }, undefined, s.branch);
   check("(MERGE_HEAD retry) setup: the read ran twice", probes === 4);
   check("(MERGE_HEAD retry) Loom's own merge is aborted back to the start", r.conflict === true && snapshot(s.wt) === before);
 }

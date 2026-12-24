@@ -46,6 +46,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { pollUntil, assertNeverWithControl } from "./_timing-guard.mjs";
 import { mkdtempManaged } from "./_tmp-fixture.mjs";
+import { preflightAnswer } from "./_preflight-answers.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distGitDir = path.join(__dirname, "..", "dist", "git");
@@ -476,9 +477,10 @@ function makeOnceHangingMergeGitFactory() {
   const { repo, wt } = makeRepoAndWorktree(`noretry-${tag}`);
   const counterFile = path.join(repo, ".attempt-counter");
   installAlwaysSlowPreMergeCommitHook(repo, HOOK_TICKS, HOOK_TICK_MS, counterFile);
-  // Pre-dirty an UNRELATED tracked file (untouched by either branch's or main's own changes, so the merge
-  // itself is not blocked by it) — `merge --abort` only reverts what the merge touched, so this survives.
-  fs.writeFileSync(path.join(wt, "untouched.txt"), "dirtied before the merge attempt\n");
+  // The hook dirties an UNRELATED tracked file while the merge runs (a tree dirty BEFORE the merge is refused
+  // outright, card 6e50f704) — `merge --abort` only reverts what the merge touched, so this survives.
+  const hookPath = path.join(repo, ".git", "hooks", "pre-merge-commit");
+  fs.writeFileSync(hookPath, fs.readFileSync(hookPath, "utf8").replace("#!/bin/sh\n", "#!/bin/sh\necho dirtied-by-the-hook > untouched.txt\n"));
   // Card 7e5b23e7 round 3 (m3) — the hook's own invocation counter CANNOT discriminate "did it retry?"
   // here: VERIFIED directly (a real repro against this exact residue shape) that a kill mid-pre-merge-
   // commit leaves `main-file.txt` STAGED with no `MERGE_HEAD` to abort, so `merge --abort` fails and this
@@ -505,7 +507,7 @@ function makeOnceHangingMergeGitFactory() {
   // as the discriminator here, just logged for visibility.
   console.log(`[no-retry] info: hook invocation count (NOT the discriminator — see header): ${readAttemptHeads(counterFile).length}`);
   const dirtyAfter = git(wt, ["status", "--porcelain", "--untracked-files=no"]).trim();
-  check("[no-retry] the pre-existing dirt is still there afterward (proves the clean-check genuinely saw it, not vacuous)", dirtyAfter !== "");
+  check("[no-retry] the dirt is still there afterward (proves the clean-check genuinely saw it, not vacuous)", dirtyAfter !== "");
 }
 
 // ── ALLOWRETRY:FALSE CASE — card 7e5b23e7 round 2 (item 4): `reunionAtAdmission`'s own call passes
@@ -532,6 +534,8 @@ function makeQuitFailureGitFactory(mainSha) {
   return () => ({
     raw: (args) => {
       const a = Array.isArray(args) ? args : [args];
+      const pre = preflightAnswer(a, { main: mainSha, branch: BRANCH, status: "" });
+      if (pre !== undefined) return Promise.resolve(pre);
       if (a.includes("-q") && a.includes("--verify") && (a.includes("MERGE_HEAD") || a.includes("HEAD^2"))) {
         return Promise.resolve(mainSha + "\n"); // MERGE_HEAD and HEAD^2 both always read back as mainSha
       }
@@ -576,6 +580,8 @@ function makeUnreadableMergeHeadGitFactory(mainSha) {
   return () => ({
     raw: (args) => {
       const a = Array.isArray(args) ? args : [args];
+      const pre = preflightAnswer(a, { main: mainSha, branch: BRANCH, status: "" });
+      if (pre !== undefined) return Promise.resolve(pre);
       if (a[0] === "merge-base") {
         mergeBaseCalls++;
         // 1st call: the "already caught up?" pre-check — must NOT equal mainSha, or the function would
@@ -612,6 +618,8 @@ function makePreconditionFalseGitFactory(mainSha, { mergeHeadSha, headSecondPare
   const factory = () => ({
     raw: (args) => {
       const a = Array.isArray(args) ? args : [args];
+      const pre = preflightAnswer(a, { main: mainSha, branch: BRANCH, status: "" });
+      if (pre !== undefined) return Promise.resolve(pre);
       if (a.includes("-q") && a.includes("--verify") && a.includes("MERGE_HEAD")) return Promise.resolve(mergeHeadSha + "\n");
       if (a.includes("-q") && a.includes("--verify") && a.includes("HEAD^2")) return Promise.resolve(headSecondParentSha + "\n");
       if (a[0] === "merge-base") {

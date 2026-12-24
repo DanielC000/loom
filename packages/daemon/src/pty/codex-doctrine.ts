@@ -421,7 +421,7 @@ function codexDoctrineFile(cwd: string): string {
   return path.join(cwd, CODEX_DOCTRINE_FILE);
 }
 
-const CODEX_DOCTRINE_BEGIN = "<!-- LOOM:CODEX-DOCTRINE:BEGIN (managed by Loom — regenerated every spawn; do not edit by hand) -->";
+export const CODEX_DOCTRINE_BEGIN ="<!-- LOOM:CODEX-DOCTRINE:BEGIN (managed by Loom — regenerated every spawn; do not edit by hand) -->";
 const CODEX_DOCTRINE_END = "<!-- LOOM:CODEX-DOCTRINE:END -->";
 
 /** The condensed, harness-agnostic worker doctrine a claude worker gets via its `/worker` skill body —

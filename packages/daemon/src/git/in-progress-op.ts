@@ -16,7 +16,7 @@ const GIT = "git -c submodule.recurse=false";
 const quitOnly = (cmd: string, cost: string): string => `Use \`${cmd} --quit\` only when \`git status\` shows nothing left to continue: ${cost}`;
 
 const FINISH: Record<GitOperation, string> = {
-  merge: `resolve, \`git add\` and \`git commit\`, or \`${GIT} merge --abort\` to drop it. ${quitOnly("git merge", "a commit made after it is no longer a merge")}`,
+  merge: `resolve, \`git add\` only the files you resolved, by name (never \`git add -A\` or \`git add .\`), and \`git commit\`, or \`${GIT} merge --abort\` to drop it. ${quitOnly("git merge", "a commit made after it is no longer a merge")}`,
   rebase: `\`git rebase --continue\` or \`git rebase --abort\` (for a \`git am\`, the \`git am\` forms). ${quitOnly("git rebase", "it leaves the new commits on a detached HEAD only, and a `git am` drops its remaining patches")}`,
   "cherry-pick": `\`git cherry-pick --continue\` or \`${GIT} cherry-pick --abort\`. ${quitOnly("git cherry-pick", "the remaining picks are forgotten")}`,
   revert: `\`git revert --continue\` or \`${GIT} revert --abort\`. ${quitOnly("git revert", "the remaining reverts are forgotten")}`,

@@ -8,13 +8,16 @@ import type { SimpleGit } from "simple-git";
 import { WORKTREES_DIR } from "../paths.js";
 import { nonInteractiveEnv, localNonInteractiveEnv, stripClaudeSessionTrailer, gitError, unsafeBranchNameShapeReason, writeCommitMessageFile, cleanupCommitMessageFile } from "./writer.js";
 import { pauseVaultAutoCommit, resumeVaultAutoCommit, isLoomHomeOrAncestor, OPERATIONAL_HOME_GIT_WRITE_ERROR } from "../vault/versioner.js";
-import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, treeDeathUnconfirmed, treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, CanonicalGitWorkTreeRefusal, CanonicalGitWorkTreeUncheckedRefusal, describeGitFailure, canonicalFailureMessage,isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, type CheckCommondirTrustOpts } from "./bounded.js";
+import { recordWorktreeIdentity, forgetWorktreeIdentity, withTimeout, WithTimeoutExpiry, canonicalGit, killableCanonicalRaw, gitExitOf, treeDeathUnconfirmed,treeDeathConfirmed, CANONICAL_GIT_CONFIG_ARGS, CanonicalGitRefusal, CanonicalGitWorkingTreeListingRefusal, CanonicalGitWorkTreeRefusal, CanonicalGitWorkTreeUncheckedRefusal, describeGitFailure, canonicalFailureMessage,isNotAGitRepositoryError, localReadGitEnv, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, buildGitIdentityFallbackEnv, resolveGitIdentityFallbackArgs, unpinnedProbeFactoryFromLegacy, detectShallowCanonicalRepo, defaultTrustedMainRoot, parseGitdirPointerValue, type CheckCommondirTrustOpts } from "./bounded.js";
 import { readBoundedRegularFile, readBoundedRegularFileSync } from "../fs-bounded-read.js";
-import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync, readGitPointerFile } from "./repo-lock.js";
+import { withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitDirsSync, readGitPointerFile, readGitPointerFileSync } from "./repo-lock.js";
 import { enterMergeDangerWindow, exitMergeDangerWindow } from "./merge-danger-window.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "./merge-quarantine.js";
-import { isDoctrineArtifactPath, isDoctrineSkillsPath } from "../pty/claude-doctrine.js";
-import { isCodexDoctrinePath } from "../pty/codex-doctrine.js";
+import { isDoctrineArtifactPath, isDoctrineSettingsPath, isDoctrineSkillsPath } from "../pty/claude-doctrine.js";
+import { isCodexDoctrinePath, CODEX_DOCTRINE_BEGIN } from "../pty/codex-doctrine.js";
+import { plannedChanges, resetChanges, findInTheWay, hiddenIndexEntries, submodulesChangedInside, submodulesKeptByReset, ignoredInLoomPlaces, findAtTracked, indexModes, presentOnDisk, mergeSupport, describeForwardBlock, formatPaths, LINK_CHECK_FACT, type ForwardBlock, type PlannedChange, type RawGit } from "./forward-preflight.js";
+import { classifyDirty, dirtyRemedy, type DirtyPaths } from "./dirty-paths.js";
+
 import { checkTitleHtmlEntities, CONVENTIONAL_TYPES } from "../tasks/title-guard.js";
 import { mergeCommitBlocksLinearization, MAX_MERGE_COMMITS_CHECKED } from "./merge-linearization.js";
 import { readHeadShaAndBranch } from "./mainline-watch.js";
@@ -77,6 +80,11 @@ export interface WorktreeInfo {
    */
   staleBase?: StaleBaseInfo;
   /**
+   * Set when a 0-ahead branch that is NOT behind main was not reset because the reset would destroy something
+   * (behind main, {@link staleBase} carries the reason). Paths are neutralised and capped.
+   */
+  recutBlocked?: { why: string; remedy: string };
+  /**
    * Set on a reused/reattached worktree with a git operation open in it, or whose state could not be read: Loom did
    * not re-cut or merge it. Independent of {@link staleBase} — set whether or not the branch is behind main.
    */
@@ -131,6 +139,8 @@ export interface ReusedDirtyWorktreeInfo {
   fileCount: number;
   /** True when `statusSummary` was capped (by line count or byte length) and does not list every path. */
   truncated: boolean;
+  /** Present only on a reused dirty worktree with submodule paths: what may be committed ({@link dirtyWorktreeAdvice}). */
+  advice?: string;
 }
 
 /** {@link WorktreeInfo.discardedOnRecut} — same shape as {@link ReusedDirtyWorktreeInfo} (a bounded
@@ -155,6 +165,8 @@ export interface StaleBaseInfo {
   changedFiles: string[];
   /** True when `changedFiles` was capped and does not list every changed path. */
   truncated: boolean;
+  /** Why Loom did not bring the branch up to main, and what to do. Paths in both are neutralised and capped. */
+  notForwarded?: { why: string; remedy: string };
 }
 
 // @decision 44c28799 — bound EVERY git op in this file to 15s, via boundedGit/boundedMergeGit: a hung child
@@ -230,7 +242,11 @@ export interface BoundedGitDeps {
    * keep the retry, unaffected.
    */
   allowRetry?: boolean;
-  /** @decision a5d9c458 — do not check this only once before {@link removeWorktree}'s retry loop starts;
+  /** What {@link mergeMainIntoWorktree} does about an IGNORED regular file main would overwrite: `"refuse"` (a
+   *  worktree that lives on: the reuse forward) or `"overwrite"` and name it in the result (default: a merge
+   *  confirm, whose successful landing removes the worktree anyway). A nested repo is always refused. */
+  ignoredFiles?: "refuse" | "overwrite";
+  /** @decision a5d9c458 —do not check this only once before {@link removeWorktree}'s retry loop starts;
    *  re-consult it before EVERY attempt, or a claim arriving mid-retry goes unnoticed until too late. */
   abortIfClaimed?: () => boolean;
   /**
@@ -1235,7 +1251,7 @@ export async function readInProgressGitOp(
 // @decision fba7a773 — never reset over an open (or unreadable) git operation; return it instead.
 async function recutStaleReusedBranch(
   repoPath: string, worktreePath: string, branch: string, deps: BoundedGitDeps = {},
-): Promise<{ recut: boolean; discardedOnRecut?: DiscardedOnRecutInfo; inProgress?: InProgressGitOp }> {
+): Promise<{ recut: boolean; discardedOnRecut?: DiscardedOnRecutInfo; inProgress?: InProgressGitOp; blocked?: ForwardBlock }> {
   const { git: repoGit, timeoutMs: repoTimeoutMs } = boundedGit(repoPath, deps);
   const mainSha = (await withTimeout(repoGit.raw(["rev-parse", "HEAD"]), repoTimeoutMs, "git rev-parse HEAD")).trim();
   // @decision 56c10535 — resolve the tip via resolveBranchTip's EXACT lookup, count against that SHA
@@ -1256,8 +1272,17 @@ async function recutStaleReusedBranch(
   // A canonical-git TRUST refusal still fails the spawn closed, as it did when the reset below met it.
   if (inProgress?.state === "unreadable" && inProgress.trustRefusal) throw new Error(inProgress.error);
   if (inProgress) return { recut: false, inProgress };
+  // @decision 6e50f704 — `reset --hard` overwrites untracked and ignored files and deletes nested repos without
+  // naming them: never reset over one.
+  let blocked = await readRecutBlock(worktreePath, mainSha, deps);
   // Snapshot what's about to be destroyed BEFORE the reset — see this function's own doc above.
-  const discardedOnRecut = await captureDiscardedOnRecut(worktreePath, deps);
+  let discardedOnRecut: DiscardedOnRecutInfo | undefined;
+  if (!blocked) ({ discarded: discardedOnRecut, blocked } = await captureDiscardedOnRecut(worktreePath, deps));
+  if (blocked) {
+    // eslint-disable-next-line no-console
+    console.warn(`[worktree] ${worktreePath} was NOT re-cut — ${describeForwardBlock(blocked).why}`);
+    return { recut: false, blocked };
+  }
   // Empty/stale branch → re-cut its pointer + checkout onto current main (SHA, never a branch name).
   // @decision 356538ef — `nonInteractiveEnv()`, not `localNonInteractiveEnv()`: canonicalGit's env-less
   // transport-key strip is now unconditional, so an explicit non-stripped env keeps GIT_ASKPASS/
@@ -1265,10 +1290,75 @@ async function recutStaleReusedBranch(
   // @decision 3a5c5d4a (round 4, B-1) — `repoPath`'s resolved TOPLEVEL threaded explicitly as
   // `trustedMainRoot` ONLY (never bare `repoPath`); `quarantineRepoPath` (position 8) stays at its own
   // unchanged default.
-  await killableCanonicalRaw(worktreePath, ["reset", "--hard", mainSha], repoTimeoutMs, "git reset --hard (recut stale reused branch)", deps.gitFactory, nonInteractiveEnv(), undefined, undefined, undefined, defaultTrustedMainRoot(repoPath));
+  try {
+    await killableCanonicalRaw(worktreePath, ["reset", "--hard", mainSha], repoTimeoutMs, "git reset --hard (recut stale reused branch)", deps.gitFactory, nonInteractiveEnv(), undefined, undefined, undefined, defaultTrustedMainRoot(repoPath));
+  } catch (e) {
+    // @decision 6e50f704 — a reset that stops half way has reverted some files: name what it was about to revert.
+    if (discardedOnRecut && e instanceof Error) {
+      e.message += `. The reset was about to revert these tracked files, and may have reverted some: ${formatPaths(discardedOnRecut.statusSummary.split("\n"))}` +
+        (discardedOnRecut.truncated ? ` (${discardedOnRecut.fileCount} in all)` : "");
+    }
+    // eslint-disable-next-line no-console
+    console.warn(`[worktree] ${worktreePath}: the re-cut's reset failed — ${neutraliseOneLineText((e as Error).message)}`);
+    throw e;
+  }
   // @decision 0eaaa693 — `recut:true` here is what later licenses WorktreeInfo.cutBaseAdvanced: this
   // branch's tip was just reset to mainSha, so its cut base genuinely advances to it.
   return { recut: true, discardedOnRecut };
+}
+
+/** A path Loom re-writes at every spawn: overwriting or discarding it loses nothing. */
+function isLoomRewrittenPath(p: string): boolean {
+  return isDoctrineSkillsPath(p) || isDoctrineSettingsPath(p);
+}
+
+/**
+ * What `git reset --hard <mainSha>` would destroy that {@link captureDiscardedOnRecut} does not name. Tracked
+ * edits are discarded on purpose and reported there; everything else blocks the reset.
+ */
+async function readRecutBlock(worktreePath: string, mainSha: string, deps: BoundedGitDeps): Promise<ForwardBlock | undefined> {
+  try {
+    const { git, timeoutMs } = boundedGit(worktreePath, deps);
+    const raw: RawGit = (args) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (recut preflight)`);
+    const hidden = await hiddenIndexEntries(raw);
+    const readStatus = async () => parsePorcelainStatusZ(await raw(["status", "--porcelain", "-z", "--untracked-files=normal", "--ignore-submodules=none"]));
+    // Any one of them, not only on a path main changed: `reset --hard` reverts a hidden edit wherever it is.
+    // A skip-worktree file that is on disk may hold an edit `status` does not report; an absent one (sparse) has none.
+    const skipped = await presentOnDisk(worktreePath, hidden.skipWorktree);
+    const marked = [...new Set([...hidden.assumeUnchanged, ...skipped])];
+    if (marked.length > 0) {
+      // The disk first: a folder or a link there gets its own advice, never the mark's "restore".
+      const disk = await findAtTracked({ worktreePath, paths: marked, modes: await indexModes(raw), status: await readStatus(), ignored: await ignoredInLoomPlaces(raw), hidden });
+      if (disk.length > 0) return { cause: "in-the-way", paths: disk.map((f) => f.path), kinds: disk.map((f) => f.kind) };
+      if (hidden.assumeUnchanged.length > 0) return { cause: "assume-unchanged", paths: hidden.assumeUnchanged };
+      return { cause: "skip-worktree", paths: skipped };
+    }
+    const entries = await readStatus();
+    // Not only what main changed: the reset also restores every path the worker changed or removed.
+    const changes = await resetChanges(raw, mainSha, entries);
+    // Loom's own AGENTS.md carries its marker; any other file of that name is the repo's or the worker's.
+    const isLoomAgentsFile = (p: string): boolean => {
+      if (!isCodexDoctrinePath(p)) return false;
+      const read = readBoundedRegularFileSync(path.join(worktreePath, p), 64 * 1024);
+      return read.ok && read.text.startsWith(CODEX_DOCTRINE_BEGIN);
+    };
+    const inTheWay = await findInTheWay({
+      worktreePath,
+      changes,
+      status: entries,
+      ignored: await ignoredInLoomPlaces(raw),
+      hidden,
+      refuseModified: false,
+      // An untracked file under an injected folder may be the worker's own draft; only the marked AGENTS.md is not.
+      // @decision 6e50f704 — an "ignored" kind there rests on git's own word ({@link ignoredInLoomPlaces}).
+      loomOwned: (p, kind) => (kind !== "untracked" && isLoomRewrittenPath(p)) || isLoomAgentsFile(p),
+    });
+    return inTheWay.length > 0 ? { cause: "in-the-way", paths: inTheWay.map((f) => f.path), kinds: inTheWay.map((f) => f.kind) } : undefined;
+  } catch (e) {
+    // A canonical-git TRUST refusal still fails the spawn closed; any other failed read means "do not reset".
+    if (e instanceof CanonicalGitRefusal) throw e;
+    return { cause: "unchecked", paths: [], detail: (e as Error).message };
+  }
 }
 
 /** Cap on {@link ReusedDirtyWorktreeInfo.statusSummary} (and its {@link DiscardedOnRecutInfo} twin) —
@@ -1320,7 +1410,7 @@ async function detectReusedDirtyWorktree(worktreePath: string, deps: BoundedGitD
   try {
     const { git, timeoutMs } = boundedGit(worktreePath, deps);
     const porcelainZ = await withTimeout(
-      git.raw(["-c", "core.quotePath=false", "status", "--porcelain", "-z"]), timeoutMs, "git status --porcelain -z",
+      git.raw(["-c", "core.quotePath=false", "status", "--porcelain", "-z", "--ignore-submodules=none"]), timeoutMs, "git status --porcelain -z",
     );
     return summarizeDirtyFiles(uncommittedWorkFiles(porcelainZ));
   } catch (e) {
@@ -1330,45 +1420,108 @@ async function detectReusedDirtyWorktree(worktreePath: string, deps: BoundedGitD
 }
 
 /**
- * Board card 13cc2300 — the {@link uncommittedWorkFiles} paths a `git reset --hard` will actually revert:
- * TRACKED entries only (status not `??`). An untracked file is untouched by `reset --hard` and survives
- * it, so it must never be reported as "discarded" — that distinction is the whole point of this filter
- * existing separately from {@link uncommittedWorkFiles} itself. Implemented as a POST-filter on that
- * function's own already-daemon-noise-filtered output (re-parsing the SAME `-z` records via
- * {@link parsePorcelainStatusZ} — card 8cc047d3, replacing a hand-rolled v1-text dequote that would
- * otherwise disagree with {@link uncommittedWorkFiles}'s now-lossless paths) rather than a parallel
- * parsing loop, so the two can never drift on what counts as daemon noise vs. real work — only the
- * tracked/untracked split is new here. A rename/copy's OLD half is tracked too (it existed in HEAD).
+ * Whether removing this worktree would delete a submodule's git data (`<its git dir>/modules`). Anything that
+ * cannot be read counts as yes.
  */
-function discardedByResetFiles(porcelainZ: string): string[] {
+export function worktreeHoldsModuleData(worktreePath: string): boolean {
+  if (!worktreeHasGitLink(worktreePath)) return false;
+  const pointer = readGitPointerFileSync(path.join(worktreePath, ".git"));
+  // Only decides whether a warning carries extra advice; git itself is never run on this path.
+  const gitDir = pointer.ok ? /^gitdir: (.+?)\r?\n?$/.exec(pointer.text)?.[1] : undefined;
+  return !gitDir || fs.existsSync(path.join(path.resolve(worktreePath, gitDir), "modules"));
+}
+
+/**
+ * A git in one submodule's folder, with the canonical protections and no way to a remote: a missing object in a
+ * partial clone would otherwise be fetched with a command the submodule's own config names.
+ */
+function submoduleGit(deps: BoundedGitDeps): (dir: string) => RawGit {
+  return (dir) => {
+    const makeGit = deps.gitFactory ?? ((p: string, ms: number) => canonicalGit(
+      p, ms, localReadGitEnv(localNonInteractiveEnv(), { GIT_NO_LAZY_FETCH: "1", GIT_ALLOW_PROTOCOL: "none" }),
+      undefined, undefined, undefined, BOUNDED_GIT_ADVISORY_READ,
+    ));
+    const { git, timeoutMs } = boundedGit(dir, { timeoutMs: deps.timeoutMs, gitFactory: makeGit });
+    return (args) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (submodule)`);
+  };
+}
+
+/** Which of `paths` may be committed, and what to say about the submodule paths among them. */
+function classifyPaths(worktreePath: string, paths: readonly string[], mainSha: string | undefined, raw: RawGit, deps: BoundedGitDeps): Promise<DirtyPaths> {
+  return classifyDirty({ worktreePath, paths, mainSha, raw, submoduleRaw: submoduleGit(deps), hasSubmodules: () => pointsToSubmodules(worktreePath) });
+}
+
+const pointsToSubmodules = (worktreePath: string): boolean =>
+  fs.existsSync(path.join(worktreePath, ".gitmodules")) || worktreeHoldsModuleData(worktreePath);
+
+/**
+ * The advice for a dirty worktree that holds submodule paths, or could not be read; `undefined` when every dirty
+ * path is proven to have nothing to do with a submodule. Every text that says "commit" about a worker's dirty
+ * worktree asks here first. `noGitWrites`: the reader cannot run a git command that writes.
+ */
+export async function dirtyWorktreeAdvice(worktreePath: string, repoPath: string, deps: BoundedGitDeps = {}, noGitWrites = false): Promise<string | undefined> {
+  try {
+    const { git, timeoutMs } = boundedGit(worktreePath, deps);
+    const raw: RawGit = (args) => withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (dirty advice)`);
+    const dirty = uncommittedWorkFiles(await raw(["status", "--porcelain", "-z", "--untracked-files=normal", "--ignore-submodules=none"]));
+    if (dirty.length === 0) return undefined;
+    let mainSha: string | undefined;
+    try {
+      const main = boundedGit(repoPath, deps);
+      mainSha = (await withTimeout(main.git.raw(["rev-parse", "--verify", "HEAD"]), main.timeoutMs, "git rev-parse (dirty advice)")).trim() || undefined;
+    } catch { /* classified as "can't be told" */ }
+    return dirtyRemedy(await classifyPaths(worktreePath, dirty, mainSha, raw, deps), noGitWrites);
+  } catch {
+    const all = "(the worktree could not be read)";
+    let points = true;
+    try { points = pointsToSubmodules(worktreePath); } catch { /* cannot tell */ }
+    return dirtyRemedy(points ? { plain: [], submodules: [{ path: all, kind: "stop" }] } : { plain: [], submodules: [], unchecked: [all] }, noGitWrites);
+  }
+}
+
+/**
+ * Board card 13cc2300 — the paths a `git reset --hard` will actually revert: TRACKED entries only (status not
+ * `??`), since an untracked file survives it. A rename/copy's OLD half is tracked too (it existed in HEAD).
+ * `keptSubmodules`: folders the reset leaves as they are.
+ *
+ * @decision 6e50f704 — no daemon-noise filter here: a tracked edit or a staged new file below `.claude/skills/`
+ * is reverted like any other, so it is named. The filter's other users keep it.
+ */
+function discardedByResetFiles(porcelainZ: string, keptSubmodules: ReadonlySet<string>): string[] {
   const tracked = new Set<string>();
   for (const e of parsePorcelainStatusZ(porcelainZ)) {
     if (e.untracked) continue; // `??` — reset --hard leaves it untouched
     if (e.oldPath) tracked.add(e.oldPath);
     tracked.add(e.path);
   }
-  return uncommittedWorkFiles(porcelainZ).filter((p) => tracked.has(p));
+  return [...tracked].filter((p) => !keptSubmodules.has(p));
 }
 
 /**
  * Board card 13cc2300 — the pre-recut twin of {@link detectReusedDirtyWorktree}: same read (`git status
- * --porcelain -z`), same bound ({@link summarizeDirtyFiles}), same FAIL-SAFE posture (a capture hiccup
- * reads as "nothing to report", never blocking or altering the caller's reset) — but filtered through
+ * --porcelain -z`), same bound ({@link summarizeDirtyFiles}) — but filtered through
  * {@link discardedByResetFiles} instead of {@link uncommittedWorkFiles}, so it names only what a `reset
  * --hard` actually destroys (tracked work), never an untracked leftover that will survive the reset
  * untouched. Called by {@link recutStaleReusedBranch} IMMEDIATELY BEFORE that reset — the only moment
  * this is still true to read.
+ *
+ * A capture that could not run returns `blocked`, and the caller must not reset: the reset would discard
+ * edits nobody is ever told about. A status that ran and came back empty is "nothing to discard".
  */
-async function captureDiscardedOnRecut(worktreePath: string, deps: BoundedGitDeps = {}): Promise<DiscardedOnRecutInfo | undefined> {
+async function captureDiscardedOnRecut(
+  worktreePath: string, deps: BoundedGitDeps = {},
+): Promise<{ discarded?: DiscardedOnRecutInfo; blocked?: ForwardBlock }> {
   try {
     const { git, timeoutMs } = boundedGit(worktreePath, deps);
     const porcelainZ = await withTimeout(
       git.raw(["-c", "core.quotePath=false", "status", "--porcelain", "-z"]), timeoutMs, "git status --porcelain -z",
     );
-    return summarizeDirtyFiles(discardedByResetFiles(porcelainZ));
+    const kept = await submodulesKeptByReset((args) => withTimeout(git.raw(args), timeoutMs, "git status (submodules)"));
+    return { discarded: summarizeDirtyFiles(discardedByResetFiles(porcelainZ, kept)) };
   } catch (e) {
-    rethrowWorkTreeRefusal(e); // @decision 2bc8a1e5 — stop here: the reset must not run on an unchecked folder
-    return undefined; // FAIL SAFE — a capture hiccup must never block or alter the reset
+    // @decision 2bc8a1e5 — a canonical-git refusal still fails the spawn closed.
+    if (e instanceof CanonicalGitRefusal) throw e;
+    return { blocked: { cause: "unchecked", paths: [], detail: (e as Error).message } };
   }
 }
 
@@ -1569,15 +1722,25 @@ async function detectStaleBase(repoPath: string, branch: string, mainSha: string
  * any other failure, so the caller still surfaces it (never silent either way).
  */
 async function autoForwardStaleBase(
-  repoPath: string, worktreePath: string, info: StaleBaseInfo,
+  repoPath: string, worktreePath: string, info: StaleBaseInfo, branch: string,
 ): Promise<{ staleBase: StaleBaseInfo | undefined; inProgress?: InProgressGitOp }> {
-  const forward = await mergeMainIntoWorktree(repoPath, worktreePath);
+  const forward = await mergeMainIntoWorktree(repoPath, worktreePath, { ignoredFiles: "refuse" }, undefined, branch);
   if (forward.ok) {
     // eslint-disable-next-line no-console
     console.log(`[worktree:stale-base] auto-forwarded ${worktreePath} — was ${info.behindBy} commit(s) behind (fork ${info.baseSha}), now caught up to main`);
     return { staleBase: undefined };
   }
-  return { staleBase: info, inProgress: forward.operationInProgress };
+  const notForwarded = forward.blocked
+    ? describeForwardBlock(forward.blocked)
+    // A refused git call says nothing about the merge: the whole refusal, which carries its remedy.
+    : forward.canonicalTrustRefusal
+      ? { why: `Loom cannot tell what the merge would do, because git was refused: ${sliceByCodePoints(neutraliseOneLineText(forward.reason ?? ""), 1500)}`, remedy: "Do not run git in the worktree; report this to your manager." }
+    : forward.conflict
+      ?{ why: "merging main conflicts with this branch", remedy: "Merge main yourself and resolve the conflicts; add only the files you resolved, by name, never `git add -A` or `git add .`." }
+      : { why: `the merge failed: ${formatPaths([forward.reason ?? "no reason given"])}`, remedy: "Run `git status` in the worktree, then merge main yourself." };
+  // eslint-disable-next-line no-console
+  console.warn(`[worktree:stale-base] NOT forwarded: ${worktreePath} — ${notForwarded.why}`);
+  return { staleBase: { ...info, notForwarded }, inProgress: forward.operationInProgress };
 }
 
 /** Combines {@link detectStaleBase} + the optional {@link autoForwardStaleBase} for ONE reuse/reattach
@@ -1593,6 +1756,8 @@ async function resolveStaleBase(
   repoPath: string, worktreePath: string, branch: string, mainSha: string, deps: BoundedGitDeps = {},
   /** What the recut just saw: if it refused to reset, do not merge either. */
   known?: InProgressGitOp,
+  /** Why the recut refused to reset: do not merge either. */
+  blocked?: ForwardBlock,
 ): Promise<{ staleBase: StaleBaseInfo | undefined; forwarded: boolean; inProgress?: InProgressGitOp }> {
   // Read whether or not the branch is behind, and BEFORE the forward: a paused rebase whose HEAD already holds main
   // would otherwise report "caught up" while the branch itself is still behind.
@@ -1600,7 +1765,8 @@ async function resolveStaleBase(
   const info = await detectStaleBase(repoPath, branch, mainSha, deps);
   if (!info) return { staleBase: undefined, forwarded: false, inProgress };
   if (inProgress) return { staleBase: info, forwarded: false, inProgress };
-  const after = await autoForwardStaleBase(repoPath, worktreePath, info);
+  if (blocked) return { staleBase: { ...info, notForwarded: describeForwardBlock(blocked) }, forwarded: false };
+  const after = await autoForwardStaleBase(repoPath, worktreePath, info, branch);
   return { ...after, forwarded: after.staleBase === undefined };
 }
 
@@ -1828,15 +1994,17 @@ export async function createWorktree(
     // branch this is exactly the DESTRUCTIVE step — recutStaleReusedBranch snapshots what it's about to
     // discard BEFORE the reset (the only moment it's still there), so it can still be reported below even
     // though detectReusedDirtyWorktree's own post-recut read (next) will find it already gone.
-    const { recut: dirReuseRecut, discardedOnRecut, inProgress } = await recutStaleReusedBranch(repoPath, worktreePath, branch, gitDeps);
+    const { recut: dirReuseRecut, discardedOnRecut, inProgress, blocked } = await recutStaleReusedBranch(repoPath, worktreePath, branch, gitDeps);
     // Board card 2250836c: surface (never clean) any real leftover uncommitted work on this reused
     // worktree — read-only, runs after the recut above so it reports the ACTUAL post-recut state.
-    const reusedDirtyWorktree = await detectReusedDirtyWorktree(worktreePath, gitDeps);
+    const leftovers = await detectReusedDirtyWorktree(worktreePath, gitDeps);
+    const advice = leftovers ? await dirtyWorktreeAdvice(worktreePath, repoPath, gitDeps) : undefined;
+    const reusedDirtyWorktree = leftovers && advice ? { ...leftovers, advice } : leftovers;
     // Card 5150fdc2 parts 1+3: a recovery (>0-ahead) branch whose base has since fallen behind main is
     // detected and, when possible, auto-forwarded — see resolveStaleBase. Runs AFTER the dirty-leftover
     // read above so that read reflects the PRE-merge state (the leftover uncommitted work a manager/
     // worker should see is whatever was there before Loom does anything else to the tree).
-    const { staleBase, forwarded, inProgress: openOp } = await resolveStaleBase(repoPath, worktreePath, branch, mainSha, gitDeps, inProgress);
+    const { staleBase, forwarded, inProgress: openOp } = await resolveStaleBase(repoPath, worktreePath, branch, mainSha, gitDeps, inProgress, blocked);
     // Card 047af53b item 4: this reused worktree's node_modules normally predates this call and needs no
     // reinstall ("already provisioned" — true for the ordinary case, unlike the reattach path below, which
     // always starts from an empty checkout). But a `forwarded` auto-forward is a REAL file mutation that
@@ -1861,6 +2029,7 @@ export async function createWorktree(
       ...(discardedOnRecut ? { discardedOnRecut } : {}),
       ...(reusedDirtyWorktree ? { reusedDirtyWorktree } : {}),
       ...(staleBase ? { staleBase } : {}),
+      ...(blocked && !staleBase ? { recutBlocked: describeForwardBlock(blocked) } : {}),
       ...(openOp ? { inProgress: openOp } : {}),
     };
   }
@@ -4199,6 +4368,20 @@ export async function attemptCodexAutoCommit(
       attempted: true, committed: false,
       skippedReason: `Loom's automatic commit for this codex worker was skipped — ${anomalies.length} path(s) need human review: ${anomalies.join("; ")}`,
     };
+  }
+
+  // @decision 6e50f704 — never stage a submodule path: it can record a commit main has since moved past, or
+  // remove one main added. The anomaly scan above misses a submodule with no folder on disk.
+  const read: RawGit = (args) => withTimeout(git.raw([...cfg, ...args]), timeoutMs, `codex-auto-commit ${args[0]}`);
+  let mainSha: string | undefined;
+  try {
+    const main = deps.trustedMainRoot ? makeGit(deps.trustedMainRoot, timeoutMs) : git;
+    const mainRead: RawGit = (args) => withTimeout(main.raw([...cfg, ...args]), timeoutMs, "codex-auto-commit rev-parse HEAD (main)");
+    mainSha = (await mainRead(["rev-parse", "--verify", "--end-of-options", "HEAD"])).trim() || undefined;
+  } catch { /* classified as "can't be told", which stages nothing */ }
+  const submoduleAdvice = dirtyRemedy(await classifyPaths(worktreePath, candidates, mainSha, read, deps), true);
+  if (submoduleAdvice) {
+    return { attempted: true, committed: false, skippedReason: `Loom's automatic commit for this codex worker was skipped. ${submoduleAdvice}` };
   }
 
   // @decision fba7a773 — never commit over an operation Loom did not start (a merge's conflict markers included).
@@ -10861,9 +11044,38 @@ function isTransientSpawnErrorCode(e: unknown): boolean {
   return typeof code === "string" && TRANSIENT_SPAWN_ERROR_CODES.has(code);
 }
 
+/**
+ * Run a `git merge-tree --write-tree` call and read its answer. `args` holds everything from the first global
+ * option on. A clean merge or a conflict is returned; a failed preview throws.
+ *
+ * @decision 6e50f704 — the EXIT CODE is the answer (0 clean, 1 with a tree = conflict), never whether it wrote to
+ * stderr: any git warning would otherwise turn a conflict into a failed read.
+ */
+export async function mergeTreeVerdict(
+  cwd: string, args: string[], timeoutMs: number, label: string,
+  opts: { repoPath: string; gitFactory?: BoundedGitDeps["gitFactory"]; trustedMainRoot?: string },
+): Promise<{ tree: string; conflict: boolean }> {
+  const treeLines = (out: string) => out.trim().split(/\r?\n/);
+  const isTree = (line: string) => /^[0-9a-f]{40,64}$/.test(line);
+  let out: string;
+  let conflict = false;
+  try {
+    out = await killableCanonicalRaw(cwd, args, timeoutMs, label, opts.gitFactory, nonInteractiveEnv(), undefined, opts.repoPath, undefined, opts.trustedMainRoot ?? defaultTrustedMainRoot(opts.repoPath));
+  } catch (e) {
+    const exit = gitExitOf(e);
+    if (!exit) throw e; // a kill, quarantine or refusal keeps its own identity
+    if (exit.code !== 1 || !isTree(treeLines(exit.stdout)[0]!)) throw new Error(`git merge-tree exited ${exit.code}: ${(e as Error).message.replace(/\s+/g, " ")}`);
+    out = exit.stdout;
+    conflict = true;
+  }
+  const lines = treeLines(out);
+  if (!isTree(lines[0]!)) throw new Error(`git merge-tree printed no tree: ${out.trim().replace(/\s+/g, " ") || "(nothing)"}`);
+  return { tree: lines[0]!, conflict: conflict || lines.length > 1 };
+}
+
 export async function mergeMainIntoWorktree(
   repoPath: string, worktreePath: string, deps: BoundedGitDeps = {}, owedBase?: string, branch?: string,
-): Promise<{ ok: true; merged: boolean; mainSha: string } | { ok: false; conflict?: boolean; reason?: string; quarantined?: boolean; transient?: boolean; residuePossible?: boolean; dirtyWorktree?: boolean; worktreeMissing?: boolean; canonicalTrustRefusal?: boolean; operationInProgress?: InProgressGitOp }> {
+): Promise<{ ok: true; merged: boolean; mainSha: string; overwritten?: string[] } | { ok: false; conflict?: boolean; reason?: string; quarantined?: boolean; transient?: boolean; residuePossible?: boolean; dirtyWorktree?: boolean; worktreeMissing?: boolean; canonicalTrustRefusal?: boolean; operationInProgress?: InProgressGitOp; blocked?: ForwardBlock; overwritten?: string[] }> {
   const timeoutMs = deps.timeoutMs ?? GIT_OP_TIMEOUT_MS;
   // @decision 7e5b23e7 — only the two mutating merge calls below use this floor; every other git call in
   // this function (the cheap reads above/below, and computeOwedLanding's own merge-tree probes) keeps the
@@ -10948,6 +11160,129 @@ export async function mergeMainIntoWorktree(
     if (mergeBase === mainSha) return { ok: true, merged: false, mainSha };
   } catch { /* fall through to attempt the merge */ }
 
+  // @decision 6e50f704 — from here on the worktree gets written: it must be clean, on its own branch, and hold
+  // nothing the write would destroy. Every check is read-only.
+  const wtRead: RawGit = (args) => withTimeout(wtGit.raw(args), timeoutMs, `git ${args[0] === "-c" ? args[2] : args[0]} (worktree preflight)`);
+  const blockedBy = (b: ForwardBlock) => {
+    const d = describeForwardBlock(b);
+    return { ok: false as const, dirtyWorktree: true, blocked: b, reason: `main was not merged into this worktree and nothing there was changed: ${d.why}. ${d.remedy}` };
+  };
+  const preflightFailed = (e: unknown, what: string) => {
+    if (e instanceof RepoQuarantinedError) return { ok: false as const, quarantined: true, reason: e.message };
+    const d = describeGitFailure(e);
+    const transient = !d.refusal && (TIMEOUT_SHAPED_RE.test(d.text) || isTransientSpawnErrorCode(e));
+    return { ok: false as const, reason: `${what}: ${canonicalFailureMessage(d, d.text)}`, ...(transient ? { transient: true } : {}), ...(d.refusal ? { canonicalTrustRefusal: true } : {}) };
+  };
+  const statusZ = () => wtRead(["status", "--porcelain", "-z", "--untracked-files=normal", "--ignore-submodules=none"]);
+  const adviceFor = async (paths: readonly string[]) => dirtyRemedy(await classifyPaths(worktreePath, paths, mainSha, wtRead, deps));
+  const mergePreview = (flags: string[]) => mergeTreeVerdict(
+    worktreePath, ["merge-tree", "--write-tree", ...flags, preHead, mainSha], timeoutMs, "git merge-tree (worktree preflight)",
+    { repoPath, gitFactory: deps.gitFactory, trustedMainRoot: resolvedTrustedMainRoot },
+  );
+  // Before the checks: a quarantined repo must say so, not report whatever the interrupted git left behind.
+  const quarantine = assertRepoNotQuarantined(repoPath);
+  if (!quarantine.ok) return { ok: false, quarantined: true, reason: quarantine.reason };
+  let preHead: string;
+  let headRef: string;
+  let preStatus: string;
+  let hidden: Awaited<ReturnType<typeof hiddenIndexEntries>>;
+  let support: Awaited<ReturnType<typeof mergeSupport>>;
+  let insideSubmodules = new Set<string>();
+  let ignored: string[];
+  let atRisk: Awaited<ReturnType<typeof findAtTracked>> = [];
+  try {
+    preHead = (await wtRead(["rev-parse", "--verify", "HEAD"])).trim();
+    // A detached HEAD is a quiet exit 1, which resolves empty. A FAILED read is never "another branch".
+    headRef = (await wtRead(["symbolic-ref", "-q", "HEAD"])).trim();
+    if (!headRef.startsWith("refs/heads/") || headRef.includes("=") || (branch !== undefined && headRef !== `refs/heads/${branch}`)) {
+      return blockedBy({ cause: "other-branch", paths: [] });
+    }
+    support = await mergeSupport(wtRead, !deps.gitFactory);
+    preStatus = await statusZ();
+    // Changes inside a submodule are left alone by a merge: they block only where it writes (`checkChanges`).
+    if (uncommittedWorkFiles(preStatus).length > 0) insideSubmodules = await submodulesChangedInside(wtRead);
+    // @decision 6e50f704 — before a real merge ANYTHING staged blocks, in Loom's places too: git then refuses the
+    // checkout, resets the worktree and keeps only tracked edits. A held branch's fast-forward has no such reset.
+    const staged = owedBase ? [] : parsePorcelainStatusZ(preStatus)
+      .filter((e) => !e.untracked && e.status[0] !== " " && !insideSubmodules.has(e.path))
+      .flatMap((e) => (e.oldPath ? [e.oldPath, e.path] : [e.path]));
+    if (staged.length > 0) {
+      const advice = await adviceFor(staged) ?? `Commit what is staged with a plain \`git commit\` (no path, no -a), after checking with \`git diff --cached --stat\` that you want all of it on main. If you do not, or if the commit fails, leave the index as it is and call worker_report with status blocked, naming the paths. Staged: ${formatPaths(staged)}.`;
+      return blockedBy({ cause: "uncommitted", paths: staged, advice });
+    }
+    const dirty = uncommittedWorkFiles(preStatus).filter((p) => !insideSubmodules.has(p));
+    if (dirty.length > 0) return blockedBy({ cause: "uncommitted", paths: dirty, advice: await adviceFor(dirty) });
+    hidden = await hiddenIndexEntries(wtRead);
+    ignored = await ignoredInLoomPlaces(wtRead);
+    if (hidden.assumeUnchanged.length > 0) {
+      // The disk first, as for the re-cut: a folder or a link there is never answered with the mark's "restore".
+      const disk = await findAtTracked({ worktreePath, paths: hidden.assumeUnchanged, modes: await indexModes(wtRead), status: parsePorcelainStatusZ(preStatus), ignored, hidden });
+      if (disk.length > 0) return blockedBy({ cause: "in-the-way", paths: disk.map((f) => f.path), kinds: disk.map((f) => f.kind) });
+      return blockedBy({ cause: "assume-unchanged", paths: hidden.assumeUnchanged, advice: await adviceFor(hidden.assumeUnchanged) });
+    }
+    // Every path `status` reports, not only what main writes: a merge that cannot finish resets them all.
+    const reported = parsePorcelainStatusZ(preStatus).filter((e) => !e.untracked && !insideSubmodules.has(e.path))
+      .flatMap((e) => (e.oldPath ? [e.oldPath, e.path] : [e.path]));
+    if (!owedBase && reported.length > 0) {
+      atRisk = await findAtTracked({ worktreePath, paths: reported, modes: await indexModes(wtRead), status: parsePorcelainStatusZ(preStatus), ignored, hidden });
+    }
+  } catch (e) {
+    return preflightFailed(e, "could not check the worktree before merging main into it");
+  }
+  // What writing `changes` over the current HEAD would destroy. Loom's daemon noise is already excluded from
+  // "uncommitted", so a change main makes to such a path is caught here (git itself would refuse it).
+  let written: string[] = [];
+  let overwritten: string[] | undefined;
+  const checkChanges = async (changes: PlannedChange[], mayOverwriteIgnored: boolean) => {
+    written = changes.map((c) => c.path);
+    const atSubmodule = [...insideSubmodules].filter((sub) => written.some((w) => w === sub || w.startsWith(`${sub}/`) || sub.startsWith(`${w}/`)));
+    if (atSubmodule.length > 0) return blockedBy({ cause: "submodule-changes", paths: atSubmodule, advice: await adviceFor(atSubmodule) });
+    const entries = parsePorcelainStatusZ(preStatus).filter((e) => !insideSubmodules.has(e.path));
+    const inTheWay = await findInTheWay({
+      worktreePath,
+      changes,
+      status: entries,
+      ignored,
+      hidden,
+      refuseModified: true,
+      loomOwned: (p, kind) => kind !== "untracked" && isLoomRewrittenPath(p),
+    });
+    // Only an ignored REGULAR file reached through real folders is ever overwritten.
+    const atWrite = mayOverwriteIgnored && deps.ignoredFiles !== "refuse" ? inTheWay.filter((f) => f.kind !== "ignored-file") : inTheWay;
+    const refused = [...atWrite, ...atRisk.filter((r) => !atWrite.some((w) => w.path === r.path))];
+    if (refused.length > 0) return blockedBy({ cause: "in-the-way", paths: refused.map((f) => f.path), kinds: refused.map((f) => f.kind) });
+    if (inTheWay.length > 0) {
+      overwritten = inTheWay.map((f) => f.path);
+      console.warn(`[union-merge] merging main into ${worktreePath} overwrites ignored file(s): ${formatPaths(overwritten)}`);
+    }
+    return undefined;
+  };
+  const checkTree = async (tree: string) => checkChanges(await plannedChanges(wtRead, preHead, tree), true);
+  /** Without a preview (git < 2.38): every path main changed since the merge base, as this branch holds it. */
+  let mainPaths: Set<string> | undefined;
+  const checkMainPaths = async () => {
+    const bases = (await wtRead(["merge-base", "--all", "--end-of-options", preHead, mainSha])).split(/\s+/).filter(Boolean);
+    if (bases.length === 0) throw new Error("this branch and main have no common commit");
+    mainPaths = new Set();
+    for (const base of bases) for (const c of await plannedChanges(wtRead, base, mainSha)) mainPaths.add(c.path);
+    const paths = mainPaths;
+    // Never overwriting: without the merged tree, what an overwrite would cost cannot be named for certain.
+    return checkChanges((await plannedChanges(wtRead, preHead, mainSha)).filter((c) => paths.has(c.path)), false);
+  };
+  /** New changes after a merge that failed: the worktree was clean, so the merge (or its hooks) left them. */
+  // A status that cannot be read is reported, never taken as "nothing left behind".
+  const leftBehind = async (): Promise<Extract<ForwardBlock, { cause: "half-merged" | "left-unknown" }> | undefined> => {
+    try {
+      const paths = uncommittedWorkFiles(await statusZ()).filter((p) => !insideSubmodules.has(p));
+      if (paths.length === 0) return undefined;
+      return { cause: "half-merged", paths, fromMain: paths.filter((p) => written.some((w) => w === p || (p.endsWith("/") && w.startsWith(p)))) };
+    } catch (e) { return { cause: "left-unknown", paths: [], detail: (e as Error).message }; }
+  };
+  const halfMergedResult = (b: Extract<ForwardBlock, { cause: "half-merged" | "left-unknown" | "not-aborted" }>, why: string) => {
+    const d = describeForwardBlock(b);
+    return { ok: false as const, dirtyWorktree: true, blocked: b, reason: `${why}; ${d.why}. ${d.remedy}`, ...(overwritten ? { overwritten } : {}) };
+  };
+
   // `git merge --no-edit` (and the owedBase branch's `commit-tree`, below) creates a real commit — on a
   // host where git can't resolve an identity for this commit (e.g. a CI runner) that step fails even
   // though the merge itself is clean. Falls back to a generic identity ONLY when git itself can't
@@ -10986,6 +11321,18 @@ export async function mergeMainIntoWorktree(
     if (confirmed && raisedToken) clearMergeQuarantineByToken(repoPath, raisedToken);
   };
   const quarantineLabel = branch ?? `(worktree union-merge: ${path.basename(worktreePath)})`;
+  const branchName = headRef.slice("refs/heads/".length);
+  // The strategy and the emptied `mergeoptions` are load-bearing: `branch.<b>.mergeoptions = -s ours` (tried before
+  // any `-s` on the command line) or `pull.twohead = ours` would record main as merged without its content.
+  const noBranchOptions = ["-c", `branch.${branchName}.mergeoptions=`];
+  // `recursive` without a preview: `ort` ignores `merge.renames=false` and follows the rename anyway (git 2.47).
+  const strategy = ["-s", support.preview ? "ort" : "recursive"];
+  // Without a preview git must not follow a rename: it writes where main changed nothing, through a junction too.
+  // `-c merge.autoStash=false` there, since `--no-autostash` is newer than some of the gits it serves.
+  const mergeOptions = support.preview
+    ? [...noBranchOptions, "merge", "--no-autostash"]
+    : [...noBranchOptions, "-c", "merge.renames=false", "-c", "merge.directoryRenames=false", "-c", "merge.autoStash=false", "merge"];
+  const ffArgs = (commit: string) => [...mergeOptions, "--ff-only", "--no-squash", "--commit", ...strategy, commit];
 
   if (owedBase) {
     // @decision 13fc5227 — a HELD branch's union is built from the COMMITS it still owes (computeOwedLanding), never from a chosen merge base: the commit is (tip, main) with tree = main + those commits.
@@ -11003,6 +11350,9 @@ export async function mergeMainIntoWorktree(
       // @decision 868e0135 — `--end-of-options` right after "merge-base": tip/mainSha are both rev-parse-derived in this worktree.
       const mainIsAncestor = (await wtRaw(["merge-base", "--end-of-options", tip, mainSha])).trim() === mainSha;
       if (mainIsAncestor && landing.tree === tipTree) return { ok: true, merged: false, mainSha }; // the branch already IS main plus its owed commits
+      if (tip !== preHead) return { ok: false, transient: true, reason: "the worktree's HEAD moved while it was being checked, so main was not merged into it" };
+      const inTheWay = await checkTree(landing.tree);
+      if (inTheWay) return inTheWay;
       // @decision 2267e8fa (card 7b59e981) — a one-off `canonicalGit` instance carries the fallback ONLY
       // when actually needed; `wtGit` is reused byte-identically otherwise, including under a test
       // gitFactory (never `.env()` on `wtGit` itself).
@@ -11047,18 +11397,16 @@ export async function mergeMainIntoWorktree(
         return head === expectedHead && dirty === "";
       } catch { return false; }
     };
-    // @decision 8c3d6c04 round 3 — the owed-landing `--ff-only` path's own pre-attempt dirt check, matching
-    // the plain-union path's `preMergeStamp`/`preMergeDirty` (declared further below, out of this branch's
-    // reach since this `if (owedBase)` block always returns before falling through to it).
-    const preOwedStamp = await computeWorktreeGateStamp(worktreePath, { timeoutMs, gitFactory: deps.gitFactory });
-    const preOwedDirty = preOwedStamp.dirty;
-
     for (let attempt = 1; ; attempt++) {
       const opNow = await checkInProgress();
       if (opNow) return refuseInProgress(opNow);
       try {
-        await killableCanonicalRaw(worktreePath, ["merge", "--ff-only", commit], mergeTimeoutMs, "git merge --ff-only (owed landing)", deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled, repoPath, undefined, resolvedTrustedMainRoot);
-        return { ok: true, merged: true, mainSha };
+        await killableCanonicalRaw(worktreePath, ffArgs(commit), mergeTimeoutMs, "git merge --ff-only (owed landing)", deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled, repoPath, undefined, resolvedTrustedMainRoot);
+        // @decision 6e50f704 — a zero exit is not proof: ok is returned only when HEAD IS the commit made here.
+        if (await verifyOwedLanded()) return { ok: true, merged: true, mainSha, ...(overwritten ? { overwritten } : {}) };
+        const stray = await leftBehind();
+        const notThere = "main was merged into the worktree, but HEAD is not the commit Loom made for it (a hook or git config changed what the merge did) — check the worktree, then re-confirm";
+        return stray ? halfMergedResult(stray, notThere) : { ok: false, transient: true, reason: notThere };
       } catch (e) {
         if (e instanceof RepoQuarantinedError) return { ok: false, quarantined: true, reason: e.message };
         if (treeDeathUnconfirmed(e)) {
@@ -11067,13 +11415,10 @@ export async function mergeMainIntoWorktree(
         }
         const d = describeGitFailure(e);
         const isConfirmedKillTimeout = !d.refusal && TIMEOUT_SHAPED_RE.test(d.text);
-        if (isConfirmedKillTimeout && (await verifyOwedLanded())) return { ok: true, merged: true, mainSha };
-        // @decision 8c3d6c04 round 3 — matches the plain-union path: a NON-timeout failure on a tree
-        // already dirty before this attempt classifies as dirtyWorktree, never on a confirmed-kill timeout
-        // (residue there may need more than a plain commit) and never on a refusal (its own cause).
-        if (preOwedDirty && !isConfirmedKillTimeout && !d.refusal) {
-          return { ok: false, reason: `late-range union of main into the worktree failed: ${d.text} (the worktree already carried uncommitted changes before this merge was attempted)`, dirtyWorktree: true };
-        }
+        if (isConfirmedKillTimeout && (await verifyOwedLanded())) return { ok: true, merged: true, mainSha, ...(overwritten ? { overwritten } : {}) };
+        const left = await leftBehind();
+        // A trust refusal that also blocks the status read is reported as the refusal below.
+        if (left && !(d.refusal && left.cause === "left-unknown")) return halfMergedResult(left, `late-range union of main into the worktree failed: ${d.text}`);
         // Card 7e5b23e7 — ONE bounded retry, gated on all three: (i) a confirmed-kill timeout (never
         // treeDeathUnconfirmed/a refusal, both already returned above), (ii) verify-landed just said no,
         // (iii) the worktree is independently verified back at its pre-attempt state.
@@ -11122,11 +11467,44 @@ export async function mergeMainIntoWorktree(
       return head === expectedHead && dirty === "";
     } catch { return false; }
   };
-  // @decision 8c3d6c04 round 2 — reuses `computeWorktreeGateStamp` (never a second, hand-rolled dirt
-  // check) for the pre-attempt HEAD and whether the worktree was ALREADY dirty before this merge ran.
-  const preMergeStamp = await computeWorktreeGateStamp(worktreePath, { timeoutMs, gitFactory: deps.gitFactory });
-  const preAttemptHead = preMergeStamp.head ?? undefined;
-  const preMergeDirty = preMergeStamp.dirty;
+  // @decision 6e50f704 — the preflight computes the merge without touching the worktree: a conflict never
+  // reaches `git merge`, so there is nothing to abort. git < 2.38 has no preview, so it checks every path main
+  // changed and turns directory renames off (they would write paths that list does not hold).
+  try {
+    if (support.preview) {
+      const preview = await mergePreview(["--name-only"]);
+      if (preview.conflict) return { ok: false, conflict: true };
+      const inTheWay = await checkTree(preview.tree);
+      if (inTheWay) return inTheWay;
+    } else {
+      const inTheWay = await checkMainPaths();
+      if (inTheWay) return inTheWay;
+    }
+  } catch (e) {
+    return preflightFailed(e, support.preview ? "could not preview the merge of main into the worktree" : "could not check what merging main into the worktree would write");
+  }
+  const mergeArgs = [...mergeOptions, "--no-edit", "--no-squash", "--commit", "--ff", ...strategy, mainSha];
+  /** The merge made must be of exactly the two commits previewed (or the fast-forward to main). A commit made ON
+   *  TOP of it since is the tip checks' business, so the first-parent chain is read, not only HEAD. */
+  const landedAsPreviewed = async (): Promise<boolean> => {
+    const chain = (await wtRead(["rev-list", "--parents", "--first-parent", "-n", "20", "HEAD"])).trim().split(/\r?\n/);
+    return chain.some((line) => {
+      const [commit, ...parents] = line.split(" ");
+      return commit === mainSha || (parents.length === 2 && parents[0] === preHead && parents[1] === mainSha);
+    });
+  };
+  const landed = () => ({ ok: true as const, merged: true, mainSha, ...(overwritten ? { overwritten } : {}) });
+  /** Files staged that the previewed result does not hold (a hook added them): `merge --abort` would delete them. */
+  // A read that fails answers "unknown", and unknown means do not abort.
+  const stagedBeyondPreview = async (): Promise<{ added: string[] } | { unread: string }> => {
+    try {
+      // With no preview, "brought by the merge" = a path main changed.
+      const against = mainPaths ? preHead : (await mergePreview([])).tree;
+      const added = (await wtRead(["diff", "--cached", "--name-only", "--no-renames", "--diff-filter=A", "-z", "--end-of-options", against]))
+        .split("\0").filter((p) => p !== "" && !mainPaths?.has(p));
+      return { added: uncommittedWorkFiles(added.map((p) => `?? ${p}\0`).join("")) };
+    } catch (e) { return { unread: (e as Error).message }; }
+  };
 
   for (let attempt = 1; ; attempt++) {
     let mergeThrew = false;
@@ -11142,7 +11520,7 @@ export async function mergeMainIntoWorktree(
     if (opNow) return refuseInProgress(opNow);
     try {
       // The C locale is load-bearing: FOREIGN_MERGE_STATE_RE below reads git's own refusal text.
-      await killableCanonicalRaw(worktreePath, ["merge", "--no-edit", mainSha], mergeTimeoutMs, "git merge main into worktree", deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv, LC_ALL: "C", LANGUAGE: "C" }, onTreeDeathSettled, repoPath, undefined, resolvedTrustedMainRoot);
+      await killableCanonicalRaw(worktreePath, mergeArgs, mergeTimeoutMs, "git merge main into worktree", deps.gitFactory, { ...nonInteractiveEnv(), ...identityEnv, LC_ALL: "C", LANGUAGE: "C" }, onTreeDeathSettled, repoPath, undefined, resolvedTrustedMainRoot);
     } catch (e) {
       if (e instanceof RepoQuarantinedError) return { ok: false, quarantined: true, reason: e.message };
       if (treeDeathUnconfirmed(e)) {
@@ -11177,7 +11555,7 @@ export async function mergeMainIntoWorktree(
         // the union ALREADY LANDED (HEAD moved) — never `transient` ("nothing changed" would be false here).
         return { ok: false, reason: `the merge of main landed, but MERGE_HEAD could not be read to confirm whether cleanup is needed: ${mergeHeadRead.error} — run \`git status\` in the worktree; if it still shows a merge, clear it with \`git merge --quit\` (files and the landed commit stay), then re-confirm (the branch tip has moved)` };
       }
-      if (mergeHeadRead.state === "absent") return { ok: true, merged: true, mainSha }; // the common case: nothing left to clean up
+      if (mergeHeadRead.state === "absent") return landed(); // the common case: nothing left to clean up
       const mergeHeadSha = mergeHeadRead.sha;
       if (mergeHeadSha === mainSha) {
         let headSecondParent: string | undefined;
@@ -11209,7 +11587,7 @@ export async function mergeMainIntoWorktree(
       if (mergeHeadAfterRead.state === "present") {
         return { ok: false, reason: `the merge of main landed, but its in-progress merge state (MERGE_HEAD) could not be cleared: MERGE_HEAD still present (${mergeHeadAfterRead.sha.slice(0, 8)}) — clear it in the worktree with \`git merge --quit\` (files and the landed commit stay), then re-confirm (the branch tip has moved)` };
       }
-      return { ok: true, merged: true, mainSha };
+      return landed();
     }
 
     let conflicted: boolean;
@@ -11263,6 +11641,10 @@ export async function mergeMainIntoWorktree(
       // UNLESS it's itself a quarantine-worthy outcome (already-quarantined, or a fresh unconfirmed kill).
       let abortQuarantined = false;
       let abortQuarantineReason = "";
+      const staged = ours ? await stagedBeyondPreview() : { added: [] };
+      const notAborted = `git merge main into worktree failed (${mergeErr}) and was NOT aborted`;
+      if ("unread" in staged) return halfMergedResult({ cause: "not-aborted", paths: [], detail: staged.unread }, notAborted);
+      if (staged.added.length > 0) return halfMergedResult({ cause: "half-merged", paths: staged.added, fromMain: [] }, `${notAborted}: files are staged that the merge did not bring, and \`git merge --abort\` would delete them`);
       if (ours) try {
         await killableCanonicalRaw(worktreePath, ["merge", "--abort"], timeoutMs, "git merge --abort (worktree)", deps.gitFactory, nonInteractiveEnv(), onTreeDeathSettled, repoPath, undefined, resolvedTrustedMainRoot);
       } catch (e) {
@@ -11281,19 +11663,17 @@ export async function mergeMainIntoWorktree(
       // is unconditional here (never the cacheable "rejected" fallback).
       if (mergeRefused) return { ok: false, reason: canonicalFailureMessage(mergeDescribe!, mergeErr), canonicalTrustRefusal: true };
 
-      // @decision 8c3d6c04 round 3 — `!isConfirmedKillTimeout` is load-bearing: a confirmed-kill timeout on
-      // an already-dirty tree must fall through to the ordinary residue/transient handling below, unchanged
-      // — "commit" advice is wrong when the interrupted merge may have folded residue into that same dirt.
-      if (preMergeDirty && !isConfirmedKillTimeout) {
-        return { ok: false, reason: (mergeErr ? `git merge main into worktree failed: ${mergeErr}` : "git merge main into worktree failed") + " (the worktree already carried uncommitted changes before this merge was attempted)", dirtyWorktree: true };
-      }
+      // @decision 6e50f704 — git can fail half-way through a checkout (a failing filter, a name too long) and leave
+      // main's files behind: say whose they are, never retry over them.
+      const left = await leftBehind();
+      if (left && !isConfirmedKillTimeout) return halfMergedResult(left, `git merge main into worktree failed: ${mergeErr}`);
 
       // Card 7e5b23e7 — ONE bounded retry, gated on all three: (i) a confirmed-kill timeout, (ii)
       // verify-landed already said no (checked above), (iii) the worktree is independently verified back
       // at ITS OWN pre-attempt HEAD (never racing whatever the abort may or may not have cleaned up).
       // Card 7e5b23e7 round 2 — `deps.allowRetry === false` (set only by `reunionAtAdmission`'s own
       // call, which holds a scarce fleet-shared gate slot) skips the retry outright; see BoundedGitDeps.
-      if (deps.allowRetry !== false && isConfirmedKillTimeout && attempt === 1 && preAttemptHead !== undefined && (await verifyWorktreeCleanAt(preAttemptHead))) {
+      if (deps.allowRetry !== false && isConfirmedKillTimeout && attempt === 1 && !left && (await verifyWorktreeCleanAt(preHead))) {
         // eslint-disable-next-line no-console
         console.log(`[union-merge] git merge main into worktree timed out (confirmed dead), worktree verified clean after abort — retrying once (${worktreePath})`);
         continue;
@@ -11302,7 +11682,7 @@ export async function mergeMainIntoWorktree(
       // that left STAGED merge content with no MERGE_HEAD (so `merge --abort` above had nothing to act
       // on) — name that possibility rather than a bare "failed".
       const residueNote = isConfirmedKillTimeout
-        ? " (a confirmed-kill timeout here can leave staged, uncommitted merge content in the worktree with no MERGE_HEAD to abort — merge --abort had nothing to act on; inspect/reset the worktree (\`git -c submodule.recurse=false reset --hard\`) before retrying)"
+        ? ` (a confirmed-kill timeout here can leave staged, uncommitted merge content in the worktree with no MERGE_HEAD to abort — merge --abort had nothing to act on; inspect \`git status\` there and undo those files one by one, by name, before retrying. ${LINK_CHECK_FACT})`
         : "";
       // @decision 8c3d6c04 — a confirmed-kill timeout (even one that already exhausted the one internal
       // retry above) or a transient spawn-error code describes momentary host/process conditions, not the
@@ -11310,9 +11690,13 @@ export async function mergeMainIntoWorktree(
       const transient = isConfirmedKillTimeout || (!mergeRefused && isTransientSpawnErrorCode(mergeErrObj));
       // @decision 8c3d6c04 round 2 — `residuePossible` mirrors `residueNote`: a caller must never claim
       // "nothing was changed" when this is true (staged, uncommitted merge content may be sitting there).
-      return { ok: false, reason: (mergeErr ? `git merge main into worktree failed: ${mergeErr}` : "git merge main into worktree failed") + residueNote, ...(transient ? { transient: true } : {}), ...(residueNote ? { residuePossible: true } : {}) };
+      const leftNote = left ? ` ${describeForwardBlock(left).why}.` : "";
+      return { ok: false, reason: (mergeErr ? `git merge main into worktree failed: ${mergeErr}` : "git merge main into worktree failed") + residueNote + leftNote, ...(transient ? { transient: true } : {}), ...(residueNote ? { residuePossible: true } : {}), ...(overwritten ? { overwritten } : {}) };
     }
-    return { ok: true, merged: true, mainSha };
+    if (!(await landedAsPreviewed().catch(() => false))) {
+      return { ok: false, transient: true, reason: "main was merged into the worktree, but HEAD is not the merge of the two commits that were checked (it moved while the merge ran) — re-confirm" };
+    }
+    return landed();
   }
 }
 
@@ -11476,10 +11860,9 @@ export async function verifyReviewedTipChain(
       // @decision 868e0135 — `--end-of-options` added: round-2 CR retracted the compound-suffix exemption this relied on.
       const tree = (await raw(["rev-parse", "--verify", "--end-of-options", `${cur}^{tree}`], "git rev-parse tree (reviewed-tip walk)")).trim();
       // The daemon's union ran in the WORKTREE, so it used the BRANCH's attributes (e.g. `merge=union`); merge-tree here runs in canonical, so point it at `prev`'s tree.
-      // `merge-tree --write-tree` exits 1 on a conflict WITHOUT throwing through simple-git: the conflicted tree oid is the first line and the conflict info follows —
-      // so anything but exactly one oid line is a conflict, never a clean union.
-      const mt = (await raw([`--attr-source=${prev}`, "merge-tree", "--write-tree", prev, m], "git merge-tree (reviewed-tip walk)")).trim().split(/\r?\n/);
-      let unionOk = mt.length === 1 && /^[0-9a-f]{40,64}$/.test(mt[0]!) && tree === mt[0];
+      const mt = await mergeTreeVerdict(repoPath, [`--attr-source=${prev}`, "merge-tree", "--write-tree", prev, m], timeoutMs, "git merge-tree (reviewed-tip walk)",
+        { repoPath, gitFactory: deps.gitFactory, trustedMainRoot: deps.trustedMainRoot });
+      let unionOk = !mt.conflict && tree === mt.tree;
       // Card 13fc5227: a HELD branch's union is main plus the commits it still owes (see mergeMainIntoWorktree's `owedBase`): accepted only when its tree is EXACTLY what {@link computeOwedLanding}
       // makes of `prev` and `m` for the caller's owed base — a merge of main adds nothing else, and a non-merge commit never reaches this point (it fails the two-parent check above).
       for (const base of unionOk ? [] : extraUnionBases) {

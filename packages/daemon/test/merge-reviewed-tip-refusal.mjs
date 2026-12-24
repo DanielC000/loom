@@ -219,6 +219,31 @@ for (const order of ["union-then-commit", "commit-then-union"]) {
     eventsFor(W, "a").some((e) => e.kind === "merge_rejected" && e.detail?.reason === "reviewed_tip_moved" && e.detail?.phase === "pre-squash"));
 }
 
+// ── (3d batch) The same window inside a batch: the only union-merge a batch makes is in a candidate's solo fallback. C's
+// branch changes b.txt and reverts it, so its first commit cannot be cherry-picked onto main's b.txt although the net
+// merge is clean; the hook then commits on top of that fallback's union-merge.
+{
+  const W = await world("gatewinbatch", ["a", "b", "c"], { baseFiles: { "b.txt": "base\n" } });
+  const c = W.w.c.worktreePath;
+  fs.writeFileSync(path.join(c, "b.txt"), "worker\n"); commitAll(c, "feat(test): c changes b", GIT_ID);
+  fs.writeFileSync(path.join(c, "b.txt"), "base\n"); commitAll(c, "feat(test): c reverts b", GIT_ID);
+  for (const label of ["a", "b", "c"]) await W.sessions.reviewWorkerMerge(W.mgrId, W.w[label].sid);
+  fs.writeFileSync(path.join(W.repo, "b.txt"), "main\n"); commitAll(W.repo, "chore(test): main advances", GIT_ID);
+  const hook = path.join(W.repo, ".git", "hooks", "post-merge");
+  fs.writeFileSync(hook, "#!/bin/sh\nif [ -f feature-c.txt ] && [ ! -f gate-window.txt ]; then echo made-in-the-window > gate-window.txt && git add gate-window.txt && git -c user.email=mrt@loom -c user.name=mrt commit -q -m gate-window; fi\nexit 0\n", { mode: 0o755 });
+  const res = await settled(W.sessions.mergeBatchTracked(W.mgrId, [W.w.a.sid, W.w.b.sid, W.w.c.sid]));
+  const rejected = () => eventsFor(W, "c").find((e) => e.kind === "merge_rejected");
+  const deadline = Date.now() + 120_000;
+  while (!rejected() && Date.now() < deadline) await new Promise((r) => setTimeout(r, 200));
+  fs.rmSync(hook, { force: true });
+  check("(queue-window batch) C went to a solo fallback", res?.fallback.some((f) => f.workerSessionId === W.w.c.sid) === true);
+  check("(queue-window batch) the hook really committed on top of the fallback's union-merge", git(W.repo, `log ${W.w.c.branch} --format=%s -1`) === "gate-window");
+  check("(queue-window batch) OUTCOME: neither the commit nor C's work landed", !onMain(W.repo, "gate-window.txt") && !onMain(W.repo, "feature-c.txt"));
+  check("(queue-window batch) it was the reviewed-tip check that refused, at the squash point",
+    rejected()?.detail?.reason === "reviewed_tip_moved" && rejected()?.detail?.phase === "pre-squash");
+  check("(queue-window batch) control: A and B landed", onMain(W.repo, "feature-a.txt") && onMain(W.repo, "feature-b.txt"));
+}
+
 // ── (3e) R1: a moved candidate is NEVER solo-confirmed by merge_batch — the `< 2` path and the gate-off path.
 for (const mode of ["lt2", "gate-off"]) {
   const W = await world(`r1-${mode}`, ["a", "b"], mode === "gate-off" ? { mergeGate: "off" } : {});

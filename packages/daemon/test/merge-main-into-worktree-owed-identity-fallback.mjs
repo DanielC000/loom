@@ -45,6 +45,8 @@ const SETUP_ID_ARGV = ["-c", "user.email=mmiwo@loom", "-c", "user.name=mmiwo"]; 
 function makeOwedFixture() {
   const repo = mkdtempManaged("loom-mmiwo-");
   execFileSync("git", ["init", "-q"], { cwd: repo });
+  // The test later switches the system config off: a CRLF checkout made under it would then read as edited.
+  execFileSync("git", ["config", "core.autocrlf", "false"], { cwd: repo });
   fs.writeFileSync(path.join(repo, "base.txt"), "base\n");
   execFileSync("git", ["add", "-A"], { cwd: repo });
   execFileSync("git", [...SETUP_ID_ARGV, "commit", "-q", "-m", "base"], { cwd: repo });

@@ -33,6 +33,12 @@ import { execSync, execFileSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { registerForCleanup, mkdtempManaged } from "./_tmp-fixture.mjs";
 import { commitAll } from "./_git-commit.mjs";
+import { preflightAnswer } from "./_preflight-answers.mjs";
+
+/** The fakes' answers to the read-only checks before a merge: the worker's real branch, else a clean worktree. */
+const beforeMerge = (a, cwd) => (a[0] === "symbolic-ref"
+  ? execFileSync("git", a, { cwd }).toString()
+  : preflightAnswer(a, { main: "b".repeat(40), head: "b".repeat(40) }));
 
 process.env.LOOM_HOME = path.join(os.tmpdir(), `loom-mcvcumt-home-${Date.now()}-${process.pid}`);
 fs.mkdirSync(process.env.LOOM_HOME, { recursive: true });
@@ -83,9 +89,11 @@ async function setupWorkerProject(sfx, reposDir, gateCommand = "pnpm gate") {
 // actually attempted (`state.mergeAttempts`), which is the direct, cache-independent observable this file
 // uses to tell "replayed from cache" (count stays flat) apart from "genuinely re-attempted" (count rises).
 function makeTransientUnionMergeFactory(state) {
-  return (_repoPathArg, _ms) => ({
+  return (repoPathArg, _ms) => ({
     async raw(args) {
       const a = Array.isArray(args) ? args : [args];
+      const pre = beforeMerge(a, repoPathArg);
+      if (pre !== undefined) return pre;
       if (a[0] === "rev-parse" && a.includes("HEAD") && !a.includes("-q")) return `${"b".repeat(40)}\n`;
       if (a[0] === "rev-parse" && a.includes("-q")) throw new Error("fatal: needed a single revision");
       if (a[0] === "merge-base") throw new Error("fake: no merge-base (never landed)");
@@ -148,9 +156,11 @@ const dbs = [];
 // reuses the EXISTING never-cached `gateWorktreeDirty`/"worktree-dirty" outcome, never `unionMergeTransient`.
 // A REAL uncommitted change drives computeWorktreeGateStamp's dirt check for real (not faked).
 function makeDirtyWorktreeFactory() {
-  return (_p, _ms) => ({
+  return (p, _ms) => ({
     async raw(args) {
       const a = Array.isArray(args) ? args : [args];
+      const pre = beforeMerge(a, p);
+      if (pre !== undefined) return pre;
       if (a[0] === "rev-parse" && a.includes("HEAD") && !a.includes("-q")) return `${"b".repeat(40)}\n`;
       if (a[0] === "rev-parse" && a.includes("-q")) throw new Error("fatal: needed a single revision");
       if (a[0] === "merge-base") throw new Error("fake: no merge-base (never landed)");
@@ -181,7 +191,8 @@ function makeDirtyWorktreeFactory() {
   check("(dirty, op 1) settled, NOT merged, never reached the gate", r1.settled === true && r1.ok && r1.value.merged === false && gateCalls === 0);
   check("(dirty, op 1) carries gateWorktreeDirty (reused outcome), phase before-gate", r1.ok && r1.value.gateWorktreeDirty?.phase === "before-gate");
   check("(dirty, op 1) does NOT carry unionMergeTransient — dirt is its own classification", r1.ok && !r1.value.unionMergeTransient);
-  check("(dirty, op 1) detailText tells a human to commit/discard, never 'transient'", r1.ok && /commit or discard/i.test(r1.value.detailText ?? "") && !/transient/i.test(r1.value.detailText ?? ""));
+  // The blocked merge carries its own remedy, by name: a whole-tree discard writes or deletes through a link.
+  check("(dirty, op 1) detailText tells a human to commit/remove by name, never 'transient', never a whole-tree command", r1.ok && /commit or remove them by name/i.test(r1.value.detailText ?? "") && !/transient/i.test(r1.value.detailText ?? "") && !/checkout \.|clean -fd|reset --hard|stash/i.test(r1.value.detailText ?? ""));
 
   const r2 = await sessions.confirmWorkerMergeTracked(mgrId, workerId);
   check("(dirty, op 2 — re-confirm) NOT served from cache ('worktree-dirty' is in NEVER_CACHED_OUTCOMES)", r2.cacheHit === undefined);

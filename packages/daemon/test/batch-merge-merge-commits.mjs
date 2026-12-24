@@ -351,9 +351,9 @@ function commitAllAt(cwd, message, identity, isoDate) {
       raw: async (args) => {
         if (Array.isArray(args) && args[0] === "merge-tree" && args[1] === "--write-tree" &&
             args[2] === batchHeadBefore && args[3] === branchTip) {
-          // More than one output line — the exact non-single-oid shape landedTreeDivergesFromExpected
-          // treats as a conflict (it never inspects the content, only the line count/oid-pattern).
-          return "CONFLICT (content): Merge conflict in own.txt\n100644 deadbeef1234 1\town.txt\n";
+          // What real git does on a conflict: exit 1, the tree's id, the conflicting entries, then the messages.
+          const stdout = `${"1".repeat(40)}\n100644 ${"2".repeat(40)} 1\town.txt\n\nCONFLICT (content): Merge conflict in own.txt\n`;
+          throw Object.assign(new Error("git merge-tree exited 1"), { gitExitCode: 1, gitStdout: stdout });
         }
         return real.raw(args);
       },
@@ -367,6 +367,16 @@ function commitAllAt(cwd, message, identity, isoDate) {
   check("(10) the dropped candidate is flagged conflict:true", r.dropped[0].conflict === true);
   check("(10) the reason covers BOTH a conflict with main and an earlier sibling already landed in the batch",
     /resolve against main or an earlier branch already landed in this batch/.test(r.dropped[0].reason));
+
+  // A preview that answers with no tree at all (exit 0) is a failed check, not a clean one: dropped, never landed.
+  const noTree = (repoPath, blockTimeoutMs) => {
+    const real = boundedSimpleGit(repoPath, blockTimeoutMs, nonInteractiveEnv());
+    return { raw: async (args) => (Array.isArray(args) && args[0] === "merge-tree" && args[1] === "--write-tree" &&
+      args[2] === batchHeadBefore && args[3] === branchTip ? "CONFLICT (content): Merge conflict in own.txt\n" : real.raw(args)) };
+  };
+  const none = await assembleBatchBranches(repo, batchWt, [w], { gitFactory: noTree });
+  check("(10) exit 0 without a tree: dropped, never landed", none.landed.length === 0 && none.dropped[0]?.branch === w.branch &&
+    /failed to content-check/.test(none.dropped[0].reason) && git(batchWt, "rev-parse HEAD") === batchHeadBefore);
 }
 
 console.log(failures === 0 ? "\n✅ ALL PASS" : `\n❌ ${failures} check(s) FAILED`);

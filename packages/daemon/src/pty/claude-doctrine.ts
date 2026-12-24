@@ -57,6 +57,14 @@ export function isDoctrineArtifactPath(p: string): boolean {
   return p.startsWith(`${CLAUDE_DOCTRINE_DIR}/`);
 }
 
+/** Claude's own permission-persistence file, re-written by the harness at every session. */
+export function isDoctrineSettingsPath(p: string): boolean {
+  return p === `${CLAUDE_DOCTRINE_DIR}/settings.local.json`;
+}
+
+/** Where Loom and the harness write files of their own into a worktree: the two predicates above, as paths. */
+export const DOCTRINE_REWRITTEN_PLACES: readonly string[] = [`${CLAUDE_DOCTRINE_DIR}/skills`, `${CLAUDE_DOCTRINE_DIR}/settings.local.json`];
+
 /** Git-exclude entries for one injected skill name, plus Claude's own permission-persistence file, plus
  *  (UNCONDITIONALLY — never gated on `skillNames` or on whether a quarantine has actually happened yet)
  *  the quarantine dir `quarantineUndeliverableDest` relocates an undeliverable skill into — exactly what

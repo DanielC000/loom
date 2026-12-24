@@ -86,6 +86,10 @@ hermetic test drive the REAL `confirmWorkerMergeTracked` through a fake union-me
    for both the plain-union and owed-landing paths, proving an actual `ort` refusal classifies correctly
    end to end.
 
+## Superseded in part by card `6e50f704`
+
+A dirty worktree no longer reaches `git merge`: it is refused before the merge, on `git status` itself, with `dirtyWorktree:true`. The pre-attempt `computeWorktreeGateStamp` read of rounds 2 and 3 is gone from both producers, and so is the case of a confirmed-kill timeout on an already-dirty tree. `dirtyWorktree` is now also set when a failed merge leaves files behind.
+
 ## Scope note: `merge_batch`
 
 `git/batch-merge.ts` has no call to `mergeMainIntoWorktree` and no `union_merge_failed`/`union_conflict`
@@ -114,13 +118,7 @@ needed.
   gating condition.
 - Do not emit "nothing was changed" without checking `residuePossible` first — derive the sentence from it,
   never assume one wording fits every `transient` case.
-- Do not invent a second, hand-rolled dirt check for `dirtyWorktree` — reuse `computeWorktreeGateStamp`
-  (the same noise-filtered view `run_gate`'s own pre-spawn check uses), and reuse `refuseWorktreeDirty` /
-  the `gateWorktreeDirty` outcome at the service.ts layer rather than a new classification string.
-- Do not classify `dirtyWorktree` without also checking `!isConfirmedKillTimeout` — a confirmed-kill
-  timeout on a dirty tree must fall through to the ordinary residue/transient handling; pre-existing dirt
-  plus an interrupted merge is not the same failure as pre-existing dirt alone, and "commit" is the wrong
-  advice when residue may need inspecting first.
-- Do not add a dirt check to only one of the two merge producers (plain-union, owed-landing `--ff-only`) —
-  both can fail on a pre-existing dirty tree and both need the same `computeWorktreeGateStamp` read and the
-  same `!isConfirmedKillTimeout` gate.
+- Do not add a second classification string for `dirtyWorktree` — reuse `refuseWorktreeDirty` / the
+  `gateWorktreeDirty` outcome at the service.ts layer.
+- Do not let either merge producer (plain union, owed-landing `--ff-only`) reach the write without the
+  shared clean check.
