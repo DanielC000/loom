@@ -213,7 +213,7 @@ function evaluateField(fieldName, entry) {
 
 // Self-test, synthetic, BEFORE trusting evaluateField against the real registry:
 {
-  const goodEntry = { kind: "consumed", proofs: [{ harnesses: ["claude", "codex"], file: "packages/daemon/src/pty/host.ts", region: "whole file", pattern: `if (opts.harness === "codex") { this.spawnCodexProcess(opts); return; }` }] };
+  const goodEntry = { kind: "consumed", proofs: [{ harnesses: ["claude", "codex"], file: "packages/daemon/src/pty/host.ts", region: "whole file", pattern: `if (opts.harness === "codex") { this.spawnCodexProcess(opts, firstPromptId); return; }` }] };
   check("(self-test) evaluateField PASSES a synthetic entry whose proof pattern genuinely appears in-scope", evaluateField("fakeGood", goodEntry).ok === true);
 
   const badPatternEntry = { kind: "consumed", proofs: [{ harnesses: ["claude", "codex"], file: "packages/daemon/src/pty/host.ts", region: "whole file", pattern: "thisPatternDoesNotExistAnywhereInHostTs12345" }] };

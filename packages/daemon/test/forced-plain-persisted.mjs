@@ -89,7 +89,7 @@ class SeamHost extends createSeamHost(PtyHost) {
   createPty(opts) { this.capture.push(opts); return super.createPty(opts); }
   // Belt and braces (found during review, card 963462f5): `createSeamHost` fakes `createPty` ONLY —
   // `PtyHost.spawn()` dispatches a codex-harness session to `createCodexPty` BEFORE it ever reaches
-  // `createPty` (host.ts: `if (opts.harness === "codex") { this.spawnCodexProcess(opts); return; }`), and
+  // `createPty` (host.ts: `if (opts.harness === "codex") { this.spawnCodexProcess(opts, firstPromptId); return; }`), and
   // `createCodexPty` is NOT overridden by the shared fixture. This project deliberately sets a codex
   // harness default (below), and an earlier version of this file really did spawn the real installed
   // `codex.CMD` this way. THROW here so any path that reaches a real codex spawn fails loudly instead of

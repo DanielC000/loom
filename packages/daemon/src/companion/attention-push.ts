@@ -350,7 +350,6 @@ export function classify(kind: string, detail: Record<string, unknown> | undefin
     case "claude_boot_dialog_resolved":
     // Card 5c2f8108: same reasoning, for `manager_kickoff_dropped`'s own RESOLVE half.
     case "manager_kickoff_dropped_resolved":
-      return null;
     default:
       return null;
   }
@@ -703,6 +702,19 @@ export function alertLine(e: OrchestrationEvent, alertClass: AttentionAlertClass
     // Card 5c2f8108: `roleLabel` reads `detail.role` (same pattern as claude_boot_dialog_stuck's own
     // roleLabel above) so a Platform Lead's own dropped kickoff isn't misreported as a manager's.
     case "manager_kickoff_dropped": {
+      if (detail.notChecked === true && Array.isArray(detail.sessionIds)) {
+        const ids = detail.sessionIds.map((id) => String(id).slice(0, 8));
+        line = `${projectName}: ${ids.length} session(s) could not be checked for a first prompt after a daemon restart — ${ids.join(", ")}`;
+        break;
+      }
+      if (detail.firstPrompt === true) {
+        const restarted = detail.cause === "restart";
+        const what = detail.state === "unchecked"
+          ? `could not be checked for its first prompt${restarted ? " after a daemon restart" : ""}`
+          : restarted ? "lost its first prompt to a daemon restart" : "did not get its first prompt";
+        line = `${projectName}: a ${String(detail.role ?? "plain")} session ${what} — ${who}`;
+        break;
+      }
       const roleLabel = detail.role === "platform" ? "Platform Lead's" : "manager's";
       line = `${projectName}: ${roleLabel} turn-1 kickoff was never confirmed delivered — it may have booted with no brief — ${who}`;
       break;
@@ -865,8 +877,15 @@ export class AttentionPushWatcher {
       // held queue (it can never answer it; the owner already has the inbox notice). A different, healthy
       // Companion still gets the alert.
       if (e.kind === "assistant_context_exhausted" && e.managerSessionId === sessionId) continue;
-      const projectId = db.getSession(e.managerSessionId)?.projectId;
-      if (!projectId || !scope.projectIds.has(projectId)) continue; // out of this grant's scope
+      // @decision 96c8bd32 — the not-checked alert is filed under no session and lists sessions of any project: a
+      // Companion is told only of those in its own scope, and nothing when it has none.
+      const listed = e.kind === "manager_kickoff_dropped" && e.detail?.notChecked === true && Array.isArray(e.detail.sessionIds)
+        ? e.detail.sessionIds.map(String) : null;
+      const seen = (listed ?? [e.managerSessionId]).flatMap((id) => {
+        const projectId = db.getSession(id)?.projectId;
+        return projectId && scope.projectIds.has(projectId) ? [{ id, projectId }] : [];
+      });
+      if (seen.length === 0) continue; // out of this grant's scope
       // Escalation re-delivery suppression (defense-in-depth alongside the server-side title-dedup) — see
       // `escalationSurfaced`'s doc. Checked here (classification time), STAMPED only at actual push time
       // (tickImmediate/tickDigest's emit calls) — never here — so a digest's "not yet due" re-scan of the
@@ -919,13 +938,14 @@ export class AttentionPushWatcher {
         const priorIsDone = !!prior && prior.kind === "idle_report" && (prior.detail as { state?: string } | undefined)?.state === "done";
         if (priorIsDone) continue; // a 'done' immediately precedes this one — a continuation, already surfaced
       }
-      const projectName = db.getProject(projectId)?.name ?? "?";
+      const projectName = [...new Set(seen.map((s) => s.projectId))].map((id) => db.getProject(id)?.name ?? "?").join(", ");
       // Card 91b9105e: `cls === "escalation"` is NOT only ever `platform_escalate` any more — round 2
       // (card e2a3c613) added `claude_boot_dialog_stuck` to the same class. Only `platform_escalate`'s
       // taskId lives on the Platform HOME project (not the origin project just scoped-checked above), so
       // the resolvability check below must stay keyed on the KIND, not the class.
       const taskIdResolvable = e.kind === "platform_escalate" ? this.canResolveEscalationTask(session.projectId, e.detail) : true;
-      qualifying.push({ e, cls, projectName, taskIdResolvable });
+      const own = listed ? { ...e, detail: { ...e.detail, sessionIds: seen.map((s) => s.id) } } : e;
+      qualifying.push({ e: own, cls, projectName, taskIdResolvable });
     }
 
     if (digestMinutes > 0) this.tickDigest(now, qualifying, digestMinutes, scanned);

@@ -1005,6 +1005,15 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
+  // card 96c8bd32: two-boot scenarios with real-git worktree cuts. Each measured solo, foreground, single lane,
+  // n=1, 2026-12-24, one loaded win32 host; limits are ~2.4-2.5x that run.
+  "first-prompt-lost-workers": 500_000, // 201s
+  "first-prompt-lost-roles": 690_000, // 276s
+  "first-prompt-lost-paths": 360_000, // 145s
+  "first-prompt-boot-faults": 180_000, // 61-75s (n=2)
+  "first-prompt-other-turns": 175_000, // 70s
+  "first-prompt-rules": 165_000, // 66s
+  "first-prompt-turns": 150_000, // 61s
   // card 81ed9147: real git, three ways of committing per row. Solo maxima on one host, git 2.47/2.54/2.56.
   "vault-commit-routes": 900_000, // 373s
   "vault-commit-gc": 220_000, // 93s

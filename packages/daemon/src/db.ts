@@ -557,6 +557,24 @@ CREATE TABLE IF NOT EXISTS session_usage_samples (
   cache_read_tokens INTEGER NOT NULL DEFAULT 0,
   cost_usd REAL NOT NULL DEFAULT 0                     -- best-effort priced delta (unpriced model ⇒ 0)
 );
+-- A session's first prompt: held in memory only, so a restart can lose it (card 96c8bd32). NEVER any text,
+-- and not part of Session: no REST or MCP answer carries it.
+CREATE TABLE IF NOT EXISTS first_prompts (
+  session_id TEXT PRIMARY KEY,
+  logical_id TEXT NOT NULL,
+  given_at TEXT NOT NULL,
+  written_at TEXT,
+  state TEXT NOT NULL,
+  lost_at TEXT,
+  told_at TEXT,
+  -- the notice a manager was sent and not yet seen to take: its identity, and who it went to
+  told_via TEXT,
+  told_to TEXT,
+  asked_at TEXT,
+  -- when a turn that was NOT the written first prompt's was confirmed: from then on a user turn proves nothing
+  other_turn_at TEXT
+);
+
 CREATE TABLE IF NOT EXISTS sessions (
   id TEXT PRIMARY KEY,
   project_id TEXT NOT NULL REFERENCES projects(id),
@@ -3045,6 +3063,26 @@ export interface StoredQuestionAttachment {
 }
 
 type Row = Record<string, unknown>;
+
+/** The open not-checked alert's key and its meta entry. */
+const FIRST_PROMPTS_NOT_CHECKED = "first-prompt-not-checked";
+
+/** One `first_prompts` row (card 96c8bd32). `logicalId` is the identity its queued copies travel under. */
+export interface FirstPromptRow {
+  sessionId: string; logicalId: string; givenAt: string; writtenAt: string | null;
+  state: "given" | "taken" | "lost" | "unchecked" | "ended";
+  lostAt: string | null; toldAt: string | null; toldVia: string | null; toldTo: string | null; askedAt: string | null;
+  otherTurnAt: string | null;
+}
+function toFirstPromptRow(r: Row): FirstPromptRow {
+  return {
+    sessionId: r.session_id as string, logicalId: r.logical_id as string, givenAt: r.given_at as string,
+    writtenAt: (r.written_at as string | null) ?? null, state: r.state as FirstPromptRow["state"],
+    lostAt: (r.lost_at as string | null) ?? null, toldAt: (r.told_at as string | null) ?? null, askedAt: (r.asked_at as string | null) ?? null,
+    toldVia: (r.told_via as string | null) ?? null, toldTo: (r.told_to as string | null) ?? null,
+    otherTurnAt: (r.other_turn_at as string | null) ?? null,
+  };
+}
 
 /**
  * Agent Runs R1 — the db-INTERNAL api-key record: the public {@link ApiKey} metadata PLUS the
@@ -7303,7 +7341,7 @@ export class Db {
     const durableKinds = [...DURABLE_AUDIT_EVENT_KINDS];
     const durablePlaceholders = durableKinds.map(() => "?").join(",");
     let applyPause = (): void => {};
-    this.db.transaction(() => {
+    this.runInTransaction(() => {
       for (const sid of sessionIds) {
         this.cascadeSessionForeignKeyChildren(sid); // card e152014c
         this.db.prepare(
@@ -7320,7 +7358,7 @@ export class Db {
       this.db.prepare("DELETE FROM sessions WHERE agent_id = ?").run(id);
       this.db.prepare("DELETE FROM agents WHERE id = ?").run(id);
       applyPause = this.planPauseAfterDelete(sessionIds);
-    })();
+    });
     applyPause();
     for (const sid of sessionIds) this.notifySessionChanged(sid);
     return { sessionIds };
@@ -8672,6 +8710,7 @@ export class Db {
    * @decision e152014c
    */
   private cascadeSessionForeignKeyChildren(sessionId: string): void {
+    this.closeFirstPrompt(sessionId, "delete"); // no FK: the record and the owner's alert go with the session
     this.cancelWakesForSession(sessionId);
     this.db.prepare("DELETE FROM companion_reminders WHERE session_id = ?").run(sessionId);
     this.deleteCompanionCapabilityGrantsForSession(sessionId);
@@ -8746,11 +8785,11 @@ export class Db {
    */
   deleteSession(id: string): void {
     let applyPause = (): void => {};
-    this.db.transaction(() => {
+    this.runInTransaction(() => {
       this.cascadeSessionForeignKeyChildren(id);
       this.db.prepare("DELETE FROM sessions WHERE id = ?").run(id);
       applyPause = this.planPauseAfterDelete([id]);
-    })();
+    });
     applyPause();
     this.notifySessionChanged(id);
   }
@@ -8799,6 +8838,7 @@ export class Db {
       }
     }
     if (s.recycledFrom) this.inheritBoardReadSnapshots(s.recycledFrom, s); // @decision 53d7f982
+    if (s.recycledFrom) this.closeFirstPrompt(s.recycledFrom, "ended"); // a replaced session has nothing left to tell
     this.notifySessionChanged(s.id);
   }
 
@@ -8898,6 +8938,85 @@ export class Db {
    *  Called from the `onReady` PtyHostEvents hook, the FIRST time (and only the first time — `markReady`
    *  itself is idempotent past its own `live.ready` guard) a session's TUI is considered booted, whether
    *  via a real SessionStart hook or the readiness fallback timer. See `Session.reachedReadyAt`'s own doc. */
+  /** The record of a session's first prompt (card 96c8bd32): times and states, never text. */
+  getFirstPrompt(sessionId: string): FirstPromptRow | undefined {
+    const r = this.db.prepare("SELECT * FROM first_prompts WHERE session_id = ?").get(sessionId) as Row | undefined;
+    return r ? toFirstPromptRow(r) : undefined;
+  }
+  listFirstPrompts(): FirstPromptRow[] {
+    return (this.db.prepare("SELECT * FROM first_prompts").all() as Row[]).map(toFirstPromptRow);
+  }
+  /** A NEW first prompt replaces whatever the session's row said about an earlier one. */
+  putFirstPrompt(sessionId: string, logicalId: string, givenAt: string): void {
+    this.db.prepare("INSERT OR REPLACE INTO first_prompts (session_id, logical_id, given_at, state) VALUES (?, ?, ?, 'given')").run(sessionId, logicalId, givenAt);
+  }
+  /** Put back a row a failed launch had replaced. */
+  restoreFirstPrompt(row: FirstPromptRow): void {
+    this.putFirstPrompt(row.sessionId, row.logicalId, row.givenAt);
+    this.updateFirstPrompt(row.sessionId, { state: row.state, writtenAt: row.writtenAt, lostAt: row.lostAt, toldAt: row.toldAt, toldVia: row.toldVia, toldTo: row.toldTo, askedAt: row.askedAt, otherTurnAt: row.otherTurnAt });
+  }
+  updateFirstPrompt(sessionId: string, patch: Partial<Pick<FirstPromptRow, "state" | "writtenAt" | "lostAt" | "toldAt" | "toldVia" | "toldTo" | "askedAt" | "otherTurnAt">>): void {
+    const columns = { state: "state", writtenAt: "written_at", lostAt: "lost_at", toldAt: "told_at", toldVia: "told_via", toldTo: "told_to", askedAt: "asked_at", otherTurnAt: "other_turn_at" } as const;
+    const set = Object.entries(patch) as Array<[keyof typeof columns, string | null]>;
+    if (set.length === 0) return;
+    this.db.prepare(`UPDATE first_prompts SET ${set.map(([k]) => `${columns[k]} = ?`).join(", ")} WHERE session_id = ?`).run(...set.map(([, v]) => v), sessionId);
+  }
+  /**
+   * The alert and its end are filed under a name no session has: one session's own alert cannot hide it, and no
+   * session or project deletion takes either away.
+   */
+  private appendNotCheckedEvent(ids: string[]): void {
+    const event = { id: randomUUID(), ts: new Date().toISOString(), managerSessionId: FIRST_PROMPTS_NOT_CHECKED, workerSessionId: FIRST_PROMPTS_NOT_CHECKED, taskId: null };
+    if (ids.length === 0) this.appendEvent({ ...event, kind: "manager_kickoff_dropped_resolved", detail: {} });
+    else this.appendEvent({ ...event, kind: "manager_kickoff_dropped", detail: { parentNudged: false, firstPrompt: true, notChecked: true, cause: "restart", state: "unchecked", sessionIds: ids } });
+  }
+  /** ONE owner alert for every session whose first prompt could not be checked (card 96c8bd32). Nothing new files nothing. */
+  fileFirstPromptsNotChecked(sessionIds: string[]): void {
+    this.runInTransaction(() => {
+      const open = this.firstPromptsNotChecked();
+      const ids = [...new Set([...open, ...sessionIds])];
+      if (ids.length === open.length) return;
+      this.appendNotCheckedEvent(ids);
+      this.setMeta(FIRST_PROMPTS_NOT_CHECKED, JSON.stringify(ids));
+    });
+  }
+  /** The sessions the open not-checked alert lists. A damaged entry lists none: every delete passes through here. */
+  firstPromptsNotChecked(): string[] {
+    const stored = this.getMeta(FIRST_PROMPTS_NOT_CHECKED);
+    try {
+      const ids: unknown = JSON.parse(stored || "[]");
+      return Array.isArray(ids) ? (ids as string[]) : [];
+    } catch {
+      return [];
+    }
+  }
+  /** A listed session was read, or is gone. The last one ends the alert. */
+  clearFirstPromptNotChecked(sessionId: string): void {
+    const open = this.firstPromptsNotChecked();
+    if (!open.includes(sessionId)) return;
+    const ids = open.filter((id) => id !== sessionId);
+    this.runInTransaction(() => {
+      if (ids.length === 0) this.appendNotCheckedEvent(ids);
+      this.setMeta(FIRST_PROMPTS_NOT_CHECKED, JSON.stringify(ids));
+    });
+  }
+  /**
+   * End the record (`ended`) or drop it (`delete`), and resolve the owner alert that went with it, in one
+   * transaction. Without a record only the session's place in the not-checked alert is given up.
+   */
+  closeFirstPrompt(sessionId: string, how: "ended" | "delete"): void {
+    this.clearFirstPromptNotChecked(sessionId);
+    if (!this.getFirstPrompt(sessionId)) return;
+    this.runInTransaction(() => {
+      const last = this.listEventsForWorkerKinds(sessionId, ["manager_kickoff_dropped", "manager_kickoff_dropped_resolved"]).at(-1);
+      if (last?.kind === "manager_kickoff_dropped" && last.detail?.firstPrompt === true) {
+        this.appendEvent({ id: randomUUID(), ts: new Date().toISOString(), managerSessionId: sessionId, workerSessionId: sessionId, taskId: last.taskId ?? null, kind: "manager_kickoff_dropped_resolved", detail: {} });
+      }
+      if (how === "delete") this.db.prepare("DELETE FROM first_prompts WHERE session_id = ?").run(sessionId);
+      else this.updateFirstPrompt(sessionId, { state: "ended" });
+    });
+  }
+
   setReachedReady(id: string): void {
     // Code Review round 3 finding 8 (nit): first-only at the SQL level, matching this method's own doc
     // ("the FIRST time") — a session resumed across multiple restarts re-runs markReady/the codex
@@ -9890,10 +10009,10 @@ export class Db {
    *  — indistinguishable from a lineage that was never mid-settle. */
   insertRecycleSuccessor(fresh: Session, predecessorId: string): void {
     try {
-      this.db.transaction(() => {
+      this.runInTransaction(() => {
         this.insertSession(fresh);
         this.db.prepare("UPDATE sessions SET recycle_settle_pending_for = ? WHERE id = ?").run(fresh.id, predecessorId);
-      })();
+      });
     } catch (e) {
       this.recycleObserver?.dropFromListing(fresh.id); // the row was rolled back
       throw e;

@@ -417,7 +417,10 @@ export function activeKickoffDroppedAlerts(
   for (const e of latest.values()) {
     if (e.kind !== "manager_kickoff_dropped") continue; // a manager_kickoff_dropped_resolved is the latest → cleared.
     const sessionId = e.workerSessionId ?? e.managerSessionId;
-    if (!isLiveSessionId(sessionId)) continue; // nobody can act on a no-longer-live session's alarm
+    // A first prompt that did not arrive (card 96c8bd32) stays for a session that is down or archived: the daemon
+    // files the resolved event on repair, deletion and replacement, so no session lookup is needed.
+    const firstPrompt = (e.detail as { firstPrompt?: boolean } | undefined)?.firstPrompt === true;
+    if (!firstPrompt && !isLiveSessionId(sessionId)) continue; // nobody can act on a no-longer-live session's alarm
     out.push({ event: e, sessionId });
   }
   return out;

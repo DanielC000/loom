@@ -126,6 +126,7 @@ try {
   class PtyStub {
     constructor() { this.q = new Map(); this.live = new Set(); this.busy = new Set(); this.sent = []; }
     setLive(id, on = true) { if (on) this.live.add(id); else this.live.delete(id); }
+    isAlive(id) { return this.live.has(id); }
     setBusy(id, on = true) { if (on) this.busy.add(id); else this.busy.delete(id); }
     // Widened to the REAL enqueueStdin's positional shape (card 129efe74): captures `kind` per call (in
     // `sent`, regardless of outcome) and models the REAL `stillGiveUpHeld` gate (pty/host.ts) so a redrive

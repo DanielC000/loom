@@ -171,6 +171,7 @@ function makeSvc({ exitAfterPolls = 0, hardKillOnly = false, neverDies = false, 
   svc.mcpResumeStopTiming = { pollMs: 1, gracefulPolls: 12, hardPolls: 6, busyWaitMs: 5_000 };
   svc.db = {
     getMeta: (k) => metas.get(k) ?? null, setMeta: (k, v) => metas.set(k, v),
+    getFirstPrompt: () => undefined, // this worker's first prompt was taken long ago: no record
     getSession: (id) => ({ id, role: "worker", parentSessionId: parentOf, taskId: "t", cwd: "c", worktreePath: null, engineSessionId: "e" }),
     isWorkerParked: () => state.parked,
     getRateLimitParkSnapshot: () => (state.stoppedAt >= 0 ? null : rlPark), // the exit handler clears the park, so only a PRE-stop read sees it

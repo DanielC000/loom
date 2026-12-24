@@ -174,6 +174,24 @@ function fire(e, kind, managerSessionId, detail = {}, extra = {}) {
   cleanupEnv(e);
 }
 
+// --- 4b. The not-checked alert (card 96c8bd32) is filed under no session: only the listed sessions in scope are said ---
+{
+  const notChecked = (e, sessionIds) => fire(e, "manager_kickoff_dropped", "first-prompt-not-checked",
+    { parentNudged: false, firstPrompt: true, notChecked: true, sessionIds }, { workerSessionId: "first-prompt-not-checked" });
+  const e = makeEnv({ configA: { alertClasses: ["escalation"] } }); // only projA is granted
+  e.watcher.start(); e.watcher.stop();
+  notChecked(e, [e.mgrB, e.mgrA, "gone-session"]);
+  e.watcher.tick(new Date());
+  const text = e.enqueued[0]?.text ?? "";
+  check("not-checked: pushed once, counting only the sessions in scope", e.enqueued.length === 1 && text.includes("1 session(s)") && text.includes(e.mgrA.slice(0, 8)));
+  check("not-checked: names no other project's session or name", !text.includes(e.mgrB.slice(0, 8)) && !text.includes("Proj B") && !text.includes("gone-ses") && text.includes("Proj A"));
+  e.clearPending();
+  notChecked(e, [e.mgrB]);
+  e.watcher.tick(new Date());
+  check("not-checked: a Companion with none of them in scope gets nothing", e.enqueued.length === 1);
+  cleanupEnv(e);
+}
+
 // --- 5. Unsubscribed class: a signal outside the granted alertClasses is dropped ---
 {
   const e = makeEnv({ configA: { alertClasses: ["merge-gate"] } }); // worker-blocked NOT subscribed
@@ -748,6 +766,11 @@ function fire(e, kind, managerSessionId, detail = {}, extra = {}) {
   const platformKickoffLine = alertLine({ id: "x", ts: new Date().toISOString(), managerSessionId: "lead-12345678", kind: "manager_kickoff_dropped", detail: { role: "platform" } }, "escalation", "Proj Z");
   check("alertLine: manager_kickoff_dropped(role:platform) names \"Platform Lead's\", never \"manager's\"",
     platformKickoffLine.includes("Platform Lead's turn-1 kickoff") && !platformKickoffLine.includes("manager's"));
+  // Card 96c8bd32: a lost first prompt names a restart only when there was one.
+  const firstPromptLine = (detail) => alertLine({ id: "x", ts: new Date().toISOString(), managerSessionId: "aud-12345678", kind: "manager_kickoff_dropped", detail: { firstPrompt: true, role: "auditor", state: "lost", ...detail } }, "escalation", "Proj Z");
+  check("alertLine: a first prompt lost to a restart says so", firstPromptLine({ cause: "restart" }).includes("auditor session lost its first prompt to a daemon restart"), firstPromptLine({ cause: "restart" }));
+  check("alertLine: without a restart none is claimed", firstPromptLine({ cause: "stop" }).includes("did not get its first prompt") && !firstPromptLine({ cause: "stop" }).includes("restart"), firstPromptLine({ cause: "stop" }));
+  check("alertLine: an unchecked one is not called lost", firstPromptLine({ cause: "restart", state: "unchecked" }).includes("could not be checked for its first prompt after a daemon restart"), firstPromptLine({ cause: "restart", state: "unchecked" }));
   cleanupEnv({ db: { close() {} }, dbFile: "" }); // no-op cleanup (nothing to remove) — keeps the block shape uniform
 }
 

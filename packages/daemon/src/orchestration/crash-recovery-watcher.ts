@@ -109,6 +109,8 @@ export interface CrashRecoveryDeps {
    * see its own comment for why that one stays best-effort on purpose.
    */
   enqueueDurableNudge?: (sessionId: string, role: SessionRole, text: string, taskId: string | null) => void;
+  /** OPTIONAL (card 96c8bd32): true when this session's first prompt was lost, so no "pick up your task" note. */
+  isFirstPromptLost?: (sessionId: string) => boolean;
   /** Tick cadence; defaults to 60s. Injectable so a test drives tick() directly. */
   intervalMs?: number;
   /** Stability window (ms) before a live resume counts as recovered (counter reset). Injectable for tests. */
@@ -431,6 +433,8 @@ export class CrashRecoveryWatcher {
       if (!pty) return;
       try { pty.enqueueStdin(sessionId, text); } catch { /* not ready yet — the resume stands */ }
     };
+    // @decision 96c8bd32 — a session whose first prompt was lost is never told to carry on (resume() told it so).
+    const lost = (sessionId: string): boolean => this.deps.isFirstPromptLost?.(sessionId) === true;
 
     // Candidate set (bf0b902c): derive it from ONE indexed query over the trigger kinds
     // (idx_orch_events_kind) instead of scanning db.listResumeCandidates() (every resumable session in
@@ -596,7 +600,7 @@ export class CrashRecoveryWatcher {
           }
           // Same engine reality as resumeFleetOnBoot: a `claude --resume`'d session gets a bare "Continue"
           // turn + a reset file-read set, so carry the SHARED RESUME_NUDGE_TAIL (PL Auditor #11) here too.
-          if (note) {
+          if (note && !lost(s.id)) {
             dispatchNudge(s.id, s.role, note + RESUME_NUDGE_TAIL, s.taskId ?? null);
           }
         } else {
@@ -639,7 +643,7 @@ export class CrashRecoveryWatcher {
                 : `[loom:auto-recovered] Your session died unexpectedly and Loom auto-resumed it — re-check your ` +
                   `workers' state AND worktrees (some may need attention) and continue orchestrating from where ` +
                   `you left off.`;
-            dispatchNudge(s.id, s.role, note + RESUME_NUDGE_TAIL, s.taskId ?? null);
+            if (!lost(s.id)) dispatchNudge(s.id, s.role, note + RESUME_NUDGE_TAIL, s.taskId ?? null);
           }
         }
       }

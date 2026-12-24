@@ -13,6 +13,7 @@ import { waitUntil } from "./_wait.mjs";
 
 useOwnLoomHome("pause-rs-");
 process.env.LOOM_MCP_READY_TIMEOUT_MS = "25";
+process.env.LOOM_RESUME_MODE_POLL_MS = "20"; // the boot mode-footer poll: nothing paints a footer on the fake pty
 process.env.LOOM_GRACEFUL_GAP_MS = "50";
 process.env.LOOM_GRACEFUL_RETRY_MS = "150";
 process.env.LOOM_GRACEFUL_KILL_MS = "300";
@@ -29,6 +30,7 @@ const { SessionService } = await import("../dist/sessions/service.js");
 const { OrchestrationControl } = await import("../dist/orchestration/control.js");
 const { runBootRecoveryPrefix } = await import("../dist/sessions/boot-backstop.js");
 const { encodeProjectDir } = await import("../dist/sessions/transcript.js");
+const { firstPromptHostEvents } = await import("../dist/sessions/first-prompt.js");
 
 export { Db, SessionService, OrchestrationControl, finishAndExit, waitUntil, randomUUID };
 
@@ -74,14 +76,18 @@ export async function makeWorld(fleets = ["a"]) {
       getPid() { return 4242; }
       async verifyRootDeadOrForceKill() { return { pid: 4242, dead: true, identityConfirmed: true, forceKilled: false, checkFailed: false, identity: "confirmed" }; }
     }
+    let svc;
     const host = new Host({
+      // The first-prompt events, wired by the one function index.ts uses.
+      ...firstPromptHostEvents(() => svc),
+      onTurnCompleted(i) { db.incrementTurnSeq(i); },
       onEngineSessionId(i, e) { db.setEngineSessionId(i, e); },
       onBusy(i, b) { db.setBusy(i, b); },
       onContextStats() {}, onRateLimited() {},
       onExit(i) { db.setProcessState(i, "exited"); db.setBusy(i, false); },
     });
     const control = new OrchestrationControl();
-    const svc = new SessionService(db, host, control, {});
+    svc = new SessionService(db, host, control, {});
     return { db, host, control, svc };
   };
 
@@ -113,6 +119,10 @@ export async function makeWorld(fleets = ["a"]) {
       if (turns > 0) {
         transcript(w.worktreePath, eng);
         for (let i = 0; i < turns; i++) cur.db.incrementTurnSeq(w.id);
+        // A completed turn is what closes the first-prompt record: report it as the host would.
+        const logicalId = cur.db.getFirstPrompt(w.id).logicalId;
+        cur.svc.handleFirstPrompt(w.id, { type: "confirmed", logicalIds: [logicalId], entries: [], typedByPerson: false });
+        cur.svc.handleFirstPrompt(w.id, { type: "completed" });
       }
       return cur.db.getSession(w.id);
     },
@@ -121,9 +131,10 @@ export async function makeWorld(fleets = ["a"]) {
       await waitUntil(() => cur.db.getSession(id).processState === "exited", { label: `${id} exited`, timeoutMs: 20000 });
     },
     /** The daemon goes down and comes back. Processes and memory are gone; the database file stays. */
-    restart({ path: bootPath = "crash", pending, requester, beforeResume, capQueued } = {}) {
+    restart({ path: bootPath = "crash", pending, requester, beforeAdopt, beforeResume, capQueued, snapshot = false } = {}) {
+      const resume = bootPath === "intent" ? cur.svc.liveFleetResumeSet() : null;
       const intent = bootPath === "intent"
-        ? { reason: "r", managerSessionId: requester ?? `mgr-${fleets[0]}`, resume: cur.svc.liveFleetResumeSet(), requestedAt: new Date().toISOString(), ...(pending ? { pending } : {}), ...(capQueued ? { capQueued } : {}) }
+        ? { reason: "r", managerSessionId: requester ?? `mgr-${fleets[0]}`, resume, requestedAt: new Date().toISOString(), ...(snapshot ? cur.svc.restartPendingSnapshot(resume) : {}), ...(pending ? { pending } : {}), ...(capQueued ? { capQueued } : {}) }
         : null;
       cur.db.close();
       const db0 = openDb();
@@ -131,10 +142,13 @@ export async function makeWorld(fleets = ["a"]) {
       db0.close();
       cur = open();
       cur.svc.finishReconcilingRecycleSettles(pre.early);
+      beforeAdopt?.(); // what the dead daemon left behind
+      // As index.ts does: the intent's first prompts are handed over before anything can resume.
+      if (intent) cur.svc.adoptRestartIntent?.(intent);
       beforeResume?.();
       const result = intent
-        ? cur.svc.resumeFleetOnBoot(intent, { deployStaleness: CLEAN_STALENESS })
-        : cur.svc.recoverCrashOrphanedWorkers(pre.crashOrphanedWorkers, { soloManagerIds: pre.crashOrphanedManagers });
+        ? cur.svc.resumeFleetOnBoot(intent, { deployStaleness: CLEAN_STALENESS, recoveredSessionIds: pre.recovered.map((s) => s.id) })
+        : cur.svc.recoverCrashOrphanedWorkers(pre.crashOrphanedWorkers, { soloManagerIds: pre.crashOrphanedManagers, recoveredSessionIds: pre.recovered.map((s) => s.id) });
       cur.svc.notifyPauseLifted();
       return result;
     },

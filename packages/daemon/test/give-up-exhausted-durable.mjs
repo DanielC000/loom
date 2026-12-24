@@ -99,6 +99,7 @@ const flush = () => new Promise((r) => setTimeout(r, 0));
 class PtyStub {
   constructor() { this.q = new Map(); this.live = new Set(); this.busy = new Set(); this.enqueueCount = new Map(); this.sent = []; }
   setLive(id, on = true) { if (on) this.live.add(id); else this.live.delete(id); }
+  isAlive(id) { return this.live.has(id); }
   setBusy(id, on = true) { if (on) this.busy.add(id); else this.busy.delete(id); }
   // `sent` records EVERY enqueueStdin call regardless of outcome (immediate vs held vs dead) — unlike
   // `getPending` (which only reflects what's currently WAITING in the FIFO), this is the right primitive

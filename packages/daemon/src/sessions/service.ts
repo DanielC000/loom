@@ -20,7 +20,7 @@ import type { SessionModalHold, SessionDrainBlock, MailAccess } from "@loom/shar
 import { CODEX_RESTRICTED_TOOLS_REASON, codexIncompatibilities, TRANSCRIPT_ROOT_DENY_ROLES, codexTranscriptRoleForcedClaudeReason, isForcedRoleFreshStart, type CodexCompatInput, type CodexIncompatibility } from "../profiles/codex-compat.js";
 import { agentAssignableProfileError, agentRebindRestrictedToolsWideningError, agentCredentialGrantRoleChangeOnRebindError, boundAgentCredentialGrantRoleChangeError, explicitRoleGrantCarryoverError, sessionSkillsForRole, lockedRoleSkillsDroppedReason } from "../profiles/validate.js";
 import { grantFieldsOf, PROFILE_DELETE_BACKSTOP_FIELDS, computeProfileDeleteGrantReach, fileProfileDeleteGrantReachEvent, recordAgentProfileRebindReach, rebindWideningFields, type AgentRebindReach } from "../profiles/grantReach.js";
-import type { Db, IdleNudgePolicy, PendingGateOpVerdictKind, PendingGateOpVerdict, PendingGateOp, MergeReconcileWedgeEntry, WorkerEventPresence, WedgedWorktreeEntry } from "../db.js";
+import type { Db, FirstPromptRow, IdleNudgePolicy, PendingGateOpVerdictKind, PendingGateOpVerdict, PendingGateOp, MergeReconcileWedgeEntry, WorkerEventPresence, WedgedWorktreeEntry } from "../db.js";
 import { latestEventSeqMapKey, workerEventPresenceKey, CONTEXT_EXHAUSTED_LAST_ERROR_PREFIX } from "../db.js";
 import type { PtyHost, EngineHookEventInfo, QueuedMessage, LandedMode, EnqueueDeliveryReason, EnqueueResult, QueuedMessageKind } from "../pty/host.js";
 import type { PasteLengthLossCandidate } from "../orchestration/paste-tripwire.js";
@@ -104,6 +104,13 @@ import { canonicalRepoLockKey, withCanonicalIndexLock, RepoQuarantinedError, Can
 import { isRetirableAssistantExhaustionTitle, CONTEXT_RECYCLE_NUDGE_PREFIX, CONTEXT_EMERGENCY_REDIRECT_TAG, buildRecycleWindDownInstructions, WORKER_CONTEXT_INTERRUPT_TAG } from "../orchestration/context-watcher.js";
 import { isSupersededByRecycle, currentHaltedSuccessor, isSanctionedHaltedPartner, retiredCallerMessage, latestMatchingUnresolvedSettleEvent, openUnresolvedRecycleFleetAlert, type CrashOrphanedWorker } from "../orchestration/crash-orphaned-workers.js";
 import { deriveAwaitingReview } from "../orchestration/report-resolution.js";
+import {
+  adoptCarriedFirstPrompt, applyFirstPromptEvent, firstPromptNoticeId, firstPromptReportId, hasConversation, isFirstPromptNotice,
+  judgeFirstPrompt, managerFirstPromptNotice, managerNotCheckedNotice, REPORT_PREFIX, sessionFirstPromptNotice, workerFirstPromptLine,
+  type FirstPromptSubject, type FirstPromptVerdict,
+} from "./first-prompt.js";
+import { firstUserTurnSince } from "../pty/claude-transcript.js";
+import type { FirstPromptHostEvent, ParkedRestartEntry } from "../pty/host.js";
 import { classifyWorktreeIntegrity } from "../orchestration/worktree-vanished-watcher.js";
 import { RESUME_NUDGE_TAIL, DRAFT_LOSS_NOTE, buildBlockedResumeNudgeBody, RESTART_ORIGIN_AGENT, RESTART_ORIGIN_UNKNOWN, normalizeResumeOneResult, RESUME_UNKNOWN_REASON_FALLBACK, worktreeReuseResumeReason, type ResumeOneResult } from "../orchestration/resume-nudge.js";
 import type { ShutdownMarkerRecord } from "../shutdown-marker.js";
@@ -5502,7 +5509,7 @@ export class SessionService {
    *  (`allowSuperseded` stays false), matching every other AUTOMATIC resume caller: a companion-triggered
    *  resume never force-resurrects a recycled session out from under its live successor. Scope/roleFilter/
    *  Primitive-A enforcement live entirely in the lever (companion/capabilities.ts). */
-  resume(sessionId: string, opts: { allowSuperseded?: boolean; liftWorkerRetirement?: boolean; deployStaleness?: DeployStalenessResult; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller } = {}): Session {
+  resume(sessionId: string, opts: { allowSuperseded?: boolean; liftWorkerRetirement?: boolean; deployStaleness?: DeployStalenessResult; origin?: SessionSpawnOrigin; caller?: SessionSpawnCaller; sendingDirection?: boolean; deferFirstPromptTell?: boolean } = {}): Session {
     const session = this.db.getSession(sessionId);
     if (!session) throw new Error("session not found");
     // Already-live short-circuit (latent orphan-pty guard): every automatic caller pre-checks liveness
@@ -5865,6 +5872,8 @@ export class SessionService {
     // boot that runs BOTH (resumeFleetOnBoot → resume() here, THEN recoverUndeliveredMessagesOnBoot) enqueues
     // each message exactly once. enqueueStdin is ready-gated, so the message holds until the resumed TUI boots.
     this.redriveUndeliveredMessagesForRecipient(session.id);
+    // Card 96c8bd32: every resume passes here. A forced fresh start above returned with a NEW first prompt.
+    this.firstPromptOnResume(session.id, { ...opts, deferFirstPromptTell: opts.deferFirstPromptTell || opts.origin === "boot-resume" });
     // @decision 49107314 — fire-and-forget; see that record and the method's own doc.
     this.armHaltedSuccessorReadyObserverIfRevived(session.id);
     return { ...session, processState: "live", busy: false };
@@ -6735,31 +6744,8 @@ export class SessionService {
     const resume: RestartResumeEntry[] = this.liveFleetResumeSet();
     // @decision 2ca18433 — do not include durable-tracked messages in this restart-intent pending
     // snapshot; recoverUndeliveredMessagesOnBoot is their sole re-enqueue owner
-    // @decision 9e27f4d2 — do not put giveUpHeldUntil on the pending entry itself; carry it in
-    // RestartIntent's separate, additive `holds` map keyed by index
-    const PENDING_MAX_MSGS = 50;
-    const PENDING_MAX_MSG_LEN = 100_000;
-    const pending: Record<string, string[]> = {};
-    const pendingHolds: Record<string, Record<number, number>> = {};
-    const pendingMintedAt: Record<string, Record<number, number>> = {};
-    for (const { sessionId } of resume) {
-      const { texts: rawTexts, holds: rawHolds, mintedAt: rawMintedAt } = this.pty.getPersistablePendingSnapshot(sessionId);
-      const kept = rawTexts
-        .map((text, i) => ({ text, heldUntil: rawHolds[i], mintedAtWallClock: rawMintedAt[i] }))
-        .filter((e) => e.text.length <= PENDING_MAX_MSG_LEN)
-        .slice(0, PENDING_MAX_MSGS);
-      if (kept.length > 0) {
-        pending[sessionId] = kept.map((e) => e.text);
-        const holds: Record<number, number> = {};
-        const mintedAt: Record<number, number> = {};
-        kept.forEach((e, i) => {
-          if (e.heldUntil !== undefined) holds[i] = e.heldUntil;
-          if (e.mintedAtWallClock !== undefined) mintedAt[i] = e.mintedAtWallClock;
-        });
-        if (Object.keys(holds).length > 0) pendingHolds[sessionId] = holds;
-        if (Object.keys(mintedAt).length > 0) pendingMintedAt[sessionId] = mintedAt;
-      }
-    }
+    const requestedAt = new Date().toISOString(); // stamped BEFORE the queues are collected
+    const queuedSnapshot = this.restartPendingSnapshot(resume);
     // @decision a1b79655 — do not re-queue/re-admit a cap-queued worker_spawn intent from this restart
     // snapshot; it is informational only, the loss is deliberate by the card's own DoD
     const CAP_QUEUED_SNAPSHOT_MAX = 20;
@@ -6799,10 +6785,8 @@ export class SessionService {
       reason: combinedReason,
       managerSessionId: callerSessionId,
       resume,
-      requestedAt: new Date().toISOString(),
-      ...(Object.keys(pending).length > 0 ? { pending } : {}),
-      ...(Object.keys(pendingHolds).length > 0 ? { pendingHolds } : {}),
-      ...(Object.keys(pendingMintedAt).length > 0 ? { pendingMintedAt } : {}),
+      requestedAt,
+      ...queuedSnapshot,
       ...(Object.keys(capQueuedSnapshot).length > 0 ? { capQueued: capQueuedSnapshot } : {}),
       ...(supervisorChanged ? { supervisorChanged: true } : {}),
       // Card 2e84a250: the sibling stamp for a FAILED check — see RestartIntent.supervisorCheckFailed's
@@ -9559,7 +9543,7 @@ export class SessionService {
    */
   enqueueDurableNudge(
     id: string, role: SessionRole | null, text: string, taskId: string | null = null,
-    opts: { kind?: QueuedMessageKind; route?: CompanionRoute; onOutcome?: (outcome: EnqueueDurableNudgeOutcome) => void } = {},
+    opts: { kind?: QueuedMessageKind; route?: CompanionRoute; onOutcome?: (outcome: EnqueueDurableNudgeOutcome) => void; rootMsgId?: string; around?: (send: (leaveOut?: string) => void) => void; sender?: string } = {},
   ): void {
     const kind = opts.kind ?? "warning";
     const { route, onOutcome } = opts;
@@ -9575,8 +9559,13 @@ export class SessionService {
     };
     const dispatch = (): void => {
       try {
-        const result = this.enqueueDurableMessage(id, text, { sender: "system", kind, taskId, route });
-        fire({ dispatched: true, result });
+        // `leaveOut`: first-prompt lines that could not be recorded as sent. The rest of the note still goes.
+        const send = (leaveOut?: string): void => {
+          const body = leaveOut ? text.replace(leaveOut, "").trimEnd() : text;
+          if (body) fire({ dispatched: true, result: this.enqueueDurableMessage(id, body, { sender: opts.sender ?? "system", kind, taskId, route, rootMsgId: leaveOut ? undefined : opts.rootMsgId }) });
+        };
+        if (opts.around) opts.around(send);
+        else send();
       } catch (e) {
         // @decision a21f5c9e — a landed PostEffectPersistError still means the enqueue landed; report
         //  dispatched:true from its carried result, never a false total-loss signal.
@@ -9667,7 +9656,7 @@ export class SessionService {
     // gets the live `currentDeployStaleness()` read of THIS (freshly-booted, post-restart) process's own
     // signature; a hermetic test injects a fixed result so it can assert the withheld-vs-emitted "code is
     // live" wording deterministically, without a real git checkout + rebuilt dist.
-    opts: { resumeOne?: (id: string) => ResumeOneResult; now?: Date; deployStaleness?: DeployStalenessResult } = {},
+    opts: { resumeOne?: (id: string) => ResumeOneResult; now?: Date; deployStaleness?: DeployStalenessResult; recoveredSessionIds?: string[] } = {},
   ): { resumed: string[]; skippedParked: string[]; failed: string[]; retiredSkipped: string[]; setupResumeSuperseded: string[]; taskClaimSkipped: { sessionId: string; reason: string }[]; heldByPause: string[] } {
     const now = opts.now ?? new Date();
     // Card bba7a8ec: this method is synchronous and reads NO git. Its one production caller (index.ts, inside
@@ -9680,6 +9669,7 @@ export class SessionService {
       try { this.resume(id, { deployStaleness, origin: "boot-resume", caller: { kind: "daemon" } }); return { ok: true }; } catch (e) { return { ok: false, reason: e instanceof WorktreeReuseRefusal ? worktreeReuseResumeReason(e.kind) : (e as Error).message }; }
     });
     this.pendingBootResumeIds.clear(); // consumed: this method is synchronous, so no kill can land mid-way
+    this.adoptRestartIntent(intent); // a no-op when index.ts already did it
     const retiredSkipped: string[] = [];
     // @decision 08c81809 — CRITICAL (round 3): a retired recycle successor must never be re-resumed
     // alongside its already-recovered predecessor. Consults `this.retiredRecycleSuccessorIds`
@@ -9690,8 +9680,11 @@ export class SessionService {
     const entries = resumeSetFromIntent(intent).filter((e) => {
       if (isRetired(e.sessionId)) { retiredSkipped.push(e.sessionId); return false; }
       if (e.role === "worker" && this.pauseHoldsWorker(e.sessionId, e.parentSessionId)) {
-        const queued = (intent.pending?.[e.sessionId] ?? []).filter((m): m is string => typeof m === "string");
+        const firstIndex = this.intentFirstPrompts.get(e.sessionId)?.index, drop = this.intentDrops.get(e.sessionId);
+        const identity = this.intentFirstPrompts.get(e.sessionId)?.logicalId;
+        const queued = (intent.pending?.[e.sessionId] ?? []).flatMap((m, i) => (typeof m === "string" && i !== drop ? [{ text: m, rootMsgId: i === firstIndex ? identity : undefined }] : []));
         if (this.holdWorkerForPause(e.sessionId, queued)) heldByPause.push(e.sessionId);
+        this.consumeIntentFirstPrompt(e.sessionId);
         return false;
       }
       return true;
@@ -9808,8 +9801,10 @@ export class SessionService {
       // for why threading a generation count across a restart into a resumed session's freshly-restarted
       // `submitGeneration` would be a unit error, not a fix).
       const mintedAt = intent.pendingMintedAt?.[id] ?? {};
+      const first = this.intentFirstPrompts.get(id), drop = this.intentDrops.get(id);
       (intent.pending?.[id] ?? []).forEach((m, i) => {
         try {
+          if (i === drop) return;
           if (typeof m !== "string") {
             console.warn(`[restart] ${id} skipped a malformed pending entry at index ${i} (expected string, got ${typeof m}) — a corrupted or foreign-version restart-intent file`);
             return;
@@ -9819,19 +9814,22 @@ export class SessionService {
             console.log(`[restart] ${id} restoring a give-up hold onto a replayed entry (~${Math.max(0, giveUpHeldUntil - Date.now())}ms remaining) — this entry will still deliver as a duplicate once the hold expires (no confirming hook can reach a dead process's generation), held from drain until then; card 9e27f4d2`);
           }
           const mintedAtWallClock = typeof mintedAt[i] === "number" ? mintedAt[i] : undefined;
-          this.pty.enqueueStdin(id, m, "system", undefined, undefined, "agent", undefined, undefined, undefined, undefined, { giveUpHeldUntil, mintedAtWallClock });
+          this.pty.enqueueStdin(id, m, "system", undefined, undefined, "agent", undefined, undefined, undefined, undefined, { giveUpHeldUntil, mintedAtWallClock, bornAt: 0, logicalId: i === first?.index ? first.logicalId : undefined });
         } catch (e) {
           console.warn(`[restart] ${id} failed to replay a pending entry at index ${i}: ${(e as Error)?.message ?? e}`);
         }
       });
+      this.consumeIntentFirstPrompt(id);
     };
     // @decision 4508e750 — a PARKED session's intent pending is stashed on its resumed Live and replayed by resumeAfterRateLimit, never enqueued now (it would drain into the cap).
     const stashParkedPending = (id: string): void => {
       try {
         const holds = intent.pendingHolds?.[id] ?? {};
         const mintedAt = intent.pendingMintedAt?.[id] ?? {};
-        const entries: Array<{ text: string; giveUpHeldUntil?: number; mintedAtWallClock?: number }> = [];
+        const entries: ParkedRestartEntry[] = [];
+        const first = this.intentFirstPrompts.get(id), drop = this.intentDrops.get(id);
         (intent.pending?.[id] ?? []).forEach((m, i) => {
+          if (i === drop) return;
           if (typeof m !== "string") {
             console.warn(`[restart] ${id} skipped a malformed pending entry at index ${i} (expected string, got ${typeof m}) — a corrupted or foreign-version restart-intent file`);
             return;
@@ -9840,9 +9838,11 @@ export class SessionService {
             text: m,
             giveUpHeldUntil: typeof holds[i] === "number" ? holds[i] : undefined,
             mintedAtWallClock: typeof mintedAt[i] === "number" ? mintedAt[i] : undefined,
+            bornAt: 0, logicalId: i === first?.index ? first.logicalId : undefined,
           });
         });
         if (entries.length > 0) this.pty.stashParkedRestartPending(id, entries);
+        this.consumeIntentFirstPrompt(id);
       } catch (e) {
         console.warn(`[restart] ${id} failed to stash a parked session's pending: ${(e as Error)?.message ?? e}`);
       }
@@ -9858,6 +9858,14 @@ export class SessionService {
     // @decision 6d6b1b7b — classify worktree-at-risk as an eager PRE-PASS, never incrementally inside the
     //  main per-entry resume loop below — that loop is FLAT across roles in unspecified order, so an
     //  incremental accumulator's output would depend on iteration order.
+    // Card 96c8bd32: the sessions this restart took down.
+    const tookDown = [...entries.map((e) => e.sessionId), ...(opts.recoveredSessionIds ?? []), ...(isRetired(reqId) ? [] : [reqId])]
+      .filter((id) => !isRetired(id));
+    const heldDown = (id: string): boolean => heldByPause.includes(id);
+    // What a failed read must not have to ask the database for.
+    const firstPromptSubjects = new Map<string, FirstPromptSubject>(resumeSetFromIntent(intent).map((e) => [e.sessionId, { role: e.role, parent: e.parentSessionId }]));
+    this.judgeFirstPromptsAtBoot(tookDown, heldDown);
+    const unrecorded = this.unrecordedFirstPromptNote(tookDown, reqId);
     const worktreeCheckedByManager = new Map<string, number>();
     const worktreeAtRiskByManager = new Map<string, number>();
     for (const e of entries) {
@@ -10011,6 +10019,12 @@ export class SessionService {
         // otherwise stay silent (a lost draft is new, actionable information distinct from board-impact
         // classification, so it is never suppressed by the no-op/idle/no-nudge branches below).
         const draftNote = e.hadUnsentDraft ? DRAFT_LOSS_NOTE : "";
+        // @decision 96c8bd32 — a session whose first prompt was lost is never told to continue a task.
+        const lost = this.isFirstPromptLost(e.sessionId);
+        if (lost && e.role !== "manager" && e.role !== "platform") {
+          if (draftNote) this.enqueueDurableNudge(e.sessionId, e.role, `[loom:daemon-restarted] ${RESTART_ORIGIN_AGENT} You were resumed.${draftNote}`);
+          continue;
+        }
         if (e.role === "worker") {
           // @decision b03e636c — decide the kickoff-confirm boot escalation FIRST, before any
           // continuation nudge below — see `escalateParkedKickoffAtBoot`'s own doc for why the
@@ -10072,17 +10086,19 @@ export class SessionService {
           // ordering as the worker branch's escalateParkedKickoffAtBoot call above: the continuation
           // nudge composed below (or the pending replay) can itself start this session's first turn.
           const hasQueuedPendingMgr = (intent.pending?.[e.sessionId] ?? []).length > 0;
-          if (this.escalateDeferredManagerKickoffAtBoot(e.sessionId, hasQueuedPendingMgr, e.busy === true, e.hadUnsentDraft === true)) continue;
+          if (!lost && this.escalateDeferredManagerKickoffAtBoot(e.sessionId, hasQueuedPendingMgr, e.busy === true, e.hadUnsentDraft === true)) continue;
           const impact = wakeImpact(e.sessionId, e.role);
           // Card a1b79655: same ADDITIVE treatment as draftNote — a dropped cap-queued spawn intent is new,
           // actionable information distinct from board-impact classification, so it must never be suppressed
           // by the no-op/idle branch below either.
           const capNote = capQueuedNote(e.sessionId);
+          const lines = this.claimFirstPromptLines(e.sessionId);
+          const linesNote = lines.text ? ` ${lines.text}` : "";
           if (isNoOpManagerWake(impact)) {
             // @decision b5664b5b — a non-causal bystander (no workers/queued-I/O/unconsumed-answer/stranded board work) resumes SILENTLY; EXCEPT a lost draft or dropped cap-queue entry, both still forced.
             // @decision 61cc91c6 — !strandedBoardWork no longer needs an empty board: watching/snoozed backlog is already covered by the idle-watcher; only suppressed-via-escalation backlog still forces the nudge.
             // @decision 066d317c — this branch's enqueue never names intent.reason, so recordDeployShasDelivered must NOT fire here (the `else` branch below is the one place it IS correct).
-            if (draftNote || capNote) this.enqueueDurableNudge(e.sessionId, e.role, `[loom:daemon-restarted] ${RESTART_ORIGIN_AGENT} You were resumed.${draftNote}${capNote}`);
+            if (draftNote || capNote || linesNote) this.enqueueDurableNudge(e.sessionId, e.role, `[loom:daemon-restarted] ${RESTART_ORIGIN_AGENT} You were resumed.${draftNote}${capNote}${linesNote}`, null, { around: lines.around, rootMsgId: lines.rootMsgId });
           } else {
             // Affected (workers resumed, queued I/O replayed, an unconsumed answer, or stranded board work)
             // → the full re-orient, with a one-line classification of WHAT this restart touched.
@@ -10096,7 +10112,10 @@ export class SessionService {
               impact.hasUnconsumedAnswer ? `you have an answered question awaiting question_pull` : null,
               impact.strandedBoardWork ? `your board has pending work` : null,
             ].filter(Boolean).join("; ");
-            if (e.role === "platform") {
+            if (lost) {
+              this.enqueueDurableNudge(e.sessionId, e.role,
+                `[loom:daemon-restarted] ${RESTART_ORIGIN_AGENT} You were resumed (${affected}).${draftNote}${capNote}${linesNote}`, null, { around: lines.around, rootMsgId: lines.rootMsgId });
+            } else if (e.role === "platform") {
               // Lead-appropriate text: a Platform Lead has no worktrees and no workers, so the manager-shaped
               // "resume orchestrating from where you left off / re-check your workers' state and worktrees"
               // phrasing is nonsense it has to reason away on EVERY restart. A Lead now gets the SAME
@@ -10109,14 +10128,16 @@ export class SessionService {
                 e.sessionId, e.role,
                 `[loom:daemon-restarted] ${RESTART_ORIGIN_AGENT} Another manager restarted the daemon${reasonClause} and you ` +
                 `were resumed (${affected}). Re-orient from your home board and your living resume doc, then ` +
-                `continue your platform work from where you left off.` + RESUME_NUDGE_TAIL + draftNote + capNote,
+                `continue your platform work from where you left off.` + RESUME_NUDGE_TAIL + draftNote + capNote + linesNote,
+                null, { around: lines.around, rootMsgId: lines.rootMsgId },
               );
             } else {
               this.enqueueDurableNudge(
                 e.sessionId, e.role,
                 `[loom:daemon-restarted] ${RESTART_ORIGIN_AGENT} Another manager restarted the daemon${reasonClause} and you ` +
                 `were resumed (${affected}). Resume orchestrating from where you left off (re-check your workers' ` +
-                `state AND worktrees; some may have just been resumed too).` + RESUME_NUDGE_TAIL + draftNote + capNote,
+                `state AND worktrees; some may have just been resumed too).` + RESUME_NUDGE_TAIL + draftNote + capNote + linesNote,
+                null, { around: lines.around, rootMsgId: lines.rootMsgId },
               );
             }
             // @decision 066d317c — recorded only AFTER the nudge above has actually been enqueued (moved
@@ -10345,7 +10366,12 @@ export class SessionService {
         // the catch block's fallback below would then send a SECOND, contradictory "composing your
         // confirmation failed" nudge on top of a message that's already queued/persisted.
         reqNudgeSent = true;
-        this.enqueueDurableNudge(reqId, reqRole, reqText + this.buildStampSuffix(deployStaleness));
+        const reqLines = this.claimFirstPromptLines(reqId);
+        const reqNotes = `${reqLines.text ? ` ${reqLines.text}` : ""}${unrecorded ? ` ${unrecorded}` : ""}`;
+        this.enqueueDurableNudge(reqId, reqRole, (this.isFirstPromptLost(reqId)
+          ? `[loom:daemon-restarted] ${RESTART_ORIGIN_AGENT} You were resumed.${reqDraftNote}`
+          : reqText + this.buildStampSuffix(deployStaleness)) + reqNotes, null, { around: reqLines.around, rootMsgId: reqLines.rootMsgId });
+        this.markUnrecordedFirstPromptsListed();
         // Card c5415a04 (b): reworded — this only proves the `enqueueDurableNudge` CALL has returned, not
         // that delivery happened. For a manager/platform recipient (`usesOrchestrationMcp`) that call's
         // own dispatch is still asynchronous (`waitForMcpSeen().then(dispatch)`), so a SHA can still be
@@ -10395,6 +10421,10 @@ export class SessionService {
     // catch block above without ever calling `fileFleetResumeFailedAggregate`. A no-op whenever the first
     // call already ran (idempotent via `aggregateFiled`) or nothing in the fleet failed.
     fileFleetResumeFailedAggregate();
+    // A requester that did not come back, or got no note: the list goes to the log instead.
+    if (unrecorded && !this.unrecordedFirstPromptsListed()) console.log(`[first-prompt] ${unrecorded}`);
+    this.markUnrecordedFirstPromptsListed();
+    this.finishFirstPromptsAtBoot(tookDown, heldDown, firstPromptSubjects);
 
     this.noteStandingPause(resumed);
     return { resumed, skippedParked, failed, retiredSkipped, setupResumeSuperseded, taskClaimSkipped, heldByPause };
@@ -10445,6 +10475,8 @@ export class SessionService {
       // pre-UPDATE SELECT (`recovered`); the persisted row's busy is already 0 by the time this runs.
       // Card 7970db77 widened this from manager-only to ANY session id — see its own doc below.
       busyAtCrashBySessionId?: Map<string, boolean>;
+      /** Every session the crash reconcile found live, resumed here or not: each is checked for a lost first prompt. */
+      recoveredSessionIds?: string[];
       // Card 5643ce01: per-worker NUL-filled-file scan results, computed ASYNC by the caller (index.ts) off
       // this synchronous method, mirroring resumeFleetOnBoot's `deployStaleness`. Absent/undefined entry ⇒ no
       // clause is added (byte-identical text). Never auto-restores anything — notice text only.
@@ -10471,7 +10503,7 @@ export class SessionService {
     // never be a silent no-op (board evidence: a session was "marked dead-and-skipped" with nothing in
     // the log explaining why).
     const resumeOne = opts.resumeOne ?? ((id: string): ResumeOneResult => {
-      try { this.resume(id); return { ok: true }; }
+      try { this.resume(id, { deferFirstPromptTell: true }); return { ok: true }; }
       catch (e) {
         const message = (e as Error).message;
         console.warn(`[crash-recovery] resume(${id.slice(0, 8)}) failed: ${message}`);
@@ -10515,6 +10547,18 @@ export class SessionService {
         }
       }
     }
+    // Card 96c8bd32: judged before anything is typed. A candidate a pause holds is left to the lift notice.
+    const pausedCandidates = new Set(candidates.filter((c) => this.pauseHoldsWorker(c.workerSessionId, c.managerSessionId)).map((c) => c.workerSessionId));
+    const tookDown = [...(opts.recoveredSessionIds ?? []), ...candidates.flatMap((c) => [c.managerSessionId, c.workerSessionId]), ...(opts.soloManagerIds ?? [])]
+      .filter((id) => !isRetired(id));
+    const heldDown = (id: string): boolean => pausedCandidates.has(id);
+    // What a failed read must not have to ask the database for.
+    const firstPromptSubjects = new Map<string, FirstPromptSubject>([
+      ...candidates.flatMap((c): Array<[string, FirstPromptSubject]> => [[c.managerSessionId, { role: "manager", parent: null }], [c.workerSessionId, { role: "worker", parent: c.managerSessionId }]]),
+      ...(opts.soloManagerIds ?? []).map((id): [string, FirstPromptSubject] => [id, { role: "manager", parent: null }]),
+    ]);
+    this.judgeFirstPromptsAtBoot(tookDown, heldDown);
+    const unrecorded = this.unrecordedFirstPromptNote(tookDown, null);
     const byManager = new Map<string, CrashOrphanedWorker[]>();
     const managersResumed: string[] = [];
     const heldByPause: string[] = [];
@@ -10649,6 +10693,10 @@ export class SessionService {
         if (nulLine) { nulFlagged.push(`(worker ${w.workerSessionId.slice(0, 8)}: ${nulLine})`); }
         const workerNulClause = nulLine ? ` ${nulLine}.` : "";
         if (workerParked) { skippedParked.push(w.workerSessionId); continue; } // resumed live; honor the park — no nudge
+        if (this.isFirstPromptLost(w.workerSessionId)) { // resume() typed the notice; only the file note is left to say
+          if (workerNulClause) this.enqueueDurableNudge(w.workerSessionId, "worker", `[loom:crash-recovered]${workerNulClause}`);
+          continue;
+        }
         // Card 7970db77: decide the kickoff-confirm boot escalation FIRST, before either continuation
         // nudge below — same load-bearing ordering as the manager-level call further down, and as
         // `resumeFleetOnBoot`'s own worker branch. `hadUnsentDraft` is always `false` here: unlike the
@@ -10733,12 +10781,13 @@ export class SessionService {
         }
         continue; // resumed live; honor the park — no summary nudge
       }
+      const lost = this.isFirstPromptLost(managerId);
       // @decision 3d72900f — this is the ONLY boot path a non-self-host install takes; decide the
       // escalation BEFORE the unconditional summary nudge below, or it hides the drop forever.
       // `opts.busyAtCrashBySessionId` carries the PRE-crash busy (`db...busy` is always false here).
       //
       // Card 7970db77 (B1): `hasQueuedPendingMgr` is the pre-loop SNAPSHOT above — see its own comment.
-      if (this.escalateDeferredManagerKickoffAtBoot(
+      if (!lost && this.escalateDeferredManagerKickoffAtBoot(
         managerId,
         hasQueuedPendingMgr,
         opts.busyAtCrashBySessionId?.get(managerId) === true,
@@ -10759,7 +10808,8 @@ export class SessionService {
         liveWorkersResumed: workers.length,
         queuedIoReplayed: 0,
       });
-      if (isNoOpManagerWake(impact)) continue;
+      const lines = this.claimFirstPromptLines(managerId);
+      if (isNoOpManagerWake(impact) && !lines.text) continue;
       const tag = cleanStop ? "[loom:daemon-restarted]" : "[loom:crash-recovered]";
       const lead = cleanStop
         ? `${RESTART_ORIGIN_UNKNOWN} The daemon was stopped and restarted (not a crash) and Loom resumed`
@@ -10769,8 +10819,9 @@ export class SessionService {
       const isPlatform = managerRole === "platform";
       // A solo manager (no candidate workers at all) gets a plain heads-up instead of the "0 of your 0
       // in-flight worker(s)" phrasing the per-worker summary below would otherwise produce.
+      // A lost manager still hears what happened to its workers, with nothing that says "carry on".
       const note = workers.length === 0
-        ? isPlatform
+        ? lost ? `${tag} ${lead} you.` : isPlatform
           ? `${tag} ${lead} you — re-orient from your home board and your living resume doc, then continue ` +
             `your platform work.${bootDiagnosticsClause}` + RESUME_NUDGE_TAIL
           : `${tag} ${lead} you — re-check your state and continue orchestrating.${bootDiagnosticsClause}` + RESUME_NUDGE_TAIL
@@ -10803,6 +10854,7 @@ export class SessionService {
             awaitingReviewBlockedCount > 0 ? `${awaitingReviewBlockedCount} of those reported BLOCKED and are waiting on an answer from you (worker_report_get is the durable, authoritative read — re-check there before replying)` : null,
             failedCount > 0 ? `${failedCount} could not be resumed (check worker_list / logs)` : null,
           ].filter(Boolean).join("; ");
+          if (lost) return `${tag} ${lead} it — ${parts}.${bootDiagnosticsClause}`;
           return isPlatform
             ? `${tag} ${lead} it — ${parts}. Re-orient from your home board and your living resume doc, then ` +
               `continue your platform work.${bootDiagnosticsClause}` + RESUME_NUDGE_TAIL
@@ -10813,11 +10865,487 @@ export class SessionService {
       // loom-orchestration); a platform manager's role (managerRole === "platform") routes through
       // enqueueDurableNudge's non-deferred branch, unchanged.
       try {
-        this.enqueueDurableNudge(managerId, managerRole, note);
+        this.enqueueDurableNudge(managerId, managerRole, note + (lines.text ? ` ${lines.text}` : ""), null, { around: lines.around, rootMsgId: lines.rootMsgId });
       } catch { /* not ready yet — the resume stands */ }
     }
+    if (unrecorded) console.log(`[first-prompt] ${unrecorded}`);
+    this.markUnrecordedFirstPromptsListed();
+    this.finishFirstPromptsAtBoot(tookDown, heldDown, firstPromptSubjects);
     this.noteStandingPause([...managersResumed, ...resumed]); // `resumed` holds workers only
     return { resumed, skippedParked, failed, managersFailed, retiredSkipped, consolidatedSkipped, heldByPause };
+  }
+
+  /** The non-durable queued messages a daemon_restart carries in its intent, per session to be resumed. */
+  restartPendingSnapshot(resume: ReadonlyArray<{ sessionId: string }>): Pick<RestartIntent, "pending" | "pendingHolds" | "pendingMintedAt" | "pendingFirstPrompt"> {
+    // @decision 9e27f4d2 — do not put giveUpHeldUntil on the pending entry itself; carry it in
+    // RestartIntent's separate, additive `holds` map keyed by index
+    const PENDING_MAX_MSGS = 50;
+    const PENDING_MAX_MSG_LEN = 100_000;
+    const pending: Record<string, string[]> = {};
+    const pendingHolds: Record<string, Record<number, number>> = {};
+    const pendingMintedAt: Record<string, Record<number, number>> = {};
+    const pendingFirstPrompt: NonNullable<RestartIntent["pendingFirstPrompt"]> = {};
+    for (const { sessionId } of resume) {
+      const { texts: rawTexts, holds: rawHolds, mintedAt: rawMintedAt, logicalIds } = this.pty.getPersistablePendingSnapshot(sessionId);
+      const kept = rawTexts
+        .map((text, i) => ({ text, heldUntil: rawHolds[i], mintedAtWallClock: rawMintedAt[i], logicalId: logicalIds?.[i] }))
+        .filter((e) => e.text.length <= PENDING_MAX_MSG_LEN)
+        .slice(0, PENDING_MAX_MSGS);
+      if (kept.length > 0) {
+        pending[sessionId] = kept.map((e) => e.text);
+        const holds: Record<number, number> = {};
+        const mintedAt: Record<number, number> = {};
+        kept.forEach((e, i) => {
+          if (e.heldUntil !== undefined) holds[i] = e.heldUntil;
+          if (e.mintedAtWallClock !== undefined) mintedAt[i] = e.mintedAtWallClock;
+        });
+        if (Object.keys(holds).length > 0) pendingHolds[sessionId] = holds;
+        if (Object.keys(mintedAt).length > 0) pendingMintedAt[sessionId] = mintedAt;
+        // Card 96c8bd32: which of them IS the first prompt, by identity. Indexed AFTER the two limits above.
+        const first = this.db.getFirstPrompt(sessionId);
+        const at = first && (first.state === "given" || first.state === "lost") ? kept.findIndex((e) => e.logicalId === first.logicalId) : -1;
+        if (at >= 0) pendingFirstPrompt[sessionId] = { index: at, logicalId: first!.logicalId };
+      }
+    }
+    return {
+      ...(Object.keys(pending).length > 0 ? { pending } : {}),
+      ...(Object.keys(pendingHolds).length > 0 ? { pendingHolds } : {}),
+      ...(Object.keys(pendingMintedAt).length > 0 ? { pendingMintedAt } : {}),
+      ...(Object.keys(pendingFirstPrompt).length > 0 ? { pendingFirstPrompt } : {}),
+    };
+  }
+
+  /** Card 96c8bd32: a first prompt given before this was given to a daemon that is gone. */
+  private readonly firstPromptEpoch = new Date().toISOString();
+  /** Workers whose loss is in a manager notice not yet dispatched, so no second notice carries it. */
+  private readonly firstPromptTelling = new Set<string>();
+
+  /** Manager notices written and not yet confirmed, by recipient, for the one process they were written to. */
+  private readonly firstPromptReportsInFlight = new Map<string, { live: object | null; ids: Set<string> }>();
+
+  handleFirstPrompt(sessionId: string, e: FirstPromptHostEvent): void {
+    // @decision 96c8bd32 — a written notice holds back a second telling only until its turn ends or its process does.
+    if (e.type === "completed") this.firstPromptReportsInFlight.delete(sessionId);
+    const reports = e.type === "written" ? e.logicalIds.filter((id) => id.startsWith(REPORT_PREFIX)) : [];
+    if (reports.length > 0) {
+      const live = this.pty.liveIncarnation?.(sessionId) ?? null;
+      const held = this.firstPromptReportsInFlight.get(sessionId);
+      this.firstPromptReportsInFlight.set(sessionId, { live, ids: new Set([...(held && held.live === live ? held.ids : []), ...reports]) });
+    }
+    applyFirstPromptEvent(this.db, sessionId, e);
+  }
+
+  /** Can the notice already sent about this row still reach its manager (or the successor it moved to)? */
+  private reportCanStillArrive(row: FirstPromptRow): boolean {
+    const { toldVia: via, toldTo: to } = row;
+    if (!via || !to) return false;
+    const held = this.firstPromptReportsInFlight.get(to);
+    if (held?.ids.has(via) && this.pty.isAlive(to) && (this.pty.liveIncarnation?.(to) ?? null) === held.live) return true;
+    if (this.pty.canStillDeliver?.(to, via) === true) return true;
+    return this.db.listUndeliveredQueuedMessages().some((e) => {
+      if (e.detail?.rootMsgId !== via || !e.workerSessionId) return false;
+      const r = this.db.getSession(e.workerSessionId);
+      // @decision 96c8bd32 — a manager that is down holds nothing back: somebody must hear of the loss now.
+      return !!r && !r.archivedAt && !this.db.hasSuccessor(r.id) && this.pty.isAlive(r.id)
+        && !this.staleQueuedMessageReason(r.id, e);
+    });
+  }
+
+  /**
+   * Take over a restart intent's first prompts BEFORE anything can resume (index.ts, right after reading it):
+   * until each is replayed, its session's kickoff counts as carried. Once per intent.
+   */
+  adoptRestartIntent(intent: RestartIntent): void {
+    if (this.adoptedRestartIntent === intent) return;
+    this.adoptedRestartIntent = intent;
+    this.intentFirstPrompts.clear();
+    this.intentDrops.clear();
+    for (const [id, first] of Object.entries(intent.pendingFirstPrompt ?? {})) {
+      try {
+        const s = this.db.getSession(id);
+        if (!s) continue;
+        const adopted = adoptCarriedFirstPrompt(this.db, s);
+        if (adopted.drop) this.intentDrops.set(id, first.index);
+        else this.intentFirstPrompts.set(id, { index: first.index, logicalId: adopted.logicalId });
+      } catch (e) {
+        // @decision 96c8bd32 — the copy is replayed under its identity even unread, or the next boot calls it lost.
+        this.intentFirstPrompts.set(id, first);
+        this.noteFirstPromptNotChecked(id, e);
+      }
+    }
+  }
+  private adoptedRestartIntent: RestartIntent | undefined;
+  private readonly intentFirstPrompts = new Map<string, { index: number; logicalId: string }>();
+  private readonly intentDrops = new Map<string, number>();
+
+  /** The intent's entries for `id` were replayed, stashed or made durable: the queues are asked from here on. */
+  private consumeIntentFirstPrompt(id: string): void {
+    this.intentFirstPrompts.delete(id);
+    this.intentDrops.delete(id);
+  }
+
+  /** Was this session's first prompt seen not to arrive? Then nothing may tell it to "continue". */
+  isFirstPromptLost(sessionId: string): boolean {
+    try {
+      return this.db.getFirstPrompt(sessionId)?.state === "lost";
+    } catch (e) {
+      this.noteFirstPromptNotChecked(sessionId, e);
+      return false; // not seen to be lost: it is said as not checked
+    }
+  }
+
+  private givenBeforeThisDaemon(sessionId: string): boolean {
+    return (this.db.getFirstPrompt(sessionId)?.givenAt ?? this.firstPromptEpoch) < this.firstPromptEpoch;
+  }
+
+  /** Judge one session. A copy in a restart intent, a queue or a durable row is asked here. */
+  private judgeFirstPromptOf(s: Session): FirstPromptVerdict | null {
+    try {
+      const row = this.db.getFirstPrompt(s.id);
+      const verdict = row ? judgeFirstPrompt(this.db, s, this.intentFirstPrompts.has(s.id)
+        || (row.state === "given" && (this.pty.canStillDeliver?.(s.id, row.logicalId) === true || this.hasDurableCopy(s.id, row.logicalId)))) : null;
+      this.firstPromptWasRead(s.id);
+      return verdict;
+    } catch (e) {
+      this.noteFirstPromptNotChecked(s.id, e, s);
+      return null;
+    }
+  }
+
+  /** Sessions a read or write failed for, with what was already known about them. A boot says them at its end. */
+  private readonly firstPromptNotChecked = new Map<string, FirstPromptSubject | null>();
+
+  // @decision 96c8bd32 — a session whose read or write failed is "not checked", never "nothing was lost".
+  private noteFirstPromptNotChecked(sessionId: string, err: unknown, s?: Session): void {
+    console.warn(`[first-prompt] could not check session ${sessionId}: ${(err as Error)?.message ?? err}`);
+    const who = s ? { role: s.role ?? null, parent: s.parentSessionId ?? null } : this.firstPromptNotChecked.get(sessionId) ?? null;
+    this.firstPromptNotChecked.set(sessionId, who);
+  }
+
+  /** A session was read after all: it is no longer "not checked", here or in the owner's alert. */
+  private firstPromptWasRead(sessionId: string): void {
+    this.firstPromptNotChecked.delete(sessionId);
+    try {
+      this.db.clearFirstPromptNotChecked(sessionId);
+    } catch (e) {
+      console.warn(`[first-prompt] could not end the alert for ${sessionId}: ${(e as Error)?.message ?? e}`);
+    }
+  }
+
+  /**
+   * Say the sessions a boot could not check: one notice to each live manager, the rest in one owner alert. Nothing
+   * about them is read again and their records are not touched, so the next boot looks at them afresh.
+   */
+  private reportFirstPromptsNotChecked(known: ReadonlyMap<string, FirstPromptSubject>): void {
+    const failed = [...this.firstPromptNotChecked];
+    this.firstPromptNotChecked.clear();
+    const byManager = new Map<string, string[]>();
+    const forOwner: string[] = [];
+    const say = (ids: string[], send: () => void): void => {
+      try {
+        send();
+      } catch (e) {
+        console.warn(`[first-prompt] could not say that sessions ${ids.join(", ")} were not checked: ${(e as Error)?.message ?? e}`);
+      }
+    };
+    for (const [sessionId, seen] of failed) {
+      const who = seen ?? known.get(sessionId);
+      const managerId = who?.role === "worker" ? who.parent : null;
+      if (managerId && this.pty.isAlive(managerId)) byManager.set(managerId, [...(byManager.get(managerId) ?? []), sessionId]);
+      else forOwner.push(sessionId);
+    }
+    for (const [managerId, ids] of byManager) say(ids, () => this.enqueueDurableNudge(managerId, "manager", managerNotCheckedNotice(ids)));
+    if (forOwner.length > 0) say(forOwner, () => this.db.fileFirstPromptsNotChecked(forOwner));
+  }
+
+  private hasDurableCopy(sessionId: string, logicalId: string): boolean {
+    return this.db.listUndeliveredQueuedMessages().some((e) =>
+      e.workerSessionId === sessionId && e.detail?.rootMsgId === logicalId && !this.staleQueuedMessageReason(sessionId, e));
+  }
+
+  /** The manager a worker's loss goes to: the newest live one of its parent and that parent's successors. */
+  private firstPromptManager(s: Session): string | null {
+    if (s.role !== "worker") return null;
+    let live: string | null = null;
+    const seen = new Set<string>();
+    for (let id = s.parentSessionId ?? null; id && !seen.has(id); id = this.db.getSuccessor(id)?.id ?? null) {
+      seen.add(id);
+      if (this.pty.isAlive(id) && !this.db.getSession(id)?.archivedAt) live = id;
+    }
+    return live;
+  }
+
+  private listFirstPromptsOrNone(): FirstPromptRow[] {
+    try {
+      return this.db.listFirstPrompts();
+    } catch (e) {
+      console.warn(`[first-prompt] could not list the first prompts: ${(e as Error)?.message ?? e}`);
+      return [];
+    }
+  }
+
+  private untoldFirstPrompts(): Array<{ sessionId: string; verdict: FirstPromptVerdict; s: Session }> {
+    return this.listFirstPromptsOrNone().flatMap((row) => {
+      try {
+        if ((row.state !== "lost" && row.state !== "unchecked") || row.toldAt || this.firstPromptTelling.has(row.sessionId) || this.reportCanStillArrive(row)) return [];
+        const s = this.db.getSession(row.sessionId);
+        return s && !this.db.hasSuccessor(s.id) ? [{ sessionId: s.id, verdict: row.state, s }] : [];
+      } catch (e) {
+        this.noteFirstPromptNotChecked(row.sessionId, e);
+        return [];
+      }
+    });
+  }
+
+  private markFirstPromptTold(sessionId: string): void {
+    this.db.updateFirstPrompt(sessionId, { toldAt: new Date().toISOString() });
+  }
+
+  /**
+   * The sentences `managerId` has not had about its workers, claimed for the caller. `around` wraps the dispatch:
+   * the durable notice and `told_at` are one transaction, so a death before it means "told again".
+   */
+  private claimFirstPromptLines(managerId: string): { text: string; rootMsgId?: string; around?: (send: (leaveOut?: string) => void) => void } {
+    const items = this.untoldFirstPrompts().flatMap((i) => {
+      try {
+        if (this.firstPromptManager(i.s) !== managerId) return [];
+        return [{
+          sessionId: i.sessionId, verdict: i.verdict, restart: this.givenBeforeThisDaemon(i.sessionId),
+          line: workerFirstPromptLine(i.verdict, {
+            name: neutraliseOneLineText(this.db.getAgent(i.s.agentId)?.name ?? "worker"), taskId: i.s.taskId ?? null,
+            sessionId: i.sessionId, predecessorId: i.s.recycledFrom ?? null,
+            conversation: hasConversation(i.s), alive: this.pty.isAlive(i.sessionId),
+          }),
+        }];
+      } catch (e) {
+        this.noteFirstPromptNotChecked(i.sessionId, e, i.s);
+        return [];
+      }
+    });
+    if (items.length === 0) return { text: "" };
+    for (const i of items) this.firstPromptTelling.add(i.sessionId);
+    const noticeId = firstPromptReportId();
+    const text = managerFirstPromptNotice(items);
+    return {
+      text,
+      rootMsgId: noticeId,
+      around: (send) => {
+        for (const i of items) this.firstPromptTelling.delete(i.sessionId);
+        if (!this.pty.isAlive(managerId)) { // nobody to write to any more: the owner is told
+          send();
+          for (const i of items) this.tellOwnerOfFirstPrompt(i.sessionId);
+          return;
+        }
+        // Recorded first: a notice confirmed inside `send` must find the row that waits for it.
+        let recorded = false;
+        try {
+          this.db.runInTransaction(() => {
+            for (const i of items) this.db.updateFirstPrompt(i.sessionId, { toldVia: noticeId, toldTo: managerId });
+            recorded = true;
+            send();
+          });
+        } catch (e) {
+          if (recorded) throw e;
+          // The rows stay untold, so they are said again. The rest of the note must not be lost with them.
+          console.warn(`[first-prompt] could not record the notice to ${managerId} about ${items.map((i) => i.sessionId).join(", ")}: ${(e as Error)?.message ?? e}`);
+          send(text);
+        }
+      },
+    };
+  }
+
+  /** The owner is told through the dropped-kickoff alert (and, for a manager, a Lead card). Once per verdict. */
+  private tellOwnerOfFirstPrompt(sessionId: string): void {
+    const item = this.untoldFirstPrompts().find((i) => i.sessionId === sessionId);
+    if (!item) return;
+    const { s, verdict } = item;
+    const conversation = hasConversation(s);
+    const predecessorId = s.recycledFrom ?? null;
+    let lead: { leadNotified: boolean; leadBoardTaskId?: string } = { leadNotified: false };
+    if (s.role === "manager") {
+      try {
+        const what = verdict === "unchecked" ? "could not be checked for its first prompt" : "lost its first prompt";
+        const handoff = predecessorId ? ` It replaced session ${predecessorId}, whose transcript holds the handoff.` : "";
+        const body = `Manager session ${s.id} ${what}.${handoff} Send it its brief again.`;
+        lead = this.notifyLeadOfParentlessManagerIssue(s.id, "manager_kickoff_dropped", `[Manager first prompt] ${s.id.slice(0, 8)}`, body,
+          (taskId) => `[loom:manager-kickoff-dropped] ${body} Filed as Platform task ${taskId}.`);
+      } catch (e) {
+        console.warn(`[first-prompt] could not tell the Platform Lead about ${s.id}: ${(e as Error)?.message ?? e}`);
+      }
+    }
+    this.db.runInTransaction(() => {
+      this.db.appendEvent({
+        id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s.id, workerSessionId: s.id, taskId: s.taskId ?? null,
+        kind: "manager_kickoff_dropped",
+        detail: {
+          role: s.role ?? "plain", parentNudged: false, firstPrompt: true, cause: this.givenBeforeThisDaemon(s.id) ? "restart" : "stop",
+          state: verdict, hasConversation: conversation, leadNotified: lead.leadNotified,
+          ...(lead.leadBoardTaskId ? { leadBoardTaskId: lead.leadBoardTaskId } : {}), ...(predecessorId ? { predecessorId } : {}),
+        },
+      });
+      this.markFirstPromptTold(s.id);
+    });
+  }
+
+  /** Tell whoever has not been told: a worker's live manager, else the owner. `only` limits it to those sessions. */
+  private tellFirstPrompts(only?: string[]): void {
+    const managers = new Set<string>();
+    for (const i of this.untoldFirstPrompts()) {
+      if (only && !only.includes(i.sessionId)) continue;
+      try {
+        const manager = this.firstPromptManager(i.s);
+        if (manager) managers.add(manager);
+        else this.tellOwnerOfFirstPrompt(i.sessionId);
+      } catch (e) {
+        console.warn(`[first-prompt] could not tell about ${i.sessionId}: ${(e as Error)?.message ?? e}`);
+      }
+    }
+    for (const managerId of managers) {
+      try {
+        const lines = this.claimFirstPromptLines(managerId);
+        if (lines.text) this.enqueueDurableNudge(managerId, this.db.getSession(managerId)?.role ?? "manager", lines.text, null, { around: lines.around, rootMsgId: lines.rootMsgId });
+      } catch (e) {
+        console.warn(`[first-prompt] could not tell ${managerId}: ${(e as Error)?.message ?? e}`);
+      }
+    }
+  }
+
+  /**
+   * At a boot, BEFORE anything is typed: judge every session the restart took down (`resume()` then types the
+   * notices). `skip` leaves out those a pause holds; a parked one is decided at its release.
+   */
+  private judgeFirstPromptsAtBoot(ids: Iterable<string>, skip: (id: string) => boolean): void {
+    for (const id of new Set(ids)) {
+      // @decision 96c8bd32 — one session at a time: a failed read must never stop the boot or the others.
+      try {
+        // The record first: a session without one has nothing to check, whatever else can be read about it.
+        if (skip(id)) continue;
+        if (!this.db.getFirstPrompt(id)) { this.firstPromptWasRead(id); continue; }
+        const s = this.db.getSession(id);
+        if (!s || this.db.hasSuccessor(id) || (s.rateLimitedUntil && new Date(s.rateLimitedUntil).getTime() > Date.now())) continue;
+        this.judgeFirstPromptOf(s);
+      } catch (e) {
+        this.noteFirstPromptNotChecked(id, e);
+      }
+    }
+  }
+
+  /**
+   * The closing pass of a boot, over what is NOT running: what this boot took down (parked included), a loss
+   * filed and not yet told, and a session that died by itself. Nothing is carried to any of them.
+   * @decision 96c8bd32 — do not judge a session that was stopped on purpose.
+   */
+  private finishFirstPromptsAtBoot(ids: Iterable<string>, skip: (id: string) => boolean, known: ReadonlyMap<string, FirstPromptSubject>): void {
+    this.intentFirstPrompts.clear();
+    this.intentDrops.clear();
+    const tookDown = new Set(ids);
+    // Those still in the owner's not-checked alert are looked at again, running before this boot or not.
+    try { for (const id of this.db.firstPromptsNotChecked()) tookDown.add(id); }
+    catch (e) { console.warn(`[first-prompt] could not read the not-checked alert: ${(e as Error)?.message ?? e}`); }
+    const listed = new Map(this.listFirstPromptsOrNone().map((row) => [row.sessionId, row]));
+    // What this boot took down is read one by one, so a list that cannot be read hides none of it.
+    for (const id of new Set([...tookDown, ...listed.keys()])) {
+      let row: FirstPromptRow | undefined;
+      let s: Session | undefined;
+      try {
+        if (skip(id) || this.pty.isAlive(id) || this.retiredRecycleSuccessorIds.has(id)) continue;
+        row = tookDown.has(id) ? this.db.getFirstPrompt(id) : listed.get(id);
+        if (!row) { this.firstPromptWasRead(id); continue; } // nothing to check: the owner's alert lets it go
+        const filed = (row.state === "lost" || row.state === "unchecked") && !row.toldAt;
+        s = this.db.getSession(id);
+        if (!s || (!tookDown.has(id) && !filed && !this.diedSinceGiven(row))) continue;
+        if (this.db.hasSuccessor(id) || this.db.isWorkerPauseHeld(id)) continue;
+        this.judgeFirstPromptOf(s);
+      } catch (e) {
+        // A record that was ended or already told has been said.
+        if (row?.state !== "ended" && !row?.toldAt) this.noteFirstPromptNotChecked(id, e, s);
+      }
+    }
+    this.tellFirstPrompts();
+    this.reportFirstPromptsNotChecked(known);
+  }
+
+  /** The session's process died by itself after this prompt, and nobody has stopped or resumed it since. */
+  private diedSinceGiven(row: FirstPromptRow): boolean {
+    const last = this.db.listEventsForWorkerKinds(row.sessionId, ["session_died", "session_recovered", "worker_retired", "worker_parked"]).at(-1);
+    return last?.kind === "session_died" && last.ts >= row.givenAt;
+  }
+
+  private static readonly FIRST_PROMPT_UNRECORDED_META = "first_prompts_unrecorded_listed";
+
+  /** Once, at the first boot with the record: sessions from before it that show no sign of having a task. */
+  private unrecordedFirstPromptNote(ids: Iterable<string>, requesterId: string | null): string {
+    if (this.unrecordedFirstPromptsListed()) return "";
+    const listed = [...new Set(ids)].filter((id) => {
+      try {
+        const s = this.db.getSession(id);
+        if (!s || id === requesterId || s.role === "run" || (s.turnSeq ?? 0) > 0 || this.db.getFirstPrompt(id)) return false;
+        try { return !hasConversation(s) || firstUserTurnSince(s.cwd, s.engineSessionId!, new Date(0).toISOString()) === "none"; }
+        catch { return true; }
+      } catch (e) {
+        // Said as not checked instead, and the list is left to be made again at the next boot.
+        this.unrecordedListIncomplete = true;
+        this.noteFirstPromptNotChecked(id, e);
+        return false;
+      }
+    });
+    return listed.length === 0 ? "" : `Loom did not yet record first prompts for these sessions; please check that they have their task: ${listed.join(", ")}.`;
+  }
+
+  private unrecordedListIncomplete = false;
+
+  private unrecordedFirstPromptsListed(): boolean {
+    try {
+      return !!this.db.getMeta(SessionService.FIRST_PROMPT_UNRECORDED_META);
+    } catch (e) {
+      console.warn(`[first-prompt] could not read whether older sessions were listed: ${(e as Error)?.message ?? e}`);
+      return false;
+    }
+  }
+
+  private markUnrecordedFirstPromptsListed(): void {
+    if (this.unrecordedListIncomplete || this.unrecordedFirstPromptsListed()) return;
+    try {
+      this.db.setMeta(SessionService.FIRST_PROMPT_UNRECORDED_META, new Date().toISOString());
+    } catch (e) {
+      console.warn(`[first-prompt] could not record that older sessions were listed: ${(e as Error)?.message ?? e}`);
+    }
+  }
+
+  /** Asked by the host when a usage-limit park is released with no turn to replay. */
+  releaseFirstPromptNotice(sessionId: string): { verdict: FirstPromptVerdict; text: string; logicalId: string } | null {
+    const s = this.db.getSession(sessionId);
+    const verdict = s ? this.judgeFirstPromptOf(s) : null;
+    const row = this.db.getFirstPrompt(sessionId);
+    if (!s || !verdict || !row) return null;
+    this.tellFirstPrompts([sessionId]);
+    return { verdict, text: sessionFirstPromptNotice(verdict, s.role === "worker", this.givenBeforeThisDaemon(sessionId)), logicalId: firstPromptNoticeId(row) };
+  }
+
+  /**
+   * After a resume has spawned: judge, type the notice (never into a parked session) and, outside a boot, tell.
+   * `sendingDirection`: the caller is about to send real direction, so no notice is typed.
+   */
+  private firstPromptOnResume(sessionId: string, opts: { sendingDirection?: boolean; deferFirstPromptTell?: boolean }): void {
+    // The session is already spawned here: a failed read must not make the resume look failed.
+    try {
+      const s = this.db.getSession(sessionId);
+      if (!s || (s.rateLimitedUntil && new Date(s.rateLimitedUntil).getTime() > Date.now())) return;
+      const verdict = this.judgeFirstPromptOf(s);
+      const row = this.db.getFirstPrompt(sessionId);
+      if (!verdict || !row) return;
+      if (!opts.sendingDirection) {
+        try {
+          this.enqueueDurableNudge(s.id, s.role ?? null, sessionFirstPromptNotice(verdict, s.role === "worker", this.givenBeforeThisDaemon(s.id)),
+            s.taskId ?? null, { rootMsgId: firstPromptNoticeId(row) });
+        } catch (e) {
+          console.warn(`[first-prompt] could not tell ${s.id}: ${(e as Error)?.message ?? e}`);
+        }
+      }
+      if (!opts.deferFirstPromptTell) this.tellFirstPrompts([sessionId]);
+    } catch (e) {
+      this.noteFirstPromptNotChecked(sessionId, e);
+    }
   }
 
   /** A pause on the worker's parent fleet (or on itself) holds it down at boot. */
@@ -10829,7 +11357,7 @@ export class SessionService {
    * Keep a worker the boot did not restart listed and resumable, with what was queued for it made durable.
    * @decision b4256302 — unarchive it here: an archived row is hidden from worker_list and loses its queued direction.
    */
-  private holdWorkerForPause(workerId: string, queued: string[] = []): boolean {
+  private holdWorkerForPause(workerId: string, queued: Array<{ text: string; rootMsgId?: string }> = []): boolean {
     try {
       const s = this.db.getSession(workerId);
       if (!s) return false;
@@ -10838,7 +11366,8 @@ export class SessionService {
         id: randomUUID(), ts: new Date().toISOString(), managerSessionId: s.parentSessionId ?? workerId, workerSessionId: workerId,
         taskId: s.taskId ?? null, kind: "worker_held_by_pause", detail: {},
       });
-      for (const text of queued) this.enqueueSystemNudge(workerId, text, { kind: "warning" });
+      // The row that IS the first prompt carries its identity, so no loss is claimed while it can be delivered.
+      for (const q of queued) this.enqueueSystemNudge(workerId, q.text, { kind: "warning", rootMsgId: q.rootMsgId });
     } catch (e) {
       // Still held: the worker is not resumed either way.
       console.warn(`[pause] could not record the hold on worker ${workerId}: ${(e as Error)?.message ?? String(e)}`);
@@ -10912,20 +11441,22 @@ export class SessionService {
       byManager.set(managerId, [...(byManager.get(managerId) ?? []), w]);
     }
     for (const [managerId, workers] of byManager) {
-      // A first prompt is held in memory only, so a restart loses one that had not landed yet.
-      const noTurn = workers.filter((w) => !w.turnSeq).map((w) => w.id);
       try {
-        this.db.runInTransaction(() => {
+        for (const w of workers) this.judgeFirstPromptOf(w);
+        const lines = this.claimFirstPromptLines(managerId);
+        const lift = (leaveOut?: string): void => this.db.runInTransaction(() => {
           this.enqueueSystemNudge(managerId,
             `[loom:pause-lifted] The owner lifted the pause. These workers of yours were held at a restart and were NOT restarted: ` +
             `${workers.map((w) => w.id).join(", ")}. worker_resume these if their work should continue; worktree, branch and queued messages are kept.` +
-            (noTurn.length > 0 ? ` Never completed a turn, so the first prompt may be lost: ${noTurn.join(", ")}. If worker_resume refuses one, or it shows no task, spawn it again with its full direction.` : ""),
-            { kind: "warning" });
+            (lines.text && !leaveOut ? ` ${lines.text}` : ""),
+            { kind: "warning", rootMsgId: leaveOut ? undefined : lines.rootMsgId });
           for (const w of workers) this.db.appendEvent({
             id: randomUUID(), ts: new Date().toISOString(), managerSessionId: managerId, workerSessionId: w.id,
             taskId: w.taskId ?? null, kind: "worker_pause_lift_notified", detail: {},
           });
         });
+        if (lines.around) lines.around(lift);
+        else lift();
       } catch (e) {
         console.warn(`[pause] could not tell ${managerId} about its held workers: ${(e as Error)?.message ?? String(e)}`);
       }
@@ -11186,6 +11717,7 @@ export class SessionService {
         }, route, kind, undefined, undefined, undefined, sender, {
           giveUpHeldUntil,
           onGiveUpExhausted: () => this.handleGiveUpExhausted(recipientId, text, msgId, rootMsgId, chainDepth, sender, e.taskId ?? null, kind, reportEventId, joinedOntoParkedRoot, e.detail?.fyi === true),
+          bornAt: Date.parse(e.ts), // card 96c8bd32: a redelivery is as old as its first mint
           logicalId: rootMsgId, // card 4a0af485 CR follow-up #6 — `rootMsgId` was already read back three lines above but never threaded through; without it a redrive self-minted a FRESH logicalId, breaking chain identity (and this card's own content-match correlation) across a restart
           reportEventId, // card d09d58e7 — restore the tag onto the re-enqueued entry itself so `purgeQueuedByReportEventIds` can match a redriven copy exactly like a fresh one
         },
@@ -11224,6 +11756,8 @@ export class SessionService {
   /** @decision 02621025 — retires `e` only on a later, genuinely-distinct redirect or an already-landed
    *  `worker_report`; NEVER on a newer plain `worker_message` (additive by contract). */
   private staleQueuedMessageReason(recipientId: string, e: OrchestrationEvent): string | undefined {
+    // Card 96c8bd32: each resume types its own first-prompt notice, so an earlier one is never redriven.
+    if (isFirstPromptNotice(e.detail?.rootMsgId)) return "superseded-first-prompt-notice";
     const ownMsgId = typeof e.detail?.msgId === "string" ? e.detail.msgId : null;
     const timeline = this.db.listEventsForWorker(recipientId);
     // Card bcdea586: "is `ev` LATER than `e`" must compare ARRAY POSITION, never raw `.ts` strings — ISO
@@ -14216,21 +14750,31 @@ export class SessionService {
     if (this.control.killCount() !== killsAtEntry) return refuse("killed", "a kill-all was issued while that worker was being resumed; it stays stopped. Call again to resume it.");
     const pausedLate = this.pauseRefusal(managerSessionId);
     if (pausedLate) return refuse("paused", pausedLate);
-    this.resume(worker.id, { liftWorkerRetirement: opts.source === "resume_tool" });
+    const own = (opts.nudge ?? "").trim();
+    this.resume(worker.id, { liftWorkerRetirement: opts.source === "resume_tool", sendingDirection: !!own });
     // (a park's own timed wake was already deleted by resume() itself — it would double-nudge this worker.)
     this.parkWakeDeferredNotified.delete(worker.id);
     this.parkWakeUnreadableNotified.delete(worker.id);
-    // A first prompt is held in memory only, so a worker with no completed turn may never have received it.
-    const text = (opts.nudge ?? "").trim() || (!worker.turnSeq
-      ? "your manager resumed you. No turn of yours ever completed, so your first instructions may be missing. If you do not have your task, ask your manager for it with worker_report (status blocked) before doing anything else."
-      : wasParked
-        ? "your manager resumed you from a park; your context is intact. Continue where you left off."
-        : "your manager resumed you after a stop; your context is intact. Continue where you left off.");
-    let nudgeQueued = false;
+    // A manager's own nudge is direction, so it goes as written. Without one, a worker whose first prompt was
+    // lost gets only the notice resume() typed, and an unchecked one is not told its context is intact.
+    // Lost: resume() typed the notice. Still "given": the first prompt itself is on its way. Neither gets a default text.
+    let firstPrompt: FirstPromptRow["state"] | undefined;
+    // The worker is up by now: a failed read must not make the resume look failed.
+    try { firstPrompt = this.db.getFirstPrompt(worker.id)?.state; }
+    catch (e) { this.noteFirstPromptNotChecked(worker.id, e, worker); }
+    const lost = !own && (firstPrompt === "lost" || firstPrompt === "given");
+    // With no record, only a completed turn shows there was a context to keep.
+    const intact = firstPrompt === "unchecked" || (!firstPrompt && (worker.turnSeq ?? 0) === 0) ? "" : "your context is intact. ";
+    const text = own || (wasParked
+      ? `your manager resumed you from a park; ${intact}Continue where you left off.`
+      : `your manager resumed you after a stop; ${intact}Continue where you left off.`);
+    let nudgeQueued = lost;
     // The plan block (when set) is APPENDED to this SAME delivered text: one turn, the manager's instruction FIRST
     // (so the LEAD_TAG classification and the done-refusal preview still show it), the plan after it.
     const nudgeText = `[loom:from-manager] ${text}${currentPlanBlock ? `\n\n${currentPlanBlock}` : ""}`;
-    try { this.enqueueDurableNudge(worker.id, "worker", nudgeText, worker.taskId ?? null, { kind: "agent" }); nudgeQueued = true; planForResume?.record(); } catch { /* the worker is up either way */ }
+    if (!lost) {
+      try { this.enqueueDurableNudge(worker.id, "worker", nudgeText, worker.taskId ?? null, { kind: "agent", sender: own ? managerSessionId : undefined }); nudgeQueued = true; planForResume?.record(); } catch { /* the worker is up either way */ }
+    }
     const after = this.db.getSession(worker.id) ?? worker;
     return {
       resumed: true, workerSessionId: worker.id, engineSessionId: after.engineSessionId ?? null, taskId: after.taskId ?? null,
@@ -14644,6 +15188,7 @@ export class SessionService {
     // Card 17576ca3: see `workerContextWarningFor`'s own doc — computed off the row fetched above and
     // merged into whichever shape below actually returns. Never attached on a DROPPED delivery (the
     // worker is gone) — advice to recycle a session that no longer exists is noise, not an advisory.
+    this.db.closeFirstPrompt(worker.id, "ended"); // a redirect replaces whatever the worker was first told
     const contextWarning = r.deliveryState !== "dropped" ? this.workerContextWarningFor(worker) : undefined;
     const withContext = contextWarning ? { ...r, contextWarning } : r;
     if (withContext.discarded && withContext.discarded > 0) {
@@ -14674,12 +15219,14 @@ export class SessionService {
   redirectSessionAsCompanion(sessionId: string, text: string, senderSessionId?: string): RedirectResult {
     const target = this.db.getSession(sessionId);
     if (!target) throw new Error("session not found");
-    return this.deliverRedirect(target, text, {
+    const redirected = this.deliverRedirect(target, text, {
       frame: (t) => `[loom:from-owner-via-companion:redirect]\n${t}`,
       enqueueSender: senderSessionId ?? "companion",
       eventManagerId: senderSessionId ?? "",
       extraDetail: { via: "companion" },
     });
+    this.db.closeFirstPrompt(target.id, "ended");
+    return redirected;
   }
 
   /**
@@ -15199,8 +15746,8 @@ export class SessionService {
    * is the SAME dispatch, just exposed for a cross-class caller instead of duplicating the persistence +
    * give-up-handling logic at each new call site.
    */
-  enqueueSystemNudge(sessionId: string, text: string, ctx: { kind: QueuedMessageKind; route?: CompanionRoute; taskId?: string | null }): EnqueueResult {
-    return this.enqueueDurableMessage(sessionId, text, { sender: "system", kind: ctx.kind, route: ctx.route, taskId: ctx.taskId ?? null });
+  enqueueSystemNudge(sessionId: string, text: string, ctx: { kind: QueuedMessageKind; route?: CompanionRoute; taskId?: string | null; rootMsgId?: string }): EnqueueResult {
+    return this.enqueueDurableMessage(sessionId, text, { sender: "system", kind: ctx.kind, route: ctx.route, taskId: ctx.taskId ?? null, rootMsgId: ctx.rootMsgId });
   }
 
   /**
@@ -16812,7 +17359,7 @@ export class SessionService {
         throw new Error(`${(e as Error)?.message ?? String(e)}${this.describeUnreplayedCarry(carried)}`);
       }
       this.requeueCarriedAcrossResume(sessionId, carried);
-      this.enqueueSystemNudge(sessionId, nudge, { kind: "warning", taskId });
+      if (!this.isFirstPromptLost(sessionId)) this.enqueueSystemNudge(sessionId, nudge, { kind: "warning", taskId });
       return "resumed";
     } finally {
       if (drainHold) {
@@ -17385,6 +17932,7 @@ export class SessionService {
       // id; the successor's workerReport purges its OWN id, so a carried copy could never be purged. Drop it
       // (the manager-facing idle notice is the fallback). Covers the recycle and revive carries alike.
       if (m.questionId?.startsWith("worker-report-nudge:")) continue;
+      if (isFirstPromptNotice(m.logicalId)) continue; // about `oldId` alone
       // Held FYI notices (`Live.heldFyi`, card b9a7b5eb) never appear in `flushed` — they live outside
       // `live.pending` — so a recycle/revive drops them by construction (the successor's kickoff carries
       // fresh memory, and an unbundled memory FYI is left unstamped).
@@ -17460,6 +18008,11 @@ export class SessionService {
       // above; never re-derive it live. A legacy (pre-card) record defaults to `false`, unchanged.
       const joinedOntoParkedRoot = rec.detail?.joinedOntoParkedRoot === true;
       const fyi = rec.detail?.fyi === true; // @decision 92cb981d — an FYI stays an FYI across a recycle carry
+      if (isFirstPromptNotice(rootMsgId)) {
+        // @decision 96c8bd32 — a notice about one session never moves: the successor was not the one it lost.
+        if (oldMsgId) this.resolveQueuedMessage(oldMsgId, { recipientId: oldId, reason: "superseded-first-prompt-notice", sender });
+        continue;
+      }
       let reminted: (EnqueueResult & { msgId: string }) | undefined;
       try {
         reminted = this.enqueueDurableMessage(successorId, carriedText, { sender, taskId: rec.taskId ?? null, reportEventId, kind, rootMsgId, chainDepth, joinedOntoParkedRoot, fyi });
@@ -17498,6 +18051,10 @@ export class SessionService {
           console.error(`[recycle] re-arming the failed carry (msgId=${oldMsgId}) back onto ${oldId.slice(0, 8)} ALSO failed — this record is now stuck unresolved with nothing driving its delivery:`, (e2 as Error).message);
         }
         continue;
+      }
+      // What a manager was sent about its workers moves with the message to its successor.
+      if (rootMsgId?.startsWith(REPORT_PREFIX)) {
+        for (const r of this.db.listFirstPrompts()) if (r.toldVia === rootMsgId) this.db.updateFirstPrompt(r.sessionId, { toldTo: successorId });
       }
       // Card af995d1d: LINK the old msgId to the new one (see this method's own doc above) so a sender
       // still holding the OLD msgId can resolve it forward instead of reading "pending" forever.
@@ -19644,7 +20201,11 @@ export class SessionService {
     const session = this.db.getSession(managerSessionId);
     if (!session) throw new Error("unknown session");
     if (session.role !== "manager") throw new Error("inbox_pull is a manager-only surface");
-    return { messages: this.pty.consumePending(managerSessionId) };
+    // Card 96c8bd32: a kickoff handed out here was taken as much as one that was typed.
+    const pulled = this.pty.queuedFirstPromptEntries?.(managerSessionId) ?? [];
+    const messages = this.pty.consumePending(managerSessionId);
+    if (pulled.length > 0) this.handleFirstPrompt(managerSessionId, { type: "confirmed", logicalIds: pulled.map((e) => e.logicalId), entries: pulled, typedByPerson: false });
+    return { messages };
   }
 
   /**

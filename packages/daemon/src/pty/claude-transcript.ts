@@ -454,6 +454,32 @@ function isGenuineUserTurn(rec: Record<string, unknown>): boolean {
 }
 
 /**
+ * The FIRST genuine user turn stamped in [`sinceIso`, `beforeIso`) (an unstamped one counts): `"turn"`, or
+ * `"command"` when it is a slash command (which says nothing about a first prompt), or `"none"`. The lower bound
+ * keeps a fork's copied history out. THROWS when the file cannot be read, so "unreadable" is never "no turn".
+ */
+export function firstUserTurnSince(cwd: string, engineSessionId: string, sinceIso: string, beforeIso?: string | null): "turn" | "command" | "none" {
+  const file = resolveTranscriptFile(cwd, engineSessionId);
+  if (!file) throw new Error("transcript not found");
+  const since = Date.parse(sinceIso);
+  const before = beforeIso ? Date.parse(beforeIso) : Infinity;
+  for (const line of fs.readFileSync(file, "utf8").split("\n")) {
+    if (!line.trim()) continue;
+    let o: Record<string, unknown>;
+    try { o = JSON.parse(line); } catch { continue; }
+    if (o.isSidechain === true || o.type !== "user" || o.isMeta === true) continue;
+    const content = (o.message as { content?: unknown } | undefined)?.content;
+    const blocks = typeof content === "string" ? [content] : Array.isArray(content) ? content.map((b) => (b as { text?: unknown } | null)?.text) : [];
+    const command = blocks.some((t) => typeof t === "string" && t.trimStart().startsWith("<command-name>"));
+    if (!command && !isGenuineUserTurn(o)) continue;
+    const at = typeof o.timestamp === "string" ? Date.parse(o.timestamp) : NaN;
+    if (!Number.isNaN(at) && (at < since || at >= before)) continue;
+    return command ? "command" : "turn";
+  }
+  return "none";
+}
+
+/**
  * Detect the terminal context-exhaustion record in `tailText` (an arbitrary byte-bounded SUFFIX of a
  * transcript file — its first line may be a truncated JSON fragment, skipped rather than a parse
  * failure). Keys on the RECORD SHAPE (`type:"assistant"` + `message.model === "<synthetic>"` +

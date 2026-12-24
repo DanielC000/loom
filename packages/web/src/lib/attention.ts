@@ -59,6 +59,11 @@ export function isOrphanedFleet(s: SessionListItem): boolean {
 // alters the underlying Request/session/board. That holds structurally, not by convention: the filter is
 // applied once, below, to the array every surface reads (see `visible`).
 const DISMISS_STORAGE_KEY = "loom.attention.dismissed";
+/** The role a lost-first-prompt row names (`manager_kickoff_dropped` with `detail.firstPrompt`). */
+const FIRST_PROMPT_ROLE_LABELS: Record<string, string> = {
+  manager: "manager", platform: "Platform Lead", auditor: "Platform Auditor", "workspace-auditor": "Workspace Auditor",
+  setup: "Setup operator", assistant: "Companion", worker: "worker", plain: "session",
+};
 
 function loadDismissed(): Set<string> {
   try {
@@ -779,7 +784,39 @@ export function useAttention(): { items: AttentionItem[]; count: number; resolve
     });
   }
   for (const { event: e, sessionId: kdSessionId } of activeKickoffDropped) {
-    const detail = (e.detail ?? {}) as { leadNotified?: boolean; leadBoardTaskId?: string; role?: string };
+    const detail = (e.detail ?? {}) as { leadNotified?: boolean; leadBoardTaskId?: string; role?: string; firstPrompt?: boolean; cause?: string; state?: string; hasConversation?: boolean; predecessorId?: string; notChecked?: boolean; sessionIds?: string[] };
+    // One alert for every session a boot could not check (card 96c8bd32). Its own key is not a session.
+    if (detail.notChecked && detail.sessionIds?.length) {
+      const ids = detail.sessionIds;
+      items.push({
+        key: `mkd-${e.id}`, tone: "danger", notify: "manager-kickoff-dropped", kind: "KICKOFF UNCHECKED", sessionId: ids[0],
+        dismissKey: `mkd:${e.id}`,
+        dismissHint: "Hide this alert. The sessions themselves are untouched.",
+        text: `${ids.length} session(s) whose first prompt could not be checked after a daemon restart: ${ids.map((id) => id.slice(0, 8)).join(", ")}. `
+          + "See that each has its brief (resume it from the Archive first if it is not running).",
+      });
+      continue;
+    }
+    if (detail.firstPrompt) {
+      const role = FIRST_PROMPT_ROLE_LABELS[detail.role ?? "plain"] ?? "session";
+      const unchecked = detail.state === "unchecked";
+      const restarted = detail.cause === "restart";
+      const what = unchecked
+        ? `its first prompt could not be checked${restarted ? " after a daemon restart" : ""}`
+        : restarted ? "a daemon restart lost its first prompt" : "its first prompt did not arrive";
+      items.push({
+        key: `mkd-${e.id}`, tone: "danger", notify: "manager-kickoff-dropped", kind: unchecked ? "KICKOFF UNCHECKED" : "KICKOFF DROPPED", sessionId: kdSessionId,
+        dismissKey: `mkd:${e.id}`,
+        dismissHint: "Hide this alert. The session itself is untouched.",
+        text: `${role} ${kdSessionId.slice(0, 8)} — ${what}`
+          + `${detail.predecessorId ? ` (it replaced ${detail.predecessorId.slice(0, 8)}, whose transcript holds the handoff)` : ""}`
+          + `${detail.leadNotified ? " (Platform Lead notified)" : ""}. `
+          + (detail.hasConversation
+            ? "Send it its brief (resume it from the Archive first if it is not running)."
+            : "Start the agent again; delete this one in the Archive."),
+      });
+      continue;
+    }
     // Card 5c2f8108: `roleLabel` reads `detail.role` so a Platform Lead's own dropped kickoff isn't
     // misreported as a manager's — a manager's own notice also names whether the Lead was notified
     // (never applicable to the Lead's own drop, which skips that escalation entirely).

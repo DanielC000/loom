@@ -158,6 +158,11 @@ export interface RestartIntent {
    */
   pendingHolds?: Record<string, Record<number, number>>;
   /**
+   * Card 96c8bd32: which entry of `pending[id]` IS that session's first prompt, not yet taken: its index, and its
+   * identity so it is replayed under it even when the record cannot be read at boot.
+   */
+  pendingFirstPrompt?: Record<string, { index: number; logicalId: string }>;
+  /**
    * Card 1c47454b — a THIRD, wholly separate additive sibling field alongside `pending`/`pendingHolds`,
    * same shape and same on-disk-compat reasoning as `pendingHolds` (see its own doc): `pending[id][i]`'s
    * `mintedAtWallClock` (the paste-recovery mint's absolute wall-clock time — see

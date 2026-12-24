@@ -44,6 +44,7 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 // its OWN timing in mcp-ready-gate.mjs; this file only needs the eventual coherence/wording semantics.
 class PtyStub {
   constructor() { this.q = new Map(); }
+  isAlive() { return false; } // nothing is spawned: no session has a process
   enqueueStdin(id, text) { const a = this.q.get(id) ?? []; a.push(text); this.q.set(id, a); return { delivered: false, position: a.length }; }
   getPending(id) { return [...(this.q.get(id) ?? [])]; }
   waitForMcpSeen() { return Promise.resolve(true); }

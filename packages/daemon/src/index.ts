@@ -77,6 +77,7 @@ import { DbBackupWatcher, resolveBackupConfig, takeBackup } from "./orchestratio
 import { MemoryDedupWatcher } from "./orchestration/memory-dedup-watcher.js";
 import { AlertWebhookEmitter } from "./orchestration/alert-webhook.js";
 import { handleRateLimitedCap } from "./orchestration/rate-limit-cap.js";
+import { firstPromptHostEvents } from "./sessions/first-prompt.js";
 import { readRestartIntent, clearRestartIntent, protectedIdsFromIntent, supervisorIterationAtBoot } from "./orchestration/restart.js";
 import { startVaultVersioners, logVaultPushStatus, VaultPushStatusWatcher, setCodeRepoGuardProvider, type VaultVersioner, type CodeRepoGuardEntry } from "./vault/versioner.js";
 import { buildServer } from "./gateway/server.js";
@@ -716,6 +717,7 @@ async function main(): Promise<void> {
     onInstructionsLoaded: (sessionId, info) => sessions.handleInstructionsLoaded(sessionId, info),
     // Card b3412074: PermissionDenied/Notification/PreCompact/PostCompact/Interrupt hook records.
     onEngineHookEvent: (sessionId, info) => sessions.handleEngineHookEvent(sessionId, info),
+    ...firstPromptHostEvents((): SessionService => sessions),
     // Card 015fdb23: a non-Loom-owned cwd skill carries allowed-tools/hooks frontmatter — `sessions`
     // records the durable event and, for role "assistant", pushes the louder owner-visible nudge. See
     // PtyHostEvents.onSkillPermissionFrontmatterWarning's own doc / SessionService.handleSkillPermissionFrontmatterWarning's own doc.
@@ -983,6 +985,8 @@ async function main(): Promise<void> {
   // The actual resume happens after the server is listening (its ptys need the MCP endpoints up). null
   // on a normal boot.
   const restartIntent = readRestartIntent();
+  // Card 96c8bd32: before anything can resume (a companion revive, REST, a tick), so no carried kickoff reads as lost.
+  if (restartIntent) sessions.adoptRestartIntent(restartIntent);
   // Consume-on-read, ONCE per boot, unconditionally (card be79aea2) — regardless of which branch below
   // ends up using it, so a clean-stop marker can never survive past the boot it was written for and get
   // misread as "clean" by a LATER, genuine crash that happens to leave no marker of its own.
@@ -1876,6 +1880,7 @@ async function main(): Promise<void> {
     // through the SAME durable helper too (card 06ebbb78 converged that last gap) — see service.ts's
     // `resumeFleetOnBoot` doc (durability bullet) for the ruling.
     enqueueDurableNudge: (id, role, text, taskId) => sessions.enqueueDurableNudge(id, role, text, taskId),
+    isFirstPromptLost: (id) => sessions.isFirstPromptLost(id),
     // Card 63edeb55: a manager refused by resume()'s SecondLiveManagerError check never crashed — see
     // CrashRecoveryDeps.findSupersedingLiveManager's own doc.
     findSupersedingLiveManager: (id) => sessions.findSupersedingLiveManager(id),
@@ -2058,7 +2063,7 @@ async function main(): Promise<void> {
       restartIntent,
       // `.catch`: the restart intent is already consumed above, so a failed read must never abort the fleet
       // resume — `undefined` falls back to resumeFleetOnBoot's honest "not checked at boot" wording.
-      { deployStaleness: await sessions.resolveDeployStalenessAsync().catch(() => undefined) },
+      { deployStaleness: await sessions.resolveDeployStalenessAsync().catch(() => undefined), recoveredSessionIds: recovered.map((s) => s.id) },
     );
     console.log(
       `[boot] self-host restart: resumed ${resumed.length} session(s) across the fleet` +
@@ -2072,7 +2077,8 @@ async function main(): Promise<void> {
       (taskClaimSkipped.length ? `, ${taskClaimSkipped.length} worker(s) not resumed because their task is already held (see the [restart] lines above)` : "") +
       ` (requester ${restartIntent.managerSessionId.slice(0, 8)})`,
     );
-  } else if (crashOrphanedWorkers.length > 0 || crashOrphanedManagers.length > 0) {
+  } else if (recovered.length > 0) {
+    // `recovered`, not only the candidates: a session that is not resumed may still have lost its first prompt.
     // Crash-orphaned recovery (card 9fc41af5): no restart-intent means this was a genuine crash (or an
     // OS-service restart), not a deliberate daemon_restart — resumeFleetOnBoot never ran, so this is the
     // ONLY path that brings these workers' managers (and any solo manager with no surviving worker) back.
@@ -2086,7 +2092,7 @@ async function main(): Promise<void> {
     const { resumed, skippedParked, failed, managersFailed, retiredSkipped, consolidatedSkipped } =
       await recoverCrashOrphanedWorkersWithNulScan(sessions, crashOrphanedWorkers, {
         soloManagerIds: crashOrphanedManagers, shutdownMarker, hadCrashLogAtBoot, bootedAt: bootStartedAt, supervisorIteration,
-        busyAtCrashBySessionId,
+        busyAtCrashBySessionId, recoveredSessionIds: recovered.map((s) => s.id),
       }, nulScanPromise);
     console.log(
       `[boot] crash recovery: re-parented ${resumed.length} in-flight worker(s) to their resumed manager(s)` +

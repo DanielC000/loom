@@ -234,6 +234,7 @@ function rmDb(file) { for (const ext of ["", "-wal", "-shm"]) { try { fs.rmSync(
 // MCP-seen wait settles" (the exact distinction the manager-vs-platform requester fix hinges on).
 class ControllableMcpPty {
   constructor() { this.q = new Map(); this.waiters = new Map(); }
+  isAlive() { return false; } // nothing is spawned: no session has a process
   enqueueStdin(id, text) { const a = this.q.get(id) ?? []; a.push(text); this.q.set(id, a); return { delivered: false, position: a.length }; }
   getPending(id) { return [...(this.q.get(id) ?? [])]; }
   isComposerDirty() { return false; }

@@ -62,6 +62,7 @@ const sfx = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
 // PtyStub(C) shapes in restart-intent.mjs / restart-draft-loss-note.mjs).
 class PtyStub {
   constructor() { this.q = new Map(); }
+  isAlive() { return false; } // nothing is spawned: no session has a process
   enqueueStdin(id, text) { const a = this.q.get(id) ?? []; a.push(text); this.q.set(id, a); return { delivered: false, position: a.length }; }
   getPending(id) { return [...(this.q.get(id) ?? [])]; }
   getPersistablePendingSnapshot() { return { texts: [], holds: {}, mintedAt: {} }; }

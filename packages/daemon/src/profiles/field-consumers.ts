@@ -184,7 +184,7 @@ export const PROFILE_FIELD_CONSUMERS: Record<string, FieldConsumption> = {
         harnesses: ["claude", "codex"],
         file: "packages/daemon/src/pty/host.ts",
         region: "whole file",
-        pattern: `if (opts.harness === "codex") { this.spawnCodexProcess(opts); return; }`,
+        pattern: `if (opts.harness === "codex") { this.spawnCodexProcess(opts, firstPromptId); return; }`,
         note: "spawn() dispatches on opts.harness — this field IS the harness selector, so a single dispatch site necessarily covers both.",
       },
     ],

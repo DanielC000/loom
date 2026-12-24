@@ -3412,7 +3412,7 @@ export type QueuedMessageKind = "warning" | "agent";
  * different value between `drainPending`'s real write and `requeueGiveUpOrigin`'s later reconstruction,
  * silently breaking the late-confirmation content-match/purge mechanism.
  */
-export type QueuedMessage = { id: string; text: string; source: QueueSource; onDeliver?: (reason?: string) => void; route?: TurnRoute; kind: QueuedMessageKind; questionId?: string; reportEventId?: string; ownerText?: string; ownerTextSeq?: number | null; proactive?: boolean; senderId?: string | null; giveUpRequeues?: number; giveUpGen?: number; giveUpHeldUntil?: number; onGiveUpExhausted?: () => void; logicalId: string; mintedAtGen?: number; mintedAtWallClock?: number; leapfrogCount?: number; resolveTailAtDelivery?: () => string | undefined; resolvedTailReady?: boolean; resolvedTail?: string; bypassOwnershipGateOnce?: boolean };
+export type QueuedMessage = { id: string; text: string; source: QueueSource; onDeliver?: (reason?: string) => void; route?: TurnRoute; kind: QueuedMessageKind; questionId?: string; reportEventId?: string; ownerText?: string; ownerTextSeq?: number | null; proactive?: boolean; senderId?: string | null; giveUpRequeues?: number; giveUpGen?: number; giveUpHeldUntil?: number; onGiveUpExhausted?: () => void; logicalId: string; mintedAtGen?: number; mintedAtWallClock?: number; bornAt?: number; leapfrogCount?: number; resolveTailAtDelivery?: () => string | undefined; resolvedTailReady?: boolean; resolvedTail?: string; bypassOwnershipGateOnce?: boolean };
 /**
  * Distinguishes `enqueueStdin`'s `delivered:false` outcomes, which otherwise read identically at a
  * glance: `"session-dead"` = no live pty at all — the text was DROPPED, nothing will ever deliver it.
@@ -3425,7 +3425,17 @@ export type QueuedMessage = { id: string; text: string; source: QueueSource; onD
  * A caller that only checked `delivered:false` could conflate "dropped" with "queued".
  */
 /** One non-durable pending entry a rate-limit-parked session carried across a `daemon_restart` (see `Live.parkedRestartPending`). */
-export type ParkedRestartEntry = { text: string; giveUpHeldUntil?: number; mintedAtWallClock?: number };
+export type ParkedRestartEntry = { text: string; giveUpHeldUntil?: number; mintedAtWallClock?: number; logicalId?: string; bornAt?: number };
+
+/** What the first-prompt record may know of one submitted or queued entry: identity and sender, never text. */
+export type FirstPromptEntry = { logicalId: string; kind: QueuedMessageKind; senderId?: string | null; ownerText?: string; bornAt?: number };
+/** Card 96c8bd32: what the host saw of a session's submits. `typedByPerson`: keystrokes at the terminal. */
+export type FirstPromptHostEvent =
+  | { type: "given"; logicalId: string }
+  | { type: "launch-failed"; logicalId: string }
+  | { type: "written"; logicalIds: string[] }
+  | { type: "confirmed"; logicalIds: string[]; entries: FirstPromptEntry[]; typedByPerson: boolean }
+  | { type: "completed" };
 export type EnqueueDeliveryReason = "session-dead" | "held" | "shell-terminal" | "modal-held" | "parked";
 /**
  * `enqueueStdin`'s full return shape. `delivered` NEVER changes meaning — callers and tests read it
@@ -3502,6 +3512,9 @@ export type EnqueueStdinTail = {
   logicalId?: string;
   mintedAtGen?: number;
   mintedAtWallClock?: number;
+  /** Epoch ms the content was FIRST minted, for an entry replayed or redelivered after a restart (0 = unknown,
+   *  older than anything). Absent = minted now. Read only by the first-prompt record. */
+  bornAt?: number;
   /** See `QueuedMessage.reportEventId`'s own doc. No positional legacy form — only ever set via this
    *  options-object tail, by `enqueueDurableMessage`'s `ctx.reportEventId` (SessionService.workerReport). */
   reportEventId?: string;
@@ -3943,6 +3956,8 @@ interface Live {
   // passes no `opts.startupPrompt`, so this is null there — no kickoff to guarantee, exactly as intended;
   // a `worker_revive` fork (card dc13bcf1) is the exception and seeds it like a fresh spawn.
   startupPrompt: string | null;
+  /** The identity this spawn's first prompt travels under, or undefined when it was given none. */
+  firstPromptId?: string;
   // Card 0f9268cc: the raw-terminal-channel counterpart of `lastPrompt`, so the paste-tripwire can see a
   // paste/long text typed or pasted directly into the terminal panel (/ws/term -> writeStdin), NOT just a
   // structured submit() turn. `lastPrompt` is set ONLY by submit(); writeStdin never touched it, so a
@@ -4583,6 +4598,9 @@ export interface CodexLive {
   /** Codex-only, Code Review C1 fix: has the one-time `opts.startupPrompt` kickoff already been delivered
    *  for this pty instance? Latched the instant delivery is attempted (never re-checked/re-sent). */
   kickoffDelivered: boolean;
+  firstPromptId?: string;
+  /** The entries of the turn now running, reported as taken when it ends. */
+  turnEntries?: FirstPromptEntry[];
   /** Codex-only: a bounded rolling buffer of the most recent raw output, scanned for the trust dialog /
    *  ready-marker text (mirrors `Live.bootScan`/`resumeGateScan`'s own rolling-buffer convention) — never
    *  used for busy/idle detection, which is a FRESHNESS read keyed off `lastBusyMarkerAt`/`busyStaleTimer`
@@ -4926,6 +4944,10 @@ export interface PtyHostEvents {
    * until it opts in.
    */
   onFreshLive?(sessionId: string): void;
+  /** Card 96c8bd32: the first-prompt record's view of this session's submits. Carries no prompt text. */
+  onFirstPrompt?(sessionId: string, e: FirstPromptHostEvent): void;
+  /** Asked when a usage-limit park is released with no turn to replay: what is said of a first prompt, or null. */
+  releaseFirstPromptNotice?(sessionId: string): { verdict: "lost" | "unchecked"; text: string; logicalId: string } | null;
   /**
    * Is this session's durable usage-limit park set right now? Asked once at the top of a claude `spawn()`.
    * @decision ae410650 — seeds `live.rateLimited` from the row; a throw refuses the spawn before any pty exists.
@@ -7859,7 +7881,19 @@ export class PtyHost {
     if (opts.harness === "codex" && opts.role && TRANSCRIPT_ROOT_DENY_ROLES.has(opts.role)) {
       throw new CodexRoleSpawnRefusedError(opts.role);
     }
-    if (opts.harness === "codex") { this.spawnCodexProcess(opts); return; }
+    // The ONE place every first prompt passes, before either harness launches anything.
+    const firstPromptId = opts.startupPrompt ? randomUUID() : undefined;
+    if (firstPromptId) this.firstPromptEvent(opts.sessionId, { type: "given", logicalId: firstPromptId });
+    try { this.launch(opts, firstPromptId); }
+    catch (e) {
+      if (firstPromptId) this.firstPromptEvent(opts.sessionId, { type: "launch-failed", logicalId: firstPromptId });
+      throw e;
+    }
+  }
+
+  /** The rest of {@link spawn}, apart so that a throw from anywhere in it is caught at one place. */
+  private launch(opts: SpawnOpts, firstPromptId: string | undefined): void {
+    if (opts.harness === "codex") { this.spawnCodexProcess(opts, firstPromptId); return; }
     // @decision ae410650 — read the durable park HERE, before any process is launched (a throw leaks no pty),
     // and consume it in the Live literal below: spawn() is synchronous, so no clear can land between this read
     // and `this.live.set` — a clear before it leaves a clean row (unheld), a clear after it finds the Live.
@@ -7971,7 +8005,8 @@ export class PtyHost {
       drainHeld: false,
       rateLimited: rateLimitedAtStart,
       rateLimitKilledTurn: false,
-      kickoffPending: opts.startupPrompt != null ? { ...this.buildKickoffGiveUpOptions(opts.sessionId, opts.startupPrompt), queued: false } : null,
+      firstPromptId,
+      kickoffPending: opts.startupPrompt != null ? { ...this.buildKickoffGiveUpOptions(opts.sessionId, opts.startupPrompt, firstPromptId), queued: false } : null,
       humanSubmitHeldUntil: null,
       humanSubmitHeldArmedDuringTurn: false,
       transcriptMissingDiagnosedOnce: false,
@@ -8216,6 +8251,7 @@ export class PtyHost {
         spawnFailure = buildSpawnFailureInfo(Date.now() - live.startedAt, os.freemem());
         // eslint-disable-next-line no-console
         console.warn(`[pty] spawn failed ${opts.sessionId}: exit code=${exitCode} with no pid ever reported, ${describeSpawnFailure(spawnFailure)}`);
+        if (live.firstPromptId) this.firstPromptEvent(opts.sessionId, { type: "launch-failed", logicalId: live.firstPromptId });
       }
       this.events.onExit(opts.sessionId, exitCode, { intended: live.stopping, ...(spawnFailure ? { spawnFailed: true, spawnFailure } : {}) });
     });
@@ -8707,7 +8743,7 @@ export class PtyHost {
    * model resolved, trust dialog not pending — checked structurally by `enqueueStdinCodex`/
    * `drainCodexPending`, never a caller convention any `enqueueStdin` site could bypass.
    */
-  private spawnCodexProcess(opts: SpawnOpts): void {
+  private spawnCodexProcess(opts: SpawnOpts, firstPromptId?: string): void {
     // Card e92cd4a3: refuse an unparsable codex shim BEFORE the first side effect below (AGENTS.md doctrine
     // write). createCodexPty re-resolves (cheap, side-effect-free) so direct callers get the same refusal.
     this.resolveCodexLaunch();
@@ -8776,6 +8812,7 @@ export class PtyHost {
       secondSigintWrittenAt: null,
       firstTurnStarted: false, // flips true on the FIRST confirmed CASE-2 completion — see the field's own doc
       submitOutstanding: false, // set true by submitCodex, cleared by CASE 2 — see the field's own doc
+      firstPromptId,
     };
     this.liveCodex.set(opts.sessionId, live);
     this.armPidIdentity(live); // no-op while pid is null (win32 deferred connect) — pidOf() arms it once real
@@ -8962,7 +8999,7 @@ export class PtyHost {
         if (opts.startupPrompt !== undefined && !live.kickoffDelivered) {
           live.kickoffDelivered = true; // latch BEFORE calling out — never deliver twice
           // Non-worker roles get their doctrine as a pointer atop the kickoff (see codexRoleDoctrinePointer).
-          this.enqueueStdin(opts.sessionId, withCodexRoleDoctrine(opts.startupPrompt, opts.role ?? null, undefined, opts.skills ?? null), "system", undefined, undefined, "agent");
+          this.enqueueStdin(opts.sessionId, withCodexRoleDoctrine(opts.startupPrompt, opts.role ?? null, undefined, opts.skills ?? null), "system", undefined, undefined, "agent", undefined, undefined, undefined, undefined, { logicalId: live.firstPromptId });
         } else if (!live.busy) {
           // No kickoff to deliver (e.g. a resume) — release anything that queued while boot wasn't ready
           // yet (drainCodexPending's own `!live.bootReady` guard was blocking it until this instant).
@@ -9067,6 +9104,7 @@ export class PtyHost {
         codexSpawnFailure = buildSpawnFailureInfo(Date.now() - live.startedAt, os.freemem());
         // eslint-disable-next-line no-console
         console.warn(`[pty] spawn failed ${opts.sessionId}: codex exit code=${exitCode} with no pid ever reported, ${describeSpawnFailure(codexSpawnFailure)}`);
+        if (live.firstPromptId) this.firstPromptEvent(opts.sessionId, { type: "launch-failed", logicalId: live.firstPromptId });
       }
       this.events.onExit(opts.sessionId, exitCode, { intended: live.stopping, signal, codexStopDiag, ...(codexSpawnFailure ? { spawnFailed: true, spawnFailure: codexSpawnFailure } : {}) });
     });
@@ -9246,6 +9284,10 @@ export class PtyHost {
         if (live.submitOutstanding) {
           live.firstTurnStarted = true;
           this.events.onTurnCompleted?.(sessionId);
+          // Codex has no prompt hook: a turn that ended is what says its entries were taken.
+          const took = live.turnEntries ?? [];
+          this.firstPromptEvent(sessionId, { type: "confirmed", logicalIds: took.map((m) => m.logicalId), entries: took, typedByPerson: false });
+          this.firstPromptEvent(sessionId, { type: "completed" });
           live.submitOutstanding = false;
         }
         this.setCodexBusy(sessionId, live, false, "codex-marker-stale");
@@ -9320,7 +9362,9 @@ export class PtyHost {
    * in node-pty's own source, no per-harness branching) — chunk it identically via writeChunkedCodex, reusing
    * writeChunked's own constants rather than inventing an untested codex-specific threshold.
    */
-  private submitCodex(sessionId: string, live: CodexLive, text: string): void {
+  private submitCodex(sessionId: string, live: CodexLive, text: string, entries: FirstPromptEntry[] = []): void {
+    live.turnEntries = entries;
+    if (entries.length > 0) this.firstPromptEvent(sessionId, { type: "written", logicalIds: entries.map((m) => m.logicalId) });
     // @decision 49b382d9 — strip ONCE, here — codex's own single convergence point, mirroring submit()'s
     // own strip. See that record.
     {
@@ -9406,7 +9450,7 @@ export class PtyHost {
     sessionId: string, live: CodexLive, text: string, source: QueueSource, onDeliver: (() => void) | undefined,
     route: TurnRoute | undefined, kind: QueuedMessageKind, questionId: string | undefined, ownerText: string | undefined,
     proactive: boolean, senderId: string | null | undefined, reportEventId: string | undefined,
-    logicalId: string | undefined, mintedAtGen: number | undefined, mintedAtWallClock: number | undefined,
+    logicalId: string | undefined, mintedAtGen: number | undefined, mintedAtWallClock: number | undefined, bornAt?: number,
   ): EnqueueResult {
     if (!live.alive) return { delivered: false, reason: "session-dead", queued: false, deliveryState: "dropped" };
     const normalizedSenderId = senderId ?? null;
@@ -9418,7 +9462,7 @@ export class PtyHost {
         pushRecentOwnerTurn(live.recentOwnerTurns, ownerText);
       }
       live.activeTurnSenderId = normalizedSenderId; live.lastPromptSenderId = normalizedSenderId;
-      this.submitCodex(sessionId, live, text);
+      this.submitCodex(sessionId, live, text, [{ logicalId: logicalId ?? randomUUID(), kind, senderId: normalizedSenderId, ownerText, bornAt }]);
       // Card f18a2201 (item 3): guarded like every other onDeliver call site in this file (drainCodexPending
       // below, consumePending, drainPending) — an onDeliver fault must never undo a hand-off that already
       // happened (the text was already written to the pty by submitCodex above).
@@ -9431,6 +9475,7 @@ export class PtyHost {
       senderId: normalizedSenderId, logicalId: logicalId ?? id,
       ...(mintedAtGen !== undefined ? { mintedAtGen } : {}),
       ...(mintedAtWallClock !== undefined ? { mintedAtWallClock } : {}),
+      ...(bornAt !== undefined ? { bornAt } : {}),
     };
     live.pending.push(entry);
     return { delivered: false, queued: true, deliveryState: "queued" };
@@ -9457,7 +9502,7 @@ export class PtyHost {
       pushRecentOwnerTurn(live.recentOwnerTurns, entry.ownerText);
     }
     live.activeTurnSenderId = entry.senderId ?? null; live.lastPromptSenderId = entry.senderId ?? null;
-    this.submitCodex(sessionId, live, entry.text);
+    this.submitCodex(sessionId, live, entry.text, [entry]);
     if (entry.onDeliver) { try { entry.onDeliver(); } catch { /* never break the drain */ } }
   }
 
@@ -11126,12 +11171,25 @@ export class PtyHost {
         const reportedPromptForPurge = typeof hook.prompt === "string" ? hook.prompt : undefined;
         // @decision 844ca34e (round 5) — moved AHEAD of the composerDirtyLenClearedByGen block below;
         // `contentMatchedLogicalIds` is what the giveUpLineages release just below now reads.
+        // Read BEFORE the purge and the raw-owner block below consume them (card 96c8bd32).
+        const submittedEntries = live.giveUpOrigin ?? [];
+        const queuedEntries = live.pending.slice();
+        const typedAtTerminal = !submitWasOutstanding && live.pendingRawOwnerSubmit !== null &&
+          !(typeof hook.prompt === "string" && isEngineTaskNotificationReport(hook.prompt));
         const purgeResult = this.purgeConfirmedGiveUpRequeue(sessionId, live, false, reportedPromptForPurge, submitWasOutstanding); // card 441499ee/09e655d5/4a0af485/7a64f16b — see the method doc; UserPromptSubmit purges without advancing the queue
         const resolvedByContentMatch = purgeResult.resolved;
         // @decision a0735d53 — never re-gate this release on composerDirtyLenClearedByGen; a positive
         // content match is independent proof of delivery, orthogonal to this hook's own generation's
         // clear-prefix landing.
         for (const id of purgeResult.contentMatchedLogicalIds) live.giveUpLineages.delete(id);
+        {
+          const ours = submitWasOutstanding && (!resolvedByContentMatch || purgeResult.declinedButCurrentGeneration === true) ? submittedEntries : [];
+          const late = queuedEntries.filter((m) => purgeResult.contentMatchedLogicalIds.includes(m.logicalId));
+          this.firstPromptEvent(sessionId, {
+            type: "confirmed", logicalIds: [...ours.map((m) => m.logicalId), ...purgeResult.contentMatchedLogicalIds],
+            entries: [...ours, ...late], typedByPerson: typedAtTerminal,
+          });
+        }
         // @decision 3ce3fa39 — GATED reset: only when this hook's submitGeneration matches
         // composerDirtyLenClearedByGen — an unrelated hook can flip enterConfirmed without
         // proving THIS generation's clear-prefix landed (first-hand confirmed in production).
@@ -12416,6 +12474,7 @@ export class PtyHost {
           // falling edge and here (a failed/successful context-stats read, the paste-placeholder tripwire
           // detect/recover) falls through to this exact line — not just the two excluded park breaks.
           this.events.onTurnCompleted?.(sessionId);
+          this.firstPromptEvent(sessionId, { type: "completed" });
           // The turn ended → safe to write. Drain ONE queued message (FIFO), re-arming busy so the
           // next Stop releases the next: strict per-session serialization. Writing only at the turn
           // boundary is what keeps a running turn from being corrupted by a mid-turn write.
@@ -12535,6 +12594,7 @@ export class PtyHost {
     const logicalId = isTailObject ? tailOrGiveUpHeldUntil.logicalId : logicalIdPositional;
     let mintedAtGen = isTailObject ? tailOrGiveUpHeldUntil.mintedAtGen : mintedAtGenPositional;
     const mintedAtWallClock = isTailObject ? tailOrGiveUpHeldUntil.mintedAtWallClock : mintedAtWallClockPositional;
+    const bornAt = isTailObject ? tailOrGiveUpHeldUntil.bornAt : undefined;
     // `reportEventId` has no positional legacy form (see EnqueueStdinTail's own doc) — undefined on every
     // positional-form call, which is every existing call site except enqueueDurableMessage's tail-object form.
     const reportEventId = isTailObject ? tailOrGiveUpHeldUntil.reportEventId : undefined;
@@ -12566,7 +12626,7 @@ export class PtyHost {
     const liveCodexEntry = this.liveCodex.get(sessionId);
     if (liveCodexEntry) {
       const { text: sanitizedCodexText } = sanitizeLoneSurrogates(text, kind);
-      return this.enqueueStdinCodex(sessionId, liveCodexEntry, sanitizedCodexText, source, onDeliver, route, kind, questionId, ownerText, proactive, senderId, reportEventId, logicalId, mintedAtGen, mintedAtWallClock);
+      return this.enqueueStdinCodex(sessionId, liveCodexEntry, sanitizedCodexText, source, onDeliver, route, kind, questionId, ownerText, proactive, senderId, reportEventId, logicalId, mintedAtGen, mintedAtWallClock, bornAt);
     }
     const live = this.live.get(sessionId);
     // `queued: false` makes the negative explicit: nothing is recorded, nothing will ever deliver this —
@@ -12691,7 +12751,7 @@ export class PtyHost {
         // same function the drain path uses, so there is exactly one place this logic lives. In practice
         // this is a no-op for the immediate path (nothing has run yet to make it stale), but it stays
         // correct rather than assumed.
-        const entry: QueuedMessage = { id, text, source, onDeliver, route, kind, questionId, reportEventId, ownerText, proactive, senderId, logicalId: logicalId ?? id, ...(mintedAtGen !== undefined ? { mintedAtGen } : {}), ...(mintedAtWallClock !== undefined ? { mintedAtWallClock } : {}), ...(onGiveUpExhausted ? { onGiveUpExhausted } : {}), ...(resolveTailAtDelivery ? { resolveTailAtDelivery } : {}), ...(ownerTextSeq !== undefined ? { ownerTextSeq } : {}), ...(bypassOwnershipGateOnce ? { bypassOwnershipGateOnce: true } : {}) };
+        const entry: QueuedMessage = { id, text, source, onDeliver, route, kind, questionId, reportEventId, ownerText, proactive, senderId, logicalId: logicalId ?? id, ...(mintedAtGen !== undefined ? { mintedAtGen } : {}), ...(mintedAtWallClock !== undefined ? { mintedAtWallClock } : {}), ...(onGiveUpExhausted ? { onGiveUpExhausted } : {}), ...(resolveTailAtDelivery ? { resolveTailAtDelivery } : {}), ...(ownerTextSeq !== undefined ? { ownerTextSeq } : {}), ...(bypassOwnershipGateOnce ? { bypassOwnershipGateOnce: true } : {}), ...(bornAt !== undefined ? { bornAt } : {}) };
         // @decision b9a7b5eb — held FYI notices ride at the FRONT of this real turn (its own text stays last).
         const realText = joinSubmittedText([entry], live.submitGeneration);
         const taken = this.takeHeldFyiFor(live, realText, [entry]);
@@ -12727,7 +12787,7 @@ export class PtyHost {
     const id = randomUUID();
     // `mintedAtGen` rides along PRISTINE (card 4af5aefa) — annotated fresh at actual drain time
     // (`joinSubmittedText`, called from `drainPending`), never baked in here.
-    const entry: QueuedMessage = { id, text, source, onDeliver, route, kind, questionId, reportEventId, ownerText, proactive, senderId, logicalId: logicalId ?? id, ...(giveUpHeldUntil !== undefined ? { giveUpHeldUntil } : {}), ...(onGiveUpExhausted ? { onGiveUpExhausted } : {}), ...(mintedAtGen !== undefined ? { mintedAtGen } : {}), ...(mintedAtWallClock !== undefined ? { mintedAtWallClock } : {}), ...(resolveTailAtDelivery ? { resolveTailAtDelivery } : {}), ...(ownerTextSeq !== undefined ? { ownerTextSeq } : {}), ...(bypassOwnershipGateOnce ? { bypassOwnershipGateOnce: true } : {}) };
+    const entry: QueuedMessage = { id, text, source, onDeliver, route, kind, questionId, reportEventId, ownerText, proactive, senderId, logicalId: logicalId ?? id, ...(giveUpHeldUntil !== undefined ? { giveUpHeldUntil } : {}), ...(onGiveUpExhausted ? { onGiveUpExhausted } : {}), ...(mintedAtGen !== undefined ? { mintedAtGen } : {}), ...(mintedAtWallClock !== undefined ? { mintedAtWallClock } : {}), ...(resolveTailAtDelivery ? { resolveTailAtDelivery } : {}), ...(ownerTextSeq !== undefined ? { ownerTextSeq } : {}), ...(bypassOwnershipGateOnce ? { bypassOwnershipGateOnce: true } : {}), ...(bornAt !== undefined ? { bornAt } : {}) };
     {
       // @decision eac3464d — a SAME-SENDER agent-kind arrival reorders to land right after that
       // sender's own last (eligible) queued entry, never the FIFO tail, so same-sender coalescing has
@@ -12949,6 +13009,7 @@ export class PtyHost {
   requeueQueuedMessage(sessionId: string, msg: QueuedMessage, tail: EnqueueStdinTail = {}): EnqueueResult {
     return this.enqueueStdin(sessionId, msg.text, msg.source, msg.onDeliver, msg.route, msg.kind, msg.questionId, msg.ownerText, msg.proactive, msg.senderId, {
       ownerTextSeq: msg.ownerTextSeq ?? null,
+      bornAt: msg.bornAt,
       ...tail,
     });
   }
@@ -13264,8 +13325,9 @@ export class PtyHost {
    * without it, the notice's `mintedAtWallClock` would die with this process exactly like `mintedAtGen`
    * already (correctly) does not attempt to survive it.
    */
-  getPersistablePendingSnapshot(sessionId: string): { texts: string[]; holds: Record<number, number>; mintedAt: Record<number, number> } {
+  getPersistablePendingSnapshot(sessionId: string): { texts: string[]; holds: Record<number, number>; mintedAt: Record<number, number>; logicalIds: Array<string | undefined> } {
     const texts: string[] = [];
+    const logicalIds: Array<string | undefined> = [];
     const holds: Record<number, number> = {};
     const mintedAt: Record<number, number> = {};
     const snapLive = this.findAnyLive(sessionId);
@@ -13274,15 +13336,36 @@ export class PtyHost {
     for (const c of (snapLive as Live | undefined)?.parkedRestartPending ?? []) {
       if (c.giveUpHeldUntil !== undefined && c.giveUpHeldUntil > Date.now()) holds[texts.length] = c.giveUpHeldUntil;
       if (c.mintedAtWallClock !== undefined) mintedAt[texts.length] = c.mintedAtWallClock;
+      logicalIds.push(c.logicalId);
       texts.push(c.text);
     }
     for (const m of snapLive?.pending ?? []) {
       if (m.onDeliver) continue;
       if (this.isGiveUpHeld(m)) holds[texts.length] = m.giveUpHeldUntil!;
       if (m.mintedAtWallClock !== undefined) mintedAt[texts.length] = m.mintedAtWallClock;
+      logicalIds.push(m.logicalId);
       texts.push(m.text);
     }
-    return { texts, holds, mintedAt };
+    return { texts, holds, mintedAt, logicalIds };
+  }
+
+  /** Is a copy of this entry still queued here: in the FIFO, a parked stash, or a kickoff not yet written? */
+  canStillDeliver(sessionId: string, logicalId: string): boolean {
+    const live = this.findAnyLive(sessionId) as Live | undefined;
+    if (!live?.alive) return false;
+    return live.pending.some((m) => m.logicalId === logicalId)
+      || (live.parkedRestartPending ?? []).some((c) => c.logicalId === logicalId)
+      || live.kickoffPending?.kickoffLogicalId === logicalId;
+  }
+
+  /** The queued entries as the first-prompt record may see them, for a caller that hands the queue out itself. */
+  queuedFirstPromptEntries(sessionId: string): FirstPromptEntry[] {
+    return (this.findAnyLive(sessionId)?.pending ?? []).map(({ logicalId, kind, senderId, ownerText, bornAt }) => ({ logicalId, kind, senderId, ownerText, bornAt }));
+  }
+
+  private firstPromptEvent(sessionId: string, e: FirstPromptHostEvent): void {
+    try { this.events.onFirstPrompt?.(sessionId, e); }
+    catch (err) { console.warn(`[pty] ${sessionId} could not record a first-prompt ${e.type}: ${(err as Error)?.message ?? err}`); }
   }
 
   /**
@@ -13419,7 +13502,7 @@ export class PtyHost {
     if (!stash) return flushed;
     (live as Live).parkedRestartPending = undefined;
     const asQueued = stash.map((c): QueuedMessage => ({
-      id: randomUUID(), logicalId: randomUUID(), text: c.text, source: "system", kind: "agent", senderId: null,
+      id: randomUUID(), logicalId: c.logicalId ?? randomUUID(), bornAt: c.bornAt, text: c.text, source: "system", kind: "agent", senderId: null,
       giveUpHeldUntil: c.giveUpHeldUntil, mintedAtWallClock: c.mintedAtWallClock,
     }));
     return [...asQueued, ...flushed];
@@ -14759,6 +14842,8 @@ export class PtyHost {
     // instead of reopening either as a silent drop). (Card 25813ecc: this comment previously listed both
     // callers as origin-less — stale since 0050a17e; see `Live.giveUpOrigin`'s own doc, kept current.)
     live.giveUpOrigin = origin ?? null;
+    // Before the first byte: from here only the transcript can say whether it arrived.
+    if (origin && origin.length > 0) this.firstPromptEvent(sessionId, { type: "written", logicalIds: origin.map((m) => m.logicalId) });
     // @decision 49b382d9 — record the ACTUAL (post-strip) text alongside `giveUpOrigin`, same lifecycle —
     // `requeueGiveUpOrigin` must read this, never re-derive via `joinSubmittedText(origin, gen-1)` (see
     // `Live.giveUpOriginWrittenText`'s own doc + the record for why).
@@ -16505,7 +16590,16 @@ export class PtyHost {
       // session is idle and ready, and holds the note when stopping/drainHeld/not-ready/modal.
       // eslint-disable-next-line no-console
       console.log(`[rate-limit-resume] ${sessionId} no-lastPrompt note-submitted`);
-      this.enqueueStdin(sessionId, RATE_LIMIT_NO_REPLAY_NOTE, "system", undefined, undefined, "warning");
+      // @decision 96c8bd32 — a lost first prompt REPLACES this note ("continue" would be false), unless newer
+      // direction already waits; an unchecked one is added to it.
+      let prompt: ReturnType<NonNullable<PtyHostEvents["releaseFirstPromptNotice"]>> = null;
+      try { prompt = this.events.releaseFirstPromptNotice?.(sessionId) ?? null; }
+      catch (e) { console.warn(`[rate-limit-resume] ${sessionId} first-prompt check failed: ${(e as Error)?.message ?? e}`); }
+      const newer = [...heldNewer, ...live.pending].some((m) => m.kind === "agent" && m.bornAt === undefined);
+      if (!(prompt?.verdict === "lost" && newer)) {
+        const note = prompt?.verdict === "lost" ? prompt.text : prompt ? `${RATE_LIMIT_NO_REPLAY_NOTE} ${prompt.text}` : RATE_LIMIT_NO_REPLAY_NOTE;
+        this.enqueueStdin(sessionId, note, "system", undefined, undefined, "warning", undefined, undefined, undefined, undefined, { logicalId: prompt?.logicalId });
+      }
     }
     // @decision 4508e750 — AFTER the replay/note above, but AHEAD of anything queued during the park (older first).
     // Taken-and-cleared first so a second resume can never replay it twice.
@@ -16519,7 +16613,7 @@ export class PtyHost {
             // eslint-disable-next-line no-console
             console.log(`[rate-limit-resume] ${sessionId} restoring a give-up hold onto a replayed entry (~${Math.max(0, c.giveUpHeldUntil - Date.now())}ms remaining)`);
           }
-          this.enqueueStdin(sessionId, c.text, "system", undefined, undefined, "agent", undefined, undefined, undefined, undefined, { giveUpHeldUntil: c.giveUpHeldUntil, mintedAtWallClock: c.mintedAtWallClock });
+          this.enqueueStdin(sessionId, c.text, "system", undefined, undefined, "agent", undefined, undefined, undefined, undefined, { giveUpHeldUntil: c.giveUpHeldUntil, mintedAtWallClock: c.mintedAtWallClock, logicalId: c.logicalId, bornAt: c.bornAt });
         } catch (e) {
           // eslint-disable-next-line no-console
           console.warn(`[rate-limit-resume] ${sessionId} failed to replay a restart-carried pending entry at index ${i}: ${(e as Error)?.message ?? e}`);
@@ -17030,9 +17124,9 @@ export class PtyHost {
   /**
    * @decision 39b0e9b7 — shared by BOTH scheduleKickoffGuarantee branches so their give-up wiring can't drift apart again.
    */
-  private buildKickoffGiveUpOptions(sessionId: string, kickoff: string): { kickoffMsgId: string; kickoffLogicalId: string; onGiveUpExhausted: () => void } {
+  private buildKickoffGiveUpOptions(sessionId: string, kickoff: string, logicalId?: string): { kickoffMsgId: string; kickoffLogicalId: string; onGiveUpExhausted: () => void } {
     const kickoffMsgId = randomUUID();
-    const kickoffLogicalId = randomUUID();
+    const kickoffLogicalId = logicalId ?? randomUUID();
     return {
       kickoffMsgId,
       kickoffLogicalId,
@@ -17101,7 +17195,7 @@ export class PtyHost {
         // @decision 39b0e9b7 — minted ONCE, before the branch split, so the deferred queue path below and
         // the direct submit() path further down share the identical give-up msgId/logicalId/hook wiring
         // instead of (as before this card) only the direct path carrying it.
-        const { kickoffMsgId, kickoffLogicalId, onGiveUpExhausted } = l.kickoffPending ?? this.buildKickoffGiveUpOptions(sessionId, kickoff);
+        const { kickoffMsgId, kickoffLogicalId, onGiveUpExhausted } = l.kickoffPending ?? this.buildKickoffGiveUpOptions(sessionId, kickoff, l.firstPromptId);
         if (submitOutstanding || l.stopping || l.drainHeld || l.rateLimited || dialogStuck || l.startupCycleInFlight) {
           // eslint-disable-next-line no-console
           console.log(`[pty] ${sessionId} ready with no turn started, but unsafe to write directly (submitOutstanding=${submitOutstanding} stopping=${l.stopping} drainHeld=${l.drainHeld} rateLimited=${l.rateLimited} dialogStuck=${dialogStuck} startupCycleInFlight=${l.startupCycleInFlight}) — queuing the kickoff for atomic delivery instead of racing an in-flight write`);

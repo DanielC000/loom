@@ -115,6 +115,8 @@ const NON_ENGINE_ALLOWLIST = {
   "pty-hard-stop-win32-no-stale-pid-kill": "spawns cmd.exe + ping via node-pty directly, with process.kill replaced by a recorder — never claude/codex.",
   "guard-child-process-wrap-fidelity": "spawns a throwaway `node -e` process (process.execPath) via spawnPty, to test the test-registry pid-wrap fidelity — never claude/codex.",
   "emfile-enfile-spawn-survival": "mocks node:child_process's own ChildProcess.spawn()/._handle.spawn to test EMFILE/ENFILE fd-exhaustion handling against git/bounded.ts — never a real OS spawn of git, let alone claude/codex.",
+  "first-prompt-lost-paths": "calls host.spawn on the fake-pty PtyHost that _pause-restart-fixture.mjs builds from createSeamHost (the seam lives in that fixture, not in this file) — never claude/codex.",
+  "first-prompt-rules": "calls host.spawn on the same fixture's fake-pty PtyHost, with createPty replaced to fail the launch — never claude/codex.",
 };
 
 let failures = 0;

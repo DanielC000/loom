@@ -369,6 +369,22 @@ check("activeKickoffDroppedAlerts: a drop event where someone else WAS addressed
   assert.equal(alerts.length, 0, "parentNudged:true ⇒ none");
 });
 
+check("activeKickoffDroppedAlerts: a lost FIRST PROMPT stays for a session that is down, until resolved", () => {
+  const sid = "sess-fp";
+  const lost = kickoffEv({ workerSessionId: sid, managerSessionId: sid, ts: "2026-01-01T00:00:00.000Z", detail: { parentNudged: false, firstPrompt: true, role: "auditor" } });
+  assert.equal(activeKickoffDroppedAlerts([lost], alwaysDead).length, 1, "a down session's lost first prompt still shows");
+  const resolved = kickoffEv({ workerSessionId: sid, managerSessionId: sid, kind: "manager_kickoff_dropped_resolved", detail: {}, ts: "2026-01-01T00:00:01.000Z" });
+  assert.equal(activeKickoffDroppedAlerts([lost, resolved], alwaysDead).length, 0, "the daemon's resolve clears it");
+});
+
+check("activeKickoffDroppedAlerts: the not-checked alert, filed under a key that is no session, shows and clears", () => {
+  const key = "first-prompt-not-checked";
+  const open = kickoffEv({ workerSessionId: key, managerSessionId: key, ts: "2026-01-01T00:00:00.000Z", detail: { parentNudged: false, firstPrompt: true, notChecked: true, sessionIds: ["s1"] } });
+  assert.equal(activeKickoffDroppedAlerts([open], alwaysDead).length, 1);
+  const resolved = kickoffEv({ workerSessionId: key, managerSessionId: key, kind: "manager_kickoff_dropped_resolved", detail: {}, ts: "2026-01-01T00:00:01.000Z" });
+  assert.equal(activeKickoffDroppedAlerts([open, resolved], alwaysDead).length, 0);
+});
+
 check("activeKickoffDroppedAlerts: unsorted input is sorted internally — order of the array passed in doesn't matter", () => {
   const sid = "sess-f";
   const dropped = kickoffEv({ workerSessionId: sid, managerSessionId: sid, ts: "2026-01-01T00:00:00.000Z" });

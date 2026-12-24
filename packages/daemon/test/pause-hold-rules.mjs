@@ -288,14 +288,14 @@ const afterFailedRead = (failReads) => {
   const w = await makeWorld();
   const fresh = await w.worker("a", "no turn");
   const turned = await w.worker("a", "one turn");
-  sql(w, `UPDATE sessions SET turn_seq = 0 WHERE id = '${fresh.id}'`);
+  w.db.putFirstPrompt(fresh.id, "never-taken", new Date().toISOString()); // a transcript, but a first prompt never typed
   heldThenLifted(w);
   for (const s of [fresh, turned]) {
     await w.svc.resumeWorkerForManager("mgr-a", s.id, { source: "resume_tool" });
-    await arrives("resume text", () => w.queued(s.id).includes("your manager resumed you"));
+    await arrives("resume text", () => /your manager resumed you|\[loom:first-prompt-lost\]/.test(w.queued(s.id)));
   }
-  check("resume text: no completed turn says the instructions may be missing, not that context is intact",
-    w.queued(fresh.id).includes("first instructions may be missing") && !w.queued(fresh.id).includes("context is intact"), w.queued(fresh.id));
+  check("resume text: a first prompt with no trace says the instructions did not arrive, not that context is intact",
+    w.queued(fresh.id).includes("did not reach you") && !w.queued(fresh.id).includes("context is intact"), w.queued(fresh.id));
   check("resume text: a worker with a turn keeps the old text", w.queued(turned.id).includes("your context is intact"), w.queued(turned.id));
   w.db.close();
 }
