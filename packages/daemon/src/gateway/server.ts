@@ -966,28 +966,25 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
     }
   });
 
-  // Card 80c113f7: records, per first-party `/mcp*` router, that a `initialize` request was ANSWERED IN FULL
-  // (HTTP 200, response fully written). `mcpRouterSeenAt` cannot tell this apart from a request the daemon
-  // only got to after the engine's own connect timeout had already abandoned it — the engine never retries
-  // such a connect, so "the daemon saw the request" is not "the engine is connected". The idle-watcher's
-  // connect check reads this. Observation only: runs before any handler, never alters or delays a request.
+  // Cards 80c113f7 / c62544fa: records, per first-party `/mcp*` router, that the CLIENT is connected: it sent
+  // something it only sends after it got its `initialize` answer. The answer being written proves nothing (the
+  // daemon also answers a request the engine gave up on while the event loop stood still), and `mcpRouterSeenAt`
+  // records mere arrival. Not airtight: such a message sent during a stall by a client that then gave up still
+  // counts. The idle-watcher's connect check reads this. Observation only: never alters a request.
+  const MCP_CONNECTED_METHODS = new Set(["notifications/initialized", "tools/list", "tools/call"]);
   const MCP_ROUTE_ROUTER: Record<string, string> = {
     "/mcp/:sessionId": "task", "/mcp-orch/:sessionId": "orchestration", "/mcp-platform/:sessionId": "platform",
     "/mcp-audit/:sessionId": "audit", "/mcp-user-audit/:sessionId": "user-audit", "/mcp-setup/:sessionId": "setup",
     "/mcp-run/:sessionId": "run", "/mcp-mail/:sessionId": "mail",
   };
-  app.addHook("preHandler", async (req, reply) => {
+  app.addHook("preHandler", async (req) => {
     const router = MCP_ROUTE_ROUTER[req.routeOptions.url ?? ""];
     if (!router) return;
     const entries = Array.isArray(req.body) ? req.body : [req.body];
-    if (!entries.some((e) => (e as { method?: unknown } | null | undefined)?.method === "initialize")) return;
+    if (!entries.some((e) => MCP_CONNECTED_METHODS.has(String((e as { method?: unknown } | null | undefined)?.method)))) return;
     const { sessionId } = (req.params ?? {}) as { sessionId?: unknown };
     if (typeof sessionId !== "string" || !sessionId) return;
-    reply.raw.once("finish", () => {
-      try {
-        if (reply.raw.statusCode === 200 && reply.raw.writableFinished) deps.pty.recordMcpInitializeCompleted?.(sessionId, router);
-      } catch { /* observation only — never into the request path */ }
-    });
+    try { deps.pty.recordMcpConnected?.(sessionId, router); } catch { /* observation only — never into the request path */ }
   });
 
   // C2 of the WS delta-push umbrella (1efde4ba) — see GatewayDeps.fleetHub's doc above for why this is
@@ -1291,7 +1288,7 @@ export async function buildServer(deps: GatewayDeps): Promise<FastifyInstance> {
   app.get("/api/deploy-status", async () => buildServedStatusAsync(deps.db));
   // --- Card e98bf784: the CHEAP single-field read the open-tab "a new build is being served" check runs
   // on ws-reconnect and on window focus. It exists precisely BECAUSE /api/deploy-status above is not
-  // suitable for that: `buildServedStatus` does a recursive disk walk plus a git call per request and
+  // suitable for that: `buildServedStatus` does git calls and disk reads per request and
   // documents itself as never polled on an interval. Shares `currentWebBundle()` with it so the two can
   // never disagree about the same build. Tier-1: it discloses no more than GET /api/version (also
   // Tier-1) already does — a build fingerprint; on the trusted-proxy class it is also already in the

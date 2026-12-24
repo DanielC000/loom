@@ -6832,7 +6832,7 @@ export const STATIC_GUARD_REPO_PATHS = [
   // weakens the reduced gate; runs in ~1s) — never "owner-directed" (no owner request verified).
   "packages/daemon/test/trailer-derived-value-git-argv-guard.mjs",
   // Card 668bc52c: an AST scan of packages/daemon/test/*.mjs asserting every file calling a transcript-path
-  // function (engineTranscriptPath/resolveTranscriptFile/engineTranscriptExists/listAllTranscriptIds)
+  // function (engineTranscriptPath/resolveTranscriptFile/engineTranscriptExists/listAllTranscriptIdsAsync)
   // sandboxes HOME/USERPROFILE before its first dist import, or carries a reasoned allowlist entry — same
   // ground as real-home-scope-guard.mjs above: a NEW test file is a source-TEXT property neither the
   // reduced gate nor the emit-compare transpile-identity check can see.

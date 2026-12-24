@@ -10,7 +10,7 @@ After a daemon restart under host overload, managers and workers lost `loom-task
 
 ## Decisions
 
-- **The signal is an ANSWERED `initialize`, not "seen".** `Live.mcpRouterSeenAt` is written when the daemon starts handling a request, so a request dispatched after the engine's own timeout still counts as seen. The gateway records a router only when an `initialize` response reached HTTP 200 and was fully written (`recordMcpInitializeCompleted`, a `preHandler` + `finish` hook on every `/mcp*` route).
+- **The signal is a message the CLIENT sends after its answer** (changed by card c62544fa; it was an answered `initialize`). `Live.mcpRouterSeenAt` is written when the daemon starts handling a request, so a request dispatched after the engine's own timeout still counts as seen. An answered `initialize` is not proof either: after the event loop has stood still, the daemon reads an abandoned request, answers it in full and the response `finish`es. So a `preHandler` on the `/mcp*` routes records a router only when the client sends `notifications/initialized`, `tools/list` or `tools/call` (`recordMcpConnected`), which it sends only after the answer. One case still counts wrongly and is accepted: a client that sent one while the loop stood still and then gave up.
 - **The clock starts at the engine's first SessionStart or first hook** (the boot-dialog detector's own `isPastBoot` predicate), never at spawn and never at a fallback `markReady` (the 20 s readiness fallback and the mode-cycle fallback also run it): a loaded boot alone can outlast a spawn-anchored window, and a claude held at a blocking boot dialog has not attempted MCP, so it must reach the boot-dialog detector's diagnosis, not be recycled. `getMcpConnectCheck` also withholds the anchor until `isPastBoot`. The window is `MCP_CONNECT_FAILED_AFTER_MS` (90 s, the engine's 30 s timeout plus margin).
 - **Only mounted first-party HTTP routers are judged** (`mountedFirstPartyRouters` over the real `buildMcpServers` map). Stdio servers (playwright, markitdown) and third-party HTTP mounts never feed `mcpRouterSeenAt` and are never judged.
 - **Claude only.** Nothing in this code verifies that codex connects its MCP servers eagerly at startup (its servers come from `-c` config), so a codex session reports `harness:"codex"` with no mounts and is never judged.
@@ -21,6 +21,7 @@ After a daemon restart under host overload, managers and workers lost `loom-task
 ## Do not
 
 - Do not treat `mcpRouterSeenAt` / `markMcpSeen` as proof the engine connected: they record daemon-side arrival, which can come after the engine gave up.
+- Do not treat an answered or `finish`ed `initialize` as proof either (c62544fa): only a message the client sends after receiving it (and see the accepted blind spot above).
 - Do not start the connect-check clock at spawn, and do not judge a codex session, a session with no readiness yet, or a router `buildMcpServers` did not mount.
 - Do not recover a worker more than once per task for this fault, do not run the recovery without the watcher's durable claim first, and never add a retry or a recycle fallback; do not use the retire path (`stopWorker`) for the stop.
 - Do not tell a session whose `loom-orchestration` / `loom-platform` is the missing server to call `recycle_me`.

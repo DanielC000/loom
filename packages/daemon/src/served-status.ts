@@ -15,13 +15,13 @@ import {
   type SkillAssetsSyncState,
 } from "./skills/assets-git-status.js";
 import {
-  measureScratchRootBytes,
   SCRATCH_ROOT_WARN_BYTES,
   getBootScratchGcSweepOutcome,
   type ScratchGcSweepOutcome,
 } from "./sessions/scratch-gc.js";
 import {
   getCachedScratchLargestDirs,
+  getCachedScratchRootUsage,
   kickScratchLargestDirsRefresh,
   type ScratchLargestDirEntry,
 } from "./sessions/scratch-largest-dirs.js";
@@ -108,7 +108,8 @@ export interface BuildServedStatusAsyncOptions {
 }
 
 export interface ServedStatus {
-  /** Fields that could NOT be measured this call (deadline expired). Empty = everything was measured. A
+  /** Fields that could NOT be measured this call (deadline expired). Empty = everything this CALL measures was
+   *  measured; the background-walk figures carry their own not-measured shape (`scratchRootBytes: null`). A
    *  field named here carries an explicit `available:false` / could-not-measure shape, never a stale or
    *  fabricated value. */
   unmeasured: UnmeasuredServedField[];
@@ -133,10 +134,15 @@ export interface ServedStatus {
    * surface) and `GET /api/deploy-status` are both already read by a Lead/manager checking deploy state,
    * so a breach is visible to a named, already-present reader instead of a line nobody opens.
    */
-  scratchRootBytes: number;
+  scratchRootBytes: number | null;
   /** `scratchRootBytes > SCRATCH_ROOT_WARN_BYTES` — precomputed so a reader doesn't need to import the
-   *  constant to know whether the number above is a problem. */
-  scratchRootOverCeiling: boolean;
+   *  constant to know whether the number above is a problem. Null when it cannot be said: not measured yet,
+   *  or a truncated partial sum that is still under the ceiling. */
+  scratchRootOverCeiling: boolean | null;
+  /** The walk hit its entry or time limit: `scratchRootBytes` and `scratchLargestDirs` are partial. */
+  scratchRootTruncated: boolean;
+  /** When the background walk behind the three fields above finished; null = not measured yet. */
+  scratchRootMeasuredAt: string | null;
   /**
    * Card 5eace211 — the shared `PROJECTS_WORK_ROOT`'s total on-disk footprint (every KNOWN project's
    * work dir summed), WARN-only, mirroring `scratchRootBytes`'s own design intent (a Lead/manager already
@@ -214,7 +220,7 @@ function moduleScriptSrc(html: string): string | null {
  *
  * @decision e98bf784 — derive this from index.html's own module-script tag, never from a readdir of
  * assets/. Never answer a repeated "is my bundle current?" check via `buildServedStatus` or
- * `GET /api/deploy-status` (a recursive disk walk plus a git call). Never cache this.
+ * `GET /api/deploy-status` (git calls and disk reads). Never cache this.
  *
  * A readdir's FIRST `/^index-.*\.js$/` match is not necessarily the file index.html references. Two can
  * coexist — a turbo cache restore that skipped vite's `emptyOutDir` (card 61fa0950, see
@@ -286,16 +292,12 @@ function composeServedStatus(db: Db, deployStaleness: DeployStalenessResult, unm
   const liveSessionCount = db.listAllSessions().filter((s) => s.processState === "live").length;
   const storeStaleness = skillStoreStaleness();
   const assetsGitStatus = skillAssetsGitStatus();
-  // Card 9775559c — fresh, uncached read, same discipline as skillStoreStaleness/skillAssetsGitStatus
-  // above: this surface is called on-demand (an agent tool call, or a human hitting the REST route), never
-  // polled on an interval, so a real recursive disk walk per call is an acceptable, already-established
-  // trade here.
-  const scratchRootBytes = measureScratchRootBytes();
-  // Card 0e701396 — cached read + background kick, same discipline as projectsWorkRootUsage just below:
-  // NEVER a fresh walk on this read path. `classifyScratchDirResumability` (called only inside the
-  // background refresh) needs `db.getSession`, so degrade (skip the kick, keep whatever's cached) for a
-  // partial test stub missing it — same guard shape this function already uses for the project-work-root
-  // kick a few lines down.
+  // @decision c62544fa — cached figures only: this function runs on the event loop, so it never walks the
+  // scratch root itself. The kick below starts an async walk and returns before it reads anything.
+  const scratchRoot = getCachedScratchRootUsage();
+  // Card 0e701396 — cached read + background kick, same discipline as projectsWorkRootUsage just below.
+  // `classifyScratchDirResumability` (called only inside the background refresh) needs `db.getSession`, so
+  // degrade (skip the kick, keep whatever's cached) for a partial test stub missing it.
   const scratchLargestDirs = getCachedScratchLargestDirs();
   if (typeof db.getSession === "function") {
     kickScratchLargestDirsRefresh(db);
@@ -346,8 +348,11 @@ function composeServedStatus(db: Db, deployStaleness: DeployStalenessResult, unm
     // Card bb76b8d8 — both fresh, uncached reads (same discipline as every other field here).
     skillAssetsGitStatus: assetsGitStatus,
     skillAssetsSyncState: deriveSkillAssetsSyncState(storeStaleness, assetsGitStatus),
-    scratchRootBytes,
-    scratchRootOverCeiling: scratchRootBytes > SCRATCH_ROOT_WARN_BYTES,
+    scratchRootBytes: scratchRoot.bytes,
+    scratchRootOverCeiling: scratchRoot.bytes === null ? null
+      : scratchRoot.bytes > SCRATCH_ROOT_WARN_BYTES ? true : scratchRoot.truncated ? null : false,
+    scratchRootTruncated: scratchRoot.truncated,
+    scratchRootMeasuredAt: scratchRoot.measuredAt,
     projectsWorkRootBytes: projectsWorkRootUsage.bytes,
     projectsWorkRootOverCeiling: projectsWorkRootUsage.overCeiling,
     projectsWorkRootTruncated: projectsWorkRootUsage.truncated,

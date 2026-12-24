@@ -60,7 +60,7 @@ function seed(e, id, role, parentId = null, taskId = null) {
 }
 /** A claude check whose engine became ready `sinceReadyMs` before NOW. */
 const claudeCheck = (sinceReadyMs, { mounted = ["task", "orchestration"], seen = ["task", "orchestration"], completed = ["orchestration"], generation = 1111 } = {}) => ({
-  judgeable: true, generation, anchorAt: NOW - sinceReadyMs, mountedRouters: mounted, seenRouters: seen, initCompletedRouters: completed,
+  judgeable: true, generation, anchorAt: NOW - sinceReadyMs, mountedRouters: mounted, seenRouters: seen, connectedRouters: completed,
 });
 const connectFailedEvents = (e, sid) => e.db.listEventsForSession(sid).filter((ev) => ev.kind === "mcp_silence_detected" && ev.detail?.shape === "connect-failed");
 const settle = () => new Promise((r) => setImmediate(r)).then(() => new Promise((r) => setImmediate(r)));

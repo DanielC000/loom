@@ -10735,18 +10735,18 @@ export class PtyHost {
    * HTTP routers `buildMcpServers` mounted, when the engine became ready (the first SessionStart or
    * first hook — NEVER a fallback `markReady`, which can run before the engine ever attempted MCP; the connect timeout is the engine's, so the clock must not start at
    * spawn, where a loaded boot alone can take longer than the check's window), and which of those routers
-   * have had a COMPLETED `initialize` answer. `generation` is the spawn's own `Date.now()`, so a durable
+   * have a client that is proved connected (see {@link recordMcpConnected}). `generation` is the spawn's own `Date.now()`, so a durable
    * once-per-(session, generation) marker survives a daemon restart without ever colliding with the next
    * spawn. Reset by `spawn()` and dropped at exit. Never written for codex (see {@link getMcpConnectCheck}).
    */
-  private mcpConnectInfo = new Map<string, { generation: number; mountedRouters: string[]; anchorAt: number | null; initCompleted: Set<string> }>();
+  private mcpConnectInfo = new Map<string, { generation: number; mountedRouters: string[]; anchorAt: number | null; connected: Set<string> }>();
 
   private lastMcpConnectGeneration = 0;
 
   /** Records which first-party routers this claude spawn mounted. Called by the real `createPty` only. */
   private noteMcpMounts(sessionId: string, mcpServers: Record<string, unknown>): void {
     this.lastMcpConnectGeneration = Math.max(Date.now(), this.lastMcpConnectGeneration + 1); // strictly increasing: two spawns in one ms must never share a durable marker key
-    this.mcpConnectInfo.set(sessionId, { generation: this.lastMcpConnectGeneration, mountedRouters: mountedFirstPartyRouters(mcpServers), anchorAt: null, initCompleted: new Set() });
+    this.mcpConnectInfo.set(sessionId, { generation: this.lastMcpConnectGeneration, mountedRouters: mountedFirstPartyRouters(mcpServers), anchorAt: null, connected: new Set() });
   }
 
   /** Stamps the connect-check clock once, from the engine's own first SessionStart / first hook (never markReady). */
@@ -10756,14 +10756,17 @@ export class PtyHost {
   }
 
   /**
-   * Card 80c113f7: a `initialize` request on `router` was answered in full (HTTP 200, response fully
-   * written) — called from gateway/server.ts's `/mcp*` preHandler on the response's `finish`. A handshake
-   * the engine already abandoned (its connect timeout) never reaches `finish` with the response written, so
-   * it is not recorded; that is the difference between "the daemon eventually saw the request" (what
-   * `mcpRouterSeenAt` records) and "the engine got its answer". Idempotent; no-op for an unknown session.
+   * The client on `router` sent something it sends after its `initialize` answer: `notifications/initialized`,
+   * or a `tools/list` / `tools/call`. One case still counts wrongly: a client that sent one of these while the
+   * event loop stood still and then gave up; the daemon reads it afterwards. Accepted, it errs towards
+   * leaving a session alone. Called from gateway/server.ts's `/mcp*` preHandler.
+   * Idempotent; no-op for an unknown session.
+   *
+   * @decision c62544fa — never count an answered `initialize` as connected: after the event loop stands
+   * still, the daemon answers, in full, a request the engine has already given up on.
    */
-  recordMcpInitializeCompleted(sessionId: string, router: string): void {
-    this.mcpConnectInfo.get(sessionId)?.initCompleted.add(router);
+  recordMcpConnected(sessionId: string, router: string): void {
+    this.mcpConnectInfo.get(sessionId)?.connected.add(router);
   }
 
   /**
@@ -10773,15 +10776,15 @@ export class PtyHost {
    * connect behaviour is not asserted anywhere), so a codex session is never judged. `mountedRouters` is
    * empty when no real `createPty` ran (a test double) — nothing to judge then either.
    */
-  getMcpConnectCheck(sessionId: string): { judgeable: boolean; generation: number | null; anchorAt: number | null; mountedRouters: string[]; seenRouters: string[]; initCompletedRouters: string[] } | null {
+  getMcpConnectCheck(sessionId: string): { judgeable: boolean; generation: number | null; anchorAt: number | null; mountedRouters: string[]; seenRouters: string[]; connectedRouters: string[] } | null {
     const live = this.findAnyLive(sessionId);
     if (!live?.alive) return null;
-    if (live.kind === "codex") return { judgeable: false, generation: null, anchorAt: null, mountedRouters: [], seenRouters: [], initCompletedRouters: [] };
+    if (live.kind === "codex") return { judgeable: false, generation: null, anchorAt: null, mountedRouters: [], seenRouters: [], connectedRouters: [] };
     const info = this.mcpConnectInfo.get(sessionId);
-    if (!info) return { judgeable: true, generation: null, anchorAt: null, mountedRouters: [], seenRouters: [], initCompletedRouters: [] };
+    if (!info) return { judgeable: true, generation: null, anchorAt: null, mountedRouters: [], seenRouters: [], connectedRouters: [] };
     // Same predicate the boot-dialog detector uses: a session not yet past boot (a fallback markReady, a blocking dialog) has not attempted MCP, so is never judged.
     const anchorAt = this.isPastBoot(live) ? info.anchorAt : null;
-    return { judgeable: true, generation: info.generation, anchorAt, mountedRouters: [...info.mountedRouters], seenRouters: [...live.mcpRouterSeenAt.keys()], initCompletedRouters: [...info.initCompleted] };
+    return { judgeable: true, generation: info.generation, anchorAt, mountedRouters: [...info.mountedRouters], seenRouters: [...live.mcpRouterSeenAt.keys()], connectedRouters: [...info.connected] };
   }
 
   /** TEST-ONLY seam (card 280b1e44). Outside inTestMode(), always a no-op (returns null) — structurally

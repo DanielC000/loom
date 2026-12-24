@@ -1,3 +1,4 @@
+import { holdsNothing } from "./listed-entry.js";
 import fs from "node:fs";
 import path from "node:path";
 import { lineTimestamp, type TranscriptTurn, type TranscriptParseOpts } from "./adapter.js";
@@ -226,30 +227,65 @@ export function resolveTranscriptFile(cwd: string, engineSessionId: string): str
   return found;
 }
 
+/** "absent" is the one answer that may justify a delete; "unknown" = the look itself failed. */
+export type TranscriptLook = "present" | "absent" | "unknown";
+
+export type TranscriptListing = { ids: Set<string> } | { error: string };
+
+const errorCode = (e: unknown): string => (e as NodeJS.ErrnoException)?.code ?? "UNKNOWN";
+
 /**
- * Build the FULL set of engine session ids that currently have an on-disk transcript ANYWHERE under
- * `~/.claude/projects`, in ONE pass — for a bulk "is X still resumable" sweep across MANY sessions (card
- * 9775559c's boot scratch-dir GC, `sessions/scratch-gc.ts`) where paying {@link resolveTranscriptFile}'s
- * own per-session fallback-scan cost (see its doc comment) for every candidate would multiply that cost by
- * however many candidates there are. This instead reads the root's own dir listing once, then one more
- * `readdirSync` per project dir (measured sub-second at this repo's own dev-box scale, ~1,256 dirs) — a
- * fundamentally cheaper shape for "check membership for N ids" than "resolve 1 id" repeated N times.
- * `root` defaults to the real {@link claudeProjectsRoot} (read fresh — a default parameter is
- * re-evaluated on every call, unlike a module-level const); a test passes a fixture dir instead. Returns
- * an empty set (never throws) if the root doesn't exist.
+ * The FULL set of engine session ids that have a transcript anywhere under `~/.claude/projects`, in ONE pass,
+ * for a bulk "is X still resumable" question across many sessions: one listing of the root, then one per
+ * project dir, one `fs.promises` operation at a time so it never holds the event loop.
+ *
+ * "Read" and "could not read" are different answers: any failure, for the root (absent included) or for one
+ * project dir, returns `{ error }` and no set, because a partial set reads every missing id as gone. A project
+ * dir that vanished between the two listings, or a plain file in the root, holds none ({@link holdsNothing}).
+ *
+ * @decision c62544fa — never turn a listing failure into an empty or partial set: a sweep deletes by it.
  */
-export function listAllTranscriptIds(root: string = claudeProjectsRoot()): Set<string> {
+export async function listAllTranscriptIdsAsync(root: string = claudeProjectsRoot()): Promise<TranscriptListing> {
   const ids = new Set<string>();
   let projectDirs: string[];
-  try { projectDirs = fs.readdirSync(root); } catch { return ids; }
+  try { projectDirs = await fs.promises.readdir(root); } catch (e) { return { error: errorCode(e) }; }
   for (const dir of projectDirs) {
     let files: string[];
-    try { files = fs.readdirSync(path.join(root, dir)); } catch { continue; }
+    try {
+      files = await fs.promises.readdir(path.join(root, dir));
+    } catch (e) {
+      const code = errorCode(e);
+      if ((code === "ENOENT" || code === "ENOTDIR") && await holdsNothing(path.join(root, dir))) continue;
+      return { error: code };
+    }
     for (const f of files) {
       if (f.endsWith(".jsonl")) ids.add(f.slice(0, -".jsonl".length));
     }
   }
-  return ids;
+  return { ids };
+}
+
+/** Looks for ONE session's transcript directly, in every project dir. */
+export async function lookForClaudeTranscript(engineSessionId: string, root: string = claudeProjectsRoot()): Promise<TranscriptLook> {
+  try {
+    for (const dir of await fs.promises.readdir(root)) {
+      try {
+        await fs.promises.stat(path.join(root, dir, `${engineSessionId}.jsonl`));
+        return "present";
+      } catch (e) {
+        const code = errorCode(e);
+        if (code !== "ENOENT" && code !== "ENOTDIR") return "unknown";
+        // A link whose target is away answers the same as a folder without the file: list it to tell them apart.
+        const entry = path.join(root, dir);
+        const st = await fs.promises.lstat(entry).catch((err) => { if (errorCode(err) === "ENOENT") return null; throw err; });
+        if (st?.isSymbolicLink()) await fs.promises.readdir(entry);
+      }
+    }
+    await fs.promises.readdir(root); // a root that went away mid-look made every stat read ENOENT
+    return "absent";
+  } catch {
+    return "unknown";
+  }
 }
 
 /** Whether a session is still resumable (its engine transcript file still exists). */

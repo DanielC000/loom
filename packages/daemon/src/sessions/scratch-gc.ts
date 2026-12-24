@@ -4,7 +4,8 @@ import type { Db } from "../db.js";
 import { isStandingRole, type Session } from "@loom/shared";
 import { SCRATCH_ROOT_DIR } from "../paths.js";
 import { killableRemoveDir, raceRemoval, type RemoveDirResult } from "../git/worktrees.js";
-import { listAllTranscriptIds } from "../pty/claude-transcript.js";
+import { listAllTranscriptIdsAsync, lookForClaudeTranscript } from "../pty/claude-transcript.js";
+import { lookForCodexRollout } from "../pty/codex-transcript.js";
 import { engineTranscriptExists } from "./transcript.js";
 
 /**
@@ -21,7 +22,7 @@ import { engineTranscriptExists } from "./transcript.js";
  * ║ TOCTOU miss can "permanently stamp a perfectly-healthy worker `dead`"), and was measured LYING for 13  ║
  * ║ real dirs whose engine transcript was present on disk. Neither column is trustworthy without a live    ║
  * ║ re-check, so — exactly like `deriveCrashOrphanedWorkers` and `resume()` — this sweep re-verifies       ║
- * ║ transcript existence AT SWEEP TIME: via {@link listAllTranscriptIds} for a claude row, or the           ║
+ * ║ transcript existence AT SWEEP TIME: via {@link listAllTranscriptIdsAsync} for a claude row, or the           ║
  * ║ harness-aware per-session {@link engineTranscriptExists} for a codex row (card cb8b7eff) — never       ║
  * ║ trusting either cached column.                                                                          ║
  * ╚══════════════════════════════════════════════════════════════════════════════════════════════════════╝
@@ -58,7 +59,7 @@ const SCRATCH_GC_REMOVE_TIMEOUT_MS = 15_000;
  * scratch cache (comparable in spirit to `gate-spill.ts`'s own `GATE_SPILL_MAX_TOTAL_BYTES` reasoning,
  * scaled up because this root also holds Playwright PNG/video captures, an order of magnitude larger per
  * file than a gate-output log) — the number to defend or shrink going forward, not a computed constant.
- * Read by {@link measureScratchRootUsage}; surfaced on `served_status` (see `served-status.ts`) per the
+ * Read by {@link measureScratchRoot}; surfaced on `served_status` (see `served-status.ts`) per the
  * design's BINDING condition that a ceiling must land where a named actor already reads, never a boot log
  * line nobody opens.
  */
@@ -84,7 +85,7 @@ export interface ScratchGcDeps {
   timeoutMs?: number;
   nowMs?: number;
   /** The live engine-transcript-id set for CLAUDE rows only — defaults to a real, single-pass
-   *  `listAllTranscriptIds()` scan of `~/.claude/projects`. A test injects a fixed `Set` instead of
+   *  `listAllTranscriptIdsAsync()` listing of `~/.claude/projects`. A test injects a fixed `Set` instead of
    *  pointing at a real fixture tree. Never consulted for a `harness:"codex"` row — see
    *  {@link codexTranscriptExists}. */
   transcriptIds?: Set<string>;
@@ -123,6 +124,10 @@ export interface ScratchGcResult {
   deferredByCap: number;
   /** Candidates skipped because an earlier pass of THIS process already wedged on them (never retried in-process). */
   skippedWedged: number;
+  /** Transcript-arm candidates kept because the second, per-session look did not say "not there". */
+  keptOnDoubt: number;
+  /** Set to the error code, or "EMPTY", when the claude listing could not be trusted: no claude dir went for a missing transcript. */
+  transcriptArmSkipped?: string;
   /** Dir names whose removal was attempted but genuinely wedged (killed or failed; a killed one is never retried in this process). */
   wedged: string[];
 }
@@ -132,7 +137,7 @@ export interface ScratchGcResult {
  *  `served_status`'s `scratchLargestDirs`) share ONE answer and can never drift. Deliberately excludes
  *  predicate 6 (the grace period) — that is a deletion-timing decision the sweep alone makes; the
  *  reporter surfaces raw `ageDays` instead and lets a human compare it against the grace period itself. */
-export type ScratchDirResumability = "no-row" | "live" | "no-engine-id" | "resumable" | "unresumable";
+export type ScratchDirResumability = "unknown" | "no-row" | "live" | "no-engine-id" | "resumable" | "unresumable";
 
 export interface ScratchDirClassification {
   status: ScratchDirResumability;
@@ -150,17 +155,18 @@ export interface ScratchDirClassification {
 export function classifyScratchDirResumability(
   db: Db,
   name: string,
-  deps: Pick<ScratchGcDeps, "transcriptIds" | "codexTranscriptExists"> = {},
+  deps: Pick<ScratchGcDeps, "codexTranscriptExists"> & { /** null = the claude listing failed. */ transcriptIds: Set<string> | null },
 ): ScratchDirClassification {
   const row = db.getSession(name);
   if (!row) return { status: "no-row" }; // predicate 2
   if (row.processState === "live" || row.processState === "starting") return { status: "live", row }; // predicate 3
   if (!row.engineSessionId) return { status: "no-engine-id", row }; // predicate 4
-  const liveTranscriptIds = deps.transcriptIds ?? listAllTranscriptIds();
+  const liveTranscriptIds = deps.transcriptIds;
   const codexTranscriptExists = deps.codexTranscriptExists ?? ((cwd, id) => engineTranscriptExists(cwd, id, "codex"));
+  if (row.harness !== "codex" && liveTranscriptIds === null) return { status: "unknown", row };
   const stillResumable = row.harness === "codex"
     ? codexTranscriptExists(row.cwd, row.engineSessionId)
-    : liveTranscriptIds.has(row.engineSessionId);
+    : liveTranscriptIds!.has(row.engineSessionId);
   return { status: stillResumable ? "resumable" : "unresumable", row }; // predicate 5
 }
 
@@ -203,7 +209,7 @@ async function withBoundedConcurrency<T>(items: T[], limit: number, worker: (ite
  *      raw age instead and lets a human compare it against the grace period themselves.
  */
 export async function sweepUnresumableScratchDirs(db: Db, deps: ScratchGcDeps = {}): Promise<ScratchGcResult> {
-  const result: ScratchGcResult = { scanned: 0, reaped: [], reapedByAge: [], skippedLive: 0, deferredByCap: 0, skippedWedged: 0, wedged: [] };
+  const result: ScratchGcResult = { scanned: 0, reaped: [], reapedByAge: [], skippedLive: 0, deferredByCap: 0, skippedWedged: 0, keptOnDoubt: 0, wedged: [] };
   let entries: fs.Dirent[];
   try {
     entries = fs.readdirSync(SCRATCH_ROOT_DIR, { withFileTypes: true });
@@ -212,10 +218,24 @@ export async function sweepUnresumableScratchDirs(db: Db, deps: ScratchGcDeps = 
   }
 
   const nowMs = deps.nowMs ?? Date.now();
-  // Lazy: the transcript scan is a synchronous `~/.claude/projects` walk, so an age-arm candidate (or a
-  // skipTranscriptArm pass) never pays for it.
-  let liveTranscriptIdsMemo: Set<string> | undefined = deps.transcriptIds;
-  const liveTranscriptIds = (): Set<string> => (liveTranscriptIdsMemo ??= listAllTranscriptIds());
+  // The `~/.claude/projects` listing, taken whole BEFORE the loop: it is the only await ahead of the candidate
+  // list, so every row below is read and classified with nothing interleaved. A skipTranscriptArm pass needs none.
+  // @decision c62544fa — a listing that failed, or holds no transcript at all, removes no claude dir this pass
+  // (those rows classify as "unknown"); codex rows and the age arm go on.
+  let liveTranscriptIds: Set<string> | null = deps.transcriptIds ?? null;
+  let emptyListing = false;
+  if (!liveTranscriptIds && !deps.skipTranscriptArm) {
+    const listing = await listAllTranscriptIdsAsync();
+    if ("ids" in listing) {
+      // A root that lists fine and holds nothing was moved away and recreated, or is another config dir.
+      if (listing.ids.size > 0) liveTranscriptIds = listing.ids;
+      else emptyListing = true;
+    } else {
+      result.transcriptArmSkipped = listing.error;
+      // eslint-disable-next-line no-console
+      console.warn(`[scratch-gc] the claude transcript listing failed (${listing.error}): no claude dir is removed for a missing transcript this pass`);
+    }
+  }
   const codexTranscriptExists = deps.codexTranscriptExists ?? ((cwd, id) => engineTranscriptExists(cwd, id, "codex"));
   const timeoutMs = deps.timeoutMs ?? SCRATCH_GC_REMOVE_TIMEOUT_MS;
   const removeDir = deps.removeDir ?? ((p, ms) => killableRemoveDir(p, ms));
@@ -246,7 +266,8 @@ export async function sweepUnresumableScratchDirs(db: Db, deps: ScratchGcDeps = 
     // Card 0e701396 — predicates 2-5 now live in classifyScratchDirResumability (this file), shared with
     // scratch-largest-dirs.ts's reporter; only a classification of "unresumable" is a deletion candidate
     // at all (every other label is exactly the same `continue` this loop always did, just named).
-    const classification = classifyScratchDirResumability(db, entry.name, { transcriptIds: liveTranscriptIds(), codexTranscriptExists });
+    const classification = classifyScratchDirResumability(db, entry.name, { transcriptIds: liveTranscriptIds, codexTranscriptExists });
+    if (emptyListing && classification.status === "unknown" && classification.row!.harness !== "codex") result.transcriptArmSkipped = "EMPTY";
     if (classification.status !== "unresumable") continue;
     const row = classification.row!; // "unresumable" always carries a row (predicate 2 already passed)
     const lastActivityMs = Date.parse(row.lastActivity);
@@ -255,11 +276,27 @@ export async function sweepUnresumableScratchDirs(db: Db, deps: ScratchGcDeps = 
     candidates.push({ name: entry.name, byAge: false });
   }
 
+  if (result.transcriptArmSkipped === "EMPTY") {
+    // eslint-disable-next-line no-console
+    console.warn("[scratch-gc] the claude projects folder holds no transcript at all (EMPTY): no claude dir is removed for a missing transcript this pass");
+  }
+  // The cap counts removals, not candidates: a dir kept on doubt must not take a place from a real one every pass.
   const cap = deps.maxDirs ?? Infinity;
-  const batch = candidates.slice(0, cap);
-  result.deferredByCap = candidates.length - batch.length;
+  let taken = 0;
 
-  await withBoundedConcurrency(batch, SCRATCH_GC_CONCURRENCY, async ({ name, byAge }) => {
+  await withBoundedConcurrency(candidates, SCRATCH_GC_CONCURRENCY, async ({ name, byAge }) => {
+    if (taken >= cap) { result.deferredByCap++; return; }
+    let lookedFor: string | null = null;
+    if (!byAge) {
+      // A second look for this one session: only a positive "not there" deletes (the listing is a snapshot, and
+      // the codex check above skips what it cannot read). The row is re-read after it, right before the delete.
+      const row = db.getSession(name);
+      if (!row?.engineSessionId || (await (row.harness === "codex" ? lookForCodexRollout(row.engineSessionId) : lookForClaudeTranscript(row.engineSessionId))) !== "absent") {
+        result.keptOnDoubt++;
+        return;
+      }
+      lookedFor = row.engineSessionId;
+    }
     // @decision 7fa86dc2 — re-check liveness IMMEDIATELY before the delete (selection above may be many awaits old).
     const fresh = db.getSession(name);
     const notReapable = !fresh || fresh.processState === "live" || fresh.processState === "starting"
@@ -268,6 +305,13 @@ export async function sweepUnresumableScratchDirs(db: Db, deps: ScratchGcDeps = 
       result.skippedLive++;
       return;
     }
+    // The look took time: the row must still name the id that was looked for and still be past the grace.
+    if (lookedFor !== null && (fresh.engineSessionId !== lookedFor || !(nowMs - Date.parse(fresh.lastActivity) >= SCRATCH_GC_GRACE_MS))) {
+      result.keptOnDoubt++;
+      return;
+    }
+    if (taken >= cap) { result.deferredByCap++; return; }
+    taken++;
     const target = path.join(SCRATCH_ROOT_DIR, name);
     const raceOutcome = await raceRemoval(removeDir(target, timeoutMs), timeoutMs);
     const removed = raceOutcome.kind === "result" && raceOutcome.result.removed;
@@ -311,10 +355,11 @@ export async function sweepUnresumableScratchDirs(db: Db, deps: ScratchGcDeps = 
 export type ScratchGcSweepOutcome =
   | { state: "not-started" }
   | { state: "in-progress"; startedAt: string }
-  | { state: "completed"; startedAt: string; completedAt: string; scanned: number; reaped: number; wedged: number }
+  | { state: "completed"; startedAt: string; completedAt: string; scanned: number; reaped: number; wedged: number; /** These two: from the last pass that RAN the transcript arm. */ keptOnDoubt?: number; transcriptArmSkipped?: string }
   | { state: "failed"; startedAt: string; failedAt: string; error: string };
 
 let bootScratchGcSweepOutcome: ScratchGcSweepOutcome = { state: "not-started" };
+let lastTranscriptArm: { keptOnDoubt?: number; transcriptArmSkipped?: string } = {};
 
 /** Fresh read for `served_status`/`buildServedStatus` — same "read whatever the module currently holds"
  *  discipline as every other field on that surface (see `served-status.ts`'s own doc on why its sibling
@@ -327,6 +372,7 @@ export function getBootScratchGcSweepOutcome(): ScratchGcSweepOutcome {
  *  this; it lets a test reset the module-level record between cases without a real process restart. */
 export function __resetScratchGcSweepOutcomeForTest(): void {
   bootScratchGcSweepOutcome = { state: "not-started" };
+  lastTranscriptArm = {};
 }
 
 /**
@@ -343,6 +389,10 @@ export function runBootScratchGcSweep(db: Db, deps: ScratchGcDeps = {}): Promise
   // promise (never rejects) for the caller's one summary line; the outcome record then reflects the LAST pass.
   return sweepUnresumableScratchDirs(db, deps)
     .then((result) => {
+      // Most ticks skip the arm; they must not wipe what the last one that ran it found.
+      if (!deps.skipTranscriptArm) {
+        lastTranscriptArm = { keptOnDoubt: result.keptOnDoubt, ...(result.transcriptArmSkipped !== undefined ? { transcriptArmSkipped: result.transcriptArmSkipped } : {}) };
+      }
       bootScratchGcSweepOutcome = {
         state: "completed",
         startedAt,
@@ -350,6 +400,7 @@ export function runBootScratchGcSweep(db: Db, deps: ScratchGcDeps = {}): Promise
         scanned: result.scanned,
         reaped: result.reaped.length,
         wedged: result.wedged.length,
+        ...lastTranscriptArm,
       };
       return result;
     })
@@ -365,53 +416,60 @@ export function runBootScratchGcSweep(db: Db, deps: ScratchGcDeps = {}): Promise
     });
 }
 
-/** Total on-disk bytes currently under `SCRATCH_ROOT_DIR` — the WHOLE root (every entry, not just
- *  v4-uuid-shaped reap candidates), since this feeds a footprint WARNING, not the reap scope. A full
- *  recursive walk, deliberately synchronous: called on-demand from `served_status`/`GET /api/deploy-
- *  status` only (never a hot path, never polled on an interval — see `served-status.ts`'s own doc on why
- *  its sibling fields are all "fresh, uncached reads" too), so paying a real disk walk per call is the
- *  same trade every other field on that surface already makes. Best-effort: an unreadable file/dir simply
- *  contributes 0 rather than aborting the whole measurement. */
-export function measureScratchRootBytes(root: string = SCRATCH_ROOT_DIR): number {
-  let total = 0;
-  let entries: fs.Dirent[];
-  try {
-    entries = fs.readdirSync(root, { withFileTypes: true });
-  } catch {
-    return 0;
-  }
-  for (const entry of entries) {
-    const full = path.join(root, entry.name);
-    if (entry.isDirectory()) {
-      total += measureScratchRootBytes(full);
-    } else if (entry.isFile()) {
-      try { total += fs.statSync(full).size; } catch { /* best-effort */ }
-    }
-  }
-  return total;
+/** Limits of one {@link measureScratchRoot} walk. A walk that hits either one stops and says `truncated`. */
+export const SCRATCH_WALK_BOUNDS = { maxEntries: 2_000_000, maxMs: 10 * 60 * 1000 };
+
+export interface ScratchRootMeasurement {
+  /** The WHOLE root (every entry, not just v4-uuid-shaped reap candidates), since this feeds a footprint
+   *  warning, not the reap scope. A LOWER BOUND when `truncated`. */
+  totalBytes: number;
+  /** Direct v4-uuid-shaped child dirs only, the same scope as {@link sweepUnresumableScratchDirs}'s candidates. */
+  dirs: { name: string; bytes: number }[];
+  truncated: boolean;
+  entries: number;
 }
 
-/** Card 0e701396 — per-top-level v4-uuid-shaped child byte totals under `SCRATCH_ROOT_DIR`, for
- *  `scratch-largest-dirs.ts`'s background-refreshed top-N `served_status` reporter. Scoped the SAME way
- *  `sweepUnresumableScratchDirs`'s own candidate scan is (direct v4-UUID-shaped children only — the 2
- *  no-DB-row test-fixture dirs and the 9 agent-written loose root files are excluded, by construction,
- *  not by an exclusion list). Reuses {@link measureScratchRootBytes}'s own recursive-walk ALGORITHM once
- *  per top-level child, rather than inventing a second byte-counting routine — but it is still its OWN
- *  walk of the tree (called from the background refresh, on its own throttle), never a shared read with
- *  the always-synchronous, every-call `measureScratchRootBytes(SCRATCH_ROOT_DIR)` total `served_status`
- *  already reports; the two are deliberately independent so this function's cost is paid on the refresh's
- *  own schedule, never added to that unconditional per-call walk. */
-export function measureScratchRootDirSizes(root: string = SCRATCH_ROOT_DIR): { name: string; bytes: number }[] {
-  let entries: fs.Dirent[];
+/**
+ * One walk of the scratch root for both the total and the per-dir sizes. One filesystem operation at a
+ * time, each through `fs.promises`, so it yields to the event loop between them and never holds more than
+ * one libuv thread. Symlinks and junctions are not followed. An unreadable or vanished entry adds 0; a root
+ * that cannot be listed for any reason other than not existing THROWS, so it is never reported as empty.
+ *
+ * @decision c62544fa — never walk this root synchronously: a large one froze the daemon for minutes.
+ */
+export async function measureScratchRoot(
+  root: string = SCRATCH_ROOT_DIR,
+  bounds: { maxEntries: number; maxMs: number } = SCRATCH_WALK_BOUNDS,
+): Promise<ScratchRootMeasurement> {
+  const deadline = Date.now() + bounds.maxMs;
+  const out: ScratchRootMeasurement = { totalBytes: 0, dirs: [], truncated: false, entries: 0 };
+
+  async function walk(dir: string, list: fs.Dirent[]): Promise<void> {
+    for (const entry of list) {
+      if (out.entries >= bounds.maxEntries || Date.now() > deadline) out.truncated = true;
+      if (out.truncated) return;
+      out.entries++;
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        const top = dir === root && V4_UUID_RE.test(entry.name);
+        const before = out.totalBytes;
+        let children: fs.Dirent[] = [];
+        try { children = await fs.promises.readdir(full, { withFileTypes: true }); } catch { /* best-effort */ }
+        await walk(full, children);
+        if (top) out.dirs.push({ name: entry.name, bytes: out.totalBytes - before });
+      } else if (entry.isFile()) {
+        try { out.totalBytes += (await fs.promises.stat(full)).size; } catch { /* best-effort */ }
+      }
+    }
+  }
+
+  let top: fs.Dirent[];
   try {
-    entries = fs.readdirSync(root, { withFileTypes: true });
-  } catch {
-    return [];
+    top = await fs.promises.readdir(root, { withFileTypes: true });
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return out;
+    throw e;
   }
-  const sizes: { name: string; bytes: number }[] = [];
-  for (const entry of entries) {
-    if (!entry.isDirectory() || !V4_UUID_RE.test(entry.name)) continue;
-    sizes.push({ name: entry.name, bytes: measureScratchRootBytes(path.join(root, entry.name)) });
-  }
-  return sizes;
+  await walk(root, top);
+  return out;
 }

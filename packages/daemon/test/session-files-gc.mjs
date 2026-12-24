@@ -32,6 +32,12 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
 const tmpHome = path.join(os.tmpdir(), `loom-sfgc-${process.pid}`);
 fs.mkdirSync(tmpHome, { recursive: true });
 process.env.LOOM_HOME = tmpHome;
+// The sweep looks a second time, directly, before it deletes for a missing transcript: give it fixture roots that
+// exist (and hold nothing), never the real ones. An absent root would read as "could not look".
+process.env.CLAUDE_CONFIG_DIR = path.join(tmpHome, "claude-fixture");
+process.env.CODEX_HOME = path.join(tmpHome, "codex-fixture");
+fs.mkdirSync(path.join(process.env.CLAUDE_CONFIG_DIR, "projects"), { recursive: true });
+fs.mkdirSync(path.join(process.env.CODEX_HOME, "sessions"), { recursive: true });
 const { requireHermeticEnv } = await import("./_guard.mjs");
 requireHermeticEnv();
 

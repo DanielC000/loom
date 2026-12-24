@@ -20,6 +20,7 @@ import { sweepDeadSessions, watchClaudeProjects, watchCodexSessions } from "./se
 import { snapshotTranscript } from "./sessions/transcript.js";
 import { composePromptStaleBanner } from "./sessions/prompt-stale-banner.js";
 import { runBootRecoveryPrefix } from "./sessions/boot-backstop.js";
+import { startLoopLagWarning } from "./orchestration/loop-lag.js";
 import { kickProjectsWorkRootUsageRefresh } from "./sessions/project-work-dir-usage.js";
 import { seedGlobalSkills } from "./skills/seed.js";
 import { seedDefaultProfiles, seedProfileBaseSnapshots } from "./profiles/seed.js";
@@ -1737,6 +1738,8 @@ async function main(): Promise<void> {
   // was busy / the human was typing — so a worker report never strands behind a phantom 'busy' or an
   // unfinished compose. The Stop hook is the fast path; this is the safety net (10s).
   const reconcileMs = watchers.reconcileMs;
+  // Says in the log when the event loop stood still (unref'd timer; nothing to stop at shutdown).
+  startLoopLagWarning();
   const reconcileTimer = setInterval(() => pty.reconcile(), reconcileMs);
   console.log(`[boot] input-queue reconcile on (tick ${reconcileMs}ms)`);
 

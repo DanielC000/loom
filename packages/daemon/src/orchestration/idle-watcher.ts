@@ -61,7 +61,7 @@ export interface IdlePty {
    */
   getMcpConnectCheck?(sessionId: string): {
     judgeable: boolean; generation: number | null; anchorAt: number | null;
-    mountedRouters: string[]; seenRouters: string[]; initCompletedRouters: string[];
+    mountedRouters: string[]; seenRouters: string[]; connectedRouters: string[];
   } | null;
 }
 
@@ -197,7 +197,7 @@ export const MCP_SILENCE_STALE_FLOOR_MS = 10 * 60_000;
 /**
  * MCP connect check (card 80c113f7): how long after the engine's own readiness (SessionStart / markReady,
  * NOT spawn — a loaded boot can itself outlast any spawn-anchored window) a mounted first-party router may
- * still lack a completed `initialize` answer before the connect is judged failed. The engine's own connect
+ * still have no proof the client is connected before the connect is judged failed. The engine's own connect
  * timeout is 30s and it never retries, so this is that timeout plus a margin for a late first tick.
  */
 export const MCP_CONNECT_FAILED_AFTER_MS = 90_000;
@@ -1344,8 +1344,8 @@ export class IdleWatcher {
    * router that WAS seen and then went quiet, so a server whose connect failed at startup (the engine
    * never retries it, and it never sends anything) has no baseline there at all. This judges, per live
    * claude session, every first-party router `buildMcpServers` mounted: past
-   * {@link MCP_CONNECT_FAILED_AFTER_MS} after the engine's own readiness, one with no COMPLETED
-   * `initialize` answer is a failed connect — whether the daemon never saw the request (`unreached`) or
+   * {@link MCP_CONNECT_FAILED_AFTER_MS} after the engine's own readiness, one whose client is not proved
+   * connected (`recordMcpConnected`) is a failed connect — whether the daemon never saw the request (`unreached`) or
    * only got to it after the engine had given up. Same post-lag grace window as the silence sweep, so a
    * starved watcher never judges from a stale clock. A codex session, a session still booting
    * (`anchorAt` null) and a stub without the getter are never judged.
@@ -1370,7 +1370,7 @@ export class IdleWatcher {
     if (!check || !check.judgeable || check.anchorAt === null || check.generation === null) return;
     const staleForMs = nowMs - check.anchorAt;
     if (staleForMs < MCP_CONNECT_FAILED_AFTER_MS) return;
-    const completed = new Set(check.initCompletedRouters);
+    const completed = new Set(check.connectedRouters);
     const missing = check.mountedRouters.filter((r) => !completed.has(r));
     if (missing.length === 0) return;
     // CLAIM before acting (at-most-once even if the action below throws or the daemon dies mid-recovery).

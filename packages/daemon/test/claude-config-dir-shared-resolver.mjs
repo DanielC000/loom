@@ -4,7 +4,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1)
 // throwaway temp dir in EVERY scenario below, including the ones that also set CLAUDE_CONFIG_DIR).
 //
 // Proves the shared resolver (claudeConfigHome, claude-config.ts) and its two consumers
-// (engineTranscriptPath/resolveTranscriptFile/listAllTranscriptIds in claude-transcript.ts, and the
+// (engineTranscriptPath/resolveTranscriptFile/listAllTranscriptIdsAsync in claude-transcript.ts, and the
 // transcript-root deny rules it also feeds) all follow CLAUDE_CONFIG_DIR when it's set, fall back to a
 // byte-identical shape to before this card when it's unset, and that an EMPTY CLAUDE_CONFIG_DIR falls
 // back too (the one case this card's own decision record proves matches the CLI's own behaviour — see
@@ -33,7 +33,7 @@ useOwnLoomHome("loom-ccdsr-"); // sets LOOM_HOME before any dist import — path
 
 const { claudeConfigHome, claudeJsonPath } = await import("../dist/pty/claude-config.js");
 const {
-  engineTranscriptPath, resolveTranscriptFile, listAllTranscriptIds, encodeProjectDir,
+  engineTranscriptPath, resolveTranscriptFile, listAllTranscriptIdsAsync, encodeProjectDir,
   transcriptRootReadDenyRules, otherProjectTranscriptDenyRules, TRANSCRIPT_ROOT_READ_DENY_RULE,
 } = await import("../dist/pty/claude-transcript.js");
 const { toClaudeAbsoluteGlob } = await import("../dist/pty/permission-rules.js");
@@ -85,9 +85,9 @@ const sessionId = (i) => `${Date.now()}-${process.pid}-${String(i).padStart(4, "
   check("A: resolveTranscriptFile does NOT find the decoy planted under the pre-fix sandboxHome/.claude/projects root",
     resolveTranscriptFile(missCwd, decoyId) === null);
 
-  const ids = listAllTranscriptIds();
-  check("A: listAllTranscriptIds()'s default root follows CLAUDE_CONFIG_DIR (sees the real fixture id)", ids.has(id));
-  check("A: listAllTranscriptIds()'s default root does NOT see the decoy under the pre-fix root (proves it isn't scanning sandboxHome)", !ids.has(decoyId));
+  const { ids } = await listAllTranscriptIdsAsync();
+  check("A: listAllTranscriptIdsAsync()'s default root follows CLAUDE_CONFIG_DIR (sees the real fixture id)", ids.has(id));
+  check("A: listAllTranscriptIdsAsync()'s default root does NOT see the decoy under the pre-fix root (proves it isn't scanning sandboxHome)", !ids.has(decoyId));
 
   // The transcript-root deny: BOTH the kept home-relative rule AND the new absolute-path sibling, built
   // from the SAME CLAUDE_CONFIG_DIR-aware root (never the pre-fix sandboxHome-based literal). Round 3
@@ -178,7 +178,7 @@ delete process.env.CLAUDE_CONFIG_DIR;
 
 console.log(failures === 0
   ? "\n✅ ALL PASS — claudeConfigHome() is the one shared resolver behind claudeJsonPath and every " +
-    "claude-transcript.ts consumer (engineTranscriptPath/resolveTranscriptFile/listAllTranscriptIds/the " +
+    "claude-transcript.ts consumer (engineTranscriptPath/resolveTranscriptFile/listAllTranscriptIdsAsync/the " +
     "transcript-root deny rules); CLAUDE_CONFIG_DIR is honoured when set, an empty value falls back like " +
     "unset, and the unset shape is byte-identical to before this card."
   : `\n❌ ${failures} FAILURE(S).`);

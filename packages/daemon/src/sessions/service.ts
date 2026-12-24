@@ -35084,7 +35084,7 @@ export class SessionService {
    * not armed or already running. Protected set = crash-recovery-eligible sessions ∪ parked workers whose card is
    * still open (the same sessions the worktree sweep refuses to touch).
    *
-   * @decision 7fa86dc2 — never touch a live, protected or (for scratch) standing-role session; the transcript-gone arm's synchronous scan runs at most every TRANSCRIPT_ARM_MIN_INTERVAL_MS.
+   * @decision 7fa86dc2 — never touch a live, protected or (for scratch) standing-role session; the transcript-gone arm's whole listing runs at most every TRANSCRIPT_ARM_MIN_INTERVAL_MS.
    */
   async sweepSessionFilesOnce(): Promise<SessionFilesGcSummary | null> {
     if (!this.worktreeGcArmed || this.sessionFilesGcRunning) return null;

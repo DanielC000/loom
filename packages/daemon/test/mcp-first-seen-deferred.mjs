@@ -58,7 +58,7 @@ const orchMcp = {
 };
 const app = await buildServer({
   db,
-  pty: { markMcpSeen: () => true, recordMcpRouterSeen: () => {}, recordMcpInitializeCompleted: () => {}, ...ptyAuth },
+  pty: { markMcpSeen: () => true, recordMcpRouterSeen: () => {}, recordMcpConnected: () => {}, ...ptyAuth },
   sessions: { onOrchestrationMcpFirstSeen: () => { firstSeen++; } },
   mcp: stub, orchMcp,
   platformMcp: stub, auditMcp: stub, userAuditMcp: stub, setupMcp: stub, operatorMcp: stub, runMcp: stub,

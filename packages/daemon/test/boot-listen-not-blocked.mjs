@@ -89,6 +89,8 @@ const TIMER_SLACK_MS = 50;
   const reconcileCalls = findMethodCalls("reconcileOrchestrationOnBoot");
   const runsCalls = findMethodCalls("reconcileRunsOnBoot");
 
+  // Card c62544fa: nothing else fails if the call that arms the loop-lag line goes missing.
+  check("(1) src/index.ts arms the loop-lag warning (startLoopLagWarning())", /^\s*startLoopLagWarning\(\);/m.test(srcText));
   check("(1) src/index.ts binds the port (app.listen( or startGatewayListeners()", listenCalls.length > 0);
   check("(1) src/index.ts calls sessions.reconcileOrchestrationOnBoot( exactly once", reconcileCalls.length === 1);
   check("(1) src/index.ts calls sessions.reconcileRunsOnBoot( exactly once", runsCalls.length === 1);

@@ -6306,13 +6306,16 @@ export class OrchestrationMcpRouter {
           "isn't committed), `\"clean\"`, or `\"undetermined\"` (git status unreadable; never read as clean). " +
           "`scratchRootBytes`/`scratchRootOverCeiling`: the shared per-session scratch root's " +
           "(`~/.loom/tmp/scratch`) on-disk footprint and whether it exceeds a WARN-only ceiling (nothing is " +
-          "evicted for it); a fresh uncached walk on every call. `scratchGcSweep`: the scratch GC's LAST-pass " +
+          "evicted for it). Never measured by this call: it reads the last result of a background walk that a " +
+          "call starts, not in the first minutes after a boot, so call again later. `null` = not measured yet " +
+          "(never read it as 0 or as under the ceiling); `scratchRootMeasuredAt` says when; " +
+          "`scratchRootTruncated` = the walk hit a limit and the sizes are partial. `scratchGcSweep`: the scratch GC's LAST-pass " +
           "outcome (it runs once after boot and then on every periodic sweep tick; `not-started`/`in-progress`/" +
-          "`completed`/`failed`, with `scanned`/`reaped`/`wedged` once settled), telling a sweep that reaped 0 " +
+          "`completed`/`failed`, with `scanned`/`reaped`/`wedged` once settled, and `keptOnDoubt` / `transcriptArmSkipped` (an error code or `EMPTY`: no claude dir was removed for a missing transcript) from the last pass that ran that arm), telling a sweep that reaped 0 " +
           "from one that threw. `scratchLargestDirs`: the largest " +
           "scratch dirs, `{id, bytes, ageDays, resumability}`, naming WHICH dir drives the total. " +
           "`resumability` is the transcript-gone arm's classification (`\"no-row\"`/`\"live\"`/`\"no-engine-id\"`/" +
-          "`\"resumable\"`/`\"unresumable\"`). A `\"resumable\"` dir is no longer exempt: once its session has " +
+          "`\"resumable\"`/`\"unresumable\"`/`\"unknown\"`, the last when the transcripts could not be read). A `\"resumable\"` dir is no longer exempt: once its session has " +
           "been idle past the platform retention (`sessionFileRetentionDays`, default 30 days; 0 disables) it " +
           "is also removed, unless the session is a standing role (manager/platform/setup/assistant), a plain " +
           "role-less session, live, protected from crash recovery, or a parked worker with an open card; a no-row dir is never removed. " +

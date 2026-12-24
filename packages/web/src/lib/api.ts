@@ -1278,7 +1278,7 @@ export const api = {
   // Epic 2c-2 — the daemon's npm "update available" status (read-only, polled into the banner).
   updateStatus: (signal?: AbortSignal) => get<UpdateStatus>("/api/update-status", signal),
   // Card e98bf784 — the served `assets/index-<hash>.js` filename, for the stale-tab reload notice. The
-  // CHEAP read: deliberately NOT /api/deploy-status, which costs a recursive disk walk plus a git call.
+  // CHEAP read: deliberately NOT /api/deploy-status, which costs git calls and disk reads.
   webBundle: (signal?: AbortSignal) => get<{ webBundle: string | null }>("/api/web-bundle", signal),
   // Epic 2c-2 — trigger the self-update (stop→install→start). Loopback-only + packaged-only on the daemon
   // (a source daemon 409s); NOT an agent MCP tool — same trust boundary as /internal/shutdown. The daemon

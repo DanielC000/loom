@@ -89,7 +89,7 @@ const taskRouter = {
 };
 const app = await buildServer({
   db,
-  pty: { markMcpSeen: () => false, recordMcpRouterSeen: () => {}, recordMcpInitializeCompleted: (sid, router) => completed.push(`${sid}:${router}`), ...ptyAuth },
+  pty: { markMcpSeen: () => false, recordMcpRouterSeen: () => {}, recordMcpConnected: (sid, router) => completed.push(`${sid}:${router}`), ...ptyAuth },
   sessions: stub, mcp: taskRouter, orchMcp: new OrchestrationMcpRouter(db, {}),
   platformMcp: stub, auditMcp: stub, userAuditMcp: stub, setupMcp: stub, operatorMcp: stub, runMcp: stub,
   control: stub, usageStatus: stub, requestShutdown: () => {},
@@ -184,14 +184,14 @@ await app.close();
   Date.now = () => realNow() + 60_000; // a minute later, on a controlled clock — no wall-clock wait
   try { host.stampMcpConnectAnchor("W"); host.deliverHook("W", { hook_event_name: "SessionStart", session_id: "eng-W" }); } finally { Date.now = realNow; } // a re-fired SessionStart
   check("(C) the clock is stamped once (a later SessionStart never moves it)", host.getMcpConnectCheck("W").anchorAt === anchor);
-  check("(C) nothing completed yet", host.getMcpConnectCheck("W").initCompletedRouters.length === 0);
-  host.recordMcpInitializeCompleted("W", "task");
-  host.recordMcpInitializeCompleted("W", "task");
-  check("(C) a completed initialize is recorded once per router", JSON.stringify(host.getMcpConnectCheck("W").initCompletedRouters) === JSON.stringify(["task"]));
-  host.recordMcpInitializeCompleted("nobody", "task"); // unknown session: harmless
+  check("(C) nothing completed yet", host.getMcpConnectCheck("W").connectedRouters.length === 0);
+  host.recordMcpConnected("W", "task");
+  host.recordMcpConnected("W", "task");
+  check("(C) a connected router is recorded once", JSON.stringify(host.getMcpConnectCheck("W").connectedRouters) === JSON.stringify(["task"]));
+  host.recordMcpConnected("nobody", "task"); // unknown session: harmless
   host.spawn(so("W", "worker", { resumeId: "eng-W2" })); // a respawn (resume/recycle shape): a fresh judgement
   const c2 = host.getMcpConnectCheck("W");
-  check("(C) a respawn resets the clock, the completed set and the generation", c2.anchorAt === null && c2.initCompletedRouters.length === 0 && c2.generation !== c0.generation);
+  check("(C) a respawn resets the clock, the completed set and the generation", c2.anchorAt === null && c2.connectedRouters.length === 0 && c2.generation !== c0.generation);
   // A non-SessionStart FIRST hook (SessionStart missed) also proves the engine is past boot and starts the clock.
   host.spawn(so("H", "worker"));
   host.markReady("H");

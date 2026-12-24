@@ -31,6 +31,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { waitUntil } from "./_wait.mjs";
 
 let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
@@ -38,6 +39,12 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
 const tmpHome = path.join(os.tmpdir(), `loom-scgc-outcome-${Date.now()}-${process.pid}`);
 fs.mkdirSync(tmpHome, { recursive: true });
 process.env.LOOM_HOME = tmpHome;
+// The sweep looks a second time, directly, before it deletes for a missing transcript: give it fixture roots that
+// exist (and hold nothing), never the real ones. An absent root would read as "could not look".
+process.env.CLAUDE_CONFIG_DIR = path.join(tmpHome, "claude-fixture");
+process.env.CODEX_HOME = path.join(tmpHome, "codex-fixture");
+fs.mkdirSync(path.join(process.env.CLAUDE_CONFIG_DIR, "projects"), { recursive: true });
+fs.mkdirSync(path.join(process.env.CODEX_HOME, "sessions"), { recursive: true });
 
 const { requireHermeticEnv } = await import("./_guard.mjs");
 requireHermeticEnv();
@@ -119,6 +126,7 @@ async function waitForSettle(timeoutMs = 5000) {
   check('2 immediately after the (synchronous, fire-and-forget) call, state is "in-progress" — never a fabricated completed/zero while genuinely still running', midFlight.state === "in-progress");
   check("2 the in-progress record carries a startedAt timestamp", midFlight.state === "in-progress" && typeof midFlight.startedAt === "string" && midFlight.startedAt.length > 0);
 
+  await waitUntil(() => typeof releaseRemoveDir === "function", { label: "the held removal to start" });
   releaseRemoveDir();
   const settled = await waitForSettle();
   check('2 it later settles to "completed" once the held removal resolves', settled.state === "completed");
@@ -206,7 +214,7 @@ async function waitForSettle(timeoutMs = 5000) {
   __resetScratchGcSweepOutcomeForTest();
   const notStartedStatus = buildServedStatus(db);
   check('5 served_status.scratchGcSweep reflects "not-started" before any boot sweep has run', notStartedStatus.scratchGcSweep.state === "not-started");
-  check("5 served_status still carries scratchRootBytes/scratchRootOverCeiling alongside it (unchanged, additive)", typeof notStartedStatus.scratchRootBytes === "number" && typeof notStartedStatus.scratchRootOverCeiling === "boolean");
+  check("5 served_status still carries scratchRootBytes/scratchRootOverCeiling alongside it (unchanged, additive)", "scratchRootBytes" in notStartedStatus && "scratchRootOverCeiling" in notStartedStatus);
 
   const id = randomUUID();
   const engineId = randomUUID();

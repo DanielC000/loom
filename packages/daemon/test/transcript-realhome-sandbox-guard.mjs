@@ -88,7 +88,7 @@ let failures = 0;
 const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label}`); if (!cond) failures++; };
 
 const TRANSCRIPT_FN_NAMES = new Set([
-  "engineTranscriptPath", "resolveTranscriptFile", "engineTranscriptExists", "listAllTranscriptIds",
+  "engineTranscriptPath", "resolveTranscriptFile", "engineTranscriptExists", "listAllTranscriptIdsAsync", "lookForClaudeTranscript",
 ]);
 
 // Judgment-curated, one-line reason each, confirmed by reading the file (never copied from a prior

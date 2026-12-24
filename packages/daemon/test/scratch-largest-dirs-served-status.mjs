@@ -24,7 +24,7 @@ import "./_guard.mjs"; // prod-guard: arms the Db backstop (sets LOOM_TEST=1; se
 //       back from buildServedStatus() byte-for-byte unchanged — if the read path performed its own walk,
 //       it would instead return the REAL (different) on-disk state, not the fabricated one.
 //   (4) kickScratchLargestDirsRefresh's throttle floor itself: a fresh cached computedAt blocks the real
-//       walk from starting at all (proven via a spy on measureScratchRootDirSizes's own tell —
+//       walk from starting at all (proven via a spy on measureScratchRoot's own tell —
 //       db.getSession call count, since the real walk's classification step is the first thing that
 //       touches the db); a stale computedAt does not block it.
 //
@@ -41,6 +41,12 @@ const check = (label, cond) => { console.log(`${cond ? "PASS" : "FAIL"}  ${label
 const tmpHome = path.join(os.tmpdir(), `loom-sld-status-${Date.now()}-${process.pid}`);
 fs.mkdirSync(tmpHome, { recursive: true });
 process.env.LOOM_HOME = tmpHome;
+// The sweep looks a second time, directly, before it deletes for a missing transcript: give it fixture roots that
+// exist (and hold nothing), never the real ones. An absent root would read as "could not look".
+process.env.CLAUDE_CONFIG_DIR = path.join(tmpHome, "claude-fixture");
+process.env.CODEX_HOME = path.join(tmpHome, "codex-fixture");
+fs.mkdirSync(path.join(process.env.CLAUDE_CONFIG_DIR, "projects"), { recursive: true });
+fs.mkdirSync(path.join(process.env.CODEX_HOME, "sessions"), { recursive: true });
 
 const { requireHermeticEnv } = await import("./_guard.mjs");
 requireHermeticEnv();
@@ -54,6 +60,7 @@ const {
   getCachedScratchLargestDirs,
   __resetScratchLargestDirsCacheForTest,
   __setScratchLargestDirsCacheForTest,
+  __setScratchWalkMinUptimeForTest,
   SCRATCH_LARGEST_DIRS_N,
 } = await import("../dist/sessions/scratch-largest-dirs.js");
 
@@ -88,17 +95,12 @@ function insertSessionRow({ id, engineSessionId, processState, lastActivity, har
 try {
   // ===================== (1) before any refresh — honest initial value =====================
   __resetScratchLargestDirsCacheForTest();
+  __setScratchWalkMinUptimeForTest(0); // the boot delay itself is covered by served-status-no-sync-walk.mjs
   const beforeStatus = buildServedStatus(db);
   check("(1) before any refresh: scratchLargestDirs is an empty array, never fabricated", Array.isArray(beforeStatus.scratchLargestDirs) && beforeStatus.scratchLargestDirs.length === 0);
-  // `buildServedStatus` ALSO fire-and-forgets its OWN background `kickScratchLargestDirsRefresh` on this
-  // same call (never awaited) — with an empty scratch root at this instant, that refresh's synchronous
-  // body (no `await` inside it before `cached = result`) runs to completion against ZERO dirs, but the
-  // OUTER async function hasn't resolved its own `await run` yet, so `refreshInFlight` stays set until a
-  // microtask tick happens. Yield once here (same fix project-work-dir-served-status.mjs's own section
-  // (1)/(2) seam uses, for the identical reason) so that in-flight dedupe clears BEFORE section (2) below
-  // calls refreshScratchLargestDirs explicitly — otherwise that call's dedupe just returns THIS stale,
-  // zero-entries promise instead of starting a fresh walk against the dirs section (2) is about to create.
-  await new Promise((r) => setTimeout(r, 10));
+  // That call also kicked a background walk of the still-empty root. Join it (the in-flight dedupe returns
+  // the same promise), so section (2) below starts a fresh walk against the dirs it is about to create.
+  await refreshScratchLargestDirs(db, SCRATCH_LARGEST_DIRS_N, { transcriptIds: new Set() });
 
   // ===================== (2) real refresh: labels, ordering, N cap =====================
   const resumableClaudeId = randomUUID();       // 7000 bytes, 19d idle, resumable (claude)
@@ -176,30 +178,31 @@ try {
     !statusAfterFabrication.scratchLargestDirs.some((e) => e.id in byId));
 
   // ===================== (4) kickScratchLargestDirsRefresh's throttle floor =====================
-  let getSessionCalls = 0;
-  const realGetSession = db.getSession.bind(db);
-  db.getSession = (...args) => { getSessionCalls++; return realGetSession(...args); };
+  // A walk starts with a listing of the root, made before the kick returns, so it is counted at once.
+  let walksStarted = 0;
+  const realReaddir = fs.promises.readdir;
+  fs.promises.readdir = (p, ...rest) => { if (String(p) === SCRATCH_ROOT_DIR) walksStarted++; return realReaddir.call(fs.promises, p, ...rest); };
   try {
     // (4a) FRESH computedAt — the floor must block the kick entirely; the real walk's classification
     // step (which calls db.getSession) never starts.
     __setScratchLargestDirsCacheForTest({ entries: [{ id: "sentinel", bytes: 1, ageDays: 0, resumability: "no-row" }], computedAt: new Date().toISOString() });
-    getSessionCalls = 0;
+    walksStarted = 0;
     kickScratchLargestDirsRefresh(db);
-    check("(4a) FLOOR BLOCKS the kick while computedAt is fresh — db.getSession was never called", getSessionCalls === 0);
+    check("(4a) FLOOR BLOCKS the kick while computedAt is fresh — no walk was started", walksStarted === 0);
     check("(4a) ...and the cache is therefore still the untouched sentinel", getCachedScratchLargestDirs()[0]?.id === "sentinel");
 
     // (4b) STALE computedAt (6 minutes old, past the 5-minute floor) — the floor must NOT block.
     const staleComputedAt = new Date(Date.now() - 6 * 60 * 1000).toISOString();
     __setScratchLargestDirsCacheForTest({ entries: [{ id: "sentinel2", bytes: 1, ageDays: 0, resumability: "no-row" }], computedAt: staleComputedAt });
-    getSessionCalls = 0;
+    walksStarted = 0;
     kickScratchLargestDirsRefresh(db);
-    check("(4b) FLOOR DOES NOT BLOCK the kick once computedAt is stale — db.getSession WAS called", getSessionCalls > 0);
+    check("(4b) FLOOR DOES NOT BLOCK the kick once computedAt is stale — a walk WAS started", walksStarted === 1);
     await waitUntil(() => getCachedScratchLargestDirs()[0]?.id !== "sentinel2",
       { label: "the stale-triggered real walk to replace the sentinel" });
     check("(4b) ...and the sentinel was genuinely replaced by a real re-walk (the real 5 entries from (2) are back)",
       getCachedScratchLargestDirs().length === 5);
   } finally {
-    db.getSession = realGetSession;
+    fs.promises.readdir = realReaddir;
   }
 
   // Restore a realistic cache before this file exits, so a reader who extends it later doesn't inherit

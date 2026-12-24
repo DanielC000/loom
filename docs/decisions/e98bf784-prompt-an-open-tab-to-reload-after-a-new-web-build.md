@@ -16,7 +16,7 @@ The production `index.html` carries exactly one `<script type="module" src>`, po
 
 ### Why a new route rather than `GET /api/deploy-status`
 
-The card proposed reusing `/api/deploy-status`. It is not suitable, and `served-status.ts` says so itself: `buildServedStatus` does a recursive disk walk (`measureScratchRootBytes`) plus a git call (`skillAssetsGitStatus`) plus a full session list per request, and its own doc comment states it is "called on-demand … never polled on an interval".
+The card proposed reusing `/api/deploy-status`. It is not suitable, and `served-status.ts` says so itself: `buildServedStatus` does git calls and disk reads (`skillAssetsGitStatus` among them) plus a full session list per request, and its own doc comment states it is "called on-demand … never polled on an interval".
 
 `GET /api/web-bundle` returns `{ webBundle }` and nothing else. Both surfaces call one extracted helper, `currentWebBundle()`, so they cannot drift — the same by-construction guarantee card f26339d7 already demands of `served_status` and `/api/deploy-status`. `test/web-bundle-route.mjs` pins that agreement across a simulated rebuild, which is what makes it a real guarantee rather than a static equality that a cache would satisfy trivially.
 

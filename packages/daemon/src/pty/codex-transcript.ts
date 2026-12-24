@@ -1,3 +1,4 @@
+import { holdsNothing } from "./listed-entry.js";
 import fs from "node:fs";
 import path from "node:path";
 import { lineTimestamp, type TranscriptTurn, type TranscriptParseOpts } from "./adapter.js";
@@ -563,5 +564,31 @@ export function snapshotTranscript(cwd: string, conversationId: string, projectI
     return true;
   } catch {
     return false; // BEST-EFFORT — a snapshot failure must never disturb the exit path
+  }
+}
+
+/**
+ * Looks for ONE conversation's rollout in the live tree and the archive, and says "unknown" when any directory
+ * could not be read ({@link transcriptExists} skips those). The live root must be there; the archive may not be.
+ */
+export async function lookForCodexRollout(conversationId: string): Promise<"present" | "absent" | "unknown"> {
+  const under = async (dir: string, depth: number, mayBeMissing: boolean): Promise<boolean> => {
+    let names: string[];
+    try {
+      names = await fs.promises.readdir(dir);
+    } catch (e) {
+      const code = (e as NodeJS.ErrnoException).code;
+      if (mayBeMissing && (code === "ENOENT" || code === "ENOTDIR") && await holdsNothing(dir)) return false;
+      throw e; // unreadable, or a link whose target is away
+    }
+    if (depth === 0) return names.some((f) => rolloutFileNamesConversation(f, conversationId));
+    for (const name of names) if (await under(path.join(dir, name), depth - 1, true)) return true;
+    return false;
+  };
+  try {
+    const found = (await under(codexSessionsRoot(), 3, false)) || (await under(codexRolloutArchiveRoot(), 3, true));
+    return found ? "present" : "absent";
+  } catch {
+    return "unknown";
   }
 }

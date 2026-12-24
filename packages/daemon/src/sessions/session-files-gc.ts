@@ -25,7 +25,7 @@ export const SESSION_SCRATCH_GC_MAX_DIRS_PER_PASS = 300;
 /** One bounded timeout per log child (the enumeration child and the unlink child each get one). */
 const LOG_CHILD_LIST_TIMEOUT_MS = 30_000;
 const LOG_CHILD_UNLINK_TIMEOUT_MS = 60_000;
-/** The transcript-gone scratch arm needs a synchronous `~/.claude/projects` scan; run it at most this often. */
+/** The transcript-gone scratch arm lists the whole of `~/.claude/projects`; run it at most this often. */
 export const TRANSCRIPT_ARM_MIN_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
 /**
@@ -223,7 +223,7 @@ export interface SessionFilesGcDeps { logs?: SessionLogGcDeps; scratch?: Scratch
 
 export interface SessionFilesGcSummary {
   logs: SessionLogGcResult | null;
-  scratch: { scanned: number; reaped: number; reapedByAge: number; skippedLive: number; skippedWedged: number; deferredByCap: number; wedged: number } | null;
+  scratch: { scanned: number; reaped: number; reapedByAge: number; skippedLive: number; skippedWedged: number; deferredByCap: number; wedged: number; keptOnDoubt: number; transcriptArmSkipped?: string } | null;
   retentionDays: number;
 }
 
@@ -238,7 +238,7 @@ export async function runSessionFilesGcPass(
     retentionDays: number;
     protectedIds: ReadonlySet<string>;
     isPtyAlive: (id: string) => boolean;
-    /** False on ticks where the (synchronous-scan) transcript-gone scratch arm should be skipped. */
+    /** False on ticks where the (whole-listing) transcript-gone scratch arm should be skipped. */
     includeTranscriptArm: boolean;
     log?: (line: string) => void;
   },
@@ -267,13 +267,14 @@ export async function runSessionFilesGcPass(
     summary.scratch = {
       scanned: r.scanned, reaped: r.reaped.length, reapedByAge: r.reapedByAge.length,
       skippedLive: r.skippedLive, skippedWedged: r.skippedWedged, deferredByCap: r.deferredByCap, wedged: r.wedged.length,
+      keptOnDoubt: r.keptOnDoubt, ...(r.transcriptArmSkipped !== undefined ? { transcriptArmSkipped: r.transcriptArmSkipped } : {}),
     };
   }
   const l = summary.logs;
   const s = summary.scratch;
   (opts.log ?? console.log)(
     `[session-files-gc] retention=${opts.retentionDays}d logs: ${l ? `scanned ${l.scanned} sessions, removed ${l.removedFiles} files (${l.removedSessions} sessions), skipped live=${l.skippedLive} protected=${l.skippedProtected} young=${l.skippedYoung} no-row-young=${l.skippedNoRowYoung} wedged-before=${l.skippedWedged} changed=${l.skippedChanged}, deferred=${l.deferredByCap}, wedged=${l.wedged}, errors=${l.errors}` : "failed"}; `
-    + `scratch: ${s ? `scanned ${s.scanned} dirs, reaped ${s.reaped} (${s.reapedByAge} by age), skipped live=${s.skippedLive} wedged-before=${s.skippedWedged}, deferred=${s.deferredByCap}, wedged=${s.wedged}` : "failed"}`,
+    + `scratch: ${s ? `scanned ${s.scanned} dirs, reaped ${s.reaped} (${s.reapedByAge} by age), skipped live=${s.skippedLive} wedged-before=${s.skippedWedged}, deferred=${s.deferredByCap}, wedged=${s.wedged}, kept-on-doubt=${s.keptOnDoubt}${s.transcriptArmSkipped ? `, transcript-arm-skipped=${s.transcriptArmSkipped}` : ""}` : "failed"}`,
   );
   return summary;
 }
