@@ -389,10 +389,10 @@ function fakeArm(events) {
   // either constant, or a regression back to the round-2 formula (2×working-tree + 1×git-op, missing the
   // two hasConfiguredGitIdentitySync git-config reads), is caught here.
   const versionerCount = 4;
-  const expected = versionerCount * (VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS * 2 + VAULT_GIT_OP_TIMEOUT_MS * 3 + VAULT_FLUSH_JUDGE_BUDGET_MS) + FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS;
+  const expected = versionerCount * (VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS * 2 + VAULT_GIT_OP_TIMEOUT_MS * 10 + VAULT_FLUSH_JUDGE_BUDGET_MS) + FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS;
   check(
-    "[formula] computeFlushVaultsStepBudgetMs counts 2×working-tree (add, commit) + 3×git-op (status, " +
-    "2×git-config identity reads) + the repository judgement per vault, plus margin",
+    "[formula] computeFlushVaultsStepBudgetMs counts 2×working-tree (add, commit) + 10×git-op (status, " +
+    "2×git-config identity reads, the seven calls around add and commit) + the repository judgement per vault, plus margin",
     computeFlushVaultsStepBudgetMs(versionerCount) === expected,
   );
   const oldRound2Formula = versionerCount * (VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS * 2 + VAULT_GIT_OP_TIMEOUT_MS) + FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS;

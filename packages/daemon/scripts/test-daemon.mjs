@@ -1005,6 +1005,10 @@ const TEST_TIMEOUT_MS = 120_000;
 // splits did not stop the kills); the no-blanket-raise principle above stands. The nine 300s entries below
 // carrying "card a9119abf" are sized off in-suite max pass + tail, NOT off a solo-times-N factor.
 const TEST_TIMEOUT_OVERRIDES = {
+  // card 81ed9147: real git, three ways of committing per row. Solo maxima on one host, git 2.47/2.54/2.56.
+  "vault-commit-routes": 900_000, // 373s
+  "vault-commit-gc": 220_000, // 93s
+  "vault-commit-repo-config": 180_000, // 80s
   // card 6e50f704: many real-git worktrees each; measured solo once, one host: 162s, 94s, 87s, 76s, 69s
   "worktree-forward-confirm": 400_000,
   "worktree-forward-submodule-advice": 520_000, // many submodule worktrees and confirms; solo 231s once, one host

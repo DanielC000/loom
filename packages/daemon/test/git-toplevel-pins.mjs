@@ -229,12 +229,16 @@ await block("(7) the flush's limits and its budget", async () => {
   write(wt);
   syncCalls.length = 0;
   check("(7) the flush commits", v.flushSync() === true);
-  const asked = seen.filter((c) => c.args.includes("rev-parse"));
+  // `--revs-only` reads HEAD around the commit, at the ordinary plumbing limit: not a judgement question.
+  const asked = seen.filter((c) => c.args.includes("rev-parse") && !c.args.includes("--revs-only"));
   check(`(7) ${asked.length} rev-parse questions, each with the short limit (${[...new Set(asked.map((c) => c.timeout))]})`,
     asked.length >= 4 && asked.every((c) => c.timeout === ASK_NOW_TIMEOUT_MS));
-  const judging = asked.length + syncCalls.filter((c) => c.args[0] === "config").length;
+  const listed = seen.filter((c) => c.args.includes("--list"));
+  check(`(7) ${listed.length} config listings, each with the short limit`, listed.length >= 2 && listed.every((c) => c.timeout === ASK_NOW_TIMEOUT_MS));
+  const indexes = seen.filter((c) => c.args.includes("ls-files") && c.timeout === ASK_NOW_TIMEOUT_MS);
+  const judging = asked.length + listed.length + indexes.length + syncCalls.filter((c) => c.args[0] === "config").length;
   check(`(7) the budget holds the ${judging} questions`, judging * ASK_NOW_TIMEOUT_MS <= VAULT_FLUSH_JUDGE_BUDGET_MS);
-  check("(7) the budget is the 12 calls its comment counts", VAULT_FLUSH_JUDGE_BUDGET_MS === 12 * ASK_NOW_TIMEOUT_MS);
+  check("(7) the budget is the 21 calls its comment counts", VAULT_FLUSH_JUDGE_BUDGET_MS === 21 * ASK_NOW_TIMEOUT_MS);
   await v.stop();
 });
 

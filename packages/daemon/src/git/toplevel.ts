@@ -376,6 +376,7 @@ function linkedOut(gitDir: string, commonDir: string): { at: string; to: string 
   const written: [string, string[]][] = [
     [gitDir, ["HEAD"]],
     [gitDir, ["index"]],
+    [gitDir, ["COMMIT_EDITMSG"]],
     [gitDir, ["logs", "HEAD"]],
     [commonDir, ["packed-refs"]],
     [commonDir, ["reftable"]],

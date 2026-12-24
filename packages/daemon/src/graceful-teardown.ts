@@ -121,11 +121,14 @@ export const FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS = 30_000;
  * worst-case bound must count every call that can independently run to its own ceiling, not just the
  * fast ones.
  *
+ * Card 81ed9147 added seven more calls at that same ceiling around `add` and `commit` (two index listings,
+ * the moved-nested-repository listing, `HEAD` twice, `MERGE_HEAD` and the staged diff), hence ten.
+ *
  * @decision 347b3584 — never hardcode this figure (or a "looks big enough" literal) at either call site;
  * always call this, so a future change to either versioner.ts constant is automatically reflected here.
  */
 export function computeFlushVaultsStepBudgetMs(versionerCount: number): number {
-  return versionerCount * (VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS * 2 + VAULT_GIT_OP_TIMEOUT_MS * 3 + VAULT_FLUSH_JUDGE_BUDGET_MS) + FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS;
+  return versionerCount * (VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS * 2 + VAULT_GIT_OP_TIMEOUT_MS * 10 + VAULT_FLUSH_JUDGE_BUDGET_MS) + FLUSH_VAULTS_STEP_BUDGET_MARGIN_MS;
 }
 
 const MAX_STEP_NAME_BYTES = 64;

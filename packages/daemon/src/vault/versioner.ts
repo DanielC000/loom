@@ -9,9 +9,16 @@ import type { Db } from "../db.js";
 import { LOOM_HOME, WORKTREES_DIR } from "../paths.js";
 import { validateVaultPath, isUnsafeToCanonicalize, canonicalizeForContainment } from "../projects/vault-path.js";
 import { comparisonKey } from "../projects/repos.js";
-import { withTimeout, boundedSimpleGit, localReadGitEnv, readOnlyGitEnv, isNotAGitRepositoryError, stripRepoLocationEnv, killableCanonicalRaw, treeDeathUnconfirmed, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, resolveGitIdentityFallbackArgs, buildGitIdentityFallbackEnv, isGitIdentityUnresolvedError } from "../git/bounded.js";
+import { withTimeout, boundedSimpleGit, localReadGitEnv, readOnlyGitEnv, isNotAGitRepositoryError, stripRepoLocationEnv, deleteEnvKeys, killableCanonicalRaw, treeDeathUnconfirmed, resolveGitBinaryForSpawn, FALLBACK_GIT_IDENTITY, resolveGitIdentityFallbackArgs, buildGitIdentityFallbackEnv, isGitIdentityUnresolvedError } from "../git/bounded.js";
 import { assertRepoNotQuarantined, enterMergeQuarantine, clearMergeQuarantineByToken, unconfirmedKillReason } from "../git/merge-quarantine.js";
 import { isSharedVaultRoot, canonicalSharedRootKey } from "./shared-roots.js";
+import { judgeRepoConfig, parseConfigListing, repoConfigRefusalText, REPO_CONFIG_LIST_ARGS } from "./repo-config.js";
+import { HOOK_EVENTS_OFF, NO_NETWORK_CONFIG, withoutNetwork } from "../git/no-programs.js";
+import {
+  gitlinks, unmovedRepos, stageArgsAround, stagedArgs, CHANGED_ARGS,
+  HEAD_ARGS, MERGE_HEAD_ARGS, NESTED_LIST_ARGS, NESTED_STATUS_FLAG, UNMERGED_ARGS,
+} from "./nested-repos.js";
+import { packVault } from "./pack.js";
 import { findDotGitRoot, locateDotGit, dotGitSteps, deniedOnlyByBareSteps, judge, judgeNow, ASK_NOW_TIMEOUT_MS, quoteInertPath, inertText, redirectRemedy, samePathOnDisk, compareOnDisk, atOrUnderOnDisk, DiskView, plainCommonDir, commonDirOf, otherCommonDir, type CommonDirAnswer, lostWorktreeHead,untrustedToplevelText,type GitAsk, type Judging, type Sameness } from "../git/toplevel.js";
 import { canonicalRepoLockKey, withCanonicalIndexLock, RepoQuarantinedError, CanonicalIndexLockPresentError, resolveGitToplevelSync, readGitPointerFileSync } from "../git/repo-lock.js";
 
@@ -57,8 +64,9 @@ export const VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS = 5 * 60_000;
  *  `ASK_NOW_TIMEOUT_MS` limit): for a vault refused earlier, is-inside, toplevel, the submodule setting, two
  *  more settings or the common dir, and `init`; then the submodule setting, the common dir and, before the
  *  commit, the submodule setting again. Each of those three judgements also asks `refStorage` of a config
- *  that mentions it. */
-export const VAULT_FLUSH_JUDGE_BUDGET_MS = 12 * ASK_NOW_TIMEOUT_MS;
+ *  that mentions it. Each of the three also lists the repository's config and its index, and asks the common
+ *  dir for a config that sets `lfs.storage`. */
+export const VAULT_FLUSH_JUDGE_BUDGET_MS = 21 * ASK_NOW_TIMEOUT_MS;
 
 /** @decision 227d9f0b — never copy this as a raw ms literal; always derive from the imported
  *  VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS, and never lower the margin — see the decision record. */
@@ -330,12 +338,22 @@ const VAULT_GIT_SAFETY_HOOKS_PATH = os.devNull;
 /** @decision ffe98495 — never scope `commit.gpgsign=false`/`safe.bareRepository=explicit` to only the
  *  commit branch; they belong here, unconditionally, same as hooksPath/fsmonitor. Vault commits are
  *  automated notes snapshots — gpgsign is FORCED off, not merely left at its default. */
-const VAULT_GIT_SAFETY_CONFIG: string[] = [
+const VAULT_GIT_BASE_CONFIG: string[] = [
   `core.hooksPath=${VAULT_GIT_SAFETY_HOOKS_PATH}`,
   "core.fsmonitor=false",
   "commit.gpgsign=false",
   "safe.bareRepository=explicit",
+  // @decision 81ed9147 — `core.hooksPath` does not stop a config-based hook (`hook.<name>.command`): keep
+  //  these AND the by-name switches of `judgeRepoConfig`; git 2.54 ignores the per-event form.
+  ...HOOK_EVENTS_OFF,
+  // @decision 81ed9147 — `git commit` replays recorded conflict resolutions through a repository's own
+  //  merge driver.
+  "rerere.enabled=false",
+  ...NO_NETWORK_CONFIG,
 ];
+// @decision 81ed9147 — every vault git call keeps BOTH: git's own cleanup deletes and writes through links in
+//  the git folder and runs repository settings. Only `vault/pack.ts`'s call goes without them.
+const VAULT_GIT_SAFETY_CONFIG: string[] = [...VAULT_GIT_BASE_CONFIG, "gc.auto=0", "maintenance.auto=false"];
 const VAULT_GIT_SAFETY_UNSAFE: SimpleGitOptions["unsafe"] = { allowUnsafeHooksPath: true, allowUnsafeFsMonitor: true };
 /** The `-c` argv form of {@link VAULT_GIT_SAFETY_CONFIG}, for `flushSync`'s raw `execFileSync("git", […])`
  *  spawns — it never goes through `boundedSimpleGit`, so it cannot pick up that constant's `config`
@@ -362,7 +380,7 @@ function boundedVaultGit(
   const timeoutMs = deps.timeoutMs ?? VAULT_GIT_OP_TIMEOUT_MS;
   const git = deps.gitFactory
     ? deps.gitFactory(repoPath, timeoutMs, env)
-    : boundedSimpleGit(repoPath, timeoutMs, env, undefined, VAULT_GIT_SAFETY_UNSAFE, VAULT_GIT_SAFETY_CONFIG);
+    : boundedSimpleGit(repoPath, timeoutMs, env ?? withoutNetwork(localReadGitEnv(process.env, {})), undefined, VAULT_GIT_SAFETY_UNSAFE, VAULT_GIT_SAFETY_CONFIG);
   return { git, timeoutMs };
 }
 
@@ -372,7 +390,7 @@ function boundedVaultGit(
 function messageClassifiedProbeEnv(): Record<string, string | undefined> {
   const env = localReadGitEnv(process.env, { LC_ALL: "C", LANGUAGE: "C" });
   stripRepoLocationEnv(env);
-  return env;
+  return withoutNetwork(env);
 }
 
 /**
@@ -382,10 +400,11 @@ function messageClassifiedProbeEnv(): Record<string, string | undefined> {
  * {@link boundedVaultGitAtConfirmedRoot}'s own doc for why it also strips the transport env-var family.
  */
 function pinnedVaultGitEnv(confirmedRoot: string): Record<string, string | undefined> {
-  return readOnlyGitEnv(process.env, {
+  // No call in this module pushes or fetches: a push for the owner goes through `git/writer.ts`.
+  return withoutNetwork(readOnlyGitEnv(process.env, {
     GIT_DIR: path.join(confirmedRoot, ".git"),
     GIT_WORK_TREE: confirmedRoot,
-  });
+  }));
 }
 
 /** @decision 2267e8fa — `resolveGitIdentityFallbackArgs`'s `makeProbeGit` for `commitVault`. Never reuse
@@ -411,12 +430,28 @@ function identityProbeVaultGit(
 function boundedVaultGitAtConfirmedRoot(
   confirmedRoot: string,
   deps: VaultGitDeps,
+  hookOff: string[] = [],
 ): { git: BoundedVaultGit; timeoutMs: number } {
   const timeoutMs = deps.timeoutMs ?? VAULT_GIT_OP_TIMEOUT_MS;
   const pinnedEnv = pinnedVaultGitEnv(confirmedRoot);
   const makeGit = deps.gitFactory
-    ?? ((p, ms) => boundedSimpleGit(p, ms, pinnedEnv, undefined, VAULT_GIT_SAFETY_UNSAFE, VAULT_GIT_SAFETY_CONFIG));
+    ?? ((p, ms) => boundedSimpleGit(p, ms, pinnedEnv, undefined, VAULT_GIT_SAFETY_UNSAFE, [...VAULT_GIT_SAFETY_CONFIG, ...hookOff]));
   return { git: makeGit(confirmedRoot, timeoutMs), timeoutMs };
+}
+
+/** The one call that leaves git's cleanup on, after {@link commitVault} committed. Never from `flushSync`:
+ *  a shutdown does not wait for a repack. A worktree on an unplugged drive must keep its git data. */
+async function packAfterCommit(confirmedRoot: string, hookOff: string[], deps: VaultGitDeps): Promise<void> {
+  const env = pinnedVaultGitEnv(confirmedRoot);
+  deleteEnvKeys(env, ["GIT_CONFIG"]);
+  const timeoutMs = deps.timeoutMs ?? VAULT_FLUSH_WORKING_TREE_TIMEOUT_MS;
+  const config = [...VAULT_GIT_BASE_CONFIG, ...hookOff, "gc.worktreePruneExpire=never"];
+  await packVault(confirmedRoot, (args) => {
+    const git = deps.gitFactory
+      ? deps.gitFactory(confirmedRoot, timeoutMs, env)
+      : boundedSimpleGit(confirmedRoot, timeoutMs, env, undefined, VAULT_GIT_SAFETY_UNSAFE, config);
+    return withTimeout(git.raw(args), timeoutMs, `git ${args[0]} (vault packing)`);
+  });
 }
 
 /**
@@ -1046,7 +1081,7 @@ function refuseUnrecognizedAncestorRoot(
 /** Why the vault committer will not act on git's answer for a folder. `unchecked` is git or the disk failing
  *  to answer: it becomes a durable event only when it lasts. The other two are one at once. */
 export interface VaultGitRefusal {
-  kind: "redirected" | "foreign-git-dir" | "unchecked";
+  kind: "redirected" | "foreign-git-dir" | "unchecked" | "repo-config";
   message: string;
   /** What is wrong, independent of which folder under the `.git` was asked about: one episode per cause. */
   cause: string;
@@ -1102,6 +1137,73 @@ function vaultProbe(dir: string, deps: VaultGitDeps): VaultProbe {
       later: () => withTimeout(git.revparse(["--path-format=absolute", "--git-common-dir"]), timeoutMs, "git rev-parse --git-common-dir (vault probe)"),
     },
   };
+}
+
+/** `judged`: no refusal, and `hookOff` holds the settings every following git call must carry. `promisor`:
+ *  a partial clone, whose missing objects are not fetched here. */
+type RepoConfigVerdict = { refusal: VaultGitRefusal } | { refusal: null; hookOff: string[]; promisor: boolean };
+
+/** git's words when it needs an object a partial clone does not hold and may not fetch it. */
+function isMissingObjectError(err: unknown): boolean {
+  const text = `${(err as Error)?.message ?? err} ${(err as { stderr?: unknown })?.stderr ?? ""}`;
+  return /lazy fetching disabled|bad (tree |blob )?object|unable to read|could not fetch|missing (blob|tree)|transport '[^']*' not allowed/i.test(text);
+}
+
+function missingObjectRefusal(root: string): VaultGitRefusal {
+  return {
+    kind: "repo-config",
+    cause: `partial clone lacks an object ${root}`,
+    message: `${quoteInertPath(root)} is a partial clone and git needs an object it does not hold. Loom does not download for a vault: fetch the missing data once, and committing resumes.`,
+  };
+}
+
+/**
+ * May git run a clean on this repository's files? Asked of every root Loom is about to commit, before the
+ * first git call that reads file content (`status`, `add`). A listing that cannot be read refuses.
+ *
+ * @decision 81ed9147 — never skip this for a shutdown or an "only unchecked before" vault: unlike the
+ *  discovery judgement, nothing downstream stops a planted program.
+ */
+function* repoConfigSteps(root: string, deps: VaultGitDeps): Judging<RepoConfigVerdict> {
+  // No `.git`: nothing of the repository's own to read (a `git init` that follows writes none of these keys).
+  if (!fs.existsSync(path.join(root, ".git"))) return { refusal: null, hookOff: [], promisor: false };
+  // `git config` alone honours GIT_CONFIG: left in, it would list another file than the one `add` reads.
+  const env = pinnedVaultGitEnv(root);
+  deleteEnvKeys(env, ["GIT_CONFIG"]);
+  const timeoutMs = deps.timeoutMs ?? VAULT_GIT_OP_TIMEOUT_MS;
+  const run = (args: string[]): string => (deps.flushExecFileSyncImpl ?? execFileSync)(
+    resolveGitBinaryForSpawn(), [...VAULT_GIT_SAFETY_ARGS, ...args], { cwd: root, env, stdio: "pipe", timeout: ASK_NOW_TIMEOUT_MS },
+  ).toString();
+  const ask = (args: string[], label: string): GitAsk<string> => ({
+    now: () => run(args),
+    later: () => {
+      const git = deps.gitFactory
+        ? deps.gitFactory(root, timeoutMs, env)
+        : boundedSimpleGit(root, timeoutMs, env, undefined, VAULT_GIT_SAFETY_UNSAFE, VAULT_GIT_SAFETY_CONFIG);
+      return withTimeout(git.raw(args), timeoutMs, label);
+    },
+  });
+  try {
+    const entries = parseConfigListing(yield ask(REPO_CONFIG_LIST_ARGS, "git config --list (vault repo config)"));
+    let commonDir = "";
+    if (entries.some((e) => e.key === "lfs.storage")) {
+      commonDir = ((yield ask(["rev-parse", "--path-format=absolute", "--git-common-dir"], "git rev-parse --git-common-dir (vault repo config)")) as string).replace(/[\r\n]+$/, "");
+      if (!commonDir) return { refusal: uncheckedVaultGit(root, "git named no git folder") };
+    }
+    const { refused, hookOff, promisor } = judgeRepoConfig(entries, root, () => commonDir);
+    if (refused.length > 0) return { refusal: { kind: "repo-config", ...repoConfigRefusalText(root, refused) } };
+    // @decision 81ed9147 — a nested repository whose name did not decode looks absent and `add` would enter it.
+    if (gitlinks(yield ask(NESTED_LIST_ARGS, "git ls-files (vault nested repositories)")).undecodable) {
+      return { refusal: { kind: "repo-config", cause: `undecodable nested repository ${root}`, message: `Loom cannot read the name of a nested repository in ${quoteInertPath(root)} (it is not valid UTF-8), so it does not commit there. Rename that folder.` } };
+    }
+    return { refusal: null, hookOff, promisor };
+  } catch (e) {
+    // A git that cannot list scopes never will: say so at once, not after a streak of "could not check".
+    if (/unknown option\W+show-scope/.test(`${(e as Error)?.message ?? e} ${(e as { stderr?: unknown })?.stderr ?? ""}`)) {
+      return { refusal: { kind: "repo-config", cause: "git too old", message: `git is too old for Loom to check the config of ${quoteInertPath(root)} (it needs git 2.26 or later), so nothing is committed there. Update git.` } };
+    }
+    return { refusal: uncheckedVaultGit(root, e) };
+  }
 }
 
 /**
@@ -1404,6 +1506,9 @@ export async function commitVault(
           refuseCodeRepoCollision(rootCollision.unchecked ? noteAs : vaultPath, root, rootCollision, "commit_vault");
           return { committed: false, blockedReason: "code-repo-collision" };
         }
+        // Not committed from here, but a clean answer would clear the root versioner's open refusal.
+        const rootConfig = await judge(repoConfigSteps(rootCanon.value, deps));
+        if (rootConfig.refusal) return refuse(rootConfig.refusal);
         note(null);
         return { committed: false };
       }
@@ -1416,14 +1521,30 @@ export async function commitVault(
   // @decision e96aebf2 — judge again right before `add` and right before `commit`, ownership included: the
   // `.git` can change while the lock is waited for or a long add runs.
   const rejudge = async (): Promise<CommitVaultResult | null> => {
-    const ctx = await resolveVaultRepoContext(confirmedRoot, deps);
+    const ctx = await resolveVaultRepoContext(confirmedRoot, deps, false);
     if (ctx.refusal) return refuse(ctx.refusal);
     // The `.git` went away or another one appeared above: not the root this call was confirmed for.
     const now = canonicalizeForContainment(ctx.commitPath);
     // @decision e96aebf2 — git data lying elsewhere is judged afresh: a drive that came back is asked again.
     if (gitDataElsewhere(confirmedRoot)) dead.clear();
-    return now.ok && comparisonKey(now.value) === comparisonKey(confirmedRoot) ? refuseCollision() : { committed: false };
+    if (!now.ok || comparisonKey(now.value) !== comparisonKey(confirmedRoot)) return { committed: false };
+    return refuseCollision() ?? configGate();
   };
+
+  // @decision 81ed9147 — judged before every git call that reads file content: `status` runs a clean too.
+  // Never cache it; `hookOff` is what the calls after this answer must carry.
+  let hookOff: string[] = [];
+  let promisor = false;
+  const configGate = async (): Promise<CommitVaultResult | null> => {
+    const verdict = await judge(repoConfigSteps(confirmedRoot, deps));
+    if (verdict.refusal) return refuse(verdict.refusal);
+    hookOff = verdict.hookOff;
+    promisor = verdict.promisor;
+    return null;
+  };
+  // A partial clone's good answer is known only once git has read what it needed: noting it earlier would
+  // clear and re-file a missing-object refusal on every tick.
+  const settled = (result: CommitVaultResult): CommitVaultResult => { if (promisor) note(null); return result; };
 
   // @decision a09b81a0 — never cache this check; consult the live provider on every call so a runtime
   // repoPath rebind or a freshly created project is seen without a daemon restart.
@@ -1438,7 +1559,11 @@ export async function commitVault(
   };
   const collided = refuseCollision();
   if (collided) return collided;
-  if (!refusal && isRepo) note(null);
+  // Before the good answer is noted (it would clear an open repo-config refusal on every tick). A pending
+  // `afterProbe` refusal says more, and returns below.
+  const configured = afterProbe ? null : await configGate();
+  if (configured) return configured;
+  if (!refusal && isRepo && !promisor) note(null);
 
   // @decision 8d49c36c — key this check on the CONFIRMED governing root, never a raw/possibly-
   // nested caller argument; re-check again before the commit call below. The add/commit calls below may
@@ -1453,8 +1578,10 @@ export async function commitVault(
 
   // Every remaining call operates on the CONFIRMED, CANONICAL root — pin GIT_DIR/GIT_WORK_TREE to it,
   // never the raw vaultPath (see confirmedRoot's own definition above).
-  const { git: pinnedGit } = boundedVaultGitAtConfirmedRoot(confirmedRoot, { ...deps, timeoutMs: cheapTimeoutMs });
-  const { git: workGit } = boundedVaultGitAtConfirmedRoot(confirmedRoot, { ...deps, timeoutMs: workTreeTimeoutMs });
+  // Built at each use: they carry the latest gate's `hookOff`.
+  const pinned = (): BoundedVaultGit => boundedVaultGitAtConfirmedRoot(confirmedRoot, { ...deps, timeoutMs: cheapTimeoutMs }, hookOff).git;
+  const working = (): BoundedVaultGit => boundedVaultGitAtConfirmedRoot(confirmedRoot, { ...deps, timeoutMs: workTreeTimeoutMs }, hookOff).git;
+  const killableArgs = (): string[] => [...VAULT_GIT_SAFETY_ARGS, ...hookOff.flatMap((c) => ["-c", c])];
 
   if (!isRepo) {
     // @decision 306dd105 — belt-and-suspenders: before `git init`, also probe the ENCLOSING dir from
@@ -1496,7 +1623,7 @@ export async function commitVault(
     }
     if (afterProbe) return refuse(afterProbe);
     note(null);
-    await withTimeout(pinnedGit.init(), cheapTimeoutMs, "git init (vault commit)");
+    await withTimeout(pinned().init(), cheapTimeoutMs, "git init (vault commit)");
   }
 
   // Tracks the call in flight so the warn below names WHICH op hit its bound (mirrors flushSync's own
@@ -1525,8 +1652,11 @@ export async function commitVault(
       // module's own `git add .` can sweep pre-staged residue into an unattended commit exactly like
       // GitWriter.commit's `add -A` does, but nothing human reviews this path to warn structurally at.
       if (isRepo) {
+        // Again here: the lock may have been waited for.
+        const beforeStatus = await configGate();
+        if (beforeStatus) return beforeStatus;
         currentOp = { label: "git status (pre-add residue check)", timeoutMs: cheapTimeoutMs };
-        const preAddStatus = await withTimeout(pinnedGit.status(), cheapTimeoutMs, currentOp.label);
+        const preAddStatus = await withTimeout(pinned().status([NESTED_STATUS_FLAG]), cheapTimeoutMs, currentOp.label);
         const preExistingResidue = preAddStatus.files
           .filter((f) => f.index !== " " && f.index !== "?")
           .map((f) => f.path);
@@ -1549,31 +1679,47 @@ export async function commitVault(
       }
       const beforeAdd = await rejudge();
       if (beforeAdd) return beforeAdd;
-      currentOp = { label: "git add .", timeoutMs: workTreeTimeoutMs };
       // @decision bf11ac3f — merge-eligible (this vault IS a registered project's own repoPath too) goes
       // through the kill-confirmed path, never the plain withTimeout below — see the decision record.
-      if (mergeEligible) {
+      const killable = async (args: string[], label: string): Promise<void> => {
         try {
           await killableCanonicalRaw(
-            confirmedRoot, ["add", "."], workTreeTimeoutMs, currentOp.label,
+            confirmedRoot, args, workTreeTimeoutMs, label,
             killableVaultGitFactory(confirmedRoot, deps), pinnedVaultGitEnv(confirmedRoot), onTreeDeathSettled,
-            confirmedRoot, VAULT_GIT_SAFETY_ARGS,
+            confirmedRoot, killableArgs(),
           );
         } catch (e) {
-          quarantineOnUnconfirmedKill(e, currentOp.label);
+          quarantineOnUnconfirmedKill(e, label);
           throw e;
         }
+      };
+      const staging = async (args: string[], label: string): Promise<void> => {
+        currentOp = { label, timeoutMs: workTreeTimeoutMs };
+        if (mergeEligible) await killable(args, label);
+        else await withTimeout(working().raw(args), workTreeTimeoutMs, label);
+      };
+      const ask = async (args: string[], label: string): Promise<string> => {
+        currentOp = { label, timeoutMs: cheapTimeoutMs };
+        return withTimeout(pinned().raw(args), cheapTimeoutMs, label);
+      };
+      const { links } = gitlinks(await ask(NESTED_LIST_ARGS, "git ls-files (nested repositories)"));
+      const skip = links.length === 0 ? [] : unmovedRepos(confirmedRoot, links, await ask(CHANGED_ARGS, "git diff-files (moved nested repositories)"));
+      if (skip.length === 0) {
+        currentOp = { label: "git add .", timeoutMs: workTreeTimeoutMs };
+        if (mergeEligible) await killable(["add", "."], currentOp.label);
+        else await withTimeout(working().add("."), workTreeTimeoutMs, currentOp.label);
       } else {
-        await withTimeout(workGit.add("."), workTreeTimeoutMs, currentOp.label);
+        const around = stageArgsAround(skip, ["add"]);
+        try { await staging(around.args, "git add (around nested repositories)"); } finally { around.dispose(); }
       }
       currentOp = { label: "git status", timeoutMs: cheapTimeoutMs };
-      const status = await withTimeout(pinnedGit.status(), cheapTimeoutMs, currentOp.label);
-      if (status.files.length === 0) return { committed: false };
-      const skipped = await unstageOversizedFiles(pinnedGit, confirmedRoot, status.files, maxFileBytes, cheapTimeoutMs);
+      const status = await withTimeout(pinned().status([NESTED_STATUS_FLAG]), cheapTimeoutMs, currentOp.label);
+      if (status.files.length === 0) return settled({ committed: false });
+      const skipped = await unstageOversizedFiles(pinned(), confirmedRoot, status.files, maxFileBytes, cheapTimeoutMs);
       // NOTE: an unstaged file does NOT disappear from `git status` (it just reverts to untracked/modified),
       // so re-querying status here would still see it and wrongly think there's something left to commit.
       // Comparing counts against the ORIGINAL staged set is the correct "anything real left?" check.
-      if (skipped.length >= status.files.length) return { committed: false }; // everything staged was oversized — nothing left to commit
+      if (skipped.length >= status.files.length) return settled({ committed: false }); // everything staged was oversized — nothing left to commit
       currentOp = { label: "git commit", timeoutMs: workTreeTimeoutMs };
       // @decision ffe98495 — `--no-verify` on EVERY commit here, identity-fallback branch or not; belt-
       // and-suspenders on top of boundedVaultGit's hooksPath override (see that constant's own doc).
@@ -1591,14 +1737,21 @@ export async function commitVault(
         console.warn(`[vault-versioner] ${vaultPath} skipping commitVault (quarantined mid-call, after add) — ${recheck.reason}`);
         return { committed: false };
       }
-      const commitArgs = ["commit", "--no-verify", "-m", message];
+      // @decision 81ed9147 — never run `commit` with nothing to commit: it prints the long status, which
+      //  starts a git inside every nested repository. `--allow-empty` closes the gap after this check.
+      const headBefore = (await ask(HEAD_ARGS, "git rev-parse HEAD (before commit)")).trim();
+      if ((await ask(UNMERGED_ARGS, "git ls-files -u")) !== "") throw new Error("the index still has unmerged files, so nothing is committed");
+      const merging = (await ask(MERGE_HEAD_ARGS, "git rev-parse MERGE_HEAD")).trim() !== "";
+      if (!merging && (await ask(stagedArgs(headBefore), "git diff-index (anything staged)")) === "") return settled({ committed: false });
+      currentOp = { label: "git commit", timeoutMs: workTreeTimeoutMs };
+      const commitArgs = ["commit", "--no-verify", "--allow-empty", "-m", message];
       // @decision bf11ac3f — same kill-confirmed branching as the "git add ." call above.
       if (mergeEligible) {
         try {
           await killableCanonicalRaw(
             confirmedRoot, commitArgs, workTreeTimeoutMs, currentOp.label,
             killableVaultGitFactory(confirmedRoot, deps), { ...pinnedVaultGitEnv(confirmedRoot), ...identityEnv }, onTreeDeathSettled,
-            confirmedRoot, VAULT_GIT_SAFETY_ARGS,
+            confirmedRoot, killableArgs(),
           );
         } catch (e) {
           quarantineOnUnconfirmedKill(e, currentOp.label);
@@ -1606,15 +1759,17 @@ export async function commitVault(
         }
       } else {
         // @decision 2267e8fa (card 7b59e981) — a fresh one-off instance ONLY when a fallback is actually needed and no
-        // test gitFactory is in play (a test fake never receives env anyway) — `workGit` stays untouched
-        // (no `.env()` mutation), so the identity-less path is byte-identical to before this card.
+        // test gitFactory is in play (a test fake never receives env anyway) — `working()` is left
+        // without an `.env()` mutation.
         const commitGit = (Object.keys(identityEnv).length > 0 && !deps.gitFactory)
-          ? boundedSimpleGit(confirmedRoot, workTreeTimeoutMs, { ...pinnedVaultGitEnv(confirmedRoot), ...identityEnv }, undefined, VAULT_GIT_SAFETY_UNSAFE, VAULT_GIT_SAFETY_CONFIG)
-          : workGit;
+          ? boundedSimpleGit(confirmedRoot, workTreeTimeoutMs, { ...pinnedVaultGitEnv(confirmedRoot), ...identityEnv }, undefined, VAULT_GIT_SAFETY_UNSAFE, [...VAULT_GIT_SAFETY_CONFIG, ...hookOff])
+          : working();
         await withTimeout(commitGit.raw(commitArgs), workTreeTimeoutMs, currentOp.label);
       }
-      return { committed: true };
+      const headAfter = (await ask(HEAD_ARGS, "git rev-parse HEAD (after commit)")).trim();
+      return settled({ committed: headAfter !== headBefore });
     } catch (err) {
+      if (promisor && isMissingObjectError(err)) return refuse(missingObjectRefusal(confirmedRoot));
       // Closing the observability gap named above: before this fix a hung commit wedged the caller
       // forever with nothing in the logs; now it's bounded AND visible. Still rethrows — see this
       // function's own doc for why a bound expiry here stays a rejection rather than a swallowed `false`.
@@ -1639,9 +1794,14 @@ export async function commitVault(
   // @decision 70ce37f5 (round 2) — `confirmedRoot`, not raw vaultPath: this lock key must stay the SAME
   // frozen identity every other check in this call used, never a fresh re-walk of a possibly-moved
   // junction/case/device-form spelling.
+  // Outside the index lock: a repack does not touch the index and can take long.
+  const packed = async (result: CommitVaultResult): Promise<CommitVaultResult> => {
+    if (result.committed) await packAfterCommit(confirmedRoot, hookOff, deps);
+    return result;
+  };
   if (mergeEligible) {
     try {
-      return await withCanonicalIndexLock(confirmedRoot, runCommitSequence, { checkIndexLock: true });
+      return await packed(await withCanonicalIndexLock(confirmedRoot, runCommitSequence, { checkIndexLock: true }));
     } catch (err) {
       if (err instanceof RepoQuarantinedError) {
         console.warn(`[vault-versioner] ${vaultPath} skipping commitVault — ${err.message}`);
@@ -1660,7 +1820,7 @@ export async function commitVault(
       throw err;
     }
   }
-  return runCommitSequence();
+  return packed(await runCommitSequence());
 }
 
 /**
@@ -1677,11 +1837,12 @@ export async function commitVault(
  *  every subfolder of any plain repo, not just an Obsidian-Git-managed one. The `.obsidian/plugins/
  *  obsidian-git` marker is deterministic and cheap (one fs.existsSync); use that instead.
  */
-function resolveVaultRepoContext(vaultPath: string, deps: VaultGitDeps = {}): Promise<VaultRepoContext> {
-  return judge(contextSteps(vaultPath, deps));
+function resolveVaultRepoContext(vaultPath: string, deps: VaultGitDeps = {}, judgeConfig = true): Promise<VaultRepoContext> {
+  return judge(contextSteps(vaultPath, deps, judgeConfig));
 }
 
-function* contextSteps(vaultPath: string, deps: VaultGitDeps): Judging<VaultRepoContext> {
+/** `judgeConfig`: also judge the repository's own config, where the vault would be committed. */
+function* contextSteps(vaultPath: string, deps: VaultGitDeps, judgeConfig = true, dead?: Set<string>): Judging<VaultRepoContext> {
   const blocked = (refusal: VaultGitRefusal) => ({ commitPath: vaultPath, externallyManaged: false, refusal });
   // A folder that is not there (moved, unplugged) cannot be asked: git's own instance would throw on it.
   if (!fs.existsSync(vaultPath)) return blocked(uncheckedVaultGit(vaultPath, "the folder is not there"));
@@ -1702,11 +1863,15 @@ function* contextSteps(vaultPath: string, deps: VaultGitDeps): Judging<VaultRepo
   }
   const refusal = yield* discoverySteps(vaultPath, isRepo, root || null, probe.common);
   if (refusal) return blocked(refusal);
-  if (!root) return { commitPath: vaultPath, externallyManaged: false }; // no repo → we git-init it
-  const commitPath = path.resolve(root);
+  // No root: no repo → we git-init it (or git denies the folder's own `.git`, which the commit still uses).
+  const commitPath = root ? path.resolve(root) : vaultPath;
   // Obsidian-Git-managed → a real external auto-committer owns history; back off (no double-commit).
   const obsidianGitMarker = path.join(commitPath, ".obsidian", "plugins", "obsidian-git");
-  return { commitPath, externallyManaged: fs.existsSync(obsidianGitMarker) };
+  const ctx: VaultRepoContext = { commitPath, externallyManaged: root !== "" && fs.existsSync(obsidianGitMarker) };
+  // Only a vault that would be committed: a barred one has its own, better reason.
+  if (!judgeConfig || vaultWatchBar(vaultPath, ctx, dead)) return ctx;
+  const config = yield* repoConfigSteps(commitPath, deps);
+  return config.refusal ? blocked(config.refusal) : ctx;
 }
 
 interface VaultRepoContext { commitPath: string; externallyManaged: boolean; refusal?: VaultGitRefusal }
@@ -1765,7 +1930,8 @@ export async function resolveVaultGitTarget(vaultPath: string, deps: VaultGitDep
   // would otherwise surface as an uncaught rejection to this function's only caller (the companion
   // git-push capability, which does not wrap this call in a try/catch).
   if (!fs.existsSync(trimmed)) return { ok: false, reason: "no-repo" };
-  const ctx = await resolveVaultRepoContext(trimmed, deps);
+  // The push target runs no clean: the config judgement covers the automatic commit only.
+  const ctx = await resolveVaultRepoContext(trimmed, deps, false);
   if (isOperationalVaultDir(ctx.commitPath)) return { ok: false, reason: "operational-dir" };
   // @decision e96aebf2 — a push target is an outward write: never return one on an untrusted answer.
   if (ctx.refusal) return { ok: false, reason: "untrusted-git" };
@@ -2407,7 +2573,7 @@ export class VaultVersioner {
    */
   private rejudgeForFlush(stored: VaultGitRefusal, dead: Set<string>): boolean {
     const note = (r: VaultGitRefusal | null): void => noteVaultGitRefusal(this.vaultPath, r, "flush_sync", this.lockAlert?.projectId);
-    const ctx = judgeNow(contextSteps(this.vaultPath, this.gitDeps));
+    const ctx = judgeNow(contextSteps(this.vaultPath, this.gitDeps, true, dead));
     if (ctx.refusal) {
       note(ctx.refusal);
       // @decision e96aebf2 — a vault that only could not be checked, then and now, still gets its shutdown
@@ -2427,7 +2593,8 @@ export class VaultVersioner {
     return true;
   }
 
-  /** Whose `.git` this is, and whether a registered repo owns it. `null`: refused or not checkable, noted. */
+  /** Whose `.git` this is, whether a registered repo owns it, and what its config asks for. `null`: refused
+   *  or not checkable, noted. */
   private judgeForFlush(dead: Set<string>) {
     const dot = judgeNow(dotGitSteps(this.commitPath));
     if (dot.kind === "unchecked" || dot.kind === "foreign") {
@@ -2437,9 +2604,16 @@ export class VaultVersioner {
     // @decision a09b81a0 — re-check live on every flush (never cache): a project rebound onto this
     // commitPath AFTER start() must still be caught at shutdown, not just at boot.
     const collision = checkCodeRepoCollision(this.commitPath, dead);
-    if (!collision) return dot;
-    refuseCodeRepoCollision(collision.unchecked ? this.vaultPath : this.commitPath, this.commitPath, collision, "flush_sync");
-    return null;
+    if (collision) {
+      refuseCodeRepoCollision(collision.unchecked ? this.vaultPath : this.commitPath, this.commitPath, collision, "flush_sync");
+      return null;
+    }
+    const config = judgeNow(repoConfigSteps(this.commitPath, this.gitDeps));
+    if (config.refusal) {
+      noteVaultGitRefusal(this.vaultPath, config.refusal, "flush_sync", this.lockAlert?.projectId);
+      return null;
+    }
+    return { dot, promisor: config.promisor, safetyArgs: [...VAULT_GIT_SAFETY_ARGS, ...config.hookOff.flatMap((c) => ["-c", c])] };
   }
 
   flushSync(): boolean {
@@ -2451,8 +2625,9 @@ export class VaultVersioner {
       console.warn(`[vault-versioner] ${this.vaultPath} skipping shutdown flush — could not judge the vault again: ${(e as Error)?.message ?? e}`);
       return false;
     }
-    const dot = this.judgeForFlush(dead);
-    if (!dot|| isVaultAutoCommitPaused(this.commitPath)) return false;
+    const judged = this.judgeForFlush(dead);
+    if (!judged || isVaultAutoCommitPaused(this.commitPath)) return false;
+    const { dot, safetyArgs } = judged;
     // @decision f098fbd9 — flushSync runs raw `git add -A` at commitPath, so it needs its own ancestor check.
     if (isUnrecognizedAncestorRoot(this.vaultPath, this.commitPath)) {
       refuseUnrecognizedAncestorRoot(this.vaultPath, this.commitPath, "flush_sync", this.lockAlert?.projectId);
@@ -2478,14 +2653,15 @@ export class VaultVersioner {
     // bound (card 816f0056 review round 2, finding 5) — `execSync`'s own timeout error just names the
     // shell (`spawnSync ... cmd.exe ETIMEDOUT`), not the git command or the ceiling that fired.
     let currentOp: { label: string; timeoutMs: number } | undefined;
+    let promisor = false;
     try {
       // @decision ffe98495 — pin GIT_DIR/GIT_WORK_TREE here too: `this.commitPath` is already the
       // CONFIRMED governing root (resolved once, at `start()`), so — unlike `commitVault`'s own discovery
       // step — there is no "might still be a subfolder" case left to preserve upward search for.
-      const env = readOnlyGitEnv(process.env, {
+      const env = withoutNetwork(readOnlyGitEnv(process.env, {
         GIT_TERMINAL_PROMPT: "0",
         GIT_DIR: path.join(this.commitPath, ".git"), GIT_WORK_TREE: this.commitPath,
-      });
+      }));
       // Built via localReadGitEnv (the same helper boundedVaultGitAtConfirmedRoot uses for its own
       // pinned env), not a raw {...process.env} spread, so this path strips the same ambient
       // transport-env family instead of carrying an independent copy (card 306dd105 NITPICK-2).
@@ -2519,14 +2695,24 @@ export class VaultVersioner {
       //  interpolates a real path into these calls, so they need the same execFileSync argument-safety
       //  `commit`'s own doc below already claims for itself.
       currentOp = { label: "git add -A", timeoutMs: addTimeoutMs };
-      runGit(gitBin, [...VAULT_GIT_SAFETY_ARGS, "add", "-A"], addOpts);
+      promisor = judged.promisor;
+      const ask = (args: string[]): string => runGit(gitBin, [...safetyArgs, ...args], cheapOpts).toString();
+      const { links } = gitlinks(ask(NESTED_LIST_ARGS));
+      const skip = links.length === 0 ? [] : unmovedRepos(this.commitPath, links, ask(CHANGED_ARGS));
+      currentOp = { label: "git add -A", timeoutMs: addTimeoutMs };
+      if (skip.length === 0) runGit(gitBin, [...safetyArgs, "add", "-A"], addOpts);
+      else {
+        const around = stageArgsAround(skip, ["add", "-A"]);
+        try { runGit(gitBin, [...safetyArgs, ...around.args], addOpts); } finally { around.dispose(); }
+      }
       currentOp = { label: "git status --porcelain", timeoutMs: cheapTimeoutMs };
-      const staged = runGit(gitBin, [...VAULT_GIT_SAFETY_ARGS, "status", "--porcelain"], cheapOpts).toString().trim();
+      const staged = runGit(gitBin, [...safetyArgs, "status", "--porcelain", NESTED_STATUS_FLAG], cheapOpts).toString().trim();
       if (!staged) return false; // nothing to commit — no-op
       const message = `loom: auto-commit ${new Date().toISOString()} (shutdown flush)`;
       // @decision e96aebf2 — judged again after a long `add`: the `.git` or its owner can have changed.
       if (gitDataElsewhere(this.commitPath)) dead.clear();
-      if (!this.judgeForFlush(dead)) return false;
+      const again = this.judgeForFlush(dead);
+      if (!again) return false;
       currentOp = { label: "git commit", timeoutMs: commitTimeoutMs };
       // execFileSync, not execSync (card 816f0056 review round 3): every arg here (the commit message,
       // VAULT_GIT_SAFETY_ARGS) is passed as a real array element, with no shell parsing at all — genuinely
@@ -2537,9 +2723,14 @@ export class VaultVersioner {
       // @decision 2267e8fa (card 7b59e981) — PER-ROLE env overrides, merged into commitOpts.env (never spliced into argv).
       const identityEnv = resolveGitIdentityFallbackArgsSync(cheapOpts, runGit);
       const identityCommitOpts = Object.keys(identityEnv).length > 0 ? { ...commitOpts, env: { ...commitOpts.env, ...identityEnv } } : commitOpts;
-      runGit(gitBin, [...VAULT_GIT_SAFETY_ARGS, "commit", "--no-verify", "-m", message], identityCommitOpts);
-      return true;
+      // Same rule as `commitVault`: never `commit` with nothing to commit.
+      const headBefore = ask(HEAD_ARGS).trim();
+      if (ask(UNMERGED_ARGS) !== "") return false;
+      if (ask(MERGE_HEAD_ARGS).trim() === "" && ask(stagedArgs(headBefore)) === "") return false;
+      runGit(gitBin, [...again.safetyArgs, "commit", "--no-verify", "--allow-empty", "-m", message], identityCommitOpts);
+      return ask(HEAD_ARGS).trim() !== headBefore;
     } catch (err) {
+      if (promisor && isMissingObjectError(err)) noteVaultGitRefusal(this.vaultPath, missingObjectRefusal(this.commitPath), "flush_sync", this.lockAlert?.projectId);
       // best-effort — a missing identity / no-repo / plain git error, OR a bound timeout (execSync
       // throws on timeout expiry, see the doc above) — must never block exit. Card 816f0056 follow-up:
       // this used to be silent, indistinguishable from the benign early-return no-ops above (paused /

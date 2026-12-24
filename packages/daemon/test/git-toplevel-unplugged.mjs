@@ -204,6 +204,8 @@ await block("(6) folders the registered repos share are asked per judgement, not
     const count = (p) => calls.filter(([k, q]) => k === "statSync" && q === fold(p)).length;
     return { shared: count(shared), vault: count(vault) };
   };
+  // A vault's first commit of the day also packs it, which looks at its folder again: spend that before counting.
+  await asked([]);
   const one = await asked(make(1));
   const ten = await asked(make(10));
   check(`(6) the shared folder: ${one.shared} stats with 1 repo, ${ten.shared} with 10`, one.shared >= 1 && ten.shared === one.shared);
